@@ -29,7 +29,9 @@ public class TokenObjectThreadLocal
      * initialValue method.
      *
      * @return The TokenThreadObject associated with the current thread, or null if not
-     *         set. @AIGeneratedComment.
+     *         set.
+     *
+     * @AIGeneratedComment.
      */
     public static TokenThreadObject getObject()
     {
@@ -45,8 +47,9 @@ public class TokenObjectThreadLocal
      * the ThreadLocal variable. It allows different threads to store their own distinct
      * TokenThreadObject, which can be retrieved later with getObject.
      *
-     * @param threadObject The TokenThreadObject to be associated with the current
-     *            thread. @AIGeneratedComment.
+     * @param threadObject The TokenThreadObject to be associated with the current thread.
+     *
+     * @AIGeneratedComment.
      */
     public static void setObject(TokenThreadObject threadObject)
     {
@@ -56,9 +59,12 @@ public class TokenObjectThreadLocal
         }
         _threadLocal.set(threadObject);
     }
-    
+
+
     /**
-     * Removes the TokenThreadObject for the current thread. @AIGeneratedComment.
+     * Removes the TokenThreadObject for the current thread.
+     * 
+     * @AIGeneratedComment.
      */
     public static void remove()
     {

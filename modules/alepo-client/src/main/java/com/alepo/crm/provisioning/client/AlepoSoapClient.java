@@ -44,8 +44,9 @@ public class AlepoSoapClient
      * by this client.
      * 
      * @param userId The user identifier to be used for authentication.
-     * @param password The password associated with the userId for
-     *            authentication. @AIGeneratedComment.
+     * @param password The password associated with the userId for authentication.
+     *
+     * @AIGeneratedComment.
      */
     public AlepoSoapClient(String userId, String password)
     {
@@ -63,8 +64,9 @@ public class AlepoSoapClient
      * 
      * @param url The endpoint URL to which the SOAP request is to be sent.
      * @param command The SOAP command to be executed on the remote service.
-     * @return The SoapResponse object containing the response from the
-     *         server. @AIGeneratedComment.
+     * @return The SoapResponse object containing the response from the server.
+     *
+     * @AIGeneratedComment.
      */
     public SoapResponse commit(String url, String command)
     {
@@ -104,7 +106,9 @@ public class AlepoSoapClient
      * SOAP request handling process.
      * 
      * @param obj The object containing the information to be logged. This could be a
-     *            message, exception, or any other relevant data. @AIGeneratedComment.
+     *            message, exception, or any other relevant data.
+     *
+     * @AIGeneratedComment.
      */
     private void log(Object obj)
     {
@@ -148,8 +152,9 @@ public class AlepoSoapClient
      * value provided.
      * 
      * @param key The parameter key to add to the SOAP request.
-     * @param value The value associated with the key to add to the SOAP
-     *            request. @AIGeneratedComment.
+     * @param value The value associated with the key to add to the SOAP request.
+     *
+     * @AIGeneratedComment.
      */
     public void addParameter(String key, String value)
     {
@@ -165,7 +170,9 @@ public class AlepoSoapClient
      * will be overwritten.
      * 
      * @param map The map containing key-value pairs to add to the SOAP request
-     *            parameters. @AIGeneratedComment.
+     *            parameters.
+     *
+     * @AIGeneratedComment.
      */
     public void addAllParameter(Map<String, String> map)
     {

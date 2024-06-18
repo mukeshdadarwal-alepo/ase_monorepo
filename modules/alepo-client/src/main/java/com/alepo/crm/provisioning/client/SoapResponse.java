@@ -38,8 +38,9 @@ public class SoapResponse
      * message field with the provided message, which can be used for logging or providing
      * feedback to the client.
      *
-     * @param statusMessage The message that represents the status of the SOAP
-     *            response. @AIGeneratedComment.
+     * @param statusMessage The message that represents the status of the SOAP response.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatusMessage(String statusMessage)
     {
@@ -52,8 +53,9 @@ public class SoapResponse
      * be updated to reflect the outcome of processing the SOAP request, which is
      * essential for communicating the result to the client.
      *
-     * @param statusCode The status code to be set for the SOAP
-     *            response. @AIGeneratedComment.
+     * @param statusCode The status code to be set for the SOAP response.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatusCode(long statusCode)
     {
@@ -71,8 +73,9 @@ public class SoapResponse
      * default values.
      *
      * @param code The status code to be set for the SoapResponse.
-     * @param msg The status message to be associated with the
-     *            SoapResponse. @AIGeneratedComment.
+     * @param msg The status message to be associated with the SoapResponse.
+     *
+     * @AIGeneratedComment.
      */
     public SoapResponse(long code, String msg)
     {
@@ -86,8 +89,9 @@ public class SoapResponse
      * constructor is used to convert a generic response into a more specific
      * SoapResponse, which provides additional methods for processing SOAP-specific data.
      *
-     * @param response The Response object to be converted into a
-     *            SoapResponse. @AIGeneratedComment.
+     * @param response The Response object to be converted into a SoapResponse.
+     *
+     * @AIGeneratedComment.
      */
     public SoapResponse(Response response)
     {
@@ -127,8 +131,9 @@ public class SoapResponse
      * is commonly used to access specific data returned in the response.
      *
      * @param key The key for which the value is to be retrieved.
-     * @return The value corresponding to the provided key, or null if not
-     *         found. @AIGeneratedComment.
+     * @return The value corresponding to the provided key, or null if not found.
+     *
+     * @AIGeneratedComment.
      */
     public String getValue(String key)
     {
@@ -145,8 +150,9 @@ public class SoapResponse
      * response. This is useful for responses that contain multiple sets of data, such as
      * multiple records from a database query.
      *
-     * @return An array of Maps, each representing a set of list
-     *         values. @AIGeneratedComment.
+     * @return An array of Maps, each representing a set of list values.
+     *
+     * @AIGeneratedComment.
      */
     public Map[] getListValues()
     {
@@ -159,7 +165,9 @@ public class SoapResponse
      * information about the response, such as details of any errors that may have
      * occurred.
      *
-     * @return The status message of the SOAP response. @AIGeneratedComment.
+     * @return The status message of the SOAP response.
+     *
+     * @AIGeneratedComment.
      */
     public String getStatusMessage()
     {
@@ -172,7 +180,9 @@ public class SoapResponse
      * the result of the SOAP request, with different codes representing different
      * outcomes (e.g., success, error).
      *
-     * @return The status code of the SOAP response. @AIGeneratedComment.
+     * @return The status code of the SOAP response.
+     *
+     * @AIGeneratedComment.
      */
     public long getStatusCode()
     {
@@ -186,7 +196,9 @@ public class SoapResponse
      * processing or logging purposes.
      *
      * @param key The key to associate with the response parameter.
-     * @param value The value of the response parameter to be added. @AIGeneratedComment.
+     * @param value The value of the response parameter to be added.
+     *
+     * @AIGeneratedComment.
      */
     public void addResponseParam(String key, Object value)
     {
@@ -199,8 +211,9 @@ public class SoapResponse
      * response. This method is typically used to retrieve specific data from the
      * response, after the SOAP request has been processed.
      *
-     * @param key The key whose corresponding response parameter is to be
-     *            retrieved. @AIGeneratedComment.
+     * @param key The key whose corresponding response parameter is to be retrieved.
+     *
+     * @AIGeneratedComment.
      */
     public void getResponseParam(String key)
     {
@@ -213,8 +226,9 @@ public class SoapResponse
      * be used to extract all the parameters returned by the SOAP service in a structured
      * way, allowing for easy access and manipulation.
      *
-     * @return A Map representing the key-parameter pairs of the SOAP
-     *         response. @AIGeneratedComment.
+     * @return A Map representing the key-parameter pairs of the SOAP response.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, Object> getKeyparamMap()
     {

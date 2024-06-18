@@ -35,8 +35,9 @@ public class KeyParamArray implements java.io.Serializable
      * objects. This constructor initializes the instance with key parameters that
      * represent key-value pairs.
      *
-     * @param keyParam The array of KeyParam objects to initialize the instance
-     *            with. @AIGeneratedComment.
+     * @param keyParam The array of KeyParam objects to initialize the instance with.
+     *
+     * @AIGeneratedComment.
      */
     public KeyParamArray(com.alepo.websevice.generic.KeyParam[] keyParam)
     {
@@ -49,8 +50,9 @@ public class KeyParamArray implements java.io.Serializable
      * provides access to the key parameters stored within this instance, typically for
      * the purpose of data retrieval or processing.
      *
-     * @return An array of KeyParam objects that contain key-value pair
-     *         data. @AIGeneratedComment.
+     * @return An array of KeyParam objects that contain key-value pair data.
+     *
+     * @AIGeneratedComment.
      */
     public com.alepo.websevice.generic.KeyParam[] getKeyParam()
     {
@@ -63,7 +65,9 @@ public class KeyParamArray implements java.io.Serializable
      * modification of the key parameters associated with this instance, effectively
      * updating the data structure that stores the key-value pairs.
      *
-     * @param keyParam The array of KeyParam objects to set. @AIGeneratedComment.
+     * @param keyParam The array of KeyParam objects to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setKeyParam(com.alepo.websevice.generic.KeyParam[] keyParam)
     {
@@ -78,8 +82,9 @@ public class KeyParamArray implements java.io.Serializable
      * performed in a synchronized manner to ensure thread safety during the comparison.
      *
      * @param obj The object to be compared with this instance.
-     * @return true if the specified object is equal to this instance; false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if the specified object is equal to this instance; false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public synchronized boolean equals(java.lang.Object obj)
     {
@@ -116,7 +121,9 @@ public class KeyParamArray implements java.io.Serializable
      * in a synchronized manner to ensure thread safety when the object is accessed by
      * multiple threads.
      *
-     * @return The hash code of this instance. @AIGeneratedComment.
+     * @return The hash code of this instance.
+     *
+     * @AIGeneratedComment.
      */
     public synchronized int hashCode()
     {
@@ -168,8 +175,9 @@ public class KeyParamArray implements java.io.Serializable
      * schema information, which is used by the serialization and deserialization
      * mechanisms.
      *
-     * @return The TypeDesc object for the class that contains schema
-     *         details. @AIGeneratedComment.
+     * @return The TypeDesc object for the class that contains schema details.
+     *
+     * @AIGeneratedComment.
      */
     public static org.apache.axis.description.TypeDesc getTypeDesc()
     {
@@ -186,7 +194,9 @@ public class KeyParamArray implements java.io.Serializable
      * @param javaType The Java class that the serializer will convert to XML.
      * @param xmlType The QName of the XML schema type that the serializer will handle.
      * @return An instance of Serializer that can be used to serialize Java objects into
-     *         XML content. @AIGeneratedComment.
+     *         XML content.
+     *
+     * @AIGeneratedComment.
      */
     public static org.apache.axis.encoding.Serializer getSerializer(java.lang.String mechType, java.lang.Class javaType,
             javax.xml.namespace.QName xmlType)
@@ -204,7 +214,9 @@ public class KeyParamArray implements java.io.Serializable
      * @param javaType The Java class that the deserializer needs to produce.
      * @param xmlType The QName of the XML schema type that the deserializer will handle.
      * @return An instance of Deserializer that can be used to deserialize XML content
-     *         into Java objects. @AIGeneratedComment.
+     *         into Java objects.
+     *
+     * @AIGeneratedComment.
      */
     public static org.apache.axis.encoding.Deserializer getDeserializer(java.lang.String mechType, java.lang.Class javaType,
             javax.xml.namespace.QName xmlType)

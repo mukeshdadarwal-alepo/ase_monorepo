@@ -47,7 +47,9 @@ public class PasswordSecurity
      * @param encodeType The type of encoding algorithm to be used for password security
      *            operations.
      * @param secondaryKey A secondary key used in conjunction with the main key for
-     *            enhanced security. @AIGeneratedComment.
+     *            enhanced security.
+     *
+     * @AIGeneratedComment.
      */
     public PasswordSecurity(String encodeType, String secondaryKey)
     {
@@ -71,7 +73,9 @@ public class PasswordSecurity
      * up the necessary configuration for the password security operations.
      *
      * @param args Command-line arguments, expected to contain options and parameters for
-     *            the application's operation. @AIGeneratedComment.
+     *            the application's operation.
+     *
+     * @AIGeneratedComment.
      */
     public static void main(String[] args)
     {
@@ -142,8 +146,9 @@ public class PasswordSecurity
      *
      * @param inputFile The path to the file containing plaintext data to be encrypted.
      * @param outputFile The path to the file where the encrypted data should be saved.
-     * @throws IOException If there is an issue with file reading or
-     *             writing. @AIGeneratedComment.
+     * @throws IOException If there is an issue with file reading or writing.
+     *
+     * @AIGeneratedComment.
      */
     public void start(String inputFile, String outputFile)
     {
@@ -214,7 +219,9 @@ public class PasswordSecurity
      * @param userDefinedKey The key input by the user which is transformed into a
      *            fixed-size encryption key.
      * @return A byte array representing the encryption key to be used in encrypting or
-     *         decrypting operations. @AIGeneratedComment.
+     *         decrypting operations.
+     *
+     * @AIGeneratedComment.
      */
     private byte[] getPasswordEncryptionKey(String userDefinedKey)
     {
@@ -250,7 +257,9 @@ public class PasswordSecurity
      * @param plainText The string containing sensitive data that needs to be encrypted.
      * @return An encrypted string that can only be decrypted with the correct key.
      * @throws EncryptionException If encryption fails due to an invalid key or algorithm
-     *             error. @AIGeneratedComment.
+     *             error.
+     *
+     * @AIGeneratedComment.
      */
     public String encrypt(String plainText)
     {
@@ -280,7 +289,9 @@ public class PasswordSecurity
      *            to be decrypted.
      * @return The original plaintext string after decryption.
      * @throws EncryptionException If decryption fails due to an invalid format or key
-     *             error. @AIGeneratedComment.
+     *             error.
+     *
+     * @AIGeneratedComment.
      */
     private String decrypt(String encryptedString)
     {

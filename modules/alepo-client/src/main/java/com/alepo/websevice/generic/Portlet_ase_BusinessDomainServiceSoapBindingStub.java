@@ -21,28 +21,28 @@ public class Portlet_ase_BusinessDomainServiceSoapBindingStub extends org.apache
     /**
      * A cache for class objects used in serialization. This vector stores Class objects
      * that are used to serialize data types in web service requests.
-     * 
+     *
      * @AIGeneratedComment.
      */
     /**
      * A cache for QName objects used in serialization. This vector holds QName instances
      * that are associated with the data types used in the service's request serialization
      * process.
-     * 
+     *
      * @AIGeneratedComment.
      */
     private java.util.Vector cachedSerClasses = new java.util.Vector();
     /**
      * A cache for serialization factories. This vector stores factories that are used
      * during the serialization process of web service requests.
-     * 
+     *
      * @AIGeneratedComment.
      */
     private java.util.Vector cachedSerQNames = new java.util.Vector();
     /**
      * A cache for deserialization factories. This vector stores factories that are used
      * during the deserialization process of web service responses.
-     * 
+     *
      * @AIGeneratedComment.
      */
     private java.util.Vector cachedSerFactories = new java.util.Vector();
@@ -60,7 +60,7 @@ public class Portlet_ase_BusinessDomainServiceSoapBindingStub extends org.apache
      * of the service's internal setup and is typically called during service
      * initialization. It populates the service's internal structures with metadata about
      * the operation.
-     * 
+     *
      * @AIGeneratedComment.
      */
     private static void _initOperationDesc1()
@@ -250,8 +250,9 @@ public class Portlet_ase_BusinessDomainServiceSoapBindingStub extends org.apache
      * 
      * @param request The generic request object containing necessary data for processing.
      * @param operation The operation to be performed on the request.
-     * @return The response object encapsulating the result of the business
-     *         operation. @AIGeneratedComment.
+     * @return The response object encapsulating the result of the business operation.
+     *
+     * @AIGeneratedComment.
      */
     public com.alepo.websevice.generic.Response ASE_BusinessService(com.alepo.websevice.generic.Request request, java.lang.String operation)
             throws java.rmi.RemoteException

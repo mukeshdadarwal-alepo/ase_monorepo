@@ -33,8 +33,9 @@ public class BusinessDomainServiceSoapServiceLocator extends org.apache.axis.cli
      * engine, which can be used for advanced configuration scenarios like setting up SSL
      * parameters, proxies, and so on.
      *
-     * @param config The EngineConfiguration object to be used for this service
-     *            locator. @AIGeneratedComment.
+     * @param config The EngineConfiguration object to be used for this service locator.
+     *
+     * @AIGeneratedComment.
      */
     public BusinessDomainServiceSoapServiceLocator(org.apache.axis.EngineConfiguration config)
     {
@@ -55,7 +56,9 @@ public class BusinessDomainServiceSoapServiceLocator extends org.apache.axis.cli
      * Gets the address of the Portlet_ase_BusinessDomainService. This method returns the
      * endpoint URL as a string, indicating where the service can be accessed.
      *
-     * @return The service address as a String. @AIGeneratedComment.
+     * @return The service address as a String.
+     *
+     * @AIGeneratedComment.
      */
     public java.lang.String getPortlet_ase_BusinessDomainServiceAddress()
     {
@@ -71,7 +74,9 @@ public class BusinessDomainServiceSoapServiceLocator extends org.apache.axis.cli
      * method returns the name used in the Web Services Deployment Descriptor (WSDD) for
      * the service. This name is used by the Axis engine during service deployment.
      *
-     * @return The WSDD service name as a String. @AIGeneratedComment.
+     * @return The WSDD service name as a String.
+     *
+     * @AIGeneratedComment.
      */
     public java.lang.String getPortlet_ase_BusinessDomainServiceWSDDServiceName()
     {
@@ -84,7 +89,9 @@ public class BusinessDomainServiceSoapServiceLocator extends org.apache.axis.cli
      * is used to configure the name used in the Web Services Deployment Descriptor (WSDD)
      * that the Axis engine will use to deploy the service.
      *
-     * @param name The name to set for the WSDD service. @AIGeneratedComment.
+     * @param name The name to set for the WSDD service.
+     *
+     * @AIGeneratedComment.
      */
     public void setPortlet_ase_BusinessDomainServiceWSDDServiceName(java.lang.String name)
     {
@@ -114,7 +121,9 @@ public class BusinessDomainServiceSoapServiceLocator extends org.apache.axis.cli
      *
      * @param portAddress The URL of the port to connect to.
      * @return An instance of the BusinessDomainServiceSoap that can be used to interact
-     *         with the service. @AIGeneratedComment.
+     *         with the service.
+     *
+     * @AIGeneratedComment.
      */
     public com.alepo.websevice.generic.BusinessDomainServiceSoap getPortlet_ase_BusinessDomainService(java.net.URL portAddress)
             throws javax.xml.rpc.ServiceException
@@ -138,7 +147,9 @@ public class BusinessDomainServiceSoapServiceLocator extends org.apache.axis.cli
      * updates the address where the service can be accessed. Typically called to point
      * the service locator to a new endpoint URL.
      *
-     * @param address The new endpoint address as a String. @AIGeneratedComment.
+     * @param address The new endpoint address as a String.
+     *
+     * @AIGeneratedComment.
      */
     public void setPortlet_ase_BusinessDomainServiceEndpointAddress(java.lang.String address)
     {
@@ -192,7 +203,9 @@ public class BusinessDomainServiceSoapServiceLocator extends org.apache.axis.cli
      * represents the name of the service being located. It is used to uniquely identify
      * the service within the system.
      *
-     * @return The service's qualified name (QName). @AIGeneratedComment.
+     * @return The service's qualified name (QName).
+     *
+     * @AIGeneratedComment.
      */
     public javax.xml.namespace.QName getServiceName()
     {
@@ -207,7 +220,9 @@ public class BusinessDomainServiceSoapServiceLocator extends org.apache.axis.cli
      * be used to iterate through all the ports that are configured for this service
      * locator instance.
      *
-     * @return An iterator of the ports available for this service. @AIGeneratedComment.
+     * @return An iterator of the ports available for this service.
+     *
+     * @AIGeneratedComment.
      */
     public java.util.Iterator getPorts()
     {

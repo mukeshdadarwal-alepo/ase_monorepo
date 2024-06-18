@@ -36,7 +36,9 @@ public class KeyParam implements java.io.Serializable
      * typically used to create a key-value pair for data transmission or storage.
      *
      * @param key The key of the key-value pair.
-     * @param value The value associated with the key. @AIGeneratedComment.
+     * @param value The value associated with the key.
+     *
+     * @AIGeneratedComment.
      */
     public KeyParam(java.lang.String key, java.lang.String value)
     {
@@ -50,7 +52,9 @@ public class KeyParam implements java.io.Serializable
      * access the key for various purposes such as data lookup, configuration management,
      * or as a part of a larger data processing operation.
      *
-     * @return The string key of the KeyParam object. @AIGeneratedComment.
+     * @return The string key of the KeyParam object.
+     *
+     * @AIGeneratedComment.
      */
     public java.lang.String getKey()
     {
@@ -63,7 +67,9 @@ public class KeyParam implements java.io.Serializable
      * the KeyParam to be changed or initialized. It is typically used during object
      * creation or when altering the key for a particular use case.
      *
-     * @param key The new key to be set for the KeyParam object. @AIGeneratedComment.
+     * @param key The new key to be set for the KeyParam object.
+     *
+     * @AIGeneratedComment.
      */
     public void setKey(java.lang.String key)
     {
@@ -76,7 +82,9 @@ public class KeyParam implements java.io.Serializable
      * obtain the current value stored in the KeyParam. It can be utilized wherever the
      * value needs to be accessed, such as in configuration retrieval or data processing.
      *
-     * @return The string value stored in the KeyParam object. @AIGeneratedComment.
+     * @return The string value stored in the KeyParam object.
+     *
+     * @AIGeneratedComment.
      */
     public java.lang.String getValue()
     {
@@ -89,7 +97,9 @@ public class KeyParam implements java.io.Serializable
      * value associated with the key of this KeyParam. It may be used to update the value
      * in scenarios such as configuration changes or data updates.
      *
-     * @param value The new value to be set for the KeyParam object. @AIGeneratedComment.
+     * @param value The new value to be set for the KeyParam object.
+     *
+     * @AIGeneratedComment.
      */
     public void setValue(java.lang.String value)
     {
@@ -107,7 +117,9 @@ public class KeyParam implements java.io.Serializable
      *
      * @param obj The object to be compared with this KeyParam object for equality.
      * @return A boolean indicating whether the provided object is equal to this KeyParam
-     *         object. @AIGeneratedComment.
+     *         object.
+     *
+     * @AIGeneratedComment.
      */
     public synchronized boolean equals(java.lang.Object obj)
     {
@@ -145,8 +157,9 @@ public class KeyParam implements java.io.Serializable
      * environment. The hash code is primarily used in hash tables, such as those used in
      * Java Collections Framework.
      *
-     * @return An integer representing the hash code value for the current
-     *         object. @AIGeneratedComment.
+     * @return An integer representing the hash code value for the current object.
+     *
+     * @AIGeneratedComment.
      */
     public synchronized int hashCode()
     {
@@ -201,8 +214,9 @@ public class KeyParam implements java.io.Serializable
      * fields, and other class-level data used in serialization and deserialization
      * processes.
      *
-     * @return The TypeDesc object containing metadata about the KeyParam
-     *         class. @AIGeneratedComment.
+     * @return The TypeDesc object containing metadata about the KeyParam class.
+     *
+     * @AIGeneratedComment.
      */
     public static org.apache.axis.description.TypeDesc getTypeDesc()
     {
@@ -220,7 +234,9 @@ public class KeyParam implements java.io.Serializable
      * @param xmlType The QName representing the XML schema type that the serializer will
      *            handle.
      * @return An instance of Serializer that can be used to serialize Java objects into
-     *         XML. @AIGeneratedComment.
+     *         XML.
+     *
+     * @AIGeneratedComment.
      */
     public static org.apache.axis.encoding.Serializer getSerializer(java.lang.String mechType, java.lang.Class javaType,
             javax.xml.namespace.QName xmlType)
@@ -239,7 +255,9 @@ public class KeyParam implements java.io.Serializable
      * @param xmlType The QName representing the XML schema type that the deserializer
      *            will handle.
      * @return An instance of Deserializer that can be used to deserialize the specified
-     *         XML type into a Java object. @AIGeneratedComment.
+     *         XML type into a Java object.
+     *
+     * @AIGeneratedComment.
      */
     public static org.apache.axis.encoding.Deserializer getDeserializer(java.lang.String mechType, java.lang.Class javaType,
             javax.xml.namespace.QName xmlType)

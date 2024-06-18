@@ -57,7 +57,9 @@ public class ProvisioningScriptExecuter
      * arguments that will be used during the execution of the script.
      *
      * @param script The script content to be executed.
-     * @param args The command-line arguments to pass to the script. @AIGeneratedComment.
+     * @param args The command-line arguments to pass to the script.
+     *
+     * @AIGeneratedComment.
      */
     public ProvisioningScriptExecuter(String script, String[] args)
     {
@@ -72,7 +74,9 @@ public class ProvisioningScriptExecuter
      * This static method parses command-line arguments, sets up the execution
      * environment, and initiates the script execution process.
      *
-     * @param args Command-line arguments passed to the application. @AIGeneratedComment.
+     * @param args Command-line arguments passed to the application.
+     *
+     * @AIGeneratedComment.
      */
     public static void main(String[] args)
     {
@@ -104,8 +108,9 @@ public class ProvisioningScriptExecuter
      * compiled and loaded. It is responsible for running the script and converting the
      * result into a SoapResponse.
      *
-     * @return The response of the executed script encapsulated in a SoapResponse
-     *         object. @AIGeneratedComment.
+     * @return The response of the executed script encapsulated in a SoapResponse object.
+     *
+     * @AIGeneratedComment.
      */
     public SoapResponse execute()
     {
@@ -139,8 +144,9 @@ public class ProvisioningScriptExecuter
      * @param filePath The path to the script file to compile.
      * @return A compiled Script object ready for execution.
      * @throws CompilationFailedException If the compilation of the script fails.
-     * @throws IOException If an I/O error occurs while reading the script
-     *             file. @AIGeneratedComment.
+     * @throws IOException If an I/O error occurs while reading the script file.
+     *
+     * @AIGeneratedComment.
      */
     private Script getExecutionScript(String filePath) throws CompilationFailedException, IOException
     {
@@ -179,7 +185,9 @@ public class ProvisioningScriptExecuter
          * check if the script file has been modified since it was last compiled. It can
          * be used to decide whether the script needs to be recompiled.
          *
-         * @return The last modified timestamp of the script file. @AIGeneratedComment.
+         * @return The last modified timestamp of the script file.
+         *
+         * @AIGeneratedComment.
          */
         public long getLastModified()
         {
@@ -192,7 +200,9 @@ public class ProvisioningScriptExecuter
          * the compiled Groovy script that is ready for execution. It allows external
          * entities to access the script associated with this executer.
          *
-         * @return The compiled Script object. @AIGeneratedComment.
+         * @return The compiled Script object.
+         *
+         * @AIGeneratedComment.
          */
         public Script getScript()
         {
@@ -209,8 +219,9 @@ public class ProvisioningScriptExecuter
          * @param filePath The path to the script file to compile and load.
          * @return An instance of ExecutionInstance representing the compiled script.
          * @throws CompilationFailedException If the compilation of the script fails.
-         * @throws IOException If an I/O error occurs while reading the script
-         *             file. @AIGeneratedComment.
+         * @throws IOException If an I/O error occurs while reading the script file.
+         *
+         * @AIGeneratedComment.
          */
         public static ExecutionInstance createExecutionInstance(String filePath) throws CompilationFailedException, IOException
         {
@@ -240,7 +251,9 @@ public class ProvisioningScriptExecuter
      * server. It is used in conjunction with a password to secure communications with
      * external systems.
      *
-     * @return The username used for the target server. @AIGeneratedComment.
+     * @return The username used for the target server.
+     *
+     * @AIGeneratedComment.
      */
     public String getTargetServerUser()
     {
@@ -256,7 +269,9 @@ public class ProvisioningScriptExecuter
      * correct credentials for authentication purposes.
      *
      * @param targetServerUser The username to use for authentication with the target
-     *            server. @AIGeneratedComment.
+     *            server.
+     *
+     * @AIGeneratedComment.
      */
     public void setTargetServerUser(String targetServerUser)
     {
@@ -271,7 +286,9 @@ public class ProvisioningScriptExecuter
      * target server. Keeping this information secure is crucial to prevent unauthorized
      * access.
      *
-     * @return The password used for the target server. @AIGeneratedComment.
+     * @return The password used for the target server.
+     *
+     * @AIGeneratedComment.
      */
     public String getTargetServerPassword()
     {
@@ -287,7 +304,9 @@ public class ProvisioningScriptExecuter
      * authentication.
      *
      * @param targetServerPassword The password to use for authentication with the target
-     *            server. @AIGeneratedComment.
+     *            server.
+     *
+     * @AIGeneratedComment.
      */
     public void setTargetServerPassword(String targetServerPassword)
     {
@@ -301,7 +320,9 @@ public class ProvisioningScriptExecuter
      * This method returns the URL that is currently set for the target server. This URL
      * is where the system will send outgoing requests or data.
      *
-     * @return The URL of the target server. @AIGeneratedComment.
+     * @return The URL of the target server.
+     *
+     * @AIGeneratedComment.
      */
     public String getTargetServerURL()
     {
@@ -317,7 +338,9 @@ public class ProvisioningScriptExecuter
      * with external services are routed to the correct destination.
      *
      * @param targetServerURL The URL of the target server to which requests should be
-     *            directed. @AIGeneratedComment.
+     *            directed.
+     *
+     * @AIGeneratedComment.
      */
     public void setTargetServerURL(String targetServerURL)
     {
@@ -332,7 +355,9 @@ public class ProvisioningScriptExecuter
      * useful for auditing, logging, or debugging purposes, to understand the context of
      * the operation being performed.
      *
-     * @return The name of the operation. @AIGeneratedComment.
+     * @return The name of the operation.
+     *
+     * @AIGeneratedComment.
      */
     public String getOperationName()
     {
@@ -347,8 +372,9 @@ public class ProvisioningScriptExecuter
      * monitoring or other operational purposes. It is important to have meaningful
      * operation names to track the behavior of the system effectively.
      *
-     * @param operationName The name to assign to the current
-     *            operation. @AIGeneratedComment.
+     * @param operationName The name to assign to the current operation.
+     *
+     * @AIGeneratedComment.
      */
     public void setOperationName(String operationName)
     {
@@ -363,7 +389,9 @@ public class ProvisioningScriptExecuter
      * subscriber index is a unique identifier used within the system to reference the
      * subscriber.
      *
-     * @return The index value of the subscriber. @AIGeneratedComment.
+     * @return The index value of the subscriber.
+     *
+     * @AIGeneratedComment.
      */
     public Long getSubscriberIndex()
     {
@@ -377,7 +405,9 @@ public class ProvisioningScriptExecuter
      * This method updates the subscriber's index with the provided value. The subscriber
      * index is used to uniquely identify a subscriber within the system.
      *
-     * @param subscriberIndex The new index value for the subscriber. @AIGeneratedComment.
+     * @param subscriberIndex The new index value for the subscriber.
+     *
+     * @AIGeneratedComment.
      */
     public void setSubscriberIndex(Long subscriberIndex)
     {

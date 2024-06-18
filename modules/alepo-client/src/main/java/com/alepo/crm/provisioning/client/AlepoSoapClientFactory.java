@@ -40,7 +40,9 @@ public class AlepoSoapClientFactory extends AbstractClientFactory
      * application, following the Singleton design pattern. This is used to manage the
      * creation of AlepoSoapClient instances efficiently.
      *
-     * @return The singleton instance of AlepoSoapClientFactory. @AIGeneratedComment.
+     * @return The singleton instance of AlepoSoapClientFactory.
+     *
+     * @AIGeneratedComment.
      */
     public static synchronized AlepoSoapClientFactory getInstance()
     {
@@ -60,8 +62,9 @@ public class AlepoSoapClientFactory extends AbstractClientFactory
      *
      * @param userId The user identifier to authenticate the SOAP client.
      * @param password The password associated with the userId for authentication.
-     * @return An instance of AlepoSoapClient configured with the provided
-     *         credentials. @AIGeneratedComment.
+     * @return An instance of AlepoSoapClient configured with the provided credentials.
+     *
+     * @AIGeneratedComment.
      */
     public AlepoSoapClient getClient(String userId, String password)
     {
