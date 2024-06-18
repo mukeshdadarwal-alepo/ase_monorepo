@@ -91,6 +91,7 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
             setParametersForCashRegisterTransaction(ctx, dispatchOrder);
             response.setValue("dispatchOrderIndex", dispatchOrder.getDispatchOrderIndex());
             response.setValue("downloadFilePath", downloadFilePath);
+            response.setValue("dispatchOrderDetailIndex", ctx.getStringValue("dispatchOrderDetailIndex"));
             logger_.debug("DispatchOrder processed successfully. SalesOrderIndex: " + salesOrderIndex + ", DispatchOrderIndex: "
                     + dispatchOrder.getDispatchOrderIndex());
         }
