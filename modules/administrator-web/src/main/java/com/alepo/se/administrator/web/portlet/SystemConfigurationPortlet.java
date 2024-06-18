@@ -40,7 +40,7 @@ import javax.portlet.RenderResponse;
  * for viewing and updating system settings through the portlet interface. This class
  * handles the lifecycle of portlet requests and renders the appropriate views for
  * configuration management.
- * 
+ *
  * @AIGeneratedComment.
  * 
  * @author jitendra.jaware
@@ -62,7 +62,9 @@ public class SystemConfigurationPortlet extends GenericPortlet
      * @return An instance of ActionResponseClass containing the outcome of the action
      *         processing.
      * @throws AlepoCustomException If a custom exception occurs during the action
-     *             processing. @AIGeneratedComment.
+     *             processing.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws AlepoCustomException
     {
@@ -127,8 +129,9 @@ public class SystemConfigurationPortlet extends GenericPortlet
      * altering the user interface and user experience based on the given configurations.
      * 
      * @param config The system configurations containing the new layout parameters.
-     * @throws AlepoCustomException If an error occurs during the update
-     *             process. @AIGeneratedComment.
+     * @throws AlepoCustomException If an error occurs during the update process.
+     *
+     * @AIGeneratedComment.
      */
     private void updateLayout(SystemConfigurations config) throws AlepoCustomException
     {
@@ -159,8 +162,9 @@ public class SystemConfigurationPortlet extends GenericPortlet
      * @param friendlyURL The friendly URL of the menu item to be updated.
      * @param visibility The desired visibility state of the menu item (true for visible,
      *            false for hidden).
-     * @throws AlepoCustomException If an error occurs while updating the menu
-     *             visibility. @AIGeneratedComment.
+     * @throws AlepoCustomException If an error occurs while updating the menu visibility.
+     *
+     * @AIGeneratedComment.
      */
     private void updateMenuVisibility(String friendlyURL, boolean visibility) throws AlepoCustomException
     {
@@ -193,8 +197,9 @@ public class SystemConfigurationPortlet extends GenericPortlet
      * @param entity The class of the entity that is to be deleted.
      * @return An instance of ActionResponseClass containing the result of the deletion
      *         process.
-     * @throws AlepoCustomException If a custom exception occurs during
-     *             processing. @AIGeneratedComment.
+     * @throws AlepoCustomException If a custom exception occurs during processing.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
@@ -237,7 +242,9 @@ public class SystemConfigurationPortlet extends GenericPortlet
      * @param response The render response object used to define the output for the
      *            client.
      * @throws IOException If an input or output exception occurs.
-     * @throws PortletException If a portlet processing error occurs. @AIGeneratedComment.
+     * @throws PortletException If a portlet processing error occurs.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void renderSpecific(RenderRequest request, RenderResponse response) throws IOException, PortletException

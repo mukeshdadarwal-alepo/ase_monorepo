@@ -27,7 +27,9 @@ public class AuditTrailCompareVO implements Serializable
      * Retrieves the name of the operation that was performed from the audit trail. This
      * can be used to identify the type of action that was taken.
      *
-     * @return The name of the operation performed. @AIGeneratedComment.
+     * @return The name of the operation performed.
+     *
+     * @AIGeneratedComment.
      */
     public String getOperationName()
     {
@@ -39,7 +41,9 @@ public class AuditTrailCompareVO implements Serializable
      * Sets the name of the operation that was performed in the audit trail. This is used
      * to describe the action that took place.
      *
-     * @param operationName The name of the operation performed. @AIGeneratedComment.
+     * @param operationName The name of the operation performed.
+     *
+     * @AIGeneratedComment.
      */
     public void setOperationName(String operationName)
     {
@@ -51,7 +55,9 @@ public class AuditTrailCompareVO implements Serializable
      * Retrieves the identifier of the user who performed the action in the audit trail.
      * This can be used for accountability and tracking purposes.
      *
-     * @return The identifier of the user who performed the action. @AIGeneratedComment.
+     * @return The identifier of the user who performed the action.
+     *
+     * @AIGeneratedComment.
      */
     public String getPerformedBy()
     {
@@ -63,8 +69,9 @@ public class AuditTrailCompareVO implements Serializable
      * Sets the identifier of the user who performed the action in the audit trail. This
      * is used to track which user made changes or performed an operation.
      *
-     * @param performedBy The identifier of the user who performed the
-     *            action. @AIGeneratedComment.
+     * @param performedBy The identifier of the user who performed the action.
+     *
+     * @AIGeneratedComment.
      */
     public void setPerformedBy(String performedBy)
     {
@@ -76,7 +83,9 @@ public class AuditTrailCompareVO implements Serializable
      * Retrieves the action time from the audit trail record. The action time is the
      * timestamp when the action was performed.
      *
-     * @return The action time of the audit trail record as a String. @AIGeneratedComment.
+     * @return The action time of the audit trail record as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getActionTime()
     {
@@ -88,8 +97,9 @@ public class AuditTrailCompareVO implements Serializable
      * Sets the action time for the audit trail record. The action time is the timestamp
      * when the action occurred.
      *
-     * @param actionTime The timestamp of the action in String
-     *            format. @AIGeneratedComment.
+     * @param actionTime The timestamp of the action in String format.
+     *
+     * @AIGeneratedComment.
      */
     public void setActionTime(String actionTime)
     {

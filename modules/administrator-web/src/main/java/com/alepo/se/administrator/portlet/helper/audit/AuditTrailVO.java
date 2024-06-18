@@ -35,8 +35,9 @@ public class AuditTrailVO implements Serializable
      * is used for indexing and retrieval purposes. The returned value should match the
      * value set by setAuditLogIndex.
      *
-     * @return The unique identifier for the audit trail entry, or null if not
-     *         set. @AIGeneratedComment.
+     * @return The unique identifier for the audit trail entry, or null if not set.
+     *
+     * @AIGeneratedComment.
      */
     public String getAuditLogIndex()
     {
@@ -51,8 +52,9 @@ public class AuditTrailVO implements Serializable
      * for indexing and retrieval purposes. The auditLogIndex should be a unique value
      * that can be used to reference the specific audit event.
      *
-     * @param auditLogIndex The unique identifier for the audit trail
-     *            entry. @AIGeneratedComment.
+     * @param auditLogIndex The unique identifier for the audit trail entry.
+     *
+     * @AIGeneratedComment.
      */
     public void setAuditLogIndex(String auditLogIndex)
     {
@@ -66,7 +68,9 @@ public class AuditTrailVO implements Serializable
      * This method returns the time that the audit event occurred. The time is typically
      * represented in ISO 8601 format.
      *
-     * @return The timestamp of the audit event, or null if not set. @AIGeneratedComment.
+     * @return The timestamp of the audit event, or null if not set.
+     *
+     * @AIGeneratedComment.
      */
     public String getAuditTime()
     {
@@ -81,8 +85,9 @@ public class AuditTrailVO implements Serializable
      * should be in a format that can be understood by the system, typically ISO 8601
      * format.
      *
-     * @param auditTime The timestamp of the audit event in ISO 8601
-     *            format. @AIGeneratedComment.
+     * @param auditTime The timestamp of the audit event in ISO 8601 format.
+     *
+     * @AIGeneratedComment.
      */
     public void setAuditTime(String auditTime)
     {
@@ -97,7 +102,9 @@ public class AuditTrailVO implements Serializable
      * system. It is used for identification and tracking of user activities in audit
      * logs.
      *
-     * @return The unique identifier of the user. @AIGeneratedComment.
+     * @return The unique identifier of the user.
+     *
+     * @AIGeneratedComment.
      */
     public String getUserId()
     {
@@ -112,7 +119,9 @@ public class AuditTrailVO implements Serializable
      * out a particular action. It is an important aspect of user tracking and audit
      * trails within a system.
      *
-     * @param userId The unique identifier of the user. @AIGeneratedComment.
+     * @param userId The unique identifier of the user.
+     *
+     * @AIGeneratedComment.
      */
     public void setUserId(String userId)
     {
@@ -127,7 +136,9 @@ public class AuditTrailVO implements Serializable
      * essential for audit logs to track the activities and operations performed by users
      * within a system.
      *
-     * @return A string representing the user's action. @AIGeneratedComment.
+     * @return A string representing the user's action.
+     *
+     * @AIGeneratedComment.
      */
     public String getAction()
     {
@@ -142,8 +153,9 @@ public class AuditTrailVO implements Serializable
      * on a record. It is a critical component of audit trails, helping to ensure
      * accountability and traceability of actions within a system.
      *
-     * @param action A string representing the action taken by the
-     *            user. @AIGeneratedComment.
+     * @param action A string representing the action taken by the user.
+     *
+     * @AIGeneratedComment.
      */
     public void setAction(String action)
     {
@@ -158,7 +170,9 @@ public class AuditTrailVO implements Serializable
      * identify which database table was involved in a transaction or action for auditing
      * purposes.
      *
-     * @return The name of the database table. @AIGeneratedComment.
+     * @return The name of the database table.
+     *
+     * @AIGeneratedComment.
      */
     public String getTableName()
     {
@@ -173,7 +187,9 @@ public class AuditTrailVO implements Serializable
      * place. This is particularly useful for audit logs where it is necessary to know
      * which table was affected by an operation.
      *
-     * @param tableName The name of the database table. @AIGeneratedComment.
+     * @param tableName The name of the database table.
+     *
+     * @AIGeneratedComment.
      */
     public void setTableName(String tableName)
     {
@@ -187,7 +203,9 @@ public class AuditTrailVO implements Serializable
      * This method returns the unique ID associated with a record. It is typically used to
      * retrieve or reference specific records in a database or system.
      *
-     * @return The unique identifier for the record. @AIGeneratedComment.
+     * @return The unique identifier for the record.
+     *
+     * @AIGeneratedComment.
      */
     public String getRecordId()
     {
@@ -201,7 +219,9 @@ public class AuditTrailVO implements Serializable
      * This method sets the unique ID for the record that is being created or modified.
      * The record ID is crucial for tracking individual records in a database or system.
      *
-     * @param recordId The unique identifier for the record. @AIGeneratedComment.
+     * @param recordId The unique identifier for the record.
+     *
+     * @AIGeneratedComment.
      */
     public void setRecordId(String recordId)
     {
@@ -216,7 +236,9 @@ public class AuditTrailVO implements Serializable
      * certain action. It is often used in the context of audit logs and security
      * monitoring.
      *
-     * @return The IP address of the user. @AIGeneratedComment.
+     * @return The IP address of the user.
+     *
+     * @AIGeneratedComment.
      */
     public String getIpAddress()
     {
@@ -231,7 +253,9 @@ public class AuditTrailVO implements Serializable
      * system when performing an action. Typically used for audit trails and security
      * logging.
      *
-     * @param ipAddress The IP address of the user. @AIGeneratedComment.
+     * @param ipAddress The IP address of the user.
+     *
+     * @AIGeneratedComment.
      */
     public void setIpAddress(String ipAddress)
     {

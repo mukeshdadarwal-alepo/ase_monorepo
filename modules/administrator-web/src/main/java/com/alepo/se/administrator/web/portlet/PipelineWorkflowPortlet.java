@@ -78,8 +78,9 @@ public class PipelineWorkflowPortlet extends GenericPortlet
      * @param entity The Class object representing the type of entity being processed.
      * @return An instance of ActionResponseClass with the result of processing the
      *         specific action.
-     * @throws Exception if any issues arise during the action
-     *             processing. @AIGeneratedComment.
+     * @throws Exception if any issues arise during the action processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
@@ -124,8 +125,9 @@ public class PipelineWorkflowPortlet extends GenericPortlet
      * @param entity The class of the entity associated with the pipeline operation.
      * @return An instance of ActionResponseClass representing the outcome of the deletion
      *         process.
-     * @throws Exception if there is an error during the operation deletion
-     *             process. @AIGeneratedComment.
+     * @throws Exception if there is an error during the operation deletion process.
+     *
+     * @AIGeneratedComment.
      */
     private ActionResponseClass deletePipelineOperation(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
@@ -146,7 +148,9 @@ public class PipelineWorkflowPortlet extends GenericPortlet
      * reprocessing after a configuration change.
      *
      * @return An instance of ActionResponseClass containing the result of the
-     *         re-initialization process. @AIGeneratedComment.
+     *         re-initialization process.
+     *
+     * @AIGeneratedComment.
      */
     private ActionResponseClass processReInitialize()
     {
@@ -167,8 +171,9 @@ public class PipelineWorkflowPortlet extends GenericPortlet
      * @param actionResponse The response object where the results of the resource serving
      *            are written.
      * @throws IOException if an I/O error occurs during the serving process.
-     * @throws PortletException if a portlet-specific exception
-     *             occurs. @AIGeneratedComment.
+     * @throws PortletException if a portlet-specific exception occurs.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException, PortletException
@@ -202,8 +207,9 @@ public class PipelineWorkflowPortlet extends GenericPortlet
      * structure.
      *
      * @param actionRequest The request containing the pipeline data to convert.
-     * @param actionResponse The response object where the converted data will be
-     *            written. @AIGeneratedComment.
+     * @param actionResponse The response object where the converted data will be written.
+     *
+     * @AIGeneratedComment.
      */
     private void processConvertPipeline(ResourceRequest actionRequest, ResourceResponse actionResponse)
     {
@@ -245,8 +251,9 @@ public class PipelineWorkflowPortlet extends GenericPortlet
      *
      * @param actionRequest The request with the pipeline data to convert.
      * @return A StringBuilder with the converted pipeline data.
-     * @throws IOException if an I/O error occurs during the conversion
-     *             process. @AIGeneratedComment.
+     * @throws IOException if an I/O error occurs during the conversion process.
+     *
+     * @AIGeneratedComment.
      */
     private StringBuilder convertPipline(ResourceRequest actionRequest) throws IOException
     {
@@ -286,8 +293,9 @@ public class PipelineWorkflowPortlet extends GenericPortlet
      * @param actionRequest The request containing the details for the workflow export
      *            operation.
      * @return A StringBuilder object containing the exported workflow data.
-     * @throws IOException if an I/O error occurs while constructing the export
-     *             data. @AIGeneratedComment.
+     * @throws IOException if an I/O error occurs while constructing the export data.
+     *
+     * @AIGeneratedComment.
      */
     private StringBuilder exportWorkFlow(ResourceRequest actionRequest) throws IOException
     {
@@ -363,7 +371,9 @@ public class PipelineWorkflowPortlet extends GenericPortlet
      *
      * @param req The resource request containing the import data.
      * @param res The resource response that will be populated with the results of the
-     *            import. @AIGeneratedComment.
+     *            import.
+     *
+     * @AIGeneratedComment.
      */
     private void processImportOperations(ResourceRequest req, ResourceResponse res)
     {
@@ -401,8 +411,9 @@ public class PipelineWorkflowPortlet extends GenericPortlet
      *
      * @param actionRequest The request containing the details for the export operation.
      * @param actionResponse The response object to which the export data will be written.
-     * @throws IOException if an I/O error occurs while processing the export
-     *             operation. @AIGeneratedComment.
+     * @throws IOException if an I/O error occurs while processing the export operation.
+     *
+     * @AIGeneratedComment.
      */
     private void processExportOperations(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException
     {
@@ -445,7 +456,9 @@ public class PipelineWorkflowPortlet extends GenericPortlet
      *
      * @param processors A linked list of PipelineProcessorVO objects to be converted into
      *            a string.
-     * @return A string representation of the pipeline processors. @AIGeneratedComment.
+     * @return A string representation of the pipeline processors.
+     *
+     * @AIGeneratedComment.
      */
     private String getExportString(LinkedList<PipelineProcessorVO> processors)
     {
@@ -518,8 +531,9 @@ public class PipelineWorkflowPortlet extends GenericPortlet
      * @param req The action request containing details about the test operation.
      * @return An instance of ActionResponseClass that contains the results of the test
      *         operation.
-     * @throws AlepoCustomException if the test operation encounters any
-     *             issues. @AIGeneratedComment.
+     * @throws AlepoCustomException if the test operation encounters any issues.
+     *
+     * @AIGeneratedComment.
      */
     private ActionResponseClass processTestOperation(ActionRequest req) throws AlepoCustomException
     {
@@ -547,8 +561,9 @@ public class PipelineWorkflowPortlet extends GenericPortlet
      *
      * @param req The action request containing the necessary information to perform the
      *            load operation.
-     * @return An instance of ActionResponseClass with the loaded
-     *         data. @AIGeneratedComment.
+     * @return An instance of ActionResponseClass with the loaded data.
+     *
+     * @AIGeneratedComment.
      */
     private ActionResponseClass processLoadOperation(ActionRequest req)
     {
@@ -580,8 +595,9 @@ public class PipelineWorkflowPortlet extends GenericPortlet
      * @param entity The class of the entity that is being saved.
      * @return An instance of ActionResponseClass containing the result of the save
      *         operation.
-     * @throws AlepoCustomException if there are issues processing the save
-     *             operation. @AIGeneratedComment.
+     * @throws AlepoCustomException if there are issues processing the save operation.
+     *
+     * @AIGeneratedComment.
      */
     private ActionResponseClass processSaveOperation(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
