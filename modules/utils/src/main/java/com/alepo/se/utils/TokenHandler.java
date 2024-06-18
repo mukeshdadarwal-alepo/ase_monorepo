@@ -22,7 +22,7 @@ public final class TokenHandler
      * Private constructor to prevent instantiation of the utility class. This class is
      * designed to provide static methods for token handling and is not meant to be
      * instantiated.
-     * 
+     *
      * @AIGeneratedComment.
      */
     private TokenHandler()
@@ -36,7 +36,9 @@ public final class TokenHandler
      * 
      * @param string The string from which the token is to be removed.
      * @param token The token string to be removed from the original string.
-     * @return The modified string with the specified token removed. @AIGeneratedComment.
+     * @return The modified string with the specified token removed.
+     *
+     * @AIGeneratedComment.
      */
     public static String removeSingleToken(String string, String token)
     {
@@ -65,8 +67,9 @@ public final class TokenHandler
      * 
      * @param string The string from which tokens are to be removed.
      * @param tokens An array of token strings to be removed from the original string.
-     * @return The modified string with the first occurrence of any token
-     *         removed. @AIGeneratedComment.
+     * @return The modified string with the first occurrence of any token removed.
+     *
+     * @AIGeneratedComment.
      */
     public static String removeSingleToken(String string, String[] tokens)
     {
@@ -86,7 +89,9 @@ public final class TokenHandler
      * 
      * @param string The original string to which tokens will be added.
      * @param tokens The string tokens to add to the original string.
-     * @return The new string with the tokens appended. @AIGeneratedComment.
+     * @return The new string with the tokens appended.
+     *
+     * @AIGeneratedComment.
      */
     public static String addToken(String string, String tokens)
     {

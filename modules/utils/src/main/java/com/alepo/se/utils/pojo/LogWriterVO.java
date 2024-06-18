@@ -41,7 +41,9 @@ public class LogWriterVO
      * comma-separated string.
      *
      * @return The comma-separated string representing the list of columns, or null if no
-     *         column list is set. @AIGeneratedComment.
+     *         column list is set.
+     *
+     * @AIGeneratedComment.
      */
     public String getColumnList()
     {
@@ -54,7 +56,9 @@ public class LogWriterVO
      * string.
      *
      * @param columnList The comma-separated string representing the list of columns to be
-     *            set. @AIGeneratedComment.
+     *            set.
+     *
+     * @AIGeneratedComment.
      */
     public void setColumnList(String columnList)
     {
@@ -65,7 +69,9 @@ public class LogWriterVO
     /**
      * Retrieves the error code currently stored in this instance.
      *
-     * @return The error code string or null if no error code is set. @AIGeneratedComment.
+     * @return The error code string or null if no error code is set.
+     *
+     * @AIGeneratedComment.
      */
     public String getErrorCode()
     {
@@ -76,7 +82,9 @@ public class LogWriterVO
     /**
      * Sets the error code for this instance.
      *
-     * @param errorCode The error code as a string to be set. @AIGeneratedComment.
+     * @param errorCode The error code as a string to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void setErrorCode(String errorCode)
     {
@@ -88,7 +96,9 @@ public class LogWriterVO
      * Retrieves the current map of parameters, with each key mapping to a single string
      * value.
      *
-     * @return The current parameter map. @AIGeneratedComment.
+     * @return The current parameter map.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, String> getParameterMap()
     {
@@ -100,7 +110,9 @@ public class LogWriterVO
      * Sets the map of parameters where each key is associated with a single string value.
      *
      * @param parameterMap The map of parameters to set, with each key mapping to a single
-     *            String value. @AIGeneratedComment.
+     *            String value.
+     *
+     * @AIGeneratedComment.
      */
     public void setParameterMap(Map<String, String> parameterMap)
     {
@@ -112,7 +124,9 @@ public class LogWriterVO
      * Sets the map of parameters where each key is associated with an array of strings.
      *
      * @param parametersMap The map of parameters to set, with each key mapping to a
-     *            String array. @AIGeneratedComment.
+     *            String array.
+     *
+     * @AIGeneratedComment.
      */
     public void setParameterMapWithArray(Map<String, String[]> parametersMap)
     {
@@ -131,8 +145,9 @@ public class LogWriterVO
      * otherwise returns null.
      *
      * @param strArray The array of strings to retrieve the first element from.
-     * @return The first string element of the array, or null if the array is
-     *         empty. @AIGeneratedComment.
+     * @return The first string element of the array, or null if the array is empty.
+     *
+     * @AIGeneratedComment.
      */
     public static String getFirstElementOfArray(String[] strArray)
     {
@@ -150,8 +165,9 @@ public class LogWriterVO
      *
      * @param listLogWriterVO The list of LogWriterVO objects to write to the log file.
      * @return The file path of the created log file.
-     * @throws IOException If an I/O error occurs during writing to the log
-     *             file. @AIGeneratedComment.
+     * @throws IOException If an I/O error occurs during writing to the log file.
+     *
+     * @AIGeneratedComment.
      */
     public static String writeLogFile(List<LogWriterVO> listLogWriterVO) throws IOException
     {
@@ -166,8 +182,9 @@ public class LogWriterVO
      * @param listLogWriterVO The list of LogWriterVO objects containing log information.
      * @param skipErrorLogs If true, error logs are not written to the log file.
      * @return The file path of the created log file.
-     * @throws IOException If an I/O error occurs during writing to the log
-     *             file. @AIGeneratedComment.
+     * @throws IOException If an I/O error occurs during writing to the log file.
+     *
+     * @AIGeneratedComment.
      */
     public static String writeLogFile(List<LogWriterVO> listLogWriterVO, boolean skipErrorLogs) throws IOException
     {
@@ -213,8 +230,9 @@ public class LogWriterVO
      * created.
      *
      * @param file The File object representing the file to check or create.
-     * @throws IOException If an I/O error occurs while creating the
-     *             file. @AIGeneratedComment.
+     * @throws IOException If an I/O error occurs while creating the file.
+     *
+     * @AIGeneratedComment.
      */
     private static void createFileIfNotExist(File file) throws IOException
     {
@@ -232,7 +250,9 @@ public class LogWriterVO
     /**
      * Closes the provided BufferedWriter.
      *
-     * @param bw The BufferedWriter to close. @AIGeneratedComment.
+     * @param bw The BufferedWriter to close.
+     *
+     * @AIGeneratedComment.
      */
     private static void closeWriter(BufferedWriter bw)
     {
@@ -258,8 +278,9 @@ public class LogWriterVO
      * @param logWriterVO The LogWriterVO object containing log information to write.
      * @param bw The BufferedWriter to write the log information to.
      * @param skipErrorLogs If true, error logs are not written to the BufferedWriter.
-     * @throws IOException If an I/O error occurs while writing the
-     *             log. @AIGeneratedComment.
+     * @throws IOException If an I/O error occurs while writing the log.
+     *
+     * @AIGeneratedComment.
      */
     private static void writeLog(LogWriterVO logWriterVO, BufferedWriter bw, boolean skipErrorLogs) throws IOException
     {
@@ -294,7 +315,9 @@ public class LogWriterVO
     /**
      * Sets the error message for this instance.
      *
-     * @param errorMessage The error message string to be set. @AIGeneratedComment.
+     * @param errorMessage The error message string to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void setErrorMessage(String errorMessage)
     {
@@ -305,8 +328,9 @@ public class LogWriterVO
     /**
      * Retrieves the error message currently stored in this instance.
      *
-     * @return The error message string or null if no error message is
-     *         set. @AIGeneratedComment.
+     * @return The error message string or null if no error message is set.
+     *
+     * @AIGeneratedComment.
      */
     public String getErrorMessage()
     {

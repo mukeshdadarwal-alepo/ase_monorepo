@@ -37,7 +37,9 @@ public final class GenerateRandomString
      * characters and digits. This method utilizes secure randomization techniques for OTP
      * generation.
      *
-     * @return A securely generated OTP as a String. @AIGeneratedComment.
+     * @return A securely generated OTP as a String.
+     *
+     * @AIGeneratedComment.
      */
     public static String generateOTP()
     {
@@ -57,7 +59,9 @@ public final class GenerateRandomString
      * generation process.
      *
      * @param args The command line arguments passed to the program, not used in this
-     *            context. @AIGeneratedComment.
+     *            context.
+     *
+     * @AIGeneratedComment.
      */
     public static void main(String[] args)
     {

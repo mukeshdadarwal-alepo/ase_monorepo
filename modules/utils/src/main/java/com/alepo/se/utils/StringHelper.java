@@ -43,7 +43,9 @@ public class StringHelper
      *
      * @param csvString The original CSV string from which an element will be removed.
      * @param toRemove The element to be removed from the CSV string.
-     * @return The CSV string with the specified element removed. @AIGeneratedComment.
+     * @return The CSV string with the specified element removed.
+     *
+     * @AIGeneratedComment.
      */
     public static String removeFromCSV(String csvString, String toRemove)
     {
@@ -84,8 +86,9 @@ public class StringHelper
      * within the method.
      *
      * @param toManipulate The string to be evaluated against the condition.
-     * @return A boolean indicating whether the string meets the
-     *         condition. @AIGeneratedComment.
+     * @return A boolean indicating whether the string meets the condition.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean checkCondition(String toManipulate)
     {
@@ -137,7 +140,9 @@ public class StringHelper
      *
      * @param csvString The original CSV string to which the new element will be added.
      * @param toManipulate The new element to be added to the CSV string.
-     * @return The CSV string with the new element added. @AIGeneratedComment.
+     * @return The CSV string with the new element added.
+     *
+     * @AIGeneratedComment.
      */
     public static String addToCSV(String csvString, String toManipulate)
     {
@@ -218,8 +223,9 @@ public class StringHelper
      * or displaying elapsed time in a format that is easy to understand.
      *
      * @param millis The duration in milliseconds to be broken down.
-     * @return A string representing the duration broken down into larger time
-     *         units. @AIGeneratedComment.
+     * @return A string representing the duration broken down into larger time units.
+     *
+     * @AIGeneratedComment.
      */
     public static String getDurationBreakdown(long millis)
     {
@@ -267,7 +273,9 @@ public class StringHelper
      * @param string The string to potentially pluralize.
      * @param size The count that determines if the string should be pluralized.
      * @return The pluralized string if size is greater than 1, otherwise the original
-     *         string. @AIGeneratedComment.
+     *         string.
+     *
+     * @AIGeneratedComment.
      */
     private static String pluralize(String string, long size)
     {
@@ -287,8 +295,9 @@ public class StringHelper
      * @param csvString The original CSV string.
      * @param csvToReplace The substring within the CSV that needs to be replaced.
      * @return The updated CSV string after the replacement.
-     * @throws IOException If an I/O error occurs during the replacement
-     *             process. @AIGeneratedComment.
+     * @throws IOException If an I/O error occurs during the replacement process.
+     *
+     * @AIGeneratedComment.
      */
     public static String replaceInCSV(String csvString, String csvToReplace) throws IOException
     {
@@ -326,8 +335,9 @@ public class StringHelper
      * @param csvString The comma-delimited String to be converted into Properties.
      * @return A Properties object containing the key-value pairs extracted from the
      *         csvString.
-     * @throws IOException If an I/O error occurs during the parsing of the
-     *             csvString. @AIGeneratedComment.
+     * @throws IOException If an I/O error occurs during the parsing of the csvString.
+     *
+     * @AIGeneratedComment.
      */
     public static Properties commaDelimitedListToProperties(String csvString) throws IOException
     {

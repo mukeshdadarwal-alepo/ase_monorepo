@@ -30,7 +30,9 @@ public final class ResourceBundleReader
      * locale, setting up the resource bundle.
      *
      * @param locale The Locale object representing the desired locale for resource bundle
-     *            retrieval. @AIGeneratedComment.
+     *            retrieval.
+     *
+     * @AIGeneratedComment.
      */
     private ResourceBundleReader(Locale locale)
     {
@@ -45,8 +47,9 @@ public final class ResourceBundleReader
      *
      * @param locale The Locale object representing the desired locale for resource bundle
      *            retrieval.
-     * @return The singleton instance of ResourceBundleReader for the specified
-     *         locale. @AIGeneratedComment.
+     * @return The singleton instance of ResourceBundleReader for the specified locale.
+     *
+     * @AIGeneratedComment.
      */
     public static ResourceBundleReader getInstance(Locale locale)
     {
@@ -64,7 +67,9 @@ public final class ResourceBundleReader
      *
      * @param key The key for the localized string to retrieve.
      * @return The localized string corresponding to the key, or the key itself if not
-     *         found in the resource bundle. @AIGeneratedComment.
+     *         found in the resource bundle.
+     *
+     * @AIGeneratedComment.
      */
     public String getString(String key)
     {
@@ -76,7 +81,9 @@ public final class ResourceBundleReader
      * Retrieves the resource bundle associated with the current locale. This bundle is
      * used to get localized text strings for the application's user interface.
      *
-     * @return The ResourceBundle object for the current locale. @AIGeneratedComment.
+     * @return The ResourceBundle object for the current locale.
+     *
+     * @AIGeneratedComment.
      */
     public ResourceBundle getBundle()
     {

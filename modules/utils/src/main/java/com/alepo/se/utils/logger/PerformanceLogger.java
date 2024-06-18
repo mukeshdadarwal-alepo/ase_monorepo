@@ -28,8 +28,9 @@ public class PerformanceLogger
      * duration of processing.
      *
      * @param className The class in which the operation is executed.
-     * @param processingTime The time taken to process the operation in
-     *            milliseconds. @AIGeneratedComment.
+     * @param processingTime The time taken to process the operation in milliseconds.
+     *
+     * @AIGeneratedComment.
      */
     public static void logPerformance(Class<?> className, long processingTime)
     {
@@ -55,8 +56,9 @@ public class PerformanceLogger
      *
      * @param className The class in which the command is executed.
      * @param commandName The name of the command being logged.
-     * @param processingTime The time taken to process the command in
-     *            milliseconds. @AIGeneratedComment.
+     * @param processingTime The time taken to process the command in milliseconds.
+     *
+     * @AIGeneratedComment.
      */
     public static void logPerformance(Class<?> className, String commandName, long processingTime)
     {
@@ -85,8 +87,9 @@ public class PerformanceLogger
      * @param commandName The name of the command being logged.
      * @param processingTime The time taken to process the command in milliseconds.
      * @param returnCode The code indicating the result of the command execution.
-     * @param returnMessage A message describing the outcome of the command
-     *            execution. @AIGeneratedComment.
+     * @param returnMessage A message describing the outcome of the command execution.
+     *
+     * @AIGeneratedComment.
      */
     public static void logPerformance(Class<?> className, String commandName, long processingTime, long returnCode, String returnMessage)
     {
@@ -118,7 +121,9 @@ public class PerformanceLogger
      * @param returnCode The code indicating the result of the command execution.
      * @param returnMessage A message describing the outcome of the command execution.
      * @param statusKey A key representing the status of the command execution for
-     *            tracking purposes. @AIGeneratedComment.
+     *            tracking purposes.
+     *
+     * @AIGeneratedComment.
      */
     public static void logPerformance(Class<?> className, String commandName, Object userIndex, long processingTime, long returnCode,
             String returnMessage, String statusKey)

@@ -22,8 +22,9 @@ public final class AseInfoLogger
 
     /**
      * Private constructor to prevent instantiation of this utility class. This enforces
-     * the utility class pattern, ensuring that AseInfoLogger is used in a static
-     * context. @AIGeneratedComment.
+     * the utility class pattern, ensuring that AseInfoLogger is used in a static context.
+     *
+     * @AIGeneratedComment.
      */
     private AseInfoLogger()
     {
@@ -35,8 +36,9 @@ public final class AseInfoLogger
      * centralized Log object that can be used across the application. It abstracts the
      * actual logging framework being used and provides a simple API for logging messages.
      *
-     * @return An instance of Log that can be used for logging
-     *         purposes. @AIGeneratedComment.
+     * @return An instance of Log that can be used for logging purposes.
+     *
+     * @AIGeneratedComment.
      */
     public static Log getLogger()
     {

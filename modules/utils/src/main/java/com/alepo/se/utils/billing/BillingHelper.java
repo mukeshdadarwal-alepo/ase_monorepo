@@ -14,7 +14,9 @@ import java.util.GregorianCalendar;
  * billing-related date calculations. These methods are designed to assist with the common
  * tasks encountered in billing cycles, such as determining billing dates, expiration
  * dates, and handling end-of-month scenarios. It serves as a utility class to centralize
- * common billing logic. @AIGeneratedComment.
+ * common billing logic.
+ *
+ * @AIGeneratedComment.
  */
 @SuppressWarnings("PMD")
 public final class BillingHelper
@@ -27,7 +29,9 @@ public final class BillingHelper
      * Private constructor to prevent instantiation of this utility class. BillingHelper
      * is a static utility class containing methods to assist with billing date
      * calculations. By providing a private constructor, we enforce the
-     * non-instantiability of the class. @AIGeneratedComment.
+     * non-instantiability of the class.
+     *
+     * @AIGeneratedComment.
      */
     private BillingHelper()
     {
@@ -48,8 +52,9 @@ public final class BillingHelper
      *            date.
      * @param billingDate The day of the month to bill if not using the anniversary date.
      * @param dateStamp The current date used as a reference for calculations.
-     * @return A Date object representing the expiration date of the
-     *         account. @AIGeneratedComment.
+     * @return A Date object representing the expiration date of the account.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"static-access", "deprecation"})
     public static Date calculateExpirationDate(Date userStartDate, int accountPeriod, int accountNumPeriods, boolean billAnniversary, int billingDate,
@@ -128,7 +133,9 @@ public final class BillingHelper
      * @param billingDate The day of the month to bill if not using the anniversary date.
      * @param accountPeriod The length of the billing period in months.
      * @param accountNumPeriods The number of billing periods to add.
-     * @return A Date object representing the calculated future date. @AIGeneratedComment.
+     * @return A Date object representing the calculated future date.
+     *
+     * @AIGeneratedComment.
      */
     private static Date getAccountPeriod5(Date currentDate, Date userStartDate, boolean billAnniversary, int billingDate, int accountPeriod,
             int accountNumPeriods)
@@ -183,7 +190,9 @@ public final class BillingHelper
      * @param billingDate The day of the month to bill if not using the anniversary date.
      * @param accountPeriod The length of the billing period in months.
      * @param accountNumPeriods The number of billing periods to add.
-     * @return A Date object representing the calculated future date. @AIGeneratedComment.
+     * @return A Date object representing the calculated future date.
+     *
+     * @AIGeneratedComment.
      */
     private static Date getAccountPeriod4(Date currentDate, Date userStartDate, boolean billAnniversary, int billingDate, int accountPeriod,
             int accountNumPeriods)
@@ -247,7 +256,9 @@ public final class BillingHelper
      * @param billingDate The day of the month to bill if not using the anniversary date.
      * @param accountPeriod The length of the billing period in months.
      * @param accountNumPeriods The number of billing periods to add.
-     * @return A Date object representing the calculated future date. @AIGeneratedComment.
+     * @return A Date object representing the calculated future date.
+     *
+     * @AIGeneratedComment.
      */
     private static Date getAccountPeriod6(Date currentDate, Date userStartDate, boolean billAnniversary, int billingDate, int accountPeriod,
             int accountNumPeriods)
@@ -316,7 +327,9 @@ public final class BillingHelper
      * @param billingDate The day of the month to bill if not using the anniversary date.
      * @param accountPeriod The length of the billing period in months.
      * @param accountNumPeriods The number of billing periods to add.
-     * @return A Date object representing the calculated future date. @AIGeneratedComment.
+     * @return A Date object representing the calculated future date.
+     *
+     * @AIGeneratedComment.
      */
     private static Date getAccountPeriod3(Date currentDate, Date userStartDate, boolean billAnniversary, int billingDate, int accountPeriod,
             int accountNumPeriods)
@@ -356,7 +369,9 @@ public final class BillingHelper
      * @param billingDate The day of the month to bill if not using the anniversary date.
      * @param accountPeriod The length of the billing period in months.
      * @param accountNumPeriods The number of billing periods to add.
-     * @return A Date object representing the calculated future date. @AIGeneratedComment.
+     * @return A Date object representing the calculated future date.
+     *
+     * @AIGeneratedComment.
      */
     private static Date getAccountPeriod2(Date currentDate, Date userStartDate, boolean billAnniversary, int billingDate, int accountPeriod,
             int accountNumPeriods)
@@ -387,7 +402,9 @@ public final class BillingHelper
      * @param currentDate The current date from which to calculate the future date.
      * @param accountNumPeriods The number of billing periods to add to the current date.
      * @return A Date object representing the date after the specified number of billing
-     *         periods have been added. @AIGeneratedComment.
+     *         periods have been added.
+     *
+     * @AIGeneratedComment.
      */
     private static Date getAccountPeriod1(Date currentDate, int accountNumPeriods)
     {
@@ -416,7 +433,9 @@ public final class BillingHelper
      * @param billingDate The day of the month to bill if not using the anniversary date.
      * @param accountPeriod The length of the billing period in months.
      * @return The calculated billing date as an integer representing the day of the
-     *         month. @AIGeneratedComment.
+     *         month.
+     *
+     * @AIGeneratedComment.
      */
     private static int getBillingDate(Date startDate, boolean billAnniversary, int billingDate, int accountPeriod)
     {
@@ -456,8 +475,9 @@ public final class BillingHelper
      * trigger specific billing actions.
      *
      * @param tmDate The date to check.
-     * @return true if 'tmDate' is the last day of its month, otherwise
-     *         false. @AIGeneratedComment.
+     * @return true if 'tmDate' is the last day of its month, otherwise false.
+     *
+     * @AIGeneratedComment.
      */
     private static boolean isEndOfMonth(Date tmDate)
     {
@@ -485,7 +505,9 @@ public final class BillingHelper
      * @param tmDate The date to check the month of.
      * @param index The day of the month to check.
      * @return true if the 'index' is beyond the end of the month of 'tmDate', otherwise
-     *         false. @AIGeneratedComment.
+     *         false.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("deprecation")
     private static boolean isDayBeyondEndOfMonth(Date tmDate, int index)
@@ -511,8 +533,9 @@ public final class BillingHelper
      * to be determined.
      *
      * @param tmExpDate The date from which to calculate the last day of the month.
-     * @return A Date object representing the last day of the month of the given
-     *         date. @AIGeneratedComment.
+     * @return A Date object representing the last day of the month of the given date.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("static-access")
     private static Date getLastDayOfMonth(Date tmExpDate)
@@ -543,7 +566,9 @@ public final class BillingHelper
      * @param days The number of days to add (positive value) or subtract (negative value)
      *            from the date.
      * @return A Date object representing the start of the day with the specified number
-     *         of days added or subtracted. @AIGeneratedComment.
+     *         of days added or subtracted.
+     *
+     * @AIGeneratedComment.
      */
     public static Date getStartOfDay(Date date, int days)
     {
