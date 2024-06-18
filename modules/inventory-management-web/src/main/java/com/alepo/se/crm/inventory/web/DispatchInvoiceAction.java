@@ -103,6 +103,7 @@ public class DispatchInvoiceAction extends GenericPortlet
                     return dispatchOrderResponse;
                 }
                 JSONObject dispatchOrderResponseAttributes = dispatchOrderResponse.getAdditionalAttributes();
+                long dispatchOrderDetailIndex = dispatchOrderResponseAttributes.getLong("dispatchOrderDetailIndex");
                 DelegateContext rechargeContext = new DelegateContext();
                 rechargeContext.setValue("subscriptionIdentifier", mobileNumber + "-msisdn");
                 rechargeContext.setValue("pcOfferJSON", offerJson);
@@ -113,7 +114,7 @@ public class DispatchInvoiceAction extends GenericPortlet
                 rechargeContext.setValue("affiliateId", affiliateId);
                 rechargeContext.setValue("isDebitAffiliateWallet", "true");
                 rechargeContext.setValue("itemCostTotal", rechargeAmount);
-                rechargeContext.setValue("dispatchOrderDetailIndex", context.getStringValue("dispatchOrderDetailIndex"));
+                rechargeContext.setValue("dispatchOrderDetailIndex", dispatchOrderDetailIndex);
                 rechargeContext.setOperationCode("refillAccountByOffer");
                 logger.info("Calling Operation refillAccountByOffer for mobileNumber: " + mobileNumber + ", rechargeAmount: " + rechargeAmount);
                 ActionResponseClass rechargeResponse = processOperation(rechargeContext);
