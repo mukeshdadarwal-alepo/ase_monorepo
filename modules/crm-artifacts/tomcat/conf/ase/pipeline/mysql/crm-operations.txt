@@ -1340,7 +1340,7 @@ JavaProcessor@|@com.alepo.se.crm.inventory.processor.DispatchOrderProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateRemarksProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.paymentpromotion.PostPaymentCashRegisterProcessor@|@
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|INVENTORY_SALE_SMS|false|false
-JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@index
+JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@index|dispatchOrderDetailIndex
 
 [removeItemFromOrder]
 JavaProcessor@|@com.alepo.se.crm.inventory.processor.SalesOrderDeleteProcessor@|@
