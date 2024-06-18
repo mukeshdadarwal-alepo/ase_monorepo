@@ -45,7 +45,9 @@ public class DefaultValueProcessor extends RequestProcessorAbstract
      * @param configurationParam The configuration parameter used for initializing the
      *            processor.
      * @throws AlepoCustomException If the initialization fails due to configuration
-     *             issues. @AIGeneratedComment.
+     *             issues.
+     *
+     * @AIGeneratedComment.
      */
     public DefaultValueProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -61,7 +63,9 @@ public class DefaultValueProcessor extends RequestProcessorAbstract
      * fails due to issues with the configuration source.
      * 
      * @throws AlepoCustomException If there is a failure in creating the value mapping
-     *             due to configuration issues. @AIGeneratedComment.
+     *             due to configuration issues.
+     *
+     * @AIGeneratedComment.
      */
     private void createValueMapping() throws AlepoCustomException
     {
@@ -91,7 +95,9 @@ public class DefaultValueProcessor extends RequestProcessorAbstract
      * 
      * @param delegateCtx The context of the delegate request containing all necessary
      *            information.
-     * @return The processed response as a DelegateResponse object. @AIGeneratedComment.
+     * @return The processed response as a DelegateResponse object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext delegateCtx)

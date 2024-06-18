@@ -58,7 +58,9 @@ public class CustomQueryLocalServiceImpl extends CustomQueryLocalServiceBaseImpl
      * @return A list of objects resulting from the execution of the query described by
      *         the QueryContext.
      * @throws SystemException If there is a system-level failure while executing the
-     *             query. @AIGeneratedComment.
+     *             query.
+     *
+     * @AIGeneratedComment.
      */
     public List<Object> queryResultSet(QueryContext queryContext) throws SystemException
     {
@@ -77,7 +79,9 @@ public class CustomQueryLocalServiceImpl extends CustomQueryLocalServiceBaseImpl
      *            result type casting.
      * @param filterClause A map containing specific filter conditions to be applied.
      * @return A list of objects resulting from the execution of the custom query with
-     *         applied filters. @AIGeneratedComment.
+     *         applied filters.
+     *
+     * @AIGeneratedComment.
      */
     public List<Object> queryResultSet(String customQuery, String[] filters, Map<String, Class<?>> entityMap, Map<String, Object> filterClause)
             throws SystemException
@@ -114,7 +118,9 @@ public class CustomQueryLocalServiceImpl extends CustomQueryLocalServiceBaseImpl
      * @return A list of objects resulting from the execution of the custom query with
      *         applied filters and limited by fetchSize.
      * @throws SystemException If there is a system-level failure while executing the
-     *             query. @AIGeneratedComment.
+     *             query.
+     *
+     * @AIGeneratedComment.
      */
     public List<Object> queryResultSet(String customQuery, String[] filters, Map<String, Class<?>> entityMap, Map<String, Object> filterClause,
             int fetchSize) throws SystemException
@@ -133,8 +139,9 @@ public class CustomQueryLocalServiceImpl extends CustomQueryLocalServiceBaseImpl
      * @param startIndex The starting index for result pagination.
      * @param maxResult The maximum number of results to return from the query execution.
      * @return A list of objects representing the result set within the specified range.
-     * @throws SystemException If there is an error during the query
-     *             execution. @AIGeneratedComment.
+     * @throws SystemException If there is an error during the query execution.
+     *
+     * @AIGeneratedComment.
      */
     public List<Object> queryResultSet(String customQuery, int startIndex, int maxResult) throws SystemException
     {
@@ -152,8 +159,9 @@ public class CustomQueryLocalServiceImpl extends CustomQueryLocalServiceBaseImpl
      * @param customQuery The custom SQL query to execute.
      * @param maxResult The maximum number of results to return from the query execution.
      * @return A list of objects representing the result set, limited by maxResult.
-     * @throws SystemException If there is an error during the query
-     *             execution. @AIGeneratedComment.
+     * @throws SystemException If there is an error during the query execution.
+     *
+     * @AIGeneratedComment.
      */
     public List<Object> queryResultSet(String customQuery, int maxResult) throws SystemException
     {
@@ -176,7 +184,9 @@ public class CustomQueryLocalServiceImpl extends CustomQueryLocalServiceBaseImpl
      * @param endCount The ending index for the subset of results to iterate over.
      * @return An iterator over the specified range of the query result set.
      * @throws SystemException If there is an error during the query execution or result
-     *             set iteration. @AIGeneratedComment.
+     *             set iteration.
+     *
+     * @AIGeneratedComment.
      */
     public Iterator<Object> queryResultSetIterator(String customQuery, String[] filters, Map<String, Class<?>> entityMap,
             Map<String, Object> filterClause, int startCount, int endCount) throws SystemException
@@ -195,8 +205,9 @@ public class CustomQueryLocalServiceImpl extends CustomQueryLocalServiceBaseImpl
      * @param filterClause A map representing the WHERE clause filters to apply to the
      *            query.
      * @return The number of rows affected by the query execution.
-     * @throws SystemException If there is an error during the query
-     *             execution. @AIGeneratedComment.
+     * @throws SystemException If there is an error during the query execution.
+     *
+     * @AIGeneratedComment.
      */
     public int queryExecute(String customQuery, Map<String, Object> filterClause) throws SystemException
     {
@@ -234,8 +245,9 @@ public class CustomQueryLocalServiceImpl extends CustomQueryLocalServiceBaseImpl
      * @param filterClause A map representing the WHERE clause filters to apply to the
      *            query.
      * @return The number of rows affected by the query execution.
-     * @throws SystemException If there is an error during the query
-     *             execution. @AIGeneratedComment.
+     * @throws SystemException If there is an error during the query execution.
+     *
+     * @AIGeneratedComment.
      */
     public int queryExecuteById(String queryId, Map<String, Object> filterClause) throws SystemException
     {
@@ -252,8 +264,9 @@ public class CustomQueryLocalServiceImpl extends CustomQueryLocalServiceBaseImpl
      * @param queryList A list of SQL queries to be executed in batch.
      * @param filterClause A map of filter clauses that may be applied to the queries.
      * @return The number of queries executed successfully in the batch.
-     * @throws SystemException If there is an error during the batch
-     *             execution. @AIGeneratedComment.
+     * @throws SystemException If there is an error during the batch execution.
+     *
+     * @AIGeneratedComment.
      */
     public int queryBatchExecute(List<String> queryList, Map<String, Object> filterClause) throws SystemException
     {
@@ -277,7 +290,9 @@ public class CustomQueryLocalServiceImpl extends CustomQueryLocalServiceBaseImpl
      * @param columnList A comma-separated string of column names for the insert.
      * @param valueList An array of values corresponding to the column names.
      * @return The number of rows affected by the insert operation, typically 1 for a
-     *         single record insertion. @AIGeneratedComment.
+     *         single record insertion.
+     *
+     * @AIGeneratedComment.
      */
     public int executeInsert(String tableName, String columnList, String[] valueList)
     {
@@ -330,7 +345,9 @@ public class CustomQueryLocalServiceImpl extends CustomQueryLocalServiceBaseImpl
      * @param values A map of column names and their new values for the update.
      * @param filterClause A map representing the WHERE clause filters to apply when
      *            updating records.
-     * @return The number of rows affected by the update operation. @AIGeneratedComment.
+     * @return The number of rows affected by the update operation.
+     *
+     * @AIGeneratedComment.
      */
     public int executeUpdate(String tableName, Map<String, Object> values, Map<String, Object> filterClause)
     {
@@ -413,8 +430,9 @@ public class CustomQueryLocalServiceImpl extends CustomQueryLocalServiceBaseImpl
      * @param filterClause A map representing the WHERE clause filters to apply when
      *            deleting records.
      * @return The number of rows affected by the delete operation.
-     * @throws SystemException If there is an error during the delete
-     *             operation. @AIGeneratedComment.
+     * @throws SystemException If there is an error during the delete operation.
+     *
+     * @AIGeneratedComment.
      */
     public int executeDelete(String tableName, Map<String, Object> filterClause) throws SystemException
     {
@@ -453,8 +471,9 @@ public class CustomQueryLocalServiceImpl extends CustomQueryLocalServiceBaseImpl
      * @param startIndex The starting index for result pagination.
      * @param fetchSize The number of results to fetch.
      * @return A list of objects that represent the result set from the query execution.
-     * @throws SystemException If there is an error during the database
-     *             operation. @AIGeneratedComment.
+     * @throws SystemException If there is an error during the database operation.
+     *
+     * @AIGeneratedComment.
      */
     public List<Object> queryResultSetFromSecondaryDB(String customQuery, String[] filters, Map<String, Class<?>> entityMap,
             Map<String, Object> filterClause, int startIndex, int fetchSize) throws SystemException

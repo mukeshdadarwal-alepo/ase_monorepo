@@ -35,8 +35,9 @@ public class ClearCacheProcessor extends RequestProcessorAbstract
      * Constructor for ClearCacheProcessor. Initializes the processor and sets up any
      * necessary configurations or dependencies required for cache clearing operations.
      *
-     * @throws AlepoCustomException If an error occurs during the initialization
-     *             process. @AIGeneratedComment.
+     * @throws AlepoCustomException If an error occurs during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public ClearCacheProcessor() throws AlepoCustomException
     {
@@ -53,7 +54,9 @@ public class ClearCacheProcessor extends RequestProcessorAbstract
      * @param ctx The context of the delegate request containing necessary information to
      *            process the request.
      * @return DelegateResponse The response object representing the outcome of the
-     *         request processing. @AIGeneratedComment.
+     *         request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -81,8 +84,9 @@ public class ClearCacheProcessor extends RequestProcessorAbstract
      * that any cached data related to the entity is removed, allowing for fresh data to
      * be loaded upon next access.
      *
-     * @param entityName The name of the entity for which the cache needs to be
-     *            cleared. @AIGeneratedComment.
+     * @param entityName The name of the entity for which the cache needs to be cleared.
+     *
+     * @AIGeneratedComment.
      */
     private void clearCustomMapCache(String entityName)
     {

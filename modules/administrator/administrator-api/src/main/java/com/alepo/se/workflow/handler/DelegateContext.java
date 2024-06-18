@@ -77,8 +77,9 @@ public class DelegateContext implements StateFullContext
      * be used to trace the origin of the context or to provide additional information
      * about the context's creator.
      *
-     * @param source A string representing the source or origin of the
-     *            context. @AIGeneratedComment.
+     * @param source A string representing the source or origin of the context.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateContext(String source)
     {
@@ -94,7 +95,9 @@ public class DelegateContext implements StateFullContext
      * determine if the context is for internal use within the system, as opposed to being
      * used in interactions with external clients.
      *
-     * @return true if the context is internal, false otherwise. @AIGeneratedComment.
+     * @return true if the context is internal, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isInternal()
     {
@@ -108,7 +111,9 @@ public class DelegateContext implements StateFullContext
      * Sets the User object in the context. This method is used to associate a user with
      * the current session or request context.
      *
-     * @param user The User object to set in the context. @AIGeneratedComment.
+     * @param user The User object to set in the context.
+     *
+     * @AIGeneratedComment.
      */
     public void setUser(User user)
     {
@@ -120,8 +125,9 @@ public class DelegateContext implements StateFullContext
      * Retrieves the current User object from the context. This method is typically used
      * to obtain the user information associated with the current session or request.
      *
-     * @return The User object representing the user associated with the current
-     *         context. @AIGeneratedComment.
+     * @return The User object representing the user associated with the current context.
+     *
+     * @AIGeneratedComment.
      */
     public User getUser()
     {
@@ -147,8 +153,9 @@ public class DelegateContext implements StateFullContext
      * null value for non-existent keys.
      *
      * @param key The key for the value to retrieve.
-     * @return The object corresponding to the key, or null if the key does not
-     *         exist. @AIGeneratedComment.
+     * @return The object corresponding to the key, or null if the key does not exist.
+     *
+     * @AIGeneratedComment.
      */
     public Object getValue(String key)
     {
@@ -164,7 +171,9 @@ public class DelegateContext implements StateFullContext
      *
      * @param key The key for the value to retrieve.
      * @return The string value of the object corresponding to the key, or an empty string
-     *         if the key does not exist. @AIGeneratedComment.
+     *         if the key does not exist.
+     *
+     * @AIGeneratedComment.
      */
     public String getStringValue(String key)
     {
@@ -188,7 +197,9 @@ public class DelegateContext implements StateFullContext
      * @param key The key for the value to retrieve.
      * @param defaultValue The default value to return if the key is not present.
      * @return The object corresponding to the key, or the defaultValue if the key does
-     *         not exist. @AIGeneratedComment.
+     *         not exist.
+     *
+     * @AIGeneratedComment.
      */
     public Object getValue(String key, String defaultValue)
     {
@@ -210,7 +221,9 @@ public class DelegateContext implements StateFullContext
      * attempting to retrieve its value.
      *
      * @param key The key to check for presence in the context.
-     * @return true if the context contains the key; false otherwise. @AIGeneratedComment.
+     * @return true if the context contains the key; false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean containsKey(String key)
     {
@@ -224,7 +237,9 @@ public class DelegateContext implements StateFullContext
      * processing.
      *
      * @param refKey The reference key for the value to set.
-     * @param value The value to associate with the refKey. @AIGeneratedComment.
+     * @param value The value to associate with the refKey.
+     *
+     * @AIGeneratedComment.
      */
     public void setValue(String refKey, Object value)
     {
@@ -251,7 +266,9 @@ public class DelegateContext implements StateFullContext
      * if it does not exist in the context.
      *
      * @param refKey The reference key for the value to override.
-     * @param value The new value to set. @AIGeneratedComment.
+     * @param value The new value to set.
+     *
+     * @AIGeneratedComment.
      */
     public void overRideOldObjectValue(String refKey, Object value)
     {
@@ -272,8 +289,9 @@ public class DelegateContext implements StateFullContext
      * Sets the operation code for this object. This method is used to assign a specific
      * action or command code to the object, which dictates the operation to be performed.
      *
-     * @param operationCode The operation code to set for this
-     *            object. @AIGeneratedComment.
+     * @param operationCode The operation code to set for this object.
+     *
+     * @AIGeneratedComment.
      */
     public void setOperationCode(String operationCode)
     {
@@ -286,7 +304,9 @@ public class DelegateContext implements StateFullContext
      * associated with this object. This method is often used to identify the type of
      * operation that should be performed or has been performed.
      *
-     * @return The operation code of this object. @AIGeneratedComment.
+     * @return The operation code of this object.
+     *
+     * @AIGeneratedComment.
      */
     public String getOperationCode()
     {
@@ -299,7 +319,9 @@ public class DelegateContext implements StateFullContext
      * is commonly used to retrieve all the parameters for processing or for passing to
      * other layers or components.
      *
-     * @return A map of key parameters associated with this object. @AIGeneratedComment.
+     * @return A map of key parameters associated with this object.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, Object> getKeyparamMap()
     {
@@ -312,7 +334,9 @@ public class DelegateContext implements StateFullContext
      * method formats the key parameters in a way that is suitable for log entries, which
      * may be different from their representation in the business logic.
      *
-     * @return A map of key parameters formatted for logging. @AIGeneratedComment.
+     * @return A map of key parameters formatted for logging.
+     *
+     * @AIGeneratedComment.
      */
     @Deprecated
     public Map<String, Object> getKeyparamMapForLog()
@@ -335,7 +359,9 @@ public class DelegateContext implements StateFullContext
      * with an identifier that denotes its origin, which can be used for tracking and
      * filtering purposes.
      *
-     * @param source The source identifier to set for this object. @AIGeneratedComment.
+     * @param source The source identifier to set for this object.
+     *
+     * @AIGeneratedComment.
      */
     public void setSource(String source)
     {
@@ -348,7 +374,9 @@ public class DelegateContext implements StateFullContext
      * method is useful for tracing the object back to its origin, especially when
      * multiple sources contribute to the data pool.
      *
-     * @return The source identifier of this object. @AIGeneratedComment.
+     * @return The source identifier of this object.
+     *
+     * @AIGeneratedComment.
      */
     public String getSource()
     {
@@ -360,7 +388,9 @@ public class DelegateContext implements StateFullContext
      * Retrieves the timestamp when this object was last updated. This method is typically
      * used for auditing purposes, to track the last modification time of the object.
      *
-     * @return The date and time of the last update to this object. @AIGeneratedComment.
+     * @return The date and time of the last update to this object.
+     *
+     * @AIGeneratedComment.
      */
     public Date getDateStamp()
     {
@@ -383,7 +413,9 @@ public class DelegateContext implements StateFullContext
      * records the date and time at which the context was last active or modified, by
      * setting it to the provided Date object.
      *
-     * @param date The Date object representing the timestamp to set. @AIGeneratedComment.
+     * @param date The Date object representing the timestamp to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setDateStamp(Date date)
     {
@@ -396,7 +428,9 @@ public class DelegateContext implements StateFullContext
      * method returns a map containing the HTTP request parameters and their corresponding
      * array of string values that were previously stored in the context.
      *
-     * @return The map of stored HTTP request parameters. @AIGeneratedComment.
+     * @return The map of stored HTTP request parameters.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, String[]> getHTTPParameterMap()
     {
@@ -419,8 +453,9 @@ public class DelegateContext implements StateFullContext
      * map of HTTP request parameters and their corresponding array of string values,
      * storing them within the context for later retrieval or processing.
      *
-     * @param parameterMap The map of HTTP request parameters to
-     *            store. @AIGeneratedComment.
+     * @param parameterMap The map of HTTP request parameters to store.
+     *
+     * @AIGeneratedComment.
      */
     public void putHTTPParameterMap(Map<String, String[]> parameterMap)
     {
@@ -442,7 +477,9 @@ public class DelegateContext implements StateFullContext
      * most recent logging operation within the current context.
      *
      * @return A map of the key parameters from the last log, or null if no parameters
-     *         were logged. @AIGeneratedComment.
+     *         were logged.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, Object> getLastLoggedKeyParamMap()
     {
@@ -453,8 +490,9 @@ public class DelegateContext implements StateFullContext
     /**
      * Resets the map of key parameters used in the last logging operation. This method
      * clears the current key parameter map, typically in preparation for a new logging
-     * operation, ensuring that the previous parameters do not
-     * interfere. @AIGeneratedComment.
+     * operation, ensuring that the previous parameters do not interfere.
+     *
+     * @AIGeneratedComment.
      */
     public void setLastLoggedKeyParamMap()
     {
@@ -480,7 +518,9 @@ public class DelegateContext implements StateFullContext
      * and independent copy of the current context, including all its nested objects and
      * state.
      *
-     * @return A new, deep-cloned instance of DelegateContext. @AIGeneratedComment.
+     * @return A new, deep-cloned instance of DelegateContext.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateContext deepClone()
     {
@@ -495,8 +535,9 @@ public class DelegateContext implements StateFullContext
      * OperationsEvent object that represents the event to be associated with the context
      * of the current operation.
      *
-     * @param operationsEvent The OperationsEvent to associate with the current
-     *            context. @AIGeneratedComment.
+     * @param operationsEvent The OperationsEvent to associate with the current context.
+     *
+     * @AIGeneratedComment.
      */
     public void setOperationEvent(OperationsEvent operationsEvent)
     {
@@ -510,7 +551,9 @@ public class DelegateContext implements StateFullContext
      * occurred during the operation's execution.
      *
      * @return The OperationsEvent associated with the current context, or null if not
-     *         set. @AIGeneratedComment.
+     *         set.
+     *
+     * @AIGeneratedComment.
      */
     public OperationsEvent getOperationEvent()
     {
@@ -523,8 +566,9 @@ public class DelegateContext implements StateFullContext
      * Long value representing the unique identifier (ID) of the user and associates it
      * with the current context, indicating who performed the action.
      *
-     * @param performedBy The user ID to set as the performer of the
-     *            operation. @AIGeneratedComment.
+     * @param performedBy The user ID to set as the performer of the operation.
+     *
+     * @AIGeneratedComment.
      */
     public void setPerformedBy(Long performedBy)
     {
@@ -537,8 +581,9 @@ public class DelegateContext implements StateFullContext
      * returns the unique identifier (ID) of the user that executed the action which is
      * associated with the current context.
      *
-     * @return The user ID of the user who performed the operation or null if not
-     *         set. @AIGeneratedComment.
+     * @return The user ID of the user who performed the operation or null if not set.
+     *
+     * @AIGeneratedComment.
      */
     public Long getPerformedBy()
     {

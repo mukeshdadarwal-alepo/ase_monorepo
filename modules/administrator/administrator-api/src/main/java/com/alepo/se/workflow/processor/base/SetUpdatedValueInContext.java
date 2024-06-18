@@ -42,7 +42,9 @@ public class SetUpdatedValueInContext extends ConvertContextKeyProcessor
      * @param configurationParam The configuration parameter that affects the instance's
      *            processing logic.
      * @throws AlepoCustomException If the configuration parameter is invalid or if
-     *             there's an error during initialization. @AIGeneratedComment.
+     *             there's an error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public SetUpdatedValueInContext(String configurationParam) throws AlepoCustomException
     {
@@ -67,8 +69,9 @@ public class SetUpdatedValueInContext extends ConvertContextKeyProcessor
      * the caller.
      *
      * @param ctx The delegate context that contains the request to be processed.
-     * @return The response resulting from processing the request within the
-     *         context. @AIGeneratedComment.
+     * @return The response resulting from processing the request within the context.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -95,7 +98,9 @@ public class SetUpdatedValueInContext extends ConvertContextKeyProcessor
      *
      * @param ctx The context to update with the processed object's new values.
      * @throws AlepoCustomException If any error occurs while setting the updated values
-     *             in the context. @AIGeneratedComment.
+     *             in the context.
+     *
+     * @AIGeneratedComment.
      */
     private void setUpdatedValuesObjInContext(DelegateContext ctx) throws AlepoCustomException
     {
@@ -141,8 +146,9 @@ public class SetUpdatedValueInContext extends ConvertContextKeyProcessor
      * @param ctx The context containing the current state of the object.
      * @return A map where keys are the attribute names and values are the modified
      *         attributes from the context.
-     * @throws Exception If any error occurs during the comparison
-     *             process. @AIGeneratedComment.
+     * @throws Exception If any error occurs during the comparison process.
+     *
+     * @AIGeneratedComment.
      */
     private Map<String, Object> getModifiedAttributes(Object dbObject, DelegateContext ctx) throws Exception
     {

@@ -37,8 +37,9 @@ public abstract class EncoderAlgo implements EncoderAlgoIntf
      * @param encryptedPassword The encrypted password stored in the system.
      * @return true if the entered password matches the encrypted password, false
      *         otherwise.
-     * @throws Exception If an error occurs during the password comparison
-     *             process. @AIGeneratedComment.
+     * @throws Exception If an error occurs during the password comparison process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public boolean matches(String enteredPassword, String encryptedPassword) throws Exception
@@ -53,8 +54,9 @@ public abstract class EncoderAlgo implements EncoderAlgoIntf
      * flexible and adaptable encoding strategy.
      *
      * @param objectType The type of object for which the user-defined key is requested.
-     * @return The user-defined key associated with the specified object
-     *         type. @AIGeneratedComment.
+     * @return The user-defined key associated with the specified object type.
+     *
+     * @AIGeneratedComment.
      */
     public String getUserDefinedKey(String objectType)
     {
@@ -76,7 +78,9 @@ public abstract class EncoderAlgo implements EncoderAlgoIntf
      * is typically a fixed component in the encoding process that remains constant across
      * different encoding operations.
      *
-     * @return The constant string used by the encoding algorithm. @AIGeneratedComment.
+     * @return The constant string used by the encoding algorithm.
+     *
+     * @AIGeneratedComment.
      */
     public String getAlgoConstantString()
     {

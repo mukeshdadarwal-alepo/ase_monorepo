@@ -36,7 +36,9 @@ public class DataTableResults
      * This is typically used to send the data table's state to the client-side for
      * rendering or further processing.
      *
-     * @return The JSON representation of the data table results. @AIGeneratedComment.
+     * @return The JSON representation of the data table results.
+     *
+     * @AIGeneratedComment.
      */
     public String getJson()
     {
@@ -50,7 +52,9 @@ public class DataTableResults
      * This method returns the draw counter value as a string, which is used by
      * client-side data tables to sync Ajax requests for server-side processing.
      *
-     * @return The draw counter as a string. @AIGeneratedComment.
+     * @return The draw counter as a string.
+     *
+     * @AIGeneratedComment.
      */
     public String getDraw()
     {
@@ -65,7 +69,9 @@ public class DataTableResults
      * to ensure that the Ajax returns from server-side processing requests are drawn in
      * sequence and not out of order.
      *
-     * @param draw The string representing the draw counter. @AIGeneratedComment.
+     * @param draw The string representing the draw counter.
+     *
+     * @AIGeneratedComment.
      */
     public void setDraw(String draw)
     {
@@ -80,7 +86,9 @@ public class DataTableResults
      * been applied, as a string. It is useful for letting the user know how many records
      * are being displayed after their filters have been taken into account.
      *
-     * @return The number of filtered records as a string. @AIGeneratedComment.
+     * @return The number of filtered records as a string.
+     *
+     * @AIGeneratedComment.
      */
     public String getRecordsFiltered()
     {
@@ -95,8 +103,9 @@ public class DataTableResults
      * filters have been applied. This count is used to inform the user of the number of
      * records that match their filtering criteria.
      *
-     * @param recordsFiltered The string representing the number of filtered
-     *            records. @AIGeneratedComment.
+     * @param recordsFiltered The string representing the number of filtered records.
+     *
+     * @AIGeneratedComment.
      */
     public void setRecordsFiltered(String recordsFiltered)
     {
@@ -111,7 +120,9 @@ public class DataTableResults
      * a string. It is typically used in conjunction with pagination features to indicate
      * to the user how many total entries are available.
      *
-     * @return The total number of records as a string. @AIGeneratedComment.
+     * @return The total number of records as a string.
+     *
+     * @AIGeneratedComment.
      */
     public String getRecordsTotal()
     {
@@ -126,8 +137,9 @@ public class DataTableResults
      * entries that can be displayed in the data table. This is often used for pagination
      * purposes to inform the user of the total available records.
      *
-     * @param recordsTotal The string representing the total number of
-     *            records. @AIGeneratedComment.
+     * @param recordsTotal The string representing the total number of records.
+     *
+     * @AIGeneratedComment.
      */
     public void setRecordsTotal(String recordsTotal)
     {
@@ -142,7 +154,9 @@ public class DataTableResults
      * instance of the DataTableResults. It is useful for accessing the data after it has
      * been set, for example, when rendering the data table.
      *
-     * @return The list of data objects. @AIGeneratedComment.
+     * @return The list of data objects.
+     *
+     * @AIGeneratedComment.
      */
     public List getListOfDataObjects()
     {
@@ -157,7 +171,9 @@ public class DataTableResults
      * DataTableResults object will manage. These data objects are typically the results
      * retrieved from a database query, ready to be displayed or processed.
      *
-     * @param listOfDataObjects The list of data objects to set. @AIGeneratedComment.
+     * @param listOfDataObjects The list of data objects to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setListOfDataObjects(List listOfDataObjects)
     {

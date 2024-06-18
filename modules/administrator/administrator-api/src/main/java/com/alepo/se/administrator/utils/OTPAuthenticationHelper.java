@@ -36,8 +36,9 @@ public class OTPAuthenticationHelper
      * @param ctx The DelegateContext containing the expected OTP and other relevant data.
      * @param decryptedOTP The user-provided OTP that has been decrypted and needs to be
      *            authenticated.
-     * @return A DelegateResponse indicating the result of the authentication
-     *         process. @AIGeneratedComment.
+     * @return A DelegateResponse indicating the result of the authentication process.
+     *
+     * @AIGeneratedComment.
      */
     public static DelegateResponse authenticateOTP(DelegateContext ctx, String decryptedOTP)
     {

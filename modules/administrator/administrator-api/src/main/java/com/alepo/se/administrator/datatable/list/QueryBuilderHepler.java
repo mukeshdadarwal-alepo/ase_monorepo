@@ -29,7 +29,9 @@ public class QueryBuilderHepler
      * @param query The original SQL query whose SELECT clause is to be modified.
      * @param selectClause A StringBuilder containing the new SELECT clause to be
      *            incorporated into the query.
-     * @return The updated SQL query with the new SELECT clause. @AIGeneratedComment.
+     * @return The updated SQL query with the new SELECT clause.
+     *
+     * @AIGeneratedComment.
      */
     public static String replaceSelectClause(String query, StringBuilder selectClause)
     {
@@ -57,7 +59,9 @@ public class QueryBuilderHepler
      *
      * @param query The SQL query containing the GROUP_CONCAT function to be replaced.
      * @return A modified query string where GROUP_CONCAT has been replaced with an
-     *         equivalent function. @AIGeneratedComment.
+     *         equivalent function.
+     *
+     * @AIGeneratedComment.
      */
     public static String replaceGroupConcat(String query)
     {

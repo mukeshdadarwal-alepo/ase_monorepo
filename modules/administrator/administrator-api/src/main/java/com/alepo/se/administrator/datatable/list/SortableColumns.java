@@ -24,7 +24,9 @@ public class SortableColumns
      * typically used to determine the column's position for display or processing
      * purposes.
      *
-     * @return The index representing the column's position. @AIGeneratedComment.
+     * @return The index representing the column's position.
+     *
+     * @AIGeneratedComment.
      */
     public int getIndex()
     {
@@ -37,7 +39,9 @@ public class SortableColumns
      * to maintain the order of columns and is often used in conjunction with sorting
      * functionality.
      *
-     * @param index The position index of the column. @AIGeneratedComment.
+     * @param index The position index of the column.
+     *
+     * @AIGeneratedComment.
      */
     public void setIndex(int index)
     {
@@ -50,7 +54,9 @@ public class SortableColumns
      * identifier that has been set for a column, which is useful for reference in sorting
      * algorithms.
      *
-     * @return The integer identifier of the column. @AIGeneratedComment.
+     * @return The integer identifier of the column.
+     *
+     * @AIGeneratedComment.
      */
     public int getName()
     {
@@ -62,7 +68,9 @@ public class SortableColumns
      * Sets the name identifier for a column in a sortable data structure. This is
      * typically used to assign a unique identifier to each column for sorting purposes.
      *
-     * @param name The integer identifier for the column. @AIGeneratedComment.
+     * @param name The integer identifier for the column.
+     *
+     * @AIGeneratedComment.
      */
     public void setName(int name)
     {
@@ -76,7 +84,9 @@ public class SortableColumns
      * application.
      *
      * @return The current SortOrder value representing the sorting direction of the
-     *         column. @AIGeneratedComment.
+     *         column.
+     *
+     * @AIGeneratedComment.
      */
     public SortOrder getSortDir()
     {
@@ -89,8 +99,9 @@ public class SortableColumns
      * is typically used to change the sort order from ascending to descending, or vice
      * versa.
      *
-     * @param sortDir The SortOrder enum value indicating the desired sorting
-     *            direction. @AIGeneratedComment.
+     * @param sortDir The SortOrder enum value indicating the desired sorting direction.
+     *
+     * @AIGeneratedComment.
      */
     public void setSortDir(SortOrder sortDir)
     {

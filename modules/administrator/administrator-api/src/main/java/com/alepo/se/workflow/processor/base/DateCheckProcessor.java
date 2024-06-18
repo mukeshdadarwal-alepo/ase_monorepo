@@ -36,7 +36,9 @@ public class DateCheckProcessor extends RequestProcessorAbstract
      *
      * @param configurationParam The configuration parameter used to set up the processor.
      * @throws Exception If there is an issue with the provided configuration parameter or
-     *             system initialization. @AIGeneratedComment.
+     *             system initialization.
+     *
+     * @AIGeneratedComment.
      */
     public DateCheckProcessor(String configurationParam) throws Exception
     {
@@ -51,8 +53,9 @@ public class DateCheckProcessor extends RequestProcessorAbstract
      * may involve validation, data processing, and interaction with other services.
      *
      * @param ctx The context of the delegate request, containing necessary information.
-     * @return The processed response encapsulating the result of the delegate
-     *         request. @AIGeneratedComment.
+     * @return The processed response encapsulating the result of the delegate request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

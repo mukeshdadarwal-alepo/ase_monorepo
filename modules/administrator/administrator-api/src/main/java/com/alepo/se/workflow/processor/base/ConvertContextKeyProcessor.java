@@ -50,8 +50,9 @@ public class ConvertContextKeyProcessor extends RequestProcessorAbstract
      *
      * @param configurationParam the configuration parameter that defines how keys should
      *            be converted
-     * @throws AlepoCustomException if there is an issue with the configuration
-     *             parameter @AIGeneratedComment.
+     * @throws AlepoCustomException if there is an issue with the configuration parameter
+     *
+     * @AIGeneratedComment.
      */
     public ConvertContextKeyProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -66,7 +67,9 @@ public class ConvertContextKeyProcessor extends RequestProcessorAbstract
      * converting context keys within the system.
      *
      * @throws AlepoCustomException if there is an error retrieving or processing the
-     *             conversion rules @AIGeneratedComment.
+     *             conversion rules
+     *
+     * @AIGeneratedComment.
      */
     private void getJSONobjectListToConvertKeys() throws AlepoCustomException
     {
@@ -93,7 +96,9 @@ public class ConvertContextKeyProcessor extends RequestProcessorAbstract
      *
      * @param ctx the delegate context representing the incoming request
      * @return DelegateResponse the response after processing the request with converted
-     *         context keys @AIGeneratedComment.
+     *         context keys
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -118,8 +123,9 @@ public class ConvertContextKeyProcessor extends RequestProcessorAbstract
      * mapping rules, facilitating the transformation of context data.
      *
      * @param ctx the delegate context containing the key to be converted
-     * @throws AlepoCustomException if there is a failure in the key conversion
-     *             process @AIGeneratedComment.
+     * @throws AlepoCustomException if there is a failure in the key conversion process
+     *
+     * @AIGeneratedComment.
      */
     private void convertContextKeyToAnotherKey(DelegateContext ctx) throws AlepoCustomException
     {
@@ -143,7 +149,9 @@ public class ConvertContextKeyProcessor extends RequestProcessorAbstract
      * @param ctx the context of the delegate with keys to be adjusted according to
      *            configuration
      * @throws AlepoCustomException if the conversion process encounters any configuration
-     *             issues @AIGeneratedComment.
+     *             issues
+     *
+     * @AIGeneratedComment.
      */
     private void convertContextKeyForConfiguration(DelegateContext ctx) throws AlepoCustomException
     {
@@ -187,8 +195,9 @@ public class ConvertContextKeyProcessor extends RequestProcessorAbstract
      * the keys as per the business rules defined for entities.
      *
      * @param ctx the context of the delegate containing the keys to be converted
-     * @throws AlepoCustomException if there is an issue during the conversion
-     *             process @AIGeneratedComment.
+     * @throws AlepoCustomException if there is an issue during the conversion process
+     *
+     * @AIGeneratedComment.
      */
     private void convertContextKeyForEntity(DelegateContext ctx) throws AlepoCustomException
     {

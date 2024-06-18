@@ -58,7 +58,9 @@ public class SecurityHelper
      *
      * @return An instance of KeyFactory.
      * @throws NoSuchAlgorithmException If no Provider supports a KeyFactorySpi
-     *             implementation for the default algorithm. @AIGeneratedComment.
+     *             implementation for the default algorithm.
+     *
+     * @AIGeneratedComment.
      */
     private static KeyFactory getKeyFactoryInstance() throws NoSuchAlgorithmException
     {
@@ -77,7 +79,9 @@ public class SecurityHelper
      * @throws InvalidKeySpecException If the specified key specification is inappropriate
      *             for this key factory to produce a private key.
      * @throws NoSuchAlgorithmException If no Provider supports a KeyFactorySpi
-     *             implementation for the specified algorithm. @AIGeneratedComment.
+     *             implementation for the specified algorithm.
+     *
+     * @AIGeneratedComment.
      */
     private static PrivateKey createPrivateKeyFromPemFile() throws IOException, InvalidKeySpecException, NoSuchAlgorithmException
     {
@@ -129,8 +133,9 @@ public class SecurityHelper
      * used in authenticating the client during SSL/TLS connections.
      *
      * @param clientKeyPassword The password used to access the client's key material.
-     * @return A KeyManagerFactory initialized with the client's key
-     *         material. @AIGeneratedComment.
+     * @return A KeyManagerFactory initialized with the client's key material.
+     *
+     * @AIGeneratedComment.
      */
     private static KeyManagerFactory createKeyManagerFactory(final String clientKeyPassword)
             throws InvalidKeySpecException, NoSuchAlgorithmException, KeyStoreException, IOException, CertificateException, UnrecoverableKeyException
@@ -174,8 +179,9 @@ public class SecurityHelper
      * create a TrustManagerFactory that will be used to manage the trust material when
      * setting up secure connections.
      *
-     * @return A TrustManagerFactory initialized with the application's trust
-     *         material. @AIGeneratedComment.
+     * @return A TrustManagerFactory initialized with the application's trust material.
+     *
+     * @AIGeneratedComment.
      */
     private static TrustManagerFactory createTrustManagerFactory()
             throws CertificateException, NoSuchAlgorithmException, IOException, KeyStoreException
@@ -215,8 +221,9 @@ public class SecurityHelper
      * and can be used throughout the application to ensure consistent security practices.
      *
      * @return An SSLSocketFactory that can be used to create SSL sockets.
-     * @throws Exception If an error occurs during the creation of the socket
-     *             factory. @AIGeneratedComment.
+     * @throws Exception If an error occurs during the creation of the socket factory.
+     *
+     * @AIGeneratedComment.
      */
     public static SSLSocketFactory createSocketFactory() throws Exception
     {
@@ -248,8 +255,9 @@ public class SecurityHelper
      * that are required for establishing a secure connection.
      *
      * @return An initialized SSLContext ready for use.
-     * @throws Exception If there is an error creating the
-     *             SSLContext. @AIGeneratedComment.
+     * @throws Exception If there is an error creating the SSLContext.
+     *
+     * @AIGeneratedComment.
      */
     public static SSLContext createSSLContext() throws Exception
     {

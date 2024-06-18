@@ -42,8 +42,9 @@ public class AdministratorUtilPortlet extends GenericPortlet
      * method is called when the OSGi framework starts the component. It's typically used
      * to perform initialization tasks.
      * 
-     * @param bundleContext The execution context of the bundle being
-     *            activated. @AIGeneratedComment.
+     * @param bundleContext The execution context of the bundle being activated.
+     *
+     * @AIGeneratedComment.
      */
     @Activate
     protected void activate(BundleContext bundleContext)
@@ -57,8 +58,9 @@ public class AdministratorUtilPortlet extends GenericPortlet
      * typically used for administrative purposes to get a snapshot of the bundle states
      * within the OSGi environment.
      * 
-     * @return An array of Bundle objects representing all the currently active
-     *         bundles. @AIGeneratedComment.
+     * @return An array of Bundle objects representing all the currently active bundles.
+     *
+     * @AIGeneratedComment.
      */
     public static Bundle[] getBundles()
     {
@@ -76,7 +78,9 @@ public class AdministratorUtilPortlet extends GenericPortlet
      *            client.
      * @throws IOException if an input or output exception occurs.
      * @throws PortletException if the portlet has trouble fulfilling the rendering
-     *             request. @AIGeneratedComment.
+     *             request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected void doView(RenderRequest request, RenderResponse response) throws IOException, PortletException

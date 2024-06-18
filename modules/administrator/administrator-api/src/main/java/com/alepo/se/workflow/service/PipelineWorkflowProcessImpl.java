@@ -71,8 +71,9 @@ public class PipelineWorkflowProcessImpl implements PipelineWorkflowProcessServi
      * @param handlerObject The transaction commit handler object containing all necessary
      *            data.
      * @return void
-     * @throws IllegalStateException if the transaction cannot be
-     *             processed @AIGeneratedComment.
+     * @throws IllegalStateException if the transaction cannot be processed
+     *
+     * @AIGeneratedComment.
      */
     public void process(TransactionCommitHandlerVO handlerObject)
             throws AlepoRollBackException, TransactionCommitExeception, ErrorCodeProcessorException

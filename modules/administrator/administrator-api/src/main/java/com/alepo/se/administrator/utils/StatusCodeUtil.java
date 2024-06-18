@@ -45,8 +45,9 @@ public class StatusCodeUtil implements StatusCodeService
      * to use a resource bundle provided by the caller, which can be tailored to specific
      * needs or localization requirements.
      *
-     * @param resourceBundle The custom resource bundle to be used by the
-     *            StatusCodeUtil. @AIGeneratedComment.
+     * @param resourceBundle The custom resource bundle to be used by the StatusCodeUtil.
+     *
+     * @AIGeneratedComment.
      */
     @Reference(unbind = "-")
     protected void setCustomErrorResourceBundle(StatusCodeResourceBundleService resourceBundle)
@@ -89,7 +90,9 @@ public class StatusCodeUtil implements StatusCodeService
      * following the Singleton design pattern. This method is thread-safe and will return
      * the same instance of StatusCodeUtil across different threads.
      *
-     * @return The singleton instance of StatusCodeUtil. @AIGeneratedComment.
+     * @return The singleton instance of StatusCodeUtil.
+     *
+     * @AIGeneratedComment.
      */
     public static StatusCodeUtil getInstance()
     {
@@ -106,8 +109,9 @@ public class StatusCodeUtil implements StatusCodeService
      * @param operation The operation for which to retrieve the status code and message.
      * @param statusKey The key that identifies the specific status.
      * @param args Variable arguments that may be used to format the status message.
-     * @return A Status object containing both the status code and
-     *         message. @AIGeneratedComment.
+     * @return A Status object containing both the status code and message.
+     *
+     * @AIGeneratedComment.
      */
     public Status getStatusCodeAndMessage(String operation, String statusKey, String... args)
     {
@@ -129,8 +133,9 @@ public class StatusCodeUtil implements StatusCodeService
      *
      * @param operation The operation whose status code needs to be retrieved.
      * @param statusKey The key that identifies the specific status of the operation.
-     * @return The status code corresponding to the operation and status
-     *         key. @AIGeneratedComment.
+     * @return The status code corresponding to the operation and status key.
+     *
+     * @AIGeneratedComment.
      */
     public Long getStatusCode(String operation, String statusKey)
     {
@@ -173,7 +178,9 @@ public class StatusCodeUtil implements StatusCodeService
      *
      * @param errorKey The key that identifies the error.
      * @return The numerical value of the error code, or null if the error key does not
-     *         exist. @AIGeneratedComment.
+     *         exist.
+     *
+     * @AIGeneratedComment.
      */
     public Long getValue(String errorKey)
     {
@@ -199,7 +206,9 @@ public class StatusCodeUtil implements StatusCodeService
      * @param statusKey The key that identifies the status message template.
      * @param args Variable arguments used to replace placeholders in the status message
      *            template.
-     * @return The fully assembled status message. @AIGeneratedComment.
+     * @return The fully assembled status message.
+     *
+     * @AIGeneratedComment.
      */
     public String createStatusMessage(String operation, String statusKey, String... args)
     {
@@ -235,7 +244,9 @@ public class StatusCodeUtil implements StatusCodeService
      * @param statusKey The key representing the specific status.
      * @param operationStatusKey The combined key that uniquely identifies the operation
      *            status.
-     * @return The localized operation message. @AIGeneratedComment.
+     * @return The localized operation message.
+     *
+     * @AIGeneratedComment.
      */
     public String getOperationMessage(Locale locale, String languageKey, String statusKey, String operationStatusKey)
     {
@@ -267,8 +278,9 @@ public class StatusCodeUtil implements StatusCodeService
      * @param operation The name of the operation.
      * @param statusKey The key that represents the status.
      * @param operationStatusKey The combined key that identifies the operation status.
-     * @return A string key that can be used to retrieve language-specific
-     *         messages. @AIGeneratedComment.
+     * @return A string key that can be used to retrieve language-specific messages.
+     *
+     * @AIGeneratedComment.
      */
     public String getOperationLanguageKey(String operation, String statusKey, String operationStatusKey)
     {
@@ -290,8 +302,9 @@ public class StatusCodeUtil implements StatusCodeService
      *
      * @param operation The operation associated with the status.
      * @param statusKey The key representing the specific status of the operation.
-     * @return A combined key that uniquely identifies the operation
-     *         status. @AIGeneratedComment.
+     * @return A combined key that uniquely identifies the operation status.
+     *
+     * @AIGeneratedComment.
      */
     public String getOperationStatusKey(String operation, String statusKey)
     {
@@ -313,8 +326,9 @@ public class StatusCodeUtil implements StatusCodeService
      *
      * @param statusMessage The message containing placeholders to be replaced.
      * @param args An array of arguments that will be used to replace the placeholders.
-     * @return The message with all placeholders replaced by their respective
-     *         arguments. @AIGeneratedComment.
+     * @return The message with all placeholders replaced by their respective arguments.
+     *
+     * @AIGeneratedComment.
      */
     public String replaceArguments(String statusMessage, String[] args)
     {
@@ -335,8 +349,9 @@ public class StatusCodeUtil implements StatusCodeService
      * @param messageToReplace The message containing the placeholder to be replaced.
      * @param arg The argument that will replace the placeholder.
      * @param argIndex The index of the placeholder to be replaced in the message.
-     * @return The message with the specified placeholder replaced by the
-     *         argument. @AIGeneratedComment.
+     * @return The message with the specified placeholder replaced by the argument.
+     *
+     * @AIGeneratedComment.
      */
     public String replaceArgeument(String messageToReplace, String arg, int argIndex)
     {
@@ -357,8 +372,9 @@ public class StatusCodeUtil implements StatusCodeService
      * Retrieves the resource bundle service that is used for status code translations.
      * The resource bundle service provides localized messages for the given status codes.
      *
-     * @return The StatusCodeResourceBundleService instance currently in
-     *         use. @AIGeneratedComment.
+     * @return The StatusCodeResourceBundleService instance currently in use.
+     *
+     * @AIGeneratedComment.
      */
     public StatusCodeResourceBundleService getResourceBundle()
     {

@@ -44,7 +44,9 @@ public class Alepo_Algo extends EncoderAlgo
      *
      * @param key The encryption key to be used by the Alepo_Algo instance.
      * @return The singleton instance of Alepo_Algo.
-     * @throws InvalidKeyException If the provided key is invalid. @AIGeneratedComment.
+     * @throws InvalidKeyException If the provided key is invalid.
+     *
+     * @AIGeneratedComment.
      */
     public static Alepo_Algo getInstance(byte[] key)
     {
@@ -66,7 +68,9 @@ public class Alepo_Algo extends EncoderAlgo
      *
      * @param key The encryption key as a byte array.
      * @throws InvalidKeyException If the provided key is invalid or inappropriate for the
-     *             encryption algorithm. @AIGeneratedComment.
+     *             encryption algorithm.
+     *
+     * @AIGeneratedComment.
      */
     public Alepo_Algo(byte[] key)
     {
@@ -89,8 +93,9 @@ public class Alepo_Algo extends EncoderAlgo
      *
      * @param plainText The plaintext to be encrypted.
      * @return The encrypted text as a string.
-     * @throws EncryptionException If encryption fails or is not
-     *             possible. @AIGeneratedComment.
+     * @throws EncryptionException If encryption fails or is not possible.
+     *
+     * @AIGeneratedComment.
      */
     public String encrypt(String plainText)
     {
@@ -119,8 +124,9 @@ public class Alepo_Algo extends EncoderAlgo
      *
      * @param encryptedtext The encrypted text to be decrypted.
      * @return The decrypted plaintext.
-     * @throws EncryptionException If decryption fails or is not
-     *             possible. @AIGeneratedComment.
+     * @throws EncryptionException If decryption fails or is not possible.
+     *
+     * @AIGeneratedComment.
      */
     public String decrypt(String encryptedtext)
     {
@@ -153,8 +159,9 @@ public class Alepo_Algo extends EncoderAlgo
      * typically used to identify the encryption algorithm in use, which can be useful for
      * compatibility checks or encryption management.
      *
-     * @return A string representing the type of encryption algorithm in
-     *         use. @AIGeneratedComment.
+     * @return A string representing the type of encryption algorithm in use.
+     *
+     * @AIGeneratedComment.
      */
     public String getEncryptionType()
     {

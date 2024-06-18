@@ -48,7 +48,9 @@ public class ResourceReloadThread implements Runnable
      * bundles that need to be reloaded.
      *
      * @param statusCodeResourceBundle The StatusCodeResourceBundleService instance to use
-     *            for resource bundle management. @AIGeneratedComment.
+     *            for resource bundle management.
+     *
+     * @AIGeneratedComment.
      */
     public ResourceReloadThread(StatusCodeResourceBundleService statusCodeResourceBundle)
     {

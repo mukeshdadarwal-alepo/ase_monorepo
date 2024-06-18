@@ -28,7 +28,9 @@ public class WorkflowServiceTracker
      * @param agentArgs Arguments specified for the Java agent, which can be used for
      *            configuration purposes.
      * @param instrumentation The instrumentation object that provides methods for
-     *            instrumenting Java programming language code. @AIGeneratedComment.
+     *            instrumenting Java programming language code.
+     *
+     * @AIGeneratedComment.
      */
     public static void premain(String agentArgs, Instrumentation instrumentation)
     {
@@ -53,7 +55,9 @@ public class WorkflowServiceTracker
      *
      * @param classLoaderType The type of class loader to retrieve.
      * @return The ClassLoader corresponding to the given type or the system class loader
-     *         if the type is unknown. @AIGeneratedComment.
+     *         if the type is unknown.
+     *
+     * @AIGeneratedComment.
      */
     private static ClassLoader getClassLoader(String classLoaderType)
     {

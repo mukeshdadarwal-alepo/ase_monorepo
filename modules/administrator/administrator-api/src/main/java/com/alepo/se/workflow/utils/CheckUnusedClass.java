@@ -52,8 +52,9 @@ public class CheckUnusedClass
      * that are declared but not utilized. The method returns the count of such unused
      * integer variables.
      *
-     * @return The count of unused integer variables within the
-     *         class. @AIGeneratedComment.
+     * @return The count of unused integer variables within the class.
+     *
+     * @AIGeneratedComment.
      */
     public int checkIntUnusedMethod()
     {

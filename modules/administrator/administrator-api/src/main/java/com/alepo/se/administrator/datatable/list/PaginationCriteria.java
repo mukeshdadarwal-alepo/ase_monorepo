@@ -30,7 +30,9 @@ public class PaginationCriteria
      * Retrieves the current page number. This method returns the page number that is
      * currently being viewed in a paginated list.
      *
-     * @return The current page number. @AIGeneratedComment.
+     * @return The current page number.
+     *
+     * @AIGeneratedComment.
      */
     public Integer getPageNumber()
     {
@@ -42,7 +44,9 @@ public class PaginationCriteria
      * Sets the current page number to the specified value. This method is used in
      * pagination to navigate to a particular page in a list of items.
      *
-     * @param pageNumber The page number to navigate to. @AIGeneratedComment.
+     * @param pageNumber The page number to navigate to.
+     *
+     * @AIGeneratedComment.
      */
     public void setPageNumber(Integer pageNumber)
     {
@@ -54,7 +58,9 @@ public class PaginationCriteria
      * Retrieves the current page size. This method returns the number of items that are
      * set to be displayed on a single page of a paginated list.
      *
-     * @return The number of items per page. @AIGeneratedComment.
+     * @return The number of items per page.
+     *
+     * @AIGeneratedComment.
      */
     public Integer getPageSize()
     {
@@ -66,8 +72,9 @@ public class PaginationCriteria
      * Sets the size of the page to the specified number of items. This method is used to
      * define how many records should be displayed on a single page of a paginated list.
      *
-     * @param pageSize The number of items that should be displayed on one
-     *            page. @AIGeneratedComment.
+     * @param pageSize The number of items that should be displayed on one page.
+     *
+     * @AIGeneratedComment.
      */
     public void setPageSize(Integer pageSize)
     {
@@ -79,8 +86,9 @@ public class PaginationCriteria
      * Retrieves the total number of records. This method is used to obtain the total
      * record count which is utilized for paginating query results.
      *
-     * @return The total number of records as an Integer, which may be null if not
-     *         set. @AIGeneratedComment.
+     * @return The total number of records as an Integer, which may be null if not set.
+     *
+     * @AIGeneratedComment.
      */
     public Integer getTotalRecords()
     {
@@ -93,7 +101,9 @@ public class PaginationCriteria
      * define the total record count which is often used in conjunction with limit and
      * offset parameters for paginating query results.
      *
-     * @param totalRecords The total number of records as an Integer. @AIGeneratedComment.
+     * @param totalRecords The total number of records as an Integer.
+     *
+     * @AIGeneratedComment.
      */
     public void setTotalRecords(Integer totalRecords)
     {
@@ -105,8 +115,9 @@ public class PaginationCriteria
      * Retrieves the current sorting criteria. This method returns the SortBy object which
      * contains the sort parameters currently set for the SQL query.
      *
-     * @return The current SortBy object, which may be null if no sort criteria are
-     *         set. @AIGeneratedComment.
+     * @return The current SortBy object, which may be null if no sort criteria are set.
+     *
+     * @AIGeneratedComment.
      */
     public SortBy getSortBy()
     {
@@ -118,7 +129,9 @@ public class PaginationCriteria
      * Sets the sorting criteria for the query. This method allows setting the sort
      * parameters which will be used to construct the ORDER BY clause of an SQL query.
      *
-     * @param sortBy The SortBy object containing the sort criteria. @AIGeneratedComment.
+     * @param sortBy The SortBy object containing the sort criteria.
+     *
+     * @AIGeneratedComment.
      */
     public void setSortBy(SortBy sortBy)
     {
@@ -131,7 +144,9 @@ public class PaginationCriteria
      * which contains the filter parameters currently set for the SQL query.
      *
      * @return The current FilterBy object, which may be null if no filter criteria are
-     *         set. @AIGeneratedComment.
+     *         set.
+     *
+     * @AIGeneratedComment.
      */
     public FilterBy getFilterBy()
     {
@@ -143,8 +158,9 @@ public class PaginationCriteria
      * Sets the filter criteria for the query. This method allows setting the filter
      * parameters which will be used to construct the WHERE clause of an SQL query.
      *
-     * @param filterBy The FilterBy object containing the filter
-     *            criteria. @AIGeneratedComment.
+     * @param filterBy The FilterBy object containing the filter criteria.
+     *
+     * @AIGeneratedComment.
      */
     public void setFilterBy(FilterBy filterBy)
     {
@@ -156,8 +172,9 @@ public class PaginationCriteria
      * Checks if the filter criteria are empty. This method is used to determine whether
      * any filter parameters have been set before constructing the WHERE clause.
      *
-     * @return true if no filter criteria have been set, false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if no filter criteria have been set, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isFilterByEmpty()
     {
@@ -173,8 +190,9 @@ public class PaginationCriteria
      * Checks if the sorting criteria are empty. This method is used to determine whether
      * any sort parameters have been set before constructing the ORDER BY clause.
      *
-     * @return true if no sorting criteria have been set, false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if no sorting criteria have been set, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isSortByEmpty()
     {
@@ -193,7 +211,9 @@ public class PaginationCriteria
      * empty string is returned.
      *
      * @return The WHERE clause of an SQL query, or an empty string if filter criteria are
-     *         not set. @AIGeneratedComment.
+     *         not set.
+     *
+     * @AIGeneratedComment.
      */
     public String getFilterByClause()
     {
@@ -230,7 +250,9 @@ public class PaginationCriteria
      * empty string is returned.
      *
      * @return The ORDER BY clause of an SQL query, or an empty string if sorting criteria
-     *         are not set. @AIGeneratedComment.
+     *         are not set.
+     *
+     * @AIGeneratedComment.
      */
     public String getOrderByClause()
     {

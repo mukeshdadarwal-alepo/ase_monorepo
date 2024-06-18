@@ -34,7 +34,9 @@ public class LoggableAdvice extends ChainableMethodAdvice
      * @param annotations A map of annotations present on the method, which may influence
      *            the context creation.
      * @return An object representing the method context, which may be used by advice or
-     *         interceptors. @AIGeneratedComment.
+     *         interceptors.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public Object createMethodContext(Class<?> targetClass, Method method, Map<Class<? extends Annotation>, Annotation> annotations)
@@ -66,7 +68,9 @@ public class LoggableAdvice extends ChainableMethodAdvice
      * @param aopMethodInvocation The proxy method invocation that has been executed.
      * @param arguments The arguments with which the method was called.
      * @param result The result returned by the method execution.
-     * @throws Throwable If any error occurs during post-processing. @AIGeneratedComment.
+     * @throws Throwable If any error occurs during post-processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected void afterReturning(AopMethodInvocation aopMethodInvocation, Object[] arguments, Object result) throws Throwable
@@ -89,8 +93,9 @@ public class LoggableAdvice extends ChainableMethodAdvice
      * represents the service context required for logging.
      *
      * @param method The method for which the service context parameter index is needed.
-     * @return The index of the service context parameter, or -1 if not
-     *         found. @AIGeneratedComment.
+     * @return The index of the service context parameter, or -1 if not found.
+     *
+     * @AIGeneratedComment.
      */
     private int _getServiceContextParameterIndex(Method method)
     {
@@ -126,7 +131,9 @@ public class LoggableAdvice extends ChainableMethodAdvice
          * @param name The name of the logging context.
          * @param level The log level associated with this context.
          * @param serviceContextIndex The index of the service context in the logging data
-         *            structure. @AIGeneratedComment.
+         *            structure.
+         *
+         * @AIGeneratedComment.
          */
         private LoggableContext(String name, String level, int serviceContextIndex)
         {

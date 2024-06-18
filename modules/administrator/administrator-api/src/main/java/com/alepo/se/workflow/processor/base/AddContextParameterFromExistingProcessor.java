@@ -44,7 +44,9 @@ public class AddContextParameterFromExistingProcessor extends RequestProcessorAb
      * @param configurationParam The configuration parameter used for initializing the
      *            processor.
      * @throws AlepoCustomException If the initialization of the processor fails due to
-     *             invalid configuration parameter. @AIGeneratedComment.
+     *             invalid configuration parameter.
+     *
+     * @AIGeneratedComment.
      */
     public AddContextParameterFromExistingProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -60,7 +62,9 @@ public class AddContextParameterFromExistingProcessor extends RequestProcessorAb
      * configuration errors.
      * 
      * @throws AlepoCustomException If there is an error in creating the value mappings
-     *             due to invalid configurations. @AIGeneratedComment.
+     *             due to invalid configurations.
+     *
+     * @AIGeneratedComment.
      */
     private void createValueMapping() throws AlepoCustomException
     {
@@ -90,7 +94,9 @@ public class AddContextParameterFromExistingProcessor extends RequestProcessorAb
      * 
      * @param delegateCtx The context of the delegate request containing necessary data.
      * @return A DelegateResponse object representing the result of the request
-     *         processing. @AIGeneratedComment.
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext delegateCtx)

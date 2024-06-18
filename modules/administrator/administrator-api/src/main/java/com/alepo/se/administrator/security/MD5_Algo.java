@@ -32,7 +32,9 @@ public class MD5_Algo extends EncoderAlgo
      * instance.
      *
      * @param objectType The type of objects that will be processed by this instance, for
-     *            contextual purposes. @AIGeneratedComment.
+     *            contextual purposes.
+     *
+     * @AIGeneratedComment.
      */
     public MD5_Algo(String objectType)
     {
@@ -50,8 +52,9 @@ public class MD5_Algo extends EncoderAlgo
      * @param encryptedPassword The pre-encrypted password usually stored in the system.
      * @return true if the entered password matches the encrypted password, false
      *         otherwise.
-     * @throws Exception If there is an error during the encryption
-     *             process. @AIGeneratedComment.
+     * @throws Exception If there is an error during the encryption process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public boolean matches(String enteredPassword, String encryptedPassword) throws Exception
@@ -68,7 +71,9 @@ public class MD5_Algo extends EncoderAlgo
      * tasks.
      *
      * @param plainText The text to be encrypted.
-     * @return The encrypted string representation of the plain text. @AIGeneratedComment.
+     * @return The encrypted string representation of the plain text.
+     *
+     * @AIGeneratedComment.
      */
     public String encrypt(String plainText)
     {
@@ -87,7 +92,9 @@ public class MD5_Algo extends EncoderAlgo
      *
      * @param plainText The plaintext string to be encrypted.
      * @param encryptedPassword The encrypted password to be used as the encryption key.
-     * @return The encrypted string. @AIGeneratedComment.
+     * @return The encrypted string.
+     *
+     * @AIGeneratedComment.
      */
     public String encrypt(String plainText, String encryptedPassword)
     {
@@ -104,7 +111,9 @@ public class MD5_Algo extends EncoderAlgo
      * interface for password encryption by automatically handling salt generation.
      *
      * @param password The password to be encrypted.
-     * @return The encrypted password string. @AIGeneratedComment.
+     * @return The encrypted password string.
+     *
+     * @AIGeneratedComment.
      */
     public String crypt(String password)
     {
@@ -127,7 +136,9 @@ public class MD5_Algo extends EncoderAlgo
      *
      * @param encryptedString The string that was previously encrypted and is now to be
      *            decrypted.
-     * @return The decrypted plaintext string. @AIGeneratedComment.
+     * @return The decrypted plaintext string.
+     *
+     * @AIGeneratedComment.
      */
     public String decrypt(String encryptedString)
     {
@@ -139,7 +150,9 @@ public class MD5_Algo extends EncoderAlgo
      * Retrieves the constant string representing the algorithm used for encryption. This
      * string can be used to identify the encryption algorithm in use.
      *
-     * @return The algorithm constant string. @AIGeneratedComment.
+     * @return The algorithm constant string.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String getAlgoConstantString()
@@ -155,7 +168,9 @@ public class MD5_Algo extends EncoderAlgo
      *
      * @param v The long value to be converted.
      * @param size The size of the resulting base-64 string.
-     * @return The base-64 string representation of the long value. @AIGeneratedComment.
+     * @return The base-64 string representation of the long value.
+     *
+     * @AIGeneratedComment.
      */
     private final String to64(long v, int size)
     {
@@ -175,7 +190,9 @@ public class MD5_Algo extends EncoderAlgo
      * Clears the bits of the given byte array. This method is used to reset the byte
      * array used in the encryption process.
      *
-     * @param bits The byte array whose bits are to be cleared. @AIGeneratedComment.
+     * @param bits The byte array whose bits are to be cleared.
+     *
+     * @AIGeneratedComment.
      */
     private final void clearbits(byte bits[])
     {
@@ -191,7 +208,9 @@ public class MD5_Algo extends EncoderAlgo
      * process to handle byte values correctly.
      *
      * @param inp The input byte to be converted.
-     * @return The unsigned integer representation of the input byte. @AIGeneratedComment.
+     * @return The unsigned integer representation of the input byte.
+     *
+     * @AIGeneratedComment.
      */
     private final int bytes2u(byte inp)
     {
@@ -205,7 +224,9 @@ public class MD5_Algo extends EncoderAlgo
      *
      * @param password The password to be encrypted.
      * @param salt The salt string to be used in the encryption process.
-     * @return The encrypted password string. @AIGeneratedComment.
+     * @return The encrypted password string.
+     *
+     * @AIGeneratedComment.
      */
     private String crypt(String password, String salt)
     {
@@ -220,7 +241,9 @@ public class MD5_Algo extends EncoderAlgo
      * @param password The password to be encrypted.
      * @param salt The salt string to be used in the encryption process.
      * @param magic A magic string that defines the encryption algorithm variation.
-     * @return The encrypted password string. @AIGeneratedComment.
+     * @return The encrypted password string.
+     *
+     * @AIGeneratedComment.
      */
     private String crypt(String password, String salt, String magic)
     {
@@ -326,7 +349,9 @@ public class MD5_Algo extends EncoderAlgo
      *
      * @param resultSaltRef A reference string used to derive the salt.
      * @param magic A magic string that may be used as part of the salt creation process.
-     * @return The resulting salt string to be used in encryption. @AIGeneratedComment.
+     * @return The resulting salt string to be used in encryption.
+     *
+     * @AIGeneratedComment.
      */
     private String getResultSalt(String resultSaltRef, String magic)
     {
