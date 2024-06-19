@@ -29,8 +29,9 @@ public class UserObjectThreadLocal
      * storage of a user object, useful in multi-threaded applications where each thread
      * needs to maintain its own instance of a user context.
      *
-     * @return The UserThreadObject associated with the current thread, or null if
-     *         none. @AIGeneratedComment.
+     * @return The UserThreadObject associated with the current thread, or null if none.
+     *
+     * @AIGeneratedComment.
      */
     public static UserThreadObject getObject()
     {
@@ -73,8 +74,9 @@ public class UserObjectThreadLocal
      * stored in a ThreadLocal, ensuring that each thread has its own instance of this
      * user-specific object.
      *
-     * @param threadObject The UserThreadObject to be associated with the current
-     *            thread. @AIGeneratedComment.
+     * @param threadObject The UserThreadObject to be associated with the current thread.
+     *
+     * @AIGeneratedComment.
      */
     public static void setObject(UserThreadObject threadObject)
     {

@@ -37,7 +37,9 @@ public final class FileUtils
 
     /**
      * Private constructor to prevent instantiation of this utility class. FileUtils is a
-     * static utility class and should not be instantiated. @AIGeneratedComment.
+     * static utility class and should not be instantiated.
+     *
+     * @AIGeneratedComment.
      */
     private FileUtils()
     {
@@ -51,8 +53,9 @@ public final class FileUtils
      *
      * @param file The file from which the content will be read.
      * @return A list of strings containing the lines of the file.
-     * @throws IOException If an I/O error occurs during reading from the
-     *             file. @AIGeneratedComment.
+     * @throws IOException If an I/O error occurs during reading from the file.
+     *
+     * @AIGeneratedComment.
      */
     public static List<String> readContents(File file) throws IOException
     {
@@ -77,8 +80,9 @@ public final class FileUtils
      * @param writeContent The list of strings to write to the file.
      * @param append A boolean flag indicating whether to append to the file (true) or
      *            overwrite it (false).
-     * @throws IOException If an I/O error occurs during writing to the
-     *             file. @AIGeneratedComment.
+     * @throws IOException If an I/O error occurs during writing to the file.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean writeContents(File file, List<String> writeContent, boolean append) throws IOException
     {
@@ -112,7 +116,9 @@ public final class FileUtils
      *            should be saved.
      * @param fileControlName The name of the file control that contains the file to be
      *            uploaded.
-     * @throws IOException If an I/O error occurs during file upload. @AIGeneratedComment.
+     * @throws IOException If an I/O error occurs during file upload.
+     *
+     * @AIGeneratedComment.
      */
     public static void remoteFileUpload(ActionRequest req, File destination, String fileControlName) throws IOException
     {
@@ -137,8 +143,9 @@ public final class FileUtils
      * @param uploadedInputStream The InputStream containing the file data to write.
      * @param uploadedFileLocation The file system path where the file should be written.
      * @return A File object representing the written file.
-     * @throws IOException If an I/O error occurs during writing the
-     *             file. @AIGeneratedComment.
+     * @throws IOException If an I/O error occurs during writing the file.
+     *
+     * @AIGeneratedComment.
      */
     // save uploaded file to new location
     public static File writeToFile(InputStream uploadedInputStream, String uploadedFileLocation)
@@ -179,7 +186,9 @@ public final class FileUtils
      *
      * @param folder The directory to delete.
      * @return true if the directory and all of its contents were successfully deleted,
-     *         false otherwise. @AIGeneratedComment.
+     *         false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     // Deletes the given folder and its all files
     public static boolean deleteDirectory(File folder)

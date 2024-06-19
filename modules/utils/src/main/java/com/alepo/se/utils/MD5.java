@@ -38,7 +38,9 @@ public final class MD5
      * Nonces are used to ensure security during data exchange, particularly to prevent
      * replay attacks.
      *
-     * @return A new nonce as a byte array. @AIGeneratedComment.
+     * @return A new nonce as a byte array.
+     *
+     * @AIGeneratedComment.
      */
     public static byte[] getNextNonce()
     {
@@ -64,7 +66,9 @@ public final class MD5
      * This method is used to generate a consistent and unique identifier for data blocks.
      *
      * @param data The input byte array for which the MD5 hash is to be computed.
-     * @return The computed MD5 hash as a byte array. @AIGeneratedComment.
+     * @return The computed MD5 hash as a byte array.
+     *
+     * @AIGeneratedComment.
      */
     public static byte[] digest(byte[] data)
     {

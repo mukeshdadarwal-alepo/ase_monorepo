@@ -50,8 +50,9 @@ public final class SQLBlockReader
      * string for logging or identification purposes.
      *
      * @param inputstream The InputStream from which to read the SQL blocks.
-     * @param stringRef The reference string for this reader
-     *            instance. @AIGeneratedComment.
+     * @param stringRef The reference string for this reader instance.
+     *
+     * @AIGeneratedComment.
      */
     public SQLBlockReader(InputStream inputstream, String stringRef)
     {
@@ -66,8 +67,9 @@ public final class SQLBlockReader
      * constructor initializes the reader with a reference that can be used to locate and
      * process the input.
      *
-     * @param stringRef The reference to the file or resource to be
-     *            read. @AIGeneratedComment.
+     * @param stringRef The reference to the file or resource to be read.
+     *
+     * @AIGeneratedComment.
      */
     public SQLBlockReader(String stringRef)
     {
@@ -83,8 +85,9 @@ public final class SQLBlockReader
      * object.
      *
      * @return The processed properties.
-     * @throws IOException If an I/O error occurs during reading the input
-     *             stream. @AIGeneratedComment.
+     * @throws IOException If an I/O error occurs during reading the input stream.
+     *
+     * @AIGeneratedComment.
      */
     public Properties read() throws IOException
     {
@@ -124,7 +127,9 @@ public final class SQLBlockReader
      * Closes the LineNumberReader resource. This method ensures that the reader resource
      * is properly closed to avoid resource leaks.
      *
-     * @param lineNumberReader The LineNumberReader to be closed. @AIGeneratedComment.
+     * @param lineNumberReader The LineNumberReader to be closed.
+     *
+     * @AIGeneratedComment.
      */
     private void closeReader(LineNumberReader lineNumberReader)
     {
@@ -145,7 +150,9 @@ public final class SQLBlockReader
      * as comments or empty lines.
      *
      * @param stringRef The string to be evaluated.
-     * @return true if the string is ignorable, false otherwise. @AIGeneratedComment.
+     * @return true if the string is ignorable, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean isIgnorable(String stringRef)
     {
@@ -167,8 +174,9 @@ public final class SQLBlockReader
      * to maintain state during text processing, indicating whether the parser is inside a
      * block of text.
      *
-     * @return true if currently processing within a block, false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if currently processing within a block, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean isInBlock()
     {
@@ -181,7 +189,9 @@ public final class SQLBlockReader
      * line of text should be ignored during processing because it is a comment.
      *
      * @param stringRef The string to be checked.
-     * @return true if the string is a comment, false otherwise. @AIGeneratedComment.
+     * @return true if the string is a comment, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean isComment(String stringRef)
     {
@@ -193,7 +203,9 @@ public final class SQLBlockReader
      * Initiates the processing of a new block of text. This method is called when the
      * start of a new block is identified, setting up any necessary state or storage.
      *
-     * @param stringRef The identifier for the new block. @AIGeneratedComment.
+     * @param stringRef The identifier for the new block.
+     *
+     * @AIGeneratedComment.
      */
     private void startBlock(String stringRef)
     {
@@ -218,7 +230,9 @@ public final class SQLBlockReader
      * categorization.
      *
      * @param stringRef The string containing the block name.
-     * @return The extracted block name. @AIGeneratedComment.
+     * @return The extracted block name.
+     *
+     * @AIGeneratedComment.
      */
     private String getBlockName(String stringRef)
     {
@@ -242,7 +256,9 @@ public final class SQLBlockReader
      * perform checks to ensure that the key name adheres to certain formatting rules.
      *
      * @param stringRef The string to be verified as a key name.
-     * @return The verified key name. @AIGeneratedComment.
+     * @return The verified key name.
+     *
+     * @AIGeneratedComment.
      */
     private String verifiedKeyName(String stringRef)
     {
@@ -265,8 +281,9 @@ public final class SQLBlockReader
      * used to identify the termination point of a text block during processing.
      *
      * @param stringRef The string to be checked.
-     * @return true if the string represents the end of a block, false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if the string represents the end of a block, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean isEndOfBlock(String stringRef)
     {
@@ -279,7 +296,9 @@ public final class SQLBlockReader
      * function used throughout the class to build up text content incrementally.
      *
      * @param builder The StringBuilder to which the line will be added.
-     * @param stringRef The line of text to add. @AIGeneratedComment.
+     * @param stringRef The line of text to add.
+     *
+     * @AIGeneratedComment.
      */
     private void addLine(StringBuilder builder, String stringRef)
     {
@@ -299,7 +318,9 @@ public final class SQLBlockReader
      * used while building up the content of a block before it is processed or outputted.
      *
      * @param fileBlockString The StringBuilder representing the current block body.
-     * @param stringRef The line of text to be appended. @AIGeneratedComment.
+     * @param stringRef The line of text to be appended.
+     *
+     * @AIGeneratedComment.
      */
     private void addToBlockBody(StringBuilder fileBlockString, String stringRef)
     {
@@ -313,7 +334,9 @@ public final class SQLBlockReader
      * method is intended to store constants that are used throughout the processing of
      * the blocks.
      *
-     * @param stringRef The constant to be added. @AIGeneratedComment.
+     * @param stringRef The constant to be added.
+     *
+     * @AIGeneratedComment.
      */
     private void addConstant(String stringRef)
     {
@@ -341,7 +364,9 @@ public final class SQLBlockReader
      *
      * @param stringRef The key under which the result is stored.
      * @param stringRef1 The processed string to be added to the result.
-     * @param stringMap The map that stores the results. @AIGeneratedComment.
+     * @param stringMap The map that stores the results.
+     *
+     * @AIGeneratedComment.
      */
     private void addToResult(String stringRef, String stringRef1, Map stringMap)
     {
@@ -360,8 +385,9 @@ public final class SQLBlockReader
      * been processed.
      *
      * @param fileBlockString The StringBuilder containing the block of text.
-     * @param properties The properties that might influence the block's
-     *            ending. @AIGeneratedComment.
+     * @param properties The properties that might influence the block's ending.
+     *
+     * @AIGeneratedComment.
      */
     private void endBlock(StringBuilder fileBlockString, Properties properties)
     {
@@ -383,7 +409,9 @@ public final class SQLBlockReader
      *
      * @param stringRef The string with potential placeholders.
      * @param properties The properties with substitution values.
-     * @return The string after substitutions have been applied. @AIGeneratedComment.
+     * @return The string after substitutions have been applied.
+     *
+     * @AIGeneratedComment.
      */
     private String resolveAnySubstitutions(String stringRef, Properties properties)
     {
@@ -404,7 +432,9 @@ public final class SQLBlockReader
      *
      * @param matcher The regex matcher containing the current match.
      * @param properties The properties containing replacement values.
-     * @return The replacement string. @AIGeneratedComment.
+     * @return The replacement string.
+     *
+     * @AIGeneratedComment.
      */
     private String getReplacement(Matcher matcher, Properties properties)
     {
@@ -432,7 +462,9 @@ public final class SQLBlockReader
      * Reports the current line number being processed. This method is used for logging
      * and error reporting to help identify the location of issues in the source file.
      *
-     * @return The current line number as a string. @AIGeneratedComment.
+     * @return The current line number as a string.
+     *
+     * @AIGeneratedComment.
      */
     private String reportLineNumber()
     {
@@ -446,7 +478,9 @@ public final class SQLBlockReader
      * is used for reporting and debugging purposes to indicate where a block of code
      * starts in a file.
      *
-     * @return The starting line number as a string. @AIGeneratedComment.
+     * @return The starting line number as a string.
+     *
+     * @AIGeneratedComment.
      */
     private String reportBlockStartLineNumber()
     {
@@ -460,8 +494,9 @@ public final class SQLBlockReader
      * typically used for formatting output for logging or debugging purposes.
      *
      * @param object The object to be quoted.
-     * @return A string representation of the object enclosed in
-     *         quotes. @AIGeneratedComment.
+     * @return A string representation of the object enclosed in quotes.
+     *
+     * @AIGeneratedComment.
      */
     public static String quote(Object object)
     {
@@ -488,7 +523,9 @@ public final class SQLBlockReader
      *
      * @param stringRef The string to be evaluated.
      * @return true if the string has content, false if it's null, empty, or only
-     *         whitespace. @AIGeneratedComment.
+     *         whitespace.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean textHasContent(String stringRef)
     {
@@ -502,8 +539,9 @@ public final class SQLBlockReader
      *
      * @param pattern The compiled regex pattern.
      * @param stringRef The string to be checked against the pattern.
-     * @return true if the string matches the pattern, false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if the string matches the pattern, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean matches(Pattern pattern, String stringRef)
     {

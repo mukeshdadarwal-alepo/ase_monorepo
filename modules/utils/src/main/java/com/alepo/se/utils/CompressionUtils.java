@@ -43,7 +43,9 @@ public final class CompressionUtils
      *
      * @param data The byte array to be compressed.
      * @return The resulting compressed byte array.
-     * @throws IOException If an I/O error occurs during compression. @AIGeneratedComment.
+     * @throws IOException If an I/O error occurs during compression.
+     *
+     * @AIGeneratedComment.
      */
     public static byte[] compress(byte[] data) throws IOException
     {
@@ -75,8 +77,9 @@ public final class CompressionUtils
      * @param data The compressed byte array to be decompressed.
      * @return The decompressed byte array.
      * @throws IOException If an I/O error occurs while decompressing.
-     * @throws DataFormatException If the compressed data format is invalid or
-     *             corrupt. @AIGeneratedComment.
+     * @throws DataFormatException If the compressed data format is invalid or corrupt.
+     *
+     * @AIGeneratedComment.
      */
     public static byte[] decompress(byte[] data) throws IOException, DataFormatException
     {

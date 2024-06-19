@@ -34,7 +34,9 @@ public class UserThreadObject
      * Constructs a new UserThreadObject with the specified user. This constructor is used
      * to create a thread-specific context for the user without specifying IP addresses.
      *
-     * @param user The User object to associate with this thread. @AIGeneratedComment.
+     * @param user The User object to associate with this thread.
+     *
+     * @AIGeneratedComment.
      */
     public UserThreadObject(User user)
     {
@@ -48,7 +50,9 @@ public class UserThreadObject
      * information and the user's remote IP address.
      *
      * @param user The User object to associate with this thread.
-     * @param remoteIp The remote IP address of the user. @AIGeneratedComment.
+     * @param remoteIp The remote IP address of the user.
+     *
+     * @AIGeneratedComment.
      */
     public UserThreadObject(User user, String remoteIp)
     {
@@ -65,7 +69,9 @@ public class UserThreadObject
      *
      * @param user The User object to associate with this thread.
      * @param remoteIp The remote IP address of the user.
-     * @param selfcareUserIp The self-care IP address of the user. @AIGeneratedComment.
+     * @param selfcareUserIp The self-care IP address of the user.
+     *
+     * @AIGeneratedComment.
      */
     public UserThreadObject(User user, String remoteIp, String selfcareUserIp)
     {
@@ -80,7 +86,9 @@ public class UserThreadObject
      * information required for processing user actions and managing user state within the
      * application.
      *
-     * @param user The User object to associate with this thread. @AIGeneratedComment.
+     * @param user The User object to associate with this thread.
+     *
+     * @AIGeneratedComment.
      */
     public void setUser(User user)
     {
@@ -92,7 +100,9 @@ public class UserThreadObject
      * Sets the remote IP address of the user. This IP address is used to identify the
      * user's location of access and can be important for security and auditing purposes.
      *
-     * @param remoteIp The remote IP address to set for the user. @AIGeneratedComment.
+     * @param remoteIp The remote IP address to set for the user.
+     *
+     * @AIGeneratedComment.
      */
     public void setRemoteIp(String remoteIp)
     {
@@ -105,7 +115,9 @@ public class UserThreadObject
      * the user is accessing the application and can be used for security logging or
      * analysis.
      *
-     * @return The remote IP address of the user. @AIGeneratedComment.
+     * @return The remote IP address of the user.
+     *
+     * @AIGeneratedComment.
      */
     public String getRemoteIp()
     {
@@ -118,7 +130,9 @@ public class UserThreadObject
      * action or request. This information can be used for auditing, permission checks, or
      * processing the user's action.
      *
-     * @return The ActionRequest associated with this thread. @AIGeneratedComment.
+     * @return The ActionRequest associated with this thread.
+     *
+     * @AIGeneratedComment.
      */
     public ActionRequest getActionRequest()
     {
@@ -132,7 +146,9 @@ public class UserThreadObject
      * activity.
      *
      * @param actionRequest The ActionRequest object representing the user's request or
-     *            action. @AIGeneratedComment.
+     *            action.
+     *
+     * @AIGeneratedComment.
      */
     public void setActionRequest(ActionRequest actionRequest)
     {
@@ -145,7 +161,9 @@ public class UserThreadObject
      * contains user-specific information like user ID, name, permissions, and other
      * relevant user details.
      *
-     * @return The User object associated with this thread. @AIGeneratedComment.
+     * @return The User object associated with this thread.
+     *
+     * @AIGeneratedComment.
      */
     public User getUser()
     {
@@ -170,7 +188,9 @@ public class UserThreadObject
      * address can be used to track user activity or for security purposes within
      * self-care portals.
      *
-     * @return The IP address of the user in the self-care context. @AIGeneratedComment.
+     * @return The IP address of the user in the self-care context.
+     *
+     * @AIGeneratedComment.
      */
     public String getselfcareUserIp()
     {
@@ -183,8 +203,9 @@ public class UserThreadObject
      * used for logging, security checks, or to track user activity within self-care
      * portals.
      *
-     * @param selfcareUserIp The IP address of the user in the self-care
-     *            context. @AIGeneratedComment.
+     * @param selfcareUserIp The IP address of the user in the self-care context.
+     *
+     * @AIGeneratedComment.
      */
     public void setselfcareUserIp(String selfcareUserIp)
     {
@@ -197,7 +218,9 @@ public class UserThreadObject
      * for adapting the user interface and messages to the user's preferred language and
      * region.
      *
-     * @return The Locale object representing the user's locale. @AIGeneratedComment.
+     * @return The Locale object representing the user's locale.
+     *
+     * @AIGeneratedComment.
      */
     public Locale getUserLocale()
     {
@@ -210,7 +233,9 @@ public class UserThreadObject
      * internationalization purposes, such as formatting messages or dates in the user's
      * preferred language and region format.
      *
-     * @param userLocale The locale to set for the user. @AIGeneratedComment.
+     * @param userLocale The locale to set for the user.
+     *
+     * @AIGeneratedComment.
      */
     public void setUserLocale(Locale userLocale)
     {
@@ -223,7 +248,9 @@ public class UserThreadObject
      * logging purposes. This typically includes the user's details, the remote IP
      * address, and other relevant information.
      *
-     * @return A string representation of the UserThreadObject. @AIGeneratedComment.
+     * @return A string representation of the UserThreadObject.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String toString()

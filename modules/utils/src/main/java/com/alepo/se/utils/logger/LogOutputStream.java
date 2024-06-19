@@ -14,7 +14,9 @@ import java.util.logging.Level;
  * allowing for the output to be logged at a specified level instead of being written
  * directly to the standard output. It is particularly useful in scenarios where legacy
  * code writes to System.out or System.err and there is a need to capture this output in
- * the application's logging system. @AIGeneratedComment.
+ * the application's logging system.
+ *
+ * @AIGeneratedComment.
  */
 public class LogOutputStream extends OutputStream
 {
@@ -30,7 +32,9 @@ public class LogOutputStream extends OutputStream
      * level using the provided logger instance.
      * 
      * @param logger the logger instance for logging output.
-     * @param level the initial logging level to be set. @AIGeneratedComment.
+     * @param level the initial logging level to be set.
+     *
+     * @AIGeneratedComment.
      */
     public LogOutputStream(Log logger, Level level)
     {
@@ -45,7 +49,9 @@ public class LogOutputStream extends OutputStream
      * allows for dynamic changes to the logging behavior by switching the logger instance
      * during runtime.
      * 
-     * @param logger the new logger to use for logging output. @AIGeneratedComment.
+     * @param logger the new logger to use for logging output.
+     *
+     * @AIGeneratedComment.
      */
     public void setLogger(Log logger)
     {
@@ -58,7 +64,9 @@ public class LogOutputStream extends OutputStream
      * LogOutputStream. The logger is used to perform actual logging of messages that pass
      * through this stream.
      * 
-     * @return The logger instance currently in use. @AIGeneratedComment.
+     * @return The logger instance currently in use.
+     *
+     * @AIGeneratedComment.
      */
     public Log getLogger()
     {
@@ -70,7 +78,9 @@ public class LogOutputStream extends OutputStream
      * The method setLevel, sets the logging level for this LogOutputStream. Adjusting the
      * level will filter which types of logging messages are allowed to be written.
      * 
-     * @param level the new logging level to set. @AIGeneratedComment.
+     * @param level the new logging level to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setLevel(Level level)
     {
@@ -83,7 +93,9 @@ public class LogOutputStream extends OutputStream
      * The logging level determines which types of logging messages are permitted to be
      * written.
      * 
-     * @return The current logging level. @AIGeneratedComment.
+     * @return The current logging level.
+     *
+     * @AIGeneratedComment.
      */
     public Level getLevel()
     {
@@ -96,7 +108,9 @@ public class LogOutputStream extends OutputStream
      * implements an abstract method from the OutputStream class and is intended for
      * writing a single byte of data.
      * 
-     * @param i the byte to be written. @AIGeneratedComment.
+     * @param i the byte to be written.
+     *
+     * @AIGeneratedComment.
      */
     public void write(int i)
     {
@@ -117,8 +131,9 @@ public class LogOutputStream extends OutputStream
     /**
      * The method flush, ensures that any buffered output data is written out to the
      * underlying output stream. It is typically used to guarantee that all data has been
-     * physically written out and is visible for further processing or
-     * storage. @AIGeneratedComment.
+     * physically written out and is visible for further processing or storage.
+     *
+     * @AIGeneratedComment.
      */
     public void flush()
     {
