@@ -164,13 +164,8 @@ function checkDeleteAllInventory(statusMap) {
 	        }
 		}
        	if(checkedCount >= 1){
-			if(inventoryStatus == '3'){
-				showWhiteList();
-				hideBlackList();
-			}else if(inventoryStatus == '0' || inventoryStatus == '1'){   //for time being status = 1 i.e. Allocated is kept but as these records are freezed, it may not be needed.
-				showBlackList();
-				hideWhiteList();
-			}
+			hideWhiteList();
+            hideBlackList();
 			showDelete();
        		$('#transfer-button').css('display', '');
        	}else{
