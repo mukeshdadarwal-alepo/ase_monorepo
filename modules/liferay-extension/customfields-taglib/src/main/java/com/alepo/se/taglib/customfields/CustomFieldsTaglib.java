@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.taglib.customfields;
 
 import com.alepo.se.administrator.model.CustomFieldsEntity;
@@ -35,26 +32,35 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class CustomFieldsTaglib allows to create custom tag fields which can be used in
- * JSP.
+ * The CustomFieldsTaglib class is a custom JSP tag library for handling the display and
+ * manipulation of custom fields within a JSP page.
+ *
+ * It extends the TagSupport class and implements the TagInf interface to provide a
+ * framework for integrating custom field functionality into JSPs. This class allows for
+ * the dynamic rendering of custom fields based on the entity and record information
+ * provided, and supports role-based access control.
+ *
+ * @AIGeneratedComment.
  * 
+ * @author jitendra.jaware
  */
 @SuppressWarnings("serial")
 public class CustomFieldsTaglib extends TagSupport implements TagInf
 {
 
-    /** The entity. */
     private String entity;
-    /** The record id. */
     private String recordId;
-    /** The logger. */
     private Log logger = LogFactoryUtil.getLog(this.getClass());
 
 
     /**
-     * Sets the entity.
+     * Sets the name of the entity associated with this tag. The entity name specifies the
+     * type of records that the custom fields are related to and is used in rendering the
+     * tag content.
      *
-     * @param entity the new entity
+     * @param entity The name of the entity to associate with this tag.
+     *
+     * @AIGeneratedComment.
      */
     public void setEntity(String entity)
     {
@@ -63,9 +69,12 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
 
 
     /**
-     * Returns the entity.
+     * Gets the name of the entity associated with this tag. The entity name is used to
+     * identify the type of records that the custom fields belong to.
      *
-     * @return the entity
+     * @return The name of the entity associated with this tag.
+     *
+     * @AIGeneratedComment.
      */
     public String getEntity()
     {
@@ -74,9 +83,12 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
 
 
     /**
-     * Returns the record id.
+     * Retrieves the record ID associated with this tag. The record ID is used within the
+     * tag to reference the specific database record for custom fields.
      *
-     * @return the record id
+     * @return The record ID associated with this tag instance.
+     *
+     * @AIGeneratedComment.
      */
     public String getRecordId()
     {
@@ -85,9 +97,13 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
 
 
     /**
-     * Sets the record id.
+     * Sets the record ID associated with this tag. The record ID is used to identify the
+     * specific database record that the custom fields are associated with when rendering
+     * the tag.
      *
-     * @param recordId the new record id
+     * @param recordId The unique identifier of the database record.
+     *
+     * @AIGeneratedComment.
      */
     public void setRecordId(String recordId)
     {
@@ -95,12 +111,18 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.servlet.jsp.tagext.TagSupport#doStartTag()
-     */
     @SuppressWarnings({"unchecked", "rawtypes"})
+    /**
+     * Begins processing of the tag. This method is called at the start of the tag and is
+     * responsible for outputting the tag's content or skipping the body content of the
+     * tag.
+     *
+     * @return An integer indicating whether to evaluate the body content of the tag or to
+     *         skip it.
+     * @throws JspException If an error occurred while processing the start tag.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public int doStartTag() throws JspException
     {
@@ -192,6 +214,17 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
     }
 
 
+    /**
+     * Searches for model classes by a given entity name and returns the associated class
+     * name. This method is typically used to map entity names to their corresponding
+     * model class names as part of the application's data layer abstraction.
+     *
+     * @param entity2 The name of the entity to search for.
+     * @return The class name of the model associated with the given entity name, or null
+     *         if not found.
+     *
+     * @AIGeneratedComment.
+     */
     private String findModelClassesByName(String entity2)
     {
         String fqdnClassName = StringPool.BLANK;
@@ -235,12 +268,20 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
 
 
     /**
-     * Returns the custom element.
+     * Retrieves a custom formatted element based on the provided entity and record value.
+     * This method considers user's role-based access control to determine the visibility
+     * and editability of the custom field within the generated element.
      *
-     * @param entity the entity
-     * @param recordValue the record value
-     * @param request the request
-     * @return the custom element
+     * @param entity The CustomFieldsEntity object containing metadata about the custom
+     *            field.
+     * @param recordValue The current value of the custom field for the given record.
+     * @param request The ServletRequest object providing request information for HTTP
+     *            servlets.
+     * @param roleBasedAccess The RoleBasedAccess object containing the access control
+     *            rules for the current user.
+     * @return A String representing the custom formatted HTML element.
+     *
+     * @AIGeneratedComment.
      */
     private String getCustomElement(CustomFieldsEntity entity, String recordValue, ServletRequest request, RoleBasedAccess roleBasedAccess)
     {

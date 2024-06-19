@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.taglib.core;
 
 import com.alepo.se.taglib.util.RoleBasedAccess;
@@ -19,25 +16,45 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class InputTagHandler extends support to create the custom input tags.
+ * The InputTagHandler class extends the functionality of AlepoInputTag to handle dynamic
+ * attributes.
+ *
+ * This class is designed to handle input tags within JSP pages that require custom
+ * behavior. It implements the DynamicAttributes interface, allowing the tag to accept
+ * additional attributes at runtime. The class provides mechanisms to manage these
+ * attributes and integrate them with the standard input tag processing.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class InputTagHandler extends AlepoInputTag implements DynamicAttributes
 {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = 1L;
-    /** The tag attributes. */
+    /**
+     * A map to store the attributes of the custom JSP tag. This map holds the dynamic
+     * attributes set by the user on the custom tag, which are not predetermined in the
+     * TLD. It allows the tag to handle any additional attributes provided at runtime.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
-    /** The _logger. */
     Log _logger = LogFactoryUtil.getLog(InputTagHandler.class);
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.servlet.jsp.tagext.TagSupport#doStartTag()
+    /**
+     * Processes the start tag for this instance of the custom JSP tag. The method is
+     * invoked by the JSP page's servlet to perform the tag's main processing logic. It
+     * may involve setting up required resources or state before the tag's body is
+     * processed.
+     *
+     * @return An integer constant indicating how to proceed with the JSP processing. It
+     *         can be Tag.SKIP_BODY to skip the tag's body or Tag.EVAL_BODY_INCLUDE to
+     *         process the tag's body.
+     * @throws JspException If an error occurs during the start tag processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public int doStartTag() throws JspException
@@ -97,11 +114,18 @@ public class InputTagHandler extends AlepoInputTag implements DynamicAttributes
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.
-     * String, java.lang.String, java.lang.Object)
+    /**
+     * Sets a dynamic attribute defined by the user in the custom JSP tag. This method
+     * allows the tag to accept any attribute by storing it in a map, typically used for
+     * rendering HTML tag attributes.
+     *
+     * @param arg0 The namespace URI for the dynamic attribute, which can be null if the
+     *            attribute has no namespace.
+     * @param localName The local name of the dynamic attribute (without prefix or URI).
+     * @param value The value of the dynamic attribute to be set on the tag.
+     * @throws JspException If an error occurs while setting the dynamic attribute.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void setDynamicAttribute(String arg0, String localName, Object value) throws JspException

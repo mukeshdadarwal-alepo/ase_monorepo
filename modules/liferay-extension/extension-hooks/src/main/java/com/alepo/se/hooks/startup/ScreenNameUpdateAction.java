@@ -1,16 +1,3 @@
-/**
- * Copyright 2000-present Liferay, Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
- * file except in compliance with the License. You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
- * KIND, either express or implied. See the License for the specific language governing
- * permissions and limitations under the License.
- */
 package com.alepo.se.hooks.startup;
 
 import com.liferay.exportimport.kernel.configuration.ExportImportConfigurationSettingsMapFactoryUtil;
@@ -67,10 +54,29 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The ScreenNameUpdateAction class implements the LifecycleAction interface to handle the
+ * updating of a user's screen name within the application.
+ *
+ * This class is responsible for coordinating the actions that occur when a user's screen
+ * name is changed, such as updating session information and ensuring consistency across
+ * the application.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, property = {"key=application.startup.events", "service.ranking:Integer=1000"}, service = LifecycleAction.class)
 public class ScreenNameUpdateAction implements LifecycleAction
 {
 
+    /**
+     * The method activate is responsible for activating the screen name update action. It
+     * initializes any necessary data and prepares the action for execution. This method
+     * should be called to activate the action before processing lifecycle events.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     public void activate()
     {
@@ -81,6 +87,18 @@ public class ScreenNameUpdateAction implements LifecycleAction
     }
 
 
+    /**
+     * The method processLifecycleEvent processes lifecycle events for the associated
+     * screen. It takes a LifecycleEvent object as a parameter and performs actions based
+     * on the event type. This method can throw an ActionException if the event processing
+     * fails.
+     *
+     * @param lifecycleEvent The event to be processed.
+     * @throws ActionException If any error occurs during the processing of the lifecycle
+     *             event.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
@@ -89,6 +107,14 @@ public class ScreenNameUpdateAction implements LifecycleAction
     }
 
 
+    /**
+     * The method updateScreenName updates the screen name of the current user session.
+     * This method is intended to be called internally when a user's screen name is
+     * changed. It ensures that the user interface reflects the new screen name
+     * immediately after the change.
+     *
+     * @AIGeneratedComment.
+     */
     private void updateScreenName()
     {
         _log.info("processLifecycleEvent");

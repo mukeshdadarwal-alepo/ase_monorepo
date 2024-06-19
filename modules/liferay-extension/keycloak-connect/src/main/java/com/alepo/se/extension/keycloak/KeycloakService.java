@@ -10,6 +10,17 @@ import org.keycloak.admin.client.Keycloak;
 import org.keycloak.common.VerificationException;
 
 
+/**
+ * The KeycloakService interface defines the contract for services that interact with the
+ * Keycloak authentication server.
+ *
+ * It provides methods for various authentication and authorization operations such as
+ * user login, token generation, and access control. Implementations of this interface
+ * would typically encapsulate the Keycloak REST API calls and provide a higher-level
+ * service layer for other components of the application to use.
+ *
+ * @AIGeneratedComment.
+ */
 public interface KeycloakService
 {
 

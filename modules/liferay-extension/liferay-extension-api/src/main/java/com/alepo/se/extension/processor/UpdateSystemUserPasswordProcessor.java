@@ -14,16 +14,53 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The UpdateSystemUserPasswordProcessor class is responsible for processing requests
+ * related to updating system user passwords. It extends the RequestProcessorAbstract
+ * class, leveraging its functionalities for request handling and delegating specific
+ * tasks to specialized methods.
+ *
+ * This class ensures that password update operations are executed securely and in
+ * accordance with the system's policies, providing a robust mechanism for user password
+ * management.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class UpdateSystemUserPasswordProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for the UpdateSystemUserPasswordProcessor class. Initializes a new
+     * instance of the processor which is responsible for handling system user password
+     * updates. It ensures that all necessary resources and configurations are properly
+     * set up.
+     *
+     * @throws AlepoCustomException if there is a failure during initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public UpdateSystemUserPasswordProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Handles the incoming request for password update operations. This method acts as an
+     * entry point for password change requests and delegates the processing to the
+     * appropriate method.
+     *
+     * @param ctx The delegate context containing environmental data and the details of
+     *            the request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -43,6 +80,20 @@ public class UpdateSystemUserPasswordProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes a change password request for a given user. This method updates the
+     * user's password in the system and ensures that the new password adheres to the
+     * defined security policies. It also handles any exceptions that may arise during the
+     * update process and encapsulates the result in a DelegateResponse object.
+     *
+     * @param ctx The delegate context containing environmental data for the request.
+     * @param user The user object whose password is to be changed.
+     * @param response The initial delegate response object which may be updated with the
+     *            result of the operation.
+     * @throws Exception if there are issues processing the change password request.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse processChangePassword(DelegateContext ctx, User user, DelegateResponse response) throws Exception
     {
         boolean passwordReset = false;

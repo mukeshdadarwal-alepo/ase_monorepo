@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.hooks.login;
 
 import com.alepo.se.administrator.utils.CustomSession;
@@ -40,12 +37,28 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class LoginEventTracker is used to track the login events of system users.
+ * The LoginEventTracker class, implements the LifecycleAction interface to track and
+ * respond to user login lifecycle events within an application.
+ *
+ * This class provides methods to handle the initialization, activation, and processing of
+ * lifecycle events, ensuring that login events are tracked and managed effectively. It is
+ * typically used in web applications to manage user sessions and authentication states.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(immediate = true, property = {"key=login.events.post", "service.ranking:Integer=1000"}, service = LifecycleAction.class)
 public class LoginEventTracker implements LifecycleAction
 {
 
+    /**
+     * The method activate, initializes and prepares the LoginEventTracker for operation.
+     * This method is typically called when the application is starting up and ensures
+     * that the tracker is ready to process events.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     public void activate()
     {
@@ -56,6 +69,19 @@ public class LoginEventTracker implements LifecycleAction
     }
 
 
+    /**
+     * The method processLifecycleEvent, handles the various lifecycle events triggered
+     * during a user's session. This method is responsible for executing specific actions
+     * based on the type of lifecycle event received, such as user login, logout, or
+     * session timeout.
+     *
+     * @param lifecycleEvent The LifecycleEvent object that encapsulates information about
+     *            the event that occurred.
+     * @throws ActionException If an error occurs during the processing of the lifecycle
+     *             event.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
@@ -67,6 +93,19 @@ public class LoginEventTracker implements LifecycleAction
     }
 
 
+    /**
+     * The method run, processes the HTTP request and generates an appropriate HTTP
+     * response. This method acts as the main entry point for handling login events. It
+     * extracts user credentials from the request, performs authentication, and constructs
+     * a response based on the outcome of the authentication process.
+     *
+     * @param request The HttpServletRequest object that contains the request the client
+     *            has made of the servlet.
+     * @param response The HttpServletResponse object that contains the response the
+     *            servlet sends to the client.
+     *
+     * @AIGeneratedComment.
+     */
     public void run(HttpServletRequest request, HttpServletResponse response)
     {
         try
@@ -164,6 +203,5 @@ public class LoginEventTracker implements LifecycleAction
         }
     }
 
-    /**  */
     private static final Log _log = LogFactoryUtil.getLog(LoginEventTracker.class);
 }

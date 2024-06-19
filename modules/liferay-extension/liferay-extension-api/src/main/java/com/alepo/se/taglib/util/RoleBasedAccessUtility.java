@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.taglib.util;
 
 import com.alepo.se.extension.model.RoleMapping;
@@ -29,21 +26,29 @@ import java.util.stream.Collectors;
 
 
 /**
- * The class RoleBasedAccessUtility allows role based access and is responsible for
- * restricting system access to authorized users.
+ * The RoleBasedAccessUtility class provides utilities for role-based access control.
  *
+ * This class includes methods to retrieve role information, such as role lists and
+ * mappings, which are essential for managing user permissions and access within the
+ * system. It follows the singleton design pattern to ensure consistent role management.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public final class RoleBasedAccessUtility
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(RoleBasedAccessUtility.class);
-    /** The role based access utility. */
     private static RoleBasedAccessUtility roleBasedAccessUtility = null;
 
 
     /**
-     * Instantiates a new role based access utility.
+     * Private constructor for RoleBasedAccessUtility. This constructor is private to
+     * prevent instantiation of the utility class from outside, enforcing the singleton
+     * pattern.
+     *
+     * @AIGeneratedComment.
      */
     private RoleBasedAccessUtility()
     {
@@ -51,9 +56,13 @@ public final class RoleBasedAccessUtility
 
 
     /**
-     * Returns the single instance of role based access utility.
+     * Provides the singleton instance of the RoleBasedAccessUtility class. This method
+     * ensures that only one instance of the utility class is used throughout the
+     * application, following the singleton design pattern.
      *
-     * @return single instance of RoleBasedAccessUtility
+     * @return The single instance of RoleBasedAccessUtility.
+     *
+     * @AIGeneratedComment.
      */
     public static RoleBasedAccessUtility getInstance()
     {
@@ -66,12 +75,16 @@ public final class RoleBasedAccessUtility
 
 
     /**
-     * Returns the role map based on map and portlet name variable.
+     * Enhances an existing role map with additional roles based on the specified portlet.
+     * This method may alter the input roleMap by adding roles that are specific to the
+     * given portlet.
      *
-     * @param roleMap the role map
-     * @param portletNameVar the portlet name var
-     * @return the role map
-     * @throws Exception the exception
+     * @param roleMap The original map of role IDs to role names.
+     * @param portletNameVar The name of the portlet for which roles are to be added.
+     * @return An updated map including roles relevant to the specified portlet.
+     * @throws Exception if there is an error during the update process.
+     *
+     * @AIGeneratedComment.
      */
     @Deprecated
     public Map<Long, String> getRoleMap(Map<Long, String> roleMap, String portletNameVar) throws Exception
@@ -109,10 +122,12 @@ public final class RoleBasedAccessUtility
 
 
     /**
-     * Returns the role map.
+     * Gathers a map of all role IDs to their names. This is a general-purpose method used
+     * to get a quick lookup for roles across the system.
      *
-     * @return the role map
-     * @throws Exception the exception
+     * @return A Map with role IDs as keys and role names as values.
+     *
+     * @AIGeneratedComment.
      */
     public Map<Long, String> getRoleMap()
     {
@@ -121,10 +136,13 @@ public final class RoleBasedAccessUtility
 
 
     /**
-     * Returns the system admin role map.
+     * Obtains a map of system admin role IDs to their respective role names. Utilized for
+     * converting role IDs to names within the scope of system administrators.
      *
-     * @return the system admin role map
-     * @throws Exception the exception
+     * @return A Map with role IDs as keys and their corresponding role names as values.
+     * @throws Exception if a problem occurs during data retrieval or map creation.
+     *
+     * @AIGeneratedComment.
      */
     public Map<Long, String> getSystemAdminRoleMap() throws Exception
     {
@@ -134,10 +152,14 @@ public final class RoleBasedAccessUtility
 
 
     /**
-     * Returns the affiliate admin role map.
+     * Acquires a mapping of affiliate admin role IDs to their names. This method assists
+     * in translating role IDs into human-readable names, specifically for affiliate admin
+     * roles.
      *
-     * @return the affiliate admin role map
-     * @throws Exception the exception
+     * @return A Map with role IDs as keys and role names as values.
+     * @throws Exception if there is an issue retrieving the data or constructing the map.
+     *
+     * @AIGeneratedComment.
      */
     public Map<Long, String> getAffiliateAdminRoleMap() throws Exception
     {
@@ -146,6 +168,16 @@ public final class RoleBasedAccessUtility
     }
 
 
+    /**
+     * Fetches a mapping of affiliate admin role names to their corresponding IDs. This
+     * method is useful for resolving role names to their database IDs in the context of
+     * affiliate administrator roles.
+     *
+     * @return A Map with role names as keys and their corresponding IDs as values.
+     * @throws Exception if there is an error during database access or map construction.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, Long> getAffiliateAdminRoleIdNameMap() throws Exception
     {
         return getRoleList().stream().filter(role -> role.getSubtype().equalsIgnoreCase("Affiliate Admin"))
@@ -154,10 +186,13 @@ public final class RoleBasedAccessUtility
 
 
     /**
-     * Returns the role list.
+     * Retrieves a list of all roles available in the system. This method is typically
+     * used to display roles in user interfaces or for performing role-based access
+     * checks.
      *
-     * @return the role list
-     * @throws Exception the exception
+     * @return A list of Role objects representing all the roles.
+     *
+     * @AIGeneratedComment.
      */
     public List<Role> getRoleList()
     {
@@ -176,12 +211,17 @@ public final class RoleBasedAccessUtility
     }
 
 
-    /**
-     * Returns the liferay roles.
-     *
-     * @return the liferay roles
-     */
     @SuppressWarnings({"unchecked", "rawtypes"})
+    /**
+     * Retrieves a list of role IDs for roles within the Liferay platform. This method is
+     * used to obtain a list of all role IDs, which can be used for role checks,
+     * assignments, or other operations that require role identification through IDs
+     * rather than names.
+     *
+     * @return A list of role IDs for Liferay roles.
+     *
+     * @AIGeneratedComment.
+     */
     @Deprecated
     public List<Long> getLiferayRoles()
     {
@@ -208,9 +248,14 @@ public final class RoleBasedAccessUtility
 
 
     /**
-     * Returns the liferay role map.
+     * Retrieves a map of Liferay roles with their names and descriptions. This method is
+     * used to provide a list of roles within the Liferay platform for administrative or
+     * display purposes. The map's keys are the role names, and the values are
+     * descriptions of the roles.
      *
-     * @return the liferay roles map
+     * @return A map containing role names as keys and their descriptions as values.
+     *
+     * @AIGeneratedComment.
      */
     @Deprecated
     public Map<String, String> getLiferayRolesMap()
@@ -233,10 +278,15 @@ public final class RoleBasedAccessUtility
 
 
     /**
-     * Returns the end customer role.
+     * Retrieves the role name of the end customer associated with the current context or
+     * session. This method is used to identify the role of the end user to enforce
+     * role-based access control or to tailor the user experience based on the user's
+     * role.
      *
-     * @return the end customer role
-     * @throws Exception the exception
+     * @return The role name of the end customer.
+     * @throws Exception if there is an issue retrieving the role name.
+     *
+     * @AIGeneratedComment.
      */
     @Deprecated
     public String getEndCustomerRole() throws Exception
@@ -258,10 +308,15 @@ public final class RoleBasedAccessUtility
 
 
     /**
-     * Returns the end customer user id.
+     * Retrieves the user ID of the end customer associated with the current context or
+     * session. This method is typically used in scenarios where it is necessary to
+     * identify the end user to apply business logic or perform operations specific to
+     * that user.
      *
-     * @return the end customer user id
-     * @throws Exception the exception
+     * @return The user ID of the end customer.
+     * @throws Exception if there is an issue retrieving the user ID.
+     *
+     * @AIGeneratedComment.
      */
     @Deprecated
     public String getEndCustomerUserId() throws Exception
@@ -271,10 +326,15 @@ public final class RoleBasedAccessUtility
 
 
     /**
-     * Returns the role id based on name.
+     * Retrieves the ID of the role specified by the roleName. This method looks up the
+     * role in the system and returns the unique ID associated with that role. It is
+     * commonly used to convert role names to their corresponding IDs for database
+     * operations or role checks.
      *
-     * @param roleName the role name
-     * @return the role id by name
+     * @param roleName The name of the role whose ID is being retrieved.
+     * @return The ID of the role, or throws an exception if the role does not exist.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public long getRoleIdByName(String roleName)
@@ -294,10 +354,14 @@ public final class RoleBasedAccessUtility
 
 
     /**
-     * Returns the system roles.
+     * Retrieves a map of all system roles available within the application. The map's
+     * keys are the role names, and the values are the corresponding unique role IDs. This
+     * method is typically used to get a comprehensive view of all roles for management or
+     * administrative purposes.
      *
-     * @return the system roles
-     * @throws Exception the exception
+     * @return A map of all system role names to their corresponding role IDs.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, Long> getSystemRoles()
     {
@@ -308,12 +372,16 @@ public final class RoleBasedAccessUtility
 
 
     /**
-     * Returns the child role based on parent role.
+     * Populates the provided map with child roles associated with the given parentRole.
+     * This method is used to determine hierarchical role relationships, where a parent
+     * role encompasses multiple child roles with more specific permissions. The
+     * systemAdminRoleMap is updated to reflect these child roles.
      *
-     * @param parentRole the parent role
-     * @param systemAdminRoleMap the system admin role map
-     * @return the child role by parent role
-     * @throws Exception the exception
+     * @param parentRole The name of the parent role.
+     * @param systemAdminRoleMap The map to be updated with child role information.
+     * @throws Exception if there is an issue determining the child roles.
+     *
+     * @AIGeneratedComment.
      */
     public void getChildRoleByParentRole(String parentRole, Map<String, Long> systemAdminRoleMap) throws Exception
     {
@@ -339,12 +407,16 @@ public final class RoleBasedAccessUtility
 
 
     /**
-     * Returns the parent role based on child role.
+     * Populates the provided map with parent roles associated with the given childRole.
+     * This method is used to determine hierarchical role relationships, where a child
+     * role is a subset of permissions within a parent role. The systemAdminRoleMap is
+     * updated to include these relationships.
      *
-     * @param childRole the child role
-     * @param systemAdminRoleMap the system admin role map
-     * @return the parent role by child role
-     * @throws Exception the exception
+     * @param childRole The name of the child role.
+     * @param systemAdminRoleMap The map to be updated with parent role information.
+     * @throws Exception if there is an issue determining the parent roles.
+     *
+     * @AIGeneratedComment.
      */
     public void getParentRoleByChildRole(String childRole, Map<String, Long> systemAdminRoleMap) throws Exception
     {
@@ -363,12 +435,18 @@ public final class RoleBasedAccessUtility
 
 
     /**
-     * Returns the application role map.
+     * Retrieves a map of application roles associated with the specified user ID. The
+     * map's keys are role names, and the values are the corresponding role IDs. This
+     * method is typically used to quickly look up the role IDs based on role names for a
+     * given user.
      *
-     * @param liferayUserId the liferay user id
-     * @return the application role map
-     * @throws PortalException
-     * @throws Exception the exception
+     * @param liferayUserId The ID of the user whose application roles are being
+     *            retrieved.
+     * @return A map of role names to role IDs for the specified user.
+     * @throws PortalException if there is an issue accessing the user's application
+     *             roles.
+     *
+     * @AIGeneratedComment.
      */
     @Deprecated
     public Map<String, Long> getApplicationRoleMap(long liferayUserId) throws PortalException
@@ -403,12 +481,16 @@ public final class RoleBasedAccessUtility
 
 
     /**
-     * Checks for role.
+     * Checks if the specified user has the role with the given roleName. This method
+     * queries the user's roles and compares them against the provided roleName to
+     * determine if the user has been granted the specified role.
      *
-     * @param roleName the role name
-     * @param liferayUserId the liferay user id
-     * @return true, if successful
-     * @throws PortalException
+     * @param roleName The name of the role to check.
+     * @param liferayUserId The ID of the user whose roles are being checked.
+     * @return true if the user has the role, false otherwise.
+     * @throws PortalException if there is an issue accessing the user's role information.
+     *
+     * @AIGeneratedComment.
      */
     public boolean hasRole(String roleName, long liferayUserId) throws PortalException
     {
@@ -421,12 +503,4 @@ public final class RoleBasedAccessUtility
         }
         return false;
     }
-    /*
-     * public boolean hasAffiliateAdminTypeRole(long liferayUserId) throws Exception {
-     * User user = UserLocalServiceUtil.getUser(liferayUserId); List<Role> roles =
-     * user.getRoles(); for (Role role : roles) { if
-     * (role.getName().toUpperCase().contains("ADMIN") &&
-     * role.getSubtype().equalsIgnoreCase("Affiliate Admin")) return true; } return false;
-     * }
-     */
 }

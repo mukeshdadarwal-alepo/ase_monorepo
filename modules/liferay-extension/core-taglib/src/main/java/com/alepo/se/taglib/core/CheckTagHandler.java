@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.taglib.core;
 
 import java.util.HashMap;
@@ -19,28 +16,44 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 /**
- * The class CheckTagHandler extends Alepo input tag to check the tags and implements
- * dynamic tag attributes to get the value.
+ * Represents a custom tag handler for processing 'check' input tags within JSP pages.
+ *
+ * The CheckTagHandler extends the functionality of AlepoInputTag to provide additional
+ * support for handling the 'checked' attribute dynamically. It also implements the
+ * DynamicAttributes interface to allow for arbitrary HTML attributes to be passed to the
+ * tag at runtime.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class CheckTagHandler extends AlepoInputTag implements DynamicAttributes
 {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = 1L;
-    /** The checked. */
     private String checked;
-    /** The tag attributes. */
+    /**
+     * A map to hold the dynamic attributes set on the CheckTagHandler. This map stores
+     * additional attributes that are not statically defined in the tag class, allowing
+     * for a more flexible and dynamic JSP tag.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
-    /** The _logger. */
     Log _logger = LogFactoryUtil.getLog(CheckTagHandler.class);
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.servlet.jsp.tagext.TagSupport#doStartTag()
+    /**
+     * Processes the start tag for this instance of the CheckTagHandler. This method is
+     * called when the JSP engine encounters the start tag of the associated tag. It
+     * controls the processing of the tag's body (if any) and can manipulate the JSP
+     * output.
+     *
+     * @return An integer constant indicating how to proceed with the body content of the
+     *         tag. SKIP_BODY to skip the body or EVAL_BODY_INCLUDE to evaluate it.
+     * @throws JspException If an error occurs during processing the tag.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public int doStartTag() throws JspException
@@ -124,9 +137,13 @@ public class CheckTagHandler extends AlepoInputTag implements DynamicAttributes
 
 
     /**
-     * Returns the checked.
+     * Returns the current state of the 'checked' attribute of the CheckTagHandler. This
+     * method can be used to retrieve the value set by setChecked(String checked) or to
+     * determine the initial state of the tag.
      *
-     * @return the checked
+     * @return The string representing the checked state of the tag.
+     *
+     * @AIGeneratedComment.
      */
     public String getChecked()
     {
@@ -135,9 +152,14 @@ public class CheckTagHandler extends AlepoInputTag implements DynamicAttributes
 
 
     /**
-     * Sets the checked.
+     * Sets the 'checked' attribute of the CheckTagHandler. This method allows the
+     * developer to programmatically control whether the tag should be rendered as checked
+     * or not, typically based on some business logic or condition.
      *
-     * @param checked the new checked
+     * @param checked The string value representing the checked state; usually 'checked'
+     *            or 'true' to indicate a checked state.
+     *
+     * @AIGeneratedComment.
      */
     public void setChecked(String checked)
     {
@@ -145,12 +167,18 @@ public class CheckTagHandler extends AlepoInputTag implements DynamicAttributes
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String,
-     * java.lang.String, java.lang.Object)
+    /**
+     * Sets a dynamic attribute to the tag, allowing additional HTML attributes to be set
+     * on the tag. This method is part of the DynamicAttributes interface and allows for a
+     * flexible tag structure.
+     *
+     * @param arg0 The namespace URI of the attribute, which is ignored as it's not
+     *            relevant for HTML attributes.
+     * @param localName The local name of the attribute (i.e., without namespace prefix).
+     * @param value The value to be assigned to the attribute.
+     * @throws JspException If an error occurs while setting the dynamic attribute.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void setDynamicAttribute(String arg0, String localName, Object value) throws JspException
@@ -160,9 +188,14 @@ public class CheckTagHandler extends AlepoInputTag implements DynamicAttributes
 
 
     /**
-     * Returns the checked string.
+     * Retrieves a string indicating the checked state of the tag. This method is used
+     * internally to determine the value that should be output for the 'checked' attribute
+     * of an input tag when the tag is rendered.
      *
-     * @return the checked string
+     * @return A string that is either 'checked' if the CheckTagHandler's state is marked
+     *         as checked, or an empty string if it is not checked.
+     *
+     * @AIGeneratedComment.
      */
     private String getCheckedString()
     {

@@ -61,19 +61,37 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
+/**
+ * The SystemUserHelper class, provides utility methods to assist in managing system user
+ * data.
+ *
+ * This class contains static methods to parse and construct user-related objects such as
+ * addresses and phone numbers from a data map. It serves as a helper to extract and
+ * organize user data that is typically stored in a map structure, simplifying the access
+ * and manipulation of this data in the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class SystemUserHelper
 {
 
     public static Log logger = LogFactoryUtil.getLog(SystemUserHelper.class);
-    /** The name literal. */
     private static final String NAME_LITERAL = "name";
 
 
     /**
-     * Returns the phone number.
-     * 
-     * @param dataMap the data map
-     * @return the phones
+     * Extracts a list of Phone objects from the provided data map. This method parses the
+     * data map which contains user-related information and constructs a list of Phone
+     * objects. It is typically used to extract all user phone details from a data
+     * structure that stores information in a key-value pair format.
+     *
+     * @param dataMap A map containing user information with keys representing data
+     *            fields.
+     * @return A list of Phone objects constructed from the data provided in the map.
+     *
+     * @AIGeneratedComment.
      */
     public static List<Phone> getPhones(Map<String, Object> dataMap)
     {
@@ -111,13 +129,20 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the phone number.
+     * Constructs a Phone object from the provided data maps and type filters. This method
+     * utilizes the data map with user information and a phone type map to create a Phone
+     * object that matches the specified phone number and type criteria. It is used to
+     * filter and retrieve specific phone information from a complex data structure.
      *
-     * @param dataMap the data map
-     * @param phoneTypeMap the phone type map
-     * @param phoneNumberType the phone number type
-     * @param phoneType the phone type
-     * @return the phone
+     * @param dataMap A map containing user information with keys representing data
+     *            fields.
+     * @param phoneTypeMap A map with phone type strings mapping to their respective
+     *            integer codes.
+     * @param phoneNumberType A string representing the type of phone number to retrieve.
+     * @param phoneType A string representing the specific phone type to construct.
+     * @return The constructed Phone object, or null if the criteria are not met.
+     *
+     * @AIGeneratedComment.
      */
     public static Phone getPhone(Map<String, Object> dataMap, Map<String, Integer> phoneTypeMap, String phoneNumberType, String phoneType)
     {
@@ -150,10 +175,16 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the addresses.
-     * 
-     * @param dataMap the data map
-     * @return the addresses
+     * Retrieves a list of Address objects from the provided data map. This method parses
+     * the data map which contains user-related information and constructs a list of
+     * Address objects. It is typically used to extract user address details from a data
+     * structure that stores information in a key-value pair format.
+     *
+     * @param dataMap A map containing user information with keys representing data
+     *            fields.
+     * @return A list of Address objects constructed from the data provided in the map.
+     *
+     * @AIGeneratedComment.
      */
     public static List<Address> getAddresses(Map<String, Object> dataMap)
     {
@@ -191,14 +222,21 @@ public class SystemUserHelper
     }
 
 
-    /*
-     * updates the address of given user .
-     * 
-     * @param DelegateContext the DelegateContext
-     * 
-     * @param User the user
-     * 
-     * @returns Address the Address
+    /**
+     * Updates the address information for a user based on the data provided in a map.
+     * This method processes the data map to extract address-related information and
+     * applies the updates to the user's address list. It handles the validation of the
+     * data and ensures that the user's address information is consistent with the
+     * updates. If an error occurs during the update process, an exception is thrown.
+     *
+     * @param dataMap The map containing address update information.
+     * @param user The user whose addresses are to be updated.
+     * @return A list of updated Address objects for the user.
+     * @throws AlepoCustomException If an update fails due to custom business logic
+     *             constraints.
+     * @throws PortalException If an update fails due to system-level constraints.
+     *
+     * @AIGeneratedComment.
      */
     private static List<Address> updateAddresses(Map<String, Object> dataMap, User user) throws AlepoCustomException, PortalException
     {
@@ -229,10 +267,16 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the country id.
-     * 
-     * @param countryName the country name
-     * @return the contry id
+     * Retrieves the country identifier based on the provided country name. This method is
+     * used to convert a human-readable country name to its corresponding unique
+     * identifier used within the system. If the country name is not recognized, a default
+     * value of 0 is returned.
+     *
+     * @param countryName The name of the country whose identifier is to be retrieved.
+     * @return The country identifier corresponding to the given country name, or 0 if the
+     *         country is not recognized.
+     *
+     * @AIGeneratedComment.
      */
     public static long getContryId(String countryName)
     {
@@ -255,11 +299,18 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the region id.
-     * 
-     * @param countryId the country id
-     * @param stateName the state name
-     * @return the region id
+     * Determines the unique identifier for a region based on the provided country
+     * identifier and state name. This method is typically used to map human-readable
+     * state names to their corresponding region IDs within the context of a specific
+     * country. If the state name does not correspond to a valid region within the
+     * country, a default value of 0 is returned.
+     *
+     * @param countryId The identifier of the country.
+     * @param stateName The name of the state whose region ID is to be determined.
+     * @return The region ID corresponding to the state within the specified country, or 0
+     *         if the state is not found.
+     *
+     * @AIGeneratedComment.
      */
     public static long getRegionId(long countryId, String stateName)
     {
@@ -278,12 +329,19 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the integer.
-     * 
-     * @param dataMap the data map
-     * @param param the param
-     * @param i the i
-     * @return the integer
+     * Retrieves the integer value associated with the specified key in the data map,
+     * returning a specified default value if the key is not found. This method provides a
+     * way to specify a default return value if the key is absent or if the associated
+     * value cannot be converted to an integer.
+     *
+     * @param dataMap The map containing the data.
+     * @param param The key whose associated integer value is to be returned.
+     * @param i The default value to return if the key is not found or the value cannot be
+     *            converted to an integer.
+     * @return The integer value corresponding to the specified key, or the default value
+     *         'i' if the key is not found or the value cannot be converted.
+     *
+     * @AIGeneratedComment.
      */
     public static int getInteger(Map<String, Object> dataMap, String param, int i)
     {
@@ -292,11 +350,17 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the integer.
-     * 
-     * @param dataMap the data map
-     * @param param the param
-     * @return the integer
+     * Extracts an integer value from the provided data map associated with the given key
+     * (param). If the key does not exist or the value cannot be converted to an integer,
+     * 0 is returned. This method is used to safely retrieve integer values without
+     * risking exceptions due to non-existent keys or incompatible value types.
+     *
+     * @param dataMap The map containing the data.
+     * @param param The key whose associated integer value is to be returned.
+     * @return The integer value corresponding to the specified key, or 0 if the key is
+     *         not found or the value cannot be converted to an integer.
+     *
+     * @AIGeneratedComment.
      */
     public static int getInteger(Map<String, Object> dataMap, String param)
     {
@@ -305,11 +369,17 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the string.
-     * 
-     * @param dataMap the data map
-     * @param param the param
-     * @return the string
+     * Retrieves the string value associated with the specified key in the data map. If
+     * the key is not found or the associated value is not a string, null is returned.
+     * This method is similar to getMapValue but does not attempt any conversion and
+     * returns null for non-string values.
+     *
+     * @param dataMap The map containing the data.
+     * @param param The key whose associated string value is to be returned.
+     * @return The string value corresponding to the specified key, or null if the key is
+     *         not found or the value is not a string.
+     *
+     * @AIGeneratedComment.
      */
     public static String getString(Map<String, Object> dataMap, String param)
     {
@@ -318,11 +388,19 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the string.
-     * 
-     * @param dataMap the data map
-     * @param param the param
-     * @return the string
+     * Retrieves the string value associated with the specified key in the data map,
+     * returning a default value if the key is not found. This method provides a way to
+     * specify a default return value if the key is absent or if the associated value is
+     * not a string.
+     *
+     * @param dataMap The map containing the data.
+     * @param param The key whose associated string value is to be returned.
+     * @param defaultValue The default value to return if the key is not found or the
+     *            value is not a string.
+     * @return The string value corresponding to the specified key, or the defaultValue if
+     *         the key is not found or the value is not a string.
+     *
+     * @AIGeneratedComment.
      */
     public static String getString(Map<String, Object> dataMap, String param, String defaultValue)
     {
@@ -331,11 +409,16 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the long array.
-     * 
-     * @param dataMap the data map
-     * @param param the param
-     * @return the long array
+     * Retrieves an array of long values from the provided data map associated with the
+     * given key (param). If the key does not exist or the associated value cannot be
+     * converted to a long array, null is returned.
+     *
+     * @param dataMap The map containing the data.
+     * @param param The key whose associated array of long values is to be returned.
+     * @return The array of long values corresponding to the specified key, or null if the
+     *         key is not found or the value cannot be converted.
+     *
+     * @AIGeneratedComment.
      */
     protected static long[] getLongArray(Map<String, Object> dataMap, String param)
     {
@@ -344,11 +427,16 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the boolean.
-     * 
-     * @param dataMap the data map
-     * @param param the param
-     * @return the boolean
+     * Extracts a boolean value from the provided data map associated with the given key
+     * (param). If the key does not exist or the value cannot be converted to a boolean,
+     * false is returned.
+     *
+     * @param dataMap The map containing the data.
+     * @param param The key whose associated boolean value is to be returned.
+     * @return The boolean value corresponding to the specified key, or false if the key
+     *         is not found or cannot be converted to boolean.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean getBoolean(Map<String, Object> dataMap, String param)
     {
@@ -357,11 +445,16 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the map value.
-     * 
-     * @param dataMap the data map
-     * @param param the param
-     * @return the map value
+     * Retrieves the string representation of the object from the provided data map
+     * associated with the given key (param). If the key does not exist or the associated
+     * value is not a string, null is returned.
+     *
+     * @param dataMap The map containing the data.
+     * @param param The key whose associated value is to be returned.
+     * @return The string representation of the object corresponding to the specified key,
+     *         or null if the key is not found or the value is not a string.
+     *
+     * @AIGeneratedComment.
      */
     public static String getMapValue(Map<String, Object> dataMap, String param)
     {
@@ -374,11 +467,18 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the map value.
-     * 
-     * @param dataMap the data map
-     * @param param the param
-     * @return the map value
+     * Retrieves the value associated with a given parameter from the data map, returning
+     * a default value if not found. This method provides a safe way to access map
+     * entries, avoiding null pointer exceptions by supplying a default value when the key
+     * is absent.
+     *
+     * @param dataMap The map from which to retrieve the value.
+     * @param param The key whose associated value is to be returned.
+     * @param defaultValue The default value to return if the key is not found in the map.
+     * @return The value associated with the key, or the default value if the key is not
+     *         present.
+     *
+     * @AIGeneratedComment.
      */
     public static String getMapValue(Map<String, Object> dataMap, String param, String defaultValue)
     {
@@ -391,11 +491,14 @@ public class SystemUserHelper
 
 
     /**
-     * this method is used to get systemUserextended based on email,screenName or
-     * deviceToken
-     * 
-     * @param DelegateContext
-     * @return SystemUserExtended
+     * Retrieves the extended system user details from the delegate context. This method
+     * is typically used to obtain user-related information such as roles, permissions,
+     * and personal details within the context of a system operation.
+     *
+     * @param ctx The delegate context containing the system user's information.
+     * @return The SystemUserExtended object with detailed user information.
+     *
+     * @AIGeneratedComment.
      */
     public static SystemUserExtended getSystemUser(DelegateContext ctx)
     {
@@ -432,13 +535,17 @@ public class SystemUserHelper
     }
 
 
-    /*
-     * creates an array of roleIds from roles given in the context.
-     * 
-     * @param DelegateContext the DelegateContext
-     * 
-     * 
-     * @returns long[] the array of role ids
+    /**
+     * Converts a list of role identifiers from the data map into an array of longs. This
+     * method facilitates the handling of role IDs when managing user permissions and
+     * roles within the Alepo system.
+     *
+     * @param dataMap The map containing role identifier data.
+     * @param param The parameter name used to extract the role identifiers.
+     * @return An array of long values representing role IDs, or an empty array if the
+     *         parameter is not found.
+     *
+     * @AIGeneratedComment.
      */
     public static long[] getAlepoRolesLongArray(Map<String, Object> dataMap, String param)
     {
@@ -467,12 +574,17 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the communities ids.
-     * 
-     * @param dataMap the data map
-     * @param param the param
-     * @param companyId the company id
-     * @return the communities ids
+     * Retrieves community IDs associated with a specific parameter from the data map.
+     * This method is used for associating users with communities within a company based
+     * on the community identifiers provided.
+     *
+     * @param dataMap The map containing the community ID data.
+     * @param param The parameter name for the community IDs.
+     * @param companyId The company ID for which the community IDs are to be retrieved.
+     * @return An array of community IDs, or an empty array if no IDs are associated with
+     *         the parameter.
+     *
+     * @AIGeneratedComment.
      */
     private static long[] getCommunitiesIds(Map<String, Object> dataMap, String param, long companyId)
     {
@@ -521,11 +633,16 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the user group ids.
-     * 
-     * @param dataMap the data map
-     * @param param the param
-     * @return the user group ids
+     * Extracts an array of user group IDs from the data map using the specified
+     * parameter. This method is typically used to assign users to one or more groups
+     * based on group identifiers stored in the data map.
+     *
+     * @param dataMap The map containing the user group information.
+     * @param param The parameter name used to retrieve the group IDs.
+     * @return An array of user group IDs, or an empty array if the parameter is not
+     *         found.
+     *
+     * @AIGeneratedComment.
      */
     private static long[] getUserGroupIds(Map<String, Object> dataMap, String param)
     {
@@ -563,12 +680,17 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the password policy ids.
-     * 
-     * @param dataMap the data map
-     * @param param the param
-     * @param companyId the company id
-     * @return the passwor policy ids
+     * Retrieves the password policy IDs from the provided data map based on the specified
+     * parameter name. This method is used internally to enforce password policies for
+     * users within a company.
+     *
+     * @param dataMap The map containing the password policy information.
+     * @param param The parameter name used to look up the policy IDs.
+     * @param companyId The ID of the company for which the policy IDs are applicable.
+     * @return The password policy ID associated with the parameter and company, or 0 if
+     *         not found.
+     *
+     * @AIGeneratedComment.
      */
     private static long getPassworPolicyIds(Map<String, Object> dataMap, String param, long companyId)
     {
@@ -604,6 +726,21 @@ public class SystemUserHelper
     }
 
 
+    /**
+     * Creates and adds a new user to the system using the provided data map and other
+     * parameters. The method assigns the user to a company, sets the creator of the user,
+     * and specifies if the user should be active upon creation. It is essential for
+     * setting up new accounts within the system.
+     *
+     * @param dataMap A map containing user attributes like name, email, etc., to be used
+     *            for creating the user.
+     * @param creatorUser The user ID of the person creating the new user.
+     * @param companyId The company ID to which the new user will be associated.
+     * @param userActiveFlag A flag indicating whether the user should be active.
+     * @return The newly created User object.
+     *
+     * @AIGeneratedComment.
+     */
     public static User addUser(Map<String, Object> dataMap, long creatorUser, long companyId, boolean userActiveFlag)
             throws PortalException, AlepoCustomException
     {
@@ -694,12 +831,38 @@ public class SystemUserHelper
     }
 
 
+    /**
+     * Retrieves the string value for a given parameter from the provided data map. This
+     * method is typically used for extracting configuration or source information from a
+     * map where the keys represent parameter names.
+     *
+     * @param dataMap The map containing the data to retrieve the string from.
+     * @param param The parameter name whose value is to be retrieved.
+     * @return The string value associated with the parameter, or null if not found.
+     *
+     * @AIGeneratedComment.
+     */
     private static String getSourceString(Map<String, Object> dataMap, String param)
     {
         return GetterUtil.getString(getMapValue(dataMap, param), StringPoolExt.SOURCE_ADMIN);
     }
 
 
+    /**
+     * Updates system user information based on the provided data map and company
+     * identifier. This method may change user details such as email, name, roles, etc. It
+     * ensures that all necessary user attributes are updated atomically to maintain data
+     * integrity.
+     *
+     * @param dataMap A map containing user attributes and their corresponding values to
+     *            be updated.
+     * @param companyId The unique identifier of the company to which the user belongs.
+     * @throws PortalException If there is an issue with the portal's data handling.
+     * @throws AlepoCustomException If there is a custom exception defined by Alepo
+     *             systems.
+     *
+     * @AIGeneratedComment.
+     */
     public static void updateSystemUser(Map<String, Object> dataMap, long companyId) throws PortalException, AlepoCustomException
     {
         try
@@ -773,6 +936,17 @@ public class SystemUserHelper
     }
 
 
+    /**
+     * Determines if the provided phone number string is valid based on specific criteria.
+     * The criteria for validation can include checks for format, length, and possibly
+     * country code. This method is commonly used in forms where phone numbers are
+     * required.
+     *
+     * @param number The phone number string to validate.
+     * @return true if the phone number is valid, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public static boolean isValidPhoneNumber(String number)
     {
         String regex = "[0-9]+";

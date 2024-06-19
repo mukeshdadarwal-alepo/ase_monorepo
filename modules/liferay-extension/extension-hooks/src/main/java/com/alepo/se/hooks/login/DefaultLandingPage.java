@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.hooks.login;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -31,15 +28,27 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * This class is not required, as the feature of landing.page is provided by liferay. But
- * the old code also enabled the community log and role based timout extenstion so it is
- * changed to accomodate only those changes and without re-naming
+ * Represents the default landing page action within the application's lifecycle. This
+ * class implements the LifecycleAction interface and provides the logic to handle
+ * requests to the default landing page of the application. It is responsible for
+ * initializing and managing the resources needed for the landing page to function
+ * properly.
  *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(immediate = true, enabled = true, property = "key=login.events.post", service = LifecycleAction.class)
 public class DefaultLandingPage implements LifecycleAction
 {
 
+    /**
+     * Activates the component, performing initialization steps that are necessary for the
+     * component to function. This method is typically called once at the start of the
+     * component's lifecycle.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     public void activate()
     {
@@ -50,6 +59,18 @@ public class DefaultLandingPage implements LifecycleAction
     }
 
 
+    /**
+     * Processes lifecycle events triggered during the operation of the application. This
+     * method ensures that any required actions or checks are performed in response to
+     * lifecycle changes.
+     * 
+     * @param lifecycleEvent The LifecycleEvent object that encapsulates the event
+     *            information.
+     * @throws ActionException If an error occurs during the processing of the lifecycle
+     *             event.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
@@ -61,11 +82,17 @@ public class DefaultLandingPage implements LifecycleAction
     }
 
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Executes the main business logic of the landing page. It processes the incoming
+     * HTTP request, generates the corresponding HTTP response, and may include rendering
+     * of HTML content or redirection.
      * 
-     * @see com.liferay.portal.kernel.events.Action#run(javax.servlet.http.
-     * HttpServletRequest, javax.servlet.http.HttpServletResponse)
+     * @param request The HttpServletRequest object that contains the request the client
+     *            has made of the servlet.
+     * @param response The HttpServletResponse object that contains the response the
+     *            servlet sends to the client.
+     *
+     * @AIGeneratedComment.
      */
     public void run(HttpServletRequest request, HttpServletResponse response)
     {
@@ -137,6 +164,5 @@ public class DefaultLandingPage implements LifecycleAction
         }
     }
 
-    /** The _log. */
     private static Log _log = LogFactory.getLog(DefaultLandingPage.class);
 }
