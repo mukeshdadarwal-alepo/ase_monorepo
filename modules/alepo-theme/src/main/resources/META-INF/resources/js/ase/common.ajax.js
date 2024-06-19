@@ -771,6 +771,7 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 					var actionHTML;
 					var boundary = resultId;
 					var customMsg = message;
+					var msg;
 					$.ajax({
 						url:  url,
 						type: 'POST',
@@ -799,13 +800,13 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 								    var recordCount = getCheckedCount(elementName);
 								    if(customMsg == "Are you sure you want to Block selected Voice Rates?")
 								    {
-                                    var message = recordCount + " record(s) of Zone Rates blocked successfully.";
-                                    showSuccessAlert(boundary,message);
+                                     msg = recordCount + " record(s) of Zone Rates blocked successfully.";
+                                     showSuccessAlert(boundary,message);
                                     }
                                     else if(customMsg == "Are you sure you want to Unblock selected Voice Rates?")
                                     {
-                                    var message = recordCount + " record(s) of Zone Rates unblocked successfully.";
-                                    showSuccessAlert(boundary,message);
+                                     msg = recordCount + " record(s) of Zone Rates unblocked successfully.";
+                                     showSuccessAlert(boundary,message);
                                     }
                                     else
                                     {
