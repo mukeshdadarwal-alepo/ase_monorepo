@@ -26,7 +26,9 @@ public class TokenThreadObject
      * this thread object.
      *
      * @param _accessTokenResponse The initial access token response to be associated with
-     *            this object. @AIGeneratedComment.
+     *            this object.
+     *
+     * @AIGeneratedComment.
      */
     public TokenThreadObject(AccessTokenResponse _accessTokenResponse)
     {
@@ -39,8 +41,9 @@ public class TokenThreadObject
      * AccessTokenResponse typically contains token-related information such as the access
      * token, expiry time, etc.
      *
-     * @return The AccessTokenResponse object containing token
-     *         information. @AIGeneratedComment.
+     * @return The AccessTokenResponse object containing token information.
+     *
+     * @AIGeneratedComment.
      */
     public AccessTokenResponse getAccessTokenResponse()
     {
@@ -53,7 +56,9 @@ public class TokenThreadObject
      * object. The source authentication scheme indicates the method of authentication
      * that is applied.
      *
-     * @return The current source authentication scheme. @AIGeneratedComment.
+     * @return The current source authentication scheme.
+     *
+     * @AIGeneratedComment.
      */
     public String getSourceAuthScheme()
     {
@@ -66,7 +71,9 @@ public class TokenThreadObject
      * sourceAuthScheme is used to determine the method of authentication that will be
      * applied.
      *
-     * @param sourceAuthScheme The authentication scheme to be used. @AIGeneratedComment.
+     * @param sourceAuthScheme The authentication scheme to be used.
+     *
+     * @AIGeneratedComment.
      */
     public void setSourceAuthScheme(String sourceAuthScheme)
     {
@@ -79,8 +86,9 @@ public class TokenThreadObject
      * typically includes all the information pertinent to the object, formatted for
      * readability.
      *
-     * @return A string representation of the TokenThreadObject's current
-     *         state. @AIGeneratedComment.
+     * @return A string representation of the TokenThreadObject's current state.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String toString()

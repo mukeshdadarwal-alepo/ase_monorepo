@@ -76,8 +76,9 @@ public class AlepoRESTClient
      *
      * @param userId The user ID for authentication.
      * @param password The password for authentication.
-     * @param clientName The name of the client application using this
-     *            client. @AIGeneratedComment.
+     * @param clientName The name of the client application using this client.
+     *
+     * @AIGeneratedComment.
      */
     protected AlepoRESTClient(String userId, String password, String clientName)
     {
@@ -94,7 +95,9 @@ public class AlepoRESTClient
      * @param userId The user ID for authentication.
      * @param password The password for authentication.
      * @param clientName The name of the client application using this client.
-     * @param authType The type of authentication to be used. @AIGeneratedComment.
+     * @param authType The type of authentication to be used.
+     *
+     * @AIGeneratedComment.
      */
     protected AlepoRESTClient(String userId, String password, String clientName, String authType)
     {
@@ -111,8 +114,9 @@ public class AlepoRESTClient
      * @param password The password for authentication.
      * @param clientName The name of the client using this instance.
      * @param timeout The timeout in milliseconds for HTTP requests.
-     * @param authType The type of authentication to use (e.g., Basic,
-     *            Bearer). @AIGeneratedComment.
+     * @param authType The type of authentication to use (e.g., Basic, Bearer).
+     *
+     * @AIGeneratedComment.
      */
     protected AlepoRESTClient(String userId, String password, String clientName, int timeout, String authType)
     {
@@ -153,7 +157,9 @@ public class AlepoRESTClient
      * Retrieves a bearer token for authorization. This method is typically used to obtain
      * an authentication token required for accessing protected resources.
      *
-     * @return The bearer token for authorization. @AIGeneratedComment.
+     * @return The bearer token for authorization.
+     *
+     * @AIGeneratedComment.
      */
     private String getBearerToken()
     {
@@ -184,7 +190,9 @@ public class AlepoRESTClient
      *
      * @param userId The user ID to encode in the header.
      * @param password The password to encode in the header.
-     * @return The Basic Authorization header value. @AIGeneratedComment.
+     * @return The Basic Authorization header value.
+     *
+     * @AIGeneratedComment.
      */
     private String getBasicAuthorizationHeader(String userId, String password)
     {
@@ -199,7 +207,9 @@ public class AlepoRESTClient
      * parameter with the same key already exists, its value is updated.
      *
      * @param key The key of the parameter to be added.
-     * @param value The value of the parameter to be added. @AIGeneratedComment.
+     * @param value The value of the parameter to be added.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("unused")
     public void addParameter(String key, String value)
@@ -213,7 +223,9 @@ public class AlepoRESTClient
      * Adds all the entries from the specified map to the parameter map. Existing
      * parameters with the same keys will be overwritten.
      *
-     * @param map The map containing parameters to add. @AIGeneratedComment.
+     * @param map The map containing parameters to add.
+     *
+     * @AIGeneratedComment.
      */
     public void addAllParameter(Map<String, String> map)
     {
@@ -226,7 +238,9 @@ public class AlepoRESTClient
      * Removes the parameter identified by the specified key from the parameter map. If
      * the key is not found, no action is taken.
      *
-     * @param key The key of the parameter to be removed. @AIGeneratedComment.
+     * @param key The key of the parameter to be removed.
+     *
+     * @AIGeneratedComment.
      */
     public void removeParameter(String key)
     {
@@ -244,7 +258,9 @@ public class AlepoRESTClient
      *
      * @param key The key whose associated value is to be returned.
      * @return The value corresponding to the specified key, or null if the key is not
-     *         found. @AIGeneratedComment.
+     *         found.
+     *
+     * @AIGeneratedComment.
      */
     public String getParameter(String key)
     {
@@ -257,8 +273,9 @@ public class AlepoRESTClient
      * This method is used to retrieve data from a server at the specified URL.
      *
      * @param url The URL to which the GET request is sent.
-     * @return The response from the server containing the requested
-     *         data. @AIGeneratedComment.
+     * @return The response from the server containing the requested data.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse get(String url)
     {
@@ -296,7 +313,9 @@ public class AlepoRESTClient
      * This method is used to update a resource at the specified URL with new data.
      *
      * @param url The URL to which the PUT request is sent.
-     * @return The response from the server after the PUT operation. @AIGeneratedComment.
+     * @return The response from the server after the PUT operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse put(String url)
     {
@@ -335,8 +354,9 @@ public class AlepoRESTClient
      * response. This method is typically used to delete a resource from a server.
      *
      * @param url The URL to which the DELETE request is sent.
-     * @return The response from the server after the DELETE
-     *         operation. @AIGeneratedComment.
+     * @return The response from the server after the DELETE operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse delete(String url)
     {
@@ -374,8 +394,9 @@ public class AlepoRESTClient
      * a response encapsulated in a RestResponse object.
      *
      * @param url The endpoint URL to which the POST request is to be sent.
-     * @return A RestResponse object containing the response data from the
-     *         service. @AIGeneratedComment.
+     * @return A RestResponse object containing the response data from the service.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse post(String url)
     {
@@ -415,8 +436,9 @@ public class AlepoRESTClient
      * @param key The form key under which the file content is to be associated in the
      *            multi-part request.
      * @param fileToUpload The file to be uploaded to the service.
-     * @return A RestResponse object containing the response data from the
-     *         service. @AIGeneratedComment.
+     * @return A RestResponse object containing the response data from the service.
+     *
+     * @AIGeneratedComment.
      */
     // TODO:CRM check if the postDocument works as expected
     public RestResponse postDocument(String url, String key, File fileToUpload)
@@ -458,7 +480,9 @@ public class AlepoRESTClient
      * @param path The file system path to the file to be uploaded.
      * @return A BodyPublisher representing the file's content for HTTP transmission.
      * @throws Exception If there is an error reading the file or creating the body
-     *             publisher. @AIGeneratedComment.
+     *             publisher.
+     *
+     * @AIGeneratedComment.
      */
     private static HttpRequest.BodyPublisher createFileBody(Path path) throws Exception
     {
@@ -470,7 +494,9 @@ public class AlepoRESTClient
      * The method logInput logs the input URL of a RESTful request. It is used to keep
      * track of the endpoint URLs being requested for monitoring or debugging purposes.
      *
-     * @param url The URL to be logged before sending the request. @AIGeneratedComment.
+     * @param url The URL to be logged before sending the request.
+     *
+     * @AIGeneratedComment.
      */
     private void logInput(String url)
     {
@@ -495,7 +521,9 @@ public class AlepoRESTClient
      *
      * @param restResponse The RestResponse object to log.
      * @throws JSONException If there is an error in processing the JSON content for
-     *             logging. @AIGeneratedComment.
+     *             logging.
+     *
+     * @AIGeneratedComment.
      */
     private void logOutPut(RestResponse restResponse) throws JSONException
     {
@@ -517,8 +545,9 @@ public class AlepoRESTClient
      *
      * @param url The endpoint URL where the reset request for the monthly shared
      *            accumulator is to be sent.
-     * @return A RestResponse object containing the response data from the
-     *         service. @AIGeneratedComment.
+     * @return A RestResponse object containing the response data from the service.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse resetMonthlySharedAccumulator(String url)
     {
@@ -538,8 +567,9 @@ public class AlepoRESTClient
      *
      * @param url The endpoint URL where the accumulator deactivation request is to be
      *            sent.
-     * @return A RestResponse object containing the response data from the
-     *         service. @AIGeneratedComment.
+     * @return A RestResponse object containing the response data from the service.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse deActivateAccumulator(String url)
     {
@@ -560,7 +590,9 @@ public class AlepoRESTClient
      * @param url The endpoint URL where the parent subscription removal request is to be
      *            sent.
      * @return A RestResponse object containing the response data indicating the success
-     *         or failure of the removal. @AIGeneratedComment.
+     *         or failure of the removal.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse removeParentSubscription(String url)
     {
@@ -581,8 +613,9 @@ public class AlepoRESTClient
      * returns the subscriptions data in a RestResponse object.
      *
      * @param url The endpoint URL from which the subscription data is to be retrieved.
-     * @return A RestResponse object containing the list of
-     *         subscriptions. @AIGeneratedComment.
+     * @return A RestResponse object containing the list of subscriptions.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse getSubscriptions(String url)
     {
@@ -601,8 +634,9 @@ public class AlepoRESTClient
      * expects a response encapsulating the result.
      *
      * @param url The endpoint URL where the subscription request is to be sent.
-     * @return A RestResponse object containing the response data from the
-     *         service. @AIGeneratedComment.
+     * @return A RestResponse object containing the response data from the service.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse addSubscriptions(String url)
     {
@@ -621,7 +655,9 @@ public class AlepoRESTClient
      *
      * @param url The endpoint URL where the token add request is sent.
      * @return A RestResponse object containing the response details from the token
-     *         addition operation. @AIGeneratedComment.
+     *         addition operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse addSubscriptionsToken(String url)
     {
@@ -639,8 +675,9 @@ public class AlepoRESTClient
      * for authentication or as part of a session management system.
      *
      * @param url The endpoint URL where the token retrieval request is sent.
-     * @return A RestResponse object containing the token
-     *         information. @AIGeneratedComment.
+     * @return A RestResponse object containing the token information.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse getSubscriptionsToken(String url)
     {
@@ -659,7 +696,9 @@ public class AlepoRESTClient
      *
      * @param url The endpoint URL where the subscription deletion request is sent.
      * @return A RestResponse object containing the response details from the deletion
-     *         operation. @AIGeneratedComment.
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse deleteSubscriptions(String url)
     {
@@ -684,7 +723,9 @@ public class AlepoRESTClient
      *
      * @param url The endpoint URL where the preferred speed set request is sent.
      * @return A RestResponse object containing the response details from the set
-     *         operation. @AIGeneratedComment.
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse setPreferedSpeed(String url)
     {
@@ -704,7 +745,9 @@ public class AlepoRESTClient
      *
      * @param url The endpoint URL where the preferred speed removal request is sent.
      * @return A RestResponse object containing the response details from the removal
-     *         operation. @AIGeneratedComment.
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse removePreferedSpeed(String url)
     {
@@ -724,7 +767,9 @@ public class AlepoRESTClient
      *
      * @param url The endpoint URL where the speed unset request is sent.
      * @return A RestResponse object containing the response details from the speed unset
-     *         operation. @AIGeneratedComment.
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse unsetSubscriptionSpeed(String url)
     {
@@ -744,7 +789,9 @@ public class AlepoRESTClient
      * may be displayed to the user or used for billing.
      *
      * @param url The endpoint URL where the subscription usage details request is sent.
-     * @return A RestResponse object containing the usage details. @AIGeneratedComment.
+     * @return A RestResponse object containing the usage details.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse getSubscriptionsUsageDetails(String url)
     {
@@ -763,7 +810,9 @@ public class AlepoRESTClient
      *
      * @param url The endpoint URL where the accumulated usage override request is sent.
      * @return A RestResponse object containing the response details from the override
-     *         operation. @AIGeneratedComment.
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse overrideAccumulatedUsage(String url)
     {
@@ -783,7 +832,9 @@ public class AlepoRESTClient
      *
      * @param url The endpoint URL where the special day token update request is sent.
      * @return A RestResponse object containing the response details from the update
-     *         operation. @AIGeneratedComment.
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("deprecation")
     public RestResponse updateSpecialDayToken(String url)
@@ -808,7 +859,9 @@ public class AlepoRESTClient
      *
      * @param url The endpoint URL where the subscription package update request is sent.
      * @return A RestResponse object containing the response details from the update
-     *         operation. @AIGeneratedComment.
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse updateSubscriptionsPackage(String url)
     {
@@ -827,8 +880,9 @@ public class AlepoRESTClient
      * data services.
      *
      * @param url The endpoint URL where the barring status update request should be sent.
-     * @return A RestResponse object containing the result of the barring status
-     *         update. @AIGeneratedComment.
+     * @return A RestResponse object containing the result of the barring status update.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse updateBarringStatus(String url)
     {
@@ -847,8 +901,9 @@ public class AlepoRESTClient
      *
      * @param url The endpoint URL where the Turbo Boost activation request should be
      *            sent.
-     * @return A RestResponse object indicating the activation
-     *         status. @AIGeneratedComment.
+     * @return A RestResponse object indicating the activation status.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse activateTurboBoost(String url)
     {
@@ -869,7 +924,9 @@ public class AlepoRESTClient
      * @param url The endpoint URL where the Turbo Boost deactivation request should be
      *            sent.
      * @return A RestResponse object indicating the success or failure of the
-     *         deactivation. @AIGeneratedComment.
+     *         deactivation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse deActivateTurboBoost(String url)
     {
@@ -888,8 +945,9 @@ public class AlepoRESTClient
      * checking the status or existence of such an event.
      *
      * @param url The endpoint URL where the Turbo Boost record request should be sent.
-     * @return A RestResponse object with the details of the Turbo Boost
-     *         event. @AIGeneratedComment.
+     * @return A RestResponse object with the details of the Turbo Boost event.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse getTurboBoostRecord(String url)
     {
@@ -910,7 +968,9 @@ public class AlepoRESTClient
      * @param url The endpoint URL where the subscription information request should be
      *            sent.
      * @return A RestResponse object containing subscription details for the specified
-     *         IMSI. @AIGeneratedComment.
+     *         IMSI.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse getSubscriptionsByIMSI(String url)
     {
@@ -929,8 +989,9 @@ public class AlepoRESTClient
      * attributes.
      *
      * @param url The endpoint URL where the package details request should be sent.
-     * @return A RestResponse object containing detailed information about the
-     *         package. @AIGeneratedComment.
+     * @return A RestResponse object containing detailed information about the package.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse getPackageDetails(String url)
     {
@@ -944,8 +1005,9 @@ public class AlepoRESTClient
      * monitoring active user sessions and potentially for session management.
      *
      * @param url The endpoint URL where the online sessions query request should be sent.
-     * @return A RestResponse object containing the list of online
-     *         sessions. @AIGeneratedComment.
+     * @return A RestResponse object containing the list of online sessions.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse getOnlineSessions(String url)
     {
@@ -963,8 +1025,9 @@ public class AlepoRESTClient
      * are typically used for applying different billing rates or rules.
      *
      * @param url The endpoint URL where the special day deletion request should be sent.
-     * @return A RestResponse object indicating the success or failure of the
-     *         deletion. @AIGeneratedComment.
+     * @return A RestResponse object indicating the success or failure of the deletion.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse deleteSpecialDay(String url)
     {
@@ -984,8 +1047,9 @@ public class AlepoRESTClient
      * associated with a SIM card.
      *
      * @param url The endpoint URL where the MSISDN update request should be sent.
-     * @return A RestResponse object containing the response status and any relevant
-     *         data. @AIGeneratedComment.
+     * @return A RestResponse object containing the response status and any relevant data.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse updateMSISDN(String url)
     {
@@ -1004,8 +1068,9 @@ public class AlepoRESTClient
      * subscriber's SIM card has been changed, and the new IMSI needs to be associated.
      *
      * @param url The endpoint URL where the IMSI update request should be sent.
-     * @return A RestResponse object containing the result of the update
-     *         operation. @AIGeneratedComment.
+     * @return A RestResponse object containing the result of the update operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse updateIMSI(String url)
     {
@@ -1025,8 +1090,9 @@ public class AlepoRESTClient
      * services.
      *
      * @param url The URL where the SIPURI should be updated.
-     * @return A RestResponse object containing the result of the update
-     *         operation. @AIGeneratedComment.
+     * @return A RestResponse object containing the result of the update operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse updateSIPURI(String url)
     {
@@ -1045,8 +1111,9 @@ public class AlepoRESTClient
      * user in the network, typically after some change in the user's profile or service.
      *
      * @param url The URL where the USERNAI should be updated.
-     * @return A RestResponse object containing the result of the update
-     *         operation. @AIGeneratedComment.
+     * @return A RestResponse object containing the result of the update operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse updateUSERNAI(String url)
     {
@@ -1065,8 +1132,9 @@ public class AlepoRESTClient
      * computed token changes.
      *
      * @param url The URL where the subscription tokens should be managed.
-     * @return A RestResponse object containing the result of the manage
-     *         operation. @AIGeneratedComment.
+     * @return A RestResponse object containing the result of the manage operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse manageSubscriptionsToken(String url)
     {
@@ -1150,8 +1218,9 @@ public class AlepoRESTClient
      * subscriptions.
      *
      * @param url The URL where the subscription tokens should be removed.
-     * @return A RestResponse object containing the result of the removal
-     *         operation. @AIGeneratedComment.
+     * @return A RestResponse object containing the result of the removal operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse removeSubscriptionsToken(String url)
     {
@@ -1170,8 +1239,9 @@ public class AlepoRESTClient
      * or removed. This method analyzes the current state and the desired state to
      * calculate the differences, resulting in a TokensChange object.
      *
-     * @return A TokensChange object encapsulating the tokens to add and
-     *         remove. @AIGeneratedComment.
+     * @return A TokensChange object encapsulating the tokens to add and remove.
+     *
+     * @AIGeneratedComment.
      */
     // Helper method that computes both tokens to add and remove
     private TokensChange computeTokensChange()
@@ -1193,7 +1263,9 @@ public class AlepoRESTClient
      * instance.
      *
      * @return A string containing tokens to add, or an empty string if no tokens need to
-     *         be added. @AIGeneratedComment.
+     *         be added.
+     *
+     * @AIGeneratedComment.
      */
     // Public method to get tokens to add
     private String getTokenToAdd()
@@ -1210,7 +1282,9 @@ public class AlepoRESTClient
      * need to be removed.
      *
      * @return A string containing tokens to remove, or an empty string if no tokens need
-     *         to be removed. @AIGeneratedComment.
+     *         to be removed.
+     *
+     * @AIGeneratedComment.
      */
     // Public method to get tokens to remove
     private String getTokenToRemove()
@@ -1225,8 +1299,9 @@ public class AlepoRESTClient
      * both additions and removals.
      *
      * This class holds the information about which tokens need to be added or removed,
-     * encapsulating the state of token changes as a result of some
-     * operation. @AIGeneratedComment.
+     * encapsulating the state of token changes as a result of some operation.
+     *
+     * @AIGeneratedComment.
      */
     private static class TokensChange
     {
@@ -1241,8 +1316,9 @@ public class AlepoRESTClient
          * up the state for further processing.
          *
          * @param tokensToAdd A string representing the tokens to be added.
-         * @param tokensToRemove A string representing the tokens to be
-         *            removed. @AIGeneratedComment.
+         * @param tokensToRemove A string representing the tokens to be removed.
+         *
+         * @AIGeneratedComment.
          */
         public TokensChange(String tokensToAdd, String tokensToRemove)
         {
@@ -1257,7 +1333,9 @@ public class AlepoRESTClient
          * that need to be added.
          *
          * @return A string containing tokens to add, or an empty string if no tokens need
-         *         to be added. @AIGeneratedComment.
+         *         to be added.
+         *
+         * @AIGeneratedComment.
          */
         public String getTokensToAdd()
         {
@@ -1272,7 +1350,9 @@ public class AlepoRESTClient
          * removed.
          *
          * @return A string containing the tokens to be removed, formatted in a way
-         *         suitable for the application's needs. @AIGeneratedComment.
+         *         suitable for the application's needs.
+         *
+         * @AIGeneratedComment.
          */
         public String getTokensToRemove()
         {
@@ -1287,8 +1367,9 @@ public class AlepoRESTClient
      * limit details, wrapped in a RestResponse object.
      *
      * @param url The URL of the API endpoint for retrieving limits.
-     * @return A RestResponse object containing the limits data from the API
-     *         response. @AIGeneratedComment.
+     * @return A RestResponse object containing the limits data from the API response.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse getLimits(String url)
     {
@@ -1308,8 +1389,9 @@ public class AlepoRESTClient
      * determine the appropriate prorated value.
      *
      * @param url The URL of the API endpoint for setting the prorated accumulator volume.
-     * @return A RestResponse object representing the result of the
-     *         operation. @AIGeneratedComment.
+     * @return A RestResponse object representing the result of the operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse setProratedAccumulatorVolume(String url)
     {
@@ -1383,8 +1465,9 @@ public class AlepoRESTClient
      *
      * @param url The URL of the API endpoint for setting the accumulator volume.
      * @param proratedValue The prorated value to set the accumulator volume to.
-     * @return A RestResponse object encapsulating the response from the
-     *         API. @AIGeneratedComment.
+     * @return A RestResponse object encapsulating the response from the API.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse setAccumulatorVolume(String url, long proratedValue)
     {
@@ -1406,7 +1489,9 @@ public class AlepoRESTClient
      *
      * @param url The URL endpoint for adding a new user.
      * @return A RestResponse object containing the server's response to the add user
-     *         request. @AIGeneratedComment.
+     *         request.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse addUser(String url)
     {
@@ -1425,8 +1510,9 @@ public class AlepoRESTClient
      * operation is returned as a RestResponse.
      *
      * @param url The URL endpoint for deleting a user.
-     * @return A RestResponse object containing the outcome of the delete
-     *         operation. @AIGeneratedComment.
+     * @return A RestResponse object containing the outcome of the delete operation.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse deleteUser(String url)
     {
@@ -1446,8 +1532,9 @@ public class AlepoRESTClient
      *
      * @param url The URL of the FFM API endpoint.
      * @param jsonObject The JSON object containing data to be sent to the FFM endpoint.
-     * @return A RestResponse object encapsulating the response from the FFM
-     *         API. @AIGeneratedComment.
+     * @return A RestResponse object encapsulating the response from the FFM API.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse postFFM(String url, JSONObject jsonObject)
     {
@@ -1485,8 +1572,9 @@ public class AlepoRESTClient
      *
      * @param url The URL of the promotion rule API endpoint.
      * @param jsonObject The JSON object containing promotion rule data.
-     * @return A string response from the server after posting the promotion
-     *         rule. @AIGeneratedComment.
+     * @return A string response from the server after posting the promotion rule.
+     *
+     * @AIGeneratedComment.
      */
     public String postPromotionruleAPI(String url, JSONObject jsonObject)
     {
@@ -1514,8 +1602,9 @@ public class AlepoRESTClient
      * BodyPublisher which is used to send form data in an HTTP POST request. It typically
      * handles URL encoding and ensures the correct content-type is set for the request.
      *
-     * @return A BodyPublisher with the encoded form data for the HTTP
-     *         request. @AIGeneratedComment.
+     * @return A BodyPublisher with the encoded form data for the HTTP request.
+     *
+     * @AIGeneratedComment.
      */
     private HttpRequest.BodyPublisher buildFormData()
     {
@@ -1538,7 +1627,9 @@ public class AlepoRESTClient
      * format.
      *
      * @return A string representing the query part of a URL, based on the current state
-     *         of the object. @AIGeneratedComment.
+     *         of the object.
+     *
+     * @AIGeneratedComment.
      */
     public String getQueryString()
     {

@@ -40,7 +40,9 @@ public class Request implements java.io.Serializable
      * @param salt The cryptographic salt for the request.
      * @param sessionId The session ID for the request context.
      * @param subSystemId The identifier for the subsystem initiating the request.
-     * @param subSystemPassword The password for the subsystem. @AIGeneratedComment.
+     * @param subSystemPassword The password for the subsystem.
+     *
+     * @AIGeneratedComment.
      */
     public Request(com.alepo.websevice.generic.KeyParam[] keyParam, java.lang.String salt, java.lang.String sessionId, java.lang.String subSystemId,
             java.lang.String subSystemPassword)
@@ -57,8 +59,9 @@ public class Request implements java.io.Serializable
      * Retrieves the array of key parameters associated with the request. These parameters
      * include key-value pairs necessary for the processing of the request.
      *
-     * @return An array of KeyParam objects representing the key
-     *         parameters. @AIGeneratedComment.
+     * @return An array of KeyParam objects representing the key parameters.
+     *
+     * @AIGeneratedComment.
      */
     public com.alepo.websevice.generic.KeyParam[] getKeyParam()
     {
@@ -71,7 +74,9 @@ public class Request implements java.io.Serializable
      * convey key-value pairs that are essential for request processing.
      *
      * @param keyParam An array of KeyParam objects representing the key parameters for
-     *            the request. @AIGeneratedComment.
+     *            the request.
+     *
+     * @AIGeneratedComment.
      */
     public void setKeyParam(com.alepo.websevice.generic.KeyParam[] keyParam)
     {
@@ -84,7 +89,9 @@ public class Request implements java.io.Serializable
      * This value is essential for maintaining data integrity and security through hashing
      * or encryption.
      *
-     * @return The cryptographic salt as a string. @AIGeneratedComment.
+     * @return The cryptographic salt as a string.
+     *
+     * @AIGeneratedComment.
      */
     public java.lang.String getSalt()
     {
@@ -97,7 +104,9 @@ public class Request implements java.io.Serializable
      * This value is typically used for hashing or encryption to ensure data integrity and
      * security.
      *
-     * @param salt The cryptographic salt as a string. @AIGeneratedComment.
+     * @param salt The cryptographic salt as a string.
+     *
+     * @AIGeneratedComment.
      */
     public void setSalt(java.lang.String salt)
     {
@@ -109,7 +118,9 @@ public class Request implements java.io.Serializable
      * Retrieves the session ID associated with the current request. This ID is used to
      * identify the session in the context of the request processing.
      *
-     * @return The session ID as a string. @AIGeneratedComment.
+     * @return The session ID as a string.
+     *
+     * @AIGeneratedComment.
      */
     public java.lang.String getSessionId()
     {
@@ -121,7 +132,9 @@ public class Request implements java.io.Serializable
      * Sets the session ID for the current request context. This ID is used to track the
      * session in which the request is being processed.
      *
-     * @param sessionId The unique identifier for the session. @AIGeneratedComment.
+     * @param sessionId The unique identifier for the session.
+     *
+     * @AIGeneratedComment.
      */
     public void setSessionId(java.lang.String sessionId)
     {
@@ -133,7 +146,9 @@ public class Request implements java.io.Serializable
      * Retrieves the identifier of the subsystem associated with this Request instance.
      * The subsystem ID is used to uniquely identify the subsystem within the system.
      *
-     * @return The identifier of the subsystem. @AIGeneratedComment.
+     * @return The identifier of the subsystem.
+     *
+     * @AIGeneratedComment.
      */
     public java.lang.String getSubSystemId()
     {
@@ -145,7 +160,9 @@ public class Request implements java.io.Serializable
      * Assigns an identifier to the subsystem associated with this Request instance. The
      * subsystem ID is used to uniquely identify the subsystem within the system.
      *
-     * @param subSystemId The identifier to set for the subsystem. @AIGeneratedComment.
+     * @param subSystemId The identifier to set for the subsystem.
+     *
+     * @AIGeneratedComment.
      */
     public void setSubSystemId(java.lang.String subSystemId)
     {
@@ -157,7 +174,9 @@ public class Request implements java.io.Serializable
      * Retrieves the password of the subsystem associated with this Request instance. The
      * password is required for subsystem authentication and secure operation.
      *
-     * @return The password of the subsystem. @AIGeneratedComment.
+     * @return The password of the subsystem.
+     *
+     * @AIGeneratedComment.
      */
     public java.lang.String getSubSystemPassword()
     {
@@ -170,8 +189,9 @@ public class Request implements java.io.Serializable
      * password is used to authenticate the subsystem to ensure secure communication and
      * operation.
      *
-     * @param subSystemPassword The password to set for the
-     *            subsystem. @AIGeneratedComment.
+     * @param subSystemPassword The password to set for the subsystem.
+     *
+     * @AIGeneratedComment.
      */
     public void setSubSystemPassword(java.lang.String subSystemPassword)
     {
@@ -189,7 +209,9 @@ public class Request implements java.io.Serializable
      *
      * @param obj The object to compare with the current instance.
      * @return true if the specified object is equal to the current instance; false
-     *         otherwise. @AIGeneratedComment.
+     *         otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public synchronized boolean equals(java.lang.Object obj)
     {
@@ -236,7 +258,9 @@ public class Request implements java.io.Serializable
      * determine the bucket in a hash table and should be generated based on the object's
      * state.
      *
-     * @return The computed hash code of the current object instance. @AIGeneratedComment.
+     * @return The computed hash code of the current object instance.
+     *
+     * @AIGeneratedComment.
      */
     public synchronized int hashCode()
     {
@@ -330,7 +354,9 @@ public class Request implements java.io.Serializable
      * to and from XML.
      *
      * @return The TypeDesc instance containing the schema type information of the Request
-     *         class. @AIGeneratedComment.
+     *         class.
+     *
+     * @AIGeneratedComment.
      */
     public static org.apache.axis.description.TypeDesc getTypeDesc()
     {
@@ -348,7 +374,9 @@ public class Request implements java.io.Serializable
      * @param javaType The Java class from which the XML data will be serialized.
      * @param xmlType The QName of the XML schema type.
      * @return An instance of Serializer that can be used to serialize Java objects into
-     *         XML data. @AIGeneratedComment.
+     *         XML data.
+     *
+     * @AIGeneratedComment.
      */
     public static org.apache.axis.encoding.Serializer getSerializer(java.lang.String mechType, java.lang.Class javaType,
             javax.xml.namespace.QName xmlType)
@@ -367,7 +395,9 @@ public class Request implements java.io.Serializable
      * @param javaType The Java class to which the XML data will be deserialized.
      * @param xmlType The QName of the XML schema type.
      * @return An instance of Deserializer that can be used to deserialize XML data into
-     *         the specified Java type. @AIGeneratedComment.
+     *         the specified Java type.
+     *
+     * @AIGeneratedComment.
      */
     public static org.apache.axis.encoding.Deserializer getDeserializer(java.lang.String mechType, java.lang.Class javaType,
             javax.xml.namespace.QName xmlType)

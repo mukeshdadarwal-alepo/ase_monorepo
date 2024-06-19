@@ -40,14 +40,17 @@ public class GroovyConverter implements GroovyTokenTypes
      *
      * @param contents The string content of a code file from which to extract import
      *            statements.
-     * @return A list of import statements found in the content. @AIGeneratedComment.
+     * @return A list of import statements found in the content.
+     *
+     * @AIGeneratedComment.
      */
     public static ArrayList<String> extractImports(String contents)
     /**
      * A buffer for holding the source code during the conversion process. The
      * SourceBuffer is used to accumulate the text of the source code as it is being
-     * processed, allowing for modifications and transformations to be
-     * applied. @AIGeneratedComment.
+     * processed, allowing for modifications and transformations to be applied.
+     *
+     * @AIGeneratedComment.
      */
     {
         final SourceBuffer sourceBuffer = new SourceBuffer();
@@ -87,8 +90,9 @@ public class GroovyConverter implements GroovyTokenTypes
      *
      * @param t The AST to be parsed.
      * @param tokenNames An array of token names used for parsing the AST.
-     * @return A list of strings representing the names of the tokens found in the
-     *         AST. @AIGeneratedComment.
+     * @return A list of strings representing the names of the tokens found in the AST.
+     *
+     * @AIGeneratedComment.
      */
     private static ArrayList<String> parseTree(AST t, String[] tokenNames)
     {
@@ -129,7 +133,9 @@ public class GroovyConverter implements GroovyTokenTypes
      * structure of the AST.
      *
      * @param root The root node of the AST from which to extract the import statement.
-     * @return A string containing the formatted import statement. @AIGeneratedComment.
+     * @return A string containing the formatted import statement.
+     *
+     * @AIGeneratedComment.
      */
     private static String getFormattedImport(AST root)
     {
@@ -148,7 +154,9 @@ public class GroovyConverter implements GroovyTokenTypes
      *
      * @param root The root of the abstract syntax tree representing the file's contents.
      * @return A string representing the formatted import statements extracted from the
-     *         AST. @AIGeneratedComment.
+     *         AST.
+     *
+     * @AIGeneratedComment.
      */
     private static String parseImport(AST root)
     {
@@ -181,7 +189,9 @@ public class GroovyConverter implements GroovyTokenTypes
      * @param methodDefinition The new method definition to replace the existing one.
      * @param returnStatement The new return statement to replace the existing one.
      * @return The transformed content with updated method definitions and return
-     *         statements. @AIGeneratedComment.
+     *         statements.
+     *
+     * @AIGeneratedComment.
      */
     public static String convertContents(String contents, String methodDefinition, String returnStatement)
     {
@@ -204,7 +214,9 @@ public class GroovyConverter implements GroovyTokenTypes
      *            managed.
      * @param returnStatement The return statement of the method, if any.
      * @return The updated content with unnecessary imports removed and new imports
-     *         appended. @AIGeneratedComment.
+     *         appended.
+     *
+     * @AIGeneratedComment.
      */
     private static String removeAndCreateAppendImports(ArrayList<String> extractImports, String contents, StringBuilder importAppend,
             String methodDefinition, String returnStatement)

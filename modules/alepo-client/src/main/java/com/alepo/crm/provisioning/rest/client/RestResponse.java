@@ -37,7 +37,9 @@ public class RestResponse
      * constructor is typically used when creating a response to send to the client.
      *
      * @param code The HTTP status code of the response.
-     * @param msg The message associated with the response. @AIGeneratedComment.
+     * @param msg The message associated with the response.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse(int code, String msg)
     {
@@ -52,7 +54,9 @@ public class RestResponse
      * throw a JSONException if the response body cannot be properly parsed.
      *
      * @param response The HttpResponse object from which to construct the RestResponse.
-     * @throws JSONException If parsing the response body fails. @AIGeneratedComment.
+     * @throws JSONException If parsing the response body fails.
+     *
+     * @AIGeneratedComment.
      */
     public RestResponse(HttpResponse<String> response) throws JSONException
     {
@@ -108,8 +112,9 @@ public class RestResponse
      * Sets the status message of the response object. This message often provides context
      * or a description associated with the response code.
      *
-     * @param statusMessage The message that describes the status of the
-     *            response. @AIGeneratedComment.
+     * @param statusMessage The message that describes the status of the response.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatusMessage(String statusMessage)
     {
@@ -122,8 +127,9 @@ public class RestResponse
      * result of an operation, with specific values indicating success, failure, or other
      * outcomes.
      *
-     * @param statusCode The integer status code to be set for the
-     *            response. @AIGeneratedComment.
+     * @param statusCode The integer status code to be set for the response.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatusCode(int statusCode)
     {
@@ -136,7 +142,9 @@ public class RestResponse
      * provides a human-readable explanation of the status code or the result of an
      * operation.
      *
-     * @return The status message as a string. @AIGeneratedComment.
+     * @return The status message as a string.
+     *
+     * @AIGeneratedComment.
      */
     public String getStatusMessage()
     {
@@ -149,8 +157,9 @@ public class RestResponse
      * the result of an operation, with common values representing success, error, or
      * other states.
      *
-     * @return The integer representing the status code of the
-     *         response. @AIGeneratedComment.
+     * @return The integer representing the status code of the response.
+     *
+     * @AIGeneratedComment.
      */
     public int getStatusCode()
     {
@@ -162,7 +171,9 @@ public class RestResponse
      * Retrieves the JSONObject that represents the response data or status information
      * associated with the object.
      *
-     * @return The response JSONObject of the object. @AIGeneratedComment.
+     * @return The response JSONObject of the object.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject getResponseObject()
     {
@@ -175,8 +186,9 @@ public class RestResponse
      * object may encapsulate the response data or status information intended for
      * client-side consumption.
      *
-     * @param responseObject The JSONObject containing response data to be
-     *            set. @AIGeneratedComment.
+     * @param responseObject The JSONObject containing response data to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void setResponseObject(JSONObject responseObject)
     {
@@ -188,7 +200,9 @@ public class RestResponse
      * Retrieves the JSONArray that represents the response data associated with the
      * object. This array may contain multiple items of data or responses.
      *
-     * @return The response JSONArray of the object. @AIGeneratedComment.
+     * @return The response JSONArray of the object.
+     *
+     * @AIGeneratedComment.
      */
     public JSONArray getResponseArray()
     {
@@ -200,8 +214,9 @@ public class RestResponse
      * Assigns the provided JSONArray as the response array for the object. This array may
      * contain a collection of responses or data intended for client-side consumption.
      *
-     * @param responseArray The JSONArray containing response data to be
-     *            set. @AIGeneratedComment.
+     * @param responseArray The JSONArray containing response data to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void setResponseArray(JSONArray responseArray)
     {
@@ -213,7 +228,9 @@ public class RestResponse
      * Retrieves the subscriber ID associated with the object. This ID is used to uniquely
      * identify a user or subscriber within the system.
      *
-     * @return The subscriber ID of the object. @AIGeneratedComment.
+     * @return The subscriber ID of the object.
+     *
+     * @AIGeneratedComment.
      */
     public String getSubscriberId()
     {
@@ -225,8 +242,9 @@ public class RestResponse
      * Sets the subscriber ID attribute of the object. The subscriber ID is typically used
      * to uniquely identify a user or subscriber within the system.
      *
-     * @param subscriberId The unique identifier for the subscriber to be
-     *            set. @AIGeneratedComment.
+     * @param subscriberId The unique identifier for the subscriber to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void setSubscriberId(String subscriberId)
     {
@@ -238,8 +256,9 @@ public class RestResponse
      * Generates a string representation of the object's state. This typically includes
      * the values of its attributes, formatted for easy reading and debugging purposes.
      *
-     * @return A string that represents the current state of the
-     *         object. @AIGeneratedComment.
+     * @return A string that represents the current state of the object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String toString()

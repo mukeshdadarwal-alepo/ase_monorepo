@@ -31,7 +31,9 @@ public class AccessTokenObject
      *
      * @param token The AccessTokenResponse instance containing the access token details.
      * @param expiration The Calendar instance representing the expiration date and time
-     *            of the access token. @AIGeneratedComment.
+     *            of the access token.
+     *
+     * @AIGeneratedComment.
      */
     public AccessTokenObject(AccessTokenResponse token, Calendar expiration)
     {
@@ -45,8 +47,9 @@ public class AccessTokenObject
      * AccessTokenResponse instance stored in the 'accessTokenResponse' field of the
      * AccessTokenObject.
      *
-     * @return The AccessTokenResponse instance containing the access token
-     *         information. @AIGeneratedComment.
+     * @return The AccessTokenResponse instance containing the access token information.
+     *
+     * @AIGeneratedComment.
      */
     public AccessTokenResponse getAccessTokenResponse()
     {
@@ -60,7 +63,9 @@ public class AccessTokenObject
      * AccessTokenResponse instance.
      *
      * @param accessTokenResponse The AccessTokenResponse instance containing the new
-     *            access token information. @AIGeneratedComment.
+     *            access token information.
+     *
+     * @AIGeneratedComment.
      */
     public void setAccessTokenResponse(AccessTokenResponse accessTokenResponse)
     {
@@ -73,7 +78,9 @@ public class AccessTokenObject
      * Calendar instance representing the 'expiresOn' field of the AccessTokenObject.
      *
      * @return The Calendar instance representing the expiration date and time of the
-     *         access token. @AIGeneratedComment.
+     *         access token.
+     *
+     * @AIGeneratedComment.
      */
     public Calendar getExpiresOn()
     {
@@ -86,7 +93,9 @@ public class AccessTokenObject
      * 'expiresOn' field of the AccessTokenObject with the provided Calendar instance.
      *
      * @param expiresOn The Calendar instance representing the new expiration date and
-     *            time. @AIGeneratedComment.
+     *            time.
+     *
+     * @AIGeneratedComment.
      */
     public void setExpiresOn(Calendar expiresOn)
     {

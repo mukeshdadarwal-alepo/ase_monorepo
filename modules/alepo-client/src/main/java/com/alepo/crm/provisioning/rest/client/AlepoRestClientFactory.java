@@ -42,7 +42,9 @@ public class AlepoRestClientFactory extends AbstractClientFactory
      * is created and provides a synchronized mechanism to avoid concurrent instantiation
      * in a multi-threaded environment.
      *
-     * @return The singleton instance of the AlepoRestClientFactory. @AIGeneratedComment.
+     * @return The singleton instance of the AlepoRestClientFactory.
+     *
+     * @AIGeneratedComment.
      */
     public static synchronized AlepoRestClientFactory getInstance()
     {
@@ -72,7 +74,9 @@ public class AlepoRestClientFactory extends AbstractClientFactory
      * @param clientName The name of the client for which the REST client is being
      *            created.
      * @return An instance of AlepoRESTClient configured with the provided user
-     *         credentials. @AIGeneratedComment.
+     *         credentials.
+     *
+     * @AIGeneratedComment.
      */
     public AlepoRESTClient getClient(String userId, String password, String clientName)
     {
@@ -92,7 +96,9 @@ public class AlepoRestClientFactory extends AbstractClientFactory
      *            created.
      * @param authType The type of authentication to use (e.g., 'Basic', 'OAuth').
      * @return An instance of AlepoRESTClient configured with the provided authentication
-     *         details. @AIGeneratedComment.
+     *         details.
+     *
+     * @AIGeneratedComment.
      */
     public AlepoRESTClient getClient(String userId, String password, String clientName, String authType)
     {

@@ -9,7 +9,7 @@ import java.text.SimpleDateFormat;
 /**
  * The AbstractClientFactory class, provides a template for creating families of related
  * or dependent objects without specifying their concrete classes.
- *
+ * 
  * This abstract class defines methods for creating various types of client objects.
  * Concrete factories will extend this class and implement these methods to generate
  * objects of specific classes.
@@ -33,7 +33,9 @@ public abstract class AbstractClientFactory
      * @param inputFormat The current format of the date string.
      * @param outputDateFormat The desired format to which the date string should be
      *            converted.
-     * @return The newly formatted date string. @AIGeneratedComment.
+     * @return The newly formatted date string.
+     *
+     * @AIGeneratedComment.
      */
     public String formatDate(String originalDate, String inputFormat, String outputDateFormat)
     {
@@ -57,8 +59,9 @@ public abstract class AbstractClientFactory
      * into a string that represents its corresponding long integer value.
      *
      * @param ipAddress The IPv4 address in dot-decimal notation.
-     * @return The string representation of the IP address as a long
-     *         integer. @AIGeneratedComment.
+     * @return The string representation of the IP address as a long integer.
+     *
+     * @AIGeneratedComment.
      */
     public String convertIPToLong(String ipAddress)
     {
@@ -96,7 +99,9 @@ public abstract class AbstractClientFactory
      * notation.
      *
      * @param longIPAddress The string representation of the long integer IP address.
-     * @return The dotted string format of the IPv4 address. @AIGeneratedComment.
+     * @return The dotted string format of the IPv4 address.
+     *
+     * @AIGeneratedComment.
      */
     public String convertLongToIP(String longIPAddress)
     {
