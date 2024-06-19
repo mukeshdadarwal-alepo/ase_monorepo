@@ -29,8 +29,9 @@ public class XOR_Algo extends EncoderAlgo
      * specified object type. The object type may determine the behavior of the encoder,
      * such as how it processes the encryption and decryption keys.
      *
-     * @param objectType The type of object that determines the encoder
-     *            behavior. @AIGeneratedComment.
+     * @param objectType The type of object that determines the encoder behavior.
+     *
+     * @AIGeneratedComment.
      */
     public XOR_Algo(String objectType)
     {
@@ -52,7 +53,9 @@ public class XOR_Algo extends EncoderAlgo
      *
      * @param encryptedText The text to be decrypted.
      * @return The decrypted text as a String.
-     * @throws Exception If a decryption error occurs. @AIGeneratedComment.
+     * @throws Exception If a decryption error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public String decrypt(String encryptedText) throws Exception
     {
@@ -84,7 +87,9 @@ public class XOR_Algo extends EncoderAlgo
      *
      * @param plainText The text to be encrypted.
      * @return The encrypted text as a String.
-     * @throws Exception If an encryption error occurs. @AIGeneratedComment.
+     * @throws Exception If an encryption error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public String encrypt(String plainText) throws Exception
     {
@@ -116,7 +121,9 @@ public class XOR_Algo extends EncoderAlgo
      * requirements.
      *
      * @param userDefinedKey The key provided by the user for encryption.
-     * @return A byte array representing the encryption key. @AIGeneratedComment.
+     * @return A byte array representing the encryption key.
+     *
+     * @AIGeneratedComment.
      */
     private byte[] getPasswordEncryptionKey(String userDefinedKey)
     {

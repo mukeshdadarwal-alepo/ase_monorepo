@@ -28,7 +28,9 @@ public class Crypt_Algo extends EncoderAlgo
      * algorithm being used.
      *
      * @param objectType The type of object that this encryption algorithm will be applied
-     *            to. @AIGeneratedComment.
+     *            to.
+     *
+     * @AIGeneratedComment.
      */
     public Crypt_Algo(String objectType)
     {
@@ -44,8 +46,9 @@ public class Crypt_Algo extends EncoderAlgo
      * @param encryptedPassword The stored encrypted password to compare against.
      * @return true if the entered password matches the encrypted password; false
      *         otherwise.
-     * @throws Exception If an error occurs during the password matching
-     *             process. @AIGeneratedComment.
+     * @throws Exception If an error occurs during the password matching process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public boolean matches(String enteredPassword, String encryptedPassword) throws Exception
@@ -60,8 +63,9 @@ public class Crypt_Algo extends EncoderAlgo
      * keys.
      *
      * @param plainText The plaintext string to be encrypted.
-     * @return The encrypted string as a result of the encryption
-     *         process. @AIGeneratedComment.
+     * @return The encrypted string as a result of the encryption process.
+     *
+     * @AIGeneratedComment.
      */
     public String encrypt(String plainText)
     {
@@ -79,8 +83,9 @@ public class Crypt_Algo extends EncoderAlgo
      *
      * @param plainText The plaintext string to be encrypted.
      * @param encryptedPassword The encrypted password to be used as an encryption key.
-     * @return The resulting encrypted string after applying the encryption
-     *         process. @AIGeneratedComment.
+     * @return The resulting encrypted string after applying the encryption process.
+     *
+     * @AIGeneratedComment.
      */
     public String encrypt(String plainText, String encryptedPassword)
     {
@@ -93,8 +98,9 @@ public class Crypt_Algo extends EncoderAlgo
      * typically used for storing passwords securely.
      *
      * @param password The plaintext password to be encrypted.
-     * @return The encrypted password as a string, suitable for secure
-     *         storage. @AIGeneratedComment.
+     * @return The encrypted password as a string, suitable for secure storage.
+     *
+     * @AIGeneratedComment.
      */
     public String crypt(String password)
     {
@@ -110,8 +116,9 @@ public class Crypt_Algo extends EncoderAlgo
      * algorithm.
      *
      * @param encryptedString The string to be decrypted.
-     * @return The decrypted string, revealing the original
-     *         plaintext. @AIGeneratedComment.
+     * @return The decrypted string, revealing the original plaintext.
+     *
+     * @AIGeneratedComment.
      */
     public String decrypt(String encryptedString)
     {
@@ -124,7 +131,9 @@ public class Crypt_Algo extends EncoderAlgo
      * may be used as part of the encryption process or for identifying the algorithm in
      * use.
      *
-     * @return The algorithm-specific constant string. @AIGeneratedComment.
+     * @return The algorithm-specific constant string.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String getAlgoConstantString()

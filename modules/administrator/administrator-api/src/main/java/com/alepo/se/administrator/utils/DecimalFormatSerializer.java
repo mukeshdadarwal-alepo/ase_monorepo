@@ -36,8 +36,9 @@ public class DecimalFormatSerializer implements JsonSerializer<DecimalFormat>
      * @param typeOfSrc The specific generic source type for the serialization (not used
      *            in this implementation).
      * @param context The context of the JSON serialization process.
-     * @return The serialized JSON element representing the
-     *         DecimalFormat. @AIGeneratedComment.
+     * @return The serialized JSON element representing the DecimalFormat.
+     *
+     * @AIGeneratedComment.
      */
     public JsonElement serialize(DecimalFormat data, Type typeOfSrc, JsonSerializationContext context)
     {

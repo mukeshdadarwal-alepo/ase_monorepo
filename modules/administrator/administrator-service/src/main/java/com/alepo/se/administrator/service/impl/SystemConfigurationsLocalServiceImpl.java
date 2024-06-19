@@ -85,7 +85,9 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
      *            database.
      * @return The SystemConfigurations object that has been persisted in the database.
      * @throws SystemException If there is a failure in persisting the system
-     *             configuration. @AIGeneratedComment.
+     *             configuration.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public SystemConfigurations addSystemConfigurations(SystemConfigurations systemConfigurations) throws SystemException
@@ -106,7 +108,9 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
      * @return The updated SystemConfigurations object reflecting the changes that were
      *         applied.
      * @throws SystemException If an error occurs during the update process or if the
-     *             configurations are invalid. @AIGeneratedComment.
+     *             configurations are invalid.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public SystemConfigurations updateSystemConfigurations(SystemConfigurations systemConfigurations) throws SystemException
@@ -127,8 +131,9 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
      * @param configGroup The configuration group within the subsystem.
      * @return A map containing all configurations within the specified group and
      *         subsystem.
-     * @throws SystemException If an error occurs during the retrieval
-     *             process. @AIGeneratedComment.
+     * @throws SystemException If an error occurs during the retrieval process.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, String> getConfiguration(String subSystemId, String configGroup) throws SystemException
     {
@@ -191,8 +196,9 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
      * @param configGroup The configuration group within the subsystem.
      * @param tags_input The tags used to filter the configurations.
      * @return A map containing the filtered configurations.
-     * @throws SystemException If an error occurs during the retrieval
-     *             process. @AIGeneratedComment.
+     * @throws SystemException If an error occurs during the retrieval process.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, String> getConfiguration(String subSystemId, String configGroup, String tags_input) throws SystemException
     {
@@ -275,7 +281,9 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
      *
      * @param input The string containing environment variable placeholders to resolve.
      * @return The input string with all environment variable placeholders resolved to
-     *         their actual values. @AIGeneratedComment.
+     *         their actual values.
+     *
+     * @AIGeneratedComment.
      */
     private String resolveEnvVars(String input)
     {
@@ -303,8 +311,9 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
      * internally to manage subsystem configurations within an array or list structure.
      *
      * @param subsystemId The identifier of the subsystem to find the index for.
-     * @return The index of the subsystem in the internal management
-     *         structure. @AIGeneratedComment.
+     * @return The index of the subsystem in the internal management structure.
+     *
+     * @AIGeneratedComment.
      */
     private long getSubSystemIndex(String subsystemId)
     {
@@ -331,7 +340,9 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
      * @param configKey The key for the specific configuration value to retrieve.
      * @return The configuration value as a string.
      * @throws SystemException If an error occurs during retrieval or if the configuration
-     *             cannot be found. @AIGeneratedComment.
+     *             cannot be found.
+     *
+     * @AIGeneratedComment.
      */
     public String getSystemConfigurationValue(String subSystemId, String configGroup, String configKey) throws SystemException
     {
@@ -347,7 +358,9 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
      * @param key The key for which the value is to be retrieved.
      * @return The value associated with the key.
      * @throws SystemException If the key does not exist or an error occurs while
-     *             retrieving the configuration. @AIGeneratedComment.
+     *             retrieving the configuration.
+     *
+     * @AIGeneratedComment.
      */
     public String get(String key) throws SystemException
     {
@@ -364,8 +377,9 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
      * @param defaultValue The default value to return if the key is not found.
      * @return The value associated with the key, or the default value if the key is not
      *         present.
-     * @throws SystemException If an error occurs while retrieving the
-     *             configuration. @AIGeneratedComment.
+     * @throws SystemException If an error occurs while retrieving the configuration.
+     *
+     * @AIGeneratedComment.
      */
     public String get(String key, String defaultValue) throws SystemException
     {
@@ -384,8 +398,9 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
      * categorization purposes across various system components.
      *
      * @param tags A string containing the tags to be updated in the system.
-     * @throws SystemException If an error occurs during the update
-     *             process. @AIGeneratedComment.
+     * @throws SystemException If an error occurs during the update process.
+     *
+     * @AIGeneratedComment.
      */
     public void updateSystemGlobalTags(String tags) throws SystemException
     {

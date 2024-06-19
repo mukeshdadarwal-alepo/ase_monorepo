@@ -10,7 +10,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * Manages user sessions for an application. This class handles the creation, retrieval,
  * and deletion of user sessions, ensuring that users can be uniquely identified and
  * managed across multiple requests. It is implemented as a singleton to maintain a single
- * point of access to the session information. @AIGeneratedComment.
+ * point of access to the session information.
+ *
+ * @AIGeneratedComment.
  * 
  * @author jitendra.jaware
  */
@@ -20,8 +22,9 @@ public class SessionManager
     /**
      * A thread-safe map to hold the active sessions. The keys are session IDs and the
      * values are CustomSession objects. The use of ConcurrentHashMap ensures that the
-     * sessions can be safely accessed by multiple threads
-     * concurrently. @AIGeneratedComment.
+     * sessions can be safely accessed by multiple threads concurrently.
+     *
+     * @AIGeneratedComment.
      */
     private static SessionManager instance;
     private final Map<String, CustomSession> sessions = new ConcurrentHashMap<>();
@@ -29,7 +32,9 @@ public class SessionManager
 
     /**
      * Constructor for the SessionManager. This is protected to prevent instantiation from
-     * outside the class and to support the singleton pattern. @AIGeneratedComment.
+     * outside the class and to support the singleton pattern.
+     *
+     * @AIGeneratedComment.
      */
     protected SessionManager()
     {
@@ -40,7 +45,9 @@ public class SessionManager
      * Provides access to the singleton instance of the SessionManager. This method
      * ensures that only one instance of the SessionManager is active at any time.
      * 
-     * @return The singleton instance of the SessionManager. @AIGeneratedComment.
+     * @return The singleton instance of the SessionManager.
+     *
+     * @AIGeneratedComment.
      */
     public static synchronized SessionManager getInstance()
     {
@@ -57,7 +64,9 @@ public class SessionManager
      * already exists, it will be replaced with a new session.
      * 
      * @param sessionId The identifier for the new session.
-     * @return The newly created CustomSession object. @AIGeneratedComment.
+     * @return The newly created CustomSession object.
+     *
+     * @AIGeneratedComment.
      */
     public CustomSession createSession(String sessionId)
     {
@@ -73,8 +82,9 @@ public class SessionManager
      * fetch the session of the currently authenticated user. If there is no current
      * session, it returns null.
      * 
-     * @return The current CustomSession object, or null if there is no current
-     *         session. @AIGeneratedComment.
+     * @return The current CustomSession object, or null if there is no current session.
+     *
+     * @AIGeneratedComment.
      */
     public CustomSession getSession()
     {
@@ -87,8 +97,9 @@ public class SessionManager
      * not correspond to an active session, this method returns null.
      * 
      * @param sessionId The identifier of the session to retrieve.
-     * @return The CustomSession object for the given ID, or null if not
-     *         found. @AIGeneratedComment.
+     * @return The CustomSession object for the given ID, or null if not found.
+     *
+     * @AIGeneratedComment.
      */
     public CustomSession getSession(String sessionId)
     {
@@ -101,7 +112,9 @@ public class SessionManager
      * be used as an identifier for a new session. The uniqueness is ensured to prevent
      * session collisions.
      * 
-     * @return A unique session ID. @AIGeneratedComment.
+     * @return A unique session ID.
+     *
+     * @AIGeneratedComment.
      */
     private String generateUniqueSessionId()
     {
@@ -111,8 +124,9 @@ public class SessionManager
 
     /**
      * Clears all sessions from the session manager. This method will remove all session
-     * objects stored in the manager, effectively logging out all
-     * users. @AIGeneratedComment.
+     * objects stored in the manager, effectively logging out all users.
+     *
+     * @AIGeneratedComment.
      */
     public void clear()
     {

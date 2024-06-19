@@ -68,7 +68,9 @@ public final class DynamicQueryHelper
      * @throws IllegalArgumentException If the key or value arguments do not allow for a
      *             proper query to be constructed.
      * @throws SecurityException If access to the specified class's field is not
-     *             permitted. @AIGeneratedComment.
+     *             permitted. 
+ *
+ * @AIGeneratedComment.
      */
     public static Object getObjectByColumnFilter(String key, Object value, Class clas) throws IllegalArgumentException, SecurityException,
             ClassNotFoundException, IllegalAccessException, InvocationTargetException, NoSuchMethodException

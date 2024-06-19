@@ -42,8 +42,9 @@ public class BeanShellExecutionProcessor extends RequestProcessorAbstract
      * loaded, an AlepoCustomException is thrown.
      *
      * @param beanShellScript The BeanShell script as a String to be used for processing.
-     * @throws AlepoCustomException If the script is invalid or cannot be
-     *             loaded. @AIGeneratedComment.
+     * @throws AlepoCustomException If the script is invalid or cannot be loaded.
+     *
+     * @AIGeneratedComment.
      */
     public BeanShellExecutionProcessor(String beanShellScript) throws AlepoCustomException
     {
@@ -74,7 +75,9 @@ public class BeanShellExecutionProcessor extends RequestProcessorAbstract
      *
      * @param ctx The context of the delegate request containing necessary data.
      * @return A DelegateResponse object representing the outcome of the request
-     *         processing. @AIGeneratedComment.
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse processRequest(DelegateContext ctx)
     {

@@ -53,7 +53,9 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
      * the singleton instance. It initializes any necessary resources or state needed by
      * the processor.
      *
-     * @throws Exception If there is an error during initialization. @AIGeneratedComment.
+     * @throws Exception If there is an error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     protected DataTableAjaxProcessor() throws Exception
     {
@@ -68,7 +70,9 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
      * shared resources and maintaining state.
      *
      * @return The singleton instance of the DataTableAjaxProcessor.
-     * @throws Exception If there is an error creating the instance. @AIGeneratedComment.
+     * @throws Exception If there is an error creating the instance.
+     *
+     * @AIGeneratedComment.
      */
     public static synchronized DataTableAjaxProcessor getInstance() throws Exception
     {
@@ -86,7 +90,9 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
      * @param queryId An identifier for the specific DataTable query to be executed.
      * @return A JSONObject representing the data to be displayed in the DataTable along
      *         with additional meta-information like records total and records filtered
-     *         count. @AIGeneratedComment.
+     *         count.
+     *
+     * @AIGeneratedComment.
      */
     // TODO modify this method to get the query from map
     public JSONObject processRequest(HttpServletRequest request, String queryId)
@@ -189,7 +195,9 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
      * @param itemsSize The total number of items before filtering.
      * @param queryId An identifier for the query, used for caching or logging purposes.
      * @param newQuery The query string with filters applied.
-     * @return The count of records that match the filter conditions. @AIGeneratedComment.
+     * @return The count of records that match the filter conditions.
+     *
+     * @AIGeneratedComment.
      */
     private long getTotalMatchedRecordsCount(int startIndex, int amount, int itemsSize, String queryId, String newQuery)
     {
@@ -243,8 +251,9 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
      * @param query The base query string to which filtering and ordering will be applied.
      * @param dataTableRequest The DataTableRequest object containing the search and order
      *            parameters.
-     * @return The modified query string that includes the necessary filters and
-     *         ordering. @AIGeneratedComment.
+     * @return The modified query string that includes the necessary filters and ordering.
+     *
+     * @AIGeneratedComment.
      */
     public String buildQuery(HttpServletRequest request, List<String> columns, String query, DataTableRequest dataTableRequest)
             throws AlepoCustomException
@@ -278,8 +287,9 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
      *
      * @param dataTableRequest The DataTableRequest object containing the ordering
      *            information.
-     * @return A string that represents the SQL ORDER BY clause to sort the query
-     *         results. @AIGeneratedComment.
+     * @return A string that represents the SQL ORDER BY clause to sort the query results.
+     *
+     * @AIGeneratedComment.
      */
     protected String addColumnOrdering(DataTableRequest dataTableRequest)
     {
@@ -308,7 +318,9 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
      * @param dataColumnName The list of data object field names corresponding to the
      *            column names.
      * @return A JSONArray where each element is a JSONObject representing a row in the
-     *         DataTable. @AIGeneratedComment.
+     *         DataTable.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("rawtypes")
     protected JSONArray getJSONOArray(HttpServletRequest request, List<String> sColumns, List items, List<String> dataColumnName)

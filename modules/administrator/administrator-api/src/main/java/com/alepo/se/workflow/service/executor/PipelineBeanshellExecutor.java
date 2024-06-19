@@ -31,8 +31,9 @@ public class PipelineBeanshellExecutor extends PipelineAbstractExecutor
      *
      * @param processorObj The processor object containing the state and configuration.
      * @param operationName The name of the operation to be executed by this executor.
-     * @throws Exception If there is an issue during the creation of the
-     *             executor. @AIGeneratedComment.
+     * @throws Exception If there is an issue during the creation of the executor.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineBeanshellExecutor(PipelineProcessorVO processorObj, String operationName) throws Exception
     {
@@ -47,7 +48,9 @@ public class PipelineBeanshellExecutor extends PipelineAbstractExecutor
      * pipeline execution process. The BeanShellExecutionProcessor is expected to
      * interpret and run the script within the context of the pipeline's current state.
      *
-     * @return An instance of BeanShellExecutionProcessor. @AIGeneratedComment.
+     * @return An instance of BeanShellExecutionProcessor.
+     *
+     * @AIGeneratedComment.
      */
     public BeanShellExecutionProcessor getProcessor()
     {

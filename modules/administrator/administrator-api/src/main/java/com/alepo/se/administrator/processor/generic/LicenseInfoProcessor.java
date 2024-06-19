@@ -41,7 +41,9 @@ public class LicenseInfoProcessor extends RequestProcessor
      * errors or other issues.
      *
      * @throws AlepoCustomException If there is a failure during initialization of the
-     *             processor. @AIGeneratedComment.
+     *             processor.
+     *
+     * @AIGeneratedComment.
      */
     public LicenseInfoProcessor() throws AlepoCustomException
     {
@@ -58,7 +60,9 @@ public class LicenseInfoProcessor extends RequestProcessor
      * @param ctx The context of the delegate request containing necessary information for
      *            processing.
      * @return The processed response encapsulating the result of the license information
-     *         request. @AIGeneratedComment.
+     *         request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -89,7 +93,9 @@ public class LicenseInfoProcessor extends RequestProcessor
      *
      * @return A string representing the number of days remaining until license expiry.
      * @throws LicenseValidationException If the license is invalid or has already
-     *             expired. @AIGeneratedComment.
+     *             expired.
+     *
+     * @AIGeneratedComment.
      */
     public String getLicenseExpiryDaysRemaining() throws LicenseValidationException
     {

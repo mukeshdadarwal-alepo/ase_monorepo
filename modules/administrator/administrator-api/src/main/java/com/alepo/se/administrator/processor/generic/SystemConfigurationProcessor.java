@@ -42,8 +42,9 @@ public class SystemConfigurationProcessor extends RequestProcessorAbstract
      * processor which is responsible for handling system configuration requests. It may
      * throw an exception if an error occurs during the initialization process.
      *
-     * @throws Exception If initialization fails due to an unrecoverable
-     *             error. @AIGeneratedComment.
+     * @throws Exception If initialization fails due to an unrecoverable error.
+     *
+     * @AIGeneratedComment.
      */
     public SystemConfigurationProcessor() throws Exception
     {
@@ -59,7 +60,9 @@ public class SystemConfigurationProcessor extends RequestProcessorAbstract
      * @param ctx The delegate context containing all necessary information to process the
      *            request.
      * @return A DelegateResponse object representing the outcome of the request
-     *         processing. @AIGeneratedComment.
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -89,7 +92,9 @@ public class SystemConfigurationProcessor extends RequestProcessorAbstract
      *            configuration.
      * @return A DelegateResponse object containing the requested configuration settings.
      * @throws SystemException If there is an error in retrieving the system
-     *             configuration. @AIGeneratedComment.
+     *             configuration.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse getConfiguration(DelegateContext ctx) throws SystemException
     {
@@ -144,7 +149,9 @@ public class SystemConfigurationProcessor extends RequestProcessorAbstract
      * @param source The identifier of the source for which the subsystem name is to be
      *            retrieved.
      * @return The name of the subsystem associated with the given source, or null if the
-     *         source is not recognized. @AIGeneratedComment.
+     *         source is not recognized.
+     *
+     * @AIGeneratedComment.
      */
     private String getSubSystemName(String source)
     {

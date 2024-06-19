@@ -28,7 +28,9 @@ public class ProcessorClassImpl implements ProcessorClassService
      * typically used to dynamically load and manage processors at runtime.
      *
      * @return A set of strings representing the fully qualified names of processor
-     *         classes. @AIGeneratedComment.
+     *         classes.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public Set<String> getProcessorClasses()

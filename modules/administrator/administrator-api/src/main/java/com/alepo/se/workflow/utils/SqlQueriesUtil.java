@@ -119,7 +119,9 @@ public final class SqlQueriesUtil
      * that only one instance of the SqlQueriesUtil is created and provides a global point
      * of access to it.
      *
-     * @return The singleton instance of the SqlQueriesUtil class. @AIGeneratedComment.
+     * @return The singleton instance of the SqlQueriesUtil class.
+     *
+     * @AIGeneratedComment.
      */
     public static SqlQueriesUtil getInstance()
     {
@@ -132,8 +134,9 @@ public final class SqlQueriesUtil
      * map. This method is typically called during initialization to populate the query
      * map with all available queries.
      *
-     * @return A map of query identifiers to their corresponding SQL query
-     *         strings. @AIGeneratedComment.
+     * @return A map of query identifiers to their corresponding SQL query strings.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, String> fetchQueriesFromDataBase()
     {
@@ -156,8 +159,9 @@ public final class SqlQueriesUtil
      * is typically used to fetch a query to execute against the database.
      *
      * @param _queryId The unique identifier for the query to retrieve.
-     * @return The SQL query string, or null if the identifier is not
-     *         found. @AIGeneratedComment.
+     * @return The SQL query string, or null if the identifier is not found.
+     *
+     * @AIGeneratedComment.
      */
     public String getQuery(String _queryId)
     {

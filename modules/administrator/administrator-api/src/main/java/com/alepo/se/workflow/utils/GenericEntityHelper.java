@@ -23,7 +23,9 @@ public final class GenericEntityHelper
     /**
      * Private constructor to prevent instantiation of this utility class. The
      * GenericEntityHelper class provides static utility methods and is not meant to be
-     * instantiated. @AIGeneratedComment.
+     * instantiated.
+     *
+     * @AIGeneratedComment.
      */
     private GenericEntityHelper()
     {
@@ -45,8 +47,9 @@ public final class GenericEntityHelper
      *
      * @param primaryKeyParam The parameter or configuration that dictates primary key
      *            generation policy.
-     * @return true if the primary key should be generated; false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if the primary key should be generated; false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean isPrimaryKeyGenerate(String primaryKeyParam)
     {
@@ -65,7 +68,9 @@ public final class GenericEntityHelper
      *
      * @param string The entity name for which the finder methods key is to be generated.
      * @return A string representing the key for all finder methods associated with the
-     *         entity. @AIGeneratedComment.
+     *         entity.
+     *
+     * @AIGeneratedComment.
      */
     public static String getAllFindersKey(String string)
     {
@@ -80,7 +85,9 @@ public final class GenericEntityHelper
      *
      * @param keySet The set of field names to search through.
      * @return The first field name starting with 'new', or null if no such field is
-     *         found. @AIGeneratedComment.
+     *         found.
+     *
+     * @AIGeneratedComment.
      */
     public static String getFieldStartsWithNew(Set<String> keySet)
     {

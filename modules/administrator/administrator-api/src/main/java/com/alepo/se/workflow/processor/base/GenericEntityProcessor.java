@@ -34,7 +34,9 @@ public class GenericEntityProcessor extends GenericEntityRequest
      * @param configurationParam The configuration parameter required for processor
      *            initialization.
      * @throws AlepoCustomException If there is an error during the processor
-     *             initialization. @AIGeneratedComment.
+     *             initialization.
+     *
+     * @AIGeneratedComment.
      */
     public GenericEntityProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -48,8 +50,9 @@ public class GenericEntityProcessor extends GenericEntityRequest
      * request processing. The command is determined based on the context of the request.
      *
      * @param ctx The DelegateContext from which to extract the operation command.
-     * @return A string representing the operation command to be
-     *         executed. @AIGeneratedComment.
+     * @return A string representing the operation command to be executed.
+     *
+     * @AIGeneratedComment.
      */
     protected String getOperationCommand(DelegateContext ctx)
     {
@@ -71,7 +74,9 @@ public class GenericEntityProcessor extends GenericEntityRequest
      * @param ctx The DelegateContext containing all necessary information for request
      *            processing.
      * @return A DelegateResponse object encapsulating the result of the request
-     *         processing. @AIGeneratedComment.
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

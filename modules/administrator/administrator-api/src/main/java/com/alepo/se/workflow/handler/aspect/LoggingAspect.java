@@ -37,7 +37,9 @@ public class LoggingAspect
      * context about the impending method call.
      *
      * @param joinPoint provides the context of the method execution including method
-     *            signature and arguments @AIGeneratedComment.
+     *            signature and arguments
+     *
+     * @AIGeneratedComment.
      */
     @Before("@annotation(com.alepo.se.workflow.annotations.Loggable)")
     public void beforeLogAspect(JoinPoint joinPoint)
@@ -59,8 +61,9 @@ public class LoggingAspect
      * @param pJoinPoint provides the context of the method execution and allows
      *            proceeding
      * @return the result of the method execution, potentially modified by this advice
-     * @throws Throwable to allow any exceptions from the method execution to
-     *             propagate @AIGeneratedComment.
+     * @throws Throwable to allow any exceptions from the method execution to propagate
+     *
+     * @AIGeneratedComment.
      */
     @Around("@annotation(com.alepo.se.workflow.annotations.Loggable)")
     public Object aroundLogAspect(ProceedingJoinPoint pJoinPoint) throws Throwable
@@ -78,7 +81,9 @@ public class LoggingAspect
      * method has executed. It logs the method's execution details, including the method
      * signature and execution completion.
      *
-     * @param joinPoint provides the context of the method execution @AIGeneratedComment.
+     * @param joinPoint provides the context of the method execution
+     *
+     * @AIGeneratedComment.
      */
     @After("@annotation(com.alepo.se.workflow.annotations.Loggable)")
     public void afterLogAspect(JoinPoint joinPoint)
@@ -91,7 +96,9 @@ public class LoggingAspect
      * method returns. It logs the method's execution details, such as the method
      * signature.
      *
-     * @param joinPoint provides the context of the method execution @AIGeneratedComment.
+     * @param joinPoint provides the context of the method execution
+     *
+     * @AIGeneratedComment.
      */
     @AfterReturning("@annotation(com.alepo.se.workflow.annotations.Loggable)")
     public void afterReturningLogAspect(JoinPoint joinPoint)
@@ -110,8 +117,9 @@ public class LoggingAspect
      *
      * @param joinPoint provides the context of the method execution
      * @param responseValue the value returned by the method execution
-     * @throws Throwable if any exception is thrown during the logging
-     *             process @AIGeneratedComment.
+     * @throws Throwable if any exception is thrown during the logging process
+     *
+     * @AIGeneratedComment.
      */
     @AfterReturning(pointcut = "execution(* com.alepo.se.workflow.handler.DelegateHandler.process(..))", returning = "responseValue")
     public void logAfterReturningWithoutAnnotation(JoinPoint joinPoint, Object responseValue) throws Throwable

@@ -36,7 +36,9 @@ public class MandatoryContainsCheckProcessor extends RequestProcessorAbstract
      *
      * @param configurationParam The configuration parameter used to set up the processor.
      * @throws Exception If an initialization error occurs or the configuration parameter
-     *             is invalid. @AIGeneratedComment.
+     *             is invalid.
+     *
+     * @AIGeneratedComment.
      */
     public MandatoryContainsCheckProcessor(String configurationParam) throws Exception
     {
@@ -53,7 +55,9 @@ public class MandatoryContainsCheckProcessor extends RequestProcessorAbstract
      * @param ctx The DelegateContext containing information about the request being
      *            processed.
      * @return A DelegateResponse object representing the outcome of the request
-     *         processing. @AIGeneratedComment.
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

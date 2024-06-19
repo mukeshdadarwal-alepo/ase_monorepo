@@ -72,7 +72,9 @@ public class GenericCRUDPortlet extends GenericPortlet
      * @return An instance of ActionResponseClass encapsulating the outcome of the
      *         specific action.
      * @throws Exception If an error occurs that is not covered by other specific custom
-     *             exceptions. @AIGeneratedComment.
+     *             exceptions.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entityClass) throws Exception
@@ -116,8 +118,9 @@ public class GenericCRUDPortlet extends GenericPortlet
      * @param entity The class of the entity whose deletion is to be processed.
      * @return An instance of ActionResponseClass with the result of the deletion process.
      * @throws AlepoCustomException If the deletion is not possible due to existing
-     *             dependencies or an error occurs during the
-     *             process. @AIGeneratedComment.
+     *             dependencies or an error occurs during the process.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processDependentDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
@@ -203,7 +206,9 @@ public class GenericCRUDPortlet extends GenericPortlet
      * @param dependentEntities An array of dependent entity names to be checked.
      * @return true if the delete flag is set for all dependent entities; false otherwise.
      * @throws IllegalArgumentException If the arguments provided are not valid or an
-     *             error occurs during method invocation. @AIGeneratedComment.
+     *             error occurs during method invocation.
+     *
+     * @AIGeneratedComment.
      */
     private boolean checkDeleteFlag(Map<String, Method> methods, Object actualImplObj, String[] dependentEntities) throws IllegalArgumentException,
             IllegalAccessException, InvocationTargetException, ClassNotFoundException, SecurityException, NoSuchMethodException
@@ -245,7 +250,9 @@ public class GenericCRUDPortlet extends GenericPortlet
      * @param req The action request that includes the details of the file(s) to be
      *            deleted.
      * @return An instance of ActionResponseClass indicating the success or failure of the
-     *         file deletion. @AIGeneratedComment.
+     *         file deletion.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass fileDelete(ActionRequest req)
     {
@@ -275,7 +282,9 @@ public class GenericCRUDPortlet extends GenericPortlet
      * 
      * @param req The action request containing the file data and upload parameters.
      * @return An instance of ActionResponseClass with information about the upload status
-     *         and file details. @AIGeneratedComment.
+     *         and file details.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass fileUpload(ActionRequest req)
     {
@@ -339,7 +348,9 @@ public class GenericCRUDPortlet extends GenericPortlet
      * @return An instance of ActionResponseClass containing the details of the creation
      *         process.
      * @throws AlepoCustomException If a validation fails or an unforeseen error occurs
-     *             during the creation. @AIGeneratedComment.
+     *             during the creation.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processCreate(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
@@ -383,7 +394,9 @@ public class GenericCRUDPortlet extends GenericPortlet
      * @return An instance of ActionResponseClass reflecting the result of the deletion
      *         process.
      * @throws AlepoCustomException If dependencies exist that prevent deletion or an
-     *             error occurs during the process. @AIGeneratedComment.
+     *             error occurs during the process.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
@@ -425,7 +438,9 @@ public class GenericCRUDPortlet extends GenericPortlet
      * @return An instance of ActionResponseClass containing the outcome of the update
      *         operation.
      * @throws AlepoCustomException If any business rule validation fails or an error
-     *             occurs during the update process. @AIGeneratedComment.
+     *             occurs during the update process.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processUpdate(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
@@ -473,7 +488,9 @@ public class GenericCRUDPortlet extends GenericPortlet
      * @param req The action request containing the data to be checked for uniqueness.
      * @param entity The class of the entity to be checked.
      * @throws AlepoCustomException If a uniqueness constraint is violated or an error
-     *             occurs during the check. @AIGeneratedComment.
+     *             occurs during the check.
+     *
+     * @AIGeneratedComment.
      */
     public void processUniqueCheck(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
@@ -520,7 +537,9 @@ public class GenericCRUDPortlet extends GenericPortlet
      * @param entity The class of the entity on which the operation is to be performed.
      * @return An instance of ActionResponseClass containing the result of the operation.
      * @throws AlepoCustomException If an error occurs during the process that prevents
-     *             successful completion. @AIGeneratedComment.
+     *             successful completion.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processMultipleDependentDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {

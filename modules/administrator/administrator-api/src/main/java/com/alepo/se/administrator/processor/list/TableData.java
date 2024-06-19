@@ -23,7 +23,9 @@ public class TableData
      * name set in the TableData object, which can be used to identify the column in a
      * database table that this object refers to.
      *
-     * @return The column name as a String. @AIGeneratedComment.
+     * @return The column name as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getColumnName()
     {
@@ -36,7 +38,9 @@ public class TableData
      * name field of the TableData object, which is used to reference a specific column in
      * a database table.
      *
-     * @param columnName The name of the column to be set. @AIGeneratedComment.
+     * @param columnName The name of the column to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void setColumnName(String columnName)
     {
@@ -49,7 +53,9 @@ public class TableData
      * condition set in the TableData object, which could be used in database operations
      * to apply filters or criteria.
      *
-     * @return The current condition as a String. @AIGeneratedComment.
+     * @return The current condition as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getCondition()
     {
@@ -62,8 +68,9 @@ public class TableData
      * field of the TableData object, which may represent a filter or a specific criteria
      * used in database queries.
      *
-     * @param condition The condition as a String to be set for this
-     *            TableData. @AIGeneratedComment.
+     * @param condition The condition as a String to be set for this TableData.
+     *
+     * @AIGeneratedComment.
      */
     public void setCondition(String condition)
     {
@@ -79,8 +86,9 @@ public class TableData
      *
      * @param columnName The name of the column to set.
      * @param condition The condition to associate with the column.
-     * @return A new TableData instance with the specified key-value
-     *         pair. @AIGeneratedComment.
+     * @return A new TableData instance with the specified key-value pair.
+     *
+     * @AIGeneratedComment.
      */
     public static TableData setKeyValue(String columnName, String condition)
     {
@@ -96,7 +104,9 @@ public class TableData
      * default toString method and provides a custom string that typically includes the
      * class name and its fields. This can be used for logging or debugging purposes.
      *
-     * @return A string representation of the TableData object. @AIGeneratedComment.
+     * @return A string representation of the TableData object.
+     *
+     * @AIGeneratedComment.
      */
     public String toString()
     {

@@ -35,7 +35,9 @@ public class PipelineOperationExecutor extends PipelineAbstractExecutor
      *
      * @param operationVO The PipelineOperationVO object containing the operation details.
      * @throws Exception if there is an error during the construction or initialization of
-     *             the executor. @AIGeneratedComment.
+     *             the executor.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineOperationExecutor(PipelineOperationVO operationVO) throws Exception
     {
@@ -49,7 +51,9 @@ public class PipelineOperationExecutor extends PipelineAbstractExecutor
      * method is used to identify the operation, which can be useful for logging,
      * monitoring, or conditional logic within the pipeline.
      *
-     * @return The name of the pipeline operation. @AIGeneratedComment.
+     * @return The name of the pipeline operation.
+     *
+     * @AIGeneratedComment.
      */
     public String getOperationName()
     {
@@ -64,7 +68,9 @@ public class PipelineOperationExecutor extends PipelineAbstractExecutor
      * define the execution order.
      *
      * @return A list of PipelineExecutorIntf objects representing the processors in the
-     *         pipeline. @AIGeneratedComment.
+     *         pipeline.
+     *
+     * @AIGeneratedComment.
      */
     public List<PipelineExecutorIntf> getProcesssors()
     {

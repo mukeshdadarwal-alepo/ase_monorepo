@@ -40,8 +40,9 @@ public abstract class PipelineAbstractExecutor implements PipelineExecutorIntf
      *            initialized.
      * @return A list of PipelineExecutorIntf instances that have been initialized and are
      *         ready for use.
-     * @throws Exception if any error occurs during the initialization of the
-     *             processors. @AIGeneratedComment.
+     * @throws Exception if any error occurs during the initialization of the processors.
+     *
+     * @AIGeneratedComment.
      */
     protected List<PipelineExecutorIntf> initializeProcessors(List<PipelineProcessorVO> processors, String operationName) throws Exception
     {
@@ -59,7 +60,9 @@ public abstract class PipelineAbstractExecutor implements PipelineExecutorIntf
      * @param operationName The name of the operation for which processors are being
      *            initialized.
      * @param internal A boolean flag indicating if the operation is internal.
-     * @return A list of initialized PipelineExecutorIntf instances. @AIGeneratedComment.
+     * @return A list of initialized PipelineExecutorIntf instances.
+     *
+     * @AIGeneratedComment.
      */
     private List<PipelineExecutorIntf> initializeProcessors(List<PipelineProcessorVO> processors, String operationName, boolean internal)
             throws Exception

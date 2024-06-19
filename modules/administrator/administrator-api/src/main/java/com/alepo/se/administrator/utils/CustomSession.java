@@ -33,7 +33,9 @@ public class CustomSession
      * Retrieves the session identifier. This method returns the unique identifier
      * assigned to the session, which can be used for tracking and management purposes.
      *
-     * @return The unique session identifier. @AIGeneratedComment.
+     * @return The unique session identifier.
+     *
+     * @AIGeneratedComment.
      */
     public String getSessionId()
     {
@@ -45,7 +47,9 @@ public class CustomSession
      * Sets the session identifier. This method is used to assign a unique identifier to
      * the session, which can be used for tracking and management purposes.
      *
-     * @param sessionId The unique identifier for the session. @AIGeneratedComment.
+     * @param sessionId The unique identifier for the session.
+     *
+     * @AIGeneratedComment.
      */
     public void setSessionId(String sessionId)
     {
@@ -58,7 +62,9 @@ public class CustomSession
      * same name already exists, its value is replaced with the new value.
      *
      * @param name The name of the attribute to set.
-     * @param value The new value of the attribute. @AIGeneratedComment.
+     * @param value The new value of the attribute.
+     *
+     * @AIGeneratedComment.
      */
     public void setAttribute(String name, Object value)
     {
@@ -71,8 +77,9 @@ public class CustomSession
      * is not found, this method returns null.
      *
      * @param name The name of the attribute to retrieve.
-     * @return The value of the attribute if it exists; null
-     *         otherwise. @AIGeneratedComment.
+     * @return The value of the attribute if it exists; null otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public Object getAttribute(String name)
     {
@@ -85,7 +92,9 @@ public class CustomSession
      * specified name is present, it is deleted from the session; otherwise, the call is
      * ignored.
      *
-     * @param name The name of the attribute to remove. @AIGeneratedComment.
+     * @param name The name of the attribute to remove.
+     *
+     * @AIGeneratedComment.
      */
     public void removeAttribute(String name)
     {

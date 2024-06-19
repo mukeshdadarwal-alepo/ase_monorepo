@@ -24,7 +24,9 @@ public class OperationLockFactory
      * across the application, thereby preventing concurrent execution of critical
      * sections that could lead to data corruption.
      *
-     * @return A singleton instance of OperationLockService. @AIGeneratedComment.
+     * @return A singleton instance of OperationLockService.
+     *
+     * @AIGeneratedComment.
      */
     public static OperationLockService getLockObject()
     {

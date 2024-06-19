@@ -34,8 +34,9 @@ public class EncoderFactory
      * without requiring explicit specification of the encryption type.
      *
      * @param encryptObjectType The type of the object to be encrypted.
-     * @return An instance of EncoderAlgo that is appropriate for the given object
-     *         type. @AIGeneratedComment.
+     * @return An instance of EncoderAlgo that is appropriate for the given object type.
+     *
+     * @AIGeneratedComment.
      */
     public static EncoderAlgo createAlgoFactory(String encryptObjectType)
     {
@@ -53,8 +54,9 @@ public class EncoderFactory
      *
      * @param encryptObjectType The type of the object to be encrypted.
      * @param encryptionType The type of encryption to be applied.
-     * @return An instance of EncoderAlgo suitable for the specified
-     *         parameters. @AIGeneratedComment.
+     * @return An instance of EncoderAlgo suitable for the specified parameters.
+     *
+     * @AIGeneratedComment.
      */
     public static EncoderAlgo createAlgoFactory(String encryptObjectType, String encryptionType)
     {
@@ -105,8 +107,9 @@ public class EncoderFactory
      *
      * @param objectType The type of the object for which the encryption method is
      *            required.
-     * @return The name of the encryption method applicable to the given object
-     *         type. @AIGeneratedComment.
+     * @return The name of the encryption method applicable to the given object type.
+     *
+     * @AIGeneratedComment.
      */
     public static String getEncryptionMethod(String objectType)
     {
@@ -126,8 +129,9 @@ public class EncoderFactory
      * spaces, or other formatting rules as required by the encryption algorithms.
      *
      * @param objectType The unformatted name of the object type.
-     * @return The formatted object type name suitable for encryption
-     *         algorithms. @AIGeneratedComment.
+     * @return The formatted object type name suitable for encryption algorithms.
+     *
+     * @AIGeneratedComment.
      */
     private static String formatObjectTypeName(String objectType)
     {
@@ -148,7 +152,9 @@ public class EncoderFactory
      * random salt for each call, which is used to enhance the security of the password
      * encryption process.
      *
-     * @return A string representing a unique salt. @AIGeneratedComment.
+     * @return A string representing a unique salt.
+     *
+     * @AIGeneratedComment.
      */
     public static String getPasswordSalt()
     {

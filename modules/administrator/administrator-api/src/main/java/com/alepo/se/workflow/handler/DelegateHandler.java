@@ -129,8 +129,9 @@ public class DelegateHandler implements DelegateHandlerService
      * transactional workflow. It allows for the setting or updating of the transaction
      * handler that will be used for pipeline operations.
      *
-     * @param transactionHandlerLocalService The transaction handler local service to
-     *            set. @AIGeneratedComment.
+     * @param transactionHandlerLocalService The transaction handler local service to set.
+     *
+     * @AIGeneratedComment.
      */
     @Reference(unbind = "-")
     protected void setPipelineWorkflowProcessService(TransactionHandlerLocalService transactionHandlerLocalService)
@@ -193,7 +194,9 @@ public class DelegateHandler implements DelegateHandlerService
      * ensures that the same instance is used throughout the application, implementing the
      * Singleton design pattern.
      *
-     * @return The single instance of the DelegateHandler. @AIGeneratedComment.
+     * @return The single instance of the DelegateHandler.
+     *
+     * @AIGeneratedComment.
      */
     public static DelegateHandler getInstance()
     {
@@ -224,7 +227,9 @@ public class DelegateHandler implements DelegateHandlerService
      * This can be used for pre-processing or setup activities.
      *
      * @param delegatePreOperationListener The listener to register for pre operation
-     *            events. @AIGeneratedComment.
+     *            events.
+     *
+     * @AIGeneratedComment.
      */
     public void registerPreListener(DelegatePreOperationListener delegatePreOperationListener)
     {
@@ -237,7 +242,9 @@ public class DelegateHandler implements DelegateHandlerService
      * This can be used for post-processing or cleanup activities.
      *
      * @param delegatePostOperationListener The listener to register for post operation
-     *            events. @AIGeneratedComment.
+     *            events.
+     *
+     * @AIGeneratedComment.
      */
     public void registerPostListener(DelegatePostOperationListener delegatePostOperationListener)
     {
@@ -252,8 +259,9 @@ public class DelegateHandler implements DelegateHandlerService
      *
      * @param operationVO The operation value object containing details necessary to
      *            create and register the delegate.
-     * @throws Exception If there are any issues during the delegate registration
-     *             process. @AIGeneratedComment.
+     * @throws Exception If there are any issues during the delegate registration process.
+     *
+     * @AIGeneratedComment.
      */
     public void addDelegates(PipelineOperationVO operationVO) throws Exception
     {
@@ -268,7 +276,9 @@ public class DelegateHandler implements DelegateHandlerService
      *
      * @param operationName The name of the operation to associate the delegate with.
      * @param pipelineOperationExecutor The PipelineOperationExecutor to register as a
-     *            delegate. @AIGeneratedComment.
+     *            delegate.
+     *
+     * @AIGeneratedComment.
      */
     public void putDelegates(String operationName, PipelineOperationExecutor pipelineOperationExecutor)
     {
@@ -280,8 +290,9 @@ public class DelegateHandler implements DelegateHandlerService
      * Removes the delegate associated with the specified operation name. This method is
      * used to unregister a delegate to prevent it from being executed in the pipeline.
      *
-     * @param operationName The name of the operation whose delegate is to be
-     *            deleted. @AIGeneratedComment.
+     * @param operationName The name of the operation whose delegate is to be deleted.
+     *
+     * @AIGeneratedComment.
      */
     public void deleteDelegates(String operationName)
     {
@@ -298,8 +309,9 @@ public class DelegateHandler implements DelegateHandlerService
      *
      * @param operationName The name of the operation for which the executor is to be
      *            retrieved.
-     * @return The PipelineOperationExecutor instance if found, otherwise
-     *         null. @AIGeneratedComment.
+     * @return The PipelineOperationExecutor instance if found, otherwise null.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineOperationExecutor getOperation(String operationName)
     {
@@ -337,7 +349,9 @@ public class DelegateHandler implements DelegateHandlerService
      * execution of the operations.
      *
      * @param allOperations A map of operation names to their corresponding configuration
-     *            objects. @AIGeneratedComment.
+     *            objects.
+     *
+     * @AIGeneratedComment.
      */
     private void importPipeline(Map<String, PipelineOperationVO> allOperations)
     {
@@ -352,7 +366,9 @@ public class DelegateHandler implements DelegateHandlerService
      * the configuration provided in the allOperations map.
      *
      * @param allOperations A map of operation names to their corresponding configuration
-     *            objects. @AIGeneratedComment.
+     *            objects.
+     *
+     * @AIGeneratedComment.
      */
     private void initializeProcessors(Map<String, PipelineOperationVO> allOperations)
     {
@@ -379,7 +395,9 @@ public class DelegateHandler implements DelegateHandlerService
      * to execute operations without specifying the operation name explicitly.
      *
      * @param ctx The delegate context containing the state and data for the operation.
-     * @return The response of the executed delegate operation. @AIGeneratedComment.
+     * @return The response of the executed delegate operation.
+     *
+     * @AIGeneratedComment.
      */
     @Loggable(level = "INFO")
     public DelegateResponse process(DelegateContext ctx)
@@ -396,7 +414,9 @@ public class DelegateHandler implements DelegateHandlerService
      *
      * @param ctx The delegate context containing the state and data for the operation.
      * @param operation The name of the operation to be executed.
-     * @return The response of the executed delegate operation. @AIGeneratedComment.
+     * @return The response of the executed delegate operation.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse process(DelegateContext ctx, String operation)
     {
@@ -494,8 +514,9 @@ public class DelegateHandler implements DelegateHandlerService
      * operation to be executed.
      *
      * @param operation The name of the operation to be executed.
-     * @param ctx The delegate context to be processed before executing the
-     *            operation. @AIGeneratedComment.
+     * @param ctx The delegate context to be processed before executing the operation.
+     *
+     * @AIGeneratedComment.
      */
     private void processContextBeforeExecutingRequest(String operation, DelegateContext ctx)
             throws PortalException, SystemException, AlepoCustomException
@@ -523,8 +544,9 @@ public class DelegateHandler implements DelegateHandlerService
      * checks and handles any potential incompatibilities between different versions of
      * the operation's implementation, ensuring smooth transitions.
      *
-     * @param ctx The delegate context containing the state and data for the
-     *            operation. @AIGeneratedComment.
+     * @param ctx The delegate context containing the state and data for the operation.
+     *
+     * @AIGeneratedComment.
      */
     private void processBackwardCompatibility(DelegateContext ctx)
     {
@@ -544,8 +566,9 @@ public class DelegateHandler implements DelegateHandlerService
      * of a specific event during the operation's execution, which can be used for
      * auditing or debugging purposes.
      *
-     * @param ctx The delegate context to which the operation event will be
-     *            added. @AIGeneratedComment.
+     * @param ctx The delegate context to which the operation event will be added.
+     *
+     * @AIGeneratedComment.
      */
     private void addOperationEventInContext(DelegateContext ctx)
     {
@@ -567,8 +590,9 @@ public class DelegateHandler implements DelegateHandlerService
      * This method ensures that the delegate operation being processed is synchronized to
      * avoid race conditions and data inconsistencies.
      *
-     * @param ctx The delegate context containing the state and data for the
-     *            operation. @AIGeneratedComment.
+     * @param ctx The delegate context containing the state and data for the operation.
+     *
+     * @AIGeneratedComment.
      */
     private void createOperationLockRecord(DelegateContext ctx)
     {
@@ -584,7 +608,9 @@ public class DelegateHandler implements DelegateHandlerService
      *
      * @param ctx The delegate context containing the state and data for the operation.
      * @param response The response from the delegate operation that might be used by the
-     *            post-listeners. @AIGeneratedComment.
+     *            post-listeners.
+     *
+     * @AIGeneratedComment.
      */
     private void executePostListeners(DelegateContext ctx, DelegateResponse response)
     {
@@ -614,7 +640,9 @@ public class DelegateHandler implements DelegateHandlerService
      *
      * @param ctx The DelegateContext in which pre-operation listeners should be executed.
      * @throws AlepoCustomException If an error occurs during the execution of
-     *             pre-listeners. @AIGeneratedComment.
+     *             pre-listeners.
+     *
+     * @AIGeneratedComment.
      */
     private void executePreListeners(DelegateContext ctx) throws AlepoCustomException
     {
@@ -641,7 +669,9 @@ public class DelegateHandler implements DelegateHandlerService
      * @throws AlepoRollBackException If a rollback is required due to a failure in the
      *             operation.
      * @throws ErrorCodeProcessorException If an error code is encountered that needs to
-     *             be processed. @AIGeneratedComment.
+     *             be processed.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse executeOperationRequest(String operation, DelegateContext ctx) throws AlepoRollBackException, ErrorCodeProcessorException
     {
@@ -714,8 +744,9 @@ public class DelegateHandler implements DelegateHandlerService
      * Sets a data timestamp in the provided DelegateContext. This method records the
      * current time as a data stamp in the context for tracking or auditing purposes.
      *
-     * @param ctx The DelegateContext where the data stamp will be
-     *            set. @AIGeneratedComment.
+     * @param ctx The DelegateContext where the data stamp will be set.
+     *
+     * @AIGeneratedComment.
      */
     private void setDataStampInContext(DelegateContext ctx)
     {
@@ -733,8 +764,9 @@ public class DelegateHandler implements DelegateHandlerService
      * expired, a LicenseValidationException is thrown.
      *
      * @param ctx The DelegateContext containing the license to validate.
-     * @throws LicenseValidationException If the license is invalid or
-     *             expired. @AIGeneratedComment.
+     * @throws LicenseValidationException If the license is invalid or expired.
+     *
+     * @AIGeneratedComment.
      */
     private void validateLicence(DelegateContext ctx) throws LicenseValidationException
     {
@@ -760,7 +792,9 @@ public class DelegateHandler implements DelegateHandlerService
      * @param ctx The DelegateContext to which the user should be added.
      * @throws PortalException If there is an issue with the portal during user addition.
      * @throws SystemException If there is a system-level problem preventing user
-     *             addition. @AIGeneratedComment.
+     *             addition.
+     *
+     * @AIGeneratedComment.
      */
     private void addUserInContext(DelegateContext ctx) throws PortalException, SystemException
     {
@@ -785,7 +819,9 @@ public class DelegateHandler implements DelegateHandlerService
      * operation within the system's context.
      *
      * @param operationCode The code of the operation to check.
-     * @return true if the operation is supported; false otherwise. @AIGeneratedComment.
+     * @return true if the operation is supported; false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isOperationSupported(String operationCode)
     {
@@ -801,7 +837,9 @@ public class DelegateHandler implements DelegateHandlerService
      * @param key The key of the property to retrieve.
      * @return The value of the property as a String.
      * @throws SystemException If there is an error accessing the property or if the key
-     *             is not found. @AIGeneratedComment.
+     *             is not found.
+     *
+     * @AIGeneratedComment.
      */
     public String getProperty(String key) throws SystemException
     {
@@ -821,7 +859,9 @@ public class DelegateHandler implements DelegateHandlerService
      * It is typically used for auditing or logging purposes.
      *
      * @param user The User object from which to derive the source attribute.
-     * @return The derived source as a String. @AIGeneratedComment.
+     * @return The derived source as a String.
+     *
+     * @AIGeneratedComment.
      */
     private String deriveSourceFromUser(User user)
     {

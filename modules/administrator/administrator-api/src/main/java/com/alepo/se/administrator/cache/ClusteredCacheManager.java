@@ -52,8 +52,9 @@ public class ClusteredCacheManager
      * not found, this method may return null or throw a CacheNotFoundException.
      *
      * @param key The key for which the value is to be retrieved.
-     * @return The value associated with the key, or null if the key is not
-     *         found. @AIGeneratedComment.
+     * @return The value associated with the key, or null if the key is not found.
+     *
+     * @AIGeneratedComment.
      */
     public String get(String key)
     {
@@ -67,8 +68,9 @@ public class ClusteredCacheManager
      * be used to determine if the cached data is up to date.
      *
      * @param key The key to check for cache refresh status.
-     * @return true if the cache has been refreshed for the given key, false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if the cache has been refreshed for the given key, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isCacheRefreshed(String key)
     {
@@ -96,8 +98,9 @@ public class ClusteredCacheManager
      * the current value is replaced with the new value.
      *
      * @param key The key under which the value is stored.
-     * @param value The value to be associated with the specified
-     *            key. @AIGeneratedComment.
+     * @param value The value to be associated with the specified key.
+     *
+     * @AIGeneratedComment.
      */
     public void put(String key, String value)
     {
@@ -110,7 +113,9 @@ public class ClusteredCacheManager
      * Removes the entry associated with the specified key from the cache. If the key does
      * not exist in the cache, the method does nothing.
      *
-     * @param key The key of the entry to delete from the cache. @AIGeneratedComment.
+     * @param key The key of the entry to delete from the cache.
+     *
+     * @AIGeneratedComment.
      */
     public void delete(String key)
     {

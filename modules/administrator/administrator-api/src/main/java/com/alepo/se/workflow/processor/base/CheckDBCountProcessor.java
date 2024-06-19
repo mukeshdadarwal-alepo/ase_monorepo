@@ -45,8 +45,9 @@ public class CheckDBCountProcessor extends RequestProcessorAbstract
      * necessary configurations that are required for its operation.
      *
      * @param config A string representing the configuration settings for the processor.
-     * @throws AlepoCustomException if there is an error in processing the
-     *             configuration. @AIGeneratedComment.
+     * @throws AlepoCustomException if there is an error in processing the configuration.
+     *
+     * @AIGeneratedComment.
      */
     public CheckDBCountProcessor(String config) throws AlepoCustomException
     {
@@ -62,8 +63,9 @@ public class CheckDBCountProcessor extends RequestProcessorAbstract
      * @param contextMap A map containing the context information required to execute the
      *            query.
      * @return A DelegateResponse object representing the results of the query execution.
-     * @throws AlepoCustomException if there is an error in executing the
-     *             query. @AIGeneratedComment.
+     * @throws AlepoCustomException if there is an error in executing the query.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse processQuery(Map<String, Object> contextMap)
     {
@@ -123,8 +125,9 @@ public class CheckDBCountProcessor extends RequestProcessorAbstract
      *            failed.
      * @param queryKey The key used to identify the specific query for validation.
      * @throws AlepoCustomException if there is an issue with the validation process.
-     * @throws SystemException if there is a system-level error during
-     *             validation. @AIGeneratedComment.
+     * @throws SystemException if there is a system-level error during validation.
+     *
+     * @AIGeneratedComment.
      */
     private void validateWithQuery(Map<String, String> map, int failureCount, String queryKey) throws AlepoCustomException, SystemException
     {
@@ -155,8 +158,9 @@ public class CheckDBCountProcessor extends RequestProcessorAbstract
      *            context map.
      * @param contextMap The original context map with object values.
      * @return A new context map with string values where placeholders have been replaced.
-     * @throws AlepoCustomException if the placeholder replacement
-     *             fails. @AIGeneratedComment.
+     * @throws AlepoCustomException if the placeholder replacement fails.
+     *
+     * @AIGeneratedComment.
      */
     private Map<String, String> getContextMap(String replaceValues, Map<String, Object> contextMap) throws AlepoCustomException
     {
@@ -186,8 +190,9 @@ public class CheckDBCountProcessor extends RequestProcessorAbstract
      * @param ctx The delegate context containing information about the request.
      * @return A DelegateResponse object representing the outcome of the request
      *         processing.
-     * @throws AlepoCustomException if there is an error in processing the
-     *             request. @AIGeneratedComment.
+     * @throws AlepoCustomException if there is an error in processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

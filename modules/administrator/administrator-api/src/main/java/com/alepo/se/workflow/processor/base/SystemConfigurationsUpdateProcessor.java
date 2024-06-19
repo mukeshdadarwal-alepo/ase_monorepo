@@ -34,8 +34,9 @@ public class SystemConfigurationsUpdateProcessor extends GenericEntityRequest
      * Throws an exception if the initialization with the provided parameter fails.
      * 
      * @param configurationParam The configuration parameter used to set up the processor.
-     * @throws AlepoCustomException If there is an error during
-     *             initialization. @AIGeneratedComment.
+     * @throws AlepoCustomException If there is an error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public SystemConfigurationsUpdateProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -49,7 +50,9 @@ public class SystemConfigurationsUpdateProcessor extends GenericEntityRequest
      * method abstracts the logic of command retrieval to facilitate code reuse.
      * 
      * @param ctx The DelegateContext from which to extract the operation command.
-     * @return A String representing the operation command. @AIGeneratedComment.
+     * @return A String representing the operation command.
+     *
+     * @AIGeneratedComment.
      */
     protected String getOperationCommand(DelegateContext ctx)
     {
@@ -68,8 +71,9 @@ public class SystemConfigurationsUpdateProcessor extends GenericEntityRequest
      * involve validation, data transformation, and interaction with other services.
      * 
      * @param ctx The DelegateContext containing information about the request.
-     * @return The DelegateResponse containing the result of the request
-     *         processing. @AIGeneratedComment.
+     * @return The DelegateResponse containing the result of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

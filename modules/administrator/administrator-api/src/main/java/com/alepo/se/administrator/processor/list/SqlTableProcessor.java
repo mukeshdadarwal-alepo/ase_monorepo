@@ -96,7 +96,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * @param propertyName The name of the property to be used in the processor.
      * @param check A boolean flag indicating whether to perform additional checks.
      * @throws AlepoCustomException if any custom exception occurs during the
-     *             initialization process. @AIGeneratedComment.
+     *             initialization process.
+     *
+     * @AIGeneratedComment.
      */
     protected SqlTableProcessor(String propertyName, boolean check) throws AlepoCustomException
     {
@@ -110,8 +112,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * settings required for SQL table processing.
      *
      * @param propertyName The name of the property used to configure the processor.
-     * @throws Exception if there is an error during the initialization of the
-     *             processor. @AIGeneratedComment.
+     * @throws Exception if there is an error during the initialization of the processor.
+     *
+     * @AIGeneratedComment.
      */
     public SqlTableProcessor(String propertyName) throws Exception
     {
@@ -125,8 +128,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * to a database or service.
      *
      * @return A map representing the structure of a request.
-     * @throws Exception if there is an error in retrieving the request
-     *             map. @AIGeneratedComment.
+     * @throws Exception if there is an error in retrieving the request map.
+     *
+     * @AIGeneratedComment.
      */
     protected Map<String, TableData> getRequestMap() throws Exception
     {
@@ -160,8 +164,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * response to a client or service request.
      *
      * @return A map representing the structure of a response.
-     * @throws Exception if there is an error in retrieving the response
-     *             map. @AIGeneratedComment.
+     * @throws Exception if there is an error in retrieving the response map.
+     *
+     * @AIGeneratedComment.
      */
     protected Map<String, String> getResponsetMap() throws Exception
     {
@@ -200,8 +205,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * @param inputMap A map containing key-value pairs representing various query
      *            parameters and values.
      * @return The constructed SQL query string.
-     * @throws AlepoCustomException if there is an error in constructing the
-     *             query. @AIGeneratedComment.
+     * @throws AlepoCustomException if there is an error in constructing the query.
+     *
+     * @AIGeneratedComment.
      */
     protected String processQuery(Map<String, String> inputMap) throws AlepoCustomException
     {
@@ -268,7 +274,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * @param inputMap A map containing key-value pairs where keys may include parameters
      *            related to fetch size.
      * @return The maximum number of records to fetch as determined by the inputMap
-     *         parameters. @AIGeneratedComment.
+     *         parameters.
+     *
+     * @AIGeneratedComment.
      */
     protected int getMaxFetchSize(Map<String, String> inputMap)
     {
@@ -311,7 +319,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      *            execute the SQL query.
      * @return A DelegateResponse object containing the results of the query execution.
      * @throws QueryNotFoundException if the query constructed from the inputMapTemp is
-     *             not found. @AIGeneratedComment.
+     *             not found.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public DelegateResponse process(Map<String, Object> inputMapTemp) throws QueryNotFoundException
@@ -401,8 +411,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      *            count.
      * @param resultQuery The SQL query used to determine the total number of matched
      *            records.
-     * @param totalRecords The total number of records to set in the
-     *            delegateResponse. @AIGeneratedComment.
+     * @param totalRecords The total number of records to set in the delegateResponse.
+     *
+     * @AIGeneratedComment.
      */
     private void getTotalMatchedRecordsCount(DelegateResponse delegateResponse, String resultQuery, long totalRecords)
     {
@@ -432,8 +443,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * @return A list of objects representing the items retrieved from the database.
      * @throws SystemException if there is a system-level error during the database
      *             access.
-     * @throws QueryNotFoundException if the resultQuery is not found or
-     *             invalid. @AIGeneratedComment.
+     * @throws QueryNotFoundException if the resultQuery is not found or invalid.
+     *
+     * @AIGeneratedComment.
      */
     private List<Object> getItems(String resultQuery, int startIndex, int maxCount) throws SystemException, QueryNotFoundException
     {
@@ -451,8 +463,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * adhere to SQL syntax standards.
      *
      * @param key The key to be processed for SQL query usage.
-     * @return The processed key suitable for inclusion in an SQL
-     *         query. @AIGeneratedComment.
+     * @return The processed key suitable for inclusion in an SQL query.
+     *
+     * @AIGeneratedComment.
      */
     protected String processKey(String key)
     {
@@ -470,8 +483,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * @param inputMap A map containing key-value pairs representing column names and
      *            their corresponding filter values.
      * @return The modified SQL query with the WHERE clause appended.
-     * @throws AlepoCustomException if there is an issue constructing the WHERE
-     *             clause. @AIGeneratedComment.
+     * @throws AlepoCustomException if there is an issue constructing the WHERE clause.
+     *
+     * @AIGeneratedComment.
      */
     protected String appendWhereClause(String query, Map<String, String> inputMap) throws AlepoCustomException
     {
@@ -585,7 +599,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * not necessary for processing, thereby streamlining the data that will be used.
      *
      * @param inputMap A map containing input parameters which may include unnecessary
-     *            columns. @AIGeneratedComment.
+     *            columns.
+     *
+     * @AIGeneratedComment.
      */
     private void removeGenericNotRequiredColumn(Map<String, String> inputMap)
     {
@@ -605,8 +621,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * that the results returned by the query meet the necessary conditions.
      *
      * @param query The SQL query to which the selection criteria should be added.
-     * @return The modified query string with the selection criteria
-     *         included. @AIGeneratedComment.
+     * @return The modified query string with the selection criteria included.
+     *
+     * @AIGeneratedComment.
      */
     protected String addSelectionCriteria(String query)
     {
@@ -643,8 +660,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      *
      * @param sqlValue The value from the SQL query to be compared or processed.
      * @param requestValue The value provided in the request that may alter the SQL query.
-     * @return A string representing the processed or validated selection
-     *         parameter. @AIGeneratedComment.
+     * @return A string representing the processed or validated selection parameter.
+     *
+     * @AIGeneratedComment.
      */
     protected String processSelectionParameters(String sqlValue, String requestValue)
     {
@@ -666,8 +684,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * processing a request. It is used to construct the response object with the
      * appropriate structure and content.
      *
-     * @return An array of strings representing the names of the response
-     *         parameters. @AIGeneratedComment.
+     * @return An array of strings representing the names of the response parameters.
+     *
+     * @AIGeneratedComment.
      */
     protected String[] getResponseParameters()
     {
@@ -689,8 +708,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * @param query The SQL query to which the ORDER BY clause should be added.
      * @param forcedOrder A string specifying the columns and order direction (e.g. 'id
      *            DESC').
-     * @return The modified query string with the ORDER BY clause
-     *         included. @AIGeneratedComment.
+     * @return The modified query string with the ORDER BY clause included.
+     *
+     * @AIGeneratedComment.
      */
     protected String addOrder(String query, String forcedOrder)
     {
@@ -711,8 +731,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * by the implementation.
      *
      * @param query The SQL query to which the ORDER BY clause should be added.
-     * @return The modified query string with the ORDER BY clause
-     *         included. @AIGeneratedComment.
+     * @return The modified query string with the ORDER BY clause included.
+     *
+     * @AIGeneratedComment.
      */
     protected String addOrder(String query)
     {
@@ -728,7 +749,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      *
      * @param key The key associated with the value to be processed.
      * @param value The value to be processed.
-     * @return A string representation of the processed value. @AIGeneratedComment.
+     * @return A string representation of the processed value.
+     *
+     * @AIGeneratedComment.
      */
     protected String processValue(String key, Object value)
     {
@@ -784,7 +807,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      *
      * @param ctx The context of the current request, containing necessary data and state.
      * @return A DelegateResponse object representing the outcome of the request
-     *         processing. @AIGeneratedComment.
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -809,7 +834,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * to assign a specific query ID which will be used for subsequent database
      * interactions within the same transaction or operation.
      *
-     * @param _query The query identifier to be set. @AIGeneratedComment.
+     * @param _query The query identifier to be set.
+     *
+     * @AIGeneratedComment.
      */
     protected void setQueryId(String _query)
     {
@@ -828,7 +855,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * @param inputMap A map containing input parameters which may include date range
      *            information.
      * @throws IllegalArgumentException If the date range is invalid or restrictions are
-     *             violated. @AIGeneratedComment.
+     *             violated.
+     *
+     * @AIGeneratedComment.
      */
     public void validateDateRangeRestriction(String operation, Map<String, TableData> _requestMap, Map<String, String> inputMap)
             throws AlepoCustomException

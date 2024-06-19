@@ -29,8 +29,9 @@ public final class SQLQueryPlaceHolderUtil
      * parts that need substitution.
      *
      * @param contents The string from which variables are to be extracted.
-     * @return A list of variables (placeholders) found within the
-     *         contents. @AIGeneratedComment.
+     * @return A list of variables (placeholders) found within the contents.
+     *
+     * @AIGeneratedComment.
      */
     public static List<String> extractVariables(String contents)
     {
@@ -50,8 +51,9 @@ public final class SQLQueryPlaceHolderUtil
      * @param inputMap A map with keys corresponding to placeholders in the query and
      *            their respective values.
      * @param query The SQL query containing placeholders to be parsed.
-     * @return The SQL query with placeholders replaced by values from the input
-     *         map. @AIGeneratedComment.
+     * @return The SQL query with placeholders replaced by values from the input map.
+     *
+     * @AIGeneratedComment.
      */
     public static String parseQueryPlaceHolders(Map<String, String> inputMap, String query)
     {
@@ -72,7 +74,9 @@ public final class SQLQueryPlaceHolderUtil
      * @param extractVariables A list of placeholder variables extracted from the SQL
      *            query.
      * @return The modified SQL query with placeholders replaced by actual values from the
-     *         input map. @AIGeneratedComment.
+     *         input map.
+     *
+     * @AIGeneratedComment.
      */
     public static String replaceVariablesFromInputMap(String query, Map<String, String> inputMap, List<String> extractVariables)
     {
@@ -94,7 +98,9 @@ public final class SQLQueryPlaceHolderUtil
      * a fresh StringBuilder instance to be used for constructing strings efficiently in
      * other methods of this utility class.
      *
-     * @return A new instance of StringBuilder. @AIGeneratedComment.
+     * @return A new instance of StringBuilder.
+     *
+     * @AIGeneratedComment.
      */
     private static StringBuilder getStringBuilder()
     {

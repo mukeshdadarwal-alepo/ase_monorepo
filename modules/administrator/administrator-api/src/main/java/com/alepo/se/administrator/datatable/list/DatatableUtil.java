@@ -31,8 +31,9 @@ public class DatatableUtil
      * internally to check the emptiness of collections such as Lists, Sets, etc.
      *
      * @param collection The collection to check for emptiness.
-     * @return true if the collection is empty or null; false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if the collection is empty or null; false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private static boolean isCollectionEmpty(Collection<?> collection)
     {
@@ -50,7 +51,9 @@ public class DatatableUtil
      * is empty.
      *
      * @param object The object to check for emptiness.
-     * @return true if the object is empty; false otherwise. @AIGeneratedComment.
+     * @return true if the object is empty; false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean isObjectEmpty(Object object)
     {
@@ -77,8 +80,9 @@ public class DatatableUtil
      * records that the resultQuery would return, without actually fetching the data.
      *
      * @param resultQuery The base query to derive the count query from.
-     * @return A string representing the count query derived from the
-     *         resultQuery. @AIGeneratedComment.
+     * @return A string representing the count query derived from the resultQuery.
+     *
+     * @AIGeneratedComment.
      */
     public static String getCountQuery(String resultQuery)
     {
@@ -133,8 +137,9 @@ public class DatatableUtil
      * @param newQuery The modified query string to execute.
      * @return The total count of records from the result of the new query.
      * @throws SystemException If there is a system-level error during query execution.
-     * @throws QueryNotFoundException If the query identified by queryId is not
-     *             found. @AIGeneratedComment.
+     * @throws QueryNotFoundException If the query identified by queryId is not found.
+     *
+     * @AIGeneratedComment.
      */
     public static long getTotalRecordsCount(String queryId, String newQuery) throws SystemException, QueryNotFoundException
     {
