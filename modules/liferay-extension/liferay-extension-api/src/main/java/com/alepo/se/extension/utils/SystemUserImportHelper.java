@@ -21,9 +21,33 @@ import java.util.*;
 import org.apache.commons.lang.StringEscapeUtils;
 
 
+/**
+ * The SystemUserImportHelper class, assists with the import of system user data from
+ * external sources.
+ *
+ * This class provides methods to validate and process the data contained in import files,
+ * ensuring that system users are created and updated according to the data provided. It
+ * is typically used in scenarios where bulk user data needs to be onboarded into the
+ * system from spreadsheets or other structured data files.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class SystemUserImportHelper
 {
 
+    /**
+     * Imports system users from a specified file location into the system. This method
+     * reads the file, validates the data format, and creates system user records. It
+     * returns a response object containing the result of the import operation.
+     *
+     * @param fileLocation The file path where the system user data is located.
+     * @return An instance of ActionResponseClass containing the details of the import
+     *         operation's success or failure.
+     *
+     * @AIGeneratedComment.
+     */
     public ActionResponseClass importSystemUser(String fileLocation)
     {
         logger.info("SystemUserImportHelper.importSystemUser()");
@@ -159,6 +183,16 @@ public class SystemUserImportHelper
     }
 
 
+    /**
+     * Retrieves an array of strings representing the column headers for system user
+     * import. This array is used to validate and map the incoming data from the import
+     * file to the system user's attributes.
+     *
+     * @return An array of strings corresponding to the expected column headers for system
+     *         user import.
+     *
+     * @AIGeneratedComment.
+     */
     private String[] getSystemUserImportColumnArray()
     {
         try

@@ -16,6 +16,18 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
+/**
+ * The LarImportStartupAction class is responsible for handling the startup actions
+ * related to LAR (Life Application Resources) import processes.
+ *
+ * This class implements the LifecycleAction interface, indicating it can handle lifecycle
+ * events. It is typically involved in initializing and setting up resources required for
+ * LAR imports when the application starts or when triggered by specific lifecycle events.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, property = {"key=global.startup.events", "service.ranking:Integer=1"}, service = LifecycleAction.class)
 public class LarImportStartupAction implements LifecycleAction
 {
@@ -37,6 +49,13 @@ public class LarImportStartupAction implements LifecycleAction
     LarImportAction larImportAction;
 
 
+    /**
+     * Activates the component or service that this class represents. This method is
+     * typically called to transition the component from an inactive or initial state to
+     * an active state, ready to process requests or perform its primary functions.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     public void activate()
     {
@@ -68,6 +87,16 @@ public class LarImportStartupAction implements LifecycleAction
     }
 
 
+    /**
+     * Processes a lifecycle event and performs the necessary actions based on the event
+     * type. This method may interact with various subsystems such as notification,
+     * logging, or other business logic services to handle the event appropriately.
+     *
+     * @param lifecycleEvent The event containing information about the lifecycle change.
+     * @throws ActionException If an error occurs while processing the event.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {

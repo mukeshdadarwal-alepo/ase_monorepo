@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.taglib.util;
 
 import java.util.HashSet;
@@ -10,20 +7,33 @@ import java.util.Set;
 
 
 /**
- * The class RoleBasedAccess allows to instantiate a new role based access and is
- * responsible for restricting system access to authorized users.
+ * The RoleBasedAccess class manages the access control based on user roles within the
+ * system.
+ *
+ * It provides mechanisms to assign roles to users and to check if a user has the
+ * necessary permissions to perform certain actions. This class is typically used in
+ * conjunction with user authentication to ensure that each user is only able to perform
+ * actions that are allowed by their assigned role(s).
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class RoleBasedAccess
 {
 
-    /** The portlet map class. */
     PortletMapClass portletMapClass;
 
 
     /**
-     * Instantiates a new role based access.
+     * Constructs a RoleBasedAccess object with the specified portlet mapping
+     * configuration. This constructor initializes the object with mappings that define
+     * how access control should be applied to various fields based on the user's role.
      *
-     * @param portletMapClass the portlet map class
+     * @param portletMapClass The portlet mapping configuration that contains role-based
+     *            access rules.
+     *
+     * @AIGeneratedComment.
      */
     public RoleBasedAccess(PortletMapClass portletMapClass)
     {
@@ -32,10 +42,14 @@ public class RoleBasedAccess
 
 
     /**
-     * Checks whether its showable.
+     * Checks if a field should be displayed to the user. This method can be used to
+     * implement conditional field visibility in the UI, often based on user roles or
+     * other business logic.
      *
-     * @param fldName the fld name
-     * @return true, if is showable
+     * @param fldName The name of the field to check for visibility.
+     * @return true if the field should be shown; false if it should be hidden.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isShowable(String fldName)
     {
@@ -47,10 +61,16 @@ public class RoleBasedAccess
 
 
     /**
-     * Returns the display.
+     * Retrieves the display status of a field, determining its visibility on the UI. This
+     * method is useful for dynamically showing or hiding fields based on certain
+     * conditions or user permissions.
      *
-     * @param fldName the fld name
-     * @return the display
+     * @param fldName The name of the field for which the display status is to be
+     *            retrieved.
+     * @return The display status, which could be 'none' to hide the field or
+     *         'block'/'inline' to show the field.
+     *
+     * @AIGeneratedComment.
      */
     public String getDisplay(String fldName)
     {
@@ -64,10 +84,16 @@ public class RoleBasedAccess
 
 
     /**
-     * Returns the disabled.
+     * Retrieves the disabled status of a specific field as a String. This method is used
+     * to prevent user interaction with certain fields that should not be modified, by
+     * rendering them inactive in the UI.
      *
-     * @param fldName the fld name
-     * @return the disabled
+     * @param fldName The name of the field for which the disabled status is to be
+     *            retrieved.
+     * @return The disabled status of the field, typically 'disabled' if true, or an empty
+     *         string if false.
+     *
+     * @AIGeneratedComment.
      */
     public String getDisabled(String fldName)
     {
@@ -81,10 +107,16 @@ public class RoleBasedAccess
 
 
     /**
-     * Returns the read only.
+     * Retrieves the read-only status of a specific field as a String. This may be used to
+     * set HTML form field attributes directly, indicating whether a field is editable or
+     * not.
      *
-     * @param fldName the fld name
-     * @return the readonly
+     * @param fldName The name of the field for which the read-only status is to be
+     *            retrieved.
+     * @return The read-only status of the field, typically 'readonly' if true, or an
+     *         empty string if false.
+     *
+     * @AIGeneratedComment.
      */
     public String getReadonly(String fldName)
     {
@@ -98,10 +130,14 @@ public class RoleBasedAccess
 
 
     /**
-     * Checks whether its read only.
+     * Determines whether a field should be read-only. This method is used to lock fields
+     * from being edited by the user, often because the value is auto-generated or should
+     * not be changed after initial setup.
      *
-     * @param fldName the fld name
-     * @return true, if is readonly
+     * @param fldName The name of the field to check for read-only status.
+     * @return true if the field is read-only; false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isReadonly(String fldName)
     {
@@ -113,10 +149,16 @@ public class RoleBasedAccess
 
 
     /**
-     * Returns the required class.
+     * Retrieves the CSS class name that should be applied to a specific field. This can
+     * be used to add styling to fields that have certain validation requirements or to
+     * highlight mandatory fields on a form.
      *
-     * @param fldName the fld name
-     * @return the required class
+     * @param fldName The name of the field for which the required CSS class is to be
+     *            retrieved.
+     * @return The CSS class name for the field, or an empty string if no specific class
+     *         is required.
+     *
+     * @AIGeneratedComment.
      */
     public String getRequiredClass(String fldName)
     {
@@ -129,10 +171,13 @@ public class RoleBasedAccess
 
 
     /**
-     * Checks whether its required class.
+     * Checks if a given field is required. This method is typically used in form
+     * validation to ensure that all mandatory fields are filled out by the user.
      *
-     * @param fldName the fld name
-     * @return true, if is required
+     * @param fldName The name of the field to check for its requirement status.
+     * @return true if the field is required; false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isRequired(String fldName)
     {
@@ -144,10 +189,16 @@ public class RoleBasedAccess
 
 
     /**
-     * Returns the required font.
+     * Determines the font required for a specific field by its name. This method may be
+     * used to apply specific font styles to fields that have particular display
+     * requirements.
      *
-     * @param fldName the fld name
-     * @return the required font
+     * @param fldName The name of the field for which the required font is to be
+     *            retrieved.
+     * @return The name of the font that is required for the field, or null if there is no
+     *         specific requirement.
+     *
+     * @AIGeneratedComment.
      */
     public String getRequiredFont(String fldName)
     {
@@ -160,9 +211,13 @@ public class RoleBasedAccess
 
 
     /**
-     * Returns the required field.
+     * Retrieves a set of field names that are required for a particular operation. This
+     * method is used to ensure that all necessary fields are provided before proceeding
+     * with a process that relies on their values.
      *
-     * @return the required fields
+     * @return A Set of Strings representing the names of required fields.
+     *
+     * @AIGeneratedComment.
      */
     public Set<String> getRequiredFields()
     {

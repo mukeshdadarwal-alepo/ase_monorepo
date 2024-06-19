@@ -20,10 +20,31 @@ import org.osgi.service.component.annotations.Component;
 
 // TODO : Correction to be done , if every request is audited then this pre-action will
 // pollute database with lot of data
+/**
+ * The AuditTrailPreAction class, implements the LifecycleAction interface to handle
+ * pre-action audit logging for lifecycle events.
+ *
+ * This class is designed to be invoked before a lifecycle event is processed, to ensure
+ * that all events are properly logged for auditing purposes. It can be used to track the
+ * state changes of entities within the system and provide a historical record of actions
+ * taken over time.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, property = "key=servlet.service.events.pre", service = LifecycleAction.class)
 public class AuditTrailPreAction implements LifecycleAction
 {
 
+    /**
+     * Activates an entity within the system. This method is typically called when an
+     * entity, such as a user or a service, needs to be transitioned from an inactive to
+     * an active state. Activation may involve various checks, state updates, and
+     * notifications to ensure that the entity is ready for use.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     public void activate()
     {
@@ -31,6 +52,19 @@ public class AuditTrailPreAction implements LifecycleAction
     }
 
 
+    /**
+     * Processes a lifecycle event and performs actions based on the event type. This
+     * method is a key part of the lifecycle management system, where it reacts to
+     * different lifecycle events such as creation, activation, suspension, etc., and
+     * performs corresponding pre-defined actions. Actions may include logging, notifying
+     * other systems, or preparing the entity for the next state.
+     *
+     * @param lifecycleEvent The lifecycle event that triggers the processing.
+     * @throws ActionException If any error occurs during the processing of the lifecycle
+     *             event.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
@@ -78,6 +112,5 @@ public class AuditTrailPreAction implements LifecycleAction
         }
     }
 
-    /** */
     private static final Log _log = LogFactoryUtil.getLog(AuditTrailPreAction.class);
 }

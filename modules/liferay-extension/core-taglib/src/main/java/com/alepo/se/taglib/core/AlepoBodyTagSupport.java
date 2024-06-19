@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.taglib.core;
 
 import com.alepo.se.taglib.util.FetchRoles;
@@ -23,26 +20,38 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class AlepoBodyTagSupport extends support which allows to create the custom Alepo
- * body tags.
+ * The AlepoBodyTagSupport class, an extension of the BodyTagSupport, implements the
+ * TagInf interface, providing custom tag support for the Alepo system.
+ *
+ * This class is designed to facilitate the creation and management of custom JSP tags
+ * that can interact with the Alepo system. It provides a foundation for developers to
+ * build upon when implementing new tags or modifying existing ones, ensuring consistent
+ * behavior and integration with the Alepo infrastructure.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @SuppressWarnings("serial")
 public class AlepoBodyTagSupport extends BodyTagSupport implements TagInf
 {
 
-    /** The _logger. */
     private static Log _logger = LogFactoryUtil.getLog(AlepoBodyTagSupport.class);
-    /** The role map. */
     Map<Long, String> roleMap = new ConcurrentHashMap<Long, String>();
-    /** The name. */
     private String name;
 
 
     /**
-     * Returns the alepo portlet map class.
+     * Fetches the AlepoPortletMapClass instance associated with the current
+     * AlepoBodyTagSupport instance. This method is responsible for providing access to
+     * the PortletMapClass which contains mappings between portlet identifiers and their
+     * corresponding classes. This is essential for the dynamic rendering of portlets
+     * based on the configurations.
+     * 
+     * @return The PortletMapClass instance containing the portlet mappings.
+     * @throws Exception If there is an issue retrieving the PortletMapClass instance.
      *
-     * @return the alepo portlet map class
-     * @throws Exception the exception
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unused", "unchecked", "rawtypes"})
     public PortletMapClass getAlepoPortletMapClass() throws Exception
@@ -73,9 +82,14 @@ public class AlepoBodyTagSupport extends BodyTagSupport implements TagInf
 
 
     /**
-     * Returns the element identifier.
+     * Gets the unique element identifier for the AlepoBodyTagSupport instance. This
+     * identifier is used internally to uniquely identify different elements within the
+     * Alepo system. It is crucial for tasks such as updating or retrieving specific
+     * elements from a data store.
+     * 
+     * @return The unique identifier for the element.
      *
-     * @return the element identifier
+     * @AIGeneratedComment.
      */
     public String getElementIdentifier()
     {
@@ -88,9 +102,13 @@ public class AlepoBodyTagSupport extends BodyTagSupport implements TagInf
 
 
     /**
-     * Returns the name.
+     * Retrieves the name property of an AlepoBodyTagSupport instance. This method is used
+     * to obtain the name that has been set for a particular tag or component within the
+     * Alepo system. The name is typically used for identification or display purposes.
+     * 
+     * @return The name assigned to the tag or component.
      *
-     * @return the name
+     * @AIGeneratedComment.
      */
     public String getName()
     {
@@ -99,9 +117,13 @@ public class AlepoBodyTagSupport extends BodyTagSupport implements TagInf
 
 
     /**
-     * Sets the name.
+     * Sets the name property of an AlepoBodyTagSupport instance. This method is used to
+     * define the name that may be associated with a particular tag or component within
+     * the Alepo system.
+     * 
+     * @param name The human-readable name to be assigned to the tag or component.
      *
-     * @param name the new name
+     * @AIGeneratedComment.
      */
     public void setName(String name)
     {

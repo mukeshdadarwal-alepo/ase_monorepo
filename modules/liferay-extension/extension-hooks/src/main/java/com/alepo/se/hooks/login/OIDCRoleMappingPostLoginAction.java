@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.hooks.login;
 
 import com.liferay.portal.kernel.events.ActionException;
@@ -34,10 +31,16 @@ import org.slf4j.LoggerFactory;
 
 
 /**
- * This class is not required, as the feature of landing.page is provided by liferay. But
- * the old code also enabled the community log and role based timout extenstion so it is
- * changed to accomodate only those changes and without re-naming
+ * The OIDCRoleMappingPostLoginAction class, responsible for mapping roles of a user post
+ * login via OIDC.
  *
+ * This class implements the LifecycleAction interface and is invoked after a user logs in
+ * using OpenID Connect. It manages the assignment of roles to the user based on the OIDC
+ * claims and existing role mappings.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(immediate = true, enabled = true, property = "key=login.events.post", service = LifecycleAction.class)
 public class OIDCRoleMappingPostLoginAction implements LifecycleAction
@@ -46,6 +49,16 @@ public class OIDCRoleMappingPostLoginAction implements LifecycleAction
     private final static Logger LOG = LoggerFactory.getLogger(OIDCRoleMappingPostLoginAction.class);
 
 
+    /**
+     * Retrieves the OpenIdConnectSession associated with the current HttpSession. This
+     * method is used to obtain the session information for the user authenticated via
+     * OpenID Connect.
+     *
+     * @param httpSession The HttpSession from which to retrieve the OpenIdConnectSession.
+     * @return The OpenIdConnectSession object corresponding to the current user session.
+     *
+     * @AIGeneratedComment.
+     */
     protected OpenIdConnectSession getOpenIdConnectSession(HttpSession httpSession)
     {
         Object openIdConnectSessionObject = _openIdConnectSessionProvider.getOpenIdConnectSession(httpSession);
@@ -58,6 +71,18 @@ public class OIDCRoleMappingPostLoginAction implements LifecycleAction
     }
 
 
+    /**
+     * Processes lifecycle events by executing the appropriate actions based on the event
+     * type. This method serves as an event handler for various lifecycle events and may
+     * trigger additional processes or workflows as a result of the event.
+     *
+     * @param lifecycleEvent The LifecycleEvent object containing information about the
+     *            event to process.
+     * @throws ActionException If an error occurs during the processing of the lifecycle
+     *             event.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
@@ -87,6 +112,17 @@ public class OIDCRoleMappingPostLoginAction implements LifecycleAction
     }
 
 
+    /**
+     * Extracts and returns new roles assigned to the user based on the provided access
+     * token. This method decodes the access token to identify roles that are not already
+     * associated with the user.
+     *
+     * @param user The user whose roles are to be updated.
+     * @param accessToken The access token used to fetch additional roles.
+     * @return A list of Role objects that are newly assigned to the user.
+     *
+     * @AIGeneratedComment.
+     */
     private List<Role> getNewRolesFromAccessToken(User user, String accessToken)
     {
         List<Role> roles = new ArrayList<Role>();
@@ -118,11 +154,14 @@ public class OIDCRoleMappingPostLoginAction implements LifecycleAction
 
 
     /**
-     * This method removes removes role , which are already associated with the user, so
-     * as to avoid un-required update
-     * 
-     * @param user
-     * @return
+     * Retrieves a list of new system roles for the given user. This method compares the
+     * existing roles of the user with the system roles and returns only those that are
+     * newly assigned.
+     *
+     * @param user The User object for which to retrieve new system roles.
+     * @return A list of new system role names as strings.
+     *
+     * @AIGeneratedComment.
      */
     private List<String> getOnlyNewSystemRole(User user)
     {

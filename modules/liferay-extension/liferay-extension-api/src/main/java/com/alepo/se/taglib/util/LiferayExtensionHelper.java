@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.taglib.util;
 
 import com.alepo.se.extension.model.SystemUserExtended;
@@ -12,20 +9,32 @@ import com.alepo.se.utils.user.UserObjectThreadLocal;
 
 
 /**
- * The class LiferayExtensionHelper provides information about the logged in user
- * specified by the affiliate index, user id and screen name parameters.
+ * The LiferayExtensionHelper class provides utility methods to interact with the Liferay
+ * portal's user session. It includes methods to retrieve information about the currently
+ * logged-in user, such as user ID, screen name, and affiliate index. This class is
+ * intended to simplify the access to common session attributes used throughout the
+ * Liferay portal.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class LiferayExtensionHelper
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(LiferayExtensionHelper.class);
 
 
     /**
-     * Returns the logged in affiliate index.
+     * Gets the index of the affiliate associated with the logged-in user. This method is
+     * typically used in multi-tenant environments where users are associated with
+     * different affiliates or tenants. If the user is not logged in or has no affiliate,
+     * it returns a default value of -1.
      *
-     * @return the logged in affiliate index
+     * @return The affiliate index for the logged-in user, or -1 if the user is not logged
+     *         in or has no affiliate.
+     *
+     * @AIGeneratedComment.
      */
     public static long getLoggedInAffiliateIndex()
     {
@@ -44,9 +53,13 @@ public class LiferayExtensionHelper
 
 
     /**
-     * Returns the logged in user id.
+     * Obtains the unique identifier (ID) of the currently logged-in user. This static
+     * method retrieves the user's ID from the session context. If no user is logged in,
+     * it returns a default value of 0.
      *
-     * @return the logged in user id
+     * @return The user ID of the logged-in user, or 0 if no user is logged in.
+     *
+     * @AIGeneratedComment.
      */
     public static long getLoggedInUserId()
     {
@@ -65,9 +78,14 @@ public class LiferayExtensionHelper
 
 
     /**
-     * Returns the logged in user screen name.
+     * Retrieves the screen name of the currently logged-in user. This static method
+     * accesses the user session to obtain the screen name. If no user is logged in, it
+     * returns an empty string.
      *
-     * @return the logged in user screen name
+     * @return The screen name of the logged-in user, or an empty string if no user is
+     *         logged in.
+     *
+     * @AIGeneratedComment.
      */
     public static String getLoggedInUserScreenName()
     {

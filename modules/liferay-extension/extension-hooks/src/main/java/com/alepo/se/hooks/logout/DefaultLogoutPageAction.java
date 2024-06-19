@@ -16,9 +16,33 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 
+/**
+ * Extends the functionality of the Liferay portal's default logout page action.
+ *
+ * This class provides a template for customizing the actions performed during the logout
+ * process of a Liferay portal. It is intended to be subclassed to override the doRun
+ * method with custom logic specific to the needs of the application.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class DefaultLogoutPageAction extends com.liferay.portal.events.DefaultLogoutPageAction
 {
 
+    /**
+     * Executes the action to be performed during the logout process. This method handles
+     * the server-side logic that is required when a user logs out. It may involve
+     * clearing session data, performing cleanup tasks, or redirecting to a logout page.
+     * The specifics of the action are implemented in subclasses.
+     *
+     * @param httpServletRequest The request object containing the client's request
+     *            information.
+     * @param httpServletResponse The response object for sending data back to the client.
+     * @throws Exception If there is an error during the execution of the logout process.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected void doRun(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse) throws Exception
     {
@@ -38,6 +62,17 @@ public class DefaultLogoutPageAction extends com.liferay.portal.events.DefaultLo
     }
 
 
+    /**
+     * Determines if the provided string value is a complete URL. This method checks if
+     * the value starts with a valid protocol (e.g., http, https) to ensure that it can be
+     * considered a complete URL. If the string begins with a protocol, the method returns
+     * true, otherwise false.
+     *
+     * @param value The string to be checked for being a complete URL.
+     * @return true if the value is a complete URL; false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public static boolean isCompleteUrl(String value)
     {
         try

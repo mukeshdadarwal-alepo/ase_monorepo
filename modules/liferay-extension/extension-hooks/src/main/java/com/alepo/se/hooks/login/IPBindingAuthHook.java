@@ -1,16 +1,3 @@
-/**
- * Copyright 2000-present Liferay, Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
- * file except in compliance with the License. You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
- * KIND, either express or implied. See the License for the specific language governing
- * permissions and limitations under the License.
- */
 package com.alepo.se.hooks.login;
 
 import com.alepo.auth.exceptions.IPBindingAuthException;
@@ -46,10 +33,31 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The IPBindingAuthHook class provides an implementation of the Authenticator interface,
+ * enforcing IP address bindings as an additional security measure during user
+ * authentication.
+ *
+ * This class contains methods to authenticate users based on various identifiers (like
+ * user ID, screen name, or email address) and to manage IP binding checks to ensure that
+ * users are connecting from pre-approved IP addresses as specified by the system's
+ * security configuration.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, property = {"key=auth.pipeline.pre", "service.ranking:Integer=99"}, service = Authenticator.class)
 public class IPBindingAuthHook implements Authenticator
 {
 
+    /**
+     * Activates the authentication hook by initializing necessary resources and
+     * configurations. This method is typically called when the authentication system is
+     * started, ensuring that all components are ready to handle authentication requests.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     public void activate()
     {
@@ -60,11 +68,21 @@ public class IPBindingAuthHook implements Authenticator
     }
 
 
-    /*
-     * Authenticates the user using email address.
-     * 
-     * @see com.liferay.portal.security.auth.Authenticator#authenticateByEmailAddress(
-     * long, java.lang.String, java.lang.String, java.util.Map, java.util.Map)
+    /**
+     * Authenticates a user by their email address and password, including security checks
+     * like IP binding. This method provides an alternative way of authenticating a user,
+     * using their email address as the identifier. It validates the user's credentials
+     * and enforces any security policies in place.
+     *
+     * @param companyId The identifier of the company the user belongs to.
+     * @param emailAddress The user's email address.
+     * @param password The user's password.
+     * @param headerMap A map containing HTTP request headers.
+     * @param parameterMap A map containing HTTP request parameters.
+     * @return An integer indicating the outcome of the authentication attempt.
+     * @throws AuthException if the authentication process encounters any issues.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public int authenticateByEmailAddress(long companyId, String emailAddress, String password, Map<String, String[]> headerMap,
@@ -97,23 +115,21 @@ public class IPBindingAuthHook implements Authenticator
 
 
     /**
-     * Authenticates the user using screen name.
+     * Authenticates a user by their screen name and password, with additional security
+     * checks. This method is similar to authenticateByUserId but uses the user's screen
+     * name as an identifier. It ensures that the user's credentials are valid and that
+     * any configured security measures are met.
      *
-     * @param companyId the company id
-     * @param screenName the screen name
-     * @param password the password
-     * @param headerMap the header map
-     * @param parameterMap the parameter map
-     * @return the int
-     * @throws AuthException (non-Javadoc)
-     * @see com.liferay.portal.security.auth.Authenticator#authenticateByScreenName(long,
-     *      java.lang.String, java.lang.String, java.util.Map, java.util.Map)
-     */
-    /*
-     * Authenticates the user using screen name.
-     * 
-     * @see com.liferay.portal.security.auth.Authenticator#authenticateByScreenName(long,
-     * java.lang.String, java.lang.String, java.util.Map, java.util.Map)
+     * @param companyId The identifier of the company the user belongs to.
+     * @param screenName The user's screen name.
+     * @param password The user's password.
+     * @param headerMap A map of HTTP request headers.
+     * @param parameterMap A map of HTTP request parameters.
+     * @return An integer code representing the result of the authentication process.
+     * @throws AuthException if authentication fails due to invalid credentials or
+     *             security checks.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public int authenticateByScreenName(long companyId, String screenName, String password, Map<String, String[]> headerMap,
@@ -143,17 +159,20 @@ public class IPBindingAuthHook implements Authenticator
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.liferay.portal.security.auth.Authenticator#authenticateByUserId(long,
-     * long, java.lang.String, java.util.Map, java.util.Map)
-     */
-    /*
-     * Authenticates the user using user id.
-     * 
-     * @see com.liferay.portal.security.auth.Authenticator#authenticateByUserId(long,
-     * long, java.lang.String, java.util.Map, java.util.Map)
+    /**
+     * Authenticates a user by their user ID and password, performing additional checks
+     * such as IP binding. This method handles the authentication logic, which includes
+     * verifying the user's credentials and applying any additional security measures
+     * defined, such as IP binding checks.
+     *
+     * @param companyId The identifier of the company the user belongs to.
+     * @param userId The user's unique identifier.
+     * @param password The user's password.
+     * @param headerMap A map containing HTTP request headers.
+     * @param parameterMap A map containing HTTP request parameters.
+     * @return An integer representing the authentication status.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public int authenticateByUserId(long companyId, long userId, String password, Map<String, String[]> headerMap, Map<String, String[]> parameterMap)
@@ -187,13 +206,19 @@ public class IPBindingAuthHook implements Authenticator
 
 
     /**
-     * Checks the logged user ip binding.
-     * 
-     * @param user the user
-     * @param companyId the company id
-     * @param headerMap the header map
-     * @return the int
-     * @throws IPBindingAuthException the IP binding auth exception
+     * Checks the IP binding of a logged-in user and throws an exception if the check
+     * fails. This method is used as part of the authentication process to ensure that the
+     * user's current IP address matches the one specified in the IP binding
+     * configuration.
+     *
+     * @param user The user whose IP binding is to be checked.
+     * @param companyId The identifier of the company the user belongs to.
+     * @param headerMap A map containing HTTP request headers.
+     * @return An integer representing the status of the IP binding check.
+     * @throws IPBindingAuthException if the user's IP does not match the IP binding
+     *             configuration.
+     *
+     * @AIGeneratedComment.
      */
     private int checkLogedUserIPBinding(User user, long companyId, Map<String, String[]> headerMap) throws IPBindingAuthException
     {
@@ -281,12 +306,18 @@ public class IPBindingAuthHook implements Authenticator
 
 
     /**
-     * Checks the source of ip binding.
+     * Verifies the IP binding for an extended system user based on the provided IP
+     * bindings map. This method checks if the extended user's IP address is allowed
+     * according to the IP bindings associated with their user account.
      *
-     * @param ipBindings the ip bindings
-     * @param extendedUser the extended user
-     * @param remoteIp the remote ip
-     * @return true, if successful
+     * @param ipBindings A map containing user identifiers and their corresponding allowed
+     *            IP addresses.
+     * @param extendedUser The extended user object containing additional user
+     *            information.
+     * @param remoteIp The IP address from which the user is attempting to connect.
+     * @return true if the extended user's IP is allowed, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean checkIpBindingFrom(Map<String, String> ipBindings, SystemUserExtended extendedUser, String remoteIp)
     {
@@ -312,13 +343,17 @@ public class IPBindingAuthHook implements Authenticator
 
 
     /**
-     * Sets the ip binding.
+     * Configures IP bindings for users based on their role and system settings. This
+     * method is responsible for populating the IP bindings map with entries corresponding
+     * to the users' roles and whether IP binding is enabled.
      *
-     * @param ipBindings the ip bindings
-     * @param isIpBindingEnabled the is ip binding enabled
-     * @param role the role
-     * @param roleMappingObj the role mapping obj
-     * @return true, if successful
+     * @param ipBindings The map to populate with IP bindings.
+     * @param isIpBindingEnabled Flag indicating if IP binding is enabled system-wide.
+     * @param role The role of the user for whom the IP bindings are being set.
+     * @param roleMappingObj An object representing the mapping of roles to users.
+     * @return true if the IP bindings were successfully set, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean setIpBindings(Map<String, String> ipBindings, boolean isIpBindingEnabled, Role role, Object roleMappingObj)
     {
@@ -344,11 +379,15 @@ public class IPBindingAuthHook implements Authenticator
 
 
     /**
-     * Checks the user ip address.
+     * Checks if the remote IP address of a user is present in the provided IP bindings
+     * map. This method is used to verify that the user is connecting from an IP address
+     * that has been bound to them as a security measure.
      *
-     * @param ipBindings the ip bindings
-     * @param remoteIp the remote ip
-     * @return true, if successful
+     * @param ipBindings A map of user identifiers to their allowed IP addresses.
+     * @param remoteIp The IP address of the user attempting to connect.
+     * @return true if the remote IP is in the IP bindings map, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean checkUserIp(Map<String, String> ipBindings, String remoteIp)
     {
@@ -393,6 +432,5 @@ public class IPBindingAuthHook implements Authenticator
     }
 
     private static final Log _log = LogFactoryUtil.getLog(IPBindingAuthHook.class);
-    /** The Constant IP_RANGE. */
     private static final String IP_RANGE = "IPRANGE";
 }

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.hooks.logout;
 
 import com.alepo.se.administrator.utils.CustomSession;
@@ -28,12 +25,26 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class LogoutEventTracker is used to track the logout events of system users.
+ * The LogoutEventTracker class implements the LifecycleAction interface to provide a
+ * mechanism for tracking and managing logout events within an application. It defines the
+ * necessary methods to process logout-related lifecycle events and perform cleanup or
+ * auditing actions.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(immediate = true, property = {"key=logout.events.pre", "service.ranking:Integer=98"}, service = LifecycleAction.class)
 public class LogoutEventTracker implements LifecycleAction
 {
 
+    /**
+     * Activates the LogoutEventTracker. This method initializes any necessary resources
+     * or state needed for the tracker to function properly. It is called when the tracker
+     * is first instantiated or when it needs to be reset or re-enabled.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     public void activate()
     {
@@ -44,6 +55,17 @@ public class LogoutEventTracker implements LifecycleAction
     }
 
 
+    /**
+     * Processes lifecycle events related to user sessions. This method is typically
+     * invoked to handle various stages of the session lifecycle, such as creation,
+     * destruction, or timeout.
+     * 
+     * @param lifecycleEvent The LifecycleEvent object representing the event that
+     *            occurred in the session lifecycle.
+     * @throws ActionException If there is an error in processing the lifecycle event.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
@@ -55,6 +77,19 @@ public class LogoutEventTracker implements LifecycleAction
     }
 
 
+    /**
+     * Executes the logout action for a user session. This method is triggered when a
+     * logout event occurs. It handles the cleanup of session-related resources and may
+     * update the audit logs with the logout activity.
+     * 
+     * @param request The HttpServletRequest object that contains the request the client
+     *            has made of the servlet.
+     * @param response The HttpServletResponse object that contains the response the
+     *            servlet sends to the client.
+     * @throws ActionException If an error occurs during the logout process.
+     *
+     * @AIGeneratedComment.
+     */
     public void run(HttpServletRequest request, HttpServletResponse response) throws ActionException
     {
         try
@@ -90,15 +125,6 @@ public class LogoutEventTracker implements LifecycleAction
         {
             _log.fatal(ex);
         }
-        /*
-         * try { String className = "net.sourceforge.cobertura.coveragedata.ProjectData";
-         * String methodName = "saveGlobalProjectData"; Class saveClass =
-         * Class.forName(className); java.lang.reflect.Method saveMethod =
-         * saveClass.getDeclaredMethod(methodName, new Class[0]); saveMethod.invoke(null,
-         * new Object[0]); } catch (Throwable t) {
-         * _log.debug("Failed to generated instrumented report because of " + t);
-         * _log.trace(t); }
-         */
     }
 
     private static final Log _log = LogFactoryUtil.getLog(LogoutEventTracker.class);

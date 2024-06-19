@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.taglib.core;
 
 import com.alepo.se.taglib.util.RoleBasedAccess;
@@ -19,21 +16,43 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class RadioTagHandler is used to create the custom radio tags.
+ * The RadioTagHandler class, an extension of the AlepoInputTag, handles the custom JSP
+ * tag for radio button inputs. It implements the DynamicAttributes interface to allow
+ * additional HTML attributes that are not explicitly declared in the tag class to be
+ * passed to the tag during JSP processing.
+ * 
+ * This class provides the functionality to process the <radio> tag in JSP files, render
+ * the appropriate HTML output, and manage dynamic attributes that are set at runtime.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class RadioTagHandler extends AlepoInputTag implements DynamicAttributes
 {
 
-    /** The tag attributes. */
+    /**
+     * A collection to hold the attributes of the RadioTagHandler. This map stores the
+     * attributes passed to the tag handler, which are later used for rendering the radio
+     * input element in the JSP page.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
-    /** The _logger. */
     Log _logger = LogFactoryUtil.getLog(RadioTagHandler.class);
 
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Processes the start tag for the Radio input element. This method is invoked by the
+     * JSP engine to process the custom tag's start tag, preparing the environment to
+     * process the body (if present) and doEndTag.
      * 
-     * @see javax.servlet.jsp.tagext.TagSupport#doStartTag()
+     * @return An integer constant indicating how to proceed with the body content of the
+     *         tag. SKIP_BODY is typically returned for empty tags, and EVAL_BODY_INCLUDE
+     *         for tags that have body content.
+     * @throws JspException If an error occurs while processing the start tag.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public int doStartTag() throws JspException
@@ -86,12 +105,18 @@ public class RadioTagHandler extends AlepoInputTag implements DynamicAttributes
     }
 
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Sets a dynamic attribute for the RadioTagHandler. This method allows the tag
+     * handler to accept additional attributes that are not statically defined in the
+     * class.
      * 
-     * @see
-     * javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String,
-     * java.lang.String, java.lang.Object)
+     * @param arg0 The namespace URI of the attribute to set, or null if the attribute has
+     *            no namespace or the handler does not need to differentiate by namespace.
+     * @param localName The local name of the attribute (without the prefix).
+     * @param value The value to assign to the attribute.
+     * @throws JspException If an error occurs while attempting to set the attribute.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void setDynamicAttribute(String arg0, String localName, Object value) throws JspException

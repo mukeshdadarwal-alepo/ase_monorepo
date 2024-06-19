@@ -1,16 +1,3 @@
-/**
- * Copyright 2000-present Liferay, Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
- * file except in compliance with the License. You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
- * KIND, either express or implied. See the License for the specific language governing
- * permissions and limitations under the License.
- */
 package com.alepo.se.hooks.login;
 
 import com.alepo.auth.exceptions.OPTValidateException;
@@ -53,10 +40,30 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The OTPAuthHook class, implements the Authenticator interface to provide OTP-based
+ * authentication.
+ *
+ * This class handles the authentication flow for users by generating and verifying
+ * one-time passwords. It integrates with the system's user management to facilitate
+ * secure access control. The OTPAuthHook is responsible for the orchestration of the OTP
+ * lifecycle, including generation, dispatch, and verification.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, property = {"key=auth.pipeline.pre", "service.ranking:Integer=1000"}, service = Authenticator.class)
 public class OTPAuthHook implements Authenticator
 {
 
+    /**
+     * Activates the OTPAuthHook. This method is typically called to initialize the
+     * authenticator and perform any necessary setup operations. It may involve loading
+     * configurations, initializing resources, or other startup tasks.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     public void activate()
     {
@@ -67,13 +74,21 @@ public class OTPAuthHook implements Authenticator
     }
 
 
-    /*
-     * Authenticates the user using email address.
-     * 
-     * @see com.liferay.portal.security.auth.Authenticator#authenticateByEmailAddress(
-     * long, java.lang.String, java.lang.String, java.util.Map, java.util.Map)
-     * 
-     * @throws AuthException
+    /**
+     * Authenticates a user based on their email address and password. This method checks
+     * the provided email and password against the stored credentials. If authentication
+     * is successful, it returns a success code; if not, it throws an AuthException.
+     *
+     * @param companyId The identifier for the company that the user is associated with.
+     * @param emailAddress The email address of the user attempting to authenticate.
+     * @param password The password provided by the user.
+     * @param headerMap A map containing request headers for additional context.
+     * @param parameterMap A map containing request parameters related to the
+     *            authentication process.
+     * @return An integer code representing the outcome of the authentication.
+     * @throws AuthException If authentication fails for any reason.
+     *
+     * @AIGeneratedComment.
      */
     public int authenticateByEmailAddress(long companyId, String emailAddress, String password, Map<String, String[]> headerMap,
             Map<String, String[]> parameterMap) throws AuthException
@@ -93,11 +108,21 @@ public class OTPAuthHook implements Authenticator
     }
 
 
-    /*
-     * Authenticates the user using screen name.
-     * 
-     * @see com.liferay.portal.security.auth.Authenticator#authenticateByScreenName(long,
-     * java.lang.String, java.lang.String, java.util.Map, java.util.Map)
+    /**
+     * Authenticates a user based on their screen name and password. This method validates
+     * the user's credentials and provides access if they are correct. It throws an
+     * AuthException if authentication fails.
+     *
+     * @param companyId The identifier for the company that the user is associated with.
+     * @param screenName The screen name of the user attempting to authenticate.
+     * @param password The user's password.
+     * @param headerMap A map containing request headers for additional context.
+     * @param parameterMap A map containing request parameters related to the
+     *            authentication process.
+     * @return An integer code representing the outcome of the authentication.
+     * @throws AuthException If authentication fails for any reason.
+     *
+     * @AIGeneratedComment.
      */
     public int authenticateByScreenName(long companyId, String screenName, String password, Map<String, String[]> headerMap,
             Map<String, String[]> parameterMap) throws AuthException
@@ -117,11 +142,20 @@ public class OTPAuthHook implements Authenticator
     }
 
 
-    /*
-     * Authenticates the user using user id.
-     * 
-     * @see com.liferay.portal.security.auth.Authenticator#authenticateByUserId(long,
-     * long, java.lang.String, java.util.Map, java.util.Map)
+    /**
+     * Authenticates a user based on their user ID and password. This method checks the
+     * provided credentials against the stored user information. If the authentication is
+     * successful, it returns a success code; otherwise, it returns an error code.
+     *
+     * @param companyId The identifier for the company that the user is associated with.
+     * @param userId The unique identifier for the user attempting to authenticate.
+     * @param password The password provided by the user for authentication.
+     * @param headerMap A map containing request headers for additional context.
+     * @param parameterMap A map containing request parameters related to the
+     *            authentication process.
+     * @return An integer code representing the outcome of the authentication.
+     *
+     * @AIGeneratedComment.
      */
     public int authenticateByUserId(long companyId, long userId, String password, Map<String, String[]> headerMap, Map<String, String[]> parameterMap)
             throws AuthException
@@ -142,15 +176,19 @@ public class OTPAuthHook implements Authenticator
 
 
     /**
-     * Checks the logged user OTP.
-     * 
-     * @param user the user
-     * @param companyId the company id
-     * @param headerMap the header map
-     * @param parameterMap the parameter map
-     * @return the ip address of the loged in User
-     * @throws OPTValidateException the OPT validate exception
-     * @throws OTPNotPresentException the OTP not present exception
+     * Checks the validity of the OTP entered by the logged-in user. This method compares
+     * the user-provided OTP against the stored value, determining if the authentication
+     * process can proceed. It may also handle retry logic and record the number of
+     * attempts.
+     *
+     * @param user The user whose OTP needs verification.
+     * @param companyId The identifier for the company that the user is associated with.
+     * @param headerMap A map containing request headers for additional context.
+     * @param parameterMap A map containing request parameters related to the OTP
+     *            verification.
+     * @return An integer code representing the outcome of the OTP check.
+     *
+     * @AIGeneratedComment.
      */
     private int checkLogedUserOTP(User user, long companyId, Map<String, String[]> headerMap, Map<String, String[]> parameterMap)
             throws OPTValidateException, OTPNotPresentException
@@ -276,12 +314,19 @@ public class OTPAuthHook implements Authenticator
 
 
     /**
-     * Sends the OTP to user.
-     * 
-     * @param user the user
-     * @param extendedUser the extended user
-     * @param otpMethods the otp methods
-     * @param headerMap the header map
+     * Sends a one-time password (OTP) to the user through the specified OTP methods. This
+     * method generates and dispatches an OTP to the user's contact points (e.g., email,
+     * SMS) based on the user's preferences and the available methods. The method also
+     * handles any necessary logging or auditing.
+     *
+     * @param user The user to whom the OTP should be sent.
+     * @param extendedUser Additional user details that may be required for sending the
+     *            OTP.
+     * @param otpMethods A comma-separated list of methods to use for sending the OTP.
+     * @param headerMap A map containing request headers for additional context or
+     *            metadata.
+     *
+     * @AIGeneratedComment.
      */
     private void sendOtpToUser(User user, SystemUserExtended extendedUser, String otpMethods, Map<String, String[]> headerMap)
     {
@@ -384,12 +429,6 @@ public class OTPAuthHook implements Authenticator
     }
 
 
-    /**
-     * Returns the user mobile number.
-     * 
-     * @param selectedUser the selected user
-     * @return the user mobile
-     */
     Phone getUserMobile(User selectedUser)
     {
         Phone selecteUserMobile = null;

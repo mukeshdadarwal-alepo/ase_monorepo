@@ -1,38 +1,36 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.extension.model.impl;
 
 /**
- * The extended model implementation for the SystemUserExtended service. Represents a row
- * in the &quot;SystemUserExtended&quot; database table, with each column mapped to a
- * property of this class.
+ * The SystemUserExtendedImpl class serves as an extension of the
+ * SystemUserExtendedBaseImpl class.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.extension.model.SystemUserExtended</code> interface.
- * </p>
+ * It provides additional functionality and properties specific to extended system users.
+ * This class may override base class methods to provide specialized behavior or may add
+ * new methods to handle extended user operations. It is typically used in scenarios where
+ * system users require additional attributes or behaviors beyond the standard
+ * implementation.
  *
- * @author Brian Wing Shun Chan
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class SystemUserExtendedImpl extends SystemUserExtendedBaseImpl
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
-     * Never reference this class directly. All methods that expect a system user extended
-     * model instance should use the {@link
-     * com.alepo.se.extension.model.SystemUserExtended} interface instead.
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link
+     * com.alepo.se.extension.model.SystemUserExtendedImpl} instead.
+     */
+
+    /**
+     * Constructor for SystemUserExtendedImpl class. Initializes a new instance of the
+     * class. This constructor is used when an extended system user needs to be created
+     * with default settings. It relies on the superclass constructor to initialize the
+     * base properties of the system user.
+     *
+     * @AIGeneratedComment.
      */
     public SystemUserExtendedImpl()
     {

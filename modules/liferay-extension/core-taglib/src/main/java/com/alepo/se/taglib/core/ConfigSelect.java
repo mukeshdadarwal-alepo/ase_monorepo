@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.taglib.core;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
@@ -22,29 +19,42 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class ConfigSelect extends tag support to select configuration group and implements
- * dynamic attribute to get the value.
+ * The ConfigSelect class is a custom JSP tag for selecting configuration options. It
+ * extends AlepoBodyTagSupport to leverage common tag functionalities and implements
+ * DynamicAttributes to support dynamic attribute setting at runtime. This class is
+ * responsible for rendering select elements with configuration options and handling their
+ * selection logic.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @SuppressWarnings("serial")
 public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttributes
 {
 
-    /** The config group. */
     private String configGroup;
-    /** The sub system id. */
     private String subSystemId = "admin";
-    /** The defualt selected. */
     private String defualtSelected = "";
-    /** The tag attributes. */
+    /**
+     * A map to hold tag attributes. It stores the attributes provided to the ConfigSelect
+     * tag, which will be used during the processing of the tag.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
-    /** The Constant _logger. */
     private static final Log _logger = LogFactoryUtil.getLog(ConfigSelect.class);
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.servlet.jsp.tagext.BodyTagSupport#doStartTag()
+    /**
+     * Processes the start tag of ConfigSelect. This method is invoked by the JSP engine
+     * when it encounters the start of the tag. It prepares the necessary resources and
+     * initiates processing of the tag.
+     *
+     * @return An integer constant indicating what the JSP engine should do next after the
+     *         start tag is processed.
+     *
+     * @AIGeneratedComment.
      */
     public int doStartTag()
     {
@@ -52,10 +62,15 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.servlet.jsp.tagext.BodyTagSupport#doEndTag()
+    /**
+     * Processes the end tag of ConfigSelect. This method is called when the JSP engine
+     * encounters the tag's end marker. It finalizes any resources and processes necessary
+     * to complete the tag's lifecycle.
+     *
+     * @return An integer constant indicating how the JSP engine should proceed after the
+     *         tag is processed.
+     *
+     * @AIGeneratedComment.
      */
     public int doEndTag()
     {
@@ -122,10 +137,13 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
 
 
     /**
-     * Returns the default selected attribute.
+     * Retrieves the default selected attribute for a given key from the tag attributes.
+     * If the key does not exist within the tag attributes, null is returned.
      *
-     * @param key the key
-     * @return the defualt selected attr
+     * @param key The key for which the default selected attribute should be retrieved.
+     * @return The default selected attribute if the key exists, otherwise null.
+     *
+     * @AIGeneratedComment.
      */
     private String getDefualtSelectedAttr(String key)
     {
@@ -138,9 +156,13 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
 
 
     /**
-     * Returns the tag attribute.
+     * Retrieves the map of attributes assigned to a custom JSP tag. This method returns
+     * the map that contains all the attributes set for the custom tag. It can be used
+     * within the tag implementation to access attribute values.
      *
-     * @return the tag attributes
+     * @return A Map containing attribute names and values set for the custom tag.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, Object> getTagAttributes()
     {
@@ -149,9 +171,14 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
 
 
     /**
-     * Sets the tag attribute.
+     * Assigns a map of attributes to a custom JSP tag. This method is used to set
+     * multiple attributes for a custom tag at once. The attributes can be accessed within
+     * the tag implementation to control tag behavior.
      *
-     * @param tagAttributes the tag attributes
+     * @param tagAttributes A Map containing attribute names as keys and their
+     *            corresponding values.
+     *
+     * @AIGeneratedComment.
      */
     public void setTagAttributes(Map<String, Object> tagAttributes)
     {
@@ -159,12 +186,18 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String,
-     * java.lang.String, java.lang.Object)
+    /**
+     * Sets a dynamic attribute to be used within a JSP tag. This method allows custom
+     * attributes to be set on a tag that are not predefined in the tag's TLD. It is
+     * typically used to pass data to custom JSP tags at runtime.
+     *
+     * @param arg0 The namespace URI of the attribute, or null if it belongs to no
+     *            namespace.
+     * @param localName The local name of the attribute (without prefix).
+     * @param value The value of the attribute to set.
+     * @throws JspException if an error occurs while setting the attribute.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void setDynamicAttribute(String arg0, String localName, Object value) throws JspException
@@ -174,9 +207,13 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
 
 
     /**
-     * Returns the config group.
+     * Retrieves the configuration group name. This method returns the name of the
+     * configuration group to which the current settings belong. It can be used to
+     * identify or manage different sets of configuration parameters.
      *
-     * @return the config group
+     * @return The name of the configuration group.
+     *
+     * @AIGeneratedComment.
      */
     public String getConfigGroup()
     {
@@ -185,9 +222,13 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
 
 
     /**
-     * Sets the config group.
+     * Sets the configuration group name. This method is used to specify the configuration
+     * group to which the current settings belong. It can help in categorizing and
+     * managing different sets of configuration parameters.
      *
-     * @param configGroup the new config group
+     * @param configGroup The name of the configuration group.
+     *
+     * @AIGeneratedComment.
      */
     public void setConfigGroup(String configGroup)
     {
@@ -196,9 +237,13 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
 
 
     /**
-     * Returns the sub system id.
+     * Retrieves the subsystem identifier. This method returns the unique string
+     * identifier assigned to the subsystem. It can be used to identify or retrieve
+     * subsystem-specific information.
      *
-     * @return the sub system id
+     * @return The unique string identifier for the subsystem.
+     *
+     * @AIGeneratedComment.
      */
     public String getSubSystemId()
     {
@@ -207,9 +252,13 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
 
 
     /**
-     * Sets the sub system id.
+     * Sets the subsystem identifier. This method assigns a unique string identifier to
+     * the subsystem, which can be used for subsystem-specific processing or
+     * identification.
      *
-     * @param subSystemId the new sub system id
+     * @param subSystemId The unique string identifier for the subsystem.
+     *
+     * @AIGeneratedComment.
      */
     public void setSubSystemId(String subSystemId)
     {
@@ -218,9 +267,12 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
 
 
     /**
-     * Checks whether its selected.
+     * Checks if an item is selected. This method returns the string identifier of the
+     * selected item. If no item is selected, it may return null or an empty string.
      *
-     * @return the string
+     * @return The string identifier of the selected item.
+     *
+     * @AIGeneratedComment.
      */
     public String isSelected()
     {
@@ -229,9 +281,12 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
 
 
     /**
-     * Sets the selected.
+     * Sets the selected attribute value. This method is used to mark an item as selected
+     * by assigning it the provided string identifier.
      *
-     * @param selected the new selected
+     * @param selected The string identifier that marks an item as selected.
+     *
+     * @AIGeneratedComment.
      */
     public void setSelected(String selected)
     {
@@ -240,9 +295,13 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
 
 
     /**
-     * Returns the system configuration.
+     * Retrieves a map of the system configuration settings. This method fetches key-value
+     * pairs representing the system's configuration parameters. It is used internally to
+     * initialize or update the system's configuration state.
      *
-     * @return the system configuration
+     * @return A Map object containing system configuration key-value pairs.
+     *
+     * @AIGeneratedComment.
      */
     private Map<String, String> getSystemConfiguration()
     {

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.taglib.core;
 
 import com.alepo.se.taglib.util.RoleBasedAccess;
@@ -20,21 +17,40 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class TextAreaTagHandler is used to create the text area tags.
+ * The TextAreaTagHandler class, a custom tag handler for handling 'textarea' tags in JSP.
+ *
+ * This class extends the AlepoBodyTagSupport to provide additional support for body
+ * content and implements DynamicAttributes to allow for arbitrary attributes. It is
+ * designed to handle the 'textarea' HTML element within JSP pages, providing a way to set
+ * and manage attributes dynamically at runtime.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class TextAreaTagHandler extends AlepoBodyTagSupport implements DynamicAttributes
 {
 
-    /** The tag attributes. */
+    /**
+     * A map to hold tag attributes for this tag handler. This private field stores the
+     * attributes that are set on this tag during processing. The map keys are the
+     * attribute names, and the values are the corresponding attribute values.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
-    /** The _logger. */
     Log _logger = LogFactoryUtil.getLog(TextAreaTagHandler.class);
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.servlet.jsp.tagext.BodyTagSupport#doStartTag()
+    /**
+     * Processes the start tag of this tag handler. This method is called when the start
+     * tag is encountered, and it performs initialization and processing as needed. The
+     * return value determines how to proceed with the tag body.
+     *
+     * @return An integer constant from the Tag interface, indicating whether to evaluate
+     *         the tag body or skip it.
+     *
+     * @AIGeneratedComment.
      */
     public int doStartTag()
     {
@@ -42,10 +58,15 @@ public class TextAreaTagHandler extends AlepoBodyTagSupport implements DynamicAt
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.servlet.jsp.tagext.BodyTagSupport#doEndTag()
+    /**
+     * Processes the end tag of this tag handler. This method is called when the end tag
+     * is encountered, and it performs any necessary finalization. The return value
+     * indicates what the JSP engine should do next.
+     *
+     * @return An integer constant from the Tag interface, indicating the next step in the
+     *         JSP processing lifecycle.
+     *
+     * @AIGeneratedComment.
      */
     public int doEndTag()
     {
@@ -105,9 +126,13 @@ public class TextAreaTagHandler extends AlepoBodyTagSupport implements DynamicAt
 
 
     /**
-     * Returns the tag attribute.
+     * Retrieves the current set of tag attributes. This method returns a map of
+     * attributes that have been set for this tag handler.
      *
-     * @return the tag attributes
+     * @return A map representing the current set of tag attributes, where the key is the
+     *         attribute name and the value is the attribute value.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, Object> getTagAttributes()
     {
@@ -116,9 +141,13 @@ public class TextAreaTagHandler extends AlepoBodyTagSupport implements DynamicAt
 
 
     /**
-     * Sets the tag attribute.
+     * Sets the tag attributes for this tag handler. This method accepts a map of
+     * attributes that are to be applied to the tag during processing.
      *
-     * @param tagAttributes the tag attributes
+     * @param tagAttributes A map containing the attributes to set, where the key is the
+     *            attribute name and the value is the attribute value.
+     *
+     * @AIGeneratedComment.
      */
     public void setTagAttributes(Map<String, Object> tagAttributes)
     {
@@ -127,9 +156,12 @@ public class TextAreaTagHandler extends AlepoBodyTagSupport implements DynamicAt
 
 
     /**
-     * Returns the _logger.
+     * Retrieves the logger instance used by this tag handler. This method returns the Log
+     * instance that was set for logging activities within the tag handler.
      *
-     * @return the _logger
+     * @return The Log instance used by this tag handler.
+     *
+     * @AIGeneratedComment.
      */
     public Log get_logger()
     {
@@ -138,9 +170,12 @@ public class TextAreaTagHandler extends AlepoBodyTagSupport implements DynamicAt
 
 
     /**
-     * Sets the _logger.
+     * Assigns the logger instance to this tag handler. This method is used to set a
+     * logger that can be used within the tag handler for logging purposes.
      *
-     * @param logger the new _logger
+     * @param logger The Log instance to be used by this tag handler.
+     *
+     * @AIGeneratedComment.
      */
     public void set_logger(Log logger)
     {
@@ -148,12 +183,18 @@ public class TextAreaTagHandler extends AlepoBodyTagSupport implements DynamicAt
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String,
-     * java.lang.String, java.lang.Object)
+    /**
+     * Sets a dynamic attribute to the tag handler. This method allows the tag to accept
+     * arbitrary attributes dynamically at runtime. The attribute name is given by
+     * 'localName', and the corresponding value is 'value'.
+     *
+     * @param arg0 A string representing the namespace URI, if the attribute is
+     *            namespaced, otherwise null.
+     * @param localName The local name of the dynamic attribute without the prefix.
+     * @param value The value of the dynamic attribute to be set.
+     * @throws JspException if an error occurs while setting the dynamic attribute.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void setDynamicAttribute(String arg0, String localName, Object value) throws JspException

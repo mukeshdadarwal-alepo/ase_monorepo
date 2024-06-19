@@ -20,7 +20,15 @@ import java.util.stream.Collectors;
 
 
 /**
- * @author Jitendra Jaware
+ * The HostHeaderFilter class implements a servlet filter that checks the host header of
+ * incoming requests against a list of allowed hosts. If the host header is not in the
+ * allowed list, a ServletException is thrown.
+ *
+ * This filter is typically used as a security measure to prevent host header attacks.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(
         immediate = true, property = {//
@@ -38,6 +46,13 @@ public class HostHeaderFilter implements Filter
     private volatile FilterConfiguration filterConfiguration;
 
 
+    /**
+     * Activates the filter with the provided configuration properties.
+     *
+     * @param properties The configuration properties for the filter.
+     * 
+     * @AIGeneratedComment.
+     */
     @Activate
     public void activate(Map<String, Object> properties)
     {
@@ -45,12 +60,33 @@ public class HostHeaderFilter implements Filter
     }
 
 
+    /**
+     * Initializes the filter. This method is required by the Filter interface but does
+     * not perform any specific initialization in this implementation.
+     *
+     * @param filterConfig The filter configuration object.
+     * 
+     * @AIGeneratedComment.
+     */
     @Override
     public void init(FilterConfig filterConfig)
     {
     }
 
 
+    /**
+     * Performs the filtering operation on the request. It checks the host header of the
+     * request against the list of allowed hosts. If the host header is not in the allowed
+     * list, a ServletException is thrown.
+     *
+     * @param servletRequest The ServletRequest object.
+     * @param servletResponse The ServletResponse object.
+     * @param filterChain The FilterChain object.
+     * @throws IOException If an I/O error occurs during the filtering process.
+     * @throws ServletException If the host header is not in the allowed list.
+     * 
+     * @AIGeneratedComment.
+     */
     @Override
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException
     {
@@ -63,10 +99,6 @@ public class HostHeaderFilter implements Filter
             String xfHostHeader = requestWrapper.getHeader("X-Forwarded-Host");
             String ipAddress = requestWrapper.getRemoteAddr();
             _logger.info("Ip-Address of Client Machine : " + ipAddress);
-            /*
-             * if (StringUtils.isNotEmpty(ipAddress)) {
-             * UserThreadUtil.getInstance().setRemoteIp(ipAddress); }
-             */
             hostHeader = hostHeader.split(":")[0];
             List<String> allowedHostsList = Arrays.asList(allowedHosts.split(","));
             if (StringUtils.isNotBlank(hostHeader) && !allowedHostsList.contains(hostHeader))
@@ -88,6 +120,14 @@ public class HostHeaderFilter implements Filter
     }
 
 
+    /**
+     * Returns a map of request parameters from the provided ServletRequest.
+     *
+     * @param servletRequest The ServletRequest object.
+     * @return A map of request parameters, or an empty map if an exception occurs.
+     * 
+     * @AIGeneratedComment.
+     */
     private Map<String, Object> getRequestContextMap(ServletRequest servletRequest)
     {
         try
@@ -102,6 +142,12 @@ public class HostHeaderFilter implements Filter
     }
 
 
+    /**
+     * Destroys the filter. This method is required by the Filter interface but does not
+     * perform any specific cleanup in this implementation.
+     * 
+     * @AIGeneratedComment.
+     */
     @Override
     public void destroy()
     {
@@ -109,9 +155,31 @@ public class HostHeaderFilter implements Filter
 }
 
 
+/**
+ * The HostHeaderRequestWrapper class extends the HttpServletRequestWrapper to provide a
+ * way to manipulate HTTP header information.
+ *
+ * This class allows for the modification of the 'Host' header in HTTP requests for
+ * purposes such as testing or when operating behind a proxy. It overrides methods such as
+ * getRequestURL and getHeader to provide the modified host value.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 final class HostHeaderRequestWrapper extends HttpServletRequestWrapper
 {
 
+    /**
+     * Constructor for HostHeaderRequestWrapper that wraps the provided HttpServletRequest
+     * to allow manipulation of host header information. This wrapper is typically used to
+     * override the behavior of the getRequestURL and getHeader methods of
+     * HttpServletRequest.
+     * 
+     * @param request The original HttpServletRequest that will be wrapped.
+     * 
+     * @AIGeneratedComment.
+     */
     public HostHeaderRequestWrapper(HttpServletRequest request)
     {
         super(request);

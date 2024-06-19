@@ -36,17 +36,40 @@ import com.liferay.portal.kernel.exception.UserPasswordException;
 import com.liferay.portal.kernel.exception.UserScreenNameException;
 
 
+/**
+ * The UserImportUtil class, provides utilities for importing user data into the system.
+ *
+ * This class offers methods for importing users individually or in bulk, locking out
+ * inactive users, and managing user-related data imports. It follows the singleton design
+ * pattern to ensure that all import operations are centralized and managed by a single
+ * instance of this utility class.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class UserImportUtil
 {
 
-    /** The instance. */
+    /**
+     * The static instance of UserImportUtil, initialized as part of the singleton
+     * pattern. This static member holds the single instance of UserImportUtil that is
+     * accessed by the getInstance method. It is initialized inline with the class
+     * definition to ensure immediate availability.
+     *
+     * @AIGeneratedComment.
+     */
     private static UserImportUtil instance = new UserImportUtil();
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(UserImportUtil.class);
 
 
     /**
-     * Instantiates a new user import util.
+     * The constructor for UserImportUtil, is private to prevent instantiation from
+     * outside the class. This is a part of the singleton pattern to ensure that only one
+     * instance of UserImportUtil is created. Initialization of any resources required by
+     * the instance can be done within this constructor.
+     *
+     * @AIGeneratedComment.
      */
     private UserImportUtil()
     {
@@ -54,9 +77,14 @@ public class UserImportUtil
 
 
     /**
-     * Returns the single instance of user import util.
-     * 
-     * @return single instance of UserImportUtil
+     * The method getInstance, provides a global point of access to the UserImportUtil
+     * singleton instance. This method ensures that only one instance of UserImportUtil is
+     * created and provides access to it. If the instance does not exist, it is created
+     * within the method and returned to the caller.
+     *
+     * @return The singleton instance of UserImportUtil.
+     *
+     * @AIGeneratedComment.
      */
     public static UserImportUtil getInstance()
     {
@@ -66,12 +94,18 @@ public class UserImportUtil
 
 
     /**
-     * Imports the user based on column, data and creator user.
-     * 
-     * @param columns the columns
-     * @param data the data
-     * @param creatorUser the creator user
-     * @return the log writer vo
+     * The method importUser, imports a user with specified attributes and values into the
+     * system. Similar to the overloaded version of the method, it takes an array of
+     * column names and data, but only the ID of the user performing the import. It is
+     * assumed that the company ID is already known or default. It returns a LogWriterVO
+     * object with the results of the import operation.
+     *
+     * @param columns The array of column names for user attributes.
+     * @param data The array of data values for the user attributes.
+     * @param creatorUser The user ID of the creator.
+     * @return LogWriterVO object representing the outcome of the user import.
+     *
+     * @AIGeneratedComment.
      */
     public LogWriterVO importUser(String[] columns, String[] data, long creatorUser)
     {
@@ -80,13 +114,20 @@ public class UserImportUtil
 
 
     /**
-     * Imports the user based on column, data, creator user and company id.
-     * 
-     * @param columns the columns
-     * @param data the data
-     * @param creatorUser the creator user
-     * @param companyId the company id
-     * @return the log writer vo
+     * The method importUser, imports a user into the system from provided column names
+     * and corresponding data values. This method is used to bulk import users from an
+     * external source, such as a CSV file. It takes arrays of columns and data, the ID of
+     * the user performing the import, and the company ID. It returns a LogWriterVO object
+     * that contains details about the import operation, including success, failure, and
+     * any error messages.
+     *
+     * @param columns The array of column names corresponding to user attributes.
+     * @param data The array of data values corresponding to the user attributes.
+     * @param creatorUser The user ID of the creator.
+     * @param companyId The ID of the company to associate the imported user with.
+     * @return LogWriterVO object containing details of the import operation.
+     *
+     * @AIGeneratedComment.
      */
     public LogWriterVO importUser(String[] columns, String[] data, long creatorUser, long companyId)
     {
@@ -164,15 +205,18 @@ public class UserImportUtil
 
 
     /**
-     * Adds the user.
+     * The method addUser, adds a new user to the system with the provided details. It
+     * takes a map of user attributes, the ID of the user creating the new user, and the
+     * company ID to which the user will be associated. The method returns an array of
+     * objects that includes status of the operation and any generated identifiers for the
+     * new user.
      *
-     * @param dataMap the data map
-     * @param creatorUser the creator user
-     * @param companyId the company id
-     * @return the object[]
-     * @throws SystemException the system exception
-     * @throws AlepoCustomException the alepo custom exception
-     * @throws PortalException the portal exception
+     * @param dataMap The map containing user attributes and values.
+     * @param creatorUser The user ID of the creator.
+     * @param companyId The ID of the company to associate the new user with.
+     * @return An array of objects containing operation status and new user identifiers.
+     *
+     * @AIGeneratedComment.
      */
     protected Object[] addUser(Map<String, Object> dataMap, long creatorUser, long companyId)
             throws SystemException, AlepoCustomException, PortalException
@@ -183,6 +227,14 @@ public class UserImportUtil
     }
 
 
+    /**
+     * The method lockOutInactiveUsers, locks out users who have been inactive for a
+     * predefined period of time. This method is typically scheduled to run periodically
+     * and will check the last active date of users against the current date. If the
+     * period of inactivity exceeds a certain threshold, the user's account is locked.
+     *
+     * @AIGeneratedComment.
+     */
     public void lockOutInactiveUsers()
     {
         int status = 0;// Active users

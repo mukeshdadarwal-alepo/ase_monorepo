@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.taglib.datatable;
 
 import com.alepo.se.workflow.utils.UIHelper;
@@ -11,23 +8,31 @@ import java.util.Map;
 
 
 /**
- * The class SearchCriteriasHelper allows to perform the search operation and display
- * result based on input criterias.
+ * The SearchCriteriasHelper class provides static utility methods for generating search
+ * criteria strings. These methods are used to create query filters from various data
+ * structures like lists and maps.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class SearchCriteriasHelper
 {
 
-    /** The Constant ALL. */
     private static final Object ALL = "All";
 
 
     /**
-     * Returns the criteria based on list.
+     * Generates a search criteria string from a list of objects using specified key and
+     * value column names. This variant does not include an 'ALL' criterion and is used
+     * for more specific filtering.
      *
-     * @param objects the objects
-     * @param keyColumnName the key column name
-     * @param valueColumnName the value column name
-     * @return the criteria by list
+     * @param objects the list of objects to derive the criteria from
+     * @param keyColumnName the name of the column to use as the key
+     * @param valueColumnName the name of the column to use as the value
+     * @return a string representing the search criteria
+     *
+     * @AIGeneratedComment.
      */
     public static String getCriteriaByList(List<?> objects, String keyColumnName, String valueColumnName)
     {
@@ -36,13 +41,17 @@ public class SearchCriteriasHelper
 
 
     /**
-     * Returns the criteria based on list.
+     * Constructs a search criteria string from a list of objects using specified key and
+     * value column names. If 'withAll' is true, an 'ALL' criterion is included. This is
+     * useful for creating filter criteria from a list of database entities.
      *
-     * @param objects the objects
-     * @param keyColumnName the key column name
-     * @param valueColumnName the value column name
-     * @param withAll the with all
-     * @return the criteria by list
+     * @param objects the list of objects to derive the criteria from
+     * @param keyColumnName the name of the column to use as the key
+     * @param valueColumnName the name of the column to use as the value
+     * @param withAll a boolean flag indicating whether to include an 'ALL' criterion
+     * @return a string representing the search criteria
+     *
+     * @AIGeneratedComment.
      */
     public static String getCriteriaByList(List<?> objects, String keyColumnName, String valueColumnName, boolean withAll)
     {
@@ -57,11 +66,15 @@ public class SearchCriteriasHelper
 
 
     /**
-     * Returns the criteria based on list.
-     * 
-     * @param objects
-     * @param withAll
-     * @return
+     * Generates a search criteria string from a list of objects. The criteria are derived
+     * from the objects' toString() representations. If 'withAll' is true, an 'ALL'
+     * criterion is included.
+     *
+     * @param objects the list of objects to derive the criteria from
+     * @param withAll a boolean flag indicating whether to include an 'ALL' criterion
+     * @return a string representing the search criteria
+     *
+     * @AIGeneratedComment.
      */
     public static String getCriteriaByList(List<?> objects, boolean withAll)
     {
@@ -77,10 +90,13 @@ public class SearchCriteriasHelper
 
 
     /**
-     * Appends with all option.
+     * Appends an 'ALL' option to the StringBuilder if the withAll parameter is true. This
+     * is used to modify search criteria to include all records when necessary.
      *
-     * @param builder the builder
-     * @param withAll the with all
+     * @param builder the StringBuilder to be modified
+     * @param withAll a boolean flag indicating whether to append the 'ALL' option
+     *
+     * @AIGeneratedComment.
      */
     private static void appendWithAllOption(StringBuilder builder, boolean withAll)
     {
@@ -94,11 +110,14 @@ public class SearchCriteriasHelper
 
 
     /**
-     * Returns the criteria based on map.
+     * Constructs a search criteria string from a map of key-value pairs. If 'withAll' is
+     * true, an additional 'ALL' criterion is included.
      *
-     * @param objectMap the object map
-     * @param withAll the with all
-     * @return the criteria by map
+     * @param objectMap a map containing the key-value pairs for criteria
+     * @param withAll a boolean flag indicating whether to include an 'ALL' criterion
+     * @return a string representing the search criteria
+     *
+     * @AIGeneratedComment.
      */
     public static String getCriteriaByMap(Map<String, String> objectMap, boolean withAll)
     {
@@ -114,11 +133,14 @@ public class SearchCriteriasHelper
 
 
     /**
-     * Appends the key value.
+     * Appends a key-value pair to the provided StringBuilder in the format 'key=value'.
+     * This method is typically used to construct query strings or criteria expressions.
      *
-     * @param builder the builder
-     * @param key the key
-     * @param value the value
+     * @param builder the StringBuilder to which the key-value pair should be appended
+     * @param key the key to append
+     * @param value the value to append
+     *
+     * @AIGeneratedComment.
      */
     private static void appendKeyValue(StringBuilder builder, String key, String value)
     {
