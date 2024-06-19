@@ -25,7 +25,9 @@ public class AuditTrailDetailVO implements Serializable
      * Retrieves the name of a column in the audit trail detail. This method is used to
      * access the name of the column stored in the column_name field of the object.
      *
-     * @return The name of the column as a string. @AIGeneratedComment.
+     * @return The name of the column as a string.
+     *
+     * @AIGeneratedComment.
      */
     public String getColumn_name()
     {
@@ -37,7 +39,9 @@ public class AuditTrailDetailVO implements Serializable
      * Sets the name of a column in the audit trail detail. This method allows the user to
      * update the name of the column that is being audited.
      *
-     * @param columnName The new name to be set for the column. @AIGeneratedComment.
+     * @param columnName The new name to be set for the column.
+     *
+     * @AIGeneratedComment.
      */
     public void setColumn_name(String columnName)
     {
@@ -49,7 +53,9 @@ public class AuditTrailDetailVO implements Serializable
      * Retrieves the value of a column in the audit trail detail. This method is used to
      * access the value stored in the column_value field of the object.
      *
-     * @return The value of the column as a string. @AIGeneratedComment.
+     * @return The value of the column as a string.
+     *
+     * @AIGeneratedComment.
      */
     public String getColumn_value()
     {
@@ -61,7 +67,9 @@ public class AuditTrailDetailVO implements Serializable
      * Sets the value of a column in the audit trail detail. This method allows the user
      * to update the value associated with a particular column.
      *
-     * @param columnValue The new value to be set for the column. @AIGeneratedComment.
+     * @param columnValue The new value to be set for the column.
+     *
+     * @AIGeneratedComment.
      */
     public void setColumn_value(String columnValue)
     {
@@ -74,7 +82,9 @@ public class AuditTrailDetailVO implements Serializable
      * encapsulates the creation logic and provides a simple way to create new instances
      * of the AuditTrailDetailVO class without exposing the construction logic.
      *
-     * @return A new instance of AuditTrailDetailVO. @AIGeneratedComment.
+     * @return A new instance of AuditTrailDetailVO.
+     *
+     * @AIGeneratedComment.
      */
     public static AuditTrailDetailVO createObject()
     {
@@ -87,8 +97,9 @@ public class AuditTrailDetailVO implements Serializable
      * to obtain a human-readable representation of the audit trail detail, which
      * typically includes the column name and value.
      *
-     * @return A string representation of the AuditTrailDetailVO
-     *         object. @AIGeneratedComment.
+     * @return A string representation of the AuditTrailDetailVO object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String toString()

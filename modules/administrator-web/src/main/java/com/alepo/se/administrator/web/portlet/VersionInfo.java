@@ -51,7 +51,9 @@ public class VersionInfo
      * the module within the system. It is useful for display, configuration, and when
      * referencing the module in dependencies or documentation.
      *
-     * @return The name of the module. @AIGeneratedComment.
+     * @return The name of the module.
+     *
+     * @AIGeneratedComment.
      */
     public String getModuleName()
     {
@@ -66,7 +68,9 @@ public class VersionInfo
      * when the module is being initialized or when renaming is required due to changes in
      * functionality or scope.
      *
-     * @param moduleName the new name to assign to the module. @AIGeneratedComment.
+     * @param moduleName the new name to assign to the module.
+     *
+     * @AIGeneratedComment.
      */
     public void setModuleName(String moduleName)
     {
@@ -81,7 +85,9 @@ public class VersionInfo
      * state of the software or module. It is critical for ensuring the correct version is
      * being used or deployed.
      *
-     * @return The current version number. @AIGeneratedComment.
+     * @return The current version number.
+     *
+     * @AIGeneratedComment.
      */
     public String getVersion()
     {
@@ -96,7 +102,9 @@ public class VersionInfo
      * version of the software or module. It is important for version tracking, update
      * management, and compatibility checks.
      *
-     * @param version the new version number to set. @AIGeneratedComment.
+     * @param version the new version number to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setVersion(String version)
     {
@@ -112,7 +120,9 @@ public class VersionInfo
      * operations that require knowledge of the current revision, such as updates or
      * rollbacks.
      *
-     * @return The current revision identifier. @AIGeneratedComment.
+     * @return The current revision identifier.
+     *
+     * @AIGeneratedComment.
      */
     public String getRevision()
     {
@@ -127,7 +137,9 @@ public class VersionInfo
      * specific state or version of the content. It is typically used in version control
      * scenarios to mark a specific point in the repository's history.
      *
-     * @param revision the new revision identifier to set. @AIGeneratedComment.
+     * @param revision the new revision identifier to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setRevision(String revision)
     {
@@ -141,7 +153,9 @@ public class VersionInfo
      * This method returns the current name of the plugin. The name is used to identify
      * the plugin within the system and can be used for display or retrieval purposes.
      *
-     * @return The name of the plugin. @AIGeneratedComment.
+     * @return The name of the plugin.
+     *
+     * @AIGeneratedComment.
      */
     public String getPluginName()
     {
@@ -155,7 +169,9 @@ public class VersionInfo
      * This method is used to update the name of the plugin to the given string. It can be
      * used when initializing the plugin or changing its identity within the system.
      *
-     * @param pluginName the new name to assign to the plugin. @AIGeneratedComment.
+     * @param pluginName the new name to assign to the plugin.
+     *
+     * @AIGeneratedComment.
      */
     public void setPluginName(String pluginName)
     {
@@ -170,7 +186,9 @@ public class VersionInfo
      * upon. It is useful for display purposes or when performing operations that are
      * branch-specific.
      *
-     * @return The current branch name of the repository. @AIGeneratedComment.
+     * @return The current branch name of the repository.
+     *
+     * @AIGeneratedComment.
      */
     public String getBranch()
     {
@@ -185,8 +203,9 @@ public class VersionInfo
      * value. It is typically used to switch the working branch or to update the branch
      * information.
      *
-     * @param repositoryBranch the new branch name to set for the
-     *            repository. @AIGeneratedComment.
+     * @param repositoryBranch the new branch name to set for the repository.
+     *
+     * @AIGeneratedComment.
      */
     public void setBranch(String repositoryBranch)
     {
@@ -198,7 +217,9 @@ public class VersionInfo
      * Retrieves the build date of the version. The build date is the date when the
      * version was actually compiled or packaged.
      *
-     * @return A string representing the build date of the version. @AIGeneratedComment.
+     * @return A string representing the build date of the version.
+     *
+     * @AIGeneratedComment.
      */
     public String getBuildOn()
     {
@@ -210,8 +231,9 @@ public class VersionInfo
      * Sets the build date for the version. This method records the date when the version
      * was built, which can be used for tracking and version control purposes.
      *
-     * @param buildOn The date string to set as the build date for the
-     *            version. @AIGeneratedComment.
+     * @param buildOn The date string to set as the build date for the version.
+     *
+     * @AIGeneratedComment.
      */
     public void setBuildOn(String buildOn)
     {
@@ -223,8 +245,9 @@ public class VersionInfo
      * Retrieves the last modified date of the version. This date indicates the most
      * recent point in time at which the version was altered or updated.
      *
-     * @return A string representing the last modified date of the
-     *         version. @AIGeneratedComment.
+     * @return A string representing the last modified date of the version.
+     *
+     * @AIGeneratedComment.
      */
     public String getLastModifiedOn()
     {
@@ -237,8 +260,9 @@ public class VersionInfo
      * date property of the VersionInfo, reflecting the most recent changes made to the
      * version.
      *
-     * @param lastModifiedOn The date string to set as the last modified
-     *            date. @AIGeneratedComment.
+     * @param lastModifiedOn The date string to set as the last modified date.
+     *
+     * @AIGeneratedComment.
      */
     public void setLastModifiedOn(String lastModifiedOn)
     {
@@ -251,7 +275,9 @@ public class VersionInfo
      * tags to the VersionInfo object, which can be used for marking or categorization
      * purposes.
      *
-     * @param tags The tags to be set for the version. @AIGeneratedComment.
+     * @param tags The tags to be set for the version.
+     *
+     * @AIGeneratedComment.
      */
     public void setTags(String tags)
     {
@@ -263,8 +289,9 @@ public class VersionInfo
      * Retrieves the tags associated with the version. Tags are typically used to mark
      * specific points in the version history or to highlight certain features or fixes.
      *
-     * @return A string containing the tags associated with the
-     *         version. @AIGeneratedComment.
+     * @return A string containing the tags associated with the version.
+     *
+     * @AIGeneratedComment.
      */
     public String getTags()
     {
@@ -277,7 +304,9 @@ public class VersionInfo
      * commit ID property of the VersionInfo object to reflect a new state of the source
      * code.
      *
-     * @param commitId The new commit ID to be set for the version. @AIGeneratedComment.
+     * @param commitId The new commit ID to be set for the version.
+     *
+     * @AIGeneratedComment.
      */
     public void setCommitId(String commitId)
     {
@@ -290,7 +319,9 @@ public class VersionInfo
      * unique identifier for the state of the source code from which the version was
      * built.
      *
-     * @return The commit ID of the version. @AIGeneratedComment.
+     * @return The commit ID of the version.
+     *
+     * @AIGeneratedComment.
      */
     public String getCommitId()
     {
@@ -306,7 +337,9 @@ public class VersionInfo
      * @param bundle The Bundle containing version information to build the VersionInfo
      *            object.
      * @return A newly created VersionInfo instance with values extracted from the
-     *         provided bundle. @AIGeneratedComment.
+     *         provided bundle.
+     *
+     * @AIGeneratedComment.
      */
     public VersionInfo build(Bundle bundle)
     {
@@ -347,7 +380,9 @@ public class VersionInfo
      * or debugging purposes. This method provides a human-readable format that includes
      * all the relevant information about the version.
      *
-     * @return A string representation of the VersionInfo object. @AIGeneratedComment.
+     * @return A string representation of the VersionInfo object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String toString()

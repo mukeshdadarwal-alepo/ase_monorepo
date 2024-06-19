@@ -46,7 +46,9 @@ public class VersionInfoPortlet extends GenericPortlet
      * @throws IOException If an input or output exception occurs while the portlet is
      *             handling the render request.
      * @throws PortletException If the portlet encounters difficulty fulfilling the
-     *             rendering request. @AIGeneratedComment.
+     *             rendering request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void renderSpecific(RenderRequest request, RenderResponse response) throws IOException, PortletException

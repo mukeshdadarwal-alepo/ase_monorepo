@@ -65,8 +65,9 @@ public class AuditTrailPortlet extends GenericPortlet
      * @param actionResponse The ActionResponse object representing the portlet's response
      *            to the action request.
      * @throws IOException If an input or output exception occurs.
-     * @throws PortletException If a portlet-specific exception
-     *             occurs. @AIGeneratedComment.
+     * @throws PortletException If a portlet-specific exception occurs.
+     *
+     * @AIGeneratedComment.
      */
     public void processAction(ActionRequest actionRequest, ActionResponse actionResponse) throws IOException, PortletException
     {
@@ -121,8 +122,9 @@ public class AuditTrailPortlet extends GenericPortlet
      * @param response The RenderResponse object representing the portlet's response to
      *            the render request.
      * @throws IOException If an input or output exception occurs.
-     * @throws PortletException If a portlet-specific exception
-     *             occurs. @AIGeneratedComment.
+     * @throws PortletException If a portlet-specific exception occurs.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void renderSpecific(RenderRequest request, RenderResponse response) throws IOException, PortletException
@@ -164,7 +166,9 @@ public class AuditTrailPortlet extends GenericPortlet
      * comparison view for the end user.
      *
      * @param request The RenderRequest containing parameters specifying the revisions to
-     *            compare. @AIGeneratedComment.
+     *            compare.
+     *
+     * @AIGeneratedComment.
      */
     private void compareRevision(RenderRequest request)
     {
@@ -182,8 +186,9 @@ public class AuditTrailPortlet extends GenericPortlet
      * @param request The RenderRequest containing parameters identifying the specific
      *            audit event to detail.
      * @throws PortalException If a portal-specific exception occurs.
-     * @throws SystemException If a system-level error occurs during the
-     *             operation. @AIGeneratedComment.
+     * @throws SystemException If a system-level error occurs during the operation.
+     *
+     * @AIGeneratedComment.
      */
     private void getAuditDetails(RenderRequest request) throws PortalException, SystemException
     {
@@ -207,7 +212,9 @@ public class AuditTrailPortlet extends GenericPortlet
      * @param request The RenderRequest containing parameters used to query the audit
      *            history.
      * @throws SystemException If a system-level error occurs during the operation.
-     * @throws PortalException If a portal-specific exception occurs. @AIGeneratedComment.
+     * @throws PortalException If a portal-specific exception occurs.
+     *
+     * @AIGeneratedComment.
      */
     private void getAuditHistory(RenderRequest request) throws SystemException, PortalException
     {
@@ -243,7 +250,9 @@ public class AuditTrailPortlet extends GenericPortlet
      * display or logging purposes.
      *
      * @param opration The integer code of the operation.
-     * @return The string description of the operation. @AIGeneratedComment.
+     * @return The string description of the operation.
+     *
+     * @AIGeneratedComment.
      */
     private String getOperation(int opration)
     {
@@ -278,7 +287,9 @@ public class AuditTrailPortlet extends GenericPortlet
      *
      * @param actionLogData The string containing the action log data.
      * @return A list of AuditTrailDetailVO objects representing the parsed action log
-     *         data. @AIGeneratedComment.
+     *         data.
+     *
+     * @AIGeneratedComment.
      */
     private List<AuditTrailDetailVO> createAuditTrailList(String actionLogData)
     {
@@ -302,7 +313,9 @@ public class AuditTrailPortlet extends GenericPortlet
      *
      * @param actionLogData The string containing the legacy formatted audit trail data.
      * @return A list of AuditTrailDetailVO objects that are created from the legacy data
-     *         format. @AIGeneratedComment.
+     *         format.
+     *
+     * @AIGeneratedComment.
      */
     private List<AuditTrailDetailVO> convertLegacyDataToList(String actionLogData)
     {
@@ -370,8 +383,9 @@ public class AuditTrailPortlet extends GenericPortlet
      *
      * @param actionLogData The JSON string containing the audit trail data.
      * @return A list of AuditTrailDetailVO objects representing the action log details.
-     * @throws JSONException If there is an error in parsing the JSON
-     *             data. @AIGeneratedComment.
+     * @throws JSONException If there is an error in parsing the JSON data.
+     *
+     * @AIGeneratedComment.
      */
     private List<AuditTrailDetailVO> convertJSONToList(String actionLogData) throws JSONException
     {
