@@ -113,8 +113,8 @@ public class DispatchInvoiceAction extends GenericPortlet
                 rechargeContext.setValue("msisdn", mobileNumber);
                 rechargeContext.setValue("affiliateId", affiliateId);
                 rechargeContext.setValue("isDebitAffiliateWallet", "true");
-                rechargeContext.setValue("itemCostTotal", rechargeAmount);
-                rechargeContext.setValue("dispatchOrderDetailIndex", dispatchOrderDetailIndex);
+                rechargeContext.setValue("itemCostTotal", String.valueOf(rechargeAmount));
+                rechargeContext.setValue("dispatchOrderDetailIndex", String.valueOf(dispatchOrderDetailIndex));
                 rechargeContext.setOperationCode("refillAccountByOffer");
                 logger.info("Calling Operation refillAccountByOffer for mobileNumber: " + mobileNumber + ", rechargeAmount: " + rechargeAmount);
                 ActionResponseClass rechargeResponse = processOperation(rechargeContext);
