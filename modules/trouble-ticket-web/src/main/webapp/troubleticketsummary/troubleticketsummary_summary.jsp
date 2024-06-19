@@ -40,6 +40,7 @@
 	jQuery(document).ready(function() {
 		if(loggedInAffiliateIndex>0){
 			$('#assignee').css('display','none');
+			$("[for='table.T.ASSIGNEDAFFILIATEINDEX']").parent().css("display", "none");
 		}
 	});
 	
