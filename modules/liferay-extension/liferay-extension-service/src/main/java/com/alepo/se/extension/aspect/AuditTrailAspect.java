@@ -31,9 +31,6 @@ public class AuditTrailAspect
     public static final int DELETE = 3;
 
 
-    @AfterReturning(
-            pointcut = "within(com.alepo.se.extension.service.base.*) && execution(* com.alepo.se.extension.service.base.*ServiceBaseImpl.add*(..))",
-            returning = "objectToLog")
     /**
      * Records the addition of new entities to the system for audit tracking. This method
      * intercepts the creation of new entities and logs relevant information such as the
@@ -46,15 +43,15 @@ public class AuditTrailAspect
      *
      * @AIGeneratedComment.
      */
+    @AfterReturning(
+            pointcut = "within(com.alepo.se.extension.service.base.*) && execution(* com.alepo.se.extension.service.base.*ServiceBaseImpl.add*(..))",
+            returning = "objectToLog")
     public void logAddAuditTrail(JoinPoint joinPoint, Object objectToLog) throws Throwable
     {
         AuditTrailThreadLocal.getThreadObect().add(Map.of(ADD, objectToLog));
     }
 
 
-    @AfterReturning(
-            pointcut = "within(com.alepo.se.extension.service.base.*) && execution(* com.alepo.se.extension.service.base.*ServiceBaseImpl.update*(..))",
-            returning = "objectToLog")
     /**
      * Captures the update events of entities within the system for auditing. This method
      * hooks into the update process, logging the state of an entity before and after the
@@ -67,15 +64,15 @@ public class AuditTrailAspect
      *
      * @AIGeneratedComment.
      */
+    @AfterReturning(
+            pointcut = "within(com.alepo.se.extension.service.base.*) && execution(* com.alepo.se.extension.service.base.*ServiceBaseImpl.update*(..))",
+            returning = "objectToLog")
     public void logUpdateAuditTrail(JoinPoint joinPoint, Object objectToLog) throws Throwable
     {
         AuditTrailThreadLocal.getThreadObect().add(Map.of(UPDATE, objectToLog));
     }
 
 
-    @AfterReturning(
-            pointcut = "within(com.alepo.se.extension.service.base.*) &&  execution(* com.alepo.se.extension.service.base.*ServiceBaseImpl.delete*(..))",
-            returning = "objectToLog")
     /**
      * Logs the deletion of an entity in the system for audit purposes. This method
      * intercepts the execution of delete operations and records necessary information
@@ -88,6 +85,9 @@ public class AuditTrailAspect
      *
      * @AIGeneratedComment.
      */
+    @AfterReturning(
+            pointcut = "within(com.alepo.se.extension.service.base.*) &&  execution(* com.alepo.se.extension.service.base.*ServiceBaseImpl.delete*(..))",
+            returning = "objectToLog")
     public void logDeleteAuditTrail(JoinPoint joinPoint, Object objectToLog) throws Throwable
     {
         AuditTrailThreadLocal.getThreadObect().add(Map.of(DELETE, objectToLog));
