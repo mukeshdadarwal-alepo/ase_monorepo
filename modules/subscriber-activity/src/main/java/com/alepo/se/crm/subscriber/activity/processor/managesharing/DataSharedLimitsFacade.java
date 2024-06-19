@@ -165,7 +165,20 @@ public class DataSharedLimitsFacade
                 JSONObject subscriberDetails = new JSONObject(subscriberJson.getString("subscriber"));
                 if (subscriberDetails.has("dataLimit"))
                 {
-                    dataAllocation = subscriberDetails.getString("dataLimit");
+                    Object dataLimitObject = subscriberDetails.get("dataLimit");
+                    if (dataLimitObject instanceof String)
+                    {
+                        dataAllocation = (String) dataLimitObject;
+                    }
+                    else if (dataLimitObject instanceof Number)
+                    {
+                        dataAllocation = dataLimitObject.toString();
+                    }
+                    else
+                    {
+                        logger.error("Unexpected type for 'dataLimit': " + dataLimitObject.getClass().getName());
+                    }
+                    logger.debug("Data allocation limit is set to " + dataAllocation);
                 }
                 else
                 {
