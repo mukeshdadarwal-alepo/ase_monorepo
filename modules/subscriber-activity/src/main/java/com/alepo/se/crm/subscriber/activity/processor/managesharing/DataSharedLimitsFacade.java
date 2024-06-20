@@ -154,31 +154,45 @@ public class DataSharedLimitsFacade
      * @throws JSONException
      * @throws AlepoCustomException
      */
-    public String getPCRFDataAllocation(Subscriber childSubscriber) throws SystemException, JSONException, AlepoCustomException
+    public String getPCRFDataAllocation(Subscriber subscriber) throws SystemException, JSONException, AlepoCustomException
     {
-        String allocation = "";
-        JSONObject subscriberJSON = getSubscriber(childSubscriber, "PCRF");
-        if (subscriberJSON != null && subscriberJSON.length() > 0)
+        String dataAllocation = "";
+        JSONObject subscriberJson = getSubscriber(subscriber, "PCRF");
+        if (subscriberJson != null && subscriberJson.length() > 0)
         {
-            if (subscriberJSON.has("subscriber") && StringUtils.isNotBlank(subscriberJSON.getString("subscriber")))
+            if (subscriberJson.has("subscriber") && StringUtils.isNotBlank(subscriberJson.getString("subscriber")))
             {
-                JSONObject subscriberJSONObj = new JSONObject(subscriberJSON.getString("subscriber"));
-                if (subscriberJSONObj.has("dataLimit"))
+                JSONObject subscriberDetails = new JSONObject(subscriberJson.getString("subscriber"));
+                if (subscriberDetails.has("dataLimit"))
                 {
-                    allocation = subscriberJSONObj.getString("dataLimit");
+                    Object dataLimitObject = subscriberDetails.get("dataLimit");
+                    if (dataLimitObject instanceof String)
+                    {
+                        dataAllocation = (String) dataLimitObject;
+                    }
+                    else if (dataLimitObject instanceof Number)
+                    {
+                        dataAllocation = dataLimitObject.toString();
+                    }
+                    else
+                    {
+                        logger.error("Unexpected type for 'dataLimit': " + dataLimitObject.getClass().getName());
+                    }
+                    logger.debug("Data allocation limit is set to " + dataAllocation);
                 }
                 else
                 {
-                    allocation = "Failed to get data";
+                    logger.warn("No 'dataLimit' property found in subscriber details");
+                    dataAllocation = "Failed to get data";
                 }
             }
             else
             {
-                logger.error("No DATALIMIT property found in JSON");
-                allocation = "Failed to get data";
+                logger.warn("No 'subscriber' property found or it is blank in subscriber JSON");
+                dataAllocation = "Failed to get data";
             }
         }
-        return allocation;
+        return dataAllocation;
     }
 
 
