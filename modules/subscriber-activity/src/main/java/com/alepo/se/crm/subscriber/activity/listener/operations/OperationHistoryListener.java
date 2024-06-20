@@ -42,7 +42,7 @@ public class OperationHistoryListener implements DelegatePostOperationListener
 
     /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(OperationHistoryListener.class);
-    private static ExecutorService executor = Executors.newFixedThreadPool(5, new AsyncThreadFactory());
+    private static ExecutorService executor = Executors.newFixedThreadPool(50, new AsyncThreadFactory());
     @Reference
     private DelegateHandlerService _delegateHandlerService;
 
@@ -73,6 +73,7 @@ public class OperationHistoryListener implements DelegatePostOperationListener
             SubscriberOperationsHistoryUtil historyThread = new SubscriberOperationsHistoryUtil(ctx, response, requestId,
                     UserObjectThreadLocal.getObject());
             executor.execute(historyThread);
+            historyThread = null;
         }
     }
 
