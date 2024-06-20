@@ -38,9 +38,6 @@
 				{
 					$('#oTableOneTimeCharge-list').before('<span class="response portlet-msg-success"> '+ data.statusText +'</span>');
 					oTableOneTimeCharge.draw(true);
-					setTimeout(function () {
-						location.reload(true); 
-					},200);
 				}
 				else
 				{
