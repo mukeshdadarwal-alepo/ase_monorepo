@@ -24,6 +24,7 @@ import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
 import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.alepo.se.workflow.utils.AjaxHelper;
@@ -64,7 +65,6 @@ public class SubscriberOperationsHistoryUtil implements Runnable
 
     /** The logger_. */
     private static Log logger_ = LogFactoryUtil.getLog(SubscriberOperationsHistoryUtil.class);
-    private static Set<String> invoiceOperationCodes = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
     private DelegateContext ctx = new DelegateContext();
     private UserThreadObject userThreadObject;
     //
@@ -93,16 +93,28 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     public void run()
     {
         OperationsEvent operationsEvent = ctx.getOperationEvent();
-        if (operationsEvent != null && operationsEvent.isOperationHistorySupported())
+        try
         {
-            MDC.put("subscriberIndex", subscriberIndex);
-            MDC.put("subscriberId", subscriberId);
-            MDC.put("RequestId", requestId);
-            MDC.put("instanceId", Subsystem.INSTANCE_ID);
-            validateIpAddress();
-            UserObjectThreadLocal.setObject(this.userThreadObject);
-            SubscriberOperationsHistoryUtil.writeOperationsHistory(operationsEvent.getCommandName(), ctx);
+            if (operationsEvent != null && operationsEvent.isOperationHistorySupported())
+            {
+                MDC.put("subscriberIndex", subscriberIndex);
+                MDC.put("subscriberId", subscriberId);
+                MDC.put("RequestId", requestId);
+                MDC.put("instanceId", Subsystem.INSTANCE_ID);
+                validateIpAddress();
+                UserObjectThreadLocal.setObject(this.userThreadObject);
+                SubscriberOperationsHistoryUtil.writeOperationsHistory(operationsEvent.getCommandName(), ctx);
+            }
+        }
+        finally
+        {
             UserObjectThreadLocal.remove();
+            this.ctx = null;
+            this.userThreadObject = null;
+            this.subscriberIndex = null;
+            this.subscriberId = null;
+            this.requestId = null;
+            AuditTrailThreadLocal.getThreadObect().clearList();
         }
     }
 
@@ -160,6 +172,8 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     @SuppressWarnings("unchecked")
     public static DelegateResponse writeOperationsHistory(String operation, OperationsEvent operationsEvent, DelegateContext ctx)
     {
+        Set<String> invoiceOperationCodes = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        logger_.info("Operation History initiated");
         invoiceOperationCodes.addAll(Arrays.asList(PipelineOperationsConstants.GENERATEINVOICE, PipelineOperationsConstants.CANCELINVOICE,
                 PipelineOperationsConstants.REGENERATEINVOICE));
         DelegateResponse response = new DelegateResponse();
@@ -199,8 +213,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 logger_.info("Skipping Operation History as Event is not configured for Command [" + ctx.getOperationCode() + "]");
                 return response;
             }
-            logger_.info("Ip-Address Of client : " + UserObjectThreadLocal.getObject());
-            if (!ctx.containsKey("isCustomHistoryLogging") && isAddDelete(ctx, operationsEvent))
+            if (!ctx.containsKey("isCustomHistoryLogging") && isAddDelete(ctx, operationsEvent, invoiceOperationCodes))
             {
                 return response;
             }
@@ -265,57 +278,65 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                         {
                             Object oldValue = m.invoke(oldObject);
                             Object newValue = m.invoke(newObject);
-                            if (oldValue instanceof String[])
+                            try
                             {
-                                oldValue = Arrays.toString((String[]) oldValue);
-                                newValue = Arrays.toString((String[]) newValue);
+                                if (oldValue instanceof String[])
+                                {
+                                    oldValue = Arrays.toString((String[]) oldValue);
+                                    newValue = Arrays.toString((String[]) newValue);
+                                }
+                                if ((oldValue != null || newValue != null) && !String.valueOf(oldValue).equals(String.valueOf(newValue)))
+                                {
+                                    if (str.equalsIgnoreCase("userip") || str.equalsIgnoreCase("SubNetIp"))
+                                    {
+                                        if (newValue != null)
+                                        {
+                                            newValue = CommonUtils.getInstance().convertIpToString(Long.parseLong(newValue.toString()));
+                                        }
+                                        oldValue = CommonUtils.getInstance().convertIpToString(Long.parseLong(oldValue.toString()));
+                                    }
+                                    else if (str.equalsIgnoreCase("productIndex"))
+                                    {
+                                        str = "Product Name";
+                                        if (newValue != null)
+                                        {
+                                            newValue = PlanLocalServiceUtil.getPlan(Long.parseLong(newValue.toString())).getPlanName();
+                                            newValue = "@" + newValue + "@";
+                                        }
+                                        oldValue = PlanLocalServiceUtil.getPlan(Long.parseLong(oldValue.toString())).getPlanName();
+                                        oldValue = "@" + oldValue + "@";
+                                    }
+                                    else if (str.equalsIgnoreCase("serviceIndex"))
+                                    {
+                                        str = "Service Name";
+                                        if (newValue != null)
+                                        {
+                                            newValue = ServicesLocalServiceUtil.getServices(Long.parseLong(newValue.toString())).getServiceName();
+                                        }
+                                        oldValue = ServicesLocalServiceUtil.getServices(Long.parseLong(oldValue.toString())).getServiceName();
+                                    }
+                                    else if (str.equalsIgnoreCase("contractIndex"))
+                                    {
+                                        str = "Contract Name";
+                                        if (newValue != null && !newValue.toString().equalsIgnoreCase("0"))
+                                        {
+                                            newValue = ContractLocalServiceUtil.getContract(Long.parseLong(newValue.toString())).getName();
+                                        }
+                                        else
+                                            newValue = null;
+                                        oldValue = ContractLocalServiceUtil.getContract(Long.parseLong(oldValue.toString())).getName();
+                                    }
+                                    if (!str.equalsIgnoreCase("oldProductIndex"))
+                                    {
+                                        modifiedAttributes.put(str, newValue);
+                                        oldAttributes.put(str, oldValue);
+                                    }
+                                }
                             }
-                            if ((oldValue != null || newValue != null) && !String.valueOf(oldValue).equals(String.valueOf(newValue)))
+                            finally
                             {
-                                if (str.equalsIgnoreCase("userip") || str.equalsIgnoreCase("SubNetIp"))
-                                {
-                                    if (newValue != null)
-                                    {
-                                        newValue = CommonUtils.getInstance().convertIpToString(Long.parseLong(newValue.toString()));
-                                    }
-                                    oldValue = CommonUtils.getInstance().convertIpToString(Long.parseLong(oldValue.toString()));
-                                }
-                                else if (str.equalsIgnoreCase("productIndex"))
-                                {
-                                    str = "Product Name";
-                                    if (newValue != null)
-                                    {
-                                        newValue = PlanLocalServiceUtil.getPlan(Long.parseLong(newValue.toString())).getPlanName();
-                                        newValue = "@" + newValue + "@";
-                                    }
-                                    oldValue = PlanLocalServiceUtil.getPlan(Long.parseLong(oldValue.toString())).getPlanName();
-                                    oldValue = "@" + oldValue + "@";
-                                }
-                                else if (str.equalsIgnoreCase("serviceIndex"))
-                                {
-                                    str = "Service Name";
-                                    if (newValue != null)
-                                    {
-                                        newValue = ServicesLocalServiceUtil.getServices(Long.parseLong(newValue.toString())).getServiceName();
-                                    }
-                                    oldValue = ServicesLocalServiceUtil.getServices(Long.parseLong(oldValue.toString())).getServiceName();
-                                }
-                                else if (str.equalsIgnoreCase("contractIndex"))
-                                {
-                                    str = "Contract Name";
-                                    if (newValue != null && !newValue.toString().equalsIgnoreCase("0"))
-                                    {
-                                        newValue = ContractLocalServiceUtil.getContract(Long.parseLong(newValue.toString())).getName();
-                                    }
-                                    else
-                                        newValue = null;
-                                    oldValue = ContractLocalServiceUtil.getContract(Long.parseLong(oldValue.toString())).getName();
-                                }
-                                if (!str.equalsIgnoreCase("oldProductIndex"))
-                                {
-                                    modifiedAttributes.put(str, newValue);
-                                    oldAttributes.put(str, oldValue);
-                                }
+                                oldValue = null;
+                                newValue = null;
                             }
                         }
                         else if (ctx.containsKey(str))
@@ -356,6 +377,11 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                     {
                         logger_.debug("Failed to get value for [field=" + str + "] - " + e.getMessage());
                     }
+                    finally
+                    {
+                        methods = null;
+                        fieldsUpdated = null;
+                    }
                 }
             }
             Object changedAttributes = ctx.getValue("changedAttributes");
@@ -363,12 +389,14 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             {
                 SortedMap<String, Object> changedAttributesMap = (SortedMap<String, Object>) changedAttributes;
                 modifiedAttributes.putAll(changedAttributesMap);
+                changedAttributesMap = null;
             }
             Object originalAttributes = ctx.getValue("originalAttributes");
             if (originalAttributes != null)
             {
                 SortedMap<String, Object> originalAttributesMap = (SortedMap<String, Object>) originalAttributes;
                 oldAttributes.putAll(originalAttributesMap);
+                originalAttributesMap = null;
             }
             logger_.debug("modifiedAttributes" + modifiedAttributes);
             if ((modifiedAttributes.size() > 0) || (oldAttributes.size() > 0))
@@ -388,10 +416,11 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                     buff.append("[Old Values: " + oldAttributes + "]");
                 }
                 operationsHistory.setUpdateSummary(buff.toString());
-                if (!StringUtils.isEmpty(getRemoteIp()))
+                String remoteIp = getRemoteIp();
+                if (!StringUtils.isEmpty(remoteIp))
                 {
-                    logger_.debug("Operation initiated from source Ip source Ip :" + getRemoteIp());
-                    operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(getRemoteIp()));
+                    logger_.debug("Operation initiated from source Ip source Ip :" + remoteIp);
+                    operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(remoteIp));
                 }
                 String remark1 = "";
                 if ((StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("1"))
@@ -443,9 +472,21 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                     logger_.info("transactionID  ..............:" + transactionID);
                     ctx.setValue("transactionId", transactionID);
                 }
-                operationsHistory.setTransactionID(transactionID);
-                operationsHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
-                OperationsHistoryLocalServiceUtil.addOperationsHistory(operationsHistory);
+                try
+                {
+                    operationsHistory.setTransactionID(transactionID);
+                    operationsHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
+                    OperationsHistoryLocalServiceUtil.addOperationsHistory(operationsHistory);
+                }
+                finally
+                {
+                    operationsHistory = null;
+                    modifiedAttributes = null;
+                    oldAttributes = null;
+                    buff = null;
+                    primaryKey = null;
+                    changedAttributes = null;
+                }
             }
             else
             {
@@ -457,6 +498,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             logger_.error(e.getMessage());
             logger_.trace(e);
         }
+        invoiceOperationCodes.clear();
         return response;
     }
 
@@ -522,8 +564,9 @@ public class SubscriberOperationsHistoryUtil implements Runnable
      * @throws Exception the exception
      */
     @SuppressWarnings({"unused", "unchecked"})
-    private static boolean isAddDelete(DelegateContext ctx, OperationsEvent operationsEvent) throws Exception
+    private static boolean isAddDelete(DelegateContext ctx, OperationsEvent operationsEvent, Set<String> invoiceOperationCodes) throws Exception
     {
+        logger_.info("method isAddDelete initiated ");
         OperationsHistory operationsHistory = OperationsHistoryLocalServiceUtil.createOperationsHistory(0L);
         operationsHistory.setEventLogIndex(CounterLocalServiceUtil.increment(OperationsHistory.class.getName()));
         operationsHistory.setEventDate(new Date());
@@ -531,10 +574,11 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         String[] systemConfigurationValues = SystemConfigurationsLocalServiceUtil.get("operationCommands", "refill,RefillByOffer,RefillByVoucher")
                 .split(",");
         List<String> operationCommands = Arrays.asList(systemConfigurationValues);
-        if (!StringUtils.isEmpty(getRemoteIp()))
+        String remoteIp = getRemoteIp();
+        if (!StringUtils.isEmpty(remoteIp))
         {
-            logger_.debug("Operation initiated from source IP :" + getRemoteIp());
-            operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(getRemoteIp()));
+            logger_.debug("Operation initiated from source IP :" + remoteIp);
+            operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(remoteIp));
         }
         String remark1 = "";
         if ((StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("1"))
@@ -569,106 +613,127 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         Object oldObject = ctx.getValue("oldObject");
         String primaryKey = String.valueOf(ctx.getValue("subscriberIndex"));
         operationsHistory.setUserIndex(Long.parseLong(primaryKey));
-        if (invoiceOperationCodes.contains(ctx.getOperationCode()))
+        try
         {
-            // it's not add or delete for the invoice apis
-            return false;
-        }
-        else if ((newObject == null || StringUtils.isEmpty(String.valueOf(newObject)))
-                && (oldObject != null && !StringUtils.isEmpty(String.valueOf(oldObject))))
-        {
-            Method method = oldObject.getClass().getMethod("getPrimaryKey");
-            logger_.info(
-                    "Writing operation history for operation " + operationsEvent.getDisplayEventName() + " and subscriber index : " + primaryKey);
-            boolean isNew = false;
-            if (operationCommands.contains(operationsEvent.getCommandName())
-                    || operationsEvent.getCommandName().equalsIgnoreCase("creditLinePurchase")
-                    || operationsEvent.getCommandName().equalsIgnoreCase("addTroubleTicket"))
+            if (invoiceOperationCodes.contains(ctx.getOperationCode()))
             {
-                logger_.info("operationCommand : " + operationsEvent.getCommandName());
-                isNew = true;
+                // it's not add or delete for the invoice apis
+                return false;
             }
-            String updateSummary = "";
-            if (operationsEvent.getCommandName().equalsIgnoreCase("updateSubscriberService"))
+            else if ((newObject == null || StringUtils.isEmpty(String.valueOf(newObject)))
+                    && (oldObject != null && !StringUtils.isEmpty(String.valueOf(oldObject))))
             {
-                updateSummary = logModifiedAttribute(ctx, operationsEvent, oldObject, true);
+                logger_.info(
+                        "Writing operation history for operation " + operationsEvent.getDisplayEventName() + " and subscriber index : " + primaryKey);
+                boolean isNew = false;
+                if (operationCommands.contains(operationsEvent.getCommandName())
+                        || operationsEvent.getCommandName().equalsIgnoreCase("creditLinePurchase")
+                        || operationsEvent.getCommandName().equalsIgnoreCase("addTroubleTicket"))
+                {
+                    logger_.info("operationCommand : " + operationsEvent.getCommandName());
+                    isNew = true;
+                }
+                String updateSummary = "";
+                if (operationsEvent.getCommandName().equalsIgnoreCase("updateSubscriberService"))
+                {
+                    updateSummary = logModifiedAttribute(ctx, operationsEvent, oldObject, true);
+                }
+                else
+                {
+                    updateSummary = logObjectInfo(ctx, operationsEvent, oldObject, isNew);
+                }
+                Object originalAttributes = ctx.getValue("originalAttributes");
+                if (originalAttributes != null && isNew)
+                {
+                    StringBuilder buff = new StringBuilder();
+                    SortedMap<String, Object> originalAttributesMap = (SortedMap<String, Object>) originalAttributes;
+                    SortedMap<String, Object> oldAttributes = new TreeMap<String, Object>();
+                    oldAttributes.putAll(originalAttributesMap);
+                    if (oldAttributes.size() > 0)
+                    {
+                        buff.append("[Old Values: " + oldAttributes + "]");
+                    }
+                    updateSummary = updateSummary + buff.toString();
+                }
+                operationsHistory.setUpdateSummary(updateSummary);
+                updateSummary = null;
+            }
+            else if ((newObject != null && !StringUtils.isEmpty(String.valueOf(newObject)))
+                    && (oldObject == null || StringUtils.isEmpty(String.valueOf(oldObject))))
+            {
+                Method method = newObject.getClass().getMethod("getPrimaryKey");
+                logger_.info(
+                        "Writing operation history for operation " + operationsEvent.getDisplayEventName() + " and subscriber index : " + primaryKey);
+                String updateSummary = logObjectInfo(ctx, operationsEvent, newObject, true);
+                operationsHistory.setUpdateSummary(updateSummary);
             }
             else
             {
-                updateSummary = logObjectInfo(ctx, operationsEvent, oldObject, isNew);
+                return false;
             }
-            Object originalAttributes = ctx.getValue("originalAttributes");
-            if (originalAttributes != null && isNew)
+            String transactionID = "";
+            if (ctx.containsKey("transactionId") && ctx.getValue("transactionId") != null)
             {
-                StringBuilder buff = new StringBuilder();
-                SortedMap<String, Object> originalAttributesMap = (SortedMap<String, Object>) originalAttributes;
-                SortedMap<String, Object> oldAttributes = new TreeMap<String, Object>();
-                oldAttributes.putAll(originalAttributesMap);
-                if (oldAttributes.size() > 0)
-                {
-                    buff.append("[Old Values: " + oldAttributes + "]");
-                }
-                updateSummary = updateSummary + buff.toString();
+                transactionID = String.valueOf(ctx.getValue("transactionId"));
             }
-            operationsHistory.setUpdateSummary(updateSummary);
+            else
+            {
+                transactionID = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
+                logger_.info("transactionID .....................:" + transactionID);
+                ctx.setValue("transactionId", transactionID);
+            }
+            operationsHistory.setTransactionID(transactionID);
+            operationsHistory.setChannelId(ctx.getUser().getScreenName());
+            operationsHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
+            OperationsHistoryLocalServiceUtil.addOperationsHistory(operationsHistory);
         }
-        else if ((newObject != null && !StringUtils.isEmpty(String.valueOf(newObject)))
-                && (oldObject == null || StringUtils.isEmpty(String.valueOf(oldObject))))
+        finally
         {
-            Method method = newObject.getClass().getMethod("getPrimaryKey");
-            logger_.info(
-                    "Writing operation history for operation " + operationsEvent.getDisplayEventName() + " and subscriber index : " + primaryKey);
-            String updateSummary = logObjectInfo(ctx, operationsEvent, newObject, true);
-            operationsHistory.setUpdateSummary(updateSummary);
+            newObject = null;
+            oldObject = null;
+            operationsHistory = null;
+            operationCommands = null;
+            systemConfigurationValues = null;
         }
-        else
-        {
-            return false;
-        }
-        String transactionID = "";
-        if (ctx.containsKey("transactionId") && ctx.getValue("transactionId") != null)
-        {
-            transactionID = String.valueOf(ctx.getValue("transactionId"));
-        }
-        else
-        {
-            transactionID = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
-            logger_.info("transactionID .....................:" + transactionID);
-            ctx.setValue("transactionId", transactionID);
-        }
-        operationsHistory.setTransactionID(transactionID);
-        operationsHistory.setChannelId(ctx.getUser().getScreenName());
-        operationsHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
-        OperationsHistoryLocalServiceUtil.addOperationsHistory(operationsHistory);
         return true;
     }
 
 
-    @SuppressWarnings("unchecked")
     private static String logModifiedAttribute(DelegateContext ctx, OperationsEvent operationsEvent, Object oldObject, boolean b)
     {
         StringBuilder buff = new StringBuilder();
         SortedMap<String, Object> modifiedAttributes = new TreeMap<String, Object>();
         SortedMap<String, Object> oldAttributes = new TreeMap<String, Object>();
         Object changedAttributes = ctx.getValue("changedAttributes");
-        if (changedAttributes != null)
+        try
         {
-            SortedMap<String, Object> changedAttributesMap = (SortedMap<String, Object>) changedAttributes;
-            modifiedAttributes.putAll(changedAttributesMap);
+            if (changedAttributes != null)
+            {
+                SortedMap<String, Object> changedAttributesMap = (SortedMap<String, Object>) changedAttributes;
+                modifiedAttributes.putAll(changedAttributesMap);
+                changedAttributesMap = null;
+            }
+            Object originalAttributes = ctx.getValue("originalAttributes");
+            if (originalAttributes != null)
+            {
+                SortedMap<String, Object> originalAttributesMap = (SortedMap<String, Object>) originalAttributes;
+                oldAttributes.putAll(originalAttributesMap);
+                originalAttributesMap = null;
+            }
+            if (modifiedAttributes.size() > 0)
+            {
+                buff.append("[New Values: " + modifiedAttributes + "] ");
+            }
+            if (oldAttributes.size() > 0)
+            {
+                buff.append("[Old Values: " + oldAttributes + "]");
+            }
         }
-        Object originalAttributes = ctx.getValue("originalAttributes");
-        if (originalAttributes != null)
+        finally
         {
-            SortedMap<String, Object> originalAttributesMap = (SortedMap<String, Object>) originalAttributes;
-            oldAttributes.putAll(originalAttributesMap);
-        }
-        if (modifiedAttributes.size() > 0)
-        {
-            buff.append("[New Values: " + modifiedAttributes + "] ");
-        }
-        if (oldAttributes.size() > 0)
-        {
-            buff.append("[Old Values: " + oldAttributes + "]");
+            oldAttributes = null;
+            modifiedAttributes = null;
+            changedAttributes = null;
         }
         return buff.toString();
     }
@@ -799,6 +864,8 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             {
                 buff.append(operationsEvent.getDisplayEventName());
             }
+            methods = null;
+            modifiedAttributes.clear();
         }
         catch (Exception ex)
         {
@@ -831,6 +898,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 methodMap.remove("CLASS");
             }
             fieldsUpdated += org.apache.commons.lang.StringUtils.join(methodMap.keySet(), ",");
+            methodMap = null;
         }
         return fieldsUpdated;
     }
