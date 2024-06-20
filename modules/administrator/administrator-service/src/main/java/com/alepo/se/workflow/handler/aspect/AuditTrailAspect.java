@@ -10,7 +10,6 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.SuppressAjWarnings;
 
 
-@Aspect
 /**
  * The AuditTrailAspect class, provides aspect-oriented features to log different types of
  * operations such as add, update, and delete within the system's audit trail. It is
@@ -21,6 +20,7 @@ import org.aspectj.lang.annotation.SuppressAjWarnings;
  * 
  * @author jitendra.jaware
  */
+@Aspect
 @SuppressAjWarnings("adviceDidNotMatch")
 public class AuditTrailAspect
 {
@@ -30,9 +30,6 @@ public class AuditTrailAspect
     public static final int DELETE = 3;
 
 
-    @AfterReturning(
-            pointcut = "within(com.alepo.se.administrator.service.base.*) && execution(* com.alepo.se.administrator.service.base.*ServiceBaseImpl.add*(..)) && !execution(* com.alepo.se.administrator.service.base.ActionLogLocalServiceBaseImpl.addActionLog(..))",
-            returning = "objectToLog")
     /**
      * Logs the creation of a new entity in the system's audit trail. This method is
      * activated when a new entity is added to the system. It captures the initial state
@@ -44,15 +41,15 @@ public class AuditTrailAspect
      *
      * @AIGeneratedComment.
      */
+    @AfterReturning(
+            pointcut = "within(com.alepo.se.administrator.service.base.*) && execution(* com.alepo.se.administrator.service.base.*ServiceBaseImpl.add*(..)) && !execution(* com.alepo.se.administrator.service.base.ActionLogLocalServiceBaseImpl.addActionLog(..))",
+            returning = "objectToLog")
     public void logAddAuditTrail(JoinPoint joinPoint, Object objectToLog) throws Throwable
     {
         AuditTrailThreadLocal.getThreadObect().add(Map.of(ADD, objectToLog));
     }
 
 
-    @AfterReturning(
-            pointcut = "within(com.alepo.se.administrator.service.base.*) && execution(* com.alepo.se.administrator.service.base.*ServiceBaseImpl.update*(..))",
-            returning = "objectToLog")
     /**
      * Logs the update of an entity within the system's audit trail. This method is
      * invoked after an update operation has been performed on an entity. It records the
@@ -66,15 +63,15 @@ public class AuditTrailAspect
      * 
      * @AIGeneratedComment.
      */
+    @AfterReturning(
+            pointcut = "within(com.alepo.se.administrator.service.base.*) && execution(* com.alepo.se.administrator.service.base.*ServiceBaseImpl.update*(..))",
+            returning = "objectToLog")
     public void logUpdateAuditTrail(JoinPoint joinPoint, Object objectToLog) throws Throwable
     {
         AuditTrailThreadLocal.getThreadObect().add(Map.of(UPDATE, objectToLog));
     }
 
 
-    @AfterReturning(
-            pointcut = "within(com.alepo.se.administrator.service.base.*) &&  execution(* com.alepo.se.administrator.service.base.*ServiceBaseImpl.delete*(..))",
-            returning = "objectToLog")
     /**
      * Logs the deletion of an entity in the system's audit trail. This method is
      * triggered after an entity has been successfully deleted. It captures the relevant
@@ -88,6 +85,9 @@ public class AuditTrailAspect
      * 
      * @AIGeneratedComment.
      */
+    @AfterReturning(
+            pointcut = "within(com.alepo.se.administrator.service.base.*) &&  execution(* com.alepo.se.administrator.service.base.*ServiceBaseImpl.delete*(..))",
+            returning = "objectToLog")
     public void logDeleteAuditTrail(JoinPoint joinPoint, Object objectToLog) throws Throwable
     {
         AuditTrailThreadLocal.getThreadObect().add(Map.of(DELETE, objectToLog));
