@@ -48,7 +48,9 @@ public class Subsystem
      * a Subsystem with a given name. The name of the subsystem is passed as an argument
      * and is used to identify the subsystem within a larger system architecture.
      *
-     * @param subSystem The name of the subsystem to be created. @AIGeneratedComment.
+     * @param subSystem The name of the subsystem to be created. 
+ *
+ * @AIGeneratedComment.
      */
     public Subsystem(String subSystem)
     {
@@ -69,7 +71,9 @@ public class Subsystem
      * the user is primarily interacting with.
      *
      * @return The subsystem identifier for the user, or null if no subsystem is
-     *         associated. @AIGeneratedComment.
+     *         associated. 
+ *
+ * @AIGeneratedComment.
      */
     public String getSubSystem()
     {
@@ -83,7 +87,9 @@ public class Subsystem
      * of contact with the system.
      *
      * @return The source identifier for the user, or null if no source has been
-     *         set. @AIGeneratedComment.
+     *         set. 
+ *
+ * @AIGeneratedComment.
      */
     public String getSource()
     {
@@ -95,7 +101,9 @@ public class Subsystem
      * Sets the source identifier for the user. The source can be used to track the origin
      * of the user's data or the entry point through which the user was registered.
      *
-     * @param source The source identifier to set for the user. @AIGeneratedComment.
+     * @param source The source identifier to set for the user. 
+ *
+ * @AIGeneratedComment.
      */
     public void setSource(String source)
     {
@@ -109,7 +117,9 @@ public class Subsystem
      * operators or service providers.
      *
      * @return The operator identifier for the user, or null if no operator is
-     *         associated. @AIGeneratedComment.
+     *         associated. 
+ *
+ * @AIGeneratedComment.
      */
     public String getOperator()
     {
@@ -122,7 +132,9 @@ public class Subsystem
      * associate the user with a particular operator in multi-operator systems or
      * platforms.
      *
-     * @param operator The operator identifier to assign to the user. @AIGeneratedComment.
+     * @param operator The operator identifier to assign to the user. 
+ *
+ * @AIGeneratedComment.
      */
     public void setOperator(String operator)
     {
@@ -135,7 +147,9 @@ public class Subsystem
      * used to determine the method required for user authentication.
      *
      * @return The type of authentication for the user, or null if not
-     *         set. @AIGeneratedComment.
+     *         set. 
+ *
+ * @AIGeneratedComment.
      */
     public String getAuthType()
     {
@@ -149,7 +163,9 @@ public class Subsystem
      * authenticate.
      *
      * @param authType The type of authentication to set for the
-     *            user. @AIGeneratedComment.
+     *            user. 
+ *
+ * @AIGeneratedComment.
      */
     public void setAuthType(String authType)
     {
@@ -162,7 +178,9 @@ public class Subsystem
      * context of authentication, where the hashed password retrieved is compared with a
      * hash of the supplied password during login.
      *
-     * @return The hashed password of the user. @AIGeneratedComment.
+     * @return The hashed password of the user. 
+ *
+ * @AIGeneratedComment.
      */
     public String getPassword()
     {
@@ -175,7 +193,9 @@ public class Subsystem
      * password is stored in a secure manner, typically by hashing the password along with
      * a cryptographic salt.
      *
-     * @param password The password to set for the user. @AIGeneratedComment.
+     * @param password The password to set for the user. 
+ *
+ * @AIGeneratedComment.
      */
     public void setPassword(String password)
     {
@@ -189,7 +209,9 @@ public class Subsystem
      * dictionary attacks and rainbow table attacks.
      *
      * @return A string representing the cryptographic salt, or null if no salt has been
-     *         set. @AIGeneratedComment.
+     *         set. 
+ *
+ * @AIGeneratedComment.
      */
     public String getSalt()
     {
@@ -203,7 +225,9 @@ public class Subsystem
      * to a one-way function that hashes a password or passphrase. Salts are used to
      * safeguard passwords in storage against dictionary attacks.
      *
-     * @param salt The salt value to set. @AIGeneratedComment.
+     * @param salt The salt value to set. 
+ *
+ * @AIGeneratedComment.
      */
     public void setSalt(String salt)
     {
@@ -217,7 +241,9 @@ public class Subsystem
      * function is applied when hashing passwords. A higher number increases security but
      * also increases processing time.
      *
-     * @return The current number of hash iterations. @AIGeneratedComment.
+     * @return The current number of hash iterations. 
+ *
+ * @AIGeneratedComment.
      */
     public int getIteration()
     {
@@ -231,7 +257,9 @@ public class Subsystem
      * affects the strength and computation time of the hash function used in password
      * security.
      *
-     * @param iteration The number of hash iterations to set. @AIGeneratedComment.
+     * @param iteration The number of hash iterations to set. 
+ *
+ * @AIGeneratedComment.
      */
     public void setIteration(int iteration)
     {
@@ -248,7 +276,9 @@ public class Subsystem
      * @param password The plain text password to authenticate.
      * @param salt The salt to use when hashing the password.
      * @param iteration The number of hash iterations to perform.
-     * @return true if the password is correct; false otherwise. @AIGeneratedComment.
+     * @return true if the password is correct; false otherwise. 
+ *
+ * @AIGeneratedComment.
      */
     public boolean authenticate(String password, String salt, int iteration)
     {
@@ -284,7 +314,9 @@ public class Subsystem
      * @return The resulting hash as a byte array.
      * @throws NoSuchAlgorithmException If the specified hash algorithm is not available.
      * @throws UnsupportedEncodingException If the encoding specified is not
-     *             supported. @AIGeneratedComment.
+     *             supported. 
+ *
+ * @AIGeneratedComment.
      */
     private byte[] getHash(int iterationNb, byte[] salt) throws NoSuchAlgorithmException, UnsupportedEncodingException
     {
@@ -310,7 +342,9 @@ public class Subsystem
      * @param data The Base64 encoded string to decode.
      * @return The decoded byte array.
      * @throws IOException If the input is not a valid Base64 encoded
-     *             string. @AIGeneratedComment.
+     *             string. 
+ *
+ * @AIGeneratedComment.
      */
     public byte[] base64ToByte(String data) throws IOException
     {
@@ -327,7 +361,9 @@ public class Subsystem
      *
      * @param data The byte array to encode.
      * @return The Base64 encoded string representation of the byte
-     *         array. @AIGeneratedComment.
+     *         array. 
+ *
+ * @AIGeneratedComment.
      */
     public String byteToBase64(byte[] data)
     {
@@ -344,7 +380,9 @@ public class Subsystem
      * updates the system's status accordingly.
      *
      * @param isWsrc The string indicating WSRC status to set ('true' or
-     *            'false'). @AIGeneratedComment.
+     *            'false'). 
+ *
+ * @AIGeneratedComment.
      */
     public void setIsWsrc(String isWsrc)
     {
@@ -357,7 +395,9 @@ public class Subsystem
      * method returns a boolean value indicating whether the system has been marked as a
      * WSRC.
      *
-     * @return true if the system is a WSRC; false otherwise. @AIGeneratedComment.
+     * @return true if the system is a WSRC; false otherwise. 
+ *
+ * @AIGeneratedComment.
      */
     public boolean isWsrc()
     {
@@ -372,7 +412,9 @@ public class Subsystem
      *
      * @param subsystemsIds An array of subsystem IDs to check against.
      * @return true if the current system's ID is found in the array; false
-     *         otherwise. @AIGeneratedComment.
+     *         otherwise. 
+ *
+ * @AIGeneratedComment.
      */
     public boolean in(String[] subsystemsIds)
     {

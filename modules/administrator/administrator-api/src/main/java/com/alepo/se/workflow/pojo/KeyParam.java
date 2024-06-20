@@ -21,8 +21,8 @@ public class KeyParam implements java.io.Serializable
      * Constructs a new KeyParam object with default values. This default constructor
      * initializes the key and value to null. It is used to create a KeyParam object
      * before setting its properties.
-     *
-     * @AIGeneratedComment.
+ *
+ * @AIGeneratedComment.
      */
     public KeyParam()
     {
@@ -34,7 +34,9 @@ public class KeyParam implements java.io.Serializable
      * initializes the KeyParam with a key-value pair.
      *
      * @param key The key to initialize this KeyParam object with.
-     * @param value The value to be associated with the key. @AIGeneratedComment.
+     * @param value The value to be associated with the key. 
+ *
+ * @AIGeneratedComment.
      */
     public KeyParam(java.lang.String key, java.lang.String value)
     {
@@ -47,7 +49,9 @@ public class KeyParam implements java.io.Serializable
      * Retrieves the key associated with this KeyParam object. This method provides access
      * to the key property.
      *
-     * @return The current key held within this KeyParam object. @AIGeneratedComment.
+     * @return The current key held within this KeyParam object. 
+ *
+ * @AIGeneratedComment.
      */
     public java.lang.String getKey()
     {
@@ -60,7 +64,9 @@ public class KeyParam implements java.io.Serializable
      * changing the key that this object represents.
      *
      * @param key The string to set as the key for this KeyParam
-     *            object. @AIGeneratedComment.
+     *            object. 
+ *
+ * @AIGeneratedComment.
      */
     public void setKey(java.lang.String key)
     {
@@ -72,7 +78,9 @@ public class KeyParam implements java.io.Serializable
      * Retrieves the value associated with this KeyParam object. This method provides
      * access to the value property.
      *
-     * @return The current value held within this KeyParam object. @AIGeneratedComment.
+     * @return The current value held within this KeyParam object. 
+ *
+ * @AIGeneratedComment.
      */
     public java.lang.String getValue()
     {
@@ -85,7 +93,9 @@ public class KeyParam implements java.io.Serializable
      * modifying the value associated with the key.
      *
      * @param value The string to set as the value for this KeyParam
-     *            object. @AIGeneratedComment.
+     *            object. 
+ *
+ * @AIGeneratedComment.
      */
     public void setValue(java.lang.String value)
     {
@@ -102,7 +112,9 @@ public class KeyParam implements java.io.Serializable
      *
      * @param obj The object to be compared with this KeyParam object.
      * @return true if the specified object is equal to this KeyParam object; false
-     *         otherwise. @AIGeneratedComment.
+     *         otherwise. 
+ *
+ * @AIGeneratedComment.
      */
     public synchronized boolean equals(java.lang.Object obj)
     {
@@ -140,7 +152,9 @@ public class KeyParam implements java.io.Serializable
      * The hash code is computed based on the key and value properties of the KeyParam
      * object.
      *
-     * @return The hash code of this KeyParam object. @AIGeneratedComment.
+     * @return The hash code of this KeyParam object. 
+ *
+ * @AIGeneratedComment.
      */
     public synchronized int hashCode()
     {

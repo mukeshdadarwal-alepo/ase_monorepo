@@ -34,8 +34,9 @@ public class PipelineLoopExecutor extends PipelineAbstractExecutor
      * @param processorObj The PipelineProcessorVO object containing the configuration for
      *            the processors.
      * @param operationName The name of the operation that the loop executor will perform.
-     * @throws Exception If there is an error during the creation of the loop
-     *             executor. @AIGeneratedComment.
+     * @throws Exception If there is an error during the creation of the loop executor.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineLoopExecutor(PipelineProcessorVO processorObj, String operationName) throws Exception
     {
@@ -50,8 +51,9 @@ public class PipelineLoopExecutor extends PipelineAbstractExecutor
      * pipeline. This value is used to determine the progression of the loop during
      * execution.
      *
-     * @return The string representing the current iterator condition or
-     *         counter. @AIGeneratedComment.
+     * @return The string representing the current iterator condition or counter.
+     *
+     * @AIGeneratedComment.
      */
     public String getIterator()
     {
@@ -64,8 +66,9 @@ public class PipelineLoopExecutor extends PipelineAbstractExecutor
      * pipeline. The iterator typically represents a counter or a condition that dictates
      * the number of loop iterations.
      *
-     * @param iterator The string representing the loop iterator condition or
-     *            counter. @AIGeneratedComment.
+     * @param iterator The string representing the loop iterator condition or counter.
+     *
+     * @AIGeneratedComment.
      */
     public void setIterator(String iterator)
     {
@@ -78,8 +81,9 @@ public class PipelineLoopExecutor extends PipelineAbstractExecutor
      * executor. The processors are responsible for performing the operations within the
      * loop.
      *
-     * @return The list of PipelineExecutorIntf instances set for loop
-     *         execution. @AIGeneratedComment.
+     * @return The list of PipelineExecutorIntf instances set for loop execution.
+     *
+     * @AIGeneratedComment.
      */
     public List<PipelineExecutorIntf> getProcessors()
     {
@@ -92,7 +96,9 @@ public class PipelineLoopExecutor extends PipelineAbstractExecutor
      * processors are intended to be executed in sequence during the loop operation.
      *
      * @param processors The list of PipelineExecutorIntf instances to be used in the
-     *            loop. @AIGeneratedComment.
+     *            loop.
+     *
+     * @AIGeneratedComment.
      */
     public void setProcessors(List<PipelineExecutorIntf> processors)
     {
@@ -104,8 +110,9 @@ public class PipelineLoopExecutor extends PipelineAbstractExecutor
      * Checks if the loop execution is set to break when an error occurs. This method
      * returns true if the loop will terminate upon an error; otherwise, it returns false.
      *
-     * @return A boolean value indicating whether the loop will break on
-     *         error. @AIGeneratedComment.
+     * @return A boolean value indicating whether the loop will break on error.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isBreakLoopOnError()
     {
@@ -119,7 +126,9 @@ public class PipelineLoopExecutor extends PipelineAbstractExecutor
      * otherwise, it will continue.
      *
      * @param breakLoopOnError The flag indicating whether to break the loop on error or
-     *            not. @AIGeneratedComment.
+     *            not.
+     *
+     * @AIGeneratedComment.
      */
     public void setBreakLoopOnError(boolean breakLoopOnError)
     {

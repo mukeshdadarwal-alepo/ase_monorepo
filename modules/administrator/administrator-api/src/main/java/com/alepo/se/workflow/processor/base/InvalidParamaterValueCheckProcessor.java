@@ -33,7 +33,9 @@ public class InvalidParamaterValueCheckProcessor extends RequestProcessorAbstrac
      *
      * @param configurationParam The configuration parameter used to set up the processor.
      * @throws Exception If the initialization with the given configuration parameter
-     *             fails. @AIGeneratedComment.
+     *             fails.
+     *
+     * @AIGeneratedComment.
      */
     public InvalidParamaterValueCheckProcessor(String configurationParam) throws Exception
     {
@@ -51,7 +53,9 @@ public class InvalidParamaterValueCheckProcessor extends RequestProcessorAbstrac
      * @param ctx The delegate context containing all necessary information for processing
      *            the request.
      * @return A DelegateResponse object encapsulating the outcome of the processing,
-     *         including any data to be returned. @AIGeneratedComment.
+     *         including any data to be returned.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

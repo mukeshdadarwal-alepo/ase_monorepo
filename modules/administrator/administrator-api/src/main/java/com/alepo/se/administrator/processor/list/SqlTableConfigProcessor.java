@@ -45,7 +45,9 @@ public final class SqlTableConfigProcessor extends SqlTableProcessor
      *
      * @param propertyName The name of the property to initialize the processor with.
      * @throws AlepoCustomException If the initialization fails due to an invalid property
-     *             name or other issues. @AIGeneratedComment.
+     *             name or other issues.
+     *
+     * @AIGeneratedComment.
      */
     public SqlTableConfigProcessor(String propertyName) throws AlepoCustomException
     {
@@ -63,7 +65,9 @@ public final class SqlTableConfigProcessor extends SqlTableProcessor
      * @param propertyName The name of the property to retrieve the configuration value
      *            for.
      * @throws AlepoCustomException If the property name is invalid or an error occurs
-     *             during the setting of instance values. @AIGeneratedComment.
+     *             during the setting of instance values.
+     *
+     * @AIGeneratedComment.
      */
     private void setProcessorInstanceValues(String propertyName) throws AlepoCustomException
     {
@@ -93,8 +97,9 @@ public final class SqlTableConfigProcessor extends SqlTableProcessor
      *
      * @return A map where keys are request identifiers and values are TableData objects
      *         representing the request data.
-     * @throws AlepoCustomException If there is an issue retrieving the request
-     *             map. @AIGeneratedComment.
+     * @throws AlepoCustomException If there is an issue retrieving the request map.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public Map<String, TableData> getRequestMap() throws AlepoCustomException
@@ -134,8 +139,9 @@ public final class SqlTableConfigProcessor extends SqlTableProcessor
      * @param query The query string that defines the order to be added.
      * @param forcedOrder A string indicating any specific order constraints or
      *            requirements.
-     * @return A confirmation string indicating the success or failure of the
-     *         operation. @AIGeneratedComment.
+     * @return A confirmation string indicating the success or failure of the operation.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String addOrder(String query, String forcedOrder)
@@ -161,8 +167,9 @@ public final class SqlTableConfigProcessor extends SqlTableProcessor
      *
      * @return A map where keys are response identifiers and values are the corresponding
      *         response strings.
-     * @throws AlepoCustomException If there is an issue generating the response
-     *             map. @AIGeneratedComment.
+     * @throws AlepoCustomException If there is an issue generating the response map.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public Map<String, String> getResponsetMap() throws AlepoCustomException
@@ -202,7 +209,9 @@ public final class SqlTableConfigProcessor extends SqlTableProcessor
      *
      * @param inputMap A map containing configuration parameters, including the max fetch
      *            size key.
-     * @return The maximum fetch size as an integer value. @AIGeneratedComment.
+     * @return The maximum fetch size as an integer value.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public int getMaxFetchSize(Map<String, String> inputMap)

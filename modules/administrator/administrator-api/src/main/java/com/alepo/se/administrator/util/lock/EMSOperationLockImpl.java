@@ -47,7 +47,9 @@ public class EMSOperationLockImpl implements OperationLockService
      * EMSOperationLockImpl is used throughout the application, providing a centralized
      * management of operation locks.
      *
-     * @return The single instance of EMSOperationLockImpl. @AIGeneratedComment.
+     * @return The single instance of EMSOperationLockImpl.
+     *
+     * @AIGeneratedComment.
      */
     protected static EMSOperationLockImpl getInstance()
     {
@@ -62,8 +64,9 @@ public class EMSOperationLockImpl implements OperationLockService
      *
      * @param ctx The DelegateContext with details of the user and the operation to be
      *            locked.
-     * @throws OperationLockException if there is an issue creating the lock
-     *             object. @AIGeneratedComment.
+     * @throws OperationLockException if there is an issue creating the lock object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void createLockObject(DelegateContext ctx)
@@ -79,7 +82,9 @@ public class EMSOperationLockImpl implements OperationLockService
      *
      * @param ctx The DelegateContext containing user and operation information.
      * @throws OperationLockException if the lock could not be acquired due to an existing
-     *             lock. @AIGeneratedComment.
+     *             lock.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void getUserOperationLock(DelegateContext ctx)

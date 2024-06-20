@@ -32,8 +32,9 @@ public class TransactionCommitProcessor extends RequestProcessorAbstract
      * issues during the initialization process, such as failure to connect to necessary
      * services or inability to access required resources.
      *
-     * @throws Exception If there is a problem during initialization of the
-     *             processor. @AIGeneratedComment.
+     * @throws Exception If there is a problem during initialization of the processor.
+     *
+     * @AIGeneratedComment.
      */
     public TransactionCommitProcessor() throws Exception
     {
@@ -52,7 +53,9 @@ public class TransactionCommitProcessor extends RequestProcessorAbstract
      * @param ctx The context of the delegate request containing necessary information for
      *            processing.
      * @return A DelegateResponse object representing the outcome of the request
-     *         processing. @AIGeneratedComment.
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

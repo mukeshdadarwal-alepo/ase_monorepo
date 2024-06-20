@@ -38,7 +38,9 @@ public class ThreadProcessor extends RequestProcessorAbstract
      * for processing requests.
      *
      * @param configuration The configuration settings to initialize the ThreadProcessor.
-     * @throws Exception If there is an error during initialization. @AIGeneratedComment.
+     * @throws Exception If there is an error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public ThreadProcessor(String configuration) throws Exception
     {
@@ -59,7 +61,9 @@ public class ThreadProcessor extends RequestProcessorAbstract
      *
      * @param ctx The delegate context containing all necessary information to process the
      *            request.
-     * @return The processed response from the delegate. @AIGeneratedComment.
+     * @return The processed response from the delegate.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(final DelegateContext ctx)
@@ -95,7 +99,9 @@ class SubTask implements Runnable
      * @param processor_ The processor instance that will handle the task execution.
      * @param delegateContext The context containing delegate information.
      * @param requestId The unique identifier for the request.
-     * @param userThreadObject The user-specific thread context. @AIGeneratedComment.
+     * @param userThreadObject The user-specific thread context.
+     *
+     * @AIGeneratedComment.
      */
     public SubTask(long delay, RequestProcessorAbstract processor_, DelegateContext delegateContext, String requestId,
             UserThreadObject userThreadObject)

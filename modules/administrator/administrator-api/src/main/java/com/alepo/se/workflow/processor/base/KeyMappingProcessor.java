@@ -36,7 +36,9 @@ public class KeyMappingProcessor extends RequestProcessorAbstract
      * @param configurationParam The configuration parameter used to initialize the
      *            processor.
      * @throws AlepoCustomException If the initialization fails due to invalid
-     *             configuration or other issues. @AIGeneratedComment.
+     *             configuration or other issues.
+     *
+     * @AIGeneratedComment.
      */
     public KeyMappingProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -50,7 +52,9 @@ public class KeyMappingProcessor extends RequestProcessorAbstract
      * adding new key-value pairs based on the business logic defined.
      *
      * @param requestMap The original map of request data to be processed.
-     * @return A new map with the processed data. @AIGeneratedComment.
+     * @return A new map with the processed data.
+     *
+     * @AIGeneratedComment.
      */
     private Map<String, Object> getProcessedMap(Map<String, Object> requestMap)
     {
@@ -74,8 +78,9 @@ public class KeyMappingProcessor extends RequestProcessorAbstract
      * obtain configuration details such as field mappings or validation rules which are
      * necessary for processing requests.
      *
-     * @return Properties object containing field-specific
-     *         configuration. @AIGeneratedComment.
+     * @return Properties object containing field-specific configuration.
+     *
+     * @AIGeneratedComment.
      */
     private Properties getFieldProperties()
     {
@@ -111,8 +116,9 @@ public class KeyMappingProcessor extends RequestProcessorAbstract
      * @param ctx The delegate context containing request data and other relevant
      *            information.
      * @return DelegateResponse containing the result of the request processing.
-     * @throws AlepoCustomException if any issue arises during the request
-     *             processing. @AIGeneratedComment.
+     * @throws AlepoCustomException if any issue arises during the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

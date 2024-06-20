@@ -36,7 +36,9 @@ public class ConfUtil
      * ensures that only one instance of the ConfUtil class is created and provides a
      * global point of access to it.
      *
-     * @return The singleton instance of the ConfUtil class. @AIGeneratedComment.
+     * @return The singleton instance of the ConfUtil class.
+     *
+     * @AIGeneratedComment.
      */
     public static ConfUtil getInstance()
     {
@@ -56,8 +58,9 @@ public class ConfUtil
      * @param section The section of the configuration to search within.
      * @param value The value whose associated key is being sought.
      * @param subsystem The subsystem context to narrow down the search.
-     * @return The key associated with the value, or null if the value is not
-     *         found. @AIGeneratedComment.
+     * @return The key associated with the value, or null if the value is not found.
+     *
+     * @AIGeneratedComment.
      */
     public String getKeyFromValue(String section, String value, String subsystem)
     {
@@ -75,7 +78,9 @@ public class ConfUtil
      * @param fileName The name of the configuration file to search in.
      * @param defaultValue The default key to return if the value is not found.
      * @return The key associated with the value, or the default key if the value is not
-     *         present. @AIGeneratedComment.
+     *         present.
+     *
+     * @AIGeneratedComment.
      */
     public String getKeyFromValue(String section, String value, String fileName, String defaultValue)
     {
@@ -106,7 +111,9 @@ public class ConfUtil
      * @param key The key to search for within the configuration file.
      * @param fileName The name of the configuration file to be parsed.
      * @return A map of key-value pairs corresponding to the key, or an empty map if the
-     *         key is not found. @AIGeneratedComment.
+     *         key is not found.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, String> getKeyValues(String key, String fileName)
     {
@@ -122,8 +129,9 @@ public class ConfUtil
      * based on a key, without providing a default value.
      *
      * @param key The configuration key to look up.
-     * @return The value associated with the key, or null if the key is not
-     *         present. @AIGeneratedComment.
+     * @return The value associated with the key, or null if the key is not present.
+     *
+     * @AIGeneratedComment.
      */
     public static String get(String key)
     {
@@ -141,7 +149,9 @@ public class ConfUtil
      * @param defaultValue The default value to return if the key is not found in the
      *            configuration.
      * @return The value associated with the key, or the default value if the key is not
-     *         present. @AIGeneratedComment.
+     *         present.
+     *
+     * @AIGeneratedComment.
      */
     public static String get(String key, String defaultValue)
     {
@@ -167,7 +177,9 @@ public class ConfUtil
      * @param subSystemType The type of the subsystem.
      * @param configGroup The configuration group to retrieve settings from.
      * @return A map containing the configuration key-value pairs, or an empty map if no
-     *         configurations are found. @AIGeneratedComment.
+     *         configurations are found.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, String> getConfiguration(String subSystemId, String subSystemType, String configGroup)
     {
@@ -192,7 +204,9 @@ public class ConfUtil
      * @param key The key whose value needs to be retrieved.
      * @param fileName The name of the configuration file to read from.
      * @return The value associated with the key, or null if either the key or section
-     *         does not exist. @AIGeneratedComment.
+     *         does not exist.
+     *
+     * @AIGeneratedComment.
      */
     public String getKeyValue(String section, String key, String fileName)
     {
@@ -219,7 +233,9 @@ public class ConfUtil
      * @param subSystemType The type of the subsystem.
      * @param configGroup The group within the configuration to retrieve values from.
      * @return A string containing all values from the configuration map, separated by
-     *         commas, or an empty string if no values are found. @AIGeneratedComment.
+     *         commas, or an empty string if no values are found.
+     *
+     * @AIGeneratedComment.
      */
     public String getMapValuesAsCommaSeparatedString(String subSystemId, String subSystemType, String configGroup)
     {

@@ -52,8 +52,9 @@ public class ApplicationShutdownEvent implements LifecycleAction
      * event cannot be processed, an ActionException is thrown.
      *
      * @param lifecycleEvent The lifecycle event to be processed.
-     * @throws ActionException if there is an error processing the lifecycle
-     *             event. @AIGeneratedComment.
+     * @throws ActionException if there is an error processing the lifecycle event.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException

@@ -36,8 +36,9 @@ public class DelegateThreadObject
      * components of the system. If no context is associated, a new context is created and
      * returned.
      *
-     * @return The DelegateContext instance associated with the current
-     *         thread. @AIGeneratedComment.
+     * @return The DelegateContext instance associated with the current thread.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateContext getContext()
     {
@@ -51,7 +52,9 @@ public class DelegateThreadObject
      * The context may include data such as user details, transaction identifiers, or
      * other relevant information.
      *
-     * @param context The context object to be set for the delegate. @AIGeneratedComment.
+     * @param context The context object to be set for the delegate.
+     *
+     * @AIGeneratedComment.
      */
     public void setContext(DelegateContext context)
     {
@@ -64,8 +67,9 @@ public class DelegateThreadObject
      * object that represents the result of an operation. If no response is set, this
      * method may return null or a default response, depending on implementation.
      *
-     * @return The response object or null if no response has been
-     *         set. @AIGeneratedComment.
+     * @return The response object or null if no response has been set.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse getResponse()
     {
@@ -79,8 +83,9 @@ public class DelegateThreadObject
      * carry the outcome of a process for later retrieval or for passing to other
      * components.
      *
-     * @param response The response object to be stored as the delegate's
-     *            response. @AIGeneratedComment.
+     * @param response The response object to be stored as the delegate's response.
+     *
+     * @AIGeneratedComment.
      */
     public void setResponse(DelegateResponse response)
     {
@@ -120,7 +125,9 @@ public class DelegateThreadObject
      * certain operation has been repeated. It is useful for implementing retry logic or
      * for tracking the number of iterations in a process.
      *
-     * @return The current recurrence count. @AIGeneratedComment.
+     * @return The current recurrence count.
+     *
+     * @AIGeneratedComment.
      */
     public int getRecurrence()
     {
@@ -134,8 +141,9 @@ public class DelegateThreadObject
      * for determining if the delegate can be safely reused or if further initialization
      * is necessary.
      *
-     * @return true if the delegate is in its initial state, false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if the delegate is in its initial state, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isInitialState()
     {
@@ -164,7 +172,9 @@ public class DelegateThreadObject
      * state by storing the provided error response object. It is typically called when an
      * exception or an error condition is encountered during processing.
      *
-     * @param errorResponse The error response object to be stored. @AIGeneratedComment.
+     * @param errorResponse The error response object to be stored.
+     *
+     * @AIGeneratedComment.
      */
     public void setErrorResponse(DelegateResponse errorResponse)
     {
@@ -178,8 +188,9 @@ public class DelegateThreadObject
      * is set, this method may return null or a default error response, depending on
      * implementation.
      *
-     * @return The error response object or null if no error has been
-     *         recorded. @AIGeneratedComment.
+     * @return The error response object or null if no error has been recorded.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse getErrorResponse()
     {

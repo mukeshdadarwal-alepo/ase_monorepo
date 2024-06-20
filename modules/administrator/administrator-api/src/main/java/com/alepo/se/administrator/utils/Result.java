@@ -21,7 +21,9 @@ public class Result
      * used to represent the state of an object before and after certain operations.
      *
      * @param originalValue The initial value before any changes.
-     * @param currentValue The value after changes have been applied. @AIGeneratedComment.
+     * @param currentValue The value after changes have been applied.
+     *
+     * @AIGeneratedComment.
      */
     public Result(Object originalValue, Object currentValue)
     {
@@ -35,7 +37,9 @@ public class Result
      * Retrieves the original value stored in this Result object. This value is the
      * initial state before any modifications.
      *
-     * @return The original value held within the Result object. @AIGeneratedComment.
+     * @return The original value held within the Result object.
+     *
+     * @AIGeneratedComment.
      */
     public Object getOriginalValue()
     {
@@ -47,7 +51,9 @@ public class Result
      * Retrieves the current value stored in this Result object. This value is expected to
      * be the updated state, after any modifications have been applied.
      *
-     * @return The current value held within the Result object. @AIGeneratedComment.
+     * @return The current value held within the Result object.
+     *
+     * @AIGeneratedComment.
      */
     public Object getCurrentValue()
     {
@@ -60,7 +66,9 @@ public class Result
      * representation. This typically includes the string representation of both original
      * and current value.
      *
-     * @return A string representation of the Result object's state. @AIGeneratedComment.
+     * @return A string representation of the Result object's state.
+     *
+     * @AIGeneratedComment.
      */
     public String toString()
     {

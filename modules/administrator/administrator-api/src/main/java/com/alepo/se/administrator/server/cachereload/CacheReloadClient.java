@@ -63,7 +63,9 @@ public final class CacheReloadClient
      * only one instance of the CacheReloadClient is created and provides a global point
      * of access to that instance.
      *
-     * @return The singleton instance of the CacheReloadClient. @AIGeneratedComment.
+     * @return The singleton instance of the CacheReloadClient.
+     *
+     * @AIGeneratedComment.
      */
     public static CacheReloadClient getInstance()
     {
@@ -82,7 +84,9 @@ public final class CacheReloadClient
      *
      * @param serverIP The IP address of the server to connect to.
      * @return A Socket object representing the connection to the server, or null if the
-     *         connection fails. @AIGeneratedComment.
+     *         connection fails.
+     *
+     * @AIGeneratedComment.
      */
     private Socket getServerSocket(String serverIP)
     {
@@ -113,7 +117,9 @@ public final class CacheReloadClient
      * @param serverIP The IP address of the server to connect to.
      * @param serverPort The port number on the server to connect to.
      * @return A Socket object representing the connection to the server, or null if the
-     *         connection fails. @AIGeneratedComment.
+     *         connection fails.
+     *
+     * @AIGeneratedComment.
      */
     private Socket getServerSocket(String serverIP, int serverPort)
     {
@@ -148,7 +154,9 @@ public final class CacheReloadClient
      * @param randomStr A random string for entropy to ensure authenticator uniqueness.
      * @param serverNotifySecret The server's secret key used for generating the
      *            authenticator.
-     * @return The generated authenticator string. @AIGeneratedComment.
+     * @return The generated authenticator string.
+     *
+     * @AIGeneratedComment.
      */
     // Get the MD5 digest of (command+parameter+random_str+shared-secret)
     private String getAuthenticator(String command, String param, long randomStr, String serverNotifySecret)
@@ -190,8 +198,9 @@ public final class CacheReloadClient
      *
      * @param command The cache refresh command to send.
      * @param param The parameters associated with the cache refresh command.
-     * @return True if the cache refresh request was successfully sent, false
-     *         otherwise. @AIGeneratedComment.
+     * @return True if the cache refresh request was successfully sent, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean sendCacheRefreshRequest(String command, String param)
     {
@@ -240,8 +249,9 @@ public final class CacheReloadClient
      * @param serverIP The IP address of the server.
      * @param serverSecret The secret key for authentication with the server.
      * @param port The port number on which the server is listening.
-     * @return True if the request was sent and a response was received, false
-     *         otherwise. @AIGeneratedComment.
+     * @return True if the request was sent and a response was received, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean sendRequest(String command, String param, String serverIP, String serverSecret, int port)
     {
@@ -310,8 +320,9 @@ public final class CacheReloadClient
      * @param param The parameters for the command.
      * @param serverIP The IP address of the server.
      * @param serverSecret The secret key for authentication with the server.
-     * @return True if the request was sent and a response was received, false
-     *         otherwise. @AIGeneratedComment.
+     * @return True if the request was sent and a response was received, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean sendRequest(String command, String param, String serverIP, String serverSecret)
     {
@@ -374,8 +385,9 @@ public final class CacheReloadClient
      * processing.
      *
      * @param socket The socket from which to read the response.
-     * @return True if the response was successfully read, false
-     *         otherwise. @AIGeneratedComment.
+     * @return True if the response was successfully read, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean readResponse(Socket socket)
     {
@@ -438,8 +450,9 @@ public final class CacheReloadClient
      * @param command The command to send.
      * @param param The parameters for the command.
      * @param paymentdNotifySecret The secret key used for message authentication.
-     * @return The byte array representing the fully constructed
-     *         message. @AIGeneratedComment.
+     * @return The byte array representing the fully constructed message.
+     *
+     * @AIGeneratedComment.
      */
     private byte[] prepareMessage(String command, String param, String paymentdNotifySecret)
     {
@@ -467,8 +480,9 @@ public final class CacheReloadClient
      * relevant data from the response.
      *
      * @param response The raw response string to parse.
-     * @return An array of strings representing the parsed elements of the
-     *         response. @AIGeneratedComment.
+     * @return An array of strings representing the parsed elements of the response.
+     *
+     * @AIGeneratedComment.
      */
     private String[] parseResponse(String response)
     {
@@ -489,7 +503,9 @@ public final class CacheReloadClient
      * setResponseString, it may be used for testing or other scenarios where control over
      * the response code is required.
      *
-     * @param responseCode The response code to set. @AIGeneratedComment.
+     * @param responseCode The response code to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setResponseCode(String responseCode)
     {
@@ -504,7 +520,9 @@ public final class CacheReloadClient
      * request. It is useful for checking if a request was successful or if there were
      * errors.
      *
-     * @return The response code from the last request. @AIGeneratedComment.
+     * @return The response code from the last request.
+     *
+     * @AIGeneratedComment.
      */
     public String getResponseCode()
     {
@@ -518,7 +536,9 @@ public final class CacheReloadClient
      * This method is used to manually update the response string. It might be used in
      * scenarios where the response needs to be mocked or preset for testing purposes.
      *
-     * @param responseString The string to set as the response. @AIGeneratedComment.
+     * @param responseString The string to set as the response.
+     *
+     * @AIGeneratedComment.
      */
     public void setResponseString(String responseString)
     {
@@ -533,7 +553,9 @@ public final class CacheReloadClient
      * is typically used to get the result of a request after sendRequest method is
      * called.
      *
-     * @return The response string from the last request. @AIGeneratedComment.
+     * @return The response string from the last request.
+     *
+     * @AIGeneratedComment.
      */
     public String getResponseString()
     {

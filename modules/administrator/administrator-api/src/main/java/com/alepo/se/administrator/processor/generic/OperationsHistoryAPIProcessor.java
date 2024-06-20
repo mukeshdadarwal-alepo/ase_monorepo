@@ -52,7 +52,9 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
      * an AlepoCustomException is thrown.
      *
      * @throws AlepoCustomException If an error occurs during initialization of the
-     *             processor. @AIGeneratedComment.
+     *             processor.
+     *
+     * @AIGeneratedComment.
      */
     public OperationsHistoryAPIProcessor() throws AlepoCustomException
     {
@@ -68,8 +70,9 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
      * DelegateResponse.
      *
      * @param ctx The DelegateContext containing all information pertinent to the request.
-     * @return A DelegateResponse object containing the outcome of the request
-     *         processing. @AIGeneratedComment.
+     * @return A DelegateResponse object containing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -88,8 +91,9 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
      * additional parameters that are required for processing the request. It ensures that
      * all necessary information is available and valid before proceeding.
      *
-     * @param ctx The DelegateContext containing the parameters to be
-     *            verified. @AIGeneratedComment.
+     * @param ctx The DelegateContext containing the parameters to be verified.
+     *
+     * @AIGeneratedComment.
      */
     private void verifyOtherParameters(DelegateContext ctx)
     {
@@ -119,8 +123,9 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
      * the dates are not valid, appropriate messages are set in the DelegateResponse.
      *
      * @param ctx The DelegateContext containing the start and end date to be verified.
-     * @param delegateResponse The DelegateResponse to record any validation
-     *            messages. @AIGeneratedComment.
+     * @param delegateResponse The DelegateResponse to record any validation messages.
+     *
+     * @AIGeneratedComment.
      */
     private void verifyBothDates(DelegateContext ctx, DelegateResponse delegateResponse)
     {
@@ -197,7 +202,9 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
      *
      * @param eventDate The event date string to validate.
      * @return true if the date format is correct and the date is not in the future; false
-     *         otherwise. @AIGeneratedComment.
+     *         otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean validateFormatAndDate(String eventDate)
     {

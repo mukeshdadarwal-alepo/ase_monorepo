@@ -56,7 +56,9 @@ public class WebServiceProcessor extends RequestProcessorAbstract
      * @param configurationParam A string representing the configuration parameter for the
      *            processor.
      * @throws Exception If there is an error during initialization, such as a
-     *             configuration error. @AIGeneratedComment.
+     *             configuration error.
+     *
+     * @AIGeneratedComment.
      */
     public WebServiceProcessor(String configurationParam) throws Exception
     {
@@ -74,8 +76,9 @@ public class WebServiceProcessor extends RequestProcessorAbstract
      *            be sent.
      * @param request The request data to be sent to the web server.
      * @param operation The operation or action to be performed by the web server.
-     * @return A Response object containing the web server's response to the
-     *         request. @AIGeneratedComment.
+     * @return A Response object containing the web server's response to the request.
+     *
+     * @AIGeneratedComment.
      */
     public Response callWebserver(String endpointurl, Request request, String operation)
     {
@@ -119,7 +122,9 @@ public class WebServiceProcessor extends RequestProcessorAbstract
      * @param ctx The context containing all necessary information for processing the
      *            request.
      * @return A DelegateResponse object representing the result of the request
-     *         processing. @AIGeneratedComment.
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -195,8 +200,9 @@ public class WebServiceProcessor extends RequestProcessorAbstract
      *
      * @param response The generic response received from the web service.
      * @param delegateResponse The DelegateResponse object to be populated with data.
-     * @return The updated DelegateResponse object containing the extracted
-     *         information. @AIGeneratedComment.
+     * @return The updated DelegateResponse object containing the extracted information.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse getDelegateResponse(Response response, DelegateResponse delegateResponse)
     {
@@ -245,7 +251,9 @@ public class WebServiceProcessor extends RequestProcessorAbstract
      *
      * @param map The map containing the key-value pairs to be converted.
      * @return An array of KeyParam objects representing the parameters extracted from the
-     *         map. @AIGeneratedComment.
+     *         map.
+     *
+     * @AIGeneratedComment.
      */
     public static KeyParam[] getKeyParams(Map<String, Object> map)
     {

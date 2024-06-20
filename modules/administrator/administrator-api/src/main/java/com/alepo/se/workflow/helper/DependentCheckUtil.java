@@ -37,7 +37,9 @@ public class DependentCheckUtil
     /**
      * The singleton instance of the DependentCheckUtil class. Initialized eagerly to
      * ensure thread safety and simplicity of the instance access
-     * method. @AIGeneratedComment.
+     * method. 
+ *
+ * @AIGeneratedComment.
      */
     private static DependentCheckUtil instance = new DependentCheckUtil();
     private static final String DEPENTENT_ENTITY_CHECK_CONFGROUP = "DependentCheckQueryIds";
@@ -50,7 +52,9 @@ public class DependentCheckUtil
      * a global point of access to that instance.
      *
      * @return The singleton instance of the DependentCheckUtil
-     *         class. @AIGeneratedComment.
+     *         class. 
+ *
+ * @AIGeneratedComment.
      */
     public static DependentCheckUtil getInstance()
     {
@@ -69,7 +73,9 @@ public class DependentCheckUtil
      * @param entityIdentifier The identifier of the entity being validated.
      * @param entity The actual entity object that needs to be validated.
      * @throws AlepoRollBackException If validation fails due to unsatisfied
-     *             dependencies. @AIGeneratedComment.
+     *             dependencies. 
+ *
+ * @AIGeneratedComment.
      */
     public void validateDependencies(String systemConfigurationKey, String entityIdentifier, Object entity) throws AlepoRollBackException
     {
@@ -119,7 +125,9 @@ public class DependentCheckUtil
      *
      * @param queryId The identifier of the query for which the message key is required.
      * @return The message key as a String, which can be used to lookup localized
-     *         messages. @AIGeneratedComment.
+     *         messages. 
+ *
+ * @AIGeneratedComment.
      */
     private String getMessageKey(String queryId)
     {
@@ -142,7 +150,9 @@ public class DependentCheckUtil
      * @param filterMap A map containing the key-value pairs to replace placeholders in
      *            the SQL query.
      * @return The translated SQL query with placeholders substituted by actual
-     *         values. @AIGeneratedComment.
+     *         values. 
+ *
+ * @AIGeneratedComment.
      */
     private String translateQuery(String queryId, Map<String, Object> filterMap)
     {
@@ -170,7 +180,9 @@ public class DependentCheckUtil
      *
      * @param query The SQL query string containing placeholder variables.
      * @return A List of strings, each representing a variable name found in the
-     *         query. @AIGeneratedComment.
+     *         query. 
+ *
+ * @AIGeneratedComment.
      */
     protected List<String> extractQueryVariables(String query)
     {

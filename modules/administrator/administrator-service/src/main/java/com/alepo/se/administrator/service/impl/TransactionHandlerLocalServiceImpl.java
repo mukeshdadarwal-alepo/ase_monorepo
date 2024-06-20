@@ -67,7 +67,9 @@ public class TransactionHandlerLocalServiceImpl extends TransactionHandlerLocalS
      * based on the transaction's outcome.
      *
      * @param handlerObject The transaction commit handler value object containing the
-     *            necessary data to process the transaction. @AIGeneratedComment.
+     *            necessary data to process the transaction.
+     *
+     * @AIGeneratedComment.
      */
     public void process(TransactionCommitHandlerVO handlerObject)
             throws AlepoRollBackException, TransactionCommitExeception, ErrorCodeProcessorException
@@ -265,7 +267,9 @@ public class TransactionHandlerLocalServiceImpl extends TransactionHandlerLocalS
      * is used to interact with the persistent store (e.g., database). If no session is
      * available, a new one is created.
      *
-     * @return The current session object. @AIGeneratedComment.
+     * @return The current session object.
+     *
+     * @AIGeneratedComment.
      */
     public Session getSession()
     {

@@ -57,7 +57,9 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
      * @param obj The object that is the target of the operation.
      * @return The newly created ActionLog entry reflecting the performed operation.
      * @throws Exception If there is an error during the creation or persistence of the
-     *             ActionLog. @AIGeneratedComment.
+     *             ActionLog.
+     *
+     * @AIGeneratedComment.
      */
     public ActionLog addActionLog(String screenName, int operation, Object obj) throws Exception
     {
@@ -108,8 +110,9 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
      * specified table should be logged or not.
      *
      * @param tableName The name of the table to check for audit logging.
-     * @return true if auditing can be skipped for the table, false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if auditing can be skipped for the table, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private static boolean canSkipToAuditLog(String tableName)
     {
@@ -136,8 +139,9 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
      * @param recordId The unique identifier of the record in the specified table.
      * @return A list of ActionLog objects that contain the historical actions taken on
      *         the specified record.
-     * @throws SystemException If there is an error accessing the
-     *             database. @AIGeneratedComment.
+     * @throws SystemException If there is an error accessing the database.
+     *
+     * @AIGeneratedComment.
      */
     public List<ActionLog> getActionLogByTableNameRecordId(String tableName, String recordId) throws SystemException
     {

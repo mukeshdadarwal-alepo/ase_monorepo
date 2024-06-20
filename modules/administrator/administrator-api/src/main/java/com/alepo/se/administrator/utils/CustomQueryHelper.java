@@ -54,7 +54,9 @@ public final class CustomQueryHelper
      * static method ensures that only one instance of CustomQueryHelper is used
      * throughout the application.
      *
-     * @return The singleton instance of CustomQueryHelper. @AIGeneratedComment.
+     * @return The singleton instance of CustomQueryHelper.
+     *
+     * @AIGeneratedComment.
      */
     public static CustomQueryHelper getInstance()
     {
@@ -80,7 +82,9 @@ public final class CustomQueryHelper
      * @return A List of Objects representing the query result set, mapped to the
      *         specified entity classes.
      * @throws SystemException if there is an issue executing the query within the given
-     *             session. @AIGeneratedComment.
+     *             session.
+     *
+     * @AIGeneratedComment.
      */
     public List<Object> queryResultSet(StringBuilder queryString, String[] filters, Map<String, Class<?>> entityMap, Map<String, Object> filterClause,
             int startCount, int maxCount, Session session) throws SystemException

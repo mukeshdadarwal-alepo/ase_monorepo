@@ -70,7 +70,9 @@ public class AjaxHelper
      * Defines the date format used for SQL database operations. This format is consistent
      * with the standard SQL datetime format, which is often required when interacting
      * with databases. The pattern "yyyy-MM-dd HH:mm:ss" is used to ensure compatibility
-     * with SQL datetime data types. @AIGeneratedComment.
+     * with SQL datetime data types.
+     *
+     * @AIGeneratedComment.
      */
     // TODO: this needs to be fixed by checking the commits in 11.3.6.10
     private static final DateFormat SQL_DABABASE_DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
@@ -86,7 +88,9 @@ public class AjaxHelper
      * @param property The property to be evaluated.
      * @param value The value against which the property should be compared.
      * @return A Criterion object representing the specified condition and value for the
-     *         property. @AIGeneratedComment.
+     *         property.
+     *
+     * @AIGeneratedComment.
      */
     public static Criterion getCriteria(String searchCondition, Property property, Object value)
     {
@@ -144,8 +148,9 @@ public class AjaxHelper
      * translate user-friendly search conditions into SQL syntax for query construction.
      *
      * @param searchCondition The search condition to be translated.
-     * @return The SQL operator as a string corresponding to the input search
-     *         condition. @AIGeneratedComment.
+     * @return The SQL operator as a string corresponding to the input search condition.
+     *
+     * @AIGeneratedComment.
      */
     public static String getSQLOperator(String searchCondition)
     {
@@ -200,8 +205,9 @@ public class AjaxHelper
      *
      * @param returnType The Class object representing the desired return type.
      * @param searchValue The string value to convert.
-     * @return An object of the specified return type containing the converted
-     *         value. @AIGeneratedComment.
+     * @return An object of the specified return type containing the converted value.
+     *
+     * @AIGeneratedComment.
      */
     public static Object getValueByType(Class<?> returnType, String searchValue)
     {
@@ -263,7 +269,9 @@ public class AjaxHelper
      *
      * @param entityClass The class from which to extract getter methods.
      * @return A map of getter method names to Method objects, indicative of the getters
-     *         present in the entity class. @AIGeneratedComment.
+     *         present in the entity class.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, Method> getGetterMethods(Class<?> entityClass)
     {
@@ -290,8 +298,9 @@ public class AjaxHelper
      * @param entityClass The class from which to extract setter methods.
      * @return A map of setter method names to Method objects, representing the setters
      *         available in the entity class.
-     * @throws Exception If reflection fails or methods are not
-     *             accessible. @AIGeneratedComment.
+     * @throws Exception If reflection fails or methods are not accessible.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, Method> getSetterMethods(Class<?> entityClass) throws Exception
     {
@@ -318,8 +327,9 @@ public class AjaxHelper
      * @param entityClass The class from which to extract finder methods.
      * @return A map where the keys are method names and the values are Method objects
      *         representing the finder methods in the entity class.
-     * @throws Exception If introspection fails or methods cannot be
-     *             accessed. @AIGeneratedComment.
+     * @throws Exception If introspection fails or methods cannot be accessed.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, Method> getFinderMethodsInUtil(Class<?> entityClass) throws Exception
     {
@@ -344,8 +354,9 @@ public class AjaxHelper
      * starting point of a dataset to be fetched.
      *
      * @param sStart The string representation of the starting index.
-     * @return The integer starting index derived from the string
-     *         input. @AIGeneratedComment.
+     * @return The integer starting index derived from the string input.
+     *
+     * @AIGeneratedComment.
      */
     public static int getStart(String sStart)
     {
@@ -369,7 +380,9 @@ public class AjaxHelper
      *
      * @param sAmount The string representation of an amount that needs to be converted to
      *            an integer.
-     * @return The integer count equivalent of the string amount. @AIGeneratedComment.
+     * @return The integer count equivalent of the string amount.
+     *
+     * @AIGeneratedComment.
      */
     public static int getCount(String sAmount)
     {
@@ -396,7 +409,9 @@ public class AjaxHelper
      * @return A list of objects of the specified model class, representing the result of
      *         the query.
      * @throws Exception If any error occurs during the query execution or result mapping
-     *             process. @AIGeneratedComment.
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("unchecked")
     public static List<Object> getQueryResult(DynamicQuery query, Class<?> modelClass) throws Exception
@@ -423,7 +438,9 @@ public class AjaxHelper
      * @param modelClass The model class representing the database table to be queried.
      * @return The count of records matching the criteria for the specified model class.
      * @throws Exception If the criteria application or database query encounters an
-     *             error. @AIGeneratedComment.
+     *             error.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("unchecked")
     public static int getTotalRecordsCount(Junction appCriteria, Class<?> modelClass) throws Exception
@@ -454,8 +471,9 @@ public class AjaxHelper
      * @param modelClass The model class representing the database table to count records
      *            from.
      * @return The total count of records for the specified model class.
-     * @throws Exception If there is an issue accessing the database or the query
-     *             fails. @AIGeneratedComment.
+     * @throws Exception If there is an issue accessing the database or the query fails.
+     *
+     * @AIGeneratedComment.
      */
     public static int getTotalCount(Class<?> modelClass) throws Exception
     {
@@ -475,7 +493,9 @@ public class AjaxHelper
      * @param date The string representation of the date to be formatted for the database.
      * @return A database-friendly formatted date string.
      * @throws AlepoCustomException If the date string cannot be converted to the database
-     *             format. @AIGeneratedComment.
+     *             format.
+     *
+     * @AIGeneratedComment.
      */
     public static String getDbDateFormat(String date) throws AlepoCustomException
     {
@@ -503,7 +523,9 @@ public class AjaxHelper
      *
      * @param date The Date object to be formatted for database use.
      * @return A string representation of the date in a format suitable for database
-     *         operations. @AIGeneratedComment.
+     *         operations.
+     *
+     * @AIGeneratedComment.
      */
     public static String getDbDateFormat(Date date)
     {
@@ -540,7 +562,9 @@ public class AjaxHelper
      * @param milliseconds The number of milliseconds since the epoch to be converted into
      *            a date string.
      * @return A string representation of the date corresponding to the given
-     *         milliseconds. @AIGeneratedComment.
+     *         milliseconds.
+     *
+     * @AIGeneratedComment.
      */
     public static String convertMStoStringDate(String milliseconds)
     {
@@ -558,8 +582,9 @@ public class AjaxHelper
      * name of the column from which the date is retrieved.
      *
      * @param columnName The name of the database column containing the date to convert.
-     * @return A string representation of the date retrieved from the specified
-     *         column. @AIGeneratedComment.
+     * @return A string representation of the date retrieved from the specified column.
+     *
+     * @AIGeneratedComment.
      */
     public static String convertDateToString(String columnName)
     {
@@ -584,8 +609,9 @@ public class AjaxHelper
      * or serialization purposes.
      *
      * @param d The Date object to be formatted into a string.
-     * @return A string representation of the Date object in a standardized
-     *         format. @AIGeneratedComment.
+     * @return A string representation of the Date object in a standardized format.
+     *
+     * @AIGeneratedComment.
      */
     public static String formatDate(Date d)
     {
@@ -607,8 +633,9 @@ public class AjaxHelper
      *
      * @param dateToParse The date string to be parsed into a Date object.
      * @return The Date object representing the parsed date string.
-     * @throws ParseException If the date string cannot be parsed into a valid
-     *             date. @AIGeneratedComment.
+     * @throws ParseException If the date string cannot be parsed into a valid date.
+     *
+     * @AIGeneratedComment.
      */
     public static Date parseDate(String dateToParse) throws ParseException
     {
@@ -624,8 +651,9 @@ public class AjaxHelper
      * @param entityName The name of the entity from which to retrieve the value.
      * @param searchConditionVal The value of the condition to be matched for retrieval.
      * @param valueObj The object that represents the value to be fetched.
-     * @return The retrieved value as a String if the condition is met, otherwise
-     *         null. @AIGeneratedComment.
+     * @return The retrieved value as a String if the condition is met, otherwise null.
+     *
+     * @AIGeneratedComment.
      */
     public static String getValueWithCondition(String entityName, String searchConditionVal, String valueObj)
     {
@@ -700,8 +728,9 @@ public class AjaxHelper
      *
      * @param entity The alias or identifier for which the actual entity name is to be
      *            retrieved.
-     * @return The actual entity name corresponding to the given alias or
-     *         identifier. @AIGeneratedComment.
+     * @return The actual entity name corresponding to the given alias or identifier.
+     *
+     * @AIGeneratedComment.
      */
     public static String getActualEntity(String entity)
     {
@@ -716,8 +745,9 @@ public class AjaxHelper
      * name and returns them.
      *
      * @param packageName The name of the service package to retrieve details for.
-     * @return A string containing the details of the service
-     *         package. @AIGeneratedComment.
+     * @return A string containing the details of the service package.
+     *
+     * @AIGeneratedComment.
      */
     public static String getServicePackage(String packageName)
     {
@@ -740,8 +770,9 @@ public class AjaxHelper
      *
      * @param dateValue The string representation of the date to be converted.
      * @return The Date object created from the input string.
-     * @throws AlepoCustomException If the string cannot be parsed into a valid
-     *             date. @AIGeneratedComment.
+     * @throws AlepoCustomException If the string cannot be parsed into a valid date.
+     *
+     * @AIGeneratedComment.
      */
     public static Date convertStringToDate(String dateValue) throws AlepoCustomException
     {
@@ -772,8 +803,9 @@ public class AjaxHelper
      * returns a string representing the combined date and time format that conforms to
      * Alepo's standards.
      *
-     * @return A string representing Alepo's standard date and time
-     *         format. @AIGeneratedComment.
+     * @return A string representing Alepo's standard date and time format.
+     *
+     * @AIGeneratedComment.
      */
     public static String getAlepoDateTimeFormat()
     {
@@ -785,7 +817,9 @@ public class AjaxHelper
      * Retrieves the standard date format used by Alepo systems. This method returns a
      * string representing the date format that conforms to Alepo's standards.
      *
-     * @return A string representing Alepo's standard date format. @AIGeneratedComment.
+     * @return A string representing Alepo's standard date format.
+     *
+     * @AIGeneratedComment.
      */
     public static String getAlepoDateFormat()
     {
@@ -798,8 +832,9 @@ public class AjaxHelper
      * returns the format string that is compatible with date representations in Alepo's
      * JavaScript applications.
      *
-     * @return A string representing the JavaScript date format used by
-     *         Alepo. @AIGeneratedComment.
+     * @return A string representing the JavaScript date format used by Alepo.
+     *
+     * @AIGeneratedComment.
      */
     public static String getAlepoJavaScriptDateFormat()
     {
@@ -813,8 +848,9 @@ public class AjaxHelper
      * Alepo systems.
      *
      * @param dateValue The Date object to be converted into Alepo's date format.
-     * @return The Date object formatted according to Alepo's
-     *         standards. @AIGeneratedComment.
+     * @return The Date object formatted according to Alepo's standards.
+     *
+     * @AIGeneratedComment.
      */
     public static Date convertDateIntoAlepoDateFormat(Date dateValue)
     {
@@ -836,7 +872,9 @@ public class AjaxHelper
      * Retrieves the standard time format used by Alepo systems. This method returns a
      * string representing the time format that conforms to Alepo's standards.
      *
-     * @return A string representing Alepo's standard time format. @AIGeneratedComment.
+     * @return A string representing Alepo's standard time format.
+     *
+     * @AIGeneratedComment.
      */
     public static String getAlepoTimeFormat()
     {
@@ -850,7 +888,9 @@ public class AjaxHelper
      *
      * @param fromDate The starting date for the calculation.
      * @param toDate The ending date for the calculation.
-     * @return The number of months between the two dates. @AIGeneratedComment.
+     * @return The number of months between the two dates.
+     *
+     * @AIGeneratedComment.
      */
     public static long getDateDifferenceBetweenMonths(Date fromDate, Date toDate)
     {
@@ -876,8 +916,9 @@ public class AjaxHelper
      * @param dateToValidate The string representation of the date to be validated and
      *            parsed.
      * @return The Date object parsed from the input string.
-     * @throws AlepoCustomException If the date string is invalid or cannot be
-     *             parsed. @AIGeneratedComment.
+     * @throws AlepoCustomException If the date string is invalid or cannot be parsed.
+     *
+     * @AIGeneratedComment.
      */
     public static Date validateAndParseDate(String dateToValidate) throws AlepoCustomException
     {
@@ -909,8 +950,9 @@ public class AjaxHelper
      * date format.
      *
      * @param date The Date object to be formatted.
-     * @return A string representation of the date in SQL database
-     *         format. @AIGeneratedComment.
+     * @return A string representation of the date in SQL database format.
+     *
+     * @AIGeneratedComment.
      */
     public static String getSQLdbDateFormate(Date date)
     {

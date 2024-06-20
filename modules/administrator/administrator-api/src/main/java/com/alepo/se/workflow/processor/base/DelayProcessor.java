@@ -13,7 +13,7 @@ import org.osgi.service.component.annotations.Component;
  * require a certain delay based on configuration parameters. This class may be used in
  * scenarios where simulated processing delays are necessary, such as in testing
  * environments or for rate limiting.
- * 
+ *
  * @AIGeneratedComment.
  * 
  * @author jitendra.jaware
@@ -33,7 +33,9 @@ public class DelayProcessor extends RequestProcessorAbstract
      * 
      * @param configurationParam The configuration parameter used to set up the processor.
      * @throws Exception If the configuration parameter is invalid or if an error occurs
-     *             during initialization. @AIGeneratedComment.
+     *             during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public DelayProcessor(String configurationParam) throws Exception
     {
@@ -55,8 +57,9 @@ public class DelayProcessor extends RequestProcessorAbstract
      * the request. It then generates a DelegateResponse based on the processed data.
      * 
      * @param ctx The context of the delegate request containing relevant data and state.
-     * @return A DelegateResponse object containing the outcome of the
-     *         processing. @AIGeneratedComment.
+     * @return A DelegateResponse object containing the outcome of the processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

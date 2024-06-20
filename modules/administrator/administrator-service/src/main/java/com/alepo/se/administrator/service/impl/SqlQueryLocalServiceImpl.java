@@ -53,7 +53,9 @@ public class SqlQueryLocalServiceImpl extends SqlQueryLocalServiceBaseImpl
      * @return A list of SqlQuery objects that are suitable for the specified database
      *         type.
      * @throws SystemException If there is an issue accessing the database or retrieving
-     *             the queries. @AIGeneratedComment.
+     *             the queries.
+     *
+     * @AIGeneratedComment.
      */
     public List<SqlQuery> findByDatabaseType(String databaseType) throws SystemException
     {
@@ -76,7 +78,9 @@ public class SqlQueryLocalServiceImpl extends SqlQueryLocalServiceBaseImpl
      * @return A map where the keys are query identifiers and the values are the
      *         corresponding SQL strings.
      * @throws SystemException If there is an issue accessing the database or retrieving
-     *             the queries. @AIGeneratedComment.
+     *             the queries.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, String> getSQLMapByDatabaseType(String databaseType) throws SystemException
     {

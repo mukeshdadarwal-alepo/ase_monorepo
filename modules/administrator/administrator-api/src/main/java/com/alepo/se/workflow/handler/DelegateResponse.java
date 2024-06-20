@@ -87,7 +87,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * including status code and message. This is typically used for logging or debugging
      * purposes to provide insights into the operation's progress or outcome.
      *
-     * @return A String containing formatted status information. @AIGeneratedComment.
+     * @return A String containing formatted status information.
+     *
+     * @AIGeneratedComment.
      */
     public String printStatusInfo()
     {
@@ -100,8 +102,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * being performed. This map can be used to access various parameters and status
      * information.
      *
-     * @return The keyparamMap as a Map of String keys to Object
-     *         values. @AIGeneratedComment.
+     * @return The keyparamMap as a Map of String keys to Object values.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, Object> getKeyparamMap()
     {
@@ -114,7 +117,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * update the map with new data or modify existing key-value pairs.
      *
      * @param key The key under which the value should be stored.
-     * @param value The value to be associated with the key. @AIGeneratedComment.
+     * @param value The value to be associated with the key.
+     *
+     * @AIGeneratedComment.
      */
     public void setValue(String key, Object value)
     {
@@ -130,7 +135,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * Stores key-value pairs in the keyparamMap. The keyparamMap is used to hold various
      * parameters and data that may be required during the processing of an operation.
      *
-     * @param map A Map containing key-value pairs to be stored. @AIGeneratedComment.
+     * @param map A Map containing key-value pairs to be stored.
+     *
+     * @AIGeneratedComment.
      */
     public void putKeyparamMap(Map<String, Object> map)
     {
@@ -143,7 +150,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * message provides additional information about the outcome of an operation and can
      * be used for logging or user notifications.
      *
-     * @return The status message as a String. @AIGeneratedComment.
+     * @return The status message as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getStatusMessage()
     {
@@ -161,8 +170,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * used to determine the outcome of an operation, where specific codes correspond to
      * success or various error conditions.
      *
-     * @return The long value representing the status code of the
-     *         operation. @AIGeneratedComment.
+     * @return The long value representing the status code of the operation.
+     *
+     * @AIGeneratedComment.
      */
     public Long getStatusCode()
     {
@@ -178,7 +188,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * @param operation The name of the operation for which the status is being set.
      * @param statusKey The key that identifies the specific status message.
      * @param args Optional arguments to be included in the status message, used for
-     *            message formatting. @AIGeneratedComment.
+     *            message formatting.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatusKey(String operation, String statusKey, String... args)
     {
@@ -198,8 +210,9 @@ public class DelegateResponse implements DelegateResponseIntf
      *
      * @param operation The operation name associated with the status.
      * @param statusKey The key representing the specific status.
-     * @param args Variable arguments providing additional context about the
-     *            status. @AIGeneratedComment.
+     * @param args Variable arguments providing additional context about the status.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatusKey1(String operation, String statusKey, String... args)
     {
@@ -214,7 +227,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * Gets the status key of the DelegateResponse. This method returns the key used to
      * identify the status of the DelegateResponse.
      *
-     * @return The status key as a String. @AIGeneratedComment.
+     * @return The status key as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getStatusKey()
     {
@@ -227,8 +242,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * updates the status of the DelegateResponse to reflect the error state indicated by
      * the AlepoException.
      *
-     * @param ae The AlepoException that encapsulates the error
-     *            state. @AIGeneratedComment.
+     * @param ae The AlepoException that encapsulates the error state.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatus(AlepoException ae)
     {
@@ -244,8 +260,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * status of the DelegateResponse.
      *
      * @param operation The operation name that is being reported on.
-     * @param ae The AlepoException that was thrown during the
-     *            operation. @AIGeneratedComment.
+     * @param ae The AlepoException that was thrown during the operation.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatus(String operation, AlepoException ae)
     {
@@ -259,7 +276,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * Clones the current DelegateResponse instance. This method is used to create a copy
      * of the current instance. It may not guarantee a deep clone.
      *
-     * @return A clone of the current DelegateResponse instance. @AIGeneratedComment.
+     * @return A clone of the current DelegateResponse instance.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse cloneResponse()
     {
@@ -276,7 +295,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * new instance of DelegateResponse that is a deep copy of the current instance,
      * ensuring no shared references.
      *
-     * @return A deep clone of the current DelegateResponse instance. @AIGeneratedComment.
+     * @return A deep clone of the current DelegateResponse instance.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse deepClone()
     {
@@ -290,8 +311,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * method updates the status fields of the DelegateResponse to reflect the status
      * contained within the Response parameter.
      *
-     * @param response The Response object from which to extract status
-     *            information. @AIGeneratedComment.
+     * @param response The Response object from which to extract status information.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatus(Response response)
     {
@@ -305,7 +327,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * Factory method to create a new instance of DelegateResponse. This method
      * initializes a new DelegateResponse with default values.
      *
-     * @return A new instance of DelegateResponse. @AIGeneratedComment.
+     * @return A new instance of DelegateResponse.
+     *
+     * @AIGeneratedComment.
      */
     public static DelegateResponse createResponse()
     {
@@ -318,8 +342,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * This private method defines which status codes indicate that an operation
      * succeeded.
      *
-     * @return A Set of Long values representing successful status
-     *         codes. @AIGeneratedComment.
+     * @return A Set of Long values representing successful status codes.
+     *
+     * @AIGeneratedComment.
      */
     private Set<Long> getSuccessStatusCodes()
     {
@@ -331,8 +356,9 @@ public class DelegateResponse implements DelegateResponseIntf
      * Determines if the operation associated with the response has succeeded. This method
      * checks if the status code of the response is within the success range.
      *
-     * @return true if the status code is within the success range, false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if the status code is within the success range, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isSucceeded()
     {

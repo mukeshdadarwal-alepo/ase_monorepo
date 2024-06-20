@@ -51,8 +51,9 @@ public class WebServiceTableAjaxProcessor extends DataTableAjaxProcessor
      * part of the singleton pattern and should not be called directly; use getInstance()
      * instead.
      *
-     * @throws Exception If an error occurs during the initialization of the
-     *             processor. @AIGeneratedComment.
+     * @throws Exception If an error occurs during the initialization of the processor.
+     *
+     * @AIGeneratedComment.
      */
     public WebServiceTableAjaxProcessor() throws Exception
     {
@@ -67,7 +68,9 @@ public class WebServiceTableAjaxProcessor extends DataTableAjaxProcessor
      *
      * @return The singleton instance of the WebServiceTableAjaxProcessor.
      * @throws Exception If an error occurs during the creation or retrieval of the
-     *             singleton instance. @AIGeneratedComment.
+     *             singleton instance.
+     *
+     * @AIGeneratedComment.
      */
     public static WebServiceTableAjaxProcessor getInstance() throws Exception
     {
@@ -86,7 +89,9 @@ public class WebServiceTableAjaxProcessor extends DataTableAjaxProcessor
      * @param operation The specific operation to be performed on the datatable.
      * @return A JSONObject representing the response to be sent back to the client.
      * @throws JSONException if there is an error in processing the request or generating
-     *             the JSON response. @AIGeneratedComment.
+     *             the JSON response.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject processRequest(HttpServletRequest request, String operation)
     {
@@ -149,8 +154,9 @@ public class WebServiceTableAjaxProcessor extends DataTableAjaxProcessor
      * relevant for the datatable.
      *
      * @param parameterMap The original map of parameters to be filtered.
-     * @return A map containing only the parameters that are necessary for the
-     *         datatable. @AIGeneratedComment.
+     * @return A map containing only the parameters that are necessary for the datatable.
+     *
+     * @AIGeneratedComment.
      */
     private static Map<String, String> filterOutDataTableParameter(Map<String, String> parameterMap)
     {
@@ -174,7 +180,9 @@ public class WebServiceTableAjaxProcessor extends DataTableAjaxProcessor
      *
      * @param entry The parameter entry to be evaluated.
      * @return true if the parameter entry meets the filter criteria and should be
-     *         excluded; false otherwise. @AIGeneratedComment.
+     *         excluded; false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private static boolean canFilterOutParameter(Entry<String, String> entry)
     {

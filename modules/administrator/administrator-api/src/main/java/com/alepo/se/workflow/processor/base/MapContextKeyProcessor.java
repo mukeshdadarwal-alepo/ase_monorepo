@@ -41,8 +41,9 @@ public class MapContextKeyProcessor extends RequestProcessorAbstract
      *
      * @param configurationParam The configuration parameter string used to set up the key
      *            processor.
-     * @throws AlepoCustomException if there is an issue with the configuration
-     *             parameter. @AIGeneratedComment.
+     * @throws AlepoCustomException if there is an issue with the configuration parameter.
+     *
+     * @AIGeneratedComment.
      */
     public MapContextKeyProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -57,8 +58,9 @@ public class MapContextKeyProcessor extends RequestProcessorAbstract
      * their respective destination keys. The method ensures that all necessary conversion
      * rules are available for the key mapping process.
      *
-     * @throws AlepoCustomException if the JSON object list cannot be retrieved or
-     *             parsed. @AIGeneratedComment.
+     * @throws AlepoCustomException if the JSON object list cannot be retrieved or parsed.
+     *
+     * @AIGeneratedComment.
      */
     private void getJSONobjectListToConvertKeys() throws AlepoCustomException
     {
@@ -80,8 +82,9 @@ public class MapContextKeyProcessor extends RequestProcessorAbstract
      * interaction with other system components.
      *
      * @param ctx The DelegateContext containing the request data and context.
-     * @return DelegateResponse representing the outcome of the request
-     *         processing. @AIGeneratedComment.
+     * @return DelegateResponse representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -107,8 +110,9 @@ public class MapContextKeyProcessor extends RequestProcessorAbstract
      * services.
      *
      * @param ctx The DelegateContext containing the keys to be mapped.
-     * @throws AlepoCustomException if any error occurs during the key mapping
-     *             process. @AIGeneratedComment.
+     * @throws AlepoCustomException if any error occurs during the key mapping process.
+     *
+     * @AIGeneratedComment.
      */
     private void mapContextKeyToDestKey(DelegateContext ctx) throws AlepoCustomException
     {

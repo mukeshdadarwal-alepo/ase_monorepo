@@ -53,7 +53,9 @@ public abstract class TableAjaxProcessor
      * Retrieves the current database type flag set in the processor. This flag is used to
      * determine the processor's behavior based on the type of database.
      *
-     * @return The current state of the database type flag. @AIGeneratedComment.
+     * @return The current state of the database type flag.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean getIsDbType()
     {
@@ -67,7 +69,9 @@ public abstract class TableAjaxProcessor
      * interacted with.
      *
      * @param isDbType The flag indicating the type of database (true for one type, false
-     *            for another). @AIGeneratedComment.
+     *            for another).
+     *
+     * @AIGeneratedComment.
      */
     public static void setDbType(boolean isDbType)
     {
@@ -82,8 +86,9 @@ public abstract class TableAjaxProcessor
      *
      * @param request The HTTP request to process.
      * @param queryId The identifier of the query to be executed.
-     * @return A JSONObject containing the result of processing the
-     *         request. @AIGeneratedComment.
+     * @return A JSONObject containing the result of processing the request.
+     *
+     * @AIGeneratedComment.
      */
     public abstract JSONObject processRequest(HttpServletRequest request, String queryId);
 
@@ -99,7 +104,9 @@ public abstract class TableAjaxProcessor
      * @param query The base query to be augmented.
      * @param dataTableRequest The DataTableRequest object containing additional
      *            information for query construction.
-     * @return The fully constructed SQL query string. @AIGeneratedComment.
+     * @return The fully constructed SQL query string.
+     *
+     * @AIGeneratedComment.
      */
     public abstract String buildQuery(HttpServletRequest request, List<String> columns, String query, DataTableRequest dataTableRequest)
             throws AlepoCustomException;
@@ -123,8 +130,9 @@ public abstract class TableAjaxProcessor
      * comma-separated context within SQL statements.
      *
      * @param value The string to be sanitized by replacing commas.
-     * @return A string with commas replaced by a predefined safe
-     *         delimiter. @AIGeneratedComment.
+     * @return A string with commas replaced by a predefined safe delimiter.
+     *
+     * @AIGeneratedComment.
      */
     protected String replaceCOMMA(String value)
     {
@@ -145,7 +153,9 @@ public abstract class TableAjaxProcessor
      * @param request The HTTP request containing parameters to replace in the query.
      * @param query The SQL query with placeholders for parameters.
      * @return The query with parameters replaced by actual values from the request.
-     * @throws AlepoCustomException If parameter replacement fails. @AIGeneratedComment.
+     * @throws AlepoCustomException If parameter replacement fails.
+     *
+     * @AIGeneratedComment.
      */
     public String replaceParameters(HttpServletRequest request, String query)
     {
@@ -182,7 +192,9 @@ public abstract class TableAjaxProcessor
      * @param criteria The initial filter criteria to be augmented.
      * @return The enhanced filter criteria as a String.
      * @throws AlepoCustomException If there is an error in generating the filter
-     *             criteria. @AIGeneratedComment.
+     *             criteria.
+     *
+     * @AIGeneratedComment.
      */
     protected String getFilterCriteria(HttpServletRequest request, List<String> columns, String criteria) throws AlepoCustomException
     {
@@ -267,7 +279,9 @@ public abstract class TableAjaxProcessor
      * calculations based on the input value to produce the derived value.
      *
      * @param value The input value to be processed.
-     * @return The derived value as a result of the operation. @AIGeneratedComment.
+     * @return The derived value as a result of the operation.
+     *
+     * @AIGeneratedComment.
      */
     private String executeAndDerive(String value)
     {
@@ -299,8 +313,9 @@ public abstract class TableAjaxProcessor
      * @param criteria The initial search criteria to which the advanced conditions will
      *            be appended.
      * @return The complete search criteria as a String.
-     * @throws AlepoCustomException If there is an issue constructing the search
-     *             criteria. @AIGeneratedComment.
+     * @throws AlepoCustomException If there is an issue constructing the search criteria.
+     *
+     * @AIGeneratedComment.
      */
     protected String getAdvancedSearchCriteria(HttpServletRequest request, List<String> columns, String criteria) throws AlepoCustomException
     {
@@ -408,7 +423,9 @@ public abstract class TableAjaxProcessor
      *            'startDate to endDate'.
      * @return A SQL 'BETWEEN' clause as a String.
      * @throws AlepoCustomException If the input format is incorrect or the clause cannot
-     *             be constructed. @AIGeneratedComment.
+     *             be constructed.
+     *
+     * @AIGeneratedComment.
      */
     private String getDateInBetween(String columnName, String valueToSearch) throws AlepoCustomException
     {
@@ -429,8 +446,9 @@ public abstract class TableAjaxProcessor
      * @param key The key representing the type of the value to be transformed.
      * @param value The user input value to be transformed for search.
      * @return The transformed value as a String.
-     * @throws AlepoCustomException If the transformation process
-     *             fails. @AIGeneratedComment.
+     * @throws AlepoCustomException If the transformation process fails.
+     *
+     * @AIGeneratedComment.
      */
     protected String valueToSearch(String key, String value) throws AlepoCustomException
     {
@@ -492,7 +510,9 @@ public abstract class TableAjaxProcessor
      *
      * @param key The key that determines how the value should be formatted.
      * @param value The value to be formatted for display.
-     * @return The formatted value as a String. @AIGeneratedComment.
+     * @return The formatted value as a String.
+     *
+     * @AIGeneratedComment.
      */
     protected String valueToDisplay(String key, String value)
     {
@@ -539,8 +559,9 @@ public abstract class TableAjaxProcessor
      * column names.
      *
      * @param coumnName The name of the search field.
-     * @return The database column name associated with the search
-     *         field. @AIGeneratedComment.
+     * @return The database column name associated with the search field.
+     *
+     * @AIGeneratedComment.
      */
     protected String getSearchColumn(String coumnName)
     {
@@ -596,7 +617,9 @@ public abstract class TableAjaxProcessor
      * @param request The HTTP request containing query parameters.
      * @return A SQL query string for bulk processing.
      * @throws Exception If there is an error in parsing the request or constructing the
-     *             query. @AIGeneratedComment.
+     *             query.
+     *
+     * @AIGeneratedComment.
      */
     protected String createBulkProcesingQuery(HttpServletRequest request) throws Exception
     {
@@ -645,7 +668,9 @@ public abstract class TableAjaxProcessor
      * @param entityAttr The entity attribute to sort by.
      * @param sSortDir The direction of sorting ('asc' or 'desc').
      * @param orderBy The default order by clause if no entityAttr is provided.
-     * @return The constructed 'ORDER BY' clause for SQL queries. @AIGeneratedComment.
+     * @return The constructed 'ORDER BY' clause for SQL queries.
+     *
+     * @AIGeneratedComment.
      */
     protected String getOrderBy(String entityAttr, String sSortDir, String orderBy)
     {

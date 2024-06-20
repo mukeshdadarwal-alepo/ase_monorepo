@@ -36,8 +36,9 @@ public class NumberCheckProcessor extends RequestProcessorAbstract
      *
      * @param configurationParam the configuration parameter for initializing the
      *            processor
-     * @throws Exception if there is an issue with processor
-     *             initialization @AIGeneratedComment.
+     * @throws Exception if there is an issue with processor initialization
+     *
+     * @AIGeneratedComment.
      */
     public NumberCheckProcessor(String configurationParam) throws Exception
     {
@@ -52,7 +53,9 @@ public class NumberCheckProcessor extends RequestProcessorAbstract
      *
      * @param ctx the delegate context representing the current state and data of the
      *            request
-     * @return the delegate response after processing the request @AIGeneratedComment.
+     * @return the delegate response after processing the request
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -91,7 +94,9 @@ public class NumberCheckProcessor extends RequestProcessorAbstract
      * and retrieve the key that will be used for further processing within the context.
      *
      * @param param the parameter containing the key to be extracted
-     * @return the extracted key from the parameter @AIGeneratedComment.
+     * @return the extracted key from the parameter
+     *
+     * @AIGeneratedComment.
      */
     private String extractInputKey(String param)
     {
@@ -112,7 +117,9 @@ public class NumberCheckProcessor extends RequestProcessorAbstract
      * @param ctx the delegate context for current operation
      * @param response the delegate response to be updated based on the number's validity
      * @return the updated delegate response after the number check
-     * @throws AlepoCustomException if the number validation fails @AIGeneratedComment.
+     * @throws AlepoCustomException if the number validation fails
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse checkNumber(String numberKey, DelegateContext ctx, DelegateResponse response) throws AlepoCustomException
     {
@@ -145,8 +152,9 @@ public class NumberCheckProcessor extends RequestProcessorAbstract
      * @param ctx the delegate context for current operation
      * @param response the initial delegate response to be updated based on the check
      * @return the updated delegate response after performing the number type check
-     * @throws AlepoCustomException if the number type validation
-     *             fails @AIGeneratedComment.
+     * @throws AlepoCustomException if the number type validation fails
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse checkNumberType(String parameter, DelegateContext ctx, DelegateResponse response) throws AlepoCustomException
     {

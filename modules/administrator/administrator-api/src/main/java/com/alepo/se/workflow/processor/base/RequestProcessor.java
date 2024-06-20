@@ -30,7 +30,9 @@ public abstract class RequestProcessor extends RequestProcessorAbstract
      * @param checkProperty a boolean flag indicating if a property check should be
      *            performed during initialization
      * @throws AlepoCustomException if there is an issue with the configuration or
-     *             property check @AIGeneratedComment.
+     *             property check
+     *
+     * @AIGeneratedComment.
      */
     public RequestProcessor(String configurationParam, boolean checkProperty) throws AlepoCustomException
     {

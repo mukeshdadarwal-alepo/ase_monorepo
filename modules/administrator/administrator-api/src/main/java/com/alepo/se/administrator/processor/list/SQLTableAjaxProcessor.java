@@ -48,7 +48,9 @@ public class SQLTableAjaxProcessor extends TableAjaxProcessor
      * Constructor for SQLTableAjaxProcessor. It is protected to prevent direct
      * instantiation and is typically called by the getInstance() method.
      *
-     * @throws Exception If the processor initialization fails. @AIGeneratedComment.
+     * @throws Exception If the processor initialization fails.
+     *
+     * @AIGeneratedComment.
      */
     protected SQLTableAjaxProcessor() throws Exception
     {
@@ -62,7 +64,9 @@ public class SQLTableAjaxProcessor extends TableAjaxProcessor
      * it is created.
      *
      * @return The singleton instance of SQLTableAjaxProcessor.
-     * @throws Exception If the instance creation fails. @AIGeneratedComment.
+     * @throws Exception If the instance creation fails.
+     *
+     * @AIGeneratedComment.
      */
     public static synchronized SQLTableAjaxProcessor getInstance() throws Exception
     {
@@ -79,7 +83,9 @@ public class SQLTableAjaxProcessor extends TableAjaxProcessor
      *            parameters.
      * @param queryId The identifier for the query to be executed.
      * @return A JSONObject containing the result set of the SQL query in a format
-     *         suitable for the AJAX response. @AIGeneratedComment.
+     *         suitable for the AJAX response.
+     *
+     * @AIGeneratedComment.
      */
     // TODO modify this method to get the query from map
     public JSONObject processRequest(HttpServletRequest request, String queryId)
@@ -172,7 +178,9 @@ public class SQLTableAjaxProcessor extends TableAjaxProcessor
      * @param dataTableRequest An object encapsulating DataTable parameters like offset,
      *            limit, and search criteria.
      * @return A String representing the complete SQL query after applying the filters and
-     *         ordering. @AIGeneratedComment.
+     *         ordering.
+     *
+     * @AIGeneratedComment.
      */
     public String buildQuery(HttpServletRequest request, List<String> columns, String query, DataTableRequest dataTableRequest)
             throws AlepoCustomException
@@ -206,8 +214,9 @@ public class SQLTableAjaxProcessor extends TableAjaxProcessor
      * @param request The HttpServletRequest object, containing the client's request
      *            parameters.
      * @param sColumns The list of column names that can be ordered.
-     * @return A String representing the 'ORDER BY' clause of a SQL
-     *         query. @AIGeneratedComment.
+     * @return A String representing the 'ORDER BY' clause of a SQL query.
+     *
+     * @AIGeneratedComment.
      */
     protected String addColumnOrdering(HttpServletRequest request, List<String> sColumns)
     {
@@ -239,7 +248,9 @@ public class SQLTableAjaxProcessor extends TableAjaxProcessor
      * @param items The list of items to be converted to a JSONArray.
      * @return A JSONArray where each item is represented as a JSONObject with key-value
      *         pairs matching the column names and item fields.
-     * @throws RuntimeException If the conversion to JSONArray fails. @AIGeneratedComment.
+     * @throws RuntimeException If the conversion to JSONArray fails.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("rawtypes")
     protected JSONArray getJSONOArray(HttpServletRequest request, List<String> sColumns, List items) throws RuntimeException

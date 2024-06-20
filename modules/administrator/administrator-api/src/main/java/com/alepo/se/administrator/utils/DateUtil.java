@@ -28,7 +28,9 @@ public final class DateUtil
     /**
      * Private constructor to prevent instantiation of the utility class. Since DateUtil
      * is a utility class containing static methods, it should not be instantiated. This
-     * constructor is private to enforce the utility class pattern. @AIGeneratedComment.
+     * constructor is private to enforce the utility class pattern.
+     *
+     * @AIGeneratedComment.
      */
     private DateUtil()
     {
@@ -46,8 +48,9 @@ public final class DateUtil
      * @param durationOption The unit of time (e.g., days, months, years) for the
      *            duration.
      * @param duration The amount of time to adjust the validity date by.
-     * @return The adjusted validity date based on the given
-     *         parameters. @AIGeneratedComment.
+     * @return The adjusted validity date based on the given parameters.
+     *
+     * @AIGeneratedComment.
      */
     public static Date calculateValidityDate(Date currentValidityDate, String transactionType, String durationOption, String duration)
             throws AlepoRollBackException
@@ -79,7 +82,9 @@ public final class DateUtil
      * @param duration The amount of time to adjust the date by.
      * @return The newly calculated date after applying the transaction type and duration.
      * @throws AlepoRollBackException If the date calculation fails due to invalid input
-     *             or other internal issues. @AIGeneratedComment.
+     *             or other internal issues.
+     *
+     * @AIGeneratedComment.
      */
     public static Date calculateDate(Date date, String transactionType, String durationOption, String duration) throws AlepoRollBackException
     {
@@ -135,8 +140,9 @@ public final class DateUtil
      *
      * @param serviceStartDate The start date of the service or subscription.
      * @param serviceEndDate The end date of the service or subscription.
-     * @return The total number of days between the start and end
-     *         dates. @AIGeneratedComment.
+     * @return The total number of days between the start and end dates.
+     *
+     * @AIGeneratedComment.
      */
     public static int daysBetween(Date serviceStartDate, Date serviceEndDate)
     {
@@ -178,7 +184,9 @@ public final class DateUtil
      *
      * @param contextDate The reference date from which the reward points expiration date
      *            is calculated.
-     * @return The calculated expiration date for the reward points. @AIGeneratedComment.
+     * @return The calculated expiration date for the reward points.
+     *
+     * @AIGeneratedComment.
      */
     public static Date calculateRewordPointExpireDate(Date contextDate)
     {

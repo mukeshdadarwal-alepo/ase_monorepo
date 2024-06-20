@@ -42,8 +42,9 @@ public class AddUpdateSessionValueProcessor extends RequestProcessorAbstract
      *
      * @param configurationParam The configuration parameter that dictates certain
      *            behaviors of the processor.
-     * @throws AlepoCustomException If there is an error during
-     *             initialization. @AIGeneratedComment.
+     * @throws AlepoCustomException If there is an error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public AddUpdateSessionValueProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -58,7 +59,9 @@ public class AddUpdateSessionValueProcessor extends RequestProcessorAbstract
      * map session values to their corresponding database fields.
      *
      * @throws AlepoCustomException If an error occurs during the mapping creation
-     *             process. @AIGeneratedComment.
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     private void createValueMapping() throws AlepoCustomException
     {
@@ -88,7 +91,9 @@ public class AddUpdateSessionValueProcessor extends RequestProcessorAbstract
      * @param delegateCtx The context of the delegate containing necessary information to
      *            process the request.
      * @return A DelegateResponse object representing the outcome of the request
-     *         processing. @AIGeneratedComment.
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext delegateCtx)

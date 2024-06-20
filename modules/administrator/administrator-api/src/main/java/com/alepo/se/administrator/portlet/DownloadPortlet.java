@@ -41,7 +41,9 @@ public class DownloadPortlet extends GenericPortlet
      * @param resourceResponse The response object where the portlet must set the content
      *            type and write the binary or text data.
      * @throws IOException if an I/O error occurs while handling the request.
-     * @throws PortletException if a portlet processing error occurs. @AIGeneratedComment.
+     * @throws PortletException if a portlet processing error occurs.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse) throws IOException, PortletException

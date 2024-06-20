@@ -65,8 +65,9 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
      * @param addMode True to add a new operation, false to update an existing one.
      * @param processorData Additional data for the operation in JSON format.
      * @return The saved or updated PipelineOperations object.
-     * @throws SystemException If there is an error during the save or update
-     *             process. @AIGeneratedComment.
+     * @throws SystemException If there is an error during the save or update process.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineOperations savePipelineOperations(PipelineOperations pipelineOperations, boolean addMode, JSONObject processorData)
             throws SystemException
@@ -88,8 +89,9 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
      * @param exportMode True if the operation is being saved as part of an export
      *            process.
      * @return The saved or updated PipelineOperations object.
-     * @throws SystemException If there is an error during the save or update
-     *             process. @AIGeneratedComment.
+     * @throws SystemException If there is an error during the save or update process.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineOperations savePipelineOperations(PipelineOperations pipelineOperations, boolean addMode, JSONObject processorData,
             boolean exportMode) throws SystemException
@@ -118,8 +120,9 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
      * @return The PipelineOperations object that was deleted.
      * @throws PortalException If the specified operation index does not correspond to a
      *             valid operation.
-     * @throws SystemException If there is an error during the deletion
-     *             process. @AIGeneratedComment.
+     * @throws SystemException If there is an error during the deletion process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public PipelineOperations deletePipelineOperations(long operationIndex) throws PortalException, SystemException
@@ -138,8 +141,9 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
      *
      * @param pipelineOperations The PipelineOperations object to be deleted.
      * @return The deleted PipelineOperations object.
-     * @throws SystemException If there is an error during the deletion
-     *             process. @AIGeneratedComment.
+     * @throws SystemException If there is an error during the deletion process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public PipelineOperations deletePipelineOperations(PipelineOperations pipelineOperations) throws SystemException
@@ -175,8 +179,9 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
      * remove obsolete or redundant information from the system.
      *
      * @param operationIndex The index of the operation for which data should be cleared.
-     * @throws SystemException If there is an error during the cleaning
-     *             process. @AIGeneratedComment.
+     * @throws SystemException If there is an error during the cleaning process.
+     *
+     * @AIGeneratedComment.
      */
     public void cleanPipelineOperationsData(long operationIndex) throws SystemException
     {
@@ -215,8 +220,9 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
      * @param operationIndex The index of the operation to which the processor data
      *            belongs.
      * @param parentProcessorIndex The index of the parent processor, if any.
-     * @throws SystemException If there is an error while saving the processor
-     *             data. @AIGeneratedComment.
+     * @throws SystemException If there is an error while saving the processor data.
+     *
+     * @AIGeneratedComment.
      */
     private void saveProcessorData(JSONArray processorArrays, long operationIndex, long parentProcessorIndex) throws SystemException
     {
@@ -272,7 +278,9 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
      * @param operationName The name of the operation to retrieve.
      * @return The PipelineOperations object associated with the given operation name.
      * @throws SystemException If no operation is found with the given name or if there is
-     *             an issue accessing the data. @AIGeneratedComment.
+     *             an issue accessing the data.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineOperations getPipelineOperation(String operationName) throws SystemException
     {

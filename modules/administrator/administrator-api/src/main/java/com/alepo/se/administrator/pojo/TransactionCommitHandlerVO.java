@@ -28,8 +28,9 @@ public class TransactionCommitHandlerVO
      * the active processor which is currently responsible for executing a specific stage
      * of the transaction processing pipeline.
      *
-     * @return The current PipelineExecutorIntf instance processing the
-     *         transaction. @AIGeneratedComment.
+     * @return The current PipelineExecutorIntf instance processing the transaction.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineExecutorIntf getCurrentProcessor()
     {
@@ -43,7 +44,9 @@ public class TransactionCommitHandlerVO
      * stage of the pipeline.
      *
      * @param currentProcessor The PipelineExecutorIntf instance that is currently
-     *            processing the transaction. @AIGeneratedComment.
+     *            processing the transaction.
+     *
+     * @AIGeneratedComment.
      */
     public void setCurrentProcessor(PipelineExecutorIntf currentProcessor)
     {
@@ -56,7 +59,9 @@ public class TransactionCommitHandlerVO
      * is invoked after the current handler's execution.
      *
      * @return The next TransactionCommitHandlerVO in the chain, or null if there is no
-     *         subsequent handler. @AIGeneratedComment.
+     *         subsequent handler.
+     *
+     * @AIGeneratedComment.
      */
     public TransactionCommitHandlerVO getNextHandler()
     {
@@ -69,8 +74,9 @@ public class TransactionCommitHandlerVO
      * sets the subsequent handler that should be called after the current one completes
      * its task.
      *
-     * @param nextHandler The next TransactionCommitHandlerVO in the processing
-     *            chain. @AIGeneratedComment.
+     * @param nextHandler The next TransactionCommitHandlerVO in the processing chain.
+     *
+     * @AIGeneratedComment.
      */
     public void setNextHandler(TransactionCommitHandlerVO nextHandler)
     {
@@ -84,7 +90,9 @@ public class TransactionCommitHandlerVO
      * to iterate through the processors.
      *
      * @return An iterator of PipelineExecutorIntf instances, representing the current
-     *         processing state. @AIGeneratedComment.
+     *         processing state.
+     *
+     * @AIGeneratedComment.
      */
     public Iterator<PipelineExecutorIntf> getProcessorIterator()
     {
@@ -98,7 +106,9 @@ public class TransactionCommitHandlerVO
      * handle various stages of transaction processing in a pipeline.
      *
      * @param processorIterator An iterator over a collection of PipelineExecutorIntf
-     *            instances. @AIGeneratedComment.
+     *            instances.
+     *
+     * @AIGeneratedComment.
      */
     public void setProcessorIterator(Iterator<PipelineExecutorIntf> processorIterator)
     {
