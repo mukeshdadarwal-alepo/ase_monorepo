@@ -7,7 +7,6 @@ import com.alepo.se.administrator.custom.exception.QueryNotFoundException;
 import com.alepo.se.administrator.datatable.list.DatatableUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.administrator.specs.QueryContext;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
@@ -17,10 +16,10 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.SQLQueryPlaceHolderUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
-import com.alepo.se.workflow.utils.context.QueryContextImpl;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.ParseException;
@@ -40,8 +39,6 @@ import java.util.regex.Matcher;
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 import org.springframework.util.LinkedCaseInsensitiveMap;
-
-import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
@@ -67,6 +64,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
     boolean _withoutWhereAllowed = false;
     private String _query;
     private static String IPSTRING = "[ip]";
+    private List<String> filterParameters;
     /**
      * A static list of strings representing the range of serial numbers. This list is
      * used to define the starting and ending serial number fields that are commonly used
@@ -348,8 +346,8 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                 if (item instanceof String)
                 {
                     String processedValue = processValue(responseParameters[0], item);
-                    String prccessedKey = processKey(responseParameters[0]);
-                    tempMap.put(prccessedKey, processedValue);
+                    String processedKey = processKey(responseParameters[0]);
+                    tempMap.put(processedKey, processedValue);
                 }
                 else
                 {
@@ -358,8 +356,8 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                     for (Object value : values)
                     {
                         String processedValue = processValue(responseParameters[j], value);
-                        String prccessedKey = processKey(responseParameters[j]);
-                        tempMap.put(prccessedKey, processedValue);
+                        String processedKey = processKey(responseParameters[j]);
+                        tempMap.put(processedKey, processedValue);
                         j++;
                     }
                 }
@@ -411,13 +409,29 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         {
             try
             {
-                delegateResponse.setValue("totalRecords", DatatableUtil.getTotalRecordsCount(_query, resultQuery));
+                delegateResponse.setValue("totalRecords", getTotalRecordsCount(resultQuery));
             }
             catch (SystemException | QueryNotFoundException e)
             {
                 logger_.warn("Failed to get total records count :" + e.getMessage());
             }
         }
+    }
+
+
+    /**
+     * Retrieves the total number of records based on the provided result query.
+     *
+     * @param resultQuery the SQL query to retrieve the count of records.
+     * @return the total number of records.
+     * @throws SystemException if a system exception occurred.
+     * @throws QueryNotFoundException if the query was not found.
+     */
+    private long getTotalRecordsCount(String resultQuery) throws SystemException, QueryNotFoundException
+    {
+        List<Object> countQueryResult = CustomQueryLocalServiceUtil.queryResultSet(DatatableUtil.getCountQuery(resultQuery),
+                filterParameters.toArray(new String[0]), null, null, 0, 1);
+        return countQueryResult.isEmpty() ? 0 : ((Number) countQueryResult.get(0)).longValue();
     }
 
 
@@ -437,11 +451,11 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      */
     private List<Object> getItems(String resultQuery, int startIndex, int maxCount) throws SystemException, QueryNotFoundException
     {
-        QueryContext queryContext = new QueryContextImpl(_query);
-        queryContext.setCustomQuery(resultQuery);
-        queryContext.setStartCount(startIndex);
-        queryContext.setMaxCount(maxCount);
-        return CustomQueryLocalServiceUtil.queryResultSet(queryContext);
+        // Execute the parameterized query with filters
+        logger_.info("filterParameters: " + filterParameters.toString());
+        List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(resultQuery, filterParameters.toArray(new String[0]), null, null, startIndex,
+                maxCount);
+        return items;
     }
 
 
@@ -475,12 +489,13 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      */
     protected String appendWhereClause(String query, Map<String, String> inputMap) throws AlepoCustomException
     {
+        filterParameters = new ArrayList<>();
         if (!_withoutWhereAllowed && (_requestMap == null || _requestMap.isEmpty()))
         {
             logger_.debug("no criteria to add to where clause");
             throw new AlepoCustomException(operation, BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, _requestMap.keySet().toString());
         }
-        String whereClause = "";
+        StringBuilder whereClause = new StringBuilder();
         removeGenericNotRequiredColumn(inputMap);
         validateDateRangeRestriction(operation, _requestMap, inputMap);
         for (Entry<String, TableData> inputEntry : _requestMap.entrySet())
@@ -496,69 +511,96 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                 if (inputMap.containsKey(inputEntry.getKey()))
                 {
                     TableData columnData = inputEntry.getValue();
+                    String columnName = columnData.getColumnName();
+                    String columnCondition = columnData.getCondition();
                     if (columnData == null)
                     {
                         continue;
                     }
                     String actualValue = inputMap.get(inputEntry.getKey());
-                    if (columnData.getCondition().equals("like"))
+                    if (columnCondition.equals("like"))
                     {
-                        whereClause = whereClause + " AND " + columnData.getColumnName() + " like '%" + actualValue + "%' ";
+                        whereClause.append(" AND ").append(columnName).append(" like ?");
+                        filterParameters.add("%" + actualValue + "%");
                     }
                     else
                     {
-                        if (columnData.getColumnName().contains("[d]"))
+                        if (columnName.contains("[d]"))
                         {
                             logger_.trace("date element appending to_date ");
-                            try
+                            if (columnCondition.equalsIgnoreCase("le") && actualValue.split(StringPoolExt.SPACE).length == 1)
                             {
-                                if (columnData.getCondition().equalsIgnoreCase("le") && actualValue.split(StringPoolExt.SPACE).length == 1)
-                                {
-                                    actualValue = actualValue + " 23:59:59";
-                                }
-                                actualValue = AjaxHelper.getDbDateFormat(actualValue);
+                                actualValue = actualValue + " 23:59:59";
                             }
-                            catch (AlepoCustomException e1)
+                            String dateFunction = StringPool.BLANK;
+                            if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB)
                             {
-                                throw new AlepoCustomException(e1.getOperation(), e1.getErrorKey(), e1,
-                                        inputEntry.getKey().replaceAll("\\[[a-z]*\\]", ""));
+                                dateFunction = " STR_TO_DATE(?, '%Y-%m-%d %H:%i:%s')";
                             }
-                            whereClause = whereClause + "and " + columnData.getColumnName().replace("[d]", "") + " "
-                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + " " + actualValue + " ";
+                            else if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE || DBManagerUtil.getDB().getDBType() == DBType.POSTGRESQL)
+                            {
+                                dateFunction = " TO_DATE(?, 'YYYY-MM-dd HH24:MI:SS')";
+                            }
+                            else
+                            {
+                                logger_.error("Database Type: " + DBManagerUtil.getDB().getDBType().getName() + " Not Supported");
+                            }
+                            whereClause.append(" AND ").append(columnName.replace("[d]", "")).append(" ")
+                                    .append(AjaxHelper.getSQLOperator(columnCondition)).append(dateFunction);
+                            filterParameters
+                                    .add(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT).format(AjaxHelper.convertStringToDate(actualValue)));
                         }
-                        else if (columnData.getColumnName().contains(IPSTRING))
+                        else if (columnName.contains(IPSTRING))
                         {
                             logger_.trace("got ip in request ip=" + actualValue + ", converting it to integer="
                                     + CommonUtils.getInstance().convertIpIntoLong(actualValue));
-                            whereClause = whereClause + "and " + columnData.getColumnName().replace(IPSTRING, "") + " "
-                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + " '"
-                                    + CommonUtils.getInstance().convertIpIntoLong(actualValue) + "' ";
+                            whereClause.append(" AND ").append(columnName.replace(IPSTRING, "")).append(" ")
+                                    .append(AjaxHelper.getSQLOperator(columnCondition)).append(" ?");
+                            filterParameters.add(String.valueOf(CommonUtils.getInstance().convertIpIntoLong(actualValue)));
                         }
                         else
                         {
-                            if (AjaxHelper.getSQLOperator(columnData.getCondition()).equals("in"))
+                            if (AjaxHelper.getSQLOperator(columnCondition).equals("in"))
                             {
-                                if (actualValue.contains(","))
-                                {
-                                    actualValue = actualValue.replaceAll(StringPool.SPACE, StringPool.BLANK).replaceAll(StringPool.COMMA, "','");
-                                }
                                 if (StringUtils.isEmpty(actualValue))
                                 {
                                     continue;
                                 }
-                                whereClause = whereClause + "and " + columnData.getColumnName() + " "
-                                        + AjaxHelper.getSQLOperator(columnData.getCondition()) + "( '" + actualValue + "' )";
+                                List<String> valuesList = new ArrayList<>();
+                                if (actualValue.contains(","))
+                                {
+                                    actualValue = actualValue.replaceAll(StringPool.SPACE, StringPool.BLANK);
+                                    valuesList = Arrays.asList(actualValue.split(","));
+                                }
+                                else
+                                {
+                                    valuesList.add(actualValue);
+                                }
+                                whereClause.append(" AND ").append(columnName).append(" ").append(AjaxHelper.getSQLOperator(columnCondition))
+                                        .append(" (");
+                                for (int i = 0; i < valuesList.size(); i++)
+                                {
+                                    whereClause.append("?");
+                                    if (i < valuesList.size() - 1)
+                                    {
+                                        whereClause.append(",");
+                                    }
+                                    filterParameters.add(valuesList.get(i));
+                                }
+                                whereClause.append(")");
                             }
                             else if (SERIAL_NUMBER_STRING_LIST.contains(inputEntry.getKey().toUpperCase()))
                             {
-                                String modifiedvalue = "cast(" + actualValue + " as int)";
-                                whereClause = whereClause + "and " + columnData.getColumnName() + " "
-                                        + AjaxHelper.getSQLOperator(columnData.getCondition()) + modifiedvalue + " ";
+                                String modifiedvalue = "cast(? as int)";
+                                whereClause.append(" AND ").append(columnName).append(" ").append(AjaxHelper.getSQLOperator(columnCondition))
+                                        .append(" ").append(modifiedvalue);
+                                filterParameters.add(actualValue);
                             }
                             else
                             {
-                                whereClause = whereClause + "and " + columnData.getColumnName() + " "
-                                        + AjaxHelper.getSQLOperator(columnData.getCondition()) + " '" + actualValue + "' ";
+                                whereClause.append(" AND ").append(columnName).append(" ").append(AjaxHelper.getSQLOperator(columnCondition))
+                                        .append(" ?");
+                                filterParameters.add(actualValue);
                             }
                         }
                     }
@@ -566,16 +608,15 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             }
         }
         logger_.trace("{where clause appended: " + whereClause + "}");
-        // if no fields found to filter , throw
-        // MandatoryParameterMissingException
+        // if no fields found to filter , throw MandatoryParameterMissingException
         if (!_withoutWhereAllowed)
         {
-            if (StringUtils.isEmpty(whereClause))
+            if (StringUtils.isEmpty(whereClause.toString()))
             {
                 throw new AlepoCustomException(operation, BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, _requestMap.keySet().toString());
             }
         }
-        return query.replaceAll("\\[WHERE_CLAUSE\\]", Matcher.quoteReplacement(whereClause));
+        return query.replaceAll("\\[WHERE_CLAUSE\\]", Matcher.quoteReplacement(whereClause.toString()));
     }
 
 
