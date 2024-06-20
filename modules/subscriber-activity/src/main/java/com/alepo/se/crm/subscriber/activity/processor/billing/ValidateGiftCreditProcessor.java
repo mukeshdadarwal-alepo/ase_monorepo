@@ -504,21 +504,25 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
 
     private static String getUnitsForBank(int category, float value) throws SystemException
     {
-        String unit = String.valueOf(value);
+        StringBuilder unit = new StringBuilder();
         switch (category)
         {
             case 1 :
-                unit = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol") + " " + unit;
+                unit.append(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol"))
+                    .append(" ")
+                    .append(value);
                 break;
             case 2 :
-                unit = unit + " mins";
+                unit.append(value)
+                    .append(" mins");
                 break;
             case 3 :
-                unit = unit + " MB";
+                unit.append(value)
+                    .append(" MB");
                 break;
             default :
         }
-        return unit;
+        return unit.toString();
     }
 
 
