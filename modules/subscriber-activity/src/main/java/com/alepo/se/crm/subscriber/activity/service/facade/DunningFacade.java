@@ -97,6 +97,7 @@ public class DunningFacade
                     if (!ctx.getOperationCode().equalsIgnoreCase("revokeSuspention"))
                     {
                         subscriber.unsuspendSubscriber();
+                        SubscriberLocalServiceUtil.updateSubscriber(subscriber);
                     }
                 }
                 if (ctx.getOperationCode().equalsIgnoreCase("removeDunning"))
