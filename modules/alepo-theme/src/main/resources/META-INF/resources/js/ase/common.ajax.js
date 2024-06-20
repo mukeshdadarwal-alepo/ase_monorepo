@@ -797,16 +797,18 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 									onSuccessCallBack(data);
 								}
 								else{
+								    var blockMessage = Liferay.Language.get('BLOCK_VOICERATE');
+								    var unblockMessage= Liferay.Language.get('UNBLOCK_VOICERATE');
 								    var recordCount = getCheckedCount(elementName);
-								    if(customMsg == "Are you sure you want to Block selected Voice Rates?")
+								    if(customMsg == blockMessage)
 								    {
                                      msg = recordCount + " record(s) of Zone Rates blocked successfully.";
-                                     showSuccessAlert(boundary,message);
+                                     showSuccessAlert(boundary,msg);
                                     }
-                                    else if(customMsg == "Are you sure you want to Unblock selected Voice Rates?")
+                                    else if(customMsg == unblockMessage)
                                     {
                                      msg = recordCount + " record(s) of Zone Rates unblocked successfully.";
-                                     showSuccessAlert(boundary,message);
+                                     showSuccessAlert(boundary,msg);
                                     }
                                     else
                                     {
