@@ -43,7 +43,9 @@ public class SetResponseProcessor extends RequestProcessorAbstract
      * @param responseKeys A string containing keys that determine the scope of processing
      *            within the DelegateContext.
      * @throws Exception if there is an issue with initializing the processor, such as
-     *             invalid response keys. @AIGeneratedComment.
+     *             invalid response keys.
+     *
+     * @AIGeneratedComment.
      */
     public SetResponseProcessor(String responseKeys) throws Exception
     {
@@ -66,7 +68,9 @@ public class SetResponseProcessor extends RequestProcessorAbstract
      * @param ctx The context containing request details and relevant data required for
      *            processing.
      * @return The processed DelegateResponse containing the outcome of the request
-     *         handling. @AIGeneratedComment.
+     *         handling.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -118,7 +122,9 @@ public class SetResponseProcessor extends RequestProcessorAbstract
      * @param ctx The context containing information and state for the current delegation
      *            process.
      * @param response The response object where the results of the processing are to be
-     *            stored. @AIGeneratedComment.
+     *            stored.
+     *
+     * @AIGeneratedComment.
      */
     private void processEntityKey(String keyPassed, DelegateContext ctx, DelegateResponse response)
     {

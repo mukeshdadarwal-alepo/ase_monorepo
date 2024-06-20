@@ -35,8 +35,9 @@ public class PipelineErrorCodeExecutor extends PipelineAbstractExecutor
      *
      * @param processorObj The processor object containing the pipeline execution context.
      * @param operationName The name of the operation to execute within the pipeline.
-     * @throws Exception If there is an error during the construction of the
-     *             executor. @AIGeneratedComment.
+     * @throws Exception If there is an error during the construction of the executor.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineErrorCodeExecutor(PipelineProcessorVO processorObj, String operationName) throws Exception
     {
@@ -52,7 +53,9 @@ public class PipelineErrorCodeExecutor extends PipelineAbstractExecutor
      * to trigger specific error handling logic.
      *
      * @return The error code set during the pipeline execution, or null if no error code
-     *         was set. @AIGeneratedComment.
+     *         was set.
+     *
+     * @AIGeneratedComment.
      */
     public String getErrorcode()
     {
@@ -65,8 +68,9 @@ public class PipelineErrorCodeExecutor extends PipelineAbstractExecutor
      * used for logging, error handling, or conditional logic within the pipeline
      * execution process.
      *
-     * @param errorcode The error code to set for the current pipeline
-     *            execution. @AIGeneratedComment.
+     * @param errorcode The error code to set for the current pipeline execution.
+     *
+     * @AIGeneratedComment.
      */
     public void setErrorcode(String errorcode)
     {
@@ -80,8 +84,9 @@ public class PipelineErrorCodeExecutor extends PipelineAbstractExecutor
      * pipeline. The order of the processors in the list can determine the sequence of
      * execution.
      *
-     * @return A list of processors implementing PipelineExecutorIntf
-     *         interface. @AIGeneratedComment.
+     * @return A list of processors implementing PipelineExecutorIntf interface.
+     *
+     * @AIGeneratedComment.
      */
     public List<PipelineExecutorIntf> getProcessors()
     {
@@ -94,8 +99,9 @@ public class PipelineErrorCodeExecutor extends PipelineAbstractExecutor
      * This method is used internally to control the flow of the execution based on
      * certain conditions or the occurrence of specific events during processing.
      *
-     * @param returnExecution The flag to indicate return execution
-     *            status. @AIGeneratedComment.
+     * @param returnExecution The flag to indicate return execution status.
+     *
+     * @AIGeneratedComment.
      */
     private void setReturnExecution(boolean returnExecution)
     {
@@ -107,8 +113,9 @@ public class PipelineErrorCodeExecutor extends PipelineAbstractExecutor
      * Checks if the pipeline should return after execution. This method is typically used
      * to determine if further processing is necessary or if the execution should halt.
      *
-     * @return true if the pipeline execution should return, false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if the pipeline execution should return, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isReturnExecution()
     {

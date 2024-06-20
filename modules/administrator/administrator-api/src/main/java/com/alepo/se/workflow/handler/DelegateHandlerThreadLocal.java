@@ -20,7 +20,9 @@ public class DelegateHandlerThreadLocal
      * thread-safe manner.
      *
      * @return The DelegateThreadObject associated with the current thread, or null if
-     *         none is set. @AIGeneratedComment.
+     *         none is set.
+     *
+     * @AIGeneratedComment.
      */
     public static DelegateThreadObject getThreadObect()
     {
@@ -39,7 +41,9 @@ public class DelegateHandlerThreadLocal
      * by other methods within the same thread.
      *
      * @param threadObject The DelegateThreadObject to be associated with the current
-     *            thread. @AIGeneratedComment.
+     *            thread.
+     *
+     * @AIGeneratedComment.
      */
     public static void setObject(DelegateThreadObject threadObject)
     {

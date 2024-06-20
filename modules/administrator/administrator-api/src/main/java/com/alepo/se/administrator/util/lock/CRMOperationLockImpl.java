@@ -65,7 +65,9 @@ public class CRMOperationLockImpl implements OperationLockService
      * ensures that only one instance of the lock implementation is used throughout the
      * system, providing a centralized locking mechanism.
      *
-     * @return The singleton instance of CRMOperationLockImpl. @AIGeneratedComment.
+     * @return The singleton instance of CRMOperationLockImpl.
+     *
+     * @AIGeneratedComment.
      */
     protected static CRMOperationLockImpl getInstance()
     {
@@ -78,7 +80,9 @@ public class CRMOperationLockImpl implements OperationLockService
      * of operation names that require synchronization to prevent concurrent access
      * issues.
      *
-     * @return A Set of operation names that can be locked. @AIGeneratedComment.
+     * @return A Set of operation names that can be locked.
+     *
+     * @AIGeneratedComment.
      */
     private Set<String> getOperationNames()
     {
@@ -104,8 +108,9 @@ public class CRMOperationLockImpl implements OperationLockService
      * method is a higher-level operation that abstracts the details of lock object
      * creation based on the context of the operation.
      *
-     * @param ctx The delegate context for which the lock object needs to be
-     *            created. @AIGeneratedComment.
+     * @param ctx The delegate context for which the lock object needs to be created.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void createLockObject(DelegateContext ctx)
@@ -131,8 +136,9 @@ public class CRMOperationLockImpl implements OperationLockService
      * access to a particular user's data.
      *
      * @param userIndex The index of the user for whom the lock object is to be created.
-     * @throws SystemException if there is an error during lock object
-     *             creation. @AIGeneratedComment.
+     * @throws SystemException if there is an error during lock object creation.
+     *
+     * @AIGeneratedComment.
      */
     private void createOperationLockObject(long userIndex) throws SystemException
     {
@@ -155,7 +161,9 @@ public class CRMOperationLockImpl implements OperationLockService
      * other user-specific operations.
      *
      * @param ctx The delegate context containing the user information.
-     * @return The user index extracted from the context. @AIGeneratedComment.
+     * @return The user index extracted from the context.
+     *
+     * @AIGeneratedComment.
      */
     private long getUserIndexFromContext(DelegateContext ctx)
     {
@@ -189,8 +197,9 @@ public class CRMOperationLockImpl implements OperationLockService
      * subscriber-related operations.
      *
      * @param ctx The delegate context to be checked.
-     * @return true if the context contains a subscriber identifier; false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if the context contains a subscriber identifier; false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean hasSubscriberIdenfier(DelegateContext ctx)
     {
@@ -204,8 +213,9 @@ public class CRMOperationLockImpl implements OperationLockService
      *
      * @param subscriberId The ID of the subscriber to look up.
      * @return The index of the subscriber.
-     * @throws SystemException if there is an error retrieving the subscriber
-     *             index. @AIGeneratedComment.
+     * @throws SystemException if there is an error retrieving the subscriber index.
+     *
+     * @AIGeneratedComment.
      */
     private long getSubscriberIndexFromSubscriberId(String subscriberId) throws SystemException
     {
@@ -224,8 +234,9 @@ public class CRMOperationLockImpl implements OperationLockService
      * is used to synchronize access to user-related operations to prevent concurrent
      * modifications.
      *
-     * @param ctx The delegate context containing user information for
-     *            locking. @AIGeneratedComment.
+     * @param ctx The delegate context containing user information for locking.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void getUserOperationLock(DelegateContext ctx)
@@ -243,8 +254,9 @@ public class CRMOperationLockImpl implements OperationLockService
      * that concurrent operations on the same user are not allowed, by locking the user
      * record.
      *
-     * @param userIndex The index of the user for whom the lock needs to be
-     *            acquired. @AIGeneratedComment.
+     * @param userIndex The index of the user for whom the lock needs to be acquired.
+     *
+     * @AIGeneratedComment.
      */
     private void acquireLock(long userIndex)
     {
@@ -279,7 +291,9 @@ public class CRMOperationLockImpl implements OperationLockService
      * Throws a specific LockException when an ORMException occurs during lock operations.
      * This method abstracts the exception throwing mechanism for lock-related exceptions.
      *
-     * @param e The ORMException encountered during lock operations. @AIGeneratedComment.
+     * @param e The ORMException encountered during lock operations.
+     *
+     * @AIGeneratedComment.
      */
     private void throwLockException(ORMException e)
     {

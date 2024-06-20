@@ -48,7 +48,9 @@ public abstract class RequestProcessorAbstract
      * useful for logging or debugging purposes, as it can provide insight into the
      * internal state of the object.
      *
-     * @return A string representation of the object. @AIGeneratedComment.
+     * @return A string representation of the object.
+     *
+     * @AIGeneratedComment.
      */
     public String toString()
     {
@@ -65,8 +67,9 @@ public abstract class RequestProcessorAbstract
      *            processor.
      * @param checkProperty A boolean flag indicating whether to check for the existence
      *            of the property.
-     * @throws AlepoCustomException If initialization fails due to configuration
-     *             issues. @AIGeneratedComment.
+     * @throws AlepoCustomException If initialization fails due to configuration issues.
+     *
+     * @AIGeneratedComment.
      */
     public RequestProcessorAbstract(String configurationParam, boolean checkProperty) throws AlepoCustomException
     {
@@ -85,8 +88,9 @@ public abstract class RequestProcessorAbstract
      * before or after the request-specific processing.
      *
      * @param ctx The DelegateContext containing the data to be processed.
-     * @return A DelegateResponse object representing the result of the
-     *         processing. @AIGeneratedComment.
+     * @return A DelegateResponse object representing the result of the processing.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse process(DelegateContext ctx)
     {
@@ -121,7 +125,9 @@ public abstract class RequestProcessorAbstract
      *
      * @param ctx The context in which the request is being processed.
      * @return A DelegateResponse object representing the outcome of the request
-     *         processing. @AIGeneratedComment.
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     protected abstract DelegateResponse processRequest(DelegateContext ctx);
 
@@ -131,7 +137,9 @@ public abstract class RequestProcessorAbstract
      * This method is intended to be overridden by subclasses to provide the name of the
      * parameter they require from configuration.
      *
-     * @return The name of the configuration parameter as a String. @AIGeneratedComment.
+     * @return The name of the configuration parameter as a String.
+     *
+     * @AIGeneratedComment.
      */
     protected String getConfigurationParamName()
     {
@@ -144,8 +152,9 @@ public abstract class RequestProcessorAbstract
      * configuration. If the property does not exist, this method will return null.
      *
      * @param key The key for which the property value is to be retrieved.
-     * @return The property value as a String, or null if the key does not
-     *         exist. @AIGeneratedComment.
+     * @return The property value as a String, or null if the key does not exist.
+     *
+     * @AIGeneratedComment.
      */
     public final String getProperty(String key)
     {
@@ -165,7 +174,9 @@ public abstract class RequestProcessorAbstract
      * provides a fresh response object to be used for initiating a response construction
      * during request processing.
      *
-     * @return A new, empty instance of a DelegateResponse object. @AIGeneratedComment.
+     * @return A new, empty instance of a DelegateResponse object.
+     *
+     * @AIGeneratedComment.
      */
     protected DelegateResponse getNewResponseObject()
     {
@@ -183,7 +194,9 @@ public abstract class RequestProcessorAbstract
      * @param destResponse The destination DelegateResponse to which data should be
      *            copied.
      * @return The updated destination DelegateResponse object with the data from the
-     *         source. @AIGeneratedComment.
+     *         source.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse copyResponse(DelegateResponse sourceResponse, DelegateResponse destResponse)
     {
@@ -202,7 +215,9 @@ public abstract class RequestProcessorAbstract
      * @param baseSeperator The delimiter used to separate individual properties.
      * @param keyValueSeperator The delimiter used to separate keys from their values.
      * @return A Properties object containing the key-value pairs parsed from the property
-     *         string. @AIGeneratedComment.
+     *         string.
+     *
+     * @AIGeneratedComment.
      */
     public Properties getPropertyValueAsPropertyObject(String key, String baseSeperator, String keyValueSeperator)
     {
@@ -224,7 +239,9 @@ public abstract class RequestProcessorAbstract
      * of a request. This method is typically used when a process completes without errors
      * and a positive acknowledgment is required.
      *
-     * @return A new instance of DelegateResponse indicating success. @AIGeneratedComment.
+     * @return A new instance of DelegateResponse indicating success.
+     *
+     * @AIGeneratedComment.
      */
     protected DelegateResponse getSuccessResponse()
     {

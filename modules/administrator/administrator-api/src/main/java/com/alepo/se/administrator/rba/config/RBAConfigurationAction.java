@@ -38,8 +38,9 @@ public class RBAConfigurationAction extends DefaultConfigurationAction
      * @param portletConfig The configuration of the current portlet.
      * @param actionRequest The action request object containing the submitted data.
      * @param actionResponse The action response object to send a reply to the client.
-     * @throws Exception If there is an issue processing the action
-     *             request. @AIGeneratedComment.
+     * @throws Exception If there is an issue processing the action request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void processAction(PortletConfig portletConfig, ActionRequest actionRequest, ActionResponse actionResponse) throws Exception

@@ -23,7 +23,9 @@ public class ActionResponseClass
     /**
      * A set of predefined status codes that represent successful outcomes. These codes
      * are used to quickly check if a response indicates a success without needing to
-     * interpret the status text. @AIGeneratedComment.
+     * interpret the status text.
+     *
+     * @AIGeneratedComment.
      */
     // The same set is member is of RestResponse
     private Set<Long> successStatusCodes = new HashSet<Long>(Arrays.asList(0L, 200L, 1016001L, 1018001L));
@@ -36,7 +38,9 @@ public class ActionResponseClass
     /**
      * Default constructor for ActionResponseClass. This constructor initializes a new
      * instance of the response class without setting any properties. It can be used when
-     * the properties will be set using the setter methods. @AIGeneratedComment.
+     * the properties will be set using the setter methods.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass()
     {
@@ -53,8 +57,9 @@ public class ActionResponseClass
      *
      * @param statusCode The numerical code representing the status of the action.
      * @param statusText The text description corresponding to the status code.
-     * @param entity The entity object to be included in the
-     *            response. @AIGeneratedComment.
+     * @param entity The entity object to be included in the response.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass(long statusCode, String statusText, Object entity)
     {
@@ -72,7 +77,9 @@ public class ActionResponseClass
      * @param statusCode The numerical code representing the status of the action.
      * @param statusText The text description corresponding to the status code.
      * @param additionalAttributes A JSONObject containing any additional data that should
-     *            be included in the response. @AIGeneratedComment.
+     *            be included in the response.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass(long statusCode, String statusText, JSONObject additionalAttributes)
     {
@@ -87,7 +94,9 @@ public class ActionResponseClass
      * the status code after the response object has been instantiated.
      *
      * @param statusCode The new numerical status code representing the outcome of the
-     *            action. @AIGeneratedComment.
+     *            action.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatusCode(long statusCode)
     {
@@ -99,8 +108,9 @@ public class ActionResponseClass
      * Sets the status text of the response. This method allows updating the description
      * of the action's outcome after the object has been created.
      *
-     * @param statusText The new text description for the status of the
-     *            action. @AIGeneratedComment.
+     * @param statusText The new text description for the status of the action.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatusText(String statusText)
     {
@@ -114,8 +124,9 @@ public class ActionResponseClass
      * these two fields is sufficient.
      *
      * @param statusCode The numerical code representing the status of the action.
-     * @param statusText The text description corresponding to the status
-     *            code. @AIGeneratedComment.
+     * @param statusText The text description corresponding to the status code.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass(long statusCode, String statusText)
     {
@@ -133,8 +144,9 @@ public class ActionResponseClass
      *
      * @param operation The operation being responded to.
      * @param statusKey The key representing the status of the operation.
-     * @param args Optional arguments for formatting the status
-     *            message. @AIGeneratedComment.
+     * @param args Optional arguments for formatting the status message.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass(String operation, String statusKey, String... args)
     {
@@ -149,7 +161,9 @@ public class ActionResponseClass
      * Retrieves the status text of the response. The status text provides a
      * human-readable description or message associated with the status code.
      *
-     * @return A String containing the status text of the response. @AIGeneratedComment.
+     * @return A String containing the status text of the response.
+     *
+     * @AIGeneratedComment.
      */
     public String getStatusText()
     {
@@ -161,8 +175,9 @@ public class ActionResponseClass
      * Obtains the status code of the response. The status code is typically used to
      * represent the result of the operation, such as success or error codes.
      *
-     * @return A long value representing the status code of the
-     *         response. @AIGeneratedComment.
+     * @return A long value representing the status code of the response.
+     *
+     * @AIGeneratedComment.
      */
     public long getStatusCode()
     {
@@ -174,7 +189,9 @@ public class ActionResponseClass
      * Retrieves the entity associated with the response. This entity is typically the
      * main object of interest in the response.
      *
-     * @return The entity object associated with the response. @AIGeneratedComment.
+     * @return The entity object associated with the response.
+     *
+     * @AIGeneratedComment.
      */
     public Object getEntity()
     {
@@ -186,7 +203,9 @@ public class ActionResponseClass
      * Assigns an entity to the response. The entity can be any object that is relevant to
      * the response and may be used for further processing.
      *
-     * @param entity The object to be associated with the response. @AIGeneratedComment.
+     * @param entity The object to be associated with the response.
+     *
+     * @AIGeneratedComment.
      */
     public void setEntity(Object entity)
     {
@@ -199,7 +218,9 @@ public class ActionResponseClass
      * information that can be used for further processing or logging.
      *
      * @param additionalAttributes A JSONObject containing additional information to be
-     *            associated with the response. @AIGeneratedComment.
+     *            associated with the response.
+     *
+     * @AIGeneratedComment.
      */
     public void setAdditionalAttributes(JSONObject additionalAttributes)
     {
@@ -211,7 +232,9 @@ public class ActionResponseClass
      * Fetches additional attributes associated with the response. These attributes can
      * provide more context or data that is not captured by standard response fields.
      *
-     * @return A JSONObject containing additional attributes. @AIGeneratedComment.
+     * @return A JSONObject containing additional attributes.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject getAdditionalAttributes()
     {
@@ -226,7 +249,9 @@ public class ActionResponseClass
      *
      * @param operation The name of the operation being performed.
      * @param statusKey The status key representing the outcome of the operation.
-     * @param args Optional arguments to format the status message. @AIGeneratedComment.
+     * @param args Optional arguments to format the status message.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatusKey(String operation, String statusKey, String... args)
     {
@@ -242,8 +267,9 @@ public class ActionResponseClass
      * Retrieves the set of status codes that are considered successful for an operation.
      * This private method is used internally to determine the success of an operation.
      *
-     * @return A set of Long values representing the successful status
-     *         codes. @AIGeneratedComment.
+     * @return A set of Long values representing the successful status codes.
+     *
+     * @AIGeneratedComment.
      */
     private Set<Long> getSuccessStatusCodes()
     {
@@ -255,7 +281,9 @@ public class ActionResponseClass
      * Determines if the operation associated with the current response was successful.
      * Success is typically evaluated based on certain status codes deemed as successful.
      *
-     * @return true if the operation succeeded, false otherwise. @AIGeneratedComment.
+     * @return true if the operation succeeded, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isSucceeded()
     {

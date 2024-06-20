@@ -15,7 +15,7 @@ import java.util.Properties;
  * accessed frequently throughout the application, thus reducing the need for repetitive
  * and potentially costly database or file system accesses. This class follows the
  * singleton design pattern to ensure that only one instance of the cache exists.
- * 
+ *
  * @AIGeneratedComment.
  * 
  * @author jitendra.jaware
@@ -32,7 +32,7 @@ public final class CacheObjectProperties
      * Private constructor to prevent instantiation of this class from outside. This
      * constructor is part of the singleton pattern implementation. It is called
      * internally by the getInstance() method.
-     * 
+     *
      * @AIGeneratedComment.
      */
     private CacheObjectProperties()
@@ -53,8 +53,9 @@ public final class CacheObjectProperties
      * ensures that only one instance of the CacheObjectProperties is created and provides
      * a global point of access to it.
      * 
-     * @return The singleton instance of the CacheObjectProperties
-     *         class. @AIGeneratedComment.
+     * @return The singleton instance of the CacheObjectProperties class.
+     *
+     * @AIGeneratedComment.
      */
     public static CacheObjectProperties getInstance()
     {
@@ -73,7 +74,9 @@ public final class CacheObjectProperties
      * 
      * @param key The key for the configuration value to retrieve.
      * @return The configuration value associated with the key or null if the key is not
-     *         found. @AIGeneratedComment.
+     *         found.
+     *
+     * @AIGeneratedComment.
      */
     public String getConfig(String key)
     {

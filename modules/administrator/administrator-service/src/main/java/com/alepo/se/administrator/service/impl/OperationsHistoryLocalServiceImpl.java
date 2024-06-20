@@ -59,7 +59,9 @@ public class OperationsHistoryLocalServiceImpl extends OperationsHistoryLocalSer
      * @param updateSummary A summary of the update made by the operation.
      * @param operationsEventIndex The index of the operations event.
      * @throws SystemException If there is an error during the operation's processing.
-     * @return The newly created OperationsHistory object. @AIGeneratedComment.
+     * @return The newly created OperationsHistory object.
+     *
+     * @AIGeneratedComment.
      */
     public OperationsHistory addOperationsHistory(long remoteIp, String operationComment, String source, String operatorId, long userIndex,
             String updateSummary, long operationsEventIndex) throws SystemException
@@ -85,8 +87,9 @@ public class OperationsHistoryLocalServiceImpl extends OperationsHistoryLocalSer
      *
      * @param userIndex The index of the user to whom the operation history belongs.
      * @param operationsEventIndex The index of the operations event to retrieve.
-     * @return OperationsHistory object if found, or null if no matching record
-     *         exists. @AIGeneratedComment.
+     * @return OperationsHistory object if found, or null if no matching record exists.
+     *
+     * @AIGeneratedComment.
      */
     public OperationsHistory getByUserAndEventIndex(long userIndex, long operationsEventIndex)
     {

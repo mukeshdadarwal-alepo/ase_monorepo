@@ -96,8 +96,9 @@ public class StatusCodeResourceBundle extends ResourceBundle implements StatusCo
      * error codes.
      *
      * @param errorKey the key representing the error
-     * @return the error message corresponding to the provided error
-     *         key @AIGeneratedComment.
+     * @return the error message corresponding to the provided error key
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String getErrorKey(String errorKey)
@@ -110,8 +111,9 @@ public class StatusCodeResourceBundle extends ResourceBundle implements StatusCo
      * Returns an enumeration of the keys from the resource bundle. This method should be
      * implemented by the subclass to allow enumeration of resource keys.
      *
-     * @return an Enumeration of the keys contained in this
-     *         ResourceBundle @AIGeneratedComment.
+     * @return an Enumeration of the keys contained in this ResourceBundle
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public Enumeration<String> getKeys()
@@ -126,7 +128,9 @@ public class StatusCodeResourceBundle extends ResourceBundle implements StatusCo
      * overridden by subclasses that manage their own resources.
      *
      * @param key the key for the desired object
-     * @return the object for the given key @AIGeneratedComment.
+     * @return the object for the given key
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected Object handleGetObject(String key)

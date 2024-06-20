@@ -20,7 +20,9 @@ public class PlainAlgo extends EncoderAlgo
      * initializes the encryption/decryption algorithm based on the given object type.
      *
      * @param objectType The type of object that will be encrypted or decrypted using this
-     *            instance. @AIGeneratedComment.
+     *            instance.
+     *
+     * @AIGeneratedComment.
      */
     public PlainAlgo(String objectType)
     {
@@ -35,7 +37,9 @@ public class PlainAlgo extends EncoderAlgo
      *
      * @param encryptedText The text to be decrypted.
      * @return The original plain text after decryption.
-     * @throws Exception If a decryption error occurs. @AIGeneratedComment.
+     * @throws Exception If a decryption error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public String decrypt(String encryptedText) throws Exception
     {
@@ -52,7 +56,9 @@ public class PlainAlgo extends EncoderAlgo
      *
      * @param plainText The text to be encrypted.
      * @return The encrypted string.
-     * @throws Exception If an encryption error occurs. @AIGeneratedComment.
+     * @throws Exception If an encryption error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public String encrypt(String plainText) throws Exception
     {

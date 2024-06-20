@@ -58,7 +58,9 @@ public class QueryContextImpl implements QueryContext
      * @throws QueryNotFoundException if the query identifier does not correspond to any
      *             known query.
      * @throws SystemException if a system error prevents the context from being
-     *             initialized. @AIGeneratedComment.
+     *             initialized.
+     *
+     * @AIGeneratedComment.
      */
     public QueryContextImpl(String queryId) throws QueryNotFoundException, SystemException
     {
@@ -86,7 +88,9 @@ public class QueryContextImpl implements QueryContext
      * Gets the query identifier associated with this context. This method is used to
      * retrieve the unique identifier that has been set for the query context.
      *
-     * @return The query identifier as a String. @AIGeneratedComment.
+     * @return The query identifier as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getQueryId()
     {
@@ -98,7 +102,9 @@ public class QueryContextImpl implements QueryContext
      * Sets the query identifier for the context. This method is used to associate a
      * unique identifier with the query context.
      *
-     * @param queryId The unique identifier for the query context. @AIGeneratedComment.
+     * @param queryId The unique identifier for the query context.
+     *
+     * @AIGeneratedComment.
      */
     public void setQueryId(String queryId)
     {
@@ -110,8 +116,9 @@ public class QueryContextImpl implements QueryContext
      * Retrieves the current array of filters. This method provides access to the list of
      * filters that have been added to the query context.
      *
-     * @return An array of filter strings currently in the filters
-     *         list. @AIGeneratedComment.
+     * @return An array of filter strings currently in the filters list.
+     *
+     * @AIGeneratedComment.
      */
     public String[] getFilters()
     {
@@ -123,8 +130,9 @@ public class QueryContextImpl implements QueryContext
      * Adds a new filter to the filters list. This method allows dynamic addition of
      * filters to be applied to a query context.
      *
-     * @param filter The filter to be added to the current list of
-     *            filters. @AIGeneratedComment.
+     * @param filter The filter to be added to the current list of filters.
+     *
+     * @AIGeneratedComment.
      */
     public void addFilters(String filter)
     {
@@ -147,7 +155,9 @@ public class QueryContextImpl implements QueryContext
      * and handle the entities involved in the query.
      *
      * @param key the key representing an entity
-     * @param value the class type corresponding to the entity @AIGeneratedComment.
+     * @param value the class type corresponding to the entity
+     *
+     * @AIGeneratedComment.
      */
     public void addEntityMap(String key, Class<?> value)
     {
@@ -162,7 +172,9 @@ public class QueryContextImpl implements QueryContext
      * as filter criteria for the database query. The map represents the current state of
      * filters that will be applied when the query is executed.
      *
-     * @return a map of filter clauses @AIGeneratedComment.
+     * @return a map of filter clauses
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, Object> getFilterClause()
     {
@@ -178,8 +190,9 @@ public class QueryContextImpl implements QueryContext
      * refine the search criteria for the database query.
      *
      * @param key the field name or key to filter by
-     * @param value the value to match for the specified key in the
-     *            filter @AIGeneratedComment.
+     * @param value the value to match for the specified key in the filter
+     *
+     * @AIGeneratedComment.
      */
     public void addFilterClause(String key, Object value)
     {
@@ -194,7 +207,9 @@ public class QueryContextImpl implements QueryContext
      * results will start. If setStartCount has not been called, this may return a default
      * or uninitialized value.
      *
-     * @return the starting position (offset) for record retrieval @AIGeneratedComment.
+     * @return the starting position (offset) for record retrieval
+     *
+     * @AIGeneratedComment.
      */
     public int getStartCount()
     {
@@ -209,8 +224,9 @@ public class QueryContextImpl implements QueryContext
      * query results. It sets the offset from which records will start being retrieved,
      * effectively skipping a number of records equal to startCount.
      *
-     * @param startCount the starting position (offset) for record
-     *            retrieval @AIGeneratedComment.
+     * @param startCount the starting position (offset) for record retrieval
+     *
+     * @AIGeneratedComment.
      */
     public void setStartCount(int startCount)
     {
@@ -225,8 +241,9 @@ public class QueryContextImpl implements QueryContext
      * can return. If setMaxCount has not been called, this may return a default or
      * uninitialized value.
      *
-     * @return the maximum number of records to be returned by a
-     *         query @AIGeneratedComment.
+     * @return the maximum number of records to be returned by a query
+     *
+     * @AIGeneratedComment.
      */
     public int getMaxCount()
     {
@@ -241,8 +258,9 @@ public class QueryContextImpl implements QueryContext
      * number of records. It is particularly useful for implementing pagination or to
      * prevent retrieving excessively large data sets that could impact performance.
      *
-     * @param maxCount the maximum number of records the query should
-     *            return @AIGeneratedComment.
+     * @param maxCount the maximum number of records the query should return
+     *
+     * @AIGeneratedComment.
      */
     public void setMaxCount(int maxCount)
     {
@@ -256,7 +274,9 @@ public class QueryContextImpl implements QueryContext
      * This method is typically used for debugging or logging purposes to track the
      * Hibernate session being used for the database operations within this instance.
      *
-     * @return the identifier of the Hibernate session @AIGeneratedComment.
+     * @return the identifier of the Hibernate session
+     *
+     * @AIGeneratedComment.
      */
     public String getHibernateSessionId()
     {
@@ -271,8 +291,9 @@ public class QueryContextImpl implements QueryContext
      * set using setCustomQuery. If no custom query has been set, this method may return
      * null or an empty string.
      *
-     * @return the custom HQL query string, or null/empty string if not
-     *         set @AIGeneratedComment.
+     * @return the custom HQL query string, or null/empty string if not set
+     *
+     * @AIGeneratedComment.
      */
     public String getCustomQuery()
     {
@@ -287,7 +308,9 @@ public class QueryContextImpl implements QueryContext
      * be used to perform complex queries on the database. This is useful when predefined
      * methods are not sufficient or when a specific query optimization is required.
      *
-     * @param customQuery the custom HQL query string to set @AIGeneratedComment.
+     * @param customQuery the custom HQL query string to set
+     *
+     * @AIGeneratedComment.
      */
     public void setCustomQuery(String customQuery)
     {

@@ -42,7 +42,9 @@ public class ContextColumnVo
      * name helps in identifying which domain model the column is related to within the
      * application.
      *
-     * @return The name of the associated entity class. @AIGeneratedComment.
+     * @return The name of the associated entity class.
+     *
+     * @AIGeneratedComment.
      */
     public String getEntityClass()
     {
@@ -56,7 +58,9 @@ public class ContextColumnVo
      * application.
      *
      * @param entityClass The name of the entity class to associate with this context
-     *            column. @AIGeneratedComment.
+     *            column.
+     *
+     * @AIGeneratedComment.
      */
     public void setEntityClass(String entityClass)
     {
@@ -68,7 +72,9 @@ public class ContextColumnVo
      * Retrieves the source column name for the context column. The source column name is
      * the identifier used in the data source from which the column value is obtained.
      *
-     * @return The name of the source column. @AIGeneratedComment.
+     * @return The name of the source column.
+     *
+     * @AIGeneratedComment.
      */
     public String getSourceColumn()
     {
@@ -80,7 +86,9 @@ public class ContextColumnVo
      * Sets the name of the source column for data extraction. This column name is used to
      * specify from which column data should be extracted in the source.
      *
-     * @param sourceColumn The name of the source column. @AIGeneratedComment.
+     * @param sourceColumn The name of the source column.
+     *
+     * @AIGeneratedComment.
      */
     public void setSourceColumn(String sourceColumn)
     {
@@ -92,7 +100,9 @@ public class ContextColumnVo
      * Gets the name of the destination column for data mapping. This column name
      * indicates where data will be placed in the destination.
      *
-     * @return The name of the destination column. @AIGeneratedComment.
+     * @return The name of the destination column.
+     *
+     * @AIGeneratedComment.
      */
     public String getDestinationColumn()
     {
@@ -104,7 +114,9 @@ public class ContextColumnVo
      * Sets the name of the destination column for data mapping. This column name is used
      * to specify where data should be placed in the destination.
      *
-     * @param destinationColumn The name of the destination column. @AIGeneratedComment.
+     * @param destinationColumn The name of the destination column.
+     *
+     * @AIGeneratedComment.
      */
     public void setDestinationColumn(String destinationColumn)
     {
@@ -120,7 +132,9 @@ public class ContextColumnVo
      * @param jsonObject The JSON object containing context column data.
      * @return A new instance of ContextColumnVo populated with data from the JSON object.
      * @throws ClassNotFoundException If the class defined in the JSON object cannot be
-     *             found. @AIGeneratedComment.
+     *             found.
+     *
+     * @AIGeneratedComment.
      */
     public static ContextColumnVo createContextVO(JSONObject jsonObject) throws ClassNotFoundException
     {
@@ -153,7 +167,9 @@ public class ContextColumnVo
      * Retrieves the configuration group name for this context. Configuration groups help
      * in categorizing and managing related configurations.
      *
-     * @return The name of the configuration group. @AIGeneratedComment.
+     * @return The name of the configuration group.
+     *
+     * @AIGeneratedComment.
      */
     public String getConfigGroup()
     {
@@ -165,8 +181,9 @@ public class ContextColumnVo
      * Sets the configuration group name for this context. The configuration group is a
      * categorization that can be used to group similar configurations together.
      *
-     * @param configGroup The name of the configuration group to be
-     *            set. @AIGeneratedComment.
+     * @param configGroup The name of the configuration group to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void setConfigGroup(String configGroup)
     {
@@ -178,7 +195,9 @@ public class ContextColumnVo
      * Gets the source key used in the data extraction process. This key is used to access
      * the source field or property from which data is being retrieved.
      *
-     * @return The source key. @AIGeneratedComment.
+     * @return The source key.
+     *
+     * @AIGeneratedComment.
      */
     public String getSourceKey()
     {
@@ -190,8 +209,9 @@ public class ContextColumnVo
      * Assigns the source key used in the data extraction process. This key is used to
      * identify the source field or property from which data is retrieved.
      *
-     * @param sourceKey The key representing the source field or
-     *            property. @AIGeneratedComment.
+     * @param sourceKey The key representing the source field or property.
+     *
+     * @AIGeneratedComment.
      */
     public void setSourceKey(String sourceKey)
     {
@@ -203,7 +223,9 @@ public class ContextColumnVo
      * Retrieves the destination key used in the mapping process. This key corresponds to
      * the target location where the data is stored.
      *
-     * @return The destination key. @AIGeneratedComment.
+     * @return The destination key.
+     *
+     * @AIGeneratedComment.
      */
     protected String getDestinationKey()
     {
@@ -215,8 +237,9 @@ public class ContextColumnVo
      * Sets the destination key used in the mapping process. This key is used to identify
      * the target location where the data should be stored.
      *
-     * @param destinationKey The key representing the destination field or
-     *            identifier. @AIGeneratedComment.
+     * @param destinationKey The key representing the destination field or identifier.
+     *
+     * @AIGeneratedComment.
      */
     protected void setDestinationKey(String destinationKey)
     {

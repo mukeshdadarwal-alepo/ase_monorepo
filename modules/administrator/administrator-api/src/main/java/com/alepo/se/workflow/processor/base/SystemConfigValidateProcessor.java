@@ -43,7 +43,9 @@ public class SystemConfigValidateProcessor extends RequestProcessorAbstract
      * @param configurationParam The configuration parameter used to initialize the
      *            processor.
      * @throws AlepoCustomException If the configuration parameter is invalid or
-     *             initialization fails. @AIGeneratedComment.
+     *             initialization fails.
+     *
+     * @AIGeneratedComment.
      */
     public SystemConfigValidateProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -78,7 +80,9 @@ public class SystemConfigValidateProcessor extends RequestProcessorAbstract
      *
      * @param ctx The delegate context containing information for processing the request.
      * @return DelegateResponse The response object encapsulating the result of the
-     *         request processing. @AIGeneratedComment.
+     *         request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -114,7 +118,9 @@ public class SystemConfigValidateProcessor extends RequestProcessorAbstract
      *
      * @param ctx The delegate context containing the keys to validate.
      * @throws AlepoCustomException If the required keys are missing or do not match the
-     *             expected set. @AIGeneratedComment.
+     *             expected set.
+     *
+     * @AIGeneratedComment.
      */
     private void validateFromKeys(DelegateContext ctx) throws AlepoCustomException
     {
@@ -142,8 +148,9 @@ public class SystemConfigValidateProcessor extends RequestProcessorAbstract
      * invalid or missing.
      *
      * @param ctx The delegate context containing the values to validate.
-     * @throws AlepoCustomException If validation fails due to missing or invalid
-     *             values. @AIGeneratedComment.
+     * @throws AlepoCustomException If validation fails due to missing or invalid values.
+     *
+     * @AIGeneratedComment.
      */
     private void validateFromValues(DelegateContext ctx) throws AlepoCustomException
     {

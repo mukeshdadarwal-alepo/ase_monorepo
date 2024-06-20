@@ -34,8 +34,9 @@ public class PipelineJavaProcessorExecutor extends PipelineAbstractExecutor
      * @param processorObj The processor value object containing configuration for the
      *            pipeline.
      * @param operationName The name of the operation to be executed by this executor.
-     * @throws Exception If there is an error during the initialization of the
-     *             executor. @AIGeneratedComment.
+     * @throws Exception If there is an error during the initialization of the executor.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineJavaProcessorExecutor(PipelineProcessorVO processorObj, String operationName) throws Exception
     {
@@ -58,8 +59,9 @@ public class PipelineJavaProcessorExecutor extends PipelineAbstractExecutor
      * logic for processing requests. This method is typically used to obtain a processor
      * that can handle specific types of requests within a processing pipeline.
      *
-     * @return An instance of RequestProcessorAbstract suitable for handling
-     *         requests. @AIGeneratedComment.
+     * @return An instance of RequestProcessorAbstract suitable for handling requests.
+     *
+     * @AIGeneratedComment.
      */
     public RequestProcessorAbstract getProcessor()
     {

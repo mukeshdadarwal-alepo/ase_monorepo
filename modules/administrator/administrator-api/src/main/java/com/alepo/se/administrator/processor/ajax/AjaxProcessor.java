@@ -48,8 +48,9 @@ public abstract class AjaxProcessor
     /**
      * A protected list of column names used for data mapping and JSON conversion. This
      * list is populated with the names of columns that are relevant to the AJAX request
-     * and is used throughout the class to ensure consistent data
-     * representation. @AIGeneratedComment.
+     * and is used throughout the class to ensure consistent data representation.
+     *
+     * @AIGeneratedComment.
      */
     protected List<String> sColumns_ = new ArrayList<>();
     protected HttpServletRequest request_;
@@ -62,8 +63,9 @@ public abstract class AjaxProcessor
      * processor to handle AJAX requests for the specified class.
      *
      * @param request The HttpServletRequest object containing the request details.
-     * @param className The class type that the processor will
-     *            handle. @AIGeneratedComment.
+     * @param className The class type that the processor will handle.
+     *
+     * @AIGeneratedComment.
      */
     public AjaxProcessor(HttpServletRequest request, Class<?> className)
     {
@@ -77,8 +79,9 @@ public abstract class AjaxProcessor
      * typically called at the beginning of the request handling process.
      *
      * @param request The HttpServletRequest object containing the request details.
-     * @param className The class type that the processor will
-     *            handle. @AIGeneratedComment.
+     * @param className The class type that the processor will handle.
+     *
+     * @AIGeneratedComment.
      */
     private void initializeProcessor(HttpServletRequest request, Class<?> className)
     {
@@ -121,7 +124,9 @@ public abstract class AjaxProcessor
      * retrieval, search/filter application, and conversion to JSON format for the
      * response.
      *
-     * @return A JSONObject representing the AJAX response data. @AIGeneratedComment.
+     * @return A JSONObject representing the AJAX response data.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject processRequest()
     {
@@ -164,7 +169,9 @@ public abstract class AjaxProcessor
      * criteria along with column ordering to create a comprehensive query.
      *
      * @return A DynamicQuery object representing the constructed query.
-     * @throws Exception If there is an issue constructing the query. @AIGeneratedComment.
+     * @throws Exception If there is an issue constructing the query.
+     *
+     * @AIGeneratedComment.
      */
     public DynamicQuery buildQuery() throws Exception
     {
@@ -205,8 +212,9 @@ public abstract class AjaxProcessor
      * method is used to create a search criterion that is applied to all searchable
      * fields in a query, typically used in a global search feature.
      *
-     * @return A Junction object that can be used as a search criterion in
-     *         queries. @AIGeneratedComment.
+     * @return A Junction object that can be used as a search criterion in queries.
+     *
+     * @AIGeneratedComment.
      */
     protected Junction getGlobalSearchCriteria()
     {
@@ -250,7 +258,9 @@ public abstract class AjaxProcessor
      * reads filter parameters from the request and constructs a search criterion to be
      * used in database queries to filter results.
      *
-     * @return A Junction object with the filter criteria. @AIGeneratedComment.
+     * @return A Junction object with the filter criteria.
+     *
+     * @AIGeneratedComment.
      */
     protected Junction getFilterCriteria()
     {
@@ -301,8 +311,9 @@ public abstract class AjaxProcessor
      * This method combines multiple search conditions to create a complex search
      * criterion. It is used when advanced search filters are applied to a query.
      *
-     * @return A Junction object representing the combined search
-     *         criteria. @AIGeneratedComment.
+     * @return A Junction object representing the combined search criteria.
+     *
+     * @AIGeneratedComment.
      */
     protected Junction getAdvancedSearchCriteria()
     {
@@ -370,8 +381,9 @@ public abstract class AjaxProcessor
      * This method is used to sort the results of a query according to the specified
      * column order.
      *
-     * @param query The DynamicQuery to which the column ordering should be
-     *            applied. @AIGeneratedComment.
+     * @param query The DynamicQuery to which the column ordering should be applied.
+     *
+     * @AIGeneratedComment.
      */
     protected void addColumnOrdering(DynamicQuery query)
     {
@@ -408,8 +420,9 @@ public abstract class AjaxProcessor
      * @param sColumns The column names to be used as keys in the JSONObjects.
      * @param items The list of data items to be converted.
      * @return A JSONArray containing the list of data items as JSONObjects.
-     * @throws Exception If any error occurs during the conversion
-     *             process. @AIGeneratedComment.
+     * @throws Exception If any error occurs during the conversion process.
+     *
+     * @AIGeneratedComment.
      */
     protected JSONArray getJSONOArray(List<String> sColumns, List<?> items) throws Exception
     {
@@ -471,7 +484,9 @@ public abstract class AjaxProcessor
      *
      * @param getMethod The Method object representing the method to invoke.
      * @param obj The object on which the method is to be called.
-     * @return The result of the method invocation. @AIGeneratedComment.
+     * @return The result of the method invocation.
+     *
+     * @AIGeneratedComment.
      */
     private Object invokeMethod(Method getMethod, Object obj)
     {
@@ -501,7 +516,9 @@ public abstract class AjaxProcessor
      * on object properties.
      *
      * @param obj The object based on which the checkbox is to be rendered.
-     * @return The HTML markup for the checkbox element as a String. @AIGeneratedComment.
+     * @return The HTML markup for the checkbox element as a String.
+     *
+     * @AIGeneratedComment.
      */
     protected String getCheckBox(Object obj)
             throws IllegalArgumentException, SecurityException, IllegalAccessException, InvocationTargetException, NoSuchMethodException
@@ -520,7 +537,9 @@ public abstract class AjaxProcessor
      * @param obj The object for which the URL is being constructed.
      * @param value The value associated with the object that may influence the URL
      *            construction.
-     * @return The constructed URL as a String. @AIGeneratedComment.
+     * @return The constructed URL as a String.
+     *
+     * @AIGeneratedComment.
      */
     protected String getRenderURL(Object obj, Object value)
             throws IllegalArgumentException, SecurityException, IllegalAccessException, InvocationTargetException, NoSuchMethodException
@@ -545,7 +564,9 @@ public abstract class AjaxProcessor
      * @param searchValue The value to search for.
      * @param searchCondition The condition (e.g., equals, like, etc.) under which the
      *            search is to be performed.
-     * @return The processed value suitable for the search condition. @AIGeneratedComment.
+     * @return The processed value suitable for the search condition.
+     *
+     * @AIGeneratedComment.
      */
     protected Object valueToSearchInternal(String columnName, String searchValue, String searchCondition)
     {
@@ -596,7 +617,9 @@ public abstract class AjaxProcessor
      * the actual database column name.
      *
      * @param column The entity attribute name.
-     * @return The corresponding database column name. @AIGeneratedComment.
+     * @return The corresponding database column name.
+     *
+     * @AIGeneratedComment.
      */
     protected String getColumnName(String column)
     {
@@ -615,7 +638,9 @@ public abstract class AjaxProcessor
      *
      * @param columnFilter The Junction to which the filter will be added.
      * @param entityAttr The attribute of the entity on which the filter will be applied.
-     * @param searchValue The value to be used for filtering. @AIGeneratedComment.
+     * @param searchValue The value to be used for filtering.
+     *
+     * @AIGeneratedComment.
      */
     // Custom Filter for attributes not part of the Model
     protected abstract void addCustomFilter(Junction columnFilter, String entityAttr, String searchValue);
@@ -629,7 +654,9 @@ public abstract class AjaxProcessor
      * @param ja The JSONArray to which the object should be added.
      * @param i The index at which the object should be added.
      * @param entityAttr The attribute of the entity that is being added to the array.
-     * @param obj The object to add to the JSONArray. @AIGeneratedComment.
+     * @param obj The object to add to the JSONArray.
+     *
+     * @AIGeneratedComment.
      */
     // Custom Display value for attributes not part of the Model
     protected abstract void addToJasonArray(JSONArray ja, int i, String entityAttr, Object obj);
@@ -643,7 +670,9 @@ public abstract class AjaxProcessor
      * @param sColumn The column name associated with the value.
      * @param item The item object containing the value.
      * @param value The value to be formatted for display.
-     * @return The formatted display value. @AIGeneratedComment.
+     * @return The formatted display value.
+     *
+     * @AIGeneratedComment.
      */
     // Custom Display value for attributes which are part of the Model
     protected abstract Object valueToDisplay(String sColumn, Object item, Object value);
@@ -656,8 +685,9 @@ public abstract class AjaxProcessor
      *
      * @param column The name of the column to search in.
      * @param searchValue The value to be transformed for searching.
-     * @return The transformed value suitable for use in search
-     *         queries. @AIGeneratedComment.
+     * @return The transformed value suitable for use in search queries.
+     *
+     * @AIGeneratedComment.
      */
     // Custom Filter for attributes which are part of the Model
     protected abstract Object valueToSearch(String column, String searchValue);
@@ -670,8 +700,9 @@ public abstract class AjaxProcessor
      *
      * @param sColumns The list of column names to filter by.
      * @param items The list of item objects to be filtered.
-     * @return A list of filtered item objects based on the column
-     *         criteria. @AIGeneratedComment.
+     * @return A list of filtered item objects based on the column criteria.
+     *
+     * @AIGeneratedComment.
      */
     // Filter the resultset programatically
     protected abstract List<Object> filterResultSet(List<String> sColumns, List<Object> items);

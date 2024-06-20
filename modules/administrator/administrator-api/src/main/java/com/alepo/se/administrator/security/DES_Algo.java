@@ -46,7 +46,9 @@ public class DES_Algo extends EncoderAlgo
      * @param objectType The type of object that determines the configuration of the DES
      *            algorithm.
      * @throws Exception If there is an error during the initialization of the encryption
-     *             parameters. @AIGeneratedComment.
+     *             parameters.
+     *
+     * @AIGeneratedComment.
      */
     public DES_Algo(String objectType) throws Exception
     {
@@ -66,7 +68,9 @@ public class DES_Algo extends EncoderAlgo
      * into an encrypted format.
      *
      * @param plainText The original text that needs to be encrypted.
-     * @return The encrypted string representation of the plaintext. @AIGeneratedComment.
+     * @return The encrypted string representation of the plaintext.
+     *
+     * @AIGeneratedComment.
      */
     public String encrypt(String plainText)
     {
@@ -107,7 +111,9 @@ public class DES_Algo extends EncoderAlgo
      *
      * @param encryptedString The string that was previously encrypted and is to be
      *            decrypted.
-     * @return The decrypted plaintext string. @AIGeneratedComment.
+     * @return The decrypted plaintext string.
+     *
+     * @AIGeneratedComment.
      */
     public String decrypt(String encryptedString)
     {
@@ -138,7 +144,9 @@ public class DES_Algo extends EncoderAlgo
      * @param userDefinedKey The key provided by the user that will be transformed into an
      *            encryption key.
      * @return A byte array representing the encryption key derived from the user-defined
-     *         key. @AIGeneratedComment.
+     *         key.
+     *
+     * @AIGeneratedComment.
      */
     private byte[] getPasswordEncryptionKey(String userDefinedKey)
     {

@@ -43,7 +43,9 @@ public class FilterBy
      * filter criteria set so far, where each key is a column name and each value is the
      * corresponding filter term.
      *
-     * @return The map of current filter criteria. @AIGeneratedComment.
+     * @return The map of current filter criteria.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, String> getMapOfFilters()
     {
@@ -56,8 +58,9 @@ public class FilterBy
      * filters with the new set provided in the map.
      *
      * @param mapOfFilters A map containing key-value pairs where each key is a column
-     *            name and each value is the corresponding filter
-     *            term. @AIGeneratedComment.
+     *            name and each value is the corresponding filter term.
+     *
+     * @AIGeneratedComment.
      */
     public void setMapOfFilters(Map<String, String> mapOfFilters)
     {
@@ -71,8 +74,9 @@ public class FilterBy
      * the filter term.
      *
      * @param filterColumn The column name on which the filter should be applied.
-     * @param filterValue The value to filter by in the specified
-     *            column. @AIGeneratedComment.
+     * @param filterValue The value to filter by in the specified column.
+     *
+     * @AIGeneratedComment.
      */
     public void addFilter(String filterColumn, String filterValue)
     {
@@ -86,7 +90,9 @@ public class FilterBy
      * or be restricted to specific ones.
      *
      * @return A boolean value indicating if the global search is enabled (true) or not
-     *         (false). @AIGeneratedComment.
+     *         (false).
+     *
+     * @AIGeneratedComment.
      */
     public boolean isGlobalSearch()
     {
@@ -99,7 +105,9 @@ public class FilterBy
      * will apply to all searchable fields.
      *
      * @param globalSearch A boolean value indicating whether the search should be global
-     *            (true) or specific (false). @AIGeneratedComment.
+     *            (true) or specific (false).
+     *
+     * @AIGeneratedComment.
      */
     public void setGlobalSearch(boolean globalSearch)
     {

@@ -27,7 +27,9 @@ import org.apache.commons.lang.StringUtils;
  * The CommonUtils class provides a collection of utility methods that can be used
  * throughout the application. As a final class with a private constructor, it is designed
  * to be a utility class without any instances. This class is part of the foundation of
- * the application's utility layer. @AIGeneratedComment.
+ * the application's utility layer.
+ *
+ * @AIGeneratedComment.
  * 
  * @author jitendra.jaware
  */
@@ -58,7 +60,9 @@ public final class CommonUtils
     /**
      * The constructor for CommonUtils is private to prevent external instantiation. This
      * is a key aspect of the Singleton design pattern to ensure control over the creation
-     * of the instance. @AIGeneratedComment.
+     * of the instance.
+     *
+     * @AIGeneratedComment.
      */
     private CommonUtils()
     {
@@ -68,7 +72,9 @@ public final class CommonUtils
      * The CommonUtilsSingletonHelper is a private static inner class that assists in
      * providing thread-safe lazy initialization for the CommonUtils singleton instance.
      * It leverages the classloading mechanism to ensure that the instance is created only
-     * when it is first accessed. @AIGeneratedComment.
+     * when it is first accessed.
+     *
+     * @AIGeneratedComment.
      */
     private static class CommonUtilsSingletonHelper
     {
@@ -76,8 +82,9 @@ public final class CommonUtils
         /**
          * The INSTANCE variable holds the single instance of CommonUtils that is created
          * when the class is loaded. This instance is used to implement the Singleton
-         * design pattern, ensuring that only one instance of CommonUtils is
-         * created. @AIGeneratedComment.
+         * design pattern, ensuring that only one instance of CommonUtils is created.
+         *
+         * @AIGeneratedComment.
          */
         private static final CommonUtils INSTANCE = new CommonUtils();
     }
@@ -88,7 +95,9 @@ public final class CommonUtils
      * is used throughout the application (singleton pattern). This method offers a
      * thread-safe way to access the single instance of CommonUtils.
      *
-     * @return The single, static instance of CommonUtils. @AIGeneratedComment.
+     * @return The single, static instance of CommonUtils.
+     *
+     * @AIGeneratedComment.
      */
     public static CommonUtils getInstance()
     {
@@ -102,7 +111,9 @@ public final class CommonUtils
      * addresses before processing them further.
      *
      * @param ipAddress the string representation of the IP address to evaluate.
-     * @return A string indicating the type of the IP address. @AIGeneratedComment.
+     * @return A string indicating the type of the IP address.
+     *
+     * @AIGeneratedComment.
      */
     public String getIpAddressType(String ipAddress)
     {
@@ -126,8 +137,9 @@ public final class CommonUtils
      * useful for operations that require the IP address to be in a numerical format.
      *
      * @param ipadreess1 the string representation of the IP address to convert.
-     * @return The integer representation of the IP address as a long
-     *         integer. @AIGeneratedComment.
+     * @return The integer representation of the IP address as a long integer.
+     *
+     * @AIGeneratedComment.
      */
     public long convertStringIntoInt(String ipadreess1)
     {
@@ -163,7 +175,9 @@ public final class CommonUtils
      * type.
      *
      * @param ipaddress the numerical representation of the IP address to convert.
-     * @return The string representation of the IP address. @AIGeneratedComment.
+     * @return The string representation of the IP address.
+     *
+     * @AIGeneratedComment.
      */
     public String convertIpToString(long ipaddress)
     {
@@ -198,7 +212,9 @@ public final class CommonUtils
      * display or network communication purposes.
      *
      * @param ipaddress the numerical representation of the IP address to convert.
-     * @return The string representation of the IP address. @AIGeneratedComment.
+     * @return The string representation of the IP address.
+     *
+     * @AIGeneratedComment.
      */
     public String convertIpToString(Long ipaddress)
     {
@@ -216,8 +232,9 @@ public final class CommonUtils
      * sortable, and comparable format.
      *
      * @param ipadreess1 the string representation of the IP address to convert.
-     * @return The numerical representation of the IP address as a long
-     *         integer. @AIGeneratedComment.
+     * @return The numerical representation of the IP address as a long integer.
+     *
+     * @AIGeneratedComment.
      */
     public long convertIpIntoLong(String ipadreess1)
     {
@@ -256,7 +273,9 @@ public final class CommonUtils
      *
      * @param inputMap the map with object values to convert.
      * @return A new map with string values obtained by calling toString on the original
-     *         object values. @AIGeneratedComment.
+     *         object values.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, String> getStringStringMap(Map<String, Object> inputMap)
     {
@@ -291,7 +310,9 @@ public final class CommonUtils
      *
      * @param inputMap the map with string array values to be converted.
      * @return A new map where each key is associated with the first element of the
-     *         corresponding string array. @AIGeneratedComment.
+     *         corresponding string array.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, String> convertStringArrayTOString(Map<String, String[]> inputMap)
     {
@@ -321,8 +342,9 @@ public final class CommonUtils
      * display.
      *
      * @param inputMap the map with object values to convert.
-     * @return A new map with string representations of the original object
-     *         values. @AIGeneratedComment.
+     * @return A new map with string representations of the original object values.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, String> convertObjectMapTOStringMap(Map<String, Object> inputMap)
     {
@@ -349,7 +371,9 @@ public final class CommonUtils
      *
      * @param inputMap the map with string array values to be converted.
      * @return A new map with the same keys but with the first element of each array as
-     *         the value. @AIGeneratedComment.
+     *         the value.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, String> convertMapForFileUpload(Map<String, String[]> inputMap)
     {
@@ -375,8 +399,9 @@ public final class CommonUtils
      * MB, KB) based on the size of the input and formats the result to a string.
      *
      * @param total the number of bytes to convert.
-     * @return A formatted string representing the input bytes in GB, MB, or
-     *         KB. @AIGeneratedComment.
+     * @return A formatted string representing the input bytes in GB, MB, or KB.
+     *
+     * @AIGeneratedComment.
      */
     public String convertBytesToGB_MB_KB(double total)
     {
@@ -411,7 +436,9 @@ public final class CommonUtils
      * 
      * @param seconds The time duration in seconds to convert.
      * @return A formatted string representing the time duration in days, hours, and
-     *         minutes. @AIGeneratedComment.
+     *         minutes.
+     *
+     * @AIGeneratedComment.
      */
     public String convertSecondsToDays_Hrs_Min(double seconds)
     {
@@ -449,8 +476,9 @@ public final class CommonUtils
      * etc. It may involve checking user preferences, system settings, or application
      * defaults.
      * 
-     * @return The Locale object representing the user's locale
-     *         settings. @AIGeneratedComment.
+     * @return The Locale object representing the user's locale settings.
+     *
+     * @AIGeneratedComment.
      */
     public static Locale getUserLocale()
     {
@@ -477,7 +505,9 @@ public final class CommonUtils
      * @param min The lower bound of the range.
      * @param max The upper bound of the range.
      * @return An integer representing the randomly generated number within the specified
-     *         range. @AIGeneratedComment.
+     *         range.
+     *
+     * @AIGeneratedComment.
      */
     public static int getRandomNumberInRange(int min, int max)
     {
@@ -492,8 +522,9 @@ public final class CommonUtils
      * the user in a more understandable form, such as "2 minutes".
      * 
      * @param otpExpiry The OTP expiry time in seconds.
-     * @return A string representing the human-readable time format for the OTP
-     *         expiry. @AIGeneratedComment.
+     * @return A string representing the human-readable time format for the OTP expiry.
+     *
+     * @AIGeneratedComment.
      */
     public static String convertTimeFormate(int otpExpiry)
     {
@@ -518,7 +549,9 @@ public final class CommonUtils
      * criteria. The parameter may dictate the complexity of the pattern returned.
      * 
      * @param parameter A string that specifies the type of password pattern to retrieve.
-     * @return The regex pattern for password validation as a string. @AIGeneratedComment.
+     * @return The regex pattern for password validation as a string.
+     *
+     * @AIGeneratedComment.
      */
     public String getPasswordPattern(String parameter)
     {
@@ -534,7 +567,9 @@ public final class CommonUtils
      * conform to IP address standards.
      * 
      * @param ip The IP address in string form to validate.
-     * @return true if the IP address is valid, false otherwise. @AIGeneratedComment.
+     * @return true if the IP address is valid, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean validIP(String ip)
     {
@@ -572,8 +607,9 @@ public final class CommonUtils
      * omitting the final octet. It checks the first three octets for correctness.
      * 
      * @param ip The IP address in string form to validate.
-     * @return true if the IP address is valid with three octets, false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if the IP address is valid with three octets, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     // AAA-818 : Etisalat: GET Online Session based on UserIp(3 OCTETS)
     public static boolean valid3OctetIP(String ip)
@@ -612,7 +648,9 @@ public final class CommonUtils
      * contain only digits and potentially a decimal point.
      * 
      * @param input The string input to validate as a number.
-     * @return true if the input is a valid number, false otherwise. @AIGeneratedComment.
+     * @return true if the input is a valid number, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isVallidNumber(String input)
     {
@@ -637,7 +675,9 @@ public final class CommonUtils
      * 
      * @param ipadreess1 The IPv4 address in dotted-decimal notation (e.g.,
      *            "192.168.1.1").
-     * @return The long integer representation of the IPv4 address. @AIGeneratedComment.
+     * @return The long integer representation of the IPv4 address.
+     *
+     * @AIGeneratedComment.
      */
     public long ipToLong(String ipadreess1)
     {
@@ -679,7 +719,9 @@ public final class CommonUtils
      * maintain consistency.
      * 
      * @return The string representing the RPT file extension, including the leading dot
-     *         (e.g., ".rpt"). @AIGeneratedComment.
+     *         (e.g., ".rpt").
+     *
+     * @AIGeneratedComment.
      */
     public static String getRPTFileExtension()
     {

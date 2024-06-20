@@ -48,7 +48,9 @@ public class OperationLimitsLocalServiceImpl extends OperationLimitsLocalService
      * system's event index, which is a precursor to many operation-related tasks.
      *
      * @param operationsEventIndex The index of the operations event to check.
-     * @return true if the operation exists, false otherwise. @AIGeneratedComment.
+     * @return true if the operation exists, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isOperationExist(long operationsEventIndex)
     {
@@ -74,8 +76,9 @@ public class OperationLimitsLocalServiceImpl extends OperationLimitsLocalService
      *
      * @param operationsEventIndex The index of the operations event.
      * @param roleId The role ID to check the configuration against.
-     * @return true if a matching configuration exists, false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if a matching configuration exists, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isConfigurationExistForEventAndRoleId(long operationsEventIndex, long roleId)
     {
@@ -101,8 +104,9 @@ public class OperationLimitsLocalServiceImpl extends OperationLimitsLocalService
      *
      * @param operationsEventIndex The index of the operations event.
      * @param applyLimitFor The limit type to check for.
-     * @return true if a matching configuration exists, false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if a matching configuration exists, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isConfigurationExistForLimitTypeAndEvent(long operationsEventIndex, int applyLimitFor)
     {
@@ -130,8 +134,9 @@ public class OperationLimitsLocalServiceImpl extends OperationLimitsLocalService
      *            constant.
      * @return A list of OperationLimits objects that match the event index and limit
      *         type.
-     * @throws SystemException If there's an issue accessing the data
-     *             source. @AIGeneratedComment.
+     * @throws SystemException If there's an issue accessing the data source.
+     *
+     * @AIGeneratedComment.
      */
     public List<OperationLimits> getListByEventAndLimitType(long operationsEventIndex, int applyLimitFor) throws SystemException
     {
@@ -152,8 +157,9 @@ public class OperationLimitsLocalServiceImpl extends OperationLimitsLocalService
      * @param operationsEventIndex The index of the operations event.
      * @param roleId The ID of the role to filter the operation limits by.
      * @return A list of OperationLimits objects that match the event index and role ID.
-     * @throws SystemException If there's an issue accessing the data
-     *             source. @AIGeneratedComment.
+     * @throws SystemException If there's an issue accessing the data source.
+     *
+     * @AIGeneratedComment.
      */
     public List<OperationLimits> getListByEventAndRoleId(long operationsEventIndex, long roleId) throws SystemException
     {

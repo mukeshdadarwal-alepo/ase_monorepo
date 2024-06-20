@@ -35,8 +35,9 @@ public class GenericAjaxProcessor extends AjaxProcessor
      * class-specific configurations.
      *
      * @param request The HttpServletRequest object containing the request details.
-     * @param className The class type that this processor will
-     *            handle. @AIGeneratedComment.
+     * @param className The class type that this processor will handle.
+     *
+     * @AIGeneratedComment.
      */
     public GenericAjaxProcessor(HttpServletRequest request, Class<?> className)
     {
@@ -51,7 +52,9 @@ public class GenericAjaxProcessor extends AjaxProcessor
      *
      * @param sColumns The columns to be used for filtering the result set.
      * @param items The list of items to be filtered.
-     * @return A list of filtered and/or transformed items. @AIGeneratedComment.
+     * @return A list of filtered and/or transformed items.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected List<Object> filterResultSet(List<String> sColumns, List<Object> items)
@@ -70,7 +73,9 @@ public class GenericAjaxProcessor extends AjaxProcessor
      * @param i The index at which the object should be inserted.
      * @param entityAttr The attribute of the entity that is being added to the JSON
      *            array.
-     * @param obj The object to add to the JSONArray. @AIGeneratedComment.
+     * @param obj The object to add to the JSONArray.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected void addToJasonArray(JSONArray ja, int i, String entityAttr, Object obj)
@@ -94,8 +99,9 @@ public class GenericAjaxProcessor extends AjaxProcessor
      *
      * @param column The name of the column to search.
      * @param searchValue The value to be converted for the search.
-     * @return The converted value appropriate for searching the specified
-     *         column. @AIGeneratedComment.
+     * @return The converted value appropriate for searching the specified column.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected Object valueToSearch(String column, String searchValue)
@@ -126,7 +132,9 @@ public class GenericAjaxProcessor extends AjaxProcessor
      *
      * @param columnFilter The Junction to which the custom filter will be added.
      * @param entityAttr The attribute of the entity on which the filter is to be applied.
-     * @param searchValue The value to be used for filtering. @AIGeneratedComment.
+     * @param searchValue The value to be used for filtering.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected void addCustomFilter(Junction columnFilter, String entityAttr, String searchValue)
@@ -142,7 +150,9 @@ public class GenericAjaxProcessor extends AjaxProcessor
      * @param sColumn The name of the column that is being displayed.
      * @param item The item from which the value is sourced.
      * @param value The original value to be formatted for display.
-     * @return The formatted value suitable for display to the user. @AIGeneratedComment.
+     * @return The formatted value suitable for display to the user.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected Object valueToDisplay(String sColumn, Object item, Object value)

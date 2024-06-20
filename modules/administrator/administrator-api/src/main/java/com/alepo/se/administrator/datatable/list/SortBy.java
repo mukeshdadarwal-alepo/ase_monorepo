@@ -43,7 +43,9 @@ public class SortBy
      * corresponding sort order. This is useful for applying these sorting criteria to a
      * collection of items.
      *
-     * @return A map of field names to their sort orders. @AIGeneratedComment.
+     * @return A map of field names to their sort orders.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, SortOrder> getSortBys()
     {
@@ -56,8 +58,9 @@ public class SortBy
      * This method allows for adding just a field name to the list of sorting criteria,
      * using a default sort order, typically ascending.
      *
-     * @param sortBy The field name to sort by, with a default sort order
-     *            applied. @AIGeneratedComment.
+     * @param sortBy The field name to sort by, with a default sort order applied.
+     *
+     * @AIGeneratedComment.
      */
     public void addSort(String sortBy)
     {
@@ -71,8 +74,9 @@ public class SortBy
      * list of criteria used for sorting a collection of items.
      *
      * @param sortBy The field name to sort by.
-     * @param sortOrder The order (ascending or descending) to apply to the sort
-     *            field. @AIGeneratedComment.
+     * @param sortOrder The order (ascending or descending) to apply to the sort field.
+     *
+     * @AIGeneratedComment.
      */
     public void addSort(String sortBy, SortOrder sortOrder)
     {

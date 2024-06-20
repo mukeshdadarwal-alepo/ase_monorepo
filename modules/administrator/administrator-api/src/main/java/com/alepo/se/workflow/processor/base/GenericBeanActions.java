@@ -35,8 +35,9 @@ public class GenericBeanActions extends RequestProcessorAbstract
      * of performing actions on generic beans. The constructor may throw an Exception if
      * the initialization encounters problems.
      *
-     * @throws Exception if there is an issue during the initialization
-     *             process. @AIGeneratedComment.
+     * @throws Exception if there is an issue during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public GenericBeanActions() throws Exception
     {
@@ -51,8 +52,9 @@ public class GenericBeanActions extends RequestProcessorAbstract
      *
      * @param entityClassName The name of the entity class this instance is associated
      *            with.
-     * @throws Exception if there is an issue during the initialization
-     *             process. @AIGeneratedComment.
+     * @throws Exception if there is an issue during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public GenericBeanActions(String entityClassName) throws Exception
     {
@@ -67,8 +69,9 @@ public class GenericBeanActions extends RequestProcessorAbstract
      *
      * @param ctx The DelegateContext containing environmental data and services for
      *            request processing.
-     * @return A DelegateResponse object representing the outcome of the
-     *         processing. @AIGeneratedComment.
+     * @return A DelegateResponse object representing the outcome of the processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -130,8 +133,9 @@ public class GenericBeanActions extends RequestProcessorAbstract
      *            resources.
      * @param entity The class type of the entity to be created.
      * @return A DelegateResponse encapsulating the result of the creation operation.
-     * @throws Exception if there are any issues executing the create
-     *             operation. @AIGeneratedComment.
+     * @throws Exception if there are any issues executing the create operation.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws Exception
     {
@@ -164,8 +168,9 @@ public class GenericBeanActions extends RequestProcessorAbstract
      *            operation.
      * @param entity The class type of the entity to update.
      * @return A DelegateResponse with the outcome of the update process.
-     * @throws Exception if an error occurs during the update
-     *             process. @AIGeneratedComment.
+     * @throws Exception if an error occurs during the update process.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse processUpdate(DelegateContext ctx, Class<?> entity) throws Exception
     {
@@ -206,8 +211,9 @@ public class GenericBeanActions extends RequestProcessorAbstract
      * @param ctx The context of the delegate containing environmental data and services.
      * @param entity The class type of the entity to be deleted.
      * @return A DelegateResponse object containing the result of the delete operation.
-     * @throws Exception if there is a problem executing the delete
-     *             operation. @AIGeneratedComment.
+     * @throws Exception if there is a problem executing the delete operation.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse processDelete(DelegateContext ctx, Class<?> entity) throws Exception
     {

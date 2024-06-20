@@ -50,8 +50,8 @@ public class PipelineImportHelper
      * Constructor for the PipelineImportHelper class. This constructor initializes a new
      * instance of the PipelineImportHelper, setting up any necessary internal structures
      * or variables needed for the import process.
-     *
-     * @AIGeneratedComment.
+ *
+ * @AIGeneratedComment.
      */
     public PipelineImportHelper()
     {
@@ -64,8 +64,8 @@ public class PipelineImportHelper
      * is responsible for reading from an external source or file and importing the
      * pipeline data into the application's context, ensuring that the pipeline is
      * correctly configured and ready to be executed.
-     *
-     * @AIGeneratedComment.
+ *
+ * @AIGeneratedComment.
      */
     public void importPipeline()
     {
@@ -163,7 +163,9 @@ public class PipelineImportHelper
      * used.
      *
      * @return The folder path as a String where pipeline export files should be
-     *         stored. @AIGeneratedComment.
+     *         stored. 
+ *
+ * @AIGeneratedComment.
      */
     private String getDBSpecificPipelineExportFolder()
     {
@@ -186,8 +188,8 @@ public class PipelineImportHelper
      * for pipeline operations. This method might involve tasks such as loading
      * configuration parameters, setting up connections, or ensuring that the environment
      * is ready for pipeline processing.
-     *
-     * @AIGeneratedComment.
+ *
+ * @AIGeneratedComment.
      */
     public void initializePipeline()
     {

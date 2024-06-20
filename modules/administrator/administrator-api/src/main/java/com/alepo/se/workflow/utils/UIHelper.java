@@ -77,7 +77,9 @@ public final class UIHelper
      *            object.
      * @param clas The class type of the object to be retrieved.
      * @throws AlepoCustomException if there is an error during object retrieval or field
-     *             population. @AIGeneratedComment.
+     *             population.
+     *
+     * @AIGeneratedComment.
      */
     public static Object getObject(PortletRequest portletRequest, Class<?> clas) throws AlepoCustomException
     {
@@ -93,7 +95,9 @@ public final class UIHelper
      * @param propertyMap The map containing the properties to populate the object.
      * @param clas The class type of the object to be retrieved.
      * @throws AlepoCustomException if there is an error during object retrieval or field
-     *             population. @AIGeneratedComment.
+     *             population.
+     *
+     * @AIGeneratedComment.
      */
     public static Object getObject(Map<String, Object> propertyMap, Class<?> clas) throws AlepoCustomException
     {
@@ -152,7 +156,9 @@ public final class UIHelper
      * @param propertyMap A map containing the properties to set on the object's fields.
      * @param clas The class type of the object to be created and populated.
      * @throws AlepoCustomException if there is an error during object creation or field
-     *             population. @AIGeneratedComment.
+     *             population.
+     *
+     * @AIGeneratedComment.
      */
     public static Object getObjectByType(Map<String, Object> propertyMap, Class<?> clas) throws AlepoCustomException
     {
@@ -178,7 +184,9 @@ public final class UIHelper
      * @param object The object on which the setter method is to be invoked.
      * @param values The string containing the value to be set on the object's field.
      * @throws AlepoCustomException if there is any error during the method invocation or
-     *             type conversion. @AIGeneratedComment.
+     *             type conversion.
+     *
+     * @AIGeneratedComment.
      */
     private static void setObject(String type, Method method, Object object, String values) throws AlepoCustomException
     {
@@ -196,7 +204,9 @@ public final class UIHelper
      *            object.
      * @param clas The class type of the object to be retrieved.
      * @throws AlepoCustomException if there is an error during object retrieval or field
-     *             population. @AIGeneratedComment.
+     *             population.
+     *
+     * @AIGeneratedComment.
      */
     public static Object getObject(HttpServletRequest httpRequest, Class clas) throws AlepoCustomException
     {
@@ -244,7 +254,9 @@ public final class UIHelper
      * @param values The string array containing the values to be set on the object's
      *            field.
      * @throws AlepoCustomException if there is any error during the method invocation or
-     *             type conversion. @AIGeneratedComment.
+     *             type conversion.
+     *
+     * @AIGeneratedComment.
      */
     private static void setObject(String type, Method method, Object object, String[] values) throws AlepoCustomException
     {
@@ -335,8 +347,9 @@ public final class UIHelper
      *
      * @param values The array of strings representing the values to be included in the
      *            invocation string.
-     * @return A string representing the invocation, constructed from the provided
-     *         values. @AIGeneratedComment.
+     * @return A string representing the invocation, constructed from the provided values.
+     *
+     * @AIGeneratedComment.
      */
     private static String getInvocationStringFromValues(String[] values)
     {
@@ -350,8 +363,9 @@ public final class UIHelper
      *
      * @param destBean The bean into which the properties are to be copied.
      * @param sourceBean The source bean from which the properties are to be copied.
-     * @param copyArgs An array of strings representing the property names to be
-     *            copied. @AIGeneratedComment.
+     * @param copyArgs An array of strings representing the property names to be copied.
+     *
+     * @AIGeneratedComment.
      */
     public static void copyBean(Object destBean, Object sourceBean, String[] copyArgs)
     {
@@ -412,7 +426,9 @@ public final class UIHelper
      * @param sourceBean The source bean from which the properties are to be copied.
      * @param fieldName The field name that is to be copied.
      * @param blankValueCheck If true, blank values are not copied over to the destination
-     *            bean. @AIGeneratedComment.
+     *            bean.
+     *
+     * @AIGeneratedComment.
      */
     private static void setBeanProperties(Object destBean, Object sourceBean, String fieldName, boolean blankValueCheck)
             throws IllegalAccessException, InvocationTargetException, NoSuchMethodException, AlepoCustomException
@@ -463,7 +479,9 @@ public final class UIHelper
      * @param destBean The bean into which the value is to be copied.
      * @param sourceFieldName The name of the source field.
      * @param sourceFieldValue The value to be copied into the destination bean's
-     *            property. @AIGeneratedComment.
+     *            property.
+     *
+     * @AIGeneratedComment.
      */
     public static void copyFieldIntoBean(Object destBean, String sourceFieldName, String sourceFieldValue)
     {
@@ -503,7 +521,9 @@ public final class UIHelper
      * @param destBean The target bean onto which properties should be copied.
      * @param sourceBean The source bean from which properties are to be copied.
      * @param portletRequest The PortletRequest containing form data.
-     * @throws Exception If the copying process fails. @AIGeneratedComment.
+     * @throws Exception If the copying process fails.
+     *
+     * @AIGeneratedComment.
      */
     public static void copyBean(Object destBean, Object sourceBean, PortletRequest portletRequest) throws Exception
     {
@@ -520,7 +540,9 @@ public final class UIHelper
      * @param destBean The target bean onto which properties should be copied.
      * @param sourceBean The source bean from which properties are to be copied.
      * @param httpRequest The HttpServletRequest containing form data.
-     * @throws Exception If the copying process fails. @AIGeneratedComment.
+     * @throws Exception If the copying process fails.
+     *
+     * @AIGeneratedComment.
      */
     public static void copyBean(Object destBean, Object sourceBean, HttpServletRequest httpRequest) throws Exception
     {
@@ -538,7 +560,9 @@ public final class UIHelper
      * @param httpReq The HttpServletRequest containing form data.
      * @param entityNameArg The entity name argument that may be used to filter the
      *            properties to be copied.
-     * @throws Exception If the copying process fails. @AIGeneratedComment.
+     * @throws Exception If the copying process fails.
+     *
+     * @AIGeneratedComment.
      */
     public static void copyBean(Object destBean, Object sourceBean, HttpServletRequest httpReq, String entityNameArg) throws Exception
     {
@@ -580,7 +604,9 @@ public final class UIHelper
      * @param obj The object from which to retrieve the value.
      * @param field The name of the field whose value is to be retrieved.
      * @return The string value of the field, or null if the field is not accessible or
-     *         value is not a string. @AIGeneratedComment.
+     *         value is not a string.
+     *
+     * @AIGeneratedComment.
      */
     public static String getValue(Object obj, String field)
     {
@@ -596,7 +622,9 @@ public final class UIHelper
      * @param field The name of the field whose value is to be retrieved.
      * @param castToString If true, the value is cast to a String before returning.
      * @return The value of the field, possibly cast to a string, or null if the field is
-     *         not accessible. @AIGeneratedComment.
+     *         not accessible.
+     *
+     * @AIGeneratedComment.
      */
     public static Object getValue(Object obj, String field, boolean castToString)
     {
@@ -610,7 +638,9 @@ public final class UIHelper
      *
      * @param str The input string whose first character is to be converted to uppercase.
      * @return A string with the first character converted to uppercase, or the original
-     *         string if it is empty or null. @AIGeneratedComment.
+     *         string if it is empty or null.
+     *
+     * @AIGeneratedComment.
      */
     public static String firstCharectorToUpper(String str)
     {
@@ -628,8 +658,9 @@ public final class UIHelper
      * or variable names.
      *
      * @param str The String whose first character is to be converted to lowercase.
-     * @return The String with its first character converted to
-     *         lowercase. @AIGeneratedComment.
+     * @return The String with its first character converted to lowercase.
+     *
+     * @AIGeneratedComment.
      */
     public static String firstCharectorToLower(String str)
     {
@@ -649,7 +680,9 @@ public final class UIHelper
      *
      * @param obj The object from which to retrieve getter methods.
      * @return A Map of method names to Method objects for all getter methods of the
-     *         object. @AIGeneratedComment.
+     *         object.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, Method> getGetterMethodsFromObject(Object obj)
     {
@@ -677,7 +710,9 @@ public final class UIHelper
      * @param methodNameNotContains The substring that should not be contained in the
      *            method names.
      * @return A Map of method names to Method objects, excluding methods with the
-     *         specified substring in their names. @AIGeneratedComment.
+     *         specified substring in their names.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, Method> getGetterMethodsFromObject(Object obj, String methodNameNotContains)
     {
@@ -708,8 +743,9 @@ public final class UIHelper
      * @param clas The Class object from which to retrieve the method.
      * @param coulmnName The name of the column/property whose getter method is to be
      *            retrieved.
-     * @return The Method object corresponding to the getter of the specified
-     *         property. @AIGeneratedComment.
+     * @return The Method object corresponding to the getter of the specified property.
+     *
+     * @AIGeneratedComment.
      */
     public static Method getMethod(Class<?> clas, String coulmnName)
     {
@@ -738,8 +774,9 @@ public final class UIHelper
      *            invoked.
      * @param castToString Flag to determine whether to cast the result to a String or
      *            return the Object.
-     * @return The value returned by the getter method, either as an Object or a
-     *         String. @AIGeneratedComment.
+     * @return The value returned by the getter method, either as an Object or a String.
+     *
+     * @AIGeneratedComment.
      */
     public static Object invokeMethod(Object obj, String coulmnName, boolean castToString)
     {
@@ -784,7 +821,9 @@ public final class UIHelper
      * @param obj The object on which to invoke the getter method.
      * @param coulmnName The name of the column/property whose getter method is to be
      *            invoked.
-     * @return The value returned by the getter method, as a String. @AIGeneratedComment.
+     * @return The value returned by the getter method, as a String.
+     *
+     * @AIGeneratedComment.
      */
     public static String invokeMethod(Object obj, String coulmnName)
     {
@@ -800,8 +839,9 @@ public final class UIHelper
      *
      * @param o The object whose properties are to be extracted.
      * @return A Map representing the properties and values of the object.
-     * @throws Exception If reflection fails to access the
-     *             properties. @AIGeneratedComment.
+     * @throws Exception If reflection fails to access the properties.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, Object> getObjectPropertiesAsMap(Object o) throws Exception
     {
@@ -826,8 +866,9 @@ public final class UIHelper
      * Map.
      *
      * @param entity The object to be serialized to JSONObject.
-     * @return A JSONObject representing the serialized data of the
-     *         entity. @AIGeneratedComment.
+     * @return A JSONObject representing the serialized data of the entity.
+     *
+     * @AIGeneratedComment.
      */
     public static JSONObject getJSONObject(Object entity)
     {
@@ -853,7 +894,9 @@ public final class UIHelper
      * JSON-based communication or storage.
      *
      * @param entity The List object to be converted to JSONObject.
-     * @return A JSONObject containing the serialized List elements. @AIGeneratedComment.
+     * @return A JSONObject containing the serialized List elements.
+     *
+     * @AIGeneratedComment.
      */
     private static JSONObject getJSONObjectFromList(Object entity)
     {
@@ -885,7 +928,9 @@ public final class UIHelper
      * interchange or storage.
      *
      * @param entity The Map object to be converted to JSONObject.
-     * @return A JSONObject representing the Map's data. @AIGeneratedComment.
+     * @return A JSONObject representing the Map's data.
+     *
+     * @AIGeneratedComment.
      */
     private static JSONObject getJSONObjectFromMap(Object entity)
     {
@@ -939,7 +984,9 @@ public final class UIHelper
      * serialize an object to JSON format for communication or storage.
      *
      * @param entityObject The object to be converted to a JSONObject.
-     * @return A JSONObject that represents the entityObject. @AIGeneratedComment.
+     * @return A JSONObject that represents the entityObject.
+     *
+     * @AIGeneratedComment.
      */
     private static JSONObject getEntityJSONObject(Object entityObject)
     {
@@ -1002,7 +1049,9 @@ public final class UIHelper
      * @param request The ActionRequest containing parameters.
      * @param param The name of the parameter to retrieve string values for.
      * @return An array of string values for the specified parameter, or an empty array if
-     *         the parameter is not found. @AIGeneratedComment.
+     *         the parameter is not found.
+     *
+     * @AIGeneratedComment.
      */
     public static String[] getStringValues(ActionRequest request, String param)
     {
@@ -1032,7 +1081,9 @@ public final class UIHelper
      * @param defaultValue The default array of strings to return if the parameter is not
      *            found.
      * @return An array of string values for the specified parameter, or the defaultValue
-     *         if the parameter is not found. @AIGeneratedComment.
+     *         if the parameter is not found.
+     *
+     * @AIGeneratedComment.
      */
     public static String[] getStringValues(ActionRequest request, String param, String[] defaultValue)
     {
@@ -1049,8 +1100,9 @@ public final class UIHelper
      *            null.
      * @param defaultValue The default array of string values to return if the primary
      *            array is null.
-     * @return The parameterValues array if not null; otherwise,
-     *         defaultValue. @AIGeneratedComment.
+     * @return The parameterValues array if not null; otherwise, defaultValue.
+     *
+     * @AIGeneratedComment.
      */
     private static String[] getStringValues(String[] parameterValues, String[] defaultValue)
     {
@@ -1071,7 +1123,9 @@ public final class UIHelper
      * If the input object is null, an empty string is returned instead.
      *
      * @param string The object whose non-null string value is to be obtained.
-     * @return A non-null String representation of the object. @AIGeneratedComment.
+     * @return A non-null String representation of the object.
+     *
+     * @AIGeneratedComment.
      */
     public static String getNonNullStringValue(Object string)
     {
@@ -1086,7 +1140,9 @@ public final class UIHelper
      *
      * @param name The string to be checked.
      * @param checkList The array of strings against which the name will be checked.
-     * @return true if name is present in checkList, false otherwise. @AIGeneratedComment.
+     * @return true if name is present in checkList, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean isInList(String name, String[] checkList)
     {
@@ -1111,7 +1167,9 @@ public final class UIHelper
      * @param keyparamMap The map containing the key-value pairs.
      * @param param The key for which the String array values are to be retrieved.
      * @return An array of String values associated with the key, or an empty array if the
-     *         key is not found. @AIGeneratedComment.
+     *         key is not found.
+     *
+     * @AIGeneratedComment.
      */
     public static String[] getStringValues(Map<String, Object> keyparamMap, String param)
     {
@@ -1145,7 +1203,9 @@ public final class UIHelper
      * further processing.
      *
      * @param obj The POJO to be converted.
-     * @return A Map representing the fields and values of the POJO. @AIGeneratedComment.
+     * @return A Map representing the fields and values of the POJO.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, Object> convertPojoObjectToMap(Object obj)
     {
@@ -1184,8 +1244,9 @@ public final class UIHelper
      * operations.
      *
      * @param methodName The name of the method to check.
-     * @return true if the method is a getter and should be skipped, false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if the method is a getter and should be skipped, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean skipGetterMethods(String methodName)
     {
@@ -1204,8 +1265,9 @@ public final class UIHelper
      * operations.
      *
      * @param methodName The name of the method to check.
-     * @return true if the method is a setter and should be skipped, false
-     *         otherwise. @AIGeneratedComment.
+     * @return true if the method is a setter and should be skipped, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean skipSetterMethods(String methodName)
     {

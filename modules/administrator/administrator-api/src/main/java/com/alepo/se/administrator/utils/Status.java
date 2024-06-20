@@ -26,7 +26,9 @@ public class Status
      * Retrieves the status code of the current status object. The status code is
      * typically used in program logic to handle different statuses.
      *
-     * @return The status code as a long integer. @AIGeneratedComment.
+     * @return The status code as a long integer.
+     *
+     * @AIGeneratedComment.
      */
     public long getStatusCode()
     {
@@ -38,7 +40,9 @@ public class Status
      * Sets the status code for the current status object. This code is typically a
      * numerical value used for programmatically handling specific statuses.
      *
-     * @param statusCode The numerical code representing the status. @AIGeneratedComment.
+     * @param statusCode The numerical code representing the status.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatusCode(long statusCode)
     {
@@ -50,7 +54,9 @@ public class Status
      * Retrieves the status message of the current status object. The status message
      * provides additional context or information regarding the status.
      *
-     * @return The status message as a String. @AIGeneratedComment.
+     * @return The status message as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getStatusMessage()
     {
@@ -62,8 +68,9 @@ public class Status
      * Sets the status message for the current status object. This message provides
      * additional information about the status and can be displayed to the user.
      *
-     * @param statusMessage The descriptive message representing the
-     *            status. @AIGeneratedComment.
+     * @param statusMessage The descriptive message representing the status.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatusMessage(String statusMessage)
     {
@@ -75,7 +82,9 @@ public class Status
      * Retrieves the status key of the current status object. The status key is a unique
      * identifier that can be used for lookups or translations.
      *
-     * @return The status key as a String. @AIGeneratedComment.
+     * @return The status key as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getStatusKey()
     {
@@ -87,7 +96,9 @@ public class Status
      * Sets the status key for the current status object. This key is used to uniquely
      * identify the status and can be used for lookups or translations.
      *
-     * @param statusKey The unique key representing the status. @AIGeneratedComment.
+     * @param statusKey The unique key representing the status.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatusKey(String statusKey)
     {

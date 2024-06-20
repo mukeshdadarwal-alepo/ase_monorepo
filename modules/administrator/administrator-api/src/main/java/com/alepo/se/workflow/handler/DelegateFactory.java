@@ -71,7 +71,9 @@ public class DelegateFactory
      * @return An instance of the requested RequestProcessorAbstract with the specified
      *         parameters.
      * @throws Exception if there is an error during instantiation or if the parameters
-     *             are invalid. @AIGeneratedComment.
+     *             are invalid.
+     *
+     * @AIGeneratedComment.
      */
     public RequestProcessorAbstract getArgumentBasedRequestProcessor(String className, String constParam, String operationName) throws Exception
     {
@@ -124,7 +126,9 @@ public class DelegateFactory
      * @param className The fully qualified name of the class to instantiate.
      * @param operationName The operation that the processor will perform.
      * @return An instance of the requested RequestProcessorAbstract.
-     * @throws Exception if there is an error during instantiation. @AIGeneratedComment.
+     * @throws Exception if there is an error during instantiation.
+     *
+     * @AIGeneratedComment.
      */
     public RequestProcessorAbstract getNoArgumentRequestProcessor(String className, String operationName) throws Exception
     {
@@ -137,7 +141,9 @@ public class DelegateFactory
      * that only one instance of the DelegateFactory is created and used throughout the
      * application, following the singleton design pattern.
      *
-     * @return The single instance of DelegateFactory. @AIGeneratedComment.
+     * @return The single instance of DelegateFactory.
+     *
+     * @AIGeneratedComment.
      */
     public static DelegateFactory getInstance()
     {

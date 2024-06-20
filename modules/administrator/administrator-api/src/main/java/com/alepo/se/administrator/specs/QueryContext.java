@@ -6,15 +6,15 @@ import java.util.Map;
 
 
 /**
- * The QueryContext interface defines the contract for context management in query execution.
+ * The QueryContext interface defines the contract for context management in query
+ * execution.
  *
- * It is used to store and retrieve various parameters and configurations that affect
- * the execution of queries. Implementations of this interface are responsible for
- * providing the mechanisms to manage the lifecycle and the state of the query context.
+ * It is used to store and retrieve various parameters and configurations that affect the
+ * execution of queries. Implementations of this interface are responsible for providing
+ * the mechanisms to manage the lifecycle and the state of the query context.
  *
  * @AIGeneratedComment.
  */
-
 public interface QueryContext
 {
 

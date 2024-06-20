@@ -51,8 +51,9 @@ public class OperationsEventLocalServiceImpl extends OperationsEventLocalService
      * @return The OperationsEvent object corresponding to the given command name.
      * @throws NoSuchOperationsEventException If no OperationsEvent is found for the given
      *             command name.
-     * @throws SystemException If there is a system-level error accessing the
-     *             data. @AIGeneratedComment.
+     * @throws SystemException If there is a system-level error accessing the data.
+     *
+     * @AIGeneratedComment.
      */
     public OperationsEvent getOperationsEvent(String commandName) throws NoSuchOperationsEventException, SystemException
     {
@@ -72,7 +73,9 @@ public class OperationsEventLocalServiceImpl extends OperationsEventLocalService
      * @throws NoSuchOperationsEventException If the operation code provided does not
      *             correspond to any known operation.
      * @throws SystemException If there is a system-level error retrieving the
-     *             information. @AIGeneratedComment.
+     *             information.
+     *
+     * @AIGeneratedComment.
      */
     public String getFieldsToUpdate(String operationCode) throws NoSuchOperationsEventException, SystemException
     {
@@ -92,8 +95,9 @@ public class OperationsEventLocalServiceImpl extends OperationsEventLocalService
      * @throws NoSuchOperationsEventException If the operation code provided does not
      *             correspond to any known operation.
      * @throws SystemException If there is a system-level error accessing the data.
-     * @throws AlepoRollBackException If a rollback occurs due to a transaction
-     *             failure. @AIGeneratedComment.
+     * @throws AlepoRollBackException If a rollback occurs due to a transaction failure.
+     *
+     * @AIGeneratedComment.
      */
     public String getEntityClasses(String operationCode) throws NoSuchOperationsEventException, SystemException, AlepoRollBackException
     {
@@ -116,7 +120,9 @@ public class OperationsEventLocalServiceImpl extends OperationsEventLocalService
      * @param operationsEvent The OperationsEvent object containing the updated fields.
      * @return The updated OperationsEvent object reflecting the changes made.
      * @throws SystemException If there is a system-level error preventing the update
-     *             operation. @AIGeneratedComment.
+     *             operation.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public OperationsEvent updateOperationsEvent(OperationsEvent operationsEvent) throws SystemException

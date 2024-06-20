@@ -50,7 +50,9 @@ public class DelegateProcessorClassFinder
      * tasks or business logic in the application.
      *
      * @return A set of strings containing the fully qualified names of all discovered
-     *         subclasses of DelegateProcessor. @AIGeneratedComment.
+     *         subclasses of DelegateProcessor.
+     *
+     * @AIGeneratedComment.
      */
     public static Set<String> findDelegateProcessorSubclasses()
     {
@@ -84,7 +86,9 @@ public class DelegateProcessorClassFinder
      * specific annotations or extending certain base classes.
      *
      * @return A set of strings representing the fully qualified names of model classes
-     *         found. @AIGeneratedComment.
+     *         found.
+     *
+     * @AIGeneratedComment.
      */
     public static Set<String> findModelClassesByName()
     {

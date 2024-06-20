@@ -49,7 +49,9 @@ public class PipelineWorkflowOperationsUtil
      *
      * @param operationsMap A map of operation names to their JSON representations.
      * @param processAddMap A map of process names to their addresses, used for linking
-     *            operations to processes. @AIGeneratedComment.
+     *            operations to processes.
+     *
+     * @AIGeneratedComment.
      */
     public void importOperations(Map<String, JSONObject> operationsMap, Map<String, String> processAddMap)
     {
@@ -141,8 +143,9 @@ public class PipelineWorkflowOperationsUtil
      *
      * @param operationIndex The index of the operation for which data needs to be
      *            cleaned.
-     * @throws SystemException If there is an issue during the cleanup
-     *             process. @AIGeneratedComment.
+     * @throws SystemException If there is an issue during the cleanup process.
+     *
+     * @AIGeneratedComment.
      */
     public void cleanPipelineOperationsData(long operationIndex) throws SystemException
     {
@@ -177,8 +180,9 @@ public class PipelineWorkflowOperationsUtil
      * across the application, following the Singleton design pattern to manage pipeline
      * workflow operations.
      *
-     * @return The singleton instance of the
-     *         PipelineWorkflowOperationsUtil. @AIGeneratedComment.
+     * @return The singleton instance of the PipelineWorkflowOperationsUtil.
+     *
+     * @AIGeneratedComment.
      */
     public static PipelineWorkflowOperationsUtil getInstance()
     {

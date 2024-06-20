@@ -32,8 +32,9 @@ public class SHA_Algo extends EncoderAlgo
      *
      * @param encryptedText The encrypted string that needs to be decrypted.
      * @return The decrypted plain text.
-     * @throws Exception If an error occurs during the decryption
-     *             process. @AIGeneratedComment.
+     * @throws Exception If an error occurs during the decryption process.
+     *
+     * @AIGeneratedComment.
      */
     public String decrypt(String encryptedText) throws Exception
     {
@@ -59,8 +60,9 @@ public class SHA_Algo extends EncoderAlgo
      * @param nonce A unique token used once to prevent replay attacks.
      * @param created A timestamp string representing the time of creation.
      * @return The encrypted string combining the password, nonce, and timestamp.
-     * @throws Exception If an error occurs during the encryption
-     *             process. @AIGeneratedComment.
+     * @throws Exception If an error occurs during the encryption process.
+     *
+     * @AIGeneratedComment.
      */
     public String encrypt(String password, String nonce, String created) throws Exception
     {
@@ -103,8 +105,9 @@ public class SHA_Algo extends EncoderAlgo
      * instance of SHA_Algo and calling its methods with the necessary parameters.
      *
      * @param args Command-line arguments passed to the application, if any.
-     * @throws Exception If an error occurs during the encryption or decryption
-     *             processes. @AIGeneratedComment.
+     * @throws Exception If an error occurs during the encryption or decryption processes.
+     *
+     * @AIGeneratedComment.
      */
     public static void main(String[] args) throws Exception
     {
@@ -119,8 +122,9 @@ public class SHA_Algo extends EncoderAlgo
      *
      * @param plainText The text to be encrypted.
      * @return The encrypted string representation of the plain text.
-     * @throws Exception If an error occurs during the encryption
-     *             process. @AIGeneratedComment.
+     * @throws Exception If an error occurs during the encryption process.
+     *
+     * @AIGeneratedComment.
      */
     public String encrypt(String plainText) throws Exception
     {
@@ -137,8 +141,9 @@ public class SHA_Algo extends EncoderAlgo
      * @param enteredPassword The plain text password entered by the user.
      * @return true if the entered password matches the encrypted password, false
      *         otherwise.
-     * @throws Exception If an error occurs during the encryption
-     *             process. @AIGeneratedComment.
+     * @throws Exception If an error occurs during the encryption process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public boolean matches(String enteredPassword, String encryptedPassword) throws Exception

@@ -21,8 +21,8 @@ public class AuditTrailThreadObject
      * The internal storage for the audit trail data. It is a linked list where each
      * element is a map that associates an Integer identifier with an object representing
      * the audit information.
-     *
-     * @AIGeneratedComment.
+ *
+ * @AIGeneratedComment.
      */
     private LinkedList<Map<Integer, Object>> list = new LinkedList<>();
 
@@ -31,7 +31,9 @@ public class AuditTrailThreadObject
      * Retrieves the current list of audit trail objects. This method returns a linked
      * list of maps, where each map holds audit trail data keyed by an Integer identifier.
      *
-     * @return The current list of audit trail data. @AIGeneratedComment.
+     * @return The current list of audit trail data. 
+ *
+ * @AIGeneratedComment.
      */
     public LinkedList<Map<Integer, Object>> getList()
     {
@@ -44,7 +46,9 @@ public class AuditTrailThreadObject
      * be used to replace the existing list with a new set of audit trail entries.
      *
      * @param list The linked list containing maps of audit trail
-     *            data. @AIGeneratedComment.
+     *            data. 
+ *
+ * @AIGeneratedComment.
      */
     public void setList(LinkedList<Map<Integer, Object>> list)
     {
@@ -57,7 +61,9 @@ public class AuditTrailThreadObject
      * Integer representing a unique identifier and the value is the object to be audited.
      *
      * @param list The map entry representing the audit trail data to be
-     *            added. @AIGeneratedComment.
+     *            added. 
+ *
+ * @AIGeneratedComment.
      */
     public void add(Map<Integer, Object> list)
     {
@@ -69,8 +75,8 @@ public class AuditTrailThreadObject
      * Clears the list of audit trail objects, removing all entries. This method is
      * typically used when a new audit cycle begins or when the audit data needs to be
      * reset for any reason.
-     *
-     * @AIGeneratedComment.
+ *
+ * @AIGeneratedComment.
      */
     public void clearList()
     {
