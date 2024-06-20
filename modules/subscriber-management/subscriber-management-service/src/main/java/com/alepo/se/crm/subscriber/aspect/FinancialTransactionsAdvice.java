@@ -37,6 +37,7 @@ import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.AfterReturning;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
+import org.aspectj.lang.annotation.Pointcut;
 import org.aspectj.lang.annotation.SuppressAjWarnings;
 
 
@@ -59,8 +60,10 @@ public class FinancialTransactionsAdvice
      * @param jp the jp
      *
      */
-    @AfterReturning(
-            pointcut = "within(com.alepo.se.crm.subscriber.service.impl.*) && execution(* com.alepo.se.crm.subscriber.service.impl.SubscriberLocalServiceImpl.updateSubscriberPaymentBalance(..))")
+    @Pointcut("within(com.alepo.se.crm.subscriber.service.impl.*) && execution(* com.alepo.se.crm.subscriber.service.impl.SubscriberLocalServiceImpl.updateSubscriberPaymentBalance(..))")
+    public void updateSubscriberPaymentBalancePointcut() {}
+    
+    @AfterReturning("updateSubscriberPaymentBalancePointcut()")
     public void addFinancialTransactions(JoinPoint jp) throws AlepoRollBackException
     {
         if (jp.getArgs()[0] instanceof Subscriber)
