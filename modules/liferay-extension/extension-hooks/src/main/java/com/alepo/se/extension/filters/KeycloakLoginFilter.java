@@ -152,11 +152,9 @@ public class KeycloakLoginFilter implements Filter
         }
         catch (Exception e)
         {
-            _log.error("Error in KeycloakLoginFilter: " + e.getMessage(), e);
-        }
-        finally
-        {
+            // Just chaining the filter in case of exception
             filterChain.doFilter(servletRequest, servletResponse);
+            _log.error("Error in KeycloakLoginFilter: " + e.getMessage(), e);
         }
     }
 
