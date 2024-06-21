@@ -122,7 +122,7 @@
 	showSearchColumnPreferences="false">
 	
 	<searchColumnCriterias columnName="eventId">
-		like=Contains,eq=Equals,ne=Not Equals
+		eq=Equals,ne=Not Equals,like=Contains
 	</searchColumnCriterias>
 	
 	<fnrender columnIndex="8">
