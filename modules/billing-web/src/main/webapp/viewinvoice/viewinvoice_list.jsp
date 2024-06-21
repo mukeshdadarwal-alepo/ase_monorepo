@@ -538,14 +538,14 @@ function openInvoicePopUp(billIndex, ele) {
     
     function returnMenu(index) {
         var str = '';
-        str += '<div tabindex="0" style="position: relative; display: inline-block;" onclick="toggleDropdown(this);">';
+        str += '<div class="ml-3" onclick="toggleDropdown(this);">';
         str += '<i id="invoiceActionmenu" class="fa-solid fa-bars"></i>';
-        str += '<ul  class ="context-menu">';
-        str += '<li>';
+        str += '<ul class ="context-menu">';
+        str += '<li class="pb-1">';
         str += '<a href="javascript:;;" onclick="return openInvoicePopUp(' + index + ', this);"><liferay-ui:message key="VIEW_DOWNLOAD" /></a>';
         str += '</li>';
         <% if (isShowable("EmailUserInvoice")) { %>
-        str += '<li>';
+        str += '<li class="pb-1">';
         str += '<a href="javascript:;;" id="sendInvoice" onclick="return sendEmail(' + index + ', this);"><liferay-ui:message key="SEND_EMAIL" /></a>';
         str += '</li>';
         <% } %>

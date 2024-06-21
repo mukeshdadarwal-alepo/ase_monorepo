@@ -233,14 +233,14 @@
   	
 	function returnMenu(index,language) {
 		var str='';
-		str += '<div tabindex="0" style="position: relative; display: inline-block;" onclick="toggleDropdown(this);">';
+		str += '<div class="ml-3" onclick="toggleDropdown(this);">';
         str += '<i id="paymentActionmenu" class="fa-solid fa-bars"></i>';
         str += '<ul class ="context-menu">';
-        str += '<li>';
-		str=str+'<a href="javascript:;;" onclick="return getEditUrl('+index+','+language+',this);"> View/Download</a>';
+        str += '<li class="pb-1">';
+		str=str+'<a href="javascript:;;" onclick="return getEditUrl('+index+','+language+',this);"><liferay-ui:message key="VIEW_DOWNLOAD" /> </a>';
 		str=str+'</li>';
 		<%if(roleBasedAccess.isShowable("EmailPaymentReceipt")){%>
-		str=str+'<li>';
+		str=str+'<li class="pb-1">';
 		str=str+'<a href="javascript:;;" id="sendPaymentReceipt" onclick="return sendEmail('+index+',this);"><liferay-ui:message key="SEND_EMAIL" /></a>';
 		str=str+'</li>';
 		<%}%>
