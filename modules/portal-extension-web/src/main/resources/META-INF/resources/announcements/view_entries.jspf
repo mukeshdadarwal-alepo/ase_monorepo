@@ -69,10 +69,22 @@
 
 <%
 if ((entriesCount == 0) && portletName.equals(AnnouncementsPortletKeys.ALERTS) && !AnnouncementsEntryPermission.contains(permissionChecker, layout, AnnouncementsPortletKeys.ANNOUNCEMENTS_ADMIN, ActionKeys.VIEW)) {
+%>
+<div class="c-mb-4">
+    <liferay-ui:message key="ANNOUNCEMENTS" />
+</div>
+<%
 	renderRequest.setAttribute(WebKeys.PORTLET_CONFIGURATOR_VISIBILITY, Boolean.TRUE);
 }
 %>
 
+<%
+if (entriesCount == 0) {
+%>
+<div class="p-2 text-center">
+    <label><liferay-ui:message key="NO_ENTRIES" /></label>
+</div>
+<% } %>
 <aui:script>
 	function <portlet:namespace />markEntry(entryId) {
 		Liferay.Service(
