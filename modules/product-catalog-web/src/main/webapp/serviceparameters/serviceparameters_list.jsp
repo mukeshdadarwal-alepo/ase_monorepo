@@ -146,7 +146,7 @@ $(document).ready(function() {
 	        {
 	            'data': 'SERVICEOPTIONNAME',
 	            'name': 'table.mapping.SERVICEOPTIONNAME',
-	            'title': '<liferay-ui:message key="mapping_SERVICEOPTIONNAME" />',
+	            'title': '<liferay-ui:message key="mapping_SERVICEOPTIONNAME" />'
 	        }]
 	    });
 	}
