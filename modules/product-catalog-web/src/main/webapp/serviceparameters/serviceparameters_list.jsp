@@ -136,17 +136,17 @@ $(document).ready(function() {
 			'columns': [{
 	            'data': 'PROVISIONINGTARGETNAME',
 	            'name': 'table.mapping.PROVISIONINGTARGETNAME',
-	            'title': 'mapping_PROVISIONINGTARGETNAME'
+	            'title': '<liferay-ui:message key="mapping_PROVISIONINGTARGETNAME" />'
 	        },
 	        {
 	            'data': 'TARGETPARAMETERNAME',
 	            'name': 'table.mapping.TARGETPARAMETERNAME',
-	            'title': 'mapping_TARGETPARAMETERNAME'
+	            'title': '<liferay-ui:message key="mapping_TARGETPARAMETERNAME" />'
 	        },
 	        {
 	            'data': 'SERVICEOPTIONNAME',
 	            'name': 'table.mapping.SERVICEOPTIONNAME',
-	            'title': 'mapping_SERVICEOPTIONNAME',
+	            'title': '<liferay-ui:message key="mapping_SERVICEOPTIONNAME" />'
 	        }]
 	    });
 	}
