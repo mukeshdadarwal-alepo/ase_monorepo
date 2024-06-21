@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.provisioning.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -15,23 +12,35 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class ExternalRestCallProcessor calls out to external systems.
- * 
+ * The FFMRestCallProcessor class, an extension of the RequestProcessorAbstract, is
+ * designed to handle REST API calls. It provides the functionality to process requests
+ * and generate responses suitable for REST-based communication. This class encapsulates
+ * the business logic required to process various types of requests received over HTTP,
+ * making it a crucial component in the server's request handling pipeline.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class FFMRestCallProcessor extends RequestProcessorAbstract
 {
 
-    /**
-     * Instantiates a new external system call processor.
-     *
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
-     */
     private String configurationString = StringPool.BLANK;
 
 
+    /**
+     * Constructs a new FFMRestCallProcessor with the specified configuration parameter.
+     * This constructor initializes the processor with necessary configuration details
+     * which are essential for handling REST calls. It throws an AlepoCustomException if
+     * the configuration is invalid or if an error occurs during initialization.
+     *
+     * @param configurationParam The configuration parameter used to set up the processor.
+     * @throws AlepoCustomException If the initialization fails due to invalid
+     *             configuration or other issues.
+     *
+     * @AIGeneratedComment.
+     */
     public FFMRestCallProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam, false);
@@ -39,12 +48,18 @@ public class FFMRestCallProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes an incoming request and generates a response based on the context
+     * provided. This method is a core part of the request handling lifecycle in the FFM
+     * REST call processor. It takes the context of the request, performs business logic,
+     * accesses necessary resources, and finally constructs a DelegateResponse object
+     * encapsulating the outcome.
+     *
+     * @param ctx The DelegateContext containing request data and environment information.
+     * @return The processed DelegateResponse object representing the result of the
+     *         request handling.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

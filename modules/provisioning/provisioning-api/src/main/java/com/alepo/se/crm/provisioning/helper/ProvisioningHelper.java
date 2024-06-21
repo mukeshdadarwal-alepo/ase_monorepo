@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.provisioning.helper;
 
 import com.alepo.crm.provisioning.client.threadlocal.TokenObjectThreadLocal;
@@ -22,26 +19,38 @@ import java.util.concurrent.ConcurrentHashMap;
 
 
 /**
- * The class ProvisioningHelper provides help for the provisioning operations.
+ * The ProvisioningHelper class provides utility methods to assist with the provisioning
+ * of services in a telecommunications system. It offers functionality to retrieve
+ * provisioning clients and parameters specific to service provisioning targets.
+ *
+ * This class serves as a central point for accessing provisioning-related operations,
+ * ensuring that different parts of the system can perform provisioning tasks consistently
+ * and efficiently.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ProvisioningHelper
 {
 
-    /** The Constant logger. */
     private static final Log logger = LogFactoryUtil.getLog(ProvisioningHelper.class.getName());
 
 
     /**
-     * Returns the provisioning target parameter map based on service.
+     * Fetches a mapping of provisioning target parameters by service index. This method
+     * is typically used to retrieve configuration parameters that are necessary for
+     * provisioning services. The method throws a SystemException if there is an issue
+     * retrieving the parameters.
      *
-     * @param serviceIndex the service index
-     * @return the provisionig target parameter map by service
-     * @throws SystemException the system exception
-     * @throws IllegalArgumentException the illegal argument exception
-     * @throws ClassNotFoundException the class not found exception
-     * @throws IllegalAccessException the illegal access exception
-     * @throws NoSuchMethodException the no such method exception
-     * @throws InvocationTargetException the invocation target exception
+     * @param serviceIndex The index of the service for which to retrieve provisioning
+     *            target parameters.
+     * @return A Map where the key is a Long representing the provisioning target ID, and
+     *         the value is another Map with Long keys representing parameter IDs and
+     *         String values representing parameter values.
+     * @throws SystemException If retrieval of provisioning target parameters fails.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<Long, Map<Long, String>> getProvisionigTargetParameterMapByService(long serviceIndex) throws SystemException,
             IllegalArgumentException, ClassNotFoundException, IllegalAccessException, NoSuchMethodException, InvocationTargetException
@@ -74,6 +83,19 @@ public class ProvisioningHelper
     }
 
 
+    /**
+     * Retrieves an instance of AlepoRESTClient configured for a specific provisioning
+     * target. This method is used to interact with the provisioning system via REST API.
+     * It ensures that the REST client is properly set up with the necessary target
+     * configuration.
+     *
+     * @param provisioningTargets The provisioning target details required to configure
+     *            the REST client.
+     * @return An instance of AlepoRESTClient configured for the given provisioning
+     *         target.
+     *
+     * @AIGeneratedComment.
+     */
     public static AlepoRESTClient getProvisioningRestClient(ProvisioningTargets provisioningTargets)
     {
         AlepoRESTClient alepoRest = null;
@@ -92,14 +114,6 @@ public class ProvisioningHelper
                 // TODO : Change the code for the latest keycloak packages and code
                 // Ratnesh Sachan please check and make necessary changes if any
                 //
-                /*
-                 * try { AccessTokenResponse token =
-                 * KeyCloakUtil.directAuth(provisioningTargets.getWebServiceEndPointUser()
-                 * , provisioningTargets.getWebServiceEndPointPassword());
-                 * TokenObjectThreadLocal.setObject(new TokenThreadObject(token)); } catch
-                 * (IOException | VerificationException e) {
-                 * logger.debug("unable to generate token" + e.getMessage()); }
-                 */
                 //
             }
             alepoRest = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(),

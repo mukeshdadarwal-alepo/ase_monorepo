@@ -11,12 +11,32 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import java.util.stream.Collectors;
 
 
+/**
+ * The ProvisioningCommandExecutor class is responsible for executing provisioning
+ * commands that are essential for setting up or modifying services for customers. It
+ * manages the command execution flow, ensuring that all provisioning activities are
+ * performed in the correct sequence and handling any errors that may occur during the
+ * process.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ProvisioningCommandExecutor
 {
 
     private static Log logger = LogFactoryUtil.getLog(ProvisioningCommandExecutor.class);
 
 
+    /**
+     * Processes the command represented by the statusCode. This method determines the
+     * appropriate action to take based on the statusCode provided, which may involve
+     * invoking different provisioning or error handling procedures.
+     *
+     * @param statusCode The status code that dictates the command processing logic.
+     *
+     * @AIGeneratedComment.
+     */
     public void processCommand(long statusCode)
     {
         ProvisioningCommandThreadObject threadObject = ProvisioningCommandLocalThreadObject.getThreadObject();
@@ -33,9 +53,14 @@ public class ProvisioningCommandExecutor
 
 
     /**
-     * Executes the provisioning.
-     * 
-     * @param threadObject
+     * Executes provisioning commands using the provided threadObject. This method is
+     * responsible for handling the provisioning logic, which includes interpreting the
+     * command, interacting with network elements, and updating the system state
+     * accordingly.
+     *
+     * @param threadObject The object containing provisioning command details and context.
+     *
+     * @AIGeneratedComment.
      */
     public void executeProvisioning(ProvisioningCommandThreadObject threadObject)
     {

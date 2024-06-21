@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.provisioning.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -27,12 +16,44 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * @author Brian Wing Shun Chan
+ * The CorrelationIdsLocalServiceImpl class provides a concrete implementation for
+ * managing correlation IDs within the system. This class extends
+ * CorrelationIdsLocalServiceBaseImpl to provide custom business logic for creating,
+ * updating, and retrieving correlation IDs that are used to track and correlate different
+ * entities across various system components and services.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.provisioning.model.CorrelationIds", service = AopService.class)
 public class CorrelationIdsLocalServiceImpl extends CorrelationIdsLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.provisioning.service.CorrelationIdsLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.provisioning.service.CorrelationIdsLocalServiceUtil</code>.
+     */
 
+    /**
+     * Retrieves a unique transaction index for a given subscription. This method is used
+     * to generate a transaction index that correlates service usage with a specific
+     * subscription. It ensures that each transaction is uniquely identifiable and can be
+     * tracked for billing and auditing purposes.
+     * 
+     * @param subscriptionIndex The index of the subscription for which to generate a
+     *            transaction index.
+     * @return A unique long value representing the transaction index.
+     * @throws SystemException If there is a system-level failure during the index
+     *             retrieval.
+     * @throws AlepoRollBackException If there is a failure that necessitates transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public long getServiceTransactionIndex(long subscriptionIndex) throws SystemException, AlepoRollBackException
     {

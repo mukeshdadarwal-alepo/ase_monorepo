@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.provisioning.util;
 
 import com.alepo.se.crm.pc.model.ServiceParameters;
@@ -28,8 +25,16 @@ import org.json.JSONObject;
 
 
 /**
- * The class TokensProvisioningUtil contains utility methods to manage the provisioning
- * tokens.
+ * The TokensProvisioningUtil class provides static utility methods for managing tokens in
+ * the context of service provisioning.
+ *
+ * It offers methods to retrieve and calculate token objects based on provisioning targets
+ * and service transactions. The class is designed to be used as a helper for provisioning
+ * services, facilitating the token handling required for such operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public final class TokensProvisioningUtil
 {
@@ -37,6 +42,19 @@ public final class TokensProvisioningUtil
     private static Log logger = LogFactoryUtil.getLog(TokensProvisioningUtil.class);
 
 
+    /**
+     * Retrieves a Tokens object for a specific provisioning target index and a single
+     * service transaction. This method is used when tokens are needed for a particular
+     * service transaction during the provisioning process.
+     *
+     * @param provisioningTargetIndex The index of the provisioning target.
+     * @param serviceTransaction The service transaction for which tokens are to be
+     *            retrieved.
+     * @return The Tokens object corresponding to the provided provisioning target index
+     *         and service transaction.
+     *
+     * @AIGeneratedComment.
+     */
     public static Tokens getTokens(long provisioningTargetIndex, ServicesTransactions serviceTransaction)
     {
         try
@@ -59,6 +77,19 @@ public final class TokensProvisioningUtil
     }
 
 
+    /**
+     * Calculates and constructs a Tokens object for a given provisioning target index
+     * based on a map of service transactions. This private method is used internally to
+     * generate token objects that are necessary for the provisioning process, using the
+     * details of service transactions mapped by their identifiers.
+     *
+     * @param provisioningTargetIndex The index of the provisioning target.
+     * @param transactionMap A map of service transaction identifiers to
+     *            ServicesTransactions objects.
+     * @return The calculated Tokens object.
+     *
+     * @AIGeneratedComment.
+     */
     private static Tokens calculateTokenObject(long provisioningTargetIndex, Map<String, ServicesTransactions> transactionMap)
     {
         logger.trace("Services transactions to provision tokens " + transactionMap);
@@ -138,6 +169,18 @@ public final class TokensProvisioningUtil
     }
 
 
+    /**
+     * Checks if a token mapping exists for the given provisioning target index and
+     * service parameter. This method is used to determine if a mapping between a
+     * provisioning target and a service parameter is already defined, which is critical
+     * for avoiding duplicate mappings.
+     *
+     * @param provisioningTargetIndex The index of the provisioning target.
+     * @param serviceParameter The service parameter to check against the token mapping.
+     * @return true if a token mapping exists; false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public static boolean isTokenMappingExist(long provisioningTargetIndex, ServiceParameters serviceParameter)
     {
         boolean mappingExist = false;
@@ -159,6 +202,19 @@ public final class TokensProvisioningUtil
     }
 
 
+    /**
+     * Retrieves a Tokens object based on the provisioning target index and the provided
+     * services transactions update history. This method is typically used to obtain the
+     * necessary tokens for provisioning operations after updates to services transactions
+     * have occurred.
+     *
+     * @param provisioningTargetIndex The index of the provisioning target.
+     * @param servicesTransactionsHistory The history of services transactions updates.
+     * @return The Tokens object corresponding to the given provisioning target index and
+     *         services transactions history.
+     *
+     * @AIGeneratedComment.
+     */
     public static Tokens getTokens(long provisioningTargetIndex, ServicesTransactionsUpdateHistory servicesTransactionsHistory)
     {
         try

@@ -49,9 +49,14 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class ExternalAPIMethodCallFacade calls an external API method facade and interact
- * with multiple interfaces and/or components.
- * 
+ * The PCRFDataRolloverFacade class provides a high-level API to interact with the Policy
+ * and Charging Rules Function (PCRF) system. It is used to manage data rollover
+ * processes, including querying data balances, updating subscriber profiles, and handling
+ * data rollovers.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class PCRFDataRolloverFacade
 {
@@ -62,6 +67,17 @@ public class PCRFDataRolloverFacade
     ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
 
 
+    /**
+     * Constructor for PCRFDataRolloverFacade, initializes the facade with a specific
+     * external system. This constructor throws an exception if the connection to the
+     * external system cannot be established.
+     * 
+     * @param externalSystem The name of the external system to which this facade will
+     *            connect.
+     * @throws AlepoCustomException If the connection to the external system fails.
+     *
+     * @AIGeneratedComment.
+     */
     public PCRFDataRolloverFacade(String externalSystem) throws AlepoCustomException
     {
         try
@@ -78,6 +94,18 @@ public class PCRFDataRolloverFacade
     }
 
 
+    /**
+     * Obtains the remaining data balance for a specific subscriber from the PCRF system.
+     * This method is crucial for checking the data left in a subscriber's account, which
+     * can be used for threshold alerts or top-ups.
+     * 
+     * @param subscriberId The unique identifier of the subscriber whose remaining data
+     *            balance is to be retrieved.
+     * @return The remaining data balance as a string, or null if the subscriberId does
+     *         not exist in the PCRF system.
+     *
+     * @AIGeneratedComment.
+     */
     public String getPCRFDataRemainderValue(String subscriberId)
     {
         boolean carryOverBanks = false;
@@ -126,6 +154,18 @@ public class PCRFDataRolloverFacade
     }
 
 
+    /**
+     * Retrieves the data usage value for a given subscriber from the PCRF system. This
+     * method is typically used to fetch the current data balance or usage of a
+     * subscriber.
+     * 
+     * @param subscriberId The unique identifier of the subscriber whose data usage value
+     *            is to be retrieved.
+     * @return The data usage value as a string, or null if the subscriberId is not found
+     *         in the PCRF system.
+     *
+     * @AIGeneratedComment.
+     */
     public String getPCRFDataValue(String subscriberId)
     {
         logger.debug("getPCRFDataRemainderValue invoked");
@@ -164,6 +204,17 @@ public class PCRFDataRolloverFacade
     }
 
 
+    /**
+     * Retrieves the accumulator values for a subscriber's account. Accumulators are used
+     * to track the usage of various services (e.g., data, minutes) against their limits.
+     * This method is essential for maintaining accurate records of subscriber usage and
+     * for billing purposes.
+     *
+     * @param SubscriberId The unique identifier of the subscriber whose accumulators are
+     *            being retrieved.
+     *
+     * @AIGeneratedComment.
+     */
     public void getAccumulators(String SubscriberId)
     {
         logger.debug("getAccumulators invoked");
@@ -182,6 +233,18 @@ public class PCRFDataRolloverFacade
     }
 
 
+    /**
+     * Checks if the carry-over feature for data banks is enabled for a specific
+     * subscriber. This method determines whether unused data can be carried over to the
+     * next billing period. It is an important part of the billing and policy enforcement
+     * process.
+     *
+     * @param subscriberId The unique identifier of the subscriber to check for the
+     *            carry-over feature.
+     * @return true if carry-over is enabled for the subscriber, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean checkCarryOverBanksFlag(String subscriberId)
     {
         boolean flag = false;
@@ -232,6 +295,16 @@ public class PCRFDataRolloverFacade
     }
 
 
+    /**
+     * Retrieves the previous state of a subscriber's service from a persistent store.
+     * This method is used to fetch the last known state of a subscriber's service for
+     * comparison or auditing purposes.
+     *
+     * @param subscriberIndex The unique index identifying the subscriber in the system.
+     * @return The old state of the subscriber as a string.
+     *
+     * @AIGeneratedComment.
+     */
     private String getOldState(long subscriberIndex)
     {
         String oldState = "Active";
@@ -268,6 +341,16 @@ public class PCRFDataRolloverFacade
     }
 
 
+    /**
+     * Parses a JSONObject and converts it to a string representation. This utility method
+     * is often used to transform JSON data into a format suitable for logging or further
+     * processing.
+     *
+     * @param json The JSONObject to parse.
+     * @return A string representation of the JSON object.
+     *
+     * @AIGeneratedComment.
+     */
     private String parseJsonObject(JSONObject json)
     {
         logger.debug("parseJsonObject invoked");
@@ -305,6 +388,18 @@ public class PCRFDataRolloverFacade
     }
 
 
+    /**
+     * Retrieves the limits for various services and counters from the PCRF system. This
+     * method is used to fetch real-time data on usage limits, such as allowed data
+     * volume, call minutes, etc. It plays a critical role in enforcing policy control and
+     * ensuring subscribers do not exceed their entitlements.
+     *
+     * @param ctx The delegate context providing necessary information for fetching
+     *            limits.
+     * @return A JSONObject containing the limits for the requested services and counters.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject getLimits(DelegateContext ctx)
     {
         logger.debug("getLimits invoked");
@@ -326,6 +421,18 @@ public class PCRFDataRolloverFacade
     }
 
 
+    /**
+     * Updates the remainder value of PCRF data for a specific subscriber. This method is
+     * typically called after a billing cycle or when a subscriber's data balance is
+     * recalculated. It ensures that the PCRF system has the latest data balance remainder
+     * for accurate accounting and billing.
+     *
+     * @param subscriberId The unique identifier of the subscriber whose PCRF data
+     *            remainder value is being updated.
+     * @return A string indicating the success or failure of the update operation.
+     *
+     * @AIGeneratedComment.
+     */
     public String updatePCRFDataRemainderValue(String subscriberId)
     {
         boolean carryOverBanks = false;
@@ -386,6 +493,19 @@ public class PCRFDataRolloverFacade
     }
 
 
+    /**
+     * Updates the data balance for a subscriber in the PCRF system. This method sends a
+     * request to the PCRF to adjust the subscriber's data volume balance. It is used when
+     * changes to the data balance are necessary, such as after a top-up or a deduction.
+     *
+     * @param volumeToUpdate The new data volume to be set for the subscriber.
+     * @param subscriberId The unique identifier of the subscriber whose data balance is
+     *            being updated.
+     * @return A string message indicating the outcome of the balance update operation.
+     * @throws AlepoCustomException If an error occurs while updating the data balance.
+     *
+     * @AIGeneratedComment.
+     */
     public String updatePCRFData(String volumeToUpdate, String subscriberId) throws AlepoCustomException
     {
         String uri = "/accumulators/monthly/credit";
@@ -394,6 +514,21 @@ public class PCRFDataRolloverFacade
     }
 
 
+    /**
+     * Debits a specified volume of data from the PCRF system for a subscriber. This
+     * method communicates with the PCRF to reduce the data balance by the given volume
+     * amount. It is typically used in scenarios where data usage needs to be accounted
+     * for.
+     *
+     * @param volumeToUpdate The volume of data to be debited from the subscriber's
+     *            balance.
+     * @param subscriberId The unique identifier of the subscriber whose data is being
+     *            debited.
+     * @return A confirmation message indicating the success or failure of the operation.
+     * @throws AlepoCustomException If an error occurs during the debit operation.
+     *
+     * @AIGeneratedComment.
+     */
     public String debitPCRFData(String volumeToUpdate, String subscriberId) throws AlepoCustomException
     {
         String uri = "/accumulators/monthly/debit";
@@ -402,6 +537,22 @@ public class PCRFDataRolloverFacade
     }
 
 
+    /**
+     * Executes a PCRF (Policy and Charging Rules Function) API operation for a given
+     * subscriber. This method is responsible for sending a request to the PCRF system to
+     * update the data volume, or perform other specified operations, based on the
+     * provided URI and operation type.
+     *
+     * @param volumeToUpdate The amount of data volume to update in the PCRF system.
+     * @param subscriberId The unique identifier of the subscriber for whom the operation
+     *            is being performed.
+     * @param uri The endpoint URI for the PCRF API operation.
+     * @param operation The type of operation to perform (e.g., 'update', 'delete').
+     * @return The response from the PCRF system as a String.
+     * @throws AlepoCustomException If an error occurs during the API operation.
+     *
+     * @AIGeneratedComment.
+     */
     public String executePCRFAPI(String volumeToUpdate, String subscriberId, String uri, String operation) throws AlepoCustomException
     {
         String status = "Failed";
@@ -429,6 +580,17 @@ public class PCRFDataRolloverFacade
     }
 
 
+    /**
+     * Logs the remainder value for a user's bank. This method is used to record the
+     * remaining balance of a user's data or currency bank after a transaction has been
+     * processed.
+     *
+     * @param remaiderValue The value remaining in the user's bank after a transaction.
+     * @param subscriberIndex The unique identifier for the subscriber whose bank log is
+     *            being updated.
+     *
+     * @AIGeneratedComment.
+     */
     private void logUserBankLog(String remaiderValue, String subscriberIndex)
     {
         try

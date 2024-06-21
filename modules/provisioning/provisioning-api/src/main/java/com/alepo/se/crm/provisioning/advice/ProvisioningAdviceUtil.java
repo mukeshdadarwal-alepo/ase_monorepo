@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.provisioning.advice;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -40,27 +37,44 @@ import org.apache.log4j.MDC;
 
 
 /**
- * The class ProvisioningQueueUtil contains utility methods which stores the command for
- * performing the provisioning queue operation.
+ * Utility class for handling provisioning advice logic.
+ *
+ * This class provides static methods and constants to support the provisioning process.
+ * It includes functionality for validating provisioning parameters, executing
+ * provisioning commands, and managing the provisioning advice workflow.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ProvisioningAdviceUtil
 {
 
-    /** The _log. */
+    /**
+     * A set of keys representing the parameters required for provisioning. This static
+     * set is utilized to quickly identify and validate the necessary parameters for
+     * provisioning operations. It includes keys such as MSISDN, IMSI, etc., which are
+     * commonly used in telecom provisioning systems.
+     *
+     * @AIGeneratedComment.
+     */
     static Log logger = LogFactoryUtil.getLog(ProvisioningAdviceUtil.class);
     private static Set<String> PROVISIONING_PARAMETERS_KEY_SET = new HashSet<>(Arrays.asList("MSISDN", "IMSI", "SIP_URI", "USER_NAI", "PACKAGENAME"));
 
 
-    /** The Constant EXPIRE_SERVICETRANSACTION and ACTIVE_SERVICETRANSACTION. */
     /**
-     * Checks the provisioning for update operation.
-     * 
-     * @param userIndex the user index
-     * @param detailedCompareResult the detailed compare result
-     * @param provisioningTargetIndex the provisioning target index
-     * @param provisioningCommand the provisioning command
-     * @return the list
-     * @throws AlepoCustomException
+     * Checks the provisioning requirements for an update operation on a subscriber. This
+     * method is responsible for ensuring that the update operation adheres to the
+     * provisioning rules. It compares the existing subscriber data with the new data and
+     * determines if provisioning is necessary.
+     *
+     * @param subscriber The subscriber being updated.
+     * @param detailedCompareResult A map containing the detailed comparison of the
+     *            subscriber's existing and new data.
+     * @throws AlepoCustomException If the provisioning check fails or if the update is
+     *             not permissible.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("rawtypes")
     public static void checkProvisioningForUpdateOperation(Subscriber subscriber, Map detailedCompareResult) throws AlepoCustomException
@@ -107,6 +121,16 @@ public class ProvisioningAdviceUtil
     }
 
 
+    /**
+     * Determines whether to skip checks for a given operation. This method encapsulates
+     * the logic to decide if certain checks should be bypassed based on the current
+     * operation context. It is useful for optimizing performance and avoiding unnecessary
+     * validations under specific conditions.
+     *
+     * @return true if checks should be skipped, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private static boolean skipCheckForOperation()
     {
         String operationCode = "";
@@ -120,6 +144,23 @@ public class ProvisioningAdviceUtil
     }
 
 
+    /**
+     * Assists with common service-related provisioning tasks. This method consolidates
+     * various operations such as validating provisioning targets, preparing service
+     * transactions, and executing provisioning commands. It is a central point for
+     * handling exceptions and ensuring the integrity of the provisioning process.
+     *
+     * @param provisioningTargets The targets for provisioning.
+     * @param servicesTransactions The service transactions to be provisioned.
+     * @param provisioningCommand The command to be executed for provisioning.
+     * @param entityMap A map containing entities related to the provisioning.
+     * @throws SystemException If a system-level error occurs during provisioning.
+     * @throws PortalException If there is an issue with the portal during provisioning.
+     * @throws AlepoCustomException If a custom exception specific to Alepo systems is
+     *             encountered.
+     *
+     * @AIGeneratedComment.
+     */
     public static void commonServiceHelper(ProvisioningTargets provisioningTargets, ServicesTransactions servicesTransactions,
             String provisioningCommand, Map<String, Object> entityMap) throws SystemException, PortalException, AlepoCustomException
     {
@@ -129,6 +170,20 @@ public class ProvisioningAdviceUtil
     }
 
 
+    /**
+     * Provides common utility functionality for provisioning operations. This method acts
+     * as a helper to aggregate the necessary data and perform common tasks required
+     * across different provisioning operations, such as setting parameters and preparing
+     * the transaction.
+     *
+     * @param provisioningTargets The targets for provisioning.
+     * @param servicesTransactions The service transactions to be provisioned.
+     * @param provisioningCommand The command to be executed for provisioning.
+     * @param entityMap A map containing entities related to the provisioning.
+     * @param serviceParametersList A list of service parameters to be used.
+     *
+     * @AIGeneratedComment.
+     */
     public static void commonHelper(ProvisioningTargets provisioningTargets, ServicesTransactions servicesTransactions, String provisioningCommand,
             Map<String, Object> entityMap, List<ServiceParameters> serviceParametersList)
             throws SystemException, PortalException, AlepoCustomException
@@ -172,6 +227,15 @@ public class ProvisioningAdviceUtil
     }
 
 
+    /**
+     * Populates subscriber-related data into a map. This method takes a map and fills it
+     * with subscriber data extracted from various sources. It is typically used to
+     * prepare data for further processing or provisioning operations.
+     *
+     * @param entityMap The map to be populated with subscriber data.
+     *
+     * @AIGeneratedComment.
+     */
     private static void populateSubscriberData(Map<String, Object> entityMap)
     {
         try
@@ -188,6 +252,21 @@ public class ProvisioningAdviceUtil
     }
 
 
+    /**
+     * Fetches the Subscriber object if it is not present in the given context. This
+     * method is designed to prevent redundant database queries by checking the context
+     * first. If the subscriber is not in the context, it retrieves the subscriber from
+     * the entityMap.
+     *
+     * @param context The context where the subscriber might have been stored.
+     * @param entityMap The map containing entity data from which the subscriber can be
+     *            retrieved if not in context.
+     * @return The Subscriber object, or null if it is already in the context.
+     * @throws PortalException If there is an error retrieving the subscriber from the
+     *             entity map.
+     *
+     * @AIGeneratedComment.
+     */
     private static Subscriber getSubscriberIfNotExistInContext(DelegateContext context, Map<String, Object> entityMap) throws PortalException
     {
         Subscriber subscriber = (Subscriber) context.getValue(Subscriber.class.getName());
@@ -200,6 +279,20 @@ public class ProvisioningAdviceUtil
     }
 
 
+    /**
+     * Retrieves subscriber details if they are not already present in the context. This
+     * method checks the context for the existence of subscriber details and fetches them
+     * if they are not found. It is used to ensure that the subscriber information is
+     * readily available when needed without redundant fetch operations.
+     *
+     * @param context The delegate context where subscriber details might be stored.
+     * @param subscriber The subscriber whose details are being requested.
+     * @return An object containing the subscriber's details or null if already present in
+     *         context.
+     * @throws PortalException If there is an issue accessing the subscriber's details.
+     *
+     * @AIGeneratedComment.
+     */
     private static Object getSubscriberDetailIfNotExistInContext(DelegateContext context, Subscriber subscriber) throws PortalException
     {
         SubscriberDetail subscriberDetail = (SubscriberDetail) context.getValue(SubscriberDetail.class.getName());
@@ -211,6 +304,17 @@ public class ProvisioningAdviceUtil
     }
 
 
+    /**
+     * Wraps the provisioning advice for service transactions. This method acts as an
+     * intermediary to handle provisioning commands for a given service transaction. It
+     * ensures that the necessary steps are taken before the provisioning command is
+     * executed.
+     *
+     * @param servicesTransactions The service transaction details to be provisioned.
+     * @param provisioningCommand The specific provisioning command to be executed.
+     *
+     * @AIGeneratedComment.
+     */
     public static void serviceTransactionProvisioningAdviceWrapper(ServicesTransactions servicesTransactions, String provisioningCommand)
             throws AlepoCustomException
     {
