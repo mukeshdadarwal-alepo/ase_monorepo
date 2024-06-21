@@ -44,7 +44,7 @@
 
 /***************************/
 .simple-tags {
-	border: 1px solid var(--form-border-inactive) !important;
+	border: 3px solid var(--alepo-nav200) !important;
 	box-sizing: border-box;
 	display: -webkit-box;
 	display: flex;
