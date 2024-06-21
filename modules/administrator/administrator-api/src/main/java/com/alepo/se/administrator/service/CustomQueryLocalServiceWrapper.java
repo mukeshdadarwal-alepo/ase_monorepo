@@ -518,6 +518,26 @@ public class CustomQueryLocalServiceWrapper implements CustomQueryLocalService, 
      * @param filters the filters
      * @param entityMap the entity map
      * @param filterClause the filter clause
+     * @param startIndex the offset for records
+     * @param fetchSize the fetch size
+     * @return the list
+     * @throws SystemException the system exception
+     */
+    @Override
+    public java.util.List<Object> queryResultSet(String customQuery, String[] filters, java.util.Map<String, Class<?>> entityMap,
+            java.util.Map<String, Object> filterClause, int startIndex, int fetchSize) throws com.liferay.portal.kernel.exception.SystemException
+    {
+        return _customQueryLocalService.queryResultSet(customQuery, filters, entityMap, filterClause, startIndex, fetchSize);
+    }
+
+
+    /**
+     * Queries the result set.
+     *
+     * @param customQuery the custom query
+     * @param filters the filters
+     * @param entityMap the entity map
+     * @param filterClause the filter clause
      * @param startIndex the start index
      * @param fetchSize the fetch size
      * @return the list

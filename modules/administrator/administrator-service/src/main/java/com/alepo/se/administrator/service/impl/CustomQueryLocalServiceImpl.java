@@ -170,6 +170,25 @@ public class CustomQueryLocalServiceImpl extends CustomQueryLocalServiceBaseImpl
 
 
     /**
+     * Queries the result set.
+     *
+     * @param customQuery the custom query
+     * @param filters the filters
+     * @param entityMap the entity map
+     * @param filterClause the filter clause
+     * @param startIndex the offset for records
+     * @param fetchSize the fetch size
+     * @return the list
+     * @throws SystemException the system exception
+     */
+    public List<Object> queryResultSet(String customQuery, String[] filters, Map<String, Class<?>> entityMap, Map<String, Object> filterClause,
+            int startIndex, int fetchSize) throws SystemException
+    {
+        return customQueryFinder.queryResultSet(customQuery, filters, entityMap, filterClause, startIndex, fetchSize);
+    }
+
+
+    /**
      * Provides an iterator over the results of a custom query execution, allowing for
      * iteration through a subset of the results defined by startCount and endCount. This
      * method is useful for processing large datasets in a memory-efficient manner. It
