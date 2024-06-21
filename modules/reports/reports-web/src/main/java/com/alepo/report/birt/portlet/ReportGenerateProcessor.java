@@ -44,18 +44,20 @@ public class ReportGenerateProcessor extends RequestProcessorAbstract
         try
         {
             String operationName = ctx.getOperationCode();
-            if ((operationName.equalsIgnoreCase("downloadPayment"))
-                    || (ctx.containsKey("design-file") && ctx.getStringValue("design-file").equalsIgnoreCase("fetchFromSubscriberBillingPolicy")
-                            && ctx.containsKey("billSubscriberIndex")))
+            if(operationName != null)
             {
-                String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
-                if (operationName.equalsIgnoreCase("downloadPayment"))
+                if ((operationName.equalsIgnoreCase("downloadPayment")) || (ctx.containsKey("design-file") && ctx.getStringValue("design-file")
+                        .equalsIgnoreCase("fetchFromSubscriberBillingPolicy") && ctx.containsKey("billSubscriberIndex")))
                 {
-                    getPaymentDesignFile(outputfilePath, ctx);
-                }
-                else
-                {
-                    getDesignFile(outputfilePath, GetterUtil.getLong(ctx.getValue("billSubscriberIndex")), ctx);
+                    String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+                    if (operationName.equalsIgnoreCase("downloadPayment"))
+                    {
+                        getPaymentDesignFile(outputfilePath, ctx);
+                    }
+                    else
+                    {
+                        getDesignFile(outputfilePath, GetterUtil.getLong(ctx.getValue("billSubscriberIndex")), ctx);
+                    }
                 }
             }
             ReportUtil rptAction = ReportUtil.getInstance();
