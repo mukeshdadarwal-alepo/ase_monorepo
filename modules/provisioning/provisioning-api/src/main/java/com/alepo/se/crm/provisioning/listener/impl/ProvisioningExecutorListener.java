@@ -38,7 +38,6 @@ public class ProvisioningExecutorListener implements DelegatePostOperationListen
     private DelegateHandlerService _delegateHandlerService;
 
 
-    @Activate
     /**
      * Activates the provisioning executor listener within the OSGi bundle context.
      *
@@ -50,6 +49,7 @@ public class ProvisioningExecutorListener implements DelegatePostOperationListen
      *
      * @AIGeneratedComment.
      */
+    @Activate
     @Modified
     protected void activate(BundleContext bundleContext)
     {
