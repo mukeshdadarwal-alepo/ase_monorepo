@@ -50,6 +50,7 @@ import org.apache.log4j.MDC;
 public class ProvisioningAdviceUtil
 {
 
+    static Log logger = LogFactoryUtil.getLog(ProvisioningAdviceUtil.class);
     /**
      * A set of keys representing the parameters required for provisioning. This static
      * set is utilized to quickly identify and validate the necessary parameters for
@@ -58,7 +59,6 @@ public class ProvisioningAdviceUtil
      *
      * @AIGeneratedComment.
      */
-    static Log logger = LogFactoryUtil.getLog(ProvisioningAdviceUtil.class);
     private static Set<String> PROVISIONING_PARAMETERS_KEY_SET = new HashSet<>(Arrays.asList("MSISDN", "IMSI", "SIP_URI", "USER_NAI", "PACKAGENAME"));
 
 
