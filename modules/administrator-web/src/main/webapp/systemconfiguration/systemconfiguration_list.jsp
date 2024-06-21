@@ -70,6 +70,7 @@
 		// Add event listener for opening and closing details
 		$('#oTableSystemConfiguration-table tbody').on('click', 'td.dt-control', function() {
 			var tr = $(this).closest('tr');
+			var row = oTableSystemConfiguration.row(tr);
             var icon = $(this).find('i');
 
 			if (row.child.isShown()) {
