@@ -9,6 +9,8 @@ package com.alepo.se.administrator.security;
  * encodings.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public interface EncoderAlgoIntf
 {

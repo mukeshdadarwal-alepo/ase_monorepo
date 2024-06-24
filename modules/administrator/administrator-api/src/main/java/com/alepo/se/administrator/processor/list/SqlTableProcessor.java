@@ -51,6 +51,8 @@ import org.springframework.util.LinkedCaseInsensitiveMap;
  * that are shared across different SQL table processors.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public abstract class SqlTableProcessor extends RequestProcessorAbstract

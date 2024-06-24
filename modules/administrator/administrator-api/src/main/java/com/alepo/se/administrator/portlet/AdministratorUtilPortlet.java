@@ -14,10 +14,6 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
 
-@Component(
-        immediate = true, property = {"com.liferay.portlet.display-category=category.sample", "com.liferay.portlet.instanceable=true",
-                "javax.portlet.security-role-ref=power-user,user", "javax.portlet.display-name=AdministratorUtil Portlet"},
-        service = Portlet.class)
 /**
  * The AdministratorUtilPortlet class provides administrative utilities within a portlet
  * context.
@@ -31,6 +27,10 @@ import org.osgi.service.component.annotations.Component;
  * 
  * @author jitendra.jaware
  */
+@Component(
+        immediate = true, property = {"com.liferay.portlet.display-category=category.sample", "com.liferay.portlet.instanceable=true",
+                "javax.portlet.security-role-ref=power-user,user", "javax.portlet.display-name=AdministratorUtil Portlet"},
+        service = Portlet.class)
 public class AdministratorUtilPortlet extends GenericPortlet
 {
 

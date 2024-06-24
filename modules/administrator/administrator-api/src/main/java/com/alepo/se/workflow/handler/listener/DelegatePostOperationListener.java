@@ -16,6 +16,8 @@ import org.osgi.annotation.versioning.ProviderType;
  * update, user action, or network call has concluded.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @ProviderType
 public interface DelegatePostOperationListener

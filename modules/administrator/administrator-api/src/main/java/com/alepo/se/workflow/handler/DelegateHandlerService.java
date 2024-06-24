@@ -17,6 +17,8 @@ import org.osgi.annotation.versioning.ProviderType;
  * delegation models and workflows.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @ProviderType
 public interface DelegateHandlerService

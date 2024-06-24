@@ -10,6 +10,8 @@ import net.padlocksoftware.padlock.license.LicenseTest;
  * maintainability.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public interface LicenseConstants
 {

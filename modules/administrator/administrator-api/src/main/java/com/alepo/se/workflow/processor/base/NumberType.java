@@ -17,6 +17,8 @@ import com.alepo.se.workflow.handler.DelegateResponse;
  * consistency across the application.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public enum NumberType {
     POSITIVE {

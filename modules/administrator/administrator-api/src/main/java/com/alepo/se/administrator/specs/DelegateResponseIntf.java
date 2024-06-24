@@ -10,6 +10,8 @@ package com.alepo.se.administrator.specs;
  * must be processed upon completion.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public interface DelegateResponseIntf
 {

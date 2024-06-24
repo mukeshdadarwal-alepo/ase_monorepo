@@ -35,6 +35,8 @@ import org.apache.commons.lang.StringUtils;
  * application flow.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class AuditTrailAsyncDBWriterThread implements Runnable
 {
@@ -68,10 +70,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * @param userThreadObject An object containing user-specific thread data.
      * @param defaultSkipTableNames A list of table names to be skipped by default.
      * @param skipTableList A list of additional table names to skip.
-     * @param defaultSkipOperationName A list of operation names to skip by
-     *            default. 
- *
- * @AIGeneratedComment.
+     * @param defaultSkipOperationName A list of operation names to skip by default.
+     *
+     * @AIGeneratedComment.
      */
     public AuditTrailAsyncDBWriterThread(LinkedList<Map<Integer, Object>> list, String operation, String requestId, Map<String, String> contextMap,
             UserThreadObject userThreadObject, List<String> defaultSkipTableNames, List<String> skipTableList, List<String> defaultSkipOperationName)
@@ -93,8 +94,8 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
     /**
      * The entry point for the thread execution. This method is called when the thread is
      * started and it processes the audit trail data asynchronously.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void run()
@@ -128,10 +129,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * action performed on an audited object, identified by a command code.
      *
      * @param command The command code representing the action performed.
-     * @param auditedObject The object on which the action was
-     *            performed. 
- *
- * @AIGeneratedComment.
+     * @param auditedObject The object on which the action was performed.
+     *
+     * @AIGeneratedComment.
      */
     private void addActionLog(int command, Object auditedObject)
     {
@@ -175,9 +175,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * for audit purposes.
      *
      * @param obj The object containing the action log data.
-     * @return A string representation of the action log data. 
- *
- * @AIGeneratedComment.
+     * @return A string representation of the action log data.
+     *
+     * @AIGeneratedComment.
      */
     @Deprecated
     private String getActionLogData(Object obj)
@@ -198,10 +198,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * or further processing.
      *
      * @param obj The object containing the action log data.
-     * @return A JSON formatted string representing the action log
-     *         data. 
- *
- * @AIGeneratedComment.
+     * @return A JSON formatted string representing the action log data.
+     *
+     * @AIGeneratedComment.
      */
     private String getActionLogDataAsJSONString(Object obj)
     {
@@ -215,9 +214,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * storage.
      *
      * @param entityObject The entity object to be converted.
-     * @return A JSONObject representing the entity object. 
- *
- * @AIGeneratedComment.
+     * @return A JSONObject representing the entity object.
+     *
+     * @AIGeneratedComment.
      */
     private JSONObject getEntityJSONObject(Object entityObject)
     {
@@ -263,10 +262,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      *
      * @param obj The object representing the database record.
      * @param tableName The name of the database table.
-     * @return The record ID as a String, or null if it cannot be
-     *         extracted. 
- *
- * @AIGeneratedComment.
+     * @return The record ID as a String, or null if it cannot be extracted.
+     *
+     * @AIGeneratedComment.
      */
     private String getRecordId(Object obj, String tableName)
             throws NoSuchMethodException, SecurityException, IllegalAccessException, IllegalArgumentException, InvocationTargetException
@@ -293,10 +291,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * entry.
      *
      * @param tableName The name of the table for which to derive the primary key.
-     * @return The derived primary key or null if it cannot be
-     *         derived. 
- *
- * @AIGeneratedComment.
+     * @return The derived primary key or null if it cannot be derived.
+     *
+     * @AIGeneratedComment.
      */
     private String shouldDerivePrimaryKeyFromEntryObject(String tableName)
     {
@@ -311,10 +308,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * unnecessary logging.
      *
      * @param tableName The name of the table to check.
-     * @return true if the table should be skipped for audit logging; false
-     *         otherwise. 
- *
- * @AIGeneratedComment.
+     * @return true if the table should be skipped for audit logging; false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean canSkipToAuditLog(String tableName)
     {
@@ -327,10 +323,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * Retrieves the UserThreadObject associated with the current thread. This object
      * usually holds information pertinent to the user and the current execution context.
      *
-     * @return The UserThreadObject associated with the current
-     *         thread. 
- *
- * @AIGeneratedComment.
+     * @return The UserThreadObject associated with the current thread.
+     *
+     * @AIGeneratedComment.
      */
     public UserThreadObject getUserThreadObject()
     {
@@ -343,10 +338,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * user-specific data that is relevant to the current thread of execution, such as
      * user credentials or preferences.
      *
-     * @param userThreadObject The UserThreadObject to set for the current
-     *            thread. 
- *
- * @AIGeneratedComment.
+     * @param userThreadObject The UserThreadObject to set for the current thread.
+     *
+     * @AIGeneratedComment.
      */
     public void setUserThreadObject(UserThreadObject userThreadObject)
     {
@@ -359,10 +353,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * This list reflects the tables that are dynamically excluded from processing for a
      * specific operation or transaction.
      *
-     * @return A list of table names to skip for the current
-     *         operation. 
- *
- * @AIGeneratedComment.
+     * @return A list of table names to skip for the current operation.
+     *
+     * @AIGeneratedComment.
      */
     public List<String> getSkipTableList()
     {
@@ -375,10 +368,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * default skip tables, this list is operation-specific and allows for dynamic
      * exclusion of tables from processing.
      *
-     * @param skipTableList A list of table names to skip for the current
-     *            operation. 
- *
- * @AIGeneratedComment.
+     * @param skipTableList A list of table names to skip for the current operation.
+     *
+     * @AIGeneratedComment.
      */
     public void setSkipTableList(List<String> skipTableList)
     {
@@ -391,9 +383,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * This list can be used to check which operations are ignored by default and do not
      * invoke specific processing logic.
      *
-     * @return A list of default operation names to be skipped. 
- *
- * @AIGeneratedComment.
+     * @return A list of default operation names to be skipped.
+     *
+     * @AIGeneratedComment.
      */
     public List<String> getDefaultSkipOperationName()
     {
@@ -406,10 +398,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * method configures the operations that should not trigger certain behaviors, such as
      * logging or additional checks, by default.
      *
-     * @param defaultSkipOperationName A list of operation names to
-     *            skip. 
- *
- * @AIGeneratedComment.
+     * @param defaultSkipOperationName A list of operation names to skip.
+     *
+     * @AIGeneratedComment.
      */
     public void setDefaultSkipOperationName(List<String> defaultSkipOperationName)
     {
@@ -422,9 +413,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * list can be used to determine which tables are exempt from certain operations by
      * default.
      *
-     * @return A list of default table names to be skipped. 
- *
- * @AIGeneratedComment.
+     * @return A list of default table names to be skipped.
+     *
+     * @AIGeneratedComment.
      */
     public List<String> getDefaultSkipTableNames()
     {
@@ -437,9 +428,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * allows the configuration of tables that should not be considered when performing
      * certain operations, such as auditing or synchronization.
      *
-     * @param defaultSkipTableNames A list of table names to skip. 
- *
- * @AIGeneratedComment.
+     * @param defaultSkipTableNames A list of table names to skip.
+     *
+     * @AIGeneratedComment.
      */
     public void setDefaultSkipTableNames(List<String> defaultSkipTableNames)
     {

@@ -10,6 +10,8 @@ package com.alepo.se.administrator.specs;
  * branching or conditional logic based on the outcome of each step.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public interface PipelineExecutorIntf
 {
