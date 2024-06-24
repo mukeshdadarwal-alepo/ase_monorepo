@@ -68,7 +68,7 @@ function getEditUrl(pKey)
 	deleteCMD ="deleteRole" 
 	popupWidthHeight = "720,350">
 	<fnrender columnIndex="2">
-		return '<a href="javascript: ;;" onclick=getEditUrl("'+row['roleid']+'") ><i class="fa-solid fa-pen pr-1"></i>'+row['name']+'</a>';
+		return '<a href="javascript: ;;" onclick=getEditUrl("'+row['roleid']+'") >'+row['name']+'</a>';
 	</fnrender>
 </alepo-datatable:datatable>	
 
