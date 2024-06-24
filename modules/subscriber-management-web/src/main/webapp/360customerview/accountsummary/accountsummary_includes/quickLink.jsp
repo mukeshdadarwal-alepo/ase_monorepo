@@ -102,7 +102,7 @@ hr{
 	</c:if>
 
 	<c:if test="${not cusPojo.subscriber.isPrepaid && cusPojo.subscriber.state ne 'FINALIZED' && cusPojo.subscriber.state ne 'EXPIRED' && cusPojo.subscriber.state ne 'INACTIVE' && cusPojo.subscriber.state ne 'BLOCKED' && cusPojo.subscriber.state ne 'UNAPPROVED' }">
-		<alepo-core:div class="row qk-row qk-line" dependson="finalizeUserEop">
+		<alepo-core:div class="row qk-row " dependson="finalizeUserEop">
 			<div class="col-lg-12">
 					<a href="javascript:;;" id="quickLinkFinalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,230); return false;">
 					<liferay-ui:message key="FINALISEUSER_EOP" /></a>
@@ -145,7 +145,7 @@ hr{
 	</alepo-core:div>
 
 	<c:if test="${ cusPojo.subscriber.state ne 'BLOCKED' && cusPojo.subscriber.state ne 'UNAPPROVED' }">
-		<alepo-core:div class="row qk-row qk-line" dependson="manualBillingInfo">
+		<alepo-core:div class="row qk-row " dependson="manualBillingInfo">
 			<div class="col-lg-12">
 				<a href="javascript:;;" class="quickLinkBalanceAdjustment" onClick="modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />', '<%=balanceAdjustment%>',550,480);  return false;	">
 					<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/>
