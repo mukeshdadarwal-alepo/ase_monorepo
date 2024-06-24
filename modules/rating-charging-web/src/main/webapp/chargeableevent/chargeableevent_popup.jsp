@@ -47,4 +47,5 @@
 </pre>
 <hr/>
 <br/>
-<input id="cancel-button" type="button" value="Cancel" onclick="Liferay.Popup.close(this);">
+<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/>
+</button>
