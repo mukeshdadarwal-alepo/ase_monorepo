@@ -1,15 +1,13 @@
 package com.alepo.se.crm.subscriber.activity.processor.voucher;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.crm.subscriber.model.BankInstances;
 import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
-
-import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -21,6 +19,10 @@ import org.osgi.service.component.annotations.Component;
 @Component(service = RequestProcessorAbstract.class)
 public class RefillAccountByOfferProcessor extends RequestProcessorAbstract
 {
+
+    private static final String SUBSCRIBER_ID_KEY = "subscriberId";
+    private static final String SUBSCRIBER_INDEX_KEY = "subscriberIndex";
+
 
     /**
      * Instantiates a new offer refill account processor.
@@ -35,37 +37,61 @@ public class RefillAccountByOfferProcessor extends RequestProcessorAbstract
 
     /*
      * (non-Javadoc)
-     * 
+     *
      * @see
      * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
      * .delegate.handler.DelegateContext)
      */
     @Override
-    protected DelegateResponse processRequest(DelegateContext ctx)
+    protected DelegateResponse processRequest(DelegateContext context)
     {
         DelegateResponse response = new DelegateResponse();
         try
         {
-            Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-            boolean isPrepaid = subscriber.isPrepaid();
-            double mainWalletBalance = subscriber.getUserPaymentBalance();
-            List<BankInstances> walletBanks = subscriber.fetchWalletBanks();
-            if (isPrepaid && !walletBanks.isEmpty())
+            Subscriber subscriber = getSubscriberFromContext(context);
+            if (subscriber == null)
             {
-                mainWalletBalance =subscriber.fetchWalletBalance();
-                ctx.setValue("MAINWALLETBALANCE", mainWalletBalance);
+                logger_.warn("No subscriber information found in context, cannot perform recharge");
+                throw new AlepoCustomException("No subscriber information found, cannot perform recharge");
             }
-            RefillAccountFacade facade = new RefillAccountFacade(ctx.getOperationCode());
-            response = facade.refillByOfferID(ctx);
+            String subscriberId = subscriber.getSubscriberId();
+            logger_.info("Processing request for Subscriber ID: " + subscriberId);
+            if (subscriber.isPrepaid() && !subscriber.fetchWalletBanks().isEmpty())
+            {
+                context.setValue("MAINWALLETBALANCE", subscriber.fetchWalletBalance());
+            }
+            RefillAccountFacade refillFacade = new RefillAccountFacade(context.getOperationCode());
+            response = refillFacade.refillByOfferID(context);
+            logger_.info("Refill process completed successfully for Subscriber ID: " + subscriberId);
         }
         catch (AlepoCustomException e)
         {
-            logger_.error("Error while refilling with offers " + e);
+            logger_.error("Error occurred during refill process: " + e.getErrorMessage());
             response.setStatus(e);
         }
-        catch(SystemException|PortalException e) {
-            logger_.error("Error while refilling with offers " + e);
+        catch (SystemException | PortalException e)
+        {
+            logger_.error("Error occurred during refill process: " + e.getMessage());
         }
         return response;
+    }
+
+
+    private Subscriber getSubscriberFromContext(DelegateContext context) throws AlepoCustomException, PortalException
+    {
+        Subscriber subscriber = null;
+        if (context.containsKey(Subscriber.class.getName()))
+        {
+            subscriber = (Subscriber) context.getValue(Subscriber.class.getName());
+        }
+        else if (context.containsKey(SUBSCRIBER_ID_KEY))
+        {
+            subscriber = SubscriberLocalServiceUtil.getSubscriber((String) context.getValue(SUBSCRIBER_ID_KEY));
+        }
+        else if (context.containsKey(SUBSCRIBER_INDEX_KEY))
+        {
+            subscriber = SubscriberLocalServiceUtil.getSubscriber((Long) context.getValue(SUBSCRIBER_INDEX_KEY));
+        }
+        return subscriber;
     }
 }
