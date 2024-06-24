@@ -518,6 +518,7 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
                 unit.append(value).append(" MB");
                 break;
             default :
+                unit.append(value);
         }
         return unit.toString();
     }
