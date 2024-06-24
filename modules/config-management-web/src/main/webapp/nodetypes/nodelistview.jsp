@@ -71,7 +71,7 @@ function showEditPopup(id){
 	addUpdateWithPopup="true"
 	popupWidthHeight="550,450">
 	<fnrender columnIndex="2">
-		var a =  '<a href="#" onclick="return showEditPopup('+row['recId']+')"><i class="fa-solid fa-pen pr-1"></i>'+row['host']+' </a>';
+		var a =  '<a href="#" onclick="return showEditPopup('+row['recId']+')">'+row['host']+' </a>';
 	    return a;
 	</fnrender>
 	<fnrender columnIndex="4">
