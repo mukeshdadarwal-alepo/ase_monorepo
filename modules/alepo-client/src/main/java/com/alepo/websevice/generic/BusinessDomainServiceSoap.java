@@ -11,6 +11,8 @@ package com.alepo.websevice.generic;
  * service methods.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public interface BusinessDomainServiceSoap extends java.rmi.Remote
 {

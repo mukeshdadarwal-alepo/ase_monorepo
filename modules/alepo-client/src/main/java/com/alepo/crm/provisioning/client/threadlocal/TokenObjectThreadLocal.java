@@ -20,6 +20,20 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 public class TokenObjectThreadLocal
 {
 
+    private static final Log _log = LogFactoryUtil.getLog(TokenObjectThreadLocal.class);
+    /**
+     * ThreadLocal container for TokenThreadObject instances.
+     *
+     * This static field holds a ThreadLocal object, which provides thread-local instances
+     * of TokenThreadObject. Each thread accessing this field will have its own,
+     * independently initialized copy of the TokenThreadObject, ensuring thread safety
+     * when using this object within concurrent contexts.
+     *
+     * @AIGeneratedComment.
+     */
+    private static final ThreadLocal<TokenThreadObject> _threadLocal = new ThreadLocal<>();
+
+
     /**
      * Retrieves the TokenThreadObject associated with the current thread.
      *
@@ -35,8 +49,7 @@ public class TokenObjectThreadLocal
      */
     public static TokenThreadObject getObject()
     {
-        TokenThreadObject threadObject = _threadLocal.get();
-        return threadObject;
+        return _threadLocal.get();
     }
 
 
@@ -70,17 +83,4 @@ public class TokenObjectThreadLocal
     {
         _threadLocal.remove();
     }
-
-    /**
-     * ThreadLocal container for TokenThreadObject instances.
-     *
-     * This static field holds a ThreadLocal object, which provides thread-local instances
-     * of TokenThreadObject. Each thread accessing this field will have its own,
-     * independently initialized copy of the TokenThreadObject, ensuring thread safety
-     * when using this object within concurrent contexts.
-     *
-     * @AIGeneratedComment.
-     */
-    private static Log _log = LogFactoryUtil.getLog(TokenObjectThreadLocal.class);
-    private static ThreadLocal<TokenThreadObject> _threadLocal = new ThreadLocal<TokenThreadObject>();
 }

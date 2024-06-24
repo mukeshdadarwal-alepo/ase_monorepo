@@ -39,6 +39,7 @@ public class ProvisioningScriptExecuter
     private String targetServerPassword;
     private String targetServerURL;
     private String operationName;
+    private Long subscriberIndex;
     /**
      * A map that stores ExecutionInstance objects indexed by the file path of their
      * respective script files. This static field acts as a cache, allowing for the reuse
@@ -47,7 +48,6 @@ public class ProvisioningScriptExecuter
      *
      * @AIGeneratedComment.
      */
-    private Long subscriberIndex;
     private static Map<String, ExecutionInstance> executors = new HashMap<String, ExecutionInstance>();
 
 
