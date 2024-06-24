@@ -37,6 +37,7 @@ import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.AfterReturning;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
+import org.aspectj.lang.annotation.Pointcut;
 import org.aspectj.lang.annotation.SuppressAjWarnings;
 
 
@@ -59,8 +60,21 @@ public class FinancialTransactionsAdvice
      * @param jp the jp
      *
      */
-    @AfterReturning(
-            pointcut = "within(com.alepo.se.crm.subscriber.service.impl.*) && execution(* com.alepo.se.crm.subscriber.service.impl.SubscriberLocalServiceImpl.updateSubscriberPaymentBalance(..))")
+    @Pointcut("within(com.alepo.se.crm.subscriber.service.impl.*) && execution(* com.alepo.se.crm.subscriber.service.impl.SubscriberLocalServiceImpl.updateSubscriberPaymentBalance(..))")
+    public void updateSubscriberPaymentBalancePointcut()
+    {
+    }
+
+    /**
+     * Adds a financial transaction entry for a subscriber when their payment balance is updated.
+     * This method is triggered as an aspect after the execution of the `updateSubscriberPaymentBalance` method
+     * in the `SubscriberLocalServiceImpl` class.
+     *
+     * @param jp the join point representing the `updateSubscriberPaymentBalance` method execution
+     * @throws AlepoRollBackException if an error occurs during the transaction processing
+     */
+
+    @AfterReturning("updateSubscriberPaymentBalancePointcut()")
     public void addFinancialTransactions(JoinPoint jp) throws AlepoRollBackException
     {
         if (jp.getArgs()[0] instanceof Subscriber)
@@ -91,10 +105,13 @@ public class FinancialTransactionsAdvice
 
 
     /**
-     * Cross cutting concern to add a new add FinancialTransactions for Main Wallet.
+     * Adds a financial transaction entry for a subscriber's main wallet when the wallet balance is debited
+     * or a user bank log is added.
+     * This method is triggered as an aspect after the execution of the `debitWalletBalance` method in the
+     * `BankInstancesLocalServiceImpl` class or the `addUserBankLog` method in the `UserBankLogLocalServiceImpl` class.
      *
-     * @param jp the jp
-     *
+     * @param jp the join point representing the `debitWalletBalance` or `addUserBankLog` method execution
+     * @throws AlepoRollBackException if an error occurs during the transaction processing
      */
     @AfterReturning(
             pointcut = "within(com.alepo.se.crm.subscriber.service.impl.*) && (execution(* com.alepo.se.crm.subscriber.service.impl.BankInstancesLocalServiceImpl.debitWalletBalance(..)) || execution(* com.alepo.se.crm.subscriber.service.impl.UserBankLogLocalServiceImpl.addUserBankLog(..))) ")
@@ -146,11 +163,12 @@ public class FinancialTransactionsAdvice
 
 
     /**
-     * Cross cutting concern to add a new add FinancialTransactions for UPB in case of
-     * debit call.
+     * Adds a financial transaction entry for a subscriber's UPB (User Payment Balance) when the account is debited.
+     * This method is triggered as an aspect before the execution of the `debitAccount` method in the
+     * `SubscriberLocalServiceImpl` class.
      *
-     * @param jp the jp
-     *
+     * @param jp the join point representing the `debitAccount` method execution
+     * @throws AlepoRollBackException if an error occurs during the transaction processing
      */
     @Before("execution(* com.alepo.se.crm.subscriber.service.impl.SubscriberLocalServiceImpl.debitAccount(..))")
     public void addFinancialTransactionsForWithOnlyDebitCall(JoinPoint jp) throws AlepoRollBackException

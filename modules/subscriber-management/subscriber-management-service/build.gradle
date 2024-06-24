@@ -64,6 +64,8 @@ dependencies {
 	compileOnly project(":modules:billing:billing-api")
 	compileOnly project(":modules:inventory-management:inventory-management-api")
 	compileOnly project(":modules:reseller-management:reseller-management-api")
+	compileOnly project(":modules:liferay-extension:liferay-extension-api")
+	compileOnly project(":modules:provisioning:provisioning-api")
 	compile project(":modules:subscriber-management:subscriber-management-api")
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly 'commons-lang:commons-lang:2.6'
