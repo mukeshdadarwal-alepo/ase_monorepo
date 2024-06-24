@@ -85,7 +85,7 @@
           =All,text=Text Field,textarea=TextArea,select=Dropdown,date=Date & Time
      </searchColumnValues>
 	<fnrender columnIndex="1">
-		return '<a href="javascript:;;" onclick="return editURL('+"'"+row['entityName']+','+row['fieldName']+"'"+')"><i class="fa-solid fa-pen pr-1"></i>'+row['fieldName']+'</a>';
+		return '<a href="javascript:;;" onclick="return editURL('+"'"+row['entityName']+','+row['fieldName']+"'"+')">'+row['fieldName']+'</a>';
 	</fnrender>
 	<fnrender columnIndex="3">
 		if( row['required'] == '0' ||  row['required'] =='false'){
