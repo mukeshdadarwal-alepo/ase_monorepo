@@ -9,22 +9,37 @@ import java.util.Map;
 import java.util.Set;
 
 
+/**
+ * The ProvisioningList class, a specialized version of LinkedList, is designed to hold a
+ * list of ProvisioningCommandVO objects. This class is tailored to manage the
+ * provisioning commands that are used for network or service configuration tasks. It may
+ * include additional methods for specific provisioning-related operations, such as
+ * validation and execution of the commands.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ProvisioningList extends LinkedList<ProvisioningCommandVO>
 {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = 1L;
 
 
+    /**
+     * The method add, attempts to append a provisioning command to the list of
+     * provisioning operations. It ensures that the list maintains a valid state after the
+     * addition of the new item.
+     * 
+     * @param provisioningItem The provisioning command value object to be added to the
+     *            list.
+     * @return true if the item was successfully added, false if it could not be added.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public boolean add(ProvisioningCommandVO provisioningItem)
     {
-        /**
-         * This code is for replacing the existing item in the list which is subset of the
-         * current item.
-         */
         ListIterator<ProvisioningCommandVO> listIterator = this.listIterator();
         while (listIterator.hasNext())
         {
@@ -49,6 +64,16 @@ public class ProvisioningList extends LinkedList<ProvisioningCommandVO>
     }
 
 
+    /**
+     * The method validateProvisioningList, checks if the given provisioning item meets
+     * the criteria for a valid provisioning operation. This may involve checking against
+     * business rules, data integrity constraints, or other validation checks.
+     * 
+     * @param provisioningItem The provisioning command value object to validate.
+     * @return true if the provisioning item is valid, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean validateProvisioningList(ProvisioningCommandVO provisioningItem)
     {
         Map<String, String> provListMap = provisioningItem.getProvisioningParameterMap();

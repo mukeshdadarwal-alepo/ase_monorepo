@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.provisioning.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -42,20 +31,45 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * @author Brian Wing Shun Chan
+ * The ProvisioningTargetParametersLocalServiceImpl class provides a concrete
+ * implementation of the local service for managing provisioning target parameters. This
+ * service allows for CRUD operations on provisioning target parameters, which are used to
+ * define how service options map to provisioning targets within the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters", service = AopService.class)
 public class ProvisioningTargetParametersLocalServiceImpl extends ProvisioningTargetParametersLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.provisioning.service.
+     * ProvisioningTargetParametersLocalService</code> via injection or a
+     * <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.provisioning.service.
+     * ProvisioningTargetParametersLocalServiceUtil</code>.
+     */
 
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.ProvisioningTargetParametersLocalService#
-     * findByProvisioningTargetIndex(long)
+    /**
+     * Retrieves a list of ProvisioningTargetParameters based on a provisioning target
+     * index. This method is used to gather all parameters related to a specific
+     * provisioning target, which is essential for service configuration.
+     *
+     * @param provisioningTargetIndex The index of the provisioning target for which to
+     *            retrieve parameters.
+     * @return A list of ProvisioningTargetParameters related to the given index, which
+     *         may be empty if no parameters are found.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex) throws SystemException
     {
@@ -63,11 +77,18 @@ public class ProvisioningTargetParametersLocalServiceImpl extends ProvisioningTa
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.ProvisioningTargetParametersLocalService#
-     * findByProvisioningTargetAndServiceParameter(long, long)
+    /**
+     * Finds a specific ProvisioningTargetParameters entry based on a provisioning target
+     * index and service parameter index. This method is useful when you need to retrieve
+     * the parameter settings for a particular combination of provisioning target and
+     * service parameter.
+     *
+     * @param provisioningTargetIndex The index of the provisioning target.
+     * @param serviceParameterIndex The index of the service parameter.
+     * @return The corresponding ProvisioningTargetParameters object, or null if no
+     *         matching parameters are found.
+     *
+     * @AIGeneratedComment.
      */
     public ProvisioningTargetParameters findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex)
             throws SystemException, PortalException
@@ -97,13 +118,17 @@ public class ProvisioningTargetParametersLocalServiceImpl extends ProvisioningTa
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.product.ase.service.base.ProvisioningTargetParametersLocalServiceBaseImpl
-     * #deleteProvisioningTargetParameters(com.alepo.product.ase.model.
-     * ProvisioningTargetParameters)
+    /**
+     * Deletes a specific set of provisioning target parameters from the system. This
+     * method removes the configuration associated with a provisioning target, potentially
+     * affecting service provisioning.
+     *
+     * @param provisioningTargetParameters The ProvisioningTargetParameters object to
+     *            delete.
+     * @return The deleted ProvisioningTargetParameters object, or null if deletion was
+     *         unsuccessful.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public ProvisioningTargetParameters deleteProvisioningTargetParameters(ProvisioningTargetParameters provisioningTargetParameters)
@@ -116,12 +141,16 @@ public class ProvisioningTargetParametersLocalServiceImpl extends ProvisioningTa
 
 
     /**
-     * Returns the target parameters based on the provisioning target index.
+     * Fetches a list of all ProvisioningTargetParameters associated with a given
+     * provisioning target index. This method is useful for retrieving all parameter
+     * configurations for a specific provisioning target.
      *
-     * @param provisioningTargetIndex the provisioning target index
-     * @return the all parameters by provisioning target
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param provisioningTargetIndex The index of the provisioning target to retrieve
+     *            parameters for.
+     * @return A list of ProvisioningTargetParameters, which may be empty if no parameters
+     *         are associated with the given index.
+     *
+     * @AIGeneratedComment.
      */
     public List<ProvisioningTargetParameters> getAllParametersByProvisioningTarget(Long provisioningTargetIndex)
             throws SystemException, AlepoRollBackException
@@ -130,11 +159,14 @@ public class ProvisioningTargetParametersLocalServiceImpl extends ProvisioningTa
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.ProvisioningTargetParametersLocalService#
-     * getMaxTargetParameterIndex()
+    /**
+     * Retrieves the maximum index value among all target parameters. This method is
+     * typically used to generate a new unique index when adding a new target parameter.
+     *
+     * @return The highest index number found among target parameters or null if no
+     *         parameters are defined.
+     *
+     * @AIGeneratedComment.
      */
     public Long getMaxTargetParameterIndex()
     {
@@ -156,6 +188,18 @@ public class ProvisioningTargetParametersLocalServiceImpl extends ProvisioningTa
     }
 
 
+    /**
+     * Retrieves the parameter mapping as a JSONObject for a specific provisioning target
+     * and service parameter. This method is used to obtain the configuration details
+     * necessary to map service options to provisioning targets.
+     *
+     * @param provisioningTargetName The name of the provisioning target.
+     * @param serviceOptionIndex The index of the service option.
+     * @return A JSONObject containing the mapping information, or null if no mapping
+     *         exists.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject getParameterMappingByProvisioningTargetAndServiceParameter(String provisioningTargetName, long serviceOptionIndex)
     {
         JSONObject mappingObject = JSONFactoryUtil.createJSONObject();

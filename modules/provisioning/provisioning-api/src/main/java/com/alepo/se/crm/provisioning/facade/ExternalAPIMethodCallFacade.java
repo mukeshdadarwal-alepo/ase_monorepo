@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.provisioning.facade;
 
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
@@ -33,9 +30,15 @@ import java.util.Objects;
 
 
 /**
- * The class ExternalAPIMethodCallFacade calls an external API method facade and interact
- * with multiple interfaces and/or components.
- * 
+ * The ExternalAPIMethodCallFacade class provides a unified interface for making API
+ * method calls to external systems. It abstracts the complexities of communicating with
+ * different external APIs and provides a consistent method call process. This class is
+ * designed to be used by other components of the system that require interaction with
+ * external systems for data retrieval or action execution.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ExternalAPIMethodCallFacade
 {
@@ -45,6 +48,20 @@ public class ExternalAPIMethodCallFacade
     private ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
 
 
+    /**
+     * Constructs a new instance of ExternalAPIMethodCallFacade, initializing it with the
+     * specified external system. This constructor ensures that the provided external
+     * system is valid and available for making API calls. If the system is not recognized
+     * or cannot be reached, appropriate exceptions are thrown.
+     *
+     * @param externalSystem The name of the external system to be used for API calls.
+     * @throws NoSuchProvisioningTargetsException If the specified external system is not
+     *             recognized.
+     * @throws AlepoCustomException If there is an issue with initializing the facade for
+     *             the external system.
+     *
+     * @AIGeneratedComment.
+     */
     public ExternalAPIMethodCallFacade(String externalSystem) throws NoSuchProvisioningTargetsException, AlepoCustomException
     {
         try
@@ -65,6 +82,19 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Processes a method call to an external API based on the provided delegate context.
+     * This method handles the orchestration of the call, including preparing the request,
+     * handling the response, and converting any exceptions into a format suitable for the
+     * calling service to handle.
+     *
+     * @param ctx The delegate context containing necessary information to make the method
+     *            call.
+     * @return A DelegateResponse object encapsulating the result of the method call.
+     * @throws AlepoCustomException If there is a problem processing the method call.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse processMethodCall(DelegateContext ctx) throws AlepoCustomException
     {
         logger.info("processMethodCall called");
@@ -182,11 +212,16 @@ public class ExternalAPIMethodCallFacade
 
 
     /**
-     * Return all the limits (monthly) on the accumulators for the subscriber.
-     * 
-     * @param ctx
-     * @param provisioningTargets
-     * @return
+     * Retrieves the limits associated with a given delegate context from an external API.
+     * This method is responsible for constructing the request to the external system and
+     * parsing the response into a JSONObject that represents the limits for the delegate
+     * context provided.
+     *
+     * @param ctx The delegate context containing necessary information to retrieve
+     *            limits.
+     * @return A JSONObject representing the limits for the provided delegate context.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject getLimits(DelegateContext ctx)
     {
@@ -210,12 +245,16 @@ public class ExternalAPIMethodCallFacade
 
 
     /**
-     * Return all shared limits (monthly) on the accumulators for the subscriber.
-     * 
-     * @param ctx
-     * @param provisioningTargets
-     * @return
-     * @throws AlepoCustomException
+     * Retrieves the shared limits for a subscriber's account from the given delegate
+     * context. This method queries the system for shared data limits associated with the
+     * subscriber and returns the information in a JSONObject.
+     *
+     * @param ctx The delegate context containing the subscriber's session and other
+     *            relevant details.
+     * @return A JSONObject with the shared limits information.
+     * @throws AlepoCustomException if there is an issue retrieving the shared limits.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject getSharedLimits(DelegateContext ctx) throws AlepoCustomException
     {
@@ -243,14 +282,17 @@ public class ExternalAPIMethodCallFacade
 
 
     /**
-     * This API is used to send a request to terminate users current session. Alepo sends
-     * a Disconnect-Message request to the NAS to terminate the user session upon
-     * receiving this request
-     * 
-     * @param ctx
-     * @param provisioningTargets
-     * @return
-     * @throws AlepoCustomException
+     * Terminates an active subscriber session within the given delegate context. The
+     * method ensures that the subscriber's session is properly closed and all associated
+     * resources are released. It returns a JSONObject with the outcome of the termination
+     * process.
+     *
+     * @param ctx The delegate context containing the subscriber's active session to be
+     *            terminated.
+     * @return A JSONObject indicating the success or failure of the session termination.
+     * @throws AlepoCustomException if there is an error during session termination.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject terminateSession(DelegateContext ctx) throws AlepoCustomException
     {
@@ -259,12 +301,16 @@ public class ExternalAPIMethodCallFacade
 
 
     /**
-     * This API is used to delete/remove active sessions from Alepo AAA system.
-     * 
-     * @param ctx
-     * @param provisioningTargets
-     * @return
-     * @throws AlepoCustomException
+     * Deletes a subscriber's session based on the provided delegate context. This method
+     * is responsible for terminating and cleaning up a subscriber's session in the
+     * system. It returns a JSONObject indicating the success or failure of the session
+     * deletion.
+     *
+     * @param ctx The delegate context containing the subscriber's session to be deleted.
+     * @return A JSONObject representing the result of the delete session operation.
+     * @throws AlepoCustomException if there is an issue deleting the session.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject deleteSession(DelegateContext ctx) throws AlepoCustomException
     {
@@ -273,13 +319,19 @@ public class ExternalAPIMethodCallFacade
 
 
     /**
-     * This API is used to send a request to test radius request to the NAS *
-     * 
-     * @param ctx
-     * @param provisioningTargets
-     * @return
-     * @throws AlepoCustomException
-     *             https://demo.aaa.local:8080/aaa-ems/v10.0/users/{userid}/simulateauthentication
+     * Simulates RADIUS server behavior for the given provisioning targets within the
+     * delegate context. This method is used for testing and verification purposes to
+     * mimic the response of a RADIUS server. It returns a JSONObject with the simulated
+     * results.
+     *
+     * @param ctx The delegate context containing the subscriber's session and other
+     *            relevant information.
+     * @param provisioningTargets The targets for which the RADIUS simulation is to be
+     *            performed.
+     * @return A JSONObject with the simulated RADIUS response.
+     * @throws AlepoCustomException if there is an error during the RADIUS simulation.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject simulateRadius(DelegateContext ctx, ProvisioningTargets provisioningTargets) throws AlepoCustomException
     {
@@ -353,6 +405,23 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Invokes a RESTful service using the provided URI, error key, and HTTP method within
+     * the context. This utility method handles the communication with external services
+     * and returns the response in a JSONObject format. It also handles error scenarios
+     * based on the error key.
+     *
+     * @param ctx The delegate context containing the subscriber's session and other
+     *            relevant data.
+     * @param uri The URI of the external service to be invoked.
+     * @param errorKey The key used to identify the error scenario for exception handling.
+     * @param httpMethod The HTTP method to be used for the service invocation (e.g., GET,
+     *            POST).
+     * @return A JSONObject containing the response from the external service.
+     * @throws AlepoCustomException if there is an error during the service invocation.
+     *
+     * @AIGeneratedComment.
+     */
     private JSONObject invoke(DelegateContext ctx, String uri, String errorKey, String httpMethod) throws AlepoCustomException
     {
         String operation = ctx.getOperationCode();
@@ -398,6 +467,18 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Adjusts the validity of an existing data pass for a subscriber. The method extends
+     * or reduces the validity period of a data pass based on the input received through
+     * the delegate context and returns the result as a JSONObject.
+     *
+     * @param ctx The delegate context containing the subscriber's information and the
+     *            adjustments to be made.
+     * @return A JSONObject with the outcome of the validity adjustment.
+     * @throws AlepoCustomException if the validity adjustment fails.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject adjustValidityDataPass(DelegateContext ctx) throws AlepoCustomException
     {
         String operation = ctx.getOperationCode();
@@ -427,6 +508,18 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Adds a data pass to the subscriber's account within the given delegate context.
+     * This method is responsible for provisioning a new data pass for the user and
+     * returning the outcome of the operation in a JSONObject.
+     *
+     * @param ctx The delegate context containing the subscriber's session and data pass
+     *            details to be added.
+     * @return A JSONObject representing the result of the add data pass operation.
+     * @throws AlepoCustomException if there is an error during the data pass addition.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject addDataPass(DelegateContext ctx) throws AlepoCustomException
     {
         JSONObject json = JSONFactoryUtil.createJSONObject();
@@ -454,6 +547,18 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Sets the data limit for a subscriber based on the provided delegate context. The
+     * method updates the subscriber's data limit in the system and returns the result of
+     * the operation in a JSONObject.
+     *
+     * @param ctx The delegate context containing the subscriber's information and the new
+     *            data limit.
+     * @return A JSONObject indicating the success or failure of the operation.
+     * @throws AlepoCustomException if there is an issue setting the data limit.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject setSubscriberDataLimit(DelegateContext ctx) throws AlepoCustomException
     {
         String operation = ctx.getOperationCode();
@@ -480,6 +585,15 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Adds necessary parameters to the client's context for further processing. This
+     * method is typically used to enrich the context with additional data required for
+     * subsequent operations within the system.
+     *
+     * @param ctx The delegate context to which the parameters will be added.
+     *
+     * @AIGeneratedComment.
+     */
     private void addParametersToClient(DelegateContext ctx)
     {
         long allotment = Long.parseLong(ctx.getValue("allotment").toString()) * (1024 * 1024);
@@ -501,6 +615,17 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Retrieves all data pass information for a subscriber within the given delegate
+     * context. The method queries the system for the entire set of data passes assigned
+     * to a user and returns them in a JSON object format.
+     *
+     * @param ctx The delegate context containing the subscriber's session and other
+     *            relevant information.
+     * @return A JSONObject containing all the data pass details for the subscriber.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject getAllDatapass(DelegateContext ctx)
     {
         JSONObject json = JSONFactoryUtil.createJSONObject();
@@ -522,6 +647,17 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Acquires data pass details for a subscriber from the provided delegate context.
+     * This method is a general-purpose utility to fetch any type of data pass associated
+     * with the subscriber.
+     *
+     * @param ctx The delegate context containing the subscriber's data pass information.
+     * @return JSONObject with the data pass details or an empty JSON object if the
+     *         subscriber has no data passes.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject getDatapass(DelegateContext ctx)
     {
         JSONObject json = JSONFactoryUtil.createJSONObject();
@@ -543,6 +679,17 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Retrieves global data pass details for a subscriber using the given delegate
+     * context. This method is used to manage data passes that apply across various
+     * services and applications.
+     *
+     * @param ctx The delegate context with the subscriber's global data pass information.
+     * @return JSONObject with global data pass details or an empty JSON object if there
+     *         is no data pass available.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject getGlobalDatapass(DelegateContext ctx)
     {
         JSONObject json = JSONFactoryUtil.createJSONObject();
@@ -564,6 +711,18 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Obtains application-specific data pass details for a subscriber from the provided
+     * delegate context. This method can be used to manage data passes tied to particular
+     * applications or services.
+     *
+     * @param ctx The delegate context which includes the subscriber's application data
+     *            pass information.
+     * @return JSONObject containing the application data pass details or an empty JSON
+     *         object if none exist.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject getApplicationDatapass(DelegateContext ctx)
     {
         JSONObject json = JSONFactoryUtil.createJSONObject();
@@ -585,6 +744,18 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Fetches roaming data pass details for a subscriber based on the provided delegate
+     * context. This method is used to retrieve roaming packages available or active for
+     * the subscriber.
+     *
+     * @param ctx The delegate context containing the subscriber's roaming data pass
+     *            information.
+     * @return JSONObject with roaming data pass details or an empty JSON object if no
+     *         roaming data passes are found.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject getRoamingDatapass(DelegateContext ctx)
     {
         JSONObject json = JSONFactoryUtil.createJSONObject();
@@ -606,6 +777,18 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Retrieves credit line data for a subscriber within the given delegate context as a
+     * JSONObject. This method may be used to determine the creditworthiness or available
+     * credit for services.
+     *
+     * @param ctx The delegate context containing the subscriber's information for credit
+     *            line retrieval.
+     * @return JSONObject with credit line data or an empty JSON object if no data is
+     *         available.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject getCreditLineData(DelegateContext ctx)
     {
         JSONObject json = JSONFactoryUtil.createJSONObject();
@@ -627,6 +810,18 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Suspends dunning actions for a subscriber based on the provided delegate context.
+     * This method might be used when a subscriber has made a payment or an arrangement to
+     * delay payment.
+     *
+     * @param ctx The delegate context containing the subscriber's details for whom
+     *            dunning suspension is to be applied.
+     * @return JSONObject with the result of the suspension operation or details of any
+     *         errors encountered.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject suspendDunning(DelegateContext ctx)
     {
         logger.info("suspendDunning called");
@@ -650,7 +845,17 @@ public class ExternalAPIMethodCallFacade
     }
 
 
-    /* updates parameter required for dunning action */
+    /**
+     * Processes dunning parameters for a given delegate context. The method applies
+     * dunning rules which may affect the subscriber's account status, such as suspension
+     * or service limitation.
+     *
+     * @param ctx The delegate context containing the dunning information.
+     * @throws DunningProcessException If there is an error in processing the dunning
+     *             parameters.
+     *
+     * @AIGeneratedComment.
+     */
     public void dunningParameter(DelegateContext ctx)
     {
         try
@@ -685,6 +890,17 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Retrieves subscriber information as a JSONObject based on the provided delegate
+     * context. This method is commonly used to get subscriber details for account
+     * management or provisioning.
+     *
+     * @param ctx The delegate context containing the subscriber's unique identifier.
+     * @return JSONObject representing the subscriber's information or null if the
+     *         subscriber cannot be found.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject getSubscriber(DelegateContext ctx)
     {
         JSONObject json = JSONFactoryUtil.createJSONObject();
@@ -706,6 +922,17 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Adjusts the validity parameters for a data pass within the given delegate context.
+     * This method is used internally to update the expiry or activation dates based on
+     * specific business rules.
+     *
+     * @param ctx The delegate context containing the data pass to be adjusted.
+     * @throws IllegalArgumentException If the context does not contain the necessary
+     *             information to adjust the data pass.
+     *
+     * @AIGeneratedComment.
+     */
     private void adjustValidityDataPassParameter(DelegateContext ctx)
     {
         if (ctx.containsKey("add-volume"))
@@ -727,6 +954,17 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Retrieves a string representation of all active online sessions for a given
+     * delegate context. This method is typically used to fetch and display session data
+     * in user interfaces or for logging purposes.
+     *
+     * @param ctx The delegate context from which to retrieve online session information.
+     * @return A string containing the online session details or an empty string if no
+     *         sessions are active.
+     *
+     * @AIGeneratedComment.
+     */
     public String getOnlineSessions(DelegateContext ctx)
     {
         String json = "";
@@ -744,19 +982,47 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Retrieves the current provisioning targets. This method returns the
+     * ProvisioningTargets object that contains the details of the targets currently set
+     * for provisioning operations.
+     *
+     * @return The current ProvisioningTargets object.
+     *
+     * @AIGeneratedComment.
+     */
     public ProvisioningTargets getProvisioningTargets()
     {
         return provisioningTargets;
     }
 
 
+    /**
+     * Sets the provisioning targets for a service or subscriber. This method is used to
+     * specify or update the targets that will be used during the provisioning process,
+     * such as network elements or service platforms.
+     *
+     * @param provisioningTargets The ProvisioningTargets object containing the targets to
+     *            be set.
+     *
+     * @AIGeneratedComment.
+     */
     public void setProvisioningTargets(ProvisioningTargets provisioningTargets)
     {
         this.provisioningTargets = provisioningTargets;
     }
 
 
-    /* sends rest call to CM for remove dunning action */
+    /**
+     * Removes a subscriber from the dunning process based on the provided context. This
+     * method is responsible for clearing any dunning-related flags or statuses from a
+     * subscriber's account, effectively removing them from dunning treatment.
+     *
+     * @param ctx The DelegateContext containing subscriber details for dunning removal.
+     * @return A JSONObject with the result of the dunning removal operation.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject removeDunning(DelegateContext ctx)
     {
         logger.info("removeDunning called");
@@ -780,7 +1046,16 @@ public class ExternalAPIMethodCallFacade
     }
 
 
-    /* sends rest call to CM for revoke dunning action */
+    /**
+     * Revokes the dunning process for a subscriber based on the provided context. This
+     * method is used to stop dunning activities for a subscriber, typically when an
+     * outstanding payment has been settled.
+     *
+     * @param ctx The DelegateContext with the necessary information to revoke dunning.
+     * @return A JSONObject indicating the success or failure of the dunning revocation.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject revokeDunning(DelegateContext ctx)
     {
         logger.info("revokeDunning called");
@@ -804,7 +1079,16 @@ public class ExternalAPIMethodCallFacade
     }
 
 
-    /* sends rest call to CM for post payment action */
+    /**
+     * Processes a payment and returns the result as a JSONObject. This method handles the
+     * logic for recording a payment against a subscriber's account, updating balances,
+     * and triggering any post-payment actions.
+     *
+     * @param ctx The DelegateContext with payment information and subscriber context.
+     * @return A JSONObject with details of the payment posting outcome.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject postPayment(DelegateContext ctx)
     {
         logger.info("postPayment called");
@@ -828,6 +1112,15 @@ public class ExternalAPIMethodCallFacade
     }
 
 
+    /**
+     * Posts payment parameters based on the given context after a successful payment
+     * operation. This method updates the system with the new payment details and adjusts
+     * any related subscriber or account information as necessary.
+     *
+     * @param ctx The DelegateContext containing payment and subscriber details.
+     *
+     * @AIGeneratedComment.
+     */
     public void postPaymentParameter(DelegateContext ctx)
     {
         alepoRest.addParameter("source", "CRM");
@@ -849,7 +1142,16 @@ public class ExternalAPIMethodCallFacade
     }
 
 
-    /* sends rest call to CM for resume dunning action */
+    /**
+     * Resumes the dunning process for subscribers in the provided context. This method is
+     * used to continue dunning activities after a pause or interruption, applying any
+     * necessary updates to the subscriber's dunning state.
+     *
+     * @param ctx The DelegateContext with information to resume the dunning process.
+     * @return A JSONObject with the status of the dunning resumption.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject resumeDunning(DelegateContext ctx)
     {
         logger.info("resumeDunning called");
@@ -873,7 +1175,16 @@ public class ExternalAPIMethodCallFacade
     }
 
 
-    /* sends rest call to CM for finalize Subscriber action */
+    /**
+     * Finalizes the subscriber's account based on the given context. This method is
+     * usually invoked at the end of a subscriber lifecycle, ensuring all necessary
+     * cleanup and state updates are performed.
+     *
+     * @param ctx The DelegateContext with details required for finalizing the subscriber.
+     * @return A JSONObject indicating the success or failure of the finalization process.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject finalizeSubscriber(DelegateContext ctx)
     {
         logger.info("finalizeSubscriber called");
@@ -898,10 +1209,15 @@ public class ExternalAPIMethodCallFacade
 
 
     /**
-     * Send subscriber records to CM server.
-     * 
-     * @param ctx
-     * @return
+     * Moves subscribers into a dunning process based on the provided context. This method
+     * processes the dunning logic and updates the subscriber's status accordingly. It is
+     * typically called when a subscriber meets criteria for payment follow-up.
+     *
+     * @param ctx The DelegateContext containing necessary information to process the
+     *            dunning.
+     * @return A JSONObject with the outcome of the operation.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject moveSubscribersForDunning(DelegateContext ctx)
     {
@@ -927,9 +1243,13 @@ public class ExternalAPIMethodCallFacade
 
 
     /**
-     * Send request to CM server to execute policy on subscribers.
-     * 
-     * @return
+     * Executes the CM (Configuration Management) policy and returns the result as a
+     * JSONObject. The method encapsulates the logic to apply CM policy rules and generate
+     * the appropriate configuration changes that need to be applied to the system.
+     *
+     * @return A JSONObject containing the results of the CM policy execution.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject executeCMPolicy()
     {

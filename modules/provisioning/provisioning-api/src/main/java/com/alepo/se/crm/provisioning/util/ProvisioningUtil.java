@@ -66,17 +66,49 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.MDC;
 
 
+/**
+ * The ProvisioningUtil class provides utility methods for handling various aspects of
+ * service provisioning.
+ *
+ * It includes functionality to manipulate provisioning parameters, determine provisioning
+ * logic, and interact with external systems during the provisioning process. The class is
+ * designed to be used by other components within the provisioning framework to ensure
+ * consistent handling of provisioning operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ProvisioningUtil
 {
 
     private static Log logger = LogFactoryUtil.getLog(ProvisioningUtil.class);
     private String provisioningHook;
     private ProvisioningTargets provisioningTargets;
+    /**
+     * A set of keys representing different service tokens used in provisioning. These
+     * keys are used to identify specific types of tokens within the provisioning
+     * parameters, such as subscription tokens, rating tokens, and priority tokens.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, String> provisionConfMap = ConfUtil.getInstance().getKeyValues("Provision", "");
     private static Set<String> SERVICE_TOKEN_KEY_SET = new HashSet<>(Arrays.asList("SUBSCRIPTIONTOKENS", "RATINGTOKENS", "PRIORITYTOKENS"));
     private Services service = null;
 
 
+    /**
+     * Constructs a ProvisioningUtil object with specified targets, hook, and service
+     * index. This constructor initializes the utility with the necessary context for
+     * provisioning operations, setting up targets for provisioning, defining the hook for
+     * custom logic, and identifying the service.
+     *
+     * @param provisioningTargets The targets for provisioning operations.
+     * @param provisioningHook The hook for custom provisioning logic.
+     * @param serviceIndex The index of the service being provisioned.
+     *
+     * @AIGeneratedComment.
+     */
     public ProvisioningUtil(ProvisioningTargets provisioningTargets, String provisioningHook, long serviceIndex)
     {
         this.provisioningHook = provisioningHook;
@@ -97,6 +129,17 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Adds the external system identifier to the provisioning context if it exists. This
+     * method checks the provided provisioning parameters for an external system
+     * identifier and, if found, adds it to the context to be used in subsequent
+     * provisioning logic.
+     *
+     * @param serviceTransactionIndex The index of the service transaction.
+     * @param provisioningParameterMap A map containing the provisioning parameters.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     public void addExternalSystemIdentifierToContextIfExists(Long serviceTransactionIndex, Map<String, String> provisioningParameterMap)
     {
@@ -119,8 +162,13 @@ public class ProvisioningUtil
 
 
     /**
-     * @param provisioningHook
-     * @return
+     * Determines whether provisioning should be skipped for the current operation. This
+     * decision is based on specific business rules or configuration settings that
+     * identify operations that do not require provisioning.
+     *
+     * @return true if provisioning should be skipped, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean skipProvisioningForOperation()
     {
@@ -135,6 +183,16 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Retrieves the file name of the command to be executed as part of provisioning. This
+     * method constructs the file name based on internal logic, which may include
+     * information such as operation type, service index, or other context-specific
+     * details.
+     *
+     * @return The name of the command file as a String.
+     *
+     * @AIGeneratedComment.
+     */
     public String getCommandFileName()
     {
         String commandFileName = StringPool.BLANK;
@@ -154,6 +212,20 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Adds a subscriber to the current provisioning context based on the subscriber
+     * index. This method ensures that the subscriber information is available in the
+     * context for subsequent provisioning steps.
+     *
+     * @param subscriberIndex The index identifying the subscriber to be added to the
+     *            context.
+     * @param entityMap The map containing the current entity's data.
+     * @return The Subscriber object that has been added to the context.
+     * @throws AlepoCustomException if there is an issue adding the subscriber to the
+     *             context.
+     *
+     * @AIGeneratedComment.
+     */
     public Subscriber addSubscriberToContext(long subscriberIndex, Map<String, Object> entityMap) throws AlepoCustomException
     {
         try
@@ -184,6 +256,21 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Retrieves the subscriber details for a given subscriber index from the provisioning
+     * parameter map. This method is utilized to obtain subscriber-specific information
+     * that is essential for provisioning and other related operations.
+     *
+     * @param subscriberIndex The index identifying the subscriber whose details are being
+     *            requested.
+     * @param provisioningParameterMap The map containing provisioning parameters which
+     *            may include subscriber details.
+     * @return SubscriberDetail object containing the details of the subscriber.
+     * @throws AlepoCustomException if there is an issue retrieving the subscriber
+     *             details.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriberDetail getSubscriberDetail(long subscriberIndex, Map<String, Object> provisioningParameterMap) throws AlepoCustomException
     {
         try
@@ -210,6 +297,19 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Adds parent subscriber IDs to the provisioning context if they exist for the given
+     * subscriber. This method is important for maintaining hierarchical relationships
+     * between subscribers during provisioning operations.
+     *
+     * @param subscriber The subscriber for whom parent IDs need to be added to the
+     *            context.
+     * @param entityMap The map containing the current entity's data.
+     * @param provisioningParameterMap The map to be updated with the parent subscriber
+     *            IDs.
+     *
+     * @AIGeneratedComment.
+     */
     public void addParentSubscriberIDsToContextIfExists(Subscriber subscriber, Map<String, Object> entityMap,
             Map<String, String> provisioningParameterMap)
     {
@@ -238,6 +338,17 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Retrieves the correlation ID for a member user based on the provisioning target
+     * name and member user index. This ID is used to link the member user with the
+     * provisioning target in the context of multi-user provisioning scenarios.
+     *
+     * @param provisioningTargetName The name of the provisioning target.
+     * @param mbrUserIndex The index of the member user within the provisioning target.
+     * @return The correlation ID for the member user.
+     *
+     * @AIGeneratedComment.
+     */
     private String getMbrUserCorelation(String provisioningTargetName, int mbrUserIndex)
     {
         String mbrUserQuery = SqlQueriesUtil.getInstance().getQuery("PROVISIONING.MBRUSER.CORELLATIONS");
@@ -274,6 +385,22 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Transforms service parameters for provisioning targets based on entity map data and
+     * additional context. This method orchestrates the parameter transformation process,
+     * which is a critical step in provisioning services.
+     *
+     * @param provisioningTargets The provisioning targets for which service parameters
+     *            should be transformed.
+     * @param entityMap The map containing the current entity's data.
+     * @param provisioningParameterMap The map to be updated with the transformed
+     *            provisioning parameters.
+     * @param serviceParametersList The list of service parameters to be transformed.
+     * @param postListenerCall Flag indicating whether the transformation is occurring
+     *            after a listener call.
+     *
+     * @AIGeneratedComment.
+     */
     public void transformServiceParameters(ProvisioningTargets provisioningTargets, Map<String, Object> entityMap,
             Map<String, String> provisioningParameterMap, List<ServiceParameters> serviceParametersList, boolean postListenerCall)
             throws AlepoCustomException
@@ -310,6 +437,28 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Processes an entity map to update provisioning parameters based on entity-specific
+     * data. This method is crucial for ensuring that the correct parameters are used
+     * during the provisioning process, and it may be invoked before or after listener
+     * calls.
+     *
+     * @param targetParameterName The name of the target parameter to process.
+     * @param defaultValue The default value to use if the entity-specific value is not
+     *            found.
+     * @param dbStoreEntity The database entity where the parameter is stored.
+     * @param dbStoreColumn The column name in the database entity that holds the
+     *            parameter value.
+     * @param entityMap The map containing the current entity's data.
+     * @param provisioningParameterMap The map to be updated with the processed
+     *            provisioning parameters.
+     * @param postListenerCall Flag indicating whether the processing is occurring after a
+     *            listener call.
+     * @param objectAsMap A map representation of an object that may contain additional
+     *            parameter values.
+     *
+     * @AIGeneratedComment.
+     */
     public void entityWiseMapProcessing(String targetParameterName, String defaultValue, String dbStoreEntity, String dbStoreColumn,
             Map<String, Object> entityMap, Map<String, String> provisioningParameterMap, boolean postListenerCall, Map<String, Object> objectAsMap)
     {
@@ -353,6 +502,17 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Adds historical service transaction data and tokens to the entity map for reference
+     * in the current context. This method is used to enrich the entity map with data from
+     * previous transactions, which may be needed for current operations.
+     *
+     * @param lastHistoryIndex The index identifying the last historical transaction.
+     * @param entityMap The current entity map to which the historical data will be added.
+     * @return The updated entity map containing both current and historical data.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, Object> addOldServiceTransactionAndTokensToEntityMap(String lastHistoryIndex, Map<String, Object> entityMap)
     {
         String oldServicesTransactionsKey = "OLD_" + ServicesTransactions.class.getSimpleName();
@@ -387,6 +547,26 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Retrieves the value of a parameter specific to an entity, falling back to a default
+     * value if not found. This method is used to fetch parameter values that are stored
+     * in a database entity and are required for provisioning.
+     *
+     * @param targetParameterName The name of the target parameter to retrieve the value
+     *            for.
+     * @param defaultValue The default value to return if the target parameter value is
+     *            not found.
+     * @param dbStoreEntity The database entity where the parameter is stored.
+     * @param dbStoreColumn The column name in the database entity that holds the
+     *            parameter value.
+     * @param entityMap A map containing the current entity's data.
+     * @param objectAsMap A map representation of an object that may contain additional
+     *            parameter values.
+     * @return The value of the target parameter or the default value if the target
+     *         parameter is not found.
+     *
+     * @AIGeneratedComment.
+     */
     private String getEntityWiseParameterValue(String targetParameterName, String defaultValue, String dbStoreEntity, String dbStoreColumn,
             Map<String, Object> entityMap, Map<String, Object> objectAsMap)
     {
@@ -413,6 +593,20 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Retrieves the target parameter name for a given service parameter based on the
+     * provisioning target index. The target parameter name is used to map the service
+     * parameter to a specific provisioning target.
+     *
+     * @param serviceParameter The service parameter for which the target name is
+     *            required.
+     * @param provisioningTargetIndex The index that identifies the specific provisioning
+     *            target.
+     * @return The name of the target parameter corresponding to the service parameter and
+     *         target index.
+     *
+     * @AIGeneratedComment.
+     */
     private String getTargetParameterName(ServiceParameters serviceParameter, long provisioningTargetIndex)
     {
         String targetParameterName = StringPool.BLANK;
@@ -430,6 +624,18 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Checks if a parameter mapping exists for a given service parameter within the
+     * provided mapping map. This method is used to validate the existence of a mapping
+     * before attempting to apply it to the service parameters.
+     *
+     * @param serviceParameter The service parameter to check for an existing mapping.
+     * @param parameterMappingMap The map containing parameter mappings, keyed by their
+     *            unique identifiers.
+     * @return true if a mapping exists for the service parameter, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean parameterMappingExist(ServiceParameters serviceParameter, Map<Long, ParameterMapping> parameterMappingMap)
     {
         String dataStoreValue = serviceParameter.getStoreValueIn();
@@ -438,6 +644,22 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Adds necessary parameters to the context map based on the service transaction and
+     * operation being performed. This method is critical for ensuring that all required
+     * data is present in the context for a successful operation.
+     *
+     * @param entityMap The map representing the context to which parameters will be
+     *            added.
+     * @param servicesTransactions The service transactions that may dictate which
+     *            parameters are required.
+     * @param operationName The name of the operation being performed, which can also
+     *            influence the required parameters.
+     * @throws PortalException If there is an error specific to the portal's operation.
+     * @throws SystemException If there is a system-level error.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, String> addRequiredParametersToContext(Map<String, Object> entityMap, ServicesTransactions servicesTransactions,
             String operationName) throws PortalException, SystemException
     {
@@ -467,6 +689,15 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Determines the target system or component based on the command being executed. This
+     * private method is used internally to route commands to the appropriate target for
+     * further processing.
+     *
+     * @return A string representing the target system or component for the command.
+     *
+     * @AIGeneratedComment.
+     */
     private String getCommandWiseTarget()
     {
         String commandWiseTarget = StringPool.BLANK;
@@ -486,6 +717,15 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Retrieves the file path of the script used for processing. This method is crucial
+     * for locating the script that may contain business logic or data transformation
+     * rules.
+     *
+     * @return The file path of the script as a String.
+     *
+     * @AIGeneratedComment.
+     */
     public String getScriptFilePath()
     {
         String fileName = getCommandFileName();
@@ -493,10 +733,14 @@ public class ProvisioningUtil
     }
 
 
-    /*
-     * For a valid parameterName if flag is on to parse the fields before queueing or the
-     * provisioning command is to remove the service then only provisioning parameters
-     * will be added to map
+    /**
+     * Determines whether the service parameters should be pre-parsed before
+     * transformation. This decision can be used to optimize the processing of service
+     * parameters in certain scenarios.
+     *
+     * @return true if pre-parsing is required, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean shouldPreParseTransformServiceParameter()
     {
@@ -505,6 +749,17 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Retrieves a list of data store entity names from a list of service parameters. This
+     * method is typically used to identify which entities need to be interacted with in
+     * the data store based on the service parameters provided.
+     *
+     * @param serviceParametersList The list of service parameters from which to extract
+     *            the entity names.
+     * @return A list of strings representing the names of the data store entities.
+     *
+     * @AIGeneratedComment.
+     */
     public List<String> getDataStoreEntities(List<ServiceParameters> serviceParametersList)
     {
         return serviceParametersList.stream().map(mapper -> {
@@ -515,6 +770,19 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Populates the entity map with parameters derived from the provisioning parameters
+     * and service parameters list. This method is essential for preparing the data that
+     * will be used during the provisioning process.
+     *
+     * @param entityMap The map to be populated with entity data.
+     * @param provisioningParameterMap The map containing provisioning parameters.
+     * @param serviceParametersList The list of service parameters to be considered.
+     * @throws AlepoCustomException If there is an error while populating the map with
+     *             entity data.
+     *
+     * @AIGeneratedComment.
+     */
     public void populateEntityMap(Map<String, Object> entityMap, Map<String, String> provisioningParameterMap,
             List<ServiceParameters> serviceParametersList) throws AlepoCustomException
     {
@@ -551,11 +819,19 @@ public class ProvisioningUtil
 
 
     /**
-     * Create provisioning log and update the provisioning log index of provisioningItem
-     * 
-     * @param provisioningItem
-     * @throws SystemException
-     * @throws JsonProcessingException
+     * Creates a new provisioning log entry using the provided details. This is used to
+     * record the initial log of a provisioning command before the provisioning process
+     * begins.
+     *
+     * @param provisioningCommandVO The provisioning command value object to log.
+     * @param statusCode The initial status code for the provisioning process.
+     * @param statusMessage The message associated with the initial status.
+     * @param jobName The name of the job responsible for the provisioning command.
+     * @param currentDate The current date and time at which the log is created.
+     * @throws SystemException If there is a system-level error encountered while creating
+     *             the log entry.
+     *
+     * @AIGeneratedComment.
      */
     public static void createProvisioningLog(ProvisioningCommandVO provisioningCommandVO, long statusCode, String statusMessage, String jobName,
             Date currentDate) throws SystemException
@@ -597,15 +873,23 @@ public class ProvisioningUtil
 
 
     /**
-     * 
-     * @param provisioningCommandVO
-     * @param statusCode
-     * @param statusMessage
-     * @param jobName
-     * @param lastProvisionedDate
-     * @throws SystemException
-     * @throws PortalException
-     * @throws JsonProcessingException
+     * Updates the provisioning log with the given details. This method is used to log the
+     * status of a provisioning command. It captures essential information such as the
+     * command details, status code, message, job name, and the date it was last
+     * provisioned.
+     *
+     * @param provisioningCommandVO The provisioning command value object containing the
+     *            command details.
+     * @param statusCode The status code representing the outcome of the provisioning
+     *            process.
+     * @param statusMessage The message associated with the status code.
+     * @param jobName The name of the job that executed the provisioning command.
+     * @param lastProvisionedDate The date and time when the provisioning was last
+     *            performed.
+     * @throws SystemException If there is a system-level error.
+     * @throws PortalException If there is an error specific to the portal's operation.
+     *
+     * @AIGeneratedComment.
      */
     public static void updateProvisioningLog(ProvisioningCommandVO provisioningCommandVO, long statusCode, String statusMessage, String jobName,
             Date lastProvisionedDate) throws SystemException, PortalException
@@ -635,6 +919,17 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Transforms a map representing an entity into a nested map where each entry contains
+     * another map of object properties. This method is typically used to represent
+     * complex entity structures in a hierarchical key-value format.
+     *
+     * @param entityMap The map representing the entity to be transformed.
+     * @return A Map where each key is an entity identifier and the value is another Map
+     *         with that entity's properties.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, Map<String, Object>> getMapOfEntityObjectAsMap(Map<String, Object> entityMap)
     {
         Map<String, Map<String, Object>> mapOfEntities = new LinkedHashMap<String, Map<String, Object>>();
@@ -646,6 +941,16 @@ public class ProvisioningUtil
     }
 
 
+    /**
+     * Converts the properties of the given object into a Map with property names as keys
+     * and property values as values. This is useful for serializing an object's state
+     * into a format that can be easily iterated over or manipulated.
+     *
+     * @param obj The object whose properties are to be extracted.
+     * @return A Map containing the property names and values of the given object.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, Object> getObjectPropertiesAsMap(Object obj)
     {
         Map<String, Object> modelAttributes = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);

@@ -24,6 +24,19 @@ import java.util.Map;
 import java.util.UUID;
 
 
+/**
+ * Manages the production and queuing of provisioning commands for various operations.
+ *
+ * The ProvisioningCommandProducer class is responsible for creating provisioning command
+ * objects and queuing them for execution. It handles the details of command creation
+ * based on service parameters, subscriber updates, and work order processing. The class
+ * ensures that provisioning operations are queued and executed in a consistent and
+ * controlled manner.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ProvisioningCommandProducer
 {
 
@@ -38,6 +51,22 @@ public class ProvisioningCommandProducer
     private static Log logger = LogFactoryUtil.getLog(ProvisioningCommandProducer.class);
 
 
+    /**
+     * Constructs a new ProvisioningCommandProducer with the specified configuration. This
+     * constructor initializes a new instance of ProvisioningCommandProducer with the
+     * provided subscriber index, service transaction index, entity map, provisioning
+     * hook, and provisioning targets. It sets up the necessary state for the producer to
+     * function correctly.
+     *
+     * @param subscriberIndex The subscriber index for the producer.
+     * @param serviceTransactionIndex The service transaction index for the producer.
+     * @param entityMap A map containing entities related to provisioning.
+     * @param provisioningHook The provisioning hook used to identify the type of
+     *            provisioning.
+     * @param provisioningTargets The targets to which provisioning commands are sent.
+     *
+     * @AIGeneratedComment.
+     */
     public ProvisioningCommandProducer(long subscriberIndex, long serviceTransactionIndex, Map<String, Object> entityMap, String provisioningHook,
             ProvisioningTargets provisioningTargets)
     {
@@ -52,6 +81,24 @@ public class ProvisioningCommandProducer
     }
 
 
+    /**
+     * Retrieves a singleton instance of ProvisioningCommandProducer with the specified
+     * configuration. This static method ensures that only one instance of
+     * ProvisioningCommandProducer is created with the given parameters, adhering to the
+     * singleton design pattern. The instance is configured with the necessary indexes,
+     * entity map, provisioning hook, and targets for provisioning operations.
+     *
+     * @param subscriberIndex The subscriber index to be used in the producer.
+     * @param serviceTransactionIndex The service transaction index to be used in the
+     *            producer.
+     * @param entityMap A map of entities involved in provisioning.
+     * @param provisioningHook The provisioning hook identifier.
+     * @param provisioningTargets The targets for provisioning.
+     * @return An instance of ProvisioningCommandProducer configured with the given
+     *         parameters.
+     *
+     * @AIGeneratedComment.
+     */
     public static ProvisioningCommandProducer getInstance(long subscriberIndex, long serviceTransactionIndex, Map<String, Object> entityMap,
             String provisioningHook, ProvisioningTargets provisioningTargets)
     {
@@ -59,6 +106,18 @@ public class ProvisioningCommandProducer
     }
 
 
+    /**
+     * Queues provisioning commands based on a list of service parameters. This method
+     * takes a list of service parameters and queues the corresponding commands for
+     * provisioning operations. It encapsulates the logic for command creation and
+     * queuing.
+     *
+     * @param serviceParametersList A list of service parameters to create provisioning
+     *            commands from.
+     * @throws AlepoCustomException If queuing the commands encounters an error.
+     *
+     * @AIGeneratedComment.
+     */
     public void queueCommand(List<ServiceParameters> serviceParametersList) throws AlepoCustomException
     {
         try
@@ -73,6 +132,17 @@ public class ProvisioningCommandProducer
     }
 
 
+    /**
+     * Queues commands for updating a subscriber based on the provided service parameters.
+     * This method is used when subscriber information needs to be updated. It processes
+     * the service parameters and queues the appropriate commands for execution.
+     *
+     * @param serviceParametersList A list of service parameters related to the subscriber
+     *            update.
+     * @throws AlepoCustomException If there is an error queuing the commands.
+     *
+     * @AIGeneratedComment.
+     */
     public void queueCommandForSubscriberUpdate(List<ServiceParameters> serviceParametersList) throws AlepoCustomException
     {
         try
@@ -88,12 +158,16 @@ public class ProvisioningCommandProducer
 
 
     /**
-     * Queues a command for triggering a Trouble Ticket Work Order.
+     * Queues a work order command for provisioning using the provided parameters and
+     * script. This public method is responsible for taking the provisioning parameters
+     * and script file path, creating a ProvisioningCommandVO, and adding it to the queue
+     * for execution.
      *
      * @param provisioningParameterMap A map containing provisioning parameters.
-     * @param scriptFilePath The file path for the script associated with the command.
-     * @throws AlepoCustomException If an error occurs during the processing of the
-     *             command.
+     * @param scriptFilePath The file path for the provisioning script.
+     * @throws AlepoCustomException If the command cannot be queued due to an error.
+     *
+     * @AIGeneratedComment.
      */
     public void queueTTWorkOrderCommand(Map<String, String> provisioningParameterMap, String scriptFilePath) throws AlepoCustomException
     {
@@ -111,6 +185,18 @@ public class ProvisioningCommandProducer
     }
 
 
+    /**
+     * Creates and queues commands for provisioning based on service parameters. This
+     * method processes a list of service parameters and determines whether the commands
+     * are being created as part of an update to a subscriber operation. It then handles
+     * the command creation and queuing logic accordingly.
+     *
+     * @param serviceParametersList A list of service parameters to create commands from.
+     * @param fromUpdateSubscriberOperation A boolean flag indicating if the operation is
+     *            an update to a subscriber.
+     *
+     * @AIGeneratedComment.
+     */
     private void createQueueCommand(List<ServiceParameters> serviceParametersList, boolean fromUpdateSubscriberOperation)
             throws AlepoCustomException, PortalException, SystemException
     {
@@ -149,6 +235,16 @@ public class ProvisioningCommandProducer
     }
 
 
+    /**
+     * Adds a provisioning command to the processing queue. This method takes a
+     * ProvisioningCommandVO object and enqueues it for processing. If the queue operation
+     * fails, it throws an exception.
+     *
+     * @param provisioningCommandVO The ProvisioningCommandVO object to be enqueued.
+     * @throws AlepoCustomException If queuing the command fails.
+     *
+     * @AIGeneratedComment.
+     */
     private void addCommandToQueue(ProvisioningCommandVO provisioningCommandVO) throws AlepoCustomException
     {
         try
@@ -185,10 +281,16 @@ public class ProvisioningCommandProducer
 
 
     /**
-     * 
-     * @param provisioningParameterMap
-     * @param scriptFilePath
-     * @return
+     * Creates a ProvisioningCommandVO object using the provided parameters and script
+     * file path. This method constructs a command value object that encapsulates the
+     * necessary data to execute a provisioning operation.
+     *
+     * @param provisioningParameterMap A map containing provisioning parameters.
+     * @param scriptFilePath The file path of the provisioning script.
+     * @return A ProvisioningCommandVO object populated with the data from the parameters
+     *         and script file.
+     *
+     * @AIGeneratedComment.
      */
     private ProvisioningCommandVO createProvisionigCommandVo(Map<String, String> provisioningParameterMap, String scriptFilePath)
     {

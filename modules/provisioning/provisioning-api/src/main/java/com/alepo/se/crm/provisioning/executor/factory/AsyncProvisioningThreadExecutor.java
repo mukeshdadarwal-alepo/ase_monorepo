@@ -14,6 +14,16 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import org.apache.log4j.MDC;
 
 
+/**
+ * The AsyncProvisioningThreadExecutor class is designed to handle asynchronous
+ * provisioning tasks. It implements the Runnable interface, allowing instances of this
+ * class to be executed by a thread. The class manages a list of provisioning commands and
+ * executes them when the thread is run.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class AsyncProvisioningThreadExecutor implements Runnable
 {
 
@@ -24,6 +34,19 @@ public class AsyncProvisioningThreadExecutor implements Runnable
     TokenThreadObject tokenThreadObject;
 
 
+    /**
+     * Constructs an AsyncProvisioningThreadExecutor with the specified list of
+     * provisioning commands, request identifier, and token thread object. This
+     * constructor is called to create a new executor that can run the provisioning
+     * commands in a separate thread.
+     *
+     * @param commandList The list of provisioning commands to be executed.
+     * @param requestId The unique identifier for the provisioning request.
+     * @param tokenThreadObject The token object that manages thread synchronization and
+     *            state.
+     *
+     * @AIGeneratedComment.
+     */
     public AsyncProvisioningThreadExecutor(ProvisioningList commandList, String requestId, TokenThreadObject tokenThreadObject)
     {
         this.commandList = commandList;
@@ -32,6 +55,13 @@ public class AsyncProvisioningThreadExecutor implements Runnable
     }
 
 
+    /**
+     * Executes the provisioning commands contained within the commandList. This method is
+     * invoked when the thread starts and iterates over the commands to process them
+     * asynchronously.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {

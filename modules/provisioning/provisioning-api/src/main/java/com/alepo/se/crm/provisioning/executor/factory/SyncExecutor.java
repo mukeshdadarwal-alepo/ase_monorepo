@@ -11,12 +11,35 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import org.apache.log4j.MDC;
 
 
+/**
+ * The SyncExecutor class, responsible for synchronous execution of provisioning commands.
+ *
+ * This class implements the IExecutor interface and provides mechanisms to execute
+ * provisioning commands either individually or in a batch. It ensures that commands are
+ * executed in the order they are received, and maintains consistency and integrity during
+ * the execution.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class SyncExecutor implements IExecutor
 {
 
     private static Log logger = LogFactoryUtil.getLog(SyncExecutor.class);
 
 
+    /**
+     * Executes a single provisioning command represented by a ProvisioningCommandVO
+     * object. This method processes the command and applies the necessary changes to the
+     * system as per the command's specifications. It is used for individual provisioning
+     * operations.
+     *
+     * @param provisioningCommandVO The provisioning command value object containing the
+     *            details of the command to be executed.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void execute(ProvisioningCommandVO provisioningCommandVO)
     {
@@ -32,6 +55,16 @@ public class SyncExecutor implements IExecutor
     }
 
 
+    /**
+     * Executes a batch of provisioning commands provided in the form of a
+     * ProvisioningList. Each command in the list is processed in sequence. This method is
+     * typically used for bulk operations where multiple provisioning commands need to be
+     * executed as a single transactional operation.
+     *
+     * @param commandList The list of provisioning commands to be executed.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void execute(ProvisioningList commandList)
     {
