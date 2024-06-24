@@ -108,7 +108,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     protected String bServerSide = "true";
     protected String sAjaxSource;
     protected String sAjaxSourceInternal;
-    protected String sPaginationType = "full_numbers";
+    protected String sPaginationType = "numbers";
     protected String sDom = "<\"alptabletop\"lB>r<\"alptablewrapper\"t>ip<\"alptablebottom\">";
     protected String bAutoWidth = "false";
     protected String aaSorting = "[[ 2, \"asc\" ]]";
