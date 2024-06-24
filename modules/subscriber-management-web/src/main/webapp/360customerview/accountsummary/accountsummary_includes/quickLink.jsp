@@ -16,7 +16,7 @@ hr{
 }
 </style>
   <div class="quicklink-header">
-    <liferay-ui:message key="QUICK_ACTIONS" />
+        <h4><liferay-ui:message key="QUICK_ACTIONS" /></h4>
   </div>
   	<alepo-core:div class="row qk-row" dependson="changePassword" >
 		<div class="col-lg-12 pt-2">
