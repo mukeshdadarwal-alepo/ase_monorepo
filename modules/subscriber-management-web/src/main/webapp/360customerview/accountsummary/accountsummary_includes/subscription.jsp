@@ -138,7 +138,7 @@
 					</div>
 			</div>
 	
-			<div class="customer-card-body">
+			<div class="customer-card-body pb-6">
 				<alepo-core:div dependson="contract">
 					<alepo-core:div class="row nowrap" dependson="contractName" id="block5_contractName">
 						<div class="col-lg-6 col-md-6 col-xs-6 ">
@@ -210,7 +210,7 @@
 					</div>
 			</div>
 		
-			<div class="customer-card-body">
+			<div class="customer-card-body pb-6">
 				<alepo-core:div dependson="subscription">
 					<alepo-core:div class="row nowrap" dependson="planName" id="block3_planName">
 						<div class="col-lg-6 col-md-6 col-xs-6 ">
@@ -322,7 +322,7 @@
 					</liferay-ui:icon-menu>
 					</div>	
 			</div>
-			<div class="usage-card-body">
+			<div class="usage-card-body pb-4 mb-3">
 				<alepo-core:div dependson="subscriptionBanks">
 					<c:if test="${bankChartEnabled}">
 						<%@ include file="subscriptionBanksChart.jsp"%>

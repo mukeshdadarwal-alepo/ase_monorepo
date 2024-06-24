@@ -3,6 +3,17 @@
 	Subscriber quickSubscriberObj = SubscriberLocalServiceUtil.getSubscriber(new Long(recId));
 	isActive = quickSubscriberObj.hasFreezePolicy();
 	request.setAttribute("isActive", isActive);
+	
+	String provisioninglogspName = "provisioninglogs_WAR_provisioning";
+	long provisioninglogsplidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, provisioninglogspName);
+	PortletURL provisioninglogsURL = PortletURLFactoryUtil.create(request, provisioninglogspName, provisioninglogsplidVal, PortletRequest.RENDER_PHASE);
+	provisioninglogsURL.setParameter("isFromCust360", "true");
+	provisioninglogsURL.setParameter("mvcPath", "/provisioninglogs/provisioninglogs_view.jsp");
+	provisioninglogsURL.setParameter("CMD", "view");
+	provisioninglogsURL.setParameter("recId", recId);
+	provisioninglogsURL.setParameter("userIndex", recId);
+	provisioninglogsURL.setParameter("userId", subscriber.getSubscriberId());
+	provisioninglogsURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 <style>
 hr{
@@ -194,6 +205,14 @@ hr{
 		<div class="col-lg-12 pb-2">
 			<a href="javascript:;;" class="quickLinkRewardPointStatement" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_STATEMENT" />', '<%=rewardPointStatementURL%>',850,390);  return false;	">
 				<liferay-ui:message key="REWARD_POINT_STATEMENT"/>
+			</a>
+		</div>
+	</alepo-core:div>
+	
+	<alepo-core:div class="row qk-row"  dependson="provisioningStatus">
+		<div class="col-lg-12 pb-2">
+			<a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="PROVISIONING_STATUS" />', '<%=provisioninglogsURL.toString()%>',850,580);  return false;	">
+				<liferay-ui:message key="PROVISIONING_STATUS"/>
 			</a>
 		</div>
 	</alepo-core:div>
