@@ -21,7 +21,7 @@ public class SystemUserExtendedImpl extends SystemUserExtendedBaseImpl
      *
      * Never reference this class directly. All methods that expect a model instance
      * should use the corresponding interface {@link
-     * com.alepo.se.extension.model.SystemUserExtendedImpl} instead.
+     * com.alepo.se.extension.model.SystemUserExtended} instead.
      */
 
     /**

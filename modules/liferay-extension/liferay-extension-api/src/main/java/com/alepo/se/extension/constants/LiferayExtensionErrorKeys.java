@@ -12,6 +12,8 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
  * that are unique to the custom implementations and extensions of the Liferay platform.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public interface LiferayExtensionErrorKeys extends BasicErrorCodes
 {
