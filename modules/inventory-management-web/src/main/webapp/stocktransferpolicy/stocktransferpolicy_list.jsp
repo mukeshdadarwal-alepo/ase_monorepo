@@ -1,4 +1,5 @@
 <%@ include file="../init.jsp"%>
+
 <%
 	StringBuilder pushVariables = new StringBuilder("appFilter=");
 
@@ -11,6 +12,7 @@
 		pushVariables.append(",table.STOCKTRANSFERPOLICY.AFFILIATEINDEX:0");
 	}
 	StringBuilder searchColumns = new StringBuilder("table.STOCKTRANSFERPOLICY.STOCKTRANSFERPOLICYNAME");
+	
 	renderURL.setParameter("mvcPath", "/stocktransferpolicy/stocktransferpolicy_edit.jsp");
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("policyIndex", "policyIndex_Val");
@@ -20,7 +22,7 @@
  function createLink(policyIndex,policyName){
 	var url ='<%=renderURL%>';
 	url=url.replace("policyIndex_Val",policyIndex+"");
-    return '<a href='+url+'><i class="fa-solid fa-pen pr-1"></i>'+policyName+'</a>';
+    return '<a href='+url+'>'+policyName+'</a>';
  }
  </script>	
 
@@ -49,6 +51,5 @@
   <fnrender columnIndex="2"> 
     return createLink(row['POLICYINDEX'],row['STOCKTRANSFERPOLICYNAME']);
   </fnrender>
-
   
 </alepo-datatable:datatable>
