@@ -241,7 +241,7 @@ getSearchCriteria = planSearchCriteria;
 	
 	
 	<fnrender columnIndex="2"> 
-        return '<a  href="javascript: ;;" onclick=getEditUrl("'+row['planIndex']+'") ><i class="fa-solid fa-pen pr-1"></i>'+(row['planName'])+'</a>';
+        return '<a  href="javascript: ;;" onclick=getEditUrl("'+row['planIndex']+'") >'+(row['planName'])+'</a>';
     </fnrender>	
 	
 	<fnrender columnIndex="3"> 

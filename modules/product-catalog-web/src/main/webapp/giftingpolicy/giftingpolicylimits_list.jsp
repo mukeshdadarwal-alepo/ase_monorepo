@@ -63,7 +63,7 @@
 	
 	function updateLink(policyIndex,bankName)
 	{
-		var str='<a href="#" onclick="CreditTransferLimits_updateRecord('+policyIndex+')"><i class="fa-solid fa-pen pr-1"></i>'+bankName+'</a>';
+		var str='<a href="#" onclick="CreditTransferLimits_updateRecord('+policyIndex+')">'+bankName+'</a>';
 		unitsMap[policyIndex] = bankName;
 		return str;
 	}

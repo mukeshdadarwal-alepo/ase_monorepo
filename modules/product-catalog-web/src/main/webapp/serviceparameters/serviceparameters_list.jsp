@@ -279,7 +279,7 @@ $(document).ready(function() {
 		</searchColumnValues>
 		
 		<fnrender columnIndex="2"> 
-				return '<a href="javascript: ;;" onclick=getUpdateUrl("'+row['serviceParameterIndex']+'") ><i class="fa-solid fa-pen pr-1"></i>'+row['parameterName']+'</a>';
+				return '<a href="javascript: ;;" onclick=getUpdateUrl("'+row['serviceParameterIndex']+'") >'+row['parameterName']+'</a>';
 		</fnrender>	
 		
 		<fnrender columnIndex="6"> 

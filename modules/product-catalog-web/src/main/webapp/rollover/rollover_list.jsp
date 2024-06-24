@@ -81,7 +81,7 @@
 		
 		<fnrender columnIndex="2"> 
 		    var url = returnRenderURL(row['rolloverpolicyindex']);
-			return '<a href="'+ url +'"><i class="fa-solid fa-pen pr-1"></i>' + row['rolloverpolicyname'] +'<a>';
+			return '<a href="'+ url +'">' + row['rolloverpolicyname'] +'<a>';
  		</fnrender>
 		
 		<fnrender columnIndex="4"> 

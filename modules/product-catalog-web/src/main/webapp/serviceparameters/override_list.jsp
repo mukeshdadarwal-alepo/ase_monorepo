@@ -242,7 +242,7 @@ $(document).ready(function() {
 		var checkboxHtml ='<input type="checkbox" style="display:none" name="deleteItem" onclick="checkAllRev(this);" value="'+(row['serviceParameterIndex'])+'"  />';
    		if(row['serviceOptionIndex'] != 0)
    		{
-			return '<a href="javascript: ;;" onclick=getUpdateUrl("'+row['serviceParameterIndex']+'","'+row['serviceOptionIndex']+'") ><i class="fa-solid fa-pen pr-1"></i>Update</a>/' 
+			return '<a href="javascript: ;;" onclick=getUpdateUrl("'+row['serviceParameterIndex']+'","'+row['serviceOptionIndex']+'") >Update</a>/' 
 				+ '' 
 				+ '<a href="javascript: ;;" onclick="return getDeleteUrl('+row['serviceParameterIndex']+')" >Delete</a>'
 				+ checkboxHtml ;

@@ -22,7 +22,7 @@ function getGifterPlanUrl(gifterPlan,recId)
 {
 	var url = '<%=gifterPlanUrl%>'; 
 	url = url + "&recId=" + recId;
-	return '<a href="' + url + '"><i class="fa-solid fa-pen pr-1"></i>' + gifterPlan + '</a>';
+	return '<a href="' + url + '">' + gifterPlan + '</a>';
 }
 
 	function getAllowedTransferNames(id)

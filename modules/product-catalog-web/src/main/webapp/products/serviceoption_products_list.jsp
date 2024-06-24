@@ -183,7 +183,7 @@ function getAccountName(accountIndex)
 		
 		
 			<fnrender columnIndex="2"> 
-				return '<a href="javascript:;;" onclick=getEditUrl("'+row['planIndex']+'") ><i class="fa-solid fa-pen"></i>'+row['planName']+'</a>';
+				return '<a href="javascript:;;" onclick=getEditUrl("'+row['planIndex']+'") >'+row['planName']+'</a>';
 			</fnrender>	
 	
 			<fnrender columnIndex="4"> 
