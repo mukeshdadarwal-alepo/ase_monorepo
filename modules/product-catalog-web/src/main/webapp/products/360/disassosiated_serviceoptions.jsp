@@ -111,16 +111,17 @@
 	</fnrender>
 	
 	<fnrender columnIndex="3">
-		return '<a href="javascript:;;" onclick=getEditUrl("'+row['serviceIndex']+'") ><i class="fa-solid fa-pen pr-1"></i>'+row['serviceName']+'</a>';
+		return '<a href="javascript:;;" onclick=getEditUrl("'+row['serviceIndex']+'") >'+row['serviceName']+'</a>';
 	</fnrender>	
 	
 	<fnrender columnIndex="4">
-		return '<a href="javascript:;;" onclick=getEditUrl1("'+row['serviceOptionIndex']+'","'+row['serviceIndex']+'")><i class="fa-solid fa-pen pr-1"></i>'+(row['serviceOptionName'])+'</a>';
+		return '<a href="javascript:;;" onclick=getEditUrl1("'+row['serviceOptionIndex']+'","'+row['serviceIndex']+'")>'+(row['serviceOptionName'])+'</a>';
 	</fnrender>	
 	
 
 	
 	<fnrender columnIndex="0"> 
+	
 		return "<input type='checkbox' name='soIndex'" +  " value='"+ row['serviceOptionIndex'] + "'" + " onClick=\"checkAllRev('soIndex','check' ,'oTableDisPlanServicesCost_delete-button','oTableDisPlanServicesCost-table');\" />";
 	</fnrender>	
 </alepo-datatable:datatable>
