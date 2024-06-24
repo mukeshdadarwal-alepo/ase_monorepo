@@ -36,6 +36,7 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.provisioning.model.ProvisioningTargets", service = AopService.class)
 public class ProvisioningTargetsLocalServiceImpl extends ProvisioningTargetsLocalServiceBaseImpl
 {
+
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,7 +46,6 @@ public class ProvisioningTargetsLocalServiceImpl extends ProvisioningTargetsLoca
      * <code>com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil</
      * code>.
      */
-
     /**
      * A cache for storing and quickly accessing ProvisioningTargets by their names. The
      * cache is implemented as a concurrent hash map to allow thread-safe operations. This
