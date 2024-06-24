@@ -1,7 +1,72 @@
 <%@ include file="../init.jsp" %>
+
+<%
+
+	String pNameUser360 = "customerview_WAR_subscribermanagement"; 
+	long plidValUser360 = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pNameUser360);
+	PortletURL users360URL = PortletURLFactoryUtil.create(request, pNameUser360, plidValUser360, PortletRequest.RENDER_PHASE);
+	users360URL.setWindowState(WindowState.NORMAL);
+	users360URL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
+	users360URL.setParameter("CMD", "view");
+	users360URL.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
+	
+	String pNameUserList = "subscriberdetails_WAR_subscribermanagement"; 
+	long plidValUserList = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pNameUserList);
+	PortletURL usersListURL = PortletURLFactoryUtil.create(request, pNameUserList, plidValUserList, PortletRequest.RENDER_PHASE);
+	usersListURL.setWindowState(WindowState.NORMAL);
+	usersListURL.setParameter("mvcPath", "/subscriberdetails/view.jsp");
+	usersListURL.setParameter("CMD", "view");
+	
+	String currentTime = String.valueOf(System.currentTimeMillis());
+%>
+<script>
+function createUserSearchURL(formId) {
+    var directURL = '<%=users360URL%>';
+    var newFormId = '#' + formId;
+    var form_url = $(newFormId).attr('action');
+    var filterCriteria = '';
+    if ($(newFormId).valid()) {
+        $('.search', newFormId).each(function() {
+            if ($.trim($(this).val()).length > 0) {
+                form_url = form_url + '&' + $(this).attr('searchCondition') + '=' + $(this).val();
+                if ($(this).attr('name') == 'userId') {
+                    filterCriteria = ' AND ' + $(this).attr('searchCondition') + ' like \'' + $(this).val() + '%\'';
+                } else {
+                    filterCriteria = ' AND ' + $(this).attr('searchCondition') + ' = \'' + $(this).val() + '\'';
+                }
+            }
+        });
+
+        var search = getSearchCriteria(formId);
+        var contextPath = "<%=request.getContextPath()%>";
+        $.ajax({
+            url: contextPath + '/customersearch/checkUsers.jsp',
+            type: 'GET',
+            data: {
+                'filter-clause': filterCriteria
+            },
+            dataType: 'json',
+            async: false,
+            success: function(data) {
+                if (data.directRedirect == true) {
+                    directURL = directURL + '&_customerview_WAR_subscribermanagement_recId=' + data.userIndex;
+                    form_url = directURL;
+                }
+            },
+            error: function(error, data) {
+            	console.error('Error while searching : ', error);
+            }
+        });
+        $(newFormId).attr('action', form_url);
+        return true;
+    }
+    return false;
+}
+</script>
+
 <div class="card">
-    <form id="alepo-searchUserAccounts-fm" name="<portlet:namespace/>fm"  method="POST">
-      <h4 class="alepo-card-header generic-text-color">Search Customer</h4>
+    <form id="alepo-searchUserAccounts-fm" name="<portlet:namespace/>fm" action="<%=usersListURL%>" method="POST">
+      <h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="SEARCH_CUSTOMER"/></h4>
         <div class="alepo-card-body">
             <div class="row px-4">
                 <div class="col-md-6 pb-2" >
@@ -9,7 +74,7 @@
                         <label><liferay-ui:message key="USER_ID" /></label>
                     </div>
                     <div class="row pr-4">
-                        <input class="search userId" type="text" size="16" name="table.Users.userID" searchCondition="userId">
+                        <input class="search" type="text" size="16" name="userId" searchCondition="userId">
                     </div>
                 </div>
                 <div class="col-md-6 pb-2" >
@@ -17,7 +82,7 @@
                         <label><liferay-ui:message key="MOBILE" /></label>
                     </div>
                     <div class="row">
-                        <input class="search mobile" type="text" size="16" name="table.userDetails.mobile" searchCondition="mobile">
+                        <input class="search" type="text" size="16" name="mobile" searchCondition="mobile">
                     </div>
                 </div>
                 <div class="col-md-6 pb-2" >
@@ -25,7 +90,7 @@
                         <label><liferay-ui:message key="FIRST_NAME" /></label>
                     </div>
                     <div class="row pr-4">
-                        <input class="search firstName" type="text" size="16" name="table.userDetails.firstName" searchCondition="firstName">
+                        <input class="search" type="text" size="16" name="firstName" searchCondition="firstName">
                     </div>
                 </div>
                 <div class="col-md-6 pb-2" >
@@ -33,14 +98,14 @@
                         <label><liferay-ui:message key="LAST_NAME" /></label>
                     </div>
                     <div class="row">
-                        <input class="search lastName" type="text" size="16" name="table.userDetails.lastName" searchCondition="lastName">
+                        <input class="search" type="text" size="16" name="lastName" searchCondition="lastName">
                     </div>
                 </div>
-
             </div>
         </div>
         <div class="actions alepo-card-footer p-3 mx-2">
-            <button type="submit" id="search-button" class="search-button"><i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/></button>
+            <button type="submit" id="search-button" class="search-button" onclick="createUserSearchURL('alepo-searchUserAccounts-fm');"><i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/></button>
+			<button type="button" class="reset-button btn btn-outline-secondary" onclick="resetForm('alepo-searchUserAccounts-fm');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/></button>
         </div>
     </form>
-    </div>
+</div>

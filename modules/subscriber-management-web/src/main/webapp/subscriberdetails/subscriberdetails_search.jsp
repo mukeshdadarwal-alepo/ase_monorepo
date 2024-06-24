@@ -39,6 +39,9 @@ jQuery(document).ready(function()
 	  if (queryParams.hasOwnProperty(key)) {
 	    var value = queryParams[key];
 	    $('[searchCondition="' + key + '"]').val(value);
+	    if (key === 'userId') {
+            $('#userId').val('sw');
+        }
 	  }
 	}
 });
