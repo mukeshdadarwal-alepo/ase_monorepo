@@ -7,6 +7,8 @@ package com.alepo.se.utils.constants;
  * message delivery systems or preferences within an application.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public enum Channels {
 }

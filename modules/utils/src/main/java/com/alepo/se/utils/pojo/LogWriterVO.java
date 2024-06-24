@@ -25,6 +25,8 @@ import org.apache.commons.io.FileUtils;
  * used during the process of writing logs to a file.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class LogWriterVO
 {

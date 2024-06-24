@@ -17,6 +17,8 @@ import java.util.GregorianCalendar;
  * common billing logic.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @SuppressWarnings("PMD")
 public final class BillingHelper
