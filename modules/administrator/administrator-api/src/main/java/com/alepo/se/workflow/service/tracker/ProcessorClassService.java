@@ -15,6 +15,8 @@ import org.osgi.annotation.versioning.ProviderType;
  * intended processing in accordance with the application's business requirements.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @ProviderType
 public interface ProcessorClassService

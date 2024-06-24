@@ -33,6 +33,8 @@ import com.liferay.portal.kernel.exception.SystemException;
  * processing requests, building queries, and other DataTables-specific logic.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public abstract class TableAjaxProcessor
 {

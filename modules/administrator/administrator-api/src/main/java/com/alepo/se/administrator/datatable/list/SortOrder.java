@@ -6,6 +6,8 @@ package com.alepo.se.administrator.datatable.list;
  * specify the sort direction in sorting algorithms and database queries.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public enum SortOrder {
     ASC("asc"), DESC("desc");

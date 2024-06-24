@@ -40,52 +40,53 @@ import org.osgi.service.component.annotations.Reference;
  * operations are performed, ensuring a comprehensive audit trail.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(immediate = true, service = DelegatePostOperationListener.class)
 public class AuditTrailPostListener implements DelegatePostOperationListener
 {
 
+    private static Log _logger = LogFactoryUtil.getLog(AuditTrailPostListener.class);
     /**
      * The defaultSkipOperationName is a static list containing the names of operations
      * that are to be omitted from certain processes such as logging or monitoring. This
      * list serves as a filter to prevent unnecessary processing of known operations.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
-    private static Log _logger = LogFactoryUtil.getLog(AuditTrailPostListener.class);
+    private static List<String> defaultSkipOperationName = new ArrayList<>();
     /**
      * The defaultSkipTableNames is a static list containing the default set of table
      * names that are to be excluded from various processing tasks by default. These might
      * include tables that are not relevant to the tasks or that should be handled
      * differently.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
-    private static List<String> defaultSkipOperationName = new ArrayList<>();
+    private static List<String> defaultSkipTableNames = new ArrayList<>();
     /**
      * The skipTableList is a static list that holds the names of database tables which
      * should be skipped during certain operations, such as auditing or synchronization.
      * This list can be dynamically modified based on runtime configurations or business
      * rules.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
-    private static List<String> defaultSkipTableNames = new ArrayList<>();
     private static List<String> skipTableList = new ArrayList<>();
 
 
-    @Activate
     /**
      * The activate method is called when the OSGi bundle containing this class is
      * activated. It initializes necessary components and services using the provided
      * bundle context. This is typically used to configure the service or to register it
      * with the OSGi service registry.
      *
-     * @param bundleContext The execution context of the bundle being
-     *            activated. 
- *
- * @AIGeneratedComment.
+     * @param bundleContext The execution context of the bundle being activated.
+     *
+     * @AIGeneratedComment.
      */
+    @Activate
     @Modified
     protected void activate(BundleContext bundleContext)
     {
@@ -123,10 +124,9 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
      * actions such as logging, applying business logic, or triggering further workflows.
      *
      * @param ctx The context of the delegate operation.
-     * @param response The response object from the delegate
-     *            operation. 
- *
- * @AIGeneratedComment.
+     * @param response The response object from the delegate operation.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void processResponse(DelegateContext ctx, DelegateResponse response)
@@ -163,8 +163,8 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
      * interface. It is used to create new threads with a specific naming pattern and
      * other properties, ensuring that all threads created through this factory are
      * uniform and easily identifiable.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     private static class AsyncThreadFactory implements ThreadFactory
     {
@@ -173,8 +173,8 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
          * The AtomicInteger integer is a thread-safe integer that is used to generate
          * unique IDs for new threads created by the AsyncThreadFactory. It is initialized
          * with a value of 1 and is incremented for each new thread.
- *
- * @AIGeneratedComment.
+         *
+         * @AIGeneratedComment.
          */
         private final AtomicInteger integer = new AtomicInteger(1);
 
@@ -186,9 +186,9 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
          * thread.
          *
          * @param runnable The Runnable task to be executed by the new thread.
-         * @return The newly created thread. 
- *
- * @AIGeneratedComment.
+         * @return The newly created thread.
+         *
+         * @AIGeneratedComment.
          */
         @Override
         public Thread newThread(Runnable runnable)
@@ -207,9 +207,9 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
      * @param operation The name of the operation performed.
      * @param requestKeyparamMap A map containing the request parameters and their values.
      * @param actionResponseClass The response object containing the outcome of the
-     *            operation. 
- *
- * @AIGeneratedComment.
+     *            operation.
+     *
+     * @AIGeneratedComment.
      */
     public static void genericActionAudit(String operation, Map<String, String[]> requestKeyparamMap, ActionResponseClass actionResponseClass)
     {

@@ -54,6 +54,8 @@ import com.liferay.portal.kernel.exception.SystemException;
  * that are shared across different SQL table processors.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public abstract class SqlTableProcessor extends RequestProcessorAbstract

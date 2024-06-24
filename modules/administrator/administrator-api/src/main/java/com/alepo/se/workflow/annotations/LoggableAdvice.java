@@ -19,9 +19,14 @@ import java.util.Map;
  * post-invocation logging logic.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class LoggableAdvice extends ChainableMethodAdvice
 {
+
+    private static final Log _log = LogFactoryUtil.getLog(LoggableAdvice.class);
+
 
     /**
      * Creates a context for a method invocation based on the target class, the method
@@ -110,8 +115,6 @@ public class LoggableAdvice extends ChainableMethodAdvice
         return -1;
     }
 
-    private static final Log _log = LogFactoryUtil.getLog(LoggableAdvice.class);
-
     /**
      * The LoggableContext is a private static inner class that represents a context for
      * logging. It holds the details necessary for logging such as the name of the
@@ -122,6 +125,11 @@ public class LoggableAdvice extends ChainableMethodAdvice
      */
     private static class LoggableContext
     {
+
+        private final String _level;
+        private final String _name;
+        private final int _serviceContextIndex;
+
 
         /**
          * Constructs a new LoggableContext with the provided name, level, and service
@@ -141,9 +149,5 @@ public class LoggableAdvice extends ChainableMethodAdvice
             _level = level;
             _serviceContextIndex = serviceContextIndex;
         }
-
-        private final String _level;
-        private final String _name;
-        private final int _serviceContextIndex;
     }
 }

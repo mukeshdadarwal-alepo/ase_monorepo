@@ -12,6 +12,8 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
  * consistent error handling mechanism.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public interface AdminErrorCodes extends BasicErrorCodes
 {
