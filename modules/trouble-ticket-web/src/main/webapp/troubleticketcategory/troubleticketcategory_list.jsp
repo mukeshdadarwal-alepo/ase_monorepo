@@ -107,7 +107,7 @@
 	<fnrender columnIndex="2"> 
 		if(row['TTSUBCATEGORYNAME'] !== '')
 		{
-			return '<a href="javascript:;;" onclick="updateQueryType('+row['TTSUBCATEGORYINDEX']+')"><i class="fa-solid fa-pen pr-1"></i>'+row['TTSUBCATEGORYNAME']+'</a>';
+			return '<a href="javascript:;;" onclick="updateQueryType('+row['TTSUBCATEGORYINDEX']+')">'+row['TTSUBCATEGORYNAME']+'</a>';
 		}
 		else
 		{
@@ -118,7 +118,7 @@
 	  	return '<div style= "word-wrap: break-word; width: 100px">'+row['TTCATEGORYDESCRIPTION']+'</div>';
 	</fnrender>
 	<rowGroupingJS columnName="TTCATEGORYNAME">
-			return group + '<a href="javascript:;;" style="float:right;" onclick="updateCategory(this)" /><i class="fa-solid fa-pen pr-1"></i><liferay-ui:message key="UPDATE" /></a>'+
+			return group + '<a href="javascript:;;" style="float:right;" onclick="updateCategory(this)" /><liferay-ui:message key="UPDATE" /></a>'+
 						   '<a name="delete" href="javascript:;;" class="mr-4" style="float:right;" onclick="deleteCategory(this)" /><liferay-ui:message key="DELETE" /></a>';
 	</rowGroupingJS>
 	<actionHTML> 

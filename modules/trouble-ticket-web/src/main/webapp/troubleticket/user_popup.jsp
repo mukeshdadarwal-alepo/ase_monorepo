@@ -48,7 +48,7 @@
 	addVisible="false"
 	sAjaxSource="<%=cleanResourceURL.toString() %>">
 	<fnrender columnIndex="1"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['userIndex'] + "\',\'" + row['userId'] +"\');\">" + "<i class=\"fa-solid fa-pen pr-1\"></i>" +  row['userId'] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['userIndex'] + "\',\'" + row['userId'] +"\');\">" + row['userId'] + "</a>";
 	</fnrender>
 	<fnrender columnIndex="5">
 	  return  row['firstName'] + " " + row['lastName'];
