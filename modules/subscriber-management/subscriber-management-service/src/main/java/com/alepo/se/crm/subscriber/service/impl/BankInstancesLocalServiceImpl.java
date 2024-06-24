@@ -1323,7 +1323,19 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
         }
         Long bankTypeIndex = BankTypesLocalServiceUtil.getBankType(refillBank.getBankName()).getBankTypeIndex();
         logger_.debug("Retrieved bank type index: " + bankTypeIndex + " for bank: " + refillBank.getBankName());
-        long nextBankInstanceIndex = CounterLocalServiceUtil.increment(BankInstances.class.getName());
+        long nextBankInstanceIndex = 0L;
+        DynamicQuery maxIndexQuery = BankInstancesLocalServiceUtil.dynamicQuery().setProjection(ProjectionFactoryUtil.max("bankInstanceIndex"));
+        maxIndexQuery.setLimit(0, 1);
+        List<Number> maxIndexResult = BankInstancesLocalServiceUtil.dynamicQuery(maxIndexQuery);
+        if (!maxIndexResult.isEmpty() && maxIndexResult.get(0) != null)
+        {
+            nextBankInstanceIndex = maxIndexResult.get(0).longValue() + 1;
+        }
+        else
+        {
+            nextBankInstanceIndex = 1L;
+            logger_.debug("No existing bank instances found. Starting with index: " + nextBankInstanceIndex);
+        }
         BankInstances newBankInstance = createAndPopulateBankInstance(nextBankInstanceIndex, refillBank, bankTypeIndex, subscriptionIdentifier);
         DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
         String operationComment = GetterUtil.getString(String.valueOf(ctx.getValue("operationComment")), "");
