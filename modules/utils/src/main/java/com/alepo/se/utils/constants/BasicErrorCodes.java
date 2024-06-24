@@ -8,6 +8,8 @@ package com.alepo.se.utils.constants;
  * handling strategies associated with each error code.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public interface BasicErrorCodes
 {

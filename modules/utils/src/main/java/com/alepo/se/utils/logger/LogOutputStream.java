@@ -17,6 +17,8 @@ import java.util.logging.Level;
  * the application's logging system.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class LogOutputStream extends OutputStream
 {
