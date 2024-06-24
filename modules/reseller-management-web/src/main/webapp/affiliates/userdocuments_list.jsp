@@ -188,7 +188,7 @@ $(document).ready(function() {
 		return '<liferay-ui:message key="AFFILIATE_NAME" /> : '+row['userId'];
 	</fnrender>
 	<fnrender columnIndex="4"> 
-		return  '<a href="#" onclick="return createRenderUrl(\''+row['documentIndex']+'\')"><i class="fa-solid fa-pen pr-1"></i>'+row['document']+'</a>';
+		return  '<a href="#" onclick="return createRenderUrl(\''+row['documentIndex']+'\')">'+row['document']+'</a>';
 	</fnrender>
 	
 	<fnrender columnIndex="6"> 
