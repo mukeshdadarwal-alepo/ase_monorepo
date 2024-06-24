@@ -29,7 +29,7 @@
             '&userId=' + userId +
             '&refreshTime=<%=currentTime%>';
             console.log("url is : " + url);
-        return '<a href="' + url + '"><i class="fa-solid fa-pen pr-1"></i>' + userId + '</a>'
+        return '<a href="' + url + '">' + userId + '</a>'
     }
 </script>
 
