@@ -100,7 +100,7 @@
 	</searchColumnCriterias>
 	
 	<fnrender columnIndex="0"> 
-		return '<a href="<%=editURL.toString()%>&recId='+row['SUBSCRIPTIONINDEX']+'"><i class="fa-solid fa-pen pr-1"></i>'+row['USERID']+' </a>';
+		return '<a href="<%=editURL.toString()%>&recId='+row['SUBSCRIPTIONINDEX']+'">'+row['USERID']+' </a>';
 	</fnrender>
 	<fnrender columnIndex="7"> 
 		return row['SUBSCRIPTIONACTIVE'] === "1"?'True':'False';		

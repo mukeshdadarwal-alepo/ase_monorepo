@@ -26,7 +26,7 @@
 		URL = URL +'&recId=' +recId ;
 		URL = URL +'&recordId=' +holidayPolicyIndex;
 		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="PUBLIC_HOLIDAYS_INFORMATION"/>\',\'' + URL + '\',\'380\',\'380\')"';
-		return "<a href='javascript:;;' "+return_url +"><i class='fa-solid fa-pen pr-1'></i>"+ holidayTitle+ "</a>";
+		return "<a href='javascript:;;' "+return_url +">"+ holidayTitle+ "</a>";
 	}
 	
 	function addPublicHolidays()

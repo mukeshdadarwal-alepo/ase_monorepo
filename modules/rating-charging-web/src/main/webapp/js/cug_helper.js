@@ -1,6 +1,6 @@
 function getUpdateLink(row, updateFlag,eleID,editURL){
 	if(updateFlag == "true"){
-		return '<a href="' + editURL.replace('recId_value',row['cugId'])+ '"><i class="fa-solid fa-pen pr-1"></i>'+row['cugId']+'</a>';
+		return '<a href="' + editURL.replace('recId_value',row['cugId'])+ '">'+row['cugId']+'</a>';
 	}else{
 		return '<a onclick="fillServiceParameterValue(\''+row['cugId']+'\',\''+eleID+'\');" href="#">'+row['cugId']+'</a>';	
 	}
