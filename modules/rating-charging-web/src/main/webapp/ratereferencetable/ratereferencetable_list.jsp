@@ -35,7 +35,7 @@
 	deleteVisible="false" showUpdateLink="false">
 	
 	<fnrender columnIndex="4">	
-		 return '<a href="'+addImportLink(row['rateReferenceTableIndex'])+'"><i class="fa-solid fa-pen pr-1"></i>Import</a>';
+		 return '<a href="'+addImportLink(row['rateReferenceTableIndex'])+'">Import</a>';
 	</fnrender>
 	
  	<actionHTML>
