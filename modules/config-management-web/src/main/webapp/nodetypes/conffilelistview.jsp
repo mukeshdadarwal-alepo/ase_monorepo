@@ -51,7 +51,7 @@ addConfig.setParameter("mvcPath", "/nodetypes/addconfig.jsp");
 	sortedColumnIndex="1"
 	aaSorting="[[1,'asc']]">
 	<fnrender columnIndex="2">
-			return '<a href="javascript: ;;" onclick="updateURL(' + row['recId'] + ');"><i class="fa-solid fa-pen pr-1"></i>' + row['pathName'] + '</a>';
+			return '<a href="javascript: ;;" onclick="updateURL(' + row['recId'] + ');">' + row['pathName'] + '</a>';
 	</fnrender>
 	<fnrender columnIndex="4"> 
 		if (row['isHidden'] == '1' || row['isHidden'] == 'true')

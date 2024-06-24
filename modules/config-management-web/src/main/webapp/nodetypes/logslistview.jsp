@@ -44,7 +44,7 @@ function showEditPopup(id){
 	deleteKeyColumnIndex="1"
 	popupWidthHeight="500,350">
 	<fnrender columnIndex="2">
-		var a =  '<a href="#" onclick="return showEditPopup('+row['recId']+')"><i class="fa-solid fa-pen pr-1"></i>'+row['pathName']+' </a>';
+		var a =  '<a href="#" onclick="return showEditPopup('+row['recId']+')">'+row['pathName']+' </a>';
 	        return a;
 	</fnrender>
 	<actionHTML>
