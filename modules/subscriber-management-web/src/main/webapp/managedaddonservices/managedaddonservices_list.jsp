@@ -184,8 +184,8 @@
 				{
 					if(oObj['updateAllowed'] != 0)
 					{
-						actionString=actionString+'<li>';
-						actionString+= '<a href="javascript:;;" id="update-'+oObj['ServiceOptionIndex']+'" onclick="addParamToUpdateLink(\''+oObj['ServiceName']+'\',\''+oObj['serviceOptionName']+'\',\''+oObj['ServiceTransactionIndex']+'\');"><liferay-ui:message key="UPDATE_SERVICE" /></a>';
+						actionString=actionString+'<li class="pb-1">';
+						actionString+= '<a href="javascript:;;" id="update-'+oObj['ServiceOptionIndex']+'" onclick="addParamToUpdateLink(\''+oObj['ServiceName']+'\',\''+oObj['serviceOptionName']+'\',\''+oObj['ServiceTransactionIndex']+'\');"><liferay-ui:message key="UPDATE" /></a>';
 						actionString=actionString+'</li>';
 					}	
 				}
@@ -193,27 +193,27 @@
 								
 				if(!(oObj['purchaseOption'] == 4 || oObj['purchaseOption'] == 0) && oObj['cancelAllowed'] == 1)
 				{
-					actionString=actionString+'<li>';
-					actionString += '<a href="javascript:;;" id="cancel-'+oObj["ServiceOptionIndex"]+'" onclick="addParamToCancelLink(\''+oObj["ServiceName"]+'\',\''+oObj["serviceOptionName"]+'\',\''+oObj["ServiceTransactionIndex"]+'\');"><liferay-ui:message key="CANCEL_SERVICE" /></a>';
+					actionString=actionString+'<li class="pb-1">';
+					actionString += '<a href="javascript:;;" id="cancel-'+oObj["ServiceOptionIndex"]+'" onclick="addParamToCancelLink(\''+oObj["ServiceName"]+'\',\''+oObj["serviceOptionName"]+'\',\''+oObj["ServiceTransactionIndex"]+'\');"><liferay-ui:message key="CANCEL" /></a>';
 					actionString=actionString+'</li>';
 				}
 		 <%	} %>
 		var str='';
-		str += '<div tabindex="0" style="position: relative; display: inline-block;" onclick="toggleDropdown(this);">';
-        str += '<i id="invoiceActionmenu" class="fa-solid fa-bars"></i>';
+		str += '<div class="ml-3" onclick="toggleDropdown(this);">';
+        str += '<i id="serviceActionmenu" class="fa-solid fa-bars"></i>';
         str += '<ul class="context-menu">';
 		str=str+actionString;
 		if(oObj["blockAllowed"] == 1)
 		{
 			if(serviceStateMap.get(oObj["state"]) == 'ACTIVE')
 			{	
-				str=str+'<li>';
+				str=str+'<li class="pb-1">';
 				str=str+'<a href="javascript:void(0)" id="block-'+oObj["ServiceOptionIndex"]+'" onclick="return blockUnblockService(\''+oObj["ServiceTransactionIndex"]+'\',\'block\',\''+oObj["ServiceName"]+'\',\''+oObj["serviceOptionName"]+'\',\''+oObj["ServiceOptionIndex"] +'\');"><liferay-ui:message key="BLOCK_SERVICE" /></a>';
 				str=str+'</li>';
 			}
 			if(serviceStateMap.get(oObj["state"]) == 'BLOCKED')
 			{
-				str=str+'<li>';
+				str=str+'<li class="pb-1">';
 				str=str+'<a href="javascript:void(0)" id="unblock-'+oObj["ServiceOptionIndex"]+'" onclick="return blockUnblockService(\''+oObj["ServiceTransactionIndex"]+'\',\'unblock\',\''+oObj["ServiceName"]+'\',\''+oObj["serviceOptionName"]+'\',\''+oObj["ServiceOptionIndex"] +'\');"><liferay-ui:message key="UNBLOCK_SERVICE" /></a>';
 				str=str+'</li>';
 			}
