@@ -18,7 +18,7 @@
 function createRenderURL(userId, userIndex) 
 {
 	var url = '<%=pURL%>'+'&userIndex='+userIndex+'&_'+'<%=pName%>'+'_recId='+userIndex+'&userId='+userId+'&refreshTime=<%=currentTime%>';
-	return '<a href="' + url + '"><i class="fa-solid fa-pen pr-1"></i>' + userId + '</a>'
+	return '<a href="' + url + '">' + userId + '</a>'
 }
 </script>
 
