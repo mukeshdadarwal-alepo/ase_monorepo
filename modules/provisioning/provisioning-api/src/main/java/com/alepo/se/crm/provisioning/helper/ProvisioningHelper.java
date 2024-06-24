@@ -114,7 +114,16 @@ public class ProvisioningHelper
                 // TODO : Change the code for the latest keycloak packages and code
                 // Ratnesh Sachan please check and make necessary changes if any
                 //
-                //
+                // try
+                // {
+                // AccessTokenResponse token =
+                // KeyCloakUtil.directAuth(provisioningTargets.getWebServiceEndPointUser(),provisioningTargets.getWebServiceEndPointPassword());
+                // TokenObjectThreadLocal.setObject(new TokenThreadObject(token));
+                // }
+                // catch (IOException | VerificationException e)
+                // {
+                // logger.debug("unable to generate token" + e.getMessage());
+                // }
             }
             alepoRest = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(),
                     provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName());

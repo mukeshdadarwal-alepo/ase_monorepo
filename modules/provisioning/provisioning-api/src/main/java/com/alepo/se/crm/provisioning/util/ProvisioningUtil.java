@@ -85,6 +85,7 @@ public class ProvisioningUtil
     private static Log logger = LogFactoryUtil.getLog(ProvisioningUtil.class);
     private String provisioningHook;
     private ProvisioningTargets provisioningTargets;
+    private Map<String, String> provisionConfMap = ConfUtil.getInstance().getKeyValues("Provision", "");
     /**
      * A set of keys representing different service tokens used in provisioning. These
      * keys are used to identify specific types of tokens within the provisioning
@@ -92,7 +93,6 @@ public class ProvisioningUtil
      *
      * @AIGeneratedComment.
      */
-    private Map<String, String> provisionConfMap = ConfUtil.getInstance().getKeyValues("Provision", "");
     private static Set<String> SERVICE_TOKEN_KEY_SET = new HashSet<>(Arrays.asList("SUBSCRIPTIONTOKENS", "RATINGTOKENS", "PRIORITYTOKENS"));
     private Services service = null;
 

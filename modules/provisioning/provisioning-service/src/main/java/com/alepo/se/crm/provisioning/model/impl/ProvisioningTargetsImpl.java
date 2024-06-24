@@ -22,7 +22,7 @@ public class ProvisioningTargetsImpl extends ProvisioningTargetsBaseImpl
      *
      * Never reference this class directly. All methods that expect a model instance
      * should use the corresponding interface {@link
-     * com.alepo.se.crm.provisioning.model.ProvisioningTargetsImpl} instead.
+     * com.alepo.se.crm.provisioning.model.ProvisioningTargets} instead.
      */
 
     private static final long serialVersionUID = 1L;
