@@ -118,7 +118,7 @@
 		}
 	%>
 		var url = '<%=editURL%>' + '&<%=plns%>' + 'p_u_i_d=' + id;
-		return '<a href="' + url + '"><i class="fa-solid fa-pen pr-1"></i>' + display + '</a>';
+		return '<a href="' + url + '">' + display + '</a>';
 	}
 	
 	function pushfunction(formId, data){
