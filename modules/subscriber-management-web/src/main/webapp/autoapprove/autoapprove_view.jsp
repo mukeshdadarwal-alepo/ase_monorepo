@@ -56,7 +56,7 @@ function renderURL(userId, userIndex){
 					'_recId=' + userIndex + 
 					'&userId=' + userId + 
 					'&refreshTime=<%=currentTime%>';
-		return '<a href="' + url + '"><i class="fa-solid fa-pen pr-1"></i>' + userId + '</a>'
+		return '<a href="' + url + '">' + userId + '</a>'
 	}
 	
 	function getActionURL(actionType){

@@ -183,10 +183,10 @@
         	return '<liferay-ui:message key="USERDOCUMENTS_USERID" /> : '+row['userId'];
     	</fnrender>
     	<fnrender columnIndex="3">
-        	return  '<a href="#" onclick="return createRenderUrl(\''+row['documentIndex']+'\')"><i class="fa-solid fa-pen pr-1"></i>'+row['documentType']+'</a>';
+        	return  '<a href="#" onclick="return createRenderUrl(\''+row['documentIndex']+'\')">'+row['documentType']+'</a>';
     	</fnrender>
     	<fnrender columnIndex="4">
-            return  '<a href="#" onclick="return createRenderUrl(\''+row['documentIndex']+'\')"><i class="fa-solid fa-pen pr-1"></i>'+row['document']+'</a>';
+            return  '<a href="#" onclick="return createRenderUrl(\''+row['documentIndex']+'\')">'+row['document']+'</a>';
     	</fnrender>
 		<fnrender columnIndex="6">
         	if(row['verificationStatus']=="Verified"){
