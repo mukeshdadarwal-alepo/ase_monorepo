@@ -508,17 +508,14 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
         switch (category)
         {
             case 1 :
-                unit.append(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol"))
-                    .append(" ")
-                    .append(value);
+                unit.append(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol")).append(" ")
+                        .append(value);
                 break;
             case 2 :
-                unit.append(value)
-                    .append(" mins");
+                unit.append(value).append(" mins");
                 break;
             case 3 :
-                unit.append(value)
-                    .append(" MB");
+                unit.append(value).append(" MB");
                 break;
             default :
         }
