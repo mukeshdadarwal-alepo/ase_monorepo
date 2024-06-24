@@ -48,21 +48,23 @@ request.setAttribute("dir", dir);
                 </div>
             </div>
             <div class="col-6 row d-flex justify-content-end">
-                <alepo-core:div class="col-2 d-flex flex-column align-items-center profile-btn" id="reload-account-summary">
+                <alepo-core:div class="col-5">
+                </alepo-core:div>
+                <alepo-core:div class="col d-flex flex-column align-items-center profile-btn" id="reload-account-summary">
                     <div class="row profile-icon"><i class="fa-solid fa-arrow-rotate-right icon-color"></i></div>
                     <div class="row profile-text"><liferay-ui:message key="REFRESH"/></div>
                 </alepo-core:div>
                 <%if(subCurrentState != SubscriberState.FINALIZED){%>
-                <alepo-core:div class="col-2 d-flex flex-column align-items-center profile-btn" dependson="sendSMS" onclick="sendSms();">
+                <alepo-core:div class="col d-flex flex-column align-items-center profile-btn" dependson="sendSMS" onclick="sendSms();">
                     <div class="row profile-icon"><i class="fa-regular fa-comment icon-color"></i></div>
                     <div class="row profile-text-sms"><liferay-ui:message key="CUSTOMER_DETAILS_SEND_SMS"/></div>
                 </alepo-core:div>
-                <alepo-core:div class="col-2 d-flex flex-column align-items-center profile-btn" dependson="sendEmail" onclick="sendEmail();">
+                <alepo-core:div class="col d-flex flex-column align-items-center profile-btn" dependson="sendEmail" onclick="sendEmail();">
                     <div class="row profile-icon"><i class="fa-regular fa-envelope icon-color"></i> </div>
                      <div class="row profile-text-sms"><liferay-ui:message key="CUSTOMER_DETAILS_SEND_EMAIL"/></div>
                 </alepo-core:div>
                 <%} %>
-                <alepo-core:div class="col-2 d-flex flex-column align-items-center profile-btn" dependson="deleteSubscriber" onClick="javascript:openDeletePopupLink();">
+                <alepo-core:div class="col d-flex flex-column align-items-center profile-btn" dependson="deleteSubscriber" onClick="javascript:openDeletePopupLink();">
                     <div class="row profile-icon"><i class="fa-regular fa-trash-can icon-color"></i></div>
                     <div class="row profile-text"><liferay-ui:message key="CUSTOMER_DETAILS_DELETECUSTOMER"/></div>
                 </alepo-core:div>
