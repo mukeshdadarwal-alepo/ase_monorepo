@@ -28,7 +28,7 @@
 		renderURL = renderURL.replace("recId_value", recId);
 		var popup_url = renderURL.replace("recId_value", recId);
 		var return_url = 'onclick="modalPopup(\'Edit Email rule\',\'' + popup_url + '\' )"';
-		return "<a href='javascript:;;' "+ return_url +"><i class='fa-solid fa-pen pr-1'></i>"+ dataValue + "</a>";
+		return "<a href='javascript:;;' "+ return_url +">"+ dataValue + "</a>";
 	}
 	
 </script>
