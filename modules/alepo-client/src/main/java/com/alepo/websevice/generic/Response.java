@@ -8,6 +8,8 @@ package com.alepo.websevice.generic;
  * transmitted over the network.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class Response implements java.io.Serializable
 {

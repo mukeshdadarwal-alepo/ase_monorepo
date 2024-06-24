@@ -10,6 +10,8 @@ package com.alepo.se.crm.web.client.api;
  * strategies without affecting the rest of the application.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public interface AlepoClient
 {

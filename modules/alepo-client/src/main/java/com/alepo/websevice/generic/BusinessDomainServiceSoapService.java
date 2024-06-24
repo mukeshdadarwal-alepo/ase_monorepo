@@ -11,6 +11,8 @@ package com.alepo.websevice.generic;
  * that interact with the implemented service.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public interface BusinessDomainServiceSoapService extends javax.xml.rpc.Service
 {

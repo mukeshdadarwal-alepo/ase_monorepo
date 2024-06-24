@@ -24,6 +24,7 @@ public class Portlet_ase_BusinessDomainServiceSoapBindingStub extends org.apache
      *
      * @AIGeneratedComment.
      */
+    private java.util.Vector cachedSerClasses = new java.util.Vector();
     /**
      * A cache for QName objects used in serialization. This vector holds QName instances
      * that are associated with the data types used in the service's request serialization
@@ -31,21 +32,20 @@ public class Portlet_ase_BusinessDomainServiceSoapBindingStub extends org.apache
      *
      * @AIGeneratedComment.
      */
-    private java.util.Vector cachedSerClasses = new java.util.Vector();
+    private java.util.Vector cachedSerQNames = new java.util.Vector();
     /**
      * A cache for serialization factories. This vector stores factories that are used
      * during the serialization process of web service requests.
      *
      * @AIGeneratedComment.
      */
-    private java.util.Vector cachedSerQNames = new java.util.Vector();
+    private java.util.Vector cachedSerFactories = new java.util.Vector();
     /**
      * A cache for deserialization factories. This vector stores factories that are used
      * during the deserialization process of web service responses.
      *
      * @AIGeneratedComment.
      */
-    private java.util.Vector cachedSerFactories = new java.util.Vector();
     private java.util.Vector cachedDeserFactories = new java.util.Vector();
     static org.apache.axis.description.OperationDesc[] operations;
     static
