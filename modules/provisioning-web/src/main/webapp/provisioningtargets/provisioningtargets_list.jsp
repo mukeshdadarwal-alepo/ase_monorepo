@@ -38,7 +38,7 @@
 	addMvcPath="/provisioningtargets/provisioningtargets_form.jsp"
 	addUpdateWithPopup="false">
 	<fnrender columnIndex="2"> 
-		return '<a href="<%=addURL.toString()%>&recId='+row['provisioningTargetIndex']+'"><i class="fa-solid fa-pen pr-1"></i>'+row['provisioningTargetName']+'</a>';
+		return '<a href="<%=addURL.toString()%>&recId='+row['provisioningTargetIndex']+'">'+row['provisioningTargetName']+'</a>';
 	</fnrender>
 	<fnrender columnIndex="6">
 		if(data == '1') {
