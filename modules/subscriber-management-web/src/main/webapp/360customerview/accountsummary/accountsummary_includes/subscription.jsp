@@ -210,7 +210,7 @@
 					</div>
 			</div>
 		
-			<div class="customer-card-body pb-6">
+			<div class="customer-card-body pb-6 pt-5">
 				<alepo-core:div dependson="subscription">
 					<alepo-core:div class="row nowrap" dependson="planName" id="block3_planName">
 						<div class="col-lg-6 col-md-6 col-xs-6 ">

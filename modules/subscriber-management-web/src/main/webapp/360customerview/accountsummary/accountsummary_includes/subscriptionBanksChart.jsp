@@ -241,7 +241,7 @@
       </li>
     </ul>
 
-    <div class="tab-content">
+    <div class="tab-content pt-3">
       <div class="tab-pane fade show active" id="tab1">
         <table class="alepo-block1" id="walletbankssection" width="100%"></table>
       </div>
