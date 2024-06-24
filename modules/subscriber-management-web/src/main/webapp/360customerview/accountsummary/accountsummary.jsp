@@ -24,7 +24,7 @@ function openDeletePopupLink() {
 		<alepo-core:div class="col-lg  col-md col-sm">
 				<%@ include file="accountsummary_includes/account_and_billing.jsp"%>
 				<%@ include file="accountsummary_includes/subscription.jsp"%>
-				<%@ include file="accountsummary_includes/offers_and_reports.jsp"%>
+<%-- 				<%@ include file="accountsummary_includes/offers_and_reports.jsp"%> --%>
 		</alepo-core:div>		
 	</alepo-core:div>	 
 </form>

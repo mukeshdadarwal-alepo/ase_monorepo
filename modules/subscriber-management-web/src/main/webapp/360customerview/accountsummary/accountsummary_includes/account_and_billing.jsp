@@ -447,7 +447,7 @@
 
 <alepo-core:div class="row px-1">
 	<alepo-core:div class="col-lg  col-md col-sm">
-	<alepo-core:div id="block1" dependson="accountInformation"  class="customer360card accountInformationCard">
+	<alepo-core:div id="block1" dependson="accountInformation"  class="customer360card accountInformationCard h-100">
 		
 		<div class="customer-card-header">
 				<h4 ><liferay-ui:message key="ACCOUNT_INFORMATION"/> </h4>	
@@ -607,7 +607,7 @@
 								<alepo-core:span  dependson="userAccountType" >
 									<a href="javascript: void(0);"  class="editAccountType" onClick="modalPopup('<liferay-ui:message key="UPDATE_USER_ACCOUNT_TYPE" />',
 									'${openPageUrl}&CMD=accountTypeEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountTypeEdit.jsp', '710', '280');">
-										<i class="fa-solid fa-pen-to-square gray-icon float-right mr-6 mt-1" id="block1_edit_accounttype"></i>
+										<i class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1" id="block1_edit_accounttype"></i>
 									</a>
 									
 									<%if(isParentChildType) {%>
@@ -676,12 +676,12 @@
 							
 				<alepo-core:div id="block2_affiliateId" dependson="updateAffiliateBlock">
 					<div class="row nowrap"  id="block1_affiliateId">
-						<div class="col-lg-6 col-md-6 col-xs-6 ">
+						<div class="col-lg-6 col-md-6 col-xs-6 pt-1 ">
 							<label class="pull-text-right"><liferay-ui:message key="AFFILIATE_ID"/></label>
 						</div>
 						<div class="col-lg-6 col-md-6 col-xs-6 affiliateId pr-10px">
 							<div class="row">
-								<div class="col">
+								<div class="pt-1">
 									<c:choose>
 									<c:when test="${empty cusPojo.subscriberDetail.affiliateName}">
 										<liferay-ui:message key="NONE" />
@@ -691,10 +691,10 @@
 									</c:otherwise>
 									</c:choose>
 								</div>
-								<alepo-core:div class="col" dependson="updateAffiliate" >
+								<alepo-core:div dependson="updateAffiliate" >
 									<a href="javascript: void(0);"  class="changeAffiliate" onclick="modalPopup('<liferay-ui:message key="UPDATE_AFFILIATE_ID"/>',
 									'${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}&mvcPath=/360customerview/accountsummary/accountsummary_includes/affiliateUpdate.jsp', 400, 300);">
-									<i id="block2_affiliateId_edit" class="fa-solid fa-pen-to-square gray-icon float-right mr-6 mt-1"></i>
+									<i id="block2_affiliateId_edit" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
 									</a>
 								</alepo-core:div>
 							</div>
@@ -725,7 +725,7 @@
 				<alepo-core:div class="row nowrap">
 					<div class="col-lg-6 col-md-6 col-xs-6 "></div>
 					<div class="col-lg-6 col-md-6 col-xs-6  pt-4 mb-1">
-						<a href="javascript: void(0);" id="show_more1" onClick="showMore('showMoreAccContent', 'show_more1');" style="float:right;"><liferay-ui:message key="SHOW_MORE" />&nbsp;<i class="fa-solid fa-angle-right"></i></a>
+						<a href="javascript: void(0);" id="show_more1" onClick="showMore('showMoreAccContent', 'show_more1');"><liferay-ui:message key="SHOW_MORE" />&nbsp;<i class="fa-solid fa-angle-right"></i></a>
 					</div>
 				</alepo-core:div>
 				
@@ -776,7 +776,7 @@
 							</c:choose>
 							<alepo-core:span dependson="enableSelfCareAccess_edit" >
 								<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="ENABLE_SELFCARE"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=enableSelfCare&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 260);">
-									<i id="block1-enableselfcareaccess-edit" class="fa-solid fa-pen-to-square gray-icon float-right mr-6 mt-1"></i>
+									<i id="block1-enableselfcareaccess-edit" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
 								</a>
 							</alepo-core:span>
 						</div>
@@ -846,7 +846,7 @@
 		    			${cusPojo.subscriber.startDateString}
 						 <alepo-core:span  dependson="startDate_edit" >
 							<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_STARTDATE"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=startDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 300);">
-								<i id="block2_startDate_change" class="fa-solid fa-pen-to-square gray-icon float-right mr-6 mt-1"></i>
+								<i id="block2_startDate_change" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
 							</a>
 						</alepo-core:span>	
 						</div>
@@ -883,7 +883,7 @@
 								<c:when test="${_currentState ne 'FINALIZED'}">
 								 <alepo-core:span dependson="hotlineStatus_edit" >
 									<a href="javascript: void(0);"  class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="HOTLINESTATUS" />', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=hotlineStatus&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 300);">
-										<i id="block1_edit_hotlineStatus" class="fa-solid fa-pen-to-square gray-icon float-right mr-6 mt-1"></i>
+										<i id="block1_edit_hotlineStatus" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
 									</a>
 								</alepo-core:span>	
 								</c:when>
@@ -909,7 +909,7 @@
 								<c:choose>
 									<c:when test="${_currentState ne 'FINALIZED'}">
 										<a href="javascript: void(0);" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />', '${openPageUrl}&CMD=AddDataPass&mvcPath=/360customerview/accountsummary/accountsummary_includes/addDataPass.jsp', 500, 430);" >
-										<i id="block1_edit_addDataPass" class="fa-solid fa-pen-to-square gray-icon float-right mr-6 mt-1"></i>
+										<i id="block1_edit_addDataPass" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
 										</a>
 									</c:when>
 								</c:choose>
@@ -927,7 +927,7 @@
 							${invoicePreference}
 							<alepo-core:span   dependson="invoicePreference">
 							   <a href="javascript: void(0);" class="editInvoicePreference" onClick="modalPopup('<liferay-ui:message key="UPDATE_INVOICE_PREFERENCE" />', '${openPageUrl}&CMD=InvoicePreferenceEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/invoicePreferenceEdit.jsp', 400, 300);">
-								<i id="block1_edit_invoicePreference" class="fa-solid fa-pen-to-square gray-icon float-right mr-6 mt-1"></i>
+								<i id="block1_edit_invoicePreference" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
 							   </a>
 							</alepo-core:span>
 						</div>
@@ -944,7 +944,7 @@
 							<liferay-ui:message key="VIEW_PREFERENCES"/>
 							<alepo-core:span>
 							   <a href="javascript: void(0);" class="editNotificationPreference" onClick="modalPopup('<liferay-ui:message key="NOTIFICATION_PREFERENCE" />', '${openPageUrl}&CMD=NotificationPreferencesView&userIndex=<%=recId%>&mvcPath=/notificationpreferences/notificationPreferences_view.jsp', 1000, 600);">
-								<i id="block1_edit_notificationPreference" class="fa-solid fa-pen-to-square gray-icon float-right mr-6 mt-1"></i>
+								<i id="block1_edit_notificationPreference" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
 							   </a>
 							</alepo-core:span>
 						</div>
@@ -954,8 +954,8 @@
 			
 				<alepo-core:div class="row nowrap">
 					<div class="col-lg-6 col-md-6 col-xs-6 "></div>
-					<div class="col-lg-6 col-md-6 col-xs-6 ">
-						<a href="javascript: void(0);" id="show_less1" onClick="showLess('showMoreAccContent', 'show_more1');" style="float:right;"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
+					<div class="col-lg-6 col-md-6 col-xs-6 pt-2">
+						<a href="javascript: void(0);" id="show_less1" onClick="showLess('showMoreAccContent', 'show_more1');"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
 					</div>
 				</alepo-core:div>
 			  </div>
@@ -964,7 +964,7 @@
 	</alepo-core:div>
 	</alepo-core:div>
 	<alepo-core:div class="col-lg  col-md col-sm">
-	<alepo-core:div id="block2" dependson="billingInformation"  class="customer360card billingInformationCard">
+	<alepo-core:div id="block2" dependson="billingInformation"  class="customer360card billingInformationCard h-100">
 		<div class="customer-card-header">
 				<h4 ><liferay-ui:message key="BILLING_INFORMATION"/> </h4>	
 				<div id="billingmenu" class="onclick-Menu" >
@@ -1130,7 +1130,7 @@
 						<label for="allowedOutstanding">${currencySymbol}&nbsp;<alepo-core:span currencyFormat="true" >${cusPojo.subscriber.maxDebt}</alepo-core:span></label>
 					<%	if(isShowable("updateMaxDebt")) { %>
 							<a href="javascript: void(0);" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/maxDebtEdit.jsp', 400, 300);">
-								<i id="block1_edit_maxDebt" class="fa-solid fa-pen-to-square gray-icon float-right mr-6 mt-1"></i>
+								<i id="block1_edit_maxDebt" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
 							</a>
 					<% 	} %>
 					</div>
@@ -1143,7 +1143,7 @@
 						<label for="allowedOutstanding">${preferredCurrencySymbol}&nbsp;<alepo-core:span currencyFormat="true" >${maxdebitBalanceBasedOnPreferredCurrency}</alepo-core:span></label>
 						<%	if(isShowable("updateMaxDebt")) { %>
 							<a href="javascript: void(0);" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/maxDebtEdit.jsp', 400, 300);">
-								<i id="block1_edit_maxDebt" class="fa-solid fa-pen-to-square gray-icon float-right mr-6 mt-1"></i>
+								<i id="block1_edit_maxDebt" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
 							</a>
 					<% 	} %>
 					</div>
@@ -1192,7 +1192,7 @@
 							</c:otherwise>
 						</c:choose>
 						<a href="javascript: void(0);"  class="changeDiscountPolicy" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=discountPolicyIndex&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 300);">
-							<i id="block2_discount_edit" class="fa-solid fa-pen-to-square gray-icon float-right mr-6 mt-1"></i>
+							<i id="block2_discount_edit" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
 						</a>
 					</div>
 				</alepo-core:div>
@@ -1221,7 +1221,7 @@
 									 <label for="expiryDate">${cusPojo.subscriber.expiryDateString}</label>
 									 <alepo-core:span dependson="expiryDateEdit" >
 										<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=expiryDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 450, 380);">
-											<i id="block2_expiryDate_change" class="fa-solid fa-pen-to-square gray-icon float-right mr-6 mt-1"></i>
+											<i id="block2_expiryDate_change" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
 										</a>
 									  </alepo-core:span>
 									</c:otherwise>
@@ -1239,8 +1239,8 @@
 			
 				<alepo-core:div class="row nowrap">
 					<div class="col-lg-6 col-md-6 col-xs-6 "></div>
-					<div class="col-lg-6 col-md-6 col-xs-6 ">
-						<a href="javascript: void(0);" id="show_more2" onClick="showMore('showMoreBillContent', 'show_more2');" style="float:right;"><liferay-ui:message key="SHOW_MORE" />&nbsp;<i class="fa-solid fa-angle-right"></i></a>
+					<div class="col-lg-6 col-md-6 col-xs-6 pt-2">
+						<a href="javascript: void(0);" id="show_more2" onClick="showMore('showMoreBillContent', 'show_more2');"><liferay-ui:message key="SHOW_MORE" />&nbsp;<i class="fa-solid fa-angle-right"></i></a>
 					</div>
 				</alepo-core:div>
 			
@@ -1406,8 +1406,8 @@
 				
 				<alepo-core:div class="row nowrap">
 					<div class="col-lg-6 col-md-6 col-xs-6 "></div>
-					<div class="col-lg-6 col-md-6 col-xs-6 ">
-						<a href="javascript: void(0);" id="show_less2" onClick="showLess('showMoreBillContent', 'show_more2');" style="float:right;"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
+					<div class="col-lg-6 col-md-6 col-xs-6 pt-2">
+						<a href="javascript: void(0);" id="show_less2" onClick="showLess('showMoreBillContent', 'show_more2');"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
 					</div>
 				</alepo-core:div>
 			 </div>

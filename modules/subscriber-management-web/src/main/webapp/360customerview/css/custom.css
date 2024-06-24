@@ -417,12 +417,13 @@ font-weight: normal;
     height: 25px;
     border: 2px;
     border-style: solid;
-    border-color: var(--alepo-color400);
+    border-color: var(--alepo-nav300);
     color: var(--alepo-color1000);
     font-weight: bold;
-    background-color: var(--alepo-color200);
+    background-color: var(--alepo-nav200);
     padding-right: 20px;
     line-height: 18px;
+    padding-top: 1px;
 }
 
 #block4 .progressbarsone2 {
@@ -431,21 +432,23 @@ font-weight: normal;
     height: 25px;
     border: 2px;
     border-style: solid;
-    border-color: var(--alepo-color400);
+    border-color: var(--alepo-nav300);
     color: var(--alepo-color1000);
     font-weight: bold;
-    background-color: var(--alepo-color200);
+    background-color: var(--alepo-nav200);
     padding-right: 20px;
     line-height: 18px;
+    padding-top: 1px;
 }
 
 #block4 .mybar{
 	position: absolute;    
     height: 100%;
 	text-align: right;
-    background-color: var(--alepo-color300);
+    background-color: var(--alepo-nav100);
 	padding-right: 20px;
 	line-height: 18px;
+	padding-top: 1px;
 }
 
 #block4 .accordian1{
