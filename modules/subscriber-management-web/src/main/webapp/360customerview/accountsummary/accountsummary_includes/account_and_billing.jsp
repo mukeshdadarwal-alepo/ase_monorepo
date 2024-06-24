@@ -434,14 +434,14 @@
 		$('#currencySymbolCls').text("<%=currencySymbol%>");
 	}
 	
-	function showMore(section, collapse) {
-		$("#" + section).show();
-	    $("#" + collapse).hide();
+	function showMore() {
+		$(".showMore").show();
+	    $(".showLess").hide();
 	}
 	
-	function showLess(section, collapse) {
-	    $("#" + section).hide();
-	    $("#" + collapse).show();
+	function showLess() {
+	    $(".showMore").hide();
+	    $(".showLess").show();
 	}
 </script>
 
@@ -724,8 +724,8 @@
 				
 				<alepo-core:div class="row nowrap">
 					<div class="col-lg-6 col-md-6 col-xs-6 "></div>
-					<div class="col-lg-6 col-md-6 col-xs-6  pt-4 mb-1">
-						<a href="javascript: void(0);" id="show_more1" onClick="showMore('showMoreAccContent', 'show_more1');"><liferay-ui:message key="SHOW_MORE" />&nbsp;<i class="fa-solid fa-angle-right"></i></a>
+					<div class="col-lg-12 col-md-12 col-xs-12  pt-4 mb-1">
+						<a href="javascript: void(0);" id="show_more1" class="showMore showCenter" onClick="showMore();"><liferay-ui:message key="SHOW_MORE" />&nbsp;</a>
 					</div>
 				</alepo-core:div>
 				
@@ -955,7 +955,7 @@
 				<alepo-core:div class="row nowrap">
 					<div class="col-lg-6 col-md-6 col-xs-6 "></div>
 					<div class="col-lg-6 col-md-6 col-xs-6 pt-2">
-						<a href="javascript: void(0);" id="show_less1" onClick="showLess('showMoreAccContent', 'show_more1');"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
+						<a href="javascript: void(0);" id="show_less1" class="showLess showCenter" onClick="showLess();"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
 					</div>
 				</alepo-core:div>
 			  </div>
@@ -1240,7 +1240,7 @@
 				<alepo-core:div class="row nowrap">
 					<div class="col-lg-6 col-md-6 col-xs-6 "></div>
 					<div class="col-lg-6 col-md-6 col-xs-6 pt-2">
-						<a href="javascript: void(0);" id="show_more2" onClick="showMore('showMoreBillContent', 'show_more2');"><liferay-ui:message key="SHOW_MORE" />&nbsp;<i class="fa-solid fa-angle-right"></i></a>
+						<a href="javascript: void(0);" id="show_more2" class="showMore showCenter" onClick="showMore();"><liferay-ui:message key="SHOW_MORE" />&nbsp;<i class="fa-solid fa-angle-right"></i></a>
 					</div>
 				</alepo-core:div>
 			
@@ -1407,7 +1407,7 @@
 				<alepo-core:div class="row nowrap">
 					<div class="col-lg-6 col-md-6 col-xs-6 "></div>
 					<div class="col-lg-6 col-md-6 col-xs-6 pt-2">
-						<a href="javascript: void(0);" id="show_less2" onClick="showLess('showMoreBillContent', 'show_more2');"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
+						<a href="javascript: void(0);" id="show_less2" class="showLess showCenter" onClick="showLess();"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
 					</div>
 				</alepo-core:div>
 			 </div>
