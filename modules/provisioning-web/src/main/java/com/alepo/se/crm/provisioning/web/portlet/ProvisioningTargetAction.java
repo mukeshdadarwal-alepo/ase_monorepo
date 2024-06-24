@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.provisioning.web.portlet;
 
 import static com.alepo.se.crm.provisioning.constants.ProvisioningErrorKeys.KEY_UPDATE_PROVISIONING_TARGETS_FAILED;
@@ -39,18 +36,35 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class ProvisioningTargetAction processes a target action request and provides
- * information based on the input sent in the action request parameters.
+ * Represents the action target for provisioning operations within a portlet environment.
+ * Extending GenericPortlet, this class provides specialized methods to handle action
+ * requests related to provisioning tasks such as creating, updating, or deleting
+ * entities. It serves as a controller that interprets user actions and translates them
+ * into operations on the system's provisioning entities.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ProvisioningTargetAction extends GenericPortlet
 {
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.administrator.portlet.GenericPortlet#processSpecific(ActionRequest,
-     * PortletURL, Class)
+    /**
+     * Handles the processing of a specific action related to an entity. This method
+     * utilizes an ActionRequest to carry out a predefined action, using the provided
+     * PortletURL for any necessary redirections or callbacks, and operates on the
+     * specified entity class.
+     *
+     * @param req The ActionRequest object containing the details of the action to be
+     *            performed.
+     * @param url The PortletURL object used for redirection or to generate callback URLs.
+     * @param entity The Class object representing the type of entity the action is
+     *            related to.
+     * @return An instance of ActionResponseClass containing the outcome of the action
+     *         processing.
+     * @throws Exception If an error occurs during the action processing.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
@@ -77,13 +91,18 @@ public class ProvisioningTargetAction extends GenericPortlet
 
 
     /**
-     * Processes an action request and adds a record based on the information sent in the
-     * action request parameters.
+     * Processes the creation of a new entity within the system. This method takes an
+     * ActionRequest containing the necessary data for entity creation, and the class type
+     * of the entity to be created. It handles the business logic associated with creating
+     * a new entity instance and persists it to the database.
      *
-     * @param req the req
-     * @param entity the entity
-     * @return the action response class
-     * @throws Exception the exception
+     * @param req The ActionRequest object containing data for the new entity.
+     * @param entity The Class object representing the type of entity to be created.
+     * @return An instance of ActionResponseClass containing the result of the creation
+     *         process.
+     * @throws Exception If an error occurs during the process of entity creation.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processCreate(ActionRequest req, Class<?> entity) throws Exception
     {
@@ -109,13 +128,19 @@ public class ProvisioningTargetAction extends GenericPortlet
 
 
     /**
-     * Processes an action request and performs unique check based on the information sent
-     * in the action request parameters.
+     * Performs a uniqueness check for an entity based on the criteria specified in the
+     * ActionRequest. This method is used to ensure that the entity to be added or updated
+     * does not violate any uniqueness constraints.
      *
-     * @param req the req
-     * @param entity the entity
-     * @return the action response class
-     * @throws Exception the exception
+     * @param req The ActionRequest containing the details for the uniqueness check.
+     * @param entity The class of the entity against which the uniqueness is to be
+     *            checked.
+     * @throws Exception If a uniqueness violation is found or if an error occurs during
+     *             the check.
+     * @return An instance of ActionResponseClass indicating whether the entity is unique
+     *         or not.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processUniqueCheck(ActionRequest req, Class<?> entity) throws Exception
     {
@@ -249,13 +274,17 @@ public class ProvisioningTargetAction extends GenericPortlet
 
 
     /**
-     * Processes an action request and deletes a record based on the information sent in
-     * the action request parameters.
+     * Manages the deletion of an entity based on the provided ActionRequest. This method
+     * ensures that the entity is removed from the system in compliance with any
+     * constraints or dependencies.
      *
-     * @param req the req
-     * @param entity the entity
-     * @return the action response class
-     * @throws Exception the exception
+     * @param req The ActionRequest that details what entity is to be deleted.
+     * @param entity The class of the entity that will be deleted.
+     * @throws Exception If the deletion is not allowed or if an error occurs during the
+     *             process.
+     * @return An instance of ActionResponseClass indicating the outcome of the deletion.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws Exception
     {
@@ -283,13 +312,17 @@ public class ProvisioningTargetAction extends GenericPortlet
 
 
     /**
-     * Processes an action request and updates a record based on the information sent in
-     * the action request parameters.
+     * Processes an update request for a given entity. This method applies the changes
+     * specified in the ActionRequest to the entity, handling any necessary validations
+     * and exceptions.
      *
-     * @param req the req
-     * @param entity the entity
-     * @return the action response class
-     * @throws Exception the exception
+     * @param req The ActionRequest containing the update data.
+     * @param entity The class of the entity that is to be updated.
+     * @throws Exception If an error occurs during the update process or if the update is
+     *             not permissible.
+     * @return An instance of ActionResponseClass indicating the result of the update.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processUpdate(ActionRequest req, Class<?> entity) throws Exception
     {
@@ -326,11 +359,16 @@ public class ProvisioningTargetAction extends GenericPortlet
 
 
     /**
-     * Processes an action request and adds the process based on the information sent in
-     * the action request parameters.
+     * Initiates the process of adding a new entity or configuration based on the
+     * ActionRequest data. This method is responsible for validating the request and
+     * ensuring successful addition of the new entity to the system.
      *
-     * @param req the req
-     * @return the action response class
+     * @param req The ActionRequest containing the necessary information for the addition
+     *            process.
+     * @return An instance of ActionResponseClass indicating the success or failure of the
+     *         addition.
+     *
+     * @AIGeneratedComment.
      */
     private ActionResponseClass addProcess(ActionRequest req)
     {
@@ -383,11 +421,14 @@ public class ProvisioningTargetAction extends GenericPortlet
 
 
     /**
-     * Processes an action request and updates the process based on the information sent
-     * in the action request parameters.
+     * Handles the update process for a given action request. This method performs the
+     * necessary updates as specified in the ActionRequest and returns the outcome.
      *
-     * @param req the req
-     * @return the action response class
+     * @param req The ActionRequest containing the update instructions.
+     * @return An instance of ActionResponseClass reflecting the result of the update
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     private ActionResponseClass updateProcess(ActionRequest req)
     {
@@ -436,14 +477,20 @@ public class ProvisioningTargetAction extends GenericPortlet
 
 
     /**
-     * Updates the provisioning target parameters.
+     * Updates an existing provisioning target parameter with new details. This method
+     * allows modification of the parameter's name and description while keeping its
+     * association with the provisioning target.
      *
-     * @param provisioningTargetParameters the provisioning target parameters
-     * @param targetParameterName the target parameter name
-     * @param parameterDescription the parameter description
-     * @param ProvisioningTargetIndex the provisioning target index
-     * @return the provisioning target parameters
-     * @throws SystemException the system exception
+     * @param provisioningTargetParameters The current provisioning target parameters that
+     *            need to be updated.
+     * @param targetParameterName The new name for the target parameter.
+     * @param parameterDescription The new description for the target parameter.
+     * @param ProvisioningTargetIndex The index of the provisioning target associated with
+     *            the parameter.
+     * @throws SystemException If an error occurs during the update process.
+     * @return The updated ProvisioningTargetParameters object.
+     *
+     * @AIGeneratedComment.
      */
     private ProvisioningTargetParameters updateProvisioningTargetParameter(ProvisioningTargetParameters provisioningTargetParameters,
             String targetParameterName, String parameterDescription, long ProvisioningTargetIndex) throws SystemException
@@ -456,13 +503,18 @@ public class ProvisioningTargetAction extends GenericPortlet
 
 
     /**
-     * Adds the provisioning target parameters.
+     * Adds a new parameter to a provisioning target with the provided details. This
+     * method creates a new parameter entry in the system's configuration and associates
+     * it with the specified provisioning target index.
      *
-     * @param targetParameterName the target parameter name
-     * @param parameterDescription the parameter description
-     * @param provisioningTargetIndex the provisioning target index
-     * @return the provisioning target parameters
-     * @throws SystemException the system exception
+     * @param targetParameterName The name of the target parameter to add.
+     * @param parameterDescription A description of the target parameter.
+     * @param provisioningTargetIndex The index of the provisioning target to which the
+     *            parameter will be added.
+     * @throws SystemException If there is an error during the addition process.
+     * @return The newly created ProvisioningTargetParameters object.
+     *
+     * @AIGeneratedComment.
      */
     private ProvisioningTargetParameters addProvisioningTargetParameter(String targetParameterName, String parameterDescription,
             long provisioningTargetIndex) throws SystemException
@@ -478,13 +530,19 @@ public class ProvisioningTargetAction extends GenericPortlet
 
 
     /**
-     * Processes an action request and deletes the dependent record based on the
-     * information sent in the action request parameters.
+     * Processes the deletion of an entity while checking for dependencies that might
+     * prevent the deletion. The method throws an exception if the deletion violates any
+     * dependencies.
      *
-     * @param req the req
-     * @param entity the entity
-     * @return the action response class
-     * @throws Exception the exception
+     * @param req The ActionRequest containing the information required to perform the
+     *            delete operation.
+     * @param entity The class of the entity to be deleted.
+     * @throws Exception If any dependencies are violated or if an error occurs during the
+     *             deletion process.
+     * @return An instance of ActionResponseClass indicating the result of the deletion
+     *         process.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processDependentDelete(ActionRequest req, Class<?> entity) throws Exception
     {
@@ -579,13 +637,6 @@ public class ProvisioningTargetAction extends GenericPortlet
     }
 
 
-    /**
-     * Returns the entity util.
-     *
-     * @param entity the entity
-     * @return the class
-     * @throws ClassNotFoundException the class not found exception
-     */
     public static Class<?> returnEntityUTIL(Class<?> entity) throws ClassNotFoundException
     {
         Class<?> localServiceUtil = Class.forName(AjaxHelper.SERVICE_PACKAGE + entity.getSimpleName() + "LocalServiceUtil");
@@ -594,10 +645,16 @@ public class ProvisioningTargetAction extends GenericPortlet
 
 
     /**
-     * Deletes the parameters.
+     * Deletes a parameter from a provisioning target based on the ActionRequest details.
+     * This method is responsible for ensuring the parameter is removed without affecting
+     * other configurations.
      *
-     * @param req the req
-     * @return the action response class
+     * @param req The ActionRequest containing the necessary information to identify and
+     *            delete the parameter.
+     * @return An instance of ActionResponseClass indicating the success or failure of the
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     private ActionResponseClass deleteParameter(ActionRequest req)
     {
@@ -616,10 +673,16 @@ public class ProvisioningTargetAction extends GenericPortlet
 
 
     /**
-     * Deletes the provisioning target.
+     * Deletes a provisioning target from the system based on the information provided in
+     * the ActionRequest object. This method ensures that the target is removed from the
+     * system's configuration and any associated resources are cleaned up.
      *
-     * @param req the req
-     * @return the action response class
+     * @param req The ActionRequest containing the necessary information to identify and
+     *            delete the provisioning target.
+     * @return An instance of ActionResponseClass indicating the result of the deletion
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     private ActionResponseClass deleteProvisioningTarget(ActionRequest req)
     {
