@@ -25,12 +25,14 @@ import java.util.List;
 import java.util.Set;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
  * The class GetServicePatameterValueProcessor extends an request processor to fetch the
  * service parameter values.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class GetServicePatameterValueProcessor extends RequestProcessorAbstract
 {
 

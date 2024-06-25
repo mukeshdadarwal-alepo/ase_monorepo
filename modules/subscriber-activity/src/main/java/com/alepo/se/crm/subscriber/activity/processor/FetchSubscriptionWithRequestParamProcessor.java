@@ -15,11 +15,14 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 import java.lang.reflect.InvocationTargetException;
 
+import org.osgi.service.component.annotations.Component;
+
 
 /**
  * The class FetchSubscriptionWithRequestParamProcessor fetches the subscription service
  * of a subscriber by sending the request parameters.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class FetchSubscriptionWithRequestParamProcessor extends RequestProcessorAbstract
 {
 

@@ -11,6 +11,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -24,7 +25,10 @@ import java.util.Date;
 import java.util.Map;
 import java.util.TreeMap;
 
+import org.osgi.service.component.annotations.Component;
 
+
+@Component(service = RequestProcessorAbstract.class)
 public class ManageSubscriberAccountProcessor extends GenericEntityProcessor
 {
 

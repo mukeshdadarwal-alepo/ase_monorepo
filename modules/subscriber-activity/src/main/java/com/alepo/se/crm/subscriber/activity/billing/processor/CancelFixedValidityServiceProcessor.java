@@ -15,11 +15,14 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import org.osgi.service.component.annotations.Component;
+
 
 /**
  * The class CancelFixedValidityServiceProcessor extends the RequestProcessorAbstract
  * class to validate and cancel the fixed services of a subscriber.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class CancelFixedValidityServiceProcessor extends RequestProcessorAbstract
 {
 
@@ -36,7 +39,7 @@ public class CancelFixedValidityServiceProcessor extends RequestProcessorAbstrac
 
     /*
      * (non-Javadoc)
-     * 
+     *
      * @see
      * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
      * .delegate.handler.DelegateContext)

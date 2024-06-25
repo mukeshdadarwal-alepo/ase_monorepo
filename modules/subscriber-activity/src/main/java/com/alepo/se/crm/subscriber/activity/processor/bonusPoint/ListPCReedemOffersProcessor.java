@@ -12,6 +12,7 @@ import com.alepo.se.crm.subscriber.activity.processor.voucher.ListPCOfferProcess
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
@@ -24,12 +25,15 @@ import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONObject;
 
+import org.osgi.service.component.annotations.Component;
+
 
 /**
  * The class ListPCReedemOffersProcessor lists redemption offers of product catalogue and
  * converts the offer cost to equivalent reward points.
  * 
  */
+@Component(service = RequestProcessorAbstract.class)
 public class ListPCReedemOffersProcessor extends ListPCOfferProcessor
 {
 

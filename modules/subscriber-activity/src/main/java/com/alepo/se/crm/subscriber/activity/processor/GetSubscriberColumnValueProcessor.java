@@ -24,12 +24,16 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Map;
 
+import org.osgi.service.component.annotations.Component;
+
+
 
 /**
  * The class GetSubscriberColumnValueProcessor is used to fetch the subscriber column
  * information.
  * 
  */
+@Component(service = RequestProcessorAbstract.class)
 public class GetSubscriberColumnValueProcessor extends RequestProcessorAbstract
 {
 

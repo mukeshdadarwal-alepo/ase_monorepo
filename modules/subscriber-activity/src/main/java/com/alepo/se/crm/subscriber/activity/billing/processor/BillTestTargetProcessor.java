@@ -20,7 +20,10 @@ import com.liferay.portal.kernel.model.User;
 
 import java.util.Date;
 
+import org.osgi.service.component.annotations.Component;
 
+
+@Component(service = RequestProcessorAbstract.class)
 public class BillTestTargetProcessor extends RequestProcessorAbstract
 {
 
