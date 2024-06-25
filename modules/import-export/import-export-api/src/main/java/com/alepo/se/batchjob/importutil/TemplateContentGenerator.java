@@ -235,11 +235,11 @@ public class TemplateContentGenerator
             String _data = (String) iterator.next();
             String[] _columnData = {};
 
-			if (outputFormat == TXT_FORMAT) {
-				_columnData = _data.split("\\" + delimiter, -1);
-			} else {
-				_columnData = _data.split("\\" + COMMA_DELIMITER, -1);
-			}
+            if (outputFormat == TXT_FORMAT) {
+                _columnData = _data.split("\\" + delimiter, -1);
+            } else {
+                _columnData = _data.split("\\" + COMMA_DELIMITER, -1);
+            }
 
             StringBuilder returnValuesString = new StringBuilder();
             boolean validBankRecordFlag = true;
@@ -341,12 +341,12 @@ public class TemplateContentGenerator
                 returnValuesString.append(_columnData[i]);
 
                 if (i != columns.length - 1) {
-					if (outputFormat == TXT_FORMAT) {
-						returnValuesString.append(delimiter);
-					} else if (outputFormat == CSV_FORMAT) {
-						returnValuesString.append(COMMA_DELIMITER);
-					}
-				}
+                    if (outputFormat == TXT_FORMAT) {
+                        returnValuesString.append(delimiter);
+                    } else if (outputFormat == CSV_FORMAT) {
+                        returnValuesString.append(COMMA_DELIMITER);
+                    }
+                }
             }
             if (validBankRecordFlag)
             {
