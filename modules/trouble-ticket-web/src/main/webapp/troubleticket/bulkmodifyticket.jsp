@@ -268,7 +268,7 @@
 		var url = "<%=confirmStatusURL%>";
 		<%if(!StringUtils.isEmpty(mbrTickets.toString())) {%>
 			if(curStatus != '') {
-				modalPopup('UPDATE_TICKET_STATUS',url, '500', '200');	
+				modalPopup('<liferay-ui:message key="UPDATE_TICKET_STATUS" />',url, '500', '250');
 			}
 		<%}%>
 	}

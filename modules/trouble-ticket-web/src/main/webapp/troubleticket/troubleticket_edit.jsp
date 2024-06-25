@@ -393,7 +393,7 @@
 		var tCount = <%=tCount%>;
 		var url = "<%=confirmStatusURL%>";
 		if(orgStatus != -1 && orgStatus != curStatus && tCount > 0) {
-			modalPopup('UPDATE_TICKET_STATUS',url, '500', '200');
+			modalPopup('<liferay-ui:message key="UPDATE_TICKET_STATUS" />',url, '500', '250');
 		}
 	}
 	
