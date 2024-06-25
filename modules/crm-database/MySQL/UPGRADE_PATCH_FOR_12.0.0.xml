@@ -1552,4 +1552,22 @@
     <changeSet author='rimjhim.agarwal' id='18June2024_16:12:00_tag'>
         <tagDatabase tag='12.0.0_18June2024_16:12:00' />
     </changeSet>
+    <changeSet author='lovish.kalra' id='25June2024_17:30:00'>
+    	<comment>CRMUP-1857 : Add Datapass - On performing add datapass operation, the customer operation history is not logged.</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('AddDataPass', 'Adding Data Pass', 'subscriberId,subscriberIndex,allotment,priority,expiresOn', 'com.alepo.product.ase.model.Subscriber', '0', '0', '1', '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					DELETE FROM operationsevent WHERE COMMANDNAME = 'AddDataPass';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='25June2024_17:30:00_tag'>
+		<tagDatabase tag='12.0.0_25June2024_17:30:00' />
+	</changeSet>
 </databaseChangeLog>
