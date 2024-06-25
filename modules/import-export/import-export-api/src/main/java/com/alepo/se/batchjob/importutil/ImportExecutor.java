@@ -96,10 +96,10 @@ public class ImportExecutor implements Runnable
             {
                 String value = importData_[index];
                 if (value.equals(StringPoolExt.NULL)) {
-					value = "";
-				} else {
-					value = value.trim();
-				}
+                    value = "";
+                } else {
+                    value = value.trim();
+                }
                 // call Method
                 ctx = prepareContext(importHeader, value, ctx, index);
             }

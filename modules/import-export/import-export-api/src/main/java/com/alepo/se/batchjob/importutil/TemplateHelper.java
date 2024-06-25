@@ -253,10 +253,10 @@ public class TemplateHelper
                 }
                 if (queryType == BUILD_QUERY) {
                     returnList.add(StringUtils.join(forCommaIssue, COMMA_DELIMITER));
-				}
-				else if(queryType == CUSTOM_QUERY) {
-					returnList.add(StringUtils.join(forCommaIssue, delimiter));
-				}
+                }
+                else if(queryType == CUSTOM_QUERY) {
+                    returnList.add(StringUtils.join(forCommaIssue, delimiter));
+                }
             }
             else
             {

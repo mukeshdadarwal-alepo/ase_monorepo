@@ -131,9 +131,9 @@ public class ImportFileProcessor implements Runnable
                             {
                                 String item = str.replace("@", "").trim();
                                 if (START_IP.equalsIgnoreCase(item) || END_IP.equalsIgnoreCase(item)
-										|| IP.equalsIgnoreCase(item) || DEFAULT_GATEWAY.equalsIgnoreCase(item)) {
-									ipColumnIndices.add(index);
-								}
+                                        || IP.equalsIgnoreCase(item) || DEFAULT_GATEWAY.equalsIgnoreCase(item)) {
+                                    ipColumnIndices.add(index);
+                                }
                                 if (isOverrideAllowed && item.equals(keyToOverride[0]))
                                 {
                                     logger_.info("Import override match found at " + templateDataList_.size());
@@ -174,10 +174,10 @@ public class ImportFileProcessor implements Runnable
                                     throw new Exception("Template column size does not match with template data size.");
                                 }
                                 if (!ipColumnIndices.isEmpty()) {
-									for (Integer columnIndex : ipColumnIndices) {
-										columns[columnIndex] = convertIpAddressToString(columns[columnIndex]);
-									}
-								}
+                                    for (Integer columnIndex : ipColumnIndices) {
+                                        columns[columnIndex] = convertIpAddressToString(columns[columnIndex]);
+                                    }
+                                }
                                 Runnable execturorThread = new ImportExecutor(columns, importData.getCommandName(), this, this.userThreadObject);
                                 importExecutor.execute(execturorThread);
                             }
