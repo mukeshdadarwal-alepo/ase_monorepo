@@ -447,29 +447,49 @@
 		</alepo-core:div>
 		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 	<%	if (mode.equals("form")) { %>
-			<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return check();" dependson="save"/>
-			<input id="reset-button" type="button" value="<alepo-core:message key="RESET" />" onclick="resetProductAddForm();">
+			<button type="submit" id="save-button" onclick="return check();" dependson="save">
+                <i class="fa fa-plus btn-icon"></i><liferay-ui:message key="SAVE" />
+            </button>
+			<button type="button" id="reset-button" onclick="resetProductAddForm();">
+                <i class="fa fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+            </button>
 			<!--this is to add the back button for serviceoption360 this onclick function defination is writtern on servicecost_plan_include_form.jsp-->
 		<%	if (request.getParameter("openingthrough360") != null) { %>
-				<input id="cancel-button" class='backOnReload' type="button" value="<alepo-core:message key="CANCEL" />" onclick="bindBackButton();">
+				<button type="button" id="cancel-button" class="backOnReload" onclick="bindBackButton();">
+                    <i class="fa fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL" />
+                </button>
 		<%	} else { %>
-				<input id="cancel-button" type="button" value="<alepo-core:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString() %>'">
+				<button type="button" id="cancel-button" onclick="location.href='<%=renderURL.toString()%>'">
+                    <i class="fa fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL" />
+                </button>
 		<%	} 
 		}
 		else if (mode.equals("edit")) 
 		{ 
 	    	if(request.getParameter("clone") != null) { %>
-				<input id="clone-button" class="btn btn-outline-primary" type="submit" value="<alepo-core:message key="CLONE" />" onclick="return clone();">
-				<input id="cancel-button" type="button" value="<alepo-core:message key="CANCEL" />" onClick="location.href='<%=renderURL2.toString()%>'">
+				<button type="submit" id="clone-button" class="btn btn-outline-primary" onclick="return clone();">
+                    <i class="fa-solid fa-copy btn-outline-icon"></i> <alepo-core:message key="CLONE" />
+                </button>
+				<button type="button" id="cancel-button" onclick="location.href='<%=renderURL2.toString()%>'">
+                    <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL" />
+                </button>
 	<%		} else { %>
-				<alepo-core:submit id="update-button" languageKey="UPDATE" onclick="return check1();" dependson="update"/>
-				<input id="clone-button" class="save-button" type="button" value='<alepo-core:message key="CLONE" />' onclick="return modalPopup('<liferay-ui:message key="CLONE" />','<%=clonePlan%>',440,230);"/>
+				<button type="submit" id="update-button" onclick="return check1();">
+                    <i class="fa-solid fa-pencil btn-icon"></i> <alepo-core:message key="UPDATE" />
+                </button>
+				<button type="button" id="clone-button" class="save-button" onclick="return modalPopup('<liferay-ui:message key="CLONE" />', '<%=clonePlan%>', 440, 230);">
+                    <i class="fa-solid fa-copy btn-icon"></i> <alepo-core:message key="CLONE" />
+                </button>
 		
 			<!--this is to add the back button for serviceoption360-->
 			<%	if (request.getParameter("openingthrough360") != null) { %>
-					<input id="cancel-button" class='backOnReload' type="button" value="<alepo-core:message key="CANCEL" />">
+					<button type="button" id="cancel-button" class="backOnReload">
+                        <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL" />
+                    </button>
 			<%	} else { %>
-					<input id="cancel-button" type="button" value="<alepo-core:message key="CANCEL" />" onClick="location.href='<%=renderURL2.toString()%>'">	
+					<button type="button" id="cancel-button" onclick="location.href='<%=renderURL2.toString()%>'">
+                        <i class="fa-solid fa-xmark btn-outline-"></i> <alepo-core:message key="CANCEL" />
+                    </button>
 	<%			}
 			}
 	    }	%>

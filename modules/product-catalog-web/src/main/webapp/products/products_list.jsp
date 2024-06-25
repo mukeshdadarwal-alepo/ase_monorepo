@@ -290,7 +290,9 @@ getSearchCriteria = planSearchCriteria;
     	return '<a href="javascript:;" onclick=\'returnCloneURL("' + row['planIndex'] + '")\'><i class="fa-regular fa-clone"></i></a>';
     </fnrender>	
     <actionHTML>
-    	<input id="add-button" type="button" class="float-right" value="<liferay-ui:message key="PLAN_ADD"/>" onClick="location.href='<%=addURL.toString()%>'" />
+    	<button type="button" id="add-button" class="float-right" onclick="location.href='<%=addURL.toString()%>'">
+            <i class="fa fa-plus btn-icon"></i> <liferay-ui:message key="PLAN_ADD"/>
+        </button>
     </actionHTML>
 	
 </alepo-datatable:datatable>
