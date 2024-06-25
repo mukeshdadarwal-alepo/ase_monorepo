@@ -81,4 +81,8 @@
 	}
 	
 	CustomSession sessionInstance = SessionManager.getInstance().getSession();
+	if(sessionInstance == null)
+	{
+	    sessionInstance = LiferayExtensionHelper.restoreSession();  
+	}
 %>
