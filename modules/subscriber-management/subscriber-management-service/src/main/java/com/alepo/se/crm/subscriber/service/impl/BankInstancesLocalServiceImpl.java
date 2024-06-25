@@ -1312,52 +1312,80 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
     public BankInstances createNewBankFromRefill(long subscriberIndex, RefillBank refillBank)
             throws SystemException, PortalException, AlepoRollBackException
     {
+        logger_.info("Initiating new bank creation from refill for subscriber: " + subscriberIndex);
         SubscriptionIdentifier subscriptionIdentifier = SubscriptionIdentifierLocalServiceUtil.getBySubscriberAndIdentifier(subscriberIndex,
                 refillBank.getServiceIdentifierName(), refillBank.getServiceIdentifierValue());
         if (subscriptionIdentifier == null)
         {
+            logger_.error("Failed to retrieve subscription identifier for subscriber: " + subscriberIndex);
             throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_FAILED_TO_GET_IDENTIFIER,
                     refillBank.getServiceIdentifierName() + ":" + refillBank.getServiceIdentifierValue());
         }
         Long bankTypeIndex = BankTypesLocalServiceUtil.getBankType(refillBank.getBankName()).getBankTypeIndex();
-        BankInstances bankInstance = createBankInstances(CounterLocalServiceUtil.increment(BankInstances.class.getName()));
-        bankInstance.setIsUnlimitedBank(refillBank.getIsUnlimited());
-        bankInstance.setBalance(refillBank.getBalance());
-        bankInstance.setCreditLimit(refillBank.getCreditLimit());
-        bankInstance.setCrmSystemId(refillBank.getCrmSystemId());
-        bankInstance.setSubscriptionIndex(getBanksSubscriptionIndex(refillBank));
-        bankInstance.setBankTypeIndex(bankTypeIndex);
+        logger_.debug("Retrieved bank type index: " + bankTypeIndex + " for bank: " + refillBank.getBankName());
+        long nextBankInstanceIndex = 0L;
+        DynamicQuery maxIndexQuery = BankInstancesLocalServiceUtil.dynamicQuery().setProjection(ProjectionFactoryUtil.max("bankInstanceIndex"));
+        maxIndexQuery.setLimit(0, 1);
+        List<Number> maxIndexResult = BankInstancesLocalServiceUtil.dynamicQuery(maxIndexQuery);
+        if (!maxIndexResult.isEmpty() && maxIndexResult.get(0) != null)
+        {
+            nextBankInstanceIndex = maxIndexResult.get(0).longValue() + 1;
+        }
+        else
+        {
+            nextBankInstanceIndex = 1L;
+            logger_.debug("No existing bank instances found. Starting with index: " + nextBankInstanceIndex);
+        }
+        BankInstances newBankInstance = createAndPopulateBankInstance(nextBankInstanceIndex, refillBank, bankTypeIndex, subscriptionIdentifier);
+        DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
+        String operationComment = GetterUtil.getString(String.valueOf(ctx.getValue("operationComment")), "");
+        UserBankLogLocalServiceUtil.addUserBankLog(refillBank.getCrmSystemId(), refillBank.getBalance(), bankTypeIndex, "credit", operationComment);
+        logger_.info("New bank instance created successfully with index: " + nextBankInstanceIndex);
+        return newBankInstance;
+    }
+
+
+    private BankInstances createAndPopulateBankInstance(long nextBankInstanceIndex, RefillBank refillBank, Long bankTypeIndex,
+            SubscriptionIdentifier subscriptionIdentifier) throws SystemException, AlepoRollBackException
+    {
+        logger_.debug("Populating new bank instance with index: " + nextBankInstanceIndex);
+        BankInstances newBankInstance = createBankInstances(nextBankInstanceIndex);
+        newBankInstance.setIsUnlimitedBank(refillBank.getIsUnlimited());
+        newBankInstance.setBalance(refillBank.getBalance());
+        newBankInstance.setCreditLimit(refillBank.getCreditLimit());
+        newBankInstance.setCrmSystemId(refillBank.getCrmSystemId());
+        newBankInstance.setSubscriptionIndex(getBanksSubscriptionIndex(refillBank));
+        newBankInstance.setBankTypeIndex(bankTypeIndex);
+        newBankInstance.setSubscriptionIdentifierIndex(subscriptionIdentifier.getSubscriptionIdentifierIndex());
         if (StringUtils.isNotEmpty(refillBank.getFeatures()))
         {
-            bankInstance.setFeatures(refillBank.getFeatures());
+            newBankInstance.setFeatures(refillBank.getFeatures());
+            logger_.debug("Features set for bank instance: " + nextBankInstanceIndex);
         }
         if (refillBank.getFixedStartDate() != null)
         {
-            logger_.debug("Found start date in the context " + refillBank.getFixedStartDate() + " setting start date!");
-            bankInstance.setStartDate(refillBank.getFixedStartDate());
+            logger_.debug("Setting start date for bank instance: " + nextBankInstanceIndex + ", Date: " + refillBank.getFixedStartDate());
+            newBankInstance.setStartDate(refillBank.getFixedStartDate());
         }
         if (refillBank.getFixedValidityDate() != null)
         {
-            bankInstance.setValidityDate(refillBank.getFixedValidityDate());
+            newBankInstance.setValidityDate(refillBank.getFixedValidityDate());
+            logger_.debug("Fixed validity date set for bank instance: " + nextBankInstanceIndex);
         }
         else if (refillBank.getValidity() != 0)
         {
             Date validityDate = DateUtil.calculateValidityDate(ContextHelperUtil.getContextDate(), "credit", refillBank.getValidityUnit(),
                     String.valueOf(refillBank.getValidity()));
-            logger_.debug("new validity " + validityDate);
-            bankInstance.setValidityDate(validityDate);
+            logger_.debug("Calculated validity date for bank instance: " + nextBankInstanceIndex + ", Date: " + validityDate);
+            newBankInstance.setValidityDate(validityDate);
         }
         else
         {
+            logger_.error("Cannot create new bank without validity for bank: " + refillBank.getBankName());
             throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_CAN_NOT_CREAT_NEW_BANK_WITHOUT_VALIDITY, refillBank.getBankName());
         }
-        logger_.debug("creating new bank Object " + bankInstance);
-        DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
-        String operationComment = GetterUtil.getString(String.valueOf(ctx.getValue("operationComment")), "");
-        bankInstance.setSubscriptionIdentifierIndex(subscriptionIdentifier.getSubscriptionIdentifierIndex());
-        bankInstance = BankInstancesLocalServiceUtil.addBankInstances(bankInstance);
-        UserBankLogLocalServiceUtil.addUserBankLog(refillBank.getCrmSystemId(), refillBank.getBalance(), bankTypeIndex, "credit", operationComment);
-        return bankInstance;
+        logger_.info("New bank instance populated and ready to be added, index: " + nextBankInstanceIndex);
+        return BankInstancesLocalServiceUtil.addBankInstances(newBankInstance);
     }
 
 
