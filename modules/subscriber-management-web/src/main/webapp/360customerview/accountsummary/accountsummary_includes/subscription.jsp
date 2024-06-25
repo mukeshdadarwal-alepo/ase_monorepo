@@ -112,9 +112,25 @@
 		$("#smsbankssection tr").remove();
 		$("#accor1").click();
 	}
-		
+
+    	$(".doExpand").click(function(){
+    		var clas = $(this).attr("expand-handler");
+    		if($(this).hasClass("to-expand")){
+    			$(this).removeClass("to-expand");
+    			$(this).addClass("to-collapse");
+    			$(this).find(".bHolder").html("<a href='javascript: void(0);' ><div class=\"collapsable-collapse\"></div></a>");
+    			$("."+clas).show();
+    		}else{
+    			$(this).addClass("to-expand");
+    			$(this).removeClass("to-collapse");
+    			$(this).find(".bHolder").html("<a href='javascript: void(0);' ><div class=\"collapsable-expand\"></div></a>");
+    			$("."+clas).hide();
+
+    		}
+    		return false;
+    	});
 </script>
-<alepo-core:div class="row px-1">
+
 	<c:if test="${cusPojo.subscriber.contractIndex ne 0}">
 	
 	<alepo-core:div class="customer360card contractCard" id="block5">
@@ -176,7 +192,7 @@
 			</div>
 		</alepo-core:div>
 	</c:if>
-	<alepo-core:div class="col-lg  col-md col-sm pt-4 mt-1">
+	<alepo-core:div class="col-lg  col-md col-sm">
 		<alepo-core:div class="customer360card subscriptionCard" id="block3">
 			<div class="customer-card-header ">
 					<h4 ><liferay-ui:message key="SUBSCRIPTION"/> </h4>	
@@ -334,22 +350,3 @@
 			</div>	
 		</alepo-core:div>
 	</alepo-core:div>
-</alepo-core:div>
-<script type="text/javascript">
-	$(".doExpand").click(function(){
-		var clas = $(this).attr("expand-handler");
-		if($(this).hasClass("to-expand")){
-			$(this).removeClass("to-expand");
-			$(this).addClass("to-collapse");
-			$(this).find(".bHolder").html("<a href='javascript: void(0);' ><div class=\"collapsable-collapse\"></div></a>");
-			$("."+clas).show();
-		}else{
-			$(this).addClass("to-expand");
-			$(this).removeClass("to-collapse");
-			$(this).find(".bHolder").html("<a href='javascript: void(0);' ><div class=\"collapsable-expand\"></div></a>");
-			$("."+clas).hide();
-			
-		}
-		return false;
-	});
-</script>
