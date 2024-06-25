@@ -9,6 +9,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -19,6 +20,8 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -34,13 +37,13 @@ import java.util.Date;
  *
  * @author jitendra.jaware
  */
+@Component(service = RequestProcessorAbstract.class)
 public class ProvisioningLogsProcessor extends GenericEntityProcessor
 {
 
     private static Log logger = LogFactoryUtil.getLog(ProvisioningLogs.class);
     DateFormat dateFormat = new SimpleDateFormat(AjaxHelper.getAlepoDateTimeFormat());
     private static final String SUCCESS_CODE = "0";
-
 
     /**
      * Constructor for ProvisioningLogsProcessor, initializes the processor with the given
