@@ -117,7 +117,7 @@ public class ImportFileProcessor implements Runnable
                 boolean first = true;
                 BufferedReader br = new BufferedReader(new InputStreamReader(dataInputStream, Charset.defaultCharset()));
                 String line = null;
-				String delimiter = ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter", "admin.conf");
+                String delimiter = ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter", "admin.conf");
                 while ((line = br.readLine()) != null)
                 {
                     if (!isCancelled())
