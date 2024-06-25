@@ -4,20 +4,6 @@
 
 <script type="text/javascript">
 	jQuery(document).ready(function(){
-		$('.subscriptionCard ul.dropdown-menu a').click(function(event) {
-		    event.preventDefault();
-		    if($(this).parent().attr('class').indexOf('changeProduct')>-1){
-		    	modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />','<%=changePlanURL%>',800,410);
-		    }else if($(this).parent().attr('class').indexOf('changePlanEOP')>-1){
-		    	modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />','<%=changeEOP_URL%>', 600, 410);
-		    }else if($(this).parent().attr('class').indexOf('manualRenewal')>-1){
-		    	modalPopup('<liferay-ui:message key="MANUAL_RENEW" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/manualRenew.jsp&CMD=manualrenew&autoRenew=1', 500, 250);
-		    }else if($(this).parent().attr('class').indexOf('manageServices')>-1){
-		    	return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);
-		    }else if($(this).parent().attr('class').indexOf('purchaseContract')>-1){
-		    	modalPopup('<liferay-ui:message key="PURCHASE_CONTRACT" />','<%=purchaseContractURL%>', 550, 370);
-		    }
-		 });
 		$('.contractCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('terminateContract')>-1){
@@ -30,7 +16,17 @@
 		 });
 		$('.usagebalanceCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
-		    if($(this).parent().attr('class').indexOf('refillByPhysicalVoucher')>-1){
+		    if($(this).parent().attr('class').indexOf('changeProduct')>-1){
+		    	modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />','<%=changePlanURL%>',800,410);
+		    }else if($(this).parent().attr('class').indexOf('changePlanEOP')>-1){
+		    	modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />','<%=changeEOP_URL%>', 600, 410);
+		    }else if($(this).parent().attr('class').indexOf('manualRenewal')>-1){
+		    	modalPopup('<liferay-ui:message key="MANUAL_RENEW" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/manualRenew.jsp&CMD=manualrenew&autoRenew=1', 500, 250);
+		    }else if($(this).parent().attr('class').indexOf('manageServices')>-1){
+		    	return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);
+		    }else if($(this).parent().attr('class').indexOf('purchaseContract')>-1){
+		    	modalPopup('<liferay-ui:message key="PURCHASE_CONTRACT" />','<%=purchaseContractURL%>', 550, 370);
+		    }else if($(this).parent().attr('class').indexOf('refillByPhysicalVoucher')>-1){
 		    	modalPopup('<liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" />','<%=refillByPhysicalVoucherURL%>', 650,430);
 		    }else if($(this).parent().attr('class').indexOf('vocuherRefillByOfferURL')>-1){
 		    	modalPopup('<liferay-ui:message key="REFILL_BY_OFFER" />','<%=vocuherRefillByOfferURL%>', 800, 800);
@@ -192,13 +188,66 @@
 			</div>
 		</alepo-core:div>
 	</c:if>
+<!-- 	<alepo-core:div class="col-lg  col-md col-sm"> -->
+<!-- 		<alepo-core:div class="customer360card subscriptionCard" id="block3"> -->
+		
+<!-- 			<div class="customer-card-body pb-6 pt-5"> -->
+<!-- 				<alepo-core:div dependson="subscription"> -->
+<!-- 					<alepo-core:div class="row nowrap" dependson="planName" id="block3_planName"> -->
+<!-- 						<div class="col-lg-6 col-md-6 col-xs-6 "> -->
+<!-- 							<label class="pull-text-right"><liferay-ui:message key="PLAN_NAME" /></label> -->
+<!-- 						</div> -->
+<!-- 						<div class="col-lg-6 col-md-6 col-xs-6  planName">   -->
+<%-- 							${sInfo.planName} --%>
+<!-- 						</div> -->
+<!-- 					</alepo-core:div> -->
+<!-- 					<alepo-core:div class="row nowrap" dependson="planDescription" id="block3_planDescription"> -->
+<!-- 						<div class="col-lg-6 col-md-6 col-xs-6 "> -->
+<!-- 							<label class="pull-text-right"><liferay-ui:message key="PLAN_DESCRIPTION" /></label> -->
+<!-- 						</div> -->
+<!-- 						<div class="col-lg-6 col-md-6 col-xs-6  planDescription">   -->
+<%-- 							${sInfo.planDescription} --%>
+<!-- 						</div> -->
+<!-- 					</alepo-core:div> -->
+					
+<%-- 					<% if(subscriberDetail.getOnExpireAction()==1){ Plan plandetail=PlanLocalServiceUtil.getPlan(Long.parseLong(String.valueOf(subscriberDetail.getNewPlanIndex()))); --%>
+ 						
+<%-- 						%> --%>
+<!-- 					<alepo-core:div class="row nowrap" dependson="planChangeScheduled" id="block3_planScheduled"> -->
+<!-- 						<div class="col-lg-6 col-md-6 col-xs-6 "> -->
+<!-- 							<label class="pull-text-right"><liferay-ui:message key="PLAN_CHANGE_SCHEDULED" /></label> -->
+<!-- 						</div> -->
+<!-- 						<div class="col-lg-6 col-md-6 col-xs-6  planChangeScheduled">   -->
+<%-- 							<%=subscriber.getExpiryDate()!=null?(DateUtil.getDate(subscriber.getExpiryDate(),AjaxHelper.getAlepoDateTimeFormat(),Locale.getDefault())):" " %> --%>
+<!-- 						</div> -->
+<!-- 					</alepo-core:div> -->
+<!-- 					<alepo-core:div class="row nowrap" dependson="eopPlanName" id="block3_eopPlanName"> -->
+<!-- 						<div class="col-lg-6 col-md-6 col-xs-6 "> -->
+<!-- 							<label class="pull-text-right"><liferay-ui:message key="NEW_PLAN_NAME" /></label> -->
+<!-- 						</div> -->
+<!-- 						<div class="col-lg-6 col-md-6 col-xs-6  NewPlan">   -->
+<%-- 							<%=plandetail.getPlanName() %> &nbsp; <a href="javascript: void(0);" style="color:#0080C0" id="revokeChangePlanEOP" onClick="modalPopup('<liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />', '<%=revokechangePlanEOP_URL%>', 430, 350);"><liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" /></a> --%>
+<!-- 						</div> -->
+<!-- 					</alepo-core:div> -->
+<!-- 					<alepo-core:div class="row nowrap" dependson="eopPlanDescription" id="block3_eopPlanDescription"> -->
+<!-- 						<div class="col-lg-6 col-md-6 col-xs-6 "> -->
+<!-- 							<label class="pull-text-right"><liferay-ui:message key="NEW_PLAN_DESCRIPTION" /></label> -->
+<!-- 						</div> -->
+<!-- 						<div class="col-lg-6 col-md-6 col-xs-6  NewPlan">   -->
+<%-- 							<%=(plandetail.getDescription()!=null)?plandetail.getDescription():"" %> --%>
+<!-- 						</div> -->
+<!-- 					</alepo-core:div> -->
+<%-- 					<% }%> --%>
+<!-- 				</alepo-core:div> -->
+<!-- 			</div> -->
+<!-- 		</alepo-core:div> -->
+<!-- 	</alepo-core:div> -->
 	<alepo-core:div class="col-lg  col-md col-sm">
-		<alepo-core:div class="customer360card subscriptionCard" id="block3">
+		<alepo-core:div class="customer360card usagebalanceCard pb-2" id="block4">
 			<div class="customer-card-header ">
-					<h4 ><liferay-ui:message key="SUBSCRIPTION"/> </h4>	
-					<div id="subscriptionmenu" class="onclick-Menu" >
-					<liferay-ui:icon-menu id="subscriptionmenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
-						
+					<h4 ><liferay-ui:message key="USAGAE_BALANCE_SECTION"/> </h4>	
+					<div id="usagebalancemenu" class="onclick-Menu" >
+					<liferay-ui:icon-menu id="usagebalancemenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
 						<c:if test="${cusPojo.subscriber.state ne 'FINALIZED' }">
 							<%if(isShowable("changeProduct")) {%>
 									<liferay-ui:icon  message="NOW" target="_blank" id="changeProduct" cssClass="changeProduct" url="#"/>
@@ -222,86 +271,7 @@
 									<liferay-ui:icon  message="PURCHASE_CONTRACT" target="_blank" id="purchaseContractURL" cssClass="purchaseContract" url="#"/>
 							<%} %>
 						 </c:if>	
-					</liferay-ui:icon-menu>
-					</div>
-			</div>
-		
-			<div class="customer-card-body pb-6 pt-5">
-				<alepo-core:div dependson="subscription">
-					<alepo-core:div class="row nowrap" dependson="planName" id="block3_planName">
-						<div class="col-lg-6 col-md-6 col-xs-6 ">
-							<label class="pull-text-right"><liferay-ui:message key="PLAN_NAME" /></label>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6  planName">  
-							${sInfo.planName}
-						</div>
-					</alepo-core:div>
-					<alepo-core:div class="row nowrap" dependson="planDescription" id="block3_planDescription">
-						<div class="col-lg-6 col-md-6 col-xs-6 ">
-							<label class="pull-text-right"><liferay-ui:message key="PLAN_DESCRIPTION" /></label>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6  planDescription">  
-							${sInfo.planDescription}
-						</div>
-					</alepo-core:div>
-					<alepo-core:div class="row nowrap" dependson="subscriptionIdentifier" id="block3_subscriptionIdentifier">
-						<div class="col-lg-6 col-md-6 col-xs-6">
-						<label class="pt-3"><liferay-ui:message key="SUBSCRIPTION_IDENTIFIER" /></label>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6  identifier">
-							<div class="row"> 
-							<select name="block3_identifier" id="block3_identifier" style="width:65%">
-		    					<c:forEach items="${sInfo.blocks}" var="block"> 
-									<option value="${block.indentifier}-${block.iType}">
-										<c:if test="${not empty block.indentifier }" > 
-											${block.indentifier} - ${block.iType}
-										</c:if> 
-									</option>
-								</c:forEach>
-		  					</select>
-		  					&nbsp;
-		  					<a href="javascript:;;" id="gotoServices" style="margin-top:10px" onclick="return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);"><liferay-ui:message key="SERVICES" /></a>
-		  				   </div>
-						</div>
-					</alepo-core:div>
-					<% if(subscriberDetail.getOnExpireAction()==1){
-						Plan plandetail=PlanLocalServiceUtil.getPlan(Long.parseLong(String.valueOf(subscriberDetail.getNewPlanIndex())));
-						%>
-					<alepo-core:div class="row nowrap" dependson="planChangeScheduled" id="block3_planScheduled">
-						<div class="col-lg-6 col-md-6 col-xs-6 ">
-							<label class="pull-text-right"><liferay-ui:message key="PLAN_CHANGE_SCHEDULED" /></label>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6  planChangeScheduled">  
-							<%=subscriber.getExpiryDate()!=null?(DateUtil.getDate(subscriber.getExpiryDate(),AjaxHelper.getAlepoDateTimeFormat(),Locale.getDefault())):" " %>
-						</div>
-					</alepo-core:div>
-					<alepo-core:div class="row nowrap" dependson="eopPlanName" id="block3_eopPlanName">
-						<div class="col-lg-6 col-md-6 col-xs-6 ">
-							<label class="pull-text-right"><liferay-ui:message key="NEW_PLAN_NAME" /></label>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6  NewPlan">  
-							<%=plandetail.getPlanName() %> &nbsp; <a href="javascript: void(0);" style="color:#0080C0" id="revokeChangePlanEOP" onClick="modalPopup('<liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />', '<%=revokechangePlanEOP_URL%>', 430, 350);"><liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" /></a>
-						</div>
-					</alepo-core:div>
-					<alepo-core:div class="row nowrap" dependson="eopPlanDescription" id="block3_eopPlanDescription">
-						<div class="col-lg-6 col-md-6 col-xs-6 ">
-							<label class="pull-text-right"><liferay-ui:message key="NEW_PLAN_DESCRIPTION" /></label>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6  NewPlan">  
-							<%=(plandetail.getDescription()!=null)?plandetail.getDescription():"" %>
-						</div>
-					</alepo-core:div>
-					<% }%>
-				</alepo-core:div>
-			</div>
-		</alepo-core:div>
-	</alepo-core:div>
-	<alepo-core:div class="col-lg  col-md col-sm">
-		<alepo-core:div class="customer360card usagebalanceCard pb-2" id="block4">
-			<div class="customer-card-header ">
-					<h4 ><liferay-ui:message key="USAGAE_BALANCE_SECTION"/> </h4>	
-					<div id="usagebalancemenu" class="onclick-Menu" >
-					<liferay-ui:icon-menu id="usagebalancemenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
+						
 						<%if(isShowable("refillByPhysicalVoucherURL")) {%>
 							<liferay-ui:icon  message="REFILL_BY_PHYSICAL_VOUCHER" target="_blank" id="voucherrefill" cssClass="refillByPhysicalVoucher" url="#"/>
 						<%} %>
@@ -339,6 +309,24 @@
 					</div>	
 			</div>
 			<div class="usage-card-body pb-4 mb-3">
+				<alepo-core:div class="row nowrap" dependson="subscriptionIdentifier" id="block3_subscriptionIdentifier">
+						<div class="col-lg-6 col-md-6 col-xs-6 pt-3">
+						<label class="pt-3 ml-4"><liferay-ui:message key="SUBSCRIPTION_IDENTIFIER" /></label>
+						</div>
+						<div class="col-lg-6 col-md-6 col-xs-6 pt-3  identifier">
+							<div class="row"> 
+							<select name="block3_identifier" id="block3_identifier" style="width:65%">
+		    					<c:forEach items="${sInfo.blocks}" var="block"> 
+									<option value="${block.indentifier}-${block.iType}">
+										<c:if test="${not empty block.indentifier }" > 
+											${block.indentifier} - ${block.iType}
+										</c:if> 
+									</option>
+								</c:forEach>
+		  					</select>
+		  					</div>
+						</div>
+					</alepo-core:div> 
 				<alepo-core:div dependson="subscriptionBanks">
 					<c:if test="${bankChartEnabled}">
 						<%@ include file="subscriptionBanksChart.jsp"%>
