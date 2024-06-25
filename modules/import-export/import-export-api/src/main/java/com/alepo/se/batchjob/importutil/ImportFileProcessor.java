@@ -54,6 +54,10 @@ public class ImportFileProcessor implements Runnable
     ScheduledExecutorService statusExecutor = Executors.newSingleThreadScheduledExecutor();
     //
     UserThreadObject userThreadObject;
+    private static final String START_IP = "StartIp";
+    private static final String END_IP = "EndIp";
+    private static final String IP = "Ip";
+    private static final String DEFAULT_GATEWAY = "DefaultGateway";
 
 
     /**
@@ -99,7 +103,7 @@ public class ImportFileProcessor implements Runnable
         int overridePosition = -1;
         statusExecutor.scheduleAtFixedRate(statusReporter_, 10, 5, TimeUnit.SECONDS);
         logger_.info("Import Executor Initialized with [" + importData.getNumberOfThreads() + "] threads. Also statusExecutor Initialized");
-        List<Integer> ipColumnsIndices = new ArrayList<>();
+        List<Integer> ipColumnIndices = new ArrayList<>();
         try
         {
             BatchImportLogs batchImportLogObj = importData.getBatchImportLogObj();
@@ -126,9 +130,9 @@ public class ImportFileProcessor implements Runnable
                             for (String str : columns)
                             {
                                 String item = str.replace("@", "").trim();
-								if ("StartIp".equalsIgnoreCase(item) || "EndIp".equalsIgnoreCase(item)
-										|| "Ip".equalsIgnoreCase(item) || "DefaultGateway".equalsIgnoreCase(item)) {
-									ipColumnsIndices.add(index);
+								if (START_IP.equalsIgnoreCase(item) || END_IP.equalsIgnoreCase(item)
+										|| IP.equalsIgnoreCase(item) || DEFAULT_GATEWAY.equalsIgnoreCase(item)) {
+									ipColumnIndices.add(index);
 								}
                                 if (isOverrideAllowed && item.equals(keyToOverride[0]))
                                 {
@@ -169,9 +173,9 @@ public class ImportFileProcessor implements Runnable
                                 {
                                     throw new Exception("Template column size does not match with template data size.");
                                 }
-								if (!ipColumnsIndices.isEmpty()) {
-									for (Integer columnIndex : ipColumnsIndices) {
-										columns[columnIndex] = convertIpAddressToInt(columns[columnIndex]);
+								if (!ipColumnIndices.isEmpty()) {
+									for (Integer columnIndex : ipColumnIndices) {
+										columns[columnIndex] = convertIpAddressToString(columns[columnIndex]);
 									}
 								}
                                 Runnable execturorThread = new ImportExecutor(columns, importData.getCommandName(), this, this.userThreadObject);
@@ -371,7 +375,7 @@ public class ImportFileProcessor implements Runnable
 				}
 			}
 		} catch (Exception e) {
-			logger_.error(e);
+			logger_.error("An error occurred during post-import operation: " + e.getMessage());
 		}
 	}
 
@@ -383,10 +387,10 @@ public class ImportFileProcessor implements Runnable
 	 *         null if the conversion fails.
 	 * @throws Exception if there is an error during the conversion process.
 	 */
-	private String convertIpAddressToInt(String ipAddress) {
+	private String convertIpAddressToString(String ipAddress) {
 		try {
-			String iPAddressValueInt = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(ipAddress));
-			return iPAddressValueInt;
+			String convertedIpAddress = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(ipAddress));
+			return convertedIpAddress;
 		} catch (Exception e) {
 			logger_.error("Failed to convert IP address to long: " + e.getMessage());
 			return null;

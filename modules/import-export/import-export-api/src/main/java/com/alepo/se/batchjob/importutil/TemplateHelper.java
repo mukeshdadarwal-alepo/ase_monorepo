@@ -31,6 +31,7 @@ public class TemplateHelper
     private static final int BUILD_QUERY = 0;
 	private static final int CUSTOM_QUERY = 1;
     private static final int CSV_FORMAT = 0;
+    private static final String COMMA_DELIMITER = ",";
 
     public static void tplWriter(String fileName, List<String> writingContent)
     {
@@ -214,24 +215,26 @@ public class TemplateHelper
             throws Exception, SystemException
     {
         List<String> returnList = new ArrayList<String>();
-		String buildQuery = "";
+		String customQuery = "";
 
 		if (queryType == BUILD_QUERY) {
-			buildQuery = buildQuery(tableName, columnList, whereclause);
+			customQuery = buildQuery(tableName, columnList, whereclause);
 		} else if (queryType == CUSTOM_QUERY) {
-			buildQuery = SqlQueriesUtil.getInstance().getQuery(tableName) + " where " + whereclause;
+			customQuery = SqlQueriesUtil.getInstance().getQuery(tableName) + " where " + whereclause;
 			String baseQuery = "SELECT %s FROM (%s) as subquery";
-			buildQuery = String.format(baseQuery, columnList, buildQuery);
+			customQuery = String.format(baseQuery, columnList, customQuery);
 		}
 
+        logger.debug("custom query form " + customQuery);
 		List<Object> exportData = new ArrayList<Object>();
 		try {
-			exportData = CustomQueryLocalServiceUtil.queryResultSet(buildQuery, start, maxLimit);
+			exportData = CustomQueryLocalServiceUtil.queryResultSet(customQuery, start, maxLimit);
 		} catch (SystemException e) {
+            logger.error("Error executing custom query: " + e.getMessage(), e);
 			returnList = null;
 			return returnList;
 		}
-		String[] columns = columnList.split(",");
+		String[] columns = columnList.split(COMMA_DELIMITER);
 		String delimiter = ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter", "admin.conf");
         for (Iterator iterator = exportData.iterator(); iterator.hasNext();)
         {
@@ -249,7 +252,7 @@ public class TemplateHelper
                     index++;
                 }
 				if (queryType == BUILD_QUERY) {
-                    returnList.add(StringUtils.join(forCommaIssue, ","));
+                    returnList.add(StringUtils.join(forCommaIssue, COMMA_DELIMITER));
 				}
 				else if(queryType == CUSTOM_QUERY) {
 					returnList.add(StringUtils.join(forCommaIssue, delimiter));

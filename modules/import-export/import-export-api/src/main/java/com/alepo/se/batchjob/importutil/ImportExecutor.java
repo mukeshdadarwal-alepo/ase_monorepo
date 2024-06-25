@@ -95,7 +95,7 @@ public class ImportExecutor implements Runnable
             for (int index = 0; index < importData_.length; index++)
             {
                 String value = importData_[index];
-				if (value.equals("null")) {
+				if (value.equals(StringPoolExt.NULL)) {
 					value = "";
 				} else {
 					value = value.trim();

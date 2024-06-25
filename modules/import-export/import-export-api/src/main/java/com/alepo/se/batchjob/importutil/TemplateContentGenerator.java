@@ -34,6 +34,11 @@ public class TemplateContentGenerator
     private static Map<String, String> entityClassMap_ = new HashMap<String, String>();
     private static final int CSV_FORMAT = 0;
     private static final int TXT_FORMAT = 1;
+    private static final String COMMA_DELIMITER = ",";
+    private static final String START_IP = "StartIp";
+    private static final String END_IP = "EndIp";
+    private static final String IP = "Ip";
+    private static final String DEFAULT_GATEWAY = "DefaultGateway";
 
     public static String parseColumnList(String tableName, List<String> columnList) throws Exception
     {
@@ -233,7 +238,7 @@ public class TemplateContentGenerator
 			if (outputFormat == TXT_FORMAT) {
 				_columnData = _data.split("\\" + delimiter, -1);
 			} else {
-				_columnData = _data.split("\\,", -1);
+				_columnData = _data.split("\\" + COMMA_DELIMITER, -1);
 			}
 
             StringBuilder returnValuesString = new StringBuilder();
@@ -339,7 +344,7 @@ public class TemplateContentGenerator
 					if (outputFormat == TXT_FORMAT) {
 						returnValuesString.append(delimiter);
 					} else if (outputFormat == CSV_FORMAT) {
-						returnValuesString.append(",");
+						returnValuesString.append(COMMA_DELIMITER);
 					}
 				}
             }
@@ -355,7 +360,6 @@ public class TemplateContentGenerator
         }
         return resultMap;
     }
-
 
 
     public static String shredDataType(String columnList, boolean flag)
@@ -440,8 +444,7 @@ public class TemplateContentGenerator
 			stringValue = String.valueOf((int) Double.parseDouble(stringValue));
 		}
 		if (column.equalsIgnoreCase("RemoteIp")) {
-			long ipAddress = Long.parseLong(stringValue);
-			stringValue = CommonUtils.getInstance().convertIpToString(ipAddress);
+        return convertIpAddress(stringValue);
 		}
 		return stringValue;
 	}
@@ -457,8 +460,7 @@ public class TemplateContentGenerator
 	 */
 	public static String handleNASExport(String stringValue, String column) {
 		if (column.equalsIgnoreCase("NasIP")) {
-			long ipAddress = Long.parseLong(stringValue);
-			stringValue = CommonUtils.getInstance().convertIpToString(ipAddress);
+        return convertIpAddress(stringValue);
 		}
 		return stringValue;
 	}
@@ -477,8 +479,7 @@ public class TemplateContentGenerator
 	 */
 	public static String handleAAAServersExport(String stringValue, String column) {
 		if (column.equalsIgnoreCase("Ip")) {
-			long ipAddress = Long.parseLong(stringValue);
-			stringValue = CommonUtils.getInstance().convertIpToString(ipAddress);
+        return convertIpAddress(stringValue);
 		}
 		return stringValue;
 	}
@@ -497,11 +498,15 @@ public class TemplateContentGenerator
 	 *         specified names, otherwise the original stringValue.
 	 */
 	public static String handleIpPoolsExport(String stringValue, String column) {
-		if (column.equalsIgnoreCase("StartIP") || column.equalsIgnoreCase("EndIp")
-				|| column.equalsIgnoreCase("DefaultGateway")) {
-			long ipAddress = Long.parseLong(stringValue);
-			stringValue = CommonUtils.getInstance().convertIpToString(ipAddress);
+		if (column.equalsIgnoreCase(START_IP) || column.equalsIgnoreCase(END_IP)
+				|| column.equalsIgnoreCase(DEFAULT_GATEWAY)) {
+        return convertIpAddress(stringValue);
 		}
 		return stringValue;
 	}
+
+    private static String convertIpAddress(String stringValue) {
+        long ipAddress = Long.parseLong(stringValue);
+        return CommonUtils.getInstance().convertIpToString(ipAddress);
+    }
 }
