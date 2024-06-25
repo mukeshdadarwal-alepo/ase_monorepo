@@ -95,7 +95,7 @@ public class ImportExecutor implements Runnable
             for (int index = 0; index < importData_.length; index++)
             {
                 String value = importData_[index];
-				if (value.equals(StringPoolExt.NULL)) {
+                if (value.equals(StringPoolExt.NULL)) {
 					value = "";
 				} else {
 					value = value.trim();
@@ -108,7 +108,7 @@ public class ImportExecutor implements Runnable
             }
             if(IsOperationLimitNotConsider.equals("true")){
                 ctx.setValue("skipOperationLimitCheck",true);
-			}    
+            }    
             DelegateResponse response = DelegateHandler.getInstance().process(ctx);
             if (response.isSucceeded())
             {

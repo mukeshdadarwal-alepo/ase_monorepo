@@ -130,7 +130,7 @@ public class ImportFileProcessor implements Runnable
                             for (String str : columns)
                             {
                                 String item = str.replace("@", "").trim();
-								if (START_IP.equalsIgnoreCase(item) || END_IP.equalsIgnoreCase(item)
+                                if (START_IP.equalsIgnoreCase(item) || END_IP.equalsIgnoreCase(item)
 										|| IP.equalsIgnoreCase(item) || DEFAULT_GATEWAY.equalsIgnoreCase(item)) {
 									ipColumnIndices.add(index);
 								}
@@ -173,7 +173,7 @@ public class ImportFileProcessor implements Runnable
                                 {
                                     throw new Exception("Template column size does not match with template data size.");
                                 }
-								if (!ipColumnIndices.isEmpty()) {
+                                if (!ipColumnIndices.isEmpty()) {
 									for (Integer columnIndex : ipColumnIndices) {
 										columns[columnIndex] = convertIpAddressToString(columns[columnIndex]);
 									}
@@ -360,7 +360,6 @@ public class ImportFileProcessor implements Runnable
 	 * @param importData contains the metadata related to the import job
 	 */
 	private void triggerPostImportOperation(BatchImportData importData) {
-
 		try {
 			DelegateContext ctx = new DelegateContext();
 			ctx.setValue("commandName", importData.getCommandName());

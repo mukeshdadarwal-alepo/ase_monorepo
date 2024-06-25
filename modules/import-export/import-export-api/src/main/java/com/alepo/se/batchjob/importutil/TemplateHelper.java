@@ -251,7 +251,7 @@ public class TemplateHelper
                     forCommaIssue.add(stringValue);
                     index++;
                 }
-				if (queryType == BUILD_QUERY) {
+                if (queryType == BUILD_QUERY) {
                     returnList.add(StringUtils.join(forCommaIssue, COMMA_DELIMITER));
 				}
 				else if(queryType == CUSTOM_QUERY) {

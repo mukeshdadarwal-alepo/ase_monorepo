@@ -340,7 +340,7 @@ public class TemplateContentGenerator
                 }
                 returnValuesString.append(_columnData[i]);
 
-				if (i != columns.length - 1) {
+                if (i != columns.length - 1) {
 					if (outputFormat == TXT_FORMAT) {
 						returnValuesString.append(delimiter);
 					} else if (outputFormat == CSV_FORMAT) {
