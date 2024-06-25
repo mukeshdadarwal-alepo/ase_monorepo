@@ -436,12 +436,12 @@
 	
 	function showMore() {
 		$(".showMore").show();
-	    $(".showLess").hide();
+	    $(".showMoreLink").hide();
 	}
 	
 	function showLess() {
 	    $(".showMore").hide();
-	    $(".showLess").show();
+	    $(".showMoreLink").show();
 	}
 </script>
 
@@ -725,11 +725,11 @@
 				<alepo-core:div class="row nowrap">
 					<div class="col-lg-6 col-md-6 col-xs-6 "></div>
 					<div class="col-lg-12 col-md-12 col-xs-12  pt-4 mb-1">
-						<a href="javascript: void(0);" id="show_more1" class="showMore showCenter" onClick="showMore();"><liferay-ui:message key="SHOW_MORE" />&nbsp;</a>
+						<a href="javascript: void(0);" id="show_more1" class="showMoreLink float-right" onClick="showMore();"><liferay-ui:message key="Show More" />&nbsp;<i class="fa-solid fa-angle-right pt-1"></i></a>
 					</div>
 				</alepo-core:div>
 				
-			<div id="showMoreAccContent">	
+			<div id="showMoreAccContent" class="showMore">	
 				<c:choose>
 					<c:when test="${cusPojo.subscriberDetail.mbrUserIndex gt 0}">
 						<alepo-core:div class="row nowrap" dependson="parentMbrUser" id="block1_parentMbrUser">
@@ -954,8 +954,8 @@
 			
 				<alepo-core:div class="row nowrap">
 					<div class="col-lg-6 col-md-6 col-xs-6 "></div>
-					<div class="col-lg-6 col-md-6 col-xs-6 pt-2">
-						<a href="javascript: void(0);" id="show_less1" class="showLess showCenter" onClick="showLess();"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
+					<div class="col-lg-12 col-md-12 col-xs-12 pt-2">
+						<a href="javascript: void(0);" id="show_less1" class="showLessLink float-right" onClick="showLess();"><liferay-ui:message key="Show Less" />&nbsp;<i class="fa-solid fa-angle-up pt-1"></i></a>
 					</div>
 				</alepo-core:div>
 			  </div>
@@ -1239,12 +1239,12 @@
 			
 				<alepo-core:div class="row nowrap">
 					<div class="col-lg-6 col-md-6 col-xs-6 "></div>
-					<div class="col-lg-6 col-md-6 col-xs-6 pt-2">
-						<a href="javascript: void(0);" id="show_more2" class="showMore showCenter" onClick="showMore();"><liferay-ui:message key="SHOW_MORE" />&nbsp;<i class="fa-solid fa-angle-right"></i></a>
+					<div class="col-lg-12 col-md-12 col-xs-12 pt-2">
+						<a href="javascript: void(0);" id="show_more2" class="showMoreLink float-right" onClick="showMore();"><liferay-ui:message key="Show More" />&nbsp;<i class="fa-solid fa-angle-right pt-1"></i></a>
 					</div>
 				</alepo-core:div>
 			
-			 <div id="showMoreBillContent">
+			 <div id="showMoreBillContent" class="showMore">
 				<c:if test="${not cusPojo.subscriber.isPrepaid}">
 					<alepo-core:div class="row nowrap" id="block2_lastInvoiceDate" dependson="lastInvoiceDate">
 						<div class="col-lg-6 col-md-6 col-xs-6">
@@ -1406,8 +1406,8 @@
 				
 				<alepo-core:div class="row nowrap">
 					<div class="col-lg-6 col-md-6 col-xs-6 "></div>
-					<div class="col-lg-6 col-md-6 col-xs-6 pt-2">
-						<a href="javascript: void(0);" id="show_less2" class="showLess showCenter" onClick="showLess();"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
+					<div class="col-lg-12 col-md-12 col-xs-12 pt-2">
+						<a href="javascript: void(0);" id="show_less2" class="showLessLink float-right" onClick="showLess();"><liferay-ui:message key="Show Less" />&nbsp;<i class="fa-solid fa-angle-up pt-1"></i></a>
 					</div>
 				</alepo-core:div>
 			 </div>
