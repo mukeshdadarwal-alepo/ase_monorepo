@@ -78,7 +78,9 @@
 	</searchColumnValues>
 	
 	<actionHTML>
-		 <input id="oTableRatePlan_delete-button" class="delete-button float-right" type="Button" value="<liferay-ui:message key="RATEPLAN_DELETE"/>" onClick="deleteRatePlan();" style="display: none;" />
+		 <button type="button" id="oTableRatePlan_delete-button" class="delete-button float-right" onclick="deleteRatePlan();" style="display: none;">
+           <i class="fa-regular fa-trash-can btn-icon"></i> <liferay-ui:message key="RATEPLAN_DELETE"/>
+         </button>
 	</actionHTML>
 	
 </alepo-datatable:datatable>
