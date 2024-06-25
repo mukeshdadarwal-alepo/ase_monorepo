@@ -120,8 +120,12 @@
 					<br/>
 					<br/>
 					<alepo-core:div class="alepo-card-footer">
-						<input id="search-button" type="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="appendTableName();" />
-						<input id="reset-button" type="button" value="<liferay-ui:message key="RESET"/>" onclick="doSearch(oTableRateReferenceImport, 'searchRateReferenceImport');" />
+						<button type="button" id="search-button" onclick="appendTableName();">
+                          <i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/>
+                        </button>
+						<button type="button" id="reset-button" onclick="doSearch(oTableRateReferenceImport, 'searchRateReferenceImport');">
+                          <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
+                        </button>
 					</alepo-core:div>
 				</div>
 			</div>	

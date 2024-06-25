@@ -84,12 +84,20 @@
         <br>
         <div class="actions alepo-card-footer pt-3 mr-0 pr-0">
            <%if(recordId == 0L){%>
-				<alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-publicholidays-button"/>
-				<input id="reset-button" type="button" value="<liferay-ui:message key="RESET" />" onclick="resetForm('alepo-publicholidays-fm');" />
+				<button type="submit" id="save-button" class="add-button" dependson="save-publicholidays-button">
+                  <i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="SAVE"/>
+                </button>
+				<button type="button" id="reset-button" onclick="resetForm('alepo-publicholidays-fm');">
+                  <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+                </button>
 			<% }else {%>
-				<alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-publicholidays-button"/>
+				<button type="submit" id="save-button" class="add-button" dependson="update-publicholidays-button">
+                  <i class="fa-solid fa-pencil btn-icon"></i> <alepo-core:message key="UPDATE"/>
+                </button>
 			<%} %>
-				<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
+				<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);">
+                  <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+                </button>
         </div>
     </div>
     </form>

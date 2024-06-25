@@ -45,9 +45,9 @@ function getTableName(formId, data)
  			<b><liferay-ui:message key="RATE_REFERENCE_TABLE_NAME" /> </b>:&nbsp; <input type="text" name="<portlet:namespace/>rateReferenceTableName" readonly="readonly" class="tableName">
  		</div>
 
-		<input id="oTableRateReferenceImport_delete-button" class="delete-button float-right" type="Button" value="<liferay-ui:message key="RATE_REFERENCE_IMPORT_DELETE"/>"
-				onClick="javascript:addtableName('delmultiple', '<%=actionURL.toString()%>', oTableRateReferenceImport,'','','json');"
-				style="display: none;" />
+		<button type="button" id="oTableRateReferenceImport_delete-button" class="delete-button float-right" onclick="javascript:addtableName('delmultiple', '<%=actionURL.toString()%>', oTableRateReferenceImport,'','','json');" style="display: none;">
+          <i class="fa-regular fa-trash-can btn-icon"></i> <liferay-ui:message key="RATE_REFERENCE_IMPORT_DELETE"/>
+        </button>
     </actionHTML>
    
 </alepo-datatable:datatable>
