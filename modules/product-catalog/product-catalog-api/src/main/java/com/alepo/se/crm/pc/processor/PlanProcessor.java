@@ -16,12 +16,14 @@ import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -29,6 +31,7 @@ import org.apache.commons.lang.StringUtils;
  * tags and tokens.
  *
  */
+@Component(service = RequestProcessorAbstract.class)
 public class PlanProcessor extends GenericEntityProcessor
 {
 

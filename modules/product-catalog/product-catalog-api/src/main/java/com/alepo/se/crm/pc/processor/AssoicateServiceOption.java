@@ -9,14 +9,18 @@ import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+
+import org.osgi.service.component.annotations.Component;
 
 
 /**
  * The class AssociateServiceOption extends a generic entity processor class to associate
  * service options with the plan.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class AssoicateServiceOption extends GenericEntityProcessor
 {
 

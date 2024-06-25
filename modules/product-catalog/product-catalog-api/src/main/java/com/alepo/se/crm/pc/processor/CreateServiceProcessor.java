@@ -7,11 +7,15 @@ import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.SystemException;
 
 import org.apache.commons.lang.StringUtils;
 
+import org.osgi.service.component.annotations.Component;
 
+
+@Component(service = RequestProcessorAbstract.class)
 public class CreateServiceProcessor extends GenericEntityProcessor
 {
 

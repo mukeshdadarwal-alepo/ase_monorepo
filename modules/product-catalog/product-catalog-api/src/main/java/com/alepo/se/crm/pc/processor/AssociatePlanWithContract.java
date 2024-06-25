@@ -8,6 +8,9 @@ import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -16,6 +19,7 @@ import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
  *         The class AssociatePlanWithContract extends a generic entity processor class to
  *         associate plan with the contract.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class AssociatePlanWithContract extends GenericEntityProcessor
 {
 
