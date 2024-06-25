@@ -377,12 +377,10 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                     {
                         logger_.debug("Failed to get value for [field=" + str + "] - " + e.getMessage());
                     }
-                    finally
-                    {
-                        methods = null;
-                        fieldsUpdated = null;
-                    }
                 }
+                /* cleaning up object here */
+                methods = null;
+                fieldsUpdated = null;
             }
             Object changedAttributes = ctx.getValue("changedAttributes");
             if (changedAttributes != null)
