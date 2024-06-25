@@ -681,23 +681,6 @@
 					</div>
 				</alepo-core:div>
 
-
-	    		<alepo-core:div dependson="INVOICE_PREFERENCE" id="invoicePreference" >
-		    		<div class="row nowrap" id="block1_invoicePreference" >
-						<div class="col-lg-6 col-md-6 col-xs-6 ">
-							<label class="pull-text-right"><liferay-ui:message key="INVOICE_PREFERENCE"/></label>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 invoicePreference">
-							${invoicePreference}
-							<alepo-core:span   dependson="invoicePreference">
-							   <a href="javascript: void(0);" class="editInvoicePreference" onClick="modalPopup('<liferay-ui:message key="UPDATE_INVOICE_PREFERENCE" />', '${openPageUrl}&CMD=InvoicePreferenceEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/invoicePreferenceEdit.jsp', 400, 300);">
-								<i id="block1_edit_invoicePreference" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
-							   </a>
-							</alepo-core:span>
-						</div>
-					</div>
-				</alepo-core:div>
-
 				<%if("1".equals(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","EnableNotificationPreferences"))){%>
 				<alepo-core:div dependson="notificationPreference" id="notificationPreference" >
 		    		<div class="row nowrap" id="block1_notificationPreference" >
