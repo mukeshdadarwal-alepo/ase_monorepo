@@ -1526,6 +1526,7 @@ input.dateTime  {
     color: var(--alepo-color1000) !important;
     padding-bottom: 20px !important;
     padding-top: 20px !important;
+    border-top-left-radius: 15px;
 }
 
 .aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link {
@@ -1540,6 +1541,8 @@ input.dateTime  {
 
 .aleposewrapper #alepo-liferay-tabs .lfr-nav.mb-3.mb-lg-4.nav.nav-underline {
     background-color: var(--alepo-color0) !important;
+    border-top-right-radius: 15px;
+    border-top-left-radius: 15px;
 }
 
 .moon .aleposewrapper #alepo-liferay-tabs .lfr-nav.mb-3.mb-lg-4.nav.nav-underline {
@@ -3328,3 +3331,4 @@ span.cke_skin_kama {
 .prov-card-body .dataTables_empty{
     padding:10px;
 }
+
