@@ -444,7 +444,7 @@ public class TemplateContentGenerator
 			stringValue = String.valueOf((int) Double.parseDouble(stringValue));
 		}
 		if (column.equalsIgnoreCase("RemoteIp")) {
-        return convertIpAddress(stringValue);
+            return convertIpAddress(stringValue);
 		}
 		return stringValue;
 	}
@@ -460,7 +460,7 @@ public class TemplateContentGenerator
 	 */
 	public static String handleNASExport(String stringValue, String column) {
 		if (column.equalsIgnoreCase("NasIP")) {
-        return convertIpAddress(stringValue);
+            return convertIpAddress(stringValue);
 		}
 		return stringValue;
 	}
@@ -479,7 +479,7 @@ public class TemplateContentGenerator
 	 */
 	public static String handleAAAServersExport(String stringValue, String column) {
 		if (column.equalsIgnoreCase("Ip")) {
-        return convertIpAddress(stringValue);
+            return convertIpAddress(stringValue);
 		}
 		return stringValue;
 	}
@@ -500,7 +500,7 @@ public class TemplateContentGenerator
 	public static String handleIpPoolsExport(String stringValue, String column) {
 		if (column.equalsIgnoreCase(START_IP) || column.equalsIgnoreCase(END_IP)
 				|| column.equalsIgnoreCase(DEFAULT_GATEWAY)) {
-        return convertIpAddress(stringValue);
+            return convertIpAddress(stringValue);
 		}
 		return stringValue;
 	}
