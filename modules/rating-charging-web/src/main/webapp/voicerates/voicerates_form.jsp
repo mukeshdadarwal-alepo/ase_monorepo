@@ -210,7 +210,7 @@
                             </button>
                         </div>
                         <div class="row pt-4">
-                            <button type="button" class="btn-remove delete-button w-50 d-flex" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-trash-can btn-icon"></i> <liferay-ui:message key="REMOVE_DATA"/>
+                            <button type="button" class="btn-remove delete-button w-50 d-flex" style="align-items:center;" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-trash-can btn-icon"></i> <liferay-ui:message key="REMOVE_DATA"/>
                             </button>
                         </div>
                     </alepo-core:div>

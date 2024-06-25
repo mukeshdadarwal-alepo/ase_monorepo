@@ -55,5 +55,5 @@
 
 <!-- Following script is for feeling the default value on service parameter page -->
 <button type="button" style="display: none;" onclick="Liferay.Popup.close(this);" class="oTableCUG-cancel-button">
-    <i class="fa-solid fa-xmark btn-icon"></i><liferay-ui:message key="CLOSE"/>
+    <i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE"/>
 </button>
