@@ -515,3 +515,7 @@ display:none;
     width: 600px;
 	overflow:scroll;
 }
+
+.showCenter{
+	text-align: center !important;
+}
