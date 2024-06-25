@@ -63,7 +63,7 @@
 		return '<div style= "word-wrap: break-word; width: 200px">'+row['DESCRIPTION']+'</div>';
 	</fnrender>
 	<fnrender columnIndex="7"> 
-       	return '<a href="javascript:;" onclick=\'returnCloneURL("'+row['RATEPLANINDEX'] + '")\'><i class="fa-regular fa-clone"></i></a>';
+       	return '<a href="javascript:;" onclick=\'returnCloneURL("'+row['RATEPLANINDEX'] + '")\'><i class="fa-regular fa-clone gray-icon"></i></a>';
     </fnrender>
     	
 	<searchColumnCriterias columnName="table.rateplan.NAME">        
