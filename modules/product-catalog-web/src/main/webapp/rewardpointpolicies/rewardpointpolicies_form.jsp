@@ -76,9 +76,15 @@
 	</alepo-core:div>
 	</alepo-core:div>
 	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-		<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validateRewardPointPolicy();" dependson="save"/>
-		<input id="reset-button" type="button" onclick="resetForm('alepo-RewardPointPolicy-fm');" value="<liferay-ui:message key="RESET" />">
-		<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="navigateToList()"> 
+		<button type="submit" id="save-button" onclick="return validateRewardPointPolicy();" dependson="save">
+           <i class="fa-solid fa-plus btn-icon"></i><liferay-ui:message key="SAVE" />
+        </button>
+		<button type="button" id="reset-button" onclick="resetForm('alepo-RewardPointPolicy-fm');">
+            <i class="fa-solid  fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+        </button>
+		<button type="button"  onclick="navigateToList()">
+            <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+        </button>
 	</alepo-core:div>
 	</div>
 </form>

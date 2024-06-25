@@ -95,12 +95,20 @@
 </alepo-core:div>
 <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
     	<%if(clone.equalsIgnoreCase("clone")){%>	
-    	<alepo-core:submit id="clone-button" class="save-button" languageKey="CLONE" onclick="return clone();" dependson="save-button"/>
+    	<button type="submit" id="clone-button" class="save-button" onclick="return clone();" dependson="save-button">
+          <i class="fa-regular fa-copy btn-icon"></i> <alepo-core:message key="CLONE"/>
+        </button>
 		<%}else{%>
-      	<alepo-core:submit id="save-button"  languageKey="SAVE" onclick="return updateClick();" dependson="save-button"/>
+      	<button type="submit" id="save-button" onclick="return updateClick();" dependson="save-button">
+          <i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="SAVE"/>
+        </button>
       	<%}%>
-			<input id="reset-button" type="reset" value="<liferay-ui:message key="RESET" />">
-			<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="location.href='<%=renderURL.toString()%>'">
+			<button type="reset" id="reset-button">
+              <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+            </button>
+			<button type="button" class="cancel-button" onclick="location.href='<%=renderURL.toString()%>'">
+              <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+            </button>
 </alepo-core:div>
 </form>
 </alepo-core:div>
