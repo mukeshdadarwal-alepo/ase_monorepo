@@ -144,7 +144,9 @@
 		return checkBox;
 	</fnrender>
 	<actionHTML>
-		<alepo-core:button  id="add-voicerate" class="add-button float-right" languageKey="ZONERATES_ADD" onClick="goToAddZoneRate()" dependson="add-voicerate"/>
+		<button type="button" id="add-voicerate" class="add-button float-right" dependson="add-voicerate" onclick="goToAddZoneRate();">
+            <i class="fa-solid fa-plus"></i><liferay-ui:message key="ZONERATES_ADD"/>
+        </button>
 		<alepo-core:span >
 			<button type="button" id="block-button" class="delete-button oTableZoneRates_delete-button float-right" style="display:none;" onclick="javascript:confirmDelRecords('delmultiple',getActionURL(2),oTableZoneRates,'#oTableZoneRates-table','Are you sure you want to Block selected Voice Rates?','json','deleteItem1','check');"><i class="fa-solid fa-ban btn-icon"></i> <liferay-ui:message key="ZONERATE_BLOCK"/>
 			</button>

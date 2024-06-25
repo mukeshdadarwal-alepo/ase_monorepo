@@ -206,11 +206,11 @@
                      <alepo-core:div class="col-md-2 pb-2">
                         <div class="row pt-4">
                             <input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/>
-                            <button type="button" id="add-button" class="btn-add pt-1 w-50" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ADD_SELECTED" />
+                            <button type="button" id="add-button" class="btn-add w-50" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ADD_SELECTED" />
                             </button>
                         </div>
                         <div class="row pt-4">
-                            <button type="button" class="btn-remove delete-button pt-1 w-50" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-trash-can btn-icon"></i> <liferay-ui:message key="REMOVE_DATA"/>
+                            <button type="button" class="btn-remove delete-button w-50 d-flex" style="align-items:center;" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-trash-can btn-icon"></i> <liferay-ui:message key="REMOVE_DATA"/>
                             </button>
                         </div>
                     </alepo-core:div>

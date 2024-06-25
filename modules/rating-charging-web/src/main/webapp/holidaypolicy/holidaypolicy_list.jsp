@@ -36,5 +36,9 @@
 		
 	<actionHTML>
 		 <input id="oTableHolidayPolicy_delete-button" class="delete-button float-right" type="Button" value="<liferay-ui:message key="HOLIDAYPOLICY_DELETE"/>" onClick="deleteHolidayPolicy();" style="display: none;" />
+		 <button type="button" id="oTableHolidayPolicy_delete-button" class="delete-button float-right" style="display: none;" onclick="deleteHolidayPolicy();">
+             <i class="fa-solid fa-trash-can btn-icon"></i> <liferay-ui:message key="HOLIDAYPOLICY_DELETE" />
+         </button>
+
 	</actionHTML>
 </alepo-datatable:datatable>
