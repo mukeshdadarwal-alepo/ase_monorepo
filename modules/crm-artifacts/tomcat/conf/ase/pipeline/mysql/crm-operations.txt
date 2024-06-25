@@ -2624,5 +2624,3 @@ JavaProcessor@|@com.alepo.se.extension.processor.UpdateSystemUserPasswordProcess
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@childSubscriberId,parentSubscriberId
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.userhierarchy.ChildSubscriberHierarchyValidator@|@
 
-[getPayGoStartDate][To Get PayGo Start Date]
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberId:pcrfaccountinglogs.subscriberid:eq;","response":"pcrfaccountinglogs.acctdate:startdate;pcrfaccountinglogs.chargingassetname:assetname;","query":"PCRFACCOUNTINGLOGSTARTDATE","maxresultset":"1","orderby":"ASC"}
