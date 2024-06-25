@@ -19,7 +19,6 @@ import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -32,6 +31,7 @@ import java.util.Iterator;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -45,6 +45,9 @@ public class SubscriberDataLimitProcessor extends RequestProcessorAbstract
     /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(SubscriberDataLimitProcessor.class);
     DataSharedLimitsFacade facade;
+    private static final String SUBSCRIBER_ID_KEY = "subscriberId";
+    private static final String SUBSCRIBER_INDEX_KEY = "subscriberIndex";
+    private static final String CHILD_SUBSCRIBERS_KEY = "childSubscribers";
 
 
     /**
@@ -70,7 +73,7 @@ public class SubscriberDataLimitProcessor extends RequestProcessorAbstract
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
-        if ((!ctx.containsKey("subscriberId")) && (!ctx.containsKey("subscriberIndex")))
+        if (!ctx.containsKey(SUBSCRIBER_ID_KEY) && !ctx.containsKey(SUBSCRIBER_INDEX_KEY))
         {
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "subscriberIndex/subscriberId");
             return response;
@@ -80,90 +83,84 @@ public class SubscriberDataLimitProcessor extends RequestProcessorAbstract
         try
         {
             Subscriber subscriber = null;
-            if (ctx.containsKey("subscriberId") && ctx.getValue("subscriberId") != null)
+            if (ctx.containsKey(SUBSCRIBER_ID_KEY) && ctx.getValue(SUBSCRIBER_ID_KEY) != null)
             {
-                subscriber = SubscriberLocalServiceUtil.getSubscriber((String) ctx.getValue("subscriberId"));
+                subscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue(SUBSCRIBER_ID_KEY));
             }
-            if (ctx.containsKey("subscriberIndex") && ctx.getValue("subscriberIndex") != null)
+            else if (ctx.containsKey(SUBSCRIBER_INDEX_KEY) && ctx.getValue(SUBSCRIBER_INDEX_KEY) != null)
             {
-                subscriber = SubscriberLocalServiceUtil.getSubscriber(GetterUtil.getLong(ctx.getValue("subscriberIndex") + ""));
+                subscriber = SubscriberLocalServiceUtil.getSubscriber(GetterUtil.getLong(ctx.getValue(SUBSCRIBER_INDEX_KEY)));
             }
-            if (ctx.containsKey("childSubscribers") && ctx.getValue("childSubscribers") != null)
+            logger.info("Retrieved parent subscriber with subscriber ID: " + subscriber.getSubscriberId());
+            if (ctx.containsKey(CHILD_SUBSCRIBERS_KEY) && ctx.getValue(CHILD_SUBSCRIBERS_KEY) != null)
             {
-                sharedLimitJSONObj = JSONFactoryUtil.createJSONObject((String) ctx.getValue("childSubscribers"));
+                sharedLimitJSONObj = JSONFactoryUtil.createJSONObject(ctx.getStringValue(CHILD_SUBSCRIBERS_KEY));
             }
             ctx.setValue("oldObject", "");
             ctx.setValue("newObject", subscriber);
-            ctx.setValue("subscriberIndex", String.valueOf(subscriber.getSubscriberIndex()));
+            ctx.setValue(SUBSCRIBER_INDEX_KEY, String.valueOf(subscriber.getSubscriberIndex()));
             if (sharedLimitJSONObj != null)
             {
+                logger.debug("sharedLimitJSONObj is not null, proceeding with processing");
                 if (isExternalSystemIsDeployed())
                 {
                     OperationsEvent operationsEvent = OperationsEventLocalServiceUtil.getOperationsEvent(operation);
-                    logger.info("Child JSON object : " + sharedLimitJSONObj.keys());
                     Iterator<String> iterator = sharedLimitJSONObj.keys();
                     while (iterator.hasNext())
                     {
                         String subscriberId = iterator.next();
+                        logger.debug("Processing child subscriber with subscriber ID: " + subscriberId);
                         Subscriber childSubscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
                         JSONObject childJson = JSONFactoryUtil.createJSONObject(sharedLimitJSONObj.getString(subscriberId));
                         String limit = childJson.getString("limit");
                         String comments = childJson.getString("comments");
                         // TODO: compilation issue resolve
-                        ExternalAPIMethodCallFacade externalAPIMethodCallFacade = null;// new
-                                                                                       // ExternalAPIMethodCallFacade("PCRF");
+                        ExternalAPIMethodCallFacade externalAPIMethodCallFacade = null;
+                        // new ExternalAPIMethodCallFacade("PCRF");
                         DelegateContext context = new DelegateContext();
-                        context.setValue("subscriberId", subscriberId);
-                        context.setValue("subscriberIndex", String.valueOf(childSubscriber.getSubscriberIndex()));
+                        context.setValue(SUBSCRIBER_ID_KEY, subscriberId);
+                        context.setValue(SUBSCRIBER_INDEX_KEY, String.valueOf(childSubscriber.getSubscriberIndex()));
                         context.setValue("datalimit", limit);
                         context.setValue("comments", comments);
                         context.setValue("callMethod", "setSubscriberDataLimit");
                         JSONObject subscriberJSON = externalAPIMethodCallFacade.setSubscriberDataLimit(context);
-                        logger.info("subscriberJSON : " + subscriberJSON);
-                        context.setValue("subscriberId", subscriber.getSubscriberId());
+                        context.setValue(SUBSCRIBER_ID_KEY, subscriber.getSubscriberId());
                         String responseString = subscriberJSON.getString("response");
                         if (StringUtils.isBlank(responseString))
                         {
+                            logger.error("Response string is blank, throwing exception");
                             throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_SUBSCRIBER_SHARED_LIMIT_SET_FAILED, subscriberId);
                         }
                         SubscriberOperationsHistoryUtil.writeOperationsHistory(operationsEvent.getCommandName(), operationsEvent, context);
                     }
                     response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+                    logger.info("Set success status in response");
                 }
                 else
                 {
-                    logger.info("Alepo PCRF system is not deployed system. If Alepo PCRF system is deployed then please check configuration.");
+                    logger.info("Alepo PCRF system is not deployed. If it is deployed then please check the configuration.");
                     throw new AlepoRollBackException(ctx.getOperationCode(), AdminErrorCodes.KEY_CONFIG_PARAM_MISSING);
                 }
             }
             else
             {
-                throw new AlepoRollBackException(ctx.getOperationCode(), AdminErrorCodes.KEY_CONFIG_PARAM_MISSING, "childSubscribers");
+                logger.error("sharedLimitJSONObj is null. Throwing exception.");
+                throw new AlepoRollBackException(ctx.getOperationCode(), AdminErrorCodes.KEY_CONFIG_PARAM_MISSING, CHILD_SUBSCRIBERS_KEY);
             }
         }
-        catch (PortalException e)
+        catch (PortalException | SystemException | NumberFormatException e)
         {
-            logger.error(e);
-            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PRINTMESSAGE, e.getMessage());
-        }
-        catch (SystemException e)
-        {
-            logger.error(e);
-            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PRINTMESSAGE, e.getMessage());
-        }
-        catch (NumberFormatException e)
-        {
-            logger.error(e);
+            logger.error("Error occurred: " + e.getMessage(), e);
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PRINTMESSAGE, e.getMessage());
         }
         catch (AlepoRollBackException arException)
         {
-            logger.error(arException);
+            logger.error("Erro occurred: " + arException.getMessage(), arException);
             response.setStatus(new AlepoCustomException(ctx.getOperationCode(), arException));
         }
         catch (AlepoCustomException aeException)
         {
-            logger.error(aeException);
+            logger.error("Error occurred: " + aeException.getMessage(), aeException);
             response.setStatus(aeException);
         }
         return response;
