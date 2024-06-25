@@ -35,6 +35,7 @@
 <%@page import="com.alepo.se.administrator.processor.list.*"%>
 <%@page import="com.alepo.se.administrator.datatable.list.*"%>
 <%@page import="com.alepo.se.taglib.datatable.*"%>
+<%@page import="com.alepo.se.taglib.util.*"%>
 <%@page import="com.alepo.se.extension.service.*"%>
 <%@page import="com.alepo.se.extension.model.*"%>
 <%@page import="com.alepo.se.administrator.utils.*"%>
@@ -63,4 +64,8 @@
 	}
 	
 	CustomSession sessionInstance = SessionManager.getInstance().getSession();
+	if(sessionInstance == null)
+	{
+	    sessionInstance = LiferayExtensionHelper.restoreSession();  
+	}
 %>
