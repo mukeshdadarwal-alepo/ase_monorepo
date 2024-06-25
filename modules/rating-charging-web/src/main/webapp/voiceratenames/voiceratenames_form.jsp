@@ -50,14 +50,18 @@
             </div>
             <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
                 <c:if test="${recId == 0}">
-                    <alepo-core:submit id="save-button" languageKey="SAVE" dependson="save-voiceratenames-button"></alepo-core:submit>
-                    <alepo-core:button  id="reset-button" type="reset" class="reset-button" languageKey="RESET" onClick="resetForm(\"alepo-zoneratenames-fm\")"/>
+                    <button type="submit" id="save-button" dependson="save-voiceratenames-button"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="SAVE"/></button>
+                    <button type="reset" id="reset-button" class="reset-button" onclick="resetForm('alepo-zoneratenames-fm')"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET"/>
+                    </button>
                 </c:if>
                 <c:if test="${recId != 0}">
-                    <alepo-core:submit id="update-button" languageKey="UPDATE" class="voiceRateUpdate" dependson="update-voiceratenames-button"/>
-                    <input id="close" class="cancel-button" type="button" value="<alepo-core:message key="CANCEL" />" onClick="Liferay.Popup.close(this);" style="display:none;">
+                    <button type="submit" id="update-button" class="voiceRateUpdate" dependson="update-voiceratenames-button"><i class="fa-solid fa-pencil btn-icon"></i> <alepo-core:message key="UPDATE"/>
+                    </button>
+                    <button type="button" id="close" class="cancel-button" onclick="Liferay.Popup.close(this);" style="display:none;"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL" />
+                    </button>
                 </c:if>
-                <alepo-core:button id="cancel-button" class="cancel-button voiceRateback" languageKey="CANCEL" onClick="goToAddVoiceRatesPage()"/>
+                <button type="button" id="cancel-button" class="cancel-button voiceRateback" onclick="goToAddVoiceRatesPage()"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL"/>
+                </button>
             </alepo-core:div>
         </form>
 </div>

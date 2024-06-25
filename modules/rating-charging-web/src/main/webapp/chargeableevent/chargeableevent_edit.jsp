@@ -176,9 +176,12 @@
 		<input type="hidden" name="<portlet:namespace/>command" value="1" />
 		</div>
 		<div class="actions alepo-card-footer p-3 mx-2">
-			<input id="save-button" type="submit" value="<liferay-ui:message key="UPDATE" />" />
-			<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'">
-			<input id="view-edit-script-button" class="btn btn-outline-secondary" type="button" value="<liferay-ui:message key='VIEW_EDIT_SCRIPT'/>" />
+			<button type="submit" id="save-button"><i class="fa-solid fa-pencil btn-icon"></i> <liferay-ui:message key="UPDATE" />
+			</button>
+			<button type="button" id="cancel-button" onclick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+			</button>
+			<button type="button" id="view-edit-script-button" class="btn btn-outline-secondary"><i class="fa-solid fa-code btn-outline-icon"></i> <liferay-ui:message key='VIEW_EDIT_SCRIPT'/>
+			</button>
 			<input type="hidden" name="createdBy" value="<%=user.getUserId() %>" />
 			<input type="hidden" name="lastUpdatedBy" />
 			<input type="hidden" name="requestLuaUpdatedby" />
@@ -212,8 +215,9 @@
 				<textarea id="policyModifiedScriptTextArea" name="policyModifiedScriptTextArea" cols="5" rows="2" class="focus" value=""></textarea>
 			</div>
 			<div class="float-right mr-3 dialogbutton mt-2">
-			<input type="button" class="update-button btn btn-outline-primary" id="update-button-script" onclick="closeDialog()" value="<liferay-ui:message key='UPDATE'/>" dependson="update-button-script"/>
-			<input type="button" class="btn btn-outline-secondary" onclick="closeDialog()" value="Cancel" id="cancel-button"/>
+				<button type="button" class="update-button btn btn-outline-primary" id="update-button-script" onclick="closeDialog()" dependson="update-button-script"><i class="fa-solid fa-pencil btn-outline-icon"></i> <liferay-ui:message key='UPDATE'/>
+				</button>
+			    <button type="button" class="btn btn-outline-secondary" onclick="closeDialog()" id="cancel-button"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/></button>
 			</div>
 		</div>
 

@@ -78,8 +78,10 @@ function isBankActive(row)
 	</fnrender>
 	
     <actionHTML>
-    	<alepo-core:button id="activate-button" class="update-button float-right" style="display:none;" languageKey="ACTIVATE_BANK"  onClick="javascript:activateDeActivateBankTypes(\"activateBank\");"/>
-	  	<alepo-core:button id="deactivate-button"   class="update-button float-right" style="display:none;" languageKey="DEACTIVATE_BANK" onClick="javascript:activateDeActivateBankTypes(\"deActivateBank\");"/>
+    	<button type="button" id="activate-button" class="update-button float-right" style="display:none;" onclick="javascript:activateDeActivateBankTypes('activateBank');"><i class="fa-solid fa-check-circle btn-icon"></i> <alepo-core:message key="ACTIVATE_BANK"/>
+		</button>
+		<button type="button" id="deactivate-button" class="update-button float-right" style="display:none;" onclick="javascript:activateDeActivateBankTypes('deActivateBank');"><i class="fa-solid fa-ban btn-icon"></i> <alepo-core:message key="DEACTIVATE_BANK"/>
+		</button>
     </actionHTML>
     
 </alepo-datatable:datatable>

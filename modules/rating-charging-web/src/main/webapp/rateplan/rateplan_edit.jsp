@@ -833,12 +833,13 @@
 	
 		<div class="actions alepo-card-footer p-3 mx-2">
 			<%if (mode.equals("clone")){%>
-				<alepo-core:submit id="update-button" onclick="return chkSelectedBanks();" languageKey="CLONE" dependson="update"/>	
-				<alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" onclick="goRatePlanListPage()" />
+				<button type="submit" id="update-button" onclick="return chkSelectedBanks();" dependson="update"><i class="fa-regular fa-copy btn-icon"></i> <alepo-core:message key="CLONE"/> </button>
+				<button type="button" id="cancel-button" class="cancel-button" onclick="goRatePlanListPage()"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL"/></button>
 			<%}else{ %>
-				<alepo-core:submit id="update-button" onclick="return chkSelectedBanks();" languageKey="UPDATE" dependson="update"/>
-			 	<input id="clone-button" class="save-button" type="button" value='<alepo-core:message key="CLONE" />' onclick="return modalPopup('<liferay-ui:message key="RATEPLAN_CLONE" />','<%=cloneRatePlan%>', '450','400');"/>
-				<alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" onclick="goRatePlanListPage()" />
+				<button type="submit" id="update-button" onclick="return chkSelectedBanks();" dependson="update"><i class="fa-solid fa-pencil btn-icon"></i> <alepo-core:message key="UPDATE"/> </button>
+				<button type="button" id="clone-button" class="save-button" onclick="return modalPopup('<liferay-ui:message key="RATEPLAN_CLONE"/>','<%=cloneRatePlan%>', '450','400');"><i class="fa-regular fa-copy btn-icon"></i> <alepo-core:message key="CLONE" /></button>
+				<button type="button" id="cancel-button" class="cancel-button" onclick="goRatePlanListPage()"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL"/>
+				</button>
 			<%} %> 
 		</div>
 	</form>		

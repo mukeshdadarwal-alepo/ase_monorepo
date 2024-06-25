@@ -206,10 +206,12 @@
                      <alepo-core:div class="col-md-2 pb-2">
                         <div class="row pt-4">
                             <input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/>
-					   <input type="button" id="add-button" value="&nbsp;&nbsp;&nbsp;<liferay-ui:message key="ADD_SELECTED" />&gt;&gt;" class="btn-add pt-4 w-50" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
+                            <button type="button" id="add-button" class="btn-add pt-1 w-50" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ADD_SELECTED" />
+                            </button>
                         </div>
                         <div class="row pt-4">
-                            <input type="button" value="&lt;&lt;<liferay-ui:message key="REMOVE_DATA"/>" class="btn-remove delete-button pt-4 w-50" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
+                            <button type="button" class="btn-remove delete-button pt-1 w-50" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-trash-can btn-icon"></i> <liferay-ui:message key="REMOVE_DATA"/>
+                            </button>
                         </div>
                     </alepo-core:div>
                      <alepo-core:div dependson="destinationBanks"  class="col-md-4 pb-2">
@@ -234,9 +236,10 @@
                 </alepo-core:div>
             </div>
             <div class="actions alepo-card-footer p-3 mx-2">
-                <alepo-core:submit  id="save-button" languageKey="SAVE" onclick="chkSelectedBanksAdd();" dependson="save-voicerates-button"/>
-                <alepo-core:button  id="reset-button" type="reset" class="reset-button" languageKey="RESET" onClick="resetForm(\"alepo-zonerate-fm\")"/>
-                <alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" onClick="goToAddVoiceRatesPage()"/>
+                <button type="submit" id="save-button" onclick="chkSelectedBanksAdd();" dependson="save-voicerates-button"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="SAVE"/> </button>
+                <button type="reset" id="reset-button" class="reset-button" onclick="resetForm('alepo-zonerate-fm')"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET"/>
+                </button>
+                <button type="button" id="cancel-button" class="cancel-button" onclick="goToAddVoiceRatesPage()"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL"/></button>
             </div>
         </form>
 </div>
