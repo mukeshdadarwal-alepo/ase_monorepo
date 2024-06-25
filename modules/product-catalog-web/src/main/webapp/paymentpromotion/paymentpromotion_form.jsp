@@ -463,16 +463,24 @@ var cashBackEle;
 				<%
 					if (recordId == 0) {
 				%>
-					<alepo-core:submit id="save-button" class="submitbutton" languageKey='SAVE' onclick="return validate();" dependson="save"/>
-					<input id="reset-button" type="button" onclick="resetForm('paymentPromotion-general-fm');" value="<alepo-core:message key="RESET" />" />
+					<button type="submit" id="save-button" class="submitbutton" onclick="return validate();" dependson="save">
+                      <i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key='SAVE'/>
+                    </button>
+					<button type="button" id="reset-button" onclick="resetForm('paymentPromotion-general-fm');">
+                      <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET" />
+                    </button>
 				<%
 					} else {
 				%>
-				<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' onclick="return validate();" dependson="update" />
+				<button type="submit" id="update-button" class="submitbutton" onclick="return validate();" dependson="update">
+                  <i class="fa-solid fa-pencil btn-icon"></i> <alepo-core:message key='UPDATE'/>
+                </button>
 				<%
 					}
 				%>
-				<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="renderURLfun();" />
+				<button type="button" class="cancel-button" onclick="renderURLfun();">
+                  <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL"/>
+                </button>
 			</alepo-core:div>
 
 	

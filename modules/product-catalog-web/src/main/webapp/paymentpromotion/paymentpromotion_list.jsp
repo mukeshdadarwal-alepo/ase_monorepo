@@ -80,6 +80,8 @@ function returnRenderURL(paymentMethod, promotionIndex)
      	}
     </fnrender>
     <actionHTML>
-        <input id="add-button" type="button" class="float-right" value="<liferay-ui:message key="PaymentPromotionPolicy_ADD"/>" onClick="location.href='<%=renderURL2.toString()%>'" />
+        <button type="button" id="add-button" class="float-right" onclick="location.href='<%=renderURL2.toString()%>'">
+          <i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="PaymentPromotionPolicy_ADD"/>
+        </button>
     </actionHTML>
 </alepo-datatable:datatable> 

@@ -171,12 +171,20 @@
 
 		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 		<%if(accountSwitchFeesIndex == 0L){%>
-			<alepo-core:submit id="save-button"  languageKey='SAVE' class="save-button" dependson="save"/>
-			<input id="reset-button" type="button" onclick="resetForm('alepo-accountswitchfees-fm');setDefaultValues()" value="<liferay-ui:message key="RESET" />">
+			<button type="submit" id="save-button" class="save-button" dependson="save">
+              <i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key='SAVE'/>
+            </button>
+			<button type="button" id="reset-button" onclick="resetForm('alepo-accountswitchfees-fm');setDefaultValues()">
+              <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+            </button>
 		<%}else{%>
-			<alepo-core:submit id="save-button"  languageKey='UPDATE' class="update-button" dependson="update"/>
+			<button type="submit" id="save-button" class="update-button" dependson="update">
+              <i class="fa-solid fa-pencil btn-icon"></i> <alepo-core:message key='UPDATE'/>
+            </button>
 		<%}%>
-			<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'"> 
+			<button type="button" class="cancel-button" onclick="location.href='<%=renderURL.toString()%>'">
+              <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+            </button>
 		</alepo-core:div>
 	</div>
 	</div>
