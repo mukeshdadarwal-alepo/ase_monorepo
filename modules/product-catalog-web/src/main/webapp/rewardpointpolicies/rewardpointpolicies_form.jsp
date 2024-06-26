@@ -82,8 +82,8 @@
 		<button type="button" id="reset-button" onclick="resetForm('alepo-RewardPointPolicy-fm');">
             <i class="fa-solid  fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
         </button>
-		<button type="button" class="cancel-button"  onclick="navigateToList()">
-            <i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+		<button type="button" id="cancel-button" onclick="navigateToList()">
+            <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
         </button>
 	</alepo-core:div>
 	</div>
