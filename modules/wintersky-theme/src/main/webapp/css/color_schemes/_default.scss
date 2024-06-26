@@ -2638,6 +2638,9 @@ label.error {
 body hr:before {
     background: linear-gradient(to right, transparent, var(--alepo-color800), transparent);
 }
+.alepo-bootstrap-tab{
+    border-top: 0.2px solid var(--alepo-gray-light);
+}
 
 .alepo-bootstrap-tab .nav-tabs .nav-link:focus {
     box-shadow: none;
@@ -3332,3 +3335,19 @@ span.cke_skin_kama {
     padding:10px;
 }
 
+.main-text{
+    font-size: 18px;
+    color: var(--alepo-gray-text);
+}
+
+.font-big{
+    font-size: 1.4rem !important;
+}
+
+.font-medium{
+    font-size: 1.2rem !important;
+}
+
+.font-small{
+    font-size: 1rem !important;
+}
