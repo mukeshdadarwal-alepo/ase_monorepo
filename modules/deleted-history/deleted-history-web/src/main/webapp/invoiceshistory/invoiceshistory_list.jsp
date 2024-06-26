@@ -80,7 +80,7 @@ function openInvoicePopUp(invoiceNumber, createDate, element)
 	deleteVisible="false"
 	showUpdateLink="false"
 	addUpdateWithPopup="false"
-	sPaginationType="full_numbers"
+	sPaginationType="numbers"
 	bAutoWidth="false">
 	
 	<searchColumnCriterias columnName="table.UsersHistory.UserId">
