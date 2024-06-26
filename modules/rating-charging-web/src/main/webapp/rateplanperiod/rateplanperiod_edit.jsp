@@ -769,11 +769,13 @@
 												<alepo-core:message key="RATEPLANPERIOD_SUNDAY" />
 										</alepo-core:div>
 										<alepo-core:div class="row pt-2">
-											<alepo-core:div class="col-md-6 pb-2">
-												<input type="Button" name="selectall" class="btn btn-secondary" value="<alepo-core:message key="ALL" />" onclick="javascript:funselectall();" id="buttonSelectAll"/>
+											<alepo-core:div class="col-md-2 pb-2">
+												<input type="Button" name="selectall" class="btn-add btn btn-primary" value="<alepo-core:message key="ALL" />" onclick="javascript:funselectall();" id="buttonSelectAll"/>
 											</alepo-core:div>
 											<alepo-core:div class="col-md-6 pb-2">
-												<input type="Button" name="selectnone" class="btn btn-secondary" value="<alepo-core:message key="NONE" />" onclick="javascript:funselectnone();" id="buttonSelectNone"/>
+											</alepo-core:div>
+											<alepo-core:div class="col-md-2 pb-2">
+												<input type="Button" name="selectnone" class="btn-add btn btn-primary" value="<alepo-core:message key="NONE" />" onclick="javascript:funselectnone();" id="buttonSelectNone"/>
 											</alepo-core:div>
 										</alepo-core:div>
 									</alepo-core:div>
