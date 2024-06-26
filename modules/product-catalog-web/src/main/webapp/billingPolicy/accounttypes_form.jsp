@@ -95,13 +95,9 @@
 </alepo-core:div>
 <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
     	<%if(clone.equalsIgnoreCase("clone")){%>	
-    	<button type="submit" id="clone-button" class="save-button" onclick="return clone();" dependson="save-button">
-          <i class="fa-regular fa-copy btn-icon"></i> <alepo-core:message key="CLONE"/>
-        </button>
+			<alepo-core:submit id="clone-button" class="save-button" languageKey="CLONE"  iconClass="fa-solid fa-clone btn-icon" onclick="return clone();" dependson="save-button"/>
 		<%}else{%>
-      	<button type="submit" id="save-button" onclick="return updateClick();" dependson="save-button">
-          <i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="SAVE"/>
-        </button>
+			<alepo-core:submit id="save-button"  languageKey="SAVE" onclick="return updateClick();" iconClass="fa-solid fa-plus btn-icon" dependson="save-button"/>
       	<%}%>
 			<button type="reset" id="reset-button">
               <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />

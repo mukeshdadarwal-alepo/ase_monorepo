@@ -235,16 +235,12 @@
 					
 				<div class="actions alepo-card-footer p-3 mx-2">
 					<%if(recordId == 0L){%>
-						<button type="submit" id="save-button" onclick="return validateCreditTransfer();" dependson="save">
-                          <i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="SAVE"/>
-                        </button>
+						<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validateCreditTransfer();" dependson="save" iconClass="fa-solid fa-plus btn-icon"/>
 						<button type="button" id="reset-button" onclick="resetForm('alepo-giftingpolicy-fm');setDefaultValues()">
                           <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
                         </button>
 					<%}else{%>
-						<button type="submit" id="update-button" class="" onclick="return validateCreditTransfer();" dependson="update">
-                          <i class="fa-solid fa-pencil btn-icon"></i> <alepo-core:message key="UPDATE"/>
-                        </button>
+						<alepo-core:submit id="update-button" class="" languageKey="UPDATE" onclick="return validateCreditTransfer();" dependson="update" iconClass="fa-solid fa-pencil btn-icon" />
 					<%}%>
 					<button type="button" class="cancel-button" onclick="closeForm('<%=renderURL.toString()%>')">
                       <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />

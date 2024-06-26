@@ -447,9 +447,7 @@
 		</alepo-core:div>
 		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 	<%	if (mode.equals("form")) { %>
-			<button type="submit" id="save-button" onclick="return check();" dependson="save">
-                <i class="fa fa-plus btn-icon"></i><liferay-ui:message key="SAVE" />
-            </button>
+		<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return check();" dependson="save" iconClass="fa-solid fa-plus btn-icon"/>
 			<button type="button" id="reset-button" onclick="resetProductAddForm();">
                 <i class="fa fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
             </button>
@@ -474,9 +472,7 @@
                     <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL" />
                 </button>
 	<%		} else { %>
-				<button type="submit" id="update-button" onclick="return check1();">
-                    <i class="fa-solid fa-pencil btn-icon"></i> <alepo-core:message key="UPDATE" />
-                </button>
+		        <alepo-core:submit id="update-button" languageKey="UPDATE" onclick="return check1();" dependson="update" iconClass="fa-solid fa-pencil btn-icon"/>
 				<button type="button" id="clone-button" class="save-button" onclick="return modalPopup('<liferay-ui:message key="CLONE" />', '<%=clonePlan%>', 440, 230);">
                     <i class="fa-solid fa-copy btn-icon"></i> <alepo-core:message key="CLONE" />
                 </button>

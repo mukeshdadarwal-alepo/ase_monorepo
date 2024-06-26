@@ -171,16 +171,12 @@
 
 		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 		<%if(accountSwitchFeesIndex == 0L){%>
-			<button type="submit" id="save-button" class="save-button" dependson="save">
-              <i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key='SAVE'/>
-            </button>
+			<alepo-core:submit id="save-button"  languageKey='SAVE' class="save-button" dependson="save" iconClass="fa-solid fa-plus btn-icon"/>
 			<button type="button" id="reset-button" onclick="resetForm('alepo-accountswitchfees-fm');setDefaultValues()">
               <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
             </button>
 		<%}else{%>
-			<button type="submit" id="save-button" class="update-button" dependson="update">
-              <i class="fa-solid fa-pencil btn-icon"></i> <alepo-core:message key='UPDATE'/>
-            </button>
+			<alepo-core:submit id="save-button"  languageKey='UPDATE' class="update-button" dependson="update" iconClass="fa-solid fa-pencil btn-icon"/>
 		<%}%>
 			<button type="button" class="cancel-button" onclick="location.href='<%=renderURL.toString()%>'">
               <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
