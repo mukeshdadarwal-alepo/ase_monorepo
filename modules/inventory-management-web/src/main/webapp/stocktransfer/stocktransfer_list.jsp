@@ -396,7 +396,7 @@ function sendStockNoteMail(noteIndex,ele){
 	        'processing': true,
 	        'serverSide': true,
 	        'colReorder': true,
-	        'pagingType': 'full_numbers',
+	        'pagingType': 'numbers',
 	        'dom': '<"alptabletop">r<"alptablewrapper"t>ip<"alptablebottom">',
 	        'autoWidth': false,
 	        'sTaglibTable': 'true',
