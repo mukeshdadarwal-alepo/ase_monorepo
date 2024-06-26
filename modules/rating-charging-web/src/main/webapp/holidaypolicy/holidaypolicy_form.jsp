@@ -74,18 +74,15 @@
         </div>
         <div class="actions alepo-card-footer p-3 mx-2">
             <%if(recId == 0L){%>
-					<alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-holidaypolicy-button"/>
+					<alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-holidaypolicy-button"  iconClass="fa-solid fa-plus btn-icon"/>
 					<button type="button" id="reset-button" onclick="resetForm('alepo-holidaypolicy-fm');">
                       <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
                     </button>
 				<%}else {%>
-					<button type="submit" id="save-button" class="add-button" dependson="update-holidaypolicy-button">
-                      <i class="fa-solid fa-pencil btn-icon"></i> <alepo-core:message key="UPDATE"/>
-                    </button>
+					<alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-holidaypolicy-button" iconClass="fa-solid fa-pencil btn-icon"/>
 				<%} %>
-					<button type="button" class="cancel-button" onclick="navigateToListPage()">
-                      <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL"/>
-                    </button>
+				<alepo-core:button class="cancel-button"  languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="navigateToListPage()"/> 
+
         </div>
     </div>
     </form>

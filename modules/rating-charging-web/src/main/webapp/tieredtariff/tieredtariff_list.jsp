@@ -127,9 +127,9 @@
 	
 	<actionHTML>
     	<%if(mode.equals("form")){%>
-			<button type="button" id="add-button" class="add-button float-right" onclick="addRecIdtoUrl();" disabled><i class="fa-solid fa-plus btn-icon"></i><alepo-core:message key="TIEREDTARIFF_ADD_TIERED_TARRIF"/></button>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="TIEREDTARIFF_ADD_TIERED_TARRIF" iconClass="fa-solid fa-plus btn-icon" onClick="addRecIdtoUrl();" disabled="disabled"/>
 		<%}else{ %>
-			<button type="button" id="add-button" class="add-button float-right" onclick="addRecIdtoUrl();"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="TIEREDTARIFF_ADD_TIERED_TARRIF"/></button>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="TIEREDTARIFF_ADD_TIERED_TARRIF" iconClass="fa-solid fa-plus btn-icon" onClick="addRecIdtoUrl();"/>
 		<%}%>
     </actionHTML>
 		

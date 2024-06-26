@@ -39,9 +39,7 @@
         	</div>
         <br>
         <div class="actions alepo-card-footer pt-3 mr-0 pr-0">
-            <button type="submit" id="save-button" dependson="save-cugmember-button">
-              <i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="SAVE"/>
-            </button>
+            <alepo-core:submit id="save-button"  languageKey="SAVE" dependson="save-cugmember-button" iconClass="fa-solid fa-plus btn-icon"/>
 		    <button type="button" id="reset-button" onclick="resetForm('alepo-cugmember-fm');">
               <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
             </button>

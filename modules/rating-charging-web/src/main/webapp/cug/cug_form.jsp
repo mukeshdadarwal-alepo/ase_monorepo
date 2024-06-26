@@ -70,19 +70,14 @@
             </div>
             <div class="actions alepo-card-footer p-3 mx-2">
                 <%if(recId == null){%>
-                    <button type="submit" id="save-button" class="add-button" dependson="save-cug-button">
-                      <i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="SAVE"/>
-                    </button>
+                    <alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-cug-button" iconClass="fa-solid fa-plus btn-icon"/>
                     <button type="button" id="reset-button" onclick="resetForm('alepo-cug-fm');">
                       <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
                     </button>
                 <%}else{%>
-                    <button type="submit" id="save-button" class="add-button" dependson="update-cug-button">
-                      <i class="fa-solid fa-pencil btn-icon"></i> <alepo-core:message key="UPDATE"/>
-                    </button>
+                    <alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-cug-button" iconClass="fa-solid fa-pencil btn-icon"/>
                 <%}%>
-                    <button type="button" class="cancel-button" onclick="navigateToListPage()"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL"/>
-                    </button>
+                <alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListPage()" iconClass="fa-solid fa-xmark btn-outline-icon"/> 
             </div>
         </form>
 </div>

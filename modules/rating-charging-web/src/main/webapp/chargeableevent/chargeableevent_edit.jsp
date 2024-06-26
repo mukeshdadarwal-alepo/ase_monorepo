@@ -180,7 +180,7 @@
 			</button>
 			<button type="button" id="cancel-button" onclick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
 			</button>
-			<button type="button" id="view-edit-script-button" class="btn btn-outline-secondary"><i class="fa-solid fa-code btn-outline-icon"></i> <liferay-ui:message key='VIEW_EDIT_SCRIPT'/>
+			<button type="button" id="view-edit-script-button" class="btn btn-outline-secondary"><i class="fa-solid fa-eye btn-outline-icon"></i> <liferay-ui:message key='VIEW_EDIT_SCRIPT'/>
 			</button>
 			<input type="hidden" name="createdBy" value="<%=user.getUserId() %>" />
 			<input type="hidden" name="lastUpdatedBy" />

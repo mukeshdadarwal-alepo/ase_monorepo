@@ -236,10 +236,9 @@
                 </alepo-core:div>
             </div>
             <div class="actions alepo-card-footer p-3 mx-2">
-                <button type="submit" id="save-button" onclick="chkSelectedBanksAdd();" dependson="save-voicerates-button"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="SAVE"/> </button>
-                <button type="reset" id="reset-button" class="reset-button" onclick="resetForm('alepo-zonerate-fm')"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET"/>
-                </button>
-                <button type="button" id="cancel-button" class="cancel-button" onclick="goToAddVoiceRatesPage()"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL"/></button>
+                <alepo-core:submit  id="save-button" languageKey="SAVE" onclick="chkSelectedBanksAdd();" dependson="save-voicerates-button" iconClass="fa-solid fa-plus btn-icon"/>
+                <alepo-core:button  id="reset-button" type="reset" class="reset-button" languageKey="RESET" iconClass="fa-solid fa-arrows-rotate btn-icon" onClick="resetForm(\"alepo-zonerate-fm\")"/>
+                <alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onClick="goToAddVoiceRatesPage()"/>
             </div>
         </form>
 </div>
