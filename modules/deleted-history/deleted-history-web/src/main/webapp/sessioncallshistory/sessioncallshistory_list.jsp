@@ -178,7 +178,7 @@ $(document).ready(function()
 	deleteVisible="false"
 	showUpdateLink="false"
 	addUpdateWithPopup="false"
-	sPaginationType="full_numbers"
+	sPaginationType="numbers"
 	usePostMethod="true"
 	bAutoWidth="false">
 	
