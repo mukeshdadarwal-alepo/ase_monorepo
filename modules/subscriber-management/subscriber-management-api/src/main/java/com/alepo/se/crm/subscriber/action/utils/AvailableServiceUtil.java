@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.action.utils;
 
 import com.alepo.se.workflow.constants.Operations;
@@ -14,24 +11,34 @@ import java.util.Map;
 
 
 /**
- * The class AvailableServiceUtil provides information on the available services of a
- * subscriber.
+ * The AvailableServiceUtil class provides utility methods for accessing and manipulating
+ * available service data. It includes functionality to retrieve service options for
+ * subscribers based on service names and option names. This class is typically used in
+ * contexts where service configuration and options need to be fetched dynamically.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class AvailableServiceUtil
 {
 
-    /** The Constant logger. */
     protected static final Log logger = LogFactoryUtil.getLog(AvailableServiceUtil.class.getName());
 
 
     /**
-     * Returns the available service row map based on subscriber id, service name and
-     * service option name.
-     * 
-     * @param subscriberId the subscriber id
-     * @param serviceName the service name
-     * @param serviceOptionName the service option name
-     * @return the available service row map
+     * Retrieves an array of maps representing the available service rows for a given
+     * subscriber, service name, and service option name. Each map in the array
+     * corresponds to a row with the key-value pairs representing the column data of that
+     * row. This method is typically used to fetch configuration data or options available
+     * to a subscriber for a specific service.
+     *
+     * @param subscriberId The unique identifier of the subscriber.
+     * @param serviceName The name of the service.
+     * @param serviceOptionName The name of the service option.
+     * @return An array of maps, where each map represents a row with service data.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, String>[] getAvailableServiceRowMap(String subscriberId, String serviceName, String serviceOptionName)
     {

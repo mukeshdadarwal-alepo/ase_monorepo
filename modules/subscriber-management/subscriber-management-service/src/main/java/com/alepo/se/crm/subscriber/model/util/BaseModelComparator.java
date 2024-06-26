@@ -18,15 +18,34 @@ import org.apache.commons.beanutils.BeanUtils;
 
 
 /**
- * The class BaseModalComparator is used to compare the result with the original value.
+ * Provides functionality to compare a BaseModel object with its original state in the
+ * database. The BaseModelComparator is designed to work with any type of BaseModel and
+ * can identify changes made to the object's properties. It is particularly useful for
+ * audit logging and change tracking purposes.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public final class BaseModelComparator<T>
 {
 
-    /** The Constant logger. */
     private static final Log logger = LogFactoryUtil.getLog(SubscriberLocalServiceImpl.class);
 
 
+    /**
+     * Compares the provided object with its original state in the database. This method
+     * fetches the original object from the database using the session, and compares it
+     * with the provided object to identify changes. The comparison results are returned
+     * as a map with the field names as keys and the comparison results as values.
+     * 
+     * @param session The Hibernate session used to fetch the original object from the
+     *            database.
+     * @param object The object to compare with its original database state.
+     * @return A map containing the comparison results for each field in the object.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     public Map<String, Result> compareWithOriginal(Session session, BaseModel<T> object)
     {

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.action.utils;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -24,7 +21,14 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class ServiceUtil provides some useful utility methods for service handling.
+ * Provides a collection of static utility methods for service parameter manipulation. The
+ * ServiceUtil class is designed to centralize common operations related to service
+ * parameters within the system, such as conversion and context setting for different
+ * scenarios.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class ServiceUtil
 {
@@ -33,7 +37,11 @@ public final class ServiceUtil
 
 
     /**
-     * Instantiates a new service util.
+     * Private constructor to prevent instantiation of this utility class. ServiceUtil is
+     * a final class containing static utility methods, and as such, it is not meant to be
+     * instantiated.
+     *
+     * @AIGeneratedComment.
      */
     private ServiceUtil()
     {
@@ -42,10 +50,17 @@ public final class ServiceUtil
 
 
     /**
-     * Converts the service parameters.
+     * Converts service parameters for adding a new subscriber within the delegate
+     * context. This method is responsible for transforming service parameters when a new
+     * subscriber is being added, ensuring that the parameters meet the required format
+     * and standards.
      *
-     * @param ctx the ctx
-     * @throws AlepoCustomException the alepo custom exception
+     * @param ctx The delegate context containing the service parameters for the new
+     *            subscriber.
+     * @throws AlepoCustomException If the conversion of parameters fails due to
+     *             system-specific rules.
+     *
+     * @AIGeneratedComment.
      */
     public static void convertServiceParametersForAddSubscriber(DelegateContext ctx) throws AlepoCustomException
     {
@@ -76,6 +91,17 @@ public final class ServiceUtil
     }
 
 
+    /**
+     * Sets a parameter in the context specifically for the 'add subscriber' operation.
+     * This private method assists in preparing the context with the necessary service
+     * option parameters when adding a new subscriber to the system.
+     *
+     * @param ctx The delegate context to be modified.
+     * @param serviceOptionInstance The instance of the service option to be set in the
+     *            context.
+     *
+     * @AIGeneratedComment.
+     */
     private static void setParameterInContextForAddSubscriber(DelegateContext ctx, String serviceOptionInstance)
             throws PortalException, SystemException
     {
@@ -108,10 +134,14 @@ public final class ServiceUtil
 
 
     /**
-     * Converts the service parameters.
+     * Converts service parameters within the delegate context for general processing.
+     * This method handles the conversion of service parameters to a format required by
+     * the system, potentially throwing a custom exception if the conversion fails.
      *
-     * @param ctx the ctx
-     * @throws AlepoCustomException the alepo custom exception
+     * @param ctx The delegate context containing the service parameters to be converted.
+     * @throws AlepoCustomException If there is an issue with the conversion process.
+     *
+     * @AIGeneratedComment.
      */
     public static void convertServiceParameters(DelegateContext ctx) throws AlepoCustomException
     {
@@ -152,14 +182,18 @@ public final class ServiceUtil
 
 
     /**
-     * Sets the parameters based on service option index, service name and service option
-     * name.
+     * Sets a specific service parameter in the delegate context based on provided indices
+     * and names. This private method is used internally to assign values to service
+     * options within the context, using the indices and names to locate and update the
+     * correct parameter.
      *
-     * @param ctx the ctx
-     * @param serviceOptionIndex the service option index
-     * @param soIndex the so index
-     * @param serviceName the service name
-     * @param serviceOptionName the service option name
+     * @param ctx The delegate context in which to set the parameter.
+     * @param serviceOptionIndex An array of indices to identify the service option.
+     * @param soIndex The index of the service option within the context.
+     * @param serviceName The name of the service to which the option belongs.
+     * @param serviceOptionName The name of the service option to be set.
+     *
+     * @AIGeneratedComment.
      */
     private static void setParameterInContext(DelegateContext ctx, String[] serviceOptionIndex, int soIndex, String serviceName,
             String serviceOptionName)
@@ -190,10 +224,14 @@ public final class ServiceUtil
 
 
     /**
-     * Returns the service option index.
+     * Retrieves the index of the service account from the delegate context. This method
+     * is used to extract the service account index which is essential for other
+     * operations that require a reference to a specific service account within the
+     * context.
      *
-     * @param ctx the ctx
-     * @return the service option index
+     * @param ctx The delegate context from which to retrieve the service account index.
+     *
+     * @AIGeneratedComment.
      */
     public static void getServiceAccountIndex(DelegateContext ctx)
     {
@@ -218,10 +256,14 @@ public final class ServiceUtil
 
 
     /**
-     * Converts the service parameters on update or purchase of a service into API
-     * compatible parameters.
+     * Processes service parameters for update or purchase operations within the delegate
+     * context. This method takes the current delegate context and applies transformations
+     * to the service parameters, preparing them for subsequent update or purchase
+     * actions.
      *
-     * @param ctx the ctx
+     * @param ctx The delegate context containing the service parameters to be processed.
+     *
+     * @AIGeneratedComment.
      */
     public static void convertServiceParametersForUpdateOrPurchase(DelegateContext ctx)
     {

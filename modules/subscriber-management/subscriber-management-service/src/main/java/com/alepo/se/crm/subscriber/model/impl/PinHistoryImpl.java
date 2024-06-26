@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.model.impl;
 
 import com.alepo.se.crm.subscriber.model.CustomerPasswordPolicy;
@@ -30,20 +19,25 @@ import org.apache.commons.collections.CollectionUtils;
 
 
 /**
- * The extended model implementation for the PinHistory service. Represents a row in the
- * &quot;pinhistory&quot; database table, with each column mapped to a property of this
- * class.
+ * The PinHistoryImpl class represents the implementation of the PIN history management
+ * functionality. It extends the PinHistoryBaseImpl class to provide concrete
+ * implementation for managing PIN history records. This class is typically used in the
+ * context of user authentication systems where tracking of PIN usage and history is
+ * required.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.model.PinHistory</code> interface.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
+ * @author jitendra.jaware
  */
 public class PinHistoryImpl extends PinHistoryBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link
+     * com.alepo.se.crm.subscriber.model.PinHistory} instead.
+     */
 
     private static final Log log_ = LogFactoryUtil.getLog(PinHistoryImpl.class);
     private static final String dateTimeFormat = "yyyy-MM-dd HH:mm:ss.S";
@@ -51,11 +45,29 @@ public class PinHistoryImpl extends PinHistoryBaseImpl
     private static final int MONTHS = 5;
 
 
+    /**
+     * Constructor for PinHistoryImpl, initializes a new instance of the PinHistoryImpl
+     * class. This constructor is typically used to create a new PinHistoryImpl object
+     * before setting its properties.
+     *
+     * @AIGeneratedComment.
+     */
     public PinHistoryImpl()
     {
     }
 
 
+    /**
+     * Calculates and returns the expiration date of a PIN for a given subscriber index.
+     * The method uses the subscriberIndex to look up the associated PIN information and
+     * determine the expiration date based on the PIN's creation date and validity period.
+     *
+     * @param subscriberIndex The unique index of the subscriber whose PIN expiry date is
+     *            to be retrieved.
+     * @return A String representing the expiration date of the subscriber's PIN.
+     *
+     * @AIGeneratedComment.
+     */
     public static String getPinExpiry(Long subscriberIndex)
     {
         int validity = 0;

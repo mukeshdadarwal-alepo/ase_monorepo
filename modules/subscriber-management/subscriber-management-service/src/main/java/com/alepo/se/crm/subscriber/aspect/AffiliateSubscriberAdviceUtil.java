@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.aspect;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -32,24 +29,31 @@ import org.aspectj.lang.annotation.AfterReturning;
 
 // TODO:CRM - Check if this advice is working for all the methods
 /**
- * The class AffiliateSubscriberAdvice maintains the cross cutting concerns of affiliate
- * subscribers, manages addition, removal and update of affiliate subscribers.
+ * The AffiliateSubscriberAdviceUtil class provides utility methods for managing affiliate
+ * subscribers within the system. It includes static methods to add, update, and delete
+ * affiliate subscribers and their related details.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class AffiliateSubscriberAdviceUtil
 {
 
-    /** The Constant LOGGER. */
     private static final Log LOGGER = LogFactoryUtil.getLog(AffiliateSubscriberAdviceUtil.class.getName());
 
 
     /**
-     * Cross cutting concern to add a new subscriber affiliate.
+     * Adds a new subscriber to an affiliate. This method creates a new association
+     * between an affiliate and a subscriber, including the subscriber's detailed
+     * information. If the addition is unsuccessful, an AlepoRollBackException is thrown.
      *
-     * @param jp the jp
-     * @param affiliate the affiliate
-     * @param affiliateSubscriber the affiliate subscriber
-     * @param affiliateSubscriberDetail the affiliate subscriber detail
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param affiliate The affiliate to which the new subscriber will be added.
+     * @param affiliateSubscriber The new subscriber to be associated with the affiliate.
+     * @param affiliateSubscriberDetail The detailed information of the new subscriber.
+     * @throws AlepoRollBackException If the addition fails and requires a rollback.
+     *
+     * @AIGeneratedComment.
      */
     public static void addSubscriberAffiliate(Affiliates affiliate, AffiliateSubscriber affiliateSubscriber,
             AffiliateSubscriberDetail affiliateSubscriberDetail) throws AlepoRollBackException
@@ -118,13 +122,19 @@ public class AffiliateSubscriberAdviceUtil
 
 
     /**
-     * Cross cutting concern to update the affiliate subscriber.
+     * Updates the details of an existing affiliate subscriber. This method applies
+     * updates to the affiliate's subscriber and their detailed information. If the update
+     * process encounters any issues, an AlepoRollBackException is thrown to indicate a
+     * failure that requires a rollback.
      *
-     * @param jp the jp
-     * @param affiliate the affiliate
-     * @param affiliateSubscriber the affiliate subscriber
-     * @param affiliateSubscriberDetail the affiliate subscriber detail
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param affiliate The affiliate associated with the subscriber to be updated.
+     * @param affiliateSubscriber The subscriber whose information is to be updated.
+     * @param affiliateSubscriberDetail The detailed information of the subscriber to be
+     *            updated.
+     * @throws AlepoRollBackException If an error occurs that necessitates a rollback of
+     *             the update.
+     *
+     * @AIGeneratedComment.
      */
     public static void updateAffiliateSubscriber(Affiliates affiliate, AffiliateSubscriber affiliateSubscriber,
             AffiliateSubscriberDetail affiliateSubscriberDetail) throws AlepoRollBackException
@@ -187,11 +197,14 @@ public class AffiliateSubscriberAdviceUtil
 
 
     /**
-     * Cross cutting concern to delete an affiliate subscriber.
+     * Deletes an affiliate subscriber from the system. This method will remove the
+     * subscriber's association with the provided affiliate. If the deletion process fails
+     * due to a system error, an AlepoRollBackException is thrown.
      *
-     * @param jp the jp
-     * @param affiliate the affiliate
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param affiliate The affiliate from which the subscriber will be deleted.
+     * @throws AlepoRollBackException If there is an error during the deletion process.
+     *
+     * @AIGeneratedComment.
      */
     // @AfterReturning(
     // pointcut = "execution(*

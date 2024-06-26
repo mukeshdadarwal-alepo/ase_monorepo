@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -30,20 +27,35 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class SubscriberUtil contains the utility method which allows to add a subscriber.
+ * Utility class providing methods to manipulate and validate subscriber data.
+ *
+ * The SubscriberUtil class contains static methods that are used to perform operations
+ * related to subscribers, such as adding a subscriber to a context, validating subscriber
+ * state, and other subscriber-related utilities. It serves as a helper class for
+ * subscriber management tasks.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class SubscriberUtil
 {
 
-    /** The Constant logger_. */
     private static final Log logger_ = LogFactoryUtil.getLog(SubscriberUtil.class.getName());
 
 
     /**
-     * Adds the subscriber.
+     * Adds a subscriber to the provided DelegateContext.
      *
-     * @param ctx the ctx
-     * @return the delegate response
+     * This method is responsible for adding a subscriber instance to the context object,
+     * which might be used by other methods that require subscriber information to be
+     * present in the context. It returns a DelegateResponse indicating the success or
+     * failure of the operation.
+     *
+     * @param ctx The DelegateContext to which the subscriber will be added.
+     * @return A DelegateResponse indicating the outcome of the add operation.
+     *
+     * @AIGeneratedComment.
      */
     public static DelegateResponse addSubscriberInContext(DelegateContext ctx)
     {
@@ -114,6 +126,21 @@ public class SubscriberUtil
     }
 
 
+    /**
+     * Validates the state of a subscriber for self-care operations.
+     *
+     * This method checks if the subscriber's state allows for self-care activities by
+     * evaluating the business rules associated with the subscriber's current state. If
+     * the state is valid for self-care, it returns a successful DelegateResponse;
+     * otherwise, it returns a DelegateResponse with an error.
+     *
+     * @param ctx The DelegateContext containing contextual information for the operation.
+     * @param subscriber The Subscriber object whose state needs to be validated.
+     * @return A DelegateResponse indicating the result of the validation, successful or
+     *         containing an error.
+     *
+     * @AIGeneratedComment.
+     */
     public static DelegateResponse validateSubcriberStateForSelfcare(DelegateContext ctx, Subscriber subscriber)
             throws SystemException, AlepoCustomException, AlepoRollBackException
     {

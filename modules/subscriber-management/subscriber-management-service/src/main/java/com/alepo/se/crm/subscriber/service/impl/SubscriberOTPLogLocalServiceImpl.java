@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberOTPLogException;
@@ -23,30 +12,42 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the subscriber otp log local service.
+ * Provides the local service implementation for managing subscriber OTP logs. This class
+ * handles the data access logic required to create, read, update, and delete OTP log
+ * entries for subscribers in the system. It extends the base service implementation class
+ * to inherit common data access functionalities.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.service.SubscriberOTPLogLocalService</code>
- * interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see SubscriberOTPLogLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.SubscriberOTPLog", service = AopService.class)
 public class SubscriberOTPLogLocalServiceImpl extends SubscriberOTPLogLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.subscriber.service.SubscriberOTPLogLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.subscriber.service.SubscriberOTPLogLocalServiceUtil</code>.
+     */
 
     static Log logger = LogFactoryUtil.getLog(SubscriberOTPLogLocalServiceImpl.class);
 
 
+    /**
+     * Retrieves the OTP log for a subscriber using the given email or mobile number. This
+     * method is typically used to fetch the OTP details for verification purposes,
+     * ensuring that the user attempting to verify has the correct code.
+     *
+     * @param emailOrMobile The email or mobile number associated with the OTP log to
+     *            retrieve.
+     * @return The SubscriberOTPLog object containing the OTP details, or null if no log
+     *         is found.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriberOTPLog getSubscriberOTPLogByEmailOrMobile(String emailOrMobile)
     {
         try
@@ -61,6 +62,16 @@ public class SubscriberOTPLogLocalServiceImpl extends SubscriberOTPLogLocalServi
     }
 
 
+    /**
+     * Deletes the OTP log for a subscriber based on the provided email or mobile number.
+     * This method is used to remove OTP entries from the database once they are no longer
+     * needed, for instance, after the user has successfully verified their identity.
+     *
+     * @param emailOrMobile The email or mobile number associated with the OTP log to be
+     *            deleted.
+     *
+     * @AIGeneratedComment.
+     */
     public void deleteSubscriberOTPLogByEmailOrMobile(String emailOrMobile)
     {
         try

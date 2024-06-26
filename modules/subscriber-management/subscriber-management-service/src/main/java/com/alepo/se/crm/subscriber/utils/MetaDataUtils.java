@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.utils;
 
 import com.liferay.petra.string.StringPool;
@@ -15,52 +12,53 @@ import java.util.Locale;
 
 
 /**
- * The class MetaDataUtils is used for meta-data parsing and writing.
+ * The MetaDataUtils class provides utility methods for interacting with database
+ * metadata. It includes methods for data type conversion, column type retrieval, and
+ * other metadata-related operations. This class serves as a helper for ensuring data
+ * integrity and consistency with the database schema.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class MetaDataUtils
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(MetaDataUtils.class);
 
 
     /**
-     * Instantiates a new meta data utils.
+     * Private constructor to prevent instantiation of this utility class. MetaDataUtils
+     * provides static methods and should not be instantiated or subclassed.
+     *
+     * @AIGeneratedComment.
      */
     private MetaDataUtils()
     {
     }
 
     /**
-     * Determines the enum column types.
+     * The COLUMN_TYPES enum defines the set of possible data types for columns in a
+     * database. It provides a standardized representation of column types to be used
+     * throughout the application when dealing with database operations.
+     *
+     * @AIGeneratedComment.
      */
     public enum COLUMN_TYPES {
-        /** The boolean. */
-        BOOLEAN,
-        /** The varchar. */
-        VARCHAR,
-        /** The timestamp. */
-        TIMESTAMP,
-        /** The integer. */
-        INTEGER,
-        /** The bigint. */
-        BIGINT,
-        /** The double. */
-        DOUBLE,
-        /** The float. */
-        FLOAT
+        BOOLEAN, VARCHAR, TIMESTAMP, INTEGER, BIGINT, DOUBLE, FLOAT
     }
 
 
     /**
-     * Returns the column type.
+     * Fetches the data type of a specified column in a given table. This method is used
+     * to retrieve the column type information from metadata for various operations such
+     * as data validation, conversion, and querying.
      *
-     * @param tableName the table name
-     * @param columnName the column name
-     * @return the column type
-     * @throws ClassNotFoundException the class not found exception
-     * @throws NoSuchFieldException the no such field exception
-     * @throws IllegalAccessException the illegal access exception
+     * @param tableName The name of the table.
+     * @param columnName The name of the column.
+     * @return The data type of the column as a string.
+     *
+     * @AIGeneratedComment.
      */
     // This method is being used to get data type of a DB table column.
     public static String getColumnType(String tableName, String columnName)
@@ -84,10 +82,13 @@ public final class MetaDataUtils
 
 
     /**
-     * Returns the data type.
+     * Determines the data type of the provided reference object. This method is used to
+     * identify the type of an object for database operations and type conversions.
      *
-     * @param referenceObject the reference object
-     * @return the data type
+     * @param referenceObject The object whose data type is to be determined.
+     * @return A string representing the data type of the reference object.
+     *
+     * @AIGeneratedComment.
      */
     private static String getDataType(Object referenceObject)
     {
@@ -120,17 +121,16 @@ public final class MetaDataUtils
 
 
     /**
-     * Converts the value to column type.
+     * Converts the given value to the appropriate type as defined by the column type in
+     * the specified table. This method ensures that data types are consistent with the
+     * database schema when inserting or updating records.
      *
-     * @param value the value
-     * @param columnName the column name
-     * @param tableName the table name
-     * @return the object
-     * @throws ClassNotFoundException the class not found exception
-     * @throws NoSuchFieldException the no such field exception
-     * @throws IllegalAccessException the illegal access exception
-     * @throws SecurityException the security exception
-     * @throws IllegalArgumentException the illegal argument exception
+     * @param value The value to be converted.
+     * @param columnName The name of the column whose type will guide the conversion.
+     * @param tableName The name of the table where the column resides.
+     * @return The converted object that aligns with the column's data type.
+     *
+     * @AIGeneratedComment.
      */
     public static Object convertToColumnType(Object value, String columnName, String tableName)
             throws ClassNotFoundException, NoSuchFieldException, IllegalAccessException
@@ -146,11 +146,16 @@ public final class MetaDataUtils
 
 
     /**
-     * Returns the object.
+     * Retrieves an object based on the provided index and value. This method is typically
+     * used to access elements within a data structure, ensuring that the retrieval is
+     * done safely by handling any necessary type conversions or checks.
      *
-     * @param index the index
-     * @param value the value
-     * @return the object
+     * @param index The index at which the object is to be retrieved.
+     * @param value The value used for additional processing or as a default if the index
+     *            is invalid.
+     * @return The retrieved object, or the provided value if the index is out of bounds.
+     *
+     * @AIGeneratedComment.
      */
     private static Object getObject(int index, Object value)
     {

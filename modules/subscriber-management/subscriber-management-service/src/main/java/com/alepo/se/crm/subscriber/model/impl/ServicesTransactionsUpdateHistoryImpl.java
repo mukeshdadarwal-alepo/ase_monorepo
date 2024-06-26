@@ -1,33 +1,34 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.model.impl;
 
 /**
- * The extended model implementation for the ServicesTransactionsUpdateHistory service.
- * Represents a row in the &quot;servicestransupdatehistory&quot; database table, with
- * each column mapped to a property of this class.
+ * Implements the services for updating transaction history. This class provides concrete
+ * implementation for the transaction update history service, extending the functionality
+ * of ServicesTransactionsUpdateHistoryBaseImpl.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.model.ServicesTransactionsUpdateHistory</code>
- * interface.
- * </p>
+ * It is responsible for managing the persistence and retrieval of transaction update
+ * records, allowing for tracking changes and updates to transactions within the system.
  *
- * @author Brian Wing Shun Chan
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ServicesTransactionsUpdateHistoryImpl extends ServicesTransactionsUpdateHistoryBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link
+     * com.alepo.se.crm.subscriber.model.ServicesTransactionsUpdateHistory} instead.
+     */
 
+    /**
+     * Constructor for ServicesTransactionsUpdateHistoryImpl. Initializes a new instance
+     * of the class, setting up any necessary default values or configurations for the
+     * transaction update history service implementation.
+     *
+     * @AIGeneratedComment.
+     */
     public ServicesTransactionsUpdateHistoryImpl()
     {
     }

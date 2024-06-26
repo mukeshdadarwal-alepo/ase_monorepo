@@ -12,6 +12,17 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.SuppressAjWarnings;
 
 
+/**
+ * The ServicesTransactionsProvisioningAspect class is responsible for providing
+ * cross-cutting concerns to service transaction operations, such as logging and security,
+ * using Aspect-Oriented Programming (AOP). This class defines advices for create and
+ * update operations on service transactions, ensuring that these concerns are
+ * consistently applied across the application.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Aspect
 @SuppressAjWarnings("adviceDidNotMatch")
 public class ServicesTransactionsProvisioningAspect
@@ -20,6 +31,21 @@ public class ServicesTransactionsProvisioningAspect
     private static final Log logger = LogFactoryUtil.getLog(ServicesTransactionsProvisioningAspect.class);
 
 
+    /**
+     * The method serviceTransactionCreateAdvice intercepts the execution of service
+     * transaction creation operations. It leverages Aspect-Oriented Programming (AOP) to
+     * apply additional logic before or after the create method execution. This advice is
+     * triggered when a new transaction is created, enabling activities such as logging or
+     * transaction validation.
+     *
+     * @param joinPoint Provides reflective access to both the state available at the join
+     *            point and the static part of the join point.
+     * @param objectToLog The object to log, typically containing the details of the
+     *            transaction being created.
+     * @throws Throwable if there is an exception during the execution of the advice.
+     *
+     * @AIGeneratedComment.
+     */
     @AfterReturning(
             pointcut = "within(com.alepo.se.crm.subscriber.service.base.*) && execution(* com.alepo.se.crm.subscriber.service.base.ServicesTransactionsLocalServiceBaseImpl.addServicesTransactions(..))",
             returning = "objectToLog")
@@ -31,6 +57,21 @@ public class ServicesTransactionsProvisioningAspect
     }
 
 
+    /**
+     * The method serviceTransactionUpdateAdvice intercepts the execution of service
+     * transaction update operations. It uses Aspect-Oriented Programming (AOP) to apply
+     * additional logic before or after the update method execution. This advice is
+     * invoked when an update transaction is performed, allowing for logging or other
+     * cross-cutting concerns.
+     *
+     * @param joinPoint Provides reflective access to both the state available at the join
+     *            point and the static part of the join point.
+     * @param objectToLog The object that is being logged, which is the target object of
+     *            the update operation.
+     * @throws Throwable if any error occurs during the advice execution.
+     *
+     * @AIGeneratedComment.
+     */
     @AfterReturning(
             pointcut = "within(com.alepo.se.crm.subscriber.service.base.*) && execution(* com.alepo.se.crm.subscriber.service.base.ServicesTransactionsLocalServiceBaseImpl.updateServicesTransactions(..))",
             returning = "objectToLog")
@@ -38,18 +79,6 @@ public class ServicesTransactionsProvisioningAspect
     {
         ServicesTransactions servicesTransactions = (ServicesTransactions) objectToLog;
         logger.debug("Provisioning queue initiated :" + servicesTransactions);
-        /**
-         * jp - joinpoint will be null in case it is intended to do provisioning without
-         * storing the data in DB and provisioning the form data directly. It is required
-         * because we want to initiate change from external system. So if jp is null then
-         * data needs to be directly provisioned without storing in DB. In that case for
-         * parsing provisioning it will not read record from database.
-         * 
-         */
-        /*
-         * if (jp == null) { paramKeyValueMap.put("SERVICESTRANSACTIONS",
-         * servicesTransactions); }
-         */
         String provisioningCommand = servicesTransactions.getState() == 2
                 ? ProvisioningConstants.SERVICESONREMOVECOMMAND
                 : ProvisioningConstants.SERVICESONUPDATECOMMAND;

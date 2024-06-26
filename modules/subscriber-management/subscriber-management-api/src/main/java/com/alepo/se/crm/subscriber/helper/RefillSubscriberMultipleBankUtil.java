@@ -25,6 +25,16 @@ import java.util.Map.Entry;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The RefillSubscriberMultipleBankUtil class provides utility functions for handling
+ * multiple refill banks for subscribers. It contains methods to process, validate, and
+ * retrieve information about refill banks within a delegate context. This class is used
+ * to encapsulate the business logic associated with subscriber bank refills.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class RefillSubscriberMultipleBankUtil
 {
 
@@ -38,6 +48,22 @@ public class RefillSubscriberMultipleBankUtil
     private static final String FEATURES_SUFIX = "_features";
 
 
+    /**
+     * Processes the given delegate context to manage refill banks for a subscriber. This
+     * method iterates through the banks in the context, applies business logic, and
+     * returns a list of processed banks. It can throw custom exceptions if issues are
+     * encountered during processing.
+     *
+     * @param ctx The delegate context containing the refill banks to be processed.
+     * @return A list of RefillBank objects that have been processed according to business
+     *         rules.
+     * @throws AlepoRollBackException If a rollback is required during processing due to
+     *             business constraints.
+     * @throws AlepoCustomException If a custom business logic error occurs during
+     *             processing.
+     *
+     * @AIGeneratedComment.
+     */
     public static List<RefillBank> processContext(DelegateContext ctx) throws AlepoRollBackException, AlepoCustomException
     {
         DelegateResponse response = SubscriberUtil.addSubscriberInContext(ctx);
@@ -69,6 +95,18 @@ public class RefillSubscriberMultipleBankUtil
     }
 
 
+    /**
+     * Validates the validity of the given RefillBank object within the context. This
+     * involves checking if the bank is still valid for refills and has not expired. If
+     * the bank is found to be invalid, an exception is thrown.
+     *
+     * @param refillBank The RefillBank to be validated.
+     * @param ctx The delegate context that contains information about the bank's
+     *            validity.
+     * @throws AlepoRollBackException If the bank is determined to be invalid.
+     *
+     * @AIGeneratedComment.
+     */
     private static void processBankValidity(RefillBank refillBank, DelegateContext ctx) throws AlepoRollBackException
     {
         String durationAndDurationUint = (String) ctx.getValue(refillBank.getBankName() + VALIDITY_SUFIX);
@@ -114,6 +152,19 @@ public class RefillSubscriberMultipleBankUtil
     }
 
 
+    /**
+     * Checks if the provided RefillBank object represents an 'unlimited' bank and applies
+     * the necessary logic. This method throws an exception if the bank should not be
+     * processed due to its 'unlimited' status.
+     *
+     * @param refillBank The RefillBank object to check for the 'unlimited' status.
+     * @param entry An entry containing additional data that may influence the check.
+     * @param ctx The delegate context that might contain relevant data for the check.
+     * @throws AlepoRollBackException If the bank is 'unlimited' and should not be
+     *             processed.
+     *
+     * @AIGeneratedComment.
+     */
     private static void checkForUnlimitedBank(RefillBank refillBank, Entry<String, Object> entry, DelegateContext ctx) throws AlepoRollBackException
     {
         String isUnlimited = ContextHelperUtil.getString(entry.getValue());
@@ -140,18 +191,53 @@ public class RefillSubscriberMultipleBankUtil
     }
 
 
+    /**
+     * Obtains the credit limit for a specified bank from the delegate context. This limit
+     * is the maximum amount of credit that the bank is willing to extend and is stored in
+     * the context.
+     *
+     * @param bankName The name of the bank for which the credit limit is required.
+     * @param ctx The delegate context containing the credit limit information.
+     * @return The credit limit for the bank, or 0.0 if no limit is set.
+     *
+     * @AIGeneratedComment.
+     */
     private static double getCreditLimit(String bankName, DelegateContext ctx)
     {
         return GetterUtil.getDouble(String.valueOf(ctx.getValue(bankName + CREDIT_LIMIT_SUFIX)));
     }
 
 
+    /**
+     * Retrieves the current balance for the specified bank from the delegate context. The
+     * balance is obtained from the context's data store and it represents the amount of
+     * funds available.
+     *
+     * @param bankName The name of the bank whose balance is being queried.
+     * @param ctx The delegate context that holds the bank balance information.
+     * @return The balance amount for the specified bank, or 0.0 if the bank's balance is
+     *         not found.
+     *
+     * @AIGeneratedComment.
+     */
     private static double getBalance(String bankName, DelegateContext ctx)
     {
         return GetterUtil.getDouble(String.valueOf(ctx.getValue(bankName + BALANCE_SUFIX)));
     }
 
 
+    /**
+     * Retrieves a string containing the features available for the specified bank within
+     * the given context. The features are typically specific to the bank and are fetched
+     * from the context's data store.
+     *
+     * @param bankName The name of the bank for which features are to be retrieved.
+     * @param ctx The delegate context containing the data store with bank features.
+     * @return A string representing the bank's features, or an empty string if no
+     *         features are found.
+     *
+     * @AIGeneratedComment.
+     */
     private static String getFeatures(String bankName, DelegateContext ctx)
     {
         return GetterUtil.getString(ctx.getValue(bankName + FEATURES_SUFIX, "").toString());

@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberNotificationPreferencesException;
@@ -25,31 +14,39 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the subscriber notification preferences local service.
+ * The SubscriberNotificationPreferencesLocalServiceImpl class provides the implementation
+ * for the local service that manages subscriber notification preferences. It handles the
+ * business logic for adding, deleting, and querying subscription preferences. This class
+ * extends the base implementation to provide service-specific methods.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.service.SubscriberNotificationPreferencesLocalService</code>
- * interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see SubscriberNotificationPreferencesLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.SubscriberNotificationPreferences", service = AopService.class)
 public class SubscriberNotificationPreferencesLocalServiceImpl extends SubscriberNotificationPreferencesLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use <code>com.alepo.se.crm.subscriber.service.
+     * SubscriberNotificationPreferencesLocalService</code> via injection or a
+     * <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.subscriber.service.
+     * SubscriberNotificationPreferencesLocalServiceUtil</code>.
+     */
 
     /**
-     * @param eventName
-     * @param subscriberIndex
-     * @return
+     * Finds the subscription notification preference for a specific event and subscriber
+     * index. This method returns the particular subscription preference linking a
+     * subscriber to an event, allowing for individual preference retrieval.
+     *
+     * @param eventName The name of the event linked to the subscription.
+     * @param subscriberIndex The index of the subscriber for whom to find the
+     *            subscription preference.
+     * @return The SubscriberNotificationPreferences instance if found, otherwise null.
+     *
+     * @AIGeneratedComment.
      */
     public SubscriberNotificationPreferences findByEventNameAndSubscriberIndex(String eventName, long subscriberIndex)
     {
@@ -65,8 +62,15 @@ public class SubscriberNotificationPreferencesLocalServiceImpl extends Subscribe
 
 
     /**
-     * @param eventName
-     * @return
+     * Retrieves a list of subscription notification preferences for a specific event
+     * name. This method returns all subscriber indices that are subscribed to the given
+     * event.
+     *
+     * @param eventName The name of the event for which to find subscription preferences.
+     * @return A list of SubscriberNotificationPreferences associated with the given event
+     *         name.
+     *
+     * @AIGeneratedComment.
      */
     public List<SubscriberNotificationPreferences> findByEventName(String eventName)
     {
@@ -82,8 +86,16 @@ public class SubscriberNotificationPreferencesLocalServiceImpl extends Subscribe
 
 
     /**
-     * @param SubscriberIndex
-     * @return
+     * Retrieves a list of subscription notification preferences for a specific subscriber
+     * index. This method fetches all the events to which a subscriber is subscribed,
+     * based on their index.
+     *
+     * @param SubscriberIndex The index of the subscriber for whom to find subscription
+     *            preferences.
+     * @return A list of SubscriberNotificationPreferences associated with the given
+     *         subscriber index.
+     *
+     * @AIGeneratedComment.
      */
     public List<SubscriberNotificationPreferences> findBySubscriberIndex(long SubscriberIndex)
     {
@@ -99,10 +111,16 @@ public class SubscriberNotificationPreferencesLocalServiceImpl extends Subscribe
 
 
     /**
-     * @param eventName
-     * @param subscriberIndex
-     * @throws SystemException
-     * @throws PortalException
+     * Deletes a subscription notification preference for a given event and subscriber
+     * index. This removes the association between a subscriber and an event, effectively
+     * stopping future notifications for that event.
+     *
+     * @param eventName The name of the event for which to delete the subscription.
+     * @param subscriberIndex The index of the subscriber whose subscription is to be
+     *            deleted.
+     * @return The deleted SubscriberNotificationPreferences instance.
+     *
+     * @AIGeneratedComment.
      */
     public SubscriberNotificationPreferences deleteSubNotificationPreferences(String eventName, long subscriberIndex)
             throws SystemException, PortalException
@@ -113,10 +131,17 @@ public class SubscriberNotificationPreferencesLocalServiceImpl extends Subscribe
 
 
     /**
-     * @param eventName
-     * @param subscriberIndex
-     * @throws SystemException
-     * @throws PortalException
+     * Adds a subscription notification preference for a specific event and subscriber.
+     * This method creates a new entry in the database linking the subscriber to the
+     * event, enabling them to receive notifications when the event occurs.
+     *
+     * @param eventName The name of the event to subscribe to.
+     * @param subscriberIndex The index of the subscriber who wants to receive
+     *            notifications.
+     * @throws SystemException If there is a system-level failure.
+     * @throws PortalException If there is a portal-level failure.
+     *
+     * @AIGeneratedComment.
      */
     public void addSubNotificationPreferences(String eventName, long subscriberIndex) throws SystemException, PortalException
     {

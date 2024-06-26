@@ -27,6 +27,20 @@ import javax.servlet.http.HttpSession;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The BulkEmailProcessorHelper class is designed to assist in sending bulk emails in
+ * response to various events. It extends the SQLTableAjaxProcessor to leverage database
+ * interaction capabilities and implements Runnable to allow processing in a separate
+ * thread.
+ *
+ * This class encapsulates the logic required to handle bulk email dispatch, including
+ * user email collection, email content generation, and sending emails either individually
+ * or in bulk, depending on the event type.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements Runnable
 {
 
@@ -35,6 +49,20 @@ public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements R
     private HttpSession session;
 
 
+    /**
+     * Constructs a new BulkEmailProcessorHelper with the specified parameters. This
+     * constructor initializes the helper with the necessary context for processing email
+     * sending tasks, including configuration from a property file and session details.
+     *
+     * @param req The action request object containing the request details.
+     * @param propertyFile The name of the property file with configuration settings.
+     * @param blockMode A boolean flag indicating if the processing should be blocking or
+     *            asynchronous.
+     * @param session The HTTP session associated with the request.
+     * @throws Exception If there is an error during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public BulkEmailProcessorHelper(ActionRequest req, String propertyFile, boolean blockMode, HttpSession session) throws Exception
     {
         super();
@@ -44,6 +72,14 @@ public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements R
     }
 
 
+    /**
+     * The entry point for the thread when the BulkEmailProcessorHelper is executed as a
+     * Runnable. This method orchestrates the overall process of email sending,
+     * potentially invoking methods to send individual emails or bulk emails based on the
+     * context of the execution.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -78,6 +114,16 @@ public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements R
     }
 
 
+    /**
+     * Processes the sending of an email to an individual recipient based on an event.
+     * This method is typically called when a personalized or transactional email needs to
+     * be sent, such as a password reset or an order confirmation.
+     *
+     * @param eventName The name of the event that necessitates sending an individual
+     *            email.
+     *
+     * @AIGeneratedComment.
+     */
     private void processIndividualEmailSend(String eventName)
     {
         String emailSubject = GetterUtil.getString(req.getParameter("subject"));
@@ -160,6 +206,16 @@ public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements R
     }
 
 
+    /**
+     * Initiates the email sending process for a given event. This method is responsible
+     * for preparing and sending emails when an event specified by the eventName parameter
+     * occurs. It may involve selecting recipients, formatting email content, and handling
+     * the actual dispatch of emails.
+     *
+     * @param eventName The name of the event that triggers email sending.
+     *
+     * @AIGeneratedComment.
+     */
     private void processEmailSend(String eventName)
     {
         String emailTo = "";
@@ -231,6 +287,15 @@ public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements R
     }
 
 
+    /**
+     * Handles the bulk email sending process for a specific user-related event. This
+     * method is triggered when an event occurs that requires sending emails to a large
+     * number of users, such as a newsletter or a mass notification.
+     *
+     * @param eventName The name of the event that initiates the bulk email send.
+     *
+     * @AIGeneratedComment.
+     */
     private void processUserBulkEmailSend(String eventName)
     {
         HttpServletRequest request = PortalUtil.getHttpServletRequest(req);

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.helper;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -55,27 +52,25 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class ServiceRequestUtil provides methods for parsing service response from the
- * server.
+ * Provides utility functions for handling service requests within the system. This class
+ * contains static methods to process, validate, and manage service requests as part of
+ * business workflows. It is designed to be used by various parts of the system where
+ * service request processing is required.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class ServiceRequestUtil
 {
 
-    /** The Constant SERVICE_PREFIX. */
     private static final String SERVICE_PREFIX = "service_";
-    /** The Constant PRARMETER_SUFIX. */
     private static final String PRARMETER_SUFIX = "_parameters";
-    /** The Constant ADD_SUBSCRIBER. */
     private static final String ADD_SUBSCRIBER = "addSubscriber";
-    /** The Constant SERVICE_IDENTIFIER. */
     private static final String SERVICE_IDENTIFIER = "_identifier";
-    /** The Constant PURCHASE_SERVICE. */
     private static final String PURCHASE_SERVICE = "purchaseService";
-    /** The Constant PURCHASE_SERVICE. */
     private static final String PURCHASE_SERVICE_EOP = "purchaseServiceEOP";
-    /** The Constant ADD_SUBSCRIBER. */
     private static final String ADD_SUBSCRIBER_MIGRATION = "addSubscriberMigration";
-    /** The Constant SWITCH_PRODUCT. */
     private static final String SWITCH_PRODUCT = "SwitchProduct";
     private static final String ADD_SUBSCRIPTION_SERVICE = "addSubscriptionService";
     private static final String ADD_AFFILIATE_SERVICE = "addAffiliate";
@@ -85,7 +80,10 @@ public final class ServiceRequestUtil
 
 
     /**
-     * Instantiates a new service request util.
+     * Private constructor to prevent instantiation of the utility class. This class is
+     * designed to be used statically and should not be instantiated or subclassed.
+     *
+     * @AIGeneratedComment.
      */
     private ServiceRequestUtil()
     {
@@ -94,12 +92,18 @@ public final class ServiceRequestUtil
 
 
     /**
-     * Processes the request and validates the services within that request.
+     * Processes the delegate context for service requests and performs validation. It
+     * ensures that all the necessary parameters and conditions are met for the service
+     * request to proceed. If the validation fails, it throws an AlepoRollBackException to
+     * indicate the transaction must be rolled back.
      * 
-     * @param ctx the ctx
-     * @return the list
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws AlepoCustomException
+     * @param ctx The delegate context containing the service request information to be
+     *            processed and validated.
+     * @return A list of validated ServiceRequest objects ready for further processing.
+     * @throws AlepoRollBackException if validation fails, indicating that the transaction
+     *             should be rolled back.
+     *
+     * @AIGeneratedComment.
      */
     public static List<ServiceRequest> processContextAndValidate(DelegateContext ctx) throws AlepoRollBackException
     {
@@ -179,12 +183,6 @@ public final class ServiceRequestUtil
                                 SubscriberManagementErrorKeys.KEY_MISSING_COMPULSORY_SERVICE_ASSOCIATED_WITH_PLAN);
                     }
                 }
-                /*
-                 * SER-7001 As a catalog manager I want flexibility to configure which
-                 * service validity should be considered for setting account validity
-                 * ctx.setValue("serviceOptsToDriveAccValidity",
-                 * serviceOptsToDriveAccValidity);
-                 */
             }
             if (!ctx.containsKey("isMigration"))
             {
@@ -204,6 +202,22 @@ public final class ServiceRequestUtil
     }
 
 
+    /**
+     * Processes a service request within a given context, mapping the request parameters
+     * and updating the list of service requests. This method is typically used to handle
+     * service-related actions such as activations or modifications.
+     * 
+     * @param ctx The delegate context in which the service request is being processed.
+     * @param ctxRequestMap A map containing the request parameters.
+     * @param returnServiceRequestObject A list to which processed service requests are
+     *            added.
+     * @param serviceName The name of the service to be processed.
+     * @param serviceOptionName The name of the service option to be considered in the
+     *            request.
+     * @param service The service object that is being processed.
+     *
+     * @AIGeneratedComment.
+     */
     private static void processServiceRequest(DelegateContext ctx, Map<String, Object> ctxRequestMap, List<ServiceRequest> returnServiceRequestObject,
             String serviceName, String serviceOptionName, Services service)
             throws NoSuchServiceOptionsException, SystemException, AlepoRollBackException
@@ -226,15 +240,27 @@ public final class ServiceRequestUtil
             {
                 validate(serviceRequest);
             }
-            /*
-             * if (serviceOption.isDriveAccountValidity()) {
-             * serviceOptsToDriveAccValidity.add(serviceOption); }
-             */
             returnServiceRequestObject.add(serviceRequest);
         }
     }
 
 
+    /**
+     * Checks if a given service, identified by its index, is associated with a specified
+     * plan. It also considers the service option index to determine the association
+     * within the context of a particular option.
+     * 
+     * @param serviceIndex The index of the service to check.
+     * @param planIndex The index of the plan to check against the service.
+     * @param serviceOptionIndex The index of the service option to consider in the
+     *            association.
+     * @return true if the service is associated with the plan and option; false
+     *         otherwise.
+     * @throws SystemException if there is a system-level error during the association
+     *             check.
+     *
+     * @AIGeneratedComment.
+     */
     public static boolean isServiceAssociatedWithPlan(long serviceIndex, long planIndex, long serviceOptionIndex) throws SystemException
     {
         try
@@ -258,15 +284,16 @@ public final class ServiceRequestUtil
 
 
     /**
-     * This method was added to support bulk service update where serviceTransactionIndex
-     * is not present in the request and has to be parsed based on input serviceName &
-     * option name
+     * Retrieves the index of the service transaction from the DelegateContext based on
+     * the given service and service option. This index is used to order the processing of
+     * service requests.
      * 
-     * @param ctx the ctx
-     * @param Services
-     * @param ServiceOptions
-     * @return the String
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param ctx The DelegateContext containing service transaction information.
+     * @param service The Services object to identify the transaction.
+     * @param serviceOption The ServiceOptions object to identify the transaction.
+     * @return The index of the service transaction as a String.
+     *
+     * @AIGeneratedComment.
      */
     private static String getServiceTransactionIndex(DelegateContext ctx, Services service, ServiceOptions serviceOption)
     {
@@ -306,10 +333,15 @@ public final class ServiceRequestUtil
 
 
     /**
-     * Validates the service request.
+     * Validates the given ServiceRequest to ensure it meets the necessary criteria before
+     * processing. If the validation fails, an AlepoRollBackException is thrown to
+     * indicate that the transaction should be rolled back.
      * 
-     * @param serviceRequest the service request
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param serviceRequest The ServiceRequest object to validate.
+     * @throws AlepoRollBackException If validation fails, indicating that the process
+     *             should be rolled back.
+     *
+     * @AIGeneratedComment.
      */
     private static void validate(ServiceRequest serviceRequest) throws AlepoRollBackException
     {
@@ -332,10 +364,13 @@ public final class ServiceRequestUtil
 
 
     /**
-     * Checks whether the object contains service.
+     * Checks if the given map entry contains a service name as part of its key. This
+     * method is used to filter context entries that are relevant to service processing.
      * 
-     * @param entry the entry
-     * @return true, if successful
+     * @param entry The map entry to check for a service name.
+     * @return true if the entry contains a service name, otherwise false.
+     *
+     * @AIGeneratedComment.
      */
     private static boolean containsServiceName(Entry<String, Object> entry)
     {
@@ -349,11 +384,16 @@ public final class ServiceRequestUtil
 
 
     /**
-     * Returns the input parameter data.
+     * Extracts a map of input parameters for a given service name from the provided
+     * context map. This method filters the context map for entries related to the
+     * specified service and formats them as a string map.
      * 
-     * @param contextMap the context map
-     * @param serviceName the service name
-     * @return the input parameter map
+     * @param contextMap The map containing various context data.
+     * @param serviceName The name of the service for which input parameters are to be
+     *            extracted.
+     * @return A map of input parameters specific to the service name.
+     *
+     * @AIGeneratedComment.
      */
     private static Map<String, String> getInputParameterMap(Map<String, Object> contextMap, String serviceName)
     {
@@ -380,10 +420,14 @@ public final class ServiceRequestUtil
 
 
     /**
-     * Returns the event type.
+     * Retrieves the event type identifier corresponding to the given operation name. This
+     * method maps operation names to event type IDs used within the system.
      * 
-     * @param opearationName the opearation name
-     * @return the event type
+     * @param opearationName The name of the operation for which the event type ID is
+     *            required.
+     * @return The event type ID corresponding to the operation name.
+     *
+     * @AIGeneratedComment.
      */
     private static int getEventType(String opearationName)
     {
@@ -405,13 +449,15 @@ public final class ServiceRequestUtil
 
 
     /**
-     * Processes the request to delete a subscriber.
+     * Processes the given DelegateContext to generate a list of ServiceRequest objects
+     * necessary for deleting a subscriber. This method parses the context, identifies the
+     * services associated with the subscriber, and prepares the requests.
      * 
-     * @param ctx the ctx
-     * @return the list
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param ctx The DelegateContext containing information about the subscriber to be
+     *            deleted.
+     * @return A list of ServiceRequest objects required to delete the subscriber.
+     *
+     * @AIGeneratedComment.
      */
     public static List<ServiceRequest> processContextForDeleteSubscriber(DelegateContext ctx)
             throws AlepoRollBackException, PortalException, SystemException
@@ -437,6 +483,19 @@ public final class ServiceRequestUtil
     }
 
 
+    /**
+     * Sets the cancellation execution order for a list of service requests. This is used
+     * when services need to be cancelled in a specific order to maintain data integrity.
+     * 
+     * @param serviceRequests A list of ServiceRequest objects whose cancellation
+     *            execution order needs to be set.
+     * @throws NoSuchServiceOptionsException If the service options required for
+     *             cancellation are not found.
+     * @throws SystemException If a system error occurs while setting the cancellation
+     *             order.
+     *
+     * @AIGeneratedComment.
+     */
     public static void setCancelExceQutionOrder(List<ServiceRequest> serviceRequests) throws NoSuchServiceOptionsException, SystemException
     {
         for (ServiceRequest serviceRequest : serviceRequests)
@@ -447,6 +506,17 @@ public final class ServiceRequestUtil
     }
 
 
+    /**
+     * Creates an ordered list of ServiceRequest objects from a given list of
+     * ServicesTransactions. The ordering is based on the transaction sequence and
+     * dependencies between services.
+     * 
+     * @param serviceTransactionsList A list of ServicesTransactions from which to create
+     *            the service requests.
+     * @return An ordered list of ServiceRequest objects.
+     *
+     * @AIGeneratedComment.
+     */
     public static List<ServiceRequest> createOrderedServiceRequestFromTransactionList(List<ServicesTransactions> serviceTransactionsList)
             throws PortalException, SystemException
     {
@@ -468,6 +538,18 @@ public final class ServiceRequestUtil
     }
 
 
+    /**
+     * Sets the execution order for a list of service requests based on predefined service
+     * options. This method may throw exceptions if service options are not found or if a
+     * system error occurs.
+     * 
+     * @param serviceRequests A list of ServiceRequest objects whose execution order needs
+     *            to be set.
+     * @throws NoSuchServiceOptionsException If the service options are not found.
+     * @throws SystemException If a system error occurs while setting the execution order.
+     *
+     * @AIGeneratedComment.
+     */
     private static void setExceQutionOrder(List<ServiceRequest> serviceRequests) throws NoSuchServiceOptionsException, SystemException
     {
         Collections.sort(serviceRequests, new ServiceRequestExecutionOrder());
@@ -475,11 +557,15 @@ public final class ServiceRequestUtil
 
 
     /**
-     * Method to verify inventory is owned by affiliate.
+     * Ensures that the inventory items specified in inputDataParameters are owned by the
+     * affiliateName provided. This method checks each inventory item against the
+     * affiliate's record to confirm ownership.
+     * 
+     * @param affiliateName The name of the affiliate to verify ownership against.
+     * @param inputDataParameters A map containing inventory items and their corresponding
+     *            data to be verified.
      *
-     * @param affiliateName the affiliate name.
-     * @param inputDataParameters the input data parameters map.
-     * @throws AlepoRollBackException the alepo rollback exception.
+     * @AIGeneratedComment.
      */
     private static void verifyInventoryOwnedByAffiliate(final String affiliateName, final Map<String, String> inputDataParameters)
             throws AlepoRollBackException

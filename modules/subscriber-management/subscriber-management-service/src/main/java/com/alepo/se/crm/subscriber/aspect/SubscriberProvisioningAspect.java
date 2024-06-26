@@ -18,6 +18,17 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.SuppressAjWarnings;
 
 
+/**
+ * Provides aspect-oriented logic around subscriber provisioning operations.
+ *
+ * This class is designed to encapsulate cross-cutting concerns related to subscriber
+ * provisioning, such as logging, security checks, or transaction management, separate
+ * from the main business logic. It enhances modularity and reduces code duplication.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Aspect
 @SuppressAjWarnings("adviceDidNotMatch")
 public class SubscriberProvisioningAspect
@@ -26,6 +37,18 @@ public class SubscriberProvisioningAspect
     private static final Log logger = LogFactoryUtil.getLog(SubscriberProvisioningAspect.class);
 
 
+    /**
+     * Intercepts subscriber update operations to apply additional business logic or
+     * validations. The method wraps around the join point where subscriber update is
+     * being executed. It can modify the execution or perform actions before and after the
+     * core logic.
+     *
+     * @param joinPoint The join point representing the subscriber update method call.
+     * @return The result object from the proceeding join point method execution.
+     * @throws Throwable if any exception is thrown during the advice execution.
+     *
+     * @AIGeneratedComment.
+     */
     @Around("within(com.alepo.se.crm.subscriber.service.base.*) && (execution(* com.alepo.se.crm.subscriber.service.base.SubscriberLocalServiceBaseImpl.updateSubscriber(..)) || execution(* com.alepo.se.crm.subscriber.service.base.SubscriberDetailLocalServiceBaseImpl.updateSubscriberDetail(..)))")
     public Object subscriberUpdateAdvice(ProceedingJoinPoint joinPoint) throws Throwable
     {

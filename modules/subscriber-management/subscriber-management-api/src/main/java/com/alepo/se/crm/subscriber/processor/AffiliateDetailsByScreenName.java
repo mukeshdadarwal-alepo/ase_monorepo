@@ -27,7 +27,16 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * Processor class responsible for fetching affiliate details based on screen name.
+ * Handles the processing of requests to retrieve affiliate details by screen name.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for managing requests
+ * that involve fetching and responding with affiliate details based on a given screen
+ * name. It utilizes helper methods to perform the necessary retrieval and response
+ * preparation.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AffiliateDetailsByScreenName extends RequestProcessorAbstract
@@ -41,9 +50,14 @@ public class AffiliateDetailsByScreenName extends RequestProcessorAbstract
 
 
     /**
-     * Constructs an instance of AffiliateDetailsByScreenName processor.
-     * 
-     * @throws AlepoCustomException if there is an error during construction
+     * Constructs a new AffiliateDetailsByScreenName instance. This constructor
+     * initializes the object and may throw an AlepoCustomException if initialization
+     * fails.
+     *
+     * @throws AlepoCustomException If there is an error during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public AffiliateDetailsByScreenName() throws AlepoCustomException
     {
@@ -52,11 +66,16 @@ public class AffiliateDetailsByScreenName extends RequestProcessorAbstract
 
 
     /**
-     * Overrides processRequest method of RequestProcessorAbstract to handle the incoming
-     * request.
+     * Processes the incoming delegate request and returns a response. This method serves
+     * as the main entry point for processing the request contained within the
+     * DelegateContext. It orchestrates the flow of fetching affiliate details and
+     * preparing the response.
      *
-     * @param ctx The context providing access to request-specific data.
-     * @return A DelegateResponse instance representing the result of the processing.
+     * @param ctx The delegate context containing request information.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -66,11 +85,16 @@ public class AffiliateDetailsByScreenName extends RequestProcessorAbstract
 
 
     /**
-     * Fetches the details of an affiliate using the given screen name from the
-     * DelegateContext.
+     * Retrieves affiliate details based on the screen name provided within the delegate
+     * context. This method queries the system for the affiliate's details using the
+     * screen name found in the context and returns a populated DelegateResponse object
+     * with the affiliate's information.
      *
-     * @param ctx The context containing request data, specifically screen name
-     * @return A response populated with the affiliate's details or an error status
+     * @param ctx The delegate context containing the screen name and other relevant
+     *            information.
+     * @return A DelegateResponse object containing the affiliate's details.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse getAffiliateDetailsByScreenName(DelegateContext ctx)
     {
@@ -111,16 +135,19 @@ public class AffiliateDetailsByScreenName extends RequestProcessorAbstract
 
 
     /**
-     * Prepares the affiliate details in the DelegateResponse object.
+     * Prepares a response object by setting affiliate details and status information
+     * based on the screen name provided. This method populates the DelegateResponse with
+     * the necessary information from the affiliate and the corresponding id and status,
+     * which are passed as an array.
      *
-     * @param delegateResponse The response instance being populated with affiliate
-     *            information.
-     * @param screenName The screen name of the associated system user.
-     * @param affiliate The affiliate entity to extract details from.
-     * @param idAndStatus An array containing the system user's ID and status.
-     * @return The updated DelegateResponse with added affiliate details.
-     * @throws PortalException If there is an issue retrieving subscriber information from
-     *             the service layer.
+     * @param delegateResponse The initial delegate response object to be populated.
+     * @param screenName The screen name used to identify the affiliate.
+     * @param affiliate The affiliate object containing detailed information.
+     * @param idAndStatus An array containing the affiliate's ID and status.
+     * @return The updated DelegateResponse object with the affiliate's details and
+     *         status.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse prepareResponse(DelegateResponse delegateResponse, String screenName, Affiliates affiliate, Object[] idAndStatus)
             throws PortalException

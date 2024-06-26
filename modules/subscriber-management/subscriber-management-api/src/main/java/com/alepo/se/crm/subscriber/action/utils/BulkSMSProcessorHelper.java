@@ -31,6 +31,20 @@ import javax.servlet.http.HttpSession;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The BulkSMSProcessorHelper class extends the SQLTableAjaxProcessor to provide
+ * functionality for processing bulk SMS tasks. It implements the Runnable interface,
+ * allowing it to be executed in a separate thread.
+ *
+ * This class is designed to handle the queuing and sending of SMS messages in bulk, as
+ * part of a messaging or notification system. It provides methods for sending individual
+ * messages, processing events that trigger bulk sends, and managing the overall messaging
+ * workflow.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Runnable
 {
 
@@ -39,6 +53,20 @@ public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Run
     private HttpSession session;
 
 
+    /**
+     * Constructs a new BulkSMSProcessorHelper instance for handling bulk SMS processing
+     * tasks. This constructor initializes the helper with the necessary context and
+     * configurations.
+     *
+     * @param req The action request object containing request data.
+     * @param propertyFile The path to the configuration property file.
+     * @param blockMode A boolean indicating if the processing should be in blocking mode.
+     * @param session The HTTP session associated with the request.
+     * @throws Exception If an error occurs during the initialization of the processor
+     *             helper.
+     *
+     * @AIGeneratedComment.
+     */
     public BulkSMSProcessorHelper(ActionRequest req, String propertyFile, boolean blockMode, HttpSession session) throws Exception
     {
         super();
@@ -48,6 +76,12 @@ public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Run
     }
 
 
+    /**
+     * The entry point for the thread when the BulkSMSProcessorHelper is executed as a
+     * Runnable. This method initiates the processing of SMS sending tasks.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -82,6 +116,15 @@ public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Run
     }
 
 
+    /**
+     * Handles the sending of individual SMS messages for a given event. This method sends
+     * a single SMS message to a user associated with the specified event name.
+     *
+     * @param eventName The name of the event that requires sending an SMS to an
+     *            individual.
+     *
+     * @AIGeneratedComment.
+     */
     private void processIndividualSMSSend(String eventName)
     {
         HttpServletRequest request = PortalUtil.getHttpServletRequest(req);
@@ -111,6 +154,15 @@ public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Run
     }
 
 
+    /**
+     * Processes the sending of SMS messages to mobile devices associated with a specific
+     * event. This method filters messages by the event name and sends them to the mobile
+     * numbers linked to the event.
+     *
+     * @param eventName The name of the event triggering the SMS send.
+     *
+     * @AIGeneratedComment.
+     */
     private void processMobileSMSSend(String eventName)
     {
         String smsTo = req.getParameter("toMobile");
@@ -167,6 +219,15 @@ public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Run
     }
 
 
+    /**
+     * Processes the sending of bulk SMS messages for a specific event. This method
+     * iterates through a collection of messages associated with the event and triggers
+     * their sending.
+     *
+     * @param eventName The name of the event for which bulk SMS messages should be sent.
+     *
+     * @AIGeneratedComment.
+     */
     private void processUserBulkSMSSend(String eventName)
     {
         HttpServletRequest request = PortalUtil.getHttpServletRequest(req);
@@ -224,6 +285,19 @@ public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Run
     }
 
 
+    /**
+     * Retrieves the count of bulk SMS messages that are queued for sending to users. This
+     * method may access a database or message queue to determine the number of pending
+     * SMS messages.
+     *
+     * @return The number of bulk SMS messages awaiting dispatch.
+     * @throws AlepoCustomException If there is a custom exception condition encountered
+     *             during the operation.
+     * @throws SystemException If a system-level error occurs, preventing the operation
+     *             from completing successfully.
+     *
+     * @AIGeneratedComment.
+     */
     public int getUserBulkSMSCount() throws AlepoCustomException, SystemException
     {
         HttpServletRequest request = PortalUtil.getHttpServletRequest(req);
@@ -275,6 +349,20 @@ public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Run
     }
 
 
+    /**
+     * Triggers the messaging service to send an SMS to a specified mobile number. This
+     * method constructs the message payload and invokes the appropriate messaging service
+     * or API.
+     *
+     * @param userIndex The index of the user in the system.
+     * @param mobileNo The mobile number to which the SMS should be sent.
+     * @param smsBody The body of the SMS message.
+     * @param loggedUser The username of the user triggering the message.
+     * @param eventName The name of the event prompting the SMS send.
+     * @param userType The type of user receiving the message (e.g., admin, subscriber).
+     *
+     * @AIGeneratedComment.
+     */
     private void triggerMessaging(String userIndex, String mobileNo, String smsBody, String loggedUser, String eventName, String userType)
     {
         if (StringUtils.isNotBlank(mobileNo))
