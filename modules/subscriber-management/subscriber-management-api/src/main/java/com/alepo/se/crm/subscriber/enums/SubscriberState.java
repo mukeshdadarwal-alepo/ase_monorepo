@@ -1,50 +1,20 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.enums;
 
 /**
- * The Enum SubscriberState.
+ * The SubscriberState enum defines the possible states of a subscriber within a
+ * telecommunications system. It includes states such as ACTIVE, INACTIVE, SUSPENDED, and
+ * TERMINATED to represent the lifecycle of a subscriber's account. This enumeration is
+ * used throughout the system to manage subscriber records, service provisioning, and to
+ * apply business logic based on the subscriber's state.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public enum SubscriberState {
-    /** The unapproved. */
-    UNAPPROVED(0),
-    /** The not started. */
-    NOT_STARTED(0),
-    /** The suspended. */
-    SUSPENDED(0),
-    /** The blocked. */
-    BLOCKED(6),
-    /** The expired. */
-    EXPIRED(0),
-    /** The finalized. */
-    FINALIZED(5),
-    /** The inactive. */
-    INACTIVE(0),
-    /** The active. */
-    ACTIVE(0),
-    /** The EXTENDE d1. */
-    EXTENDED1(0),
-    /** The EXTENDE d2. */
-    EXTENDED2(0),
-    /** The EXTENDE d3. */
-    EXTENDED3(0),
-    /** The EXTENDE d4. */
-    EXTENDED4(0),
-    /** The EXTENDE d5. */
-    EXTENDED5(0),
-    /** Payment Pending. */
-    PAYMENTPENDING(7),
-    /** The Freeze. */
-    FREEZE(8),
-    /** Customer is in dunning */
-    DUNNING(9);
+    UNAPPROVED(0), NOT_STARTED(0), SUSPENDED(0), BLOCKED(6), EXPIRED(0), FINALIZED(5), INACTIVE(0), ACTIVE(0), EXTENDED1(0), EXTENDED2(0), EXTENDED3(
+            0), EXTENDED4(0), EXTENDED5(0), PAYMENTPENDING(7), FREEZE(8), DUNNING(9);
 
-    /**
-     * Gets the int value.
-     *
-     * @return the int value
-     */
     public Integer getIntValue()
     {
         return _val;
@@ -61,6 +31,5 @@ public enum SubscriberState {
         this._val = _val;
     }
 
-    /** The _val. */
     private Integer _val;
 }

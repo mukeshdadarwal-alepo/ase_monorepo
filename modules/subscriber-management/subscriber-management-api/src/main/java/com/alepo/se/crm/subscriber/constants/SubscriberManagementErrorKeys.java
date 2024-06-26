@@ -1,95 +1,62 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.constants;
 
 import com.alepo.se.utils.constants.BasicErrorCodes;
 
 
 /**
- * The class SubscriberManagementErrorKeys provides information on subscriber management
- * error codes along with the error messages.
+ * The SubscriberManagementErrorKeys interface defines a set of error keys specific to
+ * subscriber management.
+ *
+ * This interface extends the BasicErrorCodes interface, thereby inheriting its general
+ * error key definitions. It provides a centralized location for declaring error keys used
+ * across the subscriber management module, facilitating consistency and maintainability
+ * of error codes.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public interface SubscriberManagementErrorKeys extends BasicErrorCodes
 {
 
-    /** The Constant KEY_INVALID_USER_TYPE. */
     public static final String KEY_INVALID_USER_TYPE = "INVALID_USER_TYPE";
-    /** The Constant OPERATION_NOT_ALLOWED_IN_CURRENT_STATE. */
     public static final String OPERATION_NOT_ALLOWED_IN_CURRENT_STATE = "OPERATION_NOT_ALLOWED_IN_CURRENT_STATE";
-    /** The Constant OPERATION_NOT_ALLOWED_IN_CURRENT_STATE_TARGET_MISMATCH. */
     public static final String OPERATION_NOT_ALLOWED_IN_CURRENT_STATE_TARGET_MISMATCH = "OPERATION_NOT_ALLOWED_IN_CURRENT_STATE_TARGET_MISMATCH";
-    /** The Constant SERVICETRANSCTION_FOR_BASESERVICE_NOT_FOUND. */
     public static final String SERVICETRANSCTION_FOR_BASESERVICE_NOT_FOUND = "SERVICETRANSCTION_FOR_BASESERVICE_NOT_FOUND";
-    /** The Constant INVALID_SUBSCRIBER_STATE_TO_UNSUSPEND. */
     public static final String INVALID_SUBSCRIBER_STATE_TO_UNSUSPEND = "INVALID_SUBSCRIBER_STATE_TO_UNSUSPEND";
-    /** The Constant AFFILIATE_NOT_PRESENT_FOR_GIVEN_NAME. */
     public static final String AFFILIATE_NOT_PRESENT_FOR_GIVEN_NAME = "AFFILIATE_NOT_PRESENT_FOR_GIVEN_NAME";
-    /** The Constant KEY_IS_CYCLIC_SUBSCRIBER. */
     public static final String KEY_IS_CYCLIC_SUBSCRIBER = "IS_CYCLIC_SUBSCRIBER";
-    /** The Constant KEY_CANCELLED_SERVICE_NOT_AVAILABLE. */
     public static final String KEY_CANCELLED_SERVICE_NOT_AVAILABLE = "CANCELLED_SERVICE_NOT_AVAILABLE";
-    /** The Constant KEY_SUSPENDED_SERVICE_NOT_AVAILABLE. */
     public static final String KEY_SUSPENDED_SERVICE_NOT_AVAILABLE = "SUSPENDED_SERVICE_NOT_AVAILABLE";
-    /** The Constant KEY_EXPIRED_SERVICE_NOT_AVAILABLE. */
     public static final String KEY_EXPIRED_SERVICE_NOT_AVAILABLE = "EXPIRED_SERVICE_NOT_AVAILABLE";
-    /** The Constant KEY_ACTIVE_SERVICE_NOT_AVAILABLE. */
     public static final String KEY_ACTIVE_SERVICE_NOT_AVAILABLE = "ACTIVE_SERVICE_NOT_AVAILABLE";
-    /** The Constant KEY_DUPLICATE_DISCOUNT_TYPE. */
     public static final String KEY_DUPLICATE_DISCOUNT_TYPE = "DUPLICATE_DISCOUNT_TYPE";
-    /** The Constant KEY_DUPLICATE_SUBSCRIBER_ID. */
     public static final String KEY_DUPLICATE_SUBSCRIBER_ID = "DUPLICATE_SUBSCRIBER_ID";
-    /** The Constant KEY_PRODUCT_DETAILS_MISSING. */
     public static final String KEY_PRODUCT_DETAILS_MISSING = "PRODUCT_DETAILS_MISSING";
-    /** The Constant KEY_FAIL_TO_CREATE_AFFILATE_SUBSCRIBER. */
     public static final String KEY_FAIL_TO_CREATE_AFFILATE_SUBSCRIBER = "FAIL_TO_CREATE_AFFILIATE_SUBSCRIBER";
-    /** The Constant KEY_FAIL_TO_UPDATE_AFFILATE_SUBSCRIBER. */
     public static final String KEY_FAIL_TO_UPDATE_AFFILATE_SUBSCRIBER = "FAIL_TO_UPDATE_AFFILATE_SUBSCRIBER";
-    /** The Constant KEY_FAIL_TO_DELETE_AFFILATE_SUBSCRIBER. */
     public static final String KEY_FAIL_TO_DELETE_AFFILATE_SUBSCRIBER = "FAIL_TO_DELETE_AFFILATE_SUBSCRIBER";
-    /** The Constant KEY_NO_SERVICE_NAME. */
     public static final String KEY_NO_SERVICE_NAME = "NO_SERVICE_NAME";
-    /** The Constant KEY_NO_SERVICE_OPTION_NAME. */
     public static final String KEY_NO_SERVICE_OPTION_NAME = "NO_SERVICE_OPTION_NAME";
-    /** The Constant KEY_NO_SERVICETRANSACTION_INDEX. */
     public static final String KEY_NO_SERVICETRANSACTION_INDEX = "NO_SERVICETRANSACTION_INDEX";
-    /** The Constant KEY_FAIL_TO_STORE_VALUE. */
     public static final String KEY_FAIL_TO_STORE_VALUE = "FAIL_TO_STORE_VALUE";
-    /** The Constant KEY_INVALID_SERVICE_REQUEST. */
     public static final String KEY_INVALID_SERVICE_REQUEST = "INVALID_SERVICE_REQUEST";
-    /** The Constant KEY_ASSOCIATED_SERVICE_NOT_PRESENT. */
     public static final String KEY_ASSOCIATED_SERVICE_NOT_PRESENT = "ASSOCIATED_SERVICE_NOT_PRESENT";
-    /** The Constant KEY_MULTIPLE_ASSOCIATED_SERVICES_PRESENT. */
     public static final String KEY_MULTIPLE_ASSOCIATED_SERVICES_PRESENT = "MULTIPLE_ASSOCIATED_SERVICES_PRESENT";
-    /** The Constant KEY_INVALID_BANK. */
     public static final String KEY_INVALID_BANK = "INVALID_BANK";
-    /** The Constant KEY_SUBSCRIBER_DO_NOT_HAVE_BANK. */
     public static final String KEY_SUBSCRIBER_DO_NOT_HAVE_BANK = "SUBSCRIBER_DO_NOT_HAVE_BANK";
-    /** The Constant KEY_NO_BANK_EXISTS. */
     public static final String KEY_NO_BANK_EXISTS = "NO_BANK_EXISTS";
-    /** The Constant KEY_INVALID_TRANSACTION. */
     public static final String KEY_INVALID_TRANSACTION = "INVALID_TRANSACTION";
-    /** The Constant KEY_INVALID_AMOUNT. */
     public static final String KEY_INVALID_AMOUNT = "KEY_INVALID_AMOUNT";
-    /** The Constant KEY_ERROR_IN_REFRESHING_SERVICETRANSACTION_BANKINSTANCE_MAPPING. */
     public static final String KEY_ERROR_IN_REFRESHING_SERVICETRANSACTION_BANKINSTANCE_MAPPING = "ERROR_IN_REFRESHING_SERVICETRANSACTION_BANKINSTANCE_MAPPING";
-    /** The Constant KEY_PROVISIONING_IS_FAILED. */
     public static final String KEY_PROVISIONING_IS_FAILED = "PROVISIONING_IS_FAILED";
-    /** The Constant KEY_SERVICE_NOT_ALLOWED_TO_CANCEL. */
     public static final String KEY_SERVICE_NOT_ALLOWED_TO_CANCEL = "SERVICE_NOT_ALLOWED_TO_CANCEL";
-    /** The Constant KEY_COMPULSARY_SERVICE_CANNOT_CANCELED. */
     public static final String KEY_COMPULSARY_SERVICE_CANNOT_CANCELED = "COMPULSARY_SERVICE_CANNOT_CANCELED";
-    /** The Constant KEY_SERVICE_NOT_ALLOWED_TO_CANCEL_WITHIN_DAYS. */
     public static final String KEY_SERVICE_NOT_ALLOWED_TO_CANCEL_WITHIN_DAYS = "SERVICE_NOT_ALLOWED_TO_CANCEL_WITHIN_DAYS";
-    /** The Constant KEY_PERPETUAL_NOT_ALLOWED_TO_EXPIRE. */
     public static final String KEY_PERPETUAL_NOT_ALLOWED_TO_EXPIRE = "PERPETUAL_NOT_ALLOWED_TO_EXPIRE";
-    /** The Constant KEY_SUBSCRIBER_DELETE_FAILED_IS_MBR_USER. */
     public static final String KEY_SUBSCRIBER_DELETE_FAILED_IS_MBR_USER = "SUBSCRIBER_DELETE_FAILED_IS_MBR_USER";
-    /** The Constant KEY_CREDIT_SHARING_INSUFFICIENT_BALANCE. */
     public static final String KEY_CREDIT_SHARING_INSUFFICIENT_BALANCE = "CREDIT_SHARING_INSUFFICIENT_BALANCE";
-    /** The Constant KEY_NOT_A_VALID_BANK_TO_TRANSFER. */
     public static final String KEY_NOT_A_VALID_BANK_TO_TRANSFER = "NOT_A_VALID_BANK_TO_TRANSFER";
-    /** The Constant KEY_UNLIMITED_BANKS_CANNOT_BE_TRANSFERED. */
     public static final String KEY_UNLIMITED_BANKS_CANNOT_BE_TRANSFERED = "UNLIMITED_BANKS_CANNOT_BE_TRANSFERED";
     public static final String KEY_EOP_NOT_ALLOEWD_FOR_PREPAID_SUBSCRIBER = "EOP_NOT_ALLOEWD_FOR_PREPAID_SUBSCRIBER";
     public static final String KEY_NO_SERVICE_IDENTIFER_DEFINE = "NO_SERVICE_IDENTIFER_DEFINE";
@@ -117,32 +84,26 @@ public interface SubscriberManagementErrorKeys extends BasicErrorCodes
     public static final String KEY_SUBSCRIBER_SHARED_LIMIT_SET_FAILED = "FAILED_TO_SET_SUBSCRIBER_SHARED_LIMIT";
     public static final String KEY_ADD_CHILD_SUBSCRIBER_FAILED = "KEY_ADD_CHILD_SUBSCRIBER_FAILED";
     public static final String KEY_FAILED_TO_GENERATE_ZIP = "FAILED_TO_GENERATE_ZIP";
-    /** The Constant KEY_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_DEPOSIT_FEE. */
     public static final String KEY_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_DEPOSIT_FEE = "FAILED_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_DEPOSIT_FEE";
-    /** The Constant KEY_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_SETUP_FEE. */
     public static final String KEY_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_SETUP_FEE = "KEY_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_SETUP_FEE";
     public static final String KEY_FAILED_TO_GET_IDENTIFIER = "FAILED_TO_GET_IDENTIFIER";
     public static final String KEY_INVALID_DATE_FORMAT = "INVALID_DATE_FORMAT";
     public static final String KEY_OPERATION_NOT_ALLOWED_IN_CURRENT_SERVICE_STATE = "OPERATION_NOT_ALLOWED_IN_CURRENT_SERVICE_STATE";
-    /** The Constant KEY_FAILED_TO_FETCH_SUBSCRIBER_DETAIL. */
     public static final String KEY_FAILED_TO_FETCH_SUBSCRIBER_DETAIL = "FAILED_TO_FETCH_SUBSCRIBER_DETAIL";
     public static final String KEY_ONLY_SHARED_INVENTORY_MODIFICATION_ALLOWED = "ONLY_SHARED_INVENTORY_MODIFICATION_ALLOWED";
     public static final String KEY_OPERATION_NOT_ALLOWED_AFFILIATE_NOT_ACTIVE = "OPERATION_NOT_ALLOWED_AFFILIATE_NOT_ACTIVE";
     public static final String KEY_FILE_SIZE_BIGGER_THAN_ALLOWED = "FILE_SIZE_BIGGER_THAN_ALLOWED";
     public static final String KEY_FAILED_TO_UPDATE_NOTIFICATION_PREFERENCES = "FAILED_TO_UPDATE_NOTIFICATION_PREFERENCES";
     public static final String KEY_INVENTORY_NOT_OWNED_BY_AFFILIATE = "INVENTORY_NOT_OWNED_BY_AFFILIATE";
-    /** The Constant KEY_SERVICE_NOT_ASSOCIATED_WITH_PLAN. */
     public static final String KEY_SERVICE_NOT_ASSOCIATED_WITH_PLAN = "SERVICE_NOT_ASSOCIATED_WITH_PLAN";
     public static final String KEY_ERROR_WHILE_FETCHING_DETAILS = "ERROR_WHILE_FETCHING_DETAILS";
     public static final String KEY_REQUEST_INITIATED = "REQUEST_INITIATED";
     public static final String KEY_MISSING_COMPULSORY_SERVICE_ASSOCIATED_WITH_PLAN = "MISSING_COMPULSORY_SERVICE_ASSOCIATED_WITH_PLAN";
     public static final String KEY_FAILED_TO_FETCH_THE_DATA_FROM_DB = "FAILED_TO_FETCH_THE_DATA_FROM_DB";
     public static final String KEY_PURCHASE_SERVICE_NOT_ASSOCIATED_WITH_PLAN = "PURCHASE_SERVICE_NOT_ASSOCIATED_WITH_PLAN";
-    /** The Constant KEY_SELFCARE_NOT_ACCESSIBLE. */
     public static final String KEY_SELFCARE_NOT_ACCESSIBLE = "SELFCARE_NOT_ACCESSIBLE";
     public static final String KEY_SYSTEM_USER_NOT_EXIST = "SYSTEM_USER_NOT_EXIST";
     public static final String KEY_AFFILIATE_NOT_ACTIVE = "AFFILIATE_NOT_ACTIVE";
     public static final String KEY_SYSTEM_USER_NOT_ACTIVE = "SYSTEM_USER_NOT_ACTIVE";
-    /** The Constant KEY_UPDATE_NOT_ALLOWED */
     public static final String KEY_SERVICE_UPDATE_NOT_ALLOWED = "SERVICE_UPDATE_NOT_ALLOWED";
 }

@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.crm.subscriber.model.PasswordHistory;
@@ -21,26 +10,39 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the password history local service.
+ * The PasswordHistoryLocalServiceImpl class provides a concrete implementation of the
+ * PasswordHistoryLocalService interface. It encapsulates the logic for accessing and
+ * manipulating password history data stored in the database. This service is used to
+ * track the password change history of subscribers within the system.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.service.PasswordHistoryLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see PasswordHistoryLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.PasswordHistory", service = AopService.class)
 public class PasswordHistoryLocalServiceImpl extends PasswordHistoryLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.subscriber.service.PasswordHistoryLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.subscriber.service.PasswordHistoryLocalServiceUtil</code>.
+     */
 
+    /**
+     * Retrieves a list of PasswordHistory entities associated with a given subscriber
+     * index. This method is typically used to audit or verify past passwords used by a
+     * subscriber.
+     * 
+     * @param subscriberIndex The unique identifier of the subscriber whose password
+     *            history is being queried.
+     * @return A list of PasswordHistory objects associated with the subscriber index, or
+     *         an empty list if no history is found.
+     *
+     * @AIGeneratedComment.
+     */
     public List<PasswordHistory> findBySubscriberIndex(Long subscriberIndex)
     {
         try

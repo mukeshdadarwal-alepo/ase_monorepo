@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberAccountException;
@@ -25,30 +14,42 @@ import com.alepo.se.crm.subscriber.model.SubscriberAccount;
 
 
 /**
- * The implementation of the subscriber account local service.
+ * Provides a concrete implementation of the SubscriberAccountLocalService interface to
+ * manage subscriber account data. This service handles business logic related to
+ * subscriber accounts, such as retrieval, update, and deletion of account information in
+ * a localized context.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.service.SubscriberAccountLocalService</code>
- * interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see SubscriberAccountLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.SubscriberAccount", service = AopService.class)
 public class SubscriberAccountLocalServiceImpl extends SubscriberAccountLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.subscriber.service.SubscriberAccountLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.subscriber.service.SubscriberAccountLocalServiceUtil</code>.
+     */
 
     private final static Log logger = LogFactoryUtil.getLog(SubscriberAccountLocalServiceImpl.class);
 
 
+    /**
+     * Retrieves the SubscriberAccount object associated with the given subscriber index.
+     * If the subscriber index does not correspond to an existing account, this method may
+     * return null or throw an exception, depending on the implementation.
+     *
+     * @param subscriberIndex The unique index of the subscriber to retrieve the account
+     *            for.
+     * @return The SubscriberAccount object for the specified subscriber index, or null if
+     *         not found.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriberAccount getSubscriberAccountBySubscriberIndex(long subscriberIndex)
     {
         SubscriberAccount subscriberAccount = null;

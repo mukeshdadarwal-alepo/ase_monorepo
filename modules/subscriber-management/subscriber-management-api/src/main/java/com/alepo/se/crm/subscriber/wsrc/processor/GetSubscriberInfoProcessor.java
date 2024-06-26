@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.wsrc.processor;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -50,8 +47,17 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class GetSubscriberInfoProcessor extends a request processor class which fetches
- * the subscriber information.
+ * The GetSubscriberInfoProcessor class handles the retrieval of subscriber information in
+ * the system.
+ *
+ * This class extends RequestProcessorAbstract and provides functionality to process
+ * requests related to subscriber information, such as fetching subscriber details,
+ * calculating rewards, and checking contract durations. It is designed to encapsulate the
+ * business logic associated with subscriber information processing.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
@@ -61,9 +67,14 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a new get subscriber info processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for GetSubscriberInfoProcessor which initializes the processor for
+     * handling subscriber information requests. It may throw an AlepoCustomException if
+     * an error occurs during initialization.
+     *
+     * @throws AlepoCustomException If initialization fails due to system or configuration
+     *             issues.
+     *
+     * @AIGeneratedComment.
      */
     public GetSubscriberInfoProcessor() throws AlepoCustomException
     {
@@ -71,12 +82,17 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
-     * alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the request of a delegate operation in the context of a subscriber
+     * information request. This method takes the context of the request, applies business
+     * logic, and prepares the response. It is intended to be overridden by subclasses to
+     * implement specific request processing logic.
+     *
+     * @param ctx The context of the delegate operation containing the request
+     *            information.
+     * @return The DelegateResponse representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -94,6 +110,18 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the response of a delegate operation in the context of a subscriber
+     * information request. This method takes the context of the request, performs
+     * necessary processing on the response, and returns the processed response.
+     *
+     * @param ctx The context of the delegate operation containing both the request and
+     *            response information.
+     * @return The processed DelegateResponse after applying business logic to the initial
+     *         response.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse processResponse(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
@@ -306,6 +334,16 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Calculates the time spent by a subscriber in a contract since the purchase date.
+     * This method uses the purchase contract date to determine the duration of time a
+     * subscriber has been in the contract. It returns the time spent in days.
+     *
+     * @param purchaseContractDate The date when the subscriber's contract was purchased.
+     * @return The number of days the subscriber has spent in the contract.
+     *
+     * @AIGeneratedComment.
+     */
     private int getTimeSpentInContract(Date purchaseContractDate)
     {
         LocalDate purchaseLocalDate = purchaseContractDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
@@ -315,6 +353,15 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Checks if the Alepo PCRF (Policy and Charging Rules Function) is deployed in the
+     * system. This method queries the system configuration to determine the deployment
+     * status of Alepo PCRF. It returns a string indicating the deployment status.
+     *
+     * @return A string indicating whether Alepo PCRF is deployed or not.
+     *
+     * @AIGeneratedComment.
+     */
     private String checkIsAlepoPCRFDeployed()
     {
         String isAlepoPCRFDeployed = "false";
@@ -331,6 +378,19 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the reward points for the given subscriber. This method looks up the
+     * subscriber's account and calculates the reward points based on their subscription
+     * details. It may throw a SystemException if there is an issue accessing the
+     * subscriber's information.
+     *
+     * @param subscriber The subscriber whose reward points need to be retrieved.
+     * @return The number of reward points associated with the subscriber.
+     * @throws SystemException If there is a system error preventing retrieval of reward
+     *             points.
+     *
+     * @AIGeneratedComment.
+     */
     private String getRewardPoint(Subscriber subscriber) throws SystemException
     {
         StringBuffer str = new StringBuffer("");

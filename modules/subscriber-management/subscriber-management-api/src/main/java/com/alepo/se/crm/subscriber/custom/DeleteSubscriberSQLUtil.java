@@ -1,38 +1,29 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.custom;
 
 import org.osgi.annotation.versioning.ProviderType;
 
 
 /**
- * This is the interface for DeleteSubscriberSQLUtil Class.
+ * The DeleteSubscriberSQLUtil interface defines SQL utility methods for handling the
+ * deletion of subscribers.
+ *
+ * It provides a set of predefined SQL queries that can be used to remove subscriber
+ * records from the database. This interface is intended to be implemented by classes that
+ * require database operations related to subscriber deletion.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @ProviderType
 public interface DeleteSubscriberSQLUtil
 {
 
-    /**
-     * Executes all.
-     *
-     * @param userIndex the user index
-     */
     void executeAll(String userIndex);
 
 
-    /**
-     * Executes delete only.
-     *
-     * @param userIndex the user index
-     */
     void executeDeleteOnly(String userIndex);
 
 
-    /**
-     * Execute.
-     *
-     * @param query the query
-     */
     void execute(String query);
 }

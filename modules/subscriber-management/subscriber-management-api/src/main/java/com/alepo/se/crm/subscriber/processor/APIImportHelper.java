@@ -30,10 +30,20 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 
+/**
+ * The APIImportHelper class is designed to assist with the import of API data into the
+ * system. It implements the Runnable interface, allowing instances of this class to be
+ * executed by a thread. The class is responsible for managing the import process,
+ * including parsing input data, validating it, and storing it in the system, all while
+ * running potentially as part of a multi-threaded operation.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class APIImportHelper implements Runnable
 {
 
-    /** The logger_. */
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
     //
     DelegateContext ctx;
@@ -41,6 +51,21 @@ public class APIImportHelper implements Runnable
     long batchImportLogIndex;
 
 
+    /**
+     * Constructs an APIImportHelper object with the specified delegate context and
+     * company identifier. This constructor initializes the helper with the necessary
+     * context for performing API import operations for a specific company within the
+     * system.
+     *
+     * @param ctx The delegate context that provides access to system resources and
+     *            services needed during the import.
+     * @param companyId The unique identifier of the company for which the import is being
+     *            performed.
+     * @throws AlepoCustomException If the initialization of the APIImportHelper
+     *             encounters an issue.
+     *
+     * @AIGeneratedComment.
+     */
     public APIImportHelper(DelegateContext ctx, long companyId) throws AlepoCustomException
     {
         this.ctx = ctx;
@@ -57,6 +82,17 @@ public class APIImportHelper implements Runnable
     }
 
 
+    /**
+     * The entry point for the thread when the APIImportHelper is executed as part of a
+     * threading framework. This method contains the core logic for initiating the import
+     * process, handling the import tasks, and managing the lifecycle of the import
+     * operation.
+     *
+     * @throws AlepoCustomException If the import process encounters an unrecoverable
+     *             error that necessitates aborting the operation.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -87,10 +123,18 @@ public class APIImportHelper implements Runnable
 
 
     /**
-     * Logs the import status.
+     * Logs the current status of the batch import operation. This method is used to
+     * record the progress or any errors that occur during the import process by updating
+     * the importDataObject with the new status.
      *
-     * @param status the status
-     * @param importInfo the import info
+     * @param status The current status code of the import operation, typically indicating
+     *            success or a specific type of failure.
+     * @param importDataObject The BatchImportData object that holds the details of the
+     *            import operation to be logged.
+     * @throws AlepoCustomException If logging the status encounters any issues that
+     *             require the operation to be halted.
+     *
+     * @AIGeneratedComment.
      */
     private void logImportStatus(int status, BatchImportData importDataObject)
     {
@@ -107,6 +151,19 @@ public class APIImportHelper implements Runnable
     }
 
 
+    /**
+     * Constructs a BatchImportData object using the information contained in the provided
+     * BatchImportLogs instance. This method extracts necessary details from the import
+     * logs to create an import data object that will be used further in the import
+     * process.
+     *
+     * @param importObj The BatchImportLogs instance containing the data to be used for
+     *            creating the import data object.
+     * @return A BatchImportData object populated with the information extracted from the
+     *         provided BatchImportLogs.
+     *
+     * @AIGeneratedComment.
+     */
     private BatchImportData createImportDataObject(BatchImportLogs importObj)
     {
         BatchImportData importData = new BatchImportData();
@@ -118,6 +175,21 @@ public class APIImportHelper implements Runnable
     }
 
 
+    /**
+     * Creates a new BatchImportLogs object populated with the provided context, thread
+     * count, and JSON string. This method is responsible for initializing the
+     * BatchImportLogs with the relevant data needed for tracking the progress of a batch
+     * import operation.
+     *
+     * @param ctx The delegate context associated with the current operation.
+     * @param threadCountFromCtx The number of threads being used for the batch import,
+     *            obtained from the context.
+     * @param jsonString The JSON string containing the data to be imported.
+     * @return A new instance of BatchImportLogs, initialized with the context, thread
+     *         count, and JSON data.
+     *
+     * @AIGeneratedComment.
+     */
     private BatchImportLogs createBatchImportLogs(DelegateContext ctx, String threadCountFromCtx, String jsonString)
             throws AlepoCustomException, SystemException
     {

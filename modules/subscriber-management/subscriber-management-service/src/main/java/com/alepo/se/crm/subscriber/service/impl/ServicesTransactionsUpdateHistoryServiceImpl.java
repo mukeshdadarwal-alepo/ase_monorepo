@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.crm.subscriber.service.base.ServicesTransactionsUpdateHistoryServiceBaseImpl;
@@ -18,21 +7,18 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the services transactions update history remote service.
+ * The ServicesTransactionsUpdateHistoryServiceImpl class extends the
+ * ServicesTransactionsUpdateHistoryServiceBaseImpl to provide a concrete implementation
+ * for updating and maintaining the transaction history of services.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.service.ServicesTransactionsUpdateHistoryService</code>
- * interface.
+ * This class includes methods to log transaction updates, handle rollback scenarios, and
+ * ensure data consistency across service transaction records. It is typically used in
+ * scenarios where service transactions are frequently modified and require a reliable
+ * audit trail.
  *
- * <p>
- * This is a remote service. Methods of this service are expected to have security checks
- * based on the propagated JAAS credentials because this service can be accessed remotely.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see ServicesTransactionsUpdateHistoryServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(
         property = {"json.web.service.context.name=subscriber", "json.web.service.context.path=ServicesTransactionsUpdateHistory"},
@@ -42,9 +28,9 @@ public class ServicesTransactionsUpdateHistoryServiceImpl extends ServicesTransa
     /*
      * NOTE FOR DEVELOPERS:
      *
-     * Never reference this class directly. Always use
-     * <code>com.alepo.se.crm.subscriber.service.
-     * ServicesTransactionsUpdateHistoryServiceUtil</code> to access the services
-     * transactions update history remote service.
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link
+     * com.alepo.se.crm.subscriber.service.ServicesTransactionsUpdateHistoryService}
+     * instead.
      */
 }

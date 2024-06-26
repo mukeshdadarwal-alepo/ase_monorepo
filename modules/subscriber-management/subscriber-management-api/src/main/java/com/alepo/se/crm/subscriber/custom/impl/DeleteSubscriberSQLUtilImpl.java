@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.custom.impl;
 
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
@@ -22,17 +19,20 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 
 
-/*
- * Utility methods to delete stored subscriber information and retrieve the results are
- * contained within DeleteSubscriberSQLUtilImpl class.
+/**
+ * Provides implementation for SQL utility methods related to deleting subscriber data.
+ * This class implements the DeleteSubscriberSQLUtil interface and defines methods to
+ * execute delete operations on subscriber-related records in the database.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(immediate = true, service = DeleteSubscriberSQLUtil.class)
 public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
 {
 
-    /** The logger. */
     private static final Log logger = LogFactoryUtil.getLog(DeleteSubscriberSQLUtilImpl.class);
-    /** The Constant SQL_QUERIES. */
     private static final List<String> SQL_QUERIES = Collections.unmodifiableList(Arrays.asList(
             // Insert into USERACCUMULATEDAYSHISTORY
             "INSERT INTO USERACCUMULATEDAYSHISTORY SELECT [SYSTEM_DATE] AS HISTORYDATE, USERACCUMULATEDAYS.* FROM USERACCUMULATEDAYS WHERE USERINDEX = '[USERINDEX]'",
@@ -124,7 +124,6 @@ public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
             "DELETE FROM UserNotificationPreferences WHERE USERINDEX = '[USERINDEX]'",
             // Delete from recurringgifttransfer
             "DELETE FROM recurringgifttransfer WHERE gifterSubscriberIndex = '[USERINDEX]' or gifteeSubscriberIndex = '[USERINDEX]'"));
-    /** The Constant SQL_QUERIES_WITH_USERID. */
     private static final List<String> SQL_QUERIES_WITH_USERID = Collections.unmodifiableList(Arrays.asList(
             // Insert into MEDIATIONEDRHISTORY
             "INSERT INTO MEDIATIONEDRHISTORY SELECT [SYSTEM_DATE] AS HISTORYDATE, MEDIATIONEDR.* FROM MEDIATIONEDR WHERE SUBSCRIBERID = '[USERID]'",
@@ -132,10 +131,16 @@ public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
             "DELETE FROM MEDIATIONEDR WHERE SUBSCRIBERID = '[USERID]'"));
 
 
-    /*
-     * executeAll method executes all the SQL queries from the SQL_QUERIES list, replaces
-     * [USERINDEX] placeholder from each query with actual userIndex value before
-     * execution.
+    /**
+     * Performs a series of SQL operations for a given user index. This method is intended
+     * to execute multiple related database operations in a batch or transactional manner,
+     * ensuring data consistency and integrity for operations associated with the
+     * specified user index.
+     *
+     * @param userIndex The unique identifier of the user for whom the batch operations
+     *            are to be executed.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void executeAll(String userIndex)
@@ -167,9 +172,14 @@ public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
     }
 
 
-    /*
-     * Execute method is overridden here to run a single passed SQL query, replacing
-     * [SYSTEM_DATE] placeholder with actual system date before execution.
+    /**
+     * Executes the provided SQL query string. This method is designed to handle any type
+     * of SQL operation represented by the query. It is responsible for establishing a
+     * database connection, preparing the statement, and executing the query.
+     *
+     * @param query The SQL query string to be executed.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void execute(String query)
@@ -193,10 +203,16 @@ public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
     }
 
 
-    /*
-     * executeDeleteOnly method executes only the DELETE SQL queries from the SQL_QUERIES
-     * list, replacing [USERINDEX] placeholder from each query with actual userIndex value
-     * before execution.
+    /**
+     * Executes the SQL delete operation based on a user index. This method is
+     * specifically tailored to handle deletion of records associated with the given user
+     * index. It ensures that only delete operations are performed, without affecting
+     * other database operations.
+     *
+     * @param userIndex The unique identifier of the user whose associated records are to
+     *            be deleted.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void executeDeleteOnly(String userIndex)

@@ -21,6 +21,17 @@ import java.util.Set;
 import java.util.logging.Logger;
 
 
+/**
+ * The PlanServiceOptionHook class provides custom hooks for importing and exporting plan
+ * service options. This class is designed to be used within systems that require custom
+ * business logic during the import and export processes. It implements the
+ * ImportExportHook interface, providing methods that are called during import and export
+ * operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 // TODO:resolve the interface
 public class PlanServiceOptionHook // implements ImportExportHook
 {
@@ -28,6 +39,22 @@ public class PlanServiceOptionHook // implements ImportExportHook
     private static Log logger = LogFactoryUtil.getLog(PlanServiceOptionHook.class);
 
 
+    /**
+     * Processes the given entity by applying business rules to the provided list and
+     * updating the map accordingly. This method takes an entity name, a list of items
+     * related to that entity, and a map that holds sets of strings categorized by entity
+     * names. It iterates over the list, applies processing logic based on the entity
+     * type, and updates the map with the results.
+     *
+     * @param entity The name of the entity to be processed.
+     * @param list The list of items associated with the entity to be processed.
+     * @param map The map to be updated with the processing results, where keys are entity
+     *            names and values are sets of strings.
+     * @return A map reflecting the updated sets of strings after processing the list for
+     *         the given entity.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"rawtypes", "unchecked"})
     public Map<String, Set<String>> process(String entity, List list, Map<String, Set<String>> map)
     {
