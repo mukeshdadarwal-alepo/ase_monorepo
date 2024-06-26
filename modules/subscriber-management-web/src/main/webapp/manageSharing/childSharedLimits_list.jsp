@@ -41,8 +41,7 @@
 		setDefaultValues();
 	});
 	
-	function loadChildSharedAllocatedData()
-	{
+	function loadChildSharedAllocatedData(){
 		$.ajax({
 			type: "POST",
 			dataType: "json",
@@ -65,8 +64,7 @@
 		});
 	}
 	
-	function loadChildSharedAllocation(json)
-	{
+	function loadChildSharedAllocation(json){
 		var dataJSON = $.parseJSON(json);
 		var checkData = false;
 		$.each(dataJSON.data, function(key, jsonObj)
@@ -102,7 +100,7 @@
 		}
 	}
 	
-	function checkAllRev(obj) {
+	function checkAllRev(obj){
 		var parentObj = $(obj).parents("form:first");
 		var items = $("[name=deleteItem]",$(parentObj));
 		size = items.length;
@@ -114,7 +112,7 @@
 		checkDeleteAll(obj);
 	}
 	
-	function getCheckedCount(obj) {
+	function getCheckedCount(obj){
 		var parentObj = $(obj).parents("form:first");
 		var items = $("[name=deleteItem]",$(parentObj)) ;
 		checkedCount=0;
@@ -128,16 +126,17 @@
 		return checkedCount;
 	}
 	
-	function checkAll(obj) {
+	function checkAll(obj){
 		var parentObj = $(obj).parents("form:first");
 		var items = $("[name=deleteItem]",$(parentObj)) ;
-		for (var i=0; i<items.length && !items[i].disabled; i++) {
+		for (var i=0; i<items.length && !items[i].disabled; i++) 
+		{
 			items[i].checked = obj.checked;
 		}
 		checkDeleteAll(obj);
 	}	
 
-	function checkDeleteAll(obj) {
+	function checkDeleteAll(obj){
 		selectedObject = [];
 		var parentObj = $(obj).parents("form:first");
 		var items = $("[name=deleteItem]", $(parentObj));
@@ -153,14 +152,10 @@
 		return false;
 	}
 	
-	function setDefaultValues()
-	{
+	function setDefaultValues(){
 		var defaultLimitValue = "0";
 		$("#sharingLimit").val(convertByteToGbMbKb('0'));
 		$("#comments").val("");
-		//$('#alepo-managesharing-fm').find('[name=deleteItem]').each(function(){
-		//	setLimitValueOfObject($(this), defaultLimitValue);
-		//});
 		$("#oTableChildUserTBody").empty();
 		loadChildSharedAllocatedData();
 		sharedLimitJSONObj = {};
@@ -172,8 +167,7 @@
 		});
 	}
 	
-	function setLimitValueOfObject(element, value)
-	{
+	function setLimitValueOfObject(element, value){
 		var obj = element;
 		var currentChildren = $($(obj).parents()[1]).children();
 		var limitObj = currentChildren[5];
@@ -186,8 +180,7 @@
 		$(limitObj).html(value);
 	}
 	
-	function checkJSONEmpty(sharedLimitJSONObj)
-	{
+	function checkJSONEmpty(sharedLimitJSONObj){
 		if(Object.keys(sharedLimitJSONObj).length > 0)
 		{
 			return false;
@@ -195,14 +188,12 @@
 		return true;
 	}
 	
-	function applySharingLimit()
-	{
+	function applySharingLimit(){
 		var limitValue = $("#sharingLimit").val();
 		var limitComments = $("#comments").val();
 		
 		if(checkLimitValue(limitValue))
 		{
-			
 			if(selectedObject.length>0)
 			{
 				$.each(selectedObject, function(i, val) {
@@ -227,8 +218,7 @@
 		return true;
 	}
 	
-	function checkLimitValue(limitValue)
-	{
+	function checkLimitValue(limitValue){
 		if(limitValue.length > 0)
 		{
 			if (limitValue.indexOf(':') == -1) 
@@ -261,19 +251,8 @@
 							alert("Provide numeric value for GB:MB:KB");
 							return false;
 						}
-						/* else
-						{
-							if((zeroFlag) && limitArray[i] > 0)
-							{
-								zeroFlag = false;
-							}
-						} */
+						
 					}
-					/* if(zeroFlag)
-					{
-						alert("ZERO Shared limit value is not allowed.");
-						return false;
-					} */
 				}
 			}
 		}
@@ -285,8 +264,7 @@
 		return true;
 	}
 	
-	function submitChildSharedLimit()
-	{
+	function submitChildSharedLimit(){
 		if(applySharingLimit())
 		{
 			if(!checkJSONEmpty(sharedLimitJSONObj))
@@ -299,31 +277,49 @@
 		return false;
 	}
 	
-	function onSuccessExecute(data)
-	{
+	function onSuccessExecute(data){
 		setDefaultValues();
 	}
 	
-	function onfailureExecute(data)
-	{
+	function onfailureExecute(data){
 		$('.response').remove();
 		$("#alepo-managesharing-fm").before('<span class="response portlet-msg-error"> ' + data.statusText + ' [Error code '+ data.statusCode +' ]</span>');
 		setDefaultValues();
 	}
-	function convertByteToGbMbKb(byteData)
-	{
-			var byte_data   = byteData;
-			var gbData = Math.floor(byte_data / 1073741824);
-			var mbData = Math.floor((byte_data - (gbData * 1073741824)) / 1048576);
-			var kbData = Math.floor((byte_data - (gbData * 1073741824) - (mbData * 1048576)) / 1024);
+	
+	function convertByteToGbMbKb(byteData){
+		var byte_data   = byteData;
+		var gbData = Math.floor(byte_data / 1073741824);
+		var mbData = Math.floor((byte_data - (gbData * 1073741824)) / 1048576);
+		var kbData = Math.floor((byte_data - (gbData * 1073741824) - (mbData * 1048576)) / 1024);
 
-		    if(isNaN(gbData)) { gbData = 0;}
-		    if(isNaN(mbData)) { mbData = 0;}
-		    if(isNaN(kbData)) { kbData = 0;}
+		if(isNaN(gbData)) { gbData = 0;}
+		if(isNaN(mbData)) { mbData = 0;}
+		if(isNaN(kbData)) { kbData = 0;}
 			
-		    var data = gbData+':'+mbData +':'+kbData ;
-		    return data+"(GB:MB:KB)";
+		var data = gbData+':'+mbData +':'+kbData ;
+		return data+"(GB:MB:KB)";
 	}
+	
+	function convertGbMbKbToByte(inputVolume){
+		var gbData  = 0;
+		var mbData  = 0;
+		var kbData  = 0;
+		var pieces = [];
+		
+		pieces = inputVolume.split(':');
+		gbData = parseInt(pieces[0]) * 1024 * 1024 * 1024;
+		mbData = parseInt(pieces[1]) * 1024 * 1024;
+		kbData = parseInt(pieces[2]) * 1024;
+		
+		if(isNaN(gbData)) { gbData = 0;}
+		if(isNaN(mbData)) { mbData = 0;}
+		if(isNaN(kbData)) { kbData = 0;}
+		
+		var byteData = kbData + mbData + gbData;
+		return byteData;
+	}
+	
 </script>
 
 	<form id="alepo-managesharing-fm" name="<portlet:namespace/>fm" action="<%=actionURL2%>" method="POST">
