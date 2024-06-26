@@ -97,13 +97,13 @@ public class SubscriberImpl extends SubscriberBaseImpl
      * @AIGeneratedComment.
      */
     private final static List<SubscriberExtendedStateDefiner> STATE_DEFINERS = new ArrayList<SubscriberExtendedStateDefiner>();
+    protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     /**
      * A DecimalFormat instance for formatting currency values according to the pattern
      * defined in the 'currencyFormat' key of the constantsMap.
      *
      * @AIGeneratedComment.
      */
-    protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     protected DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
     protected String currencySymbol = constantsMap.get("CurrencySymbol");
     private static final int BARRED = 1;
