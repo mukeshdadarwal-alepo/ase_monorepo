@@ -28,7 +28,7 @@ PortletURL renderEdit = PortletURLFactoryUtil.create(request, themeDisplay.getPo
 	renderEdit.setParameter("CMD", "view");
 	renderEdit.setWindowState(LiferayWindowState.NORMAL);
 %>
-
+<alepo-core:div class="card">
    <form id="<%=mode%>_alepo-servernodes-fm" name="<portlet:namespace/>fm" action="<%=createURL%>"	method="POST">
            <h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="SERVERNODES_INFORMATION"/></h4>
            <alepo-core:div class="alepo-card-body">
@@ -70,7 +70,7 @@ PortletURL renderEdit = PortletURLFactoryUtil.create(request, themeDisplay.getPo
                <%} %>
            </div>
    </form>
-
+</alepo-core:div>
 <script type="text/javascript">
     $(document).ready(function() {
         var frm ='<%=mode%>_alepo-servernodes-fm';
