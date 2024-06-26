@@ -10,6 +10,8 @@ package com.alepo.se.extension.constants;
  * the codebase.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public interface RoleBasedAccessConstants
 {
