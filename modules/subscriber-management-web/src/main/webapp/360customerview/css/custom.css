@@ -251,7 +251,7 @@
 }
 
 input:checked + .slider {
-  background-color: #616378;
+  background-color: var(--alepo-color500);
 }
 
 input:focus + .slider {

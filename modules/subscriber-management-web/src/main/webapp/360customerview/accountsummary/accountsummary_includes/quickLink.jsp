@@ -101,14 +101,6 @@ hr{
 		</alepo-core:div>
 	</c:if>
 
-	<c:if test="${not cusPojo.subscriber.isPrepaid && cusPojo.subscriber.state ne 'FINALIZED' && cusPojo.subscriber.state ne 'EXPIRED' && cusPojo.subscriber.state ne 'INACTIVE' && cusPojo.subscriber.state ne 'BLOCKED' && cusPojo.subscriber.state ne 'UNAPPROVED' }">
-		<alepo-core:div class="row qk-row " dependson="finalizeUserEop">
-			<div class="col-lg-12">
-					<a href="javascript:;;" id="quickLinkFinalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,230); return false;">
-					<liferay-ui:message key="FINALISEUSER_EOP" /></a>
-			</div>
-		</alepo-core:div>
-	</c:if>
 	<c:if test="${cusPojo.subscriberDetail.mbrUserIndex eq 0 && cusPojo.subscriber.accountStatus ne 6 || cusPojo.subscriberDetail.paymentResponsible eq 'true'}">
 		<alepo-core:div class="row qk-row" dependson="postPayment">
 			<div class="col-lg-12">
@@ -161,13 +153,6 @@ hr{
 		</div>
 	</alepo-core:div>
 
-	<alepo-core:div class="row qk-row" dependson="changePlanEOP" >
-		<div class="col-lg-12">
-			<a href="javascript:;;"id="quickLinkChangePlanEOP" onClick="modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />', '<%=changeEOP_URL%>',600,420);  return false;	">
-				<liferay-ui:message key="END_OF_PERIOD" />
-			</a>
-		</div>
-	</alepo-core:div>
 	<c:if test="${not cusPojo.subscriber.isPrepaid && cusPojo.subscriber.state ne 'ACTIVE'}">
 	<alepo-core:div class="row qk-row" dependson="manualRenew" >
 		<div class="col-lg-12">
@@ -200,14 +185,6 @@ hr{
 			</alepo-core:div>
 		</c:if>
 	</c:if>
-
-	<alepo-core:div class="row qk-row"  dependson="rewardPointStatement">
-		<div class="col-lg-12 pb-2">
-			<a href="javascript:;;" class="quickLinkRewardPointStatement" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_STATEMENT" />', '<%=rewardPointStatementURL%>',850,390);  return false;	">
-				<liferay-ui:message key="REWARD_POINT_STATEMENT"/>
-			</a>
-		</div>
-	</alepo-core:div>
 	
 	<alepo-core:div class="row qk-row"  dependson="provisioningStatus">
 		<div class="col-lg-12 pb-2">

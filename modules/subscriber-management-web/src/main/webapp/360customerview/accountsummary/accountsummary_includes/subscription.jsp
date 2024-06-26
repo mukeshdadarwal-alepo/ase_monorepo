@@ -308,12 +308,12 @@
 					</liferay-ui:icon-menu>
 					</div>	
 			</div>
-			<div class="usage-card-body pb-4 mb-3">
-				<alepo-core:div class="row nowrap" dependson="subscriptionIdentifier" id="block3_subscriptionIdentifier">
+			<div class="usage-card-body pb-4">
+				<alepo-core:div class="row py-2 nowrap" dependson="subscriptionIdentifier" id="block3_subscriptionIdentifier">
 						<div class="col-lg-6 col-md-6 col-xs-6 pt-3">
-						<label class="pt-3 ml-4"><liferay-ui:message key="SUBSCRIPTION_IDENTIFIER" /></label>
+						<label class="ml-4"><liferay-ui:message key="SUBSCRIPTION_IDENTIFIER" /></label>
 						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 pt-3  identifier">
+						<div class="col-lg-6 col-md-6 col-xs-6 identifier">
 							<div class="row"> 
 							<select name="block3_identifier" id="block3_identifier" style="width:65%">
 		    					<c:forEach items="${sInfo.blocks}" var="block"> 

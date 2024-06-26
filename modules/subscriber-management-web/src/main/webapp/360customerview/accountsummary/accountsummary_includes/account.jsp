@@ -183,16 +183,9 @@
 	request.setAttribute("lastPaidAmountBasedOnPreferredCurrency", payment.getAmount()*exchangeRate1);
 %>
 <script type="text/javascript">
-    function showMore(section, collapse) {
-        $("#" + section).show();
-        $("#" + collapse).hide();
-    }
-
-    function showLess(section, collapse) {
-        $("#" + section).hide();
-        $("#" + collapse).show();
-    }
-
+    $(document).ready(function() {
+        $('[data-toggle="tooltip"]').tooltip();
+    });
     function approveAccountPopUp() {
         modalPopup('<liferay-ui:message key="APPROVE_ACCOUNT" />', '${openPageUrl}&CMD=approveAccount&mvcPath=/360customerview/accountsummary/accountsummary_includes/approveAccount.jsp', 400, 300);
     }
@@ -338,7 +331,16 @@
 						</c:if>
 					</div>
 				</alepo-core:div>
-
+                <alepo-core:div dependson="subscription">
+                        <alepo-core:div class="row nowrap pb-2 mb-1" dependson="planName" id="block3_planName">
+                            <div class="col-lg-6 col-md-6 col-xs-6 ">
+                                <label class="pull-text-right"><liferay-ui:message key="PLAN_NAME" /></label>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-xs-6  planName">
+                                ${sInfo.planName}&nbsp;<i class="fa-solid fa-circle-info gray-icon" data-bs-toggle="tooltip" data-placement="right" title="${sInfo.planDescription}"></i>
+                            </div>
+                        </alepo-core:div>
+                </alepo-core:div>
 			<%	if(subscriberState == SubscriberState.FREEZE) {	%>
 					<alepo-core:div class="row nowrap pb-2 mb-1" dependson="subscriberState" id="block1_endFreezeDate">
 						<div class="col-lg-6 col-md-6 col-xs-6">
@@ -413,15 +415,108 @@
 					</div>
 				</alepo-core:div>
 
-				<alepo-core:div class="row nowrap pb-2 mb-1" dependson="userSubCategory" id="block1_userSubCategory">
-					<div class="col-lg-6 col-md-6 col-xs-6 ">
-						<label class="pull-text-right"><liferay-ui:message key="SUB_TYPE"/></label>
-					</div>
-					<div class="col-lg-6 col-md-6 col-xs-6  userSubCategory">
-						${cusPojo.subscriberDetail.userSubCategory}
-					</div>
-				</alepo-core:div>
+				<alepo-core:div  dependson="enableSelfCareAccess" id="enableSelfCareAccess">
+                    <div class="row nowrap pb-2 mb-1"  id="block1_enableSelfCareAccess">
+                        <div class="col-lg-6 col-md-6 col-xs-6 ">
+                            <label class="pull-text-right"><liferay-ui:message key="ENABLE_SELF_CARE_ACCESS" /></label>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-xs-6  <portlet:namespace/>enableSelfCare">
+                            <c:choose>
+                                <c:when test="${cusPojo.subscriber.enableSelfCare}">
+                                    <liferay-ui:message key="Enabled"/>
+                                </c:when>
+                                <c:otherwise>
+                                    <liferay-ui:message key="Disabled"/>
+                                </c:otherwise>
+                            </c:choose>
+                            <alepo-core:span dependson="enableSelfCareAccess_edit" >
+                                <a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="ENABLE_SELFCARE"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=enableSelfCare&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 260);">
+                                    <i id="block1-enableselfcareaccess-edit" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
+                                </a>
+                            </alepo-core:span>
+                        </div>
+                    </div>
+                </alepo-core:div>
 
+                <div class="row nowrap pb-2 mb-1" dependson="activationDate" id="block1_activationDate">
+                    <div class="col-lg-6 col-md-6 col-xs-6">
+                        <label class="pull-text-right"><liferay-ui:message key="ACTIVATION_DATE" /></label>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-xs-6 activationDate">
+                        ${cusPojo.subscriberDetail.createDateString}
+                    </div>
+                </div>
+
+                <alepo-core:div  dependson="startDate" id="startDate">
+                    <div class="row nowrap pb-2 mb-1"  id="block1_StartDate">
+                        <div class="col-lg-6 col-md-6 col-xs-6">
+                            <label class="pull-text-right"><liferay-ui:message key="START_DATE" /></label>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-xs-6">
+                        ${cusPojo.subscriber.startDateString}
+                         <alepo-core:span  dependson="startDate_edit" >
+                            <a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_STARTDATE"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=startDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 300);">
+                                <i id="block2_startDate_change" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
+                            </a>
+                        </alepo-core:span>
+                        </div>
+                    </div>
+                </alepo-core:div>
+
+                <div class="row nowrap pb-2 mb-1" dependson="firstLogon" id="block1_firstLogon">
+                    <div class="col-lg-6 col-md-6 col-xs-6">
+                        <label class="pull-text-right"><liferay-ui:message key="FIRST_LOGON" /></label>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-xs-6 firstLogon">
+                        ${cusPojo.subscriber.firstLogonString}
+                    </div>
+                </div>
+
+                <div class="row nowrap pb-2 mb-1" dependson="lastModified" id="block1_lastModified">
+                    <div class="col-lg-6 col-md-6 col-xs-6">
+                        <label class="pull-text-right"><liferay-ui:message key="LAST_MODIFIED" /></label>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-xs-6 lastModified">
+                        ${cusPojo.subscriber.lastModifyString}
+                    </div>
+                </div>
+
+                <alepo-core:div id="block2_affiliateId" dependson="updateAffiliateBlock">
+                    <div class="row nowrap pb-2 mb-1"  id="block1_affiliateId">
+                        <div class="col-lg-6 col-md-6 col-xs-6 pt-1 ">
+                            <label class="pull-text-right"><liferay-ui:message key="AFFILIATE_ID"/></label>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-xs-6 affiliateId">
+                            <div class="row">
+                                <div class="col-auto">
+                                    <c:choose>
+                                    <c:when test="${empty cusPojo.subscriberDetail.affiliateName}">
+                                        <liferay-ui:message key="NONE" />
+                                    </c:when>
+                                    <c:otherwise>
+                                        ${cusPojo.subscriberDetail.affiliateName}
+                                    </c:otherwise>
+                                    </c:choose>
+                                </div>
+                                <alepo-core:div dependson="updateAffiliate" class="col" >
+                                    <a href="javascript: void(0);"  class="changeAffiliate" onclick="modalPopup('<liferay-ui:message key="UPDATE_AFFILIATE_ID"/>',
+                                    '${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}&mvcPath=/360customerview/accountsummary/accountsummary_includes/affiliateUpdate.jsp', 400, 300);">
+                                    <i id="block2_affiliateId_edit" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
+                                    </a>
+                                </alepo-core:div>
+                            </div>
+                        </div>
+                    </div>
+                </alepo-core:div>
+
+                <div class="row nowrap pb-2 mb-1" dependson="comments" id="block1_comments">
+                    <div class="col-lg-6 col-md-6 col-xs-6">
+                        <label class="pull-text-right"><liferay-ui:message key="NOTES" /></label>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-xs-6 comments">
+                        ${cusPojo.subscriberDetail.comments}
+                    </div>
+                </div>
 
 				<alepo-core:div class="row nowrap pb-2 mb-1"  dependson="rewardpoints" id="block1_rewardpoints">
 					<div class="col-lg-6 col-md-6 col-xs-6 ">
@@ -439,34 +534,50 @@
 					</div>
 				</alepo-core:div>
 
-				<alepo-core:div id="block2_affiliateId" dependson="updateAffiliateBlock">
-					<div class="row nowrap pb-2 mb-1"  id="block1_affiliateId">
-						<div class="col-lg-6 col-md-6 col-xs-6 pt-1 ">
-							<label class="pull-text-right"><liferay-ui:message key="AFFILIATE_ID"/></label>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 affiliateId">
-							<div class="row">
-								<div class="col-auto">
-									<c:choose>
-									<c:when test="${empty cusPojo.subscriberDetail.affiliateName}">
-										<liferay-ui:message key="NONE" />
-									</c:when>
-									<c:otherwise>
-										${cusPojo.subscriberDetail.affiliateName}
-									</c:otherwise>
-									</c:choose>
-								</div>
-								<alepo-core:div dependson="updateAffiliate" class="col" >
-									<a href="javascript: void(0);"  class="changeAffiliate" onclick="modalPopup('<liferay-ui:message key="UPDATE_AFFILIATE_ID"/>',
-									'${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}&mvcPath=/360customerview/accountsummary/accountsummary_includes/affiliateUpdate.jsp', 400, 300);">
-									<i id="block2_affiliateId_edit" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
-									</a>
-								</alepo-core:div>
-							</div>
-						</div>
-					</div>
-				</alepo-core:div>
-
+                <c:choose>
+                    <c:when test="${cusPojo.subscriber.lockout=='true'}">
+                        <div class="row nowrap pb-2 mb-1" dependson="lockoutTime">
+                            <div class="col-lg-6 col-md-6 col-xs-6">
+                                <label class="pull-text-right"><liferay-ui:message key="LOCKOUT_TIME" /></label>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-xs-6 lockoutTime">
+                                ${cusPojo.subscriber.lockOutTimeString}
+                            </div>
+                        </div>
+                        <div class="row nowrap pb-2 mb-1" dependson="lockoutCount">
+                            <div class="col-lg-6 col-md-6 col-xs-6">
+                                <label class="pull-text-right"><liferay-ui:message key="LOCKOUT_COUNT" /></label>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-xs-6 lockoutCount">
+                                ${cusPojo.subscriber.lockoutCount}
+                            </div>
+                        </div>
+                        <div class="row nowrap pb-2 mb-1" dependson="lockoutReason">
+                            <div class="col-lg-6 col-md-6 col-xs-6">
+                                <label class="pull-text-right"><liferay-ui:message key="LOCKOUT_REASON" /></label>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-xs-6 lockoutReason">
+                                ${cusPojo.subscriber.lockOutReason}
+                            </div>
+                        </div>
+                    </c:when>
+                </c:choose>
+                <alepo-core:div  dependson="addDataPass" id="block1_addDataPass">
+                    <div class="row nowrap pb-2 mb-1 " dependson="addDataPass" id="block1_addDataPass">
+                        <div class="col-lg-6 col-md-6 col-xs-6 ">
+                            <label class="pull-text-right"><liferay-ui:message key="ADDDATAPASS" /></label>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-xs-6  addDataPass" dependson="addDataPass_edit">
+                                <c:choose>
+                                    <c:when test="${_currentState ne 'FINALIZED'}">
+                                        <a href="javascript: void(0);" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />', '${openPageUrl}&CMD=AddDataPass&mvcPath=/360customerview/accountsummary/accountsummary_includes/addDataPass.jsp', 500, 430);" >
+                                        <i id="block1_edit_addDataPass" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
+                                        </a>
+                                    </c:when>
+                                </c:choose>
+                        </div>
+                    </div>
+                </alepo-core:div>
 			<%	if(subscriberDetail.getOnExpireAction() == 2) { %>
 				<alepo-core:div class="row nowrap pb-2 mb-1"  dependson="finaliseaccount" id="block1_finalise_acc">
 					<div class="col-lg-6 col-md-6 col-xs-6 ">
@@ -517,28 +628,6 @@
 					</c:when>
 				</c:choose>
 
-				<alepo-core:div  dependson="enableSelfCareAccess" id="enableSelfCareAccess">
-					<div class="row nowrap pb-2 mb-1"  id="block1_enableSelfCareAccess">
-		    			<div class="col-lg-6 col-md-6 col-xs-6 ">
-		    				<label class="pull-text-right"><liferay-ui:message key="ENABLE_SELF_CARE_ACCESS" /></label>
-		    			</div>
-		    			<div class="col-lg-6 col-md-6 col-xs-6  <portlet:namespace/>enableSelfCare">
-							<c:choose>
-								<c:when test="${cusPojo.subscriber.enableSelfCare}">
-									<liferay-ui:message key="Enabled"/>
-								</c:when>
-								<c:otherwise>
-									<liferay-ui:message key="Disabled"/>
-								</c:otherwise>
-							</c:choose>
-							<alepo-core:span dependson="enableSelfCareAccess_edit" >
-								<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="ENABLE_SELFCARE"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=enableSelfCare&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 260);">
-									<i id="block1-enableselfcareaccess-edit" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
-								</a>
-							</alepo-core:span>
-						</div>
-					</div>
-				</alepo-core:div>
 				<div class="row nowrap pb-2 mb-1" dependson="lockout" id="block1_lockout">
 	    			<div class="col-lg-6 col-md-6 col-xs-6 ">
 	    				<label class="pull-text-right"><liferay-ui:message key="LOCKOUT" /></label>
@@ -555,124 +644,6 @@
 						</c:choose>
 					</div>
 	    		</div>
-
-				<c:choose>
-					<c:when test="${cusPojo.subscriber.lockout=='true'}">
-						<div class="row nowrap pb-2 mb-1" dependson="lockoutTime">
-			    			<div class="col-lg-6 col-md-6 col-xs-6">
-			    				<label class="pull-text-right"><liferay-ui:message key="LOCKOUT_TIME" /></label>
-			    			</div>
-			    			<div class="col-lg-6 col-md-6 col-xs-6 lockoutTime">
-								${cusPojo.subscriber.lockOutTimeString}
-							</div>
-			    		</div>
-						<div class="row nowrap pb-2 mb-1" dependson="lockoutCount">
-			    			<div class="col-lg-6 col-md-6 col-xs-6">
-			    				<label class="pull-text-right"><liferay-ui:message key="LOCKOUT_COUNT" /></label>
-			    			</div>
-			    			<div class="col-lg-6 col-md-6 col-xs-6 lockoutCount">
-								${cusPojo.subscriber.lockoutCount}
-							</div>
-			    		</div>
-			    		<div class="row nowrap pb-2 mb-1" dependson="lockoutReason">
-			    			<div class="col-lg-6 col-md-6 col-xs-6">
-			    				<label class="pull-text-right"><liferay-ui:message key="LOCKOUT_REASON" /></label>
-			    			</div>
-			    			<div class="col-lg-6 col-md-6 col-xs-6 lockoutReason">
-								${cusPojo.subscriber.lockOutReason}
-							</div>
-			    		</div>
-	    			</c:when>
-				</c:choose>
-
-				<div class="row nowrap pb-2 mb-1" dependson="activationDate" id="block1_activationDate">
-	    			<div class="col-lg-6 col-md-6 col-xs-6">
-	    				<label class="pull-text-right"><liferay-ui:message key="ACTIVATION_DATE" /></label>
-	    			</div>
-	    			<div class="col-lg-6 col-md-6 col-xs-6 activationDate">
-						${cusPojo.subscriberDetail.createDateString}
-					</div>
-				</div>
-
-				<alepo-core:div  dependson="startDate" id="startDate">
-					<div class="row nowrap pb-2 mb-1"  id="block1_StartDate">
-		    			<div class="col-lg-6 col-md-6 col-xs-6">
-		    				<label class="pull-text-right"><liferay-ui:message key="START_DATE" /></label>
-		    			</div>
-		    			<div class="col-lg-6 col-md-6 col-xs-6">
-		    			${cusPojo.subscriber.startDateString}
-						 <alepo-core:span  dependson="startDate_edit" >
-							<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_STARTDATE"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=startDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 300);">
-								<i id="block2_startDate_change" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
-							</a>
-						</alepo-core:span>
-						</div>
-					</div>
-				</alepo-core:div>
-
-				<div class="row nowrap pb-2 mb-1" dependson="firstLogon" id="block1_firstLogon">
-	    			<div class="col-lg-6 col-md-6 col-xs-6">
-	    				<label class="pull-text-right"><liferay-ui:message key="FIRST_LOGON" /></label>
-	    			</div>
-	    			<div class="col-lg-6 col-md-6 col-xs-6 firstLogon">
-						${cusPojo.subscriber.firstLogonString}
-					</div>
-	    		</div>
-
-				<div class="row nowrap pb-2 mb-1" dependson="lastModified" id="block1_lastModified">
-	    			<div class="col-lg-6 col-md-6 col-xs-6">
-	    				<label class="pull-text-right"><liferay-ui:message key="LAST_MODIFIED" /></label>
-	    			</div>
-	    			<div class="col-lg-6 col-md-6 col-xs-6 lastModified">
-						${cusPojo.subscriber.lastModifyString}
-					</div>
-	    		</div>
-
-
-				<alepo-core:div  dependson="hotlinestatus" id="hotlinestatus">
-					<div class="row nowrap pb-2 mb-1"  id="block1_hotlineStatus">
-		    			<div class="col-lg-6 col-md-6 col-xs-6 ">
-		    				<label class="pull-text-right"><liferay-ui:message key="HOTLINESTATUS" /></label>
-		    			</div>
-		    			<div class="col-lg-6 col-md-6 col-xs-6 lastModified">
-							${cusPojo.subscriber.hotlineStatusText}
-							<c:choose>
-								<c:when test="${_currentState ne 'FINALIZED'}">
-								 <alepo-core:span dependson="hotlineStatus_edit" >
-									<a href="javascript: void(0);"  class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="HOTLINESTATUS" />', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=hotlineStatus&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 300);">
-										<i id="block1_edit_hotlineStatus" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
-									</a>
-								</alepo-core:span>
-								</c:when>
-							</c:choose>
-						</div>
-					</div>
-				</alepo-core:div>
-
-				<div class="row nowrap pb-2 mb-1" dependson="comments" id="block1_comments">
-	    			<div class="col-lg-6 col-md-6 col-xs-6">
-	    				<label class="pull-text-right"><liferay-ui:message key="NOTES" /></label>
-	    			</div>
-	    			<div class="col-lg-6 col-md-6 col-xs-6 comments">
-						${cusPojo.subscriberDetail.comments}
-					</div>
-				</div>
-	    		<alepo-core:div  dependson="addDataPass" id="block1_addDataPass">
-		    		<div class="row nowrap pb-2 mb-1 " dependson="addDataPass" id="block1_addDataPass">
-						<div class="col-lg-6 col-md-6 col-xs-6 ">
-							<label class="pull-text-right"><liferay-ui:message key="ADDDATAPASS" /></label>
-						</div>
-	                    <div class="col-lg-6 col-md-6 col-xs-6  addDataPass" dependson="addDataPass_edit">
-								<c:choose>
-									<c:when test="${_currentState ne 'FINALIZED'}">
-										<a href="javascript: void(0);" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />', '${openPageUrl}&CMD=AddDataPass&mvcPath=/360customerview/accountsummary/accountsummary_includes/addDataPass.jsp', 500, 430);" >
-										<i id="block1_edit_addDataPass" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
-										</a>
-									</c:when>
-								</c:choose>
-						</div>
-					</div>
-				</alepo-core:div>
 
 				<%if("1".equals(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","EnableNotificationPreferences"))){%>
 				<alepo-core:div dependson="notificationPreference" id="notificationPreference" >
@@ -691,24 +662,7 @@
 					</div>
 				</alepo-core:div>
 				<%}%>
-				<alepo-core:div dependson="subscription">
-                        <alepo-core:div class="row nowrap pb-2 mb-1" dependson="planName" id="block3_planName">
-                            <div class="col-lg-6 col-md-6 col-xs-6 ">
-                                <label class="pull-text-right"><liferay-ui:message key="PLAN_NAME" /></label>
-                            </div>
-                            <div class="col-lg-6 col-md-6 col-xs-6  planName">
-                                ${sInfo.planName}
-                            </div>
-                        </alepo-core:div>
-                        <alepo-core:div class="row nowrap pb-2 mb-1" dependson="planDescription" id="block3_planDescription">
-                            <div class="col-lg-6 col-md-6 col-xs-6 ">
-                                <label class="pull-text-right"><liferay-ui:message key="PLAN_DESCRIPTION" /></label>
-                            </div>
-                            <div class="col-lg-6 col-md-6 col-xs-6  planDescription text-truncate">
-                                ${sInfo.planDescription}
-                            </div>
-                        </alepo-core:div>
-                </alepo-core:div>
+
 			  </div>
 			</alepo-core:div>
 		</div>
