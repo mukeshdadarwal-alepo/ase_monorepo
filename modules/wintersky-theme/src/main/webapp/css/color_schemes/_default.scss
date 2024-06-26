@@ -1572,7 +1572,9 @@ input.dateTime  {
 .aleposewrapper .fa-regular ,.aleposewrapper .fa-solid , .notificationwrapper .fa-regular , .notificationwrapper .fa-solid{
     font-size: 15px;
 }
-
+.aleposewrapper .fa-clone{
+    color: var(--alepo-gray-text) !important;
+}
 .aleposewrapper .avptableheader, .notificationwrapper .avptableheader{
     background:var(--avptable-header-color);
 }
@@ -2463,10 +2465,15 @@ table.dataTable.no-footer {
  {
  list-style-type: none;
  margin: 0;
- padding: 0;
+ padding: 10px;
  display: none;
  background-color: #f9f9f9;
  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+ position: absolute;
+ z-index: 1;
+ width: auto;
+ white-space: nowrap;
+ right: 30px;
  }
 
 body, #wrapper {
@@ -2769,10 +2776,13 @@ textarea.form-control, textarea.form-control-plaintext, .form-control.form-contr
     margin-bottom: 0px;
     height: 34px;
     font-size: 0.85rem;
-    background-color: var(--alepo-color200);
-    color: var(--alepo-color950);
-    border-color: var(--alepo-color300);
     border-right: none;
+    color: var(--alepo-color1000);
+    background-color: var(--alepo-nav300);
+    border-color: var(--alepo-nav200);
+    .moon & {
+        color: var(--alepo-color0) !important
+      }
 }
 
 .input-group-text.input-group-right{
@@ -2785,10 +2795,13 @@ textarea.form-control, textarea.form-control-plaintext, .form-control.form-contr
     margin-bottom: 0px;
     height: 34px;
     font-size: 0.85rem;
-    color: var(--alepo-color950);
-    background-color: var(--alepo-color200);
-    border-color: var(--alepo-color300);
     border-left: none;
+    color: var(--alepo-color1000);
+    background-color: var(--alepo-nav300);
+    border-color: var(--alepo-nav200);
+    .moon & {
+        color: var(--alepo-color0) !important
+      }
 }
 
 .pr-10px{
