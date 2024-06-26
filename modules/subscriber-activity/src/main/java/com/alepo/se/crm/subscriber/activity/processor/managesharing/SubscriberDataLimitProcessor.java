@@ -92,7 +92,8 @@ public class SubscriberDataLimitProcessor extends RequestProcessorAbstract
                 subscriber = SubscriberLocalServiceUtil.getSubscriber(GetterUtil.getLong(ctx.getValue(SUBSCRIBER_INDEX_KEY)));
             }
             logger.info("Retrieved parent subscriber with subscriber ID: " + subscriber.getSubscriberId());
-            if (ctx.containsKey(CHILD_SUBSCRIBERS_KEY) && ctx.getValue(CHILD_SUBSCRIBERS_KEY) != null)
+            if (ctx.containsKey(CHILD_SUBSCRIBERS_KEY) && ctx.getValue(CHILD_SUBSCRIBERS_KEY) != null
+                    && !StringUtils.isEmpty(ctx.getStringValue(CHILD_SUBSCRIBERS_KEY)))
             {
                 sharedLimitJSONObj = JSONFactoryUtil.createJSONObject(ctx.getStringValue(CHILD_SUBSCRIBERS_KEY));
             }
@@ -114,9 +115,7 @@ public class SubscriberDataLimitProcessor extends RequestProcessorAbstract
                         JSONObject childJson = JSONFactoryUtil.createJSONObject(sharedLimitJSONObj.getString(subscriberId));
                         String limit = childJson.getString("limit");
                         String comments = childJson.getString("comments");
-                        // TODO: compilation issue resolve
-                        ExternalAPIMethodCallFacade externalAPIMethodCallFacade = null;
-                        // new ExternalAPIMethodCallFacade("PCRF");
+                        ExternalAPIMethodCallFacade externalAPIMethodCallFacade = new ExternalAPIMethodCallFacade("PCRF");
                         DelegateContext context = new DelegateContext();
                         context.setValue(SUBSCRIBER_ID_KEY, subscriberId);
                         context.setValue(SUBSCRIBER_INDEX_KEY, String.valueOf(childSubscriber.getSubscriberIndex()));
