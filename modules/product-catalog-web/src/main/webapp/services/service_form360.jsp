@@ -13,7 +13,7 @@ position:unset !important;
 }
 </style>
 <alepo-core:div  class="customtabs">
-<alepo-core:div  id="alepo-tabs">
+<alepo-core:div  id="alepo-liferay-tabs">
 		<liferay-ui:tabs names="GENERAL,"   refresh="false" >
 			<liferay-ui:section>
 				<alepo-core:div class="card-body">
