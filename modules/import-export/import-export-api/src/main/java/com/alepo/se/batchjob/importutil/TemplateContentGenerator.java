@@ -221,6 +221,20 @@ public class TemplateContentGenerator
         return columnMap;
     }
 
+    /**
+     * Parses the insertable data from the provided column list and data to insert, converting it into a map of valid and invalid data values.
+     * This method processes each data entry, validates it against the bank types if necessary, and formats the data according to specified output formats.
+     * 
+     * The method uses the specified delimiter or comma to split the data, performs various data type checks, replaces bank names with their indices,
+     * and handles specific formatting for string, date, and integer data types.
+     * 
+     * @param columnList A string representing the list of columns, delimited by commas, which will be used to parse and validate the data.
+     * @param dataToInsert A list of strings where each string represents a row of data to be parsed and inserted.
+     * @param outputFormat An integer representing the desired output format (TXT_FORMAT or CSV_FORMAT).
+     * @return A map containing the valid data values and invalid data values if any.
+     * @throws AlepoCustomException If there is an error during parsing or validation of data.
+     * @AIGeneratedComment.
+     */
     public static Map<String, String[]> parseInsertableData(String columnList, List<String> dataToInsert, int outputFormat) throws AlepoCustomException
     {
         String[] columns = shredDataType(columnList, true).split("\\,", -1);
@@ -410,20 +424,19 @@ public class TemplateContentGenerator
         }
     }
 
-	/**
-	 * Handles the export of group data by modifying certain column values based on
-	 * the column type. This method processes the string value of a column depending
-	 * on the column name and applies specific logic for different column types: -
-	 * "AllowedAccessTypes": Converts a comma-separated list of access types into
-	 * their respective names. - Columns containing "CustomNumField": Converts the
-	 * string value to an integer representation. - "RemoteIp": Converts a numeric
-	 * IP address to its string representation.
-	 *
-	 * @param stringValue The value of the column to be processed.
-	 * @param column      The name of the column which determines the processing
-	 *                    logic to be applied.
-	 * @return The processed string value based on the column type.
-	 */
+    /**
+     * Handles the export of group-related data based on the specified column.
+     * 
+     * This method processes the given string value according to the column type:
+     * - If the column is "AllowedAccessTypes", it converts the access types into their respective names from the configuration.
+     * - If the column contains "customnumfield", it converts the string value to an integer.
+     * - If the column is "RemoteIp", it converts the IP address to its numerical representation.
+     * 
+     * @param stringValue The value to be processed.
+     * @param column The name of the column that determines the processing logic.
+     * @return The processed string value based on the column type.
+     * @AIGeneratedComment.
+     */
 	public static String handleGroupsExport(String stringValue, String column) {
 		if (column.equalsIgnoreCase("AllowedAccessTypes")) {
 			if (!stringValue.isEmpty()) {
@@ -449,15 +462,18 @@ public class TemplateContentGenerator
 		return stringValue;
 	}
 
-	/**
-	 * Handles the NAS export by converting the IP address if the column is "NasIP".
-	 * 
-	 * @param stringValue The string representation of a long integer that may
-	 *                    represent an IP address.
-	 * @param column      The name of the column that is being processed.
-	 * @return The original string value or the converted IP address string if the
-	 *         column is "NasIP".
-	 */
+    /**
+     * Handles the export of NAS-related data based on the specified column.
+     * 
+     * This method processes the given string value according to the column type:
+     * - If the column is "NasIP", it converts the IP address to its numerical representation.
+     * - For other columns, it returns the original string value.
+     * 
+     * @param stringValue The value to be processed.
+     * @param column The name of the column that determines the processing logic.
+     * @return The processed string value based on the column type.
+     * @AIGeneratedComment.
+     */
 	public static String handleNASExport(String stringValue, String column) {
 		if (column.equalsIgnoreCase("NasIP")) {
             return convertIpAddress(stringValue);
@@ -465,18 +481,18 @@ public class TemplateContentGenerator
 		return stringValue;
 	}
 
-	/**
-	 * Converts and handles the export of AAA server IP addresses.
-	 * 
-	 * @param stringValue The string representation of the value to be processed.
-	 *                    For the "Ip" column, this should be a numeric string
-	 *                    representing an IP address.
-	 * @param column      The name of the column being processed. If this is "Ip",
-	 *                    the string value will be treated as an IP address.
-	 * @return The processed string value. If the column is "Ip", returns the IP
-	 *         address in dotted-decimal notation; otherwise, returns the original
-	 *         string value.
-	 */
+    /**
+     * Handles the export of AAA server-related data based on the specified column.
+     * 
+     * This method processes the given string value according to the column type:
+     * - If the column is "Ip", it converts the IP address to its numerical representation.
+     * - For other columns, it returns the original string value.
+     * 
+     * @param stringValue The value to be processed.
+     * @param column The name of the column that determines the processing logic.
+     * @return The processed string value based on the column type.
+     * @AIGeneratedComment.
+     */
 	public static String handleAAAServersExport(String stringValue, String column) {
 		if (column.equalsIgnoreCase("Ip")) {
             return convertIpAddress(stringValue);
@@ -484,19 +500,18 @@ public class TemplateContentGenerator
 		return stringValue;
 	}
 
-	/**
-	 * Handles the export of IP pool values by converting long integer
-	 * representations of IP addresses to their corresponding string format for
-	 * specified columns.
-	 * 
-	 * @param stringValue The string representation of the long integer IP address
-	 *                    to be converted.
-	 * @param column      The column name indicating whether the conversion should
-	 *                    be applied. Supported columns are "StartIP", "EndIp", and
-	 *                    "DefaultGateway".
-	 * @return The string value of the IP address if the column matches the
-	 *         specified names, otherwise the original stringValue.
-	 */
+    /**
+     * Handles the export of IP pool-related data based on the specified column.
+     * 
+     * This method processes the given string value according to the column type:
+     * - If the column is "START_IP", "END_IP", or "DEFAULT_GATEWAY", it converts the IP address to its numerical representation.
+     * - For other columns, it returns the original string value.
+     * 
+     * @param stringValue The value to be processed.
+     * @param column The name of the column that determines the processing logic.
+     * @return The processed string value based on the column type.
+     * @AIGeneratedComment.
+     */
 	public static String handleIpPoolsExport(String stringValue, String column) {
 		if (column.equalsIgnoreCase(START_IP) || column.equalsIgnoreCase(END_IP)
 				|| column.equalsIgnoreCase(DEFAULT_GATEWAY)) {

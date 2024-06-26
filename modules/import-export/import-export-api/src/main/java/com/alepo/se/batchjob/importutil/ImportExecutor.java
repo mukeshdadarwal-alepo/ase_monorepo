@@ -90,6 +90,7 @@ public class ImportExecutor implements Runnable
             String IsOperationLimitNotConsider =  GetterUtil.getString(ConfUtil.get("SkipLimitRestrictionForBatchImport"), "true");
             DelegateContext ctx = new DelegateContext(StringPoolExt.SOURCE_IMPORT);
             ctx.setOperationCode(command_);
+            // Sets the context value to indicate that the import operation is in progress.
             ctx.setValue("isImport", true);
             List<String> importHeader = importProcessor_.getImportHeader();
             for (int index = 0; index < importData_.length; index++)
