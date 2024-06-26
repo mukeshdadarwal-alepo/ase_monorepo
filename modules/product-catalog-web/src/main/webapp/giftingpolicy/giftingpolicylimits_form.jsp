@@ -136,16 +136,12 @@
 	
         <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
             <%if(recordId == 0L){%>
-            <button type="submit" id="save-button"  dependson="save">
-                <i class="fa-solid fa-plus btn-icon"></i><liferay-ui:message key="SAVE" />
-            </button>
+				<alepo-core:submit id="save-button" languageKey="SAVE"  dependson="save" iconClass="fa-solid fa-plus btn-icon"/>
            <button type="button" id="reset-button" onclick="resetForm('alepo-giftingpolicylimit-fm');">
                <i class="fa-solid fa- fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
            </button>
             <%}else{%>
-           <button type="submit" id="update-button" class="btn btn-primary" dependson="update">
-               <i class="fa-solid fa-pencil btn-icon"></i><liferay-ui:message key="UPDATE" />
-           </button>
+				<alepo-core:submit id="update-button" class="" languageKey="UPDATE" iconClass="fa-solid fa-pencil btn-icon"  dependson="update"/>
             <%}%>
             <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);">
                 <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />

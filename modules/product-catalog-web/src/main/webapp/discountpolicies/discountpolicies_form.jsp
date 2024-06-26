@@ -305,14 +305,9 @@ $("#reset-button").click(function(){
 	      </alepo-core:div>
         </div>
         <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-            <button type="submit" id="save-button" onclick="return validateDiscountPolicy(this);" dependson="save">
-              <i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="SAVE"/>
-            </button>
-            <button type="button" id="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET"/>
-            </button>
-			<button type="button" class="cancel-button" onclick="renderStringUrl();">
-              <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL"/>
-            </button>
+			<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validateDiscountPolicy(this);" dependson="save" class="fa-solid fa-plus btn-icon"/>
+            <alepo-core:button id="reset-button" languageKey="RESET" class="fa-solid fa-arrows-rotate btn-outline-icon"/>
+			<alepo-core:button class="cancel-button"  languageKey="CANCEL" class="fa-solid fa-xmark btn-outline-icon" onclick="renderStringUrl();"/>
         </alepo-core:div>
 </form>
 </alepo-core:div>

@@ -364,15 +364,11 @@
 				
 		</alepo-core:div>	 
 		<div class="actions alepo-card-footer p-3 mx-2">
-            <button type="submit" id="update-button" dependson="save">
-                <i class="fa fa-pencil btn-icon"></i><liferay-ui:message key="UPDATE" />
-            </button>
+			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="save" iconClass="fa-solid fa-pencil btn-icon" />
             <button type="reset" id="reset-button">
                 <i class="fa fa-pencil btn-outline-icon"></i> <liferay-ui:message key="RESET" />
             </button>
-			<button type="button" id="cancel-button"onclick="back()">
-                <i class="fa fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
-            </button>
+			<alepo-core:button  id="cancel-button" class="cancel"  languageKey="CANCEL"  onClick="back()" iconClass="fa-solid fa-xmark btn-outline-icon" /> 
         </div>
 </form>
 </alepo-core:div>

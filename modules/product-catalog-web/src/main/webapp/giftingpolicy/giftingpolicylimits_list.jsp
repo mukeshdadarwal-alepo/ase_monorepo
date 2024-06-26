@@ -118,8 +118,6 @@
 		return row['MINIMUMTRANSACTIONVALUE'] == 0.0?'NA':row['MINIMUMTRANSACTIONVALUE']
 	</fnrender>
 	<actionHTML>
-    	<button type="button" id="add-button" class="add-button float-right" onclick="CreditTransferLimits_addRecord();">
-            <i class="fa-solid fa-plus btn-icon"></i><liferay-ui:message key="CreditTransferLimits_ADD" />
-        </button>
+    	<alepo-core:button id="add-button" class="add-button float-right" languageKey="CreditTransferLimits_ADD" iconClass="fa-solid fa-plus btn-icon" onClick="CreditTransferLimits_addRecord();"/>
     </actionHTML>
 </alepo-datatable:datatable>
