@@ -474,9 +474,7 @@ var cashBackEle;
 				<%
 					}
 				%>
-				<button type="button" class="cancel-button" onclick="renderURLfun();">
-                  <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL"/>
-                </button>
+				<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="renderURLfun();" iconClass="fa-solid fa-xmark btn-outline-icon"/>
 			</alepo-core:div>
 
 	
