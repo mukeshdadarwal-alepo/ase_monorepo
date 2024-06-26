@@ -174,7 +174,7 @@ function changeUrlToExport(){
 			<div class="row">
 				<label><liferay-ui:message key="QUERY_TYPE"/></label>
 				<%
-				int queryTypeValue = exportTemplate.getQueryType();
+					int queryTypeValue = exportTemplate.getQueryType();
 				%>
 				<input type="radio" name="<portlet:namespace/>queryType" value="0" <%=queryTypeValue == 0?"checked":"" %>   /> Build Query&nbsp;
 				<input type="radio" name="<portlet:namespace/>queryType" value="1" <%=queryTypeValue == 1?"checked":"" %>  /> Custom Query	

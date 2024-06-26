@@ -103,14 +103,14 @@ jQuery(document).ready(function() {
 	});
 
 	$("select[name='<portlet:namespace/>queryId']").change(function() {
-            var selectedQuery = $(this).val();
+		var selectedQuery = $(this).val();
 
-            if(selectedQuery) {
-                $("#save-button").removeAttr("disabled");
-            } else {
-                $("#save-button").attr("disabled", "disabled");
-            }
-        });
+		if(selectedQuery) {
+			$("#save-button").removeAttr("disabled");
+		} else {
+			$("#save-button").attr("disabled", "disabled");
+		}
+	});
 
     $("select[name='<portlet:namespace/>queryId']").trigger('change');
 
@@ -193,7 +193,7 @@ jQuery(document).ready(function() {
 	document.getElementById('radioButtonWithCondition').addEventListener('change', toggleQueryFieldset);
     document.getElementById('radioButtonAlwaysSend').addEventListener('change', toggleQueryFieldset);
 	toggleQueryFieldset();
-	// checkWhereClauseAndQueryId();
+	checkWhereClauseAndQueryId();
 
 	$('input[name="<portlet:namespace/>queryType"]:checked').trigger('change');
 
@@ -203,7 +203,7 @@ jQuery(document).ready(function() {
 		if(outputFormat === '0') {
 			$('input[name="<portlet:namespace/>queryType"][value="0"]').prop('checked', true);
 			const dropdown = document.getElementById('table-list');
-        	const selectedValues = Array.from(dropdown.options).filter(option => option.selected && option.value);
+			const selectedValues = Array.from(dropdown.options).filter(option => option.selected && option.value);
 
 			if (selectedValues.length > 0) {
 				$("#save-button").removeAttr("disabled");
@@ -224,7 +224,7 @@ jQuery(document).ready(function() {
 		if(queryType === '0') { 
 			$('input[name="<portlet:namespace/>outputFormat"][value="0"]').prop('checked', true);
 			const dropdown = document.getElementById('table-list');
-        	const selectedValues = Array.from(dropdown.options).filter(option => option.selected && option.value);
+			const selectedValues = Array.from(dropdown.options).filter(option => option.selected && option.value);
 
 			if (selectedValues.length > 0) {
 				$("#save-button").removeAttr("disabled");
@@ -237,8 +237,6 @@ jQuery(document).ready(function() {
 			checkWhereClauseAndQueryId();
 		}
 	});
-
-
 });
 jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-managetemplates-form', true, true);
@@ -548,17 +546,17 @@ function onSuccessExecute(data){
 							</div>
 							<div class="row">
 								<select id="table-list" name="<portlet:namespace/>tplTables" size="8" style="width: 265px;height: 150px;" multiple="multiple">
-							<option value="">Select Table</option>
-							<%
-								for (Iterator iterator = tableName.iterator(); iterator.hasNext();)
-								{
-									String tableNameValue = (String) iterator.next();
-							%>
-								<option value="<%=tableNameValue%>"><%=tableNameValue%></option>
-							<%
-								}
-							%>
-							</select>
+									<option value="">Select Table</option>
+									<%
+										for (Iterator iterator = tableName.iterator(); iterator.hasNext();)
+										{
+											String tableNameValue = (String) iterator.next();
+									%>
+										<option value="<%=tableNameValue%>"><%=tableNameValue%></option>
+									<%
+										}
+									%>
+								</select>
 							</div>
 						</div>	
 						<div class="col-md-3 pb-2">
@@ -567,7 +565,7 @@ function onSuccessExecute(data){
 							</div>
 							<div class="row">
 								<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" style="width: 265px;height: 150px;" multiple="multiple">
-							</select>
+								</select>
 							</div>
 						</div>
 						<div class="col-md-2 pb-2">

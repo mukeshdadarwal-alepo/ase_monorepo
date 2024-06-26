@@ -117,7 +117,7 @@ public class QueryBuilderAction extends GenericCRUDPortlet
 				try {
 					return super.processSpecific(req, url, entity);
 				} catch (Exception e) {
-					e.printStackTrace();
+					logger.error("Error occurred: "+ e.getMessage());
 				}
 			}
 		}
@@ -164,8 +164,10 @@ public class QueryBuilderAction extends GenericCRUDPortlet
 			extension = ".txt";
 		}
 
-		File f = new File(ASE_HOME + File.separator + "Exportdata" + File.separator + fileName.replaceAll(",", "_")
-				+ "_" + format.format(new Date()) + extension);
+		StringBuilder fileNameBuilder = new StringBuilder();
+		fileNameBuilder.append(ASE_HOME).append(File.separator).append("Exportdata").append(File.separator)
+			.append(fileName.replaceAll(",", "_")).append("_").append(format.format(new Date())).append(extension);
+		File f = new File(fileNameBuilder.toString());
 		logger.info("Exported File Location  : " + f.getAbsoluteFile());
 		boolean skipWrittingHeaders = GetterUtil.getBoolean(ConfUtil.get("tpl.file.skipheaders"));
 		if (!skipWrittingHeaders) {
@@ -180,7 +182,7 @@ public class QueryBuilderAction extends GenericCRUDPortlet
 			}
 
 			catch (Exception e) {
-				e.printStackTrace();
+				logger.error("Error occurred: "+ e.getMessage());
 			}
 		}
 		int count = 0;

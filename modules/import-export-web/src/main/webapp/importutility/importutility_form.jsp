@@ -56,22 +56,22 @@
    var postimportOperations = JSON.parse('<%= jsonStringPostimportOperations %>');
 
     function updatePostImportOperation() {
-      var commandNameSelect = document
+      var commandNameDropdown = document
           .querySelector('[name="<portlet:namespace/>commandName"]');
-      var postImportOperationSelect = document
+      var postImportOperationDropdown = document
           .getElementById('postImportOperation');
 
-      postImportOperationSelect.innerHTML = '<option value=""><liferay-ui:message key="None"/></option>';
+      postImportOperationDropdown.innerHTML = '<option value=""><liferay-ui:message key="None"/></option>';
 
-      var selectedCommand = commandNameSelect.value;
+      var selectedCommand = commandNameDropdown.value;
       var relatedValue = postimportOperations[selectedCommand];
       if (relatedValue) {
-        postImportOperationSelect.innerHTML = '';
+        postImportOperationDropdown.innerHTML = '';
         var optionElement = document.createElement('option');
         optionElement.value = relatedValue;
         optionElement.textContent = relatedValue;
         optionElement.selected = true;
-        postImportOperationSelect.appendChild(optionElement);
+        postImportOperationDropdown.appendChild(optionElement);
       }
     }
 
@@ -88,9 +88,11 @@
           const regex = /^\s*@\s*(?:[^\s@]+\s*@\s*)(?:\|\s*@\s*[^\s@]+\s*@\s*)*$/;
 
           if (!regex.test(firstLine)) {
-              document.getElementById('error-message').innerHTML = '<span style="color: red;">Invalid file format. The header does not match the expected format.</span>';
+              var errorMessage = document.getElementById('error-message');
+              errorMessage.textContent = 'Invalid file format. The header does not match the expected format.';
+              errorMessage.style.color = 'red';
           } else {
-              document.getElementById('error-message').innerHTML = '';
+              document.getElementById('error-message').textContent = '';
           }
       };
       reader.readAsText(file);
