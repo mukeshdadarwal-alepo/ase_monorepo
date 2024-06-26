@@ -8,18 +8,9 @@
 	BatchImportHelper.getInstance().cancelImportsPendingInShutdown();
 
 %>
-<!-- //TODO: Multiple jQuery references to be removed -->
-<script>
 
-var oldJQuery = jQuery.noConflict();
-</script>
-<script src="<%=ctxPath %>/js/jquery.js"></script>
-<script src="<%=ctxPath %>/js/ajaxFormUpload.js"></script>
 <script src="<%=ctxPath %>/js/script.js"></script>
-<script>
-var jqnew = jQuery.noConflict();
-$ = jQuery = oldJQuery;
-</script>
+
 <style>
 	.progress { position:relative; width:400px; border: 1px solid #ddd; padding: 1px; border-radius: 3px; float:left;}
 	.bar { background-color: #B4F5B4; width:0%; height:20px; border-radius: 3px; }

@@ -1,10 +1,10 @@
 function makeAjaxSubmitUpload(formId, doFormReset, extendSuccessAction){
 	var actionHTMLUpload;
-	var bar = jqnew('.bar');
-	var percent = jqnew('.percent');
-	var status = jqnew('#status');
+	var bar = $('.bar');
+	var percent = $('.percent');
+	var status = $('#status');
 	
-	jqnew('#' + formId).ajaxForm({
+	$('#' + formId).ajaxForm({
 		dataType: 'json',	
 		beforeSubmit: function(){
 			$('.response').remove();
