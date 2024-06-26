@@ -230,7 +230,7 @@ jQuery(document).ready(function() {
 				<%}else{ %>
 					<alepo-core:submit id="update-button" onclick="setCrLimitToken_GlCode()" class="submitbutton" languageKey='UPDATE' dependson="update"iconClass="fa-solid fa-pencil btn-icon"/>
 				<%} %>				
-				<button type="button" class="cancel-button" onclick="navigateToListPage()"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL"/></button>
+				<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListPage()" iconClass="fa-solid fa-xmark btn-outline-icon"/>
             </div>
         </form>
     </div>

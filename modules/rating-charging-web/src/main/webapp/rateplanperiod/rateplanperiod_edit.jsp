@@ -993,11 +993,18 @@
 		
 	    <div class="actions alepo-card-footer p-3 mx-2">
 	 	<%if("cloneRatePlanPeriod".equals(modeCMD)){ %>
-			<input id="save-button" type="submit" value="<liferay-ui:message key="SAVE" />" onclick="return frmSubmitCheckEdit(); chkSelectedBanksRPPEdit();"/>
+			<button type="submit" id="save-button" onclick="return frmSubmitCheckEdit(); chkSelectedBanksRPPEdit();">
+				<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key='SAVE' />
+			</button>			
 		<%}else{ %>
-			<input id="save-button" type="submit" value="<liferay-ui:message key="UPDATE" />" onclick="return frmSubmitCheckEdit(); chkSelectedBanksRPPEdit();"/>
+			<button type="submit" id="save-button" onclick="return frmSubmitCheckEdit(); chkSelectedBanksRPPEdit();" class="save-button">
+				<i class="fa-solid fa-pencil btn-icon"></i> <liferay-ui:message key='UPDATE' />
+			</button>			
 		<%} %>	
-		<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />"  onclick="Liferay.Popup.close(this);"/>		
+		<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);" class="cancel-button">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key='CANCEL' />
+		</button>
+			
 		</div>
 </form>
 </alepo-core:div>
