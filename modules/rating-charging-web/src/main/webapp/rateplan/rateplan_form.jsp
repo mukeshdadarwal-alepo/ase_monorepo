@@ -600,9 +600,9 @@
                 </alepo-core:div>
             </div>
             <div class="actions alepo-card-footer p-3 mx-2">
-                <button type="submit" id="save-button" onclick="return chkSelectedBanks();" dependson="save"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="SAVE"/></button>	
-				<button type="button" id="reset-button" onclick="resetRatePlanForm()"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET"/></button>
-				<button type="button" id="cancel-button" class="cancel-button" onclick="goRatePlanListPage()"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL"/></button>
+				<alepo-core:submit id="save-button" onclick="return chkSelectedBanks();" languageKey="SAVE" dependson="save" iconClass="fa-solid fa-plus btn--icon"/>	
+				<alepo-core:button id="reset-button" onclick="resetRatePlanForm()" languageKey="RESET" iconClass="fa-solid fa-arrows-rotate btn-outline-icon"/>
+				<alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" onclick="goRatePlanListPage()" iconClass="fa-solid fa-xmark btn-outline-icon" /> 
             </div>
         </form>
 </div>

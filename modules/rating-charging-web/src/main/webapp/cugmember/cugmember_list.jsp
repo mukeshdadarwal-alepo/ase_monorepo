@@ -58,13 +58,9 @@
 	
 	<actionHTML>
 		<% if(mode.equals("form")){%>		
-		 	<button type="button" id="add-button" class="add-button float-right" onclick="addNameToUrl();" disabled dependson="add-cugmember-button">
-              <i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="CUGMEMBER_ADD_CUGMEMBER"/>
-            </button>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="CUGMEMBER_ADD_CUGMEMBER" onClick="addNameToUrl();"  disabled="disabled" iconClass="fa-solid fa-plus btn-icon" dependson="add-cugmember-button"></alepo-core:button>
 		<%}else{%>
-		     <button type="button" id="add-button" class="add-button float-right" onclick="addNameToUrl();" dependson="add-cugmember-button">
-               <i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="CUGMEMBER_ADD_CUGMEMBER"/>
-             </button>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="CUGMEMBER_ADD_CUGMEMBER" onClick="addNameToUrl();" iconClass="fa-solid fa-plus btn-icon" dependson="add-cugmember-button"></alepo-core:button>
 		<%} %>
 		 <button type="button" class="delete-button oTableCugMember_delete-button float-right" onclick="javascript:confirmDelRecords('delmultiple', '<%=deleteCugMembersURL.toString()%>', oTableCugMember,'','','json','deleteItem1','');" style="display: none;">
            <i class="fa-regular fa-trash-can btn-icon"></i> <liferay-ui:message key="CUGMEMBER_DELETE_CUGMEMBER"/>

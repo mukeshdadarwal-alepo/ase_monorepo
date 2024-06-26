@@ -50,18 +50,16 @@
             </div>
             <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
                 <c:if test="${recId == 0}">
-                    <button type="submit" id="save-button" dependson="save-voiceratenames-button"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="SAVE"/></button>
-                    <button type="reset" id="reset-button" class="reset-button" onclick="resetForm('alepo-zoneratenames-fm')"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET"/>
+                    <alepo-core:submit id="save-button" languageKey="SAVE" iconClass="fa-solid fa-plus btn-icon" dependson="save-voiceratenames-button"></alepo-core:submit>
+                    <alepo-core:button  id="reset-button" type="reset" class="reset-button" languageKey="RESET" iconClass="fa-solid fa-arrows-rotate btn-outline-icon" onClick="resetForm(\"alepo-zoneratenames-fm\")"/>
                     </button>
                 </c:if>
                 <c:if test="${recId != 0}">
-                    <button type="submit" id="update-button" class="voiceRateUpdate" dependson="update-voiceratenames-button"><i class="fa-solid fa-pencil btn-icon"></i> <alepo-core:message key="UPDATE"/>
-                    </button>
+                    <alepo-core:submit id="update-button" languageKey="UPDATE" class="voiceRateUpdate" dependson="update-voiceratenames-button" iconClass="fa-solid fa-pencil btn-icon/>
                     <button type="button" id="close" class="cancel-button" onclick="Liferay.Popup.close(this);" style="display:none;"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL" />
                     </button>
                 </c:if>
-                <button type="button" id="cancel-button" class="cancel-button voiceRateback" onclick="goToAddVoiceRatesPage()"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL"/>
-                </button>
+                <alepo-core:button id="cancel-button" class="cancel-button voiceRateback" languageKey="CANCEL"  iconClass="fa-solid fa-xmark btn-icon" onClick="goToAddVoiceRatesPage()"/>
             </alepo-core:div>
         </form>
 </div>

@@ -171,12 +171,9 @@
 		return checkBox;
 	</fnrender>
 	<actionHTML>
-		<button type="button" id="add-voiceratename" class="add-button float-right" onclick="goToAddZoneRateName()" dependson="add-voiceratename"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="ZONERATENAMES_ADD_ZONE_RATE_NAMES"/>
-		</button>
-		<button type="button" id="add-voicerate" class="add-button float-right" onclick="goToAddZoneRate()" dependson="add-voicerate"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="ZONERATES_ADD"/>
-		</button>
-		<button type="button" id="delete-voiceratename" class="delete-button delete-voiceratename oTableZoneRates_delete-button float-right" onclick="deleteZoneRateName()" style="width:170px;display:none;" dependson="delete-voiceratename"><i class="fa-solid fa-trash-can btn-icon"></i> <alepo-core:message key="ZONERATENAMES_DELETE_ZONE_RATE_NAMES"/>
-		</button>
+		<alepo-core:button  id="add-voiceratename" class="add-button float-right" languageKey="ZONERATENAMES_ADD_ZONE_RATE_NAMES" onClick="goToAddZoneRateName()" iconClass="fa-solid fa-plus btn-icon" dependson="add-voiceratename"/>
+		<alepo-core:button  id="add-voicerate" class="add-button float-right" languageKey="ZONERATES_ADD" onClick="goToAddZoneRate()" iconClass="fa-solid fa-plus btn-icon" dependson="add-voicerate"/>
+		<alepo-core:button  id="delete-voiceratename" class="delete-button delete-voiceratename oTableZoneRates_delete-button float-right" onClick="deleteZoneRateName()" iconClass="fa-solid fa-trash-can btn-icon" languageKey="ZONERATENAMES_DELETE_ZONE_RATE_NAMES" style="width:150px;display:none;" dependson="delete-voiceratename"/>
 		<alepo-core:span >
 		<button type="button" id="block-button" class="delete-button oTableZoneRates_delete-button float-right" style="display:none;" onclick="javascript:confirmDelRecords('delmultiple',getActionURL(2),oTableZoneRates,'#oTableZoneRates-table','Are you sure you want to Block selected Voice Rates?','json','deleteItem1','check');"><i class="fa-solid fa-ban btn-icon"></i> <liferay-ui:message key="ZONERATE_BLOCK"/>
 	    </button>
