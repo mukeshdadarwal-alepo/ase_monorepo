@@ -33,7 +33,14 @@
 
             <li class="nav-item ${item_dropdown_css} ${nav_item_css_class}" id="layout_${nav_item.getLayoutId()}">
                 <a class="nav-link" href="${nav_URL}" ${nav_item.getTarget()} >
-                    <span><@liferay_theme["layout-icon"] layout=nav_item_layout /> ${nav_item.getName()} </span>
+                    <span><@liferay_theme["layout-icon"] layout=nav_item_layout />
+                    <span><@liferay_theme["layout-icon"] layout=nav_item_layout />
+                    <#if nav_URL?contains("/home")>
+                        <i class="fa-solid fa-house"></i>
+                    <#else>
+                        ${nav_item.getName()}
+                    </#if>
+                    </span>
                 </a>
 
                 <#if nav_item.hasChildren()>
@@ -61,7 +68,7 @@
                         </#if>
 
                         <li class="${nav_child_item_dropdown_css} ${nav_child_css_class}" id="layout_${nav_child.getLayoutId()}">
-                            <a class="dropdown-item" href="${nav_child.getURL()}" ${nav_child.getTarget()}>${nav_child.getName()}<span class="float-right">${nav_child.hasChildren()?string('<i class="fa-solid fa-caret-down fa-xs"></i>', '')}</span></a>
+                            <a class="dropdown-item" href="${nav_child.getURL()}" ${nav_child.getTarget()}>${nav_child.getName()}<span class="float-right">${nav_child.hasChildren()?string('<i class="fa-solid fa-angle-right fa-xs"></i>', '')}</span></a>
 
                             <#if nav_child.hasChildren()>
                                 <ul class="dropdown-menu <#if nav_item?index gte 5>dropdown-menu-left</#if>" aria-labelledby="layout_${nav_child.getLayoutId()}">
@@ -87,7 +94,7 @@
                                         </#if>
 
                                         <li class="${nav_level1_child_item_dropdown_css} ${nav_level1_child_css_class}" id="layout_${nav_level1_child.getLayoutId()}">
-                                            <a class="dropdown-item" href="${nav_level1_child.getURL()}" ${nav_level1_child.getTarget()}>${nav_level1_child.getName()} <span class="float-right">${nav_level1_child.hasChildren()?string('<i class="fa-solid fa-caret-right fa-xs"></i>', '')}</span></a>
+                                            <a class="dropdown-item" href="${nav_level1_child.getURL()}" ${nav_level1_child.getTarget()}>${nav_level1_child.getName()} <span class="float-right">${nav_level1_child.hasChildren()?string('<i class="fa-solid fa-angle-right fa-xs"></i>', '')}</span></a>
 
                                             <#if nav_level1_child.hasChildren()>
                                                 <ul class="dropdown-menu <#if nav_item?index gte 5>dropdown-menu-left</#if>" aria-labelledby="layout_${nav_level1_child.getLayoutId()}">
