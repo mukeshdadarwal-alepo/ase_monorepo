@@ -91,10 +91,6 @@ public class ButtonTagHandler extends AlepoBodyTagSupport implements DynamicAttr
             {
                 dependson = "";
             }
-            if (iconClass == null)
-            {
-                iconClass = "";
-            }
             String fixedAttr = rolebasedAccess.getDisplay(dependson);
             fixedAttr = fixedAttr + " " + rolebasedAccess.getDisabled(dependson);
             for (Entry<String, Object> tagAttribute : tagAttributes.entrySet())
