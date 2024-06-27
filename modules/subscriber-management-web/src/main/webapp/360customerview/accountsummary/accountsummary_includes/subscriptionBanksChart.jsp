@@ -47,7 +47,7 @@ function getBanksByCategory(bankCategory) {
                         var usageWithUnit = addSpaceToCurrency(data.usageWithUnit);
                         var validityDate = '' + data.validityDate;
                         var creditLimitStringWithSpace = addSpaceToCurrency(data.creditLimitString);
-
+                        var creditLimitUsedWithSpace = addSpaceToCurrency(data.creditLimitUsed);
                         html += '<div class="banks"><div class="row pb-2">';
                         html += '<div class="col-md-12 main-text ">';
                         html += '' + data.bankName + '';
@@ -97,7 +97,7 @@ function getBanksByCategory(bankCategory) {
                         html += '            <label class="font-small gray-text">Used Credit Limit</label>';
                         html += '        </div>';
                         html += '        <div class="row font-big">';
-                        html +=              data.creditLimitUsed;
+                        html +=              creditLimitUsedWithSpace;
                         html += '        </div>';
                         html += '    </div>';
                         html += '</div></div>';
