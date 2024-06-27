@@ -1062,8 +1062,10 @@
                 <input type="hidden" name="<portlet:namespace/>gatewayIndex" value="<%=pgconfig.getGatewayIndex() %>" />
                 <input type="hidden" name="<portlet:namespace/>uniqueCheckColumns" value="gatewayName" /> 
                 <div class="actions alepo-card-footer p-3 mx-2">
-                    <input type="submit" class="save-button"  value="<liferay-ui:message key="SAVE"/>"  onclick="commitData()"/>    
-                    <input id="cancel-button" type="button" class="cancel" onclick="back()" value="<liferay-ui:message key="BACK" />" /> 
+                    <button type="submit" class="save-button" onclick="commitData()"><i class="fa-solid fa-plus btn-icon"></i><liferay-ui:message key="SAVE"/>
+					</button>    
+                    <button id="cancel-button" type="button" class="cancel" onclick="back()"><i class="fa-solid fa-arrow-left btn-outline-icon"></i><liferay-ui:message key="BACK"/>
+					</button> 
                 </div>
             </div>
     </form>
