@@ -25,6 +25,7 @@
         <portlet id="emailportlet"/>
         <portlet id="changeproductnow"/>
         <portlet id="addonservices"/>
+        <portlet id="dashboardsearch"/>
     </category>
     <category name="TABLEAU">
 		<portlet id="tableauportlet" />

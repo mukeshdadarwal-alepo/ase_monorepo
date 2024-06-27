@@ -64,7 +64,7 @@
 <alepo-core:div class="card customtabs">
 		<alepo-core:div class="user-card-body">
 			<alepo-core:div id="alepo-tabs" class="px-0">
-				<ul class="px-2 pt-2">
+				<ul class="">
 					<%
 					List<CustomerViewTab> tabs = CustomerViewTabLocalServiceUtil.getCustomerViewTabs(0, 20);
 					Map<String,Integer> tabsMap = new HashMap<String,Integer>();

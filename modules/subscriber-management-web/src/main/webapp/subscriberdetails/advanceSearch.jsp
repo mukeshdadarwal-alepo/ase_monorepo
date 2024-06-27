@@ -423,18 +423,32 @@
 							<alepo-core:div class="col-md-4 pb-2" style="padding-left: 2em;">
 								<label><liferay-ui:message key="COUNTRY" /></label><br/>
 									<alepo-core:div class="row">
-										<select name="<portlet:namespace/>country" style="min-width: 50%; max-width: 100%" id="<portlet:namespace/>country">
-									       <option value="">-- Select --</option>       
-									    </select>
-										<input type="hidden" name="table.userDetails.country" id="countryValue"  size="16" class="search"  searchCondition="country" /> 
+												<alepo-core:div class="row input-group">
+													<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
+														<select id="country" class="customer-search-input-group">
+															<option value="eq">Is</option>
+														</select>
+													</alepo-core:div>	
+													<select name="<portlet:namespace/>country" class="bdr-right" style="min-width: 50%; max-width: 100%" id="<portlet:namespace/>country">
+												       <option value="">-- Select --</option>       
+												    </select>
+													<input type="hidden" name="table.userDetails.country" id="countryValue"  size="16" class="search"  searchCondition="country" /> 
+												</alepo-core:div>
 									</alepo-core:div>
 							</alepo-core:div>
 
 							<alepo-core:div class="col-md-4 pb-2">
 								<label><liferay-ui:message key="STATE" /></label><br/>
 								<alepo-core:div class="row">
-									<select id="<portlet:namespace/>state" style="min-width: 50%; max-width: 100%"  name="<portlet:namespace/>state"></select>
-									<input type="hidden" name="table.userDetails.state" id="stateValue"  size="16" class="search countryName"  searchCondition="state" />
+												<alepo-core:div class="row input-group">
+													<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
+														<select id="state" class="customer-search-input-group">
+															<option value="eq">Is</option>
+														</select>
+													</alepo-core:div>	
+													<select id="<portlet:namespace/>state" class="bdr-right" style="min-width: 50%; max-width: 100%"  name="<portlet:namespace/>state"></select>
+													<input type="hidden" name="table.userDetails.state" id="stateValue"  size="16" class="search countryName"  searchCondition="state" />
+												</alepo-core:div>
 								</alepo-core:div>					
 							</alepo-core:div>
 							<alepo-core:div class="col-md-4 pb-2">

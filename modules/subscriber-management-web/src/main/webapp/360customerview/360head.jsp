@@ -18,16 +18,6 @@ request.setAttribute("dir", dir);
 	downloadPhotoURL.setParameter("downloadRequest", "downloadRequest");
 	UserDocuments userDocuments=UserDocumentsLocalServiceUtil.getSubscriberPic(subscriberObj.getSubscriberIndex());
 %>
-
-<style>
-.profile-pic{
-    padding: 10px;
-	width:65px;
-	height:65px; 
-	border-radius: 100px;
-	background-size: cover;
-}
-</style>
 <liferay-portlet:renderURL windowState="pop_up" varImpl="uploadPhoto">
 				<portlet:param name="mvcPath" value="/userdocuments/userdocuments_form.jsp" />
 				<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
@@ -38,7 +28,7 @@ request.setAttribute("dir", dir);
 
 
 <div class="container-fluid px-0">
-    <div class="user-profile-card my-2">
+    <div class="user-profile-card mb-3">
         <div class="row">
             <div class="col-6" id="header_profile_pic" dependson="profile_pic">
                 <div class="row">

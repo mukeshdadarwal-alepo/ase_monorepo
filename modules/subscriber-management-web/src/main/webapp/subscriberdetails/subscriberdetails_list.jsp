@@ -287,7 +287,7 @@ $(document).ready(function() {
 		if(withoutAnchor != null){
 			return url;
 		}			
-		return '<a href="' + url + '"><i class="fa-solid fa-pen pr-1"></i>' + userId + '</a>'
+		return '<a href="' + url + '">' + userId + '</a>'
 	}
 
 	
@@ -313,15 +313,17 @@ $(document).ready(function() {
 		$('#oTableCustomerDetails-table tbody').on('click', 'td.dt-control', function() {
 			var tr = $(this).closest('tr');
 			var row = oTableCustomerDetails.row(tr);
-
+             var icon = $(this).find('i');
 			if (row.child.isShown()) {
 				// This row is already open - close it
 				row.child.hide();
 				tr.removeClass('shown');
+				icon.removeClass('fa-angle-up').addClass('fa-angle-down'); // Change icon back to down
 			} else {
 				// Open this row
 				row.child(getTable(row.data())).show();
 				tr.addClass('shown');
+				icon.removeClass('fa-angle-down').addClass('fa-angle-up'); // Change icon to up
 				loadDataTable(row.data());
 			}
 		});
@@ -732,17 +734,16 @@ $(document).ready(function() {
     	
 
 		<actionHTML>
-			<input id="add-button" class="add-button float-right oTableBillingPolicy-list_addbutton btn btn-primary" type="button" value="<liferay-ui:message key="Add"/>" onClick="location.href='<%=addURLwizard.toString()%>'" />
-			<input id="delete-button" class="delete-button oTableInventory_delete-button float-right" type="Button" value="<liferay-ui:message key="DELETE"/>"
-				onClick="return checkMBRUser();" style="display: none;" />
+			<button type="button" id="add-button" class="add-button float-right oTableBillingPolicy-list_addbutton btn btn-primary" onclick="location.href='<%=addURLwizard.toString()%>'"><i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="Add"/></button>
+			<button type="button" id="delete-button" class="delete-button oTableInventory_delete-button float-right" onclick="return checkMBRUser();" style="display: none;"><i class="fa-regular fa-trash-can btn-icon"></i> <liferay-ui:message key="DELETE"/></button>
 			
-			<input class="sms-button view-button float-right" type="button" value="<liferay-ui:message key="SEND_INDIVIDUAL_SMS"/>" onClick="return sendIndividualSMS()" style="display:none"/>
-			<input class="email-button view-button float-right" type="button" value="<liferay-ui:message key="SEND_INDIVIDUAL_EMAIL"/>" onClick="return sendIndividualEmail()" style="display:none"/>
-			<input class="sms-button view-button float-right" id="whatsapp-button" type="Button" value="<liferay-ui:message key="WHATSAPP_TO_CUSTOMER"/>" onClick="return whatsappToSubscriber();" style="display:none"/>
-			<input class="add-subscription-button view-button float-right" type="Button" value="<liferay-ui:message key="ADD_SUBSCRIPTION"/>" onClick="return addSubscription();" style="display:none"/>
-			<input class="sms-button view-button float-right" id="subscribertag-button-button" type="Button" value="<liferay-ui:message key="UPDATE_SUBSCRIBER_TAG"/>" onClick="return bulkUpdateSubscribertags();" style="display:none"/>
+			<button type="button" class="sms-button view-button float-right" onclick="return sendIndividualSMS()" style="display:none"><i class="fa-solid fa-comment-sms btn-outline-icon"></i> <liferay-ui:message key="SEND_INDIVIDUAL_SMS"/></button>
+			<button type="button" class="email-button view-button float-right" onclick="return sendIndividualEmail()" style="display:none"><i class="fa-regular fa-envelope btn-outline-icon"></i> <liferay-ui:message key="SEND_INDIVIDUAL_EMAIL"/></button>
+			<button type="button" class="sms-button view-button float-right" id="whatsapp-button" onclick="return whatsappToSubscriber();" style="display:none"><i class="fa-brands fa-whatsapp btn-outline-icon"></i> <liferay-ui:message key="WHATSAPP_TO_CUSTOMER"/></button>
+			<button type="button" class="add-subscription-button view-button float-right" onclick="return addSubscription();" style="display:none"><i class="fa-solid fa-plus btn-outline-icon"></i> <liferay-ui:message key="ADD_SUBSCRIPTION"/></button>
+			<button type="button" class="sms-button view-button float-right" id="subscribertag-button-button" onclick="return bulkUpdateSubscribertags();" style="display:none"><i class="fa-solid fa-user-pen btn-outline-icon"></i> <liferay-ui:message key="UPDATE_SUBSCRIBER_TAG"/></button>
 			<%  if(request.getParameter("fromHome") != null && !request.getParameter("fromHome").equals("")) { %>
-				<input id="cancel-button view-button float-right" type="button" value="Cancel" onClick="Liferay.Popup.close(this)">
+				<button type="button" id="cancel-button" class="view-button float-right" onclick="Liferay.Popup.close(this)"><i class="fa-solid fa-xmark btn-outline-icon"></i> Cancel</button>
 			<%	} %>
 	
 					
