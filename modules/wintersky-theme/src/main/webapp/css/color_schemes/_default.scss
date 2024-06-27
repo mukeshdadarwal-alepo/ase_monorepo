@@ -1686,7 +1686,7 @@ label {
 }
 
 .moon label {
-    color: var(--alepo-color1000) !important;
+    color: var(--alepo-color1000) ;
 }
 
 .moon .border-top {
@@ -2249,6 +2249,14 @@ table.dataTable.no-footer {
       }
  }
 
+
+ .h-line{
+     border-bottom: 0.2px solid var(--alepo-card-header-border);
+     margin-bottom: 10px;
+     .moon & {
+         border-bottom: 0.2px solid var(--alepo-dark900);
+      }
+ }
  .user-profile-card{
      background-color: var(--alepo-color0);
      border-radius: 15px;
@@ -2647,6 +2655,9 @@ body hr:before {
 }
 .alepo-bootstrap-tab{
     border-top: 0.2px solid var(--alepo-gray-light);
+    .moon & {
+            border-top: 0.2px solid var(--alepo-dark900);
+    }
 }
 
 .alepo-bootstrap-tab .nav-tabs .nav-link:focus {
@@ -3348,9 +3359,16 @@ span.cke_skin_kama {
     padding:10px;
 }
 
-.main-text{
+.main-gray-text{
     font-size: 18px;
     color: var(--alepo-gray-text);
+    .moon & {
+            color: var(--alepo-gray-dark-text);
+    }
+}
+
+.main-text{
+    font-size: 18px;
 }
 
 .font-big{
@@ -3363,4 +3381,11 @@ span.cke_skin_kama {
 
 .font-small{
     font-size: 1rem !important;
+}
+
+.gray-text{
+    color: var(--alepo-gray-text);
+    .moon & {
+            color: var(--alepo-gray-dark-text);
+    }
 }
