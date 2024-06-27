@@ -1,7 +1,18 @@
 :root {
   --alepo-color1000: #000000;
   --alepo-color0: #ffffff;
+  --alepo-white50: #f5f5f5;
   --alepo-offwhite: #f8f8f8;
+  --alepo-bg-light: #fafafa;
+  --alepo-gray-light: #f3f3f3;
+  --alepo-gray-thead: #E9E9E9;
+  --alepo-gray-text : #707E8D;
+  --alepo-nav100: #D9D9D9;
+  --alepo-nav200: #E9E9E9;
+  --alepo-nav300: #DDDDDD;
+  --alepo-gray-dark-text: #c2c4c7;
+  --alepo-gray-dark-icon: #343843;
+  --alepo-card-header-border: #d9d7df;
   --alepo-btn-primary-background-color: var(--alepo-color500);
   --alepo-btn-primary-border-color: var(--alepo-color600);
   --alepo-btn-primary-color: var(--alepo-color0);
@@ -57,4 +68,10 @@
   --alepo-dark300: #333539;
   --alepo-dark400: #4d4e52;
   --alepo-dark500: #272833;
+  --alepo-dark600 : #272B34;
+  --alepo-dark700 : #343843;
+  --alepo-dark800 : #3d4453;
+  --alepo-dark900: #2b2f39;
+  --alepo-dark950: #444854;
+
 }
