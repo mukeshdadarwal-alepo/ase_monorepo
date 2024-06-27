@@ -20,10 +20,32 @@ import java.util.List;
 import java.util.Map;
 
 
+/**
+ * Handles the processing of subscriber document upload requests.
+ *
+ * This class extends RequestProcessorAbstract to provide specific implementations for
+ * processing document upload requests for subscribers. It includes methods for validating
+ * and persisting the uploaded documents.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class UploadSubscriberDocumentProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for UploadSubscriberDocumentProcessor. Initializes a new instance of
+     * the processor which is responsible for handling subscriber document uploads. It may
+     * perform any necessary setup or throw an AlepoCustomException if an initialization
+     * error occurs.
+     *
+     * @throws AlepoCustomException if there is an issue during the processor
+     *             initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public UploadSubscriberDocumentProcessor() throws AlepoCustomException
     {
         super(null, false);
@@ -31,8 +53,14 @@ public class UploadSubscriberDocumentProcessor extends RequestProcessorAbstract
 
 
     /**
-     * The class UploadSubscriberDocumentProcessor is used to upload and validate the user
-     * document based on certain criterias such as doc size, extension etc.
+     * Processes the document upload request. This protected method is the entry point for
+     * processing the upload request and is likely called by the superclass. It may
+     * orchestrate multiple validation and persistence operations.
+     *
+     * @param ctx The delegate context containing the request details.
+     * @return A DelegateResponse with the result of processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -71,12 +99,16 @@ public class UploadSubscriberDocumentProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Validates the user's uploaded document.
-     * 
-     * @param subscriber
-     * @param ctx
-     * @return
-     * @throws SystemException
+     * Validates the document upload within the given delegate context. This private
+     * method is used internally to ensure that the uploaded documents meet the system's
+     * requirements. If validation fails, a SystemException is thrown.
+     *
+     * @param ctx The delegate context containing the upload information.
+     * @return A DelegateResponse indicating the outcome of the validation process.
+     * @throws SystemException if the document fails to meet the validation criteria or if
+     *             any other system-related issue occurs.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse validateDoucmnentUpload(DelegateContext ctx) throws SystemException
     {

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.crm.subscriber.model.Subscriber;
@@ -20,26 +17,51 @@ import java.util.List;
 import java.util.Map;
 
 
+/**
+ * Represents a processor specialized in fetching subscriber details. This class extends
+ * the RequestProcessor and provides functionality to process requests related to
+ * subscribers' information retrieval. It handles the logic for fetching and processing
+ * subscriber data from various sources.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class FetchSubscriberAndSubscriberDetailsProcessor extends RequestProcessor
 {
 
     private static final Log logger_ = LogFactoryUtil.getLog(FetchSubscriberAndSubscriberDetailsProcessor.class.getName());
 
 
+    /**
+     * Constructs a new FetchSubscriberAndSubscriberDetailsProcessor. This constructor
+     * initializes the processor, potentially throwing an exception if the initialization
+     * fails. It is responsible for setting up the necessary state and configurations
+     * required for the processor to function.
+     *
+     * @throws Exception if there is an error during the initialization process.
+     *
+     * @AIGeneratedComment.
+     */
     public FetchSubscriberAndSubscriberDetailsProcessor() throws Exception
     {
         super(null, false);
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
-     */
     @SuppressWarnings({"unchecked", "rawtypes"})
+    /**
+     * Processes the delegate request using the provided context. This method acts as the
+     * main entry point for processing requests in the
+     * FetchSubscriberAndSubscriberDetailsProcessor. It uses context information to
+     * delegate the request to the appropriate handler and returns the response.
+     *
+     * @param ctx The DelegateContext containing information required for processing the
+     *            request.
+     * @return The response object after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {

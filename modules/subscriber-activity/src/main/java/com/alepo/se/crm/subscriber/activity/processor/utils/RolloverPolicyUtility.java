@@ -20,28 +20,64 @@ import java.util.Date;
 
 
 /**
- * @author hussain.rana
+ * The RolloverPolicyUtility class is designed to manage and apply rollover policies for
+ * subscriber balances and validity.
  *
+ * It provides mechanisms to calculate the new balance and validity period after a
+ * rollover event, based on predefined policies. The utility supports operations like
+ * fetching the applicable rollover policy, calculating the rollover balance, and managing
+ * the validity period extension.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class RolloverPolicyUtility
 {
 
+    /**
+     * The singleton instance of RolloverPolicyUtility, initialized on class loading.
+     *
+     * @AIGeneratedComment.
+     */
     private static RolloverPolicyUtility instance = new RolloverPolicyUtility();
     private static final Log logger = LogFactoryUtil.getLog(RolloverPolicyUtility.class);
     private static final int customRolloverAmount = 1;
 
 
+    /**
+     * Constructor for RolloverPolicyUtility. Initializes the utility for managing
+     * rollover policies.
+     *
+     * @AIGeneratedComment.
+     */
     public RolloverPolicyUtility()
     {
     }
 
 
+    /**
+     * Provides singleton access to the RolloverPolicyUtility instance.
+     *
+     * @return The singleton instance of RolloverPolicyUtility.
+     *
+     * @AIGeneratedComment.
+     */
     public static RolloverPolicyUtility getInstance()
     {
         return instance;
     }
 
 
+    /**
+     * Fetches the rollover policy for the given service option and bank type indices.
+     *
+     * @param serviceOptionIndex The index of the service option.
+     * @param bankTypeIndex The index of the bank type.
+     * @return The fetched RolloverPolicies object.
+     *
+     * @AIGeneratedComment.
+     */
     public RolloverPolicies fetchRolloverPolicy(long serviceOptionIndex, long bankTypeIndex)
     {
         try
@@ -60,6 +96,15 @@ public class RolloverPolicyUtility
     }
 
 
+    /**
+     * Calculates the new balance after applying the rollover policy to the old balance.
+     *
+     * @param policy The rollover policy to be applied.
+     * @param oldBalance The balance amount before rollover.
+     * @return The new balance after rollover is applied.
+     *
+     * @AIGeneratedComment.
+     */
     public double calculateRolloverBalance(RolloverPolicies policy, double oldBalance)
     {
         double rolloverBalance = 0d;
@@ -88,6 +133,22 @@ public class RolloverPolicyUtility
     }
 
 
+    /**
+     * Processes the rollover of a subscriber's balance to another bank based on the
+     * specified policy.
+     *
+     * @param policy The rollover policy to be applied.
+     * @param serviceTransactionIndex The index of the service transaction.
+     * @param subscriberIndex The subscriber's index.
+     * @param oldbalance The subscriber's old balance before rollover.
+     * @param serviceOptionIndex The index of the service option.
+     * @param calculatedEndDate The end date used for calculating rollover.
+     * @throws PortalException If a portal-related exception occurs.
+     * @throws SystemException If a system-level exception occurs.
+     * @throws AlepoRollBackException If a rollback is required due to an exception.
+     *
+     * @AIGeneratedComment.
+     */
     public void rolloverToAnotherBank(RolloverPolicies policy, long serviceTransactionIndex, Long subscriberIndex, double oldbalance,
             long serviceOptionIndex, Date calculatedEndDate) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -114,6 +175,16 @@ public class RolloverPolicyUtility
     }
 
 
+    /**
+     * Computes a Date object representing a future date that is 'validFor' milliseconds
+     * from now.
+     *
+     * @param validFor The number of milliseconds from the current date to calculate the
+     *            future date.
+     * @return The calculated future Date.
+     *
+     * @AIGeneratedComment.
+     */
     private Date getDate(long validFor)
     {
         Calendar cal = Calendar.getInstance();
@@ -123,6 +194,16 @@ public class RolloverPolicyUtility
     }
 
 
+    /**
+     * Calculates the rollover validity period based on the given policy and end date.
+     *
+     * @param serviceTransactionIndex The index of the service transaction.
+     * @param policy The rollover policy to be applied.
+     * @param calculatedEndDate The end date from which the validity period starts.
+     * @return The calculated rollover validity period in long format.
+     *
+     * @AIGeneratedComment.
+     */
     private long calculateRolloverValidity(long serviceTransactionIndex, RolloverPolicies policy, Date calculatedEndDate)
             throws PortalException, SystemException
     {

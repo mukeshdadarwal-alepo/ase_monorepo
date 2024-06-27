@@ -16,16 +16,45 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 
 
+/**
+ * The UpdatePostpaidServiceProcessor class handles requests to update postpaid services.
+ * It extends RequestProcessorAbstract to inherit common request processing capabilities.
+ * This class is specifically tailored to deal with postpaid service updates including
+ * validation, business logic execution, and persistence operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class UpdatePostpaidServiceProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for UpdatePostpaidServiceProcessor. Initializes a new instance of the
+     * processor which is responsible for updating postpaid services. It may throw an
+     * AlepoCustomException if initialization fails due to system-specific issues.
+     *
+     * @throws AlepoCustomException if there is an error during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public UpdatePostpaidServiceProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and returns a response. This method is protected and
+     * is intended to be invoked within the class hierarchy. It handles the business logic
+     * associated with the request contained in the DelegateContext.
+     *
+     * @param ctx The context of the delegate request.
+     * @return The response resulting from processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

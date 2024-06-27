@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -23,32 +20,49 @@ import java.io.File;
 
 
 /**
- * This processor collect all the required parameter to generate the subscriber invoice
- * based on billindex parameter.
- * 
- * @author kailas.chougule
+ * The RequiredParameterForEmailInvoiceProcessor class is responsible for processing email
+ * invoice requests with necessary parameters.
  *
+ * It extends the RequestProcessorAbstract class to inherit common request processing
+ * capabilities, and it is tailored to handle specific requirements for email invoicing
+ * within the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class RequiredParameterForEmailInvoiceProcessor extends RequestProcessorAbstract
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(RequiredParameterForEmailInvoiceProcessor.class);
 
 
+    /**
+     * Constructor for RequiredParameterForEmailInvoiceProcessor. Initializes the
+     * processor with necessary settings. It may throw an exception if there is an issue
+     * during initialization.
+     *
+     * @throws AlepoCustomException if there is a custom exception defined by Alepo that
+     *             occurs during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public RequiredParameterForEmailInvoiceProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the given request within the specified delegate context. This method
+     * serves as the core logic to handle requests and is expected to be overridden by
+     * subclasses to provide specific implementation details.
+     *
+     * @param ctx The context of the delegate within which the request is being processed.
+     * @return A DelegateResponse object containing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -93,13 +107,21 @@ public class RequiredParameterForEmailInvoiceProcessor extends RequestProcessorA
 
 
     /**
-     * This method is get the rpt design file path from Bills object.
-     * 
-     * @param bills
-     * @return
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoCustomException
+     * Retrieves the design file associated with the given Bills object. This method
+     * attempts to locate the design file that corresponds to the provided Bills instance.
+     * It may throw various exceptions if the file cannot be found or if there is an issue
+     * accessing it.
+     *
+     * @param bills The Bills object for which the design file is to be retrieved.
+     * @return The file path of the design file as a String.
+     * @throws PortalException if there is a portal-related issue while retrieving the
+     *             file.
+     * @throws SystemException if there is a system-level issue that prevents file
+     *             retrieval.
+     * @throws AlepoCustomException if there is a custom exception defined by Alepo that
+     *             occurs during file retrieval.
+     *
+     * @AIGeneratedComment.
      */
     private String getDesignFile(Bills bills) throws PortalException, SystemException, AlepoCustomException
     {

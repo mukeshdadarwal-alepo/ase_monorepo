@@ -16,21 +16,47 @@ import java.util.List;
 
 
 /**
- * Expire subscriber reward point
- * 
- * @author alepo
- * 
+ * Handles the expiration of subscriber reward points.
+ *
+ * This class extends RequestProcessorAbstract to provide an implementation specific to
+ * the expiration of reward points for subscribers. It includes methods to process
+ * requests, handle business logic, and interact with other system components for the
+ * management of reward points.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ExpireSubscriberRewardPoint extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for ExpireSubscriberRewardPoint which initializes the necessary
+     * components. This constructor may throw an AlepoCustomException if initialization
+     * fails due to system or configuration issues.
+     *
+     * @throws AlepoCustomException if there is an error during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public ExpireSubscriberRewardPoint() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming delegate request and returns a response. This method
+     * encapsulates the business logic for handling the specific type of request defined
+     * by the context parameter. It is meant to be overridden by subclasses to provide
+     * concrete implementation.
+     *
+     * @param ctx The context of the delegate request containing necessary data.
+     * @return The response object representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -20,11 +17,13 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 
 /**
- * 
- * This pipeline Processor will fetch Inventory details on the request of any parameter of
- * the requesting inventory.
+ * Handles the processing of inventory item reservation requests. This class extends
+ * RequestProcessorAbstract to inherit common processing capabilities and provides
+ * additional logic specific to inventory reservation.
  *
+ * @AIGeneratedComment.
  *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ReserveInventoryItemsProcessor extends RequestProcessorAbstract
@@ -34,9 +33,12 @@ public class ReserveInventoryItemsProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a new InventoryRepositoryProcessor processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for ReserveInventoryItemsProcessor. Initializes the processor and sets
+     * up any necessary configuration or state.
+     *
+     * @throws Exception If there is an error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public ReserveInventoryItemsProcessor() throws Exception
     {
@@ -44,11 +46,17 @@ public class ReserveInventoryItemsProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com
-     * .alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request for inventory reservation. This method serves as an
+     * entry point for the reservation workflow, delegating to specific methods like
+     * reserveInventoryItem.
+     *
+     * @param ctx The DelegateContext object encapsulating request data and other
+     *            contextual information.
+     * @return A DelegateResponse object representing the result of the processing,
+     *         including success or failure details.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -57,6 +65,18 @@ public class ReserveInventoryItemsProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Reserves an inventory item based on the context provided. This method is called
+     * internally to handle the specifics of inventory reservation within the processing
+     * workflow.
+     *
+     * @param ctx The context containing necessary information for reserving the inventory
+     *            item.
+     * @return A DelegateResponse object containing the outcome of the reservation
+     *         attempt.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse reserveInventoryItem(DelegateContext ctx)
     {
         DelegateResponse delegateResponse = new DelegateResponse();

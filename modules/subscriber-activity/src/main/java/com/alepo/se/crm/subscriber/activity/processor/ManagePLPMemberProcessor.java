@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -18,17 +15,25 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class ManagePLPMemberProcessor maintains all details associated with the members of
- * a PLP.
+ * The ManagePLPMemberProcessor class is responsible for handling requests related to PLP
+ * member management such as creating, updating, and deleting PLP members. It extends the
+ * RequestProcessorAbstract to utilize common request processing functionalities.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ManagePLPMemberProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates and manages a new PLP member processor.
+     * Constructor for ManagePLPMemberProcessor. Initializes the processor and sets up any
+     * necessary configurations or dependencies.
      *
-     * @throws AlepoCustomException the alepo custom exception
+     * @throws AlepoCustomException If there is an error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public ManagePLPMemberProcessor() throws AlepoCustomException
     {
@@ -36,12 +41,15 @@ public class ManagePLPMemberProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request for managing PLP members. It determines the
+     * appropriate action (e.g., create, update, delete) based on the context and executes
+     * it.
+     *
+     * @param ctx The context containing all necessary information to process the request.
+     * @return A response object representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -89,6 +97,14 @@ public class ManagePLPMemberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Merges the PLP member data with existing records. This method is used when updating
+     * the details of a PLP member to ensure consistency and integrity of data.
+     *
+     * @param ctx The context containing the PLP member information to be merged.
+     *
+     * @AIGeneratedComment.
+     */
     private void mergePLPMember(DelegateContext ctx)
     {
         try
@@ -103,6 +119,16 @@ public class ManagePLPMemberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Deletes a PLP member using the old subscription index. This method should be called
+     * when a PLP member is no longer valid and needs to be removed from the system.
+     *
+     * @param oldSubscriptionIndex The index of the subscription to be deleted.
+     * @param ctx The context containing additional information needed for the deletion
+     *            process.
+     *
+     * @AIGeneratedComment.
+     */
     private void deletePLPMember(long oldSubscriptionIndex, DelegateContext ctx)
     {
         try

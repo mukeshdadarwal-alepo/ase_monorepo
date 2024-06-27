@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -29,16 +26,30 @@ import java.util.List;
 
 
 /**
- * The class FinalizeSubscriberProcessor is used to finalize the subscriber's account.
+ * Handles the finalization process for subscribers in a telecommunication system.
+ *
+ * This class extends RequestProcessorAbstract to provide specific implementation for
+ * finalizing subscribers. It includes methods for verifying subscriber states, processing
+ * requests, and executing cyclic operations.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class FinalizeSubscriberProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates and finalizes the subscriber.
-     * 
-     * @throws Exception the exception
+     * Constructor for FinalizeSubscriberProcessor which initializes the processor.
+     *
+     * This constructor may throw an exception if initialization fails or if the processor
+     * encounters an error during setup. It is part of the lifecycle management of the
+     * processor object.
+     *
+     * @throws Exception If there is any error during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public FinalizeSubscriberProcessor() throws Exception
     {
@@ -46,6 +57,19 @@ public class FinalizeSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes a request within a given delegate context and returns a response.
+     *
+     * This method serves as the main entry point for processing a delegate request. It
+     * takes the context of the request and performs the necessary business logic,
+     * producing a DelegateResponse object that encapsulates the result of the request.
+     *
+     * @param ctx The delegate context that contains information and parameters for the
+     *            request.
+     * @return A DelegateResponse object representing the outcome of the processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -93,6 +117,18 @@ public class FinalizeSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Executes operations that need to be run on a regular cycle for a subscriber.
+     *
+     * This method is responsible for performing recurring tasks associated with a
+     * subscriber, such as updating subscription status or renewals. It is a private
+     * method, indicating it is an internal operation within the class.
+     *
+     * @param ctx The context in which the delegate operation is executed.
+     * @param subscriber The subscriber object on which cyclic operations are performed.
+     *
+     * @AIGeneratedComment.
+     */
     private void executeCyclicSubscriberOperations(DelegateContext ctx, Subscriber subscriber)
             throws PortalException, SystemException, AlepoCustomException
     {
@@ -109,6 +145,21 @@ public class FinalizeSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Verifies the state of a subscriber's child entities in the system.
+     *
+     * This method checks the integrity and validity of the child entities associated with
+     * a given subscriber detail. It throws specific exceptions if the state does not meet
+     * the expected criteria.
+     *
+     * @param subscriberDetail The subscriber detail whose child entities are to be
+     *            verified.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If there is an issue specific to the portal operations.
+     * @throws AlepoCustomException If there is a custom exception defined by Alepo.
+     *
+     * @AIGeneratedComment.
+     */
     public void varifySubscriberChildState(SubscriberDetail subscriberDetail) throws SystemException, PortalException, AlepoCustomException
     {
         if (subscriberDetail.isIsMbr())

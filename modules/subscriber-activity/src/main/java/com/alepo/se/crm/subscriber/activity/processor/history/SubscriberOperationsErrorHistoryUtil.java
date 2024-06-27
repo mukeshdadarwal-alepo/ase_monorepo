@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.history;
 
 import com.alepo.se.administrator.model.OperationsErrorHistory;
@@ -27,14 +24,37 @@ import org.apache.log4j.MDC;
 
 
 /**
- * The class SubscriberOperationsErrorHistoryUtil is used to read and write the error
- * history messages while performing an operation on the subscriber.
+ * The SubscriberOperationsErrorHistoryUtil class provides functionality to handle error
+ * logging for subscriber operations.
+ *
+ * This class implements the Runnable interface, allowing it to be executed on a separate
+ * thread. It is designed to capture and record error details during subscriber
+ * operations, such as provisioning and deprovisioning, in an error history log.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class SubscriberOperationsErrorHistoryUtil implements Runnable
 {
 
-    /** The logger_. */
+    /**
+     * A DelegateContext object to maintain the context of delegate operations.
+     *
+     * This field is initialized with a new instance of DelegateContext and is used to
+     * maintain the state and context of operations within the utility class.
+     *
+     * @AIGeneratedComment.
+     */
     private static Log logger_ = LogFactoryUtil.getLog(SubscriberOperationsErrorHistoryUtil.class);
+    /**
+     * A DelegateResponse object to hold the response details for delegate operations.
+     *
+     * This field is initialized with a new instance of DelegateResponse and is used to
+     * store the results of operations that the utility class handles.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateContext ctx = new DelegateContext();
     private DelegateResponse response = new DelegateResponse();
     private UserThreadObject userThreadObject;
@@ -44,11 +64,32 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
     private String requestId;
 
 
+    /**
+     * Default constructor for SubscriberOperationsErrorHistoryUtil.
+     *
+     * Initializes a new instance of the error history utility with default values.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriberOperationsErrorHistoryUtil()
     {
     }
 
 
+    /**
+     * Constructs an instance of SubscriberOperationsErrorHistoryUtil with the specified
+     * parameters.
+     *
+     * This constructor initializes the utility with the context, response, request ID,
+     * and user thread object necessary for processing error history.
+     *
+     * @param context The DelegateContext associated with the error.
+     * @param response The DelegateResponse containing the error information.
+     * @param requestId A string identifier for the request associated with the error.
+     * @param userThreadObject The UserThreadObject containing user-specific thread data.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriberOperationsErrorHistoryUtil(DelegateContext context, DelegateResponse response, String requestId,
             UserThreadObject userThreadObject)
     {
@@ -65,10 +106,15 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
 
 
     /**
-     * Writes the error history.
+     * Records the error information from the DelegateResponse into an error history log.
      *
-     * @param ctx the ctx
-     * @param response the response
+     * This method is responsible for persisting the details of an error event into a
+     * history log for future review and analysis.
+     *
+     * @param ctx The DelegateContext providing the runtime context for the error.
+     * @param response The DelegateResponse containing the error details to log.
+     *
+     * @AIGeneratedComment.
      */
     public void writeErrorHistory(DelegateContext ctx, DelegateResponse response)
     {
@@ -138,10 +184,13 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
 
 
     /**
-     * Returns the error message.
+     * Extracts and returns an error message from the provided DelegateResponse.
      *
-     * @param response the response
-     * @return the error message
+     * @param response The DelegateResponse object containing the error details.
+     * @return A string representing the error message, or null if no error message is
+     *         found.
+     *
+     * @AIGeneratedComment.
      */
     private String getErrorMessage(DelegateResponse response)
     {
@@ -153,6 +202,14 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
     }
 
 
+    /**
+     * Executes the error handling logic in a separate thread.
+     *
+     * This method is invoked when the thread starts and is intended to run the main error
+     * processing workflow defined in this utility class.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {

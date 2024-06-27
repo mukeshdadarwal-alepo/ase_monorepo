@@ -17,6 +17,18 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
+/**
+ * Handles the end-of-provisioning cancellation process for services.
+ *
+ * The CancelServiceEOPProcessor class extends the RequestProcessorAbstract to provide
+ * specific logic for processing cancellation requests at the end of provisioning. It
+ * ensures that services are properly terminated and any necessary cleanup or state
+ * updates are performed.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class CancelServiceEOPProcessor extends RequestProcessorAbstract
 {
@@ -24,12 +36,37 @@ public class CancelServiceEOPProcessor extends RequestProcessorAbstract
     public static final String operationName = "switchProductEOP";
 
 
+    /**
+     * Constructor for CancelServiceEOPProcessor.
+     *
+     * Initializes a new instance of the CancelServiceEOPProcessor class, setting up the
+     * necessary state. It may throw an AlepoCustomException if an error occurs during
+     * initialization.
+     *
+     * @throws AlepoCustomException If initialization fails due to a custom exception
+     *             condition.
+     *
+     * @AIGeneratedComment.
+     */
     public CancelServiceEOPProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and returns a response.
+     *
+     * This method is responsible for handling the business logic associated with a
+     * delegate request. It uses the provided DelegateContext to access request data and
+     * to formulate the appropriate response.
+     *
+     * @param ctx The context of the delegate request containing necessary data.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

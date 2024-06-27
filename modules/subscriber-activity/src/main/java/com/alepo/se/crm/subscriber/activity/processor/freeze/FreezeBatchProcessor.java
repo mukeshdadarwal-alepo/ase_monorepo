@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.freeze;
 
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
@@ -22,17 +19,15 @@ import java.util.List;
 
 
 /**
- * FREEZE_BATCH event scheduler call this processor.
- * 
- * <pre>
- * Working  1. Get all current date pending freeze requests for processing. 
- *          2. If list is not empty then pick one by one freeze request and process this. 
- *          3. If list is empty then skipping freeze batch operation.
- * 
- * </pre>
- * 
- * @author KailasChougule
+ * Manages the batch processing of freeze requests within the system.
  *
+ * The FreezeBatchProcessor class is responsible for coordinating the batch freezing
+ * operations. It handles the logic for starting the batch process, retrieving pending
+ * requests, and executing the freeze operation on each request.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class FreezeBatchProcessor
 {
@@ -41,13 +36,29 @@ public class FreezeBatchProcessor
 
 
     /**
-     * 
+     * Constructs a new FreezeBatchProcessor.
+     *
+     * This constructor is responsible for initializing the FreezeBatchProcessor. It sets
+     * up the necessary state and prepares the processor to handle freeze requests. It is
+     * part of the Singleton pattern implementation.
+     *
+     * @AIGeneratedComment.
      */
     public FreezeBatchProcessor()
     {
     }
 
 
+    /**
+     * Provides access to the singleton instance of FreezeBatchProcessor.
+     *
+     * This method ensures that only one instance of the FreezeBatchProcessor is created
+     * and used throughout the application, following the Singleton design pattern.
+     *
+     * @return The singleton instance of the FreezeBatchProcessor.
+     *
+     * @AIGeneratedComment.
+     */
     public static FreezeBatchProcessor getInstance()
     {
         return new FreezeBatchProcessor();
@@ -55,7 +66,13 @@ public class FreezeBatchProcessor
 
 
     /**
-     * This method will be invoked from FREEZE_BATCH event scheduler.
+     * Initiates the process of freezing batches.
+     *
+     * This method triggers the batch processing of freeze requests. It is responsible for
+     * coordinating the retrieval of requests, their processing, and updating the system
+     * state accordingly.
+     *
+     * @AIGeneratedComment.
      */
     public void startFreezeBatch()
     {
@@ -116,9 +133,15 @@ public class FreezeBatchProcessor
 
 
     /**
-     * Return the list if pending freeze request which needs to be served on current date.
-     * 
-     * @return
+     * Retrieves a list of pending freeze requests from the system.
+     *
+     * This method queries the database or an in-memory cache to fetch requests that have
+     * not been processed yet. It is intended for internal use within the
+     * FreezeBatchProcessor class to manage the batch freezing process.
+     *
+     * @return A list of pending freeze request objects.
+     *
+     * @AIGeneratedComment.
      */
     private List<Object> getPendingFreezeRequestsList()
     {

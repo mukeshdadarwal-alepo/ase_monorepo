@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service.delete;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -21,17 +18,29 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 
 /**
- * The class CancelEachServiceInDelete is used to cancel the existing services of a
- * subscriber one by one.
+ * Represents the process of canceling each service in a delete operation.
+ *
+ * This class extends RequestProcessorAbstract to provide a concrete implementation for
+ * canceling services. It is used when a delete operation is requested, ensuring that each
+ * associated service is properly terminated.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class CancelEachServiceInDelete extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new cancel service.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for CancelEachServiceInDelete. Initializes the object and may throw an
+     * AlepoCustomException if an error occurs during initialization. This could be
+     * related to issues with system configuration or resource allocation that are
+     * critical for the operation of this object.
+     *
+     * @throws AlepoCustomException if there is an initialization error.
+     *
+     * @AIGeneratedComment.
      */
     public CancelEachServiceInDelete() throws AlepoCustomException
     {
@@ -39,12 +48,17 @@ public class CancelEachServiceInDelete extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response. This method is responsible
+     * for handling the business logic associated with the request contained in the
+     * DelegateContext. It performs necessary actions and generates a DelegateResponse
+     * that encapsulates the result of the request processing.
+     *
+     * @param ctx The context of the delegate request containing data and state needed for
+     *            processing.
+     * @return The processed response encapsulated in a DelegateResponse object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

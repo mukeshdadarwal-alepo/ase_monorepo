@@ -29,25 +29,62 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * Handles the batch sending of invoices to subscribers. This final class is designed to
+ * manage the process of sending invoices in batches, which includes generating,
+ * formatting, and dispatching invoices for multiple subscribers at once. It follows the
+ * singleton pattern to ensure a single point of operation.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public final class BatchInvoiceSender
 {
 
-    /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(BatchInvoiceSender.class);
     public static final long PAPER = 2;
 
 
+    /**
+     * Private constructor for BatchInvoiceSender to prevent instantiation. As part of the
+     * singleton pattern, this constructor is private to prevent other classes from
+     * creating new instances of BatchInvoiceSender.
+     *
+     * @AIGeneratedComment.
+     */
     private BatchInvoiceSender()
     {
     }
 
 
+    /**
+     * Provides access to the singleton instance of the BatchInvoiceSender. This method
+     * ensures that only one instance of the BatchInvoiceSender exists throughout the
+     * application, following the singleton design pattern.
+     *
+     * @return The singleton instance of the BatchInvoiceSender.
+     *
+     * @AIGeneratedComment.
+     */
     public static BatchInvoiceSender getInstance()
     {
         return new BatchInvoiceSender();
     }
 
 
+    /**
+     * Initiates the process of sending invoices for a specific event and type. This
+     * method might involve selecting the relevant subscribers, generating invoice
+     * details, and dispatching the invoices through appropriate channels (email, SMS,
+     * etc.) based on the event name and type.
+     *
+     * @param eventName The name of the event triggering the invoice sending process.
+     * @param type The type of invoice to send, which could determine its format or
+     *            content.
+     *
+     * @AIGeneratedComment.
+     */
     public void sendInvoice(String eventName, String type)
     {
         // String eventName = "SEND_INVOICE";
@@ -121,12 +158,33 @@ public final class BatchInvoiceSender
     }
 
 
+    /**
+     * Sends an SMS message to the specified recipient based on the subscriber's details
+     * and bills information. The content of the SMS is determined by the specified email
+     * event, despite the name suggesting email. This method is static, indicating that it
+     * can be called without an instance of the class.
+     *
+     * @param subscriber The subscriber whose details are to be included in the SMS.
+     * @param smsTO The phone number to which the SMS will be sent.
+     * @param bills The bills information to be included in the SMS content.
+     * @param emailEvent_ The event based on which the SMS content is tailored.
+     * @return True if the SMS was sent successfully, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public static boolean sendSMS(Subscriber subscriber, String smsTO, Bills bills, String emailEvent_)
     {
         long count = bills.getBillIndex();
         boolean smsSent = false;
         Object eventName = emailEvent_;
         try
+        /**
+         * The formatter is used to format dates in the standard 'yyyy-MM-dd' format. This
+         * is typically used for converting Date objects into a consistent string format
+         * for display or storage purposes.
+         *
+         * @AIGeneratedComment.
+         */
         {
             final SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
             TriggerResponse[] respArray = new TriggerResponse[1];
@@ -177,6 +235,22 @@ public final class BatchInvoiceSender
     }
 
 
+    /**
+     * Sends an email to the specified recipient with the given content and attachment.
+     * This method composes the email based on the details of the subscriber, the bills
+     * information, and the specified email event. It then sends the email to the
+     * 'emailTo_' address with the 'attachment_' if provided.
+     *
+     * @param subscriber The subscriber whose details are to be included in the email.
+     * @param emailTo_ The email address to which the email will be sent.
+     * @param bills The bills information to be included in the email content.
+     * @param attachment_ The file path of the attachment to be sent with the email.
+     * @param emailEvent_ The event based on which the email content is tailored.
+     * @return True if the email was sent successfully, false otherwise.
+     * @throws Exception If there is an error during the email sending process.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean sendMail(Subscriber subscriber, String emailTo_, Bills bills, String attachment_, String emailEvent_) throws Exception
     {
         boolean mailSent = false;

@@ -33,6 +33,15 @@ import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
 
+/**
+ * The RefillLogProcessor class is responsible for processing refill logs. It extends the
+ * RequestProcessorAbstract class, inheriting its request processing capabilities. This
+ * class may include methods for handling refill-related data and generating logs.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class RefillLogProcessor extends RequestProcessorAbstract
 {
@@ -40,12 +49,32 @@ public class RefillLogProcessor extends RequestProcessorAbstract
     private static final Log logger_ = LogFactoryUtil.getLog(RefillLogProcessor.class.getName());
 
 
+    /**
+     * Constructs a new RefillLogProcessor with the provided show PC offer value. The
+     * constructor may throw an AlepoCustomException if the initialization fails.
+     *
+     * @param showPcOfferValue A string value used to determine how PC offers should be
+     *            displayed.
+     * @throws AlepoCustomException If any error occurs during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public RefillLogProcessor(String showPcOfferValue) throws AlepoCustomException
     {
         super(showPcOfferValue, false);
     }
 
 
+    /**
+     * Processes the incoming request encapsulated in the delegate context. This method
+     * orchestrates the steps involved in handling a refill request.
+     *
+     * @param ctx The delegate context containing request data and environment.
+     * @return A DelegateResponse representing the result of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -53,6 +82,15 @@ public class RefillLogProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Populates the log map with data extracted from the delegate context. This method is
+     * used for logging purposes during the refill operation.
+     *
+     * @param ctx The delegate context containing the necessary data to log.
+     * @return A DelegateResponse containing the outcome of the log map population.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse refillLogMap(DelegateContext ctx)
     {
         String showPcOfferValue = getConfigurationParamName().split("=")[1];
@@ -219,6 +257,18 @@ public class RefillLogProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Determines the status of an event based on its validity period and the event date
+     * in relation to the current time. The status is localized based on the provided
+     * locale.
+     *
+     * @param validity The validity period for the event.
+     * @param eventDate The date and time of the event.
+     * @param locale The locale to use for localizing the status message.
+     * @return A localized string representing the status of the event.
+     *
+     * @AIGeneratedComment.
+     */
     private String getStatus(String validity, LocalDateTime eventDate, Locale locale)
     {
         long validityVal = (long) GetterUtil.getDouble(validity.split("\\s")[0]);
@@ -241,6 +291,17 @@ public class RefillLogProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the value associated with the specified key from the provided map. If the
+     * key is not found, returns null.
+     *
+     * @param key The key whose associated value is to be returned.
+     * @param summaryJson The map containing key-value pairs.
+     * @return The value to which the specified key is mapped, or null if the map contains
+     *         no mapping for the key.
+     *
+     * @AIGeneratedComment.
+     */
     private String getValueFromMap(String key, Map<String, String> summaryJson)
     {
         return summaryJson.containsKey(key) ? summaryJson.get(key).toString().replaceAll("\"", "") : "";

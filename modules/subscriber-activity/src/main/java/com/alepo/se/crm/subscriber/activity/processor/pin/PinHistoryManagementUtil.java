@@ -12,12 +12,31 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 
+/**
+ * Provides utility methods for managing PIN history records for subscribers.
+ *
+ * This class includes operations such as deleting old PIN records and querying PIN
+ * history. It serves as a helper for maintaining the security and integrity of subscriber
+ * PIN data.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class PinHistoryManagementUtil
 {
 
     private final static Log logger = LogFactoryUtil.getLog(PinHistoryManagementUtil.class);
 
 
+    /**
+     * Deletes the PIN history records associated with the given subscriber index.
+     *
+     * @param subscriberIndex The unique index of the subscriber whose PIN history is to
+     *            be deleted.
+     *
+     * @AIGeneratedComment.
+     */
     public static void deleteSubscriberPINHistory(Long subscriberIndex)
     {
         logger.info("Deleting PIN history for : " + subscriberIndex);

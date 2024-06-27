@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
@@ -26,17 +23,31 @@ import java.util.stream.Collectors;
 
 
 /**
- * The class FetchSubscriberProcessor extends a request processor class to fetch the
- * subscriber details.
+ * The ValidateAirtimeRechargeProcessor class is responsible for processing and validating
+ * airtime recharge requests.
+ *
+ * This class extends RequestProcessorAbstract and provides specific implementation for
+ * handling airtime recharge requests. It includes methods for validating the request
+ * data, handling business logic, and returning appropriate responses.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateAirtimeRechargeProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates and fetches a new subscriber processor.
+     * Constructor for ValidateAirtimeRechargeProcessor.
      *
-     * @throws Exception the exception
+     * Initializes a new instance of the ValidateAirtimeRechargeProcessor class. This may
+     * involve setting up resources or performing initialization tasks required for the
+     * validation process.
+     *
+     * @throws Exception if there is an error during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public ValidateAirtimeRechargeProcessor() throws Exception
     {
@@ -44,12 +55,18 @@ public class ValidateAirtimeRechargeProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request based on the delegate context provided.
+     *
+     * This method serves as the main entry point for processing requests that come into
+     * the ValidateAirtimeRechargeProcessor. It delegates the request to the appropriate
+     * method for validation and further processing.
+     *
+     * @param ctx The delegate context containing request-specific information.
+     * @return The result of the request processing encapsulated in a DelegateResponse
+     *         object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -59,10 +76,17 @@ public class ValidateAirtimeRechargeProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Fetches the subscriber details.
+     * Validates the airtime recharge request within the given context.
      *
-     * @param ctx the ctx
-     * @return the delegate response
+     * This method checks the validity of the airtime recharge request by examining the
+     * context provided. It ensures that all necessary conditions and parameters for a
+     * successful recharge are met. If the validation fails, it returns an appropriate
+     * response indicating the failure.
+     *
+     * @param ctx The context of the airtime recharge request.
+     * @return A response object representing the outcome of the validation process.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse ValidateAirtimeRechargeProcessor(DelegateContext ctx)
     {

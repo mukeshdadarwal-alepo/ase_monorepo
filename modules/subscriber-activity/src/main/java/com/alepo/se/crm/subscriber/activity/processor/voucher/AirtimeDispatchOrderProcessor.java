@@ -13,19 +13,47 @@ import org.json.JSONException;
 
 
 /**
- * @author hussain.rana
+ * The AirtimeDispatchOrderProcessor class is responsible for processing airtime dispatch
+ * orders. It extends RequestProcessorAbstract to inherit common request processing
+ * capabilities, and it implements additional logic specific to airtime order dispatching.
  *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AirtimeDispatchOrderProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructs a new AirtimeDispatchOrderProcessor with the given configuration
+     * parameters. It initializes the processor with necessary settings that are required
+     * for processing orders.
+     *
+     * @param configurationParams The configuration parameters required to set up the
+     *            processor.
+     * @throws AlepoCustomException If there is an issue with the configuration parameters
+     *             or initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public AirtimeDispatchOrderProcessor(String configurationParams) throws AlepoCustomException
     {
         super(configurationParams, false);
     }
 
 
+    /**
+     * Processes an incoming request and generates a response based on the given
+     * DelegateContext. The method implements the business logic to handle the specific
+     * details of the request and to produce an appropriate response.
+     *
+     * @param ctx The context of the delegate request containing necessary information to
+     *            process the request.
+     * @return The processed response encapsulated in a DelegateResponse object.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

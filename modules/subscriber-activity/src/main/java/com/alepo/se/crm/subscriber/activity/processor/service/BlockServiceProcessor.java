@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -17,17 +14,28 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 
 /**
- * The class UpdateServiceProcessor is used to update the single or multiple services of a
- * subscriber.
+ * The BlockServiceProcessor class extends the RequestProcessorAbstract to provide
+ * specific implementations for processing service blockage requests. It is designed to
+ * handle the various aspects of blocking services, such as validating requests, updating
+ * account statuses, and communicating with other system components.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class BlockServiceProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new updated service processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for BlockServiceProcessor. Initializes a new instance of the processor
+     * which is capable of handling service blockage requests. It may throw an exception
+     * if the initialization encounters issues.
+     *
+     * @throws AlepoCustomException If there is an error during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public BlockServiceProcessor() throws AlepoCustomException
     {
@@ -35,12 +43,16 @@ public class BlockServiceProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming service request using the provided delegate context. This
+     * method is responsible for handling the request's lifecycle and ensuring that the
+     * appropriate response is generated based on the context's data.
+     *
+     * @param ctx The delegate context containing data and state necessary for processing
+     *            the request.
+     * @return The response object representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

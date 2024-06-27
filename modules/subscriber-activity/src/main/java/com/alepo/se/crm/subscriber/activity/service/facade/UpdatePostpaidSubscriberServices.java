@@ -30,8 +30,16 @@ import java.util.concurrent.Executors;
 
 
 /**
- * @author hussain.rana
+ * Manages the update of postpaid subscriber services and implements the Runnable
+ * interface for threaded execution.
  *
+ * This class is responsible for updating the services of postpaid subscribers based on
+ * specific business logic. It handles the initiation of processing threads and manages
+ * the lifecycle of service updates.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class UpdatePostpaidSubscriberServices implements Runnable
 {
@@ -44,10 +52,14 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
 
 
     /**
-     * constructor to initialize update serviceTxns records request
-     * 
-     * @param isRateCutterRequest
-     * @param noOfthreads
+     * Constructs a new UpdatePostpaidSubscriberServices instance with the given
+     * parameters to handle rate cutter requests.
+     *
+     * @param isRateCutterRequest A boolean flag indicating if the request is for a rate
+     *            cutter service.
+     * @param noOfthreads The number of threads to be used for processing.
+     *
+     * @AIGeneratedComment.
      */
     private UpdatePostpaidSubscriberServices(boolean isRateCutterRequest, int noOfthreads)
     {
@@ -57,10 +69,13 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
 
 
     /**
-     * constructor specific to multithreading
-     * 
-     * @param userIndex
-     * @param planIndex
+     * Constructs a new UpdatePostpaidSubscriberServices instance with specified user
+     * index and plan index.
+     *
+     * @param userIndex The index of the user to be processed.
+     * @param planIndex The index of the plan associated with the user.
+     *
+     * @AIGeneratedComment.
      */
     private UpdatePostpaidSubscriberServices(long userIndex, long planIndex)
     {
@@ -69,6 +84,17 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
     }
 
 
+    /**
+     * Provides a singleton instance of UpdatePostpaidSubscriberServices with the
+     * specified parameters.
+     *
+     * @param isRateCutterRequest A boolean flag indicating if the request is for a rate
+     *            cutter service.
+     * @param noOfthreads The number of threads to be used for processing.
+     * @return An instance of UpdatePostpaidSubscriberServices.
+     *
+     * @AIGeneratedComment.
+     */
     public static UpdatePostpaidSubscriberServices getInstance(boolean isRateCutterRequest, int noOfthreads)
     {
         return new UpdatePostpaidSubscriberServices(isRateCutterRequest, noOfthreads);
@@ -76,9 +102,13 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
 
 
     /**
-     * fetch postpaid subscribers and process each
-     * 
-     * @param queryId
+     * Initiates the processing of subscriber records that match the specified query
+     * identifier.
+     *
+     * @param queryId The identifier of the query used to select the subscriber records
+     *            for processing.
+     *
+     * @AIGeneratedComment.
      */
     public void processSubscriberRecords(String queryId)
     {
@@ -92,6 +122,16 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
     }
 
 
+    /**
+     * Fetches a list of subscriber records that are queued for processing based on the
+     * provided query identifier.
+     *
+     * @param queryId The identifier of the query used to select the subscriber records.
+     * @return A list of Object arrays, where each array contains the data for a single
+     *         subscriber record.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     private List<Object[]> fetchSubscribersToProcess(String queryId)
     {
@@ -109,6 +149,15 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
     }
 
 
+    /**
+     * The entry point for the thread execution that triggers the processing of subscriber
+     * records.
+     *
+     * This method is called when the thread is started and will process all subscriber
+     * records queued for updates.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -130,10 +179,14 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
 
 
     /**
-     * update the serviceTxn/update priorityToken for rateCutter Service and trigger
-     * provisioning
-     * 
-     * @param servicesTxn
+     * Processes an individual service transaction for a given subscriber and their
+     * details.
+     *
+     * @param servicesTxn The service transaction to be processed.
+     * @param subscriber The subscriber associated with the transaction.
+     * @param subscriberDetail Detailed information about the subscriber.
+     *
+     * @AIGeneratedComment.
      */
     private void processEachtransaction(ServicesTransactions servicesTxn, Subscriber subscriber, SubscriberDetail subscriberDetail)
     {
@@ -153,6 +206,14 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
     }
 
 
+    /**
+     * Retrieves a list of service transactions that need to be processed.
+     *
+     * @return A List of ServicesTransactions objects representing the transactions to be
+     *         processed.
+     *
+     * @AIGeneratedComment.
+     */
     private List<ServicesTransactions> getTransactions()
     {
         String[] serviceStates = ConfUtil.get("statesEligibleForRenewal", "0,7,8,6").split(StringPool.COMMA);
@@ -176,6 +237,16 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
     }
 
 
+    /**
+     * Converts an array of string representations of integers into an array of Integer
+     * objects.
+     *
+     * @param serviceStates The array of strings to be converted.
+     * @return An array of Integer objects parsed from the strings. If a string cannot be
+     *         parsed, it will be set as null in the resulting array.
+     *
+     * @AIGeneratedComment.
+     */
     private Integer[] toIntegerArray(String[] serviceStates)
     {
         Integer[] arr = new Integer[serviceStates.length];

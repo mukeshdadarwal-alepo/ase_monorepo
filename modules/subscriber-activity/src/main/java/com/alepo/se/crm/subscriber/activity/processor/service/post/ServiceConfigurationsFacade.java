@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service.post;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -41,20 +38,26 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class ServiceConfigurationsFacade handles various operations related to service
- * configurations.
+ * The ServiceConfigurationsFacade class provides a centralized access point to service
+ * configuration settings. As a final class, it cannot be subclassed. It follows the
+ * singleton design pattern to ensure that only one instance of this class is used
+ * throughout the application.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public final class ServiceConfigurationsFacade
 {
 
-    /**
-     * Logger for ServiceConfigurationsFacade class.
-     */
     private final static Log logger = LogFactoryUtil.getLog(ServiceConfigurationsFacade.class);
 
 
     /**
-     * Private constructor to prevent instantiation.
+     * Private constructor to prevent instantiation from outside the class. This
+     * constructor is part of the singleton pattern implementation.
+     *
+     * @AIGeneratedComment.
      */
     private ServiceConfigurationsFacade()
     {
@@ -63,9 +66,13 @@ public final class ServiceConfigurationsFacade
 
 
     /**
-     * Returns an instance of ServiceConfigurationsFacade.
+     * Provides the singleton instance of the ServiceConfigurationsFacade class. This
+     * method ensures that only one instance of the ServiceConfigurationsFacade is created
+     * and provides a global point of access to it.
      *
-     * @return ServiceConfigurationsFacade instance
+     * @return The single instance of ServiceConfigurationsFacade.
+     *
+     * @AIGeneratedComment.
      */
     public static ServiceConfigurationsFacade getInstance()
     {
@@ -73,14 +80,6 @@ public final class ServiceConfigurationsFacade
     }
 
 
-    /**
-     * Gets fees name and GL code from fee index.
-     *
-     * @param index Fee index
-     * @return Array containing fee name in the camel case and GL code
-     * @throws PortalException If a portal-related exception occurs
-     * @throws SystemException If a system-related exception occurs
-     */
     String[] getFeesNameAndGlCodeFromFeeIndex(long index) throws PortalException, SystemException
     {
         String[] returnStr = new String[2];
@@ -96,13 +95,6 @@ public final class ServiceConfigurationsFacade
     }
 
 
-    /**
-     * Adds values to a map if not present else appends them.
-     *
-     * @param map Map to be modified
-     * @param key Key to be added/modified in the map
-     * @param value Value to be added/concatenated
-     */
     void addValuesIfNotPresentElseAppend(Map<String, String> map, String key, String value)
     {
         if (map.containsKey(key))
@@ -116,17 +108,6 @@ public final class ServiceConfigurationsFacade
     }
 
 
-    /**
-     * Adds a parameter based on service parameters and subscriber details.
-     *
-     * @param serviceParameters Service parameters object
-     * @param users Subscriber details
-     * @param optionName Service option name
-     * @param bundledInventory Bundled inventory details
-     * @param serviceIdentifiersMap Map containing service identifiers
-     * @return StringBuilder with added parameter details
-     * @throws Exception If an exception occurs during parameter addition
-     */
     StringBuilder addParam(ServiceParameters serviceParameters, Subscriber users, String optionName, StringBuilder bundledInventory,
             Map<String, String> serviceIdentifiersMap) throws Exception
     {
@@ -243,6 +224,12 @@ public final class ServiceConfigurationsFacade
                     servicePatmerterColumn = serviceParameters.getServiceTransactionColumn();
                 }
             }
+            /**
+             * Initializes a new StringBuilder with no characters in it and an initial
+             * capacity of 16 characters.
+             *
+             * @AIGeneratedComment.
+             */
         }
         final StringBuilder template = new StringBuilder();
         template.append("parameterName=");
@@ -288,16 +275,6 @@ public final class ServiceConfigurationsFacade
     }
 
 
-    /**
-     * Retrieves bundled inventory value from InventoryRepository.
-     *
-     * @param invr InventoryRepository object
-     * @param _columnName Column name to retrieve the value
-     * @return Bundled inventory value
-     * @throws IllegalArgumentException If an illegal argument is encountered
-     * @throws IllegalAccessException If an illegal access is encountered
-     * @throws NoSuchFieldException If a non-existent field is accessed
-     */
     String getBundledInventoryValue(InventoryRepository invr, String _columnName)
             throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException
     {

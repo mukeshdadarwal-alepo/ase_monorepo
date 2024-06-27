@@ -25,6 +25,17 @@ import java.util.Date;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * Handles the processing of recurring gift transfer requests.
+ *
+ * This class extends RequestProcessorAbstract to provide an implementation specific to
+ * the processing of recurring gift transfer operations. It defines the necessary business
+ * logic to validate and execute such requests.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class RecurringGiftTransferProcessor extends RequestProcessorAbstract
 {
@@ -33,12 +44,34 @@ public class RecurringGiftTransferProcessor extends RequestProcessorAbstract
     public String[] accTypes = {"Individual User", "Child"};
 
 
+    /**
+     * Constructor for RecurringGiftTransferProcessor which initializes the processor.
+     *
+     * This constructor might throw an AlepoCustomException if an error occurs during the
+     * initialization phase of the processor.
+     *
+     * @throws AlepoCustomException if initialization fails.
+     *
+     * @AIGeneratedComment.
+     */
     public RecurringGiftTransferProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and generates a response.
+     *
+     * This method takes a DelegateContext object, which contains the request details, and
+     * processes it according to the business logic defined within the method. It returns
+     * a DelegateResponse object representing the outcome of the request processing.
+     *
+     * @param ctx The context of the delegate request to be processed.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

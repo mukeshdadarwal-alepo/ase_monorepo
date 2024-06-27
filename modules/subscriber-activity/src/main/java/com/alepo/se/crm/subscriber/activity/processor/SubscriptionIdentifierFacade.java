@@ -18,6 +18,16 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 
+/**
+ * The SubscriptionIdentifierFacade class provides functionality for managing subscription
+ * identifiers. It offers methods to create parameter maps, retrieve service identifiers,
+ * and handle subscription-related operations. This class acts as a facade, abstracting
+ * the complexities of the subscription identifier processes.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class SubscriptionIdentifierFacade
 {
 
@@ -25,12 +35,33 @@ public class SubscriptionIdentifierFacade
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Constructs a new SubscriptionIdentifierFacade with the specified operation code.
+     * The operation code is used to identify the specific operation that this facade will
+     * handle.
+     *
+     * @param operationCode The operation code that defines the operation to be handled by
+     *            this facade.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriptionIdentifierFacade(String operationCode)
     {
         this.operation = operationCode;
     }
 
 
+    /**
+     * Obtains the service identifier associated with the provided delegate context. This
+     * method processes the context and extracts the service identifier which is essential
+     * for service delegation and execution.
+     *
+     * @param ctx The delegate context from which the service identifier is to be
+     *            obtained.
+     * @return The response object containing the service identifier.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse getServiceIdentifier(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
@@ -55,6 +86,19 @@ public class SubscriptionIdentifierFacade
     }
 
 
+    /**
+     * Retrieves a list of maps containing service identifiers for a given subscriber.
+     * Each map in the list represents a row of data associated with the subscriber's
+     * services. This method may throw exceptions if there are issues accessing the portal
+     * or system.
+     *
+     * @param subscriber The subscriber whose service identifiers are to be retrieved.
+     * @return A list of maps, where each map represents a row of service identifier data.
+     * @throws PortalException If a portal-related error occurs.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public List<Map<String, String>> getRowMapOfServiceIdentifier(Subscriber subscriber) throws PortalException, SystemException
     {
         List<Map<String, String>> mapObj = new ArrayList<Map<String, String>>();
@@ -75,6 +119,15 @@ public class SubscriptionIdentifierFacade
     }
 
 
+    /**
+     * Creates a map of parameters to be used in service requests. This method constructs
+     * a key-value pair mapping of parameter names to their respective values, which can
+     * be used as input for various service operations.
+     *
+     * @return A map representing the parameters and their corresponding values.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, String> createParameterMap()
     {
         return new ConcurrentHashMap<String, String>();

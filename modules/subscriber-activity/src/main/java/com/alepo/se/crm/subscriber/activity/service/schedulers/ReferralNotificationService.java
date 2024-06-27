@@ -12,14 +12,14 @@ import java.util.concurrent.Executors;
 
 
 /**
- * Service class to send out notification for referral bonus. Call
- * {@link ReferralNotificationService#getInstance getInstance} method to get a singleton
- * instance of this class. Used to spawn {@code threadCount} number of threads for
- * parallel processing of Referral notification using
- * {@link ReferralNotificationExecutor}.
- * 
- * @author vijesh.kirodian
+ * The ReferralNotificationService class is responsible for managing the notification
+ * process when a user refers another individual to the service. It handles the creation
+ * and sending of referral notifications, ensuring they are processed in a timely and
+ * efficient manner.
  *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ReferralNotificationService
 {
@@ -30,6 +30,15 @@ public class ReferralNotificationService
     private int threadCount;
 
 
+    /**
+     * Constructs a new ReferralNotificationService with a fixed thread pool for
+     * processing notifications. The thread pool size is determined by the provided
+     * threadCount parameter.
+     *
+     * @param threadCount The number of threads to be used for processing notifications.
+     *
+     * @AIGeneratedComment.
+     */
     public ReferralNotificationService(int threadCount)
     {
         this.threadCount = threadCount;
@@ -37,11 +46,14 @@ public class ReferralNotificationService
 
 
     /**
-     * Get a singleton instance for {@link ReferralNotificationService} class.
-     * 
-     * @param threadCount number of threads needed for parallel processing of
-     *            {@link ReferralNotificationExecutor}.
-     * @return singleton instance of this class {@link ReferralNotificationService}.
+     * Provides a singleton instance of the ReferralNotificationService with the specified
+     * number of threads. This method ensures that the service is instantiated with a
+     * fixed thread pool to handle concurrent processing of referral notifications.
+     *
+     * @param threadCount The number of threads to be used for processing notifications.
+     * @return The singleton instance of the ReferralNotificationService.
+     *
+     * @AIGeneratedComment.
      */
     public static ReferralNotificationService getInstance(int threadCount)
     {
@@ -54,7 +66,12 @@ public class ReferralNotificationService
 
 
     /**
-     * Send notification for eligible subscribers.
+     * Processes referral notifications by sending out messages to the referred
+     * individuals. This method is typically called when a user refers someone else to the
+     * service, triggering a notification process that may involve sending emails or SMS
+     * messages.
+     *
+     * @AIGeneratedComment.
      */
     public void processReferralNotification()
     {

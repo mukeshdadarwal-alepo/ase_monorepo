@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -24,16 +21,30 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The Class DeleteSubscriberProcessor.
+ * Handles the deletion of subscribers from the system.
+ *
+ * DeleteSubscriberProcessor extends the RequestProcessorAbstract class to specifically
+ * handle the logic associated with deleting subscriber records. This includes verifying
+ * permissions, checking for dependencies, and orchestrating the cleanup of related data.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class DeleteSubscriberProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new delete subscriber processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for DeleteSubscriberProcessor which handles initialization.
+     *
+     * This constructor is responsible for setting up the DeleteSubscriberProcessor. It
+     * may throw an Exception if any issues occur during the initialization process, such
+     * as missing configuration or inability to access necessary resources.
+     *
+     * @throws Exception if initialization fails.
+     *
+     * @AIGeneratedComment.
      */
     public DeleteSubscriberProcessor() throws Exception
     {
@@ -41,12 +52,17 @@ public class DeleteSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a delegate request and returns a response.
+     *
+     * This method takes in a context object containing request data and uses it to
+     * perform the necessary processing. The result of the processing is encapsulated in a
+     * DelegateResponse object which is returned to the caller.
+     *
+     * @param ctx The context of the delegate request containing necessary data.
+     * @return A DelegateResponse object containing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -93,6 +109,17 @@ public class DeleteSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Updates the license count for a given subscriber.
+     *
+     * This method is used internally to adjust the number of licenses in use after a
+     * subscriber's service has been modified. It ensures that license usage is kept in
+     * sync with the current state of the subscriber's services.
+     *
+     * @param subscriber The subscriber whose license count needs updating.
+     *
+     * @AIGeneratedComment.
+     */
     private void updateLicenseCount(Subscriber subscriber)
     {
         DeleteSubscriberSQLUtilImpl deleteSubscriberObject = new DeleteSubscriberSQLUtilImpl();

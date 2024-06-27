@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -18,11 +15,16 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 
 /**
- * 
- * This pipeline Processor will fetch Inventory details on the request of any parameter of
- * the requesting inventory.
+ * Handles the processing of requests to release reserved inventory items.
  *
+ * This class extends RequestProcessorAbstract to provide specific logic for releasing
+ * items that have been previously reserved in the inventory system. It is responsible for
+ * ensuring that the release process is carried out correctly and any necessary updates to
+ * the inventory are made.
  *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ReleaseReservedInventoryItemsProcessor extends RequestProcessorAbstract
@@ -32,9 +34,14 @@ public class ReleaseReservedInventoryItemsProcessor extends RequestProcessorAbst
 
 
     /**
-     * Instantiates a new InventoryRepositoryProcessor processor.
-     * 
-     * @throws Exception the exception
+     * Constructs a new ReleaseReservedInventoryItemsProcessor.
+     *
+     * Initializes the processor for handling the release of reserved inventory items.
+     * This constructor may throw an exception if initialization fails.
+     *
+     * @throws Exception if there is an error during the processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public ReleaseReservedInventoryItemsProcessor() throws Exception
     {
@@ -42,11 +49,18 @@ public class ReleaseReservedInventoryItemsProcessor extends RequestProcessorAbst
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com
-     * .alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the request to manage the release of reserved inventory items.
+     *
+     * This method orchestrates the steps required to release inventory items that were
+     * previously reserved. It is typically called by the framework when a release request
+     * is received.
+     *
+     * @param ctx The context of the request, including any necessary parameters or
+     *            attributes.
+     * @return A DelegateResponse object with the result of the process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -55,6 +69,16 @@ public class ReleaseReservedInventoryItemsProcessor extends RequestProcessorAbst
     }
 
 
+    /**
+     * Releases the reserved inventory item based on the provided context.
+     *
+     * @param ctx The context containing necessary information to release the reserved
+     *            inventory item.
+     * @return A DelegateResponse object representing the outcome of the release
+     *         operation.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse releaseReservedInventoryItem(DelegateContext ctx)
     {
         DelegateResponse delegateResponse = new DelegateResponse();

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.listener.operations;
 
 import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsErrorHistoryUtil;
@@ -28,19 +25,18 @@ import org.osgi.service.component.annotations.Reference;
 
 
 /**
- * The class OperationErrorHistoryListener receives operation error history events. The
- * class that is interested in processing a operation error history event implements this
- * interface and the object created with that class is registered with a component using
- * the component's <code>addOperationErrorHistoryListener<code> method. When the operation
- * error history event occurs, that object's appropriate method is invoked.
+ * Listens for error events in operations and records them for historical purposes. This
+ * class implements the DelegatePostOperationListener interface to react to post-operation
+ * events, specifically to handle and log errors that occur during delegate operations.
  *
- * @see OperationErrorHistoryEvent
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(immediate = true, service = DelegatePostOperationListener.class)
 public class OperationErrorHistoryListener implements DelegatePostOperationListener
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(OperationErrorHistoryListener.class);
     private static ExecutorService executor = Executors.newFixedThreadPool(5, new AsyncThreadFactory());
     @Reference
@@ -48,6 +44,15 @@ public class OperationErrorHistoryListener implements DelegatePostOperationListe
 
 
     @Activate
+    /**
+     * Activates the component in the OSGi bundle context. This method is typically called
+     * when the component is starting up and is responsible for any initialization logic.
+     *
+     * @param bundleContext The OSGi bundle context in which the component is being
+     *            activated.
+     *
+     * @AIGeneratedComment.
+     */
     @Modified
     protected void activate(BundleContext bundleContext)
     {
@@ -56,13 +61,15 @@ public class OperationErrorHistoryListener implements DelegatePostOperationListe
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.handler.listener.DelegatePostOperationListener#processResponse(
-     * com.alepo.delegate.handler.DelegateContext,
-     * com.alepo.delegate.handler.DelegateResponse)
+    /**
+     * Processes the response received from a delegate operation. This method takes the
+     * context and the response object, and applies the necessary logic to handle the
+     * outcome of the delegate operation.
+     *
+     * @param ctx The context in which the delegate operation was executed.
+     * @param response The response from the delegate operation.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void processResponse(DelegateContext ctx, DelegateResponse response)
@@ -78,7 +85,10 @@ public class OperationErrorHistoryListener implements DelegatePostOperationListe
 
 
     /**
-     * Registers the listeners.
+     * Registers event listeners for handling various operations. This method should be
+     * called to initialize all required listeners that the application depends on.
+     *
+     * @AIGeneratedComment.
      */
     public void registerListeners()
     {
@@ -86,13 +96,37 @@ public class OperationErrorHistoryListener implements DelegatePostOperationListe
         DelegateHandler.getInstance().registerPostListener(this);
     }
 
+    /**
+     * A static nested class that implements the ThreadFactory interface. It provides a
+     * mechanism for creating new threads on demand with a specific naming pattern and
+     * other configurations.
+     *
+     * @AIGeneratedComment.
+     *
+     * @author jitendra.jaware
+     */
     private static class AsyncThreadFactory implements ThreadFactory
     {
 
-        /** The integer. */
+        /**
+         * An atomic integer used to generate unique identifiers for threads created by
+         * the thread factory. It is initialized to 1 and is incremented each time a new
+         * thread is created.
+         *
+         * @AIGeneratedComment.
+         */
         private final AtomicInteger integer = new AtomicInteger(1);
 
 
+        /**
+         * Creates a new thread using the provided Runnable object. The method increments
+         * an atomic integer to ensure unique thread names.
+         *
+         * @param runnable The Runnable object to be executed by the new thread.
+         * @return A new thread created with the specified runnable and a unique name.
+         *
+         * @AIGeneratedComment.
+         */
         @Override
         public Thread newThread(Runnable runnable)
         {

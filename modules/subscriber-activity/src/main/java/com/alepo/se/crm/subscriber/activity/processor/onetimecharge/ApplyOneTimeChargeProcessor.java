@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.onetimecharge;
 
 import com.alepo.se.crm.billing.model.ManualBilling;
@@ -26,16 +23,27 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class OneTimeChargeProcessor apply the One time charge on the subscriber
+ * Handles the processing of one-time charge requests.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for the lifecycle of
+ * one-time charge requests, including validation, application of charges, and logging. It
+ * is designed to handle specific business rules associated with one-time charges in the
+ * system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ApplyOneTimeChargeProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new OneTimeChargeProcessor.
-     * 
-     * @throws Exception the exception
+     * Constructor for ApplyOneTimeChargeProcessor which initializes the processor.
+     *
+     * @throws Exception if there is an error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public ApplyOneTimeChargeProcessor() throws Exception
     {
@@ -43,12 +51,15 @@ public class ApplyOneTimeChargeProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and applies a one-time charge based on the context.
+     *
+     * @param ctx The context of the delegate operation, including request details and
+     *            parameters.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -58,10 +69,13 @@ public class ApplyOneTimeChargeProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Accepts the delegate context and apply the One time charge on the subscriber.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
+     * Applies a one-time charge based on the details provided in the delegate context.
+     *
+     * @param ctx The delegate context containing the information necessary to apply the
+     *            charge.
+     * @return A DelegateResponse object indicating the result of the charge application.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse applyOneTimeCharge(DelegateContext ctx)
     {
@@ -145,6 +159,20 @@ public class ApplyOneTimeChargeProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Adds a manual billing record to the system with the provided details.
+     *
+     * @param userId The identifier of the user for whom the billing is being added.
+     * @param Glcode The general ledger code associated with the billing.
+     * @param charge The amount to be charged.
+     * @param ChargePolicyIndex The index of the charge policy to apply.
+     * @param Status The status of the billing record.
+     * @param ctx The delegate context providing environmental data.
+     * @param type The type of billing to be added.
+     * @return A ManualBilling object representing the newly added billing record.
+     *
+     * @AIGeneratedComment.
+     */
     private ManualBilling addManualBilling(Long userId, int Glcode, Float charge, int ChargePolicyIndex, int Status, DelegateContext ctx, int type)
     {
         try
@@ -181,11 +209,13 @@ public class ApplyOneTimeChargeProcessor extends RequestProcessorAbstract
 
 
     /**
-     * updates oldObject and newObject present in the context which will gets inserted in
-     * operations history table.
-     * 
-     * @param ManualBilling the ManualBilling
-     * @param DelegateContext the DelegateContext
+     * Updates the log object with the details from the manual billing log.
+     *
+     * @param manualBillingLog The manual billing log object containing the details to
+     *            update.
+     * @param ctx The context of the delegate operation, providing environmental data.
+     *
+     * @AIGeneratedComment.
      */
     private void updateLogObject(ManualBilling manualBillingLog, DelegateContext ctx)
     {

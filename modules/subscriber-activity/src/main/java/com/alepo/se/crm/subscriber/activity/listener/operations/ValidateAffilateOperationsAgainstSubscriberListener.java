@@ -27,6 +27,16 @@ import org.osgi.service.component.annotations.Modified;
 import org.osgi.service.component.annotations.Reference;
 
 
+/**
+ * Listens for operations related to affiliate validation against subscribers. Implements
+ * DelegatePreOperationListener to intercept and validate operations before they are
+ * executed. It ensures that affiliate operations comply with business rules related to
+ * subscribers.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, service = DelegatePreOperationListener.class)
 public class ValidateAffilateOperationsAgainstSubscriberListener implements DelegatePreOperationListener
 {
@@ -37,6 +47,16 @@ public class ValidateAffilateOperationsAgainstSubscriberListener implements Dele
 
 
     @Activate
+    /**
+     * Activates this component with the given bundle context in the OSGi environment.
+     * This method is typically called when the OSGi bundle containing this component is
+     * started, allowing the component to perform any necessary initializations with the
+     * bundle context.
+     *
+     * @param bundleContext The context of the OSGi bundle for activation.
+     *
+     * @AIGeneratedComment.
+     */
     @Modified
     protected void activate(BundleContext bundleContext)
     {
@@ -45,6 +65,17 @@ public class ValidateAffilateOperationsAgainstSubscriberListener implements Dele
     }
 
 
+    /**
+     * Processes the given DelegateContext by executing business logic associated with it.
+     * This method may alter the context or trigger other actions based on context data.
+     * It throws an AlepoCustomException if processing fails due to system-specific
+     * issues.
+     *
+     * @param ctx The DelegateContext to process.
+     * @throws AlepoCustomException if an error occurs during context processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processContext(DelegateContext ctx) throws AlepoCustomException
     {
@@ -101,7 +132,11 @@ public class ValidateAffilateOperationsAgainstSubscriberListener implements Dele
 
 
     /**
-     * Registers the listeners.
+     * Registers event listeners for various operations within the system. This method is
+     * typically called during the initialization phase to ensure that the necessary
+     * listeners are active and ready to respond to events.
+     *
+     * @AIGeneratedComment.
      */
     public void registerListeners()
     {

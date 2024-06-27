@@ -27,9 +27,17 @@ import org.json.JSONObject;
 
 
 /**
- * @author hussain.rana
- * 
- *         This class contains utility methods to do CRUD operations of rateCutter records
+ * The ManageRateCutterRecordsUtil class provides utilities for managing rate cutter
+ * records.
+ *
+ * This class includes methods for creating, updating, and deleting rate cutter records in
+ * the system. It is designed to handle business logic associated with rate management and
+ * to ensure that all rate cutter records are consistent with the current system rules and
+ * policies.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ManageRateCutterRecordsUtil
 {
@@ -41,12 +49,31 @@ public class ManageRateCutterRecordsUtil
     private DelegateContext ctx;
 
 
+    /**
+     * Constructor for ManageRateCutterRecordsUtil. Initializes a new instance of this
+     * utility class with the provided DelegateContext. The context is used to access
+     * application-specific settings and resources.
+     *
+     * @param ctx The DelegateContext to initialize the utility class with.
+     *
+     * @AIGeneratedComment.
+     */
     public ManageRateCutterRecordsUtil(DelegateContext ctx)
     {
         this.ctx = ctx;
     }
 
 
+    /**
+     * Provides a singleton instance of ManageRateCutterRecordsUtil. This method ensures
+     * that a single instance of the utility class is used throughout the application,
+     * which is initialized with the given DelegateContext.
+     *
+     * @param ctx The DelegateContext used to initialize the utility class instance.
+     * @return An instance of ManageRateCutterRecordsUtil.
+     *
+     * @AIGeneratedComment.
+     */
     public static ManageRateCutterRecordsUtil getInstance(DelegateContext ctx)
     {
         return new ManageRateCutterRecordsUtil(ctx);
@@ -54,11 +81,15 @@ public class ManageRateCutterRecordsUtil
 
 
     /**
-     * @param updateSubscriptions
-     * @param ctx
-     * @return parses the priorityTokens string and creates rateCutter records
-     * @throws SystemException
-     * @throws PortalException
+     * Processes rate cutter records and applies necessary changes. This method
+     * orchestrates the workflow for processing rate cutter records, including validation,
+     * application of rate cutters to services, and generation of response objects.
+     *
+     * @return A DelegateResponse encapsulating the results of the rate cutter processing.
+     * @throws PortalException if a portal-specific error occurs during processing.
+     * @throws SystemException if a system-level error occurs during processing.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse processRateCutterRecords() throws PortalException, SystemException
     {
@@ -95,9 +126,13 @@ public class ManageRateCutterRecordsUtil
 
 
     /**
-     * @param ctx
-     * @param updateSubscriptions
-     * @return
+     * Retrieves a string of priority tokens. This method compiles a list of tokens
+     * representing priorities, formatted as a string. It is typically used in the context
+     * of rate cutter processing to determine the order of application or precedence.
+     *
+     * @return A string containing the concatenated priority tokens.
+     *
+     * @AIGeneratedComment.
      */
     private String getPriorityTokensString()
     {
@@ -106,10 +141,15 @@ public class ManageRateCutterRecordsUtil
 
 
     /**
-     * @param ctx
-     * @param updateSubscriptions
-     * @param rateCutterJSONObject
-     * @throws SystemException
+     * Updates the subscription details based on the rate cutter JSON object. This method
+     * applies the changes from the rate cutter JSON to the relevant subscriptions in the
+     * system, ensuring they are updated accordingly.
+     *
+     * @param rateCutterJSONObject The JSON object containing rate cutter information that
+     *            affects subscriptions.
+     * @throws SystemException if a system-level error occurs during the update process.
+     *
+     * @AIGeneratedComment.
      */
     private void updateSubscriptions(JSONObject rateCutterJSONObject) throws SystemException
     {
@@ -123,11 +163,16 @@ public class ManageRateCutterRecordsUtil
 
 
     /**
-     * @param serviceTxnSpecificRatecutterJSON
-     * @param rateCutterInfo
-     * @throws JSONException
-     * @throws SystemException
-     * @throws PortalException
+     * Validates service details and merges them into the output rate cutter JSON object.
+     * This method ensures that service transaction specifics are correctly validated and
+     * incorporated into the final JSON representation for the rate cutter.
+     *
+     * @param serviceTxnSpecificRatecutterJSON The JSON object containing service
+     *            transaction specific details for rate cutters.
+     * @param outPutRateCutterJSONObject The JSON object to which validated service
+     *            details are to be added.
+     *
+     * @AIGeneratedComment.
      */
     private void validateAndPushServiceDetails(JSONObject serviceTxnSpecificRatecutterJSON, JSONObject outPutRateCutterJSONObject)
             throws JSONException, SystemException, PortalException
@@ -144,10 +189,17 @@ public class ManageRateCutterRecordsUtil
 
 
     /**
-     * @param newchageLabelJSON
-     * @param chargeLable
-     * @param rateCutterInfo
-     * @throws JSONException
+     * Inserts or updates the charge label information into the output JSON object. This
+     * method is responsible for handling the logic related to the charge label within the
+     * rate cutter JSON structure.
+     *
+     * @param newchageLabelJSON The new JSON object containing charge label details.
+     * @param chargeLable The charge label string to be pushed.
+     * @param outPutRateCutterJSONObject The JSON object where the charge label is to be
+     *            inserted or updated.
+     * @throws JSONException if there is an error processing the JSON objects.
+     *
+     * @AIGeneratedComment.
      */
     private void pushChargeLabel(JSONObject newchageLabelJSON, String chargeLable, JSONObject outPutRateCutterJSONObject) throws JSONException
     {
@@ -184,10 +236,14 @@ public class ManageRateCutterRecordsUtil
 
 
     /**
-     * @param ctx
-     * @return checks if it contains rate cutter data
-     * @throws SystemException
-     * @throws PortalException
+     * Determines whether the current request is for a rate cutter. This method identifies
+     * if the request being processed is related to rate cutter operations.
+     *
+     * @return True if the request is a rate cutter request, false otherwise.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isRateCutterRequest() throws PortalException, SystemException
     {
@@ -200,8 +256,12 @@ public class ManageRateCutterRecordsUtil
 
 
     /**
-     * @param ctx
-     * @return
+     * Checks if the current operation is a service cancellation.
+     *
+     * @return True if the current operation involves cancelling a service, false
+     *         otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isCancelserviceOperation()
     {
@@ -214,12 +274,16 @@ public class ManageRateCutterRecordsUtil
 
 
     /**
-     * @param ctx
-     * @param updateSubscriptions
-     * @return
-     * @throws PortalException
-     * @throws SystemException
-     * @throws JSONException
+     * Handles the deletion of service-specific rate cutters. This method performs the
+     * necessary clean-up operations for removing rate cutters associated with a service
+     * from the system.
+     *
+     * @return A DelegateResponse containing the result of the deletion operation.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs.
+     * @throws JSONException if a JSON processing error occurs.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked"})
     public DelegateResponse deleteServiceSpecificRateCutters() throws PortalException, SystemException, JSONException

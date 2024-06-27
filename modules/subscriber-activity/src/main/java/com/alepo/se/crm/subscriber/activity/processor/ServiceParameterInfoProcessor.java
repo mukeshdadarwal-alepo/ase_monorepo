@@ -18,16 +18,44 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.Map;
 
 
+/**
+ * The ServiceParameterInfoProcessor class is responsible for processing service parameter
+ * information requests.
+ *
+ * It extends RequestProcessorAbstract to inherit common request processing behaviors, and
+ * provides specific implementations for service parameter related operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class ServiceParameterInfoProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for ServiceParameterInfoProcessor. Initializes a new instance of the
+     * processor which may throw an AlepoCustomException.
+     *
+     * @throws AlepoCustomException If an initialization error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public ServiceParameterInfoProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request using the provided DelegateContext. This method acts
+     * as a central entry point for handling specific service parameter requests.
+     *
+     * @param ctx The context of the incoming request.
+     * @return A DelegateResponse resulting from processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -35,6 +63,14 @@ public class ServiceParameterInfoProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves service parameter information based on the provided DelegateContext.
+     *
+     * @param ctx The context containing information required to fetch service parameters.
+     * @return A DelegateResponse with the service parameter details.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse getServiceParameterInfo(DelegateContext ctx)
     {
         DelegateResponse delegateResponse = DelegateResponse.createResponse();

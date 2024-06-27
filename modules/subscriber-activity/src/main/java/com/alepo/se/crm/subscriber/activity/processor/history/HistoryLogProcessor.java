@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.history;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -27,20 +24,27 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class HistoryLogProcessor is used to log subscriber history at the time of batch
- * operation.
- * 
+ * The HistoryLogProcessor class handles the processing of requests and logs the history.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for processing incoming
+ * requests and maintaining a log of actions taken during processing. It may be used in
+ * scenarios where tracking the history of requests is critical.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class HistoryLogProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new history log processor.
+     * Default constructor for HistoryLogProcessor. Initializes the processor without an
+     * event ID. An event ID should be set later if required for logging.
      *
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * @throws AlepoCustomException If an error occurs during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public HistoryLogProcessor() throws AlepoCustomException
     {
@@ -49,11 +53,13 @@ public class HistoryLogProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a history log processor based on event id.
+     * Constructs a HistoryLogProcessor with the specified event ID. Initializes the
+     * processor with an event ID that will be used to tag history logs.
      *
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * @param eventId The event ID to associate with this processor for logging purposes.
+     * @throws AlepoCustomException If an error occurs during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public HistoryLogProcessor(String eventId) throws AlepoCustomException
     {
@@ -61,12 +67,16 @@ public class HistoryLogProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response. The method uses the provided
+     * DelegateContext to access request data and to perform the necessary business logic
+     * to generate the DelegateResponse.
+     *
+     * @param ctx The context of the delegate request containing all necessary
+     *            information.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

@@ -18,6 +18,18 @@ import java.util.UUID;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The ChatbotLogProcessor class is responsible for processing chatbot interaction logs.
+ *
+ * This class implements the Runnable interface, allowing it to be executed on a separate
+ * thread. It provides functionality to create and save logs based on interactions with a
+ * chatbot. The logs are useful for monitoring and analyzing chatbot performance and user
+ * interactions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ChatbotLogProcessor implements Runnable
 {
 
@@ -26,6 +38,18 @@ public class ChatbotLogProcessor implements Runnable
     private DelegateResponse response;
 
 
+    /**
+     * Constructs a ChatbotLogProcessor with the specified delegate context and response.
+     * This constructor initializes the processor with the data required to create chatbot
+     * logs during its execution.
+     *
+     * @param context The delegate context that provides information necessary for log
+     *            creation.
+     * @param response The delegate response that may contain additional data for the
+     *            logs.
+     *
+     * @AIGeneratedComment.
+     */
     public ChatbotLogProcessor(DelegateContext context, DelegateResponse response)
     {
         this.context = context;
@@ -33,6 +57,14 @@ public class ChatbotLogProcessor implements Runnable
     }
 
 
+    /**
+     * The entry point for executing the ChatbotLogProcessor when run in a separate
+     * thread. This method is expected to invoke the internal process for creating and
+     * saving chatbot logs. It handles any exceptions thrown during the log creation
+     * process.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -49,6 +81,19 @@ public class ChatbotLogProcessor implements Runnable
     }
 
 
+    /**
+     * Creates and saves chatbot logs based on the provided delegate context. This method
+     * encapsulates the logic for generating log entries and persisting them to the
+     * system's storage. It may throw exceptions if the subscriber is not found or if a
+     * system error occurs during the logging process.
+     *
+     * @param context The delegate context containing information for log creation.
+     * @throws SystemException If a system error prevents logging.
+     * @throws NoSuchSubscriberException If the subscriber referenced in the context does
+     *             not exist.
+     *
+     * @AIGeneratedComment.
+     */
     private void createAndSaveChatbotLogs(DelegateContext context) throws SystemException, NoSuchSubscriberException
     {
         Subscriber subscriber = (Subscriber) context.getValue(Subscriber.class.getName());

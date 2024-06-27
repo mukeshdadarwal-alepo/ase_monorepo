@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.statemachine.activities;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -31,16 +28,37 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class ExtendValidityTransition is used to extend the service validity of a
- * subscriber.
+ * Implements the TransitionAction interface to provide the logic for extending the
+ * validity of a subscriber's service.
+ *
+ * The ExtendValidityTransition class encapsulates the actions taken when a subscriber's
+ * service validity needs to be extended. This could involve updating subscription
+ * records, notifying the subscriber, and other related tasks as part of the transition
+ * action.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ExtendValidityTransition implements TransitionAction<Subscriber, SubscriberState, SubscriberEvents>
 {
 
-    /** The logger_. */
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Processes a state transition for a subscriber based on the specified event. This
+     * method manages the transition of a subscriber's state from one state to another,
+     * handling the associated business logic and context updates.
+     *
+     * @param subscriber The subscriber whose state is being transitioned.
+     * @param fromState The current state of the subscriber.
+     * @param toState The target state to transition the subscriber to.
+     * @param event The event that triggered the state transition.
+     * @param ctx The context with additional information for the transition.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void process(Subscriber subscriber, SubscriberState fromState, SubscriberState toState, SubscriberEvents event, StateFullContext ctx)
             throws Exception
@@ -60,6 +78,18 @@ public class ExtendValidityTransition implements TransitionAction<Subscriber, Su
     }
 
 
+    /**
+     * Validates the service identifier within the provided context. This method checks
+     * the integrity and validity of the service identifier to ensure it meets the
+     * system's requirements. It throws exceptions if validation fails.
+     *
+     * @param ctx The context containing the service identifier to be validated.
+     * @throws AlepoRollBackException if the service identifier does not meet the
+     *             validation criteria.
+     * @throws SystemException if there is a system-level error during validation.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateServiceIdentifer(StateFullContext ctx) throws AlepoRollBackException, SystemException
     {
         String serviceIdentifierName = "";
@@ -94,9 +124,12 @@ public class ExtendValidityTransition implements TransitionAction<Subscriber, Su
 
 
     /**
-     * Gets the suspended to suspended subscriber guard.
-     * 
-     * @return the suspended to suspended subscriber guard
+     * Retrieves the Guard instance responsible for handling the transition from an
+     * expired state to another expired state.
+     *
+     * @return The Guard instance for the expire to expire state transition.
+     *
+     * @AIGeneratedComment.
      */
     public static Guard<Subscriber, SubscriberState, SubscriberEvents> getExpireToExpireTransition()
     {
@@ -105,9 +138,12 @@ public class ExtendValidityTransition implements TransitionAction<Subscriber, Su
 
 
     /**
-     * Gets the suspended to suspended subscriber guard.
-     * 
-     * @return the suspended to suspended subscriber guard
+     * Retrieves the Guard instance responsible for handling the transition from an
+     * expired state to an active state.
+     *
+     * @return The Guard instance for the expire to active state transition.
+     *
+     * @AIGeneratedComment.
      */
     public static Guard<Subscriber, SubscriberState, SubscriberEvents> getExpireToActiveTransition()
     {
@@ -116,9 +152,12 @@ public class ExtendValidityTransition implements TransitionAction<Subscriber, Su
 
 
     /**
-     * Gets the dunning to dunning subscriber guard.
-     * 
-     * @return the dunning to dunning subscriber guard
+     * Retrieves the Guard instance responsible for handling the transition from a dunning
+     * state to another dunning state.
+     *
+     * @return The Guard instance for the dunning to dunning state transition.
+     *
+     * @AIGeneratedComment.
      */
     public static Guard<Subscriber, SubscriberState, SubscriberEvents> getDunningToDunningTransition()
     {
@@ -126,6 +165,20 @@ public class ExtendValidityTransition implements TransitionAction<Subscriber, Su
     }
 
 
+    /**
+     * Validates the request to extend the validity of a subscriber within a given
+     * context.
+     *
+     * @param subscriber The subscriber whose request is to be validated.
+     * @param ctx The context containing information pertinent to the validity extension
+     *            request.
+     * @throws AlepoRollBackException if the validation fails and the operation needs to
+     *             be rolled back.
+     * @throws PortalException if there is a portal-related issue during validation.
+     * @throws SystemException if there is a system-level error during validation.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateRequest(Subscriber subscriber, StateFullContext ctx) throws AlepoRollBackException, PortalException, SystemException
     {
         String transactionType = GetterUtil.getString(String.valueOf(ctx.getValue("transactionType", "credit")));
@@ -147,14 +200,17 @@ public class ExtendValidityTransition implements TransitionAction<Subscriber, Su
 
 
     /**
-     * Extends the subscriber's service validity.
-     * 
-     * @param subscriber the subscriber
-     * @param fromState the from state
-     * @param toState the to state
-     * @param event the event
-     * @param ctx the ctx
-     * @throws Exception the exception
+     * Extends the validity of the given subscriber based on the current state, target
+     * state, event, and context.
+     *
+     * @param subscriber The subscriber whose validity is to be extended.
+     * @param fromState The current state of the subscriber.
+     * @param toState The target state after extending validity.
+     * @param event The event that triggered the validity extension.
+     * @param ctx The context with additional information for the operation.
+     * @throws Exception if there is an error during the extension of validity.
+     *
+     * @AIGeneratedComment.
      */
     private void extendValidity(Subscriber subscriber, SubscriberState fromState, SubscriberState toState, SubscriberEvents event,
             StateFullContext ctx) throws Exception
@@ -200,9 +256,12 @@ public class ExtendValidityTransition implements TransitionAction<Subscriber, Su
 
 
     /**
-     * Returns the single instance of extend validity transition.
-     * 
-     * @return single instance of ExtendValidityTransition
+     * Provides a singleton instance of the TransitionAction for the
+     * ExpireSubscriberExtendValidity guard.
+     *
+     * @return The singleton instance of the TransitionAction.
+     *
+     * @AIGeneratedComment.
      */
     public static TransitionAction<Subscriber, SubscriberState, SubscriberEvents> getInstance()
     {
@@ -210,22 +269,32 @@ public class ExtendValidityTransition implements TransitionAction<Subscriber, Su
     }
 
     /**
-     * The Class SuspendedSubscriberPostAmount.
+     * The ExpireSubscriberExtendValidity class implements the Guard interface to provide
+     * logic for extending the validity of an expired subscriber.
+     *
+     * This class is responsible for determining if a subscriber's state transition
+     * related to validity extension should be allowed to proceed.
+     *
+     * @AIGeneratedComment.
+     * 
+     * @author jitendra.jaware
      */
     private static class ExpireSubscriberExtendValidity implements Guard<Subscriber, SubscriberState, SubscriberEvents>
     {
 
-        /** The allowed from state. */
         private SubscriberState allowedFromState;
-        /** The allowed to state. */
         private SubscriberState allowedToState;
 
 
         /**
-         * Instantiates a new suspended subscriber post amount.
-         * 
-         * @param fromState the from state
-         * @param toState the to state
+         * Constructs an instance of ExpireSubscriberExtendValidity guard with the
+         * specified from and to states.
+         *
+         * @param fromState The initial state of the subscriber before the guard is
+         *            applied.
+         * @param toState The target state of the subscriber after the guard is applied.
+         *
+         * @AIGeneratedComment.
          */
         public ExpireSubscriberExtendValidity(SubscriberState fromState, SubscriberState toState)
         {
@@ -234,10 +303,12 @@ public class ExtendValidityTransition implements TransitionAction<Subscriber, Su
         }
 
 
-        /*
-         * (non-Javadoc)
-         * 
-         * @see com.alepo.stateful.Guard#getDescription()
+        /**
+         * Retrieves a description of the ExpireSubscriberExtendValidity guard.
+         *
+         * @return A string representing the description of the guard.
+         *
+         * @AIGeneratedComment.
          */
         @Override
         public String getDescription()
@@ -246,12 +317,18 @@ public class ExtendValidityTransition implements TransitionAction<Subscriber, Su
         }
 
 
-        /*
-         * (non-Javadoc)
-         * 
-         * @see com.alepo.stateful.Guard#isStatisfied(java.lang.Object, java.lang.Object,
-         * java.lang.Object, java.lang.Object,
-         * com.alepo.stateful.context.StateFullContext)
+        /**
+         * Determines if the specified transition from one subscriber state to another is
+         * satisfied based on the given event and context.
+         *
+         * @param subscriber The subscriber undergoing the state transition.
+         * @param fromState The initial state of the subscriber.
+         * @param toState The target state to transition to.
+         * @param event The event that triggers the transition.
+         * @param context The context providing additional information for the transition.
+         * @return True if the transition condition is satisfied, false otherwise.
+         *
+         * @AIGeneratedComment.
          */
         @Override
         public boolean isStatisfied(Subscriber subscriber, SubscriberState fromState, SubscriberState toState, SubscriberEvents event,

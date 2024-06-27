@@ -11,6 +11,16 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import java.util.List;
 
 
+/**
+ * The ChatbotLogPurgeExecutor class is responsible for the periodic purging of chatbot
+ * logs. It implements the Runnable interface, allowing it to be executed by a thread or
+ * thread pool. This class is designed to maintain the chatbot logs at a manageable size
+ * by deleting old log entries based on a specified retention period.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ChatbotLogPurgeExecutor implements Runnable
 {
 
@@ -21,6 +31,17 @@ public class ChatbotLogPurgeExecutor implements Runnable
     private String purgeDays;
 
 
+    /**
+     * Constructs a ChatbotLogPurgeExecutor with specified parameters to control log
+     * purging. The offset and limit control the batch size of logs to purge, and
+     * purgeDays specifies the age of logs to purge.
+     *
+     * @param offset The starting point for purging logs in a paginated fashion.
+     * @param limit The maximum number of log entries to purge in one batch.
+     * @param purgeDays The number of days beyond which logs should be purged.
+     *
+     * @AIGeneratedComment.
+     */
     public ChatbotLogPurgeExecutor(int offset, int limit, String purgeDays)
     {
         this.offset = offset;
@@ -29,6 +50,11 @@ public class ChatbotLogPurgeExecutor implements Runnable
     }
 
 
+    /**
+     * The entry point for the thread execution. It triggers the log purge process.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -36,6 +62,12 @@ public class ChatbotLogPurgeExecutor implements Runnable
     }
 
 
+    /**
+     * Purges chatbot logs that are older than a certain threshold. This method is
+     * intended to be called internally to manage the size of log data.
+     *
+     * @AIGeneratedComment.
+     */
     private void purgeChatbotLogs()
     {
         String query = SqlQueriesUtil.getInstance().getQuery(CHATBOTLOG_PURGABLE_LIST_QUERY_ID);

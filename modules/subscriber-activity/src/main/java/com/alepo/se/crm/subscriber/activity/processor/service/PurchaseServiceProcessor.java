@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -17,17 +14,27 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class AddSubscriberService extends the request processor class to add services to
- * the subscriber's account.
+ * The PurchaseServiceProcessor class extends the RequestProcessorAbstract to process
+ * purchase service requests. It is responsible for implementing the abstract methods
+ * defined in the superclass and may provide additional functionality specific to purchase
+ * service processing.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class PurchaseServiceProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates the object
-     * 
-     * @throws Exception the exception
+     * Constructor for PurchaseServiceProcessor. Initializes the processor and sets up any
+     * necessary configurations or dependencies. It may throw an exception if the
+     * initialization fails.
+     *
+     * @throws Exception if there is an error during processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public PurchaseServiceProcessor() throws Exception
     {
@@ -36,10 +43,15 @@ public class PurchaseServiceProcessor extends RequestProcessorAbstract
 
 
     /**
-     * The processRequest method is used to purchase the service.
+     * Processes the incoming request based on the provided DelegateContext. This method
+     * handles the specifics of processing a purchase service request, such as validating
+     * the context, executing the service logic, and generating a response.
      *
-     * @param ctx the ctx
-     * @return the delegate response
+     * @param ctx The DelegateContext containing information about the request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

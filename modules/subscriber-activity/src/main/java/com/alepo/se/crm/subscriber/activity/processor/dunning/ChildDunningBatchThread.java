@@ -20,6 +20,16 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.MDC;
 
 
+/**
+ * The ChildDunningBatchThread class represents a thread of execution in a dunning
+ * process. It implements the Runnable interface, allowing instances of this class to be
+ * executed by a Thread. The class is designed to handle a portion of the dunning batch
+ * work in parallel with other threads.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ChildDunningBatchThread implements Runnable
 {
 
@@ -42,6 +52,13 @@ public class ChildDunningBatchThread implements Runnable
     }
 
 
+    /**
+     * Executes the main processing logic of the thread. This method is invoked when the
+     * thread is started using the Thread.start() method. It defines the operations to be
+     * performed by this particular thread.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {

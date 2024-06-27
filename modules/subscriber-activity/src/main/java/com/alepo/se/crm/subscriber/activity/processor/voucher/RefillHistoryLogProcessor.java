@@ -36,20 +36,52 @@ import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
 
+/**
+ * Manages the processing of refill history logs. This class extends
+ * RequestProcessorAbstract to process requests related to refill history in the system.
+ * It provides functionality to create, retrieve, and manage refill history logs.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class RefillHistoryLogProcessor extends RequestProcessorAbstract
 {
 
+    // A static instance of JSONParser to be used for parsing JSON objects throughout the
+    // class.
+    // @AIGeneratedComment.
     private static final Log logger = LogFactoryUtil.getLog(RefillHistoryLogProcessor.class);
     private static final JSONParser parser = new JSONParser();
 
 
+    /**
+     * Constructor for RefillHistoryLogProcessor. Initializes the processor and may throw
+     * a custom exception if initialization fails.
+     *
+     * @throws AlepoCustomException If there is an error during the construction of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public RefillHistoryLogProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and generates a delegate response. This method
+     * serves as a central point for handling requests and orchestrating the response
+     * generation.
+     *
+     * @param ctx The context of the delegate containing request data and environmental
+     *            information.
+     * @return The processed DelegateResponse object.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -67,6 +99,16 @@ public class RefillHistoryLogProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the refill history log based on the context and updates the delegate
+     * response.
+     *
+     * @param ctx The context of the delegate containing environmental data.
+     * @param delegateResponse The response object to be updated with the refill history
+     *            log data.
+     *
+     * @AIGeneratedComment.
+     */
     private void getRefillHistoryLog(DelegateContext ctx, DelegateResponse delegateResponse)
     {
         try
@@ -113,6 +155,15 @@ public class RefillHistoryLogProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Creates a log entry for a refill operation in the system's history.
+     *
+     * @param ctx The context of the delegate containing environmental data.
+     * @param response The response object that may contain results or status of the
+     *            refill operation.
+     *
+     * @AIGeneratedComment.
+     */
     private void createRefillHistoryLog(DelegateContext ctx, DelegateResponse response)
     {
         try
@@ -159,6 +210,19 @@ public class RefillHistoryLogProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the allowance based on the provided input and index. This method is
+     * responsible for parsing the input and applying the appropriate allowance
+     * operations.
+     *
+     * @param input The input data for the allowance processing.
+     * @param index The index used in the processing logic.
+     * @throws NoSuchBankTypesException If the bank type specified in the input does not
+     *             exist.
+     * @throws SystemException If a system error occurs during the processing.
+     *
+     * @AIGeneratedComment.
+     */
     private void processAllowance(String input, long index) throws NoSuchBankTypesException, SystemException
     {
         try
@@ -197,6 +261,15 @@ public class RefillHistoryLogProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Extracts the amount value from a JSON object representing a transaction.
+     *
+     * @param jo The JSONObject containing the amount information.
+     * @return The amount as a String, or null if the amount key is not present in the
+     *         JSON object.
+     *
+     * @AIGeneratedComment.
+     */
     private static String getAmount(JSONObject jo)
     {
         String amount = null;
@@ -228,6 +301,15 @@ public class RefillHistoryLogProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Converts a validity string into a Date object.
+     *
+     * @param validityString_ The string representing the validity date.
+     * @return The Date object corresponding to the input string, or null if the string
+     *         cannot be parsed.
+     *
+     * @AIGeneratedComment.
+     */
     private static Date getValidity(String validityString_)
     {
         String validityString = validityString_;

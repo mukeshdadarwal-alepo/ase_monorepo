@@ -17,6 +17,15 @@ import java.util.concurrent.Executors;
 import org.springframework.util.CollectionUtils;
 
 
+/**
+ * The PinExpiryNotificationService class handles the logic for sending notifications
+ * about expiring PINs. It manages a pool of threads that perform the checking of PINs and
+ * the dispatch of notifications when PINs are nearing expiry.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class PinExpiryNotificationService
 {
 
@@ -26,12 +35,30 @@ public class PinExpiryNotificationService
     private int threadCount;
 
 
+    /**
+     * Constructs a new PinExpiryNotificationService with the specified number of threads.
+     * This constructor initializes the service with a thread pool of the given size.
+     *
+     * @param threadCount The number of threads to be used by the service.
+     *
+     * @AIGeneratedComment.
+     */
     public PinExpiryNotificationService(int threadCount)
     {
         this.threadCount = threadCount;
     }
 
 
+    /**
+     * Retrieves the singleton instance of PinExpiryNotificationService with the specified
+     * number of threads. This method ensures that the service is instantiated with the
+     * given thread count for concurrent processing.
+     *
+     * @param threadCount The number of threads to be used by the service.
+     * @return The singleton instance of PinExpiryNotificationService.
+     *
+     * @AIGeneratedComment.
+     */
     public static PinExpiryNotificationService getInstance(int threadCount)
     {
         if (pinExpiryNotificationService == null)
@@ -42,6 +69,13 @@ public class PinExpiryNotificationService
     }
 
 
+    /**
+     * Processes the notifications for PIN expiry. This method should be called to
+     * initiate the process of checking PINs for expiry and sending notifications
+     * accordingly.
+     *
+     * @AIGeneratedComment.
+     */
     public void process()
     {
         try

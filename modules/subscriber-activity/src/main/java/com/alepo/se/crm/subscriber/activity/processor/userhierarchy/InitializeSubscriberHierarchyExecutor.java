@@ -20,6 +20,18 @@ import java.util.List;
 import org.springframework.util.CollectionUtils;
 
 
+/**
+ * The InitializeSubscriberHierarchyExecutor class is responsible for initializing the
+ * subscriber hierarchy in a multi-threaded environment.
+ *
+ * This class implements the Runnable interface, allowing it to be executed by a thread.
+ * It contains the logic to process user details in batches, populate the hierarchy, and
+ * persist the information to the database.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class InitializeSubscriberHierarchyExecutor implements Runnable
 {
 
@@ -29,6 +41,16 @@ public class InitializeSubscriberHierarchyExecutor implements Runnable
     private int limit;
 
 
+    /**
+     * Constructs a new InitializeSubscriberHierarchyExecutor with the specified offset
+     * and limit. The offset and limit are used to control the batch processing of user
+     * details during the hierarchy initialization.
+     *
+     * @param offset The starting point for processing user details.
+     * @param limit The maximum number of user details to process in one batch.
+     *
+     * @AIGeneratedComment.
+     */
     public InitializeSubscriberHierarchyExecutor(int offset, int limit)
     {
         this.offset = offset;
@@ -36,6 +58,14 @@ public class InitializeSubscriberHierarchyExecutor implements Runnable
     }
 
 
+    /**
+     * The entry point for the executor when run as a thread. This method is invoked when
+     * the executor is executed in a separate thread. It coordinates the initialization of
+     * the subscriber hierarchy by invoking the appropriate methods in a sequence
+     * determined by the business logic.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -43,6 +73,13 @@ public class InitializeSubscriberHierarchyExecutor implements Runnable
     }
 
 
+    /**
+     * Initializes the subscriber hierarchy structure. This method sets up the necessary
+     * state and data structures required for the hierarchy initialization process. It is
+     * typically called before any population operations are performed.
+     *
+     * @AIGeneratedComment.
+     */
     public void initializeHierarchy()
     {
         String query = SqlQueriesUtil.getInstance().getQuery(USERDETAILS_MBRDATA);
@@ -68,6 +105,16 @@ public class InitializeSubscriberHierarchyExecutor implements Runnable
     }
 
 
+    /**
+     * Adds a batch of user details to the database. This method is responsible for
+     * persisting the provided user details into the database. It handles the conversion
+     * and mapping of data to the database schema.
+     *
+     * @param userDetails An array of user detail objects to be persisted.
+     * @throws SystemException if a database error occurs during the operation.
+     *
+     * @AIGeneratedComment.
+     */
     private void addToDB(Object userDetails[]) throws SystemException
     {
         SubscriberHierarchy sh = SubscriberHierarchyLocalServiceUtil.findBySubscriberIndex(((BigInteger) userDetails[0]).longValue());
@@ -115,6 +162,16 @@ public class InitializeSubscriberHierarchyExecutor implements Runnable
     }
 
 
+    /**
+     * Populates child entities in the hierarchy based on the provided user details. This
+     * method takes an array of user details and processes each entry to establish
+     * parent-child relationships in the subscriber hierarchy.
+     *
+     * @param userDetails An array of user detail objects.
+     * @throws SystemException if there is any issue during the population process.
+     *
+     * @AIGeneratedComment.
+     */
     private void populateChild(Object userDetails[]) throws SystemException
     {
         List<Object> childIndex = SubscriberDetailLocalServiceUtil.dynamicQuery(SubscriberDetailLocalServiceUtil.dynamicQuery()

@@ -14,16 +14,44 @@ import java.util.List;
 import java.util.Map;
 
 
+/**
+ * The ForceProfileFieldUpdate class handles requests for updating specific profile
+ * fields.
+ *
+ * It extends the RequestProcessorAbstract to inherit common request processing
+ * functionality, and provides additional logic to handle profile field updates.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class ForceProfileFieldUpdate extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for ForceProfileFieldUpdate which initializes the necessary components.
+     *
+     * @throws Exception if there is an error during the initialization process.
+     *
+     * @AIGeneratedComment.
+     */
     public ForceProfileFieldUpdate() throws Exception
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request to update profile fields and constructs an
+     * appropriate response.
+     *
+     * @param ctx The context of the delegate containing information about the current
+     *            request.
+     * @return A DelegateResponse representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -31,6 +59,17 @@ public class ForceProfileFieldUpdate extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the fields that need to be updated in the user's profile based on the
+     * given context.
+     *
+     * @param ctx The context of the delegate containing information about the current
+     *            operation.
+     * @return A DelegateResponse containing the fields to update and any additional
+     *         response data.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse getProfileFieldsToUpdate(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();

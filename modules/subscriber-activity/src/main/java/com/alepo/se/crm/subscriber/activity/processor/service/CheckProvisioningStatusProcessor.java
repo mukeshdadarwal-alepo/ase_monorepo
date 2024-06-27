@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -20,17 +17,30 @@ import java.util.List;
 
 
 /**
- * The class CheckProvisioningStatusProcessor allows to check the provisioning status for
- * a subscriber.
+ * Handles the checking of provisioning statuses for subscribers in a telecommunications
+ * system.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for validating the
+ * provisioning status of subscribers before a provisioning command is executed. It
+ * ensures that subscribers are in the correct state for the requested provisioning
+ * actions to take place.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class CheckProvisioningStatusProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new processor to check the provisioning status.
+     * Default constructor for CheckProvisioningStatusProcessor. This constructor
+     * initializes the processor with default settings, typically used when the
+     * provisioning command is not known at initialization time and will be set later.
      *
-     * @throws Exception the exception
+     * @throws Exception If there is an error during processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public CheckProvisioningStatusProcessor() throws Exception
     {
@@ -39,8 +49,15 @@ public class CheckProvisioningStatusProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param provisioningCommand
-     * @throws Exception
+     * Constructor that initializes the CheckProvisioningStatusProcessor with a specific
+     * provisioning command. This constructor allows the creation of a processor that is
+     * pre-configured with a command to check provisioning status for.
+     *
+     * @param provisioningCommand The provisioning command to associate with this
+     *            processor.
+     * @throws Exception If there is an error during processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public CheckProvisioningStatusProcessor(String provisioningCommand) throws Exception
     {
@@ -48,12 +65,15 @@ public class CheckProvisioningStatusProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response. This method is the entry
+     * point for handling requests related to provisioning status checks. It delegates the
+     * request to appropriate methods and constructs a response based on the outcome.
+     *
+     * @param ctx The context of the delegate request containing necessary information.
+     * @return A DelegateResponse indicating the result of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -87,11 +107,18 @@ public class CheckProvisioningStatusProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Checks the previous provisioning status.
+     * Verifies the previous provisioning status of the given subscriber. This private
+     * method is used internally to ensure that the subscriber's previous provisioning
+     * operations were completed successfully before proceeding with new ones.
      *
-     * @param subscriber the subscriber
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws SystemException the system exception
+     * @param subscriber The subscriber whose previous provisioning status is to be
+     *            verified.
+     * @throws AlepoRollBackException If there is an inconsistency in the provisioning
+     *             status that requires a rollback.
+     * @throws SystemException If there is a system-level error encountered during the
+     *             check.
+     *
+     * @AIGeneratedComment.
      */
     private void checkPreviousProvisiongStatus(Subscriber subscriber) throws AlepoRollBackException, SystemException
     {
@@ -100,10 +127,18 @@ public class CheckProvisioningStatusProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Checks the old provisioning status of a subscriber for the given service hook
-     * 
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Checks the provisioning status for a specific command associated with a subscriber.
+     * This method ensures that the subscriber's provisioning status is appropriate for
+     * the given command and throws an exception if the status is not valid for the
+     * operation.
+     *
+     * @param provisioningCommand The provisioning command to check the status for.
+     * @param subscriber The subscriber whose provisioning status is to be checked.
+     * @throws SystemException If there is a system-level error.
+     * @throws AlepoRollBackException If the provisioning status check fails and requires
+     *             a rollback.
+     *
+     * @AIGeneratedComment.
      */
     public void checkProvStatusForCommand(String provisioningCommand, Subscriber subscriber) throws SystemException, AlepoRollBackException
     {

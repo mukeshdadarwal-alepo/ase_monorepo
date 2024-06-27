@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -20,7 +17,15 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 
 /**
- * This class is used to update OnExpireAction action flag for cancel freeze eop request.
+ * The CancelFreezeEOPRequestProcessor class handles the processing of cancel freeze
+ * requests.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for implementing the
+ * logic to process end of period (EOP) cancel freeze requests specifically.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class CancelFreezeEOPRequestProcessor extends RequestProcessorAbstract
@@ -30,6 +35,14 @@ public class CancelFreezeEOPRequestProcessor extends RequestProcessorAbstract
     protected static final Log logger = LogFactoryUtil.getLog(CancelFreezeEOPRequestProcessor.class);
 
 
+    /**
+     * Constructor for CancelFreezeEOPRequestProcessor which initializes the processor for
+     * handling cancel freeze requests. It may throw an exception if initialization fails.
+     *
+     * @throws Exception if there is an error during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public CancelFreezeEOPRequestProcessor() throws Exception
     {
         super(null, false);
@@ -37,12 +50,14 @@ public class CancelFreezeEOPRequestProcessor extends RequestProcessorAbstract
 
 
     /**
-     * This method is used to update OnExpireAction action flag for cancel freeze request
-     * operation.
-     * 
-     * @param context
-     * @return
-     * @throws SystemException
+     * Processes a request in the context of a delegate operation.
+     *
+     * @param ctx The delegate context containing necessary information for request
+     *            processing.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse processRequest(DelegateContext ctx)
     {

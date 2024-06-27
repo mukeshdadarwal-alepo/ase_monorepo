@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -17,17 +14,28 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
- * The class AllocateSharedInventoryProcessor is used to update all services sharing same
- * paired inventory.
+ * The AllocateSharedInventoryProcessor class extends RequestProcessorAbstract to provide
+ * specific implementations for processing shared inventory allocation requests.
+ *
+ * This class is responsible for managing the allocation of shared resources among users
+ * and ensuring that the inventory is updated accordingly.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AllocateSharedInventoryProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new updated service processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Initializes a new instance of AllocateSharedInventoryProcessor. This constructor
+     * may throw an AlepoCustomException if an error occurs during initialization.
+     *
+     * @throws AlepoCustomException If initialization fails due to custom business logic
+     *             constraints.
+     *
+     * @AIGeneratedComment.
      */
     public AllocateSharedInventoryProcessor() throws AlepoCustomException
     {
@@ -35,12 +43,15 @@ public class AllocateSharedInventoryProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request using the provided delegate context. This method
+     * acts as a core business logic entry point for handling specific request types in a
+     * subclass of RequestProcessorAbstract.
+     *
+     * @param ctx The delegate context containing request and environment data.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

@@ -19,6 +19,18 @@ import org.json.JSONObject;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The InvoiceDetailsProcessor class is responsible for processing invoice detail
+ * requests.
+ *
+ * This class extends RequestProcessorAbstract to provide specific implementations for
+ * handling invoice-related requests. It includes methods for formatting dates, converting
+ * data to JSON, and processing requests based on context.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class InvoiceDetailsProcessor extends RequestProcessorAbstract
 {
@@ -26,12 +38,31 @@ public class InvoiceDetailsProcessor extends RequestProcessorAbstract
     private static Log logger = LogFactoryUtil.getLog(InvoiceDetailsProcessor.class);
 
 
+    /**
+     * Constructs a new InvoiceDetailsProcessor instance. This constructor initializes the
+     * processor and may throw an AlepoCustomException if the initialization fails due to
+     * system-specific issues.
+     *
+     * @throws AlepoCustomException If an error occurs during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public InvoiceDetailsProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request based on the provided delegate context. This method
+     * is responsible for handling the request logic and returning a response that
+     * encapsulates the result of the request processing.
+     *
+     * @param ctx The delegate context containing request information.
+     * @return The response object representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -87,7 +118,7 @@ public class InvoiceDetailsProcessor extends RequestProcessorAbstract
                 billsjson.put("sendforallocation", values[31] != null ? values[31] : "");
                 billsjson.put("billngfunctioncode", values[32] != null ? values[32] : "");
                 billsjson.put("billtesttargetindex", values[33] != null ? values[33] : "");
-                billsjson.put("status", values[34] != null ? values[34] :"");
+                billsjson.put("status", values[34] != null ? values[34] : "");
                 billsjson.put("referencebillindex:", values[35] != null ? values[35] : "");
                 billsjson.put("customfield1", values[36] != null ? values[36] : "");
                 billsjson.put("customfield2", values[37] != null ? values[37] : "");
@@ -116,6 +147,16 @@ public class InvoiceDetailsProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Converts a list of objects into a JSON array. This method iterates over the
+     * provided list, converting each object into a JSON object and adding it to the
+     * resulting JSON array.
+     *
+     * @param objectList The list of objects to convert.
+     * @return A JSONArray containing the converted objects.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONArray convertDataInJsonArray(List<Object> objectList)
     {
         JSONArray jsonArray = new JSONArray();
@@ -144,6 +185,14 @@ public class InvoiceDetailsProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Formats the given date object into a string representation.
+     *
+     * @param dateObject The date object to format.
+     * @return A string representation of the date object.
+     *
+     * @AIGeneratedComment.
+     */
     private String formatDate(Object dateObject)
     {
         SimpleDateFormat outputDateFormat = new SimpleDateFormat("dd-MMM-yyyy HH:mm:ss");

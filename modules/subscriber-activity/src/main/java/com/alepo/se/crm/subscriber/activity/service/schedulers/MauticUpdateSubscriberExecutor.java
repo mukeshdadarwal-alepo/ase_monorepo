@@ -41,6 +41,16 @@ import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
 
+/**
+ * The MauticUpdateSubscriberExecutor class is responsible for updating subscriber
+ * information in Mautic. It implements the Runnable interface, enabling instances of this
+ * class to be executed by a thread. The class is designed to handle the batching and
+ * processing of subscriber updates based on provided indices.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class MauticUpdateSubscriberExecutor implements Runnable
 {
 
@@ -62,6 +72,19 @@ public class MauticUpdateSubscriberExecutor implements Runnable
     private String mmsBalance;
 
 
+    /**
+     * Constructs a new MauticUpdateSubscriberExecutor with the specified parameters. This
+     * constructor initializes the executor with the REST client, provisioning targets,
+     * Mautic parameters, and index range for processing.
+     *
+     * @param ffmClient The REST client used for communication with the server.
+     * @param provisioningTarget The provisioning targets to be updated in Mautic.
+     * @param mauticParam Parameters specific to Mautic's API needs.
+     * @param startIndex The starting index of the subscriber batch to be processed.
+     * @param endIndex The ending index of the subscriber batch to be processed.
+     *
+     * @AIGeneratedComment.
+     */
     public MauticUpdateSubscriberExecutor(AlepoRESTClient ffmClient, ProvisioningTargets provisioningTarget, String mauticParam, int startIndex,
             int endIndex)
     {
@@ -73,6 +96,14 @@ public class MauticUpdateSubscriberExecutor implements Runnable
     }
 
 
+    /**
+     * Executes the core logic of the MauticUpdateSubscriberExecutor in a separate thread.
+     * This method is the entry point for the executor when it is run as a thread. It
+     * typically contains the main processing workflow for updating subscriber information
+     * in Mautic.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -80,6 +111,13 @@ public class MauticUpdateSubscriberExecutor implements Runnable
     }
 
 
+    /**
+     * Fetches the subscriber information from the local system and updates the
+     * corresponding data in Mautic. This method is used for ensuring that the subscriber
+     * information in Mautic is in sync with the local system's data.
+     *
+     * @AIGeneratedComment.
+     */
     private void fetchAndUpdateSubscriberOnMautic()
     {
         String query = SqlQueriesUtil.getInstance().getQuery(MAUTIC_SUB_LIST_QUERY_ID);
@@ -102,6 +140,15 @@ public class MauticUpdateSubscriberExecutor implements Runnable
     }
 
 
+    /**
+     * Updates the subscriber information in Mautic using the provided user ID. This
+     * method is intended to synchronize subscriber data with the Mautic marketing
+     * automation tool.
+     *
+     * @param userId The user ID of the subscriber to update in Mautic.
+     *
+     * @AIGeneratedComment.
+     */
     private void updateSubscriberOnMautic(String userId)
     {
         setUserId(userId);
@@ -256,108 +303,234 @@ public class MauticUpdateSubscriberExecutor implements Runnable
     }
 
 
+    /**
+     * Retrieves the user ID associated with the current instance.
+     *
+     * @return The user ID.
+     *
+     * @AIGeneratedComment.
+     */
     public String getUserId()
     {
         return userId;
     }
 
 
+    /**
+     * Sets the user ID for the current instance.
+     *
+     * @param userId The new user ID to be set.
+     *
+     * @AIGeneratedComment.
+     */
     public void setUserId(String userId)
     {
         this.userId = userId;
     }
 
 
+    /**
+     * Retrieves the Mautic update user ID associated with the current instance.
+     *
+     * @return The Mautic update user ID.
+     *
+     * @AIGeneratedComment.
+     */
     public String getMauticUpdateUserId()
     {
         return mauticUpdateUserId;
     }
 
 
+    /**
+     * Sets the user ID for updating a subscriber in Mautic for the current instance.
+     *
+     * @param mauticUpdateUserId The new Mautic user ID to be set.
+     *
+     * @AIGeneratedComment.
+     */
     public void setMauticUpdateUserId(String mauticUpdateUserId)
     {
         this.mauticUpdateUserId = mauticUpdateUserId;
     }
 
 
+    /**
+     * Retrieves the service option currently set for this instance.
+     *
+     * @return The service option value.
+     *
+     * @AIGeneratedComment.
+     */
     public String getServiceOption()
     {
         return serviceOption;
     }
 
 
+    /**
+     * Assigns a service option to the current instance.
+     *
+     * @param serviceOption The service option to be assigned.
+     *
+     * @AIGeneratedComment.
+     */
     public void setServiceOption(String serviceOption)
     {
         this.serviceOption = serviceOption;
     }
 
 
+    /**
+     * Retrieves the subscription identifier associated with the current instance.
+     *
+     * @return The subscription identifier.
+     *
+     * @AIGeneratedComment.
+     */
     public String getSubscriptionIdentifier()
     {
         return subscriptionIdentifier;
     }
 
 
+    /**
+     * Sets the subscription identifier for the current instance.
+     *
+     * @param subscriptionIdentifier The new subscription identifier to be set.
+     *
+     * @AIGeneratedComment.
+     */
     public void setSubscriptionIdentifier(String subscriptionIdentifier)
     {
         this.subscriptionIdentifier = subscriptionIdentifier;
     }
 
 
+    /**
+     * Retrieves the current wallet balance of the account.
+     *
+     * @return The wallet balance as a String.
+     *
+     * @AIGeneratedComment.
+     */
     public String getWalletBalance()
     {
         return walletBalance;
     }
 
 
+    /**
+     * Sets the wallet balance for the account.
+     *
+     * @param walletBalance The new wallet balance to set.
+     *
+     * @AIGeneratedComment.
+     */
     public void setWalletBalance(String walletBalance)
     {
         this.walletBalance = walletBalance;
     }
 
 
+    /**
+     * Retrieves the current time balance of the account.
+     *
+     * @return The time balance as a String.
+     *
+     * @AIGeneratedComment.
+     */
     public String getTimeBalance()
     {
         return timeBalance;
     }
 
 
+    /**
+     * Sets the time balance for the account.
+     *
+     * @param timeBalance The new time balance to set.
+     *
+     * @AIGeneratedComment.
+     */
     public void setTimeBalance(String timeBalance)
     {
         this.timeBalance = timeBalance;
     }
 
 
+    /**
+     * Retrieves the current data balance of the account.
+     *
+     * @return The data balance as a String.
+     *
+     * @AIGeneratedComment.
+     */
     public String getDataBalance()
     {
         return dataBalance;
     }
 
 
+    /**
+     * Sets the data balance for the account.
+     *
+     * @param dataBalance The new data balance to set.
+     *
+     * @AIGeneratedComment.
+     */
     public void setDataBalance(String dataBalance)
     {
         this.dataBalance = dataBalance;
     }
 
 
+    /**
+     * Retrieves the current SMS balance of the account.
+     *
+     * @return The SMS balance as a String.
+     *
+     * @AIGeneratedComment.
+     */
     public String getSmsBalance()
     {
         return smsBalance;
     }
 
 
+    /**
+     * Sets the SMS balance for the account.
+     *
+     * @param smsBalance The new SMS balance to set.
+     *
+     * @AIGeneratedComment.
+     */
     public void setSmsBalance(String smsBalance)
     {
         this.smsBalance = smsBalance;
     }
 
 
+    /**
+     * Retrieves the current MMS balance of the account.
+     *
+     * @return The MMS balance as a String.
+     *
+     * @AIGeneratedComment.
+     */
     public String getMmsBalance()
     {
         return mmsBalance;
     }
 
 
+    /**
+     * Sets the MMS balance for the account.
+     *
+     * @param mmsBalance The new MMS balance to set.
+     *
+     * @AIGeneratedComment.
+     */
     public void setMmsBalance(String mmsBalance)
     {
         this.mmsBalance = mmsBalance;

@@ -22,6 +22,17 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * Handles the processing of fetching subscribers by their subscription identifiers. This
+ * class extends the RequestProcessorAbstract to provide specific implementation for
+ * processing requests that involve retrieving subscriber details based on subscription
+ * identifiers. It defines the necessary methods to facilitate this operation and ensure
+ * the correct workflow.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class FetchSubscriberBySubscriptionIdentifierProcessor extends RequestProcessorAbstract
 {
@@ -29,12 +40,34 @@ public class FetchSubscriberBySubscriptionIdentifierProcessor extends RequestPro
     protected final static Log logger = LogFactoryUtil.getLog(FetchSubscriberBySubscriptionIdentifierProcessor.class.getName());
 
 
+    /**
+     * Constructor for FetchSubscriberBySubscriptionIdentifierProcessor. Initializes a new
+     * instance of the processor which is responsible for handling requests to fetch
+     * subscribers by their subscription identifiers.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public FetchSubscriberBySubscriptionIdentifierProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request encapsulated in the delegate context. This method is
+     * the entry point for processing requests related to fetching subscribers by
+     * subscription identifier. It orchestrates the various steps involved in the
+     * retrieval and validation of subscriber data.
+     *
+     * @param ctx The delegate context containing all necessary data for processing the
+     *            request.
+     * @return A DelegateResponse indicating the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -56,6 +89,18 @@ public class FetchSubscriberBySubscriptionIdentifierProcessor extends RequestPro
     }
 
 
+    /**
+     * Fetches a subscriber based on a subscription identifier from the delegate context.
+     * This method is typically called to retrieve subscriber information as part of a
+     * larger process that requires subscriber details identified by their subscription.
+     *
+     * @param ctx The delegate context containing the subscription identifier and other
+     *            relevant data.
+     * @return A DelegateResponse containing the subscriber information or an appropriate
+     *         failure response.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse FetchSubscriberBySubscriptionIdentifier(DelegateContext ctx)
             throws PortalException, SystemException, AlepoCustomException
     {
@@ -100,6 +145,20 @@ public class FetchSubscriberBySubscriptionIdentifierProcessor extends RequestPro
     }
 
 
+    /**
+     * Retrieves a subscriber by matching a specific identifier value. This method
+     * searches for a subscriber whose attribute, specified by the key, matches the given
+     * value. It is utilized to find subscribers based on unique or specific criteria.
+     *
+     * @param gifteeSubscriptionIdentifier The identifier used to locate the subscription.
+     * @param key The key representing the attribute to match against the value.
+     * @param value The value to be matched for the specified key.
+     * @param ctx The delegate context providing the necessary environment for the
+     *            operation.
+     * @return The matching subscriber or null if no matching subscriber is found.
+     *
+     * @AIGeneratedComment.
+     */
     private Subscriber getSubscriberByidentifierValue(String gifteeSubscriptionIdentifier, String key, String value, DelegateContext ctx)
             throws PortalException, SystemException, AlepoCustomException
     {
@@ -119,12 +178,20 @@ public class FetchSubscriberBySubscriptionIdentifierProcessor extends RequestPro
 
 
     /**
-     * throws exception if giftee/gifter are in any state except ACTIVE state.
-     * 
-     * @param subscriber
-     * @param userTypeKey
-     * @param ctx
-     * @throws AlepoCustomException
+     * Checks if the given subscriber is in an active state based on the user type key.
+     * This method is used internally to ensure that operations are performed only on
+     * subscribers that are active according to the business rules defined by the
+     * userTypeKey.
+     *
+     * @param subscriber The subscriber to check for active state.
+     * @param userTypeKey The key representing the user type to determine the active state
+     *            criteria.
+     * @param ctx The delegate context for additional information required during the
+     *            check.
+     * @throws AlepoCustomException if the subscriber is not in an active state or if any
+     *             other issue occurs.
+     *
+     * @AIGeneratedComment.
      */
     private static void checkActiveState(Subscriber subscriber, String userTypeKey, DelegateContext ctx) throws AlepoCustomException
     {

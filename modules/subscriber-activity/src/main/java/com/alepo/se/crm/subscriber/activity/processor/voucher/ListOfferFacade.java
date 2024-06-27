@@ -41,27 +41,33 @@ import com.liferay.portal.kernel.json.JSONObject;
 
 
 /**
- * The class ListOfferFacade lists the offers and allows to process the offers for a
- * subscriber.
+ * The ListOfferFacade class provides a facade pattern for listing offers and their
+ * associated data.
+ *
+ * It encapsulates the complexities of the underlying system interactions and provides a
+ * simplified interface for retrieving offer-related data.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ListOfferFacade
 {
 
-    /** The operation. */
     final private String operation;
-    /** The rest client. */
     final private AlepoRESTClient restClient;
-    /** The provisioning targets. */
     final private ProvisioningTargets provisioningTargets;
-    /** The logger_. */
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
 
     /**
-     * Instantiates a new list of offer facade.
-     * 
-     * @param operationCode the operation code
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructs a new instance of ListOfferFacade with the specified operation code.
+     *
+     * @param operationCode The operation code that defines the behavior of the facade.
+     * @throws AlepoCustomException if there is an issue initializing the facade with the
+     *             given operation code.
+     *
+     * @AIGeneratedComment.
      */
     public ListOfferFacade(String operationCode) throws AlepoCustomException
     {
@@ -86,11 +92,14 @@ public class ListOfferFacade
 
 
     /**
-     * Lists the data pass offers.
-     * 
-     * @param tagsKey the tags key
-     * @return the delegate response
-     * @throws AlepoCustomException the alepo custom exception
+     * Retrieves an array of data passes associated with a given tags key in JSON format.
+     *
+     * @param tagsKey The key used to filter data passes.
+     * @return A JSONArray containing the data passes that match the specified tags key.
+     * @throws AlepoCustomException if there is an issue retrieving the data passes from
+     *             the backend systems.
+     *
+     * @AIGeneratedComment.
      */
     public JSONArray listDataPassOffer(String tagsKey) throws AlepoCustomException
     {
@@ -112,10 +121,15 @@ public class ListOfferFacade
 
 
     /**
-     * Lists the PC offer features by offer id.
-     * 
-     * @return the delegate response
-     * @throws AlepoCustomException the alepo custom exception
+     * Retrieves data associated with a specific offer ID in JSON format.
+     *
+     * @param offerId The unique identifier of the offer for which data is to be
+     *            retrieved.
+     * @return A JSONObject containing the data related to the specified offer ID.
+     * @throws AlepoCustomException if there is an issue retrieving the data from the
+     *             backend systems.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject listDataByOfferId(String offerId) throws AlepoCustomException
     {
@@ -136,6 +150,15 @@ public class ListOfferFacade
     }
 
 
+    /**
+     * Retrieves JSON data associated with the given offer ID strings.
+     *
+     * @param offerIdStrings A string containing offer IDs used to fetch the corresponding
+     *            JSON data.
+     * @return A JSONObject containing data for the specified offer IDs.
+     *
+     * @AIGeneratedComment.
+     */
     private JSONObject getDataJSONData(String offerIdStrings)
             throws JSONException, SystemException, AlepoCustomException, UnsupportedEncodingException
     {
@@ -177,13 +200,15 @@ public class ListOfferFacade
 
 
     /**
-     * Fetches the offer according to defined tags and returns a JSON Array.
-     * 
-     * @param tagsKey the tags key
-     * @return JSONArray
-     * @throws JSONException the JSON exception
-     * @throws SystemException the system exception
-     * @throws AlepoCustomException the alepo custom exception
+     * Retrieves a JSON array from a data source based on the specified tags key.
+     *
+     * @param tagsKey The key used to identify the JSON array to retrieve.
+     * @return The JSON array associated with the given tags key.
+     * @throws JSONException if there is an error in processing the JSON data.
+     * @throws SystemException if a system error occurs during retrieval.
+     * @throws AlepoCustomException if there is a custom exception while processing.
+     *
+     * @AIGeneratedComment.
      */
     public JSONArray getJSONArray(String tagsKey) throws JSONException, SystemException, AlepoCustomException
     {
@@ -233,12 +258,16 @@ public class ListOfferFacade
 
 
     /**
-     * Converts and returns the list of row map.
-     * 
-     * @param jsonArray the json array
-     * @return the list row map
-     * @throws JSONException the JSON exception
-     * @throws SystemException
+     * Converts a JSON array into a list of maps based on the given plan index and tag
+     * keys. Each map in the list represents a row with key-value pairs relevant to the
+     * specified tags.
+     *
+     * @param jsonArray The JSON array to be converted.
+     * @param planIndex The plan index used to filter the data.
+     * @param tagsKeys The keys used to extract values from the JSON array.
+     * @return A list of maps representing the filtered rows of the JSON array.
+     *
+     * @AIGeneratedComment.
      */
     public List<Map<String, String>> convertJSONArrayInRowMap(JSONArray jsonArray, long planIndex, String tagsKeys)
             throws JSONException, SystemException
@@ -288,6 +317,17 @@ public class ListOfferFacade
     }
 
 
+    /**
+     * Converts a JSON array into a list of maps, where each map represents a row with
+     * key-value pairs.
+     *
+     * @param jsonArray The JSON array to be converted into a list of maps.
+     * @return A list of maps representing rows of the JSON array.
+     * @throws JSONException if there is an error in processing the JSON data.
+     * @throws SystemException if a system error occurs during conversion.
+     *
+     * @AIGeneratedComment.
+     */
     public List<Map<String, String>> convertJSONArrayInRowMap(JSONArray jsonArray) throws JSONException, SystemException
     {
         List<Map<String, String>> mapObj = new ArrayList<Map<String, String>>();
@@ -303,6 +343,17 @@ public class ListOfferFacade
     }
 
 
+    /**
+     * Adds offer details from a JSON object to a list of parameter maps.
+     *
+     * @param mapObj The list of parameter maps to which the offer details will be added.
+     * @param parameterMap The parameter map that contains the offer details.
+     * @param jsonObject The JSON object containing offer data.
+     * @return The updated list of parameter maps with the offer details added.
+     * @throws JSONException if there is an error in processing the JSON data.
+     *
+     * @AIGeneratedComment.
+     */
     private List<Map<String, String>> addOfferToParameterMap(List<Map<String, String>> mapObj, Map<String, String> parameterMap,
             JSONObject jsonObject) throws JSONException
     {
@@ -333,6 +384,16 @@ public class ListOfferFacade
     }
 
 
+    /**
+     * Retrieves a token string associated with the subscriber's plan at the specified
+     * index.
+     *
+     * @param planIndex The index of the subscriber's plan for which to retrieve the
+     *            token.
+     * @return The token string for the specified plan index.
+     *
+     * @AIGeneratedComment.
+     */
     private String getSubscriberPlansTokens(long planIndex)
     {
         String planTag = "";
@@ -359,9 +420,11 @@ public class ListOfferFacade
 
 
     /**
-     * Creates the parameter map.
-     * 
-     * @return the map
+     * Creates and initializes a map to store parameter key-value pairs.
+     *
+     * @return A new map instance for storing parameters.
+     *
+     * @AIGeneratedComment.
      */
     private Map<String, String> createParameterMap()
     {
@@ -370,14 +433,19 @@ public class ListOfferFacade
 
 
     /**
-     * Calculates and adds point cost in JSON array.
-     * 
-     * @param jsonArray the json array
-     * @param planIndex the plan index
-     * @return the JSON array
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws JSONException the JSON exception
+     * Calculates the cost of points for each item in the provided JSON array based on the
+     * specified plan index.
+     *
+     * @param jsonArray The JSON array containing items for which to calculate point
+     *            costs.
+     * @param planIndex The index of the plan used for cost calculation.
+     * @return A JSON array with updated point costs.
+     * @throws SystemException if a system error occurs during calculation.
+     * @throws AlepoRollBackException if the calculation must be rolled back due to an
+     *             error.
+     * @throws JSONException if there is an error in processing the JSON data.
+     *
+     * @AIGeneratedComment.
      */
     public JSONArray calculatePointCost(JSONArray jsonArray, long planIndex) throws SystemException, AlepoRollBackException, JSONException
     {
@@ -399,10 +467,13 @@ public class ListOfferFacade
 
 
     /**
-     * Adds the parameters to rest client.
-     * 
-     * @param ctx the ctx
-     * @throws AlepoCustomException the alepo custom exception
+     * Appends query parameters to the provided URL for the REST client request.
+     *
+     * @param url The base URL to which query parameters will be added.
+     * @return The URL with query parameters appended.
+     * @throws AlepoCustomException if there is an issue in processing the URL.
+     *
+     * @AIGeneratedComment.
      */
     private String addParametersToRestClient(String url) throws AlepoCustomException
     {
@@ -445,6 +516,14 @@ public class ListOfferFacade
     }
 
 
+    /**
+     * Determines if the provided entry should be added to the key set.
+     *
+     * @param entry The entry to evaluate for inclusion.
+     * @return True if the entry meets the criteria to be added, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean addingKey(Entry<String, Object> entry)
     {
         return entry.getValue().getClass().getName().equalsIgnoreCase(String.class.getName()) && StringUtils.isNotEmpty((String) entry.getValue())

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.subscriber.tags;
 
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -22,16 +19,26 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class UpdateSubscriberProcessor is used to update the subscriber information.
+ * Handles the processing of updating subscriber tags. This class extends
+ * RequestProcessorAbstract and provides specific implementations for tag update requests.
+ * It manages the request lifecycle from validation to application of tag updates.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class UpdateSubscriberTagsProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new updated subscriber processor.
+     * Constructor for UpdateSubscriberTagsProcessor. Initializes the processor and
+     * ensures that any required setup is performed.
      *
-     * @throws Exception the exception
+     * @throws Exception If the initialization fails due to configuration errors or other
+     *             issues.
+     *
+     * @AIGeneratedComment.
      */
     public UpdateSubscriberTagsProcessor() throws Exception
     {
@@ -39,12 +46,16 @@ public class UpdateSubscriberTagsProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and updates subscriber tags accordingly. It
+     * orchestrates the validation of tags and applies updates if the validation is
+     * successful.
+     *
+     * @param ctx The context of the delegate request containing necessary information to
+     *            process the request.
+     * @return A DelegateResponse object containing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -86,6 +97,16 @@ public class UpdateSubscriberTagsProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the format and content of the tag string provided. If the tags do not
+     * meet the required criteria, an appropriate message is set in the response object.
+     *
+     * @param tags The string of tags to validate.
+     * @param response The DelegateResponse object to store validation results and
+     *            messages.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateTags(String tags, DelegateResponse response)
     {
         logger_.info("Validating tags:" + tags);

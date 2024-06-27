@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.billing.client;
 
 import com.alepo.billing.client.AlepoBillingWebServiceLocator;
@@ -21,21 +18,38 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class BillingServiceClient is used to communicate with web services and process the
- * requests related to billing.
+ * Provides static methods to interact with the Alepo billing web service.
+ *
+ * This final class includes methods to get service instances and service URLs, and is not
+ * intended to be instantiated or subclassed.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class BillingServiceClient
 {
 
-    /** The service instance. */
+    /**
+     * Static instance of AlepoBillingWebServiceLocator to locate the billing web service.
+     *
+     * This locator is used throughout the BillingServiceClient class to access the
+     * billing web service.
+     *
+     * @AIGeneratedComment.
+     */
     private static BillingWebService serviceInstance = null;
     private static AlepoBillingWebServiceLocator locator = new AlepoBillingWebServiceLocator();
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(BillingServiceClient.class);
 
 
     /**
-     * Instantiates a new billing service client.
+     * Private constructor to prevent instantiation of this utility class.
+     *
+     * The BillingServiceClient class is designed to provide static utility methods and
+     * should not be instantiated.
+     *
+     * @AIGeneratedComment.
      */
     private BillingServiceClient()
     {
@@ -43,9 +57,14 @@ public final class BillingServiceClient
 
 
     /**
-     * Returns the service instance.
+     * Provides a singleton instance of the BillingWebService.
      *
-     * @return the service instance
+     * This method ensures that only one instance of the BillingWebService is created,
+     * following the singleton design pattern.
+     *
+     * @return An instance of BillingWebService.
+     *
+     * @AIGeneratedComment.
      */
     public static BillingWebService getServiceInstance()
     {
@@ -70,9 +89,11 @@ public final class BillingServiceClient
 
 
     /**
-     * Returns the billing url invoked by Soap call.
+     * Retrieves the URL configured for the SOAP billing service.
      *
-     * @return the URL for soap billing
+     * @return The URL string for the SOAP billing service endpoint.
+     *
+     * @AIGeneratedComment.
      */
     public static String getURLForSoapBilling()
     {

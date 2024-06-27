@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -27,17 +24,27 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 
 /**
- * The class DebitAffiliateBalance is used to perform the debit operation for an
- * affiliate.
+ * Handles the processing of affiliate balance debit requests.
+ *
+ * This class extends RequestProcessorAbstract and provides functionality to process
+ * requests related to debiting the balance of affiliates. It includes methods for
+ * validating request parameters, logging payments, and updating affiliate balances.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class DebitAffiliateBalance extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new debit affiliate balance.
-     * 
-     * @throws Exception the exception
+     * Constructor for DebitAffiliateBalance which initializes the necessary components.
+     * Throws an exception if initialization fails.
+     *
+     * @throws Exception if the initialization of internal components encounters an error.
+     *
+     * @AIGeneratedComment.
      */
     public DebitAffiliateBalance() throws Exception
     {
@@ -45,12 +52,14 @@ public class DebitAffiliateBalance extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request by debiting the affiliate's balance. This is the
+     * main entry point for handling the request and orchestrating the debit process.
+     *
+     * @param ctx The delegate context containing the request details.
+     * @return A DelegateResponse with the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -60,10 +69,14 @@ public class DebitAffiliateBalance extends RequestProcessorAbstract
 
 
     /**
-     * Returns the affiliate details.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
+     * Attempts to debit the affiliate's balance based on the delegate context. The method
+     * constructs a response based on the success or failure of the operation.
+     *
+     * @param ctx The delegate context containing the affiliate's balance and debit
+     *            information.
+     * @return A DelegateResponse indicating the result of the debit operation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse debitAffiliateBalance(DelegateContext ctx)
     {
@@ -114,6 +127,16 @@ public class DebitAffiliateBalance extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Logs the payment details for the specified subscriber and amount.
+     *
+     * @param ctx The delegate context containing the payment information.
+     * @param subscriberIndex The index of the subscriber in the context whose payment is
+     *            to be logged.
+     * @param amountToPost The amount of the payment to be logged.
+     *
+     * @AIGeneratedComment.
+     */
     public void logPayments(DelegateContext ctx, int subscriberIndex, float amountToPost)
     {
         try
@@ -145,6 +168,15 @@ public class DebitAffiliateBalance extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the request parameters present in the delegate context. Throws an
+     * exception if the validation fails.
+     *
+     * @param ctx The delegate context containing the request parameters to validate.
+     * @throws AlepoRollBackException if the validation of request parameters fails.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateRequestParameters(DelegateContext ctx) throws AlepoRollBackException
     {
         if (!ctx.containsKey("transactionType") && (!ctx.containsKey("amount") || !ctx.containsKey("invoiceNumber")))
@@ -168,6 +200,15 @@ public class DebitAffiliateBalance extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the affiliate associated with the given delegate context.
+     *
+     * @param ctx The delegate context containing the affiliate information.
+     * @return The Affiliates object associated with the context, or null if no affiliate
+     *         is found.
+     *
+     * @AIGeneratedComment.
+     */
     private Affiliates getAffilate(DelegateContext ctx)
     {
         if (ctx.containsKey("affiliateIndex"))

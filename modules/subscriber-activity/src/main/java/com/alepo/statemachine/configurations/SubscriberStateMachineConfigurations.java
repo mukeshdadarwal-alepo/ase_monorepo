@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.statemachine.configurations;
 
 import com.alepo.se.crm.subscriber.enums.SubscriberEvents;
@@ -26,23 +23,33 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class SubscriberStateMachineConfigurations is used to create the varied state
- * machine configurations for a subscriber.
+ * The SubscriberStateMachineConfigurations class implements the StateMachineConfig
+ * interface to define the state machine configurations for subscriber entities.
+ *
+ * This class is responsible for setting up the states, events, and transitions specific
+ * to the subscriber's lifecycle within a telecommunication system. It ensures that all
+ * subscriber state changes occur according to the predefined rules and business logic.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(immediate = true, service = StateMachineConfig.class)
 public class SubscriberStateMachineConfigurations implements StateMachineConfig
 {
 
-    /** The log_. */
     private static Log log_ = LogFactoryUtil.getLog(SubscriberStateMachineConfigurations.class);
-    /** The subscriber fsm. */
     private FsmBuilder<Subscriber, SubscriberState, SubscriberEvents> subscriberFSM;
 
 
     /**
-     * Returns the subscriber fsm.
-     * 
-     * @return the subscriber fsm
+     * Retrieves the finite state machine (FSM) builder for subscriber states and events.
+     * This method provides a builder that is used to define the state transitions and
+     * event handling for subscriber lifecycle management within the system.
+     *
+     * @return An instance of FsmBuilder configured for subscriber states and events.
+     *
+     * @AIGeneratedComment.
      */
     private FsmBuilder<Subscriber, SubscriberState, SubscriberEvents> getSubscriberFSM()
     {
@@ -50,12 +57,16 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.statemachine.StateMachineConfig#loadConfigurations()
-     */
     @Activate
+    /**
+     * Loads all system configurations required for operation. This method is responsible
+     * for initializing and loading various configurations that are essential for the
+     * system's functionality. It throws an exception if any configuration fails to load.
+     *
+     * @throws Exception if there is an error loading the configurations.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void loadConfigurations() throws Exception
     {
@@ -74,7 +85,11 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
 
 
     /**
-     * Creates the switch product EOP configuration.
+     * Prepares the configurations for end-of-period product switching. This method
+     * establishes the criteria and process for subscribers to switch products at the end
+     * of their current billing period, ensuring seamless transitions.
+     *
+     * @AIGeneratedComment.
      */
     private void createSwtichProductEOPConfigurations()
     {
@@ -87,7 +102,11 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
 
 
     /**
-     * Creates the gifting configuration.
+     * Sets up the system configuration for gifting features. This method configures the
+     * rules and limitations for subscribers to gift services or credits to other
+     * subscribers, including validation and recording of such transactions.
+     *
+     * @AIGeneratedComment.
      */
     private void createGiftingConfigurations()
     {
@@ -100,7 +119,11 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
 
 
     /**
-     * Creates the gifting configuration.
+     * Defines the credit line configurations for subscribers. This method sets up the
+     * credit limit rules, credit allocation processes, and the conditions under which
+     * credit lines are adjusted or revoked.
+     *
+     * @AIGeneratedComment.
      */
     private void createCreditLineConfigurations()
     {
@@ -118,7 +141,11 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
 
 
     /**
-     * Creates the suspended subscriber configuration.
+     * Configures the parameters for suspending subscriber services. This method includes
+     * the setup for suspension triggers, duration of suspension, and the impact on
+     * subscriber service access during suspension.
+     *
+     * @AIGeneratedComment.
      */
     private void createSuspendSubscriberConfigurations()
     {
@@ -141,7 +168,11 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
 
 
     /**
-     * Creates the extend validity configuration.
+     * Establishes the configuration for extending the validity period of subscriber
+     * accounts. This method outlines the criteria and procedures for extending account
+     * validity, such as eligibility checks and extension limits.
+     *
+     * @AIGeneratedComment.
      */
     private void createExtendValidityConfiguration()
     {
@@ -166,7 +197,11 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
 
 
     /**
-     * Creates the adjust banks configuration.
+     * Configures the adjustment of bank accounts within the system. This method specifies
+     * the guidelines for adjusting bank balances, including triggers, limits, and
+     * reconciliation processes.
+     *
+     * @AIGeneratedComment.
      */
     private void createAdjustBanksConfiguration()
     {
@@ -177,7 +212,11 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
 
 
     /**
-     * Creates the post amount configuration.
+     * Sets up the configuration for posting amounts to the subscriber's account. This
+     * method defines the rules and parameters needed to ensure correct posting of
+     * amounts, including validations and account updates.
+     *
+     * @AIGeneratedComment.
      */
     private void createPostAmountConfiguration()
     {
@@ -227,7 +266,11 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
 
 
     /**
-     * Creates the post amount configuration.
+     * Initializes the configuration for posting amounts with WSRC (Web Service Resource
+     * Control). This method sets up the necessary parameters and rules required for the
+     * WSRC process to handle amount postings effectively.
+     *
+     * @AIGeneratedComment.
      */
     private void createPostAmountWsrcConfiguration()
     {

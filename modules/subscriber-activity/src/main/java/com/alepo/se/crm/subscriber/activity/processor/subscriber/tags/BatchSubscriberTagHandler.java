@@ -18,26 +18,61 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
 
+/**
+ * The BatchSubscriberTagHandler class manages tags for batch subscribers.
+ *
+ * This class is responsible for handling the logic associated with tagging and untagging
+ * subscribers in batch operations. It is designed to provide a centralized mechanism to
+ * manage subscriber tags efficiently.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class BatchSubscriberTagHandler
 {
 
-    /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(BatchSubscriberTagHandler.class);
-    /** The thread count. */
     private static int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
 
 
+    /**
+     * The constructor for BatchSubscriberTagHandler is private to prevent external
+     * instantiation. This constructor is part of the Singleton pattern implementation,
+     * ensuring that the instance can only be created within the class.
+     *
+     * @AIGeneratedComment.
+     */
     private BatchSubscriberTagHandler()
     {
     }
 
 
+    /**
+     * Provides a singleton instance of the BatchSubscriberTagHandler class. This method
+     * ensures that only one instance of the handler is created and used throughout the
+     * application. It implements the Singleton design pattern.
+     *
+     * @return The single instance of BatchSubscriberTagHandler.
+     *
+     * @AIGeneratedComment.
+     */
     public static BatchSubscriberTagHandler getInstance()
     {
         return new BatchSubscriberTagHandler();
     }
 
 
+    /**
+     * Public method to initiate the updating of subscriber tags for a given tag. It
+     * orchestrates the update process by determining the necessary parameters and
+     * delegating the actual update work to private methods.
+     *
+     * @param context The context within which the subscriber tags should be updated.
+     * @param tag The tag of the subscribers to be updated.
+     *
+     * @AIGeneratedComment.
+     */
     public void updateSubscriberTags(DelegateContext context, String tag)
     {
         List<Object> subscriberUpdateTagsStats = getSubscriberTagsUpdateStats(tag);
@@ -61,6 +96,19 @@ public class BatchSubscriberTagHandler
     }
 
 
+    /**
+     * Updates the subscriber tags based on the specified parameters. This method handles
+     * the logic for updating the subscriber tags in batch, ensuring that updates are
+     * distributed across threads and within specified count ranges.
+     *
+     * @param context The context within which the subscriber tags should be updated.
+     * @param tag The tag of the subscribers to be updated.
+     * @param perThreadUpdates The number of updates each thread should perform.
+     * @param minCount The minimum count to consider for updates.
+     * @param maxCount The maximum count to consider for updates.
+     *
+     * @AIGeneratedComment.
+     */
     private void updateSubscriberTags(DelegateContext context, String tag, long perThreadUpdates, long minCount, long maxCount)
     {
         ExecutorService executor = Executors.newFixedThreadPool(threadCount, new UpdateThreadFactory());
@@ -76,6 +124,15 @@ public class BatchSubscriberTagHandler
     }
 
 
+    /**
+     * Creates a deep copy of the provided DelegateContext. This method is used to
+     * duplicate the context so that the original remains unchanged.
+     *
+     * @param context The DelegateContext to be cloned.
+     * @return A new instance of DelegateContext that is a deep copy of the original.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateContext cloneContext(DelegateContext context)
     {
         DelegateContext cloneContext = new DelegateContext();
@@ -88,6 +145,16 @@ public class BatchSubscriberTagHandler
     }
 
 
+    /**
+     * Extracts the maximum count of updates from the subscriber update tags statistics.
+     * This method parses the statistics list and returns the largest count value found.
+     *
+     * @param subscriberUpdateTagsStats A list of statistics objects from which the
+     *            maximum count is to be extracted.
+     * @return The maximum count of updates from the statistics.
+     *
+     * @AIGeneratedComment.
+     */
     private long getMaxCountFromStats(List<Object> subscriberUpdateTagsStats)
     {
         Object[] countObj = (Object[]) subscriberUpdateTagsStats.get(0);
@@ -95,6 +162,16 @@ public class BatchSubscriberTagHandler
     }
 
 
+    /**
+     * Extracts the minimum count of updates from the subscriber update tags statistics.
+     * This method parses the statistics list and returns the smallest count value found.
+     *
+     * @param subscriberUpdateTagsStats A list of statistics objects from which the
+     *            minimum count is to be extracted.
+     * @return The minimum count of updates from the statistics.
+     *
+     * @AIGeneratedComment.
+     */
     private long getMinCountFromStats(List<Object> subscriberUpdateTagsStats)
     {
         Object[] countObj = (Object[]) subscriberUpdateTagsStats.get(0);
@@ -102,6 +179,16 @@ public class BatchSubscriberTagHandler
     }
 
 
+    /**
+     * Retrieves a list of statistics related to the update of subscriber tags for a given
+     * tag. This method is used internally to gather data on the update process of
+     * subscriber tags.
+     *
+     * @param tag The tag for which update statistics are to be retrieved.
+     * @return A list of Objects representing the update statistics for the specified tag.
+     *
+     * @AIGeneratedComment.
+     */
     private List<Object> getSubscriberTagsUpdateStats(String tag)
     {
         List<Object> subscriberList = new ArrayList<Object>();
@@ -122,17 +209,32 @@ public class BatchSubscriberTagHandler
     }
 
     /**
-     * A factory for creating bluk tag update thread objects.
+     * The UpdateThreadFactory class provides a mechanism for creating new threads. It
+     * implements the ThreadFactory interface and ensures that created threads are managed
+     * and named appropriately, often used in scenarios where a custom behavior of thread
+     * creation is desired.
+     *
+     * @AIGeneratedComment.
+     *
+     * @author jitendra.jaware
      */
     private static class UpdateThreadFactory implements ThreadFactory
     {
 
-        /** The integer. */
+        /**
+         * An AtomicInteger used for thread-safe incrementing of thread IDs within the
+         * UpdateThreadFactory.
+         *
+         * @AIGeneratedComment.
+         */
         private final AtomicInteger integer = new AtomicInteger(1);
 
 
         /**
-         * Instantiates a new bluk tag update thread factory.
+         * Constructor for the UpdateThreadFactory class. Initializes a new instance of
+         * the factory used for creating threads.
+         *
+         * @AIGeneratedComment.
          */
         public UpdateThreadFactory()
         {
@@ -140,10 +242,15 @@ public class BatchSubscriberTagHandler
         }
 
 
-        /*
-         * (non-Javadoc)
-         * 
-         * @see java.util.concurrent.ThreadFactory#newThread(java.lang.Runnable)
+        /**
+         * Creates a new thread to execute the Runnable task provided. The method is part
+         * of the UpdateThreadFactory class and is used to create a new thread that will
+         * run the specified Runnable.
+         *
+         * @param runnable The Runnable task to be executed by the new thread.
+         * @return A new Thread object that is ready to be started.
+         *
+         * @AIGeneratedComment.
          */
         @Override
         public Thread newThread(Runnable runnable)

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
@@ -22,19 +19,33 @@ import java.io.File;
 import org.osgi.service.component.annotations.Component;
 
 
-/**
- * The class GenerateAirTimeTransferInvoicePreProcessor reads data from the request
- * processor and generates airtime transfer invoice.
- */
 @SuppressWarnings("serial")
+/**
+ * Handles the preprocessing of airtime transfer invoice generation requests.
+ *
+ * This class extends RequestProcessorAbstract to provide specific implementations for the
+ * initial processing of airtime transfer invoices. It includes methods to validate
+ * request data, generate preliminary documentation, and prepare the processing context
+ * for subsequent steps in the workflow.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateAirTimeTransferInvoicePreProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new generate transfer note from the pre processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for GenerateAirTimeTransferInvoicePreProcessor.
+     *
+     * Initializes a new instance of the preprocessor class responsible for handling the
+     * initial steps in generating an airtime transfer invoice. It may throw an exception
+     * if initialization fails due to configuration errors or other issues.
+     *
+     * @throws Exception if there is an error during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public GenerateAirTimeTransferInvoicePreProcessor() throws Exception
     {
@@ -42,12 +53,19 @@ public class GenerateAirTimeTransferInvoicePreProcessor extends RequestProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the airtime transfer request based on the provided delegate context.
+     *
+     * This protected method is an override from the RequestProcessorAbstract class. It
+     * handles the specific logic required to process airtime transfer invoice requests,
+     * ensuring that the necessary validations and operations are performed.
+     *
+     * @param ctx The delegate context containing the request details and necessary data
+     *            to process the request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -57,10 +75,17 @@ public class GenerateAirTimeTransferInvoicePreProcessor extends RequestProcessor
 
 
     /**
-     * Generates the transfer note.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
+     * Generates a transfer note for the given delegate context.
+     *
+     * This private method is responsible for creating a transfer note document, which is
+     * a record of the airtime transfer request being processed. The method uses the
+     * context information provided to generate the note.
+     *
+     * @param ctx The delegate context containing necessary information for generating the
+     *            transfer note.
+     * @return A DelegateResponse object containing the generated transfer note details.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse generateTransferNote(DelegateContext ctx)
     {

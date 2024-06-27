@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -29,16 +26,32 @@ import java.util.List;
 
 
 /**
- * The class AllocatePaymentProcessor is used to unAllocated payment amount.
+ * The AllocatePaymentProcessor class extends the RequestProcessorAbstract to handle
+ * payment allocation.
+ *
+ * This class is tasked with the allocation of financial payments to the correct billing
+ * accounts, ensuring that payments are properly applied as per the business rules. It may
+ * interact with billing systems and financial ledgers.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AllocatePaymentProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new approved subscriber processor.
+     * Constructor for AllocatePaymentProcessor.
      *
-     * @throws AlepoCustomException the alepo custom exception
+     * Initializes a new instance of the payment processor which is responsible for
+     * allocating payments to the appropriate accounts and services. It may throw an
+     * AlepoCustomException if the initialization fails.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization of the
+     *             payment processor.
+     *
+     * @AIGeneratedComment.
      */
     public AllocatePaymentProcessor() throws AlepoCustomException
     {
@@ -46,11 +59,18 @@ public class AllocatePaymentProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com
-     * .alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes a delegate request within a given context.
+     *
+     * This method encapsulates the logic to process a delegate request, which may include
+     * authorization checks, request validation, and invocation of further processing
+     * steps. The result is encapsulated in a DelegateResponse object.
+     *
+     * @param ctx The context in which the delegate request is processed.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -130,12 +150,19 @@ public class AllocatePaymentProcessor extends RequestProcessorAbstract
 
 
     /**
-     * 
-     * @param bill
-     * @param unpaidAmount
-     * @param subscriber
-     * @return
-     * @throws SystemException
+     * Processes the settlement of a bill for a given subscriber.
+     *
+     * This method handles the business logic for paying off a bill associated with a
+     * subscriber. It may involve updating account balances, transaction logging, and
+     * notification dispatch. If the settlement cannot be processed, a SystemException is
+     * thrown.
+     *
+     * @param bill The bill to be settled.
+     * @param subscriber The subscriber associated with the bill.
+     * @return The status code of the operation.
+     * @throws SystemException if there is an error during the bill settlement process.
+     *
+     * @AIGeneratedComment.
      */
     public int settleBill(Bills bill, Subscriber subscriber) throws SystemException
     {

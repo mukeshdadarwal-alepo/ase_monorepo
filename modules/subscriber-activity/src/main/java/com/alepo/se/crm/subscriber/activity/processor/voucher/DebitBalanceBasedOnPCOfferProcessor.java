@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.voucher;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -29,8 +26,14 @@ import com.liferay.portal.kernel.json.JSONObject;
 
 
 /**
- * @author kailas.chougule
+ * Handles the processing of debit balance operations based on product catalog offers.
+ * This class extends RequestProcessorAbstract to provide the necessary functionality to
+ * process debit requests. It is responsible for orchestrating the validation, pricing,
+ * and transactional operations associated with a debit request.
  *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class DebitBalanceBasedOnPCOfferProcessor extends RequestProcessorAbstract
@@ -40,11 +43,13 @@ public class DebitBalanceBasedOnPCOfferProcessor extends RequestProcessorAbstrac
 
 
     /**
-     * Instantiates a debit balance based on PC offer processor.
-     * 
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * Constructor for DebitBalanceBasedOnPCOfferProcessor. Initializes a new instance of
+     * the processor responsible for debit operations based on product catalog offers.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
      */
     public DebitBalanceBasedOnPCOfferProcessor() throws AlepoCustomException
     {
@@ -52,6 +57,18 @@ public class DebitBalanceBasedOnPCOfferProcessor extends RequestProcessorAbstrac
     }
 
 
+    /**
+     * Processes the incoming request using the provided DelegateContext. This method
+     * forms the core of handling and executing the debit operation based on a product
+     * catalog offer.
+     *
+     * @param ctx The DelegateContext containing all the necessary information to process
+     *            the request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -94,6 +111,16 @@ public class DebitBalanceBasedOnPCOfferProcessor extends RequestProcessorAbstrac
     }
 
 
+    /**
+     * Extracts the price of an offer from the provided JSON object.
+     *
+     * @param dataJSONObj The JSONObject containing the offer details.
+     * @return The price of the offer as a double.
+     * @throws AlepoCustomException if there is an error extracting the price from the
+     *             JSON object.
+     *
+     * @AIGeneratedComment.
+     */
     private double getOfferPrice(JSONObject dataJSONObj) throws AlepoCustomException
     {
         try
@@ -109,6 +136,17 @@ public class DebitBalanceBasedOnPCOfferProcessor extends RequestProcessorAbstrac
     }
 
 
+    /**
+     * Validates the features within the provided JSON object.
+     *
+     * @param dataJSONObj The JSONObject to validate for the presence and correctness of
+     *            features.
+     * @return True if the features are valid, false otherwise.
+     * @throws JSONException if there is an error in the JSON processing while validating
+     *             the features.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     private boolean validateFeaturesJSONObject(JSONObject dataJSONObj) throws JSONException
     {
@@ -139,15 +177,17 @@ public class DebitBalanceBasedOnPCOfferProcessor extends RequestProcessorAbstrac
 
 
     /**
-     * 
-     * 
-     * @param ctx
-     * @param dataJSONObj
-     * @param skipPayment
-     * @param isCreditLineFeaturesFound
-     * @return
-     * @throws AlepoCustomException
-     * @throws JSONException
+     * Performs a debit operation based on the provided context and data. This method also
+     * takes into account whether credit line features are found as part of the operation.
+     *
+     * @param ctx The DelegateContext containing the necessary information to perform the
+     *            debit operation.
+     * @param dataJSONObj The data object containing the transaction details.
+     * @param isCreditLineFeaturesFound A boolean indicating if credit line features are
+     *            present in the operation.
+     * @return A DelegateResponse object containing the result of the debit operation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse doDebitOperation(DelegateContext ctx, JSONObject dataJSONObj, boolean isCreditLineFeaturesFound)
             throws SystemException, PortalException, AlepoCustomException, JSONException
@@ -210,6 +250,17 @@ public class DebitBalanceBasedOnPCOfferProcessor extends RequestProcessorAbstrac
     }
 
 
+    /**
+     * Retrieves the product catalog offer associated with the given context by its ID.
+     *
+     * @param ctx The DelegateContext containing the necessary information to retrieve the
+     *            offer.
+     * @return A JSONObject representing the product catalog offer.
+     * @throws AlepoCustomException if there is an issue retrieving the offer from the
+     *             context.
+     *
+     * @AIGeneratedComment.
+     */
     private JSONObject getPCOfferById(DelegateContext ctx) throws AlepoCustomException
     {
         JSONObject dataJSONObj = null;

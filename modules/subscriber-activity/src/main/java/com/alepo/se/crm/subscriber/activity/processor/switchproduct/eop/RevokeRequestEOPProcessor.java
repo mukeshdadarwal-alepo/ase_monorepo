@@ -14,6 +14,18 @@ import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
+/**
+ * The RevokeRequestEOPProcessor class is responsible for processing end-of-period revoke
+ * requests.
+ *
+ * This class extends RequestProcessorAbstract and provides a concrete implementation for
+ * handling revoke operations at the end of a billing period. It is tasked with executing
+ * the business logic associated with revoking services or products from users.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class RevokeRequestEOPProcessor extends RequestProcessorAbstract
 {
@@ -22,12 +34,32 @@ public class RevokeRequestEOPProcessor extends RequestProcessorAbstract
     public static final String operationFinalizeEOPName = "revokeFinalizeEOP";
 
 
+    /**
+     * Constructor for RevokeRequestEOPProcessor. This constructor initializes the
+     * processor for handling revoke requests. It may perform setup operations required
+     * for the processor to function correctly.
+     *
+     * @throws AlepoCustomException if an error occurs during the initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public RevokeRequestEOPProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes a delegate request and produces a response. This method is an override
+     * from the abstract RequestProcessorAbstract class and is tailored to handle revoke
+     * requests specifically. It utilizes the performAction method to execute the revoke
+     * logic and returns the corresponding delegate response.
+     *
+     * @param ctx The delegate context containing the request to be processed.
+     * @return The DelegateResponse indicating the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -46,6 +78,17 @@ public class RevokeRequestEOPProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Executes the action defined within a delegate context. This method is specific to
+     * the internal workflow of the RevokeRequestEOPProcessor. It performs the necessary
+     * steps to process a revoke request and may modify the state of the context.
+     *
+     * @param ctx The delegate context containing data and state for the current
+     *            processing action.
+     * @throws AlepoCustomException if an error occurs during the action execution.
+     *
+     * @AIGeneratedComment.
+     */
     private void performAction(DelegateContext ctx) throws AlepoCustomException
     {
         Long UserIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("subscriberIndex")));

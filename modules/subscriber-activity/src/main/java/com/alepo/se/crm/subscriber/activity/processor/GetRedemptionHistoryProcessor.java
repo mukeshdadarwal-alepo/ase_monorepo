@@ -27,16 +27,52 @@ import java.util.Map;
 import org.springframework.util.LinkedCaseInsensitiveMap;
 
 
+/**
+ * Handles the processing of redemption history requests.
+ *
+ * This class extends the abstract RequestProcessorAbstract class and is responsible for
+ * implementing the logic to process requests related to the redemption history of users.
+ * It may involve querying databases, validating request data, and formatting the
+ * response.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class GetRedemptionHistoryProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for GetRedemptionHistoryProcessor. It initializes the processor and
+     * ensures that any necessary setup or checks are performed before processing
+     * redemption history requests. It may throw an AlepoCustomException if there are
+     * issues during initialization.
+     *
+     * @throws AlepoCustomException if initialization fails due to custom conditions.
+     *
+     * @AIGeneratedComment.
+     */
     public GetRedemptionHistoryProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and returns a response based on the delegate
+     * context. This method acts as a core business logic handler for the request
+     * processing flow. It should be implemented to perform specific actions based on the
+     * context, such as validating the request, interacting with the database, and
+     * preparing the response.
+     *
+     * @param ctx The delegate context containing information and state for the request
+     *            processing.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

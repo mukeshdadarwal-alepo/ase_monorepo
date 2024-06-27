@@ -18,6 +18,16 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * Provides validation for child subscriber hierarchies in a telecommunications system.
+ * This final class extends the RequestProcessorAbstract to enforce specific validation
+ * rules ensuring that child subscribers are correctly positioned within their parent's
+ * hierarchy. It encapsulates the business logic for the validation process.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public final class ChildSubscriberHierarchyValidator extends RequestProcessorAbstract
 {
@@ -27,6 +37,15 @@ public final class ChildSubscriberHierarchyValidator extends RequestProcessorAbs
     private String operation = StringPool.BLANK;
 
 
+    /**
+     * Constructor for ChildSubscriberHierarchyValidator. Initializes a new instance of
+     * the validator, potentially throwing an AlepoCustomException if there is an issue
+     * during initialization (e.g., configuration errors).
+     *
+     * @throws AlepoCustomException if initialization fails.
+     *
+     * @AIGeneratedComment.
+     */
     public ChildSubscriberHierarchyValidator() throws AlepoCustomException
     {
         super(null, false);
@@ -34,12 +53,17 @@ public final class ChildSubscriberHierarchyValidator extends RequestProcessorAbs
 
 
     /**
-     * Processes the request to validate child user existence within a parent user's
-     * hierarchy.
-     * 
-     * @param delegateContext Context of the delegate containing operation codes and
-     *            subscriber IDs.
-     * @return DelegateResponse with validation results.
+     * Processes the incoming request and determines the response for child subscriber
+     * hierarchy validation. This method orchestrates the validation workflow by utilizing
+     * various helper methods to ensure the integrity of the subscriber hierarchy. The
+     * resulting DelegateResponse encapsulates the outcome of the process.
+     *
+     * @param delegateContext The context of the delegate containing request-specific
+     *            information.
+     * @return A DelegateResponse object representing the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext delegateContext)
@@ -57,10 +81,16 @@ public final class ChildSubscriberHierarchyValidator extends RequestProcessorAbs
 
 
     /**
-     * Validates if the child subscriber exists within the parent subscriber's hierarchy.
-     * 
-     * @param context Context including parent and child subscriber IDs.
-     * @param response Response object to set the validation result.
+     * Validates whether a child subscriber exists within the parent subscriber's
+     * hierarchy. This method checks the context to ensure that the child subscriber is
+     * indeed part of the hierarchy represented in the response. If the validation fails,
+     * it may throw an exception or handle the failure according to business rules.
+     *
+     * @param context The DelegateContext containing information about the current
+     *            request.
+     * @param response The DelegateResponse with the hierarchy to validate against.
+     *
+     * @AIGeneratedComment.
      */
     private void validateChildExistsInParentHierarchy(DelegateContext context, DelegateResponse response)
     {
@@ -98,11 +128,17 @@ public final class ChildSubscriberHierarchyValidator extends RequestProcessorAbs
 
 
     /**
-     * Retrieves the subscriber index using the subscriber ID.
-     * 
-     * @param subscriberId ID of the subscriber.
-     * @param response Response object to report errors.
-     * @return The subscriber index or 0 if an error occurs.
+     * Retrieves the index of a subscriber within a hierarchy based on the subscriber's
+     * ID. The method searches through the hierarchy data stored in the response and
+     * returns the index position of the subscriber. If the subscriber ID is not found,
+     * this method may return a special value indicating the absence (e.g., -1).
+     *
+     * @param subscriberId The unique identifier of the subscriber to search for.
+     * @param response The DelegateResponse containing the hierarchy data.
+     * @return The index of the subscriber if found, or a special value indicating not
+     *         found.
+     *
+     * @AIGeneratedComment.
      */
     private long getSubscriberIndexFromSubscriberId(String subscriberId, DelegateResponse response)
     {

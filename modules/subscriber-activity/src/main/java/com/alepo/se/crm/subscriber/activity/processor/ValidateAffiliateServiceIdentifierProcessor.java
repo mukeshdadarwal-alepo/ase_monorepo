@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -26,11 +23,16 @@ import java.util.List;
 
 
 /**
- * This class validates the affiliate by using the Identifier also checks the affiliate
- * state is equal to configured allowed state.
- * 
- * @author kailas.chougule
+ * The ValidateAffiliateServiceIdentifierProcessor class is responsible for processing
+ * requests related to affiliate service identifier validation.
  *
+ * This class extends RequestProcessorAbstract and provides specific implementations for
+ * handling validation of affiliate service identifiers as part of the request processing
+ * workflow.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateAffiliateServiceIdentifierProcessor extends RequestProcessorAbstract
@@ -39,18 +41,34 @@ public class ValidateAffiliateServiceIdentifierProcessor extends RequestProcesso
     private final Log logger = LogFactoryUtil.getLog(ValidateAffiliateServiceIdentifierProcessor.class);
 
 
+    /**
+     * Constructs a new ValidateAffiliateServiceIdentifierProcessor with the specified
+     * configuration parameter. This constructor initializes the processor with necessary
+     * configuration to handle affiliate service identifier validation.
+     *
+     * @param configurationParam The configuration parameter necessary for initializing
+     *            the processor.
+     * @throws AlepoCustomException If there is an issue with the provided configuration
+     *             parameter.
+     *
+     * @AIGeneratedComment.
+     */
     public ValidateAffiliateServiceIdentifierProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam, false);
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and determines the appropriate response. This method
+     * orchestrates the validation flow, invoking necessary validation steps and
+     * constructing the response.
+     *
+     * @param ctx The context of the delegate request containing necessary information to
+     *            process.
+     * @return The DelegateResponse representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -138,9 +156,15 @@ public class ValidateAffiliateServiceIdentifierProcessor extends RequestProcesso
 
 
     /**
-     * @param ctx
-     * @param response
-     * @return
+     * Validates the affiliate status based on the provided DelegateContext and updates
+     * the response accordingly. This method checks for the affiliate's eligibility and
+     * accordingly sets the status in the DelegateResponse.
+     *
+     * @param ctx The context containing affiliate and request information.
+     * @param response The initial response prior to status validation.
+     * @return The updated DelegateResponse after validating the affiliate's status.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse validateAffiliateStatus(DelegateContext ctx, DelegateResponse response)
     {

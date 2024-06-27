@@ -13,13 +13,31 @@ import java.util.List;
 
 
 /**
- * This ValidateSubscriberServiceStateProcessor will not allow execution of delegation
- * operation if any of the service is in given state.
+ * The ServiceStateCheckProcessor class is responsible for processing requests related to
+ * checking the state of subscriber services.
+ *
+ * This class extends RequestProcessorAbstract to inherit the basic request processing
+ * capabilities while implementing additional logic to handle service state verification.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ServiceStateCheckProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructs a ServiceStateCheckProcessor with the specified configuration parameter.
+     * This constructor initializes the processor with necessary configuration settings to
+     * perform service state checks.
+     *
+     * @param configurationParam The configuration parameter used for initializing the
+     *            processor.
+     * @throws Exception if there is an error during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public ServiceStateCheckProcessor(String configurationParam) throws Exception
     {
         super(configurationParam, false);
@@ -27,9 +45,14 @@ public class ServiceStateCheckProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Validates the service state.
-     * 
-     * @param ctx the ctx
+     * Validates the state of subscriber services based on the given context and provides
+     * a DelegateResponse. This method checks the current state of services for a
+     * subscriber and determines whether they are in a valid state.
+     *
+     * @param ctx The context containing subscriber information and service details.
+     * @return The response indicating the validation result.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse validateSubscriberServicesState(DelegateContext ctx)
     {
@@ -59,6 +82,16 @@ public class ServiceStateCheckProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the incoming request and returns a DelegateResponse based on the context
+     * provided. This method serves as the core logic for handling requests specific to
+     * service state checking.
+     *
+     * @param ctx The context of the delegate request containing necessary information.
+     * @return The response object encapsulating the result of request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

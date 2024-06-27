@@ -24,16 +24,47 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
+/**
+ * The SwitchProductProcessor class is responsible for processing product switch requests.
+ *
+ * It extends RequestProcessorAbstract to inherit base functionality and implements
+ * additional logic specific to product switching. This class manages the validation,
+ * restriction, and execution of product switch operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class SwitchProductProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Initializes a new instance of the SwitchProductProcessor. This constructor may
+     * perform setup tasks and throws a custom exception if initialization fails.
+     *
+     * @throws AlepoCustomException if there is an error during the processor's
+     *             initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public SwitchProductProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes a product switch request by delegating to specific methods based on the
+     * context. This method serves as an entry point for handling a switch request and
+     * ensures that the appropriate workflow is executed.
+     *
+     * @param ctx The delegate context containing all necessary information to process the
+     *            product switch request.
+     * @return A response object that encapsulates the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -41,14 +72,22 @@ public class SwitchProductProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Handles the logic for switching a product within the given context. This method
+     * performs the necessary updates to the user's account and associated records to
+     * complete the product switch.
+     *
+     * @param ctx The delegate context containing user and product information for the
+     *            switch operation.
+     * @return A response object with the status and details of the switch operation.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse switchProduct(DelegateContext ctx)
     {
         DelegateResponse response = DelegateResponse.createResponse();
         try
         {
-            /**
-             * Temporary method call to restrict functionality
-             */
             // restrictSwitchOperation(ctx);
             // Starts here
             long subscriberIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("subscriberIndex")));
@@ -66,26 +105,10 @@ public class SwitchProductProcessor extends RequestProcessorAbstract
             {
                 return cancellableServiceResponse;
             }
-            /**
-             * Cancelling each eligible services in context
-             */
             facade.cancelEligibleService(ctx);
-            /**
-             * Setting Subscriber fields for billing call
-             */
             facade.updateSubscriber(ctx);
-            /**
-             * Purchase requested services
-             */
             facade.purchaseRequestedServices(ctx);
-            /**
-             * update carried forwarded Services
-             */
             facade.updateCarryForwardServiceTransaction(ctx);
-            /**
-             * Setting Subscriber Product Index To source Product , because billing needs
-             * it
-             */
             facade.setSubscriberProductIndexToSrcProduct(ctx);
             CanceledInventoriesThreadLocal.reset();
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
@@ -119,6 +142,21 @@ public class SwitchProductProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Executes business rules to restrict product switching operations based on the
+     * provided context. It checks for various conditions that might prevent a switch from
+     * occurring, such as account status or product availability, and throws an exception
+     * if any rules are violated.
+     *
+     * @param ctx The delegate context containing information about the operation to be
+     *            restricted.
+     * @return A response object indicating the result of the restriction check.
+     * @throws PortalException if a portal-related error occurs during the operation.
+     * @throws SystemException if a system-level error occurs during the operation.
+     * @throws AlepoCustomException if a custom business rule is violated.
+     *
+     * @AIGeneratedComment.
+     */
     // TODO : Following change is to be removed in the subsequent releases.
     private DelegateResponse restrictSwitchOperation(DelegateContext ctx) throws PortalException, SystemException, AlepoCustomException
     {

@@ -22,33 +22,35 @@ import org.springframework.util.CollectionUtils;
 
 
 /**
- * This class is responsible for posting switchPlanEOP requests for eligible subscribers
- * in FFM
- * 
- * @author hussain.rana
+ * Manages the requests for switching plans within a provisioning system. This final class
+ * is responsible for handling batch operations related to plan switching requests, such
+ * as preparing and posting these requests to the appropriate job queues.
  *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class PostSwitchPlanRequests
 {
 
-    /** The Logger. */
     private Log logger = LogFactoryUtil.getLog(this.getClass());
-    /**
-     * the provisioning target object
-     */
     ProvisioningTargets provisioningTarget;
-    /**
-     * The AlepoRESTClient
-     */
     AlepoRESTClient alepoRest;
-    /**
-     * The switchPlanEOP Executor
-     */
     ExecutorService switchPlanEOPExecutor;
-    /** The constant COUNT_QUERY */
     private static String COUNT_QUERY = "SWITCHPLANEOP_SUBSCRIBER.COUNT";
 
 
+    /**
+     * Constructor for creating a PostSwitchPlanRequests instance with a specific
+     * provisioning target. This private constructor is part of the singleton pattern and
+     * is used internally to ensure that instances are controlled and only created once
+     * per provisioning target.
+     *
+     * @param provisioningTargetName The name of the provisioning target that this
+     *            instance will handle.
+     *
+     * @AIGeneratedComment.
+     */
     private PostSwitchPlanRequests(String provisioningTargetName)
     {
         try
@@ -64,6 +66,17 @@ public final class PostSwitchPlanRequests
     }
 
 
+    /**
+     * Retrieves a singleton instance of PostSwitchPlanRequests for the specified
+     * provisioning target. This method ensures that only one instance is used for a given
+     * provisioning target, following the singleton pattern.
+     *
+     * @param provisioningTargetName The name of the provisioning target for which the
+     *            instance is requested.
+     * @return The singleton instance of PostSwitchPlanRequests.
+     *
+     * @AIGeneratedComment.
+     */
     public static PostSwitchPlanRequests getInstance(String provisioningTargetName)
     {
         return new PostSwitchPlanRequests(provisioningTargetName);
@@ -71,12 +84,15 @@ public final class PostSwitchPlanRequests
 
 
     /**
-     * This method will fetch all the users having switch plan EOP request and post that
-     * request to FFM in parallel manner
+     * Posts requests for processing based on the specified query ID and count. This
+     * method is responsible for initiating the posting of requests by batch, using the
+     * provided query ID, count of requests, and the name of the job.
      *
-     * @param queryId the query id.
-     * @param count the count.
-     * @param ffmJobName the ffm job name.
+     * @param queryId The ID of the query used to select requests.
+     * @param count The number of requests to process.
+     * @param ffmJobName The name of the job to which requests will be posted.
+     *
+     * @AIGeneratedComment.
      */
     public void postRequests(String queryId, Integer count, String ffmJobName)
     {
@@ -97,6 +113,20 @@ public final class PostSwitchPlanRequests
             {
                 for (int i = 0; i < maxCount; i += count)
                 {
+                    /**
+                     * Initializes the offset for fetching results with the given index
+                     * 'i'. This final variable is used to specify the starting point for
+                     * result fetching and is immutable after initialization.
+                     *
+                     * @AIGeneratedComment.
+                     */
+                    /**
+                     * Initializes the maximum number of results to fetch with the given
+                     * count. This final variable is set to ensure immutability once it is
+                     * initialized.
+                     *
+                     * @AIGeneratedComment.
+                     */
                     final Integer offset = new Integer(i);
                     final Integer maxResults = new Integer(count);
                     fetchSubscribers(queryId, ffmJobName, offset, maxResults);
@@ -117,13 +147,17 @@ public final class PostSwitchPlanRequests
 
 
     /**
-     * Method to fetch all eligible subscribers and process the data.
+     * Fetches subscribers based on the provided query ID and processes them. This method
+     * retrieves a set of subscribers from the database starting at the specified offset
+     * and up to the given limit, then it triggers processing for each subscriber within
+     * the context of the specified job.
      *
-     * @param queryId the query id.
-     * @param limit the limit.
-     * @param ffmJobName the ffm job name.
-     * @param offset the start limit.
-     * @param limit the end limit.
+     * @param queryId The ID of the query used to fetch subscribers.
+     * @param ffmJobName The name of the job under which the processing occurs.
+     * @param offset The starting index from where to begin fetching subscribers.
+     * @param limit The maximum number of subscribers to fetch.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private void fetchSubscribers(String queryId, String ffmJobName, int offset, int limit)
@@ -157,16 +191,27 @@ public final class PostSwitchPlanRequests
 
 
     /**
-     * This method will submit switch eop request for a user in FFM
-     * 
-     * @param customObject
-     * @param ffmJobName
+     * Prepares the custom object and posts it to the specified job. This method processes
+     * the given object array and associates it with the provided job name for further
+     * handling.
+     *
+     * @param customObject The array of custom objects to be processed.
+     * @param ffmJobName The name of the job to which the objects will be posted.
+     *
+     * @AIGeneratedComment.
      */
     private void prepareObjectAndPost(Object[] customObject, String ffmJobName)
     {
         switchPlanEOPExecutor.execute(new Runnable()
         {
 
+            /**
+             * The run method is the entry point of the thread. This method is called when
+             * the thread is started and it orchestrates the execution of the task this
+             * thread is responsible for.
+             *
+             * @AIGeneratedComment.
+             */
             @Override
             public void run()
             {

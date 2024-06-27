@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service.cancel;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -19,17 +16,31 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class CancelServiceProcessor is used to cancel the services associated with a
- * subscriber.
+ * Provides implementation for processing service cancellation requests.
+ *
+ * The CancelServiceProcessor class extends the RequestProcessorAbstract class to provide
+ * specific logic for handling cancellation of services. It is responsible for
+ * orchestrating the steps involved in the service cancellation process, such as
+ * validating the request, updating service status, and communicating with other system
+ * components.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class CancelServiceProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new cancel service processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Initializes a new instance of the CancelServiceProcessor class. This constructor
+     * may throw an AlepoCustomException if an error occurs during the initialization
+     * process, such as failure to load necessary resources or configuration issues.
+     *
+     * @throws AlepoCustomException if initialization fails due to custom business logic
+     *             conditions.
+     *
+     * @AIGeneratedComment.
      */
     public CancelServiceProcessor() throws AlepoCustomException
     {
@@ -37,12 +48,17 @@ public class CancelServiceProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming service request within the given delegate context. This
+     * method is responsible for handling the business logic associated with a service
+     * cancellation request. It ensures that all necessary validations and operations are
+     * performed before a service is canceled.
+     *
+     * @param ctx The delegate context containing information about the current request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

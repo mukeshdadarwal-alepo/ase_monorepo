@@ -17,15 +17,54 @@ import java.util.Date;
 import java.util.List;
 
 
+/**
+ * Handles the execution of sending password expiry notifications to subscribers.
+ *
+ * This class implements the Runnable interface, allowing instances to be executed by a
+ * thread. It is responsible for managing a list of subscribers with expiring passwords
+ * and sending notifications to them at a specified time before the expiry date.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class PasswordExpiryNotificationExecutor implements Runnable
 {
 
+    /**
+     * A list to hold subscriber information and their respective password expiry dates.
+     *
+     * Each element in the list is an Object array containing subscriber details, with one
+     * of the objects representing the date on which the subscriber's password will
+     * expire.
+     *
+     * @AIGeneratedComment.
+     */
     private final Log LOGGER = LogFactoryUtil.getLog(this.getClass());
     private List<Object[]> subscriberPasswordExpiry = new ArrayList<>();
+    /**
+     * A formatter for formatting dates in the standard 'yyyy-MM-dd' pattern.
+     *
+     * This formatter is used to convert Date objects into a string representation that
+     * follows the ISO 8601 format for date (year-month-day).
+     *
+     * @AIGeneratedComment.
+     */
     private long validity = 0;
     private SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
 
 
+    /**
+     * Constructs a PasswordExpiryNotificationExecutor with the provided subscriber data
+     * and validity period.
+     *
+     * @param subscriberPasswordExpiry A list of subscriber information along with their
+     *            password expiry dates.
+     * @param validity The number of days before a password is set to expire when a
+     *            notification should be sent.
+     *
+     * @AIGeneratedComment.
+     */
     public PasswordExpiryNotificationExecutor(List<Object[]> subscriberPasswordExpiry, long validity)
     {
         super();
@@ -34,6 +73,14 @@ public class PasswordExpiryNotificationExecutor implements Runnable
     }
 
 
+    /**
+     * The entry point for the thread when the executor is started.
+     *
+     * This method is called when the thread is started and it initiates the process of
+     * fetching subscribers and sending notifications about password expiry.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -41,6 +88,16 @@ public class PasswordExpiryNotificationExecutor implements Runnable
     }
 
 
+    /**
+     * Fetches subscribers with expiring passwords and triggers the notification sending
+     * process.
+     *
+     * This method iterates through the list of subscribers and their respective password
+     * expiry dates, and invokes sendNotification for each subscriber to notify them about
+     * their upcoming password expiry.
+     *
+     * @AIGeneratedComment.
+     */
     public void fetchSubscriberAndSendNotification()
     {
         try
@@ -59,6 +116,14 @@ public class PasswordExpiryNotificationExecutor implements Runnable
     }
 
 
+    /**
+     * Sends a password expiry notification to the user identified by userIndex.
+     *
+     * @param userIndex The index of the user to whom the notification will be sent.
+     * @param expiry The date on which the user's password will expire.
+     *
+     * @AIGeneratedComment.
+     */
     private void sendNotification(Long userIndex, Date expiry)
     {
         try

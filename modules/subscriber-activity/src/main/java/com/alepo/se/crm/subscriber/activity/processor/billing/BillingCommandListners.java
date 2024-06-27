@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.billing;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -9,18 +6,18 @@ import com.alepo.se.workflow.handler.DelegateContext;
 
 
 /**
- * This is the interface for BillingCommandListners.
+ * The BillingCommandListeners interface defines a set of methods that are to be
+ * implemented by classes that listen for and handle billing-related commands or events.
+ *
+ * Implementing classes will typically handle tasks such as processing billing commands,
+ * updating account balances, and responding to billing-related notifications.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public interface BillingCommandListners
 {
 
-    /**
-     * Processes the action.
-     *
-     * @param command the command
-     * @param billingExecutionStatus the billing execution status
-     * @param ctx the ctx
-     * @throws AlepoCustomException the alepo custom exception
-     */
     void processAction(String command, BillingResponse billingExecutionStatus, DelegateContext ctx) throws AlepoCustomException;
 }

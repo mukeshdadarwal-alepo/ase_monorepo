@@ -17,6 +17,15 @@ import java.util.concurrent.Executors;
 import org.springframework.util.CollectionUtils;
 
 
+/**
+ * The PasswordExpiryNotificationService class manages the notification process for users
+ * whose passwords are about to expire. It uses a multi-threaded approach to send out
+ * alerts and ensure timely notification.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class PasswordExpiryNotificationService
 {
 
@@ -26,12 +35,32 @@ public class PasswordExpiryNotificationService
     private int threadCount;
 
 
+    /**
+     * Constructs a new PasswordExpiryNotificationService with the specified number of
+     * threads. This constructor initializes the service with the necessary resources to
+     * handle password expiry notifications.
+     *
+     * @param threadCount The number of threads that the service will use for notification
+     *            processing.
+     *
+     * @AIGeneratedComment.
+     */
     public PasswordExpiryNotificationService(int threadCount)
     {
         this.threadCount = threadCount;
     }
 
 
+    /**
+     * Provides access to the singleton instance of PasswordExpiryNotificationService with
+     * a specified number of threads. If an instance does not exist, it creates one with
+     * the given thread count.
+     *
+     * @param threadCount The number of threads to be used by the service.
+     * @return The singleton instance of PasswordExpiryNotificationService.
+     *
+     * @AIGeneratedComment.
+     */
     public static PasswordExpiryNotificationService getInstance(int threadCount)
     {
         if (passwordExpiryNotificationService == null)
@@ -42,6 +71,13 @@ public class PasswordExpiryNotificationService
     }
 
 
+    /**
+     * Executes the main processing logic for password expiry notifications. It handles
+     * the retrieval of user accounts with upcoming password expirations and dispatches
+     * notifications to inform users of the need to update their passwords.
+     *
+     * @AIGeneratedComment.
+     */
     public void process()
     {
         try
