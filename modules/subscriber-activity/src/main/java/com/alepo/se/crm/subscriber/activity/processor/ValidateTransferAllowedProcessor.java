@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -24,17 +21,32 @@ import java.util.List;
 
 
 /**
- * The class ValidateTransferAllowedProcessor manages Affiliate transfer operation from
- * one location to another.
+ * The ValidateTransferAllowedProcessor class is responsible for processing requests to
+ * determine if a transfer action is permitted based on business rules and configurations.
+ *
+ * This class extends RequestProcessorAbstract and provides specific implementations for
+ * transfer validation logic. It is designed to be used in scenarios where transfer
+ * requests need to be validated against certain criteria before proceeding.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateTransferAllowedProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new ValidateTransferAllowedProcessor.
-     * 
-     * @throws Exception the exception
+     * Constructs a new ValidateTransferAllowedProcessor with the specified configuration
+     * parameter. This constructor initializes the processor with the necessary
+     * configuration to validate transfers.
+     *
+     * @param configurationParam The configuration parameter required to set up the
+     *            processor.
+     * @throws Exception If there is an issue with the configuration or initialization of
+     *             the processor.
+     *
+     * @AIGeneratedComment.
      */
     public ValidateTransferAllowedProcessor(String configurationParam) throws Exception
     {
@@ -42,12 +54,15 @@ public class ValidateTransferAllowedProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request based on the provided DelegateContext. This method
+     * acts as a central point for request handling, invoking specific validation and
+     * business logic methods as required.
+     *
+     * @param ctx The context of the current request, encapsulating all necessary data.
+     * @return The DelegateResponse resulting from processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -131,9 +146,16 @@ public class ValidateTransferAllowedProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param ctx
-     * @param response
-     * @return
+     * Validates the status of the affiliate based on the context and the current
+     * response. This method checks if the affiliate meets certain criteria and updates
+     * the response accordingly.
+     *
+     * @param ctx The context containing information required for validation.
+     * @param response The current response that may be modified based on the affiliate's
+     *            status.
+     * @return The updated DelegateResponse after performing the validation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse validateAffiliateStatus(DelegateContext ctx, DelegateResponse response)
     {

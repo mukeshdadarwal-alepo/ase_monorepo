@@ -29,11 +29,16 @@ import org.json.simple.parser.ParseException;
 
 
 /**
- * This class is used to send out notification to all subscribers who are eligible to
- * referral bonus. It implements {@link Runnable} interface.
- * 
- * @author vijesh.kirodian
+ * The ReferralNotificationExecutor class is responsible for executing the notification
+ * process for users who have made referrals.
  *
+ * It implements the Runnable interface, enabling it to be executed by a thread. The class
+ * is designed to handle the task of validating referral counts and sending notifications
+ * to users who are entitled to discounts according to the referral program's policy.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ReferralNotificationExecutor implements Runnable
 {
@@ -44,6 +49,16 @@ public class ReferralNotificationExecutor implements Runnable
     private int offset, limit;
 
 
+    /**
+     * Constructs a new ReferralNotificationExecutor with specified index range. This
+     * constructor initializes the executor with a range of indices to process, allowing
+     * for segmented processing of users in a larger list.
+     *
+     * @param startIndex The starting index of the user list to process.
+     * @param endIndex The ending index of the user list to process.
+     *
+     * @AIGeneratedComment.
+     */
     public ReferralNotificationExecutor(int startIndex, int endIndex)
     {
         super();
@@ -52,6 +67,13 @@ public class ReferralNotificationExecutor implements Runnable
     }
 
 
+    /**
+     * The entry point for the thread when the executor is started. This method
+     * orchestrates the process of fetching subscribers, validating their referral status,
+     * and sending notifications if applicable.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -59,6 +81,14 @@ public class ReferralNotificationExecutor implements Runnable
     }
 
 
+    /**
+     * Fetches the list of subscribers eligible for referral notifications. This method is
+     * responsible for identifying users who have participated in the referral program and
+     * determining if they are eligible to receive a notification based on their referral
+     * count.
+     *
+     * @AIGeneratedComment.
+     */
     private void fetchSubscribersForReferralNotification()
     {
         // Get all subscribers eligible for referral bonus.
@@ -84,6 +114,15 @@ public class ReferralNotificationExecutor implements Runnable
     }
 
 
+    /**
+     * Retrieves the discount policies associated with a referral notification for a
+     * specific user. This method queries the database or relevant service to find
+     * applicable discount policies based on the user's referral activity.
+     *
+     * @param userId The identifier of the user for whom to fetch discount policies.
+     *
+     * @AIGeneratedComment.
+     */
     private void fetchDiscountPolicyForReferralNotification(String userId)
     {
         try
@@ -124,6 +163,19 @@ public class ReferralNotificationExecutor implements Runnable
     }
 
 
+    /**
+     * Validates the referral count for a given user and sends a notification if the
+     * criteria are met. This method checks if the user's referral count meets the
+     * required threshold and sends a discount notification based on the provided discount
+     * policy identifiers.
+     *
+     * @param userIdx The index of the user to validate.
+     * @param referralCount The number of referrals made by the user.
+     * @param discountPolicyIdxs Comma-separated string of discount policy identifiers.
+     * @return True if the notification was sent successfully, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean validateAndSendNotification(long userIdx, int referralCount, String discountPolicyIdxs)
             throws NumberFormatException, PortalException, SystemException, ParseException
     {

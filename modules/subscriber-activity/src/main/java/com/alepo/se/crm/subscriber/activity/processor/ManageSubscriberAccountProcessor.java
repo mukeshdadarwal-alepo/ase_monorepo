@@ -28,16 +28,50 @@ import java.util.TreeMap;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The ManageSubscriberAccountProcessor class is responsible for processing subscriber
+ * account management operations such as creation, update, and verification of account
+ * details. It extends the GenericEntityProcessor to utilize common processing
+ * functionalities.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class ManageSubscriberAccountProcessor extends GenericEntityProcessor
 {
 
+    /**
+     * Constructor for ManageSubscriberAccountProcessor that initializes the processor
+     * with a given configuration parameter. If the parameter is invalid or causes an
+     * issue, an AlepoCustomException is thrown.
+     *
+     * @param configurationParam The configuration parameter used to set up the processor.
+     * @throws AlepoCustomException If the configuration parameter is invalid or causes an
+     *             issue.
+     *
+     * @AIGeneratedComment.
+     */
     public ManageSubscriberAccountProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam);
     }
 
 
+    /**
+     * Handles the creation of a new entity within the system. This method takes a
+     * delegate context containing the necessary data and the class of the entity to be
+     * created. It throws an AlepoCustomException in case of any errors during the
+     * creation process.
+     *
+     * @param ctx The delegate context with data needed for entity creation.
+     * @param entity The class of the entity to be created.
+     * @return A DelegateResponse representing the result of the creation operation.
+     * @throws AlepoCustomException If an error occurs during the entity creation.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
     {
@@ -87,6 +121,18 @@ public class ManageSubscriberAccountProcessor extends GenericEntityProcessor
     }
 
 
+    /**
+     * Processes the update operation for an entity. It takes the delegate context and the
+     * class of the entity to perform the update. If the update encounters any issues, it
+     * throws an AlepoCustomException.
+     *
+     * @param ctx The delegate context with information required for the update operation.
+     * @param entityClass_ The class of the entity that is to be updated.
+     * @return A DelegateResponse indicating the outcome of the update process.
+     * @throws AlepoCustomException If there is an issue with the update operation.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processUpdate(DelegateContext ctx, Class<?> entityClass_) throws AlepoCustomException
     {
@@ -177,6 +223,16 @@ public class ManageSubscriberAccountProcessor extends GenericEntityProcessor
     }
 
 
+    /**
+     * Verifies the account type and bank name from the given delegate context. This
+     * private method is used internally to ensure that the account details provided in
+     * the context are valid and conform to the expected format or standards.
+     *
+     * @param ctx The delegate context containing account information to verify.
+     * @return A DelegateResponse containing the result of the verification process.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse verifyAccountTypeAndBankName(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();

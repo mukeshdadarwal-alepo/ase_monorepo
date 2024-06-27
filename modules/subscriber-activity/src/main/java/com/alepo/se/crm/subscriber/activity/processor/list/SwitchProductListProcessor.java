@@ -24,16 +24,46 @@ import java.util.stream.Collectors;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The SwitchProductListProcessor class extends the functionality of
+ * RequestProcessorAbstract. It specializes in handling product list switching requests,
+ * applying specific business logic related to product list operations in the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class SwitchProductListProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructs a new SwitchProductListProcessor and initializes any necessary
+     * resources. It may throw an AlepoCustomException if there is an issue during
+     * initialization.
+     *
+     * @throws AlepoCustomException if initialization fails due to custom business logic
+     *             conditions.
+     *
+     * @AIGeneratedComment.
+     */
     public SwitchProductListProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes a delegate request using the provided context. It handles the logic to
+     * process a request and generate a response based on the context of the delegate
+     * operation.
+     *
+     * @param ctx The delegate context containing necessary information to process the
+     *            request.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -41,9 +71,6 @@ public class SwitchProductListProcessor extends RequestProcessorAbstract
         boolean userImmediate = false, userPeriodEnd = false, adminPeriodEnd = false, adminImmediate = false;
         String productIndex;
         ctx.setValue("paramTrue", "1");
-        /*
-         * Check Product Index
-         */
         if (StringUtils.isNotEmpty((String) ctx.getValue("origAccountIndex")))
         {
             productIndex = (String) ctx.getValue("origAccountIndex");
@@ -53,9 +80,6 @@ public class SwitchProductListProcessor extends RequestProcessorAbstract
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
             return response;
         }
-        /*
-         * Check for Switch Type
-         */
         if (StringUtils.isNotEmpty((String) ctx.getValue("switchType")))
         {
             if (StringUtils.isNotEmpty((String) ctx.getValue("switchType")) && ctx.getValue("switchType").equals("now"))
@@ -106,9 +130,6 @@ public class SwitchProductListProcessor extends RequestProcessorAbstract
             }
             List<Object> destAccountIndexList = AccountsSwitchFeesLocalServiceUtil.dynamicQuery(accountsSwitchFeesQuery);
             logger_.debug("List from acount Switch fee---" + destAccountIndexList);
-            /*
-             * SET the destination products list as productIndex
-             */
             Iterator<Object> productItr = destAccountIndexList.iterator();
             if (destAccountIndexList.isEmpty())
             {

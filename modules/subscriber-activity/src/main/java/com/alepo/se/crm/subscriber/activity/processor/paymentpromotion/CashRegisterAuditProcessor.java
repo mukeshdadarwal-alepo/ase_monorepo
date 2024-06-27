@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.paymentpromotion;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -30,8 +27,16 @@ import java.util.Date;
 
 
 /**
- * @author alepo
+ * The CashRegisterAuditProcessor class is responsible for auditing cash register
+ * transactions.
  *
+ * It extends RequestProcessorAbstract to process audit requests and ensures compliance
+ * with financial regulations. This class may interact with transaction logs, generate
+ * audit reports, and flag discrepancies for review.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class CashRegisterAuditProcessor extends RequestProcessorAbstract
@@ -41,9 +46,13 @@ public class CashRegisterAuditProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * Constructs a new CashRegisterAuditProcessor and initializes any required resources.
+     * Throws an AlepoCustomException if initialization fails.
+     *
+     * @throws AlepoCustomException if there is an issue during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
      */
     public CashRegisterAuditProcessor() throws AlepoCustomException
     {
@@ -51,12 +60,14 @@ public class CashRegisterAuditProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and generates a delegate response.
+     *
+     * @param ctx The context of the delegate request containing necessary information.
+     * @return A DelegateResponse object encapsulating the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

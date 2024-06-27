@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.add;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -40,18 +37,27 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * Processor perform add subscriber and subscriber details.
- * 
- * @author alepo
+ * The AddSubscriberProcessor class handles the addition of new subscriber requests.
+ *
+ * This class extends RequestProcessorAbstract to provide specific implementations for
+ * processing subscriber addition requests. It manages the validation, creation, and
+ * finalization of subscriber data within the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AddSubscriberProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new adds the subscriber processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for AddSubscriberProcessor. It initializes the processor with necessary
+     * configurations.
+     *
+     * @throws Exception if there is an error during the initialization.
+     *
+     * @AIGeneratedComment.
      */
     public AddSubscriberProcessor() throws Exception
     {
@@ -60,11 +66,13 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
 
 
     /**
-     * 
-     * The processRequest method create the subscriber record and persist it to database.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
+     * Processes a delegate request and returns a response. It encapsulates the business
+     * logic to handle the request based on the delegate context.
+     *
+     * @param ctx The delegate context containing request details.
+     * @return The processed delegate response.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -175,6 +183,16 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the key associated with a given value in a map. It performs a search
+     * within the map to find the key for the specified value.
+     *
+     * @param map The map to search for the value.
+     * @param value The value for which to find the corresponding key.
+     * @return The key associated with the specified value, or null if not found.
+     *
+     * @AIGeneratedComment.
+     */
     private String getKeyByValue(Map<String, String> map, String value)
     {
         // TODO Auto-generated method stub
@@ -189,6 +207,16 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Checks if there is a pending payment for a subscriber during the onboarding
+     * process. It ensures that all payments are completed before finalizing the
+     * onboarding.
+     *
+     * @param ctx The delegate context that contains the onboarding information.
+     * @param subscriber The subscriber being onboarded.
+     *
+     * @AIGeneratedComment.
+     */
     private void checkPaymentPendingForOnboarding(DelegateContext ctx, Subscriber subscriber)
     {
         if (ctx.containsKey("accountStatus") && ctx.containsKey("userActive"))
@@ -201,6 +229,15 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Sets the index of the referred subscriber within the delegate context. It updates
+     * the context with the index of the subscriber who made the referral.
+     *
+     * @param ctx The delegate context to update with the referred subscriber's index.
+     * @param subscriber The subscriber who made the referral.
+     *
+     * @AIGeneratedComment.
+     */
     private void setRefrredSubscriberIndex(DelegateContext ctx, Subscriber subscriber)
     {
         if (!ctx.getKeyparamMap().containsKey("referredByUserIndex") && ctx.getKeyparamMap().containsKey("referredByUserId"))
@@ -220,9 +257,12 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
 
 
     /**
-     * auto generates subscriberid and password if not passed in the context
-     * 
-     * @param ctx
+     * Processes the authentication details from the delegate context. It handles the
+     * logic for verifying the credentials and setting the authentication state.
+     *
+     * @param ctx The delegate context containing authentication details to process.
+     *
+     * @AIGeneratedComment.
      */
     private void processAuthenticationDetails(DelegateContext ctx)
     {
@@ -243,6 +283,16 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the tags associated with a delegate response. It ensures that the tags
+     * are in the correct format and throws an exception if they are not.
+     *
+     * @param tags The string containing the tags to validate.
+     * @param response The DelegateResponse object to which the tags belong.
+     * @throws AlepoRollBackException if the tag validation fails.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateTags(String tags, DelegateResponse response) throws AlepoRollBackException
     {
         logger_.info("Validating tags:" + tags);
@@ -256,6 +306,17 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the gender information provided for a subscriber. It ensures that the
+     * gender value is acceptable and throws an exception if not.
+     *
+     * @param gender The gender value to validate.
+     * @param userDetail The details of the subscriber for which gender is being
+     *            validated.
+     * @throws AlepoRollBackException if the gender value is not valid.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateGender(String gender, SubscriberDetail userDetail) throws AlepoRollBackException
     {
         Map<String, String> userGenderMap = ConfUtil.getInstance().getConfiguration("admin", "", "UserGender");

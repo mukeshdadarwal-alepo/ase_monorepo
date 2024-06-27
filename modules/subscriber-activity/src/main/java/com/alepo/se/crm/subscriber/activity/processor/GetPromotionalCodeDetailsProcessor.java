@@ -32,6 +32,18 @@ import java.util.stream.Stream;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * Handles the processing of requests to retrieve promotional code details.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for implementing the
+ * logic to process requests related to promotional codes. It may interact with databases
+ * or other services to fetch and return the details of promotional codes as per business
+ * requirements.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class GetPromotionalCodeDetailsProcessor extends RequestProcessorAbstract
 {
@@ -39,12 +51,34 @@ public class GetPromotionalCodeDetailsProcessor extends RequestProcessorAbstract
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Constructor for GetPromotionalCodeDetailsProcessor. It initializes the processor
+     * and potentially throws an AlepoCustomException if the initialization fails. The
+     * constructor is responsible for setting up any necessary state or configurations
+     * required for the processor to function correctly.
+     *
+     * @throws AlepoCustomException If there is an error during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public GetPromotionalCodeDetailsProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and generates a response based on the delegate
+     * context provided. The method handles the business logic associated with the
+     * request, such as validating inputs, applying business rules, and preparing the
+     * appropriate DelegateResponse object.
+     *
+     * @param ctx The delegate context containing information about the request.
+     * @return The DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

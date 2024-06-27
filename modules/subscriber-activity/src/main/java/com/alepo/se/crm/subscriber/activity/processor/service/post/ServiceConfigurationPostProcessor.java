@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service.post;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -53,18 +50,29 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class ServiceConfigurationPostProcessor extends an request processor to process the
- * service configurations for a subscriber.
- * 
+ * The ServiceConfigurationPostProcessor class handles the post-processing of service
+ * configuration requests.
+ *
+ * This class extends the RequestProcessorAbstract to provide specific functionalities for
+ * post-processing service configurations, such as applying additional parameters or
+ * modifying existing ones.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new service configuration post processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for ServiceConfigurationPostProcessor. Initializes a new instance of
+     * the post processor for service configurations. It may perform any necessary setup
+     * or initialization.
+     *
+     * @throws Exception if an error occurs during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public ServiceConfigurationPostProcessor() throws Exception
     {
@@ -73,13 +81,17 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Adds the current parameter of user.
-     * 
-     * @param map the map
-     * @param serviceOptionName the service option name
-     * @param subscriber the subscriber
-     * @return the map
-     * @throws Exception the exception
+     * Adds the current parameters of a user to the given map. This method updates the map
+     * with user-specific service parameters based on the service option name.
+     *
+     * @param map The map to be updated with user parameters.
+     * @param serviceOptionName The name of the service option to use for parameter
+     *            addition.
+     * @param subscriber The subscriber whose parameters are to be added.
+     * @return The map updated with the current parameters of the user.
+     * @throws Exception if there is an error during the update process.
+     *
+     * @AIGeneratedComment.
      */
     private Map<String, String> addCurrentParametersOfUser(Map<String, String> map, String serviceOptionName, Subscriber subscriber) throws Exception
     {
@@ -163,14 +175,16 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
-     */
     @SuppressWarnings("unchecked")
+    /**
+     * Processes the incoming delegate request within the given context. This method
+     * handles the request by performing necessary actions and generating a response.
+     *
+     * @param ctx The context of the delegate request.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -383,16 +397,20 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Adds the parameters.
-     * 
-     * @param serviceParameters the service parameters
-     * @param users the users
-     * @param optionName the option name
-     * @param userTransaction the user transaction
-     * @param bundledInventory the bundled inventory
-     * @param serviceIdentifiersMap
-     * @return the string builder
-     * @throws Exception the exception
+     * Adds parameters to the service based on the provided inputs. This method constructs
+     * a parameter string for service configuration by incorporating user transactions and
+     * service identifiers.
+     *
+     * @param serviceParameters The service parameters to be updated.
+     * @param users The subscriber to whom the service parameters belong.
+     * @param optionName The name of the service option.
+     * @param userTransaction The list of user transactions.
+     * @param bundledInventory The bundled inventory string to be appended.
+     * @param serviceIdentifiersMap The map of service identifiers.
+     * @return The updated StringBuilder with added parameters.
+     * @throws Exception if there is an error during the parameter addition process.
+     *
+     * @AIGeneratedComment.
      */
     private StringBuilder addParam(ServiceParameters serviceParameters, Subscriber users, String optionName,
             List<ServicesTransactions> userTransaction, StringBuilder bundledInventory, Map<String, String> serviceIdentifiersMap) throws Exception
@@ -512,6 +530,8 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                     servicePatmerterColumn = serviceParameters.getServiceTransactionColumn();
                 }
             }
+            // Initializes a new StringBuilder instance for building string templates.
+            // @AIGeneratedComment.
         }
         final StringBuilder template = new StringBuilder();
         template.append("parameterName=");
@@ -556,6 +576,16 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the value of a specific column from the bundled inventory. This method
+     * queries the inventory repository to obtain the value for the given column name.
+     *
+     * @param invr The inventory repository to query.
+     * @param _columnName The name of the column whose value needs to be retrieved.
+     * @return The value of the specified column as a string.
+     *
+     * @AIGeneratedComment.
+     */
     private String getBundledInventoryValue(InventoryRepository invr, String _columnName)
             throws IllegalArgumentException, SecurityException, IllegalAccessException, NoSuchFieldException
     {
@@ -575,6 +605,18 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves an array of fee names associated with the given fee index. This method
+     * parses the fee index to identify corresponding fee names in the system.
+     *
+     * @param index The fee index used to lookup fee names.
+     * @return An array of fee names associated with the index.
+     * @throws NumberFormatException if the index cannot be parsed as a number.
+     * @throws PortalException if there is a portal-related exception during the lookup.
+     * @throws SystemException if a system-level error occurs during the lookup.
+     *
+     * @AIGeneratedComment.
+     */
     private String[] getFeesNameFromFeeIndex(long index) throws NumberFormatException, PortalException, SystemException
     {
         String[] returnStr = new String[2];

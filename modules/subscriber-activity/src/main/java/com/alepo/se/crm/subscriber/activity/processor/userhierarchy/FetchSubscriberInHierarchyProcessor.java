@@ -35,6 +35,18 @@ import org.json.JSONObject;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * Handles the processing of requests to fetch subscribers within a hierarchy.
+ *
+ * This class extends RequestProcessorAbstract and is specifically designed to manage the
+ * retrieval of subscriber hierarchy information from the database and present it in a
+ * structured format. It defines methods for processing requests, handling search
+ * operations, and creating JSON responses.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class FetchSubscriberInHierarchyProcessor extends RequestProcessorAbstract
 {
@@ -47,12 +59,31 @@ public class FetchSubscriberInHierarchyProcessor extends RequestProcessorAbstrac
     private final static String SUBSCRIBER_ID = "subscriberId";
 
 
+    /**
+     * Constructor for FetchSubscriberInHierarchyProcessor. Initializes a new instance of
+     * the processor which is responsible for fetching subscriber hierarchy. It may throw
+     * an AlepoCustomException if the initialization fails.
+     *
+     * @throws AlepoCustomException if initialization of the processor fails.
+     *
+     * @AIGeneratedComment.
+     */
     public FetchSubscriberInHierarchyProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the fetch subscriber in hierarchy request and returns the response. This
+     * method is the entry point for handling the request to fetch subscriber hierarchy
+     * information.
+     *
+     * @param ctx The delegate context containing the request data.
+     * @return The DelegateResponse containing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -63,6 +94,16 @@ public class FetchSubscriberInHierarchyProcessor extends RequestProcessorAbstrac
     }
 
 
+    /**
+     * Searches for a user within a subscriber hierarchy and updates the delegate response
+     * accordingly. This method uses the context to perform the search and populates the
+     * response with the result of the search operation.
+     *
+     * @param ctx The delegate context containing necessary information for the search.
+     * @param delegateResponse The response object to be updated with the search results.
+     *
+     * @AIGeneratedComment.
+     */
     private void searchUserInHierarchy(DelegateContext ctx, DelegateResponse delegateResponse)
     {
         Set<String> subscriberIdList = new HashSet<>();
@@ -175,12 +216,33 @@ public class FetchSubscriberInHierarchyProcessor extends RequestProcessorAbstrac
     }
 
 
+    /**
+     * Retrieves a set of all child subscriber identifiers in a hierarchy given a parent
+     * subscriber index. This method is used to collect all the children under a given
+     * subscriber in the hierarchy for further processing.
+     *
+     * @param subscriberIndex The index of the subscriber whose children are to be
+     *            fetched.
+     * @return A set of strings containing the children's subscriber identifiers.
+     *
+     * @AIGeneratedComment.
+     */
     private Set<String> getAllChildrensInHierarchy(long subscriberIndex)
     {
         return SubscriberHierarchyFacade.findSubscriberChildrenIds(subscriberIndex);
     }
 
 
+    /**
+     * Constructs a list of JSONObjects representing the user hierarchy data. This method
+     * iterates through the list of SubscriberHierarchy objects and converts each one into
+     * a JSONObject suitable for client-side consumption.
+     *
+     * @param hierarchies The list of SubscriberHierarchy objects to convert.
+     * @return A list of JSONObjects representing the hierarchy data.
+     *
+     * @AIGeneratedComment.
+     */
     private List<JSONObject> createJsonResponseForSearchUserInHierarchy(List<SubscriberHierarchy> hierarchies)
             throws JSONException, PortalException, SystemException
     {

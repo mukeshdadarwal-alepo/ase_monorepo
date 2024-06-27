@@ -23,6 +23,18 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * Executes the expiration process for prepaid subscriber services.
+ *
+ * This class is designed to be run as a task that identifies prepaid subscriber services
+ * that need to be expired and carries out the necessary steps to expire them. It
+ * implements Runnable to allow it to be executed by a thread or thread pool, providing
+ * the ability to process the expirations asynchronously.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class ExpirePrepaidSubscriberServiceExecutor implements Runnable
 {
 
@@ -34,6 +46,20 @@ public class ExpirePrepaidSubscriberServiceExecutor implements Runnable
     private String queryId;
 
 
+    /**
+     * Constructs an instance of ExpirePrepaidSubscriberServiceExecutor with specified
+     * parameters. This constructor initializes the executor with the range of indexes to
+     * process, the scheduled run date, and the query identifier for fetching services to
+     * expire.
+     *
+     * @param startIndex The starting index of the range of services to be processed.
+     * @param endIndex The ending index of the range of services to be processed.
+     * @param schedulerRunOn The date and time when the scheduler is set to run.
+     * @param queryId The identifier for the database query used to select services for
+     *            expiration.
+     *
+     * @AIGeneratedComment.
+     */
     public ExpirePrepaidSubscriberServiceExecutor(int startIndex, int endIndex, Date schedulerRunOn, String queryId)
     {
         this.offset = startIndex;
@@ -43,6 +69,18 @@ public class ExpirePrepaidSubscriberServiceExecutor implements Runnable
     }
 
 
+    /**
+     * Retrieves a list of services that are candidates for expiration. This method
+     * queries the system to find services based on certain criteria, such as end of
+     * service period, and compiles them into a list for further processing.
+     *
+     * @return A list of service-related data objects that may include information like
+     *         service IDs and transaction indices.
+     * @throws SystemException if there is a system-level error during the retrieval
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private List<Object[]> getExpireServicesList() throws SystemException
     {
@@ -52,6 +90,14 @@ public class ExpirePrepaidSubscriberServiceExecutor implements Runnable
     }
 
 
+    /**
+     * The main execution method for the thread or runnable task. When an instance of this
+     * class is used in a thread, this method is invoked to start the process of expiring
+     * prepaid subscriber services. It orchestrates the flow of checking eligible
+     * services, performing necessary operations, and handling expirations.
+     *
+     * @AIGeneratedComment.
+     */
     public void run()
     {
         try
@@ -82,6 +128,17 @@ public class ExpirePrepaidSubscriberServiceExecutor implements Runnable
     }
 
 
+    /**
+     * Executes operations associated with a user and service transaction. This method is
+     * responsible for invoking the necessary business logic to process operations such as
+     * service renewals, terminations, or other actions based on the transaction.
+     *
+     * @param userIndex The index of the user associated with the operations.
+     * @param serviceTransactionIndex The index of the service transaction for which
+     *            operations are called.
+     *
+     * @AIGeneratedComment.
+     */
     private void callOperations(long userIndex, long serviceTransactionIndex)
     {
         DelegateContext ctx = new DelegateContext();
@@ -113,6 +170,18 @@ public class ExpirePrepaidSubscriberServiceExecutor implements Runnable
     }
 
 
+    /**
+     * Checks if a service transaction needs to be expired. This method evaluates the
+     * service transaction's current state and determines if it meets the criteria for
+     * expiration, such as end of validity period or other business rules.
+     *
+     * @param serviceTransactionIndex The index of the service transaction to check.
+     * @return True if the transaction needs to expire, false otherwise.
+     * @throws PortalException if there is an issue with portal data handling.
+     * @throws SystemException if there is a system-level error.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean isTransactionNeedToExpire(long serviceTransactionIndex) throws PortalException, SystemException
     {
         ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
@@ -130,6 +199,18 @@ public class ExpirePrepaidSubscriberServiceExecutor implements Runnable
 
 
     // SER-7200 : As an operator I want the prepaid subscriber to have 'Partially Suspend'
+    /**
+     * Determines if a service is eligible for partial suspension based on the given
+     * transaction index. This method checks specific conditions within the transaction
+     * that may qualify the service for partial suspension rather than a full suspension.
+     *
+     * @param serviceTransactionIndex The index of the service transaction to evaluate.
+     * @return True if the service is eligible for partial suspension, false otherwise.
+     * @throws PortalException if there is an issue with portal data handling.
+     * @throws SystemException if there is a system-level error.
+     *
+     * @AIGeneratedComment.
+     */
     // and 'Suspend' Status
     private boolean isServiceEligibleForPartialSuspension(long serviceTransactionIndex) throws PortalException, SystemException
     {

@@ -28,17 +28,47 @@ import java.util.stream.Collectors;
 import org.apache.log4j.MDC;
 
 
+/**
+ * The SubscriberTagThread class extends the Thread class to handle specific threading
+ * operations related to subscriber tags.
+ *
+ * This class is designed to run as a separate thread that manages the tagging process for
+ * subscribers in a telecommunication system, ensuring that the tagging does not interfere
+ * with the main application flow.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class SubscriberTagThread extends Thread
 {
 
     private String tag;
     private long startIndex;
     private long endIndex;
-    private static final Log logger = LogFactoryUtil.getLog(SubscriberTagThread.class);
+    /**
+     * Tracks the number of subscribers that have been updated with the new tag.
+     *
+     * This atomic integer is used to ensure thread-safe incrementation as multiple
+     * threads may update this count concurrently.
+     *
+     * @AIGeneratedComment.
+     */
     private AtomicInteger subscribersUpdated = new AtomicInteger(0);
+    private static final Log logger = LogFactoryUtil.getLog(SubscriberTagThread.class);
     DelegateContext context;
 
 
+    /**
+     * Constructs a new SubscriberTagThread object with the specified parameters.
+     *
+     * @param tag The tag to be set for subscribers.
+     * @param startIndex The starting index for processing subscribers.
+     * @param endIndex The ending index for processing subscribers.
+     * @param context The context for delegate operations.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriberTagThread(String tag, long startIndex, long endIndex, DelegateContext context)
     {
         this.startIndex = startIndex;
@@ -48,6 +78,15 @@ public class SubscriberTagThread extends Thread
     }
 
 
+    /**
+     * The main execution method for the subscriber tag thread.
+     *
+     * This method is called when the thread starts and handles the entire process of
+     * updating subscriber tags, retrieving subscriber details, and triggering
+     * provisioning.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -84,6 +123,14 @@ public class SubscriberTagThread extends Thread
     }
 
 
+    /**
+     * Records the history of operations performed on subscribers.
+     *
+     * This method logs the details of tag updates and provisioning operations for audit
+     * purposes.
+     *
+     * @AIGeneratedComment.
+     */
     private void writeOpertionhistory()
     {
         String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
@@ -96,6 +143,14 @@ public class SubscriberTagThread extends Thread
     }
 
 
+    /**
+     * Initiates the provisioning process for subscribers.
+     *
+     * This method triggers the necessary provisioning actions after updating subscriber
+     * tags.
+     *
+     * @AIGeneratedComment.
+     */
     private void triggerProvisioning()
     {
         try
@@ -111,6 +166,14 @@ public class SubscriberTagThread extends Thread
     }
 
 
+    /**
+     * Updates the tags associated with a given subscriber's details.
+     *
+     * @param subscriberDetail The details of the subscriber to update tags for.
+     * @return The updated SubscriberDetail object.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     private SubscriberDetail updateSubscriberTags(SubscriberDetail subscriberDetail)
     {
@@ -139,6 +202,14 @@ public class SubscriberTagThread extends Thread
     }
 
 
+    /**
+     * Retrieves the details of subscribers within the specified range of indexes.
+     *
+     * @return A list of SubscriberDetail objects.
+     * @throws SystemException if there is an issue retrieving subscriber details.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     private List<SubscriberDetail> getSubscriberDetails() throws SystemException
     {
@@ -157,6 +228,13 @@ public class SubscriberTagThread extends Thread
     }
 
 
+    /**
+     * Provides a string representation of the subscriber tag thread.
+     *
+     * @return A string that represents the current state of the subscriber tag thread.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public String toString()
     {
@@ -164,12 +242,26 @@ public class SubscriberTagThread extends Thread
     }
 
 
+    /**
+     * Retrieves the tag associated with the subscriber.
+     *
+     * @return The tag of the subscriber.
+     *
+     * @AIGeneratedComment.
+     */
     public String getTag()
     {
         return tag;
     }
 
 
+    /**
+     * Sets the tag for a subscriber.
+     *
+     * @param tag The tag to set for the subscriber.
+     *
+     * @AIGeneratedComment.
+     */
     public void setTag(String tag)
     {
         this.tag = tag;

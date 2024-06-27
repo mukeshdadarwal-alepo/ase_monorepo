@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.freeze;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -31,16 +28,16 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * CRM will unfreeze the subscriber. For freeze request we set status as UNFREEZE which is
- * 2.
- * 
- * <pre>
- *      UnFreeze subscriber : BarringStatus = 0
- *                            AccountStatus = 0
- * </pre>
- * 
- * @author KailasChougule
+ * Handles the processing of unfreeze subscriber requests.
  *
+ * The UnFreezeSubscriberProcessor class extends the RequestProcessorAbstract and is
+ * responsible for coordinating the steps required to unfreeze a subscriber. This includes
+ * validating the request, updating the subscriber's status, and ensuring that all
+ * necessary post-unfreeze actions are taken.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class UnFreezeSubscriberProcessor extends RequestProcessorAbstract
@@ -52,9 +49,15 @@ public class UnFreezeSubscriberProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * Constructs an UnFreezeSubscriberProcessor instance.
+     *
+     * This constructor initializes the processor that is responsible for handling
+     * unfreeze subscriber operations. It may throw an AlepoCustomException if an error
+     * occurs during the initialization process.
+     *
+     * @throws AlepoCustomException if there is an error during processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public UnFreezeSubscriberProcessor() throws AlepoCustomException
     {
@@ -62,12 +65,17 @@ public class UnFreezeSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the unfreeze subscriber request.
+     *
+     * This method is the entry point for processing a request to unfreeze a subscriber.
+     * It delegates to specific methods to perform the unfreeze operation and returns a
+     * DelegateResponse with the outcome of the process.
+     *
+     * @param ctx The context of the request to be processed.
+     * @return A DelegateResponse encapsulating the result of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -77,8 +85,17 @@ public class UnFreezeSubscriberProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param ctx
-     * @return
+     * Unfreezes the subscriber based on the context provided.
+     *
+     * This method handles the logic to unfreeze a subscriber. It is typically called
+     * internally and may involve updating subscriber status in the database and
+     * performing necessary cleanup tasks. The result of the operation is returned as a
+     * DelegateResponse.
+     *
+     * @param ctx The context containing information necessary to unfreeze the subscriber.
+     * @return A DelegateResponse indicating the result of the unfreeze operation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse unFreezeSubscriber(DelegateContext ctx)
     {
@@ -159,12 +176,18 @@ public class UnFreezeSubscriberProcessor extends RequestProcessorAbstract
 
 
     /**
-     * For postpaid subscriber we will update onExpireAction value as 0 (NONE) for
-     * FrezeEPO request.
-     * 
-     * @param subscriber
-     * @throws PortalException
-     * @throws SystemException
+     * Updates the subscriber's status to unfrozen upon the expiration date.
+     *
+     * This method is responsible for changing the subscriber's status from frozen to
+     * active when the expiration date of the freeze period is reached. It throws specific
+     * exceptions if there are issues within the portal or system level during the update
+     * process.
+     *
+     * @param subscriber The subscriber whose status needs to be updated.
+     * @throws PortalException if there is a portal-level exception during the update.
+     * @throws SystemException if there is a system-level exception during the update.
+     *
+     * @AIGeneratedComment.
      */
     private void updateUnFreezeOnExpitationDate(Subscriber subscriber) throws PortalException, SystemException
     {

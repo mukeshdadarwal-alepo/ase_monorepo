@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.history;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -57,14 +54,24 @@ import org.apache.log4j.MDC;
 
 
 /**
- * The class SubscriberOperationsHistoryUtil contains the utility methods to manage the
- * operation history of a subscriber.
+ * The SubscriberOperationsHistoryUtil class provides utilities to track and manage the
+ * history of subscriber operations. It implements the Runnable interface, allowing
+ * instances of this class to be executed by a thread.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class SubscriberOperationsHistoryUtil implements Runnable
 {
 
-    /** The logger_. */
-    private static Log logger_ = LogFactoryUtil.getLog(SubscriberOperationsHistoryUtil.class);
+    private static Log logger_ = LogFactoryUtil.getLog(SubscriberOperationsHistoryUtil.class)
+    /**
+     * The DelegateContext object that holds the context for delegate operations. It is
+     * initialized to a new instance of DelegateContext by default.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateContext ctx = new DelegateContext();
     private UserThreadObject userThreadObject;
     //
@@ -73,11 +80,32 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     private String requestId;
 
 
+    /**
+     * Default constructor for SubscriberOperationsHistoryUtil. Initializes a new instance
+     * of the utility class without any predefined context or response. This is typically
+     * used when the context and response will be set at a later stage.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriberOperationsHistoryUtil()
     {
     }
 
 
+    /**
+     * Constructs a SubscriberOperationsHistoryUtil instance with the provided context,
+     * response, request ID, and user thread object. This constructor is used when all
+     * necessary components for operations history are available and need to be associated
+     * with this utility.
+     *
+     * @param context The delegate context for the current operation.
+     * @param delegateResponse The response object where operation results will be stored.
+     * @param requestId The unique identifier for the request.
+     * @param userThreadObject The user thread context for tracking user-specific
+     *            operations.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriberOperationsHistoryUtil(DelegateContext context, DelegateResponse delegateResponse, String requestId,
             UserThreadObject userThreadObject)
     {
@@ -89,6 +117,12 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     }
 
 
+    /**
+     * The main execution method for the runnable object. This method contains the core
+     * logic that is executed when the thread or runnable is started.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -120,10 +154,12 @@ public class SubscriberOperationsHistoryUtil implements Runnable
 
 
     /**
-     * Validates the IP address of the userThreadObject ensuring it is not a loopback
-     * address. If it is, attempts to replace it with the local host's IP address. Logs
-     * warnings or errors as appropriate when validation or correction cannot be
-     * performed.
+     * Validates the IP address of the client making the request. This method ensures that
+     * the IP address is within an acceptable range or meets certain criteria.
+     *
+     * @throws SecurityException if the IP address is invalid or not allowed.
+     *
+     * @AIGeneratedComment.
      */
     private void validateIpAddress()
     {
@@ -150,11 +186,15 @@ public class SubscriberOperationsHistoryUtil implements Runnable
 
 
     /**
-     * Writes the operation history.
+     * Records the history of an operation performed without an associated event. This
+     * method logs the details of an operation and the context in which it was performed.
      *
-     * @param operation the operation
-     * @param ctx the ctx
-     * @return the delegate response
+     * @param operation The name of the operation performed.
+     * @param ctx The context in which the operation was performed.
+     * @return A DelegateResponse indicating the success or failure of the logging
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     public static DelegateResponse writeOperationsHistory(String operation, DelegateContext ctx)
     {
@@ -163,11 +203,17 @@ public class SubscriberOperationsHistoryUtil implements Runnable
 
 
     /**
-     * Writes the operation history.
+     * Records the history of operations performed in the delegate context. This method
+     * logs the details of an operation event and its associated context to maintain an
+     * audit trail.
      *
-     * @param operation the operation
-     * @param ctx the ctx
-     * @return the delegate response
+     * @param operation The name of the operation performed.
+     * @param operationsEvent The event associated with the operation.
+     * @param ctx The context in which the operation was performed.
+     * @return A DelegateResponse indicating the success or failure of the logging
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("unchecked")
     public static DelegateResponse writeOperationsHistory(String operation, OperationsEvent operationsEvent, DelegateContext ctx)
@@ -378,7 +424,6 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                         logger_.debug("Failed to get value for [field=" + str + "] - " + e.getMessage());
                     }
                 }
-                /* cleaning up object here */
                 methods = null;
                 fieldsUpdated = null;
             }
@@ -501,6 +546,14 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     }
 
 
+    /**
+     * Retrieves the IP address of the remote client making the request. This method is
+     * used for logging or security purposes to identify the source of the request.
+     *
+     * @return The IP address of the remote client.
+     *
+     * @AIGeneratedComment.
+     */
     private static String getRemoteIp()
     {
         if (UserObjectThreadLocal.getObject() != null)
@@ -513,10 +566,13 @@ public class SubscriberOperationsHistoryUtil implements Runnable
 
 
     /**
-     * Returns the value for allowed access type.
+     * Retrieves the corresponding value for a given access type. This method maps access
+     * type identifiers to their respective values for use in access control.
      *
-     * @param value the value
-     * @return the value for allowed access types
+     * @param value The identifier of the access type.
+     * @return The corresponding value for the access type, or null if not found.
+     *
+     * @AIGeneratedComment.
      */
     public static String getValueForAllowedAccessTypes(String value)
     {
@@ -554,12 +610,18 @@ public class SubscriberOperationsHistoryUtil implements Runnable
 
 
     /**
-     * Checks whether to update or add the operation history.
+     * Determines if the operation event is an addition or deletion based on the provided
+     * invoice operation codes. This method checks if the operation codes associated with
+     * the event match any addition or deletion codes.
      *
-     * @param ctx the ctx
-     * @param operationsEvent the operations event
-     * @return true, if is adds the delete
-     * @throws Exception the exception
+     * @param ctx The delegate context in which the operation is being evaluated.
+     * @param operationsEvent The event to evaluate.
+     * @param invoiceOperationCodes A set of operation codes that define addition or
+     *            deletion operations.
+     * @return True if the operation is an addition or deletion, false otherwise.
+     * @throws Exception if there is an error during the evaluation process.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unused", "unchecked"})
     private static boolean isAddDelete(DelegateContext ctx, OperationsEvent operationsEvent, Set<String> invoiceOperationCodes) throws Exception
@@ -697,6 +759,20 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     }
 
 
+    /**
+     * Logs the details of a modified attribute of an object. This method compares the old
+     * and new states of an object and logs the changes.
+     *
+     * @param ctx The delegate context in which the logging is performed.
+     * @param operationsEvent The event that triggered the logging of the modified
+     *            attribute.
+     * @param oldObject The old state of the object before modification.
+     * @param b A boolean parameter that could denote a specific condition or flag related
+     *            to the modification.
+     * @return A string representation of the modified attribute details.
+     *
+     * @AIGeneratedComment.
+     */
     private static String logModifiedAttribute(DelegateContext ctx, OperationsEvent operationsEvent, Object oldObject, boolean b)
     {
         StringBuilder buff = new StringBuilder();
@@ -738,13 +814,18 @@ public class SubscriberOperationsHistoryUtil implements Runnable
 
 
     /**
-     * Logs the object information.
+     * Logs information about an object including its current state and whether it is a
+     * new object. This method is typically called when an object is created or modified
+     * to record its state.
      *
-     * @param ctx the ctx
-     * @param operationsEvent the operations event
-     * @param objectToLog the object to log
-     * @param isNewObject the is new object
-     * @return the string
+     * @param ctx The delegate context in which the logging is performed.
+     * @param operationsEvent The event associated with the operation that is being
+     *            logged.
+     * @param objectToLog The object to log information about.
+     * @param isNewObject Flag indicating if the object is new (true) or existing (false).
+     * @return A string representation of the logged information.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("unchecked")
     private static String logObjectInfo(DelegateContext ctx, OperationsEvent operationsEvent, Object objectToLog, boolean isNewObject)
@@ -873,6 +954,18 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     }
 
 
+    /**
+     * Constructs a string representation of the properties of an object to be used for
+     * logging purposes. It iterates over the object's properties and converts them into a
+     * log-friendly string format.
+     *
+     * @param operationsEvent The event associated with the operation that is being
+     *            logged.
+     * @param objectToLog The object whose properties are to be logged.
+     * @return A string containing the object's properties formatted for logging.
+     *
+     * @AIGeneratedComment.
+     */
     private static String getObjectPropertiesAsFieldsToLog(OperationsEvent operationsEvent, Object objectToLog)
     {
         String fieldsUpdated = StringPool.BLANK;

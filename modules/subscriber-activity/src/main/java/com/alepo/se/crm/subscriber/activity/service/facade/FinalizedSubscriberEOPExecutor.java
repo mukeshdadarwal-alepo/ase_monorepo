@@ -12,6 +12,19 @@ import java.util.UUID;
 import org.json.JSONException;
 
 
+/**
+ * The FinalizedSubscriberEOPExecutor class is responsible for executing end-of-process
+ * tasks for finalized subscribers.
+ *
+ * It implements the Runnable interface, allowing instances of this class to be executed
+ * by a thread. The class is designed to handle specific end-of-process operations such as
+ * cleanup, notifications, and final provisioning steps after a subscriber's status has
+ * been finalized.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class FinalizedSubscriberEOPExecutor implements Runnable
 {
 
@@ -22,6 +35,19 @@ public class FinalizedSubscriberEOPExecutor implements Runnable
     private Log logger = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Constructs a FinalizedSubscriberEOPExecutor with the necessary dependencies. This
+     * constructor initializes the executor with configurations and clients required for
+     * processing.
+     *
+     * @param string An array of strings used for configuration or data passing.
+     * @param alepoRest A client for interacting with Alepo's RESTful services.
+     * @param provisioningTarget The target provisioning system.
+     * @param ffmJobDefiniation The job definition for FFM (Fault, Configuration,
+     *            Accounting, Performance, Security) operations.
+     *
+     * @AIGeneratedComment.
+     */
     public FinalizedSubscriberEOPExecutor(Object[] string, AlepoRESTClient alepoRest, ProvisioningTargets provisioningTarget,
             String ffmJobDefiniation)
     {
@@ -32,6 +58,13 @@ public class FinalizedSubscriberEOPExecutor implements Runnable
     }
 
 
+    /**
+     * Executes the task associated with this executor. This method is the entry point for
+     * the executor when it is run as a thread. It contains the core logic that needs to
+     * be executed in a separate thread.
+     *
+     * @AIGeneratedComment.
+     */
     public void run()
     {
         try

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.utils.DecimalFormatSerializer;
@@ -36,17 +33,29 @@ import org.apache.commons.beanutils.BeanUtils;
 
 
 /**
- * The class GetSubscriberInvoiceDetailsProcessor allows to process an request to get the
- * subscriber's invoice details.
+ * Handles the processing of subscriber invoice detail requests.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for implementing the
+ * logic to retrieve and process invoice details for subscribers. It includes methods to
+ * handle the request, process it, and retrieve the necessary details.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class GetSubscriberInvoiceDetailsProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new invoice detail processor for subscriber.
-     * 
-     * @throws Exception the exception
+     * Constructor for GetSubscriberInvoiceDetailsProcessor. Initializes a new instance of
+     * the processor which is responsible for handling requests related to subscriber
+     * invoice details. It may throw an exception if initialization fails due to
+     * configuration errors or other issues.
+     *
+     * @throws Exception if there is an error during the processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public GetSubscriberInvoiceDetailsProcessor() throws Exception
     {
@@ -54,12 +63,16 @@ public class GetSubscriberInvoiceDetailsProcessor extends RequestProcessorAbstra
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request for subscriber invoice details. The method is
+     * protected, which allows it to be called within subclasses and within the same
+     * package. It uses the delegate context to perform the necessary processing and
+     * returns a response.
+     *
+     * @param ctx The delegate context containing information about the current request.
+     * @return A DelegateResponse that contains the result of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -69,10 +82,15 @@ public class GetSubscriberInvoiceDetailsProcessor extends RequestProcessorAbstra
 
 
     /**
-     * Returns the subscriber details.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
+     * Retrieves subscriber details based on the provided delegate context. This private
+     * method is typically used internally by other methods of the class to fetch specific
+     * subscriber information required for processing.
+     *
+     * @param ctx The delegate context containing information needed to retrieve
+     *            subscriber details.
+     * @return A DelegateResponse containing the subscriber details.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse getSubscriberDetails(DelegateContext ctx)
     {

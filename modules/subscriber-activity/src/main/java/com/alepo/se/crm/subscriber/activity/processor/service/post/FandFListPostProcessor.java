@@ -19,16 +19,48 @@ import java.util.List;
 import java.util.Map;
 
 
+/**
+ * Handles post-processing of 'Friends and Family' list requests.
+ *
+ * This class extends RequestProcessorAbstract to provide specific post-processing logic
+ * for 'Friends and Family' list operations, such as formatting the response and handling
+ * any post-request actions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class FandFListPostProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for FandFListPostProcessor. Initializes a new instance of the
+     * post-processor for 'Friends and Family' list operations. It may throw an
+     * AlepoCustomException if initialization fails due to system-specific issues.
+     *
+     * @throws AlepoCustomException if there is an issue with initializing the
+     *             post-processor.
+     *
+     * @AIGeneratedComment.
+     */
     public FandFListPostProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request for 'Friends and Family' list operations. This
+     * method is the entry point for handling requests and will typically invoke other
+     * private methods to perform specific tasks such as fetching the service list.
+     *
+     * @param ctx The context of the current request, holding all necessary data to
+     *            process the request.
+     * @return A DelegateResponse with the result of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -36,6 +68,17 @@ public class FandFListPostProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the list of 'Friends and Family' services based on the provided context.
+     * This private method is used internally to abstract the logic of fetching and
+     * processing the list of services from the main request processing flow.
+     *
+     * @param ctx The context containing necessary information to fetch the services.
+     * @return A DelegateResponse containing the list of services and relevant processing
+     *         information.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse getFandFListServices(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();

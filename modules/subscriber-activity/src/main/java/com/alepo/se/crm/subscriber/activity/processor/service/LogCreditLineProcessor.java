@@ -27,16 +27,55 @@ import java.util.TreeMap;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The LogCreditLineProcessor class extends the GenericEntityProcessor to provide specific
+ * processing logic for credit line entities.
+ *
+ * It is designed to handle the business logic associated with credit line transactions
+ * such as logging, validation, and applying business rules. This class may be used in
+ * financial systems where credit line management is required.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class LogCreditLineProcessor extends GenericEntityProcessor
 {
 
+    /**
+     * Constructs a new LogCreditLineProcessor with the specified configuration parameter.
+     * This constructor initializes the processor with a configuration parameter that
+     * dictates its behavior or setup. It may throw an AlepoCustomException if the
+     * initialization fails due to an invalid configuration or other issues.
+     *
+     * @param configurationParam The configuration parameter used to initialize the
+     *            processor.
+     * @throws AlepoCustomException If the initialization fails due to an invalid
+     *             configuration or other issues.
+     *
+     * @AIGeneratedComment.
+     */
     public LogCreditLineProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam);
     }
 
 
+    /**
+     * Processes the creation of a new entity within a given delegate context. This method
+     * is responsible for handling the business logic associated with the creation of a
+     * new entity. It takes in the delegate context and the class of the entity to be
+     * created, and it returns a response object encapsulating the result.
+     *
+     * @param ctx The delegate context in which the entity creation is processed.
+     * @param entity The class of the entity to be created.
+     * @return A response object containing the outcome of the entity creation process.
+     * @throws AlepoCustomException If any exception occurs during the processing of the
+     *             entity creation.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
     {

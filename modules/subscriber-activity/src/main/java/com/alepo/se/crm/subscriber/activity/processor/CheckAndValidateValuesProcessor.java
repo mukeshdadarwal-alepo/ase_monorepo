@@ -22,6 +22,18 @@ import org.apache.commons.lang.math.NumberUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The CheckAndValidateValuesProcessor class extends the RequestProcessorAbstract to
+ * provide specific implementations for checking and validating request values.
+ *
+ * This class is responsible for ensuring that the values present in the request meet
+ * certain criteria and are valid before processing. It may interact with other validation
+ * components to achieve this.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class CheckAndValidateValuesProcessor extends RequestProcessorAbstract
 {
@@ -29,18 +41,48 @@ public class CheckAndValidateValuesProcessor extends RequestProcessorAbstract
     private static Log logger = LogFactoryUtil.getLog(CheckAndValidateValuesProcessor.class);
 
 
+    /**
+     * Default constructor for CheckAndValidateValuesProcessor. Initializes the processor
+     * with default settings.
+     *
+     * @throws AlepoCustomException If there is an error during the default
+     *             initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public CheckAndValidateValuesProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Constructs a new CheckAndValidateValuesProcessor with the given configuration
+     * parameter. This constructor allows for custom initialization based on provided
+     * configurations.
+     *
+     * @param configurationParam A configuration parameter used for initializing the
+     *            processor.
+     * @throws AlepoCustomException If there is an error during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public CheckAndValidateValuesProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam, false);
     }
 
 
+    /**
+     * Processes a request using the provided delegate context. This method handles the
+     * core business logic for processing and responds with the outcome.
+     *
+     * @param ctx The DelegateContext containing the request data.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -94,11 +136,13 @@ public class CheckAndValidateValuesProcessor extends RequestProcessorAbstract
 
 
     /**
-     * This method is used to validate user categories and sub-categories.
-     * 
-     * @param response current DelegateResponse instance
-     * @param ctx context of the current delegate. It doesn't return anything but updates
-     *            the status key of the response.
+     * Validates the category and subcategory information within the given delegate
+     * context. Updates the response object with validation results or errors encountered.
+     *
+     * @param response The DelegateResponse object to store validation results.
+     * @param ctx The DelegateContext containing the data to be validated.
+     *
+     * @AIGeneratedComment.
      */
     public void validateCategoryAndSubCategory(DelegateResponse response, DelegateContext ctx)
     {
@@ -142,6 +186,14 @@ public class CheckAndValidateValuesProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Determines if the provided string represents a valid double value.
+     *
+     * @param strNum The string to be evaluated.
+     * @return True if the string can be parsed as a double, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean isDouble(String strNum)
     {
         if (strNum == null)

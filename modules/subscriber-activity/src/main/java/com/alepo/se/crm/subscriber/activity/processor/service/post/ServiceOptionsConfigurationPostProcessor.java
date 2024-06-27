@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.service.post;
 
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
@@ -24,14 +21,27 @@ import java.util.Map;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The ServiceOptionsConfigurationPostProcessor class extends the functionality of
+ * RequestProcessorAbstract. It provides specific implementations for post-processing
+ * service option configurations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class ServiceOptionsConfigurationPostProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new service options configuration post processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for ServiceOptionsConfigurationPostProcessor. Initializes a new
+     * instance and may throw an exception if an error occurs during initialization.
+     *
+     * @throws Exception if initialization fails due to configuration errors or other
+     *             issues.
+     *
+     * @AIGeneratedComment.
      */
     public ServiceOptionsConfigurationPostProcessor() throws Exception
     {
@@ -40,6 +50,16 @@ public class ServiceOptionsConfigurationPostProcessor extends RequestProcessorAb
 
 
     @SuppressWarnings("unchecked")
+    /**
+     * Processes the incoming request using the provided delegate context. This method is
+     * responsible for handling the business logic associated with the request and
+     * returning an appropriate response.
+     *
+     * @param ctx The context of the delegate containing request-specific information.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -60,6 +80,12 @@ public class ServiceOptionsConfigurationPostProcessor extends RequestProcessorAb
                     List<ServiceParameters> serviceParamter = ServiceParametersLocalServiceUtil
                             .getAllParameters(Integer.valueOf(tempMap.get("serviceIndex")), Integer.valueOf(tempMap.get("serviceOptionIndex")));
                     logger_.debug("service parameters:" + serviceParamter);
+                    /**
+                     * Initializes a new StringBuilder with default capacity. This
+                     * instance is used for constructing parameter strings efficiently.
+                     *
+                     * @AIGeneratedComment.
+                     */
                     final StringBuilder parameter = new StringBuilder();
                     for (ServiceParameters sp : serviceParamter)
                     {

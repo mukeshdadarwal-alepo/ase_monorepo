@@ -30,12 +30,34 @@ import java.util.List;
 import java.util.Map;
 
 
+/**
+ * The SwitchProductOnExpiryUtil class provides utility functions to handle product
+ * switching upon expiry.
+ *
+ * It includes methods to determine if a product is due for expiry and to initiate the
+ * switch to a new product as defined by business rules. This class is typically used in
+ * subscription-based services where products or services need to be automatically
+ * switched or renewed upon reaching their expiry date.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class SwitchProductOnExpiryUtil
 {
 
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Provides a singleton instance of the SwitchProductOnExpiryUtil class. This method
+     * ensures that only one instance of the utility class is used throughout the
+     * application.
+     *
+     * @return The singleton instance of the SwitchProductOnExpiryUtil class.
+     *
+     * @AIGeneratedComment.
+     */
     public static SwitchProductOnExpiryUtil getInstance()
     {
         return new SwitchProductOnExpiryUtil();
@@ -43,16 +65,18 @@ public class SwitchProductOnExpiryUtil
 
 
     /**
-     * This method will check if the serviceoption is prersent in the destination plan and
-     * not in source then will do purchase service
-     * 
-     * @param newProductIndex
-     * @param serviceOptionIndexMap
-     * @param ctx
-     * @return
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * Checks the eligibility for purchasing a service based on the new product index and
+     * service options. This method evaluates the conditions and generates a response
+     * indicating if the purchase can proceed.
+     *
+     * @param newProductIndex The index of the new product to check for purchase
+     *            eligibility.
+     * @param serviceOptionIndexMap A map containing service options to be considered in
+     *            the eligibility check.
+     * @param ctx The delegate context with additional information for the check.
+     * @return A DelegateResponse indicating the eligibility for purchase.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse checkForPurchaseService(long newProductIndex, Map<String, String> serviceOptionIndexMap, DelegateContext ctx)
             throws PortalException, SystemException, AlepoCustomException, AlepoRollBackException
@@ -82,14 +106,14 @@ public class SwitchProductOnExpiryUtil
 
 
     /**
-     * This will reset on switch Plan request and update user profile with the new
-     * planIndex
-     * 
-     * @param ctx
-     * @throws PortalException
-     * @throws SystemException
-     * @throws NumberFormatException
-     * @throws AlepoRollBackException
+     * Resets the switch plan request and associated product information within the given
+     * delegate context. This method is typically called to clear the state after a switch
+     * plan operation has been completed or aborted.
+     *
+     * @param ctx The delegate context whose switch plan and product association are to be
+     *            reset.
+     *
+     * @AIGeneratedComment.
      */
     public void resetSwitchPlanRequestAndProductAssociation(DelegateContext ctx)
             throws PortalException, SystemException, NumberFormatException, AlepoRollBackException
@@ -107,11 +131,17 @@ public class SwitchProductOnExpiryUtil
 
 
     /**
-     * purchase the requested service
-     * 
-     * @param serOpt
-     * @param subscriberIndex
-     * @return
+     * Processes the purchase of a service based on the provided service options and
+     * context. This method is responsible for handling the purchase transaction and
+     * generating a response.
+     *
+     * @param serOpt The service options containing the details of the service to
+     *            purchase.
+     * @param ctx The delegate context with additional information for the purchase
+     *            process.
+     * @return A DelegateResponse indicating the result of the purchase operation.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse purchaseService(ServiceOptions serOpt, DelegateContext ctx)
     {
@@ -128,10 +158,16 @@ public class SwitchProductOnExpiryUtil
 
 
     /**
-     * cancel the requested service
-     * 
-     * @param serviceTxn
-     * @return
+     * Cancels a service based on the provided service transaction and context. This
+     * method is responsible for handling the cancellation process and generating a
+     * response.
+     *
+     * @param serviceTxn The service transaction representing the service to cancel.
+     * @param ctx The delegate context with additional information for the cancellation
+     *            process.
+     * @return A DelegateResponse indicating the result of the cancellation operation.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse cancelService(ServicesTransactions serviceTxn, DelegateContext ctx)
     {
@@ -141,12 +177,17 @@ public class SwitchProductOnExpiryUtil
 
 
     /**
-     * renew the requested serviceOption
-     * 
-     * @param serviceTxn
-     * @param ctx
-     * @return
-     * @throws SystemException
+     * Processes the renewal of a service based on the provided service transaction and
+     * context. This method may throw a SystemException if there is an issue with the
+     * system during the renewal process.
+     *
+     * @param serviceTxn The service transaction representing the service to renew.
+     * @param ctx The delegate context with additional information for the renewal
+     *            process.
+     * @return A DelegateResponse indicating the result of the renewal operation.
+     * @throws SystemException If a system-level error occurs during the renewal.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse renewService(ServicesTransactions serviceTxn, DelegateContext ctx) throws SystemException
     {
@@ -166,6 +207,16 @@ public class SwitchProductOnExpiryUtil
     }
 
 
+    /**
+     * Checks if the service banks are available for a given service transaction. This is
+     * a private method used internally to validate the availability of resources.
+     *
+     * @param serviceTxn The service transaction to check for bank availability.
+     * @return True if service banks are available, false otherwise.
+     * @throws SystemException If a system-level error occurs during the check.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean isServiceBanksAvailable(ServicesTransactions serviceTxn) throws SystemException
     {
         List<ServiceAllowance> serviceBanks = ServiceAllowanceLocalServiceUtil.getServiceOptionBanks(serviceTxn.getServiceOptionIndex());
@@ -178,8 +229,15 @@ public class SwitchProductOnExpiryUtil
 
 
     /**
-     * @param serviceTxn
-     * @return DelegateContext
+     * Prepares and returns an updated delegate context for the given service transaction.
+     * This may involve setting specific attributes or state information in the context
+     * based on the transaction.
+     *
+     * @param serviceTxn The service transaction for which the context is to be prepared.
+     * @param context The existing delegate context to be updated.
+     * @return The updated DelegateContext object.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateContext prepareContext(ServicesTransactions serviceTxn, DelegateContext context)
     {
@@ -195,11 +253,15 @@ public class SwitchProductOnExpiryUtil
 
 
     /**
-     * checks if the seviceOption is associated with given product or not
-     * 
-     * @param serviceTxn
-     * @param newProductIdex
-     * @return boolean
+     * Checks if a given service transaction is associated with a new product identified
+     * by its index.
+     *
+     * @param serviceTxn The service transaction to check.
+     * @param newProductIdex The index of the new product to check against.
+     * @return True if the service transaction is associated with the new product, false
+     *         otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isAssociatedWithNewProduct(ServicesTransactions serviceTxn, long newProductIdex)
     {
@@ -217,10 +279,16 @@ public class SwitchProductOnExpiryUtil
 
 
     /**
-     * @param ctx
-     * @return
-     * @throws PortalException
-     * @throws SystemException
+     * Retrieves a list of service transactions associated with the user from the given
+     * delegate context. This method may throw exceptions if there are issues accessing
+     * the portal or system resources.
+     *
+     * @param ctx The delegate context containing user and environment data.
+     * @return A list of ServicesTransactions objects for the user.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> fetchServicesTransactionsOfUser(DelegateContext ctx) throws PortalException, SystemException
     {

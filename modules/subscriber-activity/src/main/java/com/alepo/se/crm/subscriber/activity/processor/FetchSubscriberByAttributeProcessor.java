@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -26,17 +23,30 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class FetchSubscriberProcessor extends a request processor class to fetch the
- * subscriber details.
+ * The FetchSubscriberByAttributeProcessor class is responsible for processing requests to
+ * fetch subscriber information based on an attribute. It extends the
+ * RequestProcessorAbstract class, inheriting its request processing capabilities. This
+ * class is designed to handle the logic specific to fetching subscribers by attributes.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class FetchSubscriberByAttributeProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates and fetches a new subscriber processor.
+     * Constructor for FetchSubscriberByAttributeProcessor with a configuration parameter.
+     * Initializes the processor with the given configuration parameter which may dictate
+     * its behavior. It may throw an exception if the initialization fails due to invalid
+     * configuration.
      *
-     * @throws Exception the exception
+     * @param configurationParam The configuration parameter used to set up the processor.
+     * @throws Exception if there is a problem initializing the processor with the given
+     *             configuration.
+     *
+     * @AIGeneratedComment.
      */
     public FetchSubscriberByAttributeProcessor(String configurationParam) throws Exception
     {
@@ -44,12 +54,16 @@ public class FetchSubscriberByAttributeProcessor extends RequestProcessorAbstrac
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request with the provided delegate context. This method
+     * serves as the entry point for processing the request and orchestrates various
+     * checks and operations to retrieve subscriber information.
+     *
+     * @param ctx The delegate context containing all necessary data to process the
+     *            request.
+     * @return A DelegateResponse with the outcome of the processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -58,6 +72,17 @@ public class FetchSubscriberByAttributeProcessor extends RequestProcessorAbstrac
     }
 
 
+    /**
+     * Retrieves subscriber information based on an attribute from the provided context.
+     * This method fetches the subscriber's details from the system using an attribute
+     * specified in the context. The result is encapsulated in a DelegateResponse object.
+     *
+     * @param ctx The delegate context that includes the attribute for fetching subscriber
+     *            information.
+     * @return A DelegateResponse containing the subscriber information, if found.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse fetchSubscriberByAttribute(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
@@ -115,6 +140,20 @@ public class FetchSubscriberByAttributeProcessor extends RequestProcessorAbstrac
     }
 
 
+    /**
+     * Verifies whether a subscriber exists based on the provided attribute in the
+     * context. This method performs a check against the system's subscriber records using
+     * the given attribute. If an issue is encountered during the check, an exception is
+     * thrown.
+     *
+     * @param ctx The delegate context with necessary information for processing.
+     * @param attribute The attribute used to identify the subscriber.
+     * @return A DelegateResponse object representing the outcome of the existence check.
+     * @throws AlepoCustomException if an error occurs while verifying the subscriber's
+     *             existence.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse checkIfSubscriberExist(DelegateContext ctx, String attribute) throws AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();
@@ -152,6 +191,20 @@ public class FetchSubscriberByAttributeProcessor extends RequestProcessorAbstrac
     }
 
 
+    /**
+     * Checks if the subscriber details exist for the given attribute in the provided
+     * context. This method queries the system to verify the existence of subscriber
+     * details based on the attribute. It throws an exception if an error occurs during
+     * the verification process.
+     *
+     * @param ctx The delegate context containing environmental data.
+     * @param attribute The attribute to check for subscriber details.
+     * @return A DelegateResponse indicating the result of the check.
+     * @throws AlepoCustomException if there is an error in checking the subscriber
+     *             details.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse checkIfSubscriberDetailExist(DelegateContext ctx, String attribute) throws AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();

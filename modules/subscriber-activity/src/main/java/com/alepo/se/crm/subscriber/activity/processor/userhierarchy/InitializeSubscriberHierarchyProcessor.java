@@ -23,6 +23,18 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 
+/**
+ * The InitializeSubscriberHierarchyProcessor class extends the RequestProcessorAbstract
+ * to provide functionality for initializing subscriber hierarchies.
+ *
+ * This class is responsible for creating and managing the structure required for
+ * subscribers within the system. It includes methods to initialize and validate the
+ * necessary components for subscriber management.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class InitializeSubscriberHierarchyProcessor extends RequestProcessorAbstract
 {
@@ -32,12 +44,34 @@ public class InitializeSubscriberHierarchyProcessor extends RequestProcessorAbst
     private static Log logger = LogFactoryUtil.getLog(InitializeSubscriberHierarchyProcessor.class);
 
 
+    /**
+     * Constructor for InitializeSubscriberHierarchyProcessor. This constructor
+     * initializes the processor with the required resources and settings. It may throw an
+     * exception if initialization fails due to system configuration issues or other
+     * critical problems.
+     *
+     * @throws AlepoCustomException if the processor cannot be initialized properly.
+     *
+     * @AIGeneratedComment.
+     */
     public InitializeSubscriberHierarchyProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request within the delegate context. This method is
+     * responsible for handling the logic associated with the request and returning an
+     * appropriate response.
+     *
+     * @param ctx The delegate context that contains information and state for the current
+     *            request.
+     * @return A DelegateResponse object representing the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -68,6 +102,15 @@ public class InitializeSubscriberHierarchyProcessor extends RequestProcessorAbst
     }
 
 
+    /**
+     * Initializes the subscriber hierarchy within the system. This method sets up the
+     * necessary structure and relationships required for subscriber management. It should
+     * be called during system setup or when a new subscriber is added.
+     *
+     * @throws SystemException if there is an error during the initialization process.
+     *
+     * @AIGeneratedComment.
+     */
     private void initializeSubscriberHierarchy() throws SystemException
     {
         String query = SqlQueriesUtil.getInstance().getQuery(USERDETAILS_MBRDATA);

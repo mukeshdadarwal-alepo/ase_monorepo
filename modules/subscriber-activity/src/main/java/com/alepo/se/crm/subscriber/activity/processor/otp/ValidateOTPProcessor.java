@@ -23,6 +23,17 @@ import java.util.Date;
 import java.util.StringTokenizer;
 
 
+/**
+ * The ValidateOTPProcessor class handles the OTP (One-Time Password) validation process.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for processing OTP
+ * validation requests, including authentication, logging of attempts, and clearing logs
+ * after successful validations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateOTPProcessor extends RequestProcessorAbstract
 {
@@ -31,9 +42,12 @@ public class ValidateOTPProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a GenerateAndValidateOTP processor.
-     * 
-     * @throws Exception the exception
+     * Constructs a new ValidateOTPProcessor instance. This constructor may throw an
+     * exception if initialization of the processor fails.
+     *
+     * @throws Exception If there is an error during the processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public ValidateOTPProcessor() throws Exception
     {
@@ -41,6 +55,16 @@ public class ValidateOTPProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the OTP validation request. This is the entry point for the OTP
+     * validation logic which may involve several steps including validating the OTP,
+     * logging attempts, and clearing logs upon successful validation.
+     *
+     * @param ctx The context associated with the current delegate request.
+     * @return DelegateResponse indicating the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -48,6 +72,16 @@ public class ValidateOTPProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the OTP provided in the delegate context. Returns a response indicating
+     * the success or failure of the validation.
+     *
+     * @param ctx The context associated with the current delegate request containing the
+     *            OTP to validate.
+     * @return DelegateResponse indicating the result of the OTP validation.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse validateOTP(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
@@ -75,6 +109,17 @@ public class ValidateOTPProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Logs invalid OTP attempts to the system. Modifies the response to include details
+     * about the invalid attempt.
+     *
+     * @param ctx The context associated with the current delegate request.
+     * @param response The response object that will be updated with invalid attempt
+     *            information.
+     * @return Updated DelegateResponse after logging the invalid attempts.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse logInvalidAttempts(DelegateContext ctx, DelegateResponse response)
     {
         try
@@ -132,6 +177,16 @@ public class ValidateOTPProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Authenticates the OTP received in the delegate context against the decrypted OTP.
+     * If authentication is successful, an appropriate DelegateResponse is returned.
+     *
+     * @param ctx The context associated with the current delegate request.
+     * @param decryptedOTP The decrypted OTP to be validated against the context's OTP.
+     * @return DelegateResponse indicating the result of the OTP authentication process.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse authenticateOTP(DelegateContext ctx, String decryptedOTP)
     {
         DelegateResponse response = new DelegateResponse();
@@ -175,6 +230,14 @@ public class ValidateOTPProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Clears the OTP log entries for the current context. This method is typically called
+     * after successful OTP validation to remove the log entries associated with the OTP.
+     *
+     * @param ctx The context associated with the current delegate request.
+     *
+     * @AIGeneratedComment.
+     */
     private void clearOTPLog(DelegateContext ctx)
     {
         if (!ctx.containsKey("InvalidAttemptUpdated"))

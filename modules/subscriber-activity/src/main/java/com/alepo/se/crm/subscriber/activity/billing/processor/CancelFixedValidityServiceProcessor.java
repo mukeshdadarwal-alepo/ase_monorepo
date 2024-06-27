@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.billing.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -19,17 +16,28 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class CancelFixedValidityServiceProcessor extends the RequestProcessorAbstract
- * class to validate and cancel the fixed services of a subscriber.
+ * The CancelFixedValidityServiceProcessor class handles the cancellation of services that
+ * have a predetermined validity period. It extends the RequestProcessorAbstract class to
+ * leverage common request processing functionalities while providing specialized logic
+ * for handling fixed validity service cancellations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class CancelFixedValidityServiceProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new cancel fixed validity service processor.
+     * Constructor for CancelFixedValidityServiceProcessor. Initializes a new instance of
+     * the processor which is responsible for handling cancellation of services with fixed
+     * validity. It may throw an AlepoCustomException if an error occurs during the
+     * initialization process.
      *
-     * @throws AlepoCustomException the alepo custom exception
+     * @throws AlepoCustomException if initialization fails due to system-specific issues.
+     *
+     * @AIGeneratedComment.
      */
     public CancelFixedValidityServiceProcessor() throws AlepoCustomException
     {
@@ -37,12 +45,18 @@ public class CancelFixedValidityServiceProcessor extends RequestProcessorAbstrac
     }
 
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Processes the incoming request and returns a DelegateResponse. This method acts as
+     * a core business logic handler within the processing workflow. It takes a
+     * DelegateContext object which contains all the necessary information for processing
+     * the request and returns a response encapsulating the result of the request
+     * processing.
      *
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+     * @param ctx The DelegateContext containing request data and processing resources.
+     * @return A DelegateResponse object representing the outcome of the processed
+     *         request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

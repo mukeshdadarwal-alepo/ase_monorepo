@@ -42,11 +42,14 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * @author navratan.choudhary
+ * The ValidateGiftCreditProcessor class extends ValidateSubscriberBalanceProcessor to
+ * provide specialized handling of gift credit validations within the system. It is
+ * responsible for ensuring that gift credit transactions are valid and conform to
+ * predefined rules and conditions.
  *
- *         This class is used for following operations- i) validate Gifter And Giftee
- *         Banks ii)check Subscriber Balance iii)Fetch the Gifting policy
+ * @AIGeneratedComment.
  *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProcessor
@@ -60,12 +63,31 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
     private static final int perBillingCycle = 4;
 
 
+    /**
+     * Constructor for ValidateGiftCreditProcessor. Initializes the processor with the
+     * necessary configurations for validating gift credits. It may throw an exception if
+     * there is an issue with the setup or configuration.
+     *
+     * @throws Exception if there is a failure during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public ValidateGiftCreditProcessor() throws Exception
     {
         super();
     }
 
 
+    /**
+     * Processes the request using the given DelegateContext. This method handles the
+     * specific logic required to validate gift credit transactions. It ensures that the
+     * transaction meets the necessary criteria before proceeding.
+     *
+     * @param ctx The context containing information necessary for processing the request.
+     * @return The response indicating the outcome of the processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -87,18 +109,15 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
 
 
     /**
-     * This method performs following operations- i) Fetch Gift Policy For Transaction
-     * ii)validate Gifter Giftee Banks iii)check Subscriber Balance
-     * 
-     * 
-     * 
-     * @param ctx
-     * @return
-     * @throws SystemException
-     * @throws NumberFormatException
-     * @throws PortalException
-     * @throws AlepoCustomException
-     * @throws AlepoRollBackException
+     * Validates the bank details of both the gifter and giftee and checks the gifter's
+     * balance as part of a gift transaction. This combined method streamlines the process
+     * of validating bank details and ensuring that the gifter has sufficient balance.
+     *
+     * @param ctx The delegate context containing subscriber and operation details.
+     * @return A DelegateResponse object encapsulating the results of the validation and
+     *         balance check.
+     *
+     * @AIGeneratedComment.
      */
     private static DelegateResponse validateGifterGifteeBanksAndCheckGifterBalance(DelegateContext ctx)
             throws SystemException, NumberFormatException, PortalException, AlepoCustomException, AlepoRollBackException
@@ -165,12 +184,15 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
 
 
     /**
-     * 
-     * @param ctx
-     * @param subcriberIndex
-     * @throws SystemException
-     * @throws PortalException
-     * @throws AlepoCustomException
+     * Validates the transfer limits for a gift transaction between two subscribers. This
+     * method checks if the gift transfer is within the allowed limits set by the system
+     * for both the gifter and the giftee.
+     *
+     * @param ctx The delegate context with the current operation details.
+     * @param subcriberIndex The index of the gifter subscriber.
+     * @param gifteeIndex The index of the giftee subscriber.
+     *
+     * @AIGeneratedComment.
      */
     private static void validateGiftTransferLimits(DelegateContext ctx, Long subcriberIndex, Long gifteeIndex)
             throws SystemException, PortalException, AlepoCustomException
@@ -259,6 +281,18 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
     }
 
 
+    /**
+     * Validates the bank details of both the gifter and giftee subscribers within the
+     * delegate context. This method ensures that the bank details associated with both
+     * subscribers meet the criteria for a successful gift transaction.
+     *
+     * @param ctx The delegate context with the current operation details.
+     * @param subscriber The gifter subscriber whose bank details are to be validated.
+     * @param gifteeSubscriber The giftee subscriber whose bank details are to be
+     *            validated.
+     *
+     * @AIGeneratedComment.
+     */
     private static void validateGifterGifteeBanks(DelegateContext ctx, Subscriber subscriber, Subscriber gifteeSubscriber)
             throws SystemException, AlepoRollBackException, AlepoCustomException
     {
@@ -276,6 +310,14 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
                     new Thread(new Runnable()
                     {
 
+                        /**
+                         * The run method of a thread or a runnable implementation. This
+                         * method contains the core logic that is executed when the thread
+                         * is started. Its exact behavior is dependent on the context in
+                         * which it is used.
+                         *
+                         * @AIGeneratedComment.
+                         */
                         public void run()
                         {
                             logger.info("Deleting Recurring Gift due to unavailability of Giftee's Bank");
@@ -295,13 +337,16 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
 
 
     /**
-     * Check whether subscriber bank expiry date and if expired check bank creditlimit
-     * token should be UBP only then wallet transfer should happen . And if bank is
-     * expired and not credittoken in bank is not UBP then it will throw Exception.
-     * 
-     * @param bankInstance
-     * @param operationName
-     * @return
+     * Checks if the given bank instance is expired based on the operation being
+     * performed. This method is crucial for operations that depend on the validity of the
+     * bank instance. If the bank instance is expired, an exception is thrown.
+     *
+     * @param bankInstance The bank instance to check for expiry.
+     * @param operationName The name of the operation during which the expiry check is
+     *            performed.
+     * @throws AlepoCustomException If the bank instance is expired.
+     *
+     * @AIGeneratedComment.
      */
     private static void checkForExpiry(BankInstances bankInstance, String operationName) throws AlepoCustomException
     {
@@ -321,6 +366,25 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
     }
 
 
+    /**
+     * Validates the gifter's bank balance for each bank type specified before proceeding
+     * with a gifting operation. This method ensures that the gifter has enough balance in
+     * the specified bank types to perform the gift. If the balance is insufficient, it
+     * throws an exception.
+     *
+     * @param ctx The delegate context with the current operation details.
+     * @param gifterSubscriber The subscriber who is gifting.
+     * @param gifteeSubscriber The subscriber who is receiving the gift.
+     * @param bankTypeToCredit The array of bank types to check the gifter's balance
+     *            against.
+     * @throws SystemException If a system error occurs.
+     * @throws AlepoRollBackException If a rollback is necessary due to a failed
+     *             operation.
+     * @throws AlepoCustomException If a custom exception occurs during the operation.
+     * @throws NoSuchBankTypesException If the specified bank types do not exist.
+     *
+     * @AIGeneratedComment.
+     */
     private static void validateGifterbankBalance(DelegateContext ctx, Subscriber gifterSubscriber, Subscriber gifteeSubscriber,
             String[] bankTypeToCredit) throws SystemException, AlepoRollBackException, AlepoCustomException, NoSuchBankTypesException
     {
@@ -345,6 +409,14 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
                 new Thread(new Runnable()
                 {
 
+                    /**
+                     * The run method of a thread or a runnable implementation. This
+                     * method contains the core logic that is executed when the thread is
+                     * started. Its exact behavior is dependent on the context in which it
+                     * is used.
+                     *
+                     * @AIGeneratedComment.
+                     */
                     public void run()
                     {
                         logger.info("Deleting Recurring Gift due to unavailability of Gifter's Bank");
@@ -363,6 +435,17 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
     }
 
 
+    /**
+     * Sends a notification to the gifter subscriber when a recurring gift fails due to
+     * insufficient balance. This method is called when the system identifies that the
+     * gifter does not have enough balance to proceed with the scheduled gift transaction.
+     *
+     * @param gifterSubscriber The subscriber who initiated the gift.
+     * @param gifteeSubscriber The subscriber who is supposed to receive the gift.
+     * @param BankName The name of the bank where the balance was insufficient.
+     *
+     * @AIGeneratedComment.
+     */
     private static void sendRecurringFailedNotificationToGifterDueToInsufficientBalance(Subscriber gifterSubscriber, Subscriber gifteeSubscriber,
             String BankName)
     {
@@ -392,6 +475,18 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
     }
 
 
+    /**
+     * Retrieves the bank instance for the destination subscriber based on the specified
+     * bank type. This method is used to determine the appropriate bank instance where
+     * operations such as credit or debit will be performed.
+     *
+     * @param ctx The delegate context with the current operation details.
+     * @param gifteeSubscriber The subscriber who will receive the gift.
+     * @param bankType The type of the bank to retrieve the instance for.
+     * @return The BankInstances object corresponding to the destination bank.
+     *
+     * @AIGeneratedComment.
+     */
     private static BankInstances getDestinationBankInstance(DelegateContext ctx, Subscriber gifteeSubscriber, String bankType)
             throws NoSuchBankTypesException, SystemException, AlepoRollBackException
     {
@@ -412,11 +507,14 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
 
 
     /**
-     * Check whether subscriber has sufficient balance or not. And if charge amount is 0
-     * then it will not throw any Exception.
-     * 
-     * @param ctx
-     * @return
+     * Checks the subscriber's balance within the given delegate context. This method
+     * ensures that the subscriber has sufficient balance before proceeding with
+     * operations that require balance checks.
+     *
+     * @param ctx The delegate context containing subscriber and operation details.
+     * @return A DelegateResponse object encapsulating the result of the balance check.
+     *
+     * @AIGeneratedComment.
      */
     protected static DelegateResponse checkSubscriberBalance(DelegateContext ctx)
     {
@@ -470,6 +568,17 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
     }
 
 
+    /**
+     * Calculates the percentage of a given volume that has been deducted. This utility
+     * method is commonly used in financial calculations where deductions based on
+     * percentages are required.
+     *
+     * @param volumeDeducted The volume from which the percentage is to be calculated.
+     * @param percentage The percentage to apply to the volume.
+     * @return The calculated percentage of the volume.
+     *
+     * @AIGeneratedComment.
+     */
     private static double calculatePercentage(double volumeDeducted, double percentage)
     {
         return ((volumeDeducted * percentage) / 100);
@@ -477,12 +586,16 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
 
 
     /**
-     * Returns the bank definition.
+     * Retrieves the bank type definition based on the bank type identifier. This method
+     * is critical for operations that need to understand the properties and rules
+     * associated with a bank type.
      *
-     * @param bankType the bank type
-     * @return the bank defination
-     * @throws NoSuchBankTypesException the no such bank types exception
-     * @throws SystemException the system exception
+     * @param bankType The identifier for the bank type.
+     * @return The BankTypes object representing the bank type definition.
+     * @throws NoSuchBankTypesException If the bank type does not exist.
+     * @throws SystemException If there is a system error while retrieving the bank type.
+     *
+     * @AIGeneratedComment.
      */
     private static BankTypes getBankDefination(String bankType) throws NoSuchBankTypesException, SystemException
     {
@@ -492,11 +605,15 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
 
 
     /**
-     * Gets the bank instance.
+     * Retrieves a specific bank instance for a given subscriber and bank type index. This
+     * method is useful for operations that require interacting with a subscriber's bank
+     * instance.
      *
-     * @param subscriberIndex the subscriber index
-     * @param bankTypeIndex the bank type index
-     * @return the bank instance
+     * @param subscriberIndex The index of the subscriber.
+     * @param bankTypeIndex The index of the bank type.
+     * @return The BankInstances object corresponding to the specified indices.
+     *
+     * @AIGeneratedComment.
      */
     private static BankInstances getBankInstance(Long subscriberIndex, Long bankTypeIndex)
     {
@@ -505,6 +622,18 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
     }
 
 
+    /**
+     * Retrieves the unit of measurement for a bank based on the transaction category and
+     * value. This method is used to determine the appropriate units (e.g., currency,
+     * points) for displaying transaction amounts.
+     *
+     * @param category The category of the transaction.
+     * @param value The value of the transaction.
+     * @return A string representing the units for the bank.
+     * @throws SystemException If there is a system error while retrieving the units.
+     *
+     * @AIGeneratedComment.
+     */
     private static String getUnitsForBank(int category, float value) throws SystemException
     {
         StringBuilder unit = new StringBuilder();
@@ -527,6 +656,18 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
     }
 
 
+    /**
+     * Checks if a given value exceeds the specified maximum limit for a particular
+     * category. This method is a simplified check when only the maximum limit is of
+     * concern.
+     *
+     * @param value The value to be checked.
+     * @param _maxLimit The maximum allowable limit.
+     * @param category The category of the transaction.
+     * @return True if the value exceeds the maximum limit, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private static boolean checkIfNotInLimit(double value, float _maxLimit, int category)
     {
         boolean result = true;
@@ -546,6 +687,19 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
     }
 
 
+    /**
+     * Checks if a given value is outside the specified minimum and maximum limits for a
+     * particular category. This method is used to enforce transfer limits for different
+     * categories of transactions.
+     *
+     * @param value The value to be checked.
+     * @param _minLimit The minimum allowable limit.
+     * @param _maxLimit The maximum allowable limit.
+     * @param category The category of the transaction.
+     * @return True if the value is outside the limits, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private static boolean checkIfNotInLimit(double value, float _minLimit, float _maxLimit, int category)
     {
         boolean result = true;
@@ -568,6 +722,16 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
     }
 
 
+    /**
+     * Notifies the relevant parties when the threshold limit for gift transfers has been
+     * reached. This method is triggered when the cumulative gift transfers exceed a
+     * predefined limit.
+     *
+     * @param gifterIndex The index of the gifter subscriber.
+     * @param gifteeIndex The index of the giftee subscriber.
+     *
+     * @AIGeneratedComment.
+     */
     private static void sendTresholdLimitReachedNotification(Long gifterIndex, Long gifteeIndex)
     {
         try
@@ -594,6 +758,18 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
     }
 
 
+    /**
+     * Sends a notification to the gifter subscriber when a recurring gift transfer fails.
+     * This method alerts the gifter of the failure and prompts them to take necessary
+     * action.
+     *
+     * @param gifterSubscriber The subscriber who initiated the recurring gift transfer.
+     * @param gifteeSubscriber The subscriber who is supposed to receive the gift
+     *            transfer.
+     * @param BankName The name of the bank involved in the transfer.
+     *
+     * @AIGeneratedComment.
+     */
     private static void sendRecurringFailedGifterNotification(Subscriber gifterSubscriber, Subscriber gifteeSubscriber, String BankName)
     {
         try
@@ -622,6 +798,18 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
     }
 
 
+    /**
+     * Sends a notification to the giftee subscriber when a recurring gift transfer fails.
+     * This method informs the giftee about the failure, possibly due to issues with the
+     * bank or the gifter's account.
+     *
+     * @param gifterSubscriber The subscriber who initiated the recurring gift transfer.
+     * @param gifteeSubscriber The subscriber who is supposed to receive the gift
+     *            transfer.
+     * @param BankName The name of the bank involved in the transfer.
+     *
+     * @AIGeneratedComment.
+     */
     private static void sendRecurringFailedGifteeNotification(Subscriber gifterSubscriber, Subscriber gifteeSubscriber, String BankName)
     {
         try
@@ -650,6 +838,17 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
     }
 
 
+    /**
+     * Deletes the recurring gift transfer entry corresponding to the specified recurring
+     * index. This method is called when a recurring gift transfer is no longer valid or
+     * needs to be terminated.
+     *
+     * @param recurringIndex The unique index identifying the recurring gift transfer to
+     *            be deleted.
+     * @param gifterSubscriber The subscriber who initiated the recurring gift transfer.
+     *
+     * @AIGeneratedComment.
+     */
     private static void deleteRecurringGiftTransfer(String recurringIndex, Subscriber gifterSubscriber)
     {
         logger.info("Deleting recurring gift transfer with index:" + recurringIndex);

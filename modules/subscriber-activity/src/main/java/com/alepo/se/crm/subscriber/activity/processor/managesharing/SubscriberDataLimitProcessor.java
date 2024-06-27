@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.managesharing;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -35,14 +32,20 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * @author alepo
+ * Handles processing of subscriber data limits.
  *
+ * This class extends RequestProcessorAbstract to provide specific implementations for
+ * handling subscriber data limit requests, including validation, calculation, and
+ * application of data limits.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SubscriberDataLimitProcessor extends RequestProcessorAbstract
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(SubscriberDataLimitProcessor.class);
     DataSharedLimitsFacade facade;
     private static final String SUBSCRIBER_ID_KEY = "subscriberId";
@@ -51,9 +54,12 @@ public class SubscriberDataLimitProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * Constructs a new SubscriberDataLimitProcessor. Initializes necessary components for
+     * processing data limits for subscribers.
+     *
+     * @throws AlepoCustomException if an initialization error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public SubscriberDataLimitProcessor() throws AlepoCustomException
     {
@@ -62,12 +68,14 @@ public class SubscriberDataLimitProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response. This method handles the
+     * business logic associated with the request contained in the context.
+     *
+     * @param ctx The context of the delegate request containing necessary data.
+     * @return The response after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -166,6 +174,13 @@ public class SubscriberDataLimitProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Determines if an external system is currently deployed.
+     *
+     * @return True if the external system is deployed, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean isExternalSystemIsDeployed()
     {
         boolean isAlepoPCRFDeployed = false;

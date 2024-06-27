@@ -20,6 +20,15 @@ import java.util.stream.Collectors;
 import org.apache.log4j.MDC;
 
 
+/**
+ * ChildDunningThread is a class that extends the Thread class to perform dunning
+ * operations on child subscribers. It is designed to handle the processing of dunning in
+ * a multi-threaded environment for improved performance.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ChildDunningThread extends Thread
 {
 
@@ -31,6 +40,19 @@ public class ChildDunningThread extends Thread
     private UserThreadObject userThreadObject;
 
 
+    /**
+     * Constructs a new ChildDunningThread with the specified parameters. It sets up the
+     * thread with the necessary context to perform dunning operations on child
+     * subscribers.
+     *
+     * @param parentSubscriber The parent subscriber associated with the child dunning
+     *            thread.
+     * @param ctx The context in which the thread operates.
+     * @param transactionId The transaction ID for the dunning process.
+     * @param userThreadObject An object containing user-specific thread information.
+     *
+     * @AIGeneratedComment.
+     */
     public ChildDunningThread(Subscriber parentSubscriber, DelegateContext ctx, String transactionId, UserThreadObject userThreadObject)
     {
         this.ctx = ctx;
@@ -40,6 +62,13 @@ public class ChildDunningThread extends Thread
     }
 
 
+    /**
+     * The entry point of the thread. This method contains the logic executed by the
+     * thread when it is started. In the context of a ChildDunningThread, it would handle
+     * the operations specific to dunning a subset of child subscribers.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -89,23 +118,66 @@ public class ChildDunningThread extends Thread
     }
 
 
+    /**
+     * Retrieves a subset of subscriber objects from a list, defined by a start and end
+     * index. This method is used to partition the list of subscribers for processing in
+     * separate threads.
+     *
+     * @param list The complete list of subscribers.
+     * @param startIndex The start index of the subset to retrieve.
+     * @param endIndex The end index of the subset to retrieve.
+     * @return A list containing the subscribers from the specified range of the original
+     *         list.
+     *
+     * @AIGeneratedComment.
+     */
     private List<Subscriber> getSubSetOfChilds(List<Subscriber> list, int startIndex, int endIndex)
     {
         return list.stream().collect(Collectors.toList()).subList(startIndex, endIndex + 1).stream().collect(Collectors.toList());
     }
 
+    /**
+     * The ChildDunningThreadFactory is a static nested class that implements the
+     * ThreadFactory interface. It provides a means to create new threads for a specific
+     * child dunning process.
+     *
+     * @AIGeneratedComment.
+     *
+     * @author jitendra.jaware
+     */
     private static class ChildDunningThreadFactory implements ThreadFactory
     {
 
+        /**
+         * An atomic integer used to generate unique identifiers for new threads. The
+         * initial value is set to 1.
+         *
+         * @AIGeneratedComment.
+         */
         private final AtomicInteger integer = new AtomicInteger(1);
 
 
+        /**
+         * Constructor for ChildDunningThreadFactory. It initializes a new instance of the
+         * ChildDunningThreadFactory class.
+         *
+         * @AIGeneratedComment.
+         */
         public ChildDunningThreadFactory()
         {
             System.out.println("Initialized Child Dunning ExecutorService with [5] threads");
         }
 
 
+        /**
+         * Creates a new thread using the provided Runnable object. This method is part of
+         * the ThreadFactory interface allowing for customized thread creation logic.
+         *
+         * @param runnable The Runnable object that the new thread will execute.
+         * @return A new thread ready to execute the provided Runnable.
+         *
+         * @AIGeneratedComment.
+         */
         @Override
         public Thread newThread(Runnable runnable)
         {

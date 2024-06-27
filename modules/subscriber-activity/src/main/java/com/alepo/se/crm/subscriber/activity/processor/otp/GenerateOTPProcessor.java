@@ -22,6 +22,17 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
 
 
+/**
+ * The GenerateOTPProcessor class handles the generation of one-time passwords for users.
+ *
+ * This class extends RequestProcessorAbstract and provides functionality specific to OTP
+ * generation, such as request validation, OTP creation, and response handling. It
+ * encapsulates the business logic related to OTP processing within the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateOTPProcessor extends RequestProcessorAbstract
 {
@@ -30,9 +41,13 @@ public class GenerateOTPProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a GenerateAndValidateOTP processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for GenerateOTPProcessor. Initializes the processor for generating
+     * OTPs. It may perform necessary setup operations and throw an Exception if the
+     * initialization fails.
+     *
+     * @throws Exception If initialization of the processor encounters an issue.
+     *
+     * @AIGeneratedComment.
      */
     public GenerateOTPProcessor() throws Exception
     {
@@ -40,6 +55,17 @@ public class GenerateOTPProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the incoming OTP request. This method acts as a controller that
+     * orchestrates the flow of validating the request and generating an OTP. It handles
+     * the execution of various steps and returns the final response.
+     *
+     * @param ctx The DelegateContext containing the request to be processed.
+     * @return A DelegateResponse object representing the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -47,6 +73,17 @@ public class GenerateOTPProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the request and generates an OTP if the request is valid. This method
+     * first ensures that the incoming request meets the expected format and criteria,
+     * then proceeds to generate an OTP using the generateOTP method.
+     *
+     * @param ctx The DelegateContext containing the request to validate and process.
+     * @return A DelegateResponse object containing the outcome of the validation and OTP
+     *         generation.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse validateRequestAndGenerateOTP(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
@@ -64,6 +101,16 @@ public class GenerateOTPProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Generates a one-time password (OTP) for the user identified in the DelegateContext.
+     * The method encapsulates the logic for OTP creation and ensures it meets the
+     * required criteria.
+     *
+     * @param ctx The DelegateContext with the necessary details to generate an OTP.
+     * @return A string representing the generated OTP.
+     *
+     * @AIGeneratedComment.
+     */
     public String generateOTP(DelegateContext ctx)
     {
         String MaxNumber = "999999999";
@@ -101,6 +148,16 @@ public class GenerateOTPProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Extracts the email or mobile number from the provided DelegateContext. The method
+     * checks the context for user contact information and parses it. Throws an
+     * AlepoCustomException if the extraction process fails.
+     *
+     * @param ctx The DelegateContext containing user information.
+     * @throws AlepoCustomException If an error occurs during the extraction process.
+     *
+     * @AIGeneratedComment.
+     */
     private void extractEmailOrMobile(DelegateContext ctx) throws AlepoCustomException
     {
         String emailOrMobile = StringPool.BLANK;

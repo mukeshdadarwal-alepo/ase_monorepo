@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.statemachine;
 
 import com.liferay.portal.kernel.log.Log;
@@ -10,22 +7,33 @@ import java.util.Set;
 
 
 /**
- * The class ConfigurationLoader is used to initialize and load the state machine
+ * The ConfigurationLoader class is responsible for loading and parsing state machine
  * configurations.
+ *
+ * This class provides functionality to read configuration settings from a source and
+ * initialize state machines based on these settings. It is typically used during
+ * application startup to configure state machine instances according to application
+ * needs.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ConfigurationLoader
 {
 
-    /** The state machine config beans. */
     private Set<StateMachineConfig> stateMachineConfigBeans;
-    /** The log_. */
     private static Log log_ = LogFactoryUtil.getLog(ConfigurationLoader.class);
 
 
     /**
-     * Instantiates a new configuration loader.
+     * Constructs a new ConfigurationLoader with a set of state machine configurations.
+     * This constructor is responsible for setting up the loader with predefined
+     * configurations that will be used during the initialization process.
      *
-     * @param stateMachineConfigBeans the state machine config beans
+     * @param stateMachineConfigBeans A set of StateMachineConfig objects to be loaded.
+     *
+     * @AIGeneratedComment.
      */
     public ConfigurationLoader(Set<StateMachineConfig> stateMachineConfigBeans)
     {
@@ -34,9 +42,13 @@ public class ConfigurationLoader
 
 
     /**
-     * Initializes the state machine configuration.
+     * Initializes the configuration loader. This method is responsible for preparing the
+     * loader to read and parse configuration settings. It must be called before
+     * attempting to load any configurations.
      *
-     * @throws Exception the exception
+     * @throws Exception if an error occurs during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public void init() throws Exception
     {

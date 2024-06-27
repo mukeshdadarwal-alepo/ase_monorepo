@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -51,16 +48,26 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class UpdateSubscriberProcessor is used to update the subscriber information.
+ * The UpdateSubscriberProcessor class is responsible for processing subscriber update
+ * requests. It extends the functionality of RequestProcessorAbstract to provide specific
+ * implementations required for updating subscriber details in the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class UpdateSubscriberProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new updated subscriber processor.
+     * Constructor for UpdateSubscriberProcessor. It initializes the processor prepared to
+     * handle subscriber update requests. If the initialization fails, it may throw an
+     * exception to indicate that the processor cannot be used.
      *
-     * @throws Exception the exception
+     * @throws Exception if there is an issue with the initialization of the processor.
+     *
+     * @AIGeneratedComment.
      */
     public UpdateSubscriberProcessor() throws Exception
     {
@@ -68,12 +75,16 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a request based on the provided delegate context. This method
+     * orchestrates various validation and processing steps to handle the request.
+     *
+     * @param ctx The delegate context containing all necessary information to process the
+     *            request.
+     * @return A DelegateResponse object encapsulating the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -241,6 +252,17 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Checks if the user category and subcategory within the context data are valid. The
+     * validation results are updated in the response object.
+     *
+     * @param response The delegate response to record the validation results.
+     * @param contextData The delegate context containing the user category and
+     *            subcategory data.
+     * @return True if both category and subcategory are valid, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean areUserCategoryAndSubCategoryValid(DelegateResponse response, DelegateContext contextData)
     {
         logger_.debug("Validating the user category and user sub-category");
@@ -257,6 +279,17 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the gender value against the system's accepted values. The validation
+     * result is reflected in the response, and context may be used for additional checks.
+     *
+     * @param gender The gender value to validate.
+     * @param response The delegate response to be updated with the validation result.
+     * @param ctx The delegate context that may contain additional validation information.
+     * @return True if the gender is valid, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("static-access")
     private boolean validateGender(String gender, DelegateResponse response, DelegateContext ctx)
     {
@@ -278,6 +311,17 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the key associated with the given value from a map. If the value is not
+     * found, null is returned.
+     *
+     * @param map The map from which to find the key.
+     * @param value The value for which the key needs to be found.
+     * @return The key corresponding to the given value, or null if the value is not
+     *         found.
+     *
+     * @AIGeneratedComment.
+     */
     private String getKeyByValue(Map<String, String> map, String value)
     {
         for (Map.Entry<String, String> entry : map.entrySet())
@@ -291,6 +335,15 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the preferred currency setting in the delegate context. The response is
+     * updated with the outcome of the validation.
+     *
+     * @param ctx The delegate context containing the preferred currency information.
+     * @param response The delegate response to be updated with the validation results.
+     *
+     * @AIGeneratedComment.
+     */
     private void validatePreferredCurrency(DelegateContext ctx, DelegateResponse response)
     {
         if (ctx.containsKey("subscriberIndex"))
@@ -329,6 +382,16 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the format and content of the provided tags string. If the tags are
+     * invalid, the response is updated with the appropriate error message.
+     *
+     * @param tags The string containing tags to be validated.
+     * @param response The delegate response to be updated based on the validation
+     *            results.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateTags(String tags, DelegateResponse response)
     {
         logger_.info("Validating tags:" + tags);
@@ -343,12 +406,15 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
 
 
     /**
-     * This Method will validate current affiliate state is Active or Not and will set
-     * affiliateIndex (key,param) in Delegate Contex
-     * 
-     * @param ctx
-     * @param response
-     * @throws SystemException
+     * Validates the state of the affiliate associated with the delegate context. Updates
+     * the response with validation results and may throw an exception if validation
+     * fails.
+     *
+     * @param ctx The delegate context containing the affiliate information.
+     * @param response The delegate response to be updated with validation results.
+     * @throws SystemException If the affiliate state is invalid or cannot be determined.
+     *
+     * @AIGeneratedComment.
      */
     private void validateAffiliateState(DelegateContext ctx, DelegateResponse response) throws SystemException
     {
@@ -369,6 +435,16 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the role of the subscriber based on the context and the changes between
+     * the old and new subscriber objects.
+     *
+     * @param ctx The delegate context containing environmental data for the validation.
+     * @param oldObject The original subscriber object before the update.
+     * @param actualImplObj The updated subscriber object to be validated.
+     *
+     * @AIGeneratedComment.
+     */
     private void checkRoleValidation(DelegateContext ctx, Subscriber oldObject, Subscriber actualImplObj)
             throws AlepoCustomException, AlepoRollBackException
     {
@@ -401,6 +477,20 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the configuration value for a specific role based on the provided
+     * configuration key. It throws an exception if the configuration cannot be retrieved
+     * or is invalid.
+     *
+     * @param updateAccountInformationConf The configuration key for updating account
+     *            information.
+     * @param roleName The name of the role for which the configuration is being
+     *            retrieved.
+     * @return The configuration value as an integer.
+     * @throws AlepoRollBackException If the configuration retrieval fails or is invalid.
+     *
+     * @AIGeneratedComment.
+     */
     private int getRoleConfiguration(String updateAccountInformationConf, String roleName) throws AlepoRollBackException
     {
         int configValue = 0;
@@ -428,6 +518,15 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Encrypts the provided Personal Identification Number (PIN) using the system's
+     * encryption algorithm.
+     *
+     * @param pin The plain text PIN to be encrypted.
+     * @return The encrypted PIN as a String.
+     *
+     * @AIGeneratedComment.
+     */
     private String encryptPIN(String pin)
     {
         EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());

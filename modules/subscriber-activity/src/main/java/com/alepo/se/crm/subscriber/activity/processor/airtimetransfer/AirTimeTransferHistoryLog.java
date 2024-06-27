@@ -8,16 +8,27 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class AirTimeTransferHistoryLog is used to log required history.
+ * Represents the history log of airtime transfers.
+ *
+ * This class extends the RequestProcessorAbstract and is responsible for processing
+ * requests related to airtime transfer history, including logging and maintaining records
+ * of transfers.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AirTimeTransferHistoryLog extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new offer refill account processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for AirTimeTransferHistoryLog. Initializes a new instance of the
+     * AirTimeTransferHistoryLog class, setting up any necessary resources or state.
+     *
+     * @throws Exception if there is an error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public AirTimeTransferHistoryLog() throws Exception
     {
@@ -25,12 +36,16 @@ public class AirTimeTransferHistoryLog extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request within the given delegate context. This method is
+     * responsible for handling the business logic associated with the request. It is
+     * typically called by the framework when a new request is to be processed.
+     *
+     * @param ctx The delegate context containing information and state required for
+     *            processing the request.
+     * @return The response resulting from the processing of the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

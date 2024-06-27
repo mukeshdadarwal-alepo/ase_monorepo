@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.paymentpromotion;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -29,8 +26,16 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * @author alepo
+ * The GetPaymentPromotionProcessor class processes requests related to payment
+ * promotions.
  *
+ * This class extends RequestProcessorAbstract and is designed to handle specific logic
+ * associated with retrieving and applying payment promotions. It may involve interacting
+ * with other system components and performing validations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class GetPaymentPromotionProcessor extends RequestProcessorAbstract
@@ -40,9 +45,14 @@ public class GetPaymentPromotionProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * Constructs a new GetPaymentPromotionProcessor instance.
+     *
+     * This constructor initializes the GetPaymentPromotionProcessor. It may throw an
+     * AlepoCustomException if an error occurs during the initialization process.
+     *
+     * @throws AlepoCustomException if initialization fails.
+     *
+     * @AIGeneratedComment.
      */
     public GetPaymentPromotionProcessor() throws AlepoCustomException
     {
@@ -50,12 +60,18 @@ public class GetPaymentPromotionProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response.
+     *
+     * This method is responsible for handling the request encapsulated within the
+     * DelegateContext. It performs the necessary business logic and returns the
+     * appropriate DelegateResponse.
+     *
+     * @param ctx The context of the delegate request, containing all necessary
+     *            information.
+     * @return The response resulting from processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -45,8 +42,17 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class ValidateAndDebitAffiliateBalance is used to validate post amount operation
- * and perform the debit operation for an affiliate.
+ * The ValidateAndDebitAffiliateBalance class extends RequestProcessorAbstract to provide
+ * functionality for validating and debiting affiliate balances as part of request
+ * processing.
+ *
+ * This class handles the specific business logic associated with affiliate transactions
+ * within the system, ensuring that all operations are carried out in compliance with the
+ * defined business rules.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
@@ -57,9 +63,16 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a new debit affiliate balance.
-     * 
-     * @throws Exception the exception
+     * Constructor for ValidateAndDebitAffiliateBalance that initializes with a
+     * configuration parameter. It sets up the necessary state for processing affiliate
+     * balance debits.
+     *
+     * @param configurationParam The configuration parameter used to initialize the
+     *            processor.
+     * @throws AlepoCustomException If the initialization fails due to an invalid
+     *             configuration.
+     *
+     * @AIGeneratedComment.
      */
     public ValidateAndDebitAffiliateBalance(String configurationParam) throws AlepoCustomException
     {
@@ -71,12 +84,15 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a request using the provided DelegateContext and returns a response. This
+     * method encapsulates the business logic for handling the request.
+     *
+     * @param ctx The DelegateContext containing all necessary data for processing the
+     *            request.
+     * @return The DelegateResponse with the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -92,10 +108,16 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
 
 
     /**
-     * Returns the affiliate details.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
+     * Debits the balance of an affiliate based on the context and updates the response
+     * accordingly.
+     *
+     * @param ctx The DelegateContext containing affiliate information and the amount to
+     *            debit.
+     * @param response The initial DelegateResponse to be updated based on the debit
+     *            operation.
+     * @return The updated DelegateResponse after performing the debit operation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse debitAffiliateBalance(DelegateContext ctx, DelegateResponse response)
     {
@@ -169,6 +191,16 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Logs a credit entry for an affiliate based on the response received from a delegate
+     * operation.
+     *
+     * @param ctx The DelegateContext containing the affiliate and operation context.
+     * @param response The DelegateResponse containing the results of the operation to be
+     *            logged.
+     *
+     * @AIGeneratedComment.
+     */
     public void logCreditEntryLogAffiliate(DelegateContext ctx, DelegateResponse response)
     {
         DelegateContext ctxNew = new DelegateContext();
@@ -208,6 +240,17 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Logs payment transactions for a subscriber based on the provided context and
+     * amount.
+     *
+     * @param ctx The DelegateContext with information about the current operation.
+     * @param subscriberIndex The index of the subscriber for whom the payment is being
+     *            logged.
+     * @param amountToPost The amount of the payment to be logged.
+     *
+     * @AIGeneratedComment.
+     */
     public void logPayments(DelegateContext ctx, int subscriberIndex, float amountToPost)
     {
         try
@@ -230,6 +273,18 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the request parameters contained within the DelegateContext. It ensures
+     * all necessary parameters are present and correctly formatted.
+     *
+     * @param ctx The DelegateContext containing the request parameters to validate.
+     * @throws AlepoRollBackException If any parameter is invalid, causing a rollback.
+     * @throws PortalException If there is an issue specific to the portal's validation
+     *             rules.
+     * @throws SystemException If there is a system-level error during validation.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateRequestParameters(DelegateContext ctx) throws AlepoRollBackException, PortalException, SystemException
     {
         try
@@ -272,7 +327,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         {
             Bills bills = BillsLocalServiceUtil.getBills(Long.parseLong(ctx.getStringValue("invoiceNumber")));
             int status = bills.getStatus();
-            if (!ctx.containsKey("settleCancelledInvoice") && status  == 0)
+            if (!ctx.containsKey("settleCancelledInvoice") && status == 0)
             {
                 throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_AGAINST_CANCEL_INVOICE);
             }
@@ -280,6 +335,16 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the affiliate information from the provided DelegateContext.
+     *
+     * @param ctx The DelegateContext containing the necessary data to locate the
+     *            affiliate.
+     * @return The Affiliates object representing the affiliate data, or null if not
+     *         found.
+     *
+     * @AIGeneratedComment.
+     */
     private Affiliates getAffilate(DelegateContext ctx)
     {
         if (ctx.containsKey("affiliateIndex"))

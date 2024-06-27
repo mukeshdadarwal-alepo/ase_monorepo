@@ -16,6 +16,18 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
+/**
+ * Listens for pre-operation events related to subscriber lock states.
+ *
+ * This class implements the DelegatePreOperationListener interface to react to specific
+ * events that occur before operations on subscriber lock states. It is responsible for
+ * enforcing business rules and maintaining the integrity of the subscriber lock state
+ * across operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, service = DelegatePreOperationListener.class)
 public class SubscriberLockStateListener implements DelegatePreOperationListener
 {
@@ -23,6 +35,16 @@ public class SubscriberLockStateListener implements DelegatePreOperationListener
     private static Log logger = LogFactoryUtil.getLog(SubscriberLockStateListener.class);
 
 
+    /**
+     * Activates the bundle within the OSGi framework context. This protected method is
+     * typically called by the OSGi container to start the module's operations when the
+     * bundle is started.
+     *
+     * @param bundleContext The execution context of the OSGi environment provided by the
+     *            framework.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     protected void activate(BundleContext bundleContext)
     {
@@ -41,6 +63,17 @@ public class SubscriberLockStateListener implements DelegatePreOperationListener
     private DelegateHandlerService _delegateHandlerService;
 
 
+    /**
+     * Processes the given DelegateContext by performing the necessary business logic.
+     * This method may involve updating subscriber states, validating conditions, or
+     * triggering further events based on the context data.
+     *
+     * @param ctx The DelegateContext containing information for processing.
+     * @throws AlepoCustomException If processing the context fails due to custom business
+     *             rules.
+     *
+     * @AIGeneratedComment.
+     */
     public void processContext(DelegateContext ctx) throws AlepoCustomException
     {
         OperationsEvent operationsEvent = ctx.getOperationEvent();
@@ -60,6 +93,13 @@ public class SubscriberLockStateListener implements DelegatePreOperationListener
     }
 
 
+    /**
+     * Registers the necessary event listeners for the subscriber lock state. This method
+     * is typically called to initialize the event handling mechanism which ensures that
+     * the appropriate actions are taken when subscriber lock state events occur.
+     *
+     * @AIGeneratedComment.
+     */
     public void registerListeners()
     {
         logger.debug("SubscriberLockStateListener registered");

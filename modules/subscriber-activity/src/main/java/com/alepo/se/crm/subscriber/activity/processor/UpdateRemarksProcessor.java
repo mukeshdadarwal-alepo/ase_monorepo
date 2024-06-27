@@ -27,16 +27,28 @@ import org.osgi.service.component.annotations.Component;
 
 @Component(service = RequestProcessorAbstract.class)
 /**
- * Processor class for updating remarks associated with airtime reversals or dispatch
- * orders.
+ * Handles the processing of updating remarks for various transactions in the system.
+ *
+ * This class extends the RequestProcessorAbstract and is designed to manage the remark
+ * update logic for different types of requests such as dispatch orders and airtime
+ * reversals. It encapsulates the business rules and workflows required to update remarks
+ * appropriately within the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class UpdateRemarksProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Default constructor for UpdateRemarksProcessor.
-     * 
-     * @throws Alepo Custom Exception if there is an error in the construction process
+     * Constructor for the UpdateRemarksProcessor class. Initializes a new instance of the
+     * processor which is responsible for updating remarks. This may involve setting up
+     * necessary resources or performing initial checks.
+     *
+     * @throws AlepoCustomException if there is an error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public UpdateRemarksProcessor() throws AlepoCustomException
     {
@@ -45,10 +57,16 @@ public class UpdateRemarksProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Processes the given request and updates remarks accordingly.
+     * Processes a delegate request and returns a response based on the context provided.
+     * This method serves as an entry point for handling various types of requests that
+     * require delegate processing, such as updating remarks or handling dispatch orders.
      *
-     * @param ctx DelegateContext containing request data
-     * @return DelegateResponse indicating success or failure
+     * @param ctx The DelegateContext object containing all necessary information to
+     *            process the request.
+     * @return A DelegateResponse object representing the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -58,10 +76,15 @@ public class UpdateRemarksProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Updates the remark for a specific AirtimeReversal entry based on request context.
+     * Updates the remarks for an airtime reversal transaction within the delegate
+     * context. This method processes the context to modify the remarks based on the
+     * reversal transaction details, ensuring that the updated remarks reflect the
+     * reversal accurately.
      *
-     * @param ctx DelegateContext containing request data for the airtime reversal
-     * @return DelegateResponse indicating success or failure of the operation
+     * @param ctx The delegate context with details of the airtime reversal transaction.
+     * @return A DelegateResponse with the outcome of the remarks update.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse updateAirtimeReversalRemarks(DelegateContext ctx)
     {
@@ -91,10 +114,15 @@ public class UpdateRemarksProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Updates the remark for a specific DispatchOrder entry based on request context.
+     * Updates the remarks associated with a dispatch order within the delegate context.
+     * This method takes the current delegate context and applies changes to the dispatch
+     * order's remarks as per the business rules defined for order updates.
      *
-     * @param ctx DelegateContext containing request data for the dispatch order
-     * @return DelegateResponse indicating success or failure of the operation
+     * @param ctx The delegate context that contains information about the current state
+     *            and data required for processing.
+     * @return A DelegateResponse containing the result of the update operation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse updateDispatchOrderRemarks(DelegateContext ctx)
     {
@@ -131,11 +159,17 @@ public class UpdateRemarksProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Constructs the full name of a subscriber from their details.
+     * Retrieves the full name of a customer based on the provided subscriber index. This
+     * method queries the customer database using the subscriber index to find the
+     * customer's full name.
      *
-     * @param subscriberIndex The ID of the subscriber
-     * @return A string representing the full name of the subscriber
-     * @throws PortalException when retrieving subscriber details fails
+     * @param subscriberIndex The unique index of the subscriber whose full name is to be
+     *            retrieved.
+     * @return The full name of the customer as a String.
+     * @throws PortalException if the subscriber index is not found or if there is a
+     *             problem accessing the database.
+     *
+     * @AIGeneratedComment.
      */
     private String getCustomerFullName(Long subscriberIndex) throws PortalException
     {

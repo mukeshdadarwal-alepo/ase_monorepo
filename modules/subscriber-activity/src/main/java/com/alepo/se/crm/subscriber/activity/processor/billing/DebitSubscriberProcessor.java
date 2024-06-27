@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.billing;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -27,6 +24,15 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The DebitSubscriberProcessor class is responsible for handling the debit operations for
+ * subscribers. It extends the RequestProcessorAbstract class and provides implementation
+ * for processing debit requests.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class DebitSubscriberProcessor extends RequestProcessorAbstract
 {
@@ -35,6 +41,16 @@ public class DebitSubscriberProcessor extends RequestProcessorAbstract
     protected final static Log logger = LogFactoryUtil.getLog(DebitSubscriberProcessor.class.getName());
 
 
+    /**
+     * Constructs a new DebitSubscriberProcessor with the provided configuration
+     * parameter. The constructor may throw an AlepoCustomException if the configuration
+     * is invalid.
+     *
+     * @param configParam A string representing configuration data for the processor.
+     * @throws AlepoCustomException if there is an error with the provided configuration.
+     *
+     * @AIGeneratedComment.
+     */
     public DebitSubscriberProcessor(String configParam) throws AlepoCustomException
     {
         super(configParam, false);
@@ -46,11 +62,15 @@ public class DebitSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com
-     * .alepo .delegate.handler.DelegateContext)
+    /**
+     * Initiates the processing of a delegate request based on the given context. This
+     * method serves as an entry point for various subscriber debit operations.
+     *
+     * @param ctx The DelegateContext that contains the details necessary for processing
+     *            the request.
+     * @return A DelegateResponse with the result of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -59,6 +79,19 @@ public class DebitSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Debits the account of a subscriber based on the delegate context provided. This
+     * method serves as a common debit operation, which can be used for different
+     * subscriber types.
+     *
+     * @param ctx The delegate context that contains all necessary information for the
+     *            debit operation.
+     * @param generateInvoice A boolean indicating whether to generate an invoice for the
+     *            transaction.
+     * @return A DelegateResponse encapsulating the result of the debit operation.
+     *
+     * @AIGeneratedComment.
+     */
     private static DelegateResponse debitSubscriberAccount(DelegateContext ctx, boolean generateInvoice)
     {
         DelegateResponse response = DelegateResponse.createResponse();
@@ -163,6 +196,19 @@ public class DebitSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Conducts the debit process for a postpaid subscriber, optionally generating an
+     * invoice. This method adjusts the subscriber's balance and records the transaction
+     * as specified.
+     *
+     * @param generateInvoice A boolean value to determine if an invoice should be
+     *            generated.
+     * @param subscriber The postpaid subscriber whose account will be debited.
+     * @param ctx Contextual information required for the delegate operation.
+     * @return A DelegateResponse object representing the result of the debit operation.
+     *
+     * @AIGeneratedComment.
+     */
     private static DelegateResponse debitPostpaidSubscriber(boolean generateInvoice, Subscriber subscriber, DelegateContext ctx)
             throws PortalException, SystemException, AlepoRollBackException
     {
@@ -172,6 +218,18 @@ public class DebitSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Executes the debit transaction for a prepaid subscriber, with the option to
+     * generate an invoice.
+     *
+     * @param generateInvoice Flag indicating whether to generate an invoice for the debit
+     *            transaction.
+     * @param subscriber The prepaid subscriber whose account is to be debited.
+     * @param ctx The context for the delegate operation, including environmental data.
+     * @return DelegateResponse indicating the success or failure of the debit process.
+     *
+     * @AIGeneratedComment.
+     */
     private static DelegateResponse debitPrepaidSubscriber(boolean generateInvoice, Subscriber subscriber, DelegateContext ctx)
             throws PortalException, SystemException, AlepoRollBackException
     {
@@ -195,6 +253,17 @@ public class DebitSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Handles the debit operation for subscribers billed in advance but not requiring an
+     * invoice. It updates the subscriber's account balance without creating an invoice
+     * record.
+     *
+     * @param subscriber The subscriber to be debited who is billed in advance.
+     * @param ctx The delegate context with necessary information for processing.
+     * @return A DelegateResponse with the outcome of the debit action.
+     *
+     * @AIGeneratedComment.
+     */
     public static DelegateResponse debitBillInAdvanceSubscriberWithoutInvoice(Subscriber subscriber, DelegateContext ctx)
             throws PortalException, SystemException, AlepoRollBackException
     {
@@ -207,6 +276,18 @@ public class DebitSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the debit operation for a postpaid subscriber without generating an
+     * advance bill. This method is typically invoked when the billing cycle does not
+     * require an advance invoice.
+     *
+     * @param subscriber The postpaid subscriber to be debited.
+     * @param ctx The context of the delegate containing environment and operation
+     *            details.
+     * @return A DelegateResponse object containing the result of the debit operation.
+     *
+     * @AIGeneratedComment.
+     */
     public static DelegateResponse debitPostpaidSubscriberNoBillInAdvance(Subscriber subscriber, DelegateContext ctx)
             throws PortalException, SystemException, AlepoRollBackException
     {

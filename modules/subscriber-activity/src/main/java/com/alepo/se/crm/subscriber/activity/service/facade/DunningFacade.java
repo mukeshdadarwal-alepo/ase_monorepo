@@ -27,17 +27,28 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * This class is DMS Service facade which performs DMS action.
+ * The DunningFacade class provides an interface for managing dunning processes. It
+ * encapsulates the logic required to execute dunning actions on subscribers and ensures
+ * that all dunning operations are performed consistently and reliably.
+ *
+ * @AIGeneratedComment.
  * 
- * @author alepo
+ * @author jitendra.jaware
  */
 public class DunningFacade
 {
 
-    /** The logger. */
     private final Log logger = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Retrieves the singleton instance of the DunningFacade class. This method provides a
+     * global point of access to the DunningFacade object.
+     *
+     * @return The singleton instance of the DunningFacade.
+     *
+     * @AIGeneratedComment.
+     */
     public static DunningFacade getInstance()
     {
         return new DunningFacade();
@@ -45,12 +56,16 @@ public class DunningFacade
 
 
     /**
-     * Processes request coming from dms server.
-     * 
-     * @param ctx the ctx
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Processes the dunning actions for a given subscriber within a delegate context.
+     * This method is responsible for determining which actions to take based on the
+     * subscriber's status and the specified type.
+     *
+     * @param ctx The delegate context in which the dunning actions are processed.
+     * @param type The type of dunning action to be processed.
+     * @param subscriber The subscriber object representing the individual undergoing
+     *            dunning.
+     *
+     * @AIGeneratedComment.
      */
     public void processDunningActions(DelegateContext ctx, String type, Subscriber subscriber)
             throws SystemException, PortalException, AlepoRollBackException
@@ -195,11 +210,25 @@ public class DunningFacade
 
 
     /**
-     * Perform DMS actions on individual services.
-     * 
-     * @param subscriber
-     * @throws SystemException
-     * @throws PortalException
+     * Executes dunning actions on a subscriber based on the subscription type, action
+     * type, and current date. It processes dunning actions such as sending reminders,
+     * suspending services, or terminating accounts. The method uses the service
+     * transaction index to track the transaction and operates within a given delegate
+     * context.
+     *
+     * @param subscriber The subscriber on whom the dunning actions are to be performed.
+     * @param SubscriptionType The type of subscription the subscriber holds.
+     * @param type The type of dunning action to be executed.
+     * @param dunningAction The specific dunning action to take.
+     * @param currentDate The current date for timestamping the action.
+     * @param serviceTransactionIndex An index for tracking the service transaction.
+     * @param ctx The delegate context in which the method operates.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws AlepoRollBackException If an error occurs that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     public void dunningActions(Subscriber subscriber, String SubscriptionType, String type, String dunningAction, Date currentDate,
             long serviceTransactionIndex, DelegateContext ctx) throws SystemException, PortalException, AlepoRollBackException

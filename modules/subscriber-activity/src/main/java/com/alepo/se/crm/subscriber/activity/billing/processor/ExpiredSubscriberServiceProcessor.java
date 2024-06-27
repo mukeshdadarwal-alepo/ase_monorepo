@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.billing.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -17,17 +14,29 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class ExpiredSubscriberServiceProcessor allows the processor to expire services
- * associated with the subscriber.
+ * Handles the processing of expired subscriber services.
+ *
+ * This class extends RequestProcessorAbstract to implement the processing of requests
+ * related to subscribers whose services have expired. It is responsible for executing the
+ * business logic associated with these types of requests and managing the workflow.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ExpiredSubscriberServiceProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new expired subscriber service processor.
+     * Constructs a new ExpiredSubscriberServiceProcessor. This constructor initializes
+     * the processor for handling expired subscriber services. It may throw an
+     * AlepoCustomException if initialization fails due to system-specific issues.
      *
-     * @throws AlepoCustomException the alepo custom exception
+     * @throws AlepoCustomException if there is an error during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
      */
     public ExpiredSubscriberServiceProcessor() throws AlepoCustomException
     {
@@ -35,12 +44,16 @@ public class ExpiredSubscriberServiceProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the delegate request using the provided context. This method is
+     * responsible for handling the core business logic associated with delegate requests.
+     * It utilizes the context information to perform necessary operations and returns a
+     * response.
+     *
+     * @param ctx The context of the delegate request.
+     * @return The response resulting from processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

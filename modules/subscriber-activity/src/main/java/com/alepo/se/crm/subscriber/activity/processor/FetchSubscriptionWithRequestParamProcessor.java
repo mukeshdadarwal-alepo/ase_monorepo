@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -19,17 +16,30 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class FetchSubscriptionWithRequestParamProcessor fetches the subscription service
- * of a subscriber by sending the request parameters.
+ * The FetchSubscriptionWithRequestParamProcessor class extends the
+ * RequestProcessorAbstract to provide specific functionality for fetching subscriptions
+ * using request parameters.
+ *
+ * This class is designed to handle requests that require fetching subscription details by
+ * providing additional parameters in the request context. It overrides necessary methods
+ * to tailor the request processing to the needs of fetching subscriptions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class FetchSubscriptionWithRequestParamProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates and fetches a new subscription by sending request parameters.
+     * Constructor for FetchSubscriptionWithRequestParamProcessor. Initializes a new
+     * instance of the processor which is capable of fetching subscription information
+     * with specific request parameters.
      *
-     * @throws AlepoCustomException the alepo custom exception
+     * @throws AlepoCustomException if initialization fails.
+     *
+     * @AIGeneratedComment.
      */
     public FetchSubscriptionWithRequestParamProcessor() throws AlepoCustomException
     {
@@ -37,12 +47,16 @@ public class FetchSubscriptionWithRequestParamProcessor extends RequestProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request by executing the necessary business logic. This
+     * method is the core of handling the request, where the DelegateContext is analyzed
+     * and processed to produce a DelegateResponse.
+     *
+     * @param ctx The DelegateContext containing all necessary data to process the
+     *            request.
+     * @return The DelegateResponse resulting from processing the context.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -62,10 +76,14 @@ public class FetchSubscriptionWithRequestParamProcessor extends RequestProcessor
 
 
     /**
-     * Sets the subscription index with parameters.
+     * Sets the subscription index within the provided DelegateContext based on
+     * parameters. This static method is used to assign subscription-related parameters to
+     * the context for later processing within the application flow.
      *
-     * @param ctx the new subscription index with params
-     * @throws AlepoCustomException the alepo custom exception
+     * @param ctx The DelegateContext containing the subscription and parameters.
+     * @throws AlepoCustomException if setting the subscription index fails.
+     *
+     * @AIGeneratedComment.
      */
     public static void setSubscriptionIndexWithParams(DelegateContext ctx) throws AlepoCustomException
     {

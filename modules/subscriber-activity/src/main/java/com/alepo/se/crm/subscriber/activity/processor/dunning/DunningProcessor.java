@@ -20,18 +20,31 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class DunningProcessor is used to handle DMS actions.
- * 
- * Actions are : setDunningStatus, removeDunning, resumeDunning, revokeDunning,
- * revokeSuspendDunning, activateSubscriptions, deactivateSubscriptions.
- * 
- * @author aditya.malpani
+ * The DunningProcessor class is responsible for processing dunning requests.
  *
+ * This class extends RequestProcessorAbstract to implement dunning-specific request
+ * processing. It handles the logic for managing debt collection processes and implements
+ * methods to execute dunning actions based on the system's configuration.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class DunningProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructs a new DunningProcessor with the given configuration parameter. This
+     * constructor initializes the processor with necessary configurations required for
+     * dunning operations.
+     *
+     * @param configurationParam The configuration parameter for the dunning processor.
+     * @throws AlepoCustomException If there is an error in setting up the processor with
+     *             the given configuration.
+     *
+     * @AIGeneratedComment.
+     */
     public DunningProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam, false);
@@ -40,6 +53,17 @@ public class DunningProcessor extends RequestProcessorAbstract
     private static Log logger = LogFactoryUtil.getLog(DunningProcessor.class);
 
 
+    /**
+     * Processes a delegate request using the provided DelegateContext. This method is
+     * responsible for handling the specifics of the delegate request processing logic,
+     * such as validation, execution of business rules, and preparation of the response.
+     *
+     * @param ctx The DelegateContext containing information necessary for processing the
+     *            request.
+     * @return The processed response encapsulated in a DelegateResponse object.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

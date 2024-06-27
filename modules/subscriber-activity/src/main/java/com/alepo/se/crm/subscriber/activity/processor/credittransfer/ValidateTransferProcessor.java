@@ -19,21 +19,31 @@ import java.util.Map;
 
 
 /**
- * The class ValidateTransferProcessor is used to check and validate the transfer
- * associated with banks.
+ * The ValidateTransferProcessor class is responsible for processing transfer validation
+ * requests.
+ *
+ * It extends the RequestProcessorAbstract class to leverage common request processing
+ * behavior. This class specifically deals with the logic required to validate transfer
+ * requests within a system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateTransferProcessor extends RequestProcessorAbstract
 {
 
-    /** The facade. */
     ValidateTransferFacade facade;
 
 
     /**
-     * Instantiates a new validate transfer processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for ValidateTransferProcessor. Initializes the processor and throws an
+     * exception if initialization fails.
+     *
+     * @throws Exception if there is an error during the processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public ValidateTransferProcessor() throws Exception
     {
@@ -42,12 +52,16 @@ public class ValidateTransferProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request by validating the transfer details. This is the
+     * entry point for the request processing logic which delegates to specific validation
+     * methods.
+     *
+     * @param ctx The context of the delegate request to be processed.
+     * @return The result of the request processing, encapsulated in a DelegateResponse
+     *         object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -57,10 +71,14 @@ public class ValidateTransferProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Validates the transfer.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
+     * Validates the transfer request based on the provided delegate context. It checks
+     * for the necessary conditions and constraints to approve the transfer.
+     *
+     * @param ctx The delegate context containing transfer request data.
+     * @return The response of the validation process, including approval or rejection
+     *         details.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse validateTransfer(DelegateContext ctx)
     {
@@ -157,6 +175,13 @@ public class ValidateTransferProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Determines if an external system is currently deployed and available.
+     *
+     * @return True if the external system is deployed, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean isExternalSystemIsDeployed()
     {
         boolean isAlepoPCRFDeployed = false;

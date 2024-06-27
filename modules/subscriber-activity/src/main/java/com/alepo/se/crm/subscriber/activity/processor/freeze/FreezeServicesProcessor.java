@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.freeze;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -27,17 +24,15 @@ import java.text.ParseException;
 
 
 /**
- * This processor freeze the subscriber active services. For Prepaid subscriber we will
- * extend the service validity. For Postpaid subscriber we will not extend the service
- * validity.
- * 
- * <pre>
- *     Freeze Service : BarringStatus = 1
- *                      State = FREEZE (8)
- * </pre>
- * 
- * @author KailasChougule
+ * Handles the processing of service freeze requests.
  *
+ * The FreezeServicesProcessor class extends the RequestProcessorAbstract to implement the
+ * logic for freezing services based on certain business rules and context information. It
+ * typically interacts with other components to update the status of services as 'frozen'.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class FreezeServicesProcessor extends RequestProcessorAbstract
@@ -47,7 +42,13 @@ public class FreezeServicesProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @throws AlepoCustomException
+     * Constructor for FreezeServicesProcessor. It initializes the processor and can throw
+     * an AlepoCustomException if initialization fails.
+     *
+     * @throws AlepoCustomException If there is an error during the processor
+     *             initialization.
+     *
+     * @AIGeneratedComment.
      */
     public FreezeServicesProcessor() throws AlepoCustomException
     {
@@ -55,12 +56,16 @@ public class FreezeServicesProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request for freezing services. It delegates the task to the
+     * freezeServices method and handles any exceptions that occur. This method is
+     * protected and can be accessed by classes in the same package or subclasses.
+     *
+     * @param ctx The context of the request containing the necessary information to
+     *            process the freeze.
+     * @return A DelegateResponse object representing the result of the processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -70,8 +75,14 @@ public class FreezeServicesProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param ctx
-     * @return
+     * Handles the freezing of services by updating the service status in the context.
+     * This private method is intended to be used internally by the
+     * FreezeServicesProcessor class.
+     *
+     * @param ctx The context containing the services to be frozen.
+     * @return A DelegateResponse object containing the outcome of the freeze operation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse freezeServices(DelegateContext ctx)
     {

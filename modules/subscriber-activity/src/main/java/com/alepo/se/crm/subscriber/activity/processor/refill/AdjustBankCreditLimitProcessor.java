@@ -16,16 +16,49 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
+/**
+ * Provides an implementation for processing bank credit limit adjustment requests.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for handling the
+ * specifics of adjusting the credit limits associated with bank accounts. It may involve
+ * validating the request, interacting with banking systems, and updating account records.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class AdjustBankCreditLimitProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for AdjustBankCreditLimitProcessor. Initializes a new instance of the
+     * processor, setting up necessary state and resources. It may throw an
+     * AlepoCustomException if initialization fails due to system configuration issues or
+     * other reasons.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public AdjustBankCreditLimitProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and generates a response. This method is responsible
+     * for handling the business logic associated with a delegate request. It uses the
+     * provided DelegateContext to access request data and to construct the appropriate
+     * response.
+     *
+     * @param ctx The DelegateContext containing information about the current request.
+     * @return The processed response encapsulated in a DelegateResponse object.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -20,17 +17,33 @@ import java.util.Arrays;
 
 
 /**
- * The class UpdateServiceProcessor is used to update the single or multiple services of a
- * subscriber.
+ * The ActivateServiceProcessor class is responsible for processing service activation
+ * requests.
+ *
+ * This class extends RequestProcessorAbstract to inherit the framework for processing
+ * requests and implements the specific logic required to activate services as per
+ * business requirements. It defines the necessary methods and utilizes helper classes to
+ * complete the activation process.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ActivateServiceProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new updated service processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for ActivateServiceProcessor.
+     *
+     * Initializes a new instance of the ActivateServiceProcessor, which is responsible
+     * for handling service activation requests. It may throw an AlepoCustomException if
+     * an error occurs during initialization.
+     *
+     * @throws AlepoCustomException If initialization fails due to a custom exception
+     *             condition.
+     *
+     * @AIGeneratedComment.
      */
     public ActivateServiceProcessor() throws AlepoCustomException
     {
@@ -38,12 +51,19 @@ public class ActivateServiceProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming service activation request.
+     *
+     * This method takes a DelegateContext object containing request data and orchestrates
+     * the necessary steps to activate a service. It may interact with other systems,
+     * validate the request, and perform the activation process.
+     *
+     * @param ctx The context of the delegate containing necessary data to process the
+     *            request.
+     * @return A DelegateResponse object representing the outcome of the service
+     *         activation process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

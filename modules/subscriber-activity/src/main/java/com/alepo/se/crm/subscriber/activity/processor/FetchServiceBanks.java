@@ -30,16 +30,47 @@ import java.util.Arrays;
 import java.util.List;
 
 
+/**
+ * The FetchServiceBanks class is responsible for fetching bank details for various
+ * services such as OCS and PCRF. It extends the RequestProcessorAbstract class and
+ * implements the logic to process requests related to service bank fetching.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class FetchServiceBanks extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructs a new FetchServiceBanks instance with the specified configuration
+     * parameter. This constructor may initialize internal state or perform validation on
+     * the configuration parameter.
+     *
+     * @param configurationParam A configuration parameter used to initialize the
+     *            FetchServiceBanks instance.
+     * @throws AlepoCustomException If there is an error during initialization caused by
+     *             an invalid configuration parameter.
+     *
+     * @AIGeneratedComment.
+     */
     public FetchServiceBanks(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam, false);
     }
 
 
+    /**
+     * Processes the incoming request and returns a response. This method acts as the
+     * entry point for handling requests in the FetchServiceBanks class. It may delegate
+     * to other methods to fetch bank details and perform additional logic.
+     *
+     * @param ctx The context of the current delegate execution.
+     * @return The response encapsulating the result of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -72,6 +103,23 @@ public class FetchServiceBanks extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Fetches PCRF (Policy and Charging Rules Function) bank details from the system and
+     * populates them into the provided DelegateContext. This method may communicate with
+     * external systems or databases to retrieve the necessary information.
+     *
+     * @param ctx The context of the current delegate execution.
+     * @throws NoSuchProvisioningTargetsException If the provisioning targets cannot be
+     *             found during the fetch operation.
+     * @throws SystemException If there is a system-level error during the fetch
+     *             operation.
+     * @throws AlepoCustomException If there is a custom exception defined by Alepo during
+     *             the fetch operation.
+     * @throws JSONException If there is an error in JSON processing during the fetch
+     *             operation.
+     *
+     * @AIGeneratedComment.
+     */
     private void fetchPCRFBanks(DelegateContext ctx) throws NoSuchProvisioningTargetsException, SystemException, AlepoCustomException, JSONException
     {
         String subscriberId = ctx.getStringValue("subscriberId");
@@ -92,6 +140,21 @@ public class FetchServiceBanks extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Invokes the PCRF (Policy and Charging Rules Function) API with the specified
+     * operation. This method uses the provided REST client to make an HTTP request to the
+     * given URL and perform the operation.
+     *
+     * @param url The URL of the PCRF API to be invoked.
+     * @param restClient The REST client used to make the HTTP request.
+     * @param operation The operation to perform on the PCRF API.
+     * @return A JSONObject containing the response from the PCRF API.
+     * @throws JSONException If there is an error parsing the response to a JSONObject.
+     * @throws AlepoCustomException If there is a custom exception defined by Alepo during
+     *             the API invocation.
+     *
+     * @AIGeneratedComment.
+     */
     private JSONObject invokePCRFAPI(String url, AlepoRESTClient restClient, String operation) throws JSONException, AlepoCustomException
     {
         logger_.info("URL " + url);
@@ -132,6 +195,23 @@ public class FetchServiceBanks extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Fetches OCS (Online Charging System) bank details from the system and populates
+     * them into the provided DelegateContext. This method may communicate with external
+     * systems or databases to retrieve the necessary information.
+     *
+     * @param ctx The context of the current delegate execution.
+     * @throws SystemException If there is a system-level error during the fetch
+     *             operation.
+     * @throws PortalException If there is an error specific to the portal during the
+     *             fetch operation.
+     * @throws AlepoCustomException If there is a custom exception defined by Alepo during
+     *             the fetch operation.
+     * @throws JSONException If there is an error in JSON processing during the fetch
+     *             operation.
+     *
+     * @AIGeneratedComment.
+     */
     private void fetchOCSBanks(DelegateContext ctx) throws SystemException, PortalException, AlepoCustomException, JSONException
     {
         if (ctx.containsKey("serviceTransactionIndex"))

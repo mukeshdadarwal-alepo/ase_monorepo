@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
@@ -30,7 +27,13 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class ReauthorizeOnlineSession is used to reauthorize subscribers online sessions.
+ * The ReauthorizeOnlineSession class extends RequestProcessorAbstract to provide specific
+ * functionality for online session reauthorization. It handles the logic required to
+ * validate and refresh user sessions in an online environment.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ReauthorizeOnlineSession extends RequestProcessorAbstract
@@ -41,9 +44,13 @@ public class ReauthorizeOnlineSession extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a new processor.
+     * Constructor for ReauthorizeOnlineSession which initializes the necessary resources.
+     * This may involve setting up connections, preparing data structures, or other
+     * initialization tasks.
      *
-     * @throws Exception the exception
+     * @throws Exception if there is an error during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public ReauthorizeOnlineSession() throws Exception
     {
@@ -51,12 +58,16 @@ public class ReauthorizeOnlineSession extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request for session reauthorization. This method delegates
+     * the reauthorization task to the processAuthorization method and returns its
+     * response.
+     *
+     * @param ctx The delegate context containing session and authorization information.
+     * @return The response of the request processing, encapsulated in a DelegateResponse
+     *         object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -77,6 +88,16 @@ public class ReauthorizeOnlineSession extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the authorization logic using the provided delegate context. This method
+     * is responsible for validating and reauthorizing the session based on the context.
+     *
+     * @param ctx The delegate context containing session and authorization information.
+     * @return The response of the authorization process, encapsulated in a
+     *         DelegateResponse object.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse processAuthorization(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
@@ -139,18 +160,44 @@ public class ReauthorizeOnlineSession extends RequestProcessorAbstract
         return response;
     }
 
+    /**
+     * The ReauthorizeSessionAsync is a private static class that implements the Runnable
+     * interface. It encapsulates the logic for asynchronous session reauthorization to be
+     * run in a separate thread.
+     *
+     * @AIGeneratedComment.
+     *
+     * @author jitendra.jaware
+     */
     private static class ReauthorizeSessionAsync implements Runnable
     {
 
         DelegateContext ctx;
 
 
+        /**
+         * Constructor for ReauthorizeSessionAsync with the provided delegate context.
+         * This context contains necessary information for the session reauthorization
+         * process.
+         *
+         * @param ctx The delegate context containing session and authorization
+         *            information.
+         *
+         * @AIGeneratedComment.
+         */
         public ReauthorizeSessionAsync(DelegateContext ctx)
         {
             this.ctx = ctx;
         }
 
 
+        /**
+         * Executes the core logic of the session reauthorization in an asynchronous
+         * manner. This method is called when the thread starts and handles the
+         * reauthorization process.
+         *
+         * @AIGeneratedComment.
+         */
         @Override
         public void run()
         {
@@ -165,11 +212,24 @@ public class ReauthorizeOnlineSession extends RequestProcessorAbstract
             }
         }
     }
+    /**
+     * The ReauthorizeSessionAsyncThreadFactory is a private static class implementing the
+     * ThreadFactory interface. It provides a means to create new threads for handling
+     * asynchronous session reauthorization.
+     *
+     * @AIGeneratedComment.
+     *
+     * @author jitendra.jaware
+     */
     private static class ReauthorizeSessionAsyncThreadFactory implements ThreadFactory
     {
 
         /**
-         * Instantiates a new provisioning thread factory.
+         * Constructor for creating an instance of ReauthorizeSessionAsyncThreadFactory.
+         * This factory is used to create new threads for asynchronous session
+         * reauthorization tasks.
+         *
+         * @AIGeneratedComment.
          */
         public ReauthorizeSessionAsyncThreadFactory()
         {
@@ -177,10 +237,13 @@ public class ReauthorizeOnlineSession extends RequestProcessorAbstract
         }
 
 
-        /*
-         * (non-Javadoc)
-         * 
-         * @see java.util.concurrent.ThreadFactory#newThread(java.lang.Runnable)
+        /**
+         * Creates a new thread to execute the given Runnable task.
+         *
+         * @param runnable The Runnable task to be executed by the new thread.
+         * @return A new Thread object executing the specified Runnable task.
+         *
+         * @AIGeneratedComment.
          */
         @Override
         public Thread newThread(Runnable runnable)

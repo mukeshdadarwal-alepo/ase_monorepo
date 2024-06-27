@@ -23,6 +23,18 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The SuspendPrepaidSubscriberServiceExecuter class is responsible for executing the
+ * suspension of services for prepaid subscribers.
+ *
+ * This class implements the Runnable interface, allowing it to be executed by a thread.
+ * It is designed to process a batch of subscribers within a specified index range and
+ * perform suspension operations based on predefined business rules and criteria.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class SuspendPrepaidSubscriberServiceExecuter implements Runnable
 {
 
@@ -36,6 +48,21 @@ public class SuspendPrepaidSubscriberServiceExecuter implements Runnable
     String subscriptionTypesForPartialSuspension = ConfUtil.getInstance().getKeyValue("Misc", "subscriptionTypesForPartialSuspension", "admin.conf");
 
 
+    /**
+     * Constructs a new SuspendPrepaidSubscriberServiceExecuter with specified parameters.
+     * This constructor initializes the executer with the range of indices to process, the
+     * date of the scheduler run, the query ID to use, and the number of days after which
+     * a prepaid account should be fully suspended.
+     *
+     * @param startIndex The starting index of subscribers to be processed.
+     * @param endIndex The ending index of subscribers to be processed.
+     * @param schedulerRunOn The date when the scheduler is run.
+     * @param queryId The ID of the query to fetch eligible services for suspension.
+     * @param prepaidAccountFullSuspensionAfterDays The number of days after which a
+     *            prepaid account is eligible for full suspension.
+     *
+     * @AIGeneratedComment.
+     */
     public SuspendPrepaidSubscriberServiceExecuter(int startIndex, int endIndex, Date schedulerRunOn, String queryId,
             int prepaidAccountFullSuspensionAfterDays)
     {
@@ -47,6 +74,16 @@ public class SuspendPrepaidSubscriberServiceExecuter implements Runnable
     }
 
 
+    /**
+     * Retrieves a list of services that are eligible for suspension. This method fetches
+     * a collection of service data arrays that meet certain criteria for suspension,
+     * potentially involving database queries or business logic.
+     *
+     * @return A list of Object arrays, each representing a service to be suspended.
+     * @throws SystemException if there is a failure in retrieving the suspension list.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private List<Object[]> getSuspendServicesList() throws SystemException
     {
@@ -57,6 +94,13 @@ public class SuspendPrepaidSubscriberServiceExecuter implements Runnable
     }
 
 
+    /**
+     * The entry point for the thread execution. This method is invoked when the thread is
+     * started and is expected to carry out the main processing logic of the
+     * SuspendPrepaidSubscriberServiceExecuter.
+     *
+     * @AIGeneratedComment.
+     */
     public void run()
     {
         try
@@ -109,6 +153,17 @@ public class SuspendPrepaidSubscriberServiceExecuter implements Runnable
     }
 
 
+    /**
+     * Executes operations for a given user and service transaction. This private method
+     * is likely to be called internally to process operations based on the user index and
+     * the service transaction index.
+     *
+     * @param userIndex The index of the user for whom operations are to be executed.
+     * @param serviceTransactionIndex The index of the service transaction associated with
+     *            the user.
+     *
+     * @AIGeneratedComment.
+     */
     private void callOperations(long userIndex, long serviceTransactionIndex)
     {
         DelegateContext ctx = new DelegateContext();

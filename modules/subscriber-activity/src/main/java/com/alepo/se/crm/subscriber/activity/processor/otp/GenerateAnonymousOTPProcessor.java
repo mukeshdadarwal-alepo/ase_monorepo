@@ -11,6 +11,18 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 @Deprecated
+/**
+ * The GenerateAnonymousOTPProcessor class extends RequestProcessorAbstract to handle the
+ * generation of anonymous One-Time Passwords (OTPs).
+ *
+ * It provides functionality to process requests and generate OTPs without requiring user
+ * authentication. This class is typically used in scenarios where temporary access is
+ * granted to users for performing certain actions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateAnonymousOTPProcessor extends RequestProcessorAbstract
 {
@@ -19,9 +31,13 @@ public class GenerateAnonymousOTPProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a GenerateAndValidateOTP processor.
-     * 
-     * @throws Exception the exception
+     * Default constructor for GenerateAnonymousOTPProcessor. It initializes the processor
+     * with default settings and is capable of throwing a generic exception if
+     * initialization fails.
+     *
+     * @throws Exception If there is a general error during processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public GenerateAnonymousOTPProcessor() throws Exception
     {
@@ -30,10 +46,14 @@ public class GenerateAnonymousOTPProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a new default value processor.
+     * Constructs a new GenerateAnonymousOTPProcessor with the specified configuration
+     * parameter. The constructor initializes the processor with the necessary
+     * configurations for OTP generation.
      *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * @param configurationParam A string parameter used for configuring the processor.
+     * @throws AlepoCustomException If there is an error during processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public GenerateAnonymousOTPProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -41,6 +61,17 @@ public class GenerateAnonymousOTPProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the incoming request and generates a response based on the delegate
+     * context provided. The method encapsulates the business logic for handling requests
+     * specific to anonymous OTP generation.
+     *
+     * @param ctx The context of the delegate request containing necessary information to
+     *            process the request.
+     * @return A response object representing the outcome of the processed request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

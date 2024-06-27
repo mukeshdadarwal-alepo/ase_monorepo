@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -16,17 +13,28 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class FetchSubscriberProcessor extends a request processor class to fetch the
- * subscriber details.
+ * The ValidateSubscriptionIdentifierProcessor class extends the RequestProcessorAbstract
+ * to provide functionality for validating subscription identifiers.
+ *
+ * This class processes requests related to subscription identifier validation and ensures
+ * that the identifiers conform to the required format and exist within the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateSubscriptionIdentifierProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates and fetches a new subscriber processor.
+     * Constructor for ValidateSubscriptionIdentifierProcessor. Initializes a new instance
+     * of the processor which can validate subscription identifiers. This constructor may
+     * throw an exception if initialization fails.
      *
-     * @throws Exception the exception
+     * @throws Exception If there is an error during the processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public ValidateSubscriptionIdentifierProcessor() throws Exception
     {
@@ -34,12 +42,16 @@ public class ValidateSubscriptionIdentifierProcessor extends RequestProcessorAbs
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Handles the incoming request by processing the DelegateContext. This method is the
+     * entry point for processing requests in the ValidateSubscriptionIdentifierProcessor.
+     * It delegates the actual validation logic to the private
+     * ValidateSubscriptionIdentifierProcessor method.
+     *
+     * @param ctx The DelegateContext containing the request details.
+     * @return A DelegateResponse with the outcome of the processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -49,10 +61,14 @@ public class ValidateSubscriptionIdentifierProcessor extends RequestProcessorAbs
 
 
     /**
-     * Fetches the subscriber details.
+     * Processes the DelegateContext to validate the subscription identifier. This private
+     * method is used internally by the processor to ensure that the subscription
+     * identifier in the context is valid.
      *
-     * @param ctx the ctx
-     * @return the delegate response
+     * @param ctx The DelegateContext containing the subscription identifier to validate.
+     * @return The result of the validation wrapped in a DelegateResponse object.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse ValidateSubscriptionIdentifierProcessor(DelegateContext ctx)
     {

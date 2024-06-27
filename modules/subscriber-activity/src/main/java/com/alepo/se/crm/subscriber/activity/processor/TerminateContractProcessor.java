@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -29,10 +26,14 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * @author KailasChougule
+ * The TerminateContractProcessor class is responsible for processing contract termination
+ * requests. It extends the RequestProcessorAbstract to inherit common request processing
+ * capabilities and implements the specific logic required to terminate contracts in a
+ * system.
  *
- *         The class TerminateContractProcessor is used to terminate the subscriber
- *         contract.
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class TerminateContractProcessor extends RequestProcessorAbstract
@@ -42,7 +43,13 @@ public class TerminateContractProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @throws AlepoCustomException
+     * Constructor for TerminateContractProcessor. Initializes the processor and can throw
+     * a custom exception if the initialization fails due to system-specific issues.
+     *
+     * @throws AlepoCustomException if there is an error during the processor
+     *             initialization.
+     *
+     * @AIGeneratedComment.
      */
     public TerminateContractProcessor() throws AlepoCustomException
     {
@@ -50,12 +57,16 @@ public class TerminateContractProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and produces a response based on the delegate
+     * context provided. This method encapsulates the business logic for handling specific
+     * types of requests within the system.
+     *
+     * @param ctx The delegate context containing request data and environment
+     *            information.
+     * @return The processed response encapsulating the result of the request handling.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -17,17 +14,29 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
- * The class ValidateForCancelServiceProcessor is used to validate and cancel the existing
- * service option under the same service for a subscriber.
+ * Represents a processor dedicated to validating requests for service cancellation.
+ *
+ * This class extends RequestProcessorAbstract and provides implementation specific to the
+ * validation of service cancellation requests within the system. It overrides necessary
+ * methods to ensure proper validation logic is applied.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateForCancelServiceProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new validation to cancel the service processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for ValidateForCancelServiceProcessor. Initializes a new instance of
+     * the service processor, potentially throwing a custom exception if initialization
+     * fails.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
      */
     public ValidateForCancelServiceProcessor() throws AlepoCustomException
     {
@@ -35,12 +44,16 @@ public class ValidateForCancelServiceProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming service cancellation request based on the provided delegate
+     * context. This method encapsulates the business logic for handling the request and
+     * preparing the response.
+     *
+     * @param ctx The context of the delegate request containing necessary information for
+     *            processing.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

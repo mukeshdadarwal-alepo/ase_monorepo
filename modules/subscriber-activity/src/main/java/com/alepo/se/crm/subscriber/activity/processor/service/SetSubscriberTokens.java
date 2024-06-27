@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -18,16 +15,27 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class SetSubscriberTokens allows to create a new set of tokens for the subscriber.
+ * The SetSubscriberTokens class is responsible for handling subscriber token setting
+ * requests. It extends RequestProcessorAbstract to inherit the processing capabilities
+ * and provides additional logic specific to subscriber token operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SetSubscriberTokens extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new set of subscriber tokens.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for SetSubscriberTokens which initializes the necessary components. It
+     * may throw an AlepoCustomException if an error occurs during the initialization
+     * process.
+     *
+     * @throws AlepoCustomException If initialization fails due to a custom error
+     *             condition.
+     *
+     * @AIGeneratedComment.
      */
     public SetSubscriberTokens() throws AlepoCustomException
     {
@@ -35,12 +43,17 @@ public class SetSubscriberTokens extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response. This method is responsible
+     * for the core business logic associated with the request processing. It uses the
+     * provided DelegateContext to access request data and to prepare the appropriate
+     * response.
+     *
+     * @param ctx The context of the delegate request containing necessary data.
+     * @return The response to the delegate request, encapsulating the result of the
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -16,16 +13,33 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
- * The class ApproveSubscriberProcessor is used to approve a new subscriber.
+ * The ApproveSubscriberProcessor class is responsible for processing subscriber approval
+ * requests.
+ *
+ * This class extends RequestProcessorAbstract, inheriting the ability to process generic
+ * requests and providing specialized logic to handle approval operations. It may interact
+ * with other systems to perform validations, update subscriber status, and trigger
+ * related workflows.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ApproveSubscriberProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new approved subscriber processor.
+     * Constructor for ApproveSubscriberProcessor which initializes the necessary state.
      *
-     * @throws AlepoCustomException the alepo custom exception
+     * This constructor may throw an AlepoCustomException if an error occurs during
+     * initialization, such as failure to set up connections or retrieve necessary
+     * configuration.
+     *
+     * @throws AlepoCustomException if initialization fails due to a custom error
+     *             condition.
+     *
+     * @AIGeneratedComment.
      */
     public ApproveSubscriberProcessor() throws AlepoCustomException
     {
@@ -33,12 +47,19 @@ public class ApproveSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response.
+     *
+     * This method acts as a delegate to handle specific request processing logic, which
+     * may include validating the request, performing business operations, and preparing
+     * the appropriate response. The actual processing behavior is determined by the
+     * context provided.
+     *
+     * @param ctx The context of the request, encapsulating necessary information for
+     *            processing.
+     * @return The response object resulting from processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -49,12 +70,6 @@ public class ApproveSubscriberProcessor extends RequestProcessorAbstract
         try
         {
             facade.approveSubscriber(subscriber);
-            /**
-             * On account approval, services will be activated only of plan is not start
-             * on first connect. if plan is start on first connect then on approval
-             * service remains Inactive (Suspended) and on first device connect only
-             * services will be activated.
-             */
             facade.approveServices(ctx, subscriber);
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         }

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -15,17 +12,30 @@ import java.io.File;
 
 
 /**
- * The class GenerateAirTimeTransferInvoicePostProcessor is used to generate the airtime
- * transfer invoice when an wallet is transferred from one place to another.
+ * Handles the post-processing of airtime transfer invoice generation requests.
+ *
+ * This class extends RequestProcessorAbstract and is tasked with the post-processing
+ * logic specific to the generation of invoices for airtime transfers. It includes methods
+ * for request validation, transfer note generation, and response preparation.
+ *
+ * @author jitendra.jaware
+ *
+ * @AIGeneratedComment.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateAirTimeTransferInvoicePostProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new generate transfer note from the post processor.
+     * Constructor for GenerateAirTimeTransferInvoicePostProcessor. Initializes a new
+     * instance of the post-processor responsible for generating airtime transfer
+     * invoices. It may throw an exception if an error occurs during the initialization
+     * process.
      *
-     * @throws Exception the exception
+     * @throws Exception if initialization fails due to configuration or environment
+     *             issues.
+     *
+     * @AIGeneratedComment.
      */
     public GenerateAirTimeTransferInvoicePostProcessor() throws Exception
     {
@@ -33,12 +43,16 @@ public class GenerateAirTimeTransferInvoicePostProcessor extends RequestProcesso
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request for airtime transfer invoice generation. This method
+     * orchestrates the overall procedure of validating the request, generating a transfer
+     * note, and preparing the response with the invoice details.
+     *
+     * @param ctx The delegate context containing the request and environment data.
+     * @return A DelegateResponse object with the outcome of the request processing,
+     *         including success or error information.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -48,10 +62,16 @@ public class GenerateAirTimeTransferInvoicePostProcessor extends RequestProcesso
 
 
     /**
-     * Generates the transfer note.
+     * Generates a transfer note based on the provided delegate context. This method is
+     * responsible for creating the documentation necessary for the transfer of airtime
+     * between accounts or entities within the system.
      *
-     * @param ctx the ctx
-     * @return the delegate response
+     * @param ctx The delegate context containing relevant data for generating the
+     *            transfer note.
+     * @return A DelegateResponse object containing the transfer note details or any error
+     *         information.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse generateTransferNote(DelegateContext ctx)
     {
