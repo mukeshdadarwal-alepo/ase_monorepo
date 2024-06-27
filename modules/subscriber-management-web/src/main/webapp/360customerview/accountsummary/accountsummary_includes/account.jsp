@@ -437,7 +437,7 @@
                         </div>
                     </div>
                 </alepo-core:div>
-
+                <div class="h-line"></div>
                 <div class="row nowrap pb-2 mb-1" dependson="activationDate" id="block1_activationDate">
                     <div class="col-lg-6 col-md-6 col-xs-6">
                         <label class="pull-text-right"><liferay-ui:message key="ACTIVATION_DATE" /></label>
@@ -480,7 +480,7 @@
                         ${cusPojo.subscriber.lastModifyString}
                     </div>
                 </div>
-
+                <div class="h-line"></div>
                 <alepo-core:div id="block2_affiliateId" dependson="updateAffiliateBlock">
                     <div class="row nowrap pb-2 mb-1"  id="block1_affiliateId">
                         <div class="col-lg-6 col-md-6 col-xs-6 pt-1 ">
@@ -514,7 +514,7 @@
                         <label class="pull-text-right"><liferay-ui:message key="NOTES" /></label>
                     </div>
                     <div class="col-lg-6 col-md-6 col-xs-6 comments">
-                        ${cusPojo.subscriberDetail.comments}
+                         ${(not empty cusPojo.subscriberDetail.comments) ? cusPojo.subscriberDetail.comments : '--'}
                     </div>
                 </div>
 

@@ -17,133 +17,144 @@
 		getBanksByCategory('Wallet');
 	});
 	
-	 function getBanksByCategory(bankCategory){
-            $(".subscriptionIdentifierForBanks").val($("#block3_identifier option:selected").val());
-            var identifierName = $(".subscriptionIdentifierForBanks").val().split("-")[1];
-            var identifierValue = $(".subscriptionIdentifierForBanks").val().split("-")[0];
-            $(".bankCategory").val(bankCategory);
-            var actionHTML;
-            $.ajax({
-                dataType: 'json',
-                type: "POST",
-                url: '<%=actionURL2%>' + "&" + "subscriptionIdentifierForBanks" + "=" + $(".subscriptionIdentifierForBanks").val() + "&" + "bankCategory" + "=" + $(".bankCategory").val(),
-                data: {},
-                beforeSend: function(){
-                    actionHTML = $('#banksfrm').find('.actions').html();
-                    $('#banksfrm').find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
-                    return true;
-                },
-                success: function(data) {
-                    var html = '';
-                    var nobanks = false;
-                    if(data.statusCode == 0) {
-                        var dataObject = JSON.parse(data.additional.jsonBanksList);
-                        if(dataObject != ''){
-                            $.each(dataObject, function(index, value) {
-                                var data = dataObject[index];
-                                var usedPercentage = data.usagePercentage;
-                                var total = 100 - usedPercentage;
-                                var totalWithUnit;
-                                var validityDate = 'Upto ' + data.validityDate;
-                                if(data.isUnlimitedBank == 1) {
-                                    totalWithUnit = "Unlimited";
-                                } else {
-                                    totalWithUnit = data.totalWithUnit;
-                                }
-                                var usageWithUnit = data.usageWithUnit;
-                                html += '<div class="banks"><div class="row pb-2">';
-                                html += '<div class="col-md-12 main-text">';
-                                html += '' + data.bankName + '';
-                                html += '</div>';
-                                html += '</div>';
-                                html += '<div class="row px-3 bankpercent">';
-                                html += '    <div class="col-md-3">';
-                                html += '        <div class="row">';
-                                html += '            <label class="font-small">Remaining Data</label>';
-                                html += '        </div>';
-                                html += '        <div class="row font-big">';
-                                html +=              totalWithUnit;
-                                html += '        </div>';
-                                html += '        <div class="row">';
-                                html += '            <label >Expires On :</label> ';
-                                html += '        </div>';
-                                html += '        <div class="row">';
-                                html +=              validityDate;
-                                html += '        </div>';
-                                html += '    </div>';
-                                html += '    <div class="col-md-3">';
-                                html += '        <div class="row">';
-                                html += '            <label class="font-small">Used Data</label>';
-                                html += '        </div>';
-                                html += '        <div class="row font-big">';
-                                html +=              usageWithUnit;
-                                html += '        </div>';
-                                html += '    </div>';
-                                html += '    <div class="col-md-3">';
-                                html += '        <div class="row">';
-                                html += '            <label class="font-small">Total Credit Limit</label>';
-                                html += '        </div>';
-                                html += '        <div class="row font-big">';
-                                html +=              data.creditLimitString;
-                                html += '        </div>';
-                                if (data.creditLimitString && data.creditLimitString !== '$0.00') {
-                                    html += '        <div class="row font-small">';
-                                    html += '            <label>Valid Up to :</label>';
-                                    html += '        </div>';
-                                    html += '        <div class="row">';
-                                    html +=              data.creditLineValidity;
-                                    html += '        </div>';
-                                }
-                                html += '    </div>';
-                                html += '    <div class="col-md-3">';
-                                html += '        <div class="row">';
-                                html += '            <label class="font-small">Used Credit Limit</label>';
-                                html += '        </div>';
-                                html += '        <div class="row font-big">';
-                                html +=              data.creditLimitUsed;
-                                html += '        </div>';
-                                html += '    </div>';
-                                html += '</div></div>';
-                            });
-                        } else {
-                            html += '<div style="text-align:center"><label> No Banks </label></div>';
-                            nobanks = true;
-                        }
+function getBanksByCategory(bankCategory) {
+    $(".subscriptionIdentifierForBanks").val($("#block3_identifier option:selected").val());
+    var identifierName = $(".subscriptionIdentifierForBanks").val().split("-")[1];
+    var identifierValue = $(".subscriptionIdentifierForBanks").val().split("-")[0];
+    $(".bankCategory").val(bankCategory);
+    var actionHTML;
+    $.ajax({
+        dataType: 'json',
+        type: "POST",
+        url: '<%=actionURL2%>' + "&" + "subscriptionIdentifierForBanks" + "=" + $(".subscriptionIdentifierForBanks").val() + "&" + "bankCategory" + "=" + $(".bankCategory").val(),
+        data: {},
+        beforeSend: function() {
+            actionHTML = $('#banksfrm').find('.actions').html();
+            $('#banksfrm').find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
+            return true;
+        },
+        success: function(data) {
+            var html = '';
+            var nobanks = false;
+            if (data.statusCode == 0) {
+                var dataObject = JSON.parse(data.additional.jsonBanksList);
+                if (dataObject != '') {
+                    $.each(dataObject, function(index, value) {
+                        var data = dataObject[index];
+                        var usedPercentage = data.usagePercentage;
+                        var total = 100 - usedPercentage;
+                        var totalWithUnit = addSpaceToCurrency(data.totalWithUnit);
+                        var usageWithUnit = addSpaceToCurrency(data.usageWithUnit);
+                        var validityDate = '' + data.validityDate;
+                        var creditLimitStringWithSpace = addSpaceToCurrency(data.creditLimitString);
 
-                        if(bankCategory == 'Wallet'){
-                            $("#walletbankssection .banks").remove();
-                            $('#walletbankssection').append(html);
+                        html += '<div class="banks"><div class="row pb-2">';
+                        html += '<div class="col-md-12 main-text ">';
+                        html += '' + data.bankName + '';
+                        html += '</div>';
+                        html += '</div>';
+                        html += '<div class="row px-3 bankpercent">';
+                        html += '    <div class="col-md-3">';
+                        html += '        <div class="row">';
+                        html += '            <label class="font-small gray-text">Remaining Data</label>';
+                        html += '        </div>';
+                        html += '        <div class="row font-big">';
+                        html +=              totalWithUnit;
+                        html += '        </div>';
+                        html += '        <div class="row">';
+                        html += '            <label class="gray-text">Expires On :</label> ';
+                        html += '        </div>';
+                        html += '        <div class="row gray-text">';
+                        html +=              validityDate;
+                        html += '        </div>';
+                        html += '    </div>';
+                        html += '    <div class="col-md-3">';
+                        html += '        <div class="row">';
+                        html += '            <label class="font-small gray-text">Used Data</label>';
+                        html += '        </div>';
+                        html += '        <div class="row font-big">';
+                        html +=              usageWithUnit;
+                        html += '        </div>';
+                        html += '    </div>';
+                        html += '    <div class="col-md-3">';
+                        html += '        <div class="row">';
+                        html += '            <label class="font-small gray-text">Total Credit Limit</label>';
+                        html += '        </div>';
+                        html += '        <div class="row font-big">';
+                        html +=              creditLimitStringWithSpace;
+                        html += '        </div>';
+                        if (data.creditLimitString && data.creditLimitString !== '$0.00') {
+                            html += '        <div class="row font-small">';
+                            html += '            <label class="gray-text">Valid Up to :</label>';
+                            html += '        </div>';
+                            html += '        <div class="row gray-text">';
+                            html +=              data.creditLineValidity;
+                            html += '        </div>';
                         }
-                        if(bankCategory == 'Time'){
-                            $("#timebankssection .banks").remove();
-                            $('#timebankssection').append(html);
-                        }
-                        if(bankCategory == 'Data Volume'){
-                            $("#datavolumebankssection .banks").remove();
-                            $('#datavolumebankssection').append(html);
-                        }
-                        if(bankCategory == 'SMS'){
-                            $("#smsbankssection .banks").remove();
-                            $('#smsbankssection').append(html);
-                        }
-
-                        $('#banksfrm').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
-                        $('#banksfrm').find('.actions').html(actionHTML);
-                    } else {
-                        var msgString = '<span class="response portlet-msg-error"> '+ data.statusText + '</span>';
-                        $('#banksfrm').find('.actions').html(msgString);
-                    }
-                },
-                error: function(data) {
-                    $('#banksfrm').before('<span class="response portlet-msg-error"> Unknown Error </span>');
-                    $('#banksfrm').find('.actions').html(actionHTML);
-                    if($('#banksfrm').parents('.ui-dialog-container').length == 0){
-                        var top = $('.response').position().top;
-                        $(window).scrollTop(top - 50);
-                    }
+                        html += '    </div>';
+                        html += '    <div class="col-md-3">';
+                        html += '        <div class="row">';
+                        html += '            <label class="font-small gray-text">Used Credit Limit</label>';
+                        html += '        </div>';
+                        html += '        <div class="row font-big">';
+                        html +=              data.creditLimitUsed;
+                        html += '        </div>';
+                        html += '    </div>';
+                        html += '</div></div>';
+                    });
+                } else {
+                    html += '<div style="text-align:center"><label> No Banks </label></div>';
+                    nobanks = true;
                 }
-            });
+
+                // Clear the existing content in the respective section before appending new content
+                if (bankCategory == 'Wallet') {
+                    $('#walletbankssection').empty().append(html);
+                }
+                if (bankCategory == 'Time') {
+                    $('#timebankssection').empty().append(html);
+                }
+                if (bankCategory == 'Data Volume') {
+                    $('#datavolumebankssection').empty().append(html);
+                }
+                if (bankCategory == 'SMS') {
+                    $('#smsbankssection').empty().append(html);
+                }
+
+                $('#banksfrm').before('<span class="response portlet-msg-success"> ' + data.statusText + ' </span>');
+                $('#banksfrm').find('.actions').html(actionHTML);
+            } else {
+                var msgString = '<span class="response portlet-msg-error"> ' + data.statusText + '</span>';
+                $('#banksfrm').find('.actions').html(msgString);
+            }
+        },
+        error: function(data) {
+            $('#banksfrm').before('<span class="response portlet-msg-error"> Unknown Error </span>');
+            $('#banksfrm').find('.actions').html(actionHTML);
+            if ($('#banksfrm').parents('.ui-dialog-container').length == 0) {
+                var top = $('.response').position().top;
+                $(window).scrollTop(top - 50);
+            }
         }
+    });
+}
+
+function addSpaceToCurrency(value) {
+    var currencySymbol = value.match(/[^\d.]/g)?.join('') || '';
+    var numericValue = value.replace(/[^\d.]/g, '');
+    return currencySymbol + ' ' + numericValue;
+}
+
+function formatCreditLimitUsed(currencySymbol, creditLimitUsed) {
+    var creditLimitUsedWithUnit = currencySymbol + ' ' + creditLimitUsed;
+    // Add .00 if no decimals are present
+    if (!creditLimitUsed.includes('.')) {
+        creditLimitUsedWithUnit += '.00';
+    }
+    return creditLimitUsedWithUnit;
+}
+
+
 
 
 	function getAllowanceValidityLink(bankName, bankInstacneIndex){

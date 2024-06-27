@@ -245,7 +245,7 @@
 	<alepo-core:div class="col-lg  col-md col-sm">
 		<alepo-core:div class="customer360card usagebalanceCard pb-2" id="block4">
 			<div class="customer-card-header ">
-					<h4 ><liferay-ui:message key="USAGAE_BALANCE_SECTION"/> </h4>	
+					<h4 ><liferay-ui:message key="SUBSCRIPTION"/> </h4>
 					<div id="usagebalancemenu" class="onclick-Menu" >
 					<liferay-ui:icon-menu id="usagebalancemenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
 						<c:if test="${cusPojo.subscriber.state ne 'FINALIZED' }">
@@ -308,19 +308,19 @@
 					</liferay-ui:icon-menu>
 					</div>	
 			</div>
-			<div class="usage-card-body pb-4">
+			<div class="usage-card-body py-2">
 				<alepo-core:div class="row py-2 nowrap" dependson="subscriptionIdentifier" id="block3_subscriptionIdentifier">
 						<div class="col-lg-6 col-md-6 col-xs-6 pt-3">
-						<label class="ml-4"><liferay-ui:message key="SUBSCRIPTION_IDENTIFIER" /></label>
+						<label class="mr-5 float-right"><liferay-ui:message key="SUBSCRIPTION_IDENTIFIER" /></label>
 						</div>
 						<div class="col-lg-6 col-md-6 col-xs-6 identifier">
 							<div class="row"> 
-							<select name="block3_identifier" id="block3_identifier" style="width:65%">
+							<select name="block3_identifier" id="block3_identifier" style="width:40%">
 		    					<c:forEach items="${sInfo.blocks}" var="block"> 
 									<option value="${block.indentifier}-${block.iType}">
-										<c:if test="${not empty block.indentifier }" > 
-											${block.indentifier} - ${block.iType}
-										</c:if> 
+										<c:if test="${not empty block.indentifier }" >
+											${block.indentifier} - ${fn:toUpperCase(block.iType)}
+										</c:if>
 									</option>
 								</c:forEach>
 		  					</select>

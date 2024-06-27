@@ -76,7 +76,7 @@ hr{
 			</c:choose>
 		</div>
 	</alepo-core:div>
-
+    <div class="qk-line"></div>
 	<c:if test="${isActive eq 'true'}">
 		<alepo-core:div class="row qk-row" dependson="freeze">
 			<div class="col-lg-12">
@@ -145,6 +145,7 @@ hr{
 			</div>
 		</alepo-core:div>
 	</c:if>
+	<div class="qk-line"></div>
 	<alepo-core:div class="row qk-row" dependson="changeProduct" >
 		<div class="col-lg-12">
 			<a href="javascript:;;" class="quickLinkChangeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<%=changePlanURL%>',600,420);  return false;	">

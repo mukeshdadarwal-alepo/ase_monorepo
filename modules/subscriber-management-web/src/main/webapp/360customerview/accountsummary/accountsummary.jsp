@@ -11,6 +11,12 @@ function openDeletePopupLink() {
 	modalPopup('Delete User', '<%=openDeletePopup.toString() %>','440','310');
 }
 </script>
+
+<style type="text/css">
+.aleposewrapper .fa-solid.fa-pen-to-square{
+    font-size: 13px !important;
+}
+</style>
 <form id="alepo-acountSummary-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 
 
