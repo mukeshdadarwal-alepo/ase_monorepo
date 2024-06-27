@@ -86,8 +86,9 @@
 	</fnrender>
 	
 	<actionHTML>
-    	<alepo-core:button id="add-button"  onClick="navigateToAddPage();" class="add-button float-right" languageKey="TIEREDTARIFFPOLICY_ADD" dependson="add-tieredtariffpolicy-button"/>
-	    <alepo-core:button id="oTableTieredTariffPolicy_delete-button"  languageKey="TIEREDTARIFFPOLICY_DELETE" class="delete-button float-right" onClick="deleteTieredTariffPolicy();" style="display: none;" />
+    	<alepo-core:button id="add-button"  onClick="navigateToAddPage();" class="add-button float-right" languageKey="TIEREDTARIFFPOLICY_ADD"  iconClass="fa-solid fa-plus btn-icon" dependson="add-tieredtariffpolicy-button"/>
+	    <alepo-core:button id="oTableTieredTariffPolicy_delete-button"  languageKey="TIEREDTARIFFPOLICY_DELETE" class="delete-button float-right" iconClass="fa-regular fa-trash-can btn-icon" onClick="deleteTieredTariffPolicy();" style="display: none;" />
+		</button>
     </actionHTML>
 		
 </alepo-datatable:datatable>

@@ -154,13 +154,17 @@
 						
 	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 	<%	if(recordId == 0L){ %>
-		<alepo-core:submit id="save-button"  languageKey="SAVE" dependson="save-tieredtariff-button"/>
-		<input id="reset-button" type="button" value="<liferay-ui:message key="RESET" />"  onclick="resetForm('alepo-tieredtariff-fm');" />
+		<alepo-core:submit id="save-button"  languageKey="SAVE" dependson="save-tieredtariff-button" iconClass="fa-solid fa-plus btn-icon"/>
+		<button type="button" id="reset-button" onclick="resetForm('alepo-tieredtariff-fm');">
+          <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+        </button>
 	<%	} 
 	else {%>
-		<alepo-core:submit id="save-button"  languageKey="UPDATE" dependson="update-tieredtariff-button"/>
+		<alepo-core:submit id="save-button"  languageKey="UPDATE" dependson="update-tieredtariff-button" iconClass="fa-solid fa-pencil btn-icon"/>
 	<%} %>
-		<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
+		<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);">
+          <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+        </button>
 	</alepo-core:div>
 </form>
 </alepo-core:div>

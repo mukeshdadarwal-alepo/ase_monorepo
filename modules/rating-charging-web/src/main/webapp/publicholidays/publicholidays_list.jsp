@@ -76,9 +76,9 @@
 	
 	<actionHTML>
 		<%if(mode.equals("form")){%>
-			<alepo-core:button id="add-button" class="add-button float-right" languageKey="PUBLICHOLIDAY_ADD" onClick="addPublicHolidays();" disabled="disabled" dependson="add-publicholidays-button"/>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="PUBLICHOLIDAY_ADD" onClick="addPublicHolidays();" disabled="disabled" dependson="add-publicholidays-button" iconClass="fa-solid fa-plus btn-icon"/>
 		<%}else{ %>
-			<alepo-core:button id="add-button" class="add-button float-right" languageKey="PUBLICHOLIDAY_ADD" onClick="addPublicHolidays();" dependson="add-publicholidays-button"/>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="PUBLICHOLIDAY_ADD" onClick="addPublicHolidays();" dependson="add-publicholidays-button" iconClass="fa-solid fa-plus btn-icon"/>
 		<%}%>
 	</actionHTML>
 	

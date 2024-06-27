@@ -64,7 +64,7 @@
 		var tieredTariffPolicyIndex = document.getElementById('tieredTariffPolicyIndex').value;
 		renderURL = renderURL +'&recordId=' +tieredTariffPolicyIndex;
 		renderURL = renderURL.replace("recId_value", recId);
-		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="DETAILS"/>\',\'' + renderURL + '\',\'450\',\'450\')"';
+		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="DETAILS"/>\',\'' + renderURL + '\',\'550\',\'500\')"';
 		return "<a href='javascript:;;' "+return_url +">"+ tier+ "</a>";
 	}
    
@@ -73,7 +73,7 @@
 		var tieredTariffPolicyIndex = document.getElementById('tieredTariffPolicyIndex').value;
 		var url = "<%= addURL %>";
 		url = url +'&recordId=' +tieredTariffPolicyIndex;
-		modalPopup('<liferay-ui:message key="ADD_TIER"/>',url,'450','450');
+		modalPopup('<liferay-ui:message key="ADD_TIER"/>',url,'550','500');
 	}
 	
 	function getAppFilterForTieredTariff(formId, data){
@@ -127,9 +127,9 @@
 	
 	<actionHTML>
     	<%if(mode.equals("form")){%>
-			<alepo-core:button id="add-button" class="add-button float-right" languageKey="TIEREDTARIFF_ADD_TIERED_TARRIF" onClick="addRecIdtoUrl();" disabled="disabled"/>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="TIEREDTARIFF_ADD_TIERED_TARRIF" iconClass="fa-solid fa-plus btn-icon" onClick="addRecIdtoUrl();" disabled="disabled"/>
 		<%}else{ %>
-			<alepo-core:button id="add-button" class="add-button float-right" languageKey="TIEREDTARIFF_ADD_TIERED_TARRIF" onClick="addRecIdtoUrl();"/>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="TIEREDTARIFF_ADD_TIERED_TARRIF" iconClass="fa-solid fa-plus btn-icon" onClick="addRecIdtoUrl();"/>
 		<%}%>
     </actionHTML>
 		

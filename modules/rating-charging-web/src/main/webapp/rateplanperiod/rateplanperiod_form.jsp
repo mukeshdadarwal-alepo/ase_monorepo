@@ -586,9 +586,9 @@
 					<alepo-core:div class="col-md-3 px-5 pt-3">
 						<input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/>
 						<br/>
-						<input id="add-button" type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;&gt;" class="btn-add btn btn-secondary " to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><br/>
+						<input id="add-button" type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;&gt;" class="btn-add" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><br/>
 						<br/>
-						<input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove delete-button btn-secondary " to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
+						<input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove delete-button" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
 					</alepo-core:div>
 					<alepo-core:div class="col-md-4 pb-2" dependson="banksToDeduct">
 						<b><alepo-core:message key="Selected Banks"/></b>
@@ -705,9 +705,10 @@
 		</fieldset>
 
 	    <div class="actions alepo-card-footer p-3 mx-2">
-			<input id="save-button" type="submit" value="<liferay-ui:message key="SAVE" />" onclick="return frmSubmitCheck(); chkSelectedBanksRPP();"/>
-	 		<alepo-core:button id="reset-button" languageKey="RESET" onclick="resetForm('alepo-rateplanperiod-fm');" />
-			<alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" onclick="Liferay.Popup.close(this);" /> 
+			<button id="save-button" type="submit" onclick="return frmSubmitCheck(); chkSelectedBanksRPP();"><i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="SAVE" />
+			</button>
+	 		<alepo-core:button id="reset-button" languageKey="RESET" onclick="resetForm('alepo-rateplanperiod-fm');" iconClass="fa-solid fa-arrows-rotate btn-outline-icon" />
+			<alepo-core:button id="cancel-button" class="cancel-button" iconClass="fa-solid fa-xmark btn-outline-icon" languageKey="CANCEL" onclick="Liferay.Popup.close(this);" /> 
 		</div>
 </form>
 </alepo-core:div>

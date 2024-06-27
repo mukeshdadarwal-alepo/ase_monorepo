@@ -219,13 +219,14 @@
 	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 		
 	<%	if(recordId == 0L){ %>
-			<alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-tieredtariffpolicy-button" onclick="setUsageAccumulatorvalue()"/>
-			<input id="reset-button" type="button" value="<liferay-ui:message key="RESET" />"  onclick="resetForm('alepo-tieredtariffpolicy-fm');" />
+		<alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-tieredtariffpolicy-button" onclick="setUsageAccumulatorvalue()" iconClass="fa-solid fa-plus btn-icon"/>
+		<button type="button" id="reset-button" onclick="resetForm('alepo-tieredtariffpolicy-fm');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+		</button>
 	<%	} 
 		else {%>
-			<alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-tieredtariffpolicy-button" onclick="setUsageAccumulatorvalue()"/>
+			<alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-tieredtariffpolicy-button" onclick="setUsageAccumulatorvalue()" iconClass="fa-solid fa-plus btn-icon" />
 		<%} %>
-		<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListpage()"/> 
+		<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListpage()" iconClass="fa-solid fa-xmark btn-outline-icon"/> 
 	</alepo-core:div>
 </form>
 </alepo-core:div>

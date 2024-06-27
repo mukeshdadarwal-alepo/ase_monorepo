@@ -344,7 +344,7 @@ function checkFirstButton()
 			<tr>
 				<td>
 					 <div style="text-align: center;padding-top:20px">
-					 <input type="button" onclick="addtext();" value="Add To List">		
+						<button type="button" onclick="addtext();"><i class="fa-solid fa-plus btn-outline-icon"></i><liferay-ui:message key='ADD_TO_LIST'/></button>
 					 </div>			
 				</td>
 			</tr>

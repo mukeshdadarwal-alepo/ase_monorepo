@@ -70,12 +70,14 @@
             </div>
             <div class="actions alepo-card-footer p-3 mx-2">
                 <%if(recId == null){%>
-                    <alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-cug-button"/>
-                    <input id="reset-button" type="button" value="<liferay-ui:message key="RESET" />" onclick="resetForm('alepo-cug-fm');" />
+                    <alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-cug-button" iconClass="fa-solid fa-plus btn-icon"/>
+                    <button type="button" id="reset-button" onclick="resetForm('alepo-cug-fm');">
+                      <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+                    </button>
                 <%}else{%>
-                    <alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-cug-button"/>
+                    <alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-cug-button" iconClass="fa-solid fa-pencil btn-icon"/>
                 <%}%>
-                    <alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListPage()"/> 
+                <alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListPage()" iconClass="fa-solid fa-xmark btn-outline-icon"/> 
             </div>
         </form>
 </div>

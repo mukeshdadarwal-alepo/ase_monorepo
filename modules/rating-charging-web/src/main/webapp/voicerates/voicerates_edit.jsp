@@ -258,8 +258,9 @@
                     </alepo-core:div>
             </alepo-core:div>
             <div class="actions alepo-card-footer pt-3 mr-0 pr-0">
-               <alepo-core:submit id="save-button" languageKey="UPDATE" onclick="chkSelectedBanksEdit();" dependson="update-voicerates-button"></alepo-core:submit>
-            <input id="cancel-button" class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL"/>" onClick="javascript:Liferay.Popup.close(this);">
+                <alepo-core:submit id="save-button" languageKey="UPDATE" onclick="chkSelectedBanksEdit();" dependson="update-voicerates-button" iconClass="fa-solid fa-pencil btn-icon"></alepo-core:submit>
+                <button type="button" id="cancel-button" class="cancel-button" onclick="javascript:Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+                </button>
             </div>
     </div>
     </form>
