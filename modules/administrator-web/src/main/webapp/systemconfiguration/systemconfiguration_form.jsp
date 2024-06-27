@@ -82,7 +82,7 @@
 
 <div class="container-fluid">
 <form id="alepo-systemconfiguration-form" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-	<div class="row px-4 taglib-search-iterator">
+	<div class="row pl-4 taglib-search-iterator">
 		<div class="col-sm-6 pb-2">
 			<div class="row">
 				<label>	<liferay-ui:message key="SUBSYSTEM_ID"/><font color="red">*</font></label>
@@ -205,7 +205,9 @@
 		<input type="submit" class="save-button" value="<liferay-ui:message key="CLONE"/>" >
 		<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('alepo-systemconfiguration-form');">
 		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
-		<br/><br/><font>Note: Please select different Sub System Id to Clone.</font>
+		<div class="d-flex flex-row mr-auto ml-4">
+            <font>Note: Please select different Sub System Id to Clone.</font>
+        </div>
 		<%}%>
 	</div>
 </form>

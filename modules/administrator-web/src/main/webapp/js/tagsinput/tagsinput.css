@@ -44,13 +44,17 @@
 
 /***************************/
 .simple-tags {
-	border: 1px solid var(--form-border-inactive) !important;
+	border: 2px solid var(--alepo-nav200) !important;
 	box-sizing: border-box;
 	display: -webkit-box;
 	display: flex;
 	flex-wrap: wrap;
 	font-size: inherit;
 	border-radius: 5px
+}
+
+.moon .simple-tags {
+	border: 2px solid var(--alepo-dark950) !important;
 }
 
 .simple-tags>ul {

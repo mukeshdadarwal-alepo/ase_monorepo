@@ -33,13 +33,13 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 <script type="text/javascript">
 	jQuery(document).ready(function() {
 		oTableAuditTrail = jQuery('#alepo-audittrail-table').DataTable({
-			"sPaginationType": "full_numbers",
+			"sPaginationType": "numbers",
 			"sDom": '<"alptabletop"l>rtip<"alptablebottom">',
 			"autoWidth": false,
 			"order": [[ 1, "asc" ]]
 		});
 		$(".dataTables_paginate paging_full_numbers").addClass("dbtn-group btn-group-toggle");
-		$(".paginate_button").addClass("btn btn-outline-primary btn-sm");
+		$(".paginate_button").addClass("btn btn-primary btn-sm");
 	});
 	function checkCheckbox()
 	{
