@@ -30,11 +30,7 @@ import com.liferay.portal.kernel.util.Validator;
 import com.liferay.portal.model.impl.PortletImpl;
 
 import java.net.URLDecoder;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.Map.Entry;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -71,7 +67,6 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
     protected static String ipConstant = "[ip]";
     protected static String aipConstant = "[aip]";
     protected static String cfConstant = "[cf]";
-
 
     public DataTableTag()
     {
@@ -551,10 +546,9 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         }
         out.append("</div><br/><br/>");
         out.append("<div class=\"alepo-card-footer px-3 pt-3\">");
-        out.append(String.format("<input id='search-button' class='search-button' TYPE='submit' value='" + getLanguageValue("SEARCH_BUTTON")
-                + "' onclick='%s.draw(true);return false;'/> ", tableIdentifier));
+        out.append(String.format("<button type='submit' id='search-button' class='search-button' onclick='%s.draw(true);return false;'><i class=\"fa-solid fa-magnifying-glass btn-icon\"></i> " + getLanguageValue("SEARCH_BUTTON") + "</button>", tableIdentifier));
         out.append(
-                String.format("<input class='reset-button' TYPE='button'  value='" + getLanguageValue("RESET") + "' onclick='doReset(%s,\"%s\");'/>",
+                String.format("<button type='button' class='reset-button' onclick='doReset(%s,\"%s\");'><i class=\"fa-solid fa-arrows-rotate btn-outline-icon\"></i> " + getLanguageValue("RESET") + "</button>",
                         tableIdentifier, searchFormId, tableIdentifier));
         out.append("</div>");
         // if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))
@@ -749,11 +743,12 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         out.append("'fnFormatNumber': function ( iIn ) {return iIn + '';},");
         // Buttons can be added here, as per requirement in futture
         // out.append("'buttons': [ 'copy', 'excel', 'pdf', 'colvis'],");
-        out.append("'buttons': [" + "{extend:'excel',text:'Excel',titleAttr:'Excel'}");
+        out.append("'buttons': [" +
+                "{extend:'excel', text:'<i class=\"fa-solid fa-file-excel gear-icon\"></i>', titleAttr:'Excel'}");
         if (showSearchColumnPreferences() == true)
         {
             out.append(
-                    ",{extend:'colvis',text:'Columns',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"
+                    ",{extend:'colvis',text:'<i class=\"fa-solid fa-gear gear-icon\"></i>',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"
                             + tableId + "', '" + themeDisplay.getPortletDisplay().getId() + "'," + themeDisplay.getPlid() + ","
                             + themeDisplay.getUserId() + " , '" + getSearchColumns().replaceAll("\\p{Cc}", "").strip() + "','"
                             + GetterUtil.getString(preferenceSearchConditions(), StringPool.BLANK) + "')}}");
@@ -984,7 +979,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
             String currentColumnName = getColumnNameByIndex(i);
             if (columnNameKey.equalsIgnoreCase("null") || columnNameKey.equalsIgnoreCase("details"))
             {
-                outText.append("{'className':'dt-control','orderable':false,'data':null,'defaultContent':''} ");
+                outText.append("{'className':'dt-control','orderable':false,'data':null,'defaultContent':'<i class=\"fa-solid fa-angle-down\"></i>'} ");
             }
             else if (columnNameKey.equalsIgnoreCase("checkBox"))
             {
@@ -996,7 +991,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 {
                     fnRenderString = ", \"render\": function ( data, type, row ) { " + fnRenderFunctions.get(StringPool.BLANK + i) + " }";
                 }
-                outText.append(String.format("{ 'orderable': false, 'data': null, 'defaultContent': '' %s} ", fnRenderString));
+                outText.append(String.format("{ 'className':'chkbx-width','orderable': false, 'data': null, 'defaultContent': '' %s} ", fnRenderString));
             }
             else if (columnNameKey.startsWith("[eval]"))
             {
@@ -1029,7 +1024,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 else if (i == linkColumnIndex && fnRenderString.equals(StringPool.BLANK) && isShowUpdateLink())
                 {
                     fnRenderString = ", \"render\": function (  data, type, row ) { return '<a href=\"#\" onclick=\"javascript:return " + portletId
-                            + "updateRecord(\\''+row['" + deleteItemColumnName + "']+'\\');\"><i class=\"fa-solid fa-pen pr-1\"></i> '+row['"
+                            + "updateRecord(\\''+row['" + deleteItemColumnName + "']+'\\');\">'+row['"
                             + getColumnNameByIndex(linkColumnIndex) + "']+'</a>' }";
                 }
                 else if (fnRenderString.equals(StringPool.BLANK) && columnNameKey.startsWith(dtConstant))
@@ -1260,24 +1255,24 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         String exportButtonHTML = StringPool.BLANK;
         if (Boolean.valueOf(addVisible))
         {
-            addButtonHTML = "<span " + getDisplay(tableIdentifier + "-" + "addbutton") + "><input id=\"add-button\" class=\"add-button float-right "
+            addButtonHTML = "<span " + getDisplay(tableIdentifier + "-" + "addbutton") + "><button type='button' id=\"add-button\" class=\"add-button float-right "
                     + formId + "_addbutton\" onclick=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getId()
-                    + "addRecord()\" type=\"button\" value=\"" + getLanguageValue(languageKeyPrefix + "_ADD") + "\" /></span>";
+                    + "addRecord()\"><i class=\"fa-solid fa-plus btn-icon\"></i> " + getLanguageValue(languageKeyPrefix + "_ADD") + "</button></span>";
         }
         if (!StringUtils.isEmpty(enableImportExport))
         {
-            importButtonHTML = "<input id=\"import-button\" class=\"import-button float-right \" type=\"button\" value=\""
-                    + getLanguageValue("IMPORT") + "\" onClick=\"javascript:openPopUpForImport('" + enableImportExport + "','" + getImportURL() + "',"
-                    + tableIdentifier + ",'#" + formId + "','','json');\"  />";
-            exportButtonHTML = "<input id=\"export-button\" class=\"export-button float-right \" type=\"button\" value=\""
-                    + getLanguageValue("EXPORT") + "\" onClick=\"javascript:confirmExport('delmultiple','" + getExportURL() + "'," + tableIdentifier
-                    + ",'#" + formId + "','','json');\" style=\"display: none;\"  />";
+            importButtonHTML = "<button type='button' id=\"import-button\" class=\"import-button float-right\" onClick=\"javascript:openPopUpForImport('" + enableImportExport + "','" + getImportURL() + "',"
+                    + tableIdentifier + ",'#" + formId + "','','json');\"><i class=\"fa-solid fa-file-import btn-icon\"></i> "
+                    + getLanguageValue("IMPORT") + "</button>";
+            exportButtonHTML = "<button type='button' id=\"export-button\"  style=\"display: none;\" class=\"export-button float-right\" onClick=\"javascript:confirmExport('delmultiple','" + getExportURL() + "'," + tableIdentifier
+                    + ",'#" + formId + "','','json');\"><i class=\"fa-solid fa-file-export btn-icon\"></i> "
+                    + getLanguageValue("EXPORT") + "</button>";
         }
         if (Boolean.valueOf(deleteVisible))
         {
-            deleteButtonHTML = "<input id=\"" + tableIdentifier + "_delete-button\" class=\"delete-button float-right \" type=\"button\" value=\""
-                    + getLanguageValue(languageKeyPrefix + "_DELETE") + "\" onClick=\"javascript:confirmDelRecords('delmultiple','" + deleteURL + "',"
-                    + tableIdentifier + ",'#" + formId + "','','json');\" style=\"display: none;\" />";
+            deleteButtonHTML = "<button type='button' id=\"" + tableIdentifier + "_delete-button\" class=\"delete-button float-right\" style=\"display: none;\" onClick=\"javascript:confirmDelRecords('delmultiple','" + deleteURL + "',"
+                    + tableIdentifier + ",'#" + formId + "','','json');\"><i class=\"fa-regular fa-trash-can btn-icon\"></i> "
+                    + getLanguageValue(languageKeyPrefix + "_DELETE") + "</button>";
         }
         // if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))
         // {
