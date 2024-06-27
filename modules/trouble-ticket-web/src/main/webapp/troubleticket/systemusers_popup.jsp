@@ -39,7 +39,7 @@ jQuery(document).ready(function() {
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hiddenColumnsIndex="0,2" addVisible="false" >
 	<fnrender columnIndex="1"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['USERID'] + "\',\'" + row['SCREENNAME'] +"\');\">" + "<i class=\"fa-solid fa-pen pr-1\"></i>" +  row['SCREENNAME'] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['USERID'] + "\',\'" + row['SCREENNAME'] +"\');\">" + row['SCREENNAME'] + "</a>";
 	</fnrender>
 </alepo-datatable:datatable>
 </div>
