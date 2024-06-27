@@ -107,15 +107,15 @@ public final class ServiceFacade
     private static final String PURCHASE_SERVICE = "purchaseService";
     private String operation = StringPool.BLANK;
     private static final List<String> ADD_OPERATION_LIST = Arrays.asList(PipelineOperationsConstants.ADDSUBSCRIBER,
-            /**
-             * The currency format pattern used for formatting monetary values. This field
-             * holds the DecimalFormat initialized with the pattern specified in the
-             * application's configuration, which is used throughout the ServiceFacade to
-             * ensure consistent currency formatting.
-             *
-             * @AIGeneratedComment.
-             */
             PipelineOperationsConstants.ADDSUBSCRIBERMIGRATION);
+    /**
+     * The currency format pattern used for formatting monetary values. This field holds
+     * the DecimalFormat initialized with the pattern specified in the application's
+     * configuration, which is used throughout the ServiceFacade to ensure consistent
+     * currency formatting.
+     *
+     * @AIGeneratedComment.
+     */
     private DecimalFormat currencyFormat = new DecimalFormat(ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf").get("currencyFormat"));
 
 

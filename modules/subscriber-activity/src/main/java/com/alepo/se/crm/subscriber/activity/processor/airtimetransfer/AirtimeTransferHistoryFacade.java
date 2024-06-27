@@ -53,6 +53,7 @@ public class AirtimeTransferHistoryFacade
 {
 
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
+    protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     /**
      * A protected DecimalFormat instance initialized with the currency format specified
      * in the constants map. This formatter is used throughout the class to ensure
@@ -60,7 +61,6 @@ public class AirtimeTransferHistoryFacade
      *
      * @AIGeneratedComment.
      */
-    protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     protected DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
     protected String currencySymbol = constantsMap.get("CurrencySymbol");
     private static final int AIRTIME_B2B = 0;

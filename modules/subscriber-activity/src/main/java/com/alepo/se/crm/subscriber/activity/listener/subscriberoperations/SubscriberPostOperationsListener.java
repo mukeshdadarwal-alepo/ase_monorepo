@@ -37,13 +37,13 @@ import org.osgi.service.component.annotations.Reference;
 public class SubscriberPostOperationsListener implements DelegatePostOperationListener
 {
 
+    private static Log logger = LogFactoryUtil.getLog(SubscriberPostOperationsListener.class);
     /**
      * A thread-safe counter used to generate unique integers across multiple threads. The
      * counter is initialized with a starting value of 1.
      *
      * @AIGeneratedComment.
      */
-    private static Log logger = LogFactoryUtil.getLog(SubscriberPostOperationsListener.class);
     private final static AtomicInteger integer = new AtomicInteger(1);
     private static ExecutorService executor = Executors.newFixedThreadPool(5,
             thread -> new Thread(thread, Thread.currentThread().getName() + "-SubscriberPostOperationsListener-Thread-" + integer.getAndIncrement()));
@@ -51,7 +51,6 @@ public class SubscriberPostOperationsListener implements DelegatePostOperationLi
     private DelegateHandlerService _delegateHandlerService;
 
 
-    @Activate
     /**
      * Activates the component within the OSGi bundle context. This method is called when
      * the OSGi framework starts the component. It is responsible for any initialization
@@ -62,6 +61,7 @@ public class SubscriberPostOperationsListener implements DelegatePostOperationLi
      *
      * @AIGeneratedComment.
      */
+    @Activate
     @Modified
     protected void activate(BundleContext bundleContext)
     {

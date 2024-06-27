@@ -49,10 +49,13 @@ import org.json.simple.parser.ParseException;
 public class RefillHistoryLogProcessor extends RequestProcessorAbstract
 {
 
-    // A static instance of JSONParser to be used for parsing JSON objects throughout the
-    // class.
-    // @AIGeneratedComment.
     private static final Log logger = LogFactoryUtil.getLog(RefillHistoryLogProcessor.class);
+    /**
+     * A static instance of JSONParser to be used for parsing JSON objects throughout the
+     * class.
+     * 
+     * @AIGeneratedComment.
+     */
     private static final JSONParser parser = new JSONParser();
 
 

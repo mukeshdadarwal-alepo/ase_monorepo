@@ -30,6 +30,7 @@ import org.apache.commons.lang.StringUtils;
 public final class BillingServiceClient
 {
 
+    private static BillingWebService serviceInstance = null;
     /**
      * Static instance of AlepoBillingWebServiceLocator to locate the billing web service.
      *
@@ -38,7 +39,6 @@ public final class BillingServiceClient
      *
      * @AIGeneratedComment.
      */
-    private static BillingWebService serviceInstance = null;
     private static AlepoBillingWebServiceLocator locator = new AlepoBillingWebServiceLocator();
     private static Log logger = LogFactoryUtil.getLog(BillingServiceClient.class);
 

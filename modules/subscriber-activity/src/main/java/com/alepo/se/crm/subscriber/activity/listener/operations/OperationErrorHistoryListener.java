@@ -43,7 +43,6 @@ public class OperationErrorHistoryListener implements DelegatePostOperationListe
     private DelegateHandlerService _delegateHandlerService;
 
 
-    @Activate
     /**
      * Activates the component in the OSGi bundle context. This method is typically called
      * when the component is starting up and is responsible for any initialization logic.
@@ -53,6 +52,7 @@ public class OperationErrorHistoryListener implements DelegatePostOperationListe
      *
      * @AIGeneratedComment.
      */
+    @Activate
     @Modified
     protected void activate(BundleContext bundleContext)
     {

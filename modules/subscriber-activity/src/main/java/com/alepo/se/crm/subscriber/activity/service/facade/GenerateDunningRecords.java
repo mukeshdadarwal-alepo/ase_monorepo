@@ -49,8 +49,8 @@ public final class GenerateDunningRecords
      *
      * @AIGeneratedComment.
      */
-    static String ASE_HOME = System.getProperty("catalina.base");
     public Set<String> subscribersSet = new HashSet<String>();
+    static String ASE_HOME = System.getProperty("catalina.base");
 
 
     /**

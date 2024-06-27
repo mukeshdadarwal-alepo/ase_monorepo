@@ -54,8 +54,8 @@ public class SubscriberTagThread extends Thread
      *
      * @AIGeneratedComment.
      */
-    private static final Log logger = LogFactoryUtil.getLog(SubscriberTagThread.class);
     private AtomicInteger subscribersUpdated = new AtomicInteger(0);
+    private static final Log logger = LogFactoryUtil.getLog(SubscriberTagThread.class);
     DelegateContext context;
 
 

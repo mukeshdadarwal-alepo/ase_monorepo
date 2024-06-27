@@ -49,7 +49,6 @@ public class FetchSubscriberAndSubscriberDetailsProcessor extends RequestProcess
     }
 
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
     /**
      * Processes the delegate request using the provided context. This method acts as the
      * main entry point for processing requests in the
@@ -62,6 +61,7 @@ public class FetchSubscriberAndSubscriberDetailsProcessor extends RequestProcess
      *
      * @AIGeneratedComment.
      */
+    @SuppressWarnings({"unchecked", "rawtypes"})
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {

@@ -17,7 +17,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.io.File;
 
 
-@SuppressWarnings("serial")
 /**
  * The GenerateAirTimeReverseInvoicePreProcessor class processes airtime transaction
  * requests to generate reverse invoices.
@@ -30,6 +29,7 @@ import java.io.File;
  *
  * @author jitendra.jaware
  */
+@SuppressWarnings("serial")
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateAirTimeReverseInvoicePreProcessor extends RequestProcessorAbstract
 {

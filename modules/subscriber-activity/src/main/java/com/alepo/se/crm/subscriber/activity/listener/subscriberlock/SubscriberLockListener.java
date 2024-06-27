@@ -63,7 +63,6 @@ public class SubscriberLockListener implements DelegatePostOperationListener
     private DelegateHandlerService _delegateHandlerService;
 
 
-    @Activate
     /**
      * Activates the component within a given bundle context. This method is called when
      * the OSGi framework starts the component, allowing it to perform any necessary
@@ -73,6 +72,7 @@ public class SubscriberLockListener implements DelegatePostOperationListener
      *
      * @AIGeneratedComment.
      */
+    @Activate
     @Modified
     protected void activate(BundleContext bundleContext)
     {

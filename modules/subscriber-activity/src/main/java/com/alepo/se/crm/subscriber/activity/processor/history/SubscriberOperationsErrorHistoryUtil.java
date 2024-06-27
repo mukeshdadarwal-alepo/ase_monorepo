@@ -38,6 +38,7 @@ import org.apache.log4j.MDC;
 public class SubscriberOperationsErrorHistoryUtil implements Runnable
 {
 
+    private static Log logger_ = LogFactoryUtil.getLog(SubscriberOperationsErrorHistoryUtil.class);
     /**
      * A DelegateContext object to maintain the context of delegate operations.
      *
@@ -46,7 +47,7 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
      *
      * @AIGeneratedComment.
      */
-    private static Log logger_ = LogFactoryUtil.getLog(SubscriberOperationsErrorHistoryUtil.class);
+    private DelegateContext ctx = new DelegateContext();
     /**
      * A DelegateResponse object to hold the response details for delegate operations.
      *
@@ -55,10 +56,8 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
      *
      * @AIGeneratedComment.
      */
-    private DelegateContext ctx = new DelegateContext();
     private DelegateResponse response = new DelegateResponse();
     private UserThreadObject userThreadObject;
-    //
     private String subscriberIndex;
     private String subscriberId;
     private String requestId;

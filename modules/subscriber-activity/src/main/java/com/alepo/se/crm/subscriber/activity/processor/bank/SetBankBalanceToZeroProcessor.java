@@ -51,7 +51,6 @@ public class SetBankBalanceToZeroProcessor extends RequestProcessorAbstract
     }
 
 
-    @SuppressWarnings("unchecked")
     /**
      * Processes incoming requests and returns a response. This method acts as a central
      * point for handling all types of requests within the SetBankBalanceToZeroProcessor.
@@ -63,6 +62,7 @@ public class SetBankBalanceToZeroProcessor extends RequestProcessorAbstract
      *
      * @AIGeneratedComment.
      */
+    @SuppressWarnings("unchecked")
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

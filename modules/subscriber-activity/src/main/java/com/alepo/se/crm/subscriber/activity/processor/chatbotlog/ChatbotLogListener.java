@@ -45,7 +45,6 @@ public class ChatbotLogListener implements DelegatePostOperationListener
     private DelegateHandlerService _delegateHandlerService;
 
 
-    @Activate
     /**
      * Activates the component within the OSGi bundle context. This method is called when
      * the OSGi framework starts the component. It can be used to perform initialization
@@ -55,6 +54,7 @@ public class ChatbotLogListener implements DelegatePostOperationListener
      *
      * @AIGeneratedComment.
      */
+    @Activate
     @Modified
     protected void activate(BundleContext bundleContext)
     {

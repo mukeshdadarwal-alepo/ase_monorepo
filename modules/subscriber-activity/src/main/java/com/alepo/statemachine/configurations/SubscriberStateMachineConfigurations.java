@@ -57,7 +57,6 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
     }
 
 
-    @Activate
     /**
      * Loads all system configurations required for operation. This method is responsible
      * for initializing and loading various configurations that are essential for the
@@ -67,6 +66,7 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
      *
      * @AIGeneratedComment.
      */
+    @Activate
     @Override
     public void loadConfigurations() throws Exception
     {

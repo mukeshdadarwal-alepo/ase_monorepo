@@ -178,14 +178,14 @@ public final class BatchInvoiceSender
         boolean smsSent = false;
         Object eventName = emailEvent_;
         try
-        /**
-         * The formatter is used to format dates in the standard 'yyyy-MM-dd' format. This
-         * is typically used for converting Date objects into a consistent string format
-         * for display or storage purposes.
-         *
-         * @AIGeneratedComment.
-         */
         {
+            /**
+             * The formatter is used to format dates in the standard 'yyyy-MM-dd' format.
+             * This is typically used for converting Date objects into a consistent string
+             * format for display or storage purposes.
+             *
+             * @AIGeneratedComment.
+             */
             final SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
             TriggerResponse[] respArray = new TriggerResponse[1];
             TriggerRequest[] request = new TriggerRequest[1];

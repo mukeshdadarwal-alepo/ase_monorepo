@@ -44,8 +44,8 @@ public class PaymentPromotionHelper
      *
      * @AIGeneratedComment.
      */
-    protected String currencySymbol = constantsMap.get("CurrencySymbol");
     protected DecimalFormat decimalFormat = new DecimalFormat(constantsMap.get("currencyFormat"));
+    protected String currencySymbol = constantsMap.get("CurrencySymbol");
 
 
     /**

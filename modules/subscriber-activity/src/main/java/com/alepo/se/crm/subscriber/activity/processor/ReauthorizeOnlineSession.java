@@ -211,16 +211,16 @@ public class ReauthorizeOnlineSession extends RequestProcessorAbstract
                 logger.error("Failed to process requthorization request" + e.getMessage());
             }
         }
-        /**
-         * The ReauthorizeSessionAsyncThreadFactory is a private static class implementing
-         * the ThreadFactory interface. It provides a means to create new threads for
-         * handling asynchronous session reauthorization.
-         *
-         * @AIGeneratedComment.
-         *
-         * @author jitendra.jaware
-         */
     }
+    /**
+     * The ReauthorizeSessionAsyncThreadFactory is a private static class implementing the
+     * ThreadFactory interface. It provides a means to create new threads for handling
+     * asynchronous session reauthorization.
+     *
+     * @AIGeneratedComment.
+     *
+     * @author jitendra.jaware
+     */
     private static class ReauthorizeSessionAsyncThreadFactory implements ThreadFactory
     {
 

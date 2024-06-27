@@ -58,7 +58,6 @@ public class FetchSubscriberHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
-    // Override the processRequest method of the parent class
     /**
      * Processes the incoming request to fetch subscriber hierarchy information. This
      * method acts as a controller that orchestrates the retrieval of user hierarchy data
@@ -87,7 +86,6 @@ public class FetchSubscriberHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
-    // Function to get the User hierarchy. It takes in two parameters - A DelegateContext
     /**
      * Retrieves the user hierarchy based on the context provided and sets it to the
      * delegate response. This method queries the system for the hierarchy information and
@@ -103,7 +101,6 @@ public class FetchSubscriberHierarchyProcessor extends RequestProcessorAbstract
      *
      * @AIGeneratedComment.
      */
-    // and DelegateResponse
     private void getUserHierarchy(DelegateContext ctx, DelegateResponse delegateResponse) throws SystemException, JSONException
     {
         if (!ctx.containsKey(SUBSCRIBER_INDEX_KEY))
@@ -145,7 +142,6 @@ public class FetchSubscriberHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
-    // Helper method to create a JSON response from a list of hierarchies and set it on
     /**
      * Constructs a JSON response from the list of SubscriberHierarchy objects. This
      * method takes the hierarchies and converts them into a JSON format, setting the
@@ -158,7 +154,6 @@ public class FetchSubscriberHierarchyProcessor extends RequestProcessorAbstract
      *
      * @AIGeneratedComment.
      */
-    // the delegate response
     private void createJsonResponse(List<SubscriberHierarchy> hierarchies, DelegateResponse delegateResponse)
             throws JSONException, PortalException, SystemException
     {

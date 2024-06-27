@@ -52,6 +52,7 @@ public class GiftCreditHistoryFacade
 {
 
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
+    protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     /**
      * A protected DecimalFormat instance initialized with a currency format pattern from
      * a constants map. This formatter is used to ensure consistent currency formatting
@@ -59,7 +60,6 @@ public class GiftCreditHistoryFacade
      *
      * @AIGeneratedComment.
      */
-    protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     protected DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
     protected String currencySymbol = constantsMap.get("CurrencySymbol");
 

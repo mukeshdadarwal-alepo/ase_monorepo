@@ -79,13 +79,13 @@ public class ServiceOptionsConfigurationPostProcessor extends RequestProcessorAb
                     Map<String, String> tempMap = maps[i];
                     List<ServiceParameters> serviceParamter = ServiceParametersLocalServiceUtil
                             .getAllParameters(Integer.valueOf(tempMap.get("serviceIndex")), Integer.valueOf(tempMap.get("serviceOptionIndex")));
+                    logger_.debug("service parameters:" + serviceParamter);
                     /**
                      * Initializes a new StringBuilder with default capacity. This
                      * instance is used for constructing parameter strings efficiently.
                      *
                      * @AIGeneratedComment.
                      */
-                    logger_.debug("service parameters:" + serviceParamter);
                     final StringBuilder parameter = new StringBuilder();
                     for (ServiceParameters sp : serviceParamter)
                     {

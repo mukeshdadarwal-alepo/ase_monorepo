@@ -62,7 +62,6 @@ public class FetchUserServicesProcessor extends RequestProcessorAbstract
     }
 
 
-    @Override
     /**
      * Processes the incoming request using the provided delegate context. It analyzes the
      * context information and performs the necessary logic to generate a response.
@@ -75,6 +74,7 @@ public class FetchUserServicesProcessor extends RequestProcessorAbstract
      * @AIGeneratedComment.
      */
     @SuppressWarnings("unchecked")
+    @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
@@ -194,6 +194,22 @@ public class FetchUserServicesProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Appends parameters to the given StringBuilder for a bundled inventory operation.
+     * This method processes service parameters, subscriber information, and transaction
+     * index to build a parameter string for inventory bundling.
+     *
+     * @param serviceParameters The service parameters to be processed.
+     * @param users The subscriber information.
+     * @param transactionsIndex The index of the transaction.
+     * @param bundledInventory The StringBuilder to which parameters will be appended.
+     * @param parameterMap A map of additional parameters to include.
+     * @return The updated StringBuilder with appended parameters.
+     * @throws PortalException if a portal-related error occurs.
+     * @throws SystemException if a system-level error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     StringBuilder addParam(ServiceParameters serviceParameters, Subscriber users, String transactionsIndex, StringBuilder bundledInventory,
             Map<String, String> parameterMap) throws PortalException, SystemException
     {

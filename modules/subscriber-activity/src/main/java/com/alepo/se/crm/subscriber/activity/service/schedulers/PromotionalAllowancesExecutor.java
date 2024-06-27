@@ -47,8 +47,8 @@ public class PromotionalAllowancesExecutor implements Runnable
      *
      * @AIGeneratedComment.
      */
-    private static Log logger = LogFactoryUtil.getLog(PromotionalAllowancesExecutor.class);
     private static DateFormat dbDateFormate = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    private static Log logger = LogFactoryUtil.getLog(PromotionalAllowancesExecutor.class);
     private Object userToProcess;
     private Map<String, JSONArray> promotionalServiceOpts;
     private String instancesQuery;

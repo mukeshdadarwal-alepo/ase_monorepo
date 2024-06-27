@@ -38,7 +38,6 @@ public class RollBackListener implements DelegatePostOperationListener
     private DelegateHandlerService _delegateHandlerService;
 
 
-    @Activate
     /**
      * Activates the component within the OSGi BundleContext. This method is typically
      * called when the OSGi framework starts the bundle containing this component. It can
@@ -48,6 +47,7 @@ public class RollBackListener implements DelegatePostOperationListener
      *
      * @AIGeneratedComment.
      */
+    @Activate
     @Modified
     protected void activate(BundleContext bundleContext)
     {

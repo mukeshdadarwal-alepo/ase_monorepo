@@ -45,7 +45,6 @@ public class OperationHistoryListener implements DelegatePostOperationListener
     private DelegateHandlerService _delegateHandlerService;
 
 
-    @Activate
     /**
      * Activates the component within an OSGi bundle context.
      *
@@ -57,6 +56,7 @@ public class OperationHistoryListener implements DelegatePostOperationListener
      *
      * @AIGeneratedComment.
      */
+    @Activate
     @Modified
     protected void activate(BundleContext bundleContext)
     {

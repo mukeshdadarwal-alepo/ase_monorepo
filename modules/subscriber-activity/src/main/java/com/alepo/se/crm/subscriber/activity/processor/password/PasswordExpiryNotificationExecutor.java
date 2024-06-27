@@ -31,6 +31,7 @@ import java.util.List;
 public class PasswordExpiryNotificationExecutor implements Runnable
 {
 
+    private final Log LOGGER = LogFactoryUtil.getLog(this.getClass());
     /**
      * A list to hold subscriber information and their respective password expiry dates.
      *
@@ -40,7 +41,6 @@ public class PasswordExpiryNotificationExecutor implements Runnable
      *
      * @AIGeneratedComment.
      */
-    private final Log LOGGER = LogFactoryUtil.getLog(this.getClass());
     private List<Object[]> subscriberPasswordExpiry = new ArrayList<>();
     /**
      * A formatter for formatting dates in the standard 'yyyy-MM-dd' pattern.
@@ -50,8 +50,8 @@ public class PasswordExpiryNotificationExecutor implements Runnable
      *
      * @AIGeneratedComment.
      */
-    private long validity = 0;
     private SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+    private long validity = 0;
 
 
     /**

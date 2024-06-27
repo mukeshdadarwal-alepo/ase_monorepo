@@ -19,7 +19,6 @@ import java.io.File;
 import org.osgi.service.component.annotations.Component;
 
 
-@SuppressWarnings("serial")
 /**
  * Handles the preprocessing of airtime transfer invoice generation requests.
  *
@@ -32,6 +31,7 @@ import org.osgi.service.component.annotations.Component;
  *
  * @author jitendra.jaware
  */
+@SuppressWarnings("serial")
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateAirTimeTransferInvoicePreProcessor extends RequestProcessorAbstract
 {

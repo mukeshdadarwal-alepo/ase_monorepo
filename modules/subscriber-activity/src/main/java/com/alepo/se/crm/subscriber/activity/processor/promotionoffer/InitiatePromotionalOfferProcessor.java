@@ -62,13 +62,13 @@ import org.json.simple.parser.JSONParser;
 public class InitiatePromotionalOfferProcessor implements Runnable
 {
 
+    private final static Log logger = LogFactoryUtil.getLog(InitiatePromotionalOfferProcessor.class);
     /**
      * An instance of DelegateContext used throughout the processor for carrying
      * context-specific information.
      *
      * @AIGeneratedComment.
      */
-    private final static Log logger = LogFactoryUtil.getLog(InitiatePromotionalOfferProcessor.class);
     private DelegateContext ctx = new DelegateContext();
     private UserThreadObject userThreadObject;
     private String requestId;

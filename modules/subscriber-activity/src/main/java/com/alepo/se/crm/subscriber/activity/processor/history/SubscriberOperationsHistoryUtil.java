@@ -65,13 +65,13 @@ import org.apache.log4j.MDC;
 public class SubscriberOperationsHistoryUtil implements Runnable
 {
 
+    private static Log logger_ = LogFactoryUtil.getLog(SubscriberOperationsHistoryUtil.class)
     /**
      * The DelegateContext object that holds the context for delegate operations. It is
      * initialized to a new instance of DelegateContext by default.
      *
      * @AIGeneratedComment.
      */
-    private static Log logger_ = LogFactoryUtil.getLog(SubscriberOperationsHistoryUtil.class);
     private DelegateContext ctx = new DelegateContext();
     private UserThreadObject userThreadObject;
     //

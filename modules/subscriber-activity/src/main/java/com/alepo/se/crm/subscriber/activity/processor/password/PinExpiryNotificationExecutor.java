@@ -32,13 +32,13 @@ import java.util.List;
 public class PinExpiryNotificationExecutor implements Runnable
 {
 
+    private final Log LOGGER = LogFactoryUtil.getLog(this.getClass());
     /**
      * Stores the subscriber PIN expiry data. This list holds arrays of objects containing
      * subscriber details and their respective PIN expiry dates.
      *
      * @AIGeneratedComment.
      */
-    private final Log LOGGER = LogFactoryUtil.getLog(this.getClass());
     private List<Object[]> subscriberPinExpiry = new ArrayList<>();
     /**
      * Formatter for parsing dates in the 'yyyy-MM-dd' pattern. This formatter is used to
@@ -46,8 +46,8 @@ public class PinExpiryNotificationExecutor implements Runnable
      *
      * @AIGeneratedComment.
      */
-    private long validity = 0;
     private SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+    private long validity = 0;
 
 
     /**

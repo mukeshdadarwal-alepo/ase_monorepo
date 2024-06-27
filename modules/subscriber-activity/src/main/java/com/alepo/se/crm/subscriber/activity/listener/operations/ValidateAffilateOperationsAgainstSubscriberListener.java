@@ -46,7 +46,6 @@ public class ValidateAffilateOperationsAgainstSubscriberListener implements Dele
     private DelegateHandlerService _delegateHandlerService;
 
 
-    @Activate
     /**
      * Activates this component with the given bundle context in the OSGi environment.
      * This method is typically called when the OSGi bundle containing this component is
@@ -57,6 +56,7 @@ public class ValidateAffilateOperationsAgainstSubscriberListener implements Dele
      *
      * @AIGeneratedComment.
      */
+    @Activate
     @Modified
     protected void activate(BundleContext bundleContext)
     {

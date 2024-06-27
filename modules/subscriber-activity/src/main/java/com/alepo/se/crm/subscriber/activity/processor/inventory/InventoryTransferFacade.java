@@ -74,6 +74,7 @@ import java.util.concurrent.TimeUnit;
 public class InventoryTransferFacade
 {
 
+    private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
     /**
      * A private map to track the status of various inventory items. This map is used to
      * store and quickly retrieve the status information associated with inventory items,
@@ -81,8 +82,8 @@ public class InventoryTransferFacade
      *
      * @AIGeneratedComment.
      */
-    private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
     private Map<String, String> statusMap = new HashMap<String, String>();
+    protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     /**
      * The DecimalFormat instance for formatting currency values according to the
      * specified format. This protected member variable is initialized with a currency
@@ -91,7 +92,6 @@ public class InventoryTransferFacade
      *
      * @AIGeneratedComment.
      */
-    protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     protected DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
     private static final String inventoryLockInsert = "insert into inventoryLockRecords values ";
     private static final String inventoryLockDelete = "delete from inventoryLockRecords where inventoryIndex in (";

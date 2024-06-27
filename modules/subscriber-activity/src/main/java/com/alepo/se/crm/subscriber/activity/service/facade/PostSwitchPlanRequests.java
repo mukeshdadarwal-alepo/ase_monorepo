@@ -120,6 +120,7 @@ public final class PostSwitchPlanRequests
                      *
                      * @AIGeneratedComment.
                      */
+                    final Integer offset = new Integer(i);
                     /**
                      * Initializes the maximum number of results to fetch with the given
                      * count. This final variable is set to ensure immutability once it is
@@ -127,7 +128,6 @@ public final class PostSwitchPlanRequests
                      *
                      * @AIGeneratedComment.
                      */
-                    final Integer offset = new Integer(i);
                     final Integer maxResults = new Integer(count);
                     fetchSubscribers(queryId, ffmJobName, offset, maxResults);
                 }
