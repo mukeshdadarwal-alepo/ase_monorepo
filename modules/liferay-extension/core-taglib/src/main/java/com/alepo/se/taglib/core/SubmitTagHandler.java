@@ -27,7 +27,7 @@ import org.apache.commons.lang.StringUtils;
  * custom tags at runtime, providing flexibility in custom tag development and usage.
  *
  * @AIGeneratedComment.
- * 
+ *
  * @author jitendra.jaware
  */
 @SuppressWarnings("serial")
@@ -36,6 +36,8 @@ public class SubmitTagHandler extends AlepoBodyTagSupport implements DynamicAttr
 
     private String dependson;
     private String languageKey;
+    private String iconClass;
+
     /**
      * A map to store the attributes for this tag. The map is used to hold attributes that
      * are dynamically added to this tag and are not defined as standard tag attributes.
@@ -99,14 +101,34 @@ public class SubmitTagHandler extends AlepoBodyTagSupport implements DynamicAttr
             {
                 attributes.append(" " + tagAttribute.getKey() + "='" + tagAttribute.getValue() + "'");
             }
-            if (!StringUtils.isEmpty(str))
-            {
-                out.println(
-                        "<input type='submit'  name='" + dependson + "'" + attributes.toString() + " " + fixedAttr + " value='" + value + "' /> ");
+            if (!StringUtils.isEmpty(str)) {
+
+                out.println("<button type='submit' name='" + dependson + "' " + attributes.toString() + " " + fixedAttr + ">");
+                if (iconClass != null && !iconClass.trim().isEmpty()) {
+                    out.println("<i class='" + iconClass + "'></i> " + value);
+                }
+                else{
+
+                    out.println(value);
+                }
+
+                out.println("</button>");
             }
+
             else
             {
-                out.println("<input type='submit' name='" + dependson + "'" + attributes.toString() + " " + fixedAttr + " value='" + value + "' /> ");
+                out.println("<button type='submit' name='" + dependson + "' " + attributes.toString() + " " + fixedAttr + ">");
+                // Check if iconClass is defined and not empty
+                if (iconClass != null && !iconClass.trim().isEmpty())
+                {
+                    out.println("<i class='" + iconClass + "'></i> " + value);
+                }
+                else
+                {
+                    // If no iconClass, just output the value text
+                    out.println(value);
+                }
+                out.println("</button>");
             }
         }
         catch (Exception e)
@@ -222,4 +244,36 @@ public class SubmitTagHandler extends AlepoBodyTagSupport implements DynamicAttr
     {
         tagAttributes.put(localName, value);
     }
+    /**
+     * Retrieves the CSS class of the icon for a submit button.
+     *
+     * This method returns the name of the CSS class that has been set for the icon of the submit button.
+     * If no CSS class has been set, this method may return null or a default value, depending on the implementation.
+     * The returned value can be used to query or manipulate the button's icon style.
+     *
+     * @return The CSS class name of the submit button's icon.
+     * @AIGeneratedComment.
+     */
+
+    public String getIconClass()
+    {
+        return iconClass;
+    }
+
+    /**
+     * Sets the CSS class for the icon of a submit button in a web form.
+     *
+     * This method allows the customization of the button's icon appearance by applying a specified CSS class.
+     * The iconClass parameter should be a valid CSS class that will be applied to the icon element within the button.
+     *
+     * @param iconClass The CSS class to apply to the submit button's icon.
+     * @AIGeneratedComment.
+     */
+
+    public void setIconClass(String iconClass)
+    {
+        this.iconClass = iconClass;
+    }
+
+
 }
