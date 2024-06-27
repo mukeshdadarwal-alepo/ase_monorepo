@@ -358,7 +358,7 @@
 						</alepo-core:div>
 
 						<div class="actions alepo-card-footer p-3 mx-2">
-									<alepo-core:submit id="save-button" onClick="return submitChildSharedLimit();" class="save-button float-right" languageKey='APPLY' dependson="apply"/>
+									<alepo-core:submit id="save-button" onClick="return submitChildSharedLimit();" class="save-button float-right" languageKey='MANAGESHARING_APPLY' dependson="apply"/>
 						</div>
 		</alepo-core:div>
 <!-- 		<table class="display"> -->
@@ -399,7 +399,7 @@
                                 <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="MSISDN" /></th>
                                 <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="IMSI" /></th>
                                 <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="MANAGESHARING_EXPIRYDATE" /></th>
-                                <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="LIMIT" />&nbsp; (GB:MB:KB)</th>
+                                <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="MANAGESHARING_LIMIT" />&nbsp; (GB:MB:KB)</th>
                             	<th class="sorting_disabled" rowspan="1" colspan="1"><input type='checkbox' name='check' onClick='checkAll(this);'/></th>                      
                             </tr>
                         </thead>
