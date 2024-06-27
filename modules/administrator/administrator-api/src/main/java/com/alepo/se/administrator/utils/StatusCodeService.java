@@ -12,6 +12,8 @@ import org.osgi.annotation.versioning.ProviderType;
  * expected to provide concrete mechanisms to access and manipulate these codes.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @ProviderType
 public interface StatusCodeService

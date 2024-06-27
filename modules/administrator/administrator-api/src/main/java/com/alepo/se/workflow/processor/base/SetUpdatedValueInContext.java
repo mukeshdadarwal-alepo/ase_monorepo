@@ -6,11 +6,15 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.helper.DynamicQueryHelper;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 
 import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
+
+import org.osgi.service.component.annotations.Component;
+
 
 
 /**
@@ -26,6 +30,7 @@ import java.util.Map.Entry;
  * 
  * @author jitendra.jaware
  */
+@Component(service = RequestProcessorAbstract.class)
 public class SetUpdatedValueInContext extends ConvertContextKeyProcessor
 {
 

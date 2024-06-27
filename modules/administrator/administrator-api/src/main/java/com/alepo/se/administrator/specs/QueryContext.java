@@ -14,6 +14,8 @@ import java.util.Map;
  * the mechanisms to manage the lifecycle and the state of the query context.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public interface QueryContext
 {

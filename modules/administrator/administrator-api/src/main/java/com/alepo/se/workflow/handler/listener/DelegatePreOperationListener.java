@@ -16,6 +16,8 @@ import org.osgi.annotation.versioning.ProviderType;
  * is executed.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @ProviderType
 public interface DelegatePreOperationListener

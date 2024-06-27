@@ -15,6 +15,8 @@ import org.osgi.service.component.annotations.Component;
  * properties of request processors within the system.
  *
  * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public abstract class RequestProcessor extends RequestProcessorAbstract
