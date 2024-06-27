@@ -266,16 +266,16 @@
 			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
             	<c:choose>
             		<c:when test="${recordId==0}">
-            			<alepo-core:submit id="save-button" languageKey="SAVE" dependson="save" class="submitbutton"/>
+            			<alepo-core:submit id="save-button" languageKey="SAVE" dependson="save" iconClass="fa-solid fa-plus btn-icon" class="submitbutton"/>
                     	<button type="button" id="reset-button" onclick="resetForm('freezeAccountPolicy-fm');">
                             <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
                         </button>
             		</c:when>
             		<c:otherwise>
-            			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="update" class="fa-solid fa-pencil btn-icon" />
+            			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="update" iconClass="fa-solid fa-pencil btn-icon" />
 					</c:otherwise>
             	</c:choose>
-            	<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="goToListPage()" class="fa-solid fa-xmark btn-outline-icon"/>
+            	<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="goToListPage()" iconClass="fa-solid fa-xmark btn-outline-icon"/>
             </alepo-core:div>
 		</div>
 	</form>
