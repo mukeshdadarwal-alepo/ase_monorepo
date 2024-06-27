@@ -29,7 +29,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
  * it highly flexible and adaptable to different use cases.
  *
  * @AIGeneratedComment.
- * 
+ *
  * @author jitendra.jaware
  */
 @SuppressWarnings("serial")
@@ -38,6 +38,7 @@ public class ButtonTagHandler extends AlepoBodyTagSupport implements DynamicAttr
 
     private String dependson;
     private String languageKey;
+    private String iconClass;
     /**
      * A map to hold tag attributes. This map serves as a container for all the attributes
      * set on the custom tag, allowing for dynamic attribute setting and retrieval.
@@ -46,7 +47,6 @@ public class ButtonTagHandler extends AlepoBodyTagSupport implements DynamicAttr
      */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
     private static Log _logger = LogFactoryUtil.getLog(ButtonTagHandler.class);
-
 
     /**
      * Begins processing of the tag. This method is called before the body of the tag is
@@ -106,13 +106,29 @@ public class ButtonTagHandler extends AlepoBodyTagSupport implements DynamicAttr
             }
             if (!StringUtils.isEmpty(str))
             {
-                out.println("<input type='button' id=" + getElementIdentifier() + " name='" + dependson + "'" + attributes.toString() + " "
-                        + fixedAttr + " value='" + value + "'  /> ");
+                out.println("<button type='button' id='" + getElementIdentifier() + "' name='" + dependson + "' " + attributes.toString() + " "
+                        + fixedAttr + ">");
+                if (iconClass != null && !iconClass.trim().isEmpty()) {
+                    out.println("<i class='" + iconClass + "'></i> " + value);
+                }
+                else{
+
+                    out.println(value);
+                }
+                out.println("</button>");
             }
             else
             {
-                out.println("<input type='button' id=" + getElementIdentifier() + " name='" + dependson + "'" + attributes.toString() + " "
-                        + fixedAttr + " value='" + value + "' /> ");
+                out.println("<button type='button' id='" + getElementIdentifier() + "' name='" + dependson + "' " + attributes.toString() + " "
+                        + fixedAttr + ">");
+                if (iconClass != null && !iconClass.trim().isEmpty()) {
+                    out.println("<i class='" + iconClass + "'></i> " + value);
+                }
+                else{
+
+                    out.println(value);
+                }
+                out.println("</button>");
             }
         }
         catch (Exception e)
@@ -227,5 +243,31 @@ public class ButtonTagHandler extends AlepoBodyTagSupport implements DynamicAttr
     public void setDynamicAttribute(String arg0, String localName, Object value) throws JspException
     {
         tagAttributes.put(localName, value);
+    }
+
+
+    /**
+     * Retrieves the CSS class of the button's icon. This class can be used to identify
+     * the icon style and is typically used in conjunction with stylesheets to render the
+     * visual representation of the icon.
+     *
+     * @return The CSS class name of the button's icon. @AIGeneratedComment.
+     */
+    public String getIconClass()
+    {
+        return iconClass;
+    }
+
+
+    /**
+     * Sets the CSS class for the icon on the button. This class is used to apply specific
+     * styles to the button icon, typically to display an icon image or to style the icon
+     * container.
+     *
+     * @param iconClass The CSS class to set for the button icon. @AIGeneratedComment.
+     */
+    public void setIconClass(String iconClass)
+    {
+        this.iconClass = iconClass;
     }
 }
