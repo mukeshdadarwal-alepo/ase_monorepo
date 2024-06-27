@@ -1350,19 +1350,23 @@ function renderStringUrl(){
         <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
             <c:choose>
                 <c:when test="${param.CMD == 'form'}">
-                    <alepo-core:submit id="save-button" languageKey="Save" onClick="return validateTitles()" dependson="save" />
-                    <input name="reset-button" id="reset-button" type="reset" />
-                    <alepo-core:button id="cancel-button" onclick="renderStringUrl();" languageKey="Cancel" dependson="cancel" />
+					<alepo-core:submit id="save-button" languageKey="Save" onClick="return validateTitles()" dependson="save" iconClass="fa-solid fa-plus btn-icon" />
+                   <button type="reset" name="reset-button" id="reset-button">
+                     <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
+                   </button>
+                   <alepo-core:button id="cancel-button" onclick="renderStringUrl();" languageKey="Cancel" dependson="cancel" iconClass="fa-solid fa-xmark btn-outline-icon" />
                 </c:when>
                 <c:when test="${param.CMD == 'edit'}">
-                    <alepo-core:submit id="update-button" onClick="return validateTitles()" languageKey="UPDATE" dependson="update" />
-                    <input name="reset-button" id="reset-button" type="reset" />
+                    <alepo-core:submit id="update-button" onClick="return validateTitles()" languageKey="UPDATE" dependson="update" iconClass="fa-solid fa-plus btn-icon" />
+                    <button type="reset" name="reset-button" id="reset-button">
+                      <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
+                    </button>
                     <c:choose>
 						<c:when test="${fromInventorySales == 'true'}">
-							<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="goInventoryConfigListPage()" />
+							<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="goInventoryConfigListPage()" iconClass="fa-solid fa-xmark btn-outline-icon" />
 						</c:when>
 						<c:otherwise>
-							<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="renderStringUrl();" />
+							<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="renderStringUrl();" iconClass="fa-solid fa-xmark btn-outline-icon" />
 						</c:otherwise>
 					 </c:choose>
                 </c:when>

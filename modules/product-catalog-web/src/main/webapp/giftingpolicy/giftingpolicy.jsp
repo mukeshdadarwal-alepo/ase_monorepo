@@ -235,12 +235,16 @@
 					
 				<div class="actions alepo-card-footer p-3 mx-2">
 					<%if(recordId == 0L){%>
-						<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validateCreditTransfer();" dependson="save"/>
-						<input id="reset-button" type="button" onclick="resetForm('alepo-giftingpolicy-fm');setDefaultValues()" value="<liferay-ui:message key="RESET" />">
+						<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validateCreditTransfer();" dependson="save" iconClass="fa-solid fa-plus btn-icon"/>
+						<button type="button" id="reset-button" onclick="resetForm('alepo-giftingpolicy-fm');setDefaultValues()">
+                          <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+                        </button>
 					<%}else{%>
-						<alepo-core:submit id="update-button" class="" languageKey="UPDATE" onclick="return validateCreditTransfer();" dependson="update"/>
+						<alepo-core:submit id="update-button" class="" languageKey="UPDATE" onclick="return validateCreditTransfer();" dependson="update" iconClass="fa-solid fa-pencil btn-icon" />
 					<%}%>
-					<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="closeForm('<%=renderURL.toString()%>')"> 
+					<button type="button" class="cancel-button" onclick="closeForm('<%=renderURL.toString()%>')">
+                      <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+                    </button>
 				</div>
 </form>
 </alepo-core:div>

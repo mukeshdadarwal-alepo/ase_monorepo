@@ -22,7 +22,7 @@ function getGifterPlanUrl(gifterPlan,recId)
 {
 	var url = '<%=gifterPlanUrl%>'; 
 	url = url + "&recId=" + recId;
-	return '<a href="' + url + '"><i class="fa-solid fa-pen pr-1"></i>' + gifterPlan + '</a>';
+	return '<a href="' + url + '">' + gifterPlan + '</a>';
 }
 
 	function getAllowedTransferNames(id)
@@ -112,6 +112,8 @@ function getGifterPlanUrl(gifterPlan,recId)
 		return getAllowedPlanNames(row['destPlanIndex']);
 	</fnrender>	  
 	<actionHTML>
-        <input id="add-button" type="button" class="float-right" value="<liferay-ui:message key="CREDITTRANSFERPOLICY_ADD"/>" onClick="location.href='<%=renderURL2.toString()%>'" />
+       <button type="button" id="add-button" class="float-right" onclick="location.href='<%=renderURL2.toString()%>'">
+         <i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="CREDITTRANSFERPOLICY_ADD"/>
+       </button>
     </actionHTML>
 </alepo-datatable:datatable>

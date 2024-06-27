@@ -463,16 +463,18 @@ var cashBackEle;
 				<%
 					if (recordId == 0) {
 				%>
-					<alepo-core:submit id="save-button" class="submitbutton" languageKey='SAVE' onclick="return validate();" dependson="save"/>
-					<input id="reset-button" type="button" onclick="resetForm('paymentPromotion-general-fm');" value="<alepo-core:message key="RESET" />" />
+				<alepo-core:submit id="save-button" class="submitbutton" languageKey='SAVE' onclick="return validate();" dependson="save" iconClass="fa-solid fa-plus btn-icon"/>
+					<button type="button" id="reset-button" onclick="resetForm('paymentPromotion-general-fm');">
+                      <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET" />
+                    </button>
 				<%
 					} else {
 				%>
-				<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' onclick="return validate();" dependson="update" />
+				<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' onclick="return validate();" dependson="update" iconClass="fa-solid fa-pencil btn-icon"/>
 				<%
 					}
 				%>
-				<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="renderURLfun();" />
+				<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="renderURLfun();" iconClass="fa-solid fa-xmark btn-outline-icon"/>
 			</alepo-core:div>
 
 	

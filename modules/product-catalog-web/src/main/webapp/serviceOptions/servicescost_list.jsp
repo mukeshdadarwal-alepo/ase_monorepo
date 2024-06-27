@@ -302,7 +302,7 @@
 		</searchColumnValues>
 	 
 	<fnrender columnIndex="3"> 
-		return '<a id="'+row['serviceOptionIndex']+'" href="javascript: ;;" class="idHolder" onclick=getEditUrl("'+row['serviceOptionIndex']+'") ><i class="fa-solid fa-pen pr-1"></i>'+(row['serviceOptionName'])+'</a>';
+		return '<a id="'+row['serviceOptionIndex']+'" href="javascript: ;;" class="idHolder" onclick=getEditUrl("'+row['serviceOptionIndex']+'") >'+(row['serviceOptionName'])+'</a>';
 	</fnrender>
 	
 	<fnrender columnIndex="5">

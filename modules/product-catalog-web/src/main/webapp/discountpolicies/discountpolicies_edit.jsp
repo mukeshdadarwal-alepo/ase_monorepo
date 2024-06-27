@@ -264,8 +264,10 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 			</alepo-core:div>
         </div>
         <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-			<alepo-core:submit id="update-button"  languageKey="UPDATE" onclick="return validateDiscountPolicy(this);" dependson="update"/>
-			<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="renderStringUrl();" >
+			<alepo-core:submit id="update-button"  languageKey="UPDATE" onclick="return validateDiscountPolicy(this);" class="fa-solid fa-pencil btn-icon" dependson="update"/>
+			<button type="button" class="cancel-button" onclick="renderStringUrl();">
+                <i class="fa fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+            </button>
 		</alepo-core:div>
 </form>
 </alepo-core:div>

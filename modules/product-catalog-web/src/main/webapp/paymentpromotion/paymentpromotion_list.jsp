@@ -36,7 +36,7 @@ function returnRenderURL(paymentMethod, promotionIndex)
 {
 	var url='<%=renderURL%>';
 
-	return '<a href="' + url.replace("RECORD_ID",promotionIndex) + '"><i class="fa-solid fa-pen pr-1"></i>' + jsPaymentMethodMap.get(paymentMethod) + '</a>'
+	return '<a href="' + url.replace("RECORD_ID",promotionIndex) + '">' + jsPaymentMethodMap.get(paymentMethod) + '</a>'
 }
 </script>
 <alepo-datatable:datatable tableIdentifier="PaymentPromotionPolicy"	
@@ -80,6 +80,8 @@ function returnRenderURL(paymentMethod, promotionIndex)
      	}
     </fnrender>
     <actionHTML>
-        <input id="add-button" type="button" class="float-right" value="<liferay-ui:message key="PaymentPromotionPolicy_ADD"/>" onClick="location.href='<%=renderURL2.toString()%>'" />
+        <button type="button" id="add-button" class="float-right" onclick="location.href='<%=renderURL2.toString()%>'">
+          <i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="PaymentPromotionPolicy_ADD"/>
+        </button>
     </actionHTML>
 </alepo-datatable:datatable> 

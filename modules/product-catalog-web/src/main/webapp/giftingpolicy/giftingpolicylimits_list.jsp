@@ -63,7 +63,7 @@
 	
 	function updateLink(policyIndex,bankName)
 	{
-		var str='<a href="#" onclick="CreditTransferLimits_updateRecord('+policyIndex+')"><i class="fa-solid fa-pen pr-1"></i>'+bankName+'</a>';
+		var str='<a href="#" onclick="CreditTransferLimits_updateRecord('+policyIndex+')">'+bankName+'</a>';
 		unitsMap[policyIndex] = bankName;
 		return str;
 	}
@@ -118,6 +118,6 @@
 		return row['MINIMUMTRANSACTIONVALUE'] == 0.0?'NA':row['MINIMUMTRANSACTIONVALUE']
 	</fnrender>
 	<actionHTML>
-    	<alepo-core:button id="add-button" class="add-button float-right" languageKey="CreditTransferLimits_ADD" onClick="CreditTransferLimits_addRecord();"/>
+    	<alepo-core:button id="add-button" class="add-button float-right" languageKey="CreditTransferLimits_ADD" iconClass="fa-solid fa-plus btn-icon" onClick="CreditTransferLimits_addRecord();"/>
     </actionHTML>
 </alepo-datatable:datatable>
