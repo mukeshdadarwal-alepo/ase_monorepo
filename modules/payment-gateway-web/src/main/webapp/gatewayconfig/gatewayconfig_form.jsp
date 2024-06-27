@@ -320,7 +320,7 @@
                                                         <font color="red">*</font><br/>
                                                  </alepo-core:div>
                                                  <alepo-core:div class="row">
-															<textarea name="<portlet:namespace/>hashParamData" style="width: 85%;" class="required"><%=GetterUtil.getString(pgconfig.getHashParamData()) %></textarea>
+															<textarea name="<portlet:namespace/>hashParamData" class="required"><%=GetterUtil.getString(pgconfig.getHashParamData()) %></textarea>
 												</alepo-core:div>
                                             </alepo-core:div>
 											
