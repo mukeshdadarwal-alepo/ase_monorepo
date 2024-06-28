@@ -3,6 +3,17 @@
 	Subscriber quickSubscriberObj = SubscriberLocalServiceUtil.getSubscriber(new Long(recId));
 	isActive = quickSubscriberObj.hasFreezePolicy();
 	request.setAttribute("isActive", isActive);
+	
+	String provisioninglogspName = "provisioninglogs_WAR_provisioning";
+	long provisioninglogsplidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, provisioninglogspName);
+	PortletURL provisioninglogsURL = PortletURLFactoryUtil.create(request, provisioninglogspName, provisioninglogsplidVal, PortletRequest.RENDER_PHASE);
+	provisioninglogsURL.setParameter("isFromCust360", "true");
+	provisioninglogsURL.setParameter("mvcPath", "/provisioninglogs/provisioninglogs_view.jsp");
+	provisioninglogsURL.setParameter("CMD", "view");
+	provisioninglogsURL.setParameter("recId", recId);
+	provisioninglogsURL.setParameter("userIndex", recId);
+	provisioninglogsURL.setParameter("userId", subscriber.getSubscriberId());
+	provisioninglogsURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 <style>
 hr{
@@ -16,7 +27,7 @@ hr{
 }
 </style>
   <div class="quicklink-header">
-    <liferay-ui:message key="QUICK_ACTIONS" />
+        <h4><liferay-ui:message key="QUICK_ACTIONS" /></h4>
   </div>
   	<alepo-core:div class="row qk-row" dependson="changePassword" >
 		<div class="col-lg-12 pt-2">
@@ -65,7 +76,7 @@ hr{
 			</c:choose>
 		</div>
 	</alepo-core:div>
-
+    <div class="qk-line"></div>
 	<c:if test="${isActive eq 'true'}">
 		<alepo-core:div class="row qk-row" dependson="freeze">
 			<div class="col-lg-12">
@@ -90,14 +101,6 @@ hr{
 		</alepo-core:div>
 	</c:if>
 
-	<c:if test="${not cusPojo.subscriber.isPrepaid && cusPojo.subscriber.state ne 'FINALIZED' && cusPojo.subscriber.state ne 'EXPIRED' && cusPojo.subscriber.state ne 'INACTIVE' && cusPojo.subscriber.state ne 'BLOCKED' && cusPojo.subscriber.state ne 'UNAPPROVED' }">
-		<alepo-core:div class="row qk-row qk-line" dependson="finalizeUserEop">
-			<div class="col-lg-12">
-					<a href="javascript:;;" id="quickLinkFinalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,230); return false;">
-					<liferay-ui:message key="FINALISEUSER_EOP" /></a>
-			</div>
-		</alepo-core:div>
-	</c:if>
 	<c:if test="${cusPojo.subscriberDetail.mbrUserIndex eq 0 && cusPojo.subscriber.accountStatus ne 6 || cusPojo.subscriberDetail.paymentResponsible eq 'true'}">
 		<alepo-core:div class="row qk-row" dependson="postPayment">
 			<div class="col-lg-12">
@@ -134,7 +137,7 @@ hr{
 	</alepo-core:div>
 
 	<c:if test="${ cusPojo.subscriber.state ne 'BLOCKED' && cusPojo.subscriber.state ne 'UNAPPROVED' }">
-		<alepo-core:div class="row qk-row qk-line" dependson="manualBillingInfo">
+		<alepo-core:div class="row qk-row " dependson="manualBillingInfo">
 			<div class="col-lg-12">
 				<a href="javascript:;;" class="quickLinkBalanceAdjustment" onClick="modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />', '<%=balanceAdjustment%>',550,480);  return false;	">
 					<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/>
@@ -142,6 +145,7 @@ hr{
 			</div>
 		</alepo-core:div>
 	</c:if>
+	<div class="qk-line"></div>
 	<alepo-core:div class="row qk-row" dependson="changeProduct" >
 		<div class="col-lg-12">
 			<a href="javascript:;;" class="quickLinkChangeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<%=changePlanURL%>',600,420);  return false;	">
@@ -150,13 +154,6 @@ hr{
 		</div>
 	</alepo-core:div>
 
-	<alepo-core:div class="row qk-row" dependson="changePlanEOP" >
-		<div class="col-lg-12">
-			<a href="javascript:;;"id="quickLinkChangePlanEOP" onClick="modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />', '<%=changeEOP_URL%>',600,420);  return false;	">
-				<liferay-ui:message key="END_OF_PERIOD" />
-			</a>
-		</div>
-	</alepo-core:div>
 	<c:if test="${not cusPojo.subscriber.isPrepaid && cusPojo.subscriber.state ne 'ACTIVE'}">
 	<alepo-core:div class="row qk-row" dependson="manualRenew" >
 		<div class="col-lg-12">
@@ -189,11 +186,11 @@ hr{
 			</alepo-core:div>
 		</c:if>
 	</c:if>
-
-	<alepo-core:div class="row qk-row"  dependson="rewardPointStatement">
+	
+	<alepo-core:div class="row qk-row"  dependson="provisioningStatus">
 		<div class="col-lg-12 pb-2">
-			<a href="javascript:;;" class="quickLinkRewardPointStatement" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_STATEMENT" />', '<%=rewardPointStatementURL%>',850,390);  return false;	">
-				<liferay-ui:message key="REWARD_POINT_STATEMENT"/>
+			<a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="PROVISIONING_STATUS" />', '<%=provisioninglogsURL.toString()%>',850,580);  return false;	">
+				<liferay-ui:message key="PROVISIONING_STATUS"/>
 			</a>
 		</div>
 	</alepo-core:div>

@@ -103,6 +103,10 @@
 #block4{
 	margin-top:30px;
 }
+
+#block3{
+	margin-top:30px;
+}
 .service-block {	
 	display:none;
 }
@@ -164,10 +168,6 @@
 	
 	 #block1 .alepo-block tr td:last-child ,#block2 .alepo-block tr td:last-child{
 		padding-left:15px;
-	}
-	
-	#block2{
-		margin-top:30px;
 	}
 	
 	#block1 .collapsable a{
@@ -251,7 +251,7 @@
 }
 
 input:checked + .slider {
-  background-color: #616378;
+  background-color: var(--alepo-color500);
 }
 
 input:focus + .slider {
@@ -421,12 +421,19 @@ font-weight: normal;
     height: 25px;
     border: 2px;
     border-style: solid;
-    border-color: var(--alepo-color400);
+    border-color: var(--alepo-nav300);
     color: var(--alepo-color1000);
     font-weight: bold;
-    background-color: var(--alepo-color200);
+    background-color: var(--alepo-nav200);
     padding-right: 20px;
     line-height: 18px;
+    margin-top: 1px;
+}
+
+.moon #block4 .progressbarsone1 {
+    border-color: var(--alepo-dark600);
+    color: var(--alepo-color1000);
+    background-color: var(--alepo-dark800);
 }
 
 #block4 .progressbarsone2 {
@@ -435,21 +442,32 @@ font-weight: normal;
     height: 25px;
     border: 2px;
     border-style: solid;
-    border-color: var(--alepo-color400);
+    border-color: var(--alepo-nav300);
     color: var(--alepo-color1000);
     font-weight: bold;
-    background-color: var(--alepo-color200);
+    background-color: var(--alepo-nav200);
     padding-right: 20px;
     line-height: 18px;
+    margin-top: 1px;
+}
+.moon #block4 .progressbarsone2 {
+    border-color: var(--alepo-dark600);
+    color: var(--alepo-color1000);
+    background-color: var(--alepo-dark800);
 }
 
 #block4 .mybar{
 	position: absolute;    
     height: 100%;
 	text-align: right;
-    background-color: var(--alepo-color300);
+    background-color: var(--alepo-gray-dark-text);
 	padding-right: 20px;
 	line-height: 18px;
+	padding-top: 1px;
+}
+
+.moon #block4 .mybar {
+    background-color: var(--alepo-dark900);
 }
 
 #block4 .accordian1{
@@ -496,4 +514,8 @@ display:none;
 	height: 350px;
     width: 600px;
 	overflow:scroll;
+}
+
+.showCenter{
+	text-align: center !important;
 }

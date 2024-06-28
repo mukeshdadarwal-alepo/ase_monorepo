@@ -39,6 +39,9 @@ jQuery(document).ready(function()
 	  if (queryParams.hasOwnProperty(key)) {
 	    var value = queryParams[key];
 	    $('[searchCondition="' + key + '"]').val(value);
+	    if (key === 'userId') {
+            $('#userId').val('sw');
+        }
 	  }
 	}
 });
@@ -83,8 +86,8 @@ function clearErrorMessage()
 					<jsp:include page="advanceSearch.jsp"></jsp:include>					
 				</alepo-core:div>
 				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-					<input id="search-button" class="search-button" TYPE="submit"	value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="callSearch(); toggleSearch('#oTableCustomerDetails-search','#oTableCustomerDetails-list'); return false;"/>
-					<input class="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTableCustomerDetails,'oTableCustomerDetails-search');clearErrorMessage();"/>
+					<button type="submit" id="search-button" class="search-button" onclick="callSearch(); toggleSearch('#oTableCustomerDetails-search','#oTableCustomerDetails-list'); return false;"><i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/></button>
+					<button type="button" class="reset-button" onclick="resetForm('oTableCustomerDetails-search');oTableCustomerDetails.draw(true);"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/></button>
 				</alepo-core:div>
 				</div>
 			</div>	

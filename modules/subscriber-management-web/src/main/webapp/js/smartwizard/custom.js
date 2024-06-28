@@ -289,7 +289,7 @@ $(document).ready(function () {
     $('#smartwizard').smartWizard({
         selected: 0,
         // autoAdjustHeight: false,
-        theme: 'arrows', // basic, arrows, square, round, dots
+        theme: 'square', // basic, arrows, square, round, dots
         autoAdjustHeight: true,
         transition: {
             animation: 'none'
