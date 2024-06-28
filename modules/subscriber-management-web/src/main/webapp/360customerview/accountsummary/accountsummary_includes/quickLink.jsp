@@ -41,7 +41,7 @@ hr{
 	<alepo-core:div class="row qk-row" dependson="sendSms">
 		<div class="col-lg-12">
 			<a href="javascript:;;"  class="quickLinkSendSms" id="quickLinkSendSmsURL" 
-			onClick="modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,270); return false;">
+			onClick="modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,300); return false;">
 			<liferay-ui:message key="SEND_SMS_PASSWORD" />
 			</a>
 		</div>
@@ -105,7 +105,7 @@ hr{
 		<alepo-core:div class="row qk-row" dependson="postPayment">
 			<div class="col-lg-12">
 	    		<alepo-core:div  class="menu-link postPaymentURL" dependson="postPaymentURL">
-	    			<a href="javascript:;;" class="quickLinkPostPayment" onClick="modalPopup('<liferay-ui:message key="POST_PAYMENT" />', '<%=postPaymentURL%>',900,700);  return false;	">
+	    			<a href="javascript:;;" class="quickLinkPostPayment" onClick="modalPopup('<liferay-ui:message key="POST_PAYMENT" />', '<%=postPaymentURL%>',1100,850);  return false;	">
 						<liferay-ui:message key="POSTPAYMENTS"/>
 					</a>
 				</alepo-core:div>

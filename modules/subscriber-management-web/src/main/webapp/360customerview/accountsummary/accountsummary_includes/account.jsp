@@ -224,7 +224,7 @@
 		    }else if($(this).parent().attr('class').indexOf('resetPassword')>-1){
 		    	modalPopup('<liferay-ui:message key="RESET_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,250);
 		    }else if($(this).parent().attr('class').indexOf('sendSms')>-1){
-		    	modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,250);
+		    	modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,300);
 		    }else if($(this).parent().attr('class').indexOf('viewPassword')>-1){
 		    	modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',330,240);
 		    }else if($(this).parent().attr('class').indexOf('unBlock')>-1){
@@ -232,9 +232,9 @@
 		    }else if($(this).parent().attr('class').indexOf('block')>-1){
 		    	confirmBlockDialog("Block",300,280);
 		    }else if($(this).parent().attr('class').indexOf('unFreeze')>-1){
-		    	confirmUnFreezeDialog("Unfreeze",400,400);
+		    	confirmUnFreezeDialog("Unfreeze",400,390);
 		    }else if($(this).parent().attr('class').indexOf('freeze')>-1){
-		    	confirmFreezeDialog("Freeze",400,400);
+		    	confirmFreezeDialog("Freeze",400,390);
 		    }else if($(this).parent().attr('class').indexOf('finalizeUserEop')>-1){
 		    	modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,245);
 		    }else if($(this).parent().attr('class').indexOf('finalize')>-1){
@@ -614,7 +614,7 @@
 								<c:when test="${_currentState ne 'FINALIZED'}">
 								<alepo-core:span  dependson="userAccountType" >
 									<a href="javascript: void(0);"  class="editAccountType" onClick="modalPopup('<liferay-ui:message key="UPDATE_USER_ACCOUNT_TYPE" />',
-									'${openPageUrl}&CMD=accountTypeEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountTypeEdit.jsp', '710', '280');">
+									'${openPageUrl}&CMD=accountTypeEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountTypeEdit.jsp', '700', '320');">
 										<i class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1" id="block1_edit_accounttype"></i>
 									</a>
 
@@ -671,7 +671,7 @@
                                 </c:otherwise>
                             </c:choose>
                             <alepo-core:span dependson="enableSelfCareAccess_edit" >
-                                <a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="ENABLE_SELFCARE"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=enableSelfCare&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 260);">
+                                <a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="ENABLE_SELFCARE"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=enableSelfCare&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 270);">
                                     <i id="block1-enableselfcareaccess-edit" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
                                 </a>
                             </alepo-core:span>
@@ -696,7 +696,7 @@
                         <div class="col-lg-6 col-md-6 col-xs-6">
                         ${cusPojo.subscriber.startDateString}
                          <alepo-core:span  dependson="startDate_edit" >
-                            <a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_STARTDATE"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=startDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 300);">
+                            <a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_STARTDATE"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=startDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 310);">
                                 <i id="block2_startDate_change" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
                             </a>
                         </alepo-core:span>
@@ -741,7 +741,7 @@
                                 </div>
                                 <alepo-core:div dependson="updateAffiliate" class="col" >
                                     <a href="javascript: void(0);"  class="changeAffiliate" onclick="modalPopup('<liferay-ui:message key="UPDATE_AFFILIATE_ID"/>',
-                                    '${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}&mvcPath=/360customerview/accountsummary/accountsummary_includes/affiliateUpdate.jsp', 400, 300);">
+                                    '${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}&mvcPath=/360customerview/accountsummary/accountsummary_includes/affiliateUpdate.jsp', 400, 310);">
                                     <i id="block2_affiliateId_edit" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
                                     </a>
                                 </alepo-core:div>
@@ -811,7 +811,7 @@
                         <div class="col-lg-6 col-md-6 col-xs-6  addDataPass" dependson="addDataPass_edit">
                                 <c:choose>
                                     <c:when test="${_currentState ne 'FINALIZED'}">
-                                        <a href="javascript: void(0);" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />', '${openPageUrl}&CMD=AddDataPass&mvcPath=/360customerview/accountsummary/accountsummary_includes/addDataPass.jsp', 500, 430);" >
+                                        <a href="javascript: void(0);" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />', '${openPageUrl}&CMD=AddDataPass&mvcPath=/360customerview/accountsummary/accountsummary_includes/addDataPass.jsp', 500, 440);" >
                                         <i id="block1_edit_addDataPass" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
                                         </a>
                                     </c:when>
