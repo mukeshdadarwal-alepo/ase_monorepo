@@ -49,9 +49,11 @@
 
 	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">	
 			
-			<input id="update-button" type="submit" value="<%=mode%>">
-			
-			<input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
+	<button id="update-button" type="submit"><i class="fa-solid fa-ban btn-icon"></i> 
+		<%=mode%>
+	</button>
+	<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+	</button>
 	</alepo-core:div>
 </form>
 </alepo-core:div>

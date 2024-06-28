@@ -275,8 +275,14 @@
 			</table>
 			
 		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-			<input type="button" class="save-button" id="terminateContractSubmitBTN" value="<liferay-ui:message key="DOWNLOAD"/>" onclick="return openInvoicePopUp()" /> 
-			<input type="button" class="email-button btn btn-primary" value="<liferay-ui:message key="SEND_EMAIL"/>"  onclick="sendEmail();" />
+			<button type="button" class="save-button" id="terminateContractSubmitBTN" onclick="return openInvoicePopUp()">
+				<i class="fa-solid fa-download btn-icon"></i> 
+				<liferay-ui:message key="DOWNLOAD"/>
+			</button>
+			<button type="button" class="email-button btn btn-primary" onclick="sendEmail();">
+				<i class="fa-solid fa-envelope btn-icon"></i> 
+				<liferay-ui:message key="SEND_EMAIL"/>
+			</button>
 		</alepo-core:div>
 		
 		</alepo-core:div>
