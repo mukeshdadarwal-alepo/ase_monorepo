@@ -32,7 +32,7 @@ hr{
   	<alepo-core:div class="row qk-row" dependson="changePassword" >
 		<div class="col-lg-12 pt-2">
 			<a href="javascript:;;" class="quickLinkChangePassword" id="quickLinkChangePasswordURL"
-			onClick="modalPopup('<liferay-ui:message key="CHANGE" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/changepassword.jsp',490,480); return false;">
+			onClick="modalPopup('<liferay-ui:message key="CHANGE" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/changepassword.jsp',490,500); return false;">
 			<liferay-ui:message key="CHANGE_PASSWORD" />
 			</a>
 		</div>
@@ -41,7 +41,7 @@ hr{
 	<alepo-core:div class="row qk-row" dependson="sendSms">
 		<div class="col-lg-12">
 			<a href="javascript:;;"  class="quickLinkSendSms" id="quickLinkSendSmsURL" 
-			onClick="modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,225); return false;">
+			onClick="modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,270); return false;">
 			<liferay-ui:message key="SEND_SMS_PASSWORD" />
 			</a>
 		</div>
@@ -50,7 +50,7 @@ hr{
 	<alepo-core:div class="row qk-row" dependson="viewPassword">
 		<div class="col-lg-12">
 			<a href="javascript:;;"  class="quickLinkViewPassword" id="quickLinkViewPasswordURL"
-			onClick="modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',330,220); return false;">
+			onClick="modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',330,240); return false;">
 			<liferay-ui:message key="VIEW_PASSWORD" />
 			</a>
 		</div>
@@ -62,12 +62,12 @@ hr{
 				<c:when test="${cusPojo.subscriber.state ne 'FINALIZED'}">
 					<c:choose>
 						<c:when test="${not empty cusPojo.subscriber.accountStatusDate && cusPojo.subscriber.accountStatus eq 6}">
-							<a href="javascript:;;" id="quickLinkUnBlockURL" onclick='confirmUnBlockDialog("UnBlock",400,250);'>
+							<a href="javascript:;;" id="quickLinkUnBlockURL" onclick='confirmUnBlockDialog("UnBlock",400,270);'>
 								<liferay-ui:message key="UNBLOCK" />
 							</a>
 						</c:when>
 						<c:otherwise>
-							<a href="javascript:;;" id="quickLinkBlockURL" onclick='confirmBlockDialog("Block",400,250);' >
+							<a href="javascript:;;" id="quickLinkBlockURL" onclick='confirmBlockDialog("Block",400,270);' >
 								<liferay-ui:message key="BLOCK" />
 							</a>
 						</c:otherwise>
@@ -95,7 +95,7 @@ hr{
 	<c:if test="${not cusPojo.subscriber.isPrepaid && cusPojo.subscriber.state ne 'FINALIZED' }">
 		<alepo-core:div class="row qk-row" dependson="finalizeUser" >
 			<div class="col-lg-12">
-				<a href="javascript:;;" id="quickLinkFinalizeUserURL" class="quickLinkFinalize" onClick="modalPopup('<liferay-ui:message key="FINALISE_USER" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp',550,230); return false;">
+				<a href="javascript:;;" id="quickLinkFinalizeUserURL" class="quickLinkFinalize" onClick="modalPopup('<liferay-ui:message key="FINALISE_USER" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp',550,240); return false;">
 				<liferay-ui:message key="FINALISE_USER" /></a>
 			</div>
 		</alepo-core:div>
@@ -148,7 +148,7 @@ hr{
 	<div class="qk-line"></div>
 	<alepo-core:div class="row qk-row" dependson="changeProduct" >
 		<div class="col-lg-12">
-			<a href="javascript:;;" class="quickLinkChangeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<%=changePlanURL%>',600,420);  return false;	">
+			<a href="javascript:;;" class="quickLinkChangeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<%=changePlanURL%>',600,440);  return false;	">
 			<liferay-ui:message key="NOW" />
 			</a>
 		</div>
@@ -189,7 +189,7 @@ hr{
 	
 	<alepo-core:div class="row qk-row"  dependson="provisioningStatus">
 		<div class="col-lg-12 pb-2">
-			<a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="PROVISIONING_STATUS" />', '<%=provisioninglogsURL.toString()%>',850,580);  return false;	">
+			<a href="javascript:;;" class="onclick-Menu" onClick="modalPopup('<liferay-ui:message key="PROVISIONING_STATUS" />', '<%=provisioninglogsURL.toString()%>',1100,590);  return false;	">
 				<liferay-ui:message key="PROVISIONING_STATUS"/>
 			</a>
 		</div>

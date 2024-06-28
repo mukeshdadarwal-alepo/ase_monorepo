@@ -87,4 +87,5 @@
 	}
 	
 	CustomSession sessionInstance = SessionManager.getInstance().getSession();
+	
 %>

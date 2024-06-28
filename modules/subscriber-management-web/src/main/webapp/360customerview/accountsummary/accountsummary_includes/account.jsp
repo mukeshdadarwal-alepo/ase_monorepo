@@ -205,6 +205,247 @@
     }
 </script>
 
+<script type="text/javascript">
+	jQuery(document).ready(function()
+	{
+		$("#showMoreAccContent").hide();
+		$("#showMoreBillContent").hide();
+		
+		<%if (!isParentChildType) {%>
+         	$('#tab-15').hide();
+		<%}%>	
+
+		
+		$('.accountInformationCard ul.dropdown-menu a').click(function(event) {
+		    event.preventDefault();
+		    // Add your desired functionality here
+		    if($(this).parent().attr('class').indexOf('changePassword')>-1){
+		    	modalPopup('<liferay-ui:message key="CHANGE" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/changepassword.jsp',490,500);
+		    }else if($(this).parent().attr('class').indexOf('resetPassword')>-1){
+		    	modalPopup('<liferay-ui:message key="RESET_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,250);
+		    }else if($(this).parent().attr('class').indexOf('sendSms')>-1){
+		    	modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,250);
+		    }else if($(this).parent().attr('class').indexOf('viewPassword')>-1){
+		    	modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',330,240);
+		    }else if($(this).parent().attr('class').indexOf('unBlock')>-1){
+		    	confirmUnBlockDialog("UnBlock",300,280);
+		    }else if($(this).parent().attr('class').indexOf('block')>-1){
+		    	confirmBlockDialog("Block",300,280);
+		    }else if($(this).parent().attr('class').indexOf('unFreeze')>-1){
+		    	confirmUnFreezeDialog("Unfreeze",400,400);
+		    }else if($(this).parent().attr('class').indexOf('freeze')>-1){
+		    	confirmFreezeDialog("Freeze",400,400);
+		    }else if($(this).parent().attr('class').indexOf('finalizeUserEop')>-1){
+		    	modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,245);
+		    }else if($(this).parent().attr('class').indexOf('finalize')>-1){
+		    	modalPopup('<liferay-ui:message key="FINALISE_USER" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp',550,245);
+		    }else if($(this).parent().attr('class').indexOf('revokeSuspendDunning')>-1){
+		    	revokeSuspendDunningPopup();
+		    }else if($(this).parent().attr('class').indexOf('resumeDunning')>-1){
+		    	resumeDunningPopup();
+		    }else if($(this).parent().attr('class').indexOf('removeDunning')>-1){
+		    	 removeDunningPopup();
+		    }
+		  });
+		
+		if('<%=subscriberObj.getPaymentType()%>' == 0)
+		{
+			$("#paymentType").val(0);
+			$("#paymentType").removeAttr('checked');
+			$("#EnableDirectDebit").hide();
+		}
+		else
+		{
+			$("#paymentType").val(1);
+			$("#paymentType").attr('checked', 'checked');
+			$("#EnableDirectDebit").show();
+		}
+		
+		$('#paymentType').change(function(){
+			if ($('#paymentType').is(':checked'))
+			{
+				$("#paymentType").val(1);
+				$("#EnableDirectDebit").show();
+			}
+			else
+			{
+				$("#paymentType").val(0);
+				$("#EnableDirectDebit").hide();
+			}
+		});
+		
+		if('<%=subscriberObj.getItemizedBill()%>' == 'false' || '<%=subscriberObj.getItemizedBill()%>' == 0)
+		{
+			$("#itemizedBill").val(0);
+			$("#itemizedBill").removeAttr('checked');
+		}
+		else
+		{
+			$("#itemizedBill").val(1);
+			$("#itemizedBill").attr('checked', 'checked');
+		}
+		
+		$('#itemizedBill').change(function(){
+			if ($('#itemizedBill').is(':checked'))
+			{
+				$("#itemizedBill").val(1);
+			}
+			else
+			{
+				$("#itemizedBill").val(0);
+			}
+		});
+		if('${CurrencyName}'=='${cusPojo.subscriberDetail.preferredCurrency}'){
+			$("#block__PreferredCurrency").hide();
+		}
+		
+	});
+	
+	function changePaymentType()
+	{		
+		if ($('#paymentType').is(':checked'))
+		{
+			$("#paymentType").val(1);
+			$("#EnableDirectDebit").show();
+		}
+		else
+		{
+			$("#paymentType").val(0);
+			$("#EnableDirectDebit").hide();
+		}
+
+		var paymentType = $("input[name='paymentType']").val();
+		var postData = {};
+		var url = '<%=editSubscriberAccount%>' + '&paymentType='+ paymentType;
+		var actionHTML ="";
+		$.ajax({
+			url:  url,
+			type: 'POST',
+			dataType: 'json',
+			data:postData,
+			beforeSend: function(){
+				$('.response').remove();
+				return true;
+			},
+			success:    function(data) {
+				if(data.statusCode == 0)
+				{				
+				}
+				else
+				{			
+				}
+			},
+			error: function(data)
+			{				
+			}
+			
+		});
+	}
+	
+	function changeItemizedBillType()
+	{		
+		if ($('#itemizedBill').is(':checked'))
+		{
+			$("#itemizedBill").val(1);
+		}
+		else
+		{
+			$("#itemizedBill").val(0);
+		}
+
+		var itemizedBill = $("input[name='itemizedBill']").val();
+		var postData = {};
+		var url = '<%=editItemizedBill%>' + '&itemizedBill='+ itemizedBill;
+		var actionHTML ="";
+		$.ajax({
+			url:  url,
+			type: 'POST',
+			dataType: 'json',
+			data:postData,
+			beforeSend: function(){
+				$('.response').remove();
+				return true;
+			},
+			success:    function(data) {
+				if(data.statusCode == 0)
+				{			
+				}
+				else
+				{					
+				}
+			},
+			error: function(data)
+			{				
+			}
+			
+		});
+	}
+		
+	function onSuccessReloadFunction()
+	{
+		$('#reload-account-summary').click();
+	}
+	
+	
+	function changeofPreferredCurrencyToggle() {
+		var x = document.getElementById('PreferredCurrency').checked ? "selected"
+				: "deselected";
+		if (x == 'selected') {
+			$("#block2_mainWalletBalance").hide();
+			$("#block2_mainWalletBalance_PreferredCurrency").show();
+			$("#block2_outstandingBalance").hide();
+			$("#block2_outstandingBalance_PreferredCurrency").show();
+			$("#block2_isPrepaid").hide();
+			$("#block2_isPrepaid_PreferredCurrency").show();
+			$("#block2_allowedOutstanding").hide();
+			$("#block2_allowedOutstanding_PreferredCurrency").show();
+			$("#block2_lastInvoiceAmount").hide();
+			$("#block2_lastInvoiceAmount_PreferredCurrency").show();
+			$("#block2_lastPaidAmount").hide();
+			$("#block2_lastPaidAmount_PreferredCurrency").show();
+		} else {
+			$("#block2_mainWalletBalance").show();
+			$("#block2_mainWalletBalance_PreferredCurrency").hide();
+			$("#block2_outstandingBalance").show();
+			$("#block2_outstandingBalance_PreferredCurrency").hide();
+			$("#block2_isPrepaid").show();
+			$("#block2_isPrepaid_PreferredCurrency").hide();
+			$("#block2_allowedOutstanding").show();
+			$("#block2_allowedOutstanding_PreferredCurrency").hide();
+			$("#block2_lastInvoiceAmount").show();
+			$("#block2_lastInvoiceAmount_PreferredCurrency").hide();
+			$("#block2_lastPaidAmount").show();
+			$("#block2_lastPaidAmount_PreferredCurrency").hide();
+		}
+	}
+
+	//code for the Previous payment currency
+	var CurrrMap = new Map();
+	<% 
+		for (Map.Entry<String, String> entry : currenciesMap.entrySet())
+		{%>
+			CurrrMap.set("<%=entry.getKey()%>","<%=entry.getValue()%>");
+		<%}
+	%>
+	var currSymbol = CurrrMap.get("<%=payment.getPaymentCurrency()%>");
+	if(CurrrMap.has("<%= payment.getPaymentCurrency()%>")){
+		$('#currencySymbolCls').text(currSymbol);
+	}
+	else{
+		$('#currencySymbolCls').text("<%=currencySymbol%>");
+	}
+	
+	function showMore() {
+		$(".showMore").show();
+	    $(".showMoreLink").hide();
+	}
+	
+	function showLess() {
+	    $(".showMore").hide();
+	    $(".showMoreLink").show();
+	}
+</script>
+
 <alepo-core:div id="block1" dependson="accountInformation"  class="customer360card accountInformationCard h-100">
 
 		<div class="customer-card-header">

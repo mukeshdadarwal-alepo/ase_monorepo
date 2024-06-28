@@ -710,7 +710,7 @@
 	}
 	
 	
-	function confirmBlockDialog(ele, _width=450, _height=330){
+	function confirmBlockDialog(ele, _width=450, _height=270){
 		<%if(childSubscribers.length>0){ %>
 			if(confirm('<liferay-ui:message key="BLOCK_CONFIRM_MSG" />')){
 		<%}%>
@@ -720,7 +720,7 @@
 			}
 		<%}%>
 	}
-	function confirmUnBlockDialog(ele, _width=450, _height=330){
+	function confirmUnBlockDialog(ele, _width=450, _height=270){
 		<%if(childSubscribers.length>0){ %>
 		if(confirm('<liferay-ui:message key="UNBLOCK_CONFIRM_MSG" />')){
 		<%}%>	
@@ -730,7 +730,7 @@
 		<%}%>
 	}
 	
-	function confirmFreezeDialog(ele, _width=430, _height=365) {
+	function confirmFreezeDialog(ele, _width=430, _height=410) {
 	<%	if(childSubscribers.length > 0) { %>
 			if(confirm('<liferay-ui:message key="FREEZE_CONFIRM_MSG" />')) {
 	<%		}	%>
@@ -741,7 +741,7 @@
 	<%	}	%>
 	}
 	
-	function confirmUnFreezeDialog(ele, _width=450, _height=320) {
+	function confirmUnFreezeDialog(ele, _width=450, _height=410) {
 	<%	if(childSubscribers.length > 0) { %>
 			if(confirm('<liferay-ui:message key="UNFREEZE_CONFIRM_MSG" />')) {
 	<%		} %>	
