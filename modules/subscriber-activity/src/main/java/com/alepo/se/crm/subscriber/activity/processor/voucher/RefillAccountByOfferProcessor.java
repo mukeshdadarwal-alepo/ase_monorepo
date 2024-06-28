@@ -58,7 +58,7 @@ public class RefillAccountByOfferProcessor extends RequestProcessorAbstract
             logger_.info("Processing request for Subscriber ID: " + subscriberId);
             if (subscriber.isPrepaid() && !subscriber.fetchWalletBanks().isEmpty())
             {
-                context.setValue("MAINWALLETBALANCE", subscriber.fetchWalletBalance());
+                context.setValue("MAINWALLETBALANCE", String.valueOf(subscriber.fetchWalletBalance()));
             }
             RefillAccountFacade refillFacade = new RefillAccountFacade(context.getOperationCode());
             response = refillFacade.refillByOfferID(context);
