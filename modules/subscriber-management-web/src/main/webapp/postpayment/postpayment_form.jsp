@@ -843,7 +843,7 @@
 		<button type="submit" class="save-button" id="postPaymentSubmitBTN" onclick="addBanks(0,'bankName','chequeNumber','chequeDate');"><i class="fa-solid fa-circle-check btn-icon"></i> <liferay-ui:message key='SUBMIT'/>
 		</button>		
 		<button type="reset" class="reset-button" id="postPaymentResetBTN">
-			<i class="fa-solid fa-arrows-rotate- btn-outline-icon"></i> <liferay-ui:message key='RESET'/>
+			<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key='RESET'/>
 		</button>		
 		<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);">
 			<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key='CANCEL'/>
