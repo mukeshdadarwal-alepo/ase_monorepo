@@ -55,5 +55,7 @@
 		}
 	</fnrender>
 </alepo-datatable:datatable>	
-<input type="button" id='cancel-button' class="float-right" value="<liferay-ui:message key="CANCEL"/>" onClick="closePopup('affiliateListPopup');">
+<button type="button" id='cancel-button' class="float-right" onclick="closePopup('affiliateListPopup');">
+<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+</button>
 </div>
