@@ -266,9 +266,16 @@
 			</div>
 		</div>
 		<div class='actions alepo-card-footer p-3 mx-2'>
-			<input class="save-button" type="submit" value="<liferay-ui:message key="SAVE" />" />		
-			<input class="reset-button" type="reset" onclick="removeLabels()" value="<liferay-ui:message key="RESET" />">			
-			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">
+			<button class="save-button" type="submit">
+				<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="SAVE" />
+			</button>	
+			<button class="reset-button" type="reset" onclick="removeLabels()">
+				<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+			</button>
+			<button class="cancel-button" type="button" onclick="Liferay.Popup.close(this);">
+				<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+			</button>
+			
 		</div>
 	</form>
 </div>

@@ -296,10 +296,18 @@
 	<!-- <![endif]-->
 		<div class="actions">
 		<%	if(isShowable("saveButton")) { %>
-				<input id="save-button" type="submit" value="<liferay-ui:message key="SAVE" />" onClick="return chkvalidations('alepo-customerdetails-fm');"> 
+			<button id="save-button" type="submit" onclick="return chkvalidations('alepo-customerdetails-fm');">
+				<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="SAVE" />
+			</button>			
 		<%	} %>
-			<input id="reset-button" type="reset" value="<liferay-ui:message key="RESET" />">
-			<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />"	onClick="location.href='<%=cancelURL.toString()%>'">
+		<button id="reset-button" type="reset">
+			<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+		</button>
+		
+		<button id="cancel-button" type="button" onclick="location.href='<%=cancelURL.toString()%>'">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+		</button>
+		
 		</div>
 		<br/>
 		<br/>

@@ -349,8 +349,10 @@
 	<actionHTML> 
 		<alepo-core:button class="btn btn-primary" dependson="purchaseService" languageKey="PURCHASE_SERVICE" onclick="return goToAddSubscriptionsURLwizard();"></alepo-core:button>
 		<%if(StringUtils.isNotEmpty(identifierIndex)){ %>
-			  <input 	type='button' name='cancelSubscription' value="<liferay-ui:message key="CANCEL_SUBSCRIPTION" />"  class="cancel-button"	onclick="return cancelSubscriptions('<%=identifierIndex %>','<%=subscriptionType %>');"/>
-			  <input 	type='button' name='updateSubscription' value="<liferay-ui:message key="UPDATE_SUBSCRIPTION" />"  class="update-button"	onclick="return updateSubscriptions('<%=identifierIndex %>','<%=subscriptionType%>')"/>					
+			<button type='button' name='cancelSubscription' class="cancel-button" onclick="return cancelSubscriptions('<%=identifierIndex %>','<%=subscriptionType %>');"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL_SUBSCRIPTION" />
+			</button>
+			<button type='button' name='updateSubscription' class="update-button" onclick="return updateSubscriptions('<%=identifierIndex %>','<%=subscriptionType%>')"><i class="fa-solid fa-pencil btn-icon"></i><liferay-ui:message key="UPDATE_SUBSCRIPTION" />
+			</button>		
 		 <%} %>																
 	  </actionHTML>
 	  

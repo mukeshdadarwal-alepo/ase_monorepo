@@ -177,8 +177,8 @@ function onSuccessExecute(data){
          </alepo-core:div>
       </div>
       <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-         <alepo-core:submit  id="save-button"  languageKey="REWARD_POINT_REDEEM" onclick="return validateTransferSubmit();" />
-         <alepo-core:button id="cancel-button" languageKey="CANCEL" onClick="Liferay.Popup.close(this)"/>
+         <alepo-core:submit  id="save-button"  languageKey="REWARD_POINT_REDEEM" onclick="return validateTransferSubmit();"  iconClass="fa-solid fa-gift btn-icon"/>
+         <alepo-core:button id="cancel-button" languageKey="CANCEL" onClick="Liferay.Popup.close(this)" iconClass="fa-solid fa-xmark btn-outline-icon"/>
       </alepo-core:div>
    </form>
 </div>

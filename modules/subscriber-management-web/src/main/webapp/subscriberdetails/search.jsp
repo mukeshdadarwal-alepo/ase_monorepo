@@ -177,8 +177,12 @@
 		}
 %>
 		<div class="portlet-toolbar search-form" align="left">
-			<input id="internalCustomerSearchKeywords" name="<portlet:namespace />keywords" size="45" placeholder="Customer Search" type="text" class="globalSearchInput"  value="<%= HtmlUtil.escape(keywords) %>"/>
 			<input type="submit" value="" id="internalAlepoCustomerSearch" class="alepoGlobalSearch" border="0" style="vertical-align:top;"/>
+			<input id="internalCustomerSearchKeywords" name="<portlet:namespace />keywords" size="45" placeholder="Customer Search" type="text" class="globalSearchInput" value="<%= HtmlUtil.escape(keywords) %>">
+            <button type="submit" id="internalAlepoCustomerSearch" class="alepoGlobalSearch">
+            <i class="fa-solid fa-magnifying-glass btn-icon"></i>
+            </button>
+
 		</div>
 		<br />
 		<liferay-ui:search-iterator searchContainer="<%= searchContainer %>" />

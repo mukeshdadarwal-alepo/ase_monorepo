@@ -34,14 +34,17 @@
         $('#oTableInventoryType-table tbody').on('click', 'td.dt-control', function() {
             var tr = $(this).closest('tr');
             var row = oTableInventoryType.row(tr);
+			var icon = $(this).find('i');
             if (row.child.isShown()) {
                 // This row is already open - close it
                 row.child.hide();
                 tr.removeClass('shown');
+				icon.removeClass('fa-angle-up').addClass('fa-angle-down');
             } else {
                 // Open this row
                 row.child(getTable(row.data())).show();
                 tr.addClass('shown');
+				icon.removeClass('fa-angle-down').addClass('fa-angle-up');
             }
         });
         <%if(isFromCust360 ){%>
@@ -209,7 +212,7 @@
         </rowGroupingJS>
         <actionHTML>
             <alepo-core:span dependson="deletecheckbox">
-                <alepo-core:button id="oTableInventoryType_delete-button"  languageKey="USERDOCUMENTS_DELETE" class="delete-button float-right" onClick="deleteuserDocument();" style="display: none;" />
+                <alepo-core:button id="oTableInventoryType_delete-button"  iconClass="fa-solid fa-trash-can btn-icon" languageKey="USERDOCUMENTS_DELETE" class="delete-button float-right" onClick="deleteuserDocument();" style="display: none;" />
             </alepo-core:span>
         </actionHTML>
 

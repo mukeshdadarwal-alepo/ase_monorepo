@@ -153,5 +153,5 @@
 		</div>
 	</fieldset>
 	<br/>
-	<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />"/>
+	<button type="button" class="cancel-button"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key='CANCEL' /></button>
 </form>

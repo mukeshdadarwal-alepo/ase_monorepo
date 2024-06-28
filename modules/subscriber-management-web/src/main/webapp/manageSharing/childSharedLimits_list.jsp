@@ -358,7 +358,7 @@
 						</alepo-core:div>
 
 						<div class="actions alepo-card-footer p-3 mx-2">
-									<alepo-core:submit id="save-button" onClick="return submitChildSharedLimit();" class="save-button float-right" languageKey='MANAGESHARING_APPLY' dependson="apply"/>
+									<alepo-core:submit id="save-button" onClick="return submitChildSharedLimit();" class="save-button float-right" iconClass="fa-solid fa-circle-check btn-icon" languageKey='MANAGESHARING_APPLY' dependson="apply"/>
 						</div>
 		</alepo-core:div>
 <!-- 		<table class="display"> -->
@@ -414,6 +414,6 @@
 		
 		<br/>
 		<%-- <div class="actions">
-			<alepo-core:button class="cancel-button" languageKey="CANCEL" onclick="Liferay.Popup.close(this);"/>
+			<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="Liferay.Popup.close(this);"/>
 		</div> --%>
 	</form>
