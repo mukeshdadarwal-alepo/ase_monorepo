@@ -63,9 +63,9 @@ function getBanksByCategory(bankCategory) {
                         html += '        </div>';
                         html += '        <div class="row">';
                         html += '            <label class="gray-text">Expires On :</label> ';
-                        html += '        </div>';
-                        html += '        <div class="row gray-text">';
+                        html += '        <div class="gray-text px-1 text-pad">';
                         html +=              validityDate;
+                        html += '        </div>';
                         html += '        </div>';
                         html += '    </div>';
                         html += '    <div class="col-md-3">';
@@ -84,11 +84,11 @@ function getBanksByCategory(bankCategory) {
                         html +=              creditLimitStringWithSpace;
                         html += '        </div>';
                         if (data.creditLimitString && data.creditLimitString !== '$0.00') {
-                            html += '        <div class="row font-small">';
+                            html += '        <div class="row">';
                             html += '            <label class="gray-text">Valid Up to :</label>';
-                            html += '        </div>';
-                            html += '        <div class="row gray-text">';
+                            html += '        <div class="gray-text px-1 text-pad">';
                             html +=              data.creditLineValidity;
+                            html += '        </div>';
                             html += '        </div>';
                         }
                         html += '    </div>';
@@ -176,7 +176,7 @@ function formatCreditLimitUsed(currencySymbol, creditLimitUsed) {
 
 </script>
 <form id="banksfrm" name="<portlet:namespace/>fm" action="<%=actionURL2 %>" method="POST">
-  <div id="usage-tab" class="container-fluid px-0 alepo-bootstrap-tab">
+  <div id="usage-tab" class="container-fluid px-0 alepo-bootstrap-tab pb-1">
     <ul class="nav nav-tabs">
       <li class="nav-item">
         <a class="nav-link active" data-toggle="tab" href="#tab1" id="accor1" onClick="getBanksByCategory('Wallet');">
