@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.freeze;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -33,19 +30,13 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * Freeze subscriber Guard
- * 
- * <pre>
- *      Guard : 1. Check Freeze Start date and End date.
- *              2. Freeze period which is less than the Max freeze period defined in freeze policy.
- *              3. Is there existing pending freeze request or not.
- *              4. Max freeze requests in a year.
- *              5. Interval between two freeze request.
- *              6. Prepaid subscriber having sufficient balance or not.
- * </pre>
- * 
- * @author KailasChougule
+ * Provides validation functionality for subscriber freeze operations. This class extends
+ * RequestProcessorAbstract and includes methods to ensure that freeze requests comply
+ * with business rules and policies.
  *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class FreezeSubscriberValidator extends RequestProcessorAbstract
@@ -55,8 +46,12 @@ public class FreezeSubscriberValidator extends RequestProcessorAbstract
 
 
     /**
-     * 
-     * @throws AlepoCustomException
+     * Constructor for FreezeSubscriberValidator. Initializes the validator and may throw
+     * an exception if initialization fails.
+     *
+     * @throws AlepoCustomException if there is an error during validator initialization.
+     *
+     * @AIGeneratedComment.
      */
     public FreezeSubscriberValidator() throws AlepoCustomException
     {
@@ -64,12 +59,15 @@ public class FreezeSubscriberValidator extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a request within the given context and returns a response. This is a
+     * protected method that is expected to be implemented by subclasses.
+     *
+     * @param ctx The context of the request to be processed.
+     * @return A DelegateResponse object representing the outcome of the processed
+     *         request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -109,12 +107,16 @@ public class FreezeSubscriberValidator extends RequestProcessorAbstract
 
 
     /**
-     * This method validate the Freeze Start date and End date.
-     * 
-     * @param ctx
-     * @param freezeAccountPolicy
-     * @param operation
-     * @throws AlepoRollBackException
+     * Validates the date parameters within the context against the freeze account policy.
+     * Throws an exception if the date parameters do not adhere to the policy.
+     *
+     * @param ctx The context containing the date parameters to validate.
+     * @param freezeAccountPolicy The freeze account policy to validate against.
+     * @param operation The operation that requires date parameter validation.
+     * @throws AlepoCustomException if the date parameters are invalid according to the
+     *             policy.
+     *
+     * @AIGeneratedComment.
      */
     private void validateDateParameter(DelegateContext ctx, FreezeAccountPolicy freezeAccountPolicy, String operation) throws AlepoCustomException
     {
@@ -147,14 +149,15 @@ public class FreezeSubscriberValidator extends RequestProcessorAbstract
 
 
     /**
-     * This function will check given freeze period which is less than the Max freeze
-     * period defined in freeze policy.
-     * 
-     * @param startFreezeDate
-     * @param endFreezeDate
-     * @param freezeAccountPolicy
-     * @param operation
-     * @throws AlepoRollBackException
+     * Checks if the requested freeze period adheres to the freeze account policy. Does
+     * not throw an exception but may result in setting policy violation flags.
+     *
+     * @param startFreezeDate The start date of the requested freeze period.
+     * @param endFreezeDate The end date of the requested freeze period.
+     * @param freezeAccountPolicy The policy against which the freeze period is checked.
+     * @param operation The operation that requires the freeze period policy check.
+     *
+     * @AIGeneratedComment.
      */
     private void checkMaxFreezePeriodPolicy(Date startFreezeDate, Date endFreezeDate, FreezeAccountPolicy freezeAccountPolicy, String operation)
             throws AlepoCustomException
@@ -175,11 +178,14 @@ public class FreezeSubscriberValidator extends RequestProcessorAbstract
 
 
     /**
-     * This function will check is there existing pending freeze request or not.
-     * 
-     * @param subscriber
-     * @param operation
-     * @throws AlepoRollBackException
+     * Checks for any pending requests associated with the subscriber. Throws an exception
+     * if there are pending requests.
+     *
+     * @param subscriber The subscriber to check for pending requests.
+     * @param operation The operation that requires the check for any pending requests.
+     * @throws AlepoCustomException if there are any pending requests for the subscriber.
+     *
+     * @AIGeneratedComment.
      */
     private void checkAnyPendingRequest(Subscriber subscriber, String operation) throws AlepoCustomException
     {
@@ -201,11 +207,15 @@ public class FreezeSubscriberValidator extends RequestProcessorAbstract
 
 
     /**
-     * This function will check is there existing freeze request or not.
-     * 
-     * @param subscriber
-     * @param operation
-     * @throws AlepoRollBackException
+     * Checks if there is any freeze request currently pending for the subscriber. Throws
+     * an exception if there is a pending freeze request.
+     *
+     * @param subscriber The subscriber to check for pending freeze requests.
+     * @param operation The operation that requires the check for pending requests.
+     * @throws AlepoCustomException if there is any freeze request currently pending for
+     *             the subscriber.
+     *
+     * @AIGeneratedComment.
      */
     private void checkAnyFreezeRequest(Subscriber subscriber, String operation) throws AlepoCustomException
     {
@@ -227,11 +237,15 @@ public class FreezeSubscriberValidator extends RequestProcessorAbstract
 
 
     /**
-     * This function will check max freeze requests in a year.
-     * 
-     * @param subscriber
-     * @param operation
-     * @throws AlepoRollBackException
+     * Checks if the subscriber has exceeded the maximum number of requests in a year.
+     * Throws an exception if the maximum is exceeded.
+     *
+     * @param subscriber The subscriber to check the request count for.
+     * @param operation The operation that requires the request count check.
+     * @throws AlepoCustomException if the subscriber has exceeded the maximum number of
+     *             requests allowed in a year.
+     *
+     * @AIGeneratedComment.
      */
     private void checkMaxRequestInYear(Subscriber subscriber, String operation) throws AlepoCustomException
     {
@@ -279,11 +293,15 @@ public class FreezeSubscriberValidator extends RequestProcessorAbstract
 
 
     /**
-     * This function will check interval between 2 freeze request.
-     * 
-     * @param subscriber
-     * @param operation
-     * @throws AlepoRollBackException
+     * Validates the interval between freeze requests for a subscriber. Throws an
+     * exception if the interval is too short.
+     *
+     * @param subscriber The subscriber to validate interval for.
+     * @param operation The operation that requires the interval check.
+     * @throws AlepoCustomException if the interval between freeze requests does not meet
+     *             policy requirements.
+     *
+     * @AIGeneratedComment.
      */
     private void checkIntervalBetweenFreezeRequest(Subscriber subscriber, String operation) throws AlepoCustomException
     {
@@ -328,14 +346,16 @@ public class FreezeSubscriberValidator extends RequestProcessorAbstract
 
 
     /**
-     * This funciton check Prepaid subscriber having sufficient balance or not.
-     * 
-     * @param context
-     * @param subscriber
-     * @param operation
-     * @throws AlepoRollBackException
-     * @throws PortalException
-     * @throws SystemException
+     * Checks if the subscriber has sufficient balance for the specified operation. Throws
+     * an exception if the balance is insufficient.
+     *
+     * @param subscriber The subscriber to check balance for.
+     * @param operation The operation that requires the balance check.
+     * @throws AlepoCustomException if the subscriber's balance is insufficient.
+     * @throws PortalException if there is a portal-level exception during the operation.
+     * @throws SystemException if there is a system-level exception during the operation.
+     *
+     * @AIGeneratedComment.
      */
     private void checkSubscriberHaveBalance(Subscriber subscriber, String operation) throws AlepoCustomException, PortalException, SystemException
     {

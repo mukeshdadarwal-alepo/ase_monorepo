@@ -37,14 +37,30 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The AirtimeTransferHistoryFacade class logs operation history for both destination and
- * source. It also inserts record in the airtimeTransferHistory.
+ * The AirtimeTransferHistoryFacade class provides a facade for managing airtime transfer
+ * history records.
+ *
+ * This class encapsulates the logic for creating, updating, and logging airtime transfer
+ * history within the system. It serves as an intermediary between the system's data layer
+ * and the business logic layer, ensuring that airtime transfer operations are recorded
+ * accurately and efficiently.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class AirtimeTransferHistoryFacade
 {
 
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
     protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
+    /**
+     * A protected DecimalFormat instance initialized with the currency format specified
+     * in the constants map. This formatter is used throughout the class to ensure
+     * consistent currency formatting for monetary values.
+     *
+     * @AIGeneratedComment.
+     */
     protected DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
     protected String currencySymbol = constantsMap.get("CurrencySymbol");
     private static final int AIRTIME_B2B = 0;
@@ -52,6 +68,18 @@ public class AirtimeTransferHistoryFacade
     private static final int COMMISSION_B2B = 2;
 
 
+    /**
+     * Logs the operation history and returns a DelegateResponse with the outcome. This
+     * method is the public-facing API that triggers the logging of operation history
+     * within the delegate context. It wraps the private logOperationHistory method and
+     * returns a DelegateResponse that captures the result.
+     *
+     * @param ctx The delegate context containing environmental data.
+     * @return A DelegateResponse indicating the success or failure of the operation
+     *         history logging.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse LogOperationHistory(DelegateContext ctx)
     {
         DelegateResponse delegateResponse = new DelegateResponse();
@@ -84,6 +112,19 @@ public class AirtimeTransferHistoryFacade
     }
 
 
+    /**
+     * Adds an airtime transaction to the system and optionally associates it with an
+     * affiliate plan. This method is responsible for the creation and recording of a new
+     * airtime transaction within the system's context. It also provides the option to
+     * associate this transaction with an affiliate's plan based on a boolean flag.
+     *
+     * @param ctx The delegate context containing environmental data.
+     * @param isAssociateAffiliateWithPlan A flag indicating whether to associate the
+     *            transaction with an affiliate plan.
+     * @throws SystemException If a system-related exception occurs.
+     *
+     * @AIGeneratedComment.
+     */
     private void addAirtimeTrasaction(DelegateContext ctx, boolean isAssociateAffiliateWithPlan) throws SystemException
     {
         InventoryTransferData data = (InventoryTransferData) ctx.getValue("calculatedData");
@@ -122,6 +163,20 @@ public class AirtimeTransferHistoryFacade
     }
 
 
+    /**
+     * Logs the operation history in the delegate context and returns a response object.
+     * This private method captures the history of operations performed within the
+     * delegate context and provides feedback via a DelegateResponse object, which may
+     * contain status and additional information about the operation.
+     *
+     * @param ctx The delegate context containing environmental data.
+     * @return A DelegateResponse object encapsulating the result of the logging
+     *         operation.
+     * @throws PortalException If a portal-related exception occurs.
+     * @throws SystemException If a system-related exception occurs.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse logOperationHistory(DelegateContext ctx) throws PortalException, SystemException
     {
         DelegateResponse response = new DelegateResponse();
@@ -145,6 +200,20 @@ public class AirtimeTransferHistoryFacade
     }
 
 
+    /**
+     * Logs the airtime transaction history with an option to associate the affiliate with
+     * a plan. This method is a private utility that handles the logging of airtime
+     * transactions, and it can also associate the affiliate with a specific plan based on
+     * the provided boolean flag.
+     *
+     * @param ctx The delegate context containing environmental data.
+     * @param isAssociateAffiliateWithPlan A flag indicating whether to associate the
+     *            affiliate with a plan during logging.
+     * @throws SystemException If a system-related exception occurs.
+     * @throws PortalException If a portal-related exception occurs.
+     *
+     * @AIGeneratedComment.
+     */
     private void logAirTimeTransactionHistory(DelegateContext ctx, boolean isAssociateAffiliateWithPlan) throws SystemException, PortalException
     {
         AirtimeTransferHistory airtimeTransferHistory = AirtimeTransferHistoryUtil
@@ -169,6 +238,24 @@ public class AirtimeTransferHistoryFacade
     }
 
 
+    /**
+     * Sets the airtime transaction history data for a given airtime transfer history
+     * record. This method populates the airtimeTransferHistory object with transaction
+     * details such as source and destination balances, bank names, and the bank instance
+     * from which the airtime was transferred.
+     *
+     * @param airtimeTransferHistory The AirtimeTransferHistory object to populate with
+     *            transaction data.
+     * @param ctx The delegate context containing environmental data.
+     * @param destBankName The name of the destination bank.
+     * @param destBankTypeIndex The index type of the destination bank.
+     * @param srcBalance The balance of the source before the transaction.
+     * @param destBalance The balance of the destination after the transaction.
+     * @param srcWalletBank The bank instance from which the airtime was transferred.
+     * @return The updated AirtimeTransferHistory object with set transaction data.
+     *
+     * @AIGeneratedComment.
+     */
     private AirtimeTransferHistory setAirtimeTransactionHistoryData(AirtimeTransferHistory airtimeTransferHistory, DelegateContext ctx,
             String destBankName, Long destBankTypeIndex, Double srcBalance, Double destBalance, BankInstances srcWalletBank)
             throws SystemException, PortalException
@@ -226,6 +313,16 @@ public class AirtimeTransferHistoryFacade
     }
 
 
+    /**
+     * Retrieves a string representation of the balance after formatting it according to
+     * predefined standards. This method may apply formatting such as rounding, decimal
+     * places, or currency symbols based on the system's settings.
+     *
+     * @param balance The numerical balance to be formatted.
+     * @return A string representing the formatted balance.
+     *
+     * @AIGeneratedComment.
+     */
     public String getBalance(double balance)
     {
         try
@@ -240,6 +337,20 @@ public class AirtimeTransferHistoryFacade
     }
 
 
+    /**
+     * Logs the airtime transaction history for a given affiliate and bank instance with
+     * the specified value. This method is responsible for recording the details of
+     * airtime transactions such as the affiliate ID, bank instance, and the transaction
+     * value into the system's history log.
+     *
+     * @param ctx The delegate context containing environmental data.
+     * @param affiliateId The ID of the affiliate for whom the transaction is being
+     *            logged.
+     * @param bankInstance The bank instance involved in the transaction.
+     * @param value The monetary value of the airtime transaction.
+     *
+     * @AIGeneratedComment.
+     */
     public void logAirTimeTransactionHistory(DelegateContext ctx, String affiliateId, BankInstances bankInstance, double value)
             throws SystemException, PortalException
     {

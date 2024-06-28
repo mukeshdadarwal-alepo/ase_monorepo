@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -25,20 +22,33 @@ import java.util.List;
 
 
 /**
- * The class UpdateSubscriptionProcessor is used to update the services associated with a
- * subscription of the subscriber. If the Subscription Type is not configured in the
- * ConfigKey SubscriptionTagsForActivationWorkFlow then it will cancel the service real
- * time on SE , otherwise the request will be forwarded to external system like OMS
- * through provisioning.
+ * The UpdateSubscriptionProcessor class handles the processing of subscription update
+ * requests.
+ *
+ * This class extends the RequestProcessorAbstract to provide specific implementations for
+ * updating subscription-related information. It is responsible for orchestrating the
+ * workflow involved in the update process, including validation, persistence, and
+ * notification.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class UpdateSubscriptionProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new cancel service processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for UpdateSubscriptionProcessor.
+     *
+     * Initializes a new instance of the UpdateSubscriptionProcessor class, setting up
+     * necessary state and resources. It may throw an AlepoCustomException if an
+     * initialization error occurs.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public UpdateSubscriptionProcessor() throws AlepoCustomException
     {
@@ -46,12 +56,17 @@ public class UpdateSubscriptionProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response.
+     *
+     * This method is designed to handle request processing logic specific to delegate
+     * contexts. It is intended to be overridden by subclasses to provide concrete
+     * implementation.
+     *
+     * @param ctx The delegate context containing request data.
+     * @return The response object after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

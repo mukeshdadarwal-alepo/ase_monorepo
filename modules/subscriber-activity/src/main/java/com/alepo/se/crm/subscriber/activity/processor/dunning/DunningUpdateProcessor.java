@@ -15,16 +15,46 @@ import com.liferay.petra.string.StringPool;
 import org.apache.axis.utils.StringUtils;
 
 
+/**
+ * The DunningUpdateProcessor class extends RequestProcessorAbstract to process dunning
+ * (debt collection) update requests.
+ *
+ * It is responsible for handling the business logic associated with updating dunning
+ * statuses and related operations within the system. The class may interact with other
+ * services to perform updates and notify relevant parties as required.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class DunningUpdateProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for DunningUpdateProcessor which initializes the processor. It may
+     * throw an exception if initialization fails or prerequisites are not met.
+     *
+     * @throws Exception if there is an error during the initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public DunningUpdateProcessor() throws Exception
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes a request within a given delegate context and returns a response. This
+     * method handles the request logic specific to the delegate's context and constructs
+     * an appropriate response based on the processing result.
+     *
+     * @param ctx The delegate context in which the request is processed.
+     * @return The response resulting from the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
@@ -54,6 +84,14 @@ public class DunningUpdateProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Extracts a normalized status from a given status string.
+     *
+     * @param status The status string to normalize.
+     * @return A normalized status derived from the input status string.
+     *
+     * @AIGeneratedComment.
+     */
     public String extractStatus(String status)
     {
         char[] charArray = status.toCharArray();

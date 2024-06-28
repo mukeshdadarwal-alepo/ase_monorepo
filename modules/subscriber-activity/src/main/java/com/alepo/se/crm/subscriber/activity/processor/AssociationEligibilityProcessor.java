@@ -22,6 +22,17 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import java.util.List;
 
 
+/**
+ * Handles the eligibility processing for association requests.
+ *
+ * The AssociationEligibilityProcessor class extends the RequestProcessorAbstract to
+ * provide specific implementations for processing association eligibility. It includes
+ * methods to validate association and dissociation based on complex business rules.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class AssociationEligibilityProcessor extends RequestProcessorAbstract
 {
@@ -31,12 +42,33 @@ public class AssociationEligibilityProcessor extends RequestProcessorAbstract
     private final static Log logger = LogFactoryUtil.getLog(AssociationEligibilityProcessor.class);
 
 
+    /**
+     * Constructor for AssociationEligibilityProcessor. Initializes a new instance of the
+     * processor, potentially throwing a custom exception if initialization fails due to
+     * business logic constraints.
+     *
+     * @throws AlepoCustomException if there is a business logic error during
+     *             initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public AssociationEligibilityProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the request contained within the delegate context and returns a response.
+     * This protected method is intended to be called within subclasses and is responsible
+     * for the core processing logic of the request based on the context provided.
+     *
+     * @param ctx The context of the delegate request to be processed.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -61,6 +93,19 @@ public class AssociationEligibilityProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the dissociation of the delegate context from the delegate response. This
+     * method ensures that the dissociation is permissible under the current system's
+     * rules and throws exceptions if the dissociation violates any constraints.
+     *
+     * @param ctx The delegate context to validate for dissociation.
+     * @param delegateResponse The delegate response from which to dissociate.
+     * @throws PortalException if the dissociation is not allowed by the portal.
+     * @throws SystemException if there is a system-level error preventing the
+     *             dissociation.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateDissociation(DelegateContext ctx, DelegateResponse delegateResponse) throws PortalException, SystemException
     {
         if (ctx.containsKey("subscriberIndex"))
@@ -78,6 +123,16 @@ public class AssociationEligibilityProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the association of the context with the delegate response. This method
+     * checks if the given context can be associated with the delegate response according
+     * to the business rules defined.
+     *
+     * @param ctx The delegate context to validate.
+     * @param delegateResponse The delegate response to be associated.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateAssociation(DelegateContext ctx, DelegateResponse delegateResponse)
             throws NoSuchSubscriberException, PortalException, SystemException
     {

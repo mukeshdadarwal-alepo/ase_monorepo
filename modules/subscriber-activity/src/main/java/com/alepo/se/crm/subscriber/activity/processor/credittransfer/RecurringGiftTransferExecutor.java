@@ -16,6 +16,15 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import java.util.List;
 
 
+/**
+ * The RecurringGiftTransferExecutor class is responsible for managing the execution of
+ * recurring gift transfers. It implements the Runnable interface to allow execution in a
+ * separate thread.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class RecurringGiftTransferExecutor implements Runnable
 {
 
@@ -26,6 +35,17 @@ public class RecurringGiftTransferExecutor implements Runnable
     private String expiryDate;
 
 
+    /**
+     * Constructs a RecurringGiftTransferExecutor with the specified parameters. Sets up
+     * the executor with an offset, limit, and expiry date for the recurring gift
+     * transfers.
+     *
+     * @param offset The offset for pagination in the list of gift transfers.
+     * @param limit The maximum number of gift transfers to process.
+     * @param expiryDate The expiry date for the gift transfers.
+     *
+     * @AIGeneratedComment.
+     */
     public RecurringGiftTransferExecutor(int offset, int limit, String expiryDate)
     {
         this.offset = offset;
@@ -34,6 +54,12 @@ public class RecurringGiftTransferExecutor implements Runnable
     }
 
 
+    /**
+     * The entry point for the thread when the executor is run. This method triggers the
+     * recurring gift transfer execution.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -41,6 +67,12 @@ public class RecurringGiftTransferExecutor implements Runnable
     }
 
 
+    /**
+     * Executes the recurring gift transfer process. This method handles the logic to
+     * transfer gifts repeatedly based on predefined criteria and schedules.
+     *
+     * @AIGeneratedComment.
+     */
     private void executeRecurringGiftTransfer()
     {
         String query = SqlQueriesUtil.getInstance().getQuery(QUERY_ID);
@@ -79,6 +111,17 @@ public class RecurringGiftTransferExecutor implements Runnable
     }
 
 
+    /**
+     * Sends a success notification to the involved parties of a gift transaction.
+     *
+     * @param gifterIndex The index or identifier of the gifter.
+     * @param gifteeIndex The index or identifier of the giftee.
+     * @param amount The amount of the gift.
+     * @param units The units of the gift amount.
+     * @param banktype The type of bank involved in the transaction.
+     *
+     * @AIGeneratedComment.
+     */
     private static void sendSuccessNotification(Object gifterIndex, Object gifteeIndex, Object amount, Object units, Object banktype)
     {
         try
@@ -159,6 +202,15 @@ public class RecurringGiftTransferExecutor implements Runnable
     }
 
 
+    /**
+     * Converts the given data amount in bytes to a human-readable string in terms of
+     * bytes, kilobytes, megabytes, etc.
+     *
+     * @param amount The data amount in bytes to convert.
+     * @return A string representing the human-readable data amount.
+     *
+     * @AIGeneratedComment.
+     */
     private static String convertDataAmount(Long amount)
     {
         String cnt_size;
@@ -183,6 +235,15 @@ public class RecurringGiftTransferExecutor implements Runnable
     }
 
 
+    /**
+     * Converts the given time in seconds to a formatted string representing the time in
+     * hours, minutes, and seconds.
+     *
+     * @param seconds The time in seconds to convert.
+     * @return A string representing the formatted time.
+     *
+     * @AIGeneratedComment.
+     */
     private static String timeConversion(Long seconds)
     {
         Long min = seconds / 60;

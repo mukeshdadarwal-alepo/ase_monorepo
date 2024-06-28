@@ -16,6 +16,16 @@ import org.json.JSONObject;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The SubscriberRewardPointHistoryProcessor class is responsible for handling requests
+ * related to subscriber reward points history. It extends the RequestProcessorAbstract
+ * class to inherit common processing capabilities and implements specific logic for
+ * reward points history operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class SubscriberRewardPointHistoryProcessor extends RequestProcessorAbstract
 {
@@ -24,8 +34,12 @@ public class SubscriberRewardPointHistoryProcessor extends RequestProcessorAbstr
 
 
     /**
-     * Default constructor which initializes the processor with null operation code
-     * mappings and set deactivate to false.
+     * Constructor for SubscriberRewardPointHistoryProcessor. Initializes the processor
+     * and throws an AlepoCustomException if the initialization fails.
+     *
+     * @throws AlepoCustomException If there is an error during processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public SubscriberRewardPointHistoryProcessor() throws AlepoCustomException
     {
@@ -34,12 +48,16 @@ public class SubscriberRewardPointHistoryProcessor extends RequestProcessorAbstr
 
 
     /**
-     * Processes the incoming request by checking for reward points data and logging it.
+     * Processes an incoming request related to subscriber reward points. This method
+     * orchestrates the validation, logging, and any other required operations based on
+     * the context of the request.
      *
-     * @param ctx The delegate context containing all necessary information about the
-     *            current operation.
-     * @return DelegateResponse with a status of success or error based on processing
-     *         results.
+     * @param ctx The context of the delegate request containing necessary information to
+     *            process the request.
+     * @return A DelegateResponse object representing the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -64,10 +82,15 @@ public class SubscriberRewardPointHistoryProcessor extends RequestProcessorAbstr
 
 
     /**
-     * Parses the offer JSON for reward points and logs each entry.
+     * Logs the history of reward points transactions for a subscriber. Accepts a JSON
+     * object containing the transaction details and the context of the delegate request.
      *
-     * @param jsonObj The parsed JSON object containing reward point details.
-     * @param ctx The context of the delegate providing additional information.
+     * @param jsonObj The JSON object containing the details of the reward points
+     *            transactions.
+     * @param ctx The context of the delegate request, providing additional information
+     *            required for logging.
+     *
+     * @AIGeneratedComment.
      */
     private void logRewardPointsHistory(JSONObject jsonObj, DelegateContext ctx)
     {
@@ -91,13 +114,18 @@ public class SubscriberRewardPointHistoryProcessor extends RequestProcessorAbstr
 
 
     /**
-     * Logs a single entry of reward points into the database.
+     * Logs a single reward point entry into the system. This method takes a JSON object
+     * representing a reward point, the subscriber's index, the offer name associated with
+     * the reward point, and an operation code indicating the type of transaction.
      *
-     * @param rewardPointObject The individual JSON object representing a set of reward
-     *            points.
-     * @param subscriberIndex The index or identifier for the subscriber.
-     * @param pcOfferName The name of the PC offer associated with the reward points.
-     * @param operationCode The operation code for the process being executed.
+     * @param rewardPointObject The JSON object containing reward point data.
+     * @param subscriberIndex The index of the subscriber to whom the reward point
+     *            belongs.
+     * @param pcOfferName The name of the offer associated with the reward point.
+     * @param operationCode The code representing the operation type of the reward point
+     *            transaction.
+     *
+     * @AIGeneratedComment.
      */
     private void logSingleRewardPoint(JSONObject rewardPointObject, long subscriberIndex, String pcOfferName, String operationCode)
     {

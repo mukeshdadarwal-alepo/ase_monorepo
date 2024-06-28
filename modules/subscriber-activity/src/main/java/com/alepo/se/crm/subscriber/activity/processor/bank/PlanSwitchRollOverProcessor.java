@@ -35,16 +35,47 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 
+/**
+ * Handles the processing of plan switch rollovers for subscribers.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for coordinating the
+ * steps involved in rolling over subscriber's service banks and balances during a plan
+ * switch. It includes methods for calculating new bank balances, restoring old bank
+ * instances, and processing switch rollover requests.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class PlanSwitchRollOverProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for PlanSwitchRollOverProcessor. Initializes a new instance of the
+     * processor used for handling plan switch rollovers.
+     * 
+     * @throws AlepoCustomException If an error occurs during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public PlanSwitchRollOverProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request for a plan switch. This method serves as the entry
+     * point for handling requests related to plan switching, delegating tasks to specific
+     * methods based on context.
+     *
+     * @param ctx The delegate context containing information about the request.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -68,6 +99,20 @@ public class PlanSwitchRollOverProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the rollover of banks and balances as part of a plan switch operation.
+     * This method orchestrates various steps required to handle the rollover of
+     * subscriber's service banks and balances during the switch.
+     *
+     * @param ctx The delegate context containing additional information required for
+     *            processing the switch rollover.
+     * @throws PortalException If a portal-level error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If an error occurs that necessitates a transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
+     */
     public void processSwitchRollOver(DelegateContext ctx) throws PortalException, SystemException, AlepoRollBackException
     {
         long subscriberIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("subscriberIndex")));
@@ -117,6 +162,20 @@ public class PlanSwitchRollOverProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Restores bank instances for an active service in the source plan during the plan
+     * switch process. This method is responsible for ensuring that the bank balances are
+     * correctly restored to their state before the switch if required.
+     *
+     * @param newBankInstances The new bank instances that were created during the plan
+     *            switch.
+     * @param ctx The delegate context containing additional information required for
+     *            processing.
+     * @param oldBankInstances A map of old bank instances indexed by bank type.
+     * @return The number of restored bank instances.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     private long restoreBankForActiveServiceInSourcePlan(BankInstances newBankInstances, DelegateContext ctx,
             Map<Long, List<BankInstances>> oldBankInstances)
@@ -167,6 +226,20 @@ public class PlanSwitchRollOverProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the account switch fees applicable to a subscriber during a plan switch.
+     * This method is typically called as part of the plan switch process to determine any
+     * fees that should be applied.
+     *
+     * @param subscriber The subscriber for whom switch fees are being retrieved.
+     * @param ctx The delegate context containing additional information required for
+     *            processing.
+     * @return The AccountsSwitchFees object containing the applicable fees information.
+     * @throws PortalException If a portal-level error occurs.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     private AccountsSwitchFees getAccountsSwitchFees(Subscriber subscriber, DelegateContext ctx) throws PortalException, SystemException
     {
         AccountsSwitchFees accountsSwitchFees = null;
@@ -184,6 +257,28 @@ public class PlanSwitchRollOverProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Calculates the rolled-over bank balance for a subscriber's service transaction
+     * based on bank type and old balance. It is used during the plan switch process to
+     * determine the new bank balance that a subscriber will have after the switch.
+     *
+     * @param subscriberIndex The index of the subscriber whose bank balance is being
+     *            calculated.
+     * @param serviceTransactionIndex The index of the service transaction associated with
+     *            the bank balance.
+     * @param bankTypeIndex The index of the bank type for which the balance is being
+     *            rolled over.
+     * @param oldBankBalance The subscriber's old bank balance before the plan switch.
+     * @param serviceOptionIndex The index of the service option related to the bank
+     *            balance.
+     * @return The new bank balance after rollover calculations.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-level error occurs.
+     * @throws AlepoRollBackException If an error occurs that necessitates a transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
+     */
     public Double getRollOveredBanks(long subscriberIndex, long serviceTransactionIndex, long bankTypeIndex, Double oldBankBalance,
             long serviceOptionIndex) throws SystemException, PortalException, AlepoRollBackException
     {

@@ -24,6 +24,15 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
 
 
+/**
+ * The GeneratePinProcessor class is responsible for handling PIN generation requests. It
+ * extends RequestProcessorAbstract to process requests related to subscriber PIN
+ * operations, such as setting or authenticating a PIN.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class GeneratePinProcessor extends RequestProcessorAbstract
 {
@@ -32,9 +41,12 @@ public class GeneratePinProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a Generate PIN Processor processor.
-     * 
-     * @throws Exception the exception
+     * Default constructor for GeneratePinProcessor. Initializes the processor with
+     * default settings, potentially throwing an exception if initialization fails.
+     *
+     * @throws Exception if there is an error during the processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public GeneratePinProcessor() throws Exception
     {
@@ -43,10 +55,15 @@ public class GeneratePinProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a new default value processor.
+     * Constructs a new GeneratePinProcessor with the specified configuration parameter.
+     * This constructor initializes the processor with necessary configuration to handle
+     * PIN generation.
      *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * @param configurationParam The configuration parameter required to setup the
+     *            processor.
+     * @throws AlepoCustomException if there is an issue with the provided configuration.
+     *
+     * @AIGeneratedComment.
      */
     public GeneratePinProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -54,6 +71,17 @@ public class GeneratePinProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Sets the subscriber's PIN based on the provided command and context. This method
+     * processes the command to update the subscriber's PIN and returns the result.
+     *
+     * @param ctx The delegate context containing subscriber information.
+     * @param cmd The command indicating how to set the PIN.
+     * @return A DelegateResponse with the result of the set PIN operation.
+     * @throws AlepoCustomException if there is an error setting the PIN.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse setSubscriberPIN(DelegateContext ctx, String cmd) throws AlepoCustomException
     {
         logger_.info("Set subscriber pin initiated..");
@@ -109,6 +137,15 @@ public class GeneratePinProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Encrypts the provided PIN using a predefined encryption algorithm. This method
+     * ensures the security of the PIN before it is stored or processed further.
+     *
+     * @param pin The plaintext PIN to encrypt.
+     * @return The encrypted version of the PIN.
+     *
+     * @AIGeneratedComment.
+     */
     private String encryptPIN(String pin)
     {
         EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());
@@ -124,6 +161,16 @@ public class GeneratePinProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Authenticates the subscriber's PIN contained in the delegate context. If
+     * authentication fails, it throws an AlepoCustomException.
+     *
+     * @param ctx The delegate context containing the subscriber's PIN to authenticate.
+     * @return A DelegateResponse indicating the outcome of the authentication process.
+     * @throws AlepoCustomException if the PIN authentication fails.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse authenticateSubscriberPIN(DelegateContext ctx) throws AlepoCustomException
     {
         logger_.info("Authenticated pin initiated..");
@@ -172,6 +219,15 @@ public class GeneratePinProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the Subscriber object from the delegate context. This method extracts
+     * subscriber information necessary for further processing within the context.
+     *
+     * @param ctx The delegate context containing subscriber details.
+     * @return The Subscriber object if present in the context; otherwise, null.
+     *
+     * @AIGeneratedComment.
+     */
     private Subscriber getSubscriber(DelegateContext ctx)
     {
         Subscriber subscriber = null;
@@ -197,6 +253,15 @@ public class GeneratePinProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the incoming request and generates an appropriate response. This method
+     * serves as a core workflow step in handling delegate context operations.
+     *
+     * @param ctx The delegate context containing request data and state.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

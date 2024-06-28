@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.airtimetransfer;
 
 import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
@@ -22,17 +19,31 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 
 /**
- * The class FetchPolicyForTransferProcessor manages inventory transfer operation from one
- * location to another.
+ * The GenerateAirtimeTransferCharge class handles the generation of charges for airtime
+ * transfers.
+ *
+ * This class extends RequestProcessorAbstract to provide specific implementations for
+ * processing airtime transfer charge requests. It encapsulates the logic for determining
+ * the charge amount, validating the transfer, and applying the charge to the user's
+ * account.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateAirtimeTransferCharge extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new inventory transfer processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for GenerateAirtimeTransferCharge. It initializes the necessary
+     * components and configurations required to process airtime transfer charge requests.
+     * The constructor may throw an exception if there is an issue with initialization.
+     *
+     * @throws Exception if initialization fails due to configuration errors or other
+     *             issues.
+     *
+     * @AIGeneratedComment.
      */
     public GenerateAirtimeTransferCharge() throws Exception
     {
@@ -40,12 +51,16 @@ public class GenerateAirtimeTransferCharge extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns the appropriate response. This method
+     * acts as a delegate for handling the specific logic required to process the request
+     * within the given context.
+     *
+     * @param ctx The DelegateContext encapsulating the request details and any additional
+     *            information required for processing.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

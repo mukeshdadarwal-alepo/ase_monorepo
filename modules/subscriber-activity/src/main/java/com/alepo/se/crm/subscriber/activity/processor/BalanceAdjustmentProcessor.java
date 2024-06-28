@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -19,16 +16,28 @@ import java.util.Map;
 
 
 /**
- * The class BalanceAdjustmentProcessor maintains the credit and debit balance of users.
+ * Handles the processing of balance adjustment requests.
+ *
+ * BalanceAdjustmentProcessor extends the RequestProcessorAbstract to provide specific
+ * implementations for handling balance adjustments in financial transactions. It includes
+ * methods for processing requests, calculating adjustments, and updating account
+ * balances.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class BalanceAdjustmentProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new balance adjustment processor.
+     * Constructor for BalanceAdjustmentProcessor. Initializes the processor with
+     * necessary configurations for balance adjustments.
      *
-     * @throws Exception the exception
+     * @throws Exception if there is an issue during the initialization of the processor.
+     *
+     * @AIGeneratedComment.
      */
     public BalanceAdjustmentProcessor() throws Exception
     {
@@ -36,12 +45,16 @@ public class BalanceAdjustmentProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request encapsulated within the DelegateContext. This method
+     * orchestrates the various steps required to perform a balance adjustment operation.
+     *
+     * @param ctx The DelegateContext containing all the necessary data for request
+     *            processing.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -77,6 +90,18 @@ public class BalanceAdjustmentProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the General Ledger (GL) code from the provided DelegateContext. The GL
+     * code is used for financial transactions and accounting purposes.
+     *
+     * @param ctx The DelegateContext containing the necessary information to retrieve the
+     *            GL code.
+     * @return The GL code as an integer.
+     * @throws AlepoCustomException if there is an error in retrieving the GL code from
+     *             the context.
+     *
+     * @AIGeneratedComment.
+     */
     private int getGLCode(DelegateContext ctx) throws AlepoCustomException
     {
         String glcode = ctx.getStringValue("glCode");

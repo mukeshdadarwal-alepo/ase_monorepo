@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.wsrc.processor;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -34,25 +31,35 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class BankInstanceListFacade is used to validate and list all the bank instances of
- * a subscriber.
+ * The BankInstanceListFacade class provides a unified interface for operations related to
+ * retrieving and managing lists of bank instances within the system.
+ *
+ * This class handles the complexities of interacting with the underlying data sources and
+ * applying business rules for fetching and filtering bank instances.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class BankInstanceListFacade
 {
 
-    /** The logger_. */
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
-    /** The Constant ROWMAP. */
     private final static String ROWMAP = "rowMap";
     private final static String VALIDITYDATE = "validitydate";
     private Map<String, String> constantsyMap = ConfUtil.getInstance().getKeyValues("[Constants]", "admin.conf");
 
 
     /**
-     * Returns the bank instance list.
-     * 
-     * @param ctx the ctx
-     * @return the bank instance list
+     * Retrieves a list of bank instances based on the provided delegate context. This
+     * method is the public entry point for obtaining bank instance information, which may
+     * involve fetching and filtering operations.
+     *
+     * @param ctx The DelegateContext containing the necessary information to retrieve the
+     *            bank instance list.
+     * @return A DelegateResponse containing the list of bank instances.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse getBankInstanceList(DelegateContext ctx)
     {
@@ -119,6 +126,17 @@ public class BankInstanceListFacade
     }
 
 
+    /**
+     * Filters the provided list of bank instances based on criteria defined in the
+     * context. This method applies context-specific filters to the list of bank instances
+     * to refine the results.
+     *
+     * @param bankInstanceList The initial list of bank instances to be filtered.
+     * @param ctx The DelegateContext containing the filter criteria.
+     * @return A filtered list of BankInstances that meet the context-defined criteria.
+     *
+     * @AIGeneratedComment.
+     */
     private List<BankInstances> fetchBankListByFilters(List<BankInstances> bankInstanceList, DelegateContext ctx)
             throws PortalException, SystemException
     {
@@ -158,6 +176,21 @@ public class BankInstanceListFacade
     }
 
 
+    /**
+     * Fetches a list of BankInstances from the context provided. This method retrieves
+     * bank instances based on the context's current state and any applicable filters or
+     * criteria.
+     *
+     * @param ctx The DelegateContext containing the necessary information to fetch the
+     *            bank list.
+     * @return A list of BankInstances that meet the criteria defined in the context.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If a rollback is required due to a business logic
+     *             failure.
+     * @throws PortalException If a portal-specific error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     private List<BankInstances> fetchBankList(DelegateContext ctx) throws SystemException, AlepoRollBackException, PortalException
     {
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
@@ -173,12 +206,17 @@ public class BankInstanceListFacade
 
 
     /**
-     * create map array from existing bankInstance List.
-     * 
-     * @param bankInstanceList
-     * @return
-     * @throws PortalException
-     * @throws SystemException
+     * Creates an array of maps representing bank instances. Each map in the array
+     * corresponds to a bank instance with key-value pairs representing the properties of
+     * the bank instance.
+     *
+     * @param bankInstanceList The list of BankInstances objects to be transformed into
+     *            maps.
+     * @return An array of maps, where each map represents a bank instance.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     private Map<String, String>[] createBankInstanceMap(List<BankInstances> bankInstanceList) throws PortalException, SystemException
     {
@@ -202,12 +240,17 @@ public class BankInstanceListFacade
 
 
     /**
-     * Returns Credit Limit Token Label
-     * 
-     * @param bankInstances
-     * @return
-     * @throws PortalException
-     * @throws SystemException
+     * Retrieves the credit limit token from the BankInstances object. This method
+     * extracts the credit limit token and handles any exceptions related to portal or
+     * system errors.
+     *
+     * @param bankInstances The BankInstances object from which to retrieve the credit
+     *            limit token.
+     * @return The credit limit token as a String.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     private String getCreditLimitToken(BankInstances bankInstances) throws PortalException, SystemException
     {
@@ -215,6 +258,14 @@ public class BankInstanceListFacade
     }
 
 
+    /**
+     * Creates and returns a new map for parameters. This method initializes a new HashMap
+     * to store key-value pairs of parameters.
+     *
+     * @return A new instance of a Map with String keys and values.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, String> createParameterMap()
     {
         return new HashMap<String, String>();
@@ -222,12 +273,16 @@ public class BankInstanceListFacade
 
 
     /**
-     * Returns the category.
-     * 
-     * @param tempMap the temp map
-     * @return the category
-     * @throws SystemException
-     * @throws PortalException
+     * Retrieves the category associated with the given BankInstances object. This method
+     * extracts the category information from the BankInstances and handles any exceptions
+     * that may arise.
+     *
+     * @param bankInstances The BankInstances object from which to retrieve the category.
+     * @return The category as a String.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public String getCategory(BankInstances bankInstances) throws PortalException, SystemException
     {
@@ -236,10 +291,14 @@ public class BankInstanceListFacade
 
 
     /**
-     * Returns the category.
-     * 
-     * @param tempMap the temp map
-     * @return the category
+     * Retrieves the category from the provided map. The method searches for the key
+     * associated with the category and returns its value.
+     *
+     * @param tempMap A map containing key-value pairs of information, including the
+     *            category.
+     * @return The category as a String, or null if not found.
+     *
+     * @AIGeneratedComment.
      */
     public String getCategory(Map<String, String> tempMap)
     {
@@ -248,10 +307,14 @@ public class BankInstanceListFacade
 
 
     /**
-     * Returns the bank name.
-     * 
-     * @param tempMap the temp map
-     * @return the bank name
+     * Retrieves the bank name from the provided map. The method searches for the key
+     * associated with the bank name and returns its value.
+     *
+     * @param tempMap A map containing key-value pairs of information, including the bank
+     *            name.
+     * @return The bank name as a String, or null if not found.
+     *
+     * @AIGeneratedComment.
      */
     public String getBankName(Map<String, String> tempMap)
     {
@@ -260,13 +323,17 @@ public class BankInstanceListFacade
 
 
     /**
-     * Validates the request.
-     * 
-     * @param response the response
-     * @param operation the operation
-     * @param mapObj the map obj
-     * @param parameterMap the parameter map
-     * @return the delegate response
+     * Validates the request parameters against the operation and updates the response
+     * accordingly. This method checks the provided parameters and sets the response
+     * status based on the validation outcome.
+     *
+     * @param response The initial DelegateResponse to be updated based on validation.
+     * @param operation The operation against which the request is validated.
+     * @param mapObj A list of maps containing request parameters.
+     * @param parameterMap A map with additional parameters for validation.
+     * @return An updated DelegateResponse after validation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse validateRequest(DelegateResponse response, String operation, List<Map<String, String>> mapObj,
             Map<String, String> parameterMap)
@@ -281,11 +348,15 @@ public class BankInstanceListFacade
 
 
     /**
-     * Returns the converted balance.
-     * 
-     * @param tempMap the temp map
-     * @param category the category
-     * @return the converted balance
+     * Converts the balance to the appropriate format based on the category. This method
+     * fetches the balance from the map and applies conversion logic as per the given
+     * category.
+     *
+     * @param tempMap A map containing key-value pairs including the balance amount.
+     * @param category The category defining the conversion logic.
+     * @return The converted balance as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getConvertedBalance(Map<String, String> tempMap, String category)
     {
@@ -338,6 +409,17 @@ public class BankInstanceListFacade
     }
 
 
+    /**
+     * Converts the credit limit to the appropriate format based on the category. The
+     * method fetches the credit limit from the map and applies conversion logic as per
+     * the given category.
+     *
+     * @param tempMap A map containing key-value pairs including the credit limit.
+     * @param category The category defining the conversion logic.
+     * @return The converted credit limit as a String.
+     *
+     * @AIGeneratedComment.
+     */
     public String getConvertedCreditLimit(Map<String, String> tempMap, String category)
     {
         String categoryVal = "", balanceFinal = "", convertedBalance = "", categoryUnit = "", currency = "";
@@ -384,11 +466,15 @@ public class BankInstanceListFacade
 
 
     /**
-     * Returns the accumulated final usage.
-     * 
-     * @param tempMap the temp map
-     * @param category the category
-     * @return the accumulated usage final
+     * Calculates the final accumulated usage based on the category from the provided map.
+     * This method interprets the usage data stored in the map and formats it according to
+     * the specified category.
+     *
+     * @param tempMap A map containing key-value pairs of usage data.
+     * @param category The category of usage to calculate.
+     * @return The accumulated usage as a String.
+     *
+     * @AIGeneratedComment.
      */
     private String getAccumulatedUsageFinal(Map<String, String> tempMap, String category)
     {
@@ -424,12 +510,15 @@ public class BankInstanceListFacade
 
 
     /**
-     * Returns the validity date.
-     * 
-     * @param tempMap the temp map
-     * @param b
-     * @return the validitydate
-     * @throws ParseException
+     * Retrieves the validity date from the provided map based on the prepaid status. The
+     * method looks for different keys in the map depending on whether the account is
+     * prepaid or not.
+     *
+     * @param tempMap A map containing key-value pairs of account information.
+     * @param isPrepaid A boolean indicating if the account is prepaid.
+     * @return The validity date as a String.
+     *
+     * @AIGeneratedComment.
      */
     private String getValiditydate(Map<String, String> tempMap, boolean isPrepaid)
     {

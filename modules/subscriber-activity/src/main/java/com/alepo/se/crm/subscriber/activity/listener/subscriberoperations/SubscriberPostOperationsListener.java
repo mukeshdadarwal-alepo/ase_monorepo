@@ -23,15 +23,27 @@ import org.osgi.service.component.annotations.Reference;
 
 
 /**
- * @author ratnesh.sachan
+ * The SubscriberPostOperationsListener class listens for post-operation events related to
+ * subscribers and performs actions based on those events.
  *
- *         All the subscriber related asynch operations is being invoked here
+ * It implements the DelegatePostOperationListener interface to ensure that it can respond
+ * to post-operation events as expected by the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(immediate = true, service = DelegatePostOperationListener.class)
 public class SubscriberPostOperationsListener implements DelegatePostOperationListener
 {
 
     private static Log logger = LogFactoryUtil.getLog(SubscriberPostOperationsListener.class);
+    /**
+     * A thread-safe counter used to generate unique integers across multiple threads. The
+     * counter is initialized with a starting value of 1.
+     *
+     * @AIGeneratedComment.
+     */
     private final static AtomicInteger integer = new AtomicInteger(1);
     private static ExecutorService executor = Executors.newFixedThreadPool(5,
             thread -> new Thread(thread, Thread.currentThread().getName() + "-SubscriberPostOperationsListener-Thread-" + integer.getAndIncrement()));
@@ -39,6 +51,16 @@ public class SubscriberPostOperationsListener implements DelegatePostOperationLi
     private DelegateHandlerService _delegateHandlerService;
 
 
+    /**
+     * Activates the component within the OSGi bundle context. This method is called when
+     * the OSGi framework starts the component. It is responsible for any initialization
+     * or setup required to prepare the component for operation.
+     *
+     * @param bundleContext The execution context of the OSGi bundle containing this
+     *            component.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     @Modified
     protected void activate(BundleContext bundleContext)
@@ -55,13 +77,16 @@ public class SubscriberPostOperationsListener implements DelegatePostOperationLi
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.handler.listener.DelegatePostOperationListener#processResponse(
-     * com.alepo.delegate.handler.DelegateContext,
-     * com.alepo.delegate.handler.DelegateResponse)
+    /**
+     * Processes the response received from a delegate operation. This method takes the
+     * context and response objects, performs necessary post-processing tasks such as
+     * logging, auditing, or additional business logic that needs to be executed after the
+     * delegate operation has completed.
+     *
+     * @param ctx The context in which the delegate operation was executed.
+     * @param response The response from the delegate operation.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void processResponse(DelegateContext ctx, DelegateResponse response)
@@ -77,7 +102,13 @@ public class SubscriberPostOperationsListener implements DelegatePostOperationLi
 
 
     /**
-     * Registers the listeners.
+     * Registers all necessary listeners for handling post-operations. This method should
+     * be called to ensure that the system is monitoring and responding to the relevant
+     * events.
+     *
+     * @throws Exception if any error occurs during the registration process.
+     *
+     * @AIGeneratedComment.
      */
     public void registerListeners() throws Exception
     {

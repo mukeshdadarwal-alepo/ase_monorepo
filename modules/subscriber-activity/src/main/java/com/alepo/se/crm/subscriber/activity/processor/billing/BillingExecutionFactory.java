@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.billing;
 
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
@@ -44,61 +41,47 @@ import org.json.JSONObject;
 
 
 /**
- * The class BillingExecutionFactory allows to create and perform the operations related
- * to billing.
+ * Provides a factory for creating instances related to the billing execution process.
+ * This class encapsulates the instantiation logic for billing executors and ensures that
+ * objects are created in a controlled manner.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class BillingExecutionFactory
 {
 
-    /** The Constant NEW_USER_COMMAND. */
     public static final String NEW_USER_COMMAND = "newuser";
-    /** The Constant RENEW_USER_COMMAND. */
     public static final String RENEW_USER_COMMAND = "renewUser";
-    /** The Constant SWITCH_USER_PROMOTION. */
     public static final String SWITCH_USER_PROMOTION = "switchPromotional";
-    /** The Constant SWITCH_USER. */
     public static final String SWITCH_USER = "switch";
-    /** The Constant PURCHASE_SERVICE. */
     public static final String PURCHASE_SERVICE = "purchaseService";
-    /** The Constant FINALIZE_SERVICE. */
     public static final String FINALIZE_SERVICE = "finalizeService";
-    /** The Constant FINALIZE_SUBSCRIBER. */
     public static final String FINALIZE_SUBSCRIBER = "finalizeSubscriber";
-    /** The Constant APPROVE_SUBSCRIBER. */
     public static final String APPROVE_SUBSCRIBER = "newUserBill_Autoapprove";
-    /** The Constant GENERATE_INVOICE. */
     public static final String GENERATE_INVOICE = "generateinvoice";
-    /** The Constant ADHOCBILL. */
     public static final String ADHOCBILL = "adHocBill";
-    /** The Constant Advance Payment. */
     public static final String FETCH_ADVANCE_PAYMENTS = "fetchadvancepayments";
-    /** The Constant TEST USER BILL */
     public static final String TEST_USER_BILL = "testuserbill";
-    /** The Constant UNFREEZ SUBSCRIBER */
     public static final String UNFREEZE_SUBSCRIBER = "unfreezsubscriber";
-    /** The instance. */
     private static BillingExecutionFactory instance;
-    /** The LOGGER. */
     protected static final Log LOGGER = LogFactoryUtil.getLog(BillingExecutionFactory.class);
-    /** The Constant BLOCK SUBSCRIBER SERVICE */
     public static final String BLOCK_SUBSCRIBER_SERVICE = "blocksubscriberservice";
-    /** The Constant UNBLOCK SUBSCRIBER SERVICE */
     public static final String UNBLOCK_SUBSCRIBER_SERVICE = "unblocksubscriberservice";
-    /** The Constant PROFORMA BILL */
     public static final String PROFORMA_BILL = "proformabill";
-    /** The Constant PROFORMA INVOICE */
     public static final String PROFORMA_INVOICE = "proformainvoice";
-    /** The Constant for Cancel Invoice */
     public static final String CANCEL_INVOICE = "cancelinvoice";
-    /** The Constant for Regenerate Invoice */
     public static final String REGENERATE_INVOICE = "regenerateinvoice";
-    /** The Constant for create Invoice */
     public static final String CREATE_INVOICE = "createInvoice";
 
 
     /**
-     * Instantiates a new billing execution factory.
+     * Private constructor to prevent instantiation of this utility class. This enforces
+     * the factory pattern, ensuring that instances of BillingExecutionFactory are
+     * controlled and provided through defined factory methods.
      *
+     * @AIGeneratedComment.
      */
     private BillingExecutionFactory()
     {
@@ -106,15 +89,16 @@ public final class BillingExecutionFactory
 
 
     /**
-     * Executes billing.
+     * Executes the billing command with the provided context and returns the billing
+     * response. This method processes the command using the context provided and produces
+     * a response indicative of the billing operation's result.
      *
-     * @param command the command
-     * @param ctx the ctx
-     * @return the billing response
-     * @throws AlepoCustomException the alepo custom exception
-     * @throws SystemException
-     * @throws NoSuchSubscriberException
-     * @throws ParseException
+     * @param command The billing command to execute.
+     * @param ctx The context providing additional information required to execute the
+     *            command.
+     * @return The BillingResponse object containing the outcome of the billing operation.
+     *
+     * @AIGeneratedComment.
      */
     public BillingResponse executeBilling(String command, DelegateContext ctx)
             throws AlepoCustomException, NoSuchSubscriberException, SystemException, ParseException, JSONException, PortalException
@@ -382,6 +366,13 @@ public final class BillingExecutionFactory
                 new Thread(new Runnable()
                 {
 
+                    /**
+                     * Executes the main processing logic of the thread. This method is
+                     * invoked when the thread is started and runs the code defined within
+                     * it.
+                     *
+                     * @AIGeneratedComment.
+                     */
                     public void run()
                     {
                         callPromotionalManagerAPI(ctx, ctx.getStringValue("promotionalDiscountIndex"));
@@ -397,6 +388,14 @@ public final class BillingExecutionFactory
             CompletableFuture.runAsync(new Runnable()
             {
 
+                /**
+                 * The entry point for executing the thread's task. This method is invoked
+                 * when the thread is started and is responsible for carrying out the work
+                 * designated to this thread, typically involving asynchronous processing
+                 * or background tasks.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 @Override
                 public void run()
                 {
@@ -408,6 +407,19 @@ public final class BillingExecutionFactory
     }
 
 
+    /**
+     * Processes validation checks after a post-payment operation based on the status
+     * message. This method performs necessary validation and error handling after a
+     * payment has been posted, using the status message to determine if the operation was
+     * successful or if there were issues.
+     *
+     * @param commandName The name of the post-payment command.
+     * @param ctx The delegate context associated with the post-payment operation.
+     * @param statusMessage The status message indicating the result of the post-payment
+     *            process.
+     *
+     * @AIGeneratedComment.
+     */
     // Method to validate the necessity of post payment
     private void processPostPaymentValidation(String commandName, DelegateContext ctx, String statusMessage)
     {
@@ -484,6 +496,16 @@ public final class BillingExecutionFactory
     }
 
 
+    /**
+     * Parses a status message string into a JSON object. This method is used to convert
+     * status messages received from external systems or services into a structured JSON
+     * format for easier handling and processing within the application.
+     *
+     * @param statusMessage The status message to be parsed into JSON format.
+     * @return A JSONObject representing the parsed status message.
+     *
+     * @AIGeneratedComment.
+     */
     // Parses status message into a JSON object.
     private JSONObject parseStatusMessageAsJson(String statusMessage)
     {
@@ -501,6 +523,23 @@ public final class BillingExecutionFactory
     }
 
 
+    /**
+     * Executes the post-payment logic for a subscriber's payment. This method handles the
+     * internal processing of a payment after it has been made, including updating account
+     * balances, invoice statuses, and triggering any post-payment actions.
+     *
+     * @param subscriberId The ID of the subscriber making the payment.
+     * @param amount The amount to be posted.
+     * @param invoiceNumber The invoice number to which the payment is applied.
+     * @param comment Additional comments or notes about the payment.
+     * @param postPaymentWithAmount Flag indicating if the payment is with a specific
+     *            amount.
+     * @param paidAmount The actual amount paid by the subscriber.
+     * @param partialInvoicePayment Flag indicating if the payment is a partial payment
+     *            for the invoice.
+     *
+     * @AIGeneratedComment.
+     */
     // Handles post-payment operations based on provided parameters.
     private void doPostPayment(String subscriberId, double amount, int invoiceNumber, String comment, boolean postPaymentWithAmount,
             double paidAmount, boolean partialInvoicePayment)
@@ -522,6 +561,17 @@ public final class BillingExecutionFactory
     }
 
 
+    /**
+     * Updates the unallocated amount field for a payment record identified by the payment
+     * number. This method is used to adjust the unallocated amount after a payment has
+     * been processed, ensuring that the payment records reflect the correct unallocated
+     * balance.
+     *
+     * @param paidAmount The amount of payment that has been made.
+     * @param paymentNumber The unique number identifying the payment record to update.
+     *
+     * @AIGeneratedComment.
+     */
     // Updates the unallocated amount for a payment.
     private void updateUnallocatedAmount(double paidAmount, String paymentNumber)
     {
@@ -539,6 +589,23 @@ public final class BillingExecutionFactory
     }
 
 
+    /**
+     * Prepares the context for a post-payment operation with the given parameters. This
+     * method sets up the DelegateContext with all necessary information required to
+     * process a post-payment, such as subscriber ID, payment amount, and invoice details.
+     *
+     * @param subscriberId The ID of the subscriber making the payment.
+     * @param amount The amount of payment.
+     * @param invoiceNumber The invoice number associated with the payment.
+     * @param comment Additional comments or notes about the payment.
+     * @param postPaymentWithAmount Flag indicating if the payment is with a specific
+     *            amount.
+     * @param partialInvoicePayment Flag indicating if the payment is a partial payment
+     *            for the invoice.
+     * @return The prepared DelegateContext for the post-payment operation.
+     *
+     * @AIGeneratedComment.
+     */
     // Method to prepare the post payment context
     private DelegateContext preparePostPaymentContext(String subscriberId, double amount, int invoiceNumber, String comment,
             boolean postPaymentWithAmount, boolean partialInvoicePayment)
@@ -575,11 +642,15 @@ public final class BillingExecutionFactory
 
 
     /**
-     * Validates the key.
+     * Validates the presence and correctness of a key within the delegate context. This
+     * method checks if the provided key is present and valid in the given context,
+     * throwing an exception if the validation fails.
      *
-     * @param ctx the ctx
-     * @param key the key
-     * @throws AlepoCustomException the alepo custom exception
+     * @param ctx The delegate context to validate against.
+     * @param key The key to be validated within the context.
+     * @throws AlepoCustomException if the key is invalid or missing in the context.
+     *
+     * @AIGeneratedComment.
      */
     private void validateKey(DelegateContext ctx, String key) throws AlepoCustomException
     {
@@ -591,9 +662,14 @@ public final class BillingExecutionFactory
 
 
     /**
-     * Sets the instance.
+     * Sets the singleton instance of the BillingExecutionFactory. This method allows the
+     * replacement of the current instance with a new one, typically used for testing or
+     * reconfiguration purposes.
      *
-     * @param instanceObj the new instance
+     * @param instanceObj The new BillingExecutionFactory instance to set as the
+     *            singleton.
+     *
+     * @AIGeneratedComment.
      */
     public static void setInstance(BillingExecutionFactory instanceObj)
     {
@@ -602,9 +678,13 @@ public final class BillingExecutionFactory
 
 
     /**
-     * Returns the single instance of billing execution factory.
+     * Retrieves the singleton instance of the BillingExecutionFactory. This method
+     * ensures that only one instance of the factory is used throughout the application,
+     * following the singleton design pattern.
      *
-     * @return single instance of BillingExecutionFactory
+     * @return The single instance of BillingExecutionFactory.
+     *
+     * @AIGeneratedComment.
      */
     public static BillingExecutionFactory getInstance()
     {
@@ -616,6 +696,17 @@ public final class BillingExecutionFactory
     }
 
 
+    /**
+     * Invokes the Promotional Manager API with the provided context and discount index.
+     * This method is responsible for communicating with the promotional manager service
+     * to apply the specified promotional discount to the customer's account.
+     *
+     * @param context The delegate context containing necessary data for the API call.
+     * @param promotionalDiscountIndex The index identifying the promotional discount to
+     *            apply.
+     *
+     * @AIGeneratedComment.
+     */
     public void callPromotionalManagerAPI(DelegateContext context, String promotionalDiscountIndex)
     {
         try

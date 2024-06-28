@@ -24,6 +24,17 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The PurchaseContractProcessor class is responsible for processing purchase contract
+ * requests.
+ *
+ * It extends RequestProcessorAbstract to inherit the capabilities for handling requests
+ * and providing a framework for request processing specific to purchase contracts.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class PurchaseContractProcessor extends RequestProcessorAbstract
 {
@@ -31,12 +42,27 @@ public class PurchaseContractProcessor extends RequestProcessorAbstract
     protected final static Log logger = LogFactoryUtil.getLog(PurchaseContractProcessor.class.getName());
 
 
+    /**
+     * Constructs a new PurchaseContractProcessor.
+     *
+     * @throws Exception if an error occurs during the initialization of the processor.
+     *
+     * @AIGeneratedComment.
+     */
     public PurchaseContractProcessor() throws Exception
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes an incoming request within the given delegate context.
+     *
+     * @param ctx The delegate context containing the request and other relevant data.
+     * @return The response resulting from processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

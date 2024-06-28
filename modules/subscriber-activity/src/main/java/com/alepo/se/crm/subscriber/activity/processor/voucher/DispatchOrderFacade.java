@@ -47,9 +47,13 @@ import org.json.JSONException;
 
 
 /**
- * @author hussain.rana
- * 
- *         creates dispatch order if the affiliate identifiers are present in the context
+ * The DispatchOrderFacade class serves as an intermediary between the order processing
+ * system and the dispatch service. It provides a simplified interface for other
+ * components of the system to initiate the dispatch process for orders.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class DispatchOrderFacade
 {
@@ -57,6 +61,15 @@ public class DispatchOrderFacade
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Provides a singleton instance of the DispatchOrderFacade. This method ensures that
+     * only one instance of the DispatchOrderFacade is created and used throughout the
+     * application, following the singleton design pattern.
+     *
+     * @return The singleton instance of the DispatchOrderFacade.
+     *
+     * @AIGeneratedComment.
+     */
     public static DispatchOrderFacade getInstance()
     {
         return new DispatchOrderFacade();
@@ -64,8 +77,18 @@ public class DispatchOrderFacade
 
 
     /**
-     * @param ctx
-     * @throws AlepoCustomException
+     * Checks the context and creates a dispatch order for the given affiliate if
+     * necessary. This method determines whether a new dispatch order needs to be created
+     * based on the context and affiliate information. If a dispatch order is required, it
+     * is created; otherwise, the method simply performs the check. If an error occurs, an
+     * AlepoCustomException is thrown.
+     *
+     * @param ctx The context containing information relevant to dispatch orders.
+     * @param affiliate The affiliate for which a dispatch order may need to be created.
+     * @throws AlepoCustomException If an error occurs during the check or creation of the
+     *             dispatch order.
+     *
+     * @AIGeneratedComment.
      */
     public void checkAndCreateDispatchOrder(DelegateContext ctx, Affiliates affiliate) throws AlepoCustomException
     {
@@ -88,10 +111,17 @@ public class DispatchOrderFacade
 
 
     /**
-     * @param ctx
-     * @throws AlepoCustomException
-     * @throws SystemException
-     * @throws PortalException
+     * Validates the provided context for necessary information and consistency. This
+     * method checks the context against predefined rules and requirements. If the context
+     * does not meet the validation criteria, appropriate exceptions are thrown indicating
+     * the type of error.
+     *
+     * @param ctx The context to be validated.
+     * @throws AlepoCustomException If a custom validation error occurs.
+     * @throws PortalException If there is an error related to the portal operations.
+     * @throws SystemException If there is a system-level error during validation.
+     *
+     * @AIGeneratedComment.
      */
     private void validateContext(DelegateContext ctx) throws AlepoCustomException, PortalException, SystemException
     {
@@ -112,10 +142,18 @@ public class DispatchOrderFacade
 
 
     /**
-     * @param affiliate
-     * @param ctx
-     * @return
-     * @throws SystemException
+     * Adds a new dispatch order for the given affiliate and updates the context
+     * accordingly. The method creates a new dispatch order based on the affiliate's
+     * information and inserts it into the context. If there is a system error during this
+     * process, a SystemException is thrown.
+     *
+     * @param affiliate The affiliate for whom the dispatch order is created.
+     * @param ctx The context to be updated with the new dispatch order information.
+     * @return The newly created DispatchOrder object.
+     * @throws SystemException If there is an error while creating or adding the dispatch
+     *             order to the context.
+     *
+     * @AIGeneratedComment.
      */
     private DispatchOrder addDispatchOrder(Affiliates affiliate, DelegateContext ctx) throws SystemException
     {
@@ -152,12 +190,16 @@ public class DispatchOrderFacade
 
 
     /**
-     * @param ctx
-     * @param dispatchOrder
-     * @param affiliateName
-     * @throws SystemException
-     * @throws PortalException
-     * @throws AlepoRollBackException
+     * Adds details of the dispatch order to the context along with the affiliate name.
+     * This method updates the context with information about the dispatch order and the
+     * affiliated entity's name. It is used during the process of creating or updating
+     * dispatch orders.
+     *
+     * @param ctx The context to which the dispatch order details are to be added.
+     * @param dispatchOrder The dispatch order containing the details to add.
+     * @param affiliateName The name of the affiliate associated with the dispatch order.
+     *
+     * @AIGeneratedComment.
      */
     private void addDispatchOrderDetails(DelegateContext ctx, DispatchOrder dispatchOrder, String affiliateName)
             throws SystemException, PortalException, AlepoRollBackException
@@ -216,8 +258,15 @@ public class DispatchOrderFacade
 
 
     /**
-     * @param dispatchOrder
-     * @return
+     * Generates the download file path for a given dispatch order. This method constructs
+     * the path where the dispatch order file is stored, which can be used to download the
+     * file. The path is derived from the dispatch order details.
+     *
+     * @param dispatchOrder The dispatch order for which to generate the download file
+     *            path.
+     * @return The download file path as a String.
+     *
+     * @AIGeneratedComment.
      */
     private String getDownloadFilePath(DispatchOrder dispatchOrder)
     {
@@ -229,9 +278,15 @@ public class DispatchOrderFacade
 
 
     /**
-     * @param dispatchDate
-     * @param dispatchIndex
-     * @return
+     * Constructs the file path for a dispatch order based on the dispatch date and index.
+     * The method formats a path using the provided date and index, which is used to store
+     * or retrieve dispatch order files.
+     *
+     * @param dispatchDate The date associated with the dispatch order.
+     * @param dispatchIndex The unique index of the dispatch order.
+     * @return The constructed file path as a String.
+     *
+     * @AIGeneratedComment.
      */
     private String getDispatchOrderPath(Date dispatchDate, long dispatchIndex)
     {
@@ -242,9 +297,16 @@ public class DispatchOrderFacade
 
 
     /**
-     * @param ctx
-     * @return
-     * @throws SystemException
+     * Fetches the affiliate information from the provided context. The method extracts
+     * the affiliate data from the context and returns it. If the system encounters issues
+     * during the retrieval, a SystemException is thrown.
+     *
+     * @param ctx The context from which the affiliate information is to be fetched.
+     * @return The Affiliates object containing the affiliate information.
+     * @throws SystemException If there is a system error that prevents fetching the
+     *             affiliate information.
+     *
+     * @AIGeneratedComment.
      */
     public Affiliates fetchAffiliateFromContext(DelegateContext ctx) throws SystemException
     {
@@ -271,10 +333,19 @@ public class DispatchOrderFacade
 
 
     /**
-     * @param configurationParamName
-     * @param ctx
-     * @throws JSONException
-     * @throws AlepoCustomException
+     * Sets the PC offer ID in the provided context based on a configuration parameter
+     * name. This method looks up the offer ID using the configuration parameter name and
+     * then sets it in the given context. If the JSON parsing fails or a custom exception
+     * occurs, the respective exception is thrown.
+     *
+     * @param configurationParamName The name of the configuration parameter used to
+     *            retrieve the offer ID.
+     * @param ctx The context where the offer ID should be set.
+     * @throws JSONException If there is an error in JSON parsing during the process.
+     * @throws AlepoCustomException If a custom exception occurs while setting the offer
+     *             ID.
+     *
+     * @AIGeneratedComment.
      */
     public void setPCOfferIdinContext(String configurationParamName, DelegateContext ctx) throws JSONException, AlepoCustomException
     {
@@ -298,6 +369,20 @@ public class DispatchOrderFacade
     }
 
 
+    /**
+     * Retrieves the reward points associated with the given subscription index. The
+     * method queries the system for reward points based on the subscription index
+     * provided. If there are issues accessing the system data, a SystemException is
+     * thrown.
+     *
+     * @param subscribeIndex The index of the subscription for which to retrieve reward
+     *            points.
+     * @return The reward points as a String.
+     * @throws SystemException If there is a system error preventing retrieval of reward
+     *             points.
+     *
+     * @AIGeneratedComment.
+     */
     private String getRewardPoint(String subscribeIndex) throws SystemException
     {
         StringBuffer str = new StringBuffer("");

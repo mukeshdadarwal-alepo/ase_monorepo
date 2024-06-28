@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
@@ -16,17 +13,30 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class FetchSubscriberProcessor extends a request processor class to fetch the
- * subscriber details.
+ * Handles the validation of express payments for subscribers.
+ *
+ * This class extends RequestProcessorAbstract to provide specific functionality for
+ * validating subscriber express payments within the system. It includes methods to
+ * process requests and fetch subscriber details as part of the validation workflow.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateSubscriberExpressPayProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates and fetches a new subscriber processor.
+     * Constructor for ValidateSubscriberExpressPayProcessor.
      *
-     * @throws Exception the exception
+     * Initializes a new instance of the processor used for validation of subscriber
+     * express payments. This constructor may throw an exception if there is an issue with
+     * the setup or configuration required for the validation process.
+     *
+     * @throws Exception if there is a failure during processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public ValidateSubscriberExpressPayProcessor() throws Exception
     {
@@ -34,12 +44,18 @@ public class ValidateSubscriberExpressPayProcessor extends RequestProcessorAbstr
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request for subscriber express payment validation.
+     *
+     * This method is the entry point for processing express payment requests. It utilizes
+     * the DelegateContext to perform necessary validations and operations to ensure the
+     * subscriber is eligible for express payment. The method may invoke other private
+     * methods to perform specific sub-tasks as part of the overall processing logic.
+     *
+     * @param ctx The DelegateContext containing the request and environment data.
+     * @return The DelegateResponse representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -49,10 +65,18 @@ public class ValidateSubscriberExpressPayProcessor extends RequestProcessorAbstr
 
 
     /**
-     * Fetches the subscriber details.
+     * Fetches subscriber details from the context provided.
      *
-     * @param ctx the ctx
-     * @return the delegate response
+     * This private method is used internally to retrieve subscriber details such as
+     * account information and subscription status from the given DelegateContext. It is
+     * used to support the main processRequest method by isolating the logic for fetching
+     * subscriber-specific information.
+     *
+     * @param ctx The DelegateContext containing the necessary information to fetch
+     *            subscriber details.
+     * @return The fetched DelegateResponse containing subscriber details.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse fetchSubscriberDetails(DelegateContext ctx)
     {

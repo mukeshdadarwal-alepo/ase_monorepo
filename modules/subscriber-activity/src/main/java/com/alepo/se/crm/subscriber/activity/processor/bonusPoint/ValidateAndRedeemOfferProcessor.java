@@ -14,20 +14,47 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 
 /**
- * The class ValidateAndRedeemOfferProcessor validates the point cost with subscriber's
- * reward points and invokes an API, if success, redeems the subscriber points.
- * 
+ * The ValidateAndRedeemOfferProcessor class extends the RequestProcessorAbstract to
+ * provide specific implementations for validating and redeeming offers for subscribers.
+ *
+ * This class handles the logic required to ensure that subscribers meet the criteria to
+ * redeem offers and applies the appropriate benefits to their accounts.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateAndRedeemOfferProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for ValidateAndRedeemOfferProcessor. Initializes a new instance of the
+     * processor which is responsible for validating and redeeming offers. It sets up
+     * necessary configurations and prepares the processor to handle requests.
+     *
+     * @throws AlepoCustomException if there is an error during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public ValidateAndRedeemOfferProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request based on the delegate context provided. This method
+     * serves as an entry point to process requests and is responsible for orchestrating
+     * the validation and redemption logic of an offer for a subscriber.
+     *
+     * @param ctx The delegate context containing all the necessary data for processing
+     *            the request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -49,6 +76,20 @@ public class ValidateAndRedeemOfferProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the subscriber's points and, if applicable, invokes the refill operation.
+     * This method checks if the subscriber has enough points and then performs a refill
+     * action. It is intended to be used internally within the class.
+     *
+     * @param ctx The delegate context containing necessary information for processing.
+     * @return A DelegateResponse object with the result of the validation and refill
+     *         operation.
+     * @throws AlepoCustomException if there is a custom exception defined by Alepo.
+     * @throws SystemException if there is a system-level exception encountered during the
+     *             operation.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse validateSubscriberPointAndInvokeRefill(DelegateContext ctx) throws AlepoCustomException, SystemException
     {
         DelegateResponse response = getNewResponseObject();

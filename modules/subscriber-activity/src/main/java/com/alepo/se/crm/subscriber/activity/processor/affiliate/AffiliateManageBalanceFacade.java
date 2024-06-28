@@ -25,6 +25,15 @@ import java.util.Arrays;
 import java.util.Map;
 
 
+/**
+ * The AffiliateManageBalanceFacade class is responsible for handling balance management
+ * operations for affiliate subscribers. It provides methods to check and debit balances,
+ * ensuring business rules and validations are enforced.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public final class AffiliateManageBalanceFacade
 {
 
@@ -32,17 +41,42 @@ public final class AffiliateManageBalanceFacade
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Private default constructor for AffiliateManageBalanceFacade. Prevents
+     * instantiation from outside the class to maintain singleton pattern.
+     *
+     * @AIGeneratedComment.
+     */
     private AffiliateManageBalanceFacade()
     {// Default constructor
     }
 
 
+    /**
+     * Private constructor for AffiliateManageBalanceFacade that initializes an instance
+     * with a specific operation. This is used internally to create instances with
+     * predefined operations.
+     *
+     * @param operation The operation to associate with this instance.
+     *
+     * @AIGeneratedComment.
+     */
     private AffiliateManageBalanceFacade(String operation)
     {
         this.operation = operation;
     }
 
 
+    /**
+     * Retrieves an instance of AffiliateManageBalanceFacade for a specific operation.
+     * This method ensures that the correct instance is used for the given operation type.
+     *
+     * @param operation The name of the operation for which the instance is required.
+     * @return An instance of AffiliateManageBalanceFacade tailored for the specified
+     *         operation.
+     *
+     * @AIGeneratedComment.
+     */
     public static AffiliateManageBalanceFacade getInstance(String operation)
     {
         return new AffiliateManageBalanceFacade(operation);
@@ -50,10 +84,13 @@ public final class AffiliateManageBalanceFacade
 
 
     /**
-     * Debit the affiliates account balance on transfer note.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
+     * Debits the balance of an affiliate subscriber based on the provided context. This
+     * method performs the actual balance deduction after necessary validations.
+     *
+     * @param ctx The context with information required to perform the debit operation.
+     * @return A response object with the result of the debit operation.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse debitAffiliateSubscriberBalance(DelegateContext ctx)
     {
@@ -124,6 +161,16 @@ public final class AffiliateManageBalanceFacade
     }
 
 
+    /**
+     * Checks the balance of an affiliate subscriber within a given context. This method
+     * is used to verify if the subscriber has sufficient balance before proceeding with
+     * an operation.
+     *
+     * @param ctx The context containing affiliate subscriber information.
+     * @return A response object with the result of the balance check.
+     *
+     * @AIGeneratedComment.
+     */
     protected DelegateResponse checkAffiliateSubscriberBalance(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
@@ -184,15 +231,15 @@ public final class AffiliateManageBalanceFacade
 
 
     /**
-     * Returns the debit balance for partner type.
-     * 
-     * @param j
-     * 
-     * @param i
-     * 
-     * @return the debit balance for partner type
-     * @throws SystemException the system exception
-     * @throws AlepoCustomException the alepo custom exception
+     * Debits the balance for both source and destination partner types. This method
+     * ensures that transactions affecting both partners are processed.
+     *
+     * @param sourcePartnerType The source partner type for the debit operation.
+     * @param destPartnerType The destination partner type for the debit operation.
+     * @return True if the debit operation is successful for both partners, false
+     *         otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean debitBalanceForSourceAndDestPartnerType(int sourcePartnerType, int destPartnerType)
             throws SystemException, AlepoCustomException
@@ -207,15 +254,16 @@ public final class AffiliateManageBalanceFacade
 
 
     /**
-     * Return check if debit allowed for the given affiliate.
-     * 
-     * @param j
-     * 
-     * @param i
-     * 
-     * @return the debit balance for partner type
-     * @throws SystemException the system exception
-     * @throws AlepoCustomException the alepo custom exception
+     * Attempts to debit the balance for a given source partner type. This method checks
+     * if the balance is sufficient and performs the debit operation.
+     *
+     * @param sourcePartnerType The partner type whose balance is to be debited.
+     * @return True if the balance was successfully debited, false if insufficient
+     *         balance.
+     * @throws SystemException If there is a system-level error.
+     * @throws AlepoCustomException If there is a custom exception defined by Alepo.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean debitBalancePartnerType(int sourcePartnerType) throws SystemException, AlepoCustomException
     {

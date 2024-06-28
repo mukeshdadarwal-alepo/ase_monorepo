@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.paymentpromotion;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -55,8 +52,15 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * @author alepo
+ * Handles post-payment transactions for a cash register system.
  *
+ * This class extends RequestProcessorAbstract to provide specific implementations for
+ * processing post-payment transactions, such as cash ledger updates, reward point
+ * handling, and operation history logging.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class PostPaymentCashRegisterProcessor extends RequestProcessorAbstract
@@ -68,9 +72,14 @@ public class PostPaymentCashRegisterProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * Constructor for PostPaymentCashRegisterProcessor which initializes the processor
+     * for handling post-payment transactions. This constructor may perform setup and
+     * checks to ensure the processor is ready to process transactions.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
      */
     public PostPaymentCashRegisterProcessor() throws AlepoCustomException
     {
@@ -78,12 +87,16 @@ public class PostPaymentCashRegisterProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a delegate request and returns the corresponding response. This method is
+     * responsible for handling the incoming request encapsulated in the delegate context
+     * and producing a response based on the business logic executed.
+     *
+     * @param ctx The delegate context containing the request information and any
+     *            necessary state for processing.
+     * @return The response generated from processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -165,6 +178,26 @@ public class PostPaymentCashRegisterProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the cash ledger entry details and logs the cash ledger transaction. This
+     * method ensures that the cash ledger entry is valid and then records the transaction
+     * with the provided details such as reference number, transaction type, and amount.
+     *
+     * @param reference The reference number for the transaction.
+     * @param remarks Additional remarks about the transaction.
+     * @param transactionType The type of transaction (e.g., payment, refund).
+     * @param amount The transaction amount.
+     * @param paymentMethod The method of payment used.
+     * @param number The identifier number related to the transaction.
+     * @param changeReturn The change to be returned from the transaction.
+     * @throws AlepoCustomException if a custom exception occurs during validation or
+     *             logging.
+     * @throws NoSuchCashRegisterException if the cash register does not exist.
+     * @throws SystemException if a system-level error occurs.
+     * @throws PortalException if a portal-specific error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateAndlogCashLegder(int reference, String remarks, String transactionType, double amount, int paymentMethod, String number,
             double changeReturn) throws AlepoCustomException, NoSuchCashRegisterException, SystemException, PortalException
     {
@@ -206,6 +239,20 @@ public class PostPaymentCashRegisterProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Assigns reward points to the delegate context for an airtime reversal operation.
+     * This method calculates and sets the appropriate reward points in the context based
+     * on the subscription index provided, which may be used in the reversal of airtime
+     * transactions.
+     *
+     * @param ctx The delegate context where the reward points will be set.
+     * @param subscribeIndex The index of the subscription used to calculate reward
+     *            points.
+     * @throws AlepoRollBackException if an error occurs that necessitates a transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
+     */
     private void setAirtimeReversalRewardPoint(DelegateContext ctx, String subscribeIndex) throws AlepoRollBackException
     {
         try
@@ -225,6 +272,18 @@ public class PostPaymentCashRegisterProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Sets the reward points for a dispatch order within the delegate context. This
+     * method updates the context with the reward points value based on the given
+     * subscription index, which may affect the dispatch order processing.
+     *
+     * @param ctx The delegate context to be updated with reward points information.
+     * @param subscribeIndex The subscription index used to determine the reward points.
+     * @throws AlepoRollBackException if there is an error during the update that requires
+     *             transaction rollback.
+     *
+     * @AIGeneratedComment.
+     */
     private void setDispatchOrderRewardPoint(DelegateContext ctx, String subscribeIndex) throws AlepoRollBackException
     {
         try
@@ -244,6 +303,17 @@ public class PostPaymentCashRegisterProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the reward points associated with a given subscription index. This method
+     * is responsible for fetching the reward points balance from a data source.
+     *
+     * @param subscribeIndex The index of the subscription for which to retrieve reward
+     *            points.
+     * @return A string representing the reward points.
+     * @throws SystemException if there is an error accessing the data source.
+     *
+     * @AIGeneratedComment.
+     */
     private String getRewardPoint(String subscribeIndex) throws SystemException
     {
         StringBuffer str = new StringBuffer("");
@@ -274,6 +344,18 @@ public class PostPaymentCashRegisterProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Sets the operation history attributes specific to airtime reversal transactions in
+     * the given delegate context. This method populates the context with necessary
+     * details that are required for recording the history of the airtime reversal
+     * operation.
+     *
+     * @param ctx The delegate context in which to set the operation history attributes.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private void setOperationHistoryAttributesForAirtimeReversal(DelegateContext ctx) throws PortalException, SystemException
     {

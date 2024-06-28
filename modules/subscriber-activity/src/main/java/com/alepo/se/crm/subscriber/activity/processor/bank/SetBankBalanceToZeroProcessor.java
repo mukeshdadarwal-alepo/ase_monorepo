@@ -22,16 +22,46 @@ import java.util.List;
 import org.apache.commons.beanutils.BeanUtils;
 
 
+/**
+ * The SetBankBalanceToZeroProcessor class extends the RequestProcessorAbstract to provide
+ * specific implementations for setting bank balances to zero as part of a financial
+ * transaction or batch operation. It encapsulates the logic required to safely reset
+ * account balances.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class SetBankBalanceToZeroProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for SetBankBalanceToZeroProcessor. Initializes the processor and may
+     * throw an AlepoCustomException if initialization fails.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     public SetBankBalanceToZeroProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes incoming requests and returns a response. This method acts as a central
+     * point for handling all types of requests within the SetBankBalanceToZeroProcessor.
+     *
+     * @param ctx The delegate context containing request data and environmental
+     *            information.
+     * @return A DelegateResponse object representing the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -64,6 +94,17 @@ public class SetBankBalanceToZeroProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Stores the state of old bank instances before a rollover operation. This method is
+     * typically called to preserve the previous state of bank instances in case a
+     * rollback is necessary after a transactional operation.
+     *
+     * @param ctx The delegate context containing environmental data for the operation.
+     * @param servicesTransactionIndex The index of the transaction associated with the
+     *            rollover.
+     *
+     * @AIGeneratedComment.
+     */
     public void storeOldBankInstancesForRollover(DelegateContext ctx, long servicesTransactionIndex)
             throws PortalException, SystemException, IllegalAccessException, InstantiationException, InvocationTargetException, NoSuchMethodException
     {

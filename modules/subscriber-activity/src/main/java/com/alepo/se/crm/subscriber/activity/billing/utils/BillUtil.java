@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.billing.utils;
 
 import com.alepo.se.administrator.service.TransactionHandlerLocalServiceUtil;
@@ -24,22 +21,33 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class BillUtil executes billing command line executor impl class to handle
- * operations related to billing.
+ * The BillUtil class provides utility methods for billing operations.
+ *
+ * This class includes methods for processing billing data, handling billing responses,
+ * and performing other billing-related functions that are commonly required across
+ * different parts of the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class BillUtil
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(BillingCommandLineExecutorImpl.class);
 
 
     /**
-     * Refreshes the object and fetches it from database.
+     * Refreshes a list of objects by invoking the primary key method specified. This
+     * method is used to update a collection of objects, ensuring they have the most
+     * recent data, usually by re-fetching them from the database using their primary key.
      *
-     * @param objList the obj list
-     * @param pkMethodName the pk method name
-     * @return the list
+     * @param objList The list of objects to be refreshed.
+     * @param pkMethodName The name of the method used to retrieve the primary key of each
+     *            object.
+     * @return A list of refreshed objects.
+     *
+     * @AIGeneratedComment.
      */
     // of old object and primary key method name, to fetch the primary key and primary key
     public List<Object> refreshObject(List<Object> objList, String pkMethodName)
@@ -65,10 +73,16 @@ public class BillUtil
 
 
     /**
-     * Splits the billing status string.
+     * Splits the billing response string into a map of status codes and their
+     * corresponding messages. This method is used to parse the response received from a
+     * billing system and extract meaningful status information that can be used for
+     * further processing.
      *
-     * @param billingResponse the billing response
-     * @return Map<String,String>
+     * @param billingResponse The billing response string to be split.
+     * @return A map where the keys are status codes and the values are the corresponding
+     *         messages.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, String> splitBillingStatusString(String billingResponse)
     {
@@ -93,9 +107,13 @@ public class BillUtil
 
 
     /**
-     * Refreshes the subscriber object.
+     * Refreshes the subscriber object in the system by the given subscriber ID. This
+     * method is typically used to reload or update the subscriber's information from the
+     * database to reflect any recent changes.
      *
-     * @param subscriberId the subscriber id
+     * @param subscriberId The unique identifier of the subscriber to be refreshed.
+     *
+     * @AIGeneratedComment.
      */
     public static void refreshSubscriberObject(String subscriberId)
     {

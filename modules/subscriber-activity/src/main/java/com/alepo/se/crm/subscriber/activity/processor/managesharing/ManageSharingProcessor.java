@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.managesharing;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -28,20 +25,33 @@ import org.json.JSONException;
 
 
 /**
- * @author alepo
+ * The ManageSharingProcessor class is responsible for processing requests related to the
+ * management of sharing functionalities.
  *
+ * This class extends RequestProcessorAbstract and is designed to handle specific business
+ * logic associated with shareable resources within an application. It may include methods
+ * for sharing initiation, modification, and revocation.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ManageSharingProcessor extends RequestProcessorAbstract
 {
 
-    /** The logger_. */
     private static Log logger = LogFactoryUtil.getLog(ManageSharingProcessor.class);
     DataSharedLimitsFacade facade;
 
 
     /**
-     * 
+     * Constructs a new ManageSharingProcessor. Initialization of this processor includes
+     * setting up any necessary state or resources required for request processing. It may
+     * throw an exception if the initialization fails.
+     *
+     * @throws Exception if there is an error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public ManageSharingProcessor() throws Exception
     {
@@ -50,6 +60,17 @@ public class ManageSharingProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the request based on the provided DelegateContext. This method is
+     * responsible for handling the specifics of the request processing workflow,
+     * including validation, execution of business logic, and preparation of the response.
+     *
+     * @param ctx The context of the delegate request containing necessary data.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

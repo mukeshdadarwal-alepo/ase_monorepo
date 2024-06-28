@@ -27,21 +27,46 @@ import java.util.Map;
 
 
 /**
- * This processor will perform switchPlan of the requested user
- * 
- * @author hussain.rana
+ * The SwitchProductEndOfPeriodProcessor class is responsible for handling product switch
+ * requests that occur at the end of a billing period.
  *
+ * It extends the RequestProcessorAbstract class, inheriting its methods for processing
+ * requests while implementing additional logic specific to end-of-period product
+ * switching.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SwitchProductEndOfPeriodProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructs a new SwitchProductEndOfPeriodProcessor which handles the logic for
+     * switching products at the end of a billing period. This constructor may throw an
+     * AlepoCustomException if an error occurs during initialization.
+     *
+     * @throws AlepoCustomException If there is an error during processor initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public SwitchProductEndOfPeriodProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and returns an appropriate delegate response.
+     *
+     * @param ctx The context of the delegate request containing all necessary
+     *            information.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

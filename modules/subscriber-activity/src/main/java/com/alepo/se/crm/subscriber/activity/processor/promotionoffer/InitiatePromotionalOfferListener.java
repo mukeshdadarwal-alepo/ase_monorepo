@@ -24,6 +24,15 @@ import org.osgi.service.component.annotations.Modified;
 import org.osgi.service.component.annotations.Reference;
 
 
+/**
+ * The InitiatePromotionalOfferListener class listens for post-operation events related to
+ * promotional offers. It implements the DelegatePostOperationListener interface to handle
+ * specific business logic after certain operations are performed.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, service = DelegatePostOperationListener.class)
 public class InitiatePromotionalOfferListener implements DelegatePostOperationListener
 {
@@ -35,6 +44,14 @@ public class InitiatePromotionalOfferListener implements DelegatePostOperationLi
 
 
     @Activate
+    /**
+     * Activates the component within the OSGi bundle context. This method is called when
+     * the OSGi framework starts the bundle containing this component.
+     *
+     * @param bundleContext The execution context of the bundle being activated.
+     *
+     * @AIGeneratedComment.
+     */
     @Modified
     protected void activate(BundleContext bundleContext)
     {
@@ -50,6 +67,16 @@ public class InitiatePromotionalOfferListener implements DelegatePostOperationLi
     }
 
 
+    /**
+     * Processes the response received from a delegate operation. The method takes the
+     * context and response objects, performs necessary processing, and updates the system
+     * state accordingly.
+     *
+     * @param ctx The context in which the delegate operation was executed.
+     * @param response The response from the delegate operation.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processResponse(DelegateContext ctx, DelegateResponse response)
     {
@@ -67,7 +94,11 @@ public class InitiatePromotionalOfferListener implements DelegatePostOperationLi
 
 
     /**
-     * Registers the listeners.
+     * Registers event listeners to handle various system events. This method should be
+     * called during the initialization process to ensure that the system is able to
+     * respond to events.
+     *
+     * @AIGeneratedComment.
      */
     public void registerListeners()
     {
@@ -75,12 +106,36 @@ public class InitiatePromotionalOfferListener implements DelegatePostOperationLi
         DelegateHandler.getInstance().registerPostListener(this);
     }
 
+    /**
+     * The AsyncThreadFactory class is a static nested class that implements the
+     * ThreadFactory interface. It is responsible for creating new threads on demand for
+     * asynchronous operations.
+     *
+     * @AIGeneratedComment.
+     *
+     * @author jitendra.jaware
+     */
     private static class AsyncThreadFactory implements ThreadFactory
     {
 
+        /**
+         * An AtomicInteger to keep track of the next thread number. It is used to assign
+         * a unique number to each thread created by the thread factory.
+         *
+         * @AIGeneratedComment.
+         */
         private final AtomicInteger integer = new AtomicInteger(1);
 
 
+        /**
+         * Creates a new thread using the provided Runnable object. This method is
+         * typically used by an Executor to create a new thread.
+         *
+         * @param runnable The Runnable object that the new thread will execute.
+         * @return The newly created thread.
+         *
+         * @AIGeneratedComment.
+         */
         @Override
         public Thread newThread(Runnable runnable)
         {

@@ -26,16 +26,48 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The BonusPointAccrualProcessor class is responsible for handling the accrual of bonus
+ * points in customer accounts.
+ *
+ * This class extends the RequestProcessorAbstract and is designed to process requests
+ * related to the calculation and application of bonus points based on specific business
+ * rules and criteria.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class BonusPointAccrualProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for BonusPointAccrualProcessor. Initializes a new instance of the
+     * processor, setting up any necessary state or resources. May throw an
+     * AlepoCustomException if initialization fails.
+     *
+     * @throws AlepoCustomException If any error occurs during the initialization process.
+     *
+     * @AIGeneratedComment.
+     */
     public BonusPointAccrualProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request based on the delegate context provided. This method
+     * orchestrates the overall workflow of bonus point accrual, including validation,
+     * calculation, and application of bonus points to the appropriate service options.
+     *
+     * @param ctx The delegate context containing all necessary information to process the
+     *            request.
+     * @return A response object encapsulating the result of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -86,6 +118,17 @@ public class BonusPointAccrualProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Searches for service option indexes within the delegate context that are associated
+     * with reward points. This method is typically used to identify which service options
+     * should accrue points.
+     *
+     * @param ctx The delegate context containing service option information.
+     * @return A list of indexes corresponding to service options that have associated
+     *         reward points.
+     *
+     * @AIGeneratedComment.
+     */
     private List<Long> findServiceOptionIndexHavingRewardPoints(DelegateContext ctx)
     {
         List<Long> serviceOptionsidex = new ArrayList<Long>();
@@ -143,6 +186,18 @@ public class BonusPointAccrualProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves a sorted map of entries from the provided navigable map that have keys
+     * starting with the given prefix. This method is useful for filtering map entries
+     * based on key prefixes, often used in settings or configurations.
+     *
+     * @param myMap The navigable map to filter.
+     * @param prefix The prefix to use for filtering keys.
+     * @return A sorted map containing all entries with keys that start with the specified
+     *         prefix.
+     *
+     * @AIGeneratedComment.
+     */
     private static SortedMap<String, Object> getByPrefix(NavigableMap<String, Object> myMap, String prefix)
     {
         return myMap.subMap(prefix, prefix + Character.MAX_VALUE);

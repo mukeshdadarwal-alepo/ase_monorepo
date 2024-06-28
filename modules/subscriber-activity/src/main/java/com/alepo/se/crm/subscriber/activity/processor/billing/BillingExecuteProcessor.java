@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.billing;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -23,8 +20,15 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class BillingExecuteProcessor executes the operation related to billing.
- * 
+ * The BillingExecuteProcessor class is responsible for executing billing commands.
+ *
+ * It extends the RequestProcessorAbstract class to process billing-related requests. The
+ * class provides functionality to initialize with specific configurations and to process
+ * requests based on the delegate context provided.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class BillingExecuteProcessor extends RequestProcessorAbstract
@@ -34,10 +38,13 @@ public class BillingExecuteProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a new billing execution processor.
+     * Constructor for BillingExecuteProcessor that initializes with the specified
+     * configuration parameter.
      *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * @param configurationParam The configuration parameter used to set up the processor.
+     * @throws AlepoCustomException if there is an error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public BillingExecuteProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -49,11 +56,15 @@ public class BillingExecuteProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com
-     * .alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes an incoming request within the given delegate context.
+     *
+     * @param ctx The DelegateContext containing request data and environmental
+     *            information.
+     * @return A DelegateResponse object encapsulating the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -62,6 +73,16 @@ public class BillingExecuteProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Executes a billing command based on the given string command and context.
+     *
+     * @param commandToExecute The billing command to be executed.
+     * @param ctx The context in which the command should be executed, containing
+     *            environmental data.
+     * @return A DelegateResponse object representing the outcome of the execution.
+     *
+     * @AIGeneratedComment.
+     */
     public static DelegateResponse executeBilling(String commandToExecute, DelegateContext ctx)
     {
         DelegateResponse response = DelegateResponse.createResponse();

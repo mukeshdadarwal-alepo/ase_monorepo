@@ -22,19 +22,38 @@ import java.util.Set;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * Handles data adjustments for users in an Alepo system.
+ *
+ * The DataAdjustmentFacade class provides methods to credit, debit, and adjust data for
+ * user accounts. It encapsulates the logic required to manipulate data pass and
+ * accumulator balances in response to various system events or user actions.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class DataAdjustmentFacade
 {
 
-    /** The operation. */
     final private String operation;
-    /** The rest client. */
     final private AlepoRESTClient restClient;
-    /** The provisioning targets. */
     final private ProvisioningTargets provisioningTargets;
-    /** The logger_. */
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Constructs a new DataAdjustmentFacade with the specified operation code. This
+     * constructor initializes the facade with the operation code that will dictate the
+     * adjustment behavior.
+     *
+     * @param operationCode The operation code that determines the type of adjustments
+     *            this facade will perform.
+     * @throws AlepoCustomException if the operation code is invalid or there are
+     *             initialization issues.
+     *
+     * @AIGeneratedComment.
+     */
     public DataAdjustmentFacade(String operationCode) throws AlepoCustomException
     {
         this.operation = operationCode;
@@ -58,6 +77,17 @@ public class DataAdjustmentFacade
     }
 
 
+    /**
+     * Makes adjustments to the accumulator data based on the delegate context. This
+     * method can perform either credit or debit operations on the accumulator as
+     * required.
+     *
+     * @param ctx The delegate context that carries information for the adjustment.
+     * @return The response indicating the success or failure of the adjustment.
+     * @throws AlepoCustomException if there are issues during the adjustment process.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse adjustAccumulatorData(DelegateContext ctx) throws AlepoCustomException
     {
         DelegateResponse response = DelegateResponse.createResponse();
@@ -75,6 +105,16 @@ public class DataAdjustmentFacade
     }
 
 
+    /**
+     * Debits an accumulator for the user. This method handles the reduction of the
+     * accumulator's value based on the delegate context provided.
+     *
+     * @param ctx The delegate context with details for the debit operation.
+     * @return The response reflecting the success or failure of the debit action.
+     * @throws AlepoCustomException if there is an issue during the debit process.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse debitAccumulator(DelegateContext ctx) throws AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();
@@ -115,6 +155,17 @@ public class DataAdjustmentFacade
     }
 
 
+    /**
+     * Credits an accumulator for the user. This method is responsible for increasing the
+     * accumulator's value in the context of the current delegate session.
+     *
+     * @param ctx The delegate context which contains the accumulator information.
+     * @return The response indicating the result of the credit operation to the
+     *         accumulator.
+     * @throws AlepoCustomException if there is an error crediting the accumulator.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse creditAccumulator(DelegateContext ctx) throws AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();
@@ -154,6 +205,15 @@ public class DataAdjustmentFacade
     }
 
 
+    /**
+     * Adds parameters to the REST client from the delegate context. This method is used
+     * to prepare the REST client with necessary parameters for subsequent operations.
+     *
+     * @param ctx The delegate context containing the parameters to be added.
+     * @throws AlepoCustomException if there is an issue adding the parameters.
+     *
+     * @AIGeneratedComment.
+     */
     private void addParametersToRestClient(DelegateContext ctx) throws AlepoCustomException
     {
         if (ctx.getKeyparamMap().isEmpty())
@@ -175,6 +235,16 @@ public class DataAdjustmentFacade
     }
 
 
+    /**
+     * Determines whether to skip adding a particular key to the context. This method
+     * checks the entry against certain criteria to decide if it should be included in the
+     * delegate context.
+     *
+     * @param entry The key-value pair to evaluate.
+     * @return True if the key should be skipped, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean skipAddingKey(Entry<String, Object> entry)
     {
         return entry.getValue().getClass().getName().equalsIgnoreCase(String.class.getName()) && StringUtils.isNotEmpty((String) entry.getValue())
@@ -185,6 +255,16 @@ public class DataAdjustmentFacade
     }
 
 
+    /**
+     * Adjusts the data pass balance based on the delegate context. This method can either
+     * credit or debit the user's data pass depending on the context provided.
+     *
+     * @param ctx The delegate context that includes the adjustment details.
+     * @return The response which indicates the success or failure of the adjustment.
+     * @throws AlepoCustomException if the adjustment process encounters issues.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse adjustDataPass(DelegateContext ctx) throws AlepoCustomException
     {
         DelegateResponse response = DelegateResponse.createResponse();
@@ -202,6 +282,16 @@ public class DataAdjustmentFacade
     }
 
 
+    /**
+     * Debits data from the user's data pass. This method deducts from the data pass
+     * balance based on the current delegate context.
+     *
+     * @param ctx The delegate context with necessary information for the debit operation.
+     * @return The response reflecting the outcome of the debit transaction.
+     * @throws AlepoCustomException if there is an error during the debit process.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse debitDataPass(DelegateContext ctx) throws AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();
@@ -242,6 +332,16 @@ public class DataAdjustmentFacade
     }
 
 
+    /**
+     * Credits data to the user's data pass. This method applies credit to the data pass
+     * balance within the context of the current delegate session.
+     *
+     * @param ctx The delegate context containing session information.
+     * @return The response indicating the result of the credit operation.
+     * @throws AlepoCustomException if there is an issue crediting the data pass.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse creditDataPass(DelegateContext ctx) throws AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();

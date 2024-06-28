@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service.post;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -37,27 +34,36 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class ListAllServicesOfSubscriberPostProcessor extends an request processor to
- * process the service configurations of all the services for a subscriber.
+ * The ListAllServicesOfSubscriberPostProcessor class handles the post-processing of
+ * requests to list all services of a subscriber.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for implementing the
+ * logic required to augment and finalize the response after the initial processing of
+ * listing services. It may involve additional data enrichment, filtering, or formatting
+ * to meet the specific needs of the request.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAbstract
 {
 
-    /**
-     * Logger for ListAllServicesOfSubscriberPostProcessor class.
-     */
     private final static Log logger = LogFactoryUtil.getLog(ListAllServicesOfSubscriberPostProcessor.class);
-    /**
-     * Instance of ServiceConfigurationsFacade for handling service configurations.
-     */
     private static ServiceConfigurationsFacade serviceConfigurationsFacade = ServiceConfigurationsFacade.getInstance();
 
 
     /**
-     * Constructor for ListAllServicesOfSubscriberPostProcessor.
+     * Constructor for ListAllServicesOfSubscriberPostProcessor. It initializes the
+     * post-processor which is responsible for post-processing the list of all services
+     * for a subscriber. This may involve additional data fetching and transformation
+     * specific to the business logic.
      *
-     * @throws AlepoCustomException if an Alepo-specific exception occurs
+     * @throws AlepoCustomException if there is an issue during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public ListAllServicesOfSubscriberPostProcessor() throws AlepoCustomException
     {
@@ -65,13 +71,18 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
     }
 
 
-    /**
-     * Processes the request to handle service configurations for a subscriber.
-     *
-     * @param ctx DelegateContext object containing the context for processing the request
-     * @return DelegateResponse object with the processed request details
-     */
     @SuppressWarnings("unchecked")
+    /**
+     * Processes the incoming request and generates a response based on the delegate
+     * context. This method orchestrates the overall workflow for handling a request to
+     * list all services of a subscriber.
+     *
+     * @param ctx The delegate context containing request information and necessary data
+     *            to process the request.
+     * @return The response object containing the result of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -123,10 +134,13 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
 
 
     /**
-     * Updates the service status based on the provided information.
+     * Updates the service status in the provided map. This method is used to set the
+     * current status of a service within the temporary map.
      *
-     * @param tempMap Map containing temporary data
-     * @param serviceStatus Status of the service
+     * @param tempMap The map where service status is to be updated.
+     * @param serviceStatus The status to be set for the service.
+     *
+     * @AIGeneratedComment.
      */
     private void updateServiceStatus(Map<String, String> tempMap, String serviceStatus)
     {
@@ -135,12 +149,16 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
 
 
     /**
-     * Adds parameters already purchased by the user to the provided map.
+     * Adds parameters for services already purchased by the user to the temporary map.
+     * This method is used to track already purchased service options and their associated
+     * parameters.
      *
-     * @param tempMap Map containing temporary data
-     * @param serviceName Name of the service
-     * @param serviceOptions ServiceOptions object containing service options
-     * @param serviceTransactionIndex Index of the service transaction
+     * @param tempMap The map where already purchased parameters are to be added.
+     * @param serviceName The name of the service.
+     * @param serviceOptions The service options to check for already purchased items.
+     * @param serviceTransactionIndex The index of the service transaction.
+     *
+     * @AIGeneratedComment.
      */
     private void addAlreadyPurchasedParameters(Map<String, String> tempMap, String serviceName, ServiceOptions serviceOptions,
             long serviceTransactionIndex)
@@ -179,11 +197,15 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
 
 
     /**
-     * Adds service parameters for a user to the provided map.
+     * Adds service parameters to the temporary map for a specific user and service
+     * options. This method processes service options and extracts parameters that are
+     * relevant to the user.
      *
-     * @param tempMap Map containing temporary data
-     * @param userId User ID
-     * @param serviceOptions ServiceOptions object containing service options
+     * @param tempMap The map where service parameters are to be added.
+     * @param userId The user identifier for whom the service parameters are added.
+     * @param serviceOptions The service options containing the parameters to be added.
+     *
+     * @AIGeneratedComment.
      */
     private void addServiceParameters(Map<String, String> tempMap, String userId, ServiceOptions serviceOptions)
     {
@@ -214,15 +236,19 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
 
 
     /**
-     * Adds a parameter based on service parameters and subscriber details.
+     * Adds a service parameter to the bundled inventory string builder and updates the
+     * service identifiers map. This method constructs parameter strings based on the
+     * service options and subscriber details.
      *
-     * @param serviceParameter ServiceParameters object
-     * @param subscriber Subscriber object containing subscriber details
-     * @param serviceOptionName Service option name
-     * @param bundledInventory Bundled inventory details
-     * @param serviceIdentifiersMap Map containing service identifiers
-     * @return String containing the added parameter details
-     * @throws Exception If an exception occurs during parameter addition
+     * @param serviceParameter The service parameter to be added.
+     * @param subscriber The subscriber to which the service parameter is associated.
+     * @param serviceOptionName The name of the service option.
+     * @param bundledInventory The string builder for the bundled inventory.
+     * @param serviceIdentifiersMap The map of service identifiers to be updated.
+     * @return The updated bundled inventory string.
+     * @throws Exception if there is an error while adding the parameter.
+     *
+     * @AIGeneratedComment.
      */
     private String addParameter(ServiceParameters serviceParameter, Subscriber subscriber, String serviceOptionName, StringBuilder bundledInventory,
             Map<String, String> serviceIdentifiersMap) throws Exception
@@ -234,11 +260,17 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
 
 
     /**
-     * Adds service option fees to the provided map.
+     * Adds the service option fees to the provided map for a specific service option and
+     * user contract. The fees are retrieved based on the service option index and user
+     * contract index.
      *
-     * @param tempMap Map containing temporary data
-     * @param serviceOptionIndex Index of the service option
-     * @param userContractIndex Index of the user contract
+     * @param tempMap The map where service option fees are to be added.
+     * @param serviceOptionIndex The index of the service option whose fees are to be
+     *            added.
+     * @param userContractIndex The index of the user contract for which fees are to be
+     *            added.
+     *
+     * @AIGeneratedComment.
      */
     private void addServiceOptionFees(Map<String, String> tempMap, long serviceOptionIndex, int userContractIndex)
     {

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.wsrc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -36,17 +33,28 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class ResetPasswordProcessor extends a request processor class to perform the Reset
- * password operation.
+ * The ResetPasswordProcessor class handles the processing of password reset requests.
+ *
+ * This class extends RequestProcessorAbstract to inherit common request processing
+ * capabilities, and it implements additional logic specific to password reset
+ * functionality.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ResetPasswordProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new WSC login processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for ResetPasswordProcessor which initializes the processor with
+     * necessary configurations.
+     *
+     * @throws AlepoCustomException If there is an error during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public ResetPasswordProcessor() throws AlepoCustomException
     {
@@ -54,12 +62,14 @@ public class ResetPasswordProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a password reset request based on the provided DelegateContext.
+     *
+     * @param ctx The context containing information necessary to process the request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -141,6 +151,16 @@ public class ResetPasswordProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the given token and returns its expiration time if valid.
+     *
+     * @param token The token to validate.
+     * @return The expiration time of the token in milliseconds since the epoch. If the
+     *         token is invalid, the method should either return a negative value or throw
+     *         an exception.
+     *
+     * @AIGeneratedComment.
+     */
     private long validateToken(String token)
     {
         EncoderAlgo decoder = EncoderFactory.createAlgoFactory(this.getClass().getName());
@@ -173,6 +193,16 @@ public class ResetPasswordProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates if the given password matches the provided regular expression pattern.
+     *
+     * @param password The password to validate.
+     * @param regex The regular expression pattern against which the password is
+     *            validated.
+     * @return True if the password matches the regex pattern, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean validatePasswordRegex(String password, String regex)
     {
         try

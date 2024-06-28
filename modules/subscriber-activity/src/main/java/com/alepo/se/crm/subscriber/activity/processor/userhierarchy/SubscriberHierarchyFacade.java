@@ -18,6 +18,18 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 
+/**
+ * The SubscriberHierarchyFacade class provides static utility methods for managing and
+ * transforming subscriber hierarchy data.
+ *
+ * This class includes methods to convert hierarchies to JSON, find child subscriber IDs,
+ * and other related operations. It serves as a facade to abstract the complexities of
+ * subscriber hierarchy manipulation.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class SubscriberHierarchyFacade
 {
 
@@ -25,6 +37,12 @@ public class SubscriberHierarchyFacade
     private static final Log LOGGER = LogFactoryUtil.getLog(SubscriberHierarchyFacade.class);
 
 
+    /**
+     * Private constructor to prevent instantiation of this utility class. The class is
+     * designed to provide static methods and should not be instantiated.
+     *
+     * @AIGeneratedComment.
+     */
     private SubscriberHierarchyFacade()
     {
         // Private constructor to prevent instantiation
@@ -32,10 +50,13 @@ public class SubscriberHierarchyFacade
 
 
     /**
-     * Converts a list of SubscriberHierarchy objects to a list of JSON objects.
+     * Converts a list of SubscriberHierarchy objects into a list of JSONObjects. This
+     * method is typically used to prepare data for JSON-based APIs or data storage.
      *
      * @param hierarchies The list of SubscriberHierarchy objects to convert.
-     * @return A list of JSONObject instances representing the subscriber hierarchies.
+     * @return A List of JSONObjects representing the subscriber hierarchies.
+     *
+     * @AIGeneratedComment.
      */
     public static List<JSONObject> convertHierarchiesToJsonList(List<SubscriberHierarchy> hierarchies)
     {
@@ -74,11 +95,15 @@ public class SubscriberHierarchyFacade
 
 
     /**
-     * Converts a SubscriberHierarchy and its associated SubscriberDetail to a JSONObject.
+     * Converts a single subscriber hierarchy and its details into a JSONObject. This
+     * method is used to serialize the hierarchy data for further processing or storage.
      *
-     * @param hierarchy The SubscriberHierarchy to convert.
-     * @param detail The associated SubscriberDetail.
-     * @return A JSONObject representing the combined hierarchy and detail.
+     * @param hierarchy The SubscriberHierarchy object to convert.
+     * @param detail The SubscriberDetail object containing additional information.
+     * @return A JSONObject representing the hierarchy and its details.
+     * @throws JSONException If any JSON processing error occurs.
+     *
+     * @AIGeneratedComment.
      */
     private static JSONObject convertHierarchyToJson(SubscriberHierarchy hierarchy, SubscriberDetail detail) throws JSONException
     {
@@ -96,10 +121,14 @@ public class SubscriberHierarchyFacade
 
 
     /**
-     * Retrieves all the subscriber IDs under a specific subscriber index.
-     * 
-     * @param subscriberIndex The index of the subscriber to search under.
-     * @return A Set of subscriber IDs found under the specified subscriber.
+     * Finds and returns a Set of IDs for all children subscribers of the given subscriber
+     * index. This method acts as a public interface to initiate the collection of child
+     * subscriber IDs.
+     *
+     * @param subscriberIndex The index of the subscriber whose child IDs are to be found.
+     * @return A Set containing the IDs of all children subscribers.
+     *
+     * @AIGeneratedComment.
      */
     public static Set<String> findSubscriberChildrenIds(long subscriberIndex)
     {
@@ -112,10 +141,14 @@ public class SubscriberHierarchyFacade
 
 
     /**
-     * Recursively collects the IDs of all children under a given subscriber index.
+     * Recursively collects the IDs of all child subscribers given the parent subscriber's
+     * index. The method iterates through child elements and aggregates their IDs into the
+     * provided Set.
      *
      * @param parentIndex The index of the parent subscriber.
-     * @param childIds The Set to collect the child IDs into.
+     * @param childIds The Set to which child subscriber IDs are added.
+     *
+     * @AIGeneratedComment.
      */
     private static void collectChildSubscriberIds(long parentIndex, Set<String> childIds)
     {

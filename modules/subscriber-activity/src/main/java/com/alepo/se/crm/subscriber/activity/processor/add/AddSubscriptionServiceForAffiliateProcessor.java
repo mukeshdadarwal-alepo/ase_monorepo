@@ -33,25 +33,53 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * This class Adds required parameters needed to add subscribers.
- * 
+ * Handles the addition of subscription services to affiliates.
  *
+ * The AddSubscriptionServiceForAffiliateProcessor class extends RequestProcessorAbstract
+ * to provide the functionality of processing requests related to affiliate subscription
+ * services. It includes methods for updating affiliate details, checking service names,
+ * and processing overall requests.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AddSubscriptionServiceForAffiliateProcessor extends RequestProcessorAbstract
 {
 
     private static final Log logger = LogFactoryUtil.getLog(AddSubscriptionServiceForAffiliateProcessor.class);
-    /** The Constant SERVICE_PREFIX. */
     private static final String SERVICE_PREFIX = "service_";
 
 
+    /**
+     * Constructor for AddSubscriptionServiceForAffiliateProcessor. Initializes a new
+     * instance of the processor which is responsible for adding subscription services for
+     * affiliates. It may throw an exception if initialization fails.
+     *
+     * @throws Exception If there is an error during the processor initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public AddSubscriptionServiceForAffiliateProcessor() throws Exception
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and returns a DelegateResponse. This method is the
+     * core of the request processing logic, where it takes a DelegateContext object,
+     * performs the necessary operations, and returns a response that encapsulates the
+     * outcome of the request processing.
+     *
+     * @param ctx The DelegateContext containing all necessary information to process the
+     *            request.
+     * @return A DelegateResponse object representing the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -116,10 +144,14 @@ public class AddSubscriptionServiceForAffiliateProcessor extends RequestProcesso
 
 
     /**
-     * Checks whether the object contains service.
-     * 
-     * @param entry the entry
-     * @return true, if successful
+     * Checks if the given entry contains a service name. This method is used to determine
+     * whether the map entry provided as a parameter has a key or value that corresponds
+     * to a service name, returning true if it does.
+     *
+     * @param entry The entry to check for a service name.
+     * @return True if the entry contains a service name, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private static boolean containsServiceName(Entry<String, Object> entry)
     {
@@ -132,6 +164,17 @@ public class AddSubscriptionServiceForAffiliateProcessor extends RequestProcesso
     }
 
 
+    /**
+     * Updates the affiliate's information in the context with the service identifier.
+     * This method is responsible for associating the service identifier with the
+     * affiliate's details in the current DelegateContext. It may throw an
+     * AlepoCustomException if the update operation encounters any issues.
+     *
+     * @param ctx The DelegateContext containing affiliate and service information.
+     * @throws AlepoCustomException If the update operation fails.
+     *
+     * @AIGeneratedComment.
+     */
     private void updateAffiliateWithServiceIdentifier(DelegateContext ctx) throws AlepoCustomException
     {
         try

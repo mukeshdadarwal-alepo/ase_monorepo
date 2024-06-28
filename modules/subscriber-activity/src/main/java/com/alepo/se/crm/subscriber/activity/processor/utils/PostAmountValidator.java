@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.utils;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -17,13 +14,28 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * @author alepo
+ * The PostAmountValidator class extends RequestProcessorAbstract to provide specific
+ * validation for post-amount processing in financial transactions.
  *
+ * This class is responsible for ensuring that the amount posted is within acceptable
+ * parameters and complies with business rules before allowing the transaction to proceed.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class PostAmountValidator extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for PostAmountValidator that initializes the validator. It may throw an
+     * AlepoCustomException if an error occurs during initialization.
+     *
+     * @throws AlepoCustomException if the initialization fails due to a custom condition.
+     *
+     * @AIGeneratedComment.
+     */
     public PostAmountValidator() throws AlepoCustomException
     {
         super(null, false);
@@ -31,8 +43,16 @@ public class PostAmountValidator extends RequestProcessorAbstract
 
 
     /**
-     * The class PostAmountValidator allows to manage the subscriptions for a user's
-     * account.
+     * Processes the incoming request based on the DelegateContext provided. It
+     * orchestrates the validation of mandatory parameters, execution of business logic,
+     * and ultimately returns a DelegateResponse indicating the outcome of the process.
+     *
+     * @param ctx The DelegateContext containing all necessary information to process the
+     *            request.
+     * @return A DelegateResponse object representing the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -57,6 +77,16 @@ public class PostAmountValidator extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates that all mandatory parameters are present in the provided
+     * DelegateContext. If any mandatory parameter is missing, an AlepoRollBackException
+     * is thrown.
+     *
+     * @param ctx The DelegateContext containing parameters to be validated.
+     * @throws AlepoRollBackException if any mandatory parameter is missing.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateMandatoryParameters(DelegateContext ctx) throws AlepoRollBackException
     {
         if (!ctx.containsKey("amount") && !ctx.containsKey("invoiceNumber"))

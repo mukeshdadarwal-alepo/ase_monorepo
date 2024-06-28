@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -22,19 +19,30 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * This processor is used to check allowable state to perform operation.
- * 
- * @author alepo
- * 
+ * The SubscriberAllowStateProcessor class is responsible for processing requests related
+ * to subscriber state allowances. It extends the RequestProcessorAbstract class to
+ * inherit common request processing functionalities, and it is specifically tailored to
+ * handle state validations and transitions for subscribers.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SubscriberAllowStateProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * Initializes a new instance of the SubscriberAllowStateProcessor with the given
+     * configuration parameter. The constructor may throw an exception if the
+     * configuration parameter is invalid or if there is an issue setting up the processor
+     * with the provided parameter.
+     *
+     * @param configurationParam The configuration parameter used to set up the processor.
+     * @throws AlepoCustomException If there is an issue with the provided configuration
+     *             parameter.
+     *
+     * @AIGeneratedComment.
      */
     public SubscriberAllowStateProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -46,12 +54,17 @@ public class SubscriberAllowStateProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request based on the provided delegate context. This method
+     * is responsible for orchestrating the handling of the request and producing a
+     * response that encapsulates the result of the request processing.
+     *
+     * @param ctx The delegate context which contains information and resources needed for
+     *            processing the request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -94,11 +107,17 @@ public class SubscriberAllowStateProcessor extends RequestProcessorAbstract
 
 
     /**
-     * This method checks if subscriber's current state matches with any 1 of allowable
-     * states.
-     * 
-     * @param subscriber
-     * @throws AlepoRollBackException
+     * Checks the current state of the subscriber and performs necessary validation. This
+     * method ensures that the subscriber is in a state that allows for further
+     * processing. If the validation fails, it throws an exception indicating the issue.
+     *
+     * @param subscriber The subscriber whose state is to be checked.
+     * @throws AlepoRollBackException If the subscriber's state is not valid for the
+     *             operation.
+     * @throws PortalException If there is a portal-level issue while checking the state.
+     * @throws SystemException If there is a system-level issue while checking the state.
+     *
+     * @AIGeneratedComment.
      */
     private void checkSubscriberState(Subscriber subscriber) throws AlepoRollBackException, PortalException, SystemException
     {

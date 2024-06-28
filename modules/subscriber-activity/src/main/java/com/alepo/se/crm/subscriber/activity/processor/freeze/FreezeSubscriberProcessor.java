@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.freeze;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -24,15 +21,16 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * CRM will freeze the subscriber. For freeze request we set status as FREEZE which is 1.
- * 
- * <pre>
- *  Freeze subscriber : Barring Status = 1
- *                      AccountStatus = 8
- * </pre>
- * 
- * @author KailasChougule
+ * The FreezeSubscriberProcessor class is responsible for processing subscriber freeze
+ * requests.
  *
+ * This class extends RequestProcessorAbstract to handle the specific business logic
+ * associated with freezing subscribers in the system. It provides methods to process
+ * requests, update freeze statuses, and manage the overall freeze operation workflow.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class FreezeSubscriberProcessor extends RequestProcessorAbstract
@@ -43,7 +41,14 @@ public class FreezeSubscriberProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @throws AlepoCustomException
+     * Constructor for FreezeSubscriberProcessor. Initializes a new instance of the
+     * processor used for handling subscriber freeze requests. It sets up necessary state
+     * and configurations.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public FreezeSubscriberProcessor() throws AlepoCustomException
     {
@@ -51,12 +56,16 @@ public class FreezeSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a delegate request to handle subscriber freezing logic. This method
+     * serves as an entry point for processing freeze requests and delegates to specific
+     * methods based on the request context.
+     *
+     * @param ctx The DelegateContext containing the request details.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -66,8 +75,14 @@ public class FreezeSubscriberProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param ctx
-     * @return
+     * Freezes the subscriber associated with the given delegate context. This method
+     * performs the necessary business logic to freeze the subscriber's services and
+     * updates the system state accordingly.
+     *
+     * @param ctx The DelegateContext containing the subscriber information.
+     * @return A DelegateResponse indicating the result of the freeze operation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse freezeSubscriber(DelegateContext ctx)
     {
@@ -120,10 +135,18 @@ public class FreezeSubscriberProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param freezeRequestString
-     * @return
-     * @throws PortalException
-     * @throws SystemException
+     * Updates the status of a freeze request based on the provided freeze request string.
+     * The method parses the string to determine the new status and applies the update.
+     *
+     * @param freezeRequestString The string representation of the freeze request to
+     *            update.
+     * @return The updated FreezeRequests object reflecting the new status.
+     * @throws PortalException if there is an issue with the portal's integrity during the
+     *             update.
+     * @throws SystemException if there is a system-level error during the update
+     *             operation.
+     *
+     * @AIGeneratedComment.
      */
     private FreezeRequests updateFreezeStatus(String freezeRequestString) throws PortalException, SystemException
     {

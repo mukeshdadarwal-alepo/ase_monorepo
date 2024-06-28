@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.wsrc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -42,26 +39,31 @@ import org.springframework.util.CollectionUtils;
 
 
 /**
- * The class SubscriberLoginFacade allows to perform the login operations on a subscriber.
+ * Handles the login functionality for subscribers. This class encapsulates the logic
+ * needed to authenticate subscribers and manage their login state.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class SubscriberLoginFacade
 {
 
-    /** The Constant logger_. */
     private static final Log logger_ = LogFactoryUtil.getLog(SubscriberLoginFacade.class.getName());
     private static final String ERROR_OCCURED = "Error occured while authenticating :";
     private static final String DATETIMEFORMAT = "yyyy-MM-dd HH:mm:ss.S";
-    /** The operation. */
     private final String operation;
-    /** The ctx. */
     private final DelegateContext ctx;
     CustomerPasswordPolicy customerPasswordPolicy = null;
 
 
     /**
-     * Instantiates a new subscriber login facade.
-     * 
-     * @param ctx the ctx
+     * Constructs a new SubscriberLoginFacade with the given context. The context provides
+     * necessary data for login processing.
+     *
+     * @param context The delegate context containing information for login processing.
+     *
+     * @AIGeneratedComment.
      */
     public SubscriberLoginFacade(DelegateContext context)
     {
@@ -71,9 +73,13 @@ public class SubscriberLoginFacade
 
 
     /**
-     * Processes the login.
-     * 
-     * @return the delegate response
+     * Processes a login request and returns a response with the outcome. This involves
+     * validating credentials, checking lockout status, and potentially setting lockout if
+     * needed.
+     *
+     * @return A DelegateResponse object representing the result of the login process.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse processLogin()
     {
@@ -214,9 +220,12 @@ public class SubscriberLoginFacade
 
 
     /**
-     * Returns the lock out duration.
-     * 
-     * @return the lock out duration
+     * Retrieves the configured duration for which a subscriber is locked out after
+     * consecutive failed login attempts.
+     *
+     * @return The lockout duration in minutes.
+     *
+     * @AIGeneratedComment.
      */
     private int getLockOutDuration()
     {
@@ -230,11 +239,15 @@ public class SubscriberLoginFacade
 
 
     /**
-     * Validates the subscriber login.
-     * 
-     * @param subscriber the subscriber
-     * @throws AlepoCustomException the alepo custom exception
-     * @throws AlepoRollBackException
+     * Validates the subscriber's login credentials and status.
+     *
+     * @return The validated Subscriber object if login is successful.
+     * @throws AlepoCustomException If custom validation fails.
+     * @throws AlepoRollBackException If a rollback is required during the process.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     private Subscriber validateSubscriberLogin() throws AlepoCustomException, AlepoRollBackException, SystemException, PortalException
     {
@@ -286,6 +299,13 @@ public class SubscriberLoginFacade
     }
 
 
+    /**
+     * Checks if the current login request is an account switch request.
+     *
+     * @return True if the request is for switching accounts, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean isSwitchAccountRequest()
     {
         return (ctx.containsKey("switchAccount") && ctx.containsKey("subscriberId")
@@ -294,11 +314,13 @@ public class SubscriberLoginFacade
 
 
     /**
-     * Sets the subscriber lock out.
-     * 
-     * @param enableAutoLockout the enable auto lockout
-     * @param subscriber the subscriber
-     * @param objMap the obj map
+     * Sets the lockout status for the subscriber based on the enableAutoLockout flag. If
+     * auto-lockout is enabled, the subscriber's lockout status is updated accordingly.
+     *
+     * @param enableAutoLockout Flag indicating if auto-lockout feature is active.
+     * @param subscriber The subscriber whose lockout status is to be updated.
+     *
+     * @AIGeneratedComment.
      */
     private void setSubscriberLockOut(boolean enableAutoLockout, Subscriber subscriber)
     {
@@ -336,11 +358,16 @@ public class SubscriberLoginFacade
 
 
     /**
-     * Returns the allowed login attempt.
-     * 
-     * @param subscriber the subscriber
-     * @param enableAutoLockout the enable auto lockout
-     * @return the allow login attempt
+     * Determines if a login attempt is allowed for the given subscriber. Takes into
+     * account the subscriber's status and, if auto-lockout is enabled, whether the
+     * subscriber is currently locked out.
+     *
+     * @param subscriber The subscriber trying to log in.
+     * @param enableAutoLockout Flag indicating if auto-lockout feature is active.
+     * @return True if the login attempt is allowed, false if the subscriber is locked out
+     *         or inactive.
+     *
+     * @AIGeneratedComment.
      */
     private boolean getAllowLoginAttempt(Subscriber subscriber, boolean enableAutoLockout)
     {
@@ -360,6 +387,14 @@ public class SubscriberLoginFacade
     }
 
 
+    /**
+     * Encrypts the provided PIN using the system's encryption algorithm.
+     *
+     * @param pin The plain text PIN to be encrypted.
+     * @return The encrypted version of the PIN.
+     *
+     * @AIGeneratedComment.
+     */
     private String encryptPIN(String pin)
     {
         EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());
@@ -375,6 +410,14 @@ public class SubscriberLoginFacade
     }
 
 
+    /**
+     * Calculates the remaining lockout time based on the provided lockoutTime date.
+     *
+     * @param lockoutTime The timestamp when the lockout was initiated.
+     * @return The number of milliseconds remaining until the lockout period ends.
+     *
+     * @AIGeneratedComment.
+     */
     private long remaingLockoutTime(Date lockoutTime)
     {
         Date currentDate = new Date();

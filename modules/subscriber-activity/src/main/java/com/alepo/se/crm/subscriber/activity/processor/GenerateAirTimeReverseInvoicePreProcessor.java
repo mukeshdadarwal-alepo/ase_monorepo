@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
@@ -21,8 +18,16 @@ import java.io.File;
 
 
 /**
- * The class GenerateAirTimeTransferInvoicePreProcessor reads data from the request
- * processor and generates airtime transfer invoice.
+ * The GenerateAirTimeReverseInvoicePreProcessor class processes airtime transaction
+ * requests to generate reverse invoices.
+ *
+ * It extends the RequestProcessorAbstract class to inherit common request processing
+ * capabilities and implements additional logic specific to reverse invoice generation for
+ * airtime transactions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @SuppressWarnings("serial")
 @Component(service = RequestProcessorAbstract.class)
@@ -30,9 +35,15 @@ public class GenerateAirTimeReverseInvoicePreProcessor extends RequestProcessorA
 {
 
     /**
-     * Instantiates a new generate transfer note from the pre processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for GenerateAirTimeReverseInvoicePreProcessor.
+     *
+     * This constructor initializes the preprocessor for generating reverse invoices for
+     * airtime transactions. It may throw an exception if initialization fails due to
+     * environment or configuration issues.
+     *
+     * @throws Exception if the preprocessor cannot be properly initialized.
+     *
+     * @AIGeneratedComment.
      */
     public GenerateAirTimeReverseInvoicePreProcessor() throws Exception
     {
@@ -40,12 +51,18 @@ public class GenerateAirTimeReverseInvoicePreProcessor extends RequestProcessorA
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and prepares a response.
+     *
+     * This protected method takes a DelegateContext object, which contains the request
+     * details, and processes it to generate an appropriate DelegateResponse with the
+     * result of the request handling.
+     *
+     * @param ctx The DelegateContext object encapsulating request data.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -55,10 +72,17 @@ public class GenerateAirTimeReverseInvoicePreProcessor extends RequestProcessorA
 
 
     /**
-     * Generates the transfer note.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
+     * Generates a transfer note based on the context provided.
+     *
+     * This method uses the DelegateContext to extract necessary information and create a
+     * transfer note, which is a detailed document used to authorize the transfer of goods
+     * or services.
+     *
+     * @param ctx The context containing information required for generating the transfer
+     *            note.
+     * @return A DelegateResponse object containing the transfer note details.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse generateTransferNote(DelegateContext ctx)
     {

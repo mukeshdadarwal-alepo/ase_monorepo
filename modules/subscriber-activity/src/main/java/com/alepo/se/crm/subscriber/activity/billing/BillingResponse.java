@@ -1,31 +1,35 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.billing;
 
 import java.util.Map;
 
 
 /**
- * The class BillingResponse provides response about the subscriber's billing account.
+ * Represents the response of a billing operation.
+ *
+ * This class encapsulates the details of the response including status code, status
+ * message, and a map of response data.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class BillingResponse
 {
 
-    /** The status code. */
     private int statusCode;
-    /** The status message. */
     private String statusMessage;
-    /** The response. */
     private Map<String, String> response;
 
 
     /**
-     * Instantiates a new billing response.
+     * Constructs a new BillingResponse with the specified execution code, status message,
+     * and response data.
      *
-     * @param executionCode the execution code
-     * @param statusMessage the status message
-     * @param response the response
+     * @param executionCode The execution code of the billing operation.
+     * @param statusMessage The status message for the billing response.
+     * @param response The map containing the response data.
+     *
+     * @AIGeneratedComment.
      */
     public BillingResponse(int executionCode, String statusMessage, Map<String, String> response)
     {
@@ -36,9 +40,11 @@ public class BillingResponse
 
 
     /**
-     * Returns the status message.
+     * Retrieves the status message of the billing response.
      *
-     * @return the status message
+     * @return The string status message of the billing response.
+     *
+     * @AIGeneratedComment.
      */
     public String getStatusMessage()
     {
@@ -47,9 +53,11 @@ public class BillingResponse
 
 
     /**
-     * Sets the status message.
+     * Sets the status message of the billing response.
      *
-     * @param statusMessage the new status message
+     * @param statusMessage The string representing the status message to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatusMessage(String statusMessage)
     {
@@ -58,9 +66,11 @@ public class BillingResponse
 
 
     /**
-     * Returns the response.
+     * Retrieves the response data of the billing operation.
      *
-     * @return the response
+     * @return A map containing the response data.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, String> getResponse()
     {
@@ -69,9 +79,11 @@ public class BillingResponse
 
 
     /**
-     * Sets the response.
+     * Sets the response data for the billing operation.
      *
-     * @param response the response
+     * @param response A map containing the response data to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void setResponse(Map<String, String> response)
     {
@@ -80,9 +92,11 @@ public class BillingResponse
 
 
     /**
-     * Returns the status code.
+     * Retrieves the status code of the billing response.
      *
-     * @return the status code
+     * @return The integer status code of the billing response.
+     *
+     * @AIGeneratedComment.
      */
     public int getStatusCode()
     {
@@ -91,9 +105,11 @@ public class BillingResponse
 
 
     /**
-     * Sets the status code.
+     * Sets the status code of the billing response.
      *
-     * @param statusCode the new status code
+     * @param statusCode The integer representing the status code to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void setStatusCode(int statusCode)
     {

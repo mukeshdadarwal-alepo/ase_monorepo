@@ -13,6 +13,17 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
+/**
+ * Handles the processing of deletion requests for subscriber documents.
+ *
+ * This class extends RequestProcessorAbstract to inherit the framework for request
+ * processing. It is specifically tailored to manage the deletion of documents associated
+ * with subscribers.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class DeleteSubscriberDocumentProcessor extends RequestProcessorAbstract
 {
@@ -20,12 +31,29 @@ public class DeleteSubscriberDocumentProcessor extends RequestProcessorAbstract
     private static Log logger = LogFactoryUtil.getLog(DeleteSubscriberDocumentProcessor.class);
 
 
+    /**
+     * Constructor for DeleteSubscriberDocumentProcessor. Initializes the processor,
+     * potentially throwing an exception if initialization fails.
+     *
+     * @throws Exception if there is an error during the processor's initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public DeleteSubscriberDocumentProcessor() throws Exception
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request to delete a subscriber's document. It acts as an
+     * entry point for the request handling logic, invoking specific deletion method.
+     *
+     * @param ctx The context of the request to be processed.
+     * @return A DelegateResponse containing the result of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -33,6 +61,14 @@ public class DeleteSubscriberDocumentProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Handles the deletion of a subscriber's document.
+     *
+     * @param ctx The context containing necessary data for document deletion.
+     * @return A DelegateResponse indicating the outcome of the deletion process.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse deleteSubscriberDocument(DelegateContext ctx)
     {
         DelegateResponse response = DelegateResponse.createResponse();

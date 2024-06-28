@@ -31,29 +31,48 @@ import java.util.stream.Collectors;
 
 
 /**
- * This class used to extract subscribers for DMS.
- * 
- * @author aditya.malpani
+ * Manages the generation of dunning records for subscribers. This final class contains
+ * methods to handle dunning logic, such as fetching subscription tags, updating dunning
+ * statuses, and performing data extractions.
  *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class GenerateDunningRecords
 {
 
-    /** The _log. */
     private Log logger = LogFactoryUtil.getLog(this.getClass());
-    static String ASE_HOME = System.getProperty("catalina.base");
+    /**
+     * A set to hold unique subscriber IDs for processing. This set is used to ensure that
+     * each subscriber is processed only once.
+     *
+     * @AIGeneratedComment.
+     */
     public Set<String> subscribersSet = new HashSet<String>();
+    static String ASE_HOME = System.getProperty("catalina.base");
 
 
+    /**
+     * Private constructor to prevent instantiation from outside the class. This
+     * constructor is part of the singleton pattern implementation to ensure that only one
+     * instance of GenerateDunningRecords exists.
+     *
+     * @AIGeneratedComment.
+     */
     private GenerateDunningRecords()
     {
     }
 
 
     /**
-     * provide instance of the this class.
-     * 
-     * @return
+     * Provides access to the singleton instance of the GenerateDunningRecords class. This
+     * method ensures that only one instance of the class is created and used throughout
+     * the application.
+     *
+     * @return The singleton instance of the GenerateDunningRecords class.
+     *
+     * @AIGeneratedComment.
      */
     public static GenerateDunningRecords getInstance()
     {
@@ -61,6 +80,15 @@ public final class GenerateDunningRecords
     }
 
 
+    /**
+     * Performs the extraction of data based on the provided template header. This method
+     * processes the data extraction by applying the template header rules and stores the
+     * results for further processing.
+     *
+     * @param templateHeader The header template that defines extraction rules.
+     *
+     * @AIGeneratedComment.
+     */
     public void perFormExtraction(String templateHeader)
     {
         String queryId = "DUNNING_EXTRACTION.LIST";
@@ -125,7 +153,11 @@ public final class GenerateDunningRecords
 
 
     /**
-     * update Account status to Dunning.
+     * Updates the dunning status for all applicable subscribers in the system. This
+     * method iterates over subscribers and sets their dunning status based on predefined
+     * business rules and criteria.
+     *
+     * @AIGeneratedComment.
      */
     public void setDunningStatus()
     {
@@ -153,10 +185,13 @@ public final class GenerateDunningRecords
 
 
     /**
-     * fetch All the subscriptions for the given subscriber.
-     * 
-     * @param subscriberId
-     * @return
+     * Retrieves the subscription tag for a given subscriber ID from the database.
+     *
+     * @param subscriberId The unique identifier of the subscriber.
+     * @return The subscription tag associated with the subscriber ID, or null if not
+     *         found.
+     *
+     * @AIGeneratedComment.
      */
     private String fetchSubscriptionTag(String subscriberId)
     {

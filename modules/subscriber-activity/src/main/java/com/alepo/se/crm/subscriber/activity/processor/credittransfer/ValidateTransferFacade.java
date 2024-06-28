@@ -27,22 +27,33 @@ import java.util.Map;
 
 
 /**
- * The class ValidateTransferFacade is used to validate the transfer and check the
- * subscriber banks before allowing any transfer of balance to other subscriber banks.
+ * The ValidateTransferFacade class provides methods to validate various aspects of
+ * subscriber transfer operations.
+ *
+ * This class encapsulates the logic required to ensure that transfer operations between
+ * subscribers comply with system policies and rules. It includes methods for validating
+ * subscriber states, credit transfer policies, and fetching bank details.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class ValidateTransferFacade
 {
 
-    /** The logger_. */
     private static Log logger_ = LogFactoryUtil.getLog(ValidateTransferFacade.class);
-    /** The operation. */
     final private String operation;
 
 
     /**
-     * Instantiates a new validate transfer facade.
-     * 
-     * @param operation the operation
+     * Constructs a new instance of ValidateTransferFacade with the specified operation.
+     * This constructor initializes the facade with an operation code that determines the
+     * type of transfer validation to be performed.
+     *
+     * @param operation A string representing the operation code for the transfer
+     *            validation.
+     *
+     * @AIGeneratedComment.
      */
     public ValidateTransferFacade(String operation)
     {
@@ -51,11 +62,15 @@ public class ValidateTransferFacade
 
 
     /**
-     * Returns the subscriber.
-     * 
-     * @param subscriberId the subscriber id
-     * @return the subscriber
-     * @throws AlepoCustomException the alepo custom exception
+     * Retrieves a subscriber object based on the provided subscriber ID. This method
+     * fetches the subscriber from the system using their unique identifier.
+     *
+     * @param subscriberId The unique identifier of the subscriber.
+     * @return The Subscriber object if found, otherwise an exception is thrown.
+     * @throws AlepoCustomException if the subscriber cannot be found or if there is an
+     *             error during retrieval.
+     *
+     * @AIGeneratedComment.
      */
     public Subscriber getSubscriber(String subscriberId) throws AlepoCustomException
     {
@@ -78,12 +93,17 @@ public class ValidateTransferFacade
 
 
     /**
-     * Fetches the subscriber banks details.
-     * 
-     * @param subscriber the subscriber
-     * @return the list
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
+     * Fetches details of the subscriber's banks that are eligible for amount transfer.
+     * This method retrieves a list of banks with their details, filtered based on the
+     * subscriber's permission to transfer amounts.
+     *
+     * @param subscriber The subscriber for whom the bank details are to be fetched.
+     * @param allowedToTransferAmount A boolean indicating if the subscriber is allowed to
+     *            transfer amounts.
+     * @return A list of maps, each containing details of a bank associated with the
+     *         subscriber.
+     *
+     * @AIGeneratedComment.
      */
     public List<Map<String, String>> fetchSubscriberBanksDetails(Subscriber subscriber, boolean allowedToTransferAmount)
             throws SystemException, PortalException
@@ -131,6 +151,15 @@ public class ValidateTransferFacade
     }
 
 
+    /**
+     * Creates a map of parameters used for various transfer operations. This private
+     * method constructs a key-value pair map that can be used to pass parameters between
+     * methods internally.
+     *
+     * @return A Map containing the parameters as key-value pairs.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, String> createParemeterMap()
     {
         return new HashMap<String, String>();
@@ -138,13 +167,17 @@ public class ValidateTransferFacade
 
 
     /**
-     * Fetches the subscriber bank instance.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param allowedTransfer the allowed transfer
-     * @return the string
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
+     * Retrieves the bank instances associated with a subscriber that are permitted for
+     * transfer operations. This method fetches the bank details based on the subscriber
+     * index and the transfer permissions.
+     *
+     * @param subscriberIndex The index of the subscriber.
+     * @param allowedTransfer A string specifying transfer permissions.
+     * @return A string containing the fetched bank instances.
+     * @throws SystemException if a system-level error occurs during retrieval.
+     * @throws PortalException if a portal-level error occurs during retrieval.
+     *
+     * @AIGeneratedComment.
      */
     public String fetchSubscriberBankInstances(long subscriberIndex, String allowedTransfer) throws SystemException, PortalException
     {
@@ -173,13 +206,17 @@ public class ValidateTransferFacade
 
 
     /**
-     * Fetches the destination subscriber bank instance.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param allowedTransfer the allowed transfer
-     * @return the string
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
+     * Retrieves the bank instances associated with the destination subscriber that are
+     * permitted for transfer operations. This method fetches the bank details based on
+     * the subscriber index and the transfer permissions.
+     *
+     * @param subscriberIndex The index of the destination subscriber.
+     * @param allowedTransfer A string specifying transfer permissions.
+     * @return A string containing the fetched bank instances.
+     * @throws SystemException if a system-level error occurs during retrieval.
+     * @throws PortalException if a portal-level error occurs during retrieval.
+     *
+     * @AIGeneratedComment.
      */
     public String fetchDestSubscriberBankInstances(long subscriberIndex, String allowedTransfer) throws SystemException, PortalException
     {
@@ -208,10 +245,15 @@ public class ValidateTransferFacade
 
 
     /**
-     * Validates the source subscriber state.
-     * 
-     * @param sourceSubscriber the source subscriber
-     * @throws AlepoCustomException the alepo custom exception
+     * Validates the state of the source subscriber to ensure they are eligible for
+     * initiating a transfer. This method checks the source subscriber's status against
+     * business rules for transfer eligibility.
+     *
+     * @param sourceSubscriber The source subscriber to validate.
+     * @throws AlepoCustomException if the source subscriber's state is not valid for
+     *             initiating a transfer.
+     *
+     * @AIGeneratedComment.
      */
     public void validateSourceSubscriberState(Subscriber sourceSubscriber) throws AlepoCustomException
     {
@@ -224,10 +266,15 @@ public class ValidateTransferFacade
 
 
     /**
-     * Validates the subscriber destination state.
-     * 
-     * @param destSubscriber the dest subscriber
-     * @throws AlepoCustomException the alepo custom exception
+     * Validates the state of the destination subscriber to ensure they are eligible for
+     * receiving a transfer. This method checks the destination subscriber's status
+     * against business rules for transfer eligibility.
+     *
+     * @param destSubscriber The destination subscriber to validate.
+     * @throws AlepoCustomException if the destination subscriber's state is not valid for
+     *             transfer.
+     *
+     * @AIGeneratedComment.
      */
     public void validateDestSubscriberState(Subscriber destSubscriber) throws AlepoCustomException
     {
@@ -241,12 +288,16 @@ public class ValidateTransferFacade
 
 
     /**
-     * Validates the gift transfer policy for a given source and destination plan index.
+     * Validates the credit transfer policy between two plan indices for gifting purposes.
+     * This method checks if a credit transfer from the source plan to the destination
+     * plan adheres to the defined policies.
      *
      * @param srcPlanIndex The index of the source plan.
      * @param destPlanIndex The index of the destination plan.
-     * @return The credit transfer policy for the transaction.
-     * @throws SystemException If an error occurs during the process.
+     * @return The applicable CreditTransferPolicy if the transfer is valid.
+     * @throws SystemException if there is a system-level error during policy validation.
+     *
+     * @AIGeneratedComment.
      */
     public CreditTransferPolicy validateGiftTransferPolicy(long srcPlanIndex, long destPlanIndex) throws SystemException
     {

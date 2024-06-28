@@ -61,18 +61,51 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 
+/**
+ * The InventoryTransferFacade class acts as an intermediary between the inventory service
+ * layer and the client, facilitating the transfer of inventory items. It abstracts the
+ * underlying transfer logic and provides a simplified interface for clients to initiate
+ * and manage inventory transfers.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class InventoryTransferFacade
 {
 
-    /** The logger. */
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
+    /**
+     * A private map to track the status of various inventory items. This map is used to
+     * store and quickly retrieve the status information associated with inventory items,
+     * facilitating efficient status checks and updates.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, String> statusMap = new HashMap<String, String>();
     protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
+    /**
+     * The DecimalFormat instance for formatting currency values according to the
+     * specified format. This protected member variable is initialized with a currency
+     * format obtained from a constants map, allowing for consistent currency formatting
+     * throughout the application.
+     *
+     * @AIGeneratedComment.
+     */
     protected DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
     private static final String inventoryLockInsert = "insert into inventoryLockRecords values ";
     private static final String inventoryLockDelete = "delete from inventoryLockRecords where inventoryIndex in (";
 
 
+    /**
+     * Provides a singleton instance of the InventoryTransferFacade. This method ensures
+     * that only one instance of the InventoryTransferFacade is used throughout the
+     * application, following the singleton design pattern.
+     *
+     * @return The singleton instance of the InventoryTransferFacade.
+     *
+     * @AIGeneratedComment.
+     */
     public static InventoryTransferFacade getInstance()
     {
         return new InventoryTransferFacade();
@@ -80,12 +113,20 @@ public class InventoryTransferFacade
 
 
     /**
-     * The method transferInventory manages inventory transfer movement from one location
-     * to another. one location to another.
-     * 
-     * @param context the context
-     * @param the response DelegateResponse
-     * @throws AlepoCustomException the alepo custom exception
+     * Facilitates the transfer of inventory from one location to another. This method
+     * orchestrates the various steps involved in transferring inventory, including
+     * validation, authorization, and updating inventory records. It ensures that all
+     * business rules and constraints are adhered to during the transfer process.
+     *
+     * @param ctx The context containing the inventory data and transfer details.
+     * @param response The response object to capture any output from the transfer
+     *            operation.
+     * @throws PortalException if there is a portal-level exception during the transfer.
+     * @throws SystemException if there is a system-level exception during the transfer.
+     * @throws AlepoCustomException if there is a custom exception specific to the Alepo
+     *             system.
+     *
+     * @AIGeneratedComment.
      */
     public void transferInventory(DelegateContext ctx, DelegateResponse response) throws PortalException, SystemException, AlepoCustomException
     {
@@ -116,10 +157,6 @@ public class InventoryTransferFacade
         {
             logger_.debug(e.getMessage());
         }
-        /**
-         * First Insert the stock transfer Items , If all inserted successfully then
-         * insert stock note.
-         */
         long successCount = 0;
         if (inventoryIndexArray.length > 50)
         {
@@ -130,9 +167,6 @@ public class InventoryTransferFacade
         {
             successCount = insertStockTransferItems(transferTo, noteIndex, inventoryIndexArray, ctx);
         }
-        /**
-         * Inserting StockTransferNotes entry after all items are transfered.
-         */
         if (successCount > 0)
         {
             StockTransferNotes transferNote = StockTransferNotesLocalServiceUtil.createStockTransferNotes(noteIndex);
@@ -172,14 +206,18 @@ public class InventoryTransferFacade
 
 
     /**
-     * Inserts the stock transfer items.
+     * Inserts stock transfer items into the system. This method is called during the
+     * stock transfer process to record the details of the items being transferred. It
+     * handles the insertion of transfer items into the database.
      *
-     * @param transferTo the transfer to
-     * @param noteIndex the note index
-     * @param inventoryIndexArray the inventory index array
-     * @param context the context
-     * @return the long
-     * @throws Exception
+     * @param transferTo The destination of the stock transfer.
+     * @param noteIndex The index of the note associated with the stock transfer.
+     * @param inventoryIndexArray An array of inventory indexes that are included in the
+     *            transfer.
+     * @param context The context providing additional data required for the insertion.
+     * @return The number of items successfully inserted.
+     *
+     * @AIGeneratedComment.
      */
     private long insertStockTransferItems(String transferTo, long noteIndex, String[] inventoryIndexArray, DelegateContext context)
             throws PortalException, SystemException, AlepoCustomException
@@ -193,9 +231,6 @@ public class InventoryTransferFacade
         {
             Long inventoryRepositoryIndex = GetterUtil.getLong(inventoryIndex);
             logger_.debug("inventoryRepositoryIndex is :" + inventoryRepositoryIndex);
-            /**
-             * Update Location of the inventory
-             */
             InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getInventoryRepository(inventoryRepositoryIndex);
             if (!inventoryRepository.getLocation().equalsIgnoreCase(context.getStringValue("transferFrom")))
             {
@@ -235,9 +270,6 @@ public class InventoryTransferFacade
                 inventoryRepository.setStatus(status);
                 inventoryRepository.setLocation(transferTo);
                 InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventoryRepository);
-                /**
-                 * Insert StockTransferItems entry
-                 */
                 StockTransferItems inventoryTransferItemsImpl = StockTransferItemsLocalServiceUtil
                         .createStockTransferItems(CounterLocalServiceUtil.increment(StockTransferItems.class.getName()));
                 inventoryTransferItemsImpl.setItemIndex(inventoryRepositoryIndex);
@@ -274,6 +306,20 @@ public class InventoryTransferFacade
     }
 
 
+    /**
+     * Retrieves the status of inventory based on its type index and automatic acceptance
+     * rules. This method determines the current status of inventory items using the
+     * provided type index and the auto-acceptance mapping, which may automatically accept
+     * certain inventory statuses.
+     *
+     * @param inventoryTypeIndex The index representing the type of inventory.
+     * @param autoAcceptMap A mapping of statuses that are automatically accepted.
+     * @param ctx The context containing necessary data for determining the inventory
+     *            status.
+     * @return The determined status of the inventory.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unused")
     private int getInventoryStatus(long inventoryTypeIndex, Map<String, Integer> autoAcceptMap, DelegateContext ctx)
             throws PortalException, SystemException, AlepoCustomException
@@ -294,20 +340,25 @@ public class InventoryTransferFacade
 
 
     /**
-     * Inserts the stock transfer items in parallel manner.
+     * Executes the insertion of stock transfer items into the database. This method is a
+     * part of the stock transfer workflow and is responsible for persisting the details
+     * of the items being transferred to another location or entity.
      *
-     * @param transferTo the transfer to
-     * @param noteIndex the note index
-     * @param inventoryIndexArray the inventory index array
-     * @param context the context
-     * @return the long
-     * @throws AlepoCustomException the alepo custom exception
+     * @param transferTo The target location or entity to which the stock is being
+     *            transferred.
+     * @param noteIndex The index of the transfer note associated with this transfer.
+     * @param inventoryIndexArray An array of inventory item indexes that are to be
+     *            transferred.
+     * @param context The context providing additional data required for the insertion
+     *            operation.
+     * @return The number of items successfully inserted into the database.
+     *
+     * @AIGeneratedComment.
      */
     private long insertStockTransferItemsExecutor(String transferTo, long noteIndex, String[] inventoryIndexArray, DelegateContext context)
             throws PortalException, SystemException, AlepoCustomException
     {
         int StockTransferNoteStatus = 0;
-        /** The InventoryTransferTask executor. */
         ExecutorService inventoryTransferTaskExecutor = Executors.newFixedThreadPool(40);
         InventoryTransferTask.initializeData(transferTo, noteIndex, statusMap, context);
         InventoryTransferTaskData inventoryTransferTaskData = InventoryTransferTask.getinventoryTransferTaskData();
@@ -361,11 +412,14 @@ public class InventoryTransferFacade
 
 
     /**
-     * The method fetchPolicyForTransfer manages inventory transfer operation from one
-     * location to another.
-     * 
-     * @param context the context
-     * @throws AlepoCustomException
+     * Retrieves the policy details related to inventory transfer from the context. This
+     * method is responsible for fetching the policy information that governs how
+     * inventory transfers should be handled within the system.
+     *
+     * @param ctx The context from which the policy information is to be retrieved.
+     * @throws AlepoCustomException if there is an error in fetching the policy details.
+     *
+     * @AIGeneratedComment.
      */
     public void fetchPolicyForTransfer(DelegateContext ctx) throws AlepoCustomException
     {
@@ -385,6 +439,17 @@ public class InventoryTransferFacade
     }
 
 
+    /**
+     * Overrides the inventory transfer cost with new values provided in the context. This
+     * method is invoked when the business rules specify that the existing costs
+     * associated with inventory transfers should be updated to reflect new cost values.
+     *
+     * @param ctx The context with the data required to update the inventory transfer
+     *            cost.
+     * @throws AlepoCustomException if there is an error while overriding the cost.
+     *
+     * @AIGeneratedComment.
+     */
     private void overRideInventoryTransferCost(DelegateContext ctx) throws AlepoCustomException
     {
         try
@@ -458,6 +523,15 @@ public class InventoryTransferFacade
     }
 
 
+    /**
+     * Handles the inventory cost operation without overriding existing costs. This method
+     * is called when the business logic determines that the existing inventory costs
+     * should not be altered during the processing of inventory transactions.
+     *
+     * @param ctx The context containing necessary data for processing the inventory cost.
+     *
+     * @AIGeneratedComment.
+     */
     private void noOverRideInventoryCost(DelegateContext ctx)
     {
         String transferFrom = ctx.getStringValue("transferFrom");
@@ -481,6 +555,18 @@ public class InventoryTransferFacade
     }
 
 
+    /**
+     * Prepares data for processing by setting up the necessary details in the delegate
+     * context. This method is used to organize and populate the context with stock
+     * transfer policy details and inventory indexes before a transfer operation.
+     *
+     * @param details The map of stock transfer policy details to be used in the
+     *            operation.
+     * @param ctx The delegate context where the data needs to be prepared.
+     * @param inventoryIndexArray An array of inventory indexes relevant to the transfer.
+     *
+     * @AIGeneratedComment.
+     */
     private void prepairData(Map<Long, StockTransferPolicyDetail> details, DelegateContext ctx, String[] inventoryIndexArray)
     {
         try
@@ -524,11 +610,16 @@ public class InventoryTransferFacade
 
 
     /**
-     * The method validateTransferAllowed manages Affiliate transfer operation from one
-     * location to another.
-     * 
-     * @param context the context
-     * @throws AlepoCustomException the alepo custom exception
+     * Validates whether a transfer operation is allowed within the given delegate
+     * context. This method checks all necessary conditions and business rules to ensure
+     * the transfer can proceed.
+     *
+     * @param ctx The delegate context containing the transfer details to be validated.
+     * @throws SystemException If a system-level error occurs during validation.
+     * @throws AlepoCustomException If the transfer is not allowed based on custom
+     *             business logic.
+     *
+     * @AIGeneratedComment.
      */
     public void validateTransferAllowed(DelegateContext ctx) throws SystemException, AlepoCustomException
     {
@@ -601,11 +692,15 @@ public class InventoryTransferFacade
 
 
     /**
-     * The method calculateChargesForTransfer manages inventory transfer operation from
-     * one location to another.
-     * 
-     * @param context the context
-     * @throws AlepoCustomException the alepo custom exception
+     * Calculates the charges applicable for a transfer operation within the given
+     * delegate context. This method is responsible for determining the cost of the
+     * transfer based on business rules and updating the context accordingly.
+     *
+     * @param ctx The delegate context containing the transfer details for which charges
+     *            need to be calculated.
+     * @throws AlepoCustomException If there is an error in calculating the charges.
+     *
+     * @AIGeneratedComment.
      */
     public void calculateChargesForTransfer(DelegateContext ctx) throws AlepoCustomException
     {
@@ -686,11 +781,17 @@ public class InventoryTransferFacade
 
 
     /**
-     * The method validateAffiliateBalance manages to validate affiliate balance of
-     * affliate from where transfer operation happening.
-     * 
-     * @param context the context
-     * @throws AlepoCustomException the alepo custom exception
+     * Validates the balance of the affiliate within the delegate context. This method
+     * checks if the affiliate's balance meets the requirements for a transaction or
+     * operation to proceed.
+     *
+     * @param ctx The delegate context containing the affiliate whose balance needs
+     *            validation.
+     * @throws PortalException If a portal-specific error occurs during validation.
+     * @throws AlepoCustomException If the balance validation fails due to custom business
+     *             rules.
+     *
+     * @AIGeneratedComment.
      */
     public void validateAffiliateBalance(DelegateContext ctx) throws PortalException, AlepoCustomException
     {
@@ -754,15 +855,16 @@ public class InventoryTransferFacade
 
 
     /**
-     * Returns the debit balance for partner type.
-     * 
-     * @param j
-     * 
-     * @param i
-     * 
-     * @return the debit balance for partner type
-     * @throws SystemException the system exception
-     * @throws AlepoCustomException the alepo custom exception
+     * Determines whether to debit the balance for the given source and destination
+     * partner types. This method is typically used to check business rules regarding
+     * balance transfers between partners.
+     *
+     * @param sourcePartnerType The type of the source partner in the transfer.
+     * @param destPartnerType The type of the destination partner in the transfer.
+     * @return True if the balance should be debited for the given partner types, false
+     *         otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean debitBalanceForSourceAndDestPartnerType(int sourcePartnerType, int destPartnerType)
             throws SystemException, AlepoCustomException
@@ -777,13 +879,16 @@ public class InventoryTransferFacade
 
 
     /**
-     * the method validateAffiliateAccountStatus checks affiliate account status if they
-     * are allowed to transfer in that state
-     * 
-     * @param ctx
-     * @throws AlepoCustomException
-     * @throws SystemException
-     * @throws PortalException
+     * Validates the status of the affiliate account within the delegate context. This
+     * method ensures that the account status is appropriate for the operation being
+     * performed.
+     *
+     * @param ctx The delegate context containing the affiliate account to be validated.
+     * @throws AlepoCustomException If the account status is not valid for the operation.
+     * @throws SystemException If there is a system-level error during validation.
+     * @throws PortalException If a portal-specific error occurs during validation.
+     *
+     * @AIGeneratedComment.
      */
     public void validateAffiliateAccountStatus(DelegateContext ctx) throws AlepoCustomException, SystemException, PortalException
     {
@@ -794,12 +899,17 @@ public class InventoryTransferFacade
 
 
     /**
-     * This method checks affiliate account state is equal to configured allowed state.
-     * 
-     * @param ctx
-     * @throws AlepoCustomException
-     * @throws SystemException
-     * @throws PortalException
+     * Validates the status of the affiliate account associated with the identifier in the
+     * delegate context. This method ensures that the account status is in good standing
+     * for proceeding with operations.
+     *
+     * @param ctx The delegate context containing the identifier whose affiliate account
+     *            status needs validation.
+     * @throws AlepoCustomException If the affiliate account status is invalid.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-specific exception occurs.
+     *
+     * @AIGeneratedComment.
      */
     public void validateIdentifierAffiliateAccountStatus(DelegateContext ctx) throws AlepoCustomException, SystemException, PortalException
     {
@@ -820,15 +930,17 @@ public class InventoryTransferFacade
 
 
     /**
-     * This method check the affiliate allowed state to transfer.
-     * 
-     * @param transferFrom
-     * @param transferTo
-     * @param affiliateAllowedStates
-     * @param operationCode
-     * @throws AlepoCustomException
-     * @throws PortalException
-     * @throws SystemException
+     * Validates the state of the affiliate accounts involved in a transfer. This method
+     * checks if the states of both the 'transferFrom' and 'transferTo' affiliates are
+     * within the allowed states for the specified operation.
+     *
+     * @param transferFrom The affiliate account from which the transfer originates.
+     * @param transferTo The affiliate account to which the transfer is directed.
+     * @param affiliateAllowedStates A string representing the allowed states for the
+     *            operation.
+     * @param operationCode The operation code that dictates the transfer logic.
+     *
+     * @AIGeneratedComment.
      */
     private void validateAffiliateState(Affiliates transferFrom, Affiliates transferTo, String affiliateAllowedStates, String operationCode)
             throws AlepoCustomException, PortalException, SystemException
@@ -848,6 +960,15 @@ public class InventoryTransferFacade
     }
 
 
+    /**
+     * Acquires locks on inventories within the provided delegate context. This method is
+     * used to prevent concurrent modifications to the inventories during a transaction.
+     *
+     * @param ctx The delegate context containing the inventories to be locked.
+     * @throws AlepoCustomException If locking the inventories fails.
+     *
+     * @AIGeneratedComment.
+     */
     public void lockInventories(DelegateContext ctx) throws AlepoCustomException
     {
         StringBuilder query = new StringBuilder(inventoryLockInsert);
@@ -873,6 +994,15 @@ public class InventoryTransferFacade
     }
 
 
+    /**
+     * Releases the inventory locks held within the given delegate context. It ensures
+     * that the inventories that were previously locked are now available for other
+     * operations.
+     *
+     * @param ctx The delegate context containing the inventory locks to be released.
+     *
+     * @AIGeneratedComment.
+     */
     public void unLockInventories(DelegateContext ctx)
     {
         StringBuilder query = new StringBuilder(inventoryLockDelete);

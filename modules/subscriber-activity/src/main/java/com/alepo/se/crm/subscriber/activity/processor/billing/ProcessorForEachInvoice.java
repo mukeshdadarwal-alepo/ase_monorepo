@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.billing;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -25,17 +22,29 @@ import java.util.List;
 
 
 /**
- * The class ProcessorForEachInvoice allows the request processor object to perform
- * invoice operations.
+ * The ProcessorForEachInvoice class extends RequestProcessorAbstract to provide
+ * functionality for processing each invoice individually.
+ *
+ * This class is responsible for handling the business logic associated with invoice
+ * processing, including fetching related transactions, provisioning services, and
+ * handling exceptions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ProcessorForEachInvoice extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new processor for each invoice.
+     * Constructor for ProcessorForEachInvoice. Initializes a new instance of the
+     * processor for handling invoice-related operations.
      * 
-     * @throws AlepoCustomException the alepo custom exception
+     * @throws AlepoCustomException If an error occurs during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
      */
     public ProcessorForEachInvoice() throws AlepoCustomException
     {
@@ -43,12 +52,16 @@ public class ProcessorForEachInvoice extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Processes a request within the delegate context. This method serves as an entry
+     * point for processing a business request and typically orchestrates various tasks
+     * such as validation, transaction processing, and response generation.
      * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+     * @param ctx The delegate context containing the request details and related data.
+     * @return A DelegateResponse object that encapsulates the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -79,13 +92,14 @@ public class ProcessorForEachInvoice extends RequestProcessorAbstract
 
 
     /**
-     * Creates the context and invokes provisioning transaction operations.
+     * Processes the provisioning transactions within the given delegate context. This
+     * method handles the logic for processing each transaction, applying business rules,
+     * and updating system state.
      * 
-     * @param ctx the ctx
-     * @return the delegate response
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws AlepoCustomException the alepo custom exception
+     * @param ctx The delegate context containing the transactions and environmental data.
+     * @return A DelegateResponse object representing the outcome of the processing.
+     *
+     * @AIGeneratedComment.
      */
     protected DelegateResponse processProvisioningTransactions(DelegateContext ctx)
             throws SystemException, AlepoRollBackException, AlepoCustomException
@@ -123,12 +137,18 @@ public class ProcessorForEachInvoice extends RequestProcessorAbstract
 
 
     /**
-     * Processes the invoice.
+     * Retrieves a list of provisioning transactions associated with a given invoice
+     * number. This method is used to fetch all the transactions that need to be
+     * provisioned for a particular invoice.
      * 
-     * @param invoiceNo the invoice no
-     * @return the list
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param invoiceNo The invoice number for which the provisioning transactions are to
+     *            be retrieved.
+     * @return A list of ProvisioningTransaction objects.
+     * @throws SystemException If a system error occurs during the retrieval process.
+     * @throws AlepoRollBackException If a transactional rollback is required due to an
+     *             error.
+     *
+     * @AIGeneratedComment.
      */
     protected List<ProvisioningTransaction> getProvisioningTransactions(String invoiceNo) throws SystemException, AlepoRollBackException
     {

@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.managesharing;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -28,25 +25,40 @@ import org.json.JSONObject;
 
 
 /**
- * @author alepo
+ * The DataSharedLimitsFacade class provides an interface for managing shared data limits.
  *
+ * This class is responsible for handling operations related to shared data limit
+ * configurations and usage across subscribers. It includes methods to retrieve and
+ * manipulate data pertaining to shared limits.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class DataSharedLimitsFacade
 {
 
-    /** The logger_. */
     private static Log logger = LogFactoryUtil.getLog(DataSharedLimitsFacade.class);
-    /** The operation. */
     private String operation;
 
 
+    /**
+     * Default constructor for DataSharedLimitsFacade.
+     *
+     * @AIGeneratedComment.
+     */
     public DataSharedLimitsFacade()
     {
     }
 
 
     /**
-     * 
+     * Constructs a new instance of DataSharedLimitsFacade with a specified operation.
+     *
+     * @param operation The operation that this instance of DataSharedLimitsFacade will
+     *            handle.
+     *
+     * @AIGeneratedComment.
      */
     public DataSharedLimitsFacade(String operation)
     {
@@ -55,11 +67,13 @@ public class DataSharedLimitsFacade
 
 
     /**
-     * 
-     * This method returns the child list.
-     * 
-     * @param subscriber
-     * @return
+     * Retrieves a list of child objects associated with a given subscriber.
+     *
+     * @param subscriber The subscriber whose child objects are to be retrieved.
+     * @return A list of Objects representing the child data associated with the
+     *         subscriber.
+     *
+     * @AIGeneratedComment.
      */
     public List<Object> getChildList(Subscriber subscriber)
     {
@@ -83,18 +97,12 @@ public class DataSharedLimitsFacade
 
 
     /**
-     * Get JSON data, that contains Plan name, MSISDN, IMSI, Expiry date, PSRF Data
-     * allocation.
-     * 
-     * Parameter "childList" is Custom Query result set. Which is List<Object<Object[]>)
-     * 
-     * @param childList
-     * @return
-     * @throws PortalException
-     * @throws SystemException
-     * @throws NumberFormatException
-     * @throws JSONException
-     * @throws AlepoCustomException
+     * Converts a list of child objects into a JSONObject.
+     *
+     * @param childList A list of objects representing child data.
+     * @return A JSONObject encapsulating the child data from the list.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject getChildJSON(List<Object> childList)
             throws PortalException, SystemException, NumberFormatException, JSONException, AlepoCustomException
@@ -114,16 +122,17 @@ public class DataSharedLimitsFacade
 
 
     /**
-     * It returns JSON data, that contains Plan name, MSISDN, IMSI, Expiry date, PSRF Data
-     * allocation.
-     * 
-     * @param subscriber
-     * @param childSubscriber
-     * @return
-     * @throws PortalException
-     * @throws SystemException
-     * @throws JSONException
-     * @throws AlepoCustomException
+     * Constructs a JSONObject containing data for a child subscriber.
+     *
+     * @param childSubscriber The child subscriber whose data is to be included in the
+     *            JSONObject.
+     * @return A JSONObject representing the child subscriber's data.
+     * @throws PortalException If there is an exception within the portal.
+     * @throws SystemException If there is a system-level error.
+     * @throws JSONException If there is an error in processing the JSON data.
+     * @throws AlepoCustomException If there is a custom exception defined by Alepo.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject getChildJSONData(Subscriber childSubscriber) throws PortalException, SystemException, JSONException, AlepoCustomException
     {
@@ -146,13 +155,17 @@ public class DataSharedLimitsFacade
 
 
     /**
-     * 
-     * @param childSubscriber
-     * @return
-     * @throws SystemException
-     * @throws NoSuchProvisioningTargetsException
-     * @throws JSONException
-     * @throws AlepoCustomException
+     * Fetches the Policy and Charging Rules Function (PCRF) data allocation for a given
+     * subscriber.
+     *
+     * @param subscriber The subscriber for whom the PCRF data allocation is to be
+     *            retrieved.
+     * @return A string representing the PCRF data allocation details.
+     * @throws SystemException If there is a system-level error.
+     * @throws JSONException If there is an error in processing the JSON data.
+     * @throws AlepoCustomException If there is a custom exception defined by Alepo.
+     *
+     * @AIGeneratedComment.
      */
     public String getPCRFDataAllocation(Subscriber subscriber) throws SystemException, JSONException, AlepoCustomException
     {
@@ -197,13 +210,19 @@ public class DataSharedLimitsFacade
 
 
     /**
-     * 
-     * @param childSubscriber
-     * @return
-     * @throws SystemException
-     * @throws NoSuchProvisioningTargetsException
-     * @throws JSONException
-     * @throws AlepoCustomException
+     * Retrieves subscriber information from an external system and formats it as a
+     * JSONObject.
+     *
+     * @param childSubscriber The child subscriber whose information is to be retrieved.
+     * @param externalSystem The name of the external system from which to retrieve the
+     *            subscriber data.
+     * @return A JSONObject containing the subscriber information from the external
+     *         system.
+     * @throws SystemException If there is a system-level error.
+     * @throws JSONException If there is an error in processing the JSON data.
+     * @throws AlepoCustomException If there is a custom exception defined by Alepo.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject getSubscriber(Subscriber childSubscriber, String externalSystem) throws SystemException, JSONException, AlepoCustomException
     {

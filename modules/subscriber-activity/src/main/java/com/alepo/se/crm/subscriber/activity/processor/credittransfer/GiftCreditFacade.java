@@ -39,27 +39,35 @@ import org.apache.log4j.MDC;
 
 
 /**
- * The class GiftCreditFacade allows to perform GiftCredit Operation.
+ * The GiftCreditFacade class provides a unified interface for managing gift credits.
+ *
+ * It encapsulates the business logic related to gift credit operations such as issuing,
+ * redeeming, and querying gift credit balances. This facade serves as an intermediary
+ * between the system's user interface and the underlying gift credit management services.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class GiftCreditFacade
 {
 
-    /** The operation. */
     final private String operation;
-    /** The rest client. */
     final private AlepoRESTClient restClient;
-    /** The provisioning targets. */
     final private ProvisioningTargets provisioningTargets;
-    /** The logger_. */
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
     private String pcrfDataBank = ConfUtil.getInstance().getKeyValue("Misc", "PCRFDataBank", "Message.properties");
 
 
     /**
-     * Instantiates a new GiftCreditFacade account facade.
-     * 
-     * @param operationCode the operation code
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructs a new GiftCreditFacade with the specified operation code. This
+     * constructor initializes the facade with the operation code that will dictate the
+     * behavior of the gift credit process.
+     *
+     * @param operationCode The operation code to initialize the facade with.
+     * @throws AlepoCustomException If there is an exception during the initialization.
+     *
+     * @AIGeneratedComment.
      */
     public GiftCreditFacade(String operationCode) throws AlepoCustomException
     {
@@ -83,14 +91,21 @@ public class GiftCreditFacade
 
 
     /**
-     * GiftCredit the account using offer id.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
-     * @throws AlepoCustomException the alepo custom exception
-     * @throws SystemException
-     * @throws PortalException
-     * @throws NumberFormatException
+     * Processes a gift credit request using the provided DelegateContext. This public
+     * method orchestrates the gifting of credit by gathering necessary details,
+     * validating them, and executing the credit operation. It handles exceptions that may
+     * arise during the process.
+     *
+     * @param ctx The context containing information required for the gift credit
+     *            operation.
+     * @return A DelegateResponse object representing the outcome of the gift credit
+     *         process.
+     * @throws AlepoCustomException If there is a custom exception during processing.
+     * @throws NumberFormatException If there is an issue with number conversion.
+     * @throws PortalException If a portal-specific exception occurs.
+     * @throws SystemException If a system-level exception is encountered.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse giftCredit(DelegateContext ctx) throws AlepoCustomException, NumberFormatException, PortalException, SystemException
     {
@@ -127,12 +142,15 @@ public class GiftCreditFacade
 
 
     /**
-     * Executes the GiftCredit.
-     * 
-     * @param giftCreditJSON
-     * 
-     * @return the delegate response
-     * @throws AlepoCustomException the alepo custom exception
+     * Executes the gift credit operation based on the provided JSON object. This method
+     * processes the giftCreditJSON to perform the credit operation and returns a response
+     * indicating the outcome of the operation.
+     *
+     * @param giftCreditJSON The JSON object containing gift credit details.
+     * @return The response of the gift credit operation.
+     * @throws AlepoCustomException If there is an issue executing the gift credit.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse executeGiftCredit(JSONObject giftCreditJSON) throws AlepoCustomException
     {
@@ -173,6 +191,16 @@ public class GiftCreditFacade
     }
 
 
+    /**
+     * Incorporates data pass details into the REST client using the DelegateContext. The
+     * method fetches data pass information from the context and assembles a JSONObject
+     * that will be utilized by the REST client for managing data passes.
+     *
+     * @param ctx The context with data pass information.
+     * @return A JSONObject containing data pass details.
+     *
+     * @AIGeneratedComment.
+     */
     private JSONObject addDataPassesToRestClient(DelegateContext ctx)
             throws AlepoCustomException, NumberFormatException, PortalException, SystemException
     {
@@ -226,6 +254,16 @@ public class GiftCreditFacade
     }
 
 
+    /**
+     * Adds OCS bank details to the REST client from the DelegateContext. This method
+     * retrieves OCS bank information from the context and prepares a JSONObject for the
+     * REST client to handle bank-related actions.
+     *
+     * @param ctx The context containing the OCS bank details.
+     * @return A JSONObject with the OCS bank information.
+     *
+     * @AIGeneratedComment.
+     */
     // This function will return JSON Object for gift OCS bank
     private JSONObject addOcsBankToRestClient(DelegateContext ctx)
             throws AlepoCustomException, NumberFormatException, PortalException, SystemException
@@ -279,6 +317,16 @@ public class GiftCreditFacade
     }
 
 
+    /**
+     * Adds accumulator information to the REST client from the DelegateContext. This
+     * method extracts accumulator data from the context and constructs a JSONObject to be
+     * used by the REST client for operations related to accumulators.
+     *
+     * @param ctx The context containing the accumulator data.
+     * @return A JSONObject populated with accumulator information.
+     *
+     * @AIGeneratedComment.
+     */
     // This function will return JSON Object for Data Accumulator
     private JSONObject addAccumulatorsToRestClient(DelegateContext ctx)
             throws AlepoCustomException, NumberFormatException, PortalException, SystemException
@@ -321,11 +369,16 @@ public class GiftCreditFacade
 
 
     /**
-     * Return total data to be gifted.
-     * 
-     * @param volumeDeducted
-     * @param percentage
-     * @return
+     * Computes the total gift credit amount based on credited volume and commission. This
+     * method takes into account the type of commission and applies it to the volume
+     * credited to determine the total gift credit amount.
+     *
+     * @param volumeCredited The volume that has been credited as a gift.
+     * @param dataCommission The commission rate for the data.
+     * @param dataCommissionType The type of commission (e.g., percentage, flat rate).
+     * @return The total gift credit calculated.
+     *
+     * @AIGeneratedComment.
      */
     private double calculateTotalGiftCredit(double volumeCredited, double dataCommission, int dataCommissionType)
     {
@@ -347,12 +400,33 @@ public class GiftCreditFacade
     }
 
 
+    /**
+     * Calculates the percentage of the volume deducted. This method takes the deducted
+     * volume and applies the specified percentage to compute the resulting value.
+     *
+     * @param volumeDeducted The volume that has been deducted.
+     * @param percentage The percentage to apply to the deducted volume.
+     * @return The calculated percentage of the deducted volume.
+     *
+     * @AIGeneratedComment.
+     */
     private double calculatePercentage(double volumeDeducted, double percentage)
     {
         return ((volumeDeducted * percentage) / 100);
     }
 
 
+    /**
+     * Inserts service identifiers from the DelegateContext into the provided JSONObject.
+     * It retrieves relevant identifiers like service ID or account number from the
+     * context and adds them to the jsonObject for identification purposes in subsequent
+     * operations.
+     *
+     * @param ctx The context containing the service identifiers.
+     * @param jsonObject The JSON object to be enhanced with service identifiers.
+     *
+     * @AIGeneratedComment.
+     */
     private void putServiceIdentifiersInJsonObject(DelegateContext ctx, JSONObject jsonObject)
             throws JSONException, NoSuchSubscriberException, PortalException, SystemException
     {
@@ -385,6 +459,16 @@ public class GiftCreditFacade
     }
 
 
+    /**
+     * Populates the given JSONObject with comments extracted from the DelegateContext.
+     * This method iterates through the context's comments and adds them to the
+     * giftCreditJSON object for further processing or logging.
+     *
+     * @param giftCreditJSON The JSON object to populate with comments.
+     * @param ctx The context containing the comments to extract.
+     *
+     * @AIGeneratedComment.
+     */
     private void putCommentsFromContext(JSONObject giftCreditJSON, DelegateContext ctx)
     {
         giftCreditJSON.put("comments", ctx.getValue("comments", "Gift Transfer done"));

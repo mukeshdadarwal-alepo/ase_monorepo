@@ -14,16 +14,46 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
+/**
+ * The CheckSwitchingPolicyProcessor class extends RequestProcessorAbstract to implement
+ * the checking of switching policies in the system.
+ *
+ * It is responsible for handling the logic associated with policy validation and
+ * processing requests related to switching policies. It provides a specialized
+ * implementation of the abstract methods defined in the parent class.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class CheckSwitchingPolicyProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for CheckSwitchingPolicyProcessor which initializes the necessary
+     * components. It may throw an AlepoCustomException if an error occurs during
+     * initialization.
+     *
+     * @throws AlepoCustomException if initialization fails due to system-specific issues.
+     *
+     * @AIGeneratedComment.
+     */
     public CheckSwitchingPolicyProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and provides a response based on the delegate
+     * context. It handles the core business logic for request delegation.
+     *
+     * @param ctx The context of the delegate request.
+     * @return A response object encapsulating the result of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

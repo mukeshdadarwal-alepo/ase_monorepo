@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.freeze;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -29,16 +26,15 @@ import java.util.List;
 
 
 /**
- * This processor unfreeze the subscriber freeze services. For Prepaid subscriber we will
- * adjust the service validity.
- * 
- * <pre>
- *      Freeze Service : BarringStatus = 0
- *                       State = ACTIVE (0)
- * </pre>
- * 
- * @author KailasChougule
+ * The UnFreezeServicesProcessor class handles the processing of unfreezing services.
  *
+ * This class extends the RequestProcessorAbstract and provides an implementation specific
+ * to the unfreezing of services within the system. It defines the necessary methods to
+ * handle the unfreeze request and ensure the services are properly activated.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class UnFreezeServicesProcessor extends RequestProcessorAbstract
@@ -48,9 +44,15 @@ public class UnFreezeServicesProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * Constructor for UnFreezeServicesProcessor.
+     *
+     * Initializes a new instance of the UnFreezeServicesProcessor class, setting up any
+     * necessary resources or configurations needed for the unfreezing process.
+     *
+     * @throws AlepoCustomException If there is an issue during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public UnFreezeServicesProcessor() throws AlepoCustomException
     {
@@ -58,12 +60,17 @@ public class UnFreezeServicesProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the request to unfreeze services.
+     *
+     * This method overrides the abstract processRequest method from the superclass and
+     * calls the unFreezeServices method to perform the actual unfreezing of services. It
+     * serves as an entry point for the request processing workflow.
+     *
+     * @param ctx The context containing information about the services to be unfrozen.
+     * @return A DelegateResponse object representing the result of the process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -73,10 +80,16 @@ public class UnFreezeServicesProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Unfreeze the freeze services on subscriber.
-     * 
-     * @param ctx
-     * @return
+     * Handles the unfreezing of services for a given context.
+     *
+     * This method is responsible for the internal logic to unfreeze services that have
+     * been previously frozen. It updates the service status in the context and ensures
+     * that the operation is reflected in the system.
+     *
+     * @param ctx The context containing the necessary information to unfreeze services.
+     * @return A DelegateResponse object containing the outcome of the unfreeze operation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse unFreezeServices(DelegateContext ctx)
     {

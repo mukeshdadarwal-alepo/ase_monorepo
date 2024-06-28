@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.statemachine.activities;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -30,23 +27,35 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class GiftCreditSubscriberTransition is used to perform the gift credit operation
- * for a subscriber.
+ * Manages the transitions of subscriber states related to gifting credit in a
+ * telecommunications system. This class implements the TransitionAction interface and is
+ * responsible for the business logic associated with subscriber credit gifting events.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class GiftCreditSubscriberTransition implements TransitionAction<Subscriber, SubscriberState, SubscriberEvents>
 {
 
-    /** The logger_. */
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
     private String pcrfDataBank = "";
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.stateful.TransitionAction#process(java.lang.Object,
-     * java.lang.Object, java.lang.Object, java.lang.Object,
-     * com.alepo.stateful.context.StateFullContext)
+    /**
+     * Processes the state transition for a subscriber based on the given event and
+     * context. This method handles the business logic associated with changing a
+     * subscriber's state and performs necessary actions.
+     *
+     * @param sourceSubscriber The subscriber whose state is to be transitioned.
+     * @param sourceState The current state of the subscriber.
+     * @param targetState The target state to transition to.
+     * @param event The event that triggered the state transition.
+     * @param context The context providing additional information for the transition.
+     * @throws Exception if there is an error during the processing of the state
+     *             transition.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void process(Subscriber sourceSubscriber, SubscriberState sourceState, SubscriberState targetState, SubscriberEvents event,
@@ -76,12 +85,15 @@ public class GiftCreditSubscriberTransition implements TransitionAction<Subscrib
 
 
     /**
-     * Based on datapass tag this method will check whether the data pass is giftDataPass
-     * or not.
-     * 
-     * @param changeBankInstancesMap
-     * @param tagName
-     * @return
+     * Checks if the specified tag name in the change bank instances map represents a gift
+     * data pass. This method is typically used to determine if certain promotional
+     * features apply to a subscriber's plan.
+     *
+     * @param changeBankInstancesMap The map of bank instances to their associated data.
+     * @param tagName The tag name to check against the gift data pass criteria.
+     * @return True if the tag name corresponds to a gift data pass, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean isGiftDataPass(Map<String, List<String>> changeBankInstancesMap, String tagName)
     {
@@ -101,14 +113,18 @@ public class GiftCreditSubscriberTransition implements TransitionAction<Subscrib
 
 
     /**
-     * Based on plan tag this method will check whether the plan used is unlimited or not.
-     * 
-     * @param SubscriberIndex
-     * 
-     * @param productIndex
-     * @param unlimittedToken
-     * @return
-     * @throws SystemException
+     * Determines if the plan associated with the given tag name is an unlimited plan for
+     * the subscriber. This method uses the change bank instances map and subscriber's
+     * index to check for unlimited plan status.
+     *
+     * @param changeBankInstancesMap The map containing bank instances and their
+     *            associated data.
+     * @param tagName The tag name associated with the plan.
+     * @param subscriberIndex The index of the subscriber in question.
+     * @return True if the plan is unlimited, false otherwise.
+     * @throws SystemException if there is an error processing the plan data.
+     *
+     * @AIGeneratedComment.
      */
     private boolean isUnLimittedPlan(Map<String, List<String>> changeBankInstancesMap, String tagName, Long subscriberIndex) throws SystemException
     {
@@ -144,12 +160,15 @@ public class GiftCreditSubscriberTransition implements TransitionAction<Subscrib
 
 
     /**
-     * Validates and fetches the destination subscriber.
+     * Validates the existence of the destination subscriber and retrieves it. The method
+     * checks if the destination subscriber ID is valid and throws an exception if not.
      *
-     * @param sourceSubscriberId the source subscriber id
-     * @param destSubscriberId the dest subscriber id
-     * @return the subscriber
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param sourceSubscriberId The ID of the source subscriber initiating the action.
+     * @param destSubscriberId The ID of the destination subscriber to validate and fetch.
+     * @return The destination subscriber object if validation is successful.
+     * @throws AlepoRollBackException if the destination subscriber ID is not valid.
+     *
+     * @AIGeneratedComment.
      */
     private Subscriber validateAndFetchDestinationSubscriber(String sourceSubscriberId, String destSubscriberId) throws AlepoRollBackException
     {
@@ -178,9 +197,13 @@ public class GiftCreditSubscriberTransition implements TransitionAction<Subscrib
 
 
     /**
-     * Returns the single instance of gift credit subscriber transition.
+     * Provides a singleton instance of the TransitionAction for handling subscriber state
+     * transitions. This method ensures that only one instance of the transition action is
+     * used throughout the application.
      *
-     * @return single instance of GiftCreditSubscriberTransition
+     * @return The singleton instance of the TransitionAction.
+     *
+     * @AIGeneratedComment.
      */
     public static TransitionAction<Subscriber, SubscriberState, SubscriberEvents> getInstance()
     {
@@ -189,12 +212,14 @@ public class GiftCreditSubscriberTransition implements TransitionAction<Subscrib
 
 
     /**
-     * Returns the changed bank instance map.
+     * Parses the provided string representing bank instances into a map structure. This
+     * method is used to map bank instance identifiers to their respective credit values.
      *
-     * @param changeBankInstancesStr the change bank instances str
-     * @return the bank instances map to credit changeBankInstancesStr = comma seperated
-     *         bank datails bankdetails=
-     *         banktype-amountTransferedtransfered-dataPassvalidity-dataPasstagname-datapassname
+     * @param changeBankInstancesStr The string containing bank instance information.
+     * @return A map where the key is a bank instance identifier and the value is a list
+     *         of strings representing credit values.
+     *
+     * @AIGeneratedComment.
      */
     private Map<String, List<String>> getBankInstancesMapToCredit(String changeBankInstancesStr)
     {

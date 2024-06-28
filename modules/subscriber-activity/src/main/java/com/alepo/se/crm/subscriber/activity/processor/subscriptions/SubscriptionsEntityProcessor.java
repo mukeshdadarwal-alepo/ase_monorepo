@@ -16,10 +16,26 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * This class is responsible for processing subscription-related requests. It extends
+ * RequestProcessorAbstract to inherit the base processing capabilities.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class SubscriptionsEntityProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for SubscriptionsEntityProcessor which initializes the processor. It
+     * may throw an AlepoCustomException if an error occurs during initialization.
+     *
+     * @throws AlepoCustomException if initialization fails.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriptionsEntityProcessor() throws AlepoCustomException
     {
         super(null, false);
@@ -27,8 +43,13 @@ public class SubscriptionsEntityProcessor extends RequestProcessorAbstract
 
 
     /**
-     * The class ManageSubscriptionProcessor allows to manage the subscriptions for a
-     * user's account.
+     * Processes a delegate request by invoking the appropriate method based on the
+     * context.
+     *
+     * @param ctx The delegate context containing the request details.
+     * @return A response object encapsulating the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -37,6 +58,14 @@ public class SubscriptionsEntityProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Handles the addition or updating of a delegate context within the system.
+     *
+     * @param ctx The delegate context to add or update.
+     * @return A response object indicating the result of the operation.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse addOrUpdate(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();

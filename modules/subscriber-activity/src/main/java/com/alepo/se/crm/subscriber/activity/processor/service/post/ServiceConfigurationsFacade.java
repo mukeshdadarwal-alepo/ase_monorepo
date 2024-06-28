@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service.post;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -41,20 +38,27 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class ServiceConfigurationsFacade handles various operations related to service
- * configurations.
+ * Provides a facade for service configuration operations. This final class encapsulates
+ * the logic for managing service configurations and related operations. It provides a
+ * unified interface to interact with service configuration data and ensures that the
+ * implementation details are hidden from the client code.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class ServiceConfigurationsFacade
 {
 
-    /**
-     * Logger for ServiceConfigurationsFacade class.
-     */
     private final static Log logger = LogFactoryUtil.getLog(ServiceConfigurationsFacade.class);
 
 
     /**
-     * Private constructor to prevent instantiation.
+     * Private constructor to prevent instantiation of this class from outside. This
+     * enforces the singleton pattern, ensuring that only one instance of
+     * ServiceConfigurationsFacade exists within the application.
+     *
+     * @AIGeneratedComment.
      */
     private ServiceConfigurationsFacade()
     {
@@ -63,9 +67,13 @@ public final class ServiceConfigurationsFacade
 
 
     /**
-     * Returns an instance of ServiceConfigurationsFacade.
+     * Provides a singleton instance of the ServiceConfigurationsFacade class. This method
+     * ensures that only one instance of the ServiceConfigurationsFacade is created and
+     * provides a global point of access to that instance.
      *
-     * @return ServiceConfigurationsFacade instance
+     * @return The singleton instance of ServiceConfigurationsFacade.
+     *
+     * @AIGeneratedComment.
      */
     public static ServiceConfigurationsFacade getInstance()
     {
@@ -74,12 +82,20 @@ public final class ServiceConfigurationsFacade
 
 
     /**
-     * Gets fees name and GL code from fee index.
+     * Retrieves the fee name and GL (General Ledger) code associated with a given fee
+     * index. This method uses the fee index to look up the corresponding fee name and GL
+     * code from a data source and returns them as an array of strings.
      *
-     * @param index Fee index
-     * @return Array containing fee name in the camel case and GL code
-     * @throws PortalException If a portal-related exception occurs
-     * @throws SystemException If a system-related exception occurs
+     * @param index The index of the fee for which the name and GL code are to be
+     *            retrieved.
+     * @return An array of strings where the first element is the fee name and the second
+     *         is the GL code.
+     * @throws PortalException If a portal-related error occurs during the retrieval
+     *             process.
+     * @throws SystemException If a system error occurs that prevents the retrieval of the
+     *             fee information.
+     *
+     * @AIGeneratedComment.
      */
     String[] getFeesNameAndGlCodeFromFeeIndex(long index) throws PortalException, SystemException
     {
@@ -97,11 +113,16 @@ public final class ServiceConfigurationsFacade
 
 
     /**
-     * Adds values to a map if not present else appends them.
+     * Adds a new key-value pair to the map if the key does not exist, or appends the
+     * value if the key exists. This method checks if the given key is already present in
+     * the map. If not, it adds the key with the given value. If the key exists, it
+     * appends the new value to the existing value in the map.
      *
-     * @param map Map to be modified
-     * @param key Key to be added/modified in the map
-     * @param value Value to be added/concatenated
+     * @param map The map to which the key-value pair is to be added or updated.
+     * @param key The key to be added or checked in the map.
+     * @param value The value to be added or appended to the existing value for the key.
+     *
+     * @AIGeneratedComment.
      */
     void addValuesIfNotPresentElseAppend(Map<String, String> map, String key, String value)
     {
@@ -117,15 +138,22 @@ public final class ServiceConfigurationsFacade
 
 
     /**
-     * Adds a parameter based on service parameters and subscriber details.
+     * Adds parameters to the bundled inventory string builder based on the service
+     * parameters. This method processes the service parameters and user information to
+     * append the correct parameters to the bundled inventory string builder, also
+     * updating the service identifiers map.
      *
-     * @param serviceParameters Service parameters object
-     * @param users Subscriber details
-     * @param optionName Service option name
-     * @param bundledInventory Bundled inventory details
-     * @param serviceIdentifiersMap Map containing service identifiers
-     * @return StringBuilder with added parameter details
-     * @throws Exception If an exception occurs during parameter addition
+     * @param serviceParameters The service parameters to be processed.
+     * @param users The subscriber information used in the parameter processing.
+     * @param optionName The name of the service option being processed.
+     * @param bundledInventory The StringBuilder instance representing the bundled
+     *            inventory.
+     * @param serviceIdentifiersMap A map to hold service identifiers and their
+     *            corresponding values.
+     * @return The updated StringBuilder instance with the new parameters appended.
+     * @throws Exception If any error occurs during the parameter addition process.
+     *
+     * @AIGeneratedComment.
      */
     StringBuilder addParam(ServiceParameters serviceParameters, Subscriber users, String optionName, StringBuilder bundledInventory,
             Map<String, String> serviceIdentifiersMap) throws Exception
@@ -244,6 +272,11 @@ public final class ServiceConfigurationsFacade
                 }
             }
         }
+        /**
+         * Initializes a new StringBuilder instance to construct a string template.
+         *
+         * @AIGeneratedComment.
+         */
         final StringBuilder template = new StringBuilder();
         template.append("parameterName=");
         template.append(serviceParameters.getParameterName());
@@ -289,14 +322,15 @@ public final class ServiceConfigurationsFacade
 
 
     /**
-     * Retrieves bundled inventory value from InventoryRepository.
+     * Retrieves the value of a specific column from the bundled inventory. This method
+     * queries the InventoryRepository for the value associated with the given column
+     * name.
      *
-     * @param invr InventoryRepository object
-     * @param _columnName Column name to retrieve the value
-     * @return Bundled inventory value
-     * @throws IllegalArgumentException If an illegal argument is encountered
-     * @throws IllegalAccessException If an illegal access is encountered
-     * @throws NoSuchFieldException If a non-existent field is accessed
+     * @param invr The InventoryRepository instance used to fetch the inventory data.
+     * @param _columnName The name of the column for which the value is to be retrieved.
+     * @return The value of the specified column as a String, or null if not found.
+     *
+     * @AIGeneratedComment.
      */
     String getBundledInventoryValue(InventoryRepository invr, String _columnName)
             throws IllegalArgumentException, IllegalAccessException, NoSuchFieldException
@@ -317,6 +351,19 @@ public final class ServiceConfigurationsFacade
     }
 
 
+    /**
+     * Retrieves and populates the fees associated with a specific service option and
+     * contract. This method fetches all fee details for the given service option index
+     * and contract index and populates the provided feesMap with the fee names as keys
+     * and their corresponding values.
+     *
+     * @param svcOptionIndex The index of the service option for which fees are to be
+     *            fetched.
+     * @param contractIdx The index of the contract associated with the service option.
+     * @param feesMap A map to hold the fee names and values.
+     *
+     * @AIGeneratedComment.
+     */
     void fetchCompleteServiceOptionFees(long svcOptionIndex, long contractIdx, Map<String, String> feesMap) throws SystemException, PortalException
     {
         List<Integer> svcOptionAllowedFeeCategoryList = Arrays

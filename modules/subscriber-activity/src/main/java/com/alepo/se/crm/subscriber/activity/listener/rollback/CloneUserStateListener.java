@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.listener.rollback;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -20,22 +17,30 @@ import org.osgi.service.component.annotations.Reference;
 
 
 /**
- * The class CloneUserStateListener receives clone user state events. The class that is
- * interested in processing a clone user state event implements this interface and the
- * object created with that class is registered with a component using the component's
- * <code>addCloneUserStateListener<code> method. When the clone user state event occurs,
- * that object's appropriate method is invoked.
+ * Listens for pre-operation events to clone user state in the system. The
+ * CloneUserStateListener is designed to intercept specific events and apply custom logic
+ * before the main operation is performed.
  *
- * @see CloneUserStateEvent
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(immediate = true, service = DelegatePreOperationListener.class)
 public class CloneUserStateListener implements DelegatePreOperationListener
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(CloneUserStateListener.class);
 
 
+    /**
+     * Activates the bundle within the OSGi framework context. This method is called when
+     * the OSGi framework starts the bundle. It is typically used to initialize resources
+     * and register services.
+     *
+     * @param bundleContext The execution context of the bundle being activated.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     protected void activate(BundleContext bundleContext)
     {
@@ -54,12 +59,15 @@ public class CloneUserStateListener implements DelegatePreOperationListener
     private DelegateHandlerService _delegateHandlerService;
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.handler.listener.DelegatePreOperationListener#processContext(com
-     * .alepo.delegate.handler.DelegateContext)
+    /**
+     * Processes the given delegate context for user state cloning. This method applies
+     * the business logic to the context data, potentially altering user state based on
+     * predefined rules.
+     *
+     * @param ctx The delegate context to process.
+     * @throws AlepoCustomException if an error occurs during processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void processContext(DelegateContext ctx) throws AlepoCustomException
@@ -75,7 +83,11 @@ public class CloneUserStateListener implements DelegatePreOperationListener
 
 
     /**
-     * Registers the listeners.
+     * Registers the necessary listeners for user state changes. This method should be
+     * called to enable the CloneUserStateListener to begin monitoring and reacting to
+     * specific events in the system.
+     *
+     * @AIGeneratedComment.
      */
     public void registerListeners()
     {

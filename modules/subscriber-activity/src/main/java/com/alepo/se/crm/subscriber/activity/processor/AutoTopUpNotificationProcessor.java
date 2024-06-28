@@ -25,6 +25,17 @@ import java.util.Date;
 import java.util.List;
 
 
+/**
+ * The AutoTopUpNotificationProcessor class is responsible for managing the notifications
+ * sent to users regarding automatic account top-ups.
+ *
+ * This class handles the logic for determining when and how to notify users about
+ * upcoming auto top-ups, ensuring they are aware of any pending account charges.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class AutoTopUpNotificationProcessor
 {
 
@@ -33,6 +44,16 @@ public class AutoTopUpNotificationProcessor
     private final String AUTOTOPUSER = "autotopupusers.list";
 
 
+    /**
+     * Retrieves the singleton instance of AutoTopUpNotificationProcessor. If the instance
+     * does not exist, it is created. This method ensures that only one instance of the
+     * processor is active.
+     *
+     * @return The singleton instance of AutoTopUpNotificationProcessor.
+     * @throws AlepoCustomException If there is an error creating the instance.
+     *
+     * @AIGeneratedComment.
+     */
     public static AutoTopUpNotificationProcessor getInstance() throws AlepoCustomException
     {
         if (autoTopUpNotificationProcessor == null)
@@ -42,8 +63,14 @@ public class AutoTopUpNotificationProcessor
 
 
     /**
-     * @param noOfDaysBeforeAutoTopUp configure the no of days send notification of users
-     *            before auto top up
+     * Sends a notification to the user a specified number of days before an automatic
+     * top-up is scheduled. This method is used to alert the user in advance of an
+     * upcoming charge or account change.
+     *
+     * @param noOfDaysBeforeAutoTopUp The number of days before the auto top-up when the
+     *            notification should be sent.
+     *
+     * @AIGeneratedComment.
      */
     public void sendNotificationToUserBeforeAutoTopUp(int noOfDaysBeforeAutoTopUp)
     {

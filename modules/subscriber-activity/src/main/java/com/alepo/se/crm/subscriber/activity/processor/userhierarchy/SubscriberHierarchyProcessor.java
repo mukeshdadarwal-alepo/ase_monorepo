@@ -36,6 +36,18 @@ import org.json.simple.parser.ParseException;
 import org.springframework.util.CollectionUtils;
 
 
+/**
+ * The SubscriberHierarchyProcessor class handles the processing of requests related to
+ * subscriber hierarchy.
+ *
+ * This class extends RequestProcessorAbstract and provides specific implementations for
+ * adding, deleting, and synchronizing subscriber hierarchy data. It is responsible for
+ * managing the lifecycle of subscriber data within the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class SubscriberHierarchyProcessor extends RequestProcessorAbstract
 {
@@ -50,12 +62,30 @@ public class SubscriberHierarchyProcessor extends RequestProcessorAbstract
     private String contextPaymentResponsibleValue;
 
 
+    /**
+     * Initializes a new instance of the SubscriberHierarchyProcessor. This constructor
+     * might perform initial setup and checks necessary for the processor.
+     *
+     * @throws AlepoCustomException If an error occurs during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriberHierarchyProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and returns a response. This method is the entry
+     * point for handling requests related to subscriber hierarchy.
+     *
+     * @param ctx The context of the request to be processed.
+     * @return A DelegateResponse object containing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -111,6 +141,17 @@ public class SubscriberHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Synchronizes the subscriber hierarchy with the individual subscriber details. This
+     * method ensures that the hierarchy reflects the current state of the subscriber's
+     * information.
+     *
+     * @param ctx The context containing the subscriber information to be synchronized.
+     * @param delegateResponse The response object to update with the synchronization
+     *            results.
+     *
+     * @AIGeneratedComment.
+     */
     private void syncSubscriberHierarchyWithSubscriber(DelegateContext ctx, DelegateResponse delegateResponse)
             throws NoSuchSubscriberException, PortalException, SystemException
     {
@@ -125,6 +166,16 @@ public class SubscriberHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Adds a new subscriber hierarchy based on the context provided. This method handles
+     * the creation of a new subscriber in the system's hierarchy structure.
+     *
+     * @param ctx The context containing the necessary information to add the subscriber.
+     * @param delegateResponse The response object to populate with the result of the
+     *            addition.
+     *
+     * @AIGeneratedComment.
+     */
     private void addSubscriberHierarchy(DelegateContext ctx, DelegateResponse delegateResponse)
             throws NoSuchSubscriberException, PortalException, SystemException
     {
@@ -178,6 +229,18 @@ public class SubscriberHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Deletes the subscriber hierarchy based on the context provided. This method
+     * performs the necessary clean-up in the system when a subscriber is removed.
+     *
+     * @param ctx The context containing information for the deletion process.
+     * @param delegateResponse The response object to populate with the result of the
+     *            deletion.
+     * @throws PortalException If a portal-related error occurs during the deletion.
+     * @throws SystemException If a system-level error occurs that prevents deletion.
+     *
+     * @AIGeneratedComment.
+     */
     private void deleteSubscriberHierarchy(DelegateContext ctx, DelegateResponse delegateResponse) throws PortalException, SystemException
     {
         long subscriberIndex = Long.parseLong(ctx.getStringValue("subscriberIndex"));
@@ -196,6 +259,20 @@ public class SubscriberHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Updates the subscriber hierarchy based on the information provided in the delegate
+     * context. This method applies changes to the hierarchy and updates the delegate
+     * response with the outcome.
+     *
+     * @param ctx The delegate context containing the data for the hierarchy update.
+     * @param delegateResponse The response object to be updated with the results of the
+     *            hierarchy update.
+     * @throws PortalException If a portal-specific issue prevents the update.
+     * @throws SystemException If there is an error accessing the backend system to
+     *             perform the update.
+     *
+     * @AIGeneratedComment.
+     */
     private void updateSubscriberHierarchy(DelegateContext ctx, DelegateResponse delegateResponse) throws PortalException, SystemException
     {
         Long subscriberIndex = Long.valueOf(ctx.getStringValue("subscriberIndex"));
@@ -267,6 +344,19 @@ public class SubscriberHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Updates the parent index of a subscriber hierarchy entry. This method is used to
+     * reassign a subscriber to a new parent within the hierarchy.
+     *
+     * @param mbrUserIndex The index of the member subscriber whose parent is being
+     *            updated.
+     * @param subscriberHierarchy The subscriber hierarchy object that needs to be
+     *            updated.
+     * @param oldParentIndex The index of the old parent, used for reference or additional
+     *            processing.
+     *
+     * @AIGeneratedComment.
+     */
     private void updateParentIndex(long mbrUserIndex, SubscriberHierarchy subscriberHierarchy, long oldParentIndex)
             throws SystemException, PortalException
     {
@@ -309,6 +399,18 @@ public class SubscriberHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Updates the flag of the old parent subscriber to reflect the change in its child
+     * subscribers. This method is typically called when a subscriber is moved from one
+     * parent to another.
+     *
+     * @param oldParentIndex The index of the old parent subscriber whose flag needs to be
+     *            updated.
+     * @throws SystemException If there is an error updating the flag in the system.
+     * @throws PortalException If a portal-specific error occurs during the update.
+     *
+     * @AIGeneratedComment.
+     */
     private void updateOldParentFlag(long oldParentIndex) throws SystemException, PortalException
     {
         List<SubscriberHierarchy> children = SubscriberHierarchyLocalServiceUtil.findByParentSubscriberIndex(oldParentIndex);
@@ -322,6 +424,20 @@ public class SubscriberHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates whether a subscriber can change its parent to a new parent in the
+     * hierarchy. This method checks for any constraints or rules that may prevent
+     * changing the parent subscriber.
+     *
+     * @param subscriberIndex The index of the subscriber requesting the parent change.
+     * @param newParentIndex The index of the proposed new parent subscriber.
+     * @return True if the change of parent is valid, false otherwise.
+     * @throws PortalException If a portal-specific validation fails.
+     * @throws SystemException If there is an error accessing the backend system for
+     *             validation.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean validateForChangeOfParent(long subscriberIndex, long newParentIndex) throws PortalException, SystemException
     {
         Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
@@ -337,6 +453,21 @@ public class SubscriberHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Updates the root index and level of all child subscribers of a given subscriber.
+     * This method is used when there is a change in the hierarchy which affects the
+     * descendants of a subscriber.
+     *
+     * @param subscriberIndex The index of the subscriber whose children need to be
+     *            updated.
+     * @param rootUserIndex The new root index to be set for the children.
+     * @param difference The difference to be applied to the current level of the
+     *            children.
+     * @throws SystemException If there is an error updating the information in the
+     *             backend system.
+     *
+     * @AIGeneratedComment.
+     */
     private void updateChildrenRootAndLevel(long subscriberIndex, long rootUserIndex, int difference) throws SystemException
     {
         List<SubscriberHierarchy> children = SubscriberHierarchyLocalServiceUtil.findByParentSubscriberIndex(subscriberIndex);
@@ -349,6 +480,17 @@ public class SubscriberHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Creates a new subscriber hierarchy object using the provided subscriber details and
+     * ID. This method assembles the hierarchy object which can later be used for various
+     * operations like adding to the database.
+     *
+     * @param subscriberDetail The detailed information of the subscriber.
+     * @param subscriberId The unique identifier for the subscriber.
+     * @return The newly created SubscriberHierarchy object.
+     *
+     * @AIGeneratedComment.
+     */
     private SubscriberHierarchy createSubscriberHierarchy(SubscriberDetail subscriberDetail, String subscriberId)
             throws SystemException, PortalException
     {
@@ -388,6 +530,18 @@ public class SubscriberHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Deletes a subscriber hierarchy from the system based on the subscriber index. It
+     * updates the delegate response with the result of the deletion process.
+     *
+     * @param subscriberIndex The index of the subscriber whose hierarchy is to be
+     *            deleted.
+     * @param ctx The delegate context containing additional information required for the
+     *            deletion.
+     * @param delegateResponse The response object to be updated with the deletion result.
+     *
+     * @AIGeneratedComment.
+     */
     private void deleteSubscriberHierarchy(long subscriberIndex, DelegateContext ctx, DelegateResponse delegateResponse)
             throws PortalException, SystemException
     {
@@ -430,12 +584,18 @@ public class SubscriberHierarchyProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Method to get the user hierarchy.
+     * Retrieves the user hierarchy based on the delegate context and updates the delegate
+     * response with this information. This method is responsible for fetching the
+     * hierarchy data and converting it into a structured format.
      *
-     * @param ctx the delegate context.
-     * @param delegateResponse the delegate response
-     * @throws SystemException the system exception
-     * @throws JSONException the json exception
+     * @param ctx The delegate context containing the user information.
+     * @param delegateResponse The response object where the user hierarchy will be
+     *            stored.
+     * @throws SystemException If there is an issue with the backend system during data
+     *             retrieval.
+     * @throws JSONException If there is an error in processing the JSON data.
+     *
+     * @AIGeneratedComment.
      */
     private void getUserHierarchy(DelegateContext ctx, DelegateResponse delegateResponse) throws SystemException, JSONException
     {
@@ -463,13 +623,17 @@ public class SubscriberHierarchyProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Method to create hierarchy response.
+     * Creates a JSON response from the provided list of subscriber hierarchies. It
+     * populates the delegate response with the JSON representation of the subscriber
+     * hierarchies.
      *
-     * @param hierarchies the subscriber hierarchy list.
-     * @param delegateResponse the delegate response
-     * @param childArray the child array.
-     * @param subscriberIndex the subscriber index.
-     * @throws JSONException the json exception.
+     * @param hierarchies The list of subscriber hierarchy objects to be converted to JSON
+     *            format.
+     * @param delegateResponse The response object to which the JSON data will be added.
+     * @param subscriberIndex The index of the subscriber for whom the hierarchy is being
+     *            created.
+     *
+     * @AIGeneratedComment.
      */
     private void createJsonResponse(List<SubscriberHierarchy> hierarchies, DelegateResponse delegateResponse, Long subscriberIndex)
             throws JSONException
@@ -538,11 +702,17 @@ public class SubscriberHierarchyProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Method to fetch the children of subscriber
+     * Loads the child subscribers associated with the current delegate context into the
+     * delegate response. This method fetches the child subscribers from the database and
+     * populates the delegate response with the information.
      *
-     * @param ctx
-     * @param delegateResponse
-     * @throws SystemException
+     * @param ctx The delegate context containing necessary information to load child
+     *            subscribers.
+     * @param delegateResponse The response object where the child subscribers data will
+     *            be stored.
+     * @throws SystemException If there is a failure in the database operation.
+     *
+     * @AIGeneratedComment.
      */
     private void loadChildSubscribers(DelegateContext ctx, DelegateResponse delegateResponse) throws SystemException
     {

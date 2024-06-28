@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -20,17 +17,25 @@ import java.util.List;
 
 
 /**
- * The class BlockUnblockSubscriberProcessor is used to block and/or unblock the
- * subscriber's account.
+ * The BlockUnblockSubscriberProcessor class is responsible for processing block and
+ * unblock requests for subscribers. It extends the RequestProcessorAbstract class to
+ * leverage common request processing functionalities.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class BlockUnblockSubscriberProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new block unblock subscriber processor.
+     * Constructor for BlockUnblockSubscriberProcessor. Initializes the processor for
+     * handling block and unblock operations on subscribers.
      *
-     * @throws Exception the exception
+     * @throws Exception if there is an error during the initialization of the processor.
+     *
+     * @AIGeneratedComment.
      */
     public BlockUnblockSubscriberProcessor() throws Exception
     {
@@ -38,12 +43,15 @@ public class BlockUnblockSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a delegate request using the provided context. This method orchestrates
+     * the block or unblock operation for a subscriber based on the context information.
+     *
+     * @param ctx The DelegateContext containing all necessary information for processing
+     *            the request.
+     * @return A DelegateResponse object with the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -92,12 +100,18 @@ public class BlockUnblockSubscriberProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Processes the child subscribers.
+     * Processes child subscribers for a given operation. This method applies the
+     * specified operation code to each child subscriber associated with the provided
+     * subscriber object.
      *
-     * @param operationCode the operation code
-     * @param subscriber the subscriber
-     * @return the delegate response
-     * @throws SystemException the system exception
+     * @param operationCode The operation code to apply to child subscribers.
+     * @param subscriber The parent subscriber whose child subscribers are to be
+     *            processed.
+     * @return A DelegateResponse object containing the results of the processing.
+     * @throws SystemException if there is an error during the processing of child
+     *             subscribers.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse processChildSubscribers(String operationCode, Subscriber subscriber) throws SystemException
     {

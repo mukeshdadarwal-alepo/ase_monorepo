@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.listener.rollback;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -44,21 +41,33 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class RollBackUtil rolls back the service transaction, bank, inventory, and
- * subscriber bank log operations.
+ * The RollBackUtil class provides methods to handle rollback operations for transactions.
+ *
+ * This class includes methods to reverse changes made during various operations such as
+ * subscriber modifications, bank transactions, service transactions, and inventory
+ * transfers. It ensures data consistency and integrity in the event of operation
+ * failures.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class RollBackUtil
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(RollBackListener.class);
 
 
     /**
-     * Rolls back the response.
-     * 
-     * @param ctx the ctx
-     * @param response the response
+     * Initiates a rollback sequence within the delegate context based on the response.
+     * This method is a general entry point for rolling back transactions and operations
+     * that have failed.
+     *
+     * @param ctx The delegate context in which the rollback is to be executed.
+     * @param response The delegate response that may contain information on what needs to
+     *            be rolled back.
+     *
+     * @AIGeneratedComment.
      */
     public void rollBack(DelegateContext ctx, DelegateResponse response)
     {
@@ -88,7 +97,13 @@ public class RollBackUtil
 
 
     /**
-     * @param ctx clears entity cache of the classes present in the operation Event
+     * Clears the cache for entities managed within the specified delegate context. This
+     * method is used to ensure that stale data is not used after a rollback or other
+     * significant operation.
+     *
+     * @param ctx The delegate context whose entity cache is to be cleared.
+     *
+     * @AIGeneratedComment.
      */
     private void clearEntityCache(DelegateContext ctx)
     {
@@ -117,13 +132,18 @@ public class RollBackUtil
 
 
     /**
-     * reverts inventory items and deletes StockTransferItems inserted
-     * 
-     * @param ctx
-     * @throws SystemException
-     * @throws PortalException
-     * @throws IOException
-     * @throws SQLException
+     * Cancels an inventory transfer operation within the given delegate context. This
+     * method ensures that any partial inventory transfers are negated to prevent
+     * inconsistencies.
+     *
+     * @param ctx The context in which the inventory transfer took place.
+     * @throws SystemException if a system-level issue occurs during the rollback.
+     * @throws PortalException if portal-specific issues arise during the rollback.
+     * @throws IOException if there is an I/O problem encountered while rolling back the
+     *             transfer.
+     * @throws SQLException if a database access error occurs during the rollback.
+     *
+     * @AIGeneratedComment.
      */
     public void rollbackInventoryTransfer(DelegateContext ctx) throws SystemException, PortalException, IOException, SQLException
     {
@@ -143,13 +163,20 @@ public class RollBackUtil
 
 
     /**
-     * Rolls back the subscriber.
-     * 
-     * @param ctx the ctx
-     * @throws SystemException the system exception
-     * @throws NumberFormatException the number format exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Reverts any changes made to the subscriber in the current delegate context. This
+     * method is invoked to rollback the subscriber to a previous state after an operation
+     * failure.
+     *
+     * @param ctx The delegate context within which the subscriber was modified.
+     * @throws SystemException if a system-level error occurs during the rollback.
+     * @throws NumberFormatException if there is an error in parsing numeric values during
+     *             rollback.
+     * @throws PortalException if portal-related exceptions are encountered during
+     *             rollback.
+     * @throws AlepoRollBackException if rollback-specific exceptions are thrown by Alepo
+     *             systems.
+     *
+     * @AIGeneratedComment.
      */
     private void rollbackSubscriber(DelegateContext ctx) throws SystemException, NumberFormatException, PortalException, AlepoRollBackException
     {
@@ -162,12 +189,19 @@ public class RollBackUtil
 
 
     /**
-     * Rolls back the service transaction.
-     * 
-     * @param ctx the ctx
-     * @param subscriberIndex the subscriber index
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
+     * Reverses a service transaction for a subscriber based on their index within a
+     * delegate context. It is used to maintain the integrity of service transactions when
+     * an operation cannot be completed.
+     *
+     * @param ctx The delegate context in which the service transaction was performed.
+     * @param subscriberIndex The index of the subscriber for whom the service transaction
+     *            is being rolled back.
+     * @throws SystemException if an error occurs that affects the system's stability
+     *             during rollback.
+     * @throws PortalException if there are portal-specific issues that prevent the
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     private void rollbackServiceTransaction(DelegateContext ctx, Long subscriberIndex) throws SystemException, PortalException
     {
@@ -192,12 +226,17 @@ public class RollBackUtil
 
 
     /**
-     * Rolls back the bank operation.
-     * 
-     * @param ctx the ctx
-     * @param subscriberIndex the subscriber index
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
+     * Undoes a bank operation for a subscriber identified by the index within the
+     * delegate context. This method ensures that any non-committed bank transactions are
+     * rolled back in case of errors.
+     *
+     * @param ctx The delegate context where the bank operation was performed.
+     * @param subscriberIndex The index of the subscriber whose bank operation needs to be
+     *            undone.
+     * @throws SystemException if there is a failure during the rollback process.
+     * @throws PortalException if portal-specific exceptions occur during rollback.
+     *
+     * @AIGeneratedComment.
      */
     private void rollbackBankOperation(DelegateContext ctx, Long subscriberIndex) throws SystemException, PortalException
     {
@@ -223,16 +262,22 @@ public class RollBackUtil
 
 
     /**
-     * Rolls back the bank mapping service transaction.
-     * 
+     * Reverses the bank mapping service transaction for a given subscriber. This method
+     * is used to maintain data integrity by undoing changes made during a failed service
+     * transaction.
+     *
+     * @param ctx The context of the delegate in which the transaction occurred.
+     * @param subscriber The subscriber whose bank mapping service transaction is to be
+     *            rolled back.
+     * @throws SystemException if a system-level error occurs during rollback.
+     * @throws PortalException if there are issues specific to the portal during rollback.
+     *
+     * @AIGeneratedComment.
      */
     private void rollbackBankMappingServiceTxn(DelegateContext ctx, Subscriber subscriber) throws SystemException, PortalException
     {
         Map<Long, ServiceTransactionsBankMapping> mapofCurrentServiceTransactionsBankMapping = new ConcurrentHashMap<Long, ServiceTransactionsBankMapping>();
         Map<Long, ServiceTransactionsBankMapping> oldServiceTransactionsBankMapping = (Map) ctx.getValue("rollbackBankMappingServiceTxnInstance");
-        /***
-         * Getting current bank
-         */
         DynamicQuery queyTogetCurrentBank = BankInstancesLocalServiceUtil.dynamicQuery()
                 .add(RestrictionsFactoryUtil.eq("crmSystemId", String.valueOf(subscriber.getSubscriberIndex())))
                 .add(RestrictionsFactoryUtil.isNotNull("associatedServices")).add(RestrictionsFactoryUtil.ne("associatedServices", ""))
@@ -254,11 +299,16 @@ public class RollBackUtil
 
 
     /**
-     * Rolls back the inventory operations.
-     * 
-     * @param ctx the ctx
-     * @param subscriberIndex the subscriber index
-     * @throws SystemException the system exception
+     * Reverts inventory operations associated with a subscriber index within the delegate
+     * context. This is typically called during a transaction rollback to ensure inventory
+     * consistency.
+     *
+     * @param ctx The delegate context for the current operation.
+     * @param subscriberIndex The index of the subscriber for whom to rollback inventory
+     *            operations.
+     * @throws SystemException if the rollback cannot be completed successfully.
+     *
+     * @AIGeneratedComment.
      */
     private void rollbackInventoryOperations(DelegateContext ctx, Long subscriberIndex) throws SystemException
     {
@@ -286,11 +336,14 @@ public class RollBackUtil
 
 
     /**
-     * Rolls back the subscriber bank log.
-     * 
-     * @param ctx the ctx
-     * @param subscriber the subscriber
-     * @throws SystemException the system exception
+     * Rolls back the bank log for a subscriber within the given delegate context. This
+     * method is used to undo bank log entries in case of a transaction failure.
+     *
+     * @param ctx The delegate context in which the rollback is performed.
+     * @param subscriber The subscriber whose bank log needs to be rolled back.
+     * @throws SystemException if there is an error during the rollback process.
+     *
+     * @AIGeneratedComment.
      */
     private void rollbackSubscriberBankLog(DelegateContext ctx, Subscriber subscriber) throws SystemException
     {

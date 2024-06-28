@@ -13,8 +13,16 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class RefillAccountByOfferProcessor is used to refill the subscriber's account by
- * using offers.
+ * The RefillAccountByOfferProcessor class extends RequestProcessorAbstract to handle the
+ * specific business logic of refilling accounts using predefined offers.
+ *
+ * This class is responsible for interfacing with the billing system to apply offers to
+ * subscriber accounts as part of the refill process. It ensures that the offers are
+ * applied correctly and that the account statuses are updated accordingly.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class RefillAccountByOfferProcessor extends RequestProcessorAbstract
@@ -25,9 +33,13 @@ public class RefillAccountByOfferProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a new offer refill account processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for RefillAccountByOfferProcessor. Initializes the processor ready to
+     * handle refill requests by offer.
+     *
+     * @throws AlepoCustomException If an error occurs during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
      */
     public RefillAccountByOfferProcessor() throws AlepoCustomException
     {
@@ -35,12 +47,15 @@ public class RefillAccountByOfferProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Processes the incoming request encapsulated within the DelegateContext. It
+     * orchestrates the overall workflow of refilling an account by an offer.
      *
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+     * @param context The DelegateContext containing all necessary information to process
+     *            the request.
+     * @return A DelegateResponse representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext context)
@@ -77,6 +92,18 @@ public class RefillAccountByOfferProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the Subscriber object from the provided DelegateContext. This method
+     * extracts the subscriber details from the context necessary for processing.
+     *
+     * @param context The DelegateContext containing subscriber information.
+     * @return The Subscriber object extracted from the context.
+     * @throws AlepoCustomException If the subscriber cannot be retrieved due to a custom
+     *             exception condition.
+     * @throws PortalException If a portal-related exception occurs during retrieval.
+     *
+     * @AIGeneratedComment.
+     */
     private Subscriber getSubscriberFromContext(DelegateContext context) throws AlepoCustomException, PortalException
     {
         Subscriber subscriber = null;

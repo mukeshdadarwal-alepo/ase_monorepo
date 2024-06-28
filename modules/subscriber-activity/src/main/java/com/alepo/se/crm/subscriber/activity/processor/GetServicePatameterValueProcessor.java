@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -29,19 +26,28 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class GetServicePatameterValueProcessor extends an request processor to fetch the
- * service parameter values.
+ * Handles the processing of service parameter value retrieval in the Alepo system.
+ *
+ * This class extends the RequestProcessorAbstract and is responsible for the logic to
+ * extract and process service parameter values from service transactions for subscribers.
+ * It defines methods to handle the request, perform actions, and process transactions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class GetServicePatameterValueProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new service parameter value processor.
+     * Constructor for GetServicePatameterValueProcessor. Initializes the processor and
+     * sets up any necessary configurations.
      *
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * @throws AlepoCustomException If an error occurs during initialization that is
+     *             specific to the Alepo system.
+     *
+     * @AIGeneratedComment.
      */
     public GetServicePatameterValueProcessor() throws AlepoCustomException
     {
@@ -49,12 +55,14 @@ public class GetServicePatameterValueProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes an incoming request and triggers the appropriate action.
+     *
+     * @param ctx The delegate context containing the request and environmental data.
+     * @return A DelegateResponse object that encapsulates the result of processing the
+     *         request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -74,6 +82,16 @@ public class GetServicePatameterValueProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Executes the main action of the processor based on the delegate context provided.
+     *
+     * @param ctx The delegate context containing data required to perform the action.
+     * @return A DelegateResponse object representing the outcome of the action.
+     * @throws AlepoCustomException If an exception specific to the Alepo system is
+     *             encountered during action execution.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse performAction(DelegateContext ctx) throws AlepoCustomException
     {
         DelegateResponse response = getNewResponseObject();
@@ -165,14 +183,13 @@ public class GetServicePatameterValueProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Processes the service transactions.
+     * Processes service transactions to extract a set of unique parameter values.
      *
-     * @param serviceParameterName
-     * @param serviceTranList
-     * @return
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * @param serviceParameterName The name of the service parameter to process.
+     * @param serviceTranList The list of service transactions to be processed.
+     * @return A set of unique values for the specified service parameter.
+     *
+     * @AIGeneratedComment.
      */
     private Set<String> processServiceTransaction(String serviceParameterName, List<ServicesTransactions> serviceTranList)
             throws PortalException, SystemException, AlepoRollBackException
@@ -199,14 +216,17 @@ public class GetServicePatameterValueProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Returns the parameter value.
+     * Extracts the value of a specified service parameter from a service transaction.
      *
-     * @param serviceParameterName
-     * @param serviceFacade
-     * @param parameterValues
-     * @param serviceTans
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * @param serviceParameterName The name of the service parameter to retrieve.
+     * @param serviceTans The service transaction from which to extract the parameter
+     *            value.
+     * @return The value of the service parameter as a String.
+     * @throws SystemException If there is a system-level error.
+     * @throws AlepoRollBackException If there is an error that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     private String getParameterValue(String serviceParameterName, ServicesTransactions serviceTans) throws SystemException, AlepoRollBackException
     {
@@ -215,16 +235,15 @@ public class GetServicePatameterValueProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Returns the list of service transactions.
+     * Retrieves a list of service transactions for a given subscriber.
      *
-     * @param ctx
-     * @param serviceFacade
-     * @param subscriberIndex
-     * @param subscriber
-     * @return
-     * @throws SystemException
-     * @throws AlepoRollBackException
-     * @throws PortalException
+     * @param ctx The delegate context containing environmental data.
+     * @param subscriberIndex The index identifying the subscriber in the system.
+     * @param subscriber The subscriber object for whom the transactions are to be
+     *            retrieved.
+     * @return A list of ServicesTransactions associated with the given subscriber.
+     *
+     * @AIGeneratedComment.
      */
     private List<ServicesTransactions> getServiceTransactions(DelegateContext ctx, long subscriberIndex, Subscriber subscriber)
             throws SystemException, AlepoRollBackException, PortalException

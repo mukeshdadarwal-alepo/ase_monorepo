@@ -24,6 +24,17 @@ import org.json.JSONException;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The FetchSubscriberHierarchyProcessor class is responsible for processing requests
+ * related to subscriber hierarchy data retrieval.
+ *
+ * This class extends the RequestProcessorAbstract to leverage common request processing
+ * functionalities and implements logic specific to subscriber hierarchy processing.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class FetchSubscriberHierarchyProcessor extends RequestProcessorAbstract
 {
@@ -32,13 +43,32 @@ public class FetchSubscriberHierarchyProcessor extends RequestProcessorAbstract
     private static final String SUBSCRIBER_INDEX_KEY = "subscriberIndex";
 
 
+    /**
+     * Constructor for FetchSubscriberHierarchyProcessor. Initializes a new instance of
+     * the processor which is responsible for handling requests related to fetching
+     * subscriber hierarchies. It may throw a custom exception if initialization fails.
+     *
+     * @throws AlepoCustomException If an error occurs during processor initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public FetchSubscriberHierarchyProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
-    // Override the processRequest method of the parent class
+    /**
+     * Processes the incoming request to fetch subscriber hierarchy information. This
+     * method acts as a controller that orchestrates the retrieval of user hierarchy data
+     * based on the context provided and returns the processed DelegateResponse.
+     *
+     * @param ctx The DelegateContext containing the request details and necessary
+     *            context.
+     * @return The processed DelegateResponse containing the subscriber hierarchy data.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -56,8 +86,21 @@ public class FetchSubscriberHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
-    // Function to get the User hierarchy. It takes in two parameters - A DelegateContext
-    // and DelegateResponse
+    /**
+     * Retrieves the user hierarchy based on the context provided and sets it to the
+     * delegate response. This method queries the system for the hierarchy information and
+     * processes it to fit the response structure. It may throw exceptions if issues occur
+     * during the retrieval or processing of the data.
+     *
+     * @param ctx The DelegateContext containing necessary information to fetch the user
+     *            hierarchy.
+     * @param delegateResponse The DelegateResponse object to populate with the hierarchy
+     *            data.
+     * @throws SystemException If a system-level error occurs.
+     * @throws JSONException If an error occurs during JSON processing.
+     *
+     * @AIGeneratedComment.
+     */
     private void getUserHierarchy(DelegateContext ctx, DelegateResponse delegateResponse) throws SystemException, JSONException
     {
         if (!ctx.containsKey(SUBSCRIBER_INDEX_KEY))
@@ -99,8 +142,18 @@ public class FetchSubscriberHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
-    // Helper method to create a JSON response from a list of hierarchies and set it on
-    // the delegate response
+    /**
+     * Constructs a JSON response from the list of SubscriberHierarchy objects. This
+     * method takes the hierarchies and converts them into a JSON format, setting the
+     * result into the provided DelegateResponse object.
+     *
+     * @param hierarchies The list of SubscriberHierarchy objects to be included in the
+     *            response.
+     * @param delegateResponse The DelegateResponse object where the JSON response will be
+     *            set.
+     *
+     * @AIGeneratedComment.
+     */
     private void createJsonResponse(List<SubscriberHierarchy> hierarchies, DelegateResponse delegateResponse)
             throws JSONException, PortalException, SystemException
     {

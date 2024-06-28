@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.service.facade;
 
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
@@ -17,28 +14,44 @@ import java.util.List;
 
 
 /**
- * @author PratikUpare
+ * The DunningSubscriberActionFacade class provides a facade for actions related to
+ * dunning subscribers.
  *
- *         The class DunningSubscriberActionFacade is used to finalize subscriber from CM
- *         if exists in dunning.
+ * This final class encapsulates the logic for subscriber finalization and other
+ * dunning-related operations. It follows the singleton design pattern to ensure that only
+ * one instance manages the dunning actions.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class DunningSubscriberActionFacade
 {
 
-    /** The _log. */
     private Log logger = LogFactoryUtil.getLog(this.getClass());
     private static DunningSubscriberActionFacade dunningSubscriberActionFacade;
 
 
+    /**
+     * Private constructor to prevent instantiation from outside the class. This enforces
+     * the singleton pattern, ensuring that only one instance of
+     * DunningSubscriberActionFacade exists throughout the application.
+     *
+     * @AIGeneratedComment.
+     */
     private DunningSubscriberActionFacade()
     {
     }
 
 
     /**
-     * provide instance of the this class.
-     * 
-     * @return
+     * Retrieves the singleton instance of DunningSubscriberActionFacade. This method
+     * provides access to the instance that is used to perform actions related to dunning
+     * subscribers.
+     *
+     * @return The singleton instance of DunningSubscriberActionFacade.
+     *
+     * @AIGeneratedComment.
      */
     public static DunningSubscriberActionFacade getInstance()
     {
@@ -48,6 +61,17 @@ public final class DunningSubscriberActionFacade
     }
 
 
+    /**
+     * Performs the finalization process on subscribers who meet the criteria based on the
+     * date difference. It triggers the finalization logic for all subscribers whose
+     * status has not been updated within the specified number of days represented by
+     * finalizedDateDifference.
+     *
+     * @param finalizedDateDifference The number of days to check against subscriber
+     *            status update dates.
+     *
+     * @AIGeneratedComment.
+     */
     public void performFinalize(int finalizedDateDifference)
     {
         String queryId = "FINALIZE_CMSUBSCRIBER.LIST";
@@ -72,6 +96,15 @@ public final class DunningSubscriberActionFacade
     }
 
 
+    /**
+     * Finalizes the CM subscriber based on the provided user ID. This method is
+     * responsible for performing cleanup and finalization tasks for a subscriber in the
+     * CM (Customer Management) system.
+     *
+     * @param userId The unique identifier of the user to be finalized.
+     *
+     * @AIGeneratedComment.
+     */
     private void finalizeCMSubscriber(String userId)
     {
         DelegateContext finalizeCM = new DelegateContext();

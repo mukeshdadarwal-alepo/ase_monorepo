@@ -18,19 +18,42 @@ import java.util.List;
 
 
 /**
- * The class PostCreditLineProcessor posts credit line for the given subscriber.
- * 
+ * Handles the processing of credit line posting requests.
+ *
+ * This class is responsible for validating and posting credit lines to customer accounts.
+ * It extends RequestProcessorAbstract to inherit common request processing behaviors.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class PostCreditLineProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for PostCreditLineProcessor. Initializes the processor with necessary
+     * settings or configurations.
+     *
+     * @throws AlepoCustomException if an error occurs during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public PostCreditLineProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request for posting a credit line. It delegates the request
+     * handling to specific methods based on the context data.
+     *
+     * @param ctx The delegate context containing request data.
+     * @return The response after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -60,12 +83,17 @@ public class PostCreditLineProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Validates and post the credit line.
-     * 
-     * @param ctx
-     * @throws AlepoRollBackException
-     * @throws SystemException
-     * @throws PortalException
+     * Validates the credit line details from the provided context and posts it to the
+     * account. This method ensures that the credit line meets the business rules before
+     * posting it.
+     *
+     * @param ctx The delegate context containing credit line information.
+     * @throws AlepoRollBackException if validation fails and the transaction needs to be
+     *             rolled back.
+     * @throws SystemException if a system-level error occurs.
+     * @throws PortalException if a portal-specific error occurs.
+     *
+     * @AIGeneratedComment.
      */
     protected void validateAndPostCreditLine(DelegateContext ctx) throws AlepoRollBackException, SystemException, PortalException
     {

@@ -26,10 +26,12 @@ import org.json.JSONObject;
 
 
 /**
- * @author hussain.rana
+ * Manages the distribution of promotional allowances to prepaid subscribers. This class
+ * encapsulates the logic for identifying eligible users and applying offers.
+ *
+ * @AIGeneratedComment.
  * 
- *         fetches promotional services on the basis of promotional tokens and provides
- *         monthly or daily allowances
+ * @author jitendra.jaware
  */
 public final class PrepaidSubscriberPromotionalAllowances
 {
@@ -40,6 +42,12 @@ public final class PrepaidSubscriberPromotionalAllowances
     private static String instancesQuery = "select instance.BANKINSTANCEINDEX , bkt.BANKNAME , instance.VALIDITYDATE , instance.balance ,instance.STARTDATE from bankinstances instance join banktypes bkt on bkt.BANKTYPEINDEX=instance.BANKTYPEINDEX where instance.ISUNLIMITEDBANK=0 and date(now()) >= date(instance.VALIDITYDATE) and instance.CRMSYSTEMID=";
     private static String usersCountQuery = "select count(*) from users us join servicestransactions txn on txn.USERINDEX=us.userIndex join serviceoptions opt on opt.SERVICEOPTIONINDEX=txn.SERVICEOPTIONINDEX where us.AccountStatus not in (5,10,11) and txn.STATE = 0 and date(us.EXPIRYDATE) > date(now()) and opt.SERVICEOPTIONNAME in (";
     private static OperationsEvent event;
+    /**
+     * An AtomicInteger used for maintaining a thread-safe incremental count. This may be
+     * used for generating unique identifiers or counting processed users.
+     *
+     * @AIGeneratedComment.
+     */
     // object specific resources
     private final AtomicInteger integer = new AtomicInteger(1);
     private ExecutorService executor;
@@ -60,8 +68,15 @@ public final class PrepaidSubscriberPromotionalAllowances
 
 
     /**
-     * @param threadCount
-     * @return
+     * Provides a singleton instance of PrepaidSubscriberPromotionalAllowances with the
+     * given thread count and batch size. This method ensures that only one instance is
+     * used throughout the application.
+     *
+     * @param threadCount The number of threads to be used for processing.
+     * @param batchSize The size of the batch to process users in parallel.
+     * @return The singleton instance of PrepaidSubscriberPromotionalAllowances.
+     *
+     * @AIGeneratedComment.
      */
     public static PrepaidSubscriberPromotionalAllowances getInstance(int threadCount, int batchSize)
     {
@@ -70,9 +85,14 @@ public final class PrepaidSubscriberPromotionalAllowances
 
 
     /**
-     * @param threadCount
-     * 
-     *            constructor to initialize multithreading setup
+     * Constructs an instance of PrepaidSubscriberPromotionalAllowances with the specified
+     * thread count and batch size. This constructor initializes the instance with
+     * configuration for parallel processing of users.
+     *
+     * @param threadCount The number of threads to be used for processing users.
+     * @param batchSize The number of users each thread will process in a single batch.
+     *
+     * @AIGeneratedComment.
      */
     private PrepaidSubscriberPromotionalAllowances(int threadCount, int batchSize)
     {
@@ -85,7 +105,10 @@ public final class PrepaidSubscriberPromotionalAllowances
 
 
     /**
-     * fetch promotions configured in system parameters and parse it
+     * Fetches the list of promotional offers currently available. This method is
+     * responsible for retrieving offer details that will be applied to eligible users.
+     *
+     * @AIGeneratedComment.
      */
     private void fetchPromotionalOffers()
     {
@@ -120,7 +143,11 @@ public final class PrepaidSubscriberPromotionalAllowances
 
 
     /**
-     * entry point : method to provide allowances
+     * Initiates the process of providing promotional allowances to eligible prepaid
+     * subscribers. This method orchestrates the fetching, processing, and updating of
+     * user allowances.
+     *
+     * @AIGeneratedComment.
      */
     public void provideAllowances()
     {
@@ -146,6 +173,14 @@ public final class PrepaidSubscriberPromotionalAllowances
     }
 
 
+    /**
+     * Counts the total number of users eligible for processing promotional offers. This
+     * method is typically called before batch processing to determine the total workload.
+     *
+     * @return The total count of users to process.
+     *
+     * @AIGeneratedComment.
+     */
     private int fetchUsersToProcessCount()
     {
         try
@@ -164,9 +199,15 @@ public final class PrepaidSubscriberPromotionalAllowances
 
 
     /**
-     * fetches eligible users
-     * 
-     * @return
+     * Retrieves a batch of users to process based on the specified start limit and batch
+     * size. This method is used to paginate through users in the system for processing
+     * promotional offers.
+     *
+     * @param startLimit The starting index from which to fetch users.
+     * @param batchSize The number of users to fetch in this batch.
+     * @return A list of user objects within the specified range.
+     *
+     * @AIGeneratedComment.
      */
     private List<Object> fetchUsersToProcess(int startLimit, int batchSize)
     {

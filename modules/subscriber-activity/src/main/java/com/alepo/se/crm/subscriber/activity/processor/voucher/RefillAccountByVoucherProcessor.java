@@ -8,17 +8,31 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class RefillAccountByVoucherProcessor is used to refill the subscriber's account by
- * using vouchers.
+ * The RefillAccountByVoucherProcessor class handles the processing of account refill
+ * requests using vouchers.
+ *
+ * This class extends RequestProcessorAbstract, inheriting its methods to manage request
+ * processing cycles. It specializes in the logic required to process voucher-based
+ * refills, including validation and application of the voucher to the appropriate
+ * account.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class RefillAccountByVoucherProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new voucher processor to refill account.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for RefillAccountByVoucherProcessor. Initializes a new instance of the
+     * processor which is responsible for refilling accounts using vouchers. It may throw
+     * an exception if there is an issue during initialization.
+     *
+     * @throws AlepoCustomException If initialization fails due to custom business logic
+     *             constraints.
+     *
+     * @AIGeneratedComment.
      */
     public RefillAccountByVoucherProcessor() throws AlepoCustomException
     {
@@ -26,12 +40,17 @@ public class RefillAccountByVoucherProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response. This method handles the
+     * specifics of processing a delegate request within the context provided. It is
+     * expected to perform operations like validating the request, executing the business
+     * logic, and preparing the response object.
+     *
+     * @param ctx The delegate context containing request data and other relevant
+     *            information.
+     * @return The processed response for the delegate request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
