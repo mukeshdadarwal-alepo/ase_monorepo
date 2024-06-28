@@ -54,7 +54,7 @@ function onSuccessExecute(data){
       <div class="actions alepo-card-footer p-3 mx-2"> 
          <button type="submit" class="update-button"><i class="fa-solid fa-pencil btn-icon"></i> <liferay-ui:message key="UPDATE"/>
          </button>
-        <button type="button" class="cancel-button btn-outline-icon" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-icon"></i> <liferay-ui:message key="CANCEL"/>
+        <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
         </button>
       </div>
    </form>
