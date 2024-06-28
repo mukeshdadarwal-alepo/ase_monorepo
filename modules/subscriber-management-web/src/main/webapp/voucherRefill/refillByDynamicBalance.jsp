@@ -181,8 +181,8 @@
 				No offer found.
 		</div>
 		<div class="actions alepo-card-footer p-3 mx-2"> 
-				<alepo-core:submit id="save-button" type="submit" languageKey="RECHRGE" />
-				<alepo-core:button class="cancel-button" onclick="Liferay.Popup.close(this);" languageKey="CANCEL" />
+				<alepo-core:submit id="save-button" type="submit" languageKey="RECHRGE" iconClass="fa-solid fa-bolt btn-icon"  />
+				<alepo-core:button class="cancel-button" onclick="Liferay.Popup.close(this);" iconClass="fa-solid fa-xmark btn-outline-icon" languageKey="CANCEL" />
 		</div>
      <div class="alepo-card-body"></div>
 </form></div>

@@ -242,9 +242,12 @@
 		<input type="hidden" id="policyIndex" name="policyIndex" value="<%=index%>">
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
-		<input class="save-button" type="submit" value="<liferay-ui:message key="UPDATE" />" onclick="return saveCustomerForm();">
-		<input class="reset-button" type="reset" value="<liferay-ui:message key="RESET" />">
-		<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="history.back()">
+		<button type="submit" class="save-button" onclick="return saveCustomerForm();"><i class="fa-solid fa-pencil btn-icon"></i><liferay-ui:message key="UPDATE"/>
+		</button>	
+		<button type="reset" class="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+		</button>
+		<button type="button" class="cancel-button" onclick="history.back()"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+		</button>
 	</div>
 </form>
 </div>

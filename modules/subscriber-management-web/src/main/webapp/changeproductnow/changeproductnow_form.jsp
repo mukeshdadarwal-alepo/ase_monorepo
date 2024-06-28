@@ -231,10 +231,11 @@ session.setAttribute("compulsoryServiceOptionmap", compulsoryServiceOptionmap);
 			</alepo-core:div>	
 		</alepo-core:div>
 	</alepo-core:div>
-	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">			
-				
-		<input class="update-button" type="submit" value="<liferay-ui:message key="UPDATE" />" onclick=" return finalizeconfirmation();">
-		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);"/>
+	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">						
+	<button type="submit" class="update-button" onclick="return finalizeconfirmation();"><i class="fa-solid fa-pencil btn-icon"></i><liferay-ui:message key="UPDATE"/>
+	</button>
+	<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+	</button>
 	</alepo-core:div>
 </form>
 </div>
