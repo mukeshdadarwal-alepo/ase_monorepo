@@ -12,7 +12,7 @@
 %>
 <div id="sidetreecontrol"></div>
 	<ul class="filetree" id="tree">
-		<li><span class="cmshome"><a href="#" style="margin-left:14px;" onclick="return loadAllServices();return loadLeftTreePane();">Subscriptions</a></span>
+		<li><span class="fa-solid fa-house white-icon"><a href="#" style="margin-left:14px;" onclick="return loadAllServices();return loadLeftTreePane();">Subscriptions</a></span>
 		<ul>
 		<%
 			for(Entry<String, List<SubscriptionIdentifier>> entry:identifierMap.entrySet()){%>
