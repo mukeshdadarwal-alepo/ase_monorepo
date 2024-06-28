@@ -51,5 +51,6 @@
      return  row['firstName'] + " " + row['lastName'];
     </fnrender>
 </alepo-datatable:datatable>	
-<input type="button" id='cancel-button' class="float-right cancel-button-userpopup" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
-	
+<button type="button" id='cancel-button' class="float-right cancel-button-userpopup" onclick="Liferay.Popup.close(this);">
+    <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+</button>

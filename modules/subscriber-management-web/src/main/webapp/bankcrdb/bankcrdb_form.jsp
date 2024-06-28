@@ -202,8 +202,14 @@
                     </div>
                 </div>
             <div class="actions alepo-card-footer p-2 mx-2">
-                <input id="update-button" class="update-button" type="submit" onclick="return chkValidity()" value="<liferay-ui:message key="UPDATE" />" />
-                <input id="cancel-button" class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);" />
+                <button id="update-button" class="update-button" type="submit" onclick="return chkValidity()">
+					<i class="fa-solid fa-pencil btn-icon"></i> 
+					<liferay-ui:message key="UPDATE" />
+				</button>
+				<button id="cancel-button" class="cancel-button" type="button" onclick="Liferay.Popup.close(this);">
+					<i class="fa-solid fa-xamrk btn-outline-icon"></i> 
+					<liferay-ui:message key="CANCEL" />
+				</button>
             </div>
         </form>
     </div>

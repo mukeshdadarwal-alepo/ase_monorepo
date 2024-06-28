@@ -234,10 +234,11 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                 </td>
                                 <td class="bdr-none" width="5%">
                                     <%if(serviceOptionConf.getAvailableCount() >1){%>
-                                        <!-- 
-                                        <input  type='button' name='<%=serviceOptionElementName%>' value="Add"  class="add-button"
-                                                onclick="return addOptionInstance('<%=serviceOptionElementName%>','<%=serviceOptionConf.getServiceOptionIndex()%>','<%=serviceOptionConf.getServiceIndex()%>','<%=serviceOptionConf.getAvailableCount() %>');"  style='display:none'/>
-                                                 -->
+                                                <button type='button' name='<%=serviceOptionElementName%>' class="add-button" 
+                                                    onclick="return addOptionInstance('<%=serviceOptionElementName%>','<%=serviceOptionConf.getServiceOptionIndex()%>','<%=serviceOptionConf.getServiceIndex()%>','<%=serviceOptionConf.getAvailableCount() %>');" 
+                                                    style='display:none'>
+                                                <i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ADD"/>
+                                            </button>
                                     <%} %>
                                 </td>
                             </tr>

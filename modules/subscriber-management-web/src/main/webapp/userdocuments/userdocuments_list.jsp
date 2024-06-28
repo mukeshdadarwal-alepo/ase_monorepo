@@ -212,7 +212,7 @@
         </rowGroupingJS>
         <actionHTML>
             <alepo-core:span dependson="deletecheckbox">
-                <alepo-core:button id="oTableInventoryType_delete-button"  iconClass="fa-solid fa-trash-can btn-icon" languageKey="USERDOCUMENTS_DELETE" class="delete-button float-right" onClick="deleteuserDocument();" style="display: none;" />
+                <alepo-core:button id="oTableInventoryType_delete-button"  iconClass="fa-regular fa-trash-can btn-icon" languageKey="USERDOCUMENTS_DELETE" class="delete-button float-right" onClick="deleteuserDocument();" style="display: none;" />
             </alepo-core:span>
         </actionHTML>
 

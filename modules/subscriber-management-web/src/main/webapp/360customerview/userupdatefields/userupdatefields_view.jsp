@@ -81,9 +81,12 @@
 	<hr/>
 	<br/>
 	<div class="actions alepo-card-footer p-3 mx-2">
-		<input type="submit" class="save-button" value="<liferay-ui:message key="SAVE"/>" >
+		<button type="submit" class="save-button">
+			<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="SAVE"/>
+		</button>		
 		<input type="hidden" name="<portlet:namespace/>userFieldsUpdateFor" value="<%=GetterUtil.getString(detailsObj.getUserFieldsUpdateFor()) %>" >
-		<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" >
+		<button type="reset" class="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
+		</button>
 	</div>
 </div>
 </form>
