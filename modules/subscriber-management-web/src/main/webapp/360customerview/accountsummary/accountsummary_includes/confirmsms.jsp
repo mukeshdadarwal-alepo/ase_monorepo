@@ -71,9 +71,13 @@ jQuery(document).ready(function() {
 
 		<alepo-core:div class="actions alepo-card-footer p-2 mx-2">
 			<%if(send) {%>
-			<input type="submit" class="update-button" value="<liferay-ui:message key="SEND"/>" />
+				<button type="submit" class="update-button">
+					<i class="fa-solid fa-comment-sms btn-icon"></i> 
+					<liferay-ui:message key="SEND"/>
+				</button>
 			<%}%>
-			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);"/>
+			<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+			</button>
 		</alepo-core:div>
 	</form>
 </alepo-core:div>

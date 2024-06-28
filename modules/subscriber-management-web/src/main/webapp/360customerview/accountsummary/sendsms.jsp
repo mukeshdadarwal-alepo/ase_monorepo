@@ -27,8 +27,13 @@
 		<alepo-core:div class="col-md-6 pb-2">
 		</alepo-core:div>
 		<alepo-core:div class="col-md-6 pb-2">
-			<input type="submit" class="cancel-button" value="<liferay-ui:message key="OK"/>" />
-			<input type="submit" onClick="Liferay.Popup.close(this);" id="cancel-button" value="<liferay-ui:message key="CANCEL"/>" />
+			<button type="submit" class="cancel-button">
+				<i class="fa-solid fa-check btn-icon"></i> 
+				<liferay-ui:message key="OK"/>
+			</button>
+			<button type="submit" onClick="Liferay.Popup.close(this);" id="cancel-button">
+				<i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+			</button>
 		</alepo-core:div>
 	</alepo-core:div>
 </alepo-core:div>

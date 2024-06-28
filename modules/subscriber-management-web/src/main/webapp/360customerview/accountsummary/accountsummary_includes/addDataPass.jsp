@@ -65,8 +65,8 @@
          </alepo-core:div>
       </alepo-core:div>
       <div class="actions alepo-card-footer p-3 mx-2"> 
-        <alepo-core:submit id="add-button" class="submitbutton" languageKey='ADD'/>
-		<alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/>
+        <alepo-core:submit id="add-button" class="submitbutton" languageKey='ADD' iconClass="fa-solid fa-plus btn-icon"/>
+		<alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);" iconClass="fa-solid fa-xmark btn-outline-icon"/>
       </div>
    </form>
 </div>

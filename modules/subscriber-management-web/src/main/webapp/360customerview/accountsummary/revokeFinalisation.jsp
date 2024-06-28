@@ -83,8 +83,13 @@
          </alepo-core:div>
       </alepo-core:div>
       <div class="actions alepo-card-footer p-3 mx-2"> 
-         <alepo-core:submit id="update-button" class="submitbutton" languageKey='REVOKE_FINAL'/>
-		 <alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/>
+		<button type="submit" id="update-button" class="submitbutton">
+			<liferay-ui:message key="REVOKE_FINAL"/>
+		</button>
+		<button type="button" class="cancel-button" onClick="Liferay.Popup.close(this);">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i> 
+			<liferay-ui:message key="CANCEL"/>
+		</button>>
       </div>
    </form>
 </div>

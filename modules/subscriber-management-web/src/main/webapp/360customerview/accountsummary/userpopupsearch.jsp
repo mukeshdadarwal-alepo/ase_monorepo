@@ -119,9 +119,18 @@
 					<hr>
 					<br/>
 					<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-					<input id="search-button" TYPE="button"	value="<liferay-ui:message key="SEARCH"/>" onclick="oTableCustomerDetails.draw(true);"/>
-					<input id="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('tt-searchCustomerDetails');oTableCustomerDetails.draw(true);"/>
-					<input type="button" id='cancel-button' class="cancel-button-popup" value="<liferay-ui:message key="CANCEL"/>" onclick="closePopup('listsPopup');">
+						<button id="search-button" type="button" onclick="oTableCustomerDetails.draw(true);">
+							<i class="fa-solid fa-magnifying-glass btn-icon"></i> 
+							<liferay-ui:message key="SEARCH"/>
+						</button>
+						<button id="reset-button" type="button" onclick="resetForm('tt-searchCustomerDetails');oTableCustomerDetails.draw(true);">
+							<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> 
+							<liferay-ui:message key="RESET"/>
+						</button>
+						<button type="button" id='cancel-button' class="cancel-button-popup" onclick="closePopup('listsPopup');">
+							<i class="fa-solid fa-xmark btn-outline-icon"></i> 
+							<liferay-ui:message key="CANCEL"/>
+						</button>
 					</alepo-core:div>
 				</div>
 			</div>
