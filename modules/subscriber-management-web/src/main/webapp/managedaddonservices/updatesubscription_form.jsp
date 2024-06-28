@@ -159,9 +159,12 @@ function onSuccessExecute(data){
 	<%} %>
 	<div class="actions alepo-card-footer p-3 mx-2">
 			<%if(!serviceList.isEmpty() && !requestAlreadyRaised){%>
-			<input type="submit" class="save-button" value="<liferay-ui:message key="UPDATE_SUBSCRIPTION" />"/>    
+			<button type="submit" class="save-button">
+             <i class="fa-solid fa-pencil btn-icon"></i> <liferay-ui:message key="UPDATE_SUBSCRIPTION" />
+           </button>  
 		    <%} %>	
-			<input type="button" class="cancel-button" 	value="<liferay-ui:message key="CLOSE"/>" onclick="Liferay.Popup.close(this);"/>
+			<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CLOSE" />
+           </button>
 		</div>
 		</div>
 	</form></div>

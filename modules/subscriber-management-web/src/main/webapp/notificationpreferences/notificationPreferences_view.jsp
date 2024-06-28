@@ -169,8 +169,10 @@
 				<span id="processing_<%=eventType%>">&nbsp;</span>
 				<hr>
 				<br>
-				<input class="update-button" type="submit" style="float:right;" value="Update" onClick="UpdateNotificationPreferences('<%=eventType%>');" />
-				<input type="button" class="cancel-button" style="float:right;" value="Cancel" onclick="Liferay.Popup.close(this);" name="popup-close">
+				<button class="update-button" type="submit" style="float:right;" onClick="UpdateNotificationPreferences('<%=eventType%>');"><i class="fa-solid fa-pencil btn-icon"></i> <liferay-ui:message key="UPDATE"/>
+				</button>
+				<button type="button" class="cancel-button" style="float:right;" onclick="Liferay.Popup.close(this);" name="popup-close"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+				</button>
 				</div>
             </liferay-ui:section>
         <% } %>    

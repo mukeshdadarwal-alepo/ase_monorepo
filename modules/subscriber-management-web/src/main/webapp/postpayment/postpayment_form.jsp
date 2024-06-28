@@ -840,9 +840,14 @@
       </alepo-core:div>
       
       <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-          <input type="submit" class="save-button" id="postPaymentSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" onclick="addBanks(0,'bankName','chequeNumber','chequeDate');" /> 
-          <input type="reset" class="reset-button" id="postPaymentResetBTN" value="<liferay-ui:message key="RESET"/>" /> 
-          <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);" />
+		<button type="submit" class="save-button" id="postPaymentSubmitBTN" onclick="addBanks(0,'bankName','chequeNumber','chequeDate');"><i class="fa-solid fa-circle-check btn-icon"></i> <liferay-ui:message key='SUBMIT'/>
+		</button>		
+		<button type="reset" class="reset-button" id="postPaymentResetBTN">
+			<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key='RESET'/>
+		</button>		
+		<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key='CANCEL'/>
+		</button>		
       </alepo-core:div>
    </form>
     <%if (isAgingFeatureEnabled) { %>

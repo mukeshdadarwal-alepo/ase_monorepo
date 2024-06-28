@@ -201,8 +201,8 @@
 			</div>	
 			
 			<div class="actions alepo-card-footer p-3 mx-2">
-				<input type="submit" class="save-button" onclick="return validatePayment();" value="<alepo-core:message key="SUBMIT"/>"/> 
-				<input type="reset" class="cancel-button" onclick="onfailureExecute();$('.response').remove();" value="<alepo-core:message key="CANCEL"/>"/> 
+				<button type="submit" class="save-button" onclick="return validatePayment();"><i class="fa-solid fa-circle-check btn-icon"></i> <alepo-core:message key='SUBMIT'/></button>
+                <button type="reset" class="cancel-button" onclick="onfailureExecute();$('.response').remove();"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key='CANCEL'/></button>
 			</div>	
 		</div>
 	</form> 
