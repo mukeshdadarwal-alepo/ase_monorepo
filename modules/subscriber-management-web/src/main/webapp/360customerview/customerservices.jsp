@@ -60,13 +60,13 @@
 			<div id="scroll-pane">
 			<div id="sidetreecontrol"></div>
 				<ul class="filetree" id="tree">
-					<li><span class="fa-solid fa-house"></span><a href="javascript:;;" class="px-1" onclick="return loadAllServices();return loadLeftTreePane();">Subscriptions</a>
+					<li><span class="fa-solid fa-house white-icon"></span><a href="javascript:;;" class="px-1" onclick="return loadAllServices();return loadLeftTreePane();">Subscriptions</a>
 					<ul>
 					<%
 						for(Entry<String, List<SubscriptionIdentifier>> entry:identifierMap.entrySet()){%>
 				               <li>
 				               <%if(StringUtils.isNotEmpty(entry.getKey())){ %>
-				               	<span class="fa-solid fa-sitemap"></span><a href="javascript:;;" onclick="return loadContentsBySubscriptionType('<%=entry.getKey()%>')"><%=entry.getKey() %></a>
+				               	<span class="fa-solid fa-sitemap white-icon"></span><a href="javascript:;;" onclick="return loadContentsBySubscriptionType('<%=entry.getKey()%>')"><%=entry.getKey() %></a>
 				               	<%}%>
 				               	<ul>
 				               		<%
@@ -74,7 +74,7 @@
 				              			for(SubscriptionIdentifier subscriptionIdentifier:subscriptionList){
 				              			if(StringUtils.isNotEmpty(subscriptionIdentifier.getIdentifierValue())){
 					              			%>
-					               			<li><span class="fa-solid fa-computer"></span><a href="javascript:;;" class="px-1" onclick="return loadContentsByIndex('<%=subscriptionIdentifier.getSubscriptionIdentifierIndex() %>','<%=entry.getKey() %>')"><%=subscriptionIdentifier.getIdentifierKey()+"-"+subscriptionIdentifier.getIdentifierValue() %></a>   
+					               			<li><span class="fa-solid fa-computer white-icon"></span><a href="javascript:;;" class="px-1" onclick="return loadContentsByIndex('<%=subscriptionIdentifier.getSubscriptionIdentifierIndex() %>','<%=entry.getKey() %>')"><%=subscriptionIdentifier.getIdentifierKey()+"-"+subscriptionIdentifier.getIdentifierValue() %></a>   
 					               			<%}
 				              			}
 				               		%>
