@@ -315,21 +315,25 @@
 			</div>
 			<div class="usage-card-body py-2">
 				<alepo-core:div class="row py-2 nowrap" dependson="subscriptionIdentifier" id="block3_subscriptionIdentifier">
-						<div class="col-lg-6 col-md-6 col-xs-6 pt-3">
-						<label class="mr-5 float-right"><liferay-ui:message key="SUBSCRIPTION_IDENTIFIER" /></label>
+						<div class="col-md-6 row pb-2">
+                            <div class="col-md-4 pt-3">
+                                <label class="ml-5"><liferay-ui:message key="SUBSCRIPTION_IDENTIFIER" /></label>
+                            </div>
+                                <div class="col-lg-6 col-md-6 col-xs-6 identifier">
+                                    <div class="row">
+                                    <select name="block3_identifier" id="block3_identifier" style="width:100%">
+                                        <c:forEach items="${sInfo.blocks}" var="block">
+                                            <option value="${block.indentifier}-${block.iType}">
+                                                <c:if test="${not empty block.indentifier }" >
+                                                    ${block.indentifier} - ${fn:toUpperCase(block.iType)}
+                                                </c:if>
+                                            </option>
+                                        </c:forEach>
+                                    </select>
+                                    </div>
+                                </div>
 						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 identifier">
-							<div class="row"> 
-							<select name="block3_identifier" id="block3_identifier" style="width:40%">
-		    					<c:forEach items="${sInfo.blocks}" var="block"> 
-									<option value="${block.indentifier}-${block.iType}">
-										<c:if test="${not empty block.indentifier }" >
-											${block.indentifier} - ${fn:toUpperCase(block.iType)}
-										</c:if>
-									</option>
-								</c:forEach>
-		  					</select>
-		  					</div>
+						<div class="col-lg-6 col-md-6 col-xs-6">
 						</div>
 					</alepo-core:div> 
 				<alepo-core:div dependson="subscriptionBanks">
