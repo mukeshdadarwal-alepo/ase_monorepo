@@ -147,7 +147,9 @@
         <br />
         <hr/>
         <br/>
-        <input class="search-button" TYPE="button" value="<liferay-ui:message key=" SEARCH "/>" onclick="doSearch(oTableBankStatement, 'searchbankcrdb');" />
-        <input name="reset-button" id="reset-button" type="reset" value='<liferay-ui:message key=' RESET ' />' />
+        <button class="search-button" type="button" onclick="doSearch(oTableBankStatement, 'searchbankcrdb');"><i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH"/>
+        </button>
+        <button name="reset-button" id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+        </button>
     </form>
 </fieldset>

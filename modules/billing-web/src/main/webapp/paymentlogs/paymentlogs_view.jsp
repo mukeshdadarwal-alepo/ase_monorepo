@@ -313,6 +313,6 @@
 		   return getPaymentMethod(row['paymentMethod']);
 	</fnrender>
 	<actionHTML>
-    	<alepo-core:button id="paymentallocation-button" class="oPayments_delete-button delete-button float-right btn btn-primary" style="display:none;" languageKey="VIEW_ALLOCATIONS" onClick="return viewAllocations();"/>
+    	<alepo-core:button id="paymentallocation-button" class="oPayments_delete-button delete-button float-right btn btn-primary"  iconClass="fa-solid fa-eye btn-icon"style="display:none;" languageKey="VIEW_ALLOCATIONS" onClick="return viewAllocations();"/>
     </actionHTML>
 </alepo-datatable:datatable>

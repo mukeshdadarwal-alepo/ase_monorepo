@@ -273,12 +273,13 @@
 			</alepo-core:div>
 			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 			<%if(isInsert){ %>
-				<alepo-core:submit id="save-button" class="submitbutton" languageKey='SAVE' dependson="save"/>
-				<input id="reset-button" type="button" onclick="resetForm('cashRegister-general-fm');setDefaultValues()" value="<liferay-ui:message key="RESET" />"/>
+				<alepo-core:submit id="save-button" class="submitbutton" languageKey='SAVE' dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+				<button id="reset-button" type="button" onclick="resetForm('cashRegister-general-fm');setDefaultValues()"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
+				</button>
 			<%}else{ %>
-				<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' dependson="update"/>
+				<alepo-core:submit id="update-button" class="submitbutton" iconClass="fa-solid fa-pencil btn-icon" languageKey='UPDATE' dependson="update"/>
 			<%} %>				
-			<alepo-core:button class="cancel-button"  languageKey="Close" onclick="redirectList()"/>
+			<alepo-core:button class="cancel-button"  languageKey="Close" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="redirectList()"/>
 			</alepo-core:div>
 </form>
 </alepo-core:div>
