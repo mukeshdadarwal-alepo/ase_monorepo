@@ -123,6 +123,12 @@
     height: 16px;
     opacity: 0.8;
 }
+.ztree *{
+	padding:0;
+	 margin:0;
+	 font-size:12px !important;
+	 font-family:var(--font-family-base) !important; 
+}
 .ztree li span.button.diy01_ico_open, .ztree li span.button.diy01_ico_close{
 	background: url(/o/reseller-management/css/tree/zTreeStyle/img/diy/10.png) 0 0 no-repeat;
 }
