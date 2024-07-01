@@ -207,7 +207,7 @@
 		    }else if($(this).parent().attr('class').indexOf('balanceAdjustment')>-1){
 		    	modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />','<%=balanceAdjustment%>',550,480);
 		    }else if($(this).parent().attr('class').indexOf('raiseOTCCharges')>-1){
-		    	modalPopup('<liferay-ui:message key="raiseOTCCharges" />','<%=applyOTCChargeView%>',500,440);
+		    	modalPopup('<liferay-ui:message key="raiseOTCCharges" />','<%=applyOTCChargeView%>',500,450);
 		    }else if($(this).parent().attr('class').indexOf('viewOTCCharges')>-1){
 		    	modalPopup('<liferay-ui:message key="viewOTCCharges" />','<%=listOTCCharges%>',1000,670);
 		    }else if($(this).parent().attr('class').indexOf('generatePerformaInvoice')>-1){

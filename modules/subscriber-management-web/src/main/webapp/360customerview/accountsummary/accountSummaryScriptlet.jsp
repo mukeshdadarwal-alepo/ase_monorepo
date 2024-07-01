@@ -565,7 +565,7 @@
 	function openPopUp(type, _width=450, _height=300){
 		var blockUnBlockSubscriberURL="<%=blockUnblockURL%>";
 		 blockUnBlockSubscriberURL=blockUnBlockSubscriberURL.replace('replace',type);
-		 modalPopup( type+" Customer Account",blockUnBlockSubscriberURL,400,250);
+		 modalPopup( type+" Customer Account",blockUnBlockSubscriberURL,400,270);
 	}
 
 	function freezeUnFreezePopUp(type, _width, _height)
@@ -730,7 +730,7 @@
 		<%}%>
 	}
 	
-	function confirmFreezeDialog(ele, _width=430, _height=410) {
+	function confirmFreezeDialog(ele, _width=430, _height=390) {
 	<%	if(childSubscribers.length > 0) { %>
 			if(confirm('<liferay-ui:message key="FREEZE_CONFIRM_MSG" />')) {
 	<%		}	%>
@@ -741,7 +741,7 @@
 	<%	}	%>
 	}
 	
-	function confirmUnFreezeDialog(ele, _width=450, _height=410) {
+	function confirmUnFreezeDialog(ele, _width=450, _height=390) {
 	<%	if(childSubscribers.length > 0) { %>
 			if(confirm('<liferay-ui:message key="UNFREEZE_CONFIRM_MSG" />')) {
 	<%		} %>	
