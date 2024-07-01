@@ -87,8 +87,10 @@
 	<br/>
 	<hr>
 	<br/>
-	<alepo-core:button id="search-button"  languageKey="Search" value="Search" onclick="doSearch(oTableInvoices, 'searchInvoices');"/>
-	<input id="reset-button" TYPE="button"	value="Reset" onclick="doReset(oTableInvoices, 'searchInvoices'); doSearch(oTableInvoices, 'searchInvoices');"/>
-	<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onClick="Liferay.Popup.close(this)">
+	<alepo-core:button id="search-button"  languageKey="Search" value="Search" iconClass="fa-solid fa-magnifying-glass btn-icon" onclick="doSearch(oTableInvoices, 'searchInvoices');"/>
+	<button id="reset-button" type="button" onclick="doReset(oTableInvoices, 'searchInvoices'); doSearch(oTableInvoices, 'searchInvoices');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+	</button>
+	<button id="cancel-button" type="button" onClick="Liferay.Popup.close(this)"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+	</button>
 </form>
 
