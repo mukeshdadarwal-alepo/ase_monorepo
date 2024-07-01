@@ -74,13 +74,16 @@
 			</div>
 			<div class="actions alepo-card-footer p-3 mx-2">
        		  	 <% if(batchImportStatusObj.getStatus() == 1 && !fromDeleteSubscriber){ %>
-       		  	 	<input type="button" class="remove-button btn btn-danger" onclick="return cancelImport('<%=batchImportStatusObj.getBatchImportLogIndex() %>')" id="cancel_button_<%=batchImportStatusObj.getBatchImportLogIndex() %>" value="<liferay-ui:message key="BATCHIMPORT_CANCELIMPORT" />"/>
+					<button type="button" class="remove-button btn btn-danger" onclick="return cancelImport('<%=batchImportStatusObj.getBatchImportLogIndex() %>')" id="cancel_button_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="BATCHIMPORT_CANCELIMPORT" />
+					</button>
        		  	 <% } %>       		  	 
        		  	<% if(!fromimport){ %>
-									<input class="cancel-button" class="cancel btn btn-outline-secondary" type="button" value="<liferay-ui:message key="BACK" />" onClick="location.href='<%=renderURL.toString()%>'"/>
+					<button type="button" class="cancel-button btn btn-outline-secondary" onClick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-arrow-left btn-outline-icon"></i><liferay-ui:message key="BACK" />
+					</button>
        		  	 <% } %>
        		  	  <% if(fromDeleteSubscriber){ %>
-                  <input id="cancel-button" type="button" class="cancel" onclick="redirectToDelSubcscriber()" value="<liferay-ui:message key="BACK" />" />
+				  <button id="cancel-button" type="button" class="cancel" onclick="redirectToDelSubcscriber()"><i class="fa-solid fa-arrow-left btn-outline-icon"></i><liferay-ui:message key="BACK" />
+				  </button>
                 <%}%>
        		  	  <% if(batchImportStatusObj.getStatus() == 1){ %>
        		  			 <span id="import_in_progress_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><span class="processing" style="display:inline;padding:0 200px 0 0"><i class="fa fa-spinner fa-spin"></i></span></span>

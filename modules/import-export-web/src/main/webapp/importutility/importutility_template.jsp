@@ -50,7 +50,8 @@
 		<% } %>	
 	</div>
 	<div class="actions alepo-card-footer p-3 ml-2 mr-0">
-		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this)" />
+		<button class="cancel-button" type="button" onclick="javascript:  Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL" />
+		</button>
 	</div>
 </div>
 	

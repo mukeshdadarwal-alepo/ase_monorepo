@@ -106,9 +106,12 @@
       </div>
       <div class="actions alepo-card-footer p-3 mx-2">
       	<div id="importStatusDiv"></div>
-        <input type="submit" id="import-button" value="<liferay-ui:message key="UPLOAD_AND_IMPORT"/>" />    
-        <input type="button" style="display:none" class="cancel-button" id="cancel-import-button" value="<liferay-ui:message key="STOP_IMPORT"/>" />
-        <input class="cancel-button" class="cancel btn btn-outline-secondary" type="button" value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'"/>
+        <button type="submit" class="btn btn-primary" id="import-button"> <i class="fa-solid fa-upload btn-icon"></i><liferay-ui:message key="UPLOAD_AND_IMPORT"/>
+        </button>    
+        <button type="button" style="display:none" class="cancel-button" id="cancel-import-button"><i class="fa-solid fa-stop btn-outline-icon"></i><liferay-ui:message key="STOP_IMPORT"/>
+        </button>
+        <button class="cancel-button cancel btn btn-outline-secondary" type="button" onClick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+        </button>
       </div>
 </form>
 </div>
