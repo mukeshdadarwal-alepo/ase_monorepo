@@ -207,7 +207,7 @@
 					<liferay-ui:message key="UPDATE" />
 				</button>
 				<button id="cancel-button" class="cancel-button" type="button" onclick="Liferay.Popup.close(this);">
-					<i class="fa-solid fa-xamrk btn-outline-icon"></i> 
+					<i class="fa-solid fa-xmark btn-outline-icon"></i>
 					<liferay-ui:message key="CANCEL" />
 				</button>
             </div>
