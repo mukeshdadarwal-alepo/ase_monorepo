@@ -87,6 +87,7 @@ body {
   border-color: var(--alepo-color500);
   background: linear-gradient(var(--alepo-color500), var(--alepo-color600));
   box-shadow: 0px 3px 6px var(--alepo-color100);
+  border-radius: 15px;
 }
 
 .aleposewrapper .actions .btn-primary:not(.alert-btn):not(.dropdown-item),
@@ -185,6 +186,7 @@ body {
 
 //Secondary Button css
 .aleposewrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item) ,.notificationwrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item) , .login-container .btn-outline-secondary:not(.alert-btn):not(.dropdown-item) {
+  border-radius: 15px;
   color: var(--alepo-btn-outline-secondary-color);
   border-color: var(--alepo-color500);
   box-shadow: 0px 3px 6px var(--alepo-color100);
@@ -930,6 +932,7 @@ select.form-control:not([multiple]) {
 
 .aleposewrapper input[type=radio] ,.notificationwrapper input[type=radio] {
     height: 20px;
+    accent-color: var(--alepo-color500);
 }
 
 
@@ -1319,7 +1322,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 /***************************************************************************/
 .aleposewrapper fieldset , .notificationwrapper fieldset{
 	padding: 10px;
-	border: 2px solid #eaeced;
+	border: 0.2px solid #eaeced;
 	display: block;
 	position: relative;
 	margin-bottom: 15px;
@@ -1434,10 +1437,17 @@ input.dateTime  {
 }
 
 .customer-card-body{
-    padding: 30px;
+    padding: 15px 30px;
+}
+.customer-card-body{
+    padding: 15px 30px;
 }
 .prov-card-body{
    padding: 15px 35px;
+}
+
+.text-pad{
+    padding-top: 1px;
 }
 
 .customer360card > .customer-card-header {
@@ -1781,7 +1791,11 @@ input.search.input-icon{
 }
 
 .panel.panel-secondary.lfr-panel{
-    background-color: var(--alepo-color100);
+    background-color: var(--alepo-gray-light);
+}
+
+.panel.panel-secondary.lfr-panel:hover{
+    background-color: var(--alepo-gray-dark-text);
 }
 
 .panel-heading.toggler-header.toggler-header-expanded, .panel-heading.toggler-header.toggler-header-collapsed{
@@ -1819,14 +1833,17 @@ background: var(--alepo-color800);
 background: var(--alepo-color900);
 }
 
-label.color-white{
-    color: var(--alepo-color950);
+.bg-thead{
+    background-color: var(--alepo-gray-thead);
+}
+label.color-black{
+    color: var(--alepo-color1000);
 }
 
 .alpservicetablewrapper table tr th {
-    background-color: var(--alepo-color300) !important;
+    background-color: var(--alepo-gray-thead) !important;
     overflow-x: auto;
-    color: var(--alepo-color950) !important;
+    color: var(--alepo-color1000) !important;
 }
 
 .panel-toggle .title-text{
@@ -2226,10 +2243,10 @@ table.dataTable.no-footer {
      font-size: small;
      margin:0px;
      a {
-        color : var(--alepo-gray-text) !important;
+        color : var(--alepo-color1000) !important;
      }
      .moon & a {
-        color : var(--alepo-gray-dark-text) !important;
+        color : var(--alepo-color1000) !important;
      }
  }
 
@@ -2461,7 +2478,6 @@ table.dataTable.no-footer {
 #myTags
 {
     overflow-y:auto;
-    max-height:2.7rem !important;
     white-space: nowrap;
     width:100%;
 }
@@ -2540,7 +2556,7 @@ body.moon,.moon #wrapper{
 }
 
 .moon .aleposewrapper fieldset, .notificationwrapper fieldset {
-    border: 2px solid var(--alepo-color100);
+    border: 0.2px solid var(--alepo-color100);
 }
 
 .moon .affiliatetree ul.ztree {
@@ -2573,11 +2589,13 @@ body.moon  .seperator {
 }
 
 .chosen-container-active .chosen-choices {
-    border: 1.5px solid var(--alepo-color200) !important;
+    box-shadow: 0 0 5px var(--alepo-color400);
+    border: var(--alepo-color100) !important;
 }
 
 .chosen-container-multi .chosen-choices {
-    border: 1.5px solid var(--alepo-color200) !important;
+    border-radius: 8px;
+    border: 2px solid var(--alepo-nav200) !important;
 }
 
 .moon .bg-bodyBgColor{
@@ -3360,7 +3378,7 @@ span.cke_skin_kama {
 }
 
 .main-gray-text{
-    font-size: 18px;
+    font-size: 16px;
     color: var(--alepo-gray-text);
     .moon & {
             color: var(--alepo-gray-dark-text);
@@ -3388,4 +3406,42 @@ span.cke_skin_kama {
     .moon & {
             color: var(--alepo-gray-dark-text);
     }
+}
+
+.aleposewrapper input[type=checkbox]{
+   accent-color: var(--alepo-color500);
+}
+
+.sw .toolbar {
+    background-color: var(--alepo-color0);
+    border-bottom-right-radius: 15px;
+    border-bottom-left-radius: 15px;
+    border-top: 0.2px solid var(--alepo-gray-light);
+}
+
+.sw-theme-arrows {
+    border-radius: 15px;
+}
+
+.sw .toolbar>.sw-btn:hover {
+    color: var(--alepo-btn-primary-hover-color);
+    border-color: var(--alepo-color400);
+    border-top: 0.2px solid var(--alepo-gray-light);
+    background: linear-gradient(var(--alepo-color600), var(--alepo-color500));
+}
+
+#smartwizard .nav-progress .nav-item:first-child .nav-link {
+   border-top-left-radius: 15px;
+ }
+
+.subscriptioninfo tr:not(.bg-thead):hover {
+    background-color: var(--alepo-gray-light);
+}
+
+.subscriptioninfo td {
+   border-bottom: 1.5px solid var(--alepo-card-header-border);
+}
+
+.tbl-bdr{
+        border: 1px solid var(--alepo-gray-light);
 }
