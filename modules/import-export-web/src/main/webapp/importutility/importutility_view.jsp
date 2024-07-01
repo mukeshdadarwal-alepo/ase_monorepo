@@ -148,7 +148,8 @@
 	showUpdateLink = "true"
 	dataColumnToAddDefaultDateSearch="table.BatchImportLogs.ImportDate">			
 	<actionHTML>	
-		 <input type="Button" class="btn btn-outline-primary float-right" value="<liferay-ui:message key="VIEW_IMPORTS_IN_PROGRESS"/>" onclick="displayPage('<%=renderURL2 %>','view-content-panel','showPageData');return false;"/>		
+		<button type="Button" class="btn btn-outline-secondary float-right"  onclick="displayPage('<%=renderURL2 %>','view-content-panel','showPageData');return false;"><liferay-ui:message key="VIEW_IMPORTS_IN_PROGRESS"/>
+		</button>
 	</actionHTML>
 	<searchColumnValues columnName="table.BatchImportLogs.Status">
 		[multiselect]=All,2=Finished,3=Cancelled,5=Failed,0=Queued

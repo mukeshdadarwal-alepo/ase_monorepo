@@ -445,8 +445,9 @@ function onSuccessExecute(data){
 			</div>
 			<div class="col-md-2 pb-2">
 				<input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/><br/><br/>
-				<input type="button" value="&nbsp;&nbsp;&nbsp;&nbsp;<liferay-ui:message key="ADD_SELECTED" />&nbsp;&nbsp;&gt;&gt;&nbsp;" class="btn btn-outline-secondary" id="btn-add" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"><br/><br/>
-				<input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn btn-outline-secondary" id="btn-remove" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList">
+				<button type="button" class="btn btn-outline-secondary" id="btn-add" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-plus btn-outline-icon"></i><liferay-ui:message key="ADD_SELECTED" /></button><br/><br/>
+                <button type="button" class="btn btn-outline-secondary" id="btn-remove" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-minus btn-outline-icon"></i><liferay-ui:message key="REMOVE_DATA" />
+                </button>
 			</div>
 			<div class="col-md-3 pb-2 pr-0">
 				<div class="row">
@@ -528,7 +529,8 @@ function onSuccessExecute(data){
 				</select>
 				</div>
 				<div class="col-md-3">
-					<input type="button" id="addColumnsToClause" class="btn btn-outline-secondary" value=<liferay-ui:message key="ADD" /> name="addColumnsToClause"/>
+					<button type="button" id="addColumnsToClause" class="btn btn-outline-secondary" name="addColumnsToClause"><i class="fa-solid fa-plus btn-outline-icon"></i><liferay-ui:message key="ADD" />
+					</button>
 				</div>
 				</div>
 			</div>
@@ -577,16 +579,20 @@ function onSuccessExecute(data){
 					<input type="text" id="value" name="<portlet:namespace/>value" disabled="disabled"/>
 				</div>
 				<div class="col-md-3 pt-1">
-					<input type="button" class="btn btn-outline-secondary" id="addToClause" value="<liferay-ui:message key="ADD" />" name="addToClause"/>
+					<button type="button" class="btn btn-outline-secondary" id="addToClause" name="addToClause"><i class="fa-solid fa-plus btn-outline-icon"></i><liferay-ui:message key="ADD" />
+					  </button>
 				</div>
 				</div>
 			</div>
 		</div>
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-4 pb-4">
-		<input type="submit" id="save-button" value="<liferay-ui:message key="SAVE" />" />
-		<input type="submit" id="export-button" value="<liferay-ui:message key="EXPORT" />" />
-		<input type="button" id="cancel-button"  value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'"/> 	
+		<button type="submit" id="save-button"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE"/>
+		</button>
+		<button type="submit" id="export-button" class="btn btn-primary"><i class="fa-solid fa-file-export btn-icon"></i><liferay-ui:message key="EXPORT"/>
+		</button>
+		<button type="button" id="cancel-button" onClick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+		</button>
 	</div>
 </form>
 </div>
