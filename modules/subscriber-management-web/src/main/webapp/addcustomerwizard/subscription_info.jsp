@@ -105,7 +105,7 @@ $("input[name=searchCouponCodes]").show();
 </script>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <div id="passwordAlert"></div>
-<div class="card">
+<div class="">
 <form id="subscriptionId">
     <div class="alepo-card-body">
 	<div class="row px-4">
@@ -123,7 +123,7 @@ $("input[name=searchCouponCodes]").show();
 							<alepo-core:input  name="subscriberId" class="UserIdCheck "   maxlength="253" id="subscriberId"/>
 						</alepo-core:div>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-6 pb-2 pt-4 px-0 autouserid">
+					<alepo-core:div class="col-md-6 pb-2 pt-4  mt-1 px-0 autouserid">
 						<label>
 							<input type="checkbox" name="userGenerateModeAdmin" OnChange="getAutoUserId();"/>
 							<alepo-core:message key="AUTO_GENERATE_ID" /></label>
@@ -137,24 +137,30 @@ $("input[name=searchCouponCodes]").show();
 							<br/>
 						</alepo-core:div>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-6 pb-2">
-						<alepo-core:div class="row">
-							<label for="password"><alepo-core:message key="CONFIRM_PASSWORD" dependson="confirmPassword" /></label>
-						</alepo-core:div>
-						<alepo-core:div class="row">
-							<alepo-core:password name="confirmPassword" onblur="chkPWD();" id="confirmPasswordId" class="" autocomplete="off" maxlength="64" />
-						</alepo-core:div>
-					</alepo-core:div>
-					<alepo-core:div class="col-md-6 py-2 px-0">
+					<alepo-core:div class="col-md-6 py-2 px-0 pb-2 pt-4 mt-1">
 						<label for="forcePassword">
 							<alepo-core:check name="forcePassword" class="" id="forcePassword" value="true" checked="true"/>
 							<alepo-core:message key="BYPASS_PASSWORD_POLICY" /></label>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-6 py-2 px-0">
+					<alepo-core:div class="col-md-6 pb-2">
+                        <alepo-core:div class="row">
+                            <label for="password"><alepo-core:message key="CONFIRM_PASSWORD" dependson="confirmPassword" /></label>
+                        </alepo-core:div>
+                        <alepo-core:div class="row">
+                            <alepo-core:password name="confirmPassword" onblur="chkPWD();" id="confirmPasswordId" class="" autocomplete="off" maxlength="64" />
+                        </alepo-core:div>
+                    </alepo-core:div>
+					<alepo-core:div class="col-md-3 py-2 px-0 pb-2 pt-4 mt-1">
 						<label for="forceChangePassword">
 							<alepo-core:check name="forceChangePassword" checked="false" value="false" class="" />
 							<alepo-core:message key="FORCE_CHANGE_PASSWORD" /></label>
 					</alepo-core:div>
+                    <alepo-core:div class="col-md-3 py-2 px-0 pb-2 pt-4 mt-1">
+                        <label for="enableSelfCare">
+                            <alepo-core:check checked="false" id="enableSelfCare" name="enableSelfCareCheckBox"  class=""/>
+                            <alepo-core:message key="ENABLE_SELF_CARE" /></label>
+                            <input type="hidden" name="enableSelfCare" value="true" />
+                    </alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2">
 						<alepo-core:div class="row">
 							<label><alepo-core:message key="DISCOUNT_POLICY_INDEX" /></label>
@@ -199,7 +205,16 @@ $("input[name=searchCouponCodes]").show();
 							</alepo-core:select>
 						</alepo-core:div>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-6 pb-2 pt-4" id="mbrUserContainer">
+					<alepo-core:div id="paymentResponsibleContainer" class="col-md-6 pb-2 mt-1 pt-4 px-0">
+                        <label for="paymentResponsible">
+                            <alepo-core:check checked="false" name="paymentResponsible" id="paymentResponsible" class=""/>
+                            <alepo-core:message key="PAYMENT_RESPONSIBLE" /></label>
+                            <input type="hidden" name="paymentResponsible" value="false" />
+                    </alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2" id="mbrUserContainer">
+					        <alepo-core:div class="row">
+                                <label><alepo-core:message key="Select Parent" /></label>
+                            </alepo-core:div>
 							<alepo-core:div id="parentBlock" class="row">
 								<input type="hidden" name="mbrUserIndex" id="mbrUserIndex" value="">
 								<input type="text"  name="mbrUserName" id="mbrUserName" readonly="readonly" class="" value="">
@@ -210,12 +225,7 @@ $("input[name=searchCouponCodes]").show();
 								<button type="button" name="search" class="btn btn-outline-primary input-search-icon mt-4" onclick="var acWindow = modalPopup('<liferay-ui:message key="PARENT_USER"/>','<%=mbrSearchUrl%>',700, 600); acWindow.focus();"><i class="fa-solid fa-magnifying-glass mt-2 mr-4"></i></button>
 						</alepo-core:div>
 					</alepo-core:div>
-					<alepo-core:div id="paymentResponsibleContainer" class="col-md-6 pb-2 pt-4 px-0">
-						<label for="paymentResponsible">		
-							<alepo-core:check checked="false" name="paymentResponsible" id="paymentResponsible" class=""/>
-							<alepo-core:message key="PAYMENT_RESPONSIBLE" /></label>
-							<input type="hidden" name="paymentResponsible" value="false" />
-					</alepo-core:div>
+
 					<alepo-core:div class="col-md-6 pb-2">
 						<div class="row"><label><alepo-core:message key="PREFERRED_CURRENCY"/></label></div>
 						<alepo-core:div class="row">
@@ -260,13 +270,7 @@ $("input[name=searchCouponCodes]").show();
 							</alepo-core:select>
 						</alepo-core:div>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-6 pb-2 pt-4 px-0">		
-						<label for="enableSelfCare">
-							<alepo-core:check checked="false" id="enableSelfCare" name="enableSelfCareCheckBox"  class=""/>
-							<alepo-core:message key="ENABLE_SELF_CARE" /></label>
-							<input type="hidden" name="enableSelfCare" value="true" />
-					</alepo-core:div>							
-					<alepo-core:div class="col-md-6 pb-2 pt-4 px-0">
+					<alepo-core:div class="col-md-6 pb-2 pt-4 mt-1 px-0">
 							<label for="itemizedBill">
 							<alepo-core:check checked="false" id="itemizedBill" name="itemizedBill"  class=""/>
 							<alepo-core:message key="ITEMIZED_BILL" /></label>

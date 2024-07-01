@@ -247,7 +247,7 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                     <div style="display:none;table-layout: fixed" class='parametersview' id="optionview<%=serviceOptionElementName%>"></div>
                                 </td>
                                 <td class="bdr-none" width="15%" style="vertical-align:top;">
-                                    <table id="periodfeesData" style="border:none;width:100%;table-layout: fixed;">
+                                    <table id="periodfeesData" style="width:100%;table-layout: fixed;" class="tbl-bdr">
                                         <%
                                             JSONArray periodFeesArray = JSONFactoryUtil.createJSONArray(serviceOptionConf.getPeriodFees());
                                             for(int i = 0; i < periodFeesArray.length(); i++){
@@ -256,11 +256,13 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                             double feeAmount = fee.getDouble("feeAmount");
                                         %>
                                         <tr>
-                                            <td style="padding:3px;width:50%;">
+                                            <td style="padding:3px;" class="bdr-none text-center">
                                                 <alepo-core:div id='<%= "PeriodFee_" + serviceOptionConf.getServiceOptionIndex()+"_"+feeName%>'><%= feeName %> </alepo-core:div>
                                                 <input type="hidden" class='<%= "PeriodFee_" + serviceOptionConf.getServiceOptionIndex()%>' id= '<%= "PeriodFee_" + serviceOptionConf.getServiceOptionIndex() + "_"+feeName%>' value="<%= feeName %>">
                                             </td>
-                                            <td style="padding:2px;vertical-align: top">
+                                        </tr>
+                                        <tr>
+                                            <td style="padding:2px;vertical-align: top" class="bdr-none text-center">
                                                 <%=serviceOptionConf.getServiceOptionCurrency() %><alepo-core:span currencyFormat="true" id='<%= "PeriodFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+feeName%>' class='<%="PeriodFees_"+serviceOptionConf.getServiceOptionIndex()%>'><%= feeAmount %> </alepo-core:span>
                                                 <input type="hidden" class='<%="Actual_PeriodFee_"+serviceOptionConf.getServiceOptionIndex()%>' id='<%="Actual_PeriodFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+feeName%>' value="<%=feeAmount%>">
                                             </td>
@@ -271,7 +273,7 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                 <input type="hidden" id="currency" value="<%=serviceOptionConf.getServiceOptionCurrency() %>">
 								<input type="hidden" id="decimalPlaces" value="<%=SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat") %>">
                                 <td class="bdr-none" width="15%" style="vertical-align:top;">
-                                    <table id="setupfeesData" style="border:none;width:100%;table-layout: fixed;">
+                                    <table id="setupfeesData" style="width:100%;table-layout: fixed;" class="tbl-bdr">
                                         <%
                                             JSONArray setupFeesArray = JSONFactoryUtil.createJSONArray(serviceOptionConf.getSetupFees());
                                             for(int i = 0; i < setupFeesArray.length(); i++){
@@ -280,18 +282,19 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                             double setupfeeAmount = fee.getDouble("feeAmount");
                                         %>
                                         <tr>
-                                            <td style="padding:3px">
-                                                <alepo-core:div id='<%="SetupFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+setupfeeName%>' style="margin-left: 10px;"> <%=setupfeeName%> </alepo-core:div> 
+                                            <td style="padding:3px" class="text-center bdr-none">
+                                                <alepo-core:div id='<%="SetupFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+setupfeeName%>' style="margin-left: 10px;"> <%=setupfeeName%> </alepo-core:div>
                                                 <input type="hidden" class='<%= "SetupFee_"+serviceOptionConf.getServiceOptionIndex()%>' id= '<%= "SetupFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+setupfeeName%>' value="<%= setupfeeName %>">
                                             </td>
-                                            <td style="padding:3px;vertical-align: top">
+                                        </tr>
+                                        <tr>
+                                            <td style="padding:3px;vertical-align: top" class="text-center bdr-none">
                                                 <%=serviceOptionConf.getServiceOptionCurrency() %><alepo-core:span currencyFormat="true" id='<%= "SetupFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+setupfeeName%>' class='<%="SetupFees_"+serviceOptionConf.getServiceOptionIndex()%>'><%= setupfeeAmount %> </alepo-core:span>
                                                 <input type="hidden" class='<%="Actual_SetupFee_"+serviceOptionConf.getServiceOptionIndex()%>' id='<%="Actual_SetupFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+setupfeeName%>' value="<%=setupfeeAmount%>">
                                             </td>
                                         </tr>
                                         <tr>
-                                            
-                                            <td style="padding:3px">
+                                            <td style="padding:3px" class="d-flex bdr-none justify-content-center">
                                                 <%if(isShowable("SetupFeeWaiverAmount") || isSupervisorRoleAssigned) { 
                                                     if(serviceOptionConf.getSetupFees() != "" && "1".equals(serviceOptionConf.getSetupFeeInstalmentPeriod())){ %>
                                                         <input type="text" placeholder="<liferay-ui:message key="SETUPFEE_WAIVER"/>" id="<%=serviceOptionConf.getServiceName()%>_SetupFeeWaiverAmount_<%=setupfeeName%>" 
@@ -307,7 +310,7 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                     </table>
                                 </td>
                                 <td class="bdr-none" width="15%" style="vertical-align:top;">
-                                    <table id="depositfeesData" style="border:none;width:100%;table-layout: fixed;">
+                                    <table id="depositfeesData" style="width:100%;table-layout: fixed;" class="tbl-bdr">
                                         <%
                                             JSONArray depositFeesArray = JSONFactoryUtil.createJSONArray(serviceOptionConf.getServiceOptionDeposit());
                                             for(int i = 0; i < depositFeesArray.length(); i++){
@@ -316,18 +319,20 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                             double depositfeeAmount = fee.getDouble("feeAmount");
                                         %>
                                         <tr>
-                                            <td style="padding:3px">
-                                                <alepo-core:div id='<%="DepositFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+depositfeeName%>' style="width:50%"> <%=depositfeeName%> </alepo-core:div>
-                                                <input type="hidden" class='<%= "DepositFee_"+serviceOptionConf.getServiceOptionIndex()%>' id= '<%= "DepositFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+depositfeeName%>' value="<%= depositfeeName %>"> 
+                                            <td style="padding:3px" class="text-center bdr-none">
+                                                <alepo-core:div id='<%="DepositFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+depositfeeName%>' > <%=depositfeeName%> </alepo-core:div>
+                                                <input type="hidden" class='<%= "DepositFee_"+serviceOptionConf.getServiceOptionIndex()%>' id= '<%= "DepositFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+depositfeeName%>' value="<%= depositfeeName %>">
                                             </td>
-                                            <td style="padding:3px;vertical-align: top">
+                                        </tr>
+                                        <tr>
+                                            <td style="padding:3px;vertical-align: top" class="text-center bdr-none">
                                                 <%=serviceOptionConf.getServiceOptionCurrency() %><alepo-core:span currencyFormat="true" id='<%= "DepositFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+depositfeeName%>' class='<%="DepositFees_"+serviceOptionConf.getServiceOptionIndex()%>'><%= depositfeeAmount %> </alepo-core:span>
                                                 <input type="hidden" class='<%="Actual_DepositFee_"+serviceOptionConf.getServiceOptionIndex()%>' id='<%="Actual_DepositFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+depositfeeName%>' value="<%=depositfeeAmount%>">
                                             </td>
                                         </tr>
                                         <tr>
                                             
-                                            <td style="padding:3px">
+                                            <td style="padding:3px" class="d-flex bdr-none justify-content-center">
                                                 <%if(isShowable("DepositWaiverAmount") || isSupervisorRoleAssigned) { 
                                                     if(serviceOptionConf.getServiceOptionDeposit() != ""){ %>
                                                     <input type="text" placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" 
