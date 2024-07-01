@@ -31,7 +31,9 @@
 									"<input type='text' name='parameterdescription' value='"+parameters.getParameterDescription()+"'/>" +
 		    					"</td>" +
 								"<td align='center'>" +
-		    						"<input type='button' onclick='deleteParameterRow("+parameters.getTargetParameterIndex()+");' value='Delete Parameter' class='cancel-button'>" +
+									"<button type='button' onclick='deleteParameterRow(" + parameters.getTargetParameterIndex() + ");' class='cancel-button'>" +
+										"<i class='fa-solid fa-trash-can btn-icon'></i> Delete Parameter" +
+									  "</button>" +
 								"</td>" +
 							"</tr>";
 		}
@@ -54,7 +56,8 @@
 								" <input type='text' name='parameterdescription'/> " +
 							" </td> " +
 							" <td align='center'> " +
-								" <input type='button' onclick='deleteParameterRow("+rowNumber+");' value='Delete Parameter Row' class='cancel-button btn btn-outline-secondary'/> " +
+								" <button type='button' onclick='deleteParameterRow(" + rowNumber + ");' class='cancel-button btn btn-outline-secondary'>" + "<i class='fa-solid fa-trash btn-icon'></i><liferay-ui:message key="DELETE_PARAMETER_ROW"/>" +
+"</button> " +
 							" </td> " +
 						"</tr>";
 		$("#targetParameterTableBody").append(rowTemplate);
@@ -295,11 +298,12 @@
 		    	
 				   		 <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 				                <% if (provisioningTargetIndex == 0L) { %>
-				                    <alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validate();" dependson="save" />
+				                    <alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validate();" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon" />
 				                <% } else { %>
-				                    <alepo-core:submit id="save-button" languageKey="UPDATE" onclick="return validate();" dependson="update" />
+				                    <alepo-core:submit id="save-button" languageKey="UPDATE" onclick="return validate();" dependson="update" iconClass="fa-solid fa-pencil btn-icon" />
 				                <% } %>
-				                <input class="cancel-button" type="button" value="<alepo-core:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'">
+				                <button class="cancel-button" type="button" onClick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL"/>
+								</button>
 				   		</alepo-core:div>
 		   		
 			

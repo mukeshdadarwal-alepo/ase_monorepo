@@ -117,7 +117,10 @@ var keyfieldindex = 0;
 	<alepo-core:div class="card-body" >
 		<alepo-core:div class="actions">
 			<alepo-core:div>
-				<input class="cancel-button float-right" type="button" value="<liferay-ui:message key="PROVISIONINGLOGS_ADD_PARAMETER" />" onclick="addparameter()" />
+				<button class="cancel-button float-right" type="button" onclick="addparameter()">
+					<i class="fa-solid fa-plus btn-icon"></i> 
+					<liferay-ui:message key="PROVISIONINGLOGS_ADD_PARAMETER"/>
+				</button>
 			</alepo-core:div>
 		</alepo-core:div>
 		
@@ -147,8 +150,10 @@ var keyfieldindex = 0;
 		</alepo-core:div>
 	</alepo-core:div>
 	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-			<input class="save-button" type="submit" value="Execute" />	
-			<input class="cancel-button" type="button" value="Cancel"  onclick="Liferay.Popup.close(this);" />
+			<button class="save-button" type="submit"><i class="fa-solid fa-play btn-icon"></i><alepo-core:message key="EXECUTE"/>
+			</button>	
+			<button class="cancel-button" type="button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL"/>
+			</button>
 			<input  type="hidden" name="provisioningTransactionId" value="<%=provisioningTransactionId%>" />
 			<input  type="hidden" name="provisioningDate" value="<%=_dateOfProvisioning%>" />
 			<input  type="hidden" name="provisioningLogIndex" value="<%=recordId%>" />
