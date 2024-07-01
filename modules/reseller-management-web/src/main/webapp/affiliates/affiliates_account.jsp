@@ -658,10 +658,11 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
          <input type="hidden" name="<portlet:namespace/>affiliateIndex" value="<%=affiliates.getAffiliateIndex() %>" />
          <input type="hidden" name="<portlet:namespace/>firstName" class="firstName"/>
          <input type="hidden" name="<portlet:namespace/>lastName" class="lastName" />
-         <alepo-core:submit  id="update-button" class="submitbutton" languageKey="UPDATE"  onclick="return chkFields();" dependson="update"/>
+         <alepo-core:submit  id="update-button" class="submitbutton" iconClass="fa-solid fa-pencil btn-icon"  languageKey="UPDATE"  onclick="return chkFields();" dependson="update"/>
          <%	}	%>
-         <input id="reset-button" type="reset" value="<alepo-core:message key="RESET" />">
-         <alepo-core:button id="cancel-button" class="back-button" languageKey="CANCEL_BUTTON" onclick="Close()"  />
+		 <button id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><alepo-core:message key="RESET" />
+		  </button>
+         <alepo-core:button id="cancel-button" class="back-button" iconClass="fa-solid fa-xmark btn-outline-icon" languageKey="CANCEL_BUTTON" onclick="Close()"  />
       </alepo-core:div>
    </form>
 </div>

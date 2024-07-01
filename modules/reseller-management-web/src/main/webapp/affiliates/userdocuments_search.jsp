@@ -178,8 +178,10 @@ jQuery(document).ready(function() {
             		</alepo-core:div>
        			</alepo-core:div>
 		        <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-		            <input class="search-button" TYPE="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="oTableAffiliateDocument.draw(true);"/> 
-		            <input class="reset-button" TYPE="button" 	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('searchAffiliateDocument');oTableAffiliateDocument.draw(true);"/>
+                    <button class="search-button" type="button" onclick="oTableAffiliateDocument.draw(true);"><i class="fa-solid fa-magnifying-glass btn-icon"></i><liferay-ui:message key="SEARCH_BUTTON"/>
+                    </button>
+                    <button class="reset-button" type="button" onclick="resetForm('searchAffiliateDocument');oTableAffiliateDocument.draw(true);"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+                    </button>
 		        </alepo-core:div>
 		         </div>
         	</div>

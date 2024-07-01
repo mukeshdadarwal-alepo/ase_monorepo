@@ -148,10 +148,12 @@
 					<%if(isOverride){%>
 					<alepo-core:submit id="update-button" languageKey="Override" dependson="save" onclick="return checkFieldValue();"/>
 					<%}else{%>
-					<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="save" onclick="return checkFieldValue();"/>
+					<alepo-core:submit id="update-button" languageKey="UPDATE" iconClass="fa-solid fa-pencil btn-icon" dependson="save" onclick="return checkFieldValue();"/>
 					<%}%>
-					<input class="reset-button"	id="reset" type="reset" value="<liferay-ui:message key="RESET" />"> 
-					<input class="cancel-button" id="cancel" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="back()">
+					<button class="reset-button" id="reset" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+					</button>
+					<button class="cancel-button" id="cancel" type="button" onclick="back()"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+					</button>
 				</alepo-core:div>        
 		</alepo-core:div>
 		

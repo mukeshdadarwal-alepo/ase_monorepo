@@ -206,15 +206,17 @@
 	</fnrender>
 	
 	<actionHTML>
-	<input id="add-button" class="add-button btn btn-primary" onClick="location.href='<%=addURL.toString()%>'" type="button" value="<liferay-ui:message key="ADD_AGENT_DETAILS"/>">	
+	<button id="add-button" class="add-button btn btn-primary" onClick="location.href='<%=addURL.toString()%>'" type="button"><i class="fa-solid fa-plus btn-icon"></i><liferay-ui:message key="ADD_AGENT_DETAILS"/>
+	</button>
 	<%	if(RoleBasedAccessUtility.getInstance().hasRole("Super Admin",user.getUserId())) { %>
 		<jsp:include page="updateassociation.jsp"></jsp:include>
     <%}%>
 	<%	if(affiliateIndex == null || StringUtils.isEmpty(affiliateIndex)) { %>
-	    <alepo-core:button id="add-button" languageKey="IMPORT_SYSTEM_USERS" onClick="openImportUsersPopup();"/>
+	    <alepo-core:button id="add-button"  iconClass="fa-solid fa-file-import btn-icon" languageKey="IMPORT_SYSTEM_USERS" onClick="openImportUsersPopup();"/>
 	<%}%>
-	<input id="oTableAgentDetails_delete-button" class="delete-button btn btn-primary" type="button" value="<liferay-ui:message key="DELETE_AGENT_DETAILS"/>" 
-	onclick="javascript:confirmDelRecords('delmultiple','<%=deleteURL.toString()%>',oTableAgentDetails,'#oTableAgentDetails-list','','json');" style="display: none;">
+	<button id="oTableAgentDetails_delete-button" class="delete-button btn btn-primary" type="button" onclick="javascript:confirmDelRecords('delmultiple','<%=deleteURL.toString()%>',oTableAgentDetails,'#oTableAgentDetails-list','','json');" style="display: none;">
+    <i class="fa-regular fa-trash btn-icon"></i><liferay-ui:message key="DELETE_AGENT_DETAILS"/>
+    </button>
 	</actionHTML>
 	
 </alepo-datatable:datatable>	

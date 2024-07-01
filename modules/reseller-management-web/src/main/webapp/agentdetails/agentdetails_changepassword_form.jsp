@@ -48,8 +48,10 @@
 		<% } %>
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-1">
-		<input type="submit" id="update-button" value="<liferay-ui:message key="UPDATE"/>" />
-			<input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />	
+		<button type="submit" id="update-button"><i class="fa-solid fa-pencil btn-icon"></i><liferay-ui:message key="UPDATE"/>
+		</button>
+		<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+		</button>	
 	</div>
 </form>
 </div>

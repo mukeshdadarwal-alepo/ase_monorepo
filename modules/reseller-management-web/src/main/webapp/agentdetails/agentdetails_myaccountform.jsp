@@ -394,9 +394,12 @@
    <hr/>
    <br/>
    <div class="actions alepo-card-footer p-3 mx-2">
-      <input class="save-button" type="submit" value="<liferay-ui:message key="UPDATE" />" onclick="return saveCustomerForm();">
-      <input class="reset-button" type="reset" value="<liferay-ui:message key="RESET" />">
-      <input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="history.back()">
+	  <button class="save-button" type="submit" onclick="return saveCustomerForm();"><i class="fa-solid fa-pencil btn-icon"></i><liferay-ui:message key="UPDATE" />
+	  </button>
+	  <button class="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+	  </button>
+	  <button class="cancel-button" type="button" onclick="history.back()"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+	  </button>
    </div>
    <input  type="hidden" value="<%=selectedUser.getUserId() %>" name="<portlet:namespace/>p_u_i_d">
 </form>

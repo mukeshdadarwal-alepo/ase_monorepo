@@ -113,9 +113,14 @@
             <br/>
         </div>
         <div class="actions alepo-card-footer p-3 mx-2">
-            <input  id="search-button" TYPE="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="oTableAgentDetails.draw(true); return false;"/>
-            <input  id="reset-button" TYPE="button" value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTableAgentDetails, 'searchCustomerDetails');"/>
-            <input class="hide-search" type="button" onclick="hideSearch('#searchCustomerDetails','#alepo-agentdetails-list');" value="<liferay-ui:message key="HIDE_SEARCH"/>">
+            <button id="search-button" type="button" onclick="oTableAgentDetails.draw(true); return false;"><i class="fa-solid fa-magnifying-glass btn-icon"></i>
+            <liferay-ui:message key="SEARCH_BUTTON"/>
+            </button>
+            <button id="reset-button" type="button" onclick="doReset(oTableAgentDetails, 'searchCustomerDetails');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i>
+            <liferay-ui:message key="RESET"/></button>
+            <button class="hide-search" type="button" onclick="hideSearch('#searchCustomerDetails','#alepo-agentdetails-list');"><i class="fa-solid fa-eye-slash btn-icon"></i>
+            <liferay-ui:message key="HIDE_SEARCH"/>
+            </button>
         </div>
     </form>
 </div>
