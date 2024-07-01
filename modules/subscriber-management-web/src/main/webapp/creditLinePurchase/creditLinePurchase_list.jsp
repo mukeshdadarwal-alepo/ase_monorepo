@@ -109,7 +109,7 @@ jQuery(document).ready(function() {
 	addVisible="false" deleteVisible="false">	
 	
 	<actionHTML>
-		<button type="button" class="delete-button" onClick='ResetCreditLine()' style='display: none;'><i class="fa-solid fa-trash-can btn-icon"></i><liferay-ui:message key='creditlineStatement_DELETE'/>
+		<button type="button" class="delete-button" onClick='ResetCreditLine()' style='display: none;'><i class="fa-regular fa-trash-can btn-icon"></i><liferay-ui:message key='creditlineStatement_DELETE'/>
 		</button>
 	</actionHTML>
 	<fnrender columnIndex="6">

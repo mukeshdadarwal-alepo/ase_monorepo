@@ -331,7 +331,8 @@
 			  	
 				<td class="bdr-none" width="25%" id="viewDetails">
 					<%if(StringUtils.isNotEmpty(serviceParameter.getDefaultValue()) && "PackageList".equalsIgnoreCase(externalProcessor)){%>
-						<input type="button" class="button" value="Show" id="show-button" onclick="viewDetailsChannelList('<%=packageName%>');">
+						<button type="button" class="button" id="show-button" onclick="viewDetailsChannelList('<%=packageName%>');"><i class="fa-solid fa-eye btn-icon"></i> <liferay-ui:message key="SHOW"/>
+						</button>				
 					<%}%>
 				</td>
 			  </tr>	  

@@ -116,9 +116,10 @@ function onSuccessExecute(data){
          		</alepo-core:div>
       		</alepo-core:div>
       		<div class="actions alepo-card-footer p-3 mx-2"> 
-        	 <alepo-core:submit id="save-button" class="save-button" value="Save" languageKey="SAVE" onClick="submitForm();" />
-        	 <input type="reset" class="reset-button" id="reset-button" value="<liferay-ui:message key="RESET"/>" />
-			 <alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="Liferay.Popup.close(this);" />
+				<alepo-core:submit id="save-button" class="save-button" value="Save" iconClass="fa-solid fa-floppy-disk btn-icon" languageKey="SAVE" onClick="submitForm();" />
+				<button type="reset" class="reset-button" id="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+				</button>
+				<alepo-core:button id="cancel-button" languageKey="Cancel" iconClass="fa-solid fa-xmark btn-outline-icon"  dependson="cancel" onclick="Liferay.Popup.close(this);" />
       		</div>
    		</form>
 	</div>

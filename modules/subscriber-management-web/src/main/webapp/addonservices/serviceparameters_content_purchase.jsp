@@ -222,9 +222,13 @@
 													</td>
 													<td> 
 														<%if(StringUtils.isNotEmpty(keyValueMap.get("defaultValue")) && !isContainsAlacarteTag){%>
-															<input type="button" class="button" value="Show" onclick="viewDetailsChannelList('<%=packageName%>');">
+															<button type="button" class="button" onclick="viewDetailsChannelList('<%=packageName%>');">
+																<i class="fa-solid fa-eye btn-icon"></i><liferay-ui:message key="SHOW"/>
+															</button>
 														<%}else{%>
-															<input type="button" class="search-button" onclick="showChannels('<%=packageName%>','<%=counter%>','<%=serviceOptionIndex%>','<%=userIndex%>');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
+															<button type="button" class="search-button" onclick="showChannels('<%=packageName%>','<%=counter%>','<%=serviceOptionIndex%>','<%=userIndex%>');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
+																<i class="fa-solid fa-magnifying-glass btn-icon"></i><liferay-ui:message key="SEARCH"/>
+															  </button>
 														<%}%>
 													</td></tr></table>
 											<%

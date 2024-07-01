@@ -194,12 +194,12 @@ function setAffiliateSearchFor(affiliateNames) {
     
 	<actionHTML>
 	<alepo-core:span dependson="approveSubscriberLink">
-	<input type="Button" id="approve-button" class="delete-button oTableAutoApprove_delete-button"  style="display:none;" value="<liferay-ui:message key="USERS_APPROVE"/>"
-		onClick="javascript:confirmDelRecords('delmultiple',getActionURL(1),oTableAutoApprove,'#oTableAutoApprove-table','Are you sure you want to approve selected subscribers?','json');"  />
+		<button type="button" id="approve-button" class="delete-button oTableAutoApprove_delete-button" style="display:none;" onclick="javascript:confirmDelRecords('delmultiple',getActionURL(1),oTableAutoApprove,'#oTableAutoApprove-table','Are you sure you want to approve selected subscribers?','json');"><i class="fa-solid fa-circle-check btn-icon"></i><liferay-ui:message key="USERS_APPROVE"/>
+		</button>
 	</alepo-core:span>
     <alepo-core:span dependson="deleteSubscriber">
-    <input class="delete-button oTableAutoApprove_delete-button" type="Button" style="display:none;" value="<liferay-ui:message key="DELETE"/>" 
-    		   onClick="javascript:confirmDelRecords('delmultiple',getActionURL(2),oTableAutoApprove,'#oTableAutoApprove-table','','json');"  />
+	<button class="delete-button oTableAutoApprove_delete-button" type="button" style="display:none;" onClick="javascript:confirmDelRecords('delmultiple',getActionURL(2),oTableAutoApprove,'#oTableAutoApprove-table','','json');"><i class="fa-regular fa-trash-can btn-icon"></i><liferay-ui:message key="DELETE"/>
+	</button>
 	</alepo-core:span>
 	</actionHTML>
 	

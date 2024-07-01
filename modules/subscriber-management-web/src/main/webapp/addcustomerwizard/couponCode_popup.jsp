@@ -195,7 +195,7 @@ tr:nth-child(even) {
 					</tr>
 				</table>
             <alepo-core:div class="actions alepo-card-footer p-3 mx-2 d-flex flex-row-reverse row border-top pt-2">
-                        <alepo-core:button id="cancel-button" languageKey="CANCEL" onclick="Liferay.Popup.close(this);"/>
+                        <alepo-core:button id="cancel-button" languageKey="CANCEL"  iconClass="fa-solid fa-xmark btn-outline-icon" onclick="Liferay.Popup.close(this);"/>
             </alepo-core:div>
 	</div>
 </form>

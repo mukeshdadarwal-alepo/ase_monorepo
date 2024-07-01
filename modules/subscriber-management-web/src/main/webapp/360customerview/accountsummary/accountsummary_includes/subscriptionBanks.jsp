@@ -256,7 +256,8 @@
 			<div class="row"> <input type="hidden" name="bankCategory" class="bankCategory"/> </div>
 		</div>
 	</div>
-	<input type="submit" style="display: none;" class="save1-button"/>
+	<button type="submit" class="save1-button" style="display: none;"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE"/>
+	  </button>
     </div>
     </div>
     </h4>

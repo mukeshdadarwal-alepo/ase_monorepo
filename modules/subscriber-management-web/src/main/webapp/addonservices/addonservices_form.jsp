@@ -63,9 +63,15 @@ function onSuccessExecute(data){
 	<%@ include file="addonservices_content_purchase.jsp"%>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-0 p-3 mx-2">
 		<% if (subscriber.getState().equals(SubscriberState.ACTIVE) || subscriber.getState().equals(SubscriberState.UNAPPROVED)) { %>
-		<input class="update-button" type="submit" value="<liferay-ui:message key="PURCHASE" />">
+		<button type="submit" class="update-button">
+            <i class="fa-solid fa-cart-shopping btn-icon"></i>
+            <liferay-ui:message key="PURCHASE" />
+        </button>
 		<% } %>
-		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this)" />
+		<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this)">
+            <i class="fa-solid fa-xmark  btn-outline-icon"></i>
+            <liferay-ui:message key="CANCEL" />
+        </button>
 	</div>
 </form>
 </alepo-core:div>

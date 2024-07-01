@@ -352,14 +352,14 @@
 			    if (!isIndividualEmail) {
 			%>
 			<button type="submit" class="sms-button save-button btn btn-primary" onclick="populateSearch('searchCustomerDetails')">
-				<i class="fa-solid fa-envelope btn-icon"></i> <liferay-ui:message key="SEND"/>
+				<i class="fa-regular fa-envelope btn-icon"></i> <liferay-ui:message key="SEND"/>
 			</button>
 			<button id="reset-button" type="reset"onclick="resetForm('#send-email-fm<%=formAppend%>')"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
            </button>
 			<%
 			    } else {
 			%>
-			<button type="submit" class="submitButton email-button save-button"><i class="fa-solid fa-envelope btn-icon"></i> <liferay-ui:message key="SEND"/>
+			<button type="submit" class="submitButton email-button save-button"><i class="fa-regular fa-envelope btn-icon"></i> <liferay-ui:message key="SEND"/>
 			</button>
 			<%
 			    }
