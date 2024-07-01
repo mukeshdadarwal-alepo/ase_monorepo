@@ -1,8 +1,21 @@
 package com.alepo.se.rest.api.resource;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.rest.api.service.RestResource;
 import com.alepo.se.rest.api.service.RestService;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.upload.UploadServletRequest;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+
+import java.io.File;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.Consumes;
@@ -14,6 +27,7 @@ import javax.ws.rs.PathParam;
 import javax.ws.rs.Produces;
 import javax.ws.rs.core.Context;
 import javax.ws.rs.core.MediaType;
+import javax.ws.rs.core.MultivaluedHashMap;
 import javax.ws.rs.core.MultivaluedMap;
 import javax.ws.rs.core.Response;
 import javax.ws.rs.core.UriInfo;
@@ -566,4 +580,55 @@ public class SubscriberResource extends RestResource
         RestResponse restResponse = this.getRestLocalService().post(formParams, httpServletRequest);
         return restResponse.createResponse(true);
     }
+
+
+    @POST
+    @Path("{subscriberId}/uploadDocument")
+    @Consumes({MediaType.MULTIPART_FORM_DATA})
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response uploadFile(@PathParam("subscriberId") String subscriberId, @Context HttpServletRequest httpServletRequest)
+    {
+        try
+        {
+            UploadServletRequest uploadServletRequest = PortalUtil.getUploadServletRequest(httpServletRequest);
+            String fileName = uploadServletRequest.getFileName("file");
+            InputStream inputStream = uploadServletRequest.getFileAsStream("file");
+            //
+            String documentType = uploadServletRequest.getParameter("documentType");
+            String document = uploadServletRequest.getParameter("document");
+            String description = uploadServletRequest.getParameter("description");
+            //
+            _log.info("filename:" + fileName + " documentType:" + documentType + " document:" + document + " description:" + description);
+            Map<String, String> userDocumentsConfig = ConfUtil.getConfiguration("admin", "", "UserDocuments");
+            Map<String, String> verificationStatus = ConfUtil.getConfiguration("admin", "", "UserDocuments_VerificationStatus");
+            String uploadPath = userDocumentsConfig.get("fileUploadPath").toString() + File.separator + subscriberId;
+            File uploadDir = new File(uploadPath);
+            if (!uploadDir.exists())
+            {
+                uploadDir.mkdirs();
+            }
+            //
+            File targetFile = new File(uploadDir + File.separator + fileName);
+            Files.copy(inputStream, Paths.get(targetFile.getAbsolutePath()), StandardCopyOption.REPLACE_EXISTING);
+            //
+            MultivaluedMap<String, String> formParams = new MultivaluedHashMap<>();
+            formParams.add("subscriberId", subscriberId);
+            formParams.add("operation", "documentUpload");
+            formParams.add("filePath", targetFile.getAbsolutePath());
+            formParams.add("Filename", fileName);
+            formParams.add("verificationStatus", verificationStatus.get("Pending"));
+            formParams.add("document", GetterUtil.getString(document, ""));
+            formParams.add("documentType", GetterUtil.getString(documentType, ""));
+            formParams.add("description", GetterUtil.getString(description, ""));
+            formParams.add("ContentLength", String.valueOf(targetFile.length()));
+            RestResponse restResponse = this.getRestLocalService().post(formParams, httpServletRequest);
+            return restResponse.createResponse(true);
+        }
+        catch (Exception e)
+        {
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR).entity("{\"error\":\"" + e.getMessage() + "\"}").build();
+        }
+    }
+
+    private static final Log _log = LogFactoryUtil.getLog(SubscriberResource.class);
 }
