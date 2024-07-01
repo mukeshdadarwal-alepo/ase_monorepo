@@ -105,7 +105,7 @@ try{
 		        
 		      </div>
 		      <div class="flex flex-row-reverse modal-footer">
-		        <button type="button"  class="btn btn-outline-primary responseModalClose" data-dismiss="modal"><liferay-ui:message key="CLOSE" /></button>
+		        <button type="button"  class="btn btn-outline-primary responseModalClose" data-dismiss="modal"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE" /></button>
 		      </div>
 		    </div>
 		

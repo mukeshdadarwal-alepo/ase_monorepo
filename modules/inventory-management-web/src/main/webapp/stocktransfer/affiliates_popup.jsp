@@ -117,6 +117,8 @@ function checkDeleteAll(obj) {
 <div class="actions" >
 <hr>
 <br>
-<input type="button" class="cancel-button cancel-aff-button" style="float:right;" value="Cancel" onclick="Liferay.Popup.close(this);" name="popup-close">
+<button type="button" class="cancel-button cancel-aff-button" style="float:right;" onclick="Liferay.Popup.close(this);" name="popup-close">
+  <i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+</button>
 <alepo-core:button id="select-button" class="search-button"  style="float:right;" languageKey="Select"   onclick="selectAffiliates()" />
 </div>

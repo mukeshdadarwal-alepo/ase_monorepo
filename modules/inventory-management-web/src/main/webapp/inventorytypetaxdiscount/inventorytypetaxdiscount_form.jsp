@@ -214,10 +214,10 @@
                 <input type="hidden" name="uniqueCheckColumns" value="inventoryTypeIndex"/>
             </div>
             <alepo-core:div class="actions alepo-card-footer p-3 mx-2"><%if(recordId == 0L){ %>
-                <alepo-core:submit id="save-button" languageKey="Save" dependson="invSalesConfigSaveButton" onclick="return validateUniqueLocation()"/>
+                <alepo-core:submit id="save-button" languageKey="Save" dependson="invSalesConfigSaveButton"  iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return validateUniqueLocation()"/>
                 <input name="reset-button" id="reset-button" type="reset" /><%}else{ %>
-                <alepo-core:submit id="save-button" languageKey="UPDATE" dependson="invSalesConfigUpdateButton" onclick="return validateUniqueLocation()"/><%} %>
-                <alepo-core:button id="cancel-button" languageKey="CANCEL" dependson="cancel" onclick="goInventoryConfigListPage()" />
+                <alepo-core:submit id="save-button" languageKey="UPDATE" dependson="invSalesConfigUpdateButton" iconClass="fa-solid fa-pencil btn-outline-icon" onclick="return validateUniqueLocation()"/><%} %>
+                <alepo-core:button id="cancel-button" languageKey="CANCEL" dependson="cancel" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="goInventoryConfigListPage()" />
             </alepo-core:div>
         </div>
     </form>

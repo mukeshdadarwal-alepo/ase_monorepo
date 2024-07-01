@@ -392,10 +392,10 @@ optionMap['<%=key%>'] = optionArray;
 
 					<alepo-core:div class="alepo-card-footer">
 						<br />
-						<input id="search-button" class="search-button btn btn-primary" type="submit" value="Search" onclick="oTableInventory.draw(true);return false;"
-						/>
-						<input class="reset-button btn btn-outline-secondary" TYPE="button" value="Reset" onclick="resetForm('oTableInventory-search');oTableInventory.draw(true);"
-						/>
+						<button id="search-button" class="search-button btn btn-primary" type="submit" onclick="oTableInventory.draw(true);return false;"><i class="fa-solid fa-search btn-icon"></i><liferay-ui:message key="SEARCH"/>
+                        </button>
+						<button class="reset-button btn btn-outline-secondary" type="button" onclick="resetForm('oTableInventory-search');oTableInventory.draw(true);"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+                        </button>
 					</alepo-core:div>
 				</div>
 			</div>

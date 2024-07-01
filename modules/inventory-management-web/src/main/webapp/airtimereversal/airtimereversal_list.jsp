@@ -21,13 +21,16 @@
 		$('#oTableDispatchOrder-table').on('click', 'td.dt-control', function() {
 			var tr = $(this).closest('tr');
 			var row = oTableDispatchOrder.row(tr);
+			var icon = $(this).find('i');
 			if (row.child.isShown()) {
 				row.child.hide();
 				tr.removeClass('shown');
+				icon.removeClass('fa-angle-up').addClass('fa-angle-down');
 			} else {
 				row.child(getTable(row.data())).show();
 				tr.addClass('shown');
 				loadDataTable(row.data());
+				icon.removeClass('fa-angle-down').addClass('fa-angle-up');
 			}
 		});
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });

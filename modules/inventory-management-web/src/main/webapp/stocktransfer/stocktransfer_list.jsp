@@ -200,15 +200,17 @@ $(document).ready(function() {
 		$('#oTableStockTransferNotes-table tbody').on('click', 'td.dt-control', function() {
 			var tr = $(this).closest('tr');
 			var row = oTableStockTransferNotes.row(tr);
-
+            var icon = $(this).find('i');
 			if (row.child.isShown()) {
 				// This row is already open - close it
 				row.child.hide();
 				tr.removeClass('shown');
+				icon.removeClass('fa-angle-up').addClass('fa-angle-down');
 			} else {
 				// Open this row
 				row.child(getTable(row.data())).show();
 				tr.addClass('shown');
+				icon.removeClass('fa-angle-down').addClass('fa-angle-up');
 				loadDataTable(row.data());
 			}
 		});

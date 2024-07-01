@@ -619,10 +619,12 @@
                         </alepo-core:div>
                         
                     <alepo-core:div class="actions alepo-card-footer p-3 mx-2"><%if(recordId == 0L){ %>
-                        <alepo-core:submit id="save-button" languageKey="Save" dependson="save"/>
-                        <input name="reset-button" id="reset-button" type="reset" /><%}else{ %>
-                        <alepo-core:submit id="save-button" languageKey="UPDATE" dependson="update"/><%} %>
-                        <alepo-core:button id="cancel-button" languageKey="CANCEL" dependson="cancel" onclick="navigateToListPage()" />
+                        <alepo-core:submit id="save-button" languageKey="Save" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+                        <button name="reset-button" id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i>
+                          <liferay-ui:message key="RESET" />
+                        </button><%}else{ %>
+                        <alepo-core:submit id="save-button" languageKey="UPDATE" iconClass="fa-solid fa-pencil btn-icon" dependson="update"/><%} %>
+                        <alepo-core:button id="cancel-button" languageKey="CANCEL" dependson="cancel" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="navigateToListPage()" />
                     </alepo-core:div>
                 <input type="hidden" name="inventoryTypeIndex" value="${inventoryType.inventoryTypeIndex}" />
                </alepo-core:div> 

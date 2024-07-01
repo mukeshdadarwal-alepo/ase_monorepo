@@ -143,8 +143,15 @@ renderURL.setWindowState(LiferayWindowState.POP_UP);
                             <br>
                             <br>
                             <div class="actions alepo-card-footer px-3 pt-3 d-flex flex-row-reverse row border-top pt-2">
-                                <input class="search-btn" type="button" id="search-button" value="Search" />
-                                <input class="reset-button" type="button" value="Reset">
+                                <button class="search-btn" type="button" id="search-button">
+                                  <i class="fa-solid fa-magnifying-glass btn-icon"></i>
+                                 <liferay-ui:message key="SEARCH"/>
+                                </button>
+
+                                <button class="reset-button" type="button">
+                                  <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i>
+                                 <liferay-ui:message key="RESET"/>
+                                </button>
                             </div>
 						    <div id="searchresult">
 						 	</div>

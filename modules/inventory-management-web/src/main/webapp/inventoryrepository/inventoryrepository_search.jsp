@@ -46,9 +46,16 @@ input[type=text] {
                 </div>
                 <div class="col-md-6 pb-2">
                     <div class="row">
-                        <input class="search-button" TYPE="button"	value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="doSearch(oTableInventoryPopup,'searchInventoryRepository' );"/>
-                        <input class="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('searchInventoryRepository');oTableInventoryPopup.draw(true);"/>
-                        <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick=" Liferay.Popup.close(this);"/>
+                        <button class="search-button" type="button" onclick="doSearch(oTableInventoryPopup,'searchInventoryRepository' );"><i class="fa-solid fa-magnifying-glass btn-icon"></i><liferay-ui:message key="SEARCH_BUTTON"/>
+                        </button>
+                        <button class="reset-button" type="button" onclick="resetForm('searchInventoryRepository');oTableInventoryPopup.draw(true);">
+                          <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i>
+                          <liferay-ui:message key="RESET"/>
+                        </button>
+                        <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);">
+                          <i class="fa-solid fa-xmark btn-outline-icon"></i>
+                          <liferay-ui:message key="CANCEL" />
+                        </button>
                     </div>
                 </div>
             </div>

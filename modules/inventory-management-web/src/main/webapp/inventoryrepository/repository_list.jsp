@@ -111,15 +111,17 @@ $(document).ready(function() {
 	$('#oTableInventory-table tbody').on('click', 'td.dt-control', function() {
 		var tr = $(this).closest('tr');
 		var row = oTableInventory.row(tr);
-
+        var icon = $(this).find('i');
 		if (row.child.isShown()) {
 			// This row is already open - close it
 			row.child.hide();
 			tr.removeClass('shown');
+			icon.removeClass('fa-angle-up').addClass('fa-angle-down');
 		} else {
 			// Open this row
 			row.child(fnFormatDetails(row.data())).show();
 			tr.addClass('shown');
+			icon.removeClass('fa-angle-down').addClass('fa-angle-up');
 			
 		}
 	});
@@ -563,9 +565,9 @@ $(document).ready(function() {
     	
     	<actionHTML>
 		<% if(isShowable("addButton")){%>
-	
-			<input id="add-button" type="Button" class="float-right" value="<liferay-ui:message key="ADD_INVENTORY_REPOSITORY"/>" onClick="location.href='<%=addURL.toString()%>'" />
-			
+			<button id="add-button" type="button" class="float-right" onClick="location.href='<%=addURL.toString()%>'"><i class="fa-solid fa-plus btn-icon"></i>
+              <liferay-ui:message key="ADD_INVENTORY_REPOSITORY"/>
+            </button>
 		<% }%>
 	
 	
@@ -577,22 +579,20 @@ $(document).ready(function() {
 				onClick="javascript:confirmDelRecordsInventory('multipleWhiteList','<%=whiteListURL.toString()%>',oTable,'#alepo-list');"/>	
 		
 
-			<input id="delete-button" class="delete-button oTableInventory_delete-button float-right" type="Button" value="<liferay-ui:message key="DELETE"/>"
-						onClick="javascript: confirmDelRecordsInventory('delmultiple', '<%=actionURL.toString()%>','oTableInventory','#alepo-list');" style="display: none;" />
-	<input id="transfer-button"
-		class="update-button oTableInventory_delete-button float-right"
-		type="Button"
-		value="<liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER"/>"
-		style="display: none;"
-		onClick="javascript:transferInventory('<%= editURL %>','<%=plns%>');" />
+			<button id="delete-button" class="delete-button oTableInventory_delete-button float-right" type="button" onClick="javascript: confirmDelRecordsInventory('delmultiple', '<%=actionURL.toString()%>','oTableInventory','#alepo-list');"
+            style="display: none;"><i class="fa-regular fa-trash-can btn-icon"></i><liferay-ui:message key="DELETE"/>
+            </button>
+	        <button id="transfer-button" class="update-button oTableInventory_delete-button float-right" type="button" style="display: none;" onClick="javascript:transferInventory('<%= editURL %>','<%=plns%>');"><i class="fa-solid fa-exchange-alt btn-icon"></i><liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER"/>
+            </button>
 			
 			<%if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null && RoleBasedAccessUtility.getInstance().hasRole("POS Admin",user.getUserId())){%>
 			<input id="Inventory_depletion" type="Button" class="btn btn-primary float-right" value="<liferay-ui:message key="Inventory_depletion"/>" onClick="modalPopup('<liferay-ui:message key="Inventory_depletion" />','<%=depletion%>','800','400');"/>
 	
 			<%}%>
 			<% if(isShowable("bulktransferButton")){%>
-				<input id="bulk-transfer-button" type="Button" class="btn btn-primary float-right" value="&#8644 <liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_BULK_TRANSFER"/>" 
-				onClick="javascript:modalPopup('<liferay-ui:message key="INVENTORY_REPOSITORY_BULK_TRANSFER" />', '<%= bulkTransferPopupUrl %>', '','','bulkTransferPopup');"/>
+				<button id="bulk-transfer-button" type="button" class="btn btn-primary float-right"
+                onClick="javascript:modalPopup('<liferay-ui:message key="INVENTORY_REPOSITORY_BULK_TRANSFER" />', '<%= bulkTransferPopupUrl %>', '','','bulkTransferPopup');"><i class="fa-solid fa-exchange-alt btn-icon"></i><liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_BULK_TRANSFER"/>
+                </button>
 			<%}%>
 
 				
