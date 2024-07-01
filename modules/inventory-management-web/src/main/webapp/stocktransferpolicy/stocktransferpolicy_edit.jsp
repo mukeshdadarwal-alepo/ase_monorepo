@@ -268,12 +268,15 @@
 		        <%if(isOverride){%>
 					<alepo-core:submit id="save-button" languageKey="Override" dependson="update"/>
 				<%}else{%>
-		         <alepo-core:submit id="save-button" languageKey="UPDATE" dependson="update"/>
+		         <alepo-core:submit id="save-button" iconClass="fa-solid fa-pencil btn-icon" languageKey="UPDATE" dependson="update"/>
 				<%}%>
 				<%if(isOverride || "update".equalsIgnoreCase(requestType)){%>
-		         <input id="cancel-button" type="button" value="<alepo-core:message key="CANCEL" />" onClick="return goCancelLink();">
+		         <button id="cancel-button" type="button" onClick="return goCancelLink();"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL" />
+                 </button>
+
 				<%}else{%>
-				 <input id="cancel-button" type="button" value="<alepo-core:message key="CANCEL" />" onClick="location.href='<%=renderURL2.toString()%>'">
+				 <button id="cancel-button" type="button" onClick="location.href='<%=renderURL2.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL" />
+                 </button>
 				<%}%>
 		     	</alepo-core:div>
 			
