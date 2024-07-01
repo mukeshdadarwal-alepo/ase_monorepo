@@ -301,8 +301,10 @@
 			<%@ include file="inventoryTypeWiseCost.jsp"%>
 			<span id="processing">&nbsp;</span>
 			<div class="actions alepo-card-footer p-3 mx-2">
-				<input id="save-button" type="submit" value="<liferay-ui:message key="SAVE" />">
-				<input id="cancel-button" type="button" class="cancel" value="<liferay-ui:message key="CANCEL" />" />
+				<button id="save-button" type="submit"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
+                </button>
+                <button id="cancel-button" type="button" class="cancel"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+                </button>
 			</div>
 		</div>
 

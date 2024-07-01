@@ -49,6 +49,7 @@
 			return "External Affiliate";
 		}
 	</fnrender>
-</alepo-datatable:datatable>	
-<input type="button" id='cancel-button' class="cancel-button-userpopu" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
+</alepo-datatable:datatable>
+<button type="button" id='cancel-button' class="cancel-button-userpopu" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+</button>
 	

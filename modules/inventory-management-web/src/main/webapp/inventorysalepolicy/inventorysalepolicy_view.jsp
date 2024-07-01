@@ -57,7 +57,7 @@
             </div>
         </div>
         <div class="actions alepo-card-footer p-3 mx-2">
-            <alepo-core:submit id="save-button" languageKey="UPDATE" dependson="update"/>
+            <alepo-core:submit id="save-button" languageKey="UPDATE" dependson="update" iconClass="fa-solid fa-pencil btn-icon"/>
         </div>
     </form>
 </div>

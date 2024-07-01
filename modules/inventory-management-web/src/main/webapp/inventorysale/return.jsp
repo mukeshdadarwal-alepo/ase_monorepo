@@ -126,7 +126,7 @@ String[] returnRemarks=request.getParameterValues("returnRemarks[]");
 		<div class="panel-footer">
 				<div class="row nowrap ">
 					<div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-						<button onclick="return goBackToCart();" class="placeorderbtn"><span>&lt; Back</span></button>
+						<button onclick="return goBackToCart();" class="placeorderbtn"><i class="fa-solid fa-arrows-left btn-icon"/><liferay-ui:message key="BACK"/></button>
 					</div>
 					<div class="col-lg-6 col-md-6 col-xs-6 nowrap">
 						<button onclick="return placeOrder();" id="makepaymentbtn" class="placeorderbtn"><span>Make Payment</span></button>

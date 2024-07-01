@@ -251,8 +251,10 @@
               
                 <br/>
                 <div class="actions alepo-card-footer p-3 mx-2">
-                    <input id="bulk-transfer-submit" class="btn btn-outline-primary" type="submit" value="&#8644 <liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER" />">
-                    <input id="cancel-button" type="button" class="cancel" value="<liferay-ui:message key="CANCEL"/>" />
+                    <button id="bulk-transfer-submit" class="btn btn-outline-primary" type="submit"><i class="fa-solid fa-exchange-alt btn-icon"></i><liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER" />
+                    </button>
+                    <button id="cancel-button" type="button" class="cancel"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+                    </button>
                 </div>
             </div>
     </form>

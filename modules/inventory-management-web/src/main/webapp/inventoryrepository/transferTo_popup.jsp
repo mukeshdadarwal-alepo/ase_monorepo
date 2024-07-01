@@ -87,5 +87,6 @@ jQuery(document).ready(function() {
 	</fnrender>
 </alepo-datatable:datatable>
 	<div class="actions">			
-		<input id="transferTo-cancel-button" type="hidden" value="Close" 	onClick="closePopup('affiliateListPopup');"></input>
+		<button id="transferTo-cancel-button" type="hidden" onClick="closePopup('affiliateListPopup');"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE"/>
+        </button>
 	</div>
