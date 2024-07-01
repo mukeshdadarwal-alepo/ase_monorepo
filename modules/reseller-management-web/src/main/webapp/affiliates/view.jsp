@@ -21,7 +21,10 @@
 		<div>
 				<div class="row">
 				   <div class="col-md-2 pb-2">
-						<input class="reset-button" type="button" value="Refresh" onclick="displayAffiliateHierarchy();" style="width:94%">
+						<button class="reset-button" type="button" onclick="displayAffiliateHierarchy();" style="width:94%">
+						<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i>
+						<liferay-ui:message key="REFRESH"></liferay-ui:message>
+						</button>
 						<div class="colapse-section">
 						<div id="hiearchyPage">
 						 <jsp:include page="affiliate_hierarchy.jsp"></jsp:include>
