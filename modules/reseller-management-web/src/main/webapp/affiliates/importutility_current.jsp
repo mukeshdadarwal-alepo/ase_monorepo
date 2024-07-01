@@ -47,4 +47,5 @@
    }
    %>
    <br />
-     <input id="cancel-button" type="button" class="cancel" onclick="obatchimporttable_cancelPage()" value="<liferay-ui:message key="BACK" />" />
+   <button id="cancel-button" type="button" class="cancel" onclick="obatchimporttable_cancelPage()"><i class="fa-solid fa-arrow-left btn-icon"></i><liferay-ui:message key="BACK" />
+  </button>

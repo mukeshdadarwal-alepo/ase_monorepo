@@ -67,18 +67,25 @@
        		  <hr />  
        		   		 
        		  <div class="actions">
-       		  	 <% if(batchImportStatusObj.getStatus() == 1 && !fromDeleteSubscriber){ %>
-       		  	 	<input type="button" class="remove-button" onclick="return cancelImport('<%=batchImportStatusObj.getBatchImportLogIndex() %>')" id="cancel_button_<%=batchImportStatusObj.getBatchImportLogIndex() %>" value="<liferay-ui:message key="BATCHIMPORT_CANCELIMPORT" />"/>
-       		  	 <% } %>       		  	 
-       		  	<% if(!fromimport){ %>
-       		  	 	<input id="cancel-button" type="button" class="cancel" onclick="obatchimporttable_cancelPage()" value="<liferay-ui:message key="BACK" />" />
-       		  	 <% } %>
-       		  	  <% if(fromDeleteSubscriber){ %>
-                  <input id="cancel-button" type="button" class="cancel" onclick="redirectToDelSubcscriber()" value="<liferay-ui:message key="BACK" />" />
-                <%}%>
-       		  	  <% if(batchImportStatusObj.getStatus() == 1){ %>
-       		  			 <span id="import_in_progress_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><span class="processing" style="display:inline;padding:0 200px 0 0"><i class="fa fa-spinner fa-spin"></i></span></span>
-       		  	 	 <% } %>  
+				<% if(batchImportStatusObj.getStatus() == 1 && !fromDeleteSubscriber){ %>
+					<button type="button" class="remove-button" onclick="return cancelImport('<%=batchImportStatusObj.getBatchImportLogIndex() %>')" id="cancel_button_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><i class="fa-solid fa-ban btn-icon"></i>
+						<liferay-ui:message key="BATCHIMPORT_CANCELIMPORT" />
+					</button>
+				<% } %>       		  	 
+				<% if(!fromimport){ %>
+					<button id="cancel-button" type="button" class="cancel" onclick="obatchimporttable_cancelPage()"><i class="fa-solid fa-arrow-left btn-outline-icon"></i><liferay-ui:message key="BACK" />
+					</button>
+				<% } %>
+				<% if(fromDeleteSubscriber){ %>
+					<button id="cancel-button" type="button" class="cancel" onclick="redirectToDelSubcscriber()">
+						<i class="fa-solid fa-arrow-left btn-outline-icon"></i>
+						<liferay-ui:message key="BACK" />
+					</button>
+				<%}%>
+				<% if(batchImportStatusObj.getStatus() == 1){ %>
+					<span id="import_in_progress_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><span class="processing" style="display:inline;padding:0 200px 0 0"><i class="fa fa-spinner fa-spin"></i></span></span>
+				<% } %>
+					 
        		  </div>
          </fieldset>
      

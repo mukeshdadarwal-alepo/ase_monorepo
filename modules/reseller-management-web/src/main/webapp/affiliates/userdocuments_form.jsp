@@ -240,9 +240,11 @@
 
         </div>
         <div class="actions alepo-card-footer p-3 mx-2">
-            <alepo-core:submit  id="save-button" languageKey="SAVE" dependson="save"/>
-            <input class="reset-button" type="reset" onclick="removeLabels()" value="<liferay-ui:message key="RESET" />">			
-            <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closeForm('<%=renderURL.toString()%>')">
+            <alepo-core:submit  id="save-button" languageKey="SAVE" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="save"/>
+            <button class="reset-button" type="reset" onclick="removeLabels()"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+			</button>
+		    <button type="button" class="cancel-button" onclick="closeForm('<%=renderURL.toString()%>')"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+			</button>
         </div>
     </form>
 </div>

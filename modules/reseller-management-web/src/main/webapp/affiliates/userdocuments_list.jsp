@@ -210,7 +210,7 @@ $(document).ready(function() {
 	
 	<actionHTML> 
 		<alepo-core:span dependson="deletecheckbox">
-			<alepo-core:button id="oTableAffiliateDocument_delete-button"  languageKey="USERDOCUMENTS_DELETE" class="delete-button float-right" onClick="deleteuserDocument();" style="display: none;" />
+			<alepo-core:button id="oTableAffiliateDocument_delete-button" iconClass="fa-regular fa-trash-can btn-outline-icon"  languageKey="USERDOCUMENTS_DELETE" class="delete-button float-right" onClick="deleteuserDocument();" style="display: none;" />
 		</alepo-core:span>
 	</actionHTML>
 </alepo-datatable:datatable>
