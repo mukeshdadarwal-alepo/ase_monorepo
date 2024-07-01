@@ -283,9 +283,11 @@
 	</fnrender>
 	<actionHTML> 
 	<%if(currentState != SubscriberState.FINALIZED){ %>
-		<input <%=getDisplay("addTicket")%> class="add-button" type="Button" value="<liferay-ui:message key="ADD_TICKET"/>" onClick="addTicket();" />
+		<button <%=getDisplay("addTicket")%> class="add-button d-flex" style="align-items:center;" type="Button" onClick="addTicket();"><i class="fa-solid fa-plus btn-icon"></i><liferay-ui:message key="ADD_TICKET"/>
+		</button>
 	<%}%>
-		<input <%=getDisplay("bulkModify")%> type="button" class="oTroubleTicket_delete-button btn btn-primary" id="bulkmodify-button" value="<liferay-ui:message key="BULK_MODIFY" />"  onclick="return bulkModify();" style="display:none">
+		<button <%=getDisplay("bulkModify")%> type="button" class="oTroubleTicket_delete-button btn btn-primary" id="bulkmodify-button" onclick="return bulkModify();" style="display:none"><liferay-ui:message key="BULK_MODIFY" />
+		</button>
 	</actionHTML>
 	
 </alepo-datatable:datatable>

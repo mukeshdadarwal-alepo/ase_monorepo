@@ -122,6 +122,7 @@
 						   '<a name="delete" href="javascript:;;" class="mr-4" style="float:right;" onclick="deleteCategory(this)" /><liferay-ui:message key="DELETE" /></a>';
 	</rowGroupingJS>
 	<actionHTML> 
-		<input id="add-querytype-button" class="add-button" type="Button" value="<liferay-ui:message key="ADD_SUBCATEGORY"/>" onClick="modalPopup('<liferay-ui:message key="ADD_SUBCATEGORY"/>', '<%=addQyeryTypeURL.toString()%>', '1000', '700');" />
+		<button id="add-querytype-button" class="add-button d-flex" type="button" style="align-items:center;" onclick="modalPopup('<liferay-ui:message key="ADD_SUBCATEGORY"/>', '<%=addQyeryTypeURL.toString()%>', '1000', '700');"><i class="fas fa-plus btn-icon"></i><liferay-ui:message key="ADD_SUBCATEGORY" />
+        </button>
 	</actionHTML>
 </alepo-datatable:datatable>

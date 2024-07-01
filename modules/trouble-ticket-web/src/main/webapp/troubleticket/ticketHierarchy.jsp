@@ -123,7 +123,8 @@
       </div>
       <div id="para" style="display:none"><span class="response portlet-msg-error"><liferay-ui:message key="HIERARCHY_DOES_NOT_EXIST"/></span></div>
       <div class="actions alepo-card-footer p-3 mx-2"> 
-         <input type="button" class="cancel-button float-right" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
+		 <button class="cancel-button float-right" type="button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/>
+		 </button>
       </div>
    </div>
 </div>

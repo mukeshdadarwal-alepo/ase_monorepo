@@ -95,11 +95,11 @@
 	<searchColumnValues columnName="table.TROUBLETICKETS.TROUBLETICKETTYPE">
 		<%=SearchCriteriasHelper.getCriteriaByMap(ticketTypeMap, true) %>			
 	</searchColumnValues>
-
 	<fnrender columnIndex="0"> 
 		return "<a href=\"#\" onclick=\"setMasterTicket(\'"+ row['TROUBLETICKETINDEX'] +"\');\">" + row['TROUBLETICKETINDEX'] + "</a>";
 	</fnrender>
 	
 </alepo-datatable:datatable>
-<input class="cancel-button float-right" type="button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this)"/>
+<button class="cancel-button float-right" type="button" onclick="Liferay.Popup.close(this);"><i class="fas fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+</button>
 </div>
