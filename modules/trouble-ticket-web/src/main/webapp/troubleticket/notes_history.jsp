@@ -53,6 +53,7 @@ List<Object> ticketHistoryList = CustomQueryLocalServiceUtil.queryResultSet(quer
 	<%} %>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2"> 
-		<input class="cancel-button" type="button" value="<liferay-ui:message key='CANCEL'/>" onclick="Liferay.Popup.close(this);"/>
+		<button class="cancel-button" type="button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/>
+		</button>
 	</div>
  </div>

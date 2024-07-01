@@ -268,8 +268,10 @@ function overrideReset(datatableName, formId){
                      </div>
                   </div>
                   <div class="alepo-card-footer px-3 pt-3 d-flex flex-row-reverse row border-top pt-2">
-                     <input id="search-button" class="search-button btn btn-primary" type="submit" value="Search" onclick="oTroubleTicket.draw(true);return false;"> 
-                     <input class="reset-button btn btn-outline-secondary" type="button" value="Reset" onclick="overrideReset(oTroubleTicket,'oTroubleTicket-search');">
+                     <button id="search-button" class="search-button btn btn-primary" type="submit" onclick="oTroubleTicket.draw(true); return false;"><i class="fa-solid fa-magnifying-glass btn-icon"></i><liferay-ui:message key="SEARCH"/>
+                     </button>
+                     <button class="reset-button btn btn-outline-secondary" type="button" onclick="overrideReset(oTroubleTicket, 'oTroubleTicket-search');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+                     </button>
                   </div>
                </div>
             </form>

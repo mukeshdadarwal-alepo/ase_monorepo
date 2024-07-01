@@ -82,9 +82,13 @@ function attachmentDetails(row){
 	</fnrender>
 	
 	<actionHTML> 
-		<input class="add-button" type="Button" value="<liferay-ui:message key="ADD_ATTACHMENTS"/>" onclick="addAttachments()" />
+	<button class="add-button d-flex"  style="align-items:center;" type="button" onclick="addAttachments()">
+		<i class="fa-solid fa-plus btn-icon"></i> 
+		<liferay-ui:message key="ADD_ATTACHMENTS"/>
+	</button>
 	<%if(!isAffiliateloggedIn){%>
-		<input class="delete-button oTableAttachments_delete-button" type="Button" value="<liferay-ui:message key="DELETE_ATTACHMENTS"/>" onClick="javascript: confirmAndDeleteMultiple('<%=actionURL.toString()%>',oTableAttachments)" style="display: none;"/>
+		<button class="delete-button oTableAttachments_delete-button" type="button" onClick="javascript: confirmAndDeleteMultiple('<%=actionURL.toString()%>',oTableAttachments)" style="display: none;"><i class="fa-regular fa-trash-can btn-icon"></i><liferay-ui:message key="DELETE_ATTACHMENTS"/>
+		</button>
 	<%}%>
 	</actionHTML>
 </alepo-datatable:datatable>

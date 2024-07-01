@@ -630,10 +630,13 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
       </div>
       <div class="actions alepo-card-footer p-3 mx-2">
             <%if(isShowable("save")){ %>
-            <input class="save-button" type="submit" onclick="subAdditonalFields()" value="<liferay-ui:message key="SAVE" />">
+                <button class="save-button"  type="submit" onclick="subAdditonalFields()"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
+                </button>
             <% }%>
-            <input class="reset-button" type="reset" value="<liferay-ui:message key="RESET" />">
-            <input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="redirectToPage();">
+            <button class="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key='RESET'/>
+            </button>
+            <button class="cancel-button" type="button" onclick="redirectToPage();"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/>
+            </button>
       </div>
    </form>
 </div>

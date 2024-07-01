@@ -161,9 +161,12 @@ function resetDepartmentData()
          </div>
       </div>
       <div class="actions alepo-card-footer p-3 mx-2"> 
-         <input class="save-button" type="submit" value="<liferay-ui:message key="UPDATE" />">
-		 <input class="reset-button" type="reset" value="<liferay-ui:message key='RESET'/>" onClick="resetForm('alepo-troubleticketkb-fm'); setResetValues();" />	
-		 <input class="cancel-button" type="button" value="<liferay-ui:message key='CANCEL'/>" onclick="Liferay.Popup.close(this);"/>
+       <button class="save-button"  type="submit"><i class="fa-solid fa-pencil btn-icon"></i> <liferay-ui:message key="UPDATE" />
+		 </button>
+		 <button class="reset-button" type="reset" onClick="resetForm('alepo-troubleticketkb-fm'); setResetValues();"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key='RESET'/>
+		 </button>
+		 <button class="cancel-button" type="button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/>
+		 </button>
       </div>
    </form>
 </div>

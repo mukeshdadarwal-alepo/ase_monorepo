@@ -402,14 +402,17 @@
       <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
       	<c:choose>
         	<c:when test="${recordId==0}">
-            	<alepo-core:submit id="save-button" languageKey="SAVE" dependson="save" class="submitbutton" onclick="formValidation();"/>
-                <input id="reset-button" type="button" onclick="resetForm('troubleTicketEscalationRule-fm');" value="<liferay-ui:message key="RESET" />"/>
+            	<alepo-core:submit id="save-button" languageKey="SAVE" dependson="save" class="submitbutton" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="formValidation();"/>
+				<button id="reset-button" type="button" onclick="resetForm('troubleTicketEscalationRule-fm');">
+					<i class="fas fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+				</button>
             </c:when>
             <c:otherwise>
-            	<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="update" class="submitbutton" onclick="formValidation();"/>
+            	<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="update"  iconClass="fa-solid fa-pencil btn-icon" class="submitbutton" onclick="formValidation();"/>
 			</c:otherwise>
         </c:choose>
-      	<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="closeForm('<%=renderURL.toString()%>')">
+		  <button class="cancel-button" onclick="closeForm('<%=renderURL.toString()%>')"><i class="fas fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+		  </button>
       </alepo-core:div>
    </form>
 </div>
