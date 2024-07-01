@@ -292,9 +292,18 @@
 		</div>
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
-		<input type="submit" class="save-button saveOperationLimit" onclick=" return chkLimitconfig()" value="<alepo-core:message key="Save" />" /> 
-		<input class="roleConfigReset reset-button" type="Reset" value="<alepo-core:message key="Reset" />" />
-		<input type="button" class="cancel-button" value="<alepo-core:message key="CANCEL" />" onclick="closePopup();">
+		<button type="submit" class="save-button saveOperationLimit" onclick=" return chkLimitconfig()">
+			<i class="fa-solid fa-floppy-disk btn-icon"></i> 
+			<alepo-core:message key="SAVE"/>
+		</button>
+		<button class="roleConfigReset reset-button" type="reset">
+			<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> 
+			<alepo-core:message key="RESET"/>
+		</button>
+		<button type="button" class="cancel-button" onclick="closePopup();">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i> 
+			<alepo-core:message key="CANCEL"/>
+		</button>
 	</div>
 </form>
 </div>

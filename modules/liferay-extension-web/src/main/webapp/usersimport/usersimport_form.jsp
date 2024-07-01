@@ -80,8 +80,10 @@ function htmlDecode(input){
 	</div>
 	<br>
 	<div class="actions alepo-card-footer pt-2 mr-0 pr-4">
-		 <input type="submit" class="save-button" value=<liferay-ui:message key="IMPORT_RECORDS"/> />    
-         <input type="button" class="cancel-button" value=<liferay-ui:message key="CANCEL"/> onclick="Liferay.Popup.close(this);"/>
+		 <button type="submit" class="save-button"><i class="fa-solid fa-file-import btn-icon"></i><liferay-ui:message key="IMPORT_RECORDS"/>
+		  </button>     
+		  <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+		  </button>
 	</div>
 </form>
 </div>

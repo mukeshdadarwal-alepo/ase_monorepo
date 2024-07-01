@@ -92,8 +92,14 @@
 		</div>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
-		<input type="submit" class="save-button" value="<alepo-core:message key="UPDATE" />" /> 		
-		<input type="button" class="cancel-button"  value="<alepo-core:message key="CANCEL" />" onclick="closeForm('<%=renderURL.toString()%>')">
+		<button type="submit" class="save-button">
+			<i class="fa-solid fa-pencil btn-icon"></i> 
+			<alepo-core:message key="UPDATE"/>
+		</button>
+		<button type="button" class="cancel-button" onclick="closeForm('<%=renderURL.toString()%>')">
+			<i class="fa-solid fa-xmark btn-outiline-icon"></i> 
+			<alepo-core:message key="CANCEL"/>
+		</button>
 	</div>
 </form>
 </div>

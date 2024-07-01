@@ -158,6 +158,6 @@
 		}
 	</fnrender>
 	<actionHTML>
-    	<alepo-core:button id="addLimit-button" class="add-button float-right" languageKey="ADD_CONFIGURATIONS" onClick="addOperationLimit();"/>
+    	<alepo-core:button id="addLimit-button" class="add-button float-right" iconClass="fa-solid fa-plus btn-icon" languageKey="ADD_CONFIGURATIONS" onClick="addOperationLimit();"/>
     </actionHTML>
 </alepo-datatable:datatable>
