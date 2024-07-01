@@ -661,7 +661,6 @@
 </script>
 
 
-<fieldset>
     <!-- Monthly Accumulator -->
     <input type="hidden" value="<%=dataByteConversion%>" id="dataByteConversionMultiplier"/>
     <alepo-core:div class="accordion" id="alepo-search-accordion">
@@ -681,7 +680,7 @@
 						<input type="checkbox"  id="DataGB" name="DataGB" checked="checked" > Used (GB)
 						<input type="checkbox" id="DataGB" name="DataGB" checked="checked" > Remaining (GB)-->
 					
-					<div>MB<label class="switch">
+					<div>MB<label class="mr-1 ml-1 switch">
 						<input type="checkbox" name="DataType" id="DataType">
 						<div class="slider round"></div>
 					</label>GB</div>
@@ -848,4 +847,3 @@
 			</div>
 		</div>
     </div>-->
-</fieldset>
