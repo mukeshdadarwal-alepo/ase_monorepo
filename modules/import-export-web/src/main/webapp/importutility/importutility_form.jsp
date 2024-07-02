@@ -1,4 +1,5 @@
 <%@ include file="../init.jsp" %>
+<jsp:directive.page import="org.json.JSONObject"/>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <script type="text/javascript" language="javascript" src="/o/import-export/js/formatting.js"></script>
 <%
@@ -18,7 +19,14 @@
 	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
   	renderURL3.setWindowState(LiferayWindowState.POP_UP);
   	renderURL3.setParameter("mvcPath","/importutility/importutility_status.jsp");
-   	renderURL3.setParameter("CMD", "edit"); 	  
+   	renderURL3.setParameter("CMD", "edit");
+    
+    Map<String, String> postimportOperations = ConfUtil.getInstance().getKeyValues("PostImportOperations", "");
+    JSONObject jsonPostimportOperations = new JSONObject();
+    for (Map.Entry<String, String> entry : postimportOperations.entrySet()) {
+        jsonPostimportOperations.put(entry.getKey(), entry.getValue());
+    }
+    String jsonStringPostimportOperations = jsonPostimportOperations.toString();  
  %>
 <script type="text/javascript">
    jQuery(document).ready(function() {
@@ -44,6 +52,51 @@
 		displayPage('<%=renderURL3%>&fromimport=true&recId='+entityData.BatchImportLogIndex, 'importStatusDiv', 'viewStatusDummy','uploadContentsDiv');
    }
    function viewStatusDummy(data){}
+
+   var postimportOperations = JSON.parse('<%= jsonStringPostimportOperations %>');
+
+    function updatePostImportOperation() {
+      var commandNameDropdown = document
+          .querySelector('[name="<portlet:namespace/>commandName"]');
+      var postImportOperationDropdown = document
+          .getElementById('postImportOperation');
+
+      postImportOperationDropdown.innerHTML = '<option value=""><liferay-ui:message key="None"/></option>';
+
+      var selectedCommand = commandNameDropdown.value;
+      var relatedValue = postimportOperations[selectedCommand];
+      if (relatedValue) {
+        postImportOperationDropdown.innerHTML = '';
+        var optionElement = document.createElement('option');
+        optionElement.value = relatedValue;
+        optionElement.textContent = relatedValue;
+        optionElement.selected = true;
+        postImportOperationDropdown.appendChild(optionElement);
+      }
+    }
+
+    document.querySelector('[name="<portlet:namespace/>dataFile"]').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) {
+          return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+          const content = e.target.result;
+          const firstLine = content.split('\n')[0].trim();
+          const regex = /^\s*@\s*(?:[^\s@]+\s*@\s*)(?:\|\s*@\s*[^\s@]+\s*@\s*)*$/;
+
+          if (!regex.test(firstLine)) {
+              var errorMessage = document.getElementById('error-message');
+              errorMessage.textContent = 'Invalid file format. The header does not match the expected format.';
+              errorMessage.style.color = 'red';
+          } else {
+              document.getElementById('error-message').textContent = '';
+          }
+      };
+      reader.readAsText(file);
+    });
 </script>
 
 <div class="card uploadContentsDiv">
@@ -55,7 +108,7 @@
               <label><liferay-ui:message key="COMMAND_NAME"/> <font color="red">*</font></label>
             </div>
             <div class="col-md-3">
-              <select name="<portlet:namespace/>commandName" class="required" >
+              <select name="<portlet:namespace/>commandName" class="required" onchange="updatePostImportOperation()">
                 <option value=""><liferay-ui:message key="SELECT"/></option>
                 <% 
                 if(importOperations!=null){
@@ -66,7 +119,7 @@
                 <% }} %>                           
               </select>
               
-              <a href="#" onclick="return showTemplate();" class="importOperations" style="display:none">View Template</a>
+              <a href="#" onclick="return showTemplate();" class="importOperations" style="display:none" title="<liferay-ui:message key="VIEW_TEMPLATE_DISCLAIMER"/>" data-toggle="popover" data-trigger="hover" data-placement="right">View Template</a>
             </div>
           </div>
           <div class="row px-4 pb-2">
@@ -75,6 +128,7 @@
             </div>
             <div class="col-md-3">
               <input type="file" name="<portlet:namespace/>dataFile" class="required" accept="text/plain">
+              <div id="error-message"></div>
             </div>
           </div>
           <div class="row px-4 pb-4">
@@ -88,6 +142,16 @@
                  <option value="20">20</option>
                  <option value="30">30</option>
               </select>
+            </div>
+          </div>
+          <div class="row px-4 pb-2" style="display: none;">
+            <div class="col-md-3">
+              <label><liferay-ui:message key="POST_IMPORT_OPERATIONS"/></label>
+            </div>
+            <div class="col-md-3">
+              <select name="<portlet:namespace/>postImportOperation" id="postImportOperation">
+                <option value=""><liferay-ui:message key="None"/></option>
+            </select>
             </div>
           </div>
           <div class="row px-4 pb-2 uploadProgressDiv" style="display:none">
