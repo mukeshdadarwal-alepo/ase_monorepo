@@ -994,7 +994,7 @@
 	    <div class="actions alepo-card-footer p-3 mx-2">
 	 	<%if("cloneRatePlanPeriod".equals(modeCMD)){ %>
 			<button type="submit" id="save-button" onclick="return frmSubmitCheckEdit(); chkSelectedBanksRPPEdit();">
-				<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key='SAVE' />
+				<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key='SAVE' />
 			</button>			
 		<%}else{ %>
 			<button type="submit" id="save-button" onclick="return frmSubmitCheckEdit(); chkSelectedBanksRPPEdit();" class="save-button">

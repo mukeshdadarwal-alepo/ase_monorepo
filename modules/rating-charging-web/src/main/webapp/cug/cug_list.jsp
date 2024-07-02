@@ -47,7 +47,7 @@
 	<actionHTML>
 		<%if("true".equalsIgnoreCase(showAddButton)){ %>
 		 <button type="button" id="oTableCug_delete-button" class="delete-button float-right" style="display: none;" onclick="deleteCUG();">
-             <i class="fa-solid fa-trash-can btn-icon"></i><liferay-ui:message key="CUG_DELETE_CUG" />
+             <i class="fa-regular fa-trash-can btn-icon"></i><liferay-ui:message key="CUG_DELETE_CUG" />
          </button>
 		 <%} %>
 	</actionHTML>

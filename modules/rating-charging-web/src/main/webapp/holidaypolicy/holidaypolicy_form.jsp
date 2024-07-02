@@ -74,7 +74,7 @@
         </div>
         <div class="actions alepo-card-footer p-3 mx-2">
             <%if(recId == 0L){%>
-					<alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-holidaypolicy-button"  iconClass="fa-solid fa-plus btn-icon"/>
+					<alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-holidaypolicy-button"  iconClass="fa-solid fa-floppy-disk btn-icon"/>
 					<button type="button" id="reset-button" onclick="resetForm('alepo-holidaypolicy-fm');">
                       <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
                     </button>
