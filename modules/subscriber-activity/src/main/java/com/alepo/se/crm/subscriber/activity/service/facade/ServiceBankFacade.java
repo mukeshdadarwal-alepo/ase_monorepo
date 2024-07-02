@@ -449,19 +449,21 @@ public final class ServiceBankFacade
             throws SystemException, AlepoRollBackException, AlepoCustomException, PortalException
     {
         BankInstances bankInstance = null;
-        logger.info("refillBank object " + refillBank);
+        logger.info("Initiating refill request processing for: " + refillBank);
         long subscriberIndex = Long.parseLong(refillBank.getCrmSystemId());
-        logger.debug("is subscriber have this bank of bank name " + refillBank.getBankName());
+        logger.debug("Attempting credit line recovery for pending fee, if applicable");
+        recoverCreditLineIfFeeRecoveryPending(refillBank, ctx);
+        logger.debug("Retrieving existing bank details for subscriber ID: " + subscriberIndex);
         BankInstances existingBank = BankInstancesLocalServiceUtil.getSubscriberBankByNameAndIndentifier(refillBank.getBankName(), subscriberIndex,
                 refillBank.getServiceIdentifierName(), refillBank.getServiceIdentifierValue());
-        recoverCreditLineIfFeeRecoveryPending(refillBank, ctx);
         if (existingBank != null)
         {
+            logger.info("Refilling existing bank - Index: " + existingBank.getBankInstanceIndex() + ", Bank Name: " + refillBank.getBankName());
             bankInstance = BankInstancesLocalServiceUtil.refillExistingBank(subscriberIndex, refillBank, existingBank);
         }
         else
         {
-            logger.info("creating new bank from refill bank name " + refillBank.getBankName());
+            logger.info("Creating new bank instance for bank name: " + refillBank.getBankName());
             bankInstance = BankInstancesLocalServiceUtil.createNewBankFromRefill(subscriberIndex, refillBank);
         }
         return bankInstance.getBankInstanceIndex();
@@ -480,7 +482,7 @@ public final class ServiceBankFacade
      *
      * @AIGeneratedComment.
      */
-    public void recoverCreditLineIfFeeRecoveryPending(RefillBank refillBank, DelegateContext ctx)
+    private void recoverCreditLineIfFeeRecoveryPending(RefillBank refillBank, DelegateContext ctx)
             throws SystemException, AlepoRollBackException, AlepoCustomException, PortalException
     {
         long subscriberIndex = Long.parseLong(refillBank.getCrmSystemId());
@@ -498,12 +500,13 @@ public final class ServiceBankFacade
                             .getBankTypeIndex();
                     if (bankTypeIndexCredit != banktypeToRefill.getBankTypeIndex())
                     {
+                        logger.info("Returning due to bank type mismatch");
                         return;
                     }
                 }
                 double amountToRecover = creditLineStatement.getChargeToRecover();
-                logger.info(amountToRecover + " : amountToRecover");
-                logger.info(chargeAmount + " : amount post for recovery");
+                logger.info("amountToRecover: " + amountToRecover);
+                logger.info("chargeAmount: " + chargeAmount);
                 if (chargeAmount < amountToRecover)
                 {
                     if (ctx.containsKey("refillByVoucher"))
@@ -516,6 +519,7 @@ public final class ServiceBankFacade
                 }
                 else
                 {
+                    logger.debug("Resetting credit line");
                     BankInstancesLocalServiceUtil.resetCreditLine(creditLineStatement.getBankInstanceIndex(), creditLineStatement.getCreditLine());
                     creditLineStatement.setChargeToRecover(0);
                     creditLineStatement.setCreditLine(0);
