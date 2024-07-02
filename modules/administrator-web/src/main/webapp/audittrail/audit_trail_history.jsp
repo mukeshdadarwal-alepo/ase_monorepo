@@ -77,8 +77,10 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 		</div>
 		<br/>
 		<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
-			<input class="save-button" type="submit" value="<liferay-ui:message key='COMPARE_SELECTED_REVISIONS'/>" onclick="return checkCheckbox();">
-			<input type="button" class="cancel-button" value="<liferay-ui:message key='CANCEL'/>" onClick="location.href='<%=renderBackURL.toString()%>'">
+			<button class="save-button" type="submit" onclick="return checkCheckbox();"><i class="fa-solid fa-exchange-alt btn-icon"></i><liferay-ui:message key='COMPARE_SELECTED_REVISIONS'/>
+			</button>
+			<button type="button" class="cancel-button" onClick="location.href='<%=renderBackURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/>
+			</button>
 		</div>
 		<br/>
 		<div class="alptablewrapper">

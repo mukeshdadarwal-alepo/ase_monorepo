@@ -193,18 +193,27 @@
 		if (mode.equals("form"))
     	{
 		%>
-		<input type="submit" class="save-button" value="<liferay-ui:message key="SAVE_BUTTON"/>" >
-		<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('alepo-systemconfiguration-form');">
-		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
+		<button type="submit" class="save-button"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE_BUTTON"/>
+		</button>
+		<button type="reset" class="reset-button" onclick="resetForm('alepo-systemconfiguration-form');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+		</button> 
+		<button type="button" class="cancel-button" onclick="closePopup();"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+		</button>
 		<%}else if (mode.equals("edit"))
 		{ %>
-		<input type="submit" class="save-button" value="<liferay-ui:message key="UPDATE"/>" >
-		<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('alepo-systemconfiguration-form');">
-		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
+		<button type="submit" class="save-button"><i class="fa-solid fa-pencil btn-icon"></i><liferay-ui:message key="UPDATE"/>
+		</button>
+		<button type="reset" class="reset-button" onclick="resetForm('alepo-systemconfiguration-form');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+		</button> 
+		<button type="button" class="cancel-button" onclick="closePopup();"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+		</button>
 		<%}else if (mode.equals("clone")){%>
-		<input type="submit" class="save-button" value="<liferay-ui:message key="CLONE"/>" >
-		<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('alepo-systemconfiguration-form');">
-		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
+			<button type="submit" class="save-button"><i class="fa-solid fa-clone btn-icon"></i><liferay-ui:message key="CLONE"/>
+			</button>
+			<button type="reset" class="reset-button" onclick="resetForm('alepo-systemconfiguration-form');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+			</button> 
+			<button type="button" class="cancel-button" onclick="closePopup();"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+			</button>
 		<div class="d-flex flex-row mr-auto ml-4">
             <font>Note: Please select different Sub System Id to Clone.</font>
         </div>

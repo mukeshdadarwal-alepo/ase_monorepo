@@ -62,12 +62,15 @@ PortletURL renderEdit = PortletURLFactoryUtil.create(request, themeDisplay.getPo
                </div>
            </alepo-core:div>
            <div class="actions alepo-card-footer p-3 mx-2">
-               <input class="save-button" type="submit" value="<liferay-ui:message key="SAVE" />" onclick="copyServerNodeIp('<%=mode%>_alepo-servernodes-fm')">
-               <input class="reset-button" type="reset" value="<liferay-ui:message key="RESET" />" onclick="resetForm('<%=mode%>_alepo-servernodes-fm');">
-               <input type="hidden" name="<portlet:namespace/>uniqueCheckColumns" value="serverIp,serverName">
-               <% if(mode.equals("edit")) { %>
-               <input id="cancel-button" type="button" value="Cancel" onClick="Liferay.Popup.close(this)">
-               <%} %>
+            <button class="save-button" type="submit" onclick="copyServerNodeIp('<%=mode%>_alepo-servernodes-fm')"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
+            </button>
+            <button class="reset-button" type="reset" onclick="resetForm('<%=mode%>_alepo-servernodes-fm');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+            </button>
+            <input type="hidden" name="<portlet:namespace/>uniqueCheckColumns" value="serverIp,serverName">
+            <% if(mode.equals("edit")) { %>
+            <button id="cancel-button" type="button" onClick="Liferay.Popup.close(this)"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+            </button>
+              <%} %>
            </div>
    </form>
 </alepo-core:div>
