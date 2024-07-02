@@ -1350,14 +1350,14 @@ function renderStringUrl(){
         <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
             <c:choose>
                 <c:when test="${param.CMD == 'form'}">
-					<alepo-core:submit id="save-button" languageKey="Save" onClick="return validateTitles()" dependson="save" iconClass="fa-solid fa-plus btn-icon" />
+					<alepo-core:submit id="save-button" languageKey="Save" onClick="return validateTitles()" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon" />
                    <button type="reset" name="reset-button" id="reset-button">
                      <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
                    </button>
                    <alepo-core:button id="cancel-button" onclick="renderStringUrl();" languageKey="Cancel" dependson="cancel" iconClass="fa-solid fa-xmark btn-outline-icon" />
                 </c:when>
                 <c:when test="${param.CMD == 'edit'}">
-                    <alepo-core:submit id="update-button" onClick="return validateTitles()" languageKey="UPDATE" dependson="update" iconClass="fa-solid fa-plus btn-icon" />
+                    <alepo-core:submit id="update-button" onClick="return validateTitles()" languageKey="UPDATE" dependson="update" iconClass="fa-solid fa-pencil btn-icon" />
                     <button type="reset" name="reset-button" id="reset-button">
                       <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
                     </button>

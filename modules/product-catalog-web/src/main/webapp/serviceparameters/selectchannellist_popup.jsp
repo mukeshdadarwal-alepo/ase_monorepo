@@ -916,8 +916,8 @@ input[type="number"]{
 		</div>
 		<br>
 		<div id="selectChannelsActions" class="actions">	
-			<alepo-core:button class="add-button" languageKey="ADD"  onclick="setMultipleChannels();"/>
-			<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Liferay.Popup.close(this);"/>
+			<alepo-core:button class="add-button" languageKey="ADD" iconClass="fa-solid fa-plus btn-icon"  onclick="setMultipleChannels();"/>
+			<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Liferay.Popup.close(this);"/>
 		</div>		
 		<br>
 	</fieldset>

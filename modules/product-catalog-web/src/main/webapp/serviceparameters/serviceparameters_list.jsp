@@ -187,7 +187,7 @@ $(document).ready(function() {
 	<actionHTML>
 		<input type="hidden" id="serviceIndex" value="<%=serviceIndex%>"/>
 		
-		<alepo-core:button id="add-button" class="float-right" languageKey="SERVICE_PARAMETER_ADD_BUTTON" onClick="addServiceIndex()" dependson="addServiceParameter"/>
+		<alepo-core:button id="add-button" iconClass="fa-solid fa-plus btn-icon" class="float-right" languageKey="SERVICE_PARAMETER_ADD_BUTTON" onClick="addServiceIndex()" dependson="addServiceParameter"/>
 			
 	</actionHTML>
 		<searchColumnCriterias columnName="table.serviceparameters.serviceParameterIndex">

@@ -87,11 +87,11 @@
 </fieldset>			
 <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 <%	if(request.getParameter("mode") == null) { %>
-		<alepo-core:submit id="contractfee-add" class="save-button" languageKey="SAVE" onclick="return validateOptionContractFee();" />
+		<alepo-core:submit id="contractfee-add" class="save-button" languageKey="SAVE"  iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return validateOptionContractFee();" />
 <%	} else {  %>		
-		<alepo-core:submit id="contractfee-add" class="save-button" languageKey="UPDATE" onclick="return validateOptionContractFee();" /> 
+		<alepo-core:submit id="contractfee-add" class="save-button" languageKey="UPDATE" iconClass="fa-solid fa-pencil btn-icon" onclick="return validateOptionContractFee();" /> 
 <%	}	%>	 
-	<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Close()"/>
+	<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Close()"/>
 </alepo-core:div>
 <script type="text/javascript">
 	function Close()

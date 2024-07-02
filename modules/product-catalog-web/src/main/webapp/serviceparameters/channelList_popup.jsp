@@ -94,8 +94,12 @@
     <br>
     <hr>
     <br>
-    <input id="search-button" class="search-button" type="submit" value="Search" onclick="doSearch(opcchannels,'searchpcChannels');">
-    <input class="reset-button" type="button" value="Reset" onClick="resetClicked();">
+	<button id="search-button" class="search-button" type="submit" onclick="doSearch(opcchannels,'searchpcChannels');">
+		<i class="fa-solid fa-magnifying-glass btn-icon"></i><liferay-ui:message key="SEARCH" />
+	</button>
+	<button class="reset-button" type="button" onClick="resetClicked();">
+		<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+	</button>
 </form>
 <table class="display" id="pcChannelTable" >
 	<thead>

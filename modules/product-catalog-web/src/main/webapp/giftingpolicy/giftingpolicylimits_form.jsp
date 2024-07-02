@@ -136,7 +136,7 @@
 	
         <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
             <%if(recordId == 0L){%>
-				<alepo-core:submit id="save-button" languageKey="SAVE"  dependson="save" iconClass="fa-solid fa-plus btn-icon"/>
+				<alepo-core:submit id="save-button" languageKey="SAVE"  dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
            <button type="button" id="reset-button" onclick="resetForm('alepo-giftingpolicylimit-fm');">
                <i class="fa-solid fa- fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
            </button>

@@ -717,12 +717,14 @@ function setDefaultValue(defaultValue,eleID){
       
       <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 	<%if(serviceParameterIndex==0){ %>
-		<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" onclick="setActionLinkAndValdiationText();" dependson="saveServiceParameter"/>
-		<input type="reset" class="reset-button" value="<alepo-core:message key="RESET"/>">
+		<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" iconClass="fa-solid fa-plus btn-icon" onclick="setActionLinkAndValdiationText();" dependson="saveServiceParameter"/>
+		<button type="reset" class="reset-button">
+         <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET"/>
+     </button>
 	<%}else{ %>
-		<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" onclick="setActionLinkAndValdiationText();" dependson="updateServiceParameter"/>
+		<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="setActionLinkAndValdiationText();" dependson="updateServiceParameter"/>
 	<%} %>
-		<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Liferay.Popup.close(this);"/>
+		<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Liferay.Popup.close(this);"/>
 	</alepo-core:div>
 	
    </form>

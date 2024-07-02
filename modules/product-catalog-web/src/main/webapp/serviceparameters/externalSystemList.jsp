@@ -46,4 +46,5 @@
 		
 </alepo-datatable:datatable>
 <br>
-<input type="button" class="cancel-button" id="cancel-button-ext" value="<liferay-ui:message key="CANCEL"/>" onclick="closePopup('listsPopup');">
+<button type="button" class="cancel-button"  id="cancel-button-ext" onclick="closePopup('listsPopup');"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+</button>

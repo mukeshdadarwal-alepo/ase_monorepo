@@ -155,10 +155,11 @@
 	addVisible="false">
 	<actionHTML>
 		
-		<alepo-core:button id="add-button" class="float-right" languageKey="SERVICECOST_ADD_SERVICESCOST" onClick="javascript:addNameToUrl();" dependson="addServiceOptions"/>
-		<input id="delete-button2" type="Button" class="delete-button"
-			value="<liferay-ui:message key="SERVICECOST_DELETE_SERVICESCOST"/>"
-			onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableServicesCost,'oTableServicesCost-list','','json');"  style="display: none;"/>
+		<alepo-core:button id="add-button" class="float-right" iconClass="fa-solid fa-plus btn-icon" languageKey="SERVICECOST_ADD_SERVICESCOST" onClick="javascript:addNameToUrl();" dependson="addServiceOptions"/>
+		<button id="delete-button2" type="button" class="delete-button" 
+        onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableServicesCost,'oTableServicesCost-list','','json');" 
+        style="display: none;"><i class="fa-regular fa-trash-can btn-icon"></i> <liferay-ui:message key="SERVICECOST_DELETE_SERVICESCOST"/>
+        </button>
 		
 	</actionHTML>
 	

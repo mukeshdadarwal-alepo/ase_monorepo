@@ -121,7 +121,7 @@
 			</alepo-core:div>
 			</alepo-core:div>
 		<div class="actions alepo-card-footer p-3 mx-2">
-			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="save" iconClass="fa-solid fa-plus btn-icon" />
+			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="save" iconClass="fa-solid fa-pencil btn-icon" />
             <button type="reset" id="reset-button">
               <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
             </button>

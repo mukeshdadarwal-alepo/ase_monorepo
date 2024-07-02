@@ -53,8 +53,8 @@ function onSuccessExecute(data)
 		</alepo-core:div>
 	</alepo-core:div>
 	<alepo-core:div class="actions alepo-card-footer pt-3 mr-0 pr-0">
-		<alepo-core:submit class="save-button" languageKey="SAVE"  dependson="save"/>
-		<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Liferay.Popup.close(this);"/>
+		<alepo-core:submit class="save-button" languageKey="SAVE" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="save"/>
+		<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Liferay.Popup.close(this);"/>
 	</alepo-core:div>
 </form>
 </alepo-core:div>

@@ -89,7 +89,7 @@
     </fnrender>	
 	
 	<actionHTML>
-		<alepo-core:button  id="add-button" class="float-right" languageKey="SERVICES_ADD_SERVICES" onClick="openAddServicePage()" dependson="add"/> 
+		<alepo-core:button  id="add-button" class="float-right" languageKey="SERVICES_ADD_SERVICES" iconClass="fa-solid fa-plus btn-icon" onClick="openAddServicePage()" dependson="add"/> 
 	</actionHTML>
 	
 </alepo-datatable:datatable>	

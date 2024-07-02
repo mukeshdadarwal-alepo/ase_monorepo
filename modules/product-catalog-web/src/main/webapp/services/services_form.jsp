@@ -307,9 +307,10 @@
 					   </div>
 					   </fieldset>
 				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-					<alepo-core:submit class="save-button" languageKey="SAVE" onclick="return convertCommand();" dependson="save"/>
-					<input class="reset-button" type="reset" value='<alepo-core:message key="RESET" />'>
-					<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Close()"/>
+					<alepo-core:submit class="save-button" languageKey="SAVE" onclick="return convertCommand();" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="save"/>
+					<button type="reset" class="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET"/>
+					</button>
+					<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Close()"/>
 				 </alepo-core:div>	
 			</div>
 			</alepo-core:div>

@@ -97,7 +97,7 @@
     	<%if(clone.equalsIgnoreCase("clone")){%>	
 			<alepo-core:submit id="clone-button" class="save-button" languageKey="CLONE"  iconClass="fa-solid fa-clone btn-icon" onclick="return clone();" dependson="save-button"/>
 		<%}else{%>
-			<alepo-core:submit id="save-button"  languageKey="SAVE" onclick="return updateClick();" iconClass="fa-solid fa-plus btn-icon" dependson="save-button"/>
+			<alepo-core:submit id="save-button"  languageKey="SAVE" onclick="return updateClick();" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="save-button"/>
       	<%}%>
 			<button type="reset" id="reset-button">
               <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
