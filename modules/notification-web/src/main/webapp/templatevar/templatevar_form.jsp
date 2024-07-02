@@ -72,7 +72,11 @@
 	<br/>
 	<hr/>
 	<br/>
-	<input type="submit" value="Save" />	
-	<input id="reset-button" type="reset" value="Reset" onClick="resetTemplateForm()">	
+	<button type="submit">
+		<i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE"/>
+	</button>
+	<button id="reset-button" type="reset" onClick="resetTemplateForm()">
+		<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+	</button>
 			
 </form>
