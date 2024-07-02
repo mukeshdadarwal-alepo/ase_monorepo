@@ -61,6 +61,6 @@ addConfig.setParameter("mvcPath", "/nodetypes/addconfig.jsp");
 		return "No"; 
 	</fnrender>
 	<actionHTML>
-        <alepo-core:button id="add-button" class="add-button float-right" languageKey="Add Configuration File" onClick="openAddButton();"/>
+        <alepo-core:button id="add-button" class="add-button float-right" iconClass="fa-solid fa-plus btn-icon" languageKey="Add Configuration File" onClick="openAddButton();"/>
     </actionHTML>
 </alepo-datatable:datatable>

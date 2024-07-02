@@ -48,7 +48,11 @@ items = ConfNodeTypeLocalServiceUtil.dynamicQuery(query);
 		<br/>
 		<hr/>
 		<br/>
-		<input id="search-button"  TYPE="submit" value="Search" onclick="oTableConfnodes.fnDraw(true); return false;"/>
-		<input id="reset-button" TYPE="Reset"	value="Reset" onclick="resetForm('searchconfnodetypes'); oTableConfnodes.fnDraw(true);"/>
+		<button id="search-button" type="submit" onclick="oTableConfnodes.fnDraw(true); return false;"><i class="fa-solid fa-search btn-icon"></i> 
+	    <liferay-ui:message key="SEARCH"/>
+		</button>
+		<button id="reset-button" type="reset" onclick="resetForm('searchconfnodetypes'); oTableConfnodes.fnDraw(true);"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> 
+			<liferay-ui:message key="RESET"/>
+		</button>
 	</form>
 </div>
