@@ -237,8 +237,7 @@
 								<label><liferay-ui:message key="RUN_SCHEDULE"/><%=getRequiredFont("runSchedule")%></label>
 							<td>
 								<input type="text" name="<portlet:namespace/>runSchedule" size="20" class="<%=getRequiredClass("runSchedule")%>" <%=getDisabled("runSchedule")%> value="<%=emailRule.getRunSchedule()%>"> 
-								<button  type="button" onclick='viewBuildPopup(); return false;'></button><liferay-ui:message key="BUILD" />
-								</button>
+								<button  type="button" onclick='viewBuildPopup(); return false;'><liferay-ui:message key="BUILD" /></button>
 							</td>
 						</tr>
 						<tr>
