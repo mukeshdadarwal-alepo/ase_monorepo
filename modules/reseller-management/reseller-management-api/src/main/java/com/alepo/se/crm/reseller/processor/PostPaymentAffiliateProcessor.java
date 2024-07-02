@@ -26,20 +26,61 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.text.DecimalFormat;
 
 
+/**
+ * Handles the processing of post-payment affiliate requests.
+ *
+ * This class is responsible for processing requests related to affiliates after payments
+ * have been made. It extends RequestProcessorAbstract to inherit common request
+ * processing capabilities and implements specific logic for post-payment affiliate
+ * operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class PostPaymentAffiliateProcessor extends RequestProcessorAbstract
 {
 
     private static Log logger = LogFactoryUtil.getLog(PostPaymentAffiliateProcessor.class);
+    /**
+     * Decimal format instance for currency formatting. This field holds a DecimalFormat
+     * initialized with the currency format specified in the application configuration,
+     * which is used for formatting currency values consistently throughout the
+     * application.
+     *
+     * @AIGeneratedComment.
+     */
     protected DecimalFormat df = new DecimalFormat(ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf").get("currencyFormat"));
 
 
+    /**
+     * Constructor for PostPaymentAffiliateProcessor. Initializes the processor for
+     * handling post-payment affiliate operations. It may throw an AlepoCustomException if
+     * an error occurs during initialization.
+     *
+     * @throws AlepoCustomException if initialization fails.
+     *
+     * @AIGeneratedComment.
+     */
     public PostPaymentAffiliateProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and returns a response. This method takes a
+     * DelegateContext object containing request data and delegates the processing to the
+     * appropriate method based on the request type. It then constructs and returns a
+     * DelegateResponse object containing the outcome of the request processing.
+     *
+     * @param ctx The context of the delegate request containing input data.
+     * @return A DelegateResponse object representing the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {

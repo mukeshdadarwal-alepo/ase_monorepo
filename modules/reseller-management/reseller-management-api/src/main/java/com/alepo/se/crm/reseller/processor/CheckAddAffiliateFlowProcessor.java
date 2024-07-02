@@ -13,6 +13,18 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
+/**
+ * The CheckAddAffiliateFlowProcessor class extends RequestProcessorAbstract to process
+ * affiliate addition requests.
+ *
+ * This class is responsible for handling the business logic associated with the addition
+ * of new affiliates. It may include validation of affiliate data, ensuring compliance
+ * with business rules, and coordination with other systems or databases.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class CheckAddAffiliateFlowProcessor extends RequestProcessorAbstract
 {
@@ -20,12 +32,35 @@ public class CheckAddAffiliateFlowProcessor extends RequestProcessorAbstract
     private static Log logger = LogFactoryUtil.getLog(CheckAddAffiliateFlowProcessor.class);
 
 
+    /**
+     * Constructor for CheckAddAffiliateFlowProcessor.
+     *
+     * Initializes a new instance of the CheckAddAffiliateFlowProcessor class. This
+     * constructor may throw an exception if an initialization failure occurs.
+     *
+     * @throws Exception if there is a problem during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public CheckAddAffiliateFlowProcessor() throws Exception
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the delegate request using the provided context.
+     *
+     * This method uses the DelegateContext to perform specific business logic and returns
+     * a DelegateResponse that encapsulates the result of the request processing. The
+     * actual processing details are determined by the implementation of this method.
+     *
+     * @param ctx The context of the delegate request, containing necessary information
+     *            for processing.
+     * @return The response resulting from the processing of the delegate request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {

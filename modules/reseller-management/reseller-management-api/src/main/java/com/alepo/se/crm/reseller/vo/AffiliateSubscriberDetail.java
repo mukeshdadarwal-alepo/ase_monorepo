@@ -1,191 +1,112 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.reseller.vo;
 
 import java.util.Date;
 
 
 /**
- * The Class AffiliateSubscriberDetail.
+ * Represents the detailed information of an affiliate subscriber. This class provides
+ * accessors and mutators for subscriber properties such as first name and user index.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class AffiliateSubscriberDetail
 {
 
-    /** The _user index. */
     private Long _userIndex;
-    /** The _first name. */
     private String _firstName;
-    /** The _middle name. */
     private String _middleName;
-    /** The _last name. */
     private String _lastName;
-    /** The _company. */
     private String _company;
-    /** The _address1. */
     private String _address1;
-    /** The _address2. */
     private String _address2;
-    /** The _city. */
     private String _city;
-    /** The _state. */
     private String _state;
-    /** The _country. */
     private String _country;
-    /** The _zip. */
     private String _zip;
-    /** The _phone home. */
     private String _phoneHome;
-    /** The _phone work. */
     private String _phoneWork;
-    /** The _phone fax. */
     private String _phoneFax;
-    /** The _email. */
     private String _email;
-    /** The _create date. */
     private Date _createDate;
-    /** The _last modify. */
     private Date _lastModify;
-    /** The _new user. */
     private Integer _newUser;
-    /** The _last charge. */
     private float _lastCharge;
-    /** The _total charge. */
     private float _totalCharge;
-    /** The _tax type. */
     private int _taxType;
-    /** The _credit card type. */
     private int _creditCardType;
-    /** The _encrypted credit card number. */
     private String _encryptedCreditCardNumber;
-    /** The _cc encryption method. */
     private int _ccEncryptionMethod;
-    /** The _credit expiration. */
     private int _creditExpiration;
-    /** The _credit holder name. */
     private String _creditHolderName;
-    /** The _credit holder address. */
     private String _creditHolderAddress;
-    /** The _credit holder city. */
     private String _creditHolderCity;
-    /** The _credit holder state. */
     private String _creditHolderState;
-    /** The _credit holder country. */
     private String _creditHolderCountry;
-    /** The _credit holder city zip. */
     private String _creditHolderCityZip;
-    /** The _custom info1. */
     private String _customInfo1;
-    /** The _custom info2. */
     private String _customInfo2;
-    /** The _custom info3. */
     private String _customInfo3;
-    /** The _custom info4. */
     private String _customInfo4;
-    /** The _custom info5. */
     private String _customInfo5;
-    /** The _custom info6. */
     private String _customInfo6;
-    /** The _custom info7. */
     private String _customInfo7;
-    /** The _custom info8. */
     private String _customInfo8;
-    /** The _custom info9. */
     private String _customInfo9;
-    /** The _custom info10. */
     private String _customInfo10;
-    /** The _custom info11. */
     private String _customInfo11;
-    /** The _custom info12. */
     private String _customInfo12;
-    /** The _custom info13. */
     private String _customInfo13;
-    /** The _custom info14. */
     private String _customInfo14;
-    /** The _custom info15. */
     private String _customInfo15;
-    /** The _custom info16. */
     private String _customInfo16;
-    /** The _custom info17. */
     private String _customInfo17;
-    /** The _custom info18. */
     private String _customInfo18;
-    /** The _custom info19. */
     private String _customInfo19;
-    /** The _custom info20. */
     private String _customInfo20;
-    /** The _custom info21. */
     private String _customInfo21;
-    /** The _custom info22. */
     private String _customInfo22;
-    /** The _custom info23. */
     private String _customInfo23;
-    /** The _custom info24. */
     private String _customInfo24;
-    /** The _custom info25. */
     private String _customInfo25;
-    /** The _custom info26. */
     private String _customInfo26;
-    /** The _custom info27. */
     private String _customInfo27;
-    /** The _custom info28. */
     private String _customInfo28;
-    /** The _custom info29. */
     private String _customInfo29;
-    /** The _custom info30. */
     private String _customInfo30;
-    /** The _comments. */
     private String _comments;
-    /** The _on expire action. */
     private int _onExpireAction;
-    /** The _new user bill. */
     private int _newUserBill;
-    /** The _mbr user index. */
     private int _mbrUserIndex;
-    /** The _is mbr. */
     private boolean _isMbr;
-    /** The _affiliate index. */
     private int _affiliateIndex;
-    /** The _payment method. */
     private int _paymentMethod;
-    /** The _bank name. */
     private String _bankName;
-    /** The _bank address. */
     private String _bankAddress;
-    /** The _bank account name. */
     private String _bankAccountName;
-    /** The _bank account number. */
     private String _bankAccountNumber;
-    /** The _transfer currency type. */
     private String _transferCurrencyType;
-    /** The _new product index. */
     private int _newProductIndex;
-    /** The _language. */
     private String _language;
-    /** The _preferred currency. */
     private String _preferredCurrency;
-    /** The _user category. */
     private String _userCategory;
-    /** The _user identification no. */
     private String _userIdentificationNo;
-    /** The _mobile. */
     private String _mobile;
-    /** The _security question. */
     private String _securityQuestion;
-    /** The _security answer. */
     private String _securityAnswer;
-    /** The _fax home. */
     private String _faxHome;
-    /** The _salutation. */
     private String _salutation;
-    /** The _date of birth. */
     private Date _dateOfBirth;
 
 
     /**
-     * Gets the _user index.
+     * Retrieves the user index of the affiliate subscriber. The user index is a unique
+     * identifier used to reference the subscriber.
      *
-     * @return the _user index
+     * @return The user index of the affiliate subscriber.
+     *
+     * @AIGeneratedComment.
      */
     public Long get_userIndex()
     {
@@ -194,9 +115,12 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _user index.
+     * Sets the user index for the affiliate subscriber. The user index is a unique
+     * identifier for the subscriber within the system.
      *
-     * @param _userIndex the new _user index
+     * @param _userIndex The user index to set for the affiliate subscriber.
+     *
+     * @AIGeneratedComment.
      */
     public void set_userIndex(Long _userIndex)
     {
@@ -205,9 +129,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _first name.
+     * Retrieves the first name of the affiliate subscriber.
      *
-     * @return the _first name
+     * @return The first name of the affiliate subscriber.
+     *
+     * @AIGeneratedComment.
      */
     public String get_firstName()
     {
@@ -216,9 +142,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _first name.
+     * Sets the first name of the affiliate subscriber.
      *
-     * @param _firstName the new _first name
+     * @param _firstName The first name to set for the affiliate subscriber.
+     *
+     * @AIGeneratedComment.
      */
     public void set_firstName(String _firstName)
     {
@@ -227,9 +155,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _middle name.
+     * Retrieves the middle name of an individual.
      *
-     * @return the _middle name
+     * @return The middle name of the individual.
+     *
+     * @AIGeneratedComment.
      */
     public String get_middleName()
     {
@@ -238,9 +168,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _middle name.
+     * Sets the middle name of an individual.
      *
-     * @param _middleName the new _middle name
+     * @param _middleName The middle name to set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_middleName(String _middleName)
     {
@@ -249,9 +181,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _last name.
+     * Retrieves the last name of an individual.
      *
-     * @return the _last name
+     * @return The last name of the individual.
+     *
+     * @AIGeneratedComment.
      */
     public String get_lastName()
     {
@@ -260,9 +194,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _last name.
+     * Sets the last name of an individual.
      *
-     * @param _lastName the new _last name
+     * @param _lastName The last name to set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_lastName(String _lastName)
     {
@@ -271,9 +207,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _company.
+     * Retrieves the company name associated with an entity.
      *
-     * @return the _company
+     * @return The company name of the entity.
+     *
+     * @AIGeneratedComment.
      */
     public String get_company()
     {
@@ -282,9 +220,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _company.
+     * Sets the company name associated with an entity.
      *
-     * @param _company the new _company
+     * @param _company The company name to set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_company(String _company)
     {
@@ -293,9 +233,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _address1.
+     * Retrieves the primary address of an entity.
      *
-     * @return the _address1
+     * @return The primary address of the entity.
+     *
+     * @AIGeneratedComment.
      */
     public String get_address1()
     {
@@ -304,9 +246,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _address1.
+     * Sets the primary address for an entity.
      *
-     * @param _address1 the new _address1
+     * @param _address1 The primary address to set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_address1(String _address1)
     {
@@ -315,9 +259,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _address2.
+     * Retrieves the secondary address of an entity.
      *
-     * @return the _address2
+     * @return The secondary address of the entity.
+     *
+     * @AIGeneratedComment.
      */
     public String get_address2()
     {
@@ -326,9 +272,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _address2.
+     * Sets the secondary address for an entity.
      *
-     * @param _address2 the new _address2
+     * @param _address2 The secondary address to set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_address2(String _address2)
     {
@@ -337,9 +285,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _city.
+     * Retrieves the city of the current user's address.
      *
-     * @return the _city
+     * @return The city.
+     *
+     * @AIGeneratedComment.
      */
     public String get_city()
     {
@@ -348,9 +298,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _city.
+     * Sets the city for the current user's address.
      *
-     * @param _city the new _city
+     * @param _city The city to set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_city(String _city)
     {
@@ -359,9 +311,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _state.
+     * Retrieves the state of the current user's address.
      *
-     * @return the _state
+     * @return The state.
+     *
+     * @AIGeneratedComment.
      */
     public String get_state()
     {
@@ -370,9 +324,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _state.
+     * Sets the state for the current user's address.
      *
-     * @param _state the new _state
+     * @param _state The state to set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_state(String _state)
     {
@@ -381,9 +337,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _country.
+     * Retrieves the country of the current user's address.
      *
-     * @return the _country
+     * @return The country.
+     *
+     * @AIGeneratedComment.
      */
     public String get_country()
     {
@@ -392,9 +350,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _country.
+     * Sets the country for the current user's address.
      *
-     * @param _country the new _country
+     * @param _country The country to set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_country(String _country)
     {
@@ -403,9 +363,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _zip.
+     * Retrieves the ZIP code associated with the current user's address.
      *
-     * @return the _zip
+     * @return The ZIP code.
+     *
+     * @AIGeneratedComment.
      */
     public String get_zip()
     {
@@ -414,9 +376,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _zip.
+     * Sets the ZIP code for the current user's address.
      *
-     * @param _zip the new _zip
+     * @param _zip The ZIP code to set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_zip(String _zip)
     {
@@ -425,9 +389,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _phone home.
+     * Retrieves the home phone number of the current user.
      *
-     * @return the _phone home
+     * @return The home phone number.
+     *
+     * @AIGeneratedComment.
      */
     public String get_phoneHome()
     {
@@ -436,9 +402,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _phone home.
+     * Sets the home phone number for the current user.
      *
-     * @param _phoneHome the new _phone home
+     * @param _phoneHome The home phone number to set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_phoneHome(String _phoneHome)
     {
@@ -447,9 +415,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _phone work.
+     * Retrieves the work phone number of an entity.
      *
-     * @return the _phone work
+     * @return The work phone number of the entity.
+     *
+     * @AIGeneratedComment.
      */
     public String get_phoneWork()
     {
@@ -458,9 +428,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _phone work.
+     * Sets the work phone number for an entity.
      *
-     * @param _phoneWork the new _phone work
+     * @param _phoneWork The work phone number to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_phoneWork(String _phoneWork)
     {
@@ -469,9 +441,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _phone fax.
+     * Retrieves the fax number of an entity.
      *
-     * @return the _phone fax
+     * @return The fax number of the entity.
+     *
+     * @AIGeneratedComment.
      */
     public String get_phoneFax()
     {
@@ -480,9 +454,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _phone fax.
+     * Sets the fax number for an entity.
      *
-     * @param _phoneFax the new _phone fax
+     * @param _phoneFax The fax number to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_phoneFax(String _phoneFax)
     {
@@ -491,9 +467,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _email.
+     * Retrieves the email address of an entity.
      *
-     * @return the _email
+     * @return The email address of the entity.
+     *
+     * @AIGeneratedComment.
      */
     public String get_email()
     {
@@ -502,9 +480,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _email.
+     * Sets the email address for an entity.
      *
-     * @param _email the new _email
+     * @param _email The email address to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_email(String _email)
     {
@@ -513,9 +493,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _create date.
+     * Retrieves the creation date of an entity.
      *
-     * @return the _create date
+     * @return The date the entity was created.
+     *
+     * @AIGeneratedComment.
      */
     public Date get_createDate()
     {
@@ -524,9 +506,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _create date.
+     * Sets the creation date of an entity.
      *
-     * @param _createDate the new _create date
+     * @param _createDate The date the entity was created.
+     *
+     * @AIGeneratedComment.
      */
     public void set_createDate(Date _createDate)
     {
@@ -535,9 +519,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _last modify.
+     * Retrieves the last modification date of an entity.
      *
-     * @return the _last modify
+     * @return The date of the last modification.
+     *
+     * @AIGeneratedComment.
      */
     public Date get_lastModify()
     {
@@ -546,9 +532,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _last modify.
+     * Sets the last modification date of an entity.
      *
-     * @param _lastModify the new _last modify
+     * @param _lastModify The date of the last modification.
+     *
+     * @AIGeneratedComment.
      */
     public void set_lastModify(Date _lastModify)
     {
@@ -557,9 +545,12 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _new user.
+     * Retrieves the status of the user as new or existing.
      *
-     * @return the _new user
+     * @return The Integer flag representing the new user status (e.g., 1 for new, 0 for
+     *         existing).
+     *
+     * @AIGeneratedComment.
      */
     public Integer get_newUser()
     {
@@ -568,9 +559,12 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _new user.
+     * Sets the status of the user as new or existing.
      *
-     * @param _newUser the new _new user
+     * @param _newUser The Integer flag representing the new user status (e.g., 1 for new,
+     *            0 for existing).
+     *
+     * @AIGeneratedComment.
      */
     public void set_newUser(Integer _newUser)
     {
@@ -579,9 +573,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _last charge.
+     * Retrieves the last charge amount that was applied to the user's account.
      *
-     * @return the _last charge
+     * @return The float value representing the last charge amount.
+     *
+     * @AIGeneratedComment.
      */
     public float get_lastCharge()
     {
@@ -590,9 +586,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _last charge.
+     * Sets the last charge amount that was applied to the user's account.
      *
-     * @param _lastCharge the new _last charge
+     * @param _lastCharge The float value representing the last charge amount.
+     *
+     * @AIGeneratedComment.
      */
     public void set_lastCharge(float _lastCharge)
     {
@@ -601,9 +599,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _total charge.
+     * Retrieves the total charge amount on the user's account.
      *
-     * @return the _total charge
+     * @return The float value representing the total charge amount.
+     *
+     * @AIGeneratedComment.
      */
     public float get_totalCharge()
     {
@@ -612,9 +612,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _total charge.
+     * Sets the total charge amount on the user's account.
      *
-     * @param _totalCharge the new _total charge
+     * @param _totalCharge The float value representing the total charge amount.
+     *
+     * @AIGeneratedComment.
      */
     public void set_totalCharge(float _totalCharge)
     {
@@ -623,9 +625,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _tax type.
+     * Retrieves the type of tax applicable to the user's transactions.
      *
-     * @return the _tax type
+     * @return The integer representing the tax type.
+     *
+     * @AIGeneratedComment.
      */
     public int get_taxType()
     {
@@ -634,9 +638,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _tax type.
+     * Sets the type of tax applicable to the user's transactions.
      *
-     * @param _taxType the new _tax type
+     * @param _taxType The integer representing the tax type.
+     *
+     * @AIGeneratedComment.
      */
     public void set_taxType(int _taxType)
     {
@@ -645,9 +651,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _credit card type.
+     * Retrieves the type of the credit card associated with the user account.
      *
-     * @return the _credit card type
+     * @return The integer representing the credit card type.
+     *
+     * @AIGeneratedComment.
      */
     public int get_creditCardType()
     {
@@ -656,9 +664,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _credit card type.
+     * Sets the type of the credit card associated with the user account.
      *
-     * @param _creditCardType the new _credit card type
+     * @param _creditCardType The integer representing the credit card type.
+     *
+     * @AIGeneratedComment.
      */
     public void set_creditCardType(int _creditCardType)
     {
@@ -667,9 +677,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _encrypted credit card number.
+     * Retrieves the encrypted credit card number.
      *
-     * @return the _encrypted credit card number
+     * @return The encrypted credit card number.
+     *
+     * @AIGeneratedComment.
      */
     public String get_encryptedCreditCardNumber()
     {
@@ -678,9 +690,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _encrypted credit card number.
+     * Sets the encrypted credit card number.
      *
-     * @param _encryptedCreditCardNumber the new _encrypted credit card number
+     * @param _encryptedCreditCardNumber The encrypted credit card number to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_encryptedCreditCardNumber(String _encryptedCreditCardNumber)
     {
@@ -689,9 +703,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _cc encryption method.
+     * Retrieves the encryption method used for credit card information.
      *
-     * @return the _cc encryption method
+     * @return The encryption method identifier.
+     *
+     * @AIGeneratedComment.
      */
     public int get_ccEncryptionMethod()
     {
@@ -700,9 +716,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _cc encryption method.
+     * Sets the encryption method used for credit card information.
      *
-     * @param _ccEncryptionMethod the new _cc encryption method
+     * @param _ccEncryptionMethod The encryption method identifier to be used.
+     *
+     * @AIGeneratedComment.
      */
     public void set_ccEncryptionMethod(int _ccEncryptionMethod)
     {
@@ -711,9 +729,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _credit expiration.
+     * Retrieves the credit expiration date.
      *
-     * @return the _credit expiration
+     * @return The expiration date of the credit.
+     *
+     * @AIGeneratedComment.
      */
     public int get_creditExpiration()
     {
@@ -722,9 +742,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _credit expiration.
+     * Sets the credit expiration date.
      *
-     * @param _creditExpiration the new _credit expiration
+     * @param _creditExpiration The new expiration date to be set for the credit.
+     *
+     * @AIGeneratedComment.
      */
     public void set_creditExpiration(int _creditExpiration)
     {
@@ -733,9 +755,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _credit holder name.
+     * Retrieves the credit holder's name.
      *
-     * @return the _credit holder name
+     * @return The name of the credit holder.
+     *
+     * @AIGeneratedComment.
      */
     public String get_creditHolderName()
     {
@@ -744,9 +768,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _credit holder name.
+     * Sets the credit holder's name.
      *
-     * @param _creditHolderName the new _credit holder name
+     * @param _creditHolderName The new name of the credit holder to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_creditHolderName(String _creditHolderName)
     {
@@ -755,9 +781,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _credit holder address.
+     * Retrieves the credit holder's address.
      *
-     * @return the _credit holder address
+     * @return The address of the credit holder.
+     *
+     * @AIGeneratedComment.
      */
     public String get_creditHolderAddress()
     {
@@ -766,9 +794,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _credit holder address.
+     * Sets the credit holder's address.
      *
-     * @param _creditHolderAddress the new _credit holder address
+     * @param _creditHolderAddress The new address of the credit holder to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_creditHolderAddress(String _creditHolderAddress)
     {
@@ -777,9 +807,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _credit holder city.
+     * Retrieves the credit holder's city.
      *
-     * @return the _credit holder city
+     * @return The city of the credit holder.
+     *
+     * @AIGeneratedComment.
      */
     public String get_creditHolderCity()
     {
@@ -788,9 +820,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _credit holder city.
+     * Sets the credit holder's city with the specified value.
      *
-     * @param _creditHolderCity the new _credit holder city
+     * @param _creditHolderCity The city to set for the credit holder.
+     *
+     * @AIGeneratedComment.
      */
     public void set_creditHolderCity(String _creditHolderCity)
     {
@@ -799,9 +833,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _credit holder state.
+     * Retrieves the credit holder's state.
      *
-     * @return the _credit holder state
+     * @return The state of the credit holder.
+     *
+     * @AIGeneratedComment.
      */
     public String get_creditHolderState()
     {
@@ -810,9 +846,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _credit holder state.
+     * Sets the credit holder's state with the specified value.
      *
-     * @param _creditHolderState the new _credit holder state
+     * @param _creditHolderState The state to set for the credit holder.
+     *
+     * @AIGeneratedComment.
      */
     public void set_creditHolderState(String _creditHolderState)
     {
@@ -821,9 +859,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _credit holder country.
+     * Retrieves the credit holder's country.
      *
-     * @return the _credit holder country
+     * @return The country of the credit holder.
+     *
+     * @AIGeneratedComment.
      */
     public String get_creditHolderCountry()
     {
@@ -832,9 +872,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _credit holder country.
+     * Sets the credit holder's country with the specified value.
      *
-     * @param _creditHolderCountry the new _credit holder country
+     * @param _creditHolderCountry The country to set for the credit holder.
+     *
+     * @AIGeneratedComment.
      */
     public void set_creditHolderCountry(String _creditHolderCountry)
     {
@@ -843,9 +885,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _credit holder city zip.
+     * Retrieves the credit holder's city zip code.
      *
-     * @return the _credit holder city zip
+     * @return The zip code of the credit holder's city.
+     *
+     * @AIGeneratedComment.
      */
     public String get_creditHolderCityZip()
     {
@@ -854,9 +898,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _credit holder city zip.
+     * Sets the credit holder's city zip code with the specified value.
      *
-     * @param _creditHolderCityZip the new _credit holder city zip
+     * @param _creditHolderCityZip The zip code to set for the credit holder's city.
+     *
+     * @AIGeneratedComment.
      */
     public void set_creditHolderCityZip(String _creditHolderCityZip)
     {
@@ -865,9 +911,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info1.
+     * Retrieves the value of custom information field 1.
      *
-     * @return the _custom info1
+     * @return The value of custom information field 1.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo1()
     {
@@ -876,9 +924,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info1.
+     * Sets the custom information field 1 with the specified value.
      *
-     * @param _customInfo1 the new _custom info1
+     * @param _customInfo1 The value to set for custom information field 1.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo1(String _customInfo1)
     {
@@ -887,9 +937,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info2.
+     * Retrieves the value of customInfo2.
      *
-     * @return the _custom info2
+     * @return The current value of customInfo2.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo2()
     {
@@ -898,9 +950,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info2.
+     * Sets the value of customInfo2.
      *
-     * @param _customInfo2 the new _custom info2
+     * @param _customInfo2 The new value to assign to customInfo2.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo2(String _customInfo2)
     {
@@ -909,9 +963,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info3.
+     * Retrieves the value of customInfo3.
      *
-     * @return the _custom info3
+     * @return The current value of customInfo3.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo3()
     {
@@ -920,9 +976,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info3.
+     * Sets the value of customInfo3.
      *
-     * @param _customInfo3 the new _custom info3
+     * @param _customInfo3 The new value to assign to customInfo3.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo3(String _customInfo3)
     {
@@ -931,9 +989,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info4.
+     * Retrieves the value of customInfo4.
      *
-     * @return the _custom info4
+     * @return The current value of customInfo4.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo4()
     {
@@ -942,9 +1002,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info4.
+     * Sets the value of customInfo4.
      *
-     * @param _customInfo4 the new _custom info4
+     * @param _customInfo4 The new value to assign to customInfo4.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo4(String _customInfo4)
     {
@@ -953,9 +1015,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info5.
+     * Retrieves the value of customInfo5.
      *
-     * @return the _custom info5
+     * @return The current value of customInfo5.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo5()
     {
@@ -964,9 +1028,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info5.
+     * Sets the value of customInfo5.
      *
-     * @param _customInfo5 the new _custom info5
+     * @param _customInfo5 The new value to assign to customInfo5.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo5(String _customInfo5)
     {
@@ -975,9 +1041,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info6.
+     * Retrieves the value of customInfo6.
      *
-     * @return the _custom info6
+     * @return The current value of customInfo6.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo6()
     {
@@ -986,9 +1054,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info6.
+     * Sets the value of customInfo6.
      *
-     * @param _customInfo6 the new _custom info6
+     * @param _customInfo6 The new value to assign to customInfo6.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo6(String _customInfo6)
     {
@@ -997,9 +1067,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info7.
+     * Retrieves the value of the customInfo7 property of the object.
      *
-     * @return the _custom info7
+     * @return The current value of the customInfo7 property.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo7()
     {
@@ -1008,9 +1080,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info7.
+     * Sets the customInfo7 property of the object.
      *
-     * @param _customInfo7 the new _custom info7
+     * @param _customInfo7 The new value to set for the customInfo7 property.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo7(String _customInfo7)
     {
@@ -1019,9 +1093,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info8.
+     * Retrieves the value of the customInfo8 property of the object.
      *
-     * @return the _custom info8
+     * @return The current value of the customInfo8 property.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo8()
     {
@@ -1030,9 +1106,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info8.
+     * Sets the customInfo8 property of the object.
      *
-     * @param _customInfo8 the new _custom info8
+     * @param _customInfo8 The new value to set for the customInfo8 property.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo8(String _customInfo8)
     {
@@ -1041,9 +1119,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info9.
+     * Retrieves the value of the customInfo9 property of the object.
      *
-     * @return the _custom info9
+     * @return The current value of the customInfo9 property.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo9()
     {
@@ -1052,9 +1132,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info9.
+     * Sets the customInfo9 property of the object.
      *
-     * @param _customInfo9 the new _custom info9
+     * @param _customInfo9 The new value to set for the customInfo9 property.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo9(String _customInfo9)
     {
@@ -1063,9 +1145,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info10.
+     * Retrieves the value of the customInfo10 property of the object.
      *
-     * @return the _custom info10
+     * @return The current value of the customInfo10 property.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo10()
     {
@@ -1074,9 +1158,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info10.
+     * Sets the customInfo10 property of the object.
      *
-     * @param _customInfo10 the new _custom info10
+     * @param _customInfo10 The new value to set for the customInfo10 property.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo10(String _customInfo10)
     {
@@ -1085,9 +1171,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info11.
+     * Retrieves the value of the customInfo11 property of the object.
      *
-     * @return the _custom info11
+     * @return The current value of the customInfo11 property.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo11()
     {
@@ -1096,9 +1184,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info11.
+     * Sets the customInfo11 property of the object.
      *
-     * @param _customInfo11 the new _custom info11
+     * @param _customInfo11 The new value to set for the customInfo11 property.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo11(String _customInfo11)
     {
@@ -1107,9 +1197,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info12.
+     * Retrieves the value of customInfo12 field.
      *
-     * @return the _custom info12
+     * @return The current value of the customInfo12 field.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo12()
     {
@@ -1118,9 +1210,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info12.
+     * Sets the value of customInfo12 field.
      *
-     * @param _customInfo12 the new _custom info12
+     * @param _customInfo12 The new value to assign to the customInfo12 field.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo12(String _customInfo12)
     {
@@ -1129,9 +1223,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info13.
+     * Retrieves the value of customInfo13 field.
      *
-     * @return the _custom info13
+     * @return The current value of the customInfo13 field.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo13()
     {
@@ -1140,9 +1236,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info13.
+     * Sets the value of customInfo13 field.
      *
-     * @param _customInfo13 the new _custom info13
+     * @param _customInfo13 The new value to assign to the customInfo13 field.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo13(String _customInfo13)
     {
@@ -1151,9 +1249,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info14.
+     * Retrieves the value of customInfo14 field.
      *
-     * @return the _custom info14
+     * @return The current value of the customInfo14 field.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo14()
     {
@@ -1162,9 +1262,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info14.
+     * Sets the value of customInfo14 field.
      *
-     * @param _customInfo14 the new _custom info14
+     * @param _customInfo14 The new value to assign to the customInfo14 field.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo14(String _customInfo14)
     {
@@ -1173,9 +1275,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info15.
+     * Retrieves the value of customInfo15 field.
      *
-     * @return the _custom info15
+     * @return The current value of the customInfo15 field.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo15()
     {
@@ -1184,9 +1288,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info15.
+     * Sets the value of customInfo15 field.
      *
-     * @param _customInfo15 the new _custom info15
+     * @param _customInfo15 The new value to assign to the customInfo15 field.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo15(String _customInfo15)
     {
@@ -1195,9 +1301,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info16.
+     * Retrieves the value of customInfo16 field.
      *
-     * @return the _custom info16
+     * @return The current value of the customInfo16 field.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo16()
     {
@@ -1206,9 +1314,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info16.
+     * Sets the value of customInfo16 field.
      *
-     * @param _customInfo16 the new _custom info16
+     * @param _customInfo16 The new value to assign to the customInfo16 field.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo16(String _customInfo16)
     {
@@ -1217,9 +1327,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info17.
+     * Retrieves the value of custom information field 17.
      *
-     * @return the _custom info17
+     * @return The current value of custom information field 17.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo17()
     {
@@ -1228,9 +1340,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info17.
+     * Sets the custom information field 17 with the provided value.
      *
-     * @param _customInfo17 the new _custom info17
+     * @param _customInfo17 The value to set for custom information field 17.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo17(String _customInfo17)
     {
@@ -1239,9 +1353,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info18.
+     * Retrieves the value of custom information field 18.
      *
-     * @return the _custom info18
+     * @return The current value of custom information field 18.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo18()
     {
@@ -1250,9 +1366,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info18.
+     * Sets the custom information field 18 with the provided value.
      *
-     * @param _customInfo18 the new _custom info18
+     * @param _customInfo18 The value to set for custom information field 18.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo18(String _customInfo18)
     {
@@ -1261,9 +1379,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info19.
+     * Retrieves the value of custom information field 19.
      *
-     * @return the _custom info19
+     * @return The current value of custom information field 19.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo19()
     {
@@ -1272,9 +1392,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info19.
+     * Sets the custom information field 19 with the provided value.
      *
-     * @param _customInfo19 the new _custom info19
+     * @param _customInfo19 The value to set for custom information field 19.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo19(String _customInfo19)
     {
@@ -1283,9 +1405,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info20.
+     * Retrieves the value of custom information field 20.
      *
-     * @return the _custom info20
+     * @return The current value of custom information field 20.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo20()
     {
@@ -1294,9 +1418,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info20.
+     * Sets the custom information field 20 with the provided value.
      *
-     * @param _customInfo20 the new _custom info20
+     * @param _customInfo20 The value to set for custom information field 20.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo20(String _customInfo20)
     {
@@ -1305,9 +1431,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info21.
+     * Retrieves the value of custom information field 21.
      *
-     * @return the _custom info21
+     * @return The current value of custom information field 21.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo21()
     {
@@ -1316,9 +1444,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info21.
+     * Sets the custom information field 21 with the provided value.
      *
-     * @param _customInfo21 the new _custom info21
+     * @param _customInfo21 The value to set for custom information field 21.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo21(String _customInfo21)
     {
@@ -1327,9 +1457,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info22.
+     * Retrieves the value of the custom information field 22.
      *
-     * @return the _custom info22
+     * @return The current value of the custom information field 22.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo22()
     {
@@ -1338,9 +1470,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info22.
+     * Sets the custom information field 22 with the provided value.
      *
-     * @param _customInfo22 the new _custom info22
+     * @param _customInfo22 The new value for the custom information field 22.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo22(String _customInfo22)
     {
@@ -1349,9 +1483,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info23.
+     * Retrieves the value of the custom information field 23.
      *
-     * @return the _custom info23
+     * @return The current value of the custom information field 23.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo23()
     {
@@ -1360,9 +1496,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info23.
+     * Sets the custom information field 23 with the provided value.
      *
-     * @param _customInfo23 the new _custom info23
+     * @param _customInfo23 The new value for the custom information field 23.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo23(String _customInfo23)
     {
@@ -1371,9 +1509,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info24.
+     * Retrieves the value of the custom information field 24.
      *
-     * @return the _custom info24
+     * @return The current value of the custom information field 24.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo24()
     {
@@ -1382,9 +1522,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info24.
+     * Sets the custom information field 24 with the provided value.
      *
-     * @param _customInfo24 the new _custom info24
+     * @param _customInfo24 The new value for the custom information field 24.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo24(String _customInfo24)
     {
@@ -1393,9 +1535,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info25.
+     * Retrieves the value of the custom information field 25.
      *
-     * @return the _custom info25
+     * @return The current value of the custom information field 25.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo25()
     {
@@ -1404,9 +1548,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info25.
+     * Sets the custom information field 25 with the provided value.
      *
-     * @param _customInfo25 the new _custom info25
+     * @param _customInfo25 The new value for the custom information field 25.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo25(String _customInfo25)
     {
@@ -1415,9 +1561,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info26.
+     * Retrieves the value of the custom information field 26.
      *
-     * @return the _custom info26
+     * @return The current value of the custom information field 26.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo26()
     {
@@ -1426,9 +1574,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info26.
+     * Sets the custom information field 26 with the provided value.
      *
-     * @param _customInfo26 the new _custom info26
+     * @param _customInfo26 The new value for the custom information field 26.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo26(String _customInfo26)
     {
@@ -1437,9 +1587,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info27.
+     * Retrieves the value of custom information field 27.
      *
-     * @return the _custom info27
+     * @return The value of custom information field 27.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo27()
     {
@@ -1448,9 +1600,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info27.
+     * Sets the custom information field 27.
      *
-     * @param _customInfo27 the new _custom info27
+     * @param _customInfo27 The custom information to be set for field 27.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo27(String _customInfo27)
     {
@@ -1459,9 +1613,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info28.
+     * Retrieves the value of custom information field 28.
      *
-     * @return the _custom info28
+     * @return The value of custom information field 28.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo28()
     {
@@ -1470,9 +1626,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info28.
+     * Sets the custom information field 28.
      *
-     * @param _customInfo28 the new _custom info28
+     * @param _customInfo28 The custom information to be set for field 28.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo28(String _customInfo28)
     {
@@ -1481,9 +1639,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info29.
+     * Retrieves the value of custom information field 29.
      *
-     * @return the _custom info29
+     * @return The value of custom information field 29.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo29()
     {
@@ -1492,9 +1652,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info29.
+     * Sets the custom information field 29.
      *
-     * @param _customInfo29 the new _custom info29
+     * @param _customInfo29 The custom information to be set for field 29.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo29(String _customInfo29)
     {
@@ -1503,9 +1665,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom info30.
+     * Retrieves the value of custom information field 30.
      *
-     * @return the _custom info30
+     * @return The value of custom information field 30.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customInfo30()
     {
@@ -1514,9 +1678,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom info30.
+     * Sets the custom information field 30.
      *
-     * @param _customInfo30 the new _custom info30
+     * @param _customInfo30 The custom information to be set for field 30.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customInfo30(String _customInfo30)
     {
@@ -1525,9 +1691,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _comments.
+     * Retrieves the comments associated with an object.
      *
-     * @return the _comments
+     * @return The current comments.
+     *
+     * @AIGeneratedComment.
      */
     public String get_comments()
     {
@@ -1536,9 +1704,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _comments.
+     * Sets the comments for an object.
      *
-     * @param _comments the new _comments
+     * @param _comments The comments to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_comments(String _comments)
     {
@@ -1547,9 +1717,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _on expire action.
+     * Retrieves the action to be taken upon expiration.
      *
-     * @return the _on expire action
+     * @return The current action code for expiration.
+     *
+     * @AIGeneratedComment.
      */
     public int get_onExpireAction()
     {
@@ -1558,9 +1730,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _on expire action.
+     * Sets the action to be taken upon expiration.
      *
-     * @param _onExpireAction the new _on expire action
+     * @param _onExpireAction The action code to be set for expiration.
+     *
+     * @AIGeneratedComment.
      */
     public void set_onExpireAction(int _onExpireAction)
     {
@@ -1569,9 +1743,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _new user bill.
+     * Retrieves the bill amount for a new user.
      *
-     * @return the _new user bill
+     * @return The current bill amount for a new user.
+     *
+     * @AIGeneratedComment.
      */
     public int get_newUserBill()
     {
@@ -1580,9 +1756,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _new user bill.
+     * Sets the bill amount for a new user.
      *
-     * @param _newUserBill the new _new user bill
+     * @param _newUserBill The bill amount to be set for a new user.
+     *
+     * @AIGeneratedComment.
      */
     public void set_newUserBill(int _newUserBill)
     {
@@ -1591,9 +1769,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _mbr user index.
+     * Retrieves the index of the member user.
      *
-     * @return the _mbr user index
+     * @return The current index of the member user.
+     *
+     * @AIGeneratedComment.
      */
     public int get_mbrUserIndex()
     {
@@ -1602,9 +1782,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _mbr user index.
+     * Sets the index of the member user.
      *
-     * @param _mbrUserIndex the new _mbr user index
+     * @param _mbrUserIndex The new index to be set for the member user.
+     *
+     * @AIGeneratedComment.
      */
     public void set_mbrUserIndex(int _mbrUserIndex)
     {
@@ -1613,9 +1795,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Checks if is _is mbr.
+     * Checks if the user is a member.
      *
-     * @return true, if is _is mbr
+     * @return True if the user is a member, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean is_isMbr()
     {
@@ -1624,9 +1808,12 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _is mbr.
+     * Sets the member status of the user.
      *
-     * @param _isMbr the new _is mbr
+     * @param _isMbr The member status to set; true if the user is a member, false
+     *            otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public void set_isMbr(boolean _isMbr)
     {
@@ -1635,9 +1822,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _affiliate index.
+     * Retrieves the index of the affiliate.
      *
-     * @return the _affiliate index
+     * @return The current index of the affiliate.
+     *
+     * @AIGeneratedComment.
      */
     public int get_affiliateIndex()
     {
@@ -1646,9 +1835,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _affiliate index.
+     * Sets the index of the affiliate.
      *
-     * @param _affiliateIndex the new _affiliate index
+     * @param _affiliateIndex The new index to be set for the affiliate.
+     *
+     * @AIGeneratedComment.
      */
     public void set_affiliateIndex(int _affiliateIndex)
     {
@@ -1657,9 +1848,12 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _payment method.
+     * Retrieves the payment method associated with the current instance. The payment
+     * method is typically represented by an integer code.
      *
-     * @return the _payment method
+     * @return The integer code representing the payment method.
+     *
+     * @AIGeneratedComment.
      */
     public int get_paymentMethod()
     {
@@ -1668,9 +1862,12 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _payment method.
+     * Sets the payment method for the current instance. The payment method is typically
+     * represented by an integer code.
      *
-     * @param _paymentMethod the new _payment method
+     * @param _paymentMethod The integer code representing the payment method to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_paymentMethod(int _paymentMethod)
     {
@@ -1679,9 +1876,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _bank name.
+     * Retrieves the name of the bank associated with the current instance.
      *
-     * @return the _bank name
+     * @return The name of the bank.
+     *
+     * @AIGeneratedComment.
      */
     public String get_bankName()
     {
@@ -1690,9 +1889,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _bank name.
+     * Sets the name of the bank for the current instance.
      *
-     * @param _bankName the new _bank name
+     * @param _bankName The name of the bank to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_bankName(String _bankName)
     {
@@ -1701,9 +1902,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _bank address.
+     * Retrieves the bank address associated with the current instance.
      *
-     * @return the _bank address
+     * @return The bank address.
+     *
+     * @AIGeneratedComment.
      */
     public String get_bankAddress()
     {
@@ -1712,9 +1915,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _bank address.
+     * Sets the bank address for the current instance.
      *
-     * @param _bankAddress the new _bank address
+     * @param _bankAddress The address of the bank to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_bankAddress(String _bankAddress)
     {
@@ -1723,9 +1928,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _bank account name.
+     * Retrieves the name associated with the bank account of the current instance.
      *
-     * @return the _bank account name
+     * @return The bank account name.
+     *
+     * @AIGeneratedComment.
      */
     public String get_bankAccountName()
     {
@@ -1734,9 +1941,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _bank account name.
+     * Sets the name associated with the bank account for the current instance.
      *
-     * @param _bankAccountName the new _bank account name
+     * @param _bankAccountName The name to be set for the bank account.
+     *
+     * @AIGeneratedComment.
      */
     public void set_bankAccountName(String _bankAccountName)
     {
@@ -1745,9 +1954,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _bank account number.
+     * Retrieves the bank account number associated with the current instance.
      *
-     * @return the _bank account number
+     * @return The bank account number.
+     *
+     * @AIGeneratedComment.
      */
     public String get_bankAccountNumber()
     {
@@ -1756,9 +1967,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _bank account number.
+     * Sets the bank account number for the current instance.
      *
-     * @param _bankAccountNumber the new _bank account number
+     * @param _bankAccountNumber The bank account number to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_bankAccountNumber(String _bankAccountNumber)
     {
@@ -1767,9 +1980,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _transfer currency type.
+     * Retrieves the type of currency used for transfers by the user.
      *
-     * @return the _transfer currency type
+     * @return The currency type used for transfers by the user.
+     *
+     * @AIGeneratedComment.
      */
     public String get_transferCurrencyType()
     {
@@ -1778,9 +1993,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _transfer currency type.
+     * Sets the type of currency used for transfers by the user.
      *
-     * @param _transferCurrencyType the new _transfer currency type
+     * @param _transferCurrencyType The currency type to be set for transfers.
+     *
+     * @AIGeneratedComment.
      */
     public void set_transferCurrencyType(String _transferCurrencyType)
     {
@@ -1789,9 +2006,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _new product index.
+     * Retrieves the index of the new product for the user.
      *
-     * @return the _new product index
+     * @return The new product index of the user.
+     *
+     * @AIGeneratedComment.
      */
     public int get_newProductIndex()
     {
@@ -1800,9 +2019,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _new product index.
+     * Sets the index of the new product for the user.
      *
-     * @param _newProductIndex the new _new product index
+     * @param _newProductIndex The new product index to be set for the user.
+     *
+     * @AIGeneratedComment.
      */
     public void set_newProductIndex(int _newProductIndex)
     {
@@ -1811,9 +2032,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _language.
+     * Retrieves the user's language preference.
      *
-     * @return the _language
+     * @return The language preference of the user.
+     *
+     * @AIGeneratedComment.
      */
     public String get_language()
     {
@@ -1822,9 +2045,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _language.
+     * Sets the user's language preference.
      *
-     * @param _language the new _language
+     * @param _language The language to be set as the user's preference.
+     *
+     * @AIGeneratedComment.
      */
     public void set_language(String _language)
     {
@@ -1833,9 +2058,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _preferred currency.
+     * Retrieves the user's preferred currency.
      *
-     * @return the _preferred currency
+     * @return The preferred currency of the user.
+     *
+     * @AIGeneratedComment.
      */
     public String get_preferredCurrency()
     {
@@ -1844,9 +2071,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _preferred currency.
+     * Sets the user's preferred currency.
      *
-     * @param _preferredCurrency the new _preferred currency
+     * @param _preferredCurrency The preferred currency to be set for the user.
+     *
+     * @AIGeneratedComment.
      */
     public void set_preferredCurrency(String _preferredCurrency)
     {
@@ -1855,9 +2084,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _user category.
+     * Retrieves the user's category.
      *
-     * @return the _user category
+     * @return The category of the user.
+     *
+     * @AIGeneratedComment.
      */
     public String get_userCategory()
     {
@@ -1866,9 +2097,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _user category.
+     * Sets the user's category.
      *
-     * @param _userCategory the new _user category
+     * @param _userCategory The category to be set for the user.
+     *
+     * @AIGeneratedComment.
      */
     public void set_userCategory(String _userCategory)
     {
@@ -1877,9 +2110,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _user identification no.
+     * Retrieves the user's identification number.
      *
-     * @return the _user identification no
+     * @return The identification number associated with the user.
+     *
+     * @AIGeneratedComment.
      */
     public String get_userIdentificationNo()
     {
@@ -1888,9 +2123,12 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _user identification no.
+     * Sets the identification number for the user, which could be a social security
+     * number or other form of ID.
      *
-     * @param _userIdentificationNo the new _user identification no
+     * @param _userIdentificationNo The user's identification number to set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_userIdentificationNo(String _userIdentificationNo)
     {
@@ -1899,9 +2137,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _mobile.
+     * Retrieves the mobile phone number of the user.
      *
-     * @return the _mobile
+     * @return The mobile phone number of the user.
+     *
+     * @AIGeneratedComment.
      */
     public String get_mobile()
     {
@@ -1910,9 +2150,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _mobile.
+     * Sets the mobile phone number for the user.
      *
-     * @param _mobile the new _mobile
+     * @param _mobile The mobile phone number to set for the user.
+     *
+     * @AIGeneratedComment.
      */
     public void set_mobile(String _mobile)
     {
@@ -1921,9 +2163,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _security question.
+     * Retrieves the user's security question which is used for account recovery.
      *
-     * @return the _security question
+     * @return The security question associated with the user's account.
+     *
+     * @AIGeneratedComment.
      */
     public String get_securityQuestion()
     {
@@ -1932,9 +2176,13 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _security question.
+     * Sets the user's security question which is used in conjunction with the security
+     * answer for account recovery.
      *
-     * @param _securityQuestion the new _security question
+     * @param _securityQuestion The security question to set for the user's account
+     *            recovery.
+     *
+     * @AIGeneratedComment.
      */
     public void set_securityQuestion(String _securityQuestion)
     {
@@ -1943,9 +2191,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _security answer.
+     * Retrieves the user's security answer used for account recovery.
      *
-     * @return the _security answer
+     * @return The security answer associated with the user's account.
+     *
+     * @AIGeneratedComment.
      */
     public String get_securityAnswer()
     {
@@ -1954,9 +2204,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _security answer.
+     * Sets the user's security answer for account recovery purposes.
      *
-     * @param _securityAnswer the new _security answer
+     * @param _securityAnswer The security answer to set for user account recovery.
+     *
+     * @AIGeneratedComment.
      */
     public void set_securityAnswer(String _securityAnswer)
     {
@@ -1965,9 +2217,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _fax home.
+     * Retrieves the fax number for the user's home.
      *
-     * @return the _fax home
+     * @return The home fax number of the user.
+     *
+     * @AIGeneratedComment.
      */
     public String get_faxHome()
     {
@@ -1976,9 +2230,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _fax home.
+     * Sets the fax number for the user's home.
      *
-     * @param _faxHome the new _fax home
+     * @param _faxHome The home fax number to set for the user.
+     *
+     * @AIGeneratedComment.
      */
     public void set_faxHome(String _faxHome)
     {
@@ -1987,9 +2243,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _salutation.
+     * Retrieves the salutation from the user profile.
      *
-     * @return the _salutation
+     * @return The salutation string of the user.
+     *
+     * @AIGeneratedComment.
      */
     public String get_salutation()
     {
@@ -1998,9 +2256,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _salutation.
+     * Sets the salutation for the user profile.
      *
-     * @param _salutation the new _salutation
+     * @param _salutation The salutation string to be set for the user.
+     *
+     * @AIGeneratedComment.
      */
     public void set_salutation(String _salutation)
     {
@@ -2009,9 +2269,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _date of birth.
+     * Retrieves the date of birth from the user profile.
      *
-     * @return the _date of birth
+     * @return The Date object representing the user's date of birth.
+     *
+     * @AIGeneratedComment.
      */
     public Date get_dateOfBirth()
     {
@@ -2020,9 +2282,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _date of birth.
+     * Sets the date of birth for the user profile.
      *
-     * @param _dateOfBirth the new _date of birth
+     * @param _dateOfBirth The Date object representing the user's date of birth.
+     *
+     * @AIGeneratedComment.
      */
     public void set_dateOfBirth(Date _dateOfBirth)
     {
@@ -2031,9 +2295,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _user fields update for.
+     * Gets the context or reason for which the user fields were last updated.
      *
-     * @return the _user fields update for
+     * @return The context or reason for the last update.
+     *
+     * @AIGeneratedComment.
      */
     public String get_userFieldsUpdateFor()
     {
@@ -2042,9 +2308,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _user fields update for.
+     * Sets the context or reason for updating the user fields.
      *
-     * @param _userFieldsUpdateFor the new _user fields update for
+     * @param _userFieldsUpdateFor The context or reason for the update.
+     *
+     * @AIGeneratedComment.
      */
     public void set_userFieldsUpdateFor(String _userFieldsUpdateFor)
     {
@@ -2053,9 +2321,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _lastselfcarelogin.
+     * Retrieves the timestamp of the last self-care login for the user.
      *
-     * @return the _lastselfcarelogin
+     * @return The Date object representing the last login time.
+     *
+     * @AIGeneratedComment.
      */
     public Date get_lastselfcarelogin()
     {
@@ -2064,9 +2334,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _lastselfcarelogin.
+     * Updates the timestamp of the last self-care login for the user.
      *
-     * @param _lastselfcarelogin the new _lastselfcarelogin
+     * @param _lastselfcarelogin The Date object representing the last login time.
+     *
+     * @AIGeneratedComment.
      */
     public void set_lastselfcarelogin(Date _lastselfcarelogin)
     {
@@ -2075,9 +2347,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _payment responsible.
+     * Retrieves the payment responsible identifier for the user account.
      *
-     * @return the _payment responsible
+     * @return The identifier of the payment responsible.
+     *
+     * @AIGeneratedComment.
      */
     public Integer get_paymentResponsible()
     {
@@ -2086,9 +2360,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _payment responsible.
+     * Sets the payment responsible identifier for the user account.
      *
-     * @param _paymentResponsible the new _payment responsible
+     * @param _paymentResponsible The identifier of the payment responsible.
+     *
+     * @AIGeneratedComment.
      */
     public void set_paymentResponsible(Integer _paymentResponsible)
     {
@@ -2097,9 +2373,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom date1.
+     * Retrieves the value of the customDate1 field.
      *
-     * @return the _custom date1
+     * @return The Date object representing the value of customDate1.
+     *
+     * @AIGeneratedComment.
      */
     public Date get_customDate1()
     {
@@ -2108,9 +2386,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom date1.
+     * Sets the value of the customDate1 field.
      *
-     * @param _customDate1 the new _custom date1
+     * @param _customDate1 The Date object to set as the value for customDate1.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customDate1(Date _customDate1)
     {
@@ -2119,9 +2399,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom date2.
+     * Retrieves the value of the customDate2 field.
      *
-     * @return the _custom date2
+     * @return The Date object representing the value of customDate2.
+     *
+     * @AIGeneratedComment.
      */
     public Date get_customDate2()
     {
@@ -2130,9 +2412,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom date2.
+     * Sets the value of the customDate2 field.
      *
-     * @param _customDate2 the new _custom date2
+     * @param _customDate2 The Date object to set as the value for customDate2.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customDate2(Date _customDate2)
     {
@@ -2141,9 +2425,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom date3.
+     * Retrieves the value of the customDate3 field.
      *
-     * @return the _custom date3
+     * @return The Date object representing the value of customDate3.
+     *
+     * @AIGeneratedComment.
      */
     public Date get_customDate3()
     {
@@ -2152,9 +2438,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom date3.
+     * Sets the value of the customDate3 field.
      *
-     * @param _customDate3 the new _custom date3
+     * @param _customDate3 The Date object to set as the value for customDate3.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customDate3(Date _customDate3)
     {
@@ -2163,9 +2451,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom date4.
+     * Retrieves the value of the customDate4 field.
      *
-     * @return the _custom date4
+     * @return The Date object representing the value of customDate4.
+     *
+     * @AIGeneratedComment.
      */
     public Date get_customDate4()
     {
@@ -2174,9 +2464,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom date4.
+     * Sets the value of the customDate4 field.
      *
-     * @param _customDate4 the new _custom date4
+     * @param _customDate4 The Date object to set as the value for customDate4.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customDate4(Date _customDate4)
     {
@@ -2185,9 +2477,11 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Gets the _custom date5.
+     * Retrieves the value of the customDate5 field.
      *
-     * @return the _custom date5
+     * @return The Date object representing the value of customDate5.
+     *
+     * @AIGeneratedComment.
      */
     public Date get_customDate5()
     {
@@ -2196,29 +2490,23 @@ public class AffiliateSubscriberDetail
 
 
     /**
-     * Sets the _custom date5.
+     * Sets the value of the customDate5 field.
      *
-     * @param _customDate5 the new _custom date5
+     * @param _customDate5 The Date object to set as the value for customDate5.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customDate5(Date _customDate5)
     {
         this._customDate5 = _customDate5;
     }
 
-    /** The _user fields update for. */
     private String _userFieldsUpdateFor;
-    /** The _lastselfcarelogin. */
     private Date _lastselfcarelogin;
-    /** The _payment responsible. */
     private Integer _paymentResponsible;
-    /** The _custom date1. */
     private Date _customDate1;
-    /** The _custom date2. */
     private Date _customDate2;
-    /** The _custom date3. */
     private Date _customDate3;
-    /** The _custom date4. */
     private Date _customDate4;
-    /** The _custom date5. */
     private Date _customDate5;
 }

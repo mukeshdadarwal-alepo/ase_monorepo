@@ -15,8 +15,14 @@ import org.aspectj.lang.annotation.SuppressAjWarnings;
 
 // TODO:CRM - Check if this advice is working for all the methods
 /**
- * The class AffiliateSubscriberAdvice maintains the cross cutting concerns of affiliate
- * subscribers, manages addition, removal and update of affiliate subscribers.
+ * Provides advice methods for cross-cutting concerns related to affiliate subscriber
+ * operations. This class contains methods that are applied around key join points such as
+ * adding, updating, or deleting an affiliate subscriber, to enforce additional logic like
+ * authorization, logging, or transaction management.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Aspect
 @SuppressAjWarnings("adviceDidNotMatch")
@@ -24,13 +30,14 @@ public class AffiliateSubscriberAdvice
 {
 
     /**
-     * Cross cutting concern to add a new subscriber affiliate.
+     * Adds a new affiliate subscriber to the system. The method is designed to be invoked
+     * around a pointcut for create operations, providing the opportunity for necessary
+     * preprocessing or postprocessing related to the addition of a new affiliate.
      *
-     * @param jp the jp
-     * @param affiliate the affiliate
-     * @param affiliateSubscriber the affiliate subscriber
-     * @param affiliateSubscriberDetail the affiliate subscriber detail
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param joinPoint The join point that encapsulates information about the advised
+     *            method call.
+     *
+     * @AIGeneratedComment.
      */
     @Before("execution(* com.alepo.se.crm.reseller.service.impl.AffiliatesLocalServiceImpl.createAffiliates(..))")
     public void addSubscriberAffiliate(JoinPoint joinPoint)
@@ -43,13 +50,15 @@ public class AffiliateSubscriberAdvice
 
 
     /**
-     * Cross cutting concern to update the affiliate subscriber.
+     * Updates an affiliate subscriber's information in the system. This method is called
+     * around the pointcut for update operations, allowing for additional processing
+     * before or after the main update logic.
      *
-     * @param jp the jp
-     * @param affiliate the affiliate
-     * @param affiliateSubscriber the affiliate subscriber
-     * @param affiliateSubscriberDetail the affiliate subscriber detail
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param joinPoint The join point encapsulating the context of the call.
+     * @throws AlepoRollBackException if an error occurs that requires a transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     @Before("execution(* com.alepo.se.crm.reseller.service.impl.AffiliatesLocalServiceImpl.updateAffiliates(..))")
     public void updateAffiliateSubscriber(JoinPoint joinPoint) throws AlepoRollBackException
@@ -62,14 +71,19 @@ public class AffiliateSubscriberAdvice
 
 
     /**
-     * Cross cutting concern to delete an affiliate subscriber.
+     * Deletes an affiliate subscriber from the system. This method is invoked around the
+     * pointcut defined for deletion operations to perform any necessary pre or post
+     * processing.
      *
-     * @param jp the jp
-     * @param affiliate the affiliate
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param jp The join point providing the context where the advice is executed.
+     * @param affiliate The affiliate that needs to be deleted.
+     * @throws AlepoRollBackException if the deletion process encounters any rollback
+     *             scenario.
+     *
+     * @AIGeneratedComment.
      */
     @AfterReturning(
-            pointcut = "execution(* com.alepo.se.crm.reseller.service.impl.AffiliatesLocalServiceImpl.deleteAffiliates(com.alepo.se.crm.reseller.model.Affiliates))",
+            pointcut 3= "execution(* com.alepo.se.crm.reseller.service.impl.AffiliatesLocalServiceImpl.deleteAffiliates(com.alepo.se.crm.reseller.model.Affiliates))",
             returning = "affiliate")
     public void deleteAffiliateSubscriber(JoinPoint jp, Affiliates affiliate) throws AlepoRollBackException
     {

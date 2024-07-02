@@ -1,66 +1,48 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.reseller.vo;
 
 /**
- * The Class AffiliateSubscriber.
+ * The AffiliateSubscriber class represents a subscriber affiliated with a specific
+ * location. It provides accessors and mutators for subscriber-related properties such as
+ * ID, location, and index.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class AffiliateSubscriber
 {
 
-    /** The _subscriber index. */
     private Long _subscriberIndex;
-    /** The _subscriber id. */
     private String _subscriberId;
-    /** The _location. */
     private String _location;
-    /** The _user active. */
     private boolean _userActive;
-    /** The _account index. */
     private long billingPolicyIndex;
-    /** The plan index. */
     private long planIndex;
-    /** The _user payment balance. */
     private float _userPaymentBalance;
-    /** The _enable self care. */
     private Boolean _enableSelfCare;
-    /** The _custom field1. */
     private String _customField1;
-    /** The _custom field2. */
     private String _customField2;
-    /** The _custom field3. */
     private String _customField3;
-    /** The _custom field4. */
     private String _customField4;
-    /** The _custom field5. */
     private String _customField5;
-    /** The _custom field6. */
     private String _customField6;
-    /** The _custom field7. */
     private String _customField7;
-    /** The _custom field8. */
     private String _customField8;
-    /** The _custom field9. */
     private String _customField9;
-    /** The _custom field10. */
     private String _customField10;
-    /** The _custom num field1. */
     private int _customNumField1;
-    /** The _custom num field2. */
     private int _customNumField2;
-    /** The _custom num field3. */
     private int _customNumField3;
-    /** The _custom num field4. */
     private int _customNumField4;
-    /** The _custom num field5. */
     private int _customNumField5;
 
 
     /**
-     * Gets the _subscriber index.
-     * 
-     * @return the _subscriber index
+     * Retrieves the subscriber index attribute of the AffiliateSubscriber.
+     *
+     * @return The current subscriber index.
+     *
+     * @AIGeneratedComment.
      */
     public Long get_subscriberIndex()
     {
@@ -69,9 +51,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _subscriber index.
-     * 
-     * @param _subscriberIndex the new _subscriber index
+     * Sets the subscriber index attribute of the AffiliateSubscriber.
+     *
+     * @param _subscriberIndex The new subscriber index to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_subscriberIndex(Long _subscriberIndex)
     {
@@ -80,9 +64,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _subscriber id.
-     * 
-     * @return the _subscriber id
+     * Retrieves the subscriber ID attribute of the AffiliateSubscriber.
+     *
+     * @return The current subscriber ID.
+     *
+     * @AIGeneratedComment.
      */
     public String get_subscriberId()
     {
@@ -91,9 +77,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _subscriber id.
-     * 
-     * @param _subscriberId the new _subscriber id
+     * Sets the subscriber ID attribute of the AffiliateSubscriber.
+     *
+     * @param _subscriberId The new subscriber ID to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void set_subscriberId(String _subscriberId)
     {
@@ -102,9 +90,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _location.
-     * 
-     * @return the _location
+     * Retrieves the location attribute of the AffiliateSubscriber.
+     *
+     * @return The current location of the subscriber.
+     *
+     * @AIGeneratedComment.
      */
     public String get_location()
     {
@@ -113,9 +103,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _location.
-     * 
-     * @param _location the new _location
+     * Sets the location attribute of the AffiliateSubscriber.
+     *
+     * @param _location The new location to be set for the subscriber.
+     *
+     * @AIGeneratedComment.
      */
     public void set_location(String _location)
     {
@@ -124,9 +116,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Checks if is _user active.
-     * 
-     * @return true, if is _user active
+     * Checks if the user is currently active.
+     *
+     * @return The boolean value indicating the user's active status.
+     *
+     * @AIGeneratedComment.
      */
     public boolean is_userActive()
     {
@@ -135,9 +129,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _user active.
-     * 
-     * @param _userActive the new _user active
+     * Sets the user's active status.
+     *
+     * @param _userActive The boolean value to set the user's active status.
+     *
+     * @AIGeneratedComment.
      */
     public void set_userActive(boolean _userActive)
     {
@@ -146,9 +142,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _user payment balance.
-     * 
-     * @return the _user payment balance
+     * Retrieves the user's current payment balance.
+     *
+     * @return The current payment balance of the user.
+     *
+     * @AIGeneratedComment.
      */
     public float get_userPaymentBalance()
     {
@@ -157,9 +155,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _user payment balance.
-     * 
-     * @param _userPaymentBalance the new _user payment balance
+     * Sets the user's payment balance.
+     *
+     * @param _userPaymentBalance The new payment balance to set for the user.
+     *
+     * @AIGeneratedComment.
      */
     public void set_userPaymentBalance(float _userPaymentBalance)
     {
@@ -168,9 +168,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _enable self care.
-     * 
-     * @return the _enable self care
+     * Checks if the self-care functionality is enabled for the user.
+     *
+     * @return The boolean value indicating if self-care is enabled.
+     *
+     * @AIGeneratedComment.
      */
     public Boolean get_enableSelfCare()
     {
@@ -179,9 +181,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _enable self care.
-     * 
-     * @param _enableSelfCare the new _enable self care
+     * Enables or disables self-care functionality for the user.
+     *
+     * @param _enableSelfCare The boolean value to enable or disable self-care.
+     *
+     * @AIGeneratedComment.
      */
     public void set_enableSelfCare(Boolean _enableSelfCare)
     {
@@ -190,9 +194,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _custom field1.
-     * 
-     * @return the _custom field1
+     * Retrieves the value of the custom field 1 for the user.
+     *
+     * @return The current value of custom field 1.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customField1()
     {
@@ -201,9 +207,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _custom field1.
-     * 
-     * @param _customField1 the new _custom field1
+     * Sets the value of the custom field 1 for the user.
+     *
+     * @param _customField1 The new value to set for custom field 1.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customField1(String _customField1)
     {
@@ -212,9 +220,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _custom field2.
-     * 
-     * @return the _custom field2
+     * Retrieves the value of the custom field 2 for the user.
+     *
+     * @return The current value of custom field 2.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customField2()
     {
@@ -223,9 +233,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _custom field2.
-     * 
-     * @param _customField2 the new _custom field2
+     * Sets the value of the custom field 2 for the user.
+     *
+     * @param _customField2 The new value to set for custom field 2.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customField2(String _customField2)
     {
@@ -234,9 +246,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _custom field3.
-     * 
-     * @return the _custom field3
+     * Retrieves the value of custom field 3.
+     *
+     * @return The current value of custom field 3.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customField3()
     {
@@ -245,9 +259,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _custom field3.
-     * 
-     * @param _customField3 the new _custom field3
+     * Sets the value of the custom field 3.
+     *
+     * @param _customField3 The value to set for custom field 3.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customField3(String _customField3)
     {
@@ -256,9 +272,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _custom field4.
-     * 
-     * @return the _custom field4
+     * Retrieves the value of custom field 4.
+     *
+     * @return The current value of custom field 4.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customField4()
     {
@@ -267,9 +285,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _custom field4.
-     * 
-     * @param _customField4 the new _custom field4
+     * Sets the value of the custom field 4.
+     *
+     * @param _customField4 The value to set for custom field 4.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customField4(String _customField4)
     {
@@ -278,9 +298,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _custom field5.
-     * 
-     * @return the _custom field5
+     * Retrieves the value of custom field 5.
+     *
+     * @return The current value of custom field 5.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customField5()
     {
@@ -289,9 +311,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _custom field5.
-     * 
-     * @param _customField5 the new _custom field5
+     * Sets the value of the custom field 5.
+     *
+     * @param _customField5 The value to set for custom field 5.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customField5(String _customField5)
     {
@@ -300,9 +324,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _custom field6.
-     * 
-     * @return the _custom field6
+     * Retrieves the value of custom field 6.
+     *
+     * @return The current value of custom field 6.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customField6()
     {
@@ -311,9 +337,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _custom field6.
-     * 
-     * @param _customField6 the new _custom field6
+     * Sets the value of the custom field 6.
+     *
+     * @param _customField6 The value to set for custom field 6.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customField6(String _customField6)
     {
@@ -322,9 +350,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _custom field7.
-     * 
-     * @return the _custom field7
+     * Retrieves the value of custom field 7.
+     *
+     * @return The current value of custom field 7.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customField7()
     {
@@ -333,9 +363,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _custom field7.
-     * 
-     * @param _customField7 the new _custom field7
+     * Sets the value of the custom field 7.
+     *
+     * @param _customField7 The value to set for custom field 7.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customField7(String _customField7)
     {
@@ -344,9 +376,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _custom field8.
-     * 
-     * @return the _custom field8
+     * Retrieves the value of the custom field 8.
+     *
+     * @return the current value of the custom field 8.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customField8()
     {
@@ -355,9 +389,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _custom field8.
-     * 
-     * @param _customField8 the new _custom field8
+     * Sets the value of the custom field 8.
+     *
+     * @param _customField8 the new value to set for the custom field 8.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customField8(String _customField8)
     {
@@ -366,9 +402,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _custom field9.
-     * 
-     * @return the _custom field9
+     * Retrieves the value of the custom field 9.
+     *
+     * @return the current value of the custom field 9.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customField9()
     {
@@ -377,9 +415,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _custom field9.
-     * 
-     * @param _customField9 the new _custom field9
+     * Sets the value of the custom field 9.
+     *
+     * @param _customField9 the new value to set for the custom field 9.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customField9(String _customField9)
     {
@@ -388,9 +428,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _custom field10.
-     * 
-     * @return the _custom field10
+     * Retrieves the value of the custom field 10.
+     *
+     * @return the current value of the custom field 10.
+     *
+     * @AIGeneratedComment.
      */
     public String get_customField10()
     {
@@ -399,9 +441,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _custom field10.
-     * 
-     * @param _customField10 the new _custom field10
+     * Sets the value of the custom field 10.
+     *
+     * @param _customField10 the new value to set for the custom field 10.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customField10(String _customField10)
     {
@@ -410,9 +454,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _custom num field1.
-     * 
-     * @return the _custom num field1
+     * Retrieves the value of the custom numeric field 1.
+     *
+     * @return the current value of the custom numeric field 1.
+     *
+     * @AIGeneratedComment.
      */
     public int get_customNumField1()
     {
@@ -421,9 +467,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _custom num field1.
-     * 
-     * @param _customNumField1 the new _custom num field1
+     * Sets the value of the custom numeric field 1.
+     *
+     * @param _customNumField1 the new value to set for the custom numeric field 1.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customNumField1(int _customNumField1)
     {
@@ -432,9 +480,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _custom num field2.
-     * 
-     * @return the _custom num field2
+     * Retrieves the value of the custom numeric field 2.
+     *
+     * @return the current value of the custom numeric field 2.
+     *
+     * @AIGeneratedComment.
      */
     public int get_customNumField2()
     {
@@ -443,9 +493,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _custom num field2.
-     * 
-     * @param _customNumField2 the new _custom num field2
+     * Sets the value of the custom numeric field 2.
+     *
+     * @param _customNumField2 the new value to set for the custom numeric field 2.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customNumField2(int _customNumField2)
     {
@@ -454,9 +506,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _custom num field3.
-     * 
-     * @return the _custom num field3
+     * Gets the current value of custom numeric field 3.
+     *
+     * @return The value of the custom numeric field 3.
+     *
+     * @AIGeneratedComment.
      */
     public int get_customNumField3()
     {
@@ -465,9 +519,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _custom num field3.
-     * 
-     * @param _customNumField3 the new _custom num field3
+     * Assigns a new value to the custom numeric field 3.
+     *
+     * @param _customNumField3 The new value for the custom numeric field 3.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customNumField3(int _customNumField3)
     {
@@ -476,9 +532,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _custom num field4.
-     * 
-     * @return the _custom num field4
+     * Retrieves the value of the custom numeric field 4.
+     *
+     * @return The current value of custom numeric field 4.
+     *
+     * @AIGeneratedComment.
      */
     public int get_customNumField4()
     {
@@ -487,9 +545,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _custom num field4.
-     * 
-     * @param _customNumField4 the new _custom num field4
+     * Sets the value of the custom numeric field 4.
+     *
+     * @param _customNumField4 The value to set for the custom numeric field 4.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customNumField4(int _customNumField4)
     {
@@ -498,9 +558,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _custom num field5.
-     * 
-     * @return the _custom num field5
+     * Returns the value of the custom numeric field 5.
+     *
+     * @return The current value of the custom numeric field 5.
+     *
+     * @AIGeneratedComment.
      */
     public int get_customNumField5()
     {
@@ -509,9 +571,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _custom num field5.
-     * 
-     * @param _customNumField5 the new _custom num field5
+     * Sets the value of the custom numeric field 5.
+     *
+     * @param _customNumField5 The value to set for the custom numeric field 5.
+     *
+     * @AIGeneratedComment.
      */
     public void set_customNumField5(int _customNumField5)
     {
@@ -520,9 +584,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Gets the _billingPolicyIndex.
-     * 
-     * @return the _billingPolicyIndex
+     * Gets the billing policy index.
+     *
+     * @return The billing policy index.
+     *
+     * @AIGeneratedComment.
      */
     public long getBillingPolicyIndex()
     {
@@ -531,9 +597,11 @@ public class AffiliateSubscriber
 
 
     /**
-     * Sets the _billing policy index.
+     * Assigns the billing policy index with the provided value.
      *
-     * @param _billingPolicyIndex the new _billing policy index
+     * @param _billingPolicyIndex The billing policy index to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setBillingPolicyIndex(long _billingPolicyIndex)
     {
@@ -541,12 +609,26 @@ public class AffiliateSubscriber
     }
 
 
+    /**
+     * Retrieves the current plan index.
+     *
+     * @return The current plan index.
+     *
+     * @AIGeneratedComment.
+     */
     public long getPlanIndex()
     {
         return planIndex;
     }
 
 
+    /**
+     * Sets the plan index to the specified value.
+     *
+     * @param planIndex The new plan index value to set.
+     *
+     * @AIGeneratedComment.
+     */
     public void setPlanIndex(long planIndex)
     {
         this.planIndex = planIndex;

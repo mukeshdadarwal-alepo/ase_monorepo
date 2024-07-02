@@ -14,6 +14,18 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The AllowanceTransferByMobileProcessor class extends the RequestProcessorAbstract to
+ * provide functionality for processing allowance transfers based on mobile numbers.
+ *
+ * This class specifically handles the business logic associated with the transfer of
+ * allowances between users identified by their mobile numbers. It includes methods to
+ * process requests, fetch identifiers, and handle responses.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class AllowanceTransferByMobileProcessor extends RequestProcessorAbstract
 {
@@ -21,12 +33,32 @@ public class AllowanceTransferByMobileProcessor extends RequestProcessorAbstract
     private static Log logger = LogFactoryUtil.getLog(AllowanceTransferByMobileProcessor.class);
 
 
+    /**
+     * Constructor for AllowanceTransferByMobileProcessor. Initializes a new instance of
+     * the processor for handling allowance transfers by mobile number. It may throw a
+     * custom exception if initialization fails due to system-specific issues.
+     *
+     * @throws AlepoCustomException if there is an issue with processor initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public AllowanceTransferByMobileProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request for transferring allowance by mobile number. It
+     * orchestrates the validation, execution, and response preparation for the allowance
+     * transfer.
+     *
+     * @param ctx The context of the delegate request, including all necessary information
+     *            to process the transfer.
+     * @return The response indicating the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -37,6 +69,16 @@ public class AllowanceTransferByMobileProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the unique identifier associated with a mobile number from the context
+     * and sets it in the response. This method is used internally to abstract the logic
+     * of fetching and handling mobile-related identifiers.
+     *
+     * @param ctx The context containing the mobile number and other relevant data.
+     * @param response The response object where the fetched identifier will be stored.
+     *
+     * @AIGeneratedComment.
+     */
     private void fetchIdFromMobile(DelegateContext ctx, DelegateResponse response)
     {
         boolean src_id = ctx.containsKey("transferFrom");

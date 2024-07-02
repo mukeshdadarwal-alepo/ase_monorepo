@@ -25,6 +25,15 @@ import java.util.List;
 import java.util.Map;
 
 
+/**
+ * The PasswordExpiryDaysbyScreenName class is responsible for calculating the number of
+ * days until a user's password expires based on their screen name. It extends
+ * RequestProcessorAbstract to inherit processing capabilities.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class PasswordExpiryDaysbyScreenName extends RequestProcessorAbstract
 {
@@ -33,12 +42,32 @@ public class PasswordExpiryDaysbyScreenName extends RequestProcessorAbstract
     private final String SCREENNAME_QUERY_ID = "affiliatedetails.screenname";
 
 
+    /**
+     * Constructor for PasswordExpiryDaysbyScreenName. Initializes a new instance of the
+     * PasswordExpiryDaysbyScreenName class, potentially throwing an exception if the
+     * initialization fails.
+     *
+     * @throws Exception if there is an error during the construction of the instance.
+     *
+     * @AIGeneratedComment.
+     */
     public PasswordExpiryDaysbyScreenName() throws Exception
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and determines the password expiry days for the user
+     * identified by the screen name in the context. This method acts as an entry point
+     * for handling the specific request and delegates to
+     * getPasswordExpiryDaysbyScreenName for the actual calculation.
+     *
+     * @param ctx The delegate context containing the request details.
+     * @return A DelegateResponse object with the result of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -46,6 +75,16 @@ public class PasswordExpiryDaysbyScreenName extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the password expiry days for a user based on their screen name from the
+     * given context. The method checks the context for the user's screen name and
+     * calculates the number of days until the user's password expires.
+     *
+     * @param ctx The delegate context containing necessary information.
+     * @return A DelegateResponse object with the expiry days information.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private DelegateResponse getPasswordExpiryDaysbyScreenName(DelegateContext ctx)
     {

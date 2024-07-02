@@ -12,6 +12,17 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
+/**
+ * The CheckUpdateAffiliateFlowProcessor class extends the functionality of the
+ * RequestProcessorAbstract. It is specifically designed to handle the flow of updating
+ * affiliate information in a system. This class may include methods for validating
+ * affiliate data, preparing update requests, and interacting with related services or
+ * databases to apply the updates.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class CheckUpdateAffiliateFlowProcessor extends RequestProcessorAbstract
 {
@@ -19,12 +30,34 @@ public class CheckUpdateAffiliateFlowProcessor extends RequestProcessorAbstract
     private static Log logger = LogFactoryUtil.getLog(CheckUpdateAffiliateFlowProcessor.class);
 
 
+    /**
+     * Constructor for CheckUpdateAffiliateFlowProcessor. Initializes a new instance of
+     * the processor which is responsible for handling affiliate update flows. This may
+     * involve setting up necessary state or performing initializations required for the
+     * processing.
+     *
+     * @throws Exception if there is an error during the initialization process.
+     *
+     * @AIGeneratedComment.
+     */
     public CheckUpdateAffiliateFlowProcessor() throws Exception
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request within a given delegate context and returns a
+     * response. This method is responsible for executing the main business logic
+     * associated with the request and producing an appropriate response based on the
+     * context provided.
+     *
+     * @param ctx The delegate context containing information required to process the
+     *            request.
+     * @return The processed response encapsulating the result of the request handling.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {

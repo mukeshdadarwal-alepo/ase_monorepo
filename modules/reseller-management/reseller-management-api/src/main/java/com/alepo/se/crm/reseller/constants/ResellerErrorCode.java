@@ -1,29 +1,27 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.reseller.constants;
 
 import com.alepo.se.utils.constants.BasicErrorCodes;
 
 
 /**
- * The class ResellerErrorCode provides information on reseller error codes along with the
- * error messages.
+ * Defines error codes specific to reseller operations.
+ *
+ * This interface extends BasicErrorCodes to include error scenarios encountered in the
+ * context of reseller functionalities. Implementing classes should provide concrete error
+ * code values for reseller-related exceptions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public interface ResellerErrorCode extends BasicErrorCodes
 {
 
-    /** The Constant KEY_FAIL_TO_ADD_AFFILIATE. */
     public static final String KEY_FAIL_TO_ADD_AFFILIATE = "ADD_AFFILIATE_FAIL";
-    /** The Constant KEY_AFFILIATEID_NOT_AVAILABLE. */
     public static final String KEY_AFFILIATEID_NOT_AVAILABLE = "AFFILIATEID_NOT_AVAILABLE";
-    /** The Constant KEY_FAIL_TO_UPDATE_AFFILIATE. */
     public static final String KEY_FAIL_TO_UPDATE_AFFILIATE = "UPDATE_AFFILIATE_FAIL";
-    /** The Constant KEY_AFFILIATE_IS_HAVING_SUBSCRIBERS_ASSOCIATED. */
     public static final String KEY_AFFILIATE_IS_HAVING_SUBSCRIBERS_ASSOCIATED = "AFFILIATE_IS_HAVING_SUBSCRIBERS_ASSOCIATED";
-    /** The Constant KEY_AFFILIATE_IS_HAVING_INVENTORIES_ASSOCIATED. */
     public static final String KEY_AFFILIATE_IS_HAVING_INVENTORIES_ASSOCIATED = "AFFILIATE_IS_HAVING_INVENTORIES_ASSOCIATED";
-    /** The Constant KEY_AFFILIATE_IS_HAVING_STOCKNOTES_ASSOCIATED. */
     public static final String KEY_AFFILIATE_IS_HAVING_STOCKNOTES_ASSOCIATED = "AFFILIATE_IS_HAVING_STOCKNOTES_ASSOCIATED";
     public static final String KEY_PARENT_AFFILIATE_NOT_FOUND = "PARENT_AFFILIATE_NOT_FOUND";
     public static final String KEY_HAS_CHILD_AFFILIATES = "HAS_CHILD_AFFILIATES";

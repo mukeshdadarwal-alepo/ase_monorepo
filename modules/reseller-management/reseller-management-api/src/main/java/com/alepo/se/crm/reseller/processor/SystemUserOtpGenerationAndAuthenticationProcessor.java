@@ -23,6 +23,18 @@ import org.apache.commons.lang.math.NumberUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The SystemUserOtpGenerationAndAuthenticationProcessor class handles the generation and
+ * authentication of OTPs for system users.
+ *
+ * This class extends RequestProcessorAbstract to provide specific implementations for
+ * OTP-related processes. It includes methods to generate a new OTP, authenticate an
+ * existing OTP, and process various OTP-related requests.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class SystemUserOtpGenerationAndAuthenticationProcessor extends RequestProcessorAbstract
 {
@@ -31,9 +43,13 @@ public class SystemUserOtpGenerationAndAuthenticationProcessor extends RequestPr
 
 
     /**
-     * Instantiates a new SystemUserOtpGenerationAndAuthentication.
-     * 
-     * @throws Exception the exception
+     * Default constructor for SystemUserOtpGenerationAndAuthenticationProcessor.
+     * Initializes the processor with default settings, potentially throwing an exception
+     * if the initialization fails.
+     *
+     * @throws Exception If the processor cannot be initialized properly.
+     *
+     * @AIGeneratedComment.
      */
     public SystemUserOtpGenerationAndAuthenticationProcessor() throws Exception
     {
@@ -42,10 +58,15 @@ public class SystemUserOtpGenerationAndAuthenticationProcessor extends RequestPr
 
 
     /**
-     * Instantiates a new default value processor.
+     * Constructs a new SystemUserOtpGenerationAndAuthenticationProcessor with a specified
+     * configuration parameter. The configuration parameter is used to initialize the
+     * processor with system-specific settings.
      *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * @param configurationParam The configuration parameter for system-specific settings.
+     * @throws AlepoCustomException If there is an error during the processor
+     *             initialization.
+     *
+     * @AIGeneratedComment.
      */
     public SystemUserOtpGenerationAndAuthenticationProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -53,6 +74,17 @@ public class SystemUserOtpGenerationAndAuthenticationProcessor extends RequestPr
     }
 
 
+    /**
+     * Processes the incoming request encapsulated within the DelegateContext. This method
+     * acts as a dispatcher that decides whether to generate or authenticate an OTP based
+     * on the context's state and content.
+     *
+     * @param ctx The DelegateContext containing all necessary information to process the
+     *            request.
+     * @return A DelegateResponse with the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -71,10 +103,15 @@ public class SystemUserOtpGenerationAndAuthenticationProcessor extends RequestPr
 
 
     /**
-     * generates OTP for system users.
-     * 
-     * @param ctx
-     * @return
+     * Generates a new OTP (One Time Password) for the user specified in the
+     * DelegateContext. The generated OTP is typically sent to the user's registered
+     * contact method and stored for future validation. The DelegateResponse contains the
+     * result of the OTP generation process.
+     *
+     * @param ctx The DelegateContext with user identification details.
+     * @return A DelegateResponse with the generated OTP or an error message.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse generateOTP(DelegateContext ctx)
     {
@@ -148,6 +185,17 @@ public class SystemUserOtpGenerationAndAuthenticationProcessor extends RequestPr
     }
 
 
+    /**
+     * Authenticates the OTP (One Time Password) provided in the DelegateContext. This
+     * method checks the validity of the OTP against the user's session or stored data. If
+     * the authentication is successful, a DelegateResponse with success status is
+     * returned.
+     *
+     * @param ctx The DelegateContext containing the OTP and user information.
+     * @return A DelegateResponse indicating the outcome of the authentication process.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse authenticateOTP(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();

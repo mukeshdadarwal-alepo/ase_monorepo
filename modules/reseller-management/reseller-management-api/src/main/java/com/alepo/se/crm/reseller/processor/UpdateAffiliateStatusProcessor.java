@@ -12,8 +12,16 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
- * The class UpdateAffiliateStatusProcessor manages inventory transfer movement from one
- * location to another.
+ * Handles the processing of affiliate status update requests.
+ *
+ * This class extends RequestProcessorAbstract and provides specific implementation for
+ * updating the status of affiliates based on incoming requests. It is responsible for
+ * validating the request context and applying the necessary business logic to perform the
+ * update.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @SuppressWarnings("serial")
 @Component(service = RequestProcessorAbstract.class)
@@ -21,9 +29,12 @@ public class UpdateAffiliateStatusProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates new UpdateAffiliateStatus processor.
+     * Constructor for UpdateAffiliateStatusProcessor. Initializes a new instance of the
+     * processor which is responsible for updating affiliate statuses.
      * 
-     * @throws Exception the exception
+     * @throws Exception if there is an error during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public UpdateAffiliateStatusProcessor() throws Exception
     {
@@ -31,12 +42,15 @@ public class UpdateAffiliateStatusProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request to update an affiliate's status. This method serves
+     * as an entry point for request processing and delegates to updateAffiliateStatus.
+     *
+     * @param ctx The context of the delegate request, containing necessary information
+     *            for processing.
+     * @return A response object representing the outcome of the processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -46,10 +60,14 @@ public class UpdateAffiliateStatusProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Accepts the delegate context and update affiliate account status.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
+     * Updates the status of an affiliate based on the provided context. This private
+     * method is typically called within the processRequest method.
+     *
+     * @param ctx The context containing information required to update the affiliate
+     *            status.
+     * @return A response object encapsulating the result of the update operation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse updateAffiliateStatus(DelegateContext ctx)
     {

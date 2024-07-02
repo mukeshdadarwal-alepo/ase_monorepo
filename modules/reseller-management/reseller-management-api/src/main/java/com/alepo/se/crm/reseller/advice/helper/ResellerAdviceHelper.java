@@ -13,8 +13,12 @@ import org.aspectj.lang.JoinPoint;
 
 
 /**
- * The class ProvisioningQueueUtil contains utility methods which stores the command for
- * performing the provisioning queue operation.
+ * The ResellerAdviceHelper class provides static methods to manage affiliate subscribers.
+ * It includes operations to add, update, and delete subscribers for affiliates.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ResellerAdviceHelper
 {
@@ -22,6 +26,15 @@ public class ResellerAdviceHelper
     private static final Log logger = LogFactoryUtil.getLog(ResellerAdviceHelper.class);
 
 
+    /**
+     * Adds a new subscriber to an affiliate in the system.
+     *
+     * @param affiliate The affiliate under which the new subscriber will be registered.
+     * @param affiliateSubscriber The subscriber to be added.
+     * @param affiliateSubscriberDetail The details of the new subscriber.
+     *
+     * @AIGeneratedComment.
+     */
     public static void addSubscriberAffiliate(Affiliates affiliate, AffiliateSubscriber affiliateSubscriber,
             AffiliateSubscriberDetail affiliateSubscriberDetail)
     {
@@ -39,6 +52,15 @@ public class ResellerAdviceHelper
     }
 
 
+    /**
+     * Updates the details of an existing affiliate subscriber in the system.
+     *
+     * @param affiliate The affiliate to which the subscriber belongs.
+     * @param affiliateSubscriber The subscriber whose information is to be updated.
+     * @param affiliateSubscriberDetail The new details to be applied to the subscriber.
+     *
+     * @AIGeneratedComment.
+     */
     public static void updateAffiliateSubscriber(Affiliates affiliate, AffiliateSubscriber affiliateSubscriber,
             AffiliateSubscriberDetail affiliateSubscriberDetail)
     {
@@ -57,6 +79,13 @@ public class ResellerAdviceHelper
     }
 
 
+    /**
+     * Removes an affiliate's subscriber from the system.
+     *
+     * @param affiliate The affiliate whose subscriber is to be deleted.
+     *
+     * @AIGeneratedComment.
+     */
     public static void deleteAffiliateSubscriber(Affiliates affiliate)
     {
         try

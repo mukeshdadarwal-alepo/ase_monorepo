@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.reseller.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -27,8 +24,17 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class AffiliateHierarchyProcessor extends the generic entity processor to perform
- * functional operations on stream of elements associated with the type "affiliates".
+ * The AffiliateHierarchyProcessor class extends RequestProcessorAbstract to handle the
+ * processing of affiliate hierarchy requests.
+ *
+ * This class is responsible for executing tasks related to the creation, modification,
+ * and management of affiliate hierarchies within a system. It typically interacts with
+ * other components such as database access objects (DAOs) and business logic classes to
+ * perform its functions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
@@ -38,6 +44,17 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
     private String CMD = "";
 
 
+    /**
+     * Constructs a new AffiliateHierarchyProcessor with the given configuration
+     * parameter. The configuration parameter is used to initialize processor settings.
+     *
+     * @param configurationParam The configuration parameter for initializing the
+     *            processor.
+     * @throws Exception If the initialization fails due to an invalid parameter or other
+     *             issues.
+     *
+     * @AIGeneratedComment.
+     */
     public AffiliateHierarchyProcessor(String configurationParam) throws Exception
     {
         super(configurationParam, false);
@@ -45,6 +62,16 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes a request for managing affiliate hierarchies based on the given context.
+     * The method routes the context to the appropriate operation (create, update, delete,
+     * etc.).
+     *
+     * @param ctx The context containing details of the request to process.
+     * @return The response resulting from the processing of the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -82,6 +109,17 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Converts context keys to the appropriate format required for processing the
+     * affiliate hierarchy. Throws an exception if the conversion process fails due to
+     * invalid keys or context issues.
+     *
+     * @param ctx The context containing keys to be converted.
+     * @throws AlepoCustomException If the keys cannot be converted due to an error in the
+     *             context format.
+     *
+     * @AIGeneratedComment.
+     */
     private void convertContextKey(DelegateContext ctx) throws AlepoCustomException
     {
         String parentAffiliateName = ctx.getStringValue("parentAffiliateName");
@@ -112,6 +150,15 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the affiliate hierarchy details based on the context provided. The
+     * context should specify the criteria for fetching the hierarchy details.
+     *
+     * @param ctx The context with details for retrieving the affiliate hierarchy.
+     * @return The response containing the affiliate hierarchy details.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse getAffiliateHierarchy(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
@@ -170,6 +217,16 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Checks for mandatory parameters within the context necessary for processing the
+     * affiliate hierarchy. Throws an exception if any mandatory parameter is missing.
+     *
+     * @param ctx The context containing parameters to be checked.
+     * @return The validated mandatory parameter value.
+     * @throws AlepoCustomException If a mandatory parameter is missing or invalid.
+     *
+     * @AIGeneratedComment.
+     */
     private long checkMandatoryParamter(DelegateContext ctx) throws AlepoCustomException
     {
         Long affiliateIndex = GetterUtil.getLong(ctx.getStringValue("affiliateIndex"), 0);
@@ -201,6 +258,16 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Updates an existing affiliate hierarchy with the new details provided in the
+     * context. The context is expected to contain updated information required for the
+     * operation.
+     *
+     * @param ctx The context with updated details for the affiliate hierarchy.
+     * @return The response indicating the result of the update operation.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse updateAffiliateHierarchy(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
@@ -276,6 +343,16 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Checks if an affiliate hierarchy is eligible for a certain operation based on the
+     * provided context. The context must contain criteria required for eligibility
+     * checks.
+     *
+     * @param ctx The context with eligibility criteria for the affiliate hierarchy.
+     * @return The response indicating whether the affiliate hierarchy is eligible or not.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     private DelegateResponse checkEligibleAffiliateHierarchy(DelegateContext ctx)
     {
@@ -329,6 +406,15 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Creates a new affiliate hierarchy using the information provided in the context.
+     * The context should include all necessary details for creating the hierarchy.
+     *
+     * @param ctx The context with the details for creating a new affiliate hierarchy.
+     * @return The response with the status of the creation operation.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse createAffiliateHierarchy(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
@@ -368,6 +454,20 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the existence and permissions of a parent affiliate based on its index.
+     * Throws exceptions if the parent affiliate is not found or if there are
+     * system-related issues.
+     *
+     * @param parentAffiliateIndex The index of the parent affiliate to validate.
+     * @return The validated parent affiliate hierarchy object.
+     * @throws PortalException If the parent affiliate cannot be found in the portal.
+     * @throws SystemException If there is a system-level error during validation.
+     * @throws AlepoCustomException If there are custom business logic errors during
+     *             validation.
+     *
+     * @AIGeneratedComment.
+     */
     private AffiliateHierarchy validateParent(long parentAffiliateIndex) throws PortalException, SystemException, AlepoCustomException
     {
         AffiliateHierarchy parentAffiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(parentAffiliateIndex);
@@ -380,6 +480,16 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Handles the deletion of an affiliate hierarchy based on the context provided. The
+     * context is expected to contain all necessary information required for the deletion
+     * process.
+     *
+     * @param ctx The context with details for the affiliate hierarchy to be deleted.
+     * @return The response indicating the result of the deletion operation.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse deleteAffiliateHierarchy(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();

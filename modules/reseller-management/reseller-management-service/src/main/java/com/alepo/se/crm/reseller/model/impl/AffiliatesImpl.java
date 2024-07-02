@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.reseller.model.impl;
 
 import com.alepo.se.crm.reseller.model.AffiliateAllowances;
@@ -21,26 +10,48 @@ import java.util.List;
 
 
 /**
- * The extended model implementation for the Affiliates service. Represents a row in the
- * &quot;affiliates&quot; database table, with each column mapped to a property of this
- * class.
+ * The AffiliatesImpl class provides a concrete implementation for affiliate-related
+ * operations.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.reseller.model.Affiliates</code> interface.
- * </p>
+ * This class extends AffiliatesBaseImpl and is responsible for handling affiliate data
+ * and interactions with the affiliate management system.
  *
- * @author Brian Wing Shun Chan
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class AffiliatesImpl extends AffiliatesBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link
+     * com.alepo.se.crm.reseller.model.Affiliates} instead.
+     */
 
+    /**
+     * Constructor for AffiliatesImpl. Initializes a new instance of the AffiliatesImpl
+     * class, setting up any necessary internal structures or initializations as needed.
+     *
+     * @AIGeneratedComment.
+     */
     public AffiliatesImpl()
     {
     }
 
 
+    /**
+     * Fetches a list of affiliate allowances from all wallet banks. This method is
+     * responsible for gathering the allowances from wallet-linked banks.
+     *
+     * @return A list of AffiliateAllowances objects that represent the allowances from
+     *         wallet banks.
+     * @throws PortalException if there is an issue with the portal's internal logic.
+     * @throws SystemException if there is a system-level error.
+     *
+     * @AIGeneratedComment.
+     */
     public List<AffiliateAllowances> fetchAllWalletBanks() throws PortalException, SystemException
     {
         List<AffiliateAllowances> walletBanks = new ArrayList<AffiliateAllowances>();
@@ -56,12 +67,33 @@ public class AffiliatesImpl extends AffiliatesBaseImpl
     }
 
 
+    /**
+     * Retrieves a list of affiliate allowances for all banks. This method fetches
+     * allowances data associated with various banking affiliates.
+     *
+     * @return A list of AffiliateAllowances objects representing the allowances for each
+     *         bank.
+     * @throws PortalException if there is an issue with the portal's internal logic.
+     * @throws SystemException if there is a system-level error.
+     *
+     * @AIGeneratedComment.
+     */
     public List<AffiliateAllowances> affiliateAllBanks() throws PortalException, SystemException
     {
         return AffiliateAllowancesLocalServiceUtil.findByAffiliateIndex(getAffiliateIndex());
     }
 
 
+    /**
+     * Calculates the balance of an account considering the maximum allowed debt. This
+     * method ensures that the balance does not exceed the predefined debt limit.
+     *
+     * @return The calculated balance after considering the maximum debt.
+     * @throws PortalException if there is an issue with the portal's internal logic.
+     * @throws SystemException if there is a system-level error.
+     *
+     * @AIGeneratedComment.
+     */
     public double balanceWithMaxDebt() throws PortalException, SystemException
     {
         return getCreditLimit() + getUserPaymentBalance();

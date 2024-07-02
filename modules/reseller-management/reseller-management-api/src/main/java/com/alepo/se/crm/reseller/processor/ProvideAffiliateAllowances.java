@@ -24,6 +24,17 @@ import java.util.List;
 import java.util.Map;
 
 
+/**
+ * The ProvideAffiliateAllowances class is responsible for processing affiliate allowance
+ * requests.
+ *
+ * This class extends RequestProcessorAbstract to inherit common request processing
+ * functionality and provide additional logic specific to affiliate allowances.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class ProvideAffiliateAllowances extends RequestProcessorAbstract
 {
@@ -31,12 +42,31 @@ public class ProvideAffiliateAllowances extends RequestProcessorAbstract
     private static Log logger = LogFactoryUtil.getLog(ProvideAffiliateAllowances.class);
 
 
+    /**
+     * Constructor for ProvideAffiliateAllowances that initializes the necessary
+     * components. It may throw an AlepoCustomException if initialization fails.
+     *
+     * @throws AlepoCustomException If there is an error during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     public ProvideAffiliateAllowances() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and returns a response based on the delegate context
+     * provided.
+     *
+     * @param ctx The context of the delegate request containing necessary information for
+     *            processing.
+     * @return A DelegateResponse object containing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -93,6 +123,15 @@ public class ProvideAffiliateAllowances extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the index of the bank type based on the provided bank name.
+     *
+     * @param bankName The name of the bank for which the index is required.
+     * @return The index representing the type of the bank, or null if the bank name is
+     *         not recognized.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public String bankTypeIndexFromBankName(String bankName)
     {
