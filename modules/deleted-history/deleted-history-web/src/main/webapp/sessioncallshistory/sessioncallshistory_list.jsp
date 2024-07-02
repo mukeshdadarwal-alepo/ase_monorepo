@@ -101,17 +101,20 @@ $(document).ready(function()
 	{
 		var tr = $(this).closest('tr');
 		var row = oTableSessionCallsHistory.row(tr);
+        var icon = $(this).find('i');
 		if (row.child.isShown()) 
 		{
 			// This row is already open - close it
 			row.child.hide();
 			tr.removeClass('shown');
+            icon.removeClass('fa-angle-up').addClass('fa-angle-down');
 		} 
 		else
 		{
 			// This row is not yet open - Open this row
 			row.child(fnFormatSessionCallsHistory(row.data())).show();
 			tr.addClass('shown');
+            icon.removeClass('fa-angle-down').addClass('fa-angle-up');
 		}
 	});
 });
