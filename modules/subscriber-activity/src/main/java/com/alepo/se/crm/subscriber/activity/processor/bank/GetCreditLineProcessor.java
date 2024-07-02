@@ -151,40 +151,50 @@ public class GetCreditLineProcessor extends RequestProcessorAbstract
      * provided DelegateContext.
      *
      * @param creditLineStatement The credit line statement to evaluate for recovery.
-     * @param ctx The context of the delegate to consider during validation.
+     * @param context The context of the delegate to consider during validation.
      * @return A DelegateResponse object with the outcome of the recovery validation.
      *
      * @AIGeneratedComment.
      */
-    private DelegateResponse validateIfRecoveryPossible(CreditLineStatement creditLineStatement, DelegateContext ctx)
+    private DelegateResponse validateIfRecoveryPossible(CreditLineStatement creditLineStatement, DelegateContext context)
     {
         DelegateResponse response = getNewResponseObject();
         response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
-        if (!ctx.containsKey("pcOfferJSON") || ctx.containsKey("isCreditLineRecharge"))
+        if (!context.containsKey("pcOfferJSON") || context.containsKey("isCreditLineRecharge"))
+        {
+            logger_.info("Early exit: Missing pcOfferJSON or isCreditLineRecharge present in context");
             return response;
+        }
         try
         {
-            JSONObject pcOffer = new JSONObject(ctx.getStringValue("pcOfferJSON"));
-            JSONObject features = new JSONObject(pcOffer.getString("features"));
-            JSONObject moneyDetails = (JSONObject) features.getJSONArray("money").get(0);
+            String pcOfferJsonString = context.getStringValue("pcOfferJSON");
+            logger_.debug("PcOfferJSON content: " + pcOfferJsonString);
+            JSONObject moneyDetails = new JSONObject(pcOfferJsonString).getJSONObject("features").getJSONArray("money").getJSONObject(0);
             String bankName = moneyDetails.getString("type");
-            BankTypes banktype = BankTypesLocalServiceUtil.getBankType(bankName);
-            if (!(banktype.isWalletBank() && StringUtils.isNotBlank(banktype.getCreditLimitTokenLabel())
-                    && banktype.getCreditLimitTokenLabel().equalsIgnoreCase("UBP")))
+            BankTypes bankType = BankTypesLocalServiceUtil.getBankType(bankName);
+            logger_.debug("Bank details - Type: " + bankType + ", Name: " + bankName);
+            boolean isValidBankType = bankType.isWalletBank() && StringUtils.isNotBlank(bankType.getCreditLimitTokenLabel())
+                    && bankType.getCreditLimitTokenLabel().equalsIgnoreCase("UBP");
+            if (!isValidBankType)
             {
+                logger_.info("Exiting: Invalid bank type detected");
                 return response;
             }
-            double amountToCredit = fetchAmount(moneyDetails.getString("value"), ctx);
-            logger_.debug(amountToCredit);
-            if (amountToCredit < creditLineStatement.getChargeToRecover())
+            double creditAmount = fetchAmount(moneyDetails.getString("value"), context);
+            double recoveryCharge = creditLineStatement.getChargeToRecover();
+            logger_.info("Financial details - Credit amount: " + creditAmount + ", Recovery charge: " + recoveryCharge);
+            if (creditAmount < recoveryCharge)
             {
-                response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MINIMUM_OFFER_RECHARGE_FOR_CREDITLINE,
-                        String.valueOf(creditLineStatement.getChargeToRecover()));
+                logger_.info("Insufficient credit detected. Setting error status in response");
+                response.setStatusKey(context.getOperationCode(), SubscriberActivityErrorKeys.KEY_MINIMUM_OFFER_RECHARGE_FOR_CREDITLINE,
+                        String.valueOf(recoveryCharge));
             }
         }
         catch (Exception e)
         {
-            logger_.debug(e.getCause());
+            logger_.error("Exception occurred during recovery eligibility validation: ", e);
+            logger_.debug("Exception cause details: " + e.getCause());
+            response.setStatusKey(context.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_VALIDATE_THE_CREDITLINE_RECOVERY);
         }
         return response;
     }
