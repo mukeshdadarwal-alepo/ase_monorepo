@@ -58,7 +58,8 @@
 		}
 	</fnrender>
 	<fnrender columnIndex="8">
-		var link =  '<input type="button" value="View Contents" class="btn btn-outline-secondary" onclick="return viewContents(\''+row['notificationId']+'\')"/>';
+		var link ='<button id="save-button" type="button"  onclick="return viewContents(\''+row['notificationId']+'\')"><i class="fa-solid fa-eye btn-icon"></i><liferay-ui:message key="VIEW_CONTENTS" />
+		</button>';
   	  return link;
     </fnrender>
     <fnrender columnIndex="2">
@@ -125,6 +126,8 @@ function closeDialog(elem){
 		<div   id="nfcontents" style="padding:10px"></div>		
 	</div>
     <div class="actions alepo-card-footer p-3 mx-2 float-right">
-		<input type="button" onclick="return closeDialog(this)" value="Cancel" class="btn btn-outline-secondary" id="cancel-button" />
+		<button type="button" onclick="return closeDialog(this)" class="btn btn-outline-secondary" id="cancel-button">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+		</button>
 	</div>
 </div>

@@ -369,8 +369,10 @@
 		</fieldset>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
-			<input type="submit" value="<alepo-core:message key='SAVE' />" id="save-button" onclick="CopyHTML();"/>
-			<input id="reset-button" type="button" onclick="resetEventForm()" value="<alepo-core:message key='RESET' />">	
+			<button id="save-button" type="submit"  onclick="CopyHTML();"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
+			</button>
+			<button class="reset-button" type="reset" onclick="resetEventForm()"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+			</button>
 			<input type="hidden" name="<portlet:namespace/>CMD" value="addNotificationEvent"/>
 	</div>
 </form>
@@ -382,8 +384,12 @@
 	</div>
 	<br />
 	<div class="dialogbutton">
-	<input type="button" class="float-right update-button btn btn-outline-primary" onClick="return updateData('aftersc')" value="<alepo-core:message key='UPDATE' />" /> 
-	<input type="button" class="float-right cancel-button btn btn-outline-secondary" value="<alepo-core:message key='CLOSE' />" onClick="return closeDialog('<portlet:namespace/>afterscdialog')"/>
+		<button type="button" class="float-right update-button btn btn-outline-primary" onClick="return updateData('aftersc')">
+			<i class="fa-solid fa-pencil btn-icon"></i> <alepo-core:message key='UPDATE' />
+		</button> 
+		<button type="button" class="float-right cancel-button btn btn-outline-secondary" onClick="return closeDialog('<portlet:namespace/>afterscdialog')">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key='CLOSE' />
+		</button>
 	</div>
 	<div style="clear:both"></div>
 </div>
@@ -395,8 +401,10 @@
 		</div>
 		<br />
 		<div class="dialogbutton">
-		<input type="button" onClick="return updateData('beforesc')" value="<alepo-core:message key='UPDATE' />" class="float-right update-button btn btn-outline-primary"/> 
-		<input type="button"  value="<alepo-core:message key='CLOSE' />" class="float-right cancel-button btn btn-outline-secondary" onClick="return closeDialog('<portlet:namespace/>beforescdialog')"/>
+			<button type="button" onClick="return updateData('beforesc')" class="float-right update-button btn btn-outline-primary"><i class="fa-solid fa-pencil btn-icon"></i> <alepo-core:message key='UPDATE' />
+			</button> 
+			<button type="button" class="float-right cancel-button btn btn-outline-secondary" onClick="return closeDialog('<portlet:namespace/>beforescdialog')"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key='CLOSE' />
+			</button>
 		</div>
 	    <div style="clear:both"></div>
 </div>

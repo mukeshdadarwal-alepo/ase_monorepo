@@ -113,7 +113,8 @@
 		</div>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
-		<input type="submit" value="<liferay-ui:message key="UPDATE" />" class="update-button"/>	
+		<button type="submit" class="update-button"><i class="fa-solid fa-pencil btn-icon"></i><liferay-ui:message key="UPDATE" />
+        </button>
 	</div>
 </form>
 </div>

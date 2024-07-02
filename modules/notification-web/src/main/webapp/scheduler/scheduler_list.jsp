@@ -136,8 +136,9 @@
 		return link + "<a href='#' onclick='return executeNow(\""+row['eventId']+"\")'><liferay-ui:message key='SCHEDULER_TRIGGER_NOW'/></a>";
 	</fnrender>
 	<actionHTML>
-		<input type="button" class="delete-button float-right" id="oTableScheduler_delete-button" value='Delete'
-		onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableScheduler,'oTableScheduler-list','','json');" 
-		 style="display: none">
+		 <button type="button" class="delete-button float-right" id="oTableScheduler_delete-button" 
+        onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableScheduler,'oTableScheduler-list','','json');" 
+        style="display: none;"><i class="fa-regular fa-trash-can btn-icon"></i><liferay-ui:message key="DELETE"/>
+       </button>
 	</actionHTML> 
 </alepo-datatable:datatable>

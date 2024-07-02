@@ -236,8 +236,8 @@
 							<td>
 								<label><liferay-ui:message key="RUN_SCHEDULE"/><%=getRequiredFont("runSchedule")%></label>
 							<td>
-								<input type="text" name="<portlet:namespace/>runSchedule" size="20" class="<%=getRequiredClass("runSchedule")%>" <%=getDisabled("runSchedule")%> value="<%=emailRule.getRunSchedule()%>">
-								<input type="button" value="Build" onclick='viewBuildPopup(); return false;' /> 
+								<input type="text" name="<portlet:namespace/>runSchedule" size="20" class="<%=getRequiredClass("runSchedule")%>" <%=getDisabled("runSchedule")%> value="<%=emailRule.getRunSchedule()%>"> 
+								<button  type="button" onclick='viewBuildPopup(); return false;'><liferay-ui:message key="BUILD" /></button>
 							</td>
 						</tr>
 						<tr>
@@ -360,7 +360,8 @@
 						<table class="taglib-search-iterator">
 							<tr <%=getDisplay("buidQuery")%>>
 								<td>
-									<input id="save-button" type="button" value="<liferay-ui:message key="BUILD_QUERY" />" />
+									<button id="save-button" type="submit"></i><liferay-ui:message key="SAVE" />
+									</button>
 								</td>
 							</tr>
 							<tr <%=getDisplay("toSqlStatement")%>>
@@ -407,11 +408,15 @@
 	<hr/>	
 	<div class="actions">
 		<%	if(ruleIndex == 0L)	{ %>
-				<input id="save-button" type="submit" class="submitbutton" value="<liferay-ui:message key="SAVE" />" />
-				<input id="reset-button" type="reset" value="<liferay-ui:message key="RESET" />"/>
+				<button id="save-button" type="submit" class="submitbutton"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
+				</button>
+				<button class="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+				</button>
 		<%	} else { %>
-				<input id="update-button" type="submit" class="submitbutton" value="<liferay-ui:message key="UPDATE" />" />
-				<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);" />
+				<button type="submit" id="update-button" class="submitbutton"><i class="fa-solid fa-pencil btn-icon"></i><liferay-ui:message key="UPDATE" />
+				</button>
+				<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+				</button>
 		<%	}	%>
 			
 	</div>

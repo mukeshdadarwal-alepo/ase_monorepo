@@ -130,9 +130,11 @@
 		</div>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
-		<input type="submit" class="save-button" value="<alepo-core:message key='SAVE' />" onclick="return validateDate('scheduler-fm');"/>
+		<button class="save-button" type="submit" onclick="return validateDate('scheduler-fm');"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
+		</button>
 		<input type="hidden" id="eventtypeid" name="<portlet:namespace/>jobName" value="" />
-		<input id="reset-button" type="reset" value="<alepo-core:message key='RESET' />">
+		<button id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+		</button>
 	</div>
 </form>
 </div>
