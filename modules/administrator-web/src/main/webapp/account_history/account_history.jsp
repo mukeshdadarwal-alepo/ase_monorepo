@@ -59,8 +59,10 @@ function onSuccessExecute(data){
 		</table>
 		<br/><hr/><br/>
 		<div class="actions">
-				<input id="save-button" type="submit"  value="Save"></input>
-				<input id="cancel-button" type="button" value="Close" 	onClick="Liferay.Popup.close(this);"></input>
+				<button type="submit" id="save-button"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
+				</button>
+				<button type="button" class="cancel-button" onclick="closePopup()"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+				</button>
 		</div>
 </form>
 </fieldset>

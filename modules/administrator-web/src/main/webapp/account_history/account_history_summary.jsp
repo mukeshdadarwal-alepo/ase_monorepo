@@ -116,7 +116,8 @@ renderBackURL.setParameter("struts_action",  "/ase/accounthistory_action");
 	<br/>
 	<br/>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
-		<input type="button" class="cancel-button" value="<liferay-ui:message key='CANCEL'/>"  onclick="closePopup();" >
+		<button id="cancel-button" type="button" onClick="closePopup();"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+		</button>
 	</div>
 	</form>
 </div>
