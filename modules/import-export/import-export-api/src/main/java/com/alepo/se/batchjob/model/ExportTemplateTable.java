@@ -56,6 +56,13 @@ public class ExportTemplateTable extends BaseTable<ExportTemplateTable> {
 			"selectedFields", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<ExportTemplateTable, String> whereClause = createColumn(
 		"whereClause", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<ExportTemplateTable, Integer> outputFormat =
+		createColumn(
+			"outputFormat", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+	public final Column<ExportTemplateTable, Integer> queryType = createColumn(
+		"queryType", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+	public final Column<ExportTemplateTable, String> queryId = createColumn(
+		"queryId", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 	private ExportTemplateTable() {
 		super("exporttemplate", ExportTemplateTable::new);

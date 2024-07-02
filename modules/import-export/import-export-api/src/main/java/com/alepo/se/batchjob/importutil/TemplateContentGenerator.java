@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.ClassName;
 import com.liferay.portal.kernel.service.ClassNameLocalServiceUtil;
+import com.alepo.se.administrator.conf.ConfUtil;
 
 
 public class TemplateContentGenerator
@@ -31,7 +32,13 @@ public class TemplateContentGenerator
 
     private static Log logger = LogFactoryUtil.getLog(TemplateContentGenerator.class);
     private static Map<String, String> entityClassMap_ = new HashMap<String, String>();
-
+    private static final int CSV_FORMAT = 0;
+    private static final int TXT_FORMAT = 1;
+    private static final String COMMA_DELIMITER = ",";
+    private static final String START_IP = "StartIp";
+    private static final String END_IP = "EndIp";
+    private static final String IP = "Ip";
+    private static final String DEFAULT_GATEWAY = "DefaultGateway";
 
     public static String parseColumnList(String tableName, List<String> columnList) throws Exception
     {
@@ -147,7 +154,7 @@ public class TemplateContentGenerator
             Field[] fields = entity.getFields();
             for (int j = 0; j < fields.length; j++)
             {
-            	if (fields[j].get(null) == (i))
+                if (fields[j].get(null).equals(i))
                 {
                     dataType = fields[j].getName();
                 }
@@ -214,18 +221,40 @@ public class TemplateContentGenerator
         return columnMap;
     }
 
-
-    public static Map<String, String[]> parseInsertableData(String columnList, List<String> dataToInsert) throws AlepoCustomException
+    /**
+     * Parses the insertable data from the provided column list and data to insert, converting it into a map of valid and invalid data values.
+     * This method processes each data entry, validates it against the bank types if necessary, and formats the data according to specified output formats.
+     * 
+     * The method uses the specified delimiter or comma to split the data, performs various data type checks, replaces bank names with their indices,
+     * and handles specific formatting for string, date, and integer data types.
+     * 
+     * @param columnList A string representing the list of columns, delimited by commas, which will be used to parse and validate the data.
+     * @param dataToInsert A list of strings where each string represents a row of data to be parsed and inserted.
+     * @param outputFormat An integer representing the desired output format (TXT_FORMAT or CSV_FORMAT).
+     * @return A map containing the valid data values and invalid data values if any.
+     * @throws AlepoCustomException If there is an error during parsing or validation of data.
+     * @AIGeneratedComment.
+     */
+    public static Map<String, String[]> parseInsertableData(String columnList, List<String> dataToInsert, int outputFormat) throws AlepoCustomException
     {
         String[] columns = shredDataType(columnList, true).split("\\,", -1);
         String[] dataValues = new String[dataToInsert.size()];
         String[] invalidDaaValues = null;
         Map<String, String[]> resultMap = new HashMap<String, String[]>();
         int j = 0;
+        String delimiter = ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter",
+                            "admin.conf");
         for (Iterator iterator = dataToInsert.iterator(); iterator.hasNext();)
         {
             String _data = (String) iterator.next();
-            String[] _columnData = _data.split("\\,", -1);
+            String[] _columnData = {};
+
+            if (outputFormat == TXT_FORMAT) {
+                _columnData = _data.split("\\" + delimiter, -1);
+            } else {
+                _columnData = _data.split("\\" + COMMA_DELIMITER, -1);
+            }
+
             StringBuilder returnValuesString = new StringBuilder();
             boolean validBankRecordFlag = true;
             for (int i = 0; i < columns.length; i++)
@@ -324,9 +353,13 @@ public class TemplateContentGenerator
                     }
                 }
                 returnValuesString.append(_columnData[i]);
-                if (i != columns.length - 1)
-                {
-                    returnValuesString.append(",");
+
+                if (i != columns.length - 1) {
+                    if (outputFormat == TXT_FORMAT) {
+                        returnValuesString.append(delimiter);
+                    } else if (outputFormat == CSV_FORMAT) {
+                        returnValuesString.append(COMMA_DELIMITER);
+                    }
                 }
             }
             if (validBankRecordFlag)
@@ -378,7 +411,6 @@ public class TemplateContentGenerator
         return returnString.toString();
     }
 
-
     public static String getDataType(String columnName)
     {
         String actualColumName = columnName.replaceAll("@", "");
@@ -390,5 +422,106 @@ public class TemplateContentGenerator
         {
             return actualColumName;
         }
+    }
+
+    /**
+     * Handles the export of group-related data based on the specified column.
+     * 
+     * This method processes the given string value according to the column type:
+     * - If the column is "AllowedAccessTypes", it converts the access types into their respective names from the configuration.
+     * - If the column contains "customnumfield", it converts the string value to an integer.
+     * - If the column is "RemoteIp", it converts the IP address to its numerical representation.
+     * 
+     * @param stringValue The value to be processed.
+     * @param column The name of the column that determines the processing logic.
+     * @return The processed string value based on the column type.
+     * @AIGeneratedComment.
+     */
+	public static String handleGroupsExport(String stringValue, String column) {
+		if (column.equalsIgnoreCase("AllowedAccessTypes")) {
+			if (!stringValue.isEmpty()) {
+				String[] accessTypes = stringValue.split(",");
+				List<String> allowedAccessTypeNames = new ArrayList<String>();
+				for (String accessType : accessTypes) {
+					String allowedAccessTypeName = ConfUtil.getInstance().getKeyValue("[AllowedAccessTypes]",
+							accessType.trim(), "admin.conf");
+					if (allowedAccessTypeName != null && !allowedAccessTypeName.isEmpty()) {
+						allowedAccessTypeNames.add(allowedAccessTypeName);
+					}
+				}
+				String combinedAllowedAccessTypes = String.join(",", allowedAccessTypeNames);
+				return combinedAllowedAccessTypes;
+			}
+		}
+		if (column.toLowerCase().contains("customnumfield")) {
+			stringValue = String.valueOf((int) Double.parseDouble(stringValue));
+		}
+		if (column.equalsIgnoreCase("RemoteIp")) {
+            return convertIpAddress(stringValue);
+		}
+		return stringValue;
+	}
+
+    /**
+     * Handles the export of NAS-related data based on the specified column.
+     * 
+     * This method processes the given string value according to the column type:
+     * - If the column is "NasIP", it converts the IP address to its numerical representation.
+     * - For other columns, it returns the original string value.
+     * 
+     * @param stringValue The value to be processed.
+     * @param column The name of the column that determines the processing logic.
+     * @return The processed string value based on the column type.
+     * @AIGeneratedComment.
+     */
+	public static String handleNASExport(String stringValue, String column) {
+		if (column.equalsIgnoreCase("NasIP")) {
+            return convertIpAddress(stringValue);
+		}
+		return stringValue;
+	}
+
+    /**
+     * Handles the export of AAA server-related data based on the specified column.
+     * 
+     * This method processes the given string value according to the column type:
+     * - If the column is "Ip", it converts the IP address to its numerical representation.
+     * - For other columns, it returns the original string value.
+     * 
+     * @param stringValue The value to be processed.
+     * @param column The name of the column that determines the processing logic.
+     * @return The processed string value based on the column type.
+     * @AIGeneratedComment.
+     */
+	public static String handleAAAServersExport(String stringValue, String column) {
+		if (column.equalsIgnoreCase("Ip")) {
+            return convertIpAddress(stringValue);
+		}
+		return stringValue;
+	}
+
+    /**
+     * Handles the export of IP pool-related data based on the specified column.
+     * 
+     * This method processes the given string value according to the column type:
+     * - If the column is "START_IP", "END_IP", or "DEFAULT_GATEWAY", it converts the IP address to its numerical representation.
+     * - For other columns, it returns the original string value.
+     * 
+     * @param stringValue The value to be processed.
+     * @param column The name of the column that determines the processing logic.
+     * @return The processed string value based on the column type.
+     * @AIGeneratedComment.
+     */
+	public static String handleIpPoolsExport(String stringValue, String column) {
+		if (column.equalsIgnoreCase(START_IP) || column.equalsIgnoreCase(END_IP)
+				|| column.equalsIgnoreCase(DEFAULT_GATEWAY)) {
+            return convertIpAddress(stringValue);
+		}
+		return stringValue;
+	}
+
+    private static String convertIpAddress(String stringValue) {
+        long ipAddress = Long.parseLong(stringValue);
+        return CommonUtils.getInstance().convertIpToString(ipAddress);
     }
 }
