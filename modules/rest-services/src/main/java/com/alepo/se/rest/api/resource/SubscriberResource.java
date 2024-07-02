@@ -624,9 +624,15 @@ public class SubscriberResource extends RestResource
             RestResponse restResponse = this.getRestLocalService().post(formParams, httpServletRequest);
             return restResponse.createResponse(true);
         }
+        catch (NullPointerException e)
+        {
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
+                    .entity("{\"errorCode\": \"Invalid parameters passed\", errorMessage\":\" The input file is missing \"}").build();
+        }
         catch (Exception e)
         {
-            return Response.status(Response.Status.INTERNAL_SERVER_ERROR).entity("{\"error\":\"" + e.getMessage() + "\"}").build();
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
+                    .entity("{\"errorCode\": \"Invalid parameters passed\", errorMessage\":\" " + e.getMessage() + "\"}").build();
         }
     }
 
