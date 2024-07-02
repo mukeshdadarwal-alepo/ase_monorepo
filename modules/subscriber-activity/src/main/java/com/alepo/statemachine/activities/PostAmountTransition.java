@@ -194,30 +194,27 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
         if (isPrepaidUser && transactionType.equalsIgnoreCase("Credit"))
         {
             CreditLineStatement creditLineStatement = fetchCreditLine(subscriber);
-            if (creditLineStatement != null)
+            if (creditLineStatement != null && !creditLineStatement.getFeeRecovered() && creditLineStatement.getChargeToRecover() >= 0)
             {
-                if (!creditLineStatement.getFeeRecovered() && creditLineStatement.getChargeToRecover() >= 0)
+                double chargeToRecover = creditLineStatement.getChargeToRecover();
+                logger.info("Charge to recover: " + chargeToRecover);
+                logger.info("Amount post for recovery: " + amount);
+                if (amount < chargeToRecover)
                 {
-                    double amountToRecover = creditLineStatement.getChargeToRecover();
-                    logger.info(amountToRecover + " : amountToRecover");
-                    logger.info(amount + " : amount post for recovery");
-                    if (amount < amountToRecover)
-                    {
-                        throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MINIMUM_RECHARGE_FOR_CREDITLINE,
-                                String.valueOf(amountToRecover));
-                    }
-                    else
-                    {
-                        BankInstancesLocalServiceUtil.resetCreditLine(creditLineStatement.getBankInstanceIndex(),
-                                creditLineStatement.getCreditLine());
-                        creditLineStatement.setChargeToRecover(0);
-                        creditLineStatement.setCreditLine(0);
-                        creditLineStatement.setFeeRecovered(true);
-                        creditLineStatement.setReset(true);
-                        CreditLineStatementLocalServiceUtil.updateCreditLineStatement(creditLineStatement);
-                        ctx.setValue("recoveryAmount", amountToRecover);
-                        amount = amount - amountToRecover;
-                    }
+                    throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MINIMUM_RECHARGE_FOR_CREDITLINE,
+                            String.valueOf(chargeToRecover));
+                }
+                else
+                {
+                    logger.debug("Resetting credit line");
+                    BankInstancesLocalServiceUtil.resetCreditLine(creditLineStatement.getBankInstanceIndex(), creditLineStatement.getCreditLine());
+                    creditLineStatement.setChargeToRecover(0);
+                    creditLineStatement.setCreditLine(0);
+                    creditLineStatement.setFeeRecovered(true);
+                    creditLineStatement.setReset(true);
+                    CreditLineStatementLocalServiceUtil.updateCreditLineStatement(creditLineStatement);
+                    ctx.setValue("recoveryAmount", chargeToRecover);
+                    amount -= chargeToRecover;
                 }
             }
         }
