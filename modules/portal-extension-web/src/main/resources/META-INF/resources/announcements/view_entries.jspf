@@ -56,7 +56,12 @@
 
 	<%
 	}
+	if (entriesCount == 0) {
 	%>
+	<div class="pt-6 text-center">
+	    <label><liferay-ui:message key="NO_ENTRIES" /></label>
+	</div>
+	<% } %>
 
 </div>
 
@@ -78,13 +83,6 @@ if ((entriesCount == 0) && portletName.equals(AnnouncementsPortletKeys.ALERTS) &
 }
 %>
 
-<%
-if (entriesCount == 0) {
-%>
-<div class="p-2 text-center">
-    <label><liferay-ui:message key="NO_ENTRIES" /></label>
-</div>
-<% } %>
 <aui:script>
 	function <portlet:namespace />markEntry(entryId) {
 		Liferay.Service(
