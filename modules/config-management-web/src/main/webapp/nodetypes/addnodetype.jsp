@@ -64,9 +64,12 @@
 		</div>
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
-	<input id="save-button" type="submit" value="Save" />
-	<input id="reset-button" type="reset" value="Reset">
-	<input id="cancel-button" type="button" value="Cancel"  onclick="javascript:  Liferay.Popup.close(this);" />
+		<button id="save-button" type="submit"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="SAVE" />
+		</button>
+		<button id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><alepo-core:message key="RESET" />
+		</button>
+		<button id="cancel-button" type="button" onclick="javascript:  Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL" />
+		</button>
 	<input type="hidden" id="recid" name="<portlet:namespace/>recId" value="<%=record.getRecId() %>" />
 	</div>
 </form>

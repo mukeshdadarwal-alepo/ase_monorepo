@@ -47,7 +47,9 @@
 	sortedColumnIndex="1"
 	aaSorting="[[1,'asc']]">
 	<fnrender columnIndex="3">
-		var checkboxHtml =  '<input type="button" class="btn btn-outline-primary btn-sm" value="View File" onClick=\'return loadLogs("'+row['filename']+'")\'>';
+		var checkboxHtml =  '<button type="button" class="btn btn-outline-primary btn-sm" onClick='return loadLogs("'+row['filename']+'")'>
+			<i class="fa-solid fa-eye btn-icon"></i><liferay-ui:message key="VIEW_FILE"/>
+		</button>';
         return checkboxHtml;
 	</fnrender>
 </alepo-datatable:datatable>

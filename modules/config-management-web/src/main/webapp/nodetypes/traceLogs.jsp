@@ -388,25 +388,31 @@ function editURL(row){
 	
 	<fnrender columnIndex="4">
 		<%if(request.getParameter("global").equals("1")){ %>
-			var checkboxHtml =  '<input type="button" class="clone-button btn btn-outline-primary" value="View Logs" onClick=\'return loadClusterLogs("'+row['fileName']+'")\'>';
+			var checkboxHtml =  '<button type="button" class="clone-button btn btn-outline-primary" onClick='return loadClusterLogs("'+row['fileName']+'")'><i class="fa-solid fa-eye btn-icon"></i><liferay-ui:message key="VIEW_LOGS"/>
+			</button>';
 		<%}else{ %>
-			var checkboxHtml =  '<input type="button" class="clone-button btn btn-outline-primary" value="View Logs" onClick=\'return loadLogs("'+row['fileName']+'")\'>';	
+			var checkboxHtml =  '<button type="button" class="clone-button btn btn-outline-primary" onClick='return loadLogs("'+row['fileName']+'")'><i class="fa-solid fa-eye btn-icon"></i><liferay-ui:message key="VIEW_LOGS"/>
+			</button>';	
 		<%} %>
 		return checkboxHtml;
 	</fnrender>
 	<fnrender columnIndex="6">
 	
-		if(row['TraceFlag']=="false" || row['TraceFlag']=="0"){
-			var checkboxHtml =  '<input type="button" class="clone-button btn btn-outline-primary" name="Tracecmd" value="EnableTrace" onClick=\'Trace("'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row['fileName'])+':'+row['TraceFlag']+':'+row['attributeName1']+'")\'>';
+		if(row['TraceFlag'] == "false" || row['TraceFlag'] == "0") {
+			var checkboxHtml = `<button type="button" class="clone-button btn btn-outline-primary" name="Tracecmd" onClick='Trace("${row['recId']}:${escape(row['attributeValue'])}:${escape(row['fileName'])}:${row['TraceFlag']}:${row['attributeName1']}")'>
+				<i class="fa-solid fa-play btn-icon"></i><liferay-ui:message key="ENABLE_TRACE"/>
+			</button>`;
 		}
-		else{
-			var checkboxHtml =  '<input type="button" class="clone-button btn btn-outline-primary" name="Tracecmd" value="DisableTrace" onClick=\'Trace("'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row['fileName'])+':'+row['TraceFlag']+':'+row['attributeName1']+'")\'>';	
+		else {
+			var checkboxHtml = `<button type="button" class="clone-button btn btn-outline-primary" name="Tracecmd" onClick='Trace("${row['recId']}:${escape(row['attributeValue'])}:${escape(row['fileName'])}:${row['TraceFlag']}:${row['attributeName1']}")'>
+				<i class="fa-solid fa-stop btn-icon"></i><liferay-ui:message key="DISABLE_TRACE"/>
+			</button>`;
 		}
 	    return checkboxHtml;
 										
 	</fnrender>	
 	<actionHTML>
-        <alepo-core:button id="add-button" class="add-button float-right" languageKey="Add Trace" onClick="openAddButton();"/>
+        <alepo-core:button id="add-button" class="add-button float-right" iconClass="fa-solid fa-plus btn-icon" languageKey="Add Trace" onClick="openAddButton();"/>
     </actionHTML>
 	
 	  

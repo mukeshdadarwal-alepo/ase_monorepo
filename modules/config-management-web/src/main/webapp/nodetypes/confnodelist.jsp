@@ -204,7 +204,8 @@ jQuery(document).ready(function() {
 				</td>
 				<td>
 					<input type="file" name="licensefile"  size="35" value="upload" class="configFile"/>
-					<input  class="delete-button" type="submit" value="Apply license" id="save-button" onclick="return checkExtension();" style="display:none" />
+					<button class="delete-button" type="submit" id="save-button" onclick="return checkExtension();" style="display:none"><i class="fa-solid fa-check btn-outline-icon"></i><liferay-ui:message key="APPLY_LICENSE"/>
+					</button>
 					<%	if(isShowable("delete")){%>	
 					<%} %>
 				</td>

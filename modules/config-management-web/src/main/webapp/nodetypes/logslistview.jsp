@@ -48,6 +48,6 @@ function showEditPopup(id){
 	        return a;
 	</fnrender>
 	<actionHTML>
-    	<alepo-core:button id="add-button" class="add-button float-right" languageKey="NODETYPES_LOGFILELIST_ADD" onClick="addPopup();"/>
+    	<alepo-core:button id="add-button" class="add-button float-right" iconClass="fa-solid fa-plus btn-icon" languageKey="NODETYPES_LOGFILELIST_ADD" onClick="addPopup();"/>
     </actionHTML>
 </alepo-datatable:datatable>

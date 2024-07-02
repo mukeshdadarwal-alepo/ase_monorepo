@@ -63,8 +63,10 @@ licenceUrl.setParameter("nodeType", request.getParameter("nodeType"));
 	<br/>
 	<table class="form-table-nostyle" width="150">
 		<tr>
-			<td><input type="submit" value="Import" id="save-button"></td>
-			<td><input type="reset" value="Reset" id="reset-button">
+			<td><button id="save-button" type="submit"><i class="fa-solid fa-file-import btn-icon"></i> <alepo-core:message key="IMPORT" />
+			</button></td>
+			<td><button id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><alepo-core:message key="RESET" />
+			</button>
 			</td>
 		</tr>
 	</table>

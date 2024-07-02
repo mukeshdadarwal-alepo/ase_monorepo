@@ -159,7 +159,9 @@ function pushfunction(formId, data){
 	<div class="cmdResponse" style="padding:5px;height:300px;overflow: auto;border:#ddd 1px solid;width:93%;"></div>	
 	
 	<br/>
-	<input id="close-button" type="button" value="Close"  onclick="javascript:  $( '#dialog-form' ).dialog( 'close' );" />
+	<button id="close-button" type="button" class="btn btn-outline-secondary" onclick="javascript: $( '#dialog-form' ).dialog( 'close' );">
+		<i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE"/>
+	</button>
 </div>
 <alepo-datatable:datatable tableIdentifier="oTableNodeList"
 	datatableColumns="
