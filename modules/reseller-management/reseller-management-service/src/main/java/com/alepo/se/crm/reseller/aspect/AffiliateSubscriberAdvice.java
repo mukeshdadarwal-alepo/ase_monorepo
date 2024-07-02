@@ -83,7 +83,7 @@ public class AffiliateSubscriberAdvice
      * @AIGeneratedComment.
      */
     @AfterReturning(
-            pointcut 3= "execution(* com.alepo.se.crm.reseller.service.impl.AffiliatesLocalServiceImpl.deleteAffiliates(com.alepo.se.crm.reseller.model.Affiliates))",
+            pointcut = "execution(* com.alepo.se.crm.reseller.service.impl.AffiliatesLocalServiceImpl.deleteAffiliates(com.alepo.se.crm.reseller.model.Affiliates))",
             returning = "affiliate")
     public void deleteAffiliateSubscriber(JoinPoint jp, Affiliates affiliate) throws AlepoRollBackException
     {
