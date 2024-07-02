@@ -378,7 +378,6 @@ public class ImportFileProcessor implements Runnable
 			}
 		} catch (Exception e) {
 			logger_.error("An error occurred during post-import operation: " + e.getMessage());
-            e.printStackTrace();
 		}
 	}
 
