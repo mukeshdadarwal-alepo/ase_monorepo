@@ -408,7 +408,7 @@
 				</button>
             </c:when>
             <c:otherwise>
-            	<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="update"  iconClass="fa-solid fa-pencil btn-icon" class="submitbutton" onclick="formValidation();"/>
+            	<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="update"  iconClass="fa-solid fa-floppy-disk btn-icon" class="submitbutton" onclick="formValidation();"/>
 			</c:otherwise>
         </c:choose>
 		  <button class="cancel-button" onclick="closeForm('<%=renderURL.toString()%>')"><i class="fas fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />

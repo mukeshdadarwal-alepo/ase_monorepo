@@ -505,7 +505,9 @@
          <div class="row px-4">
 			<div class="col-md-12 pb-2" <%=getDisplay("acquireLockButton")%>>
             	<div class="row">
-               		<input type="button" class="lockButton btn btn-primary" value="<liferay-ui:message key="ACQUIRE_LOCK_BUTTON" />"  onclick="getLockStatus('<%=lockDetailsURL%>')">
+					<button type="button" class="lockButton btn btn-primary" onclick="getLockStatus('<%=lockDetailsURL%>')">
+						<i class="fa-solid fa-lock btn-icon"></i> <liferay-ui:message key="ACQUIRE_LOCK_BUTTON" />
+					</button>
             	</div>
          	</div>
 			<div class="col-6">
@@ -1008,7 +1010,7 @@
      </div>
       <div class="actions alepo-card-footer p-3 mx-2">
 	  	<%if(isShowable("update")){ %>
-			<button class="save-button"  type="submit" onclick="subAdditonalFields()"><i class="fa-solid fa-pencil btn-icon"></i><liferay-ui:message key="UPDATE" />
+			<button class="save-button"  type="submit" onclick="subAdditonalFields()"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE" />
 			</button>
 		<% }%>
 		<button class="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key='RESET'/>

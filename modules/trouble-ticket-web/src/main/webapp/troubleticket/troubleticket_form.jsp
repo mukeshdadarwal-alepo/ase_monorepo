@@ -633,7 +633,7 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
                 <button class="save-button"  type="submit" onclick="subAdditonalFields()"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
                 </button>
             <% }%>
-            <button class="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key='RESET'/>
+            <button class="reset-button" type="reset" class="btn btn-primary"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key='RESET'/>
             </button>
             <button class="cancel-button" type="button" onclick="redirectToPage();"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/>
             </button>
