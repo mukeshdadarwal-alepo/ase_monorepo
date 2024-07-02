@@ -1617,4 +1617,28 @@
 	<changeSet author='ruhi.sharma' id='27June2024_18:00:00_tag'>
 		<tagDatabase tag='12.0.0_27June2024_18:00:00' />
 	</changeSet>
+	<changeSet author='shubham.mahajan' id='02July2024_15:00:00'>
+        <comment>CRMUP-1608 : Add indexes to improve query performance. </comment>
+        <sql>
+            <![CDATA[
+				CREATE INDEX idx_SUBSCRIBERID ON subscriptions (SUBSCRIBERID);
+				CREATE INDEX idx_userindex_unallocatedamount ON payments (UserIndex, UnAllocatedAmount);
+				CREATE INDEX idx_provisioninglogs_user_provisioning_target ON provisioninglogs(userindex, provisioningTargetIndex);
+				CREATE INDEX idx_provisioninglogs_date_error_retry ON provisioninglogs(dateofprovisioning, errorcode, retrycount);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DROP INDEX idx_SUBSCRIBERID ON subscriptions;
+					DROP INDEX idx_userindex_unallocatedamount ON payments;
+					DROP INDEX idx_provisioninglogs_user_provisioning_target ON provisioninglogs;
+					DROP INDEX idx_provisioninglogs_date_error_retry ON provisioninglogs;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='02July2024_15:00:00_tag'>
+        <tagDatabase tag='12.0.0_02July2024_15:00:00' />
+    </changeSet>
 </databaseChangeLog>
