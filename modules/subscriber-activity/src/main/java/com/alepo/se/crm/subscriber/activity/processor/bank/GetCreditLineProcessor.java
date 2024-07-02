@@ -194,6 +194,7 @@ public class GetCreditLineProcessor extends RequestProcessorAbstract
         {
             logger_.error("Exception occurred during recovery eligibility validation: ", e);
             logger_.debug("Exception cause details: " + e.getCause());
+            response.setStatusKey(context.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_VALIDATE_THE_CREDITLINE_RECOVERY);
         }
         return response;
     }
