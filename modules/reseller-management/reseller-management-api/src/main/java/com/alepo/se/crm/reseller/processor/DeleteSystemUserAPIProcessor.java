@@ -18,6 +18,15 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The DeleteSystemUserAPIProcessor class handles the API requests for deleting system
+ * users. It extends the RequestProcessorAbstract class to inherit common request
+ * processing functionality, and it implements the logic specific to deleting users.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class DeleteSystemUserAPIProcessor extends RequestProcessorAbstract
 {
@@ -28,12 +37,30 @@ public class DeleteSystemUserAPIProcessor extends RequestProcessorAbstract
     private final String GET_USER_ID_QUERY = "affiliatedetails.screenname";
 
 
+    /**
+     * Constructor for DeleteSystemUserAPIProcessor. Initializes a new instance of the
+     * processor, potentially throwing an exception if initialization fails.
+     *
+     * @throws Exception if there is an error during the processor's initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public DeleteSystemUserAPIProcessor() throws Exception
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request to delete a system user. This method serves as an
+     * entry point for the request, invoking the deleteSystemUser method with the provided
+     * context.
+     *
+     * @param ctx The context of the request to be processed.
+     * @return A response object representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -41,6 +68,16 @@ public class DeleteSystemUserAPIProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Handles the deletion of a system user based on the provided context. This method
+     * performs the necessary business logic and validations before proceeding with the
+     * deletion operation.
+     *
+     * @param ctx The context containing information for user deletion.
+     * @return A response object indicating the result of the deletion operation.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     private DelegateResponse deleteSystemUser(DelegateContext ctx)
     {

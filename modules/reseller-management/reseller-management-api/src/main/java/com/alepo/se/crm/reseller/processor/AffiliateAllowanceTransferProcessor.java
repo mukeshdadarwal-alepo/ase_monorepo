@@ -26,19 +26,51 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class AffiliateAllowanceTransferProcessor is used to transfer the Airtime wallet
- * from Affiliate to Affiliate
+ * Handles the processing of affiliate allowance transfers.
+ *
+ * This class extends RequestProcessorAbstract to implement logic specific to the transfer
+ * of allowances between affiliate banks. It provides methods for validating banks,
+ * adjusting allowances, and processing transfer requests.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AffiliateAllowanceTransferProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for AffiliateAllowanceTransferProcessor.
+     *
+     * Initializes a new instance of the AffiliateAllowanceTransferProcessor class,
+     * setting up necessary state for processing allowance transfers. It may throw an
+     * AlepoCustomException if initialization fails.
+     *
+     * @throws AlepoCustomException if there is an error during the processor
+     *             initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public AffiliateAllowanceTransferProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes a transfer request within the delegate context.
+     *
+     * This method orchestrates the various steps involved in processing a transfer
+     * request between affiliate allowances. It involves validation, adjustment of
+     * allowances, and generation of the appropriate response based on the outcome of the
+     * request.
+     *
+     * @param ctx The delegate context containing request-specific information.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -165,6 +197,20 @@ public class AffiliateAllowanceTransferProcessor extends RequestProcessorAbstrac
     }
 
 
+    /**
+     * Adjusts the allowance of an affiliate bank based on the transaction type.
+     *
+     * This method updates the allowance balance of an affiliate bank by either adding to
+     * or subtracting from the current balance, depending on the transaction type. It
+     * throws a SystemException if the adjustment cannot be completed.
+     *
+     * @param affiliateBank The affiliate bank whose allowance is to be adjusted.
+     * @param transactionType The type of transaction (e.g., 'credit', 'debit').
+     * @param _transactionValue The value of the transaction to apply to the allowance.
+     * @throws SystemException if there is an error during the adjustment process.
+     *
+     * @AIGeneratedComment.
+     */
     public void adjustAllowance(AffiliateAllowances affiliateBank, String transactionType, double _transactionValue) throws SystemException
     {
         double transactionValue = _transactionValue;
@@ -181,6 +227,18 @@ public class AffiliateAllowanceTransferProcessor extends RequestProcessorAbstrac
     }
 
 
+    /**
+     * Validates the bank details of both source and destination wallets.
+     *
+     * This method checks the validity of the banks associated with the source and
+     * destination wallet allowances to ensure they are eligible for a transfer operation.
+     *
+     * @param sourceWalletBank The source wallet's bank details.
+     * @param destinationWalletBank The destination wallet's bank details.
+     * @return True if both banks are valid and eligible for transfer, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean validateBanks(AffiliateAllowances sourceWalletBank, AffiliateAllowances destinationWalletBank)
     {
         try

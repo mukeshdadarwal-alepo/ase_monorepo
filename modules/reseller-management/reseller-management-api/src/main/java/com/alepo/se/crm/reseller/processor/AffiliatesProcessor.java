@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.reseller.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -41,8 +38,13 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class AffiliatesProcessor extends the generic entity processor to perform
- * functional operations on stream of elements associated with the type "affiliates".
+ * The AffiliatesProcessor class is responsible for processing affiliate-related
+ * operations. It extends the GenericEntityProcessor to leverage common entity processing
+ * functionalities while implementing affiliate-specific business logic.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AffiliatesProcessor extends GenericEntityProcessor
@@ -52,10 +54,14 @@ public class AffiliatesProcessor extends GenericEntityProcessor
 
 
     /**
-     * Instantiates a new affiliate processor.
+     * Constructs a new AffiliatesProcessor with the specified configuration parameter.
+     * This constructor initializes the processor with necessary configurations that
+     * dictate its behavior during affiliate processing operations.
      *
-     * @param configurationParam the configuration param
-     * @throws Exception the exception
+     * @param configurationParam The configuration parameter used to set up the processor.
+     * @throws Exception if there is an issue with the processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public AffiliatesProcessor(String configurationParam) throws Exception
     {
@@ -63,12 +69,18 @@ public class AffiliatesProcessor extends GenericEntityProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.GenericEntityRequest#processCreate(com.alepo.
-     * delegate.handler.DelegateContext, java.lang.Class)
+    /**
+     * Processes the creation of a new entity of the specified class within the given
+     * context. This method orchestrates the validation, preparation, and persistence of a
+     * new entity to ensure it meets all business rules and constraints before adding it
+     * to the system.
+     *
+     * @param ctx The context in which the entity creation is to be processed.
+     * @param entity The class of the entity that is to be created.
+     * @return A DelegateResponse indicating the outcome of the entity creation process.
+     * @throws AlepoCustomException if there is any issue during the creation process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
@@ -183,12 +195,18 @@ public class AffiliatesProcessor extends GenericEntityProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.GenericEntityRequest#processUpdate(com.alepo.
-     * delegate.handler.DelegateContext, java.lang.Class)
+    /**
+     * Processes the update operation for a given entity class within the specified
+     * context. This method applies business logic to update an entity's state and ensures
+     * that all necessary validations and state transitions are performed before
+     * persisting changes.
+     *
+     * @param ctx The context in which the update operation is to be processed.
+     * @param entityClass_ The class of the entity that is to be updated.
+     * @return A DelegateResponse containing the result of the update operation.
+     * @throws AlepoCustomException if there is any issue during the update process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processUpdate(DelegateContext ctx, Class<?> entityClass_) throws AlepoCustomException
@@ -306,6 +324,20 @@ public class AffiliatesProcessor extends GenericEntityProcessor
     }
 
 
+    /**
+     * Validates the affiliate subtype based on the provided partner type within the given
+     * context. This method ensures that the affiliate subtype adheres to the business
+     * rules and constraints associated with the partner type. If validation fails, an
+     * AlepoCustomException is thrown.
+     *
+     * @param ctx The context in which the affiliate subtype needs to be validated.
+     * @param partnerType The partner type against which the affiliate subtype will be
+     *            validated.
+     * @throws AlepoCustomException if the affiliate subtype does not meet the required
+     *             criteria.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateAffiliateSubType(DelegateContext ctx, String partnerType) throws AlepoCustomException
     {
         try

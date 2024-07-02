@@ -15,6 +15,18 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
+/**
+ * The AdjustAffiliateBankAllowances class handles the processing of affiliate bank
+ * allowance adjustments.
+ *
+ * This class extends RequestProcessorAbstract to inherit common request processing
+ * behaviors. It provides specific implementations for adjusting bank allowances for
+ * affiliates in the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class AdjustAffiliateBankAllowances extends RequestProcessorAbstract
 {
@@ -22,12 +34,32 @@ public class AdjustAffiliateBankAllowances extends RequestProcessorAbstract
     private static Log logger = LogFactoryUtil.getLog(AdjustAffiliateBankAllowances.class);
 
 
+    /**
+     * Constructor for AdjustAffiliateBankAllowances that initializes the necessary
+     * components. It may throw an AlepoCustomException if an error occurs during the
+     * initialization.
+     *
+     * @throws AlepoCustomException If initialization fails due to custom business logic
+     *             constraints.
+     *
+     * @AIGeneratedComment.
+     */
     public AdjustAffiliateBankAllowances() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and returns a response based on the delegate context
+     * provided. This method is responsible for handling the business logic associated
+     * with the request and delegating tasks to appropriate services or components.
+     *
+     * @param ctx The delegate context containing information about the current request.
+     * @return A DelegateResponse object containing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {

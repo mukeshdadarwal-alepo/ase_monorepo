@@ -46,9 +46,16 @@ import com.liferay.portal.kernel.exception.UserScreenNameException;
 
 
 /**
- * SystemUserProcessor does add update of affiliate users.
- * 
- * @author Hussain Rana & ratnesh.sachan
+ * The SystemUserProcessor class extends the RequestProcessorAbstract to provide specific
+ * implementations for processing system user requests.
+ *
+ * This class is designed to handle operations such as creating, updating, and deleting
+ * system user records. It leverages methods defined in the abstract superclass to ensure
+ * consistent request processing behavior.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SystemUserProcessor extends RequestProcessorAbstract
@@ -58,9 +65,14 @@ public class SystemUserProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a new SystemUserProcessor.
-     * 
-     * @throws Exception the exception
+     * Constructs a new SystemUserProcessor instance.
+     *
+     * This constructor initializes the processor for handling system user operations. It
+     * may throw an exception if an error occurs during the initialization process.
+     *
+     * @throws Exception if initialization fails.
+     *
+     * @AIGeneratedComment.
      */
     public SystemUserProcessor() throws Exception
     {
@@ -69,10 +81,15 @@ public class SystemUserProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a new default value processor.
+     * Constructs a new SystemUserProcessor with the specified configuration parameter.
+     * This constructor initializes the processor with necessary configuration settings
+     * that will be used in the processing of system user-related requests.
      *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * @param configurationParam The configuration parameter required for initializing the
+     *            processor.
+     * @throws AlepoCustomException If an error occurs during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public SystemUserProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -80,6 +97,16 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes a request encapsulated in the DelegateContext. This protected method
+     * serves as the entry point for processing various types of requests and generating
+     * the appropriate DelegateResponse based on the context data.
+     *
+     * @param ctx The DelegateContext containing the request details and parameters.
+     * @return A DelegateResponse representing the result of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -122,6 +149,17 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Sets the error message key in the DelegateResponse based on the exception
+     * encountered. This method is used to map exceptions to user-friendly error messages
+     * that can be displayed or logged.
+     *
+     * @param response The DelegateResponse to be updated with the error message key.
+     * @param ctx The DelegateContext associated with the current operation.
+     * @param e The Exception that was caught during processing.
+     *
+     * @AIGeneratedComment.
+     */
     private void setErrorMessageKey(DelegateResponse response, DelegateContext ctx, Exception e)
     {
         String errorMessageKey = e.getMessage();
@@ -227,12 +265,18 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Adds the affiliate system user .
-     * 
-     * @param DelegateContext the DelegateContext
-     * 
-     * @returns DelegateResponse the DelegateResponse
+    /**
+     * Adds a new system user based on the information provided in the DelegateContext.
+     * This method creates a system user record and returns a DelegateResponse indicating
+     * the success or failure of the operation.
+     *
+     * @param ctx The DelegateContext containing the new system user's details.
+     * @return A DelegateResponse encapsulating the result of the add operation.
+     * @throws AlepoCustomException If a custom exception occurs during user creation.
+     * @throws PortalException If there is an issue with the portal's operation while
+     *             adding the user.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse addSystemUser(DelegateContext ctx) throws AlepoCustomException, PortalException
     {
@@ -249,6 +293,18 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves an affiliate based on the operation code and additional parameters. This
+     * method searches for an affiliate that matches the given operation code and uses the
+     * provided map of parameters for further query refinement.
+     *
+     * @param operationCode The operation code associated with the affiliate.
+     * @param map A map containing additional parameters to aid in the search.
+     * @return The Affiliates object corresponding to the operation code and parameters.
+     * @throws AlepoCustomException If an error occurs during the retrieval process.
+     *
+     * @AIGeneratedComment.
+     */
     private Affiliates getAffiliate(String operationCode, Map<String, Object> map) throws AlepoCustomException
     {
         Affiliates affiliate = AffiliatesLocalServiceUtil.createAffiliates(0L);
@@ -266,12 +322,19 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Updates the affiliate system user .
-     * 
-     * @param DelegateContext the DelegateContext
-     * 
-     * @returns DelegateResponse the DelegateResponse
+    /**
+     * Updates the system user's information based on the data provided in the
+     * DelegateContext. This method applies changes to the system user's details and
+     * handles any exceptions that may occur during the update process.
+     *
+     * @param ctx The DelegateContext containing the updated system user's information.
+     * @return A DelegateResponse indicating the outcome of the update operation.
+     * @throws PortalException If there is an issue with the portal's operation during the
+     *             update.
+     * @throws AlepoCustomException If a custom exception occurs specific to the Alepo
+     *             system.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse updateSystemUser(DelegateContext ctx) throws PortalException, AlepoCustomException
     {
@@ -288,11 +351,14 @@ public class SystemUserProcessor extends RequestProcessorAbstract
 
 
     /**
-     * this method will find the user linked to email id and then will set pin & device
-     * token for that user.
-     * 
-     * @param ctx
-     * @return
+     * Sets the PIN for a system user within the DelegateContext. This method is
+     * responsible for assigning a new PIN to the system user and encapsulating the result
+     * in a DelegateResponse.
+     *
+     * @param ctx The DelegateContext containing the system user's details.
+     * @return A DelegateResponse indicating the success or failure of setting the PIN.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse setSystemUserPIN(DelegateContext ctx)
     {
@@ -329,11 +395,17 @@ public class SystemUserProcessor extends RequestProcessorAbstract
 
 
     /**
-     * this method is used to check mandatory params and do validations
-     * 
-     * @param DelegateContext,DelegateResponse
-     * @param ctx
-     * @return DelegateResponse
+     * Checks for the presence of mandatory parameters in the DelegateContext. This method
+     * validates that all required parameters for processing are present and updates the
+     * response accordingly.
+     *
+     * @param response The initial DelegateResponse to be updated based on parameter
+     *            presence.
+     * @param ctx The DelegateContext containing the parameters to be checked.
+     * @return An updated DelegateResponse reflecting the presence or absence of mandatory
+     *         parameters.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse checkMandatoryParams(DelegateResponse response, DelegateContext ctx)
     {
@@ -377,6 +449,16 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Encrypts the provided PIN using a predefined encryption algorithm. The method takes
+     * a plain text PIN and returns its encrypted version, ensuring that the PIN is stored
+     * securely.
+     *
+     * @param pin The plain text PIN to be encrypted.
+     * @return The encrypted PIN as a String.
+     *
+     * @AIGeneratedComment.
+     */
     private String encryptPIN(String pin)
     {
         EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());
@@ -393,11 +475,15 @@ public class SystemUserProcessor extends RequestProcessorAbstract
 
 
     /**
-     * This method will authenticate PIN linked to device token.
-     * 
-     * @param ctx
-     * @return
-     * @throws Exception
+     * Authenticates the PIN provided in the DelegateContext. This method checks if the
+     * PIN associated with the system user in the context is valid and throws an exception
+     * if no such user exists.
+     *
+     * @param ctx The DelegateContext containing the system user's information.
+     * @return A DelegateResponse indicating the result of the authentication process.
+     * @throws NoSuchSystemUserExtendedException if the system user does not exist.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse authenticatePIN(DelegateContext ctx) throws NoSuchSystemUserExtendedException
     {
