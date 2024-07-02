@@ -37,6 +37,7 @@ public class SqlQuerySoap implements Serializable {
 		soapModel.setSqlquery(model.getSqlquery());
 		soapModel.setDatabasetype(model.getDatabasetype());
 		soapModel.setDescription(model.getDescription());
+		soapModel.setExportEnabled(model.isExportEnabled());
 
 		return soapModel;
 	}
@@ -130,10 +131,23 @@ public class SqlQuerySoap implements Serializable {
 		_description = description;
 	}
 
+	public boolean getExportEnabled() {
+		return _exportEnabled;
+	}
+
+	public boolean isExportEnabled() {
+		return _exportEnabled;
+	}
+
+	public void setExportEnabled(boolean exportEnabled) {
+		_exportEnabled = exportEnabled;
+	}
+
 	private long _sqlid;
 	private String _queryid;
 	private String _sqlquery;
 	private String _databasetype;
 	private String _description;
+	private boolean _exportEnabled;
 
 }

@@ -102,6 +102,7 @@ public class CustomQueryFinderImpl extends CustomQueryFinderBaseImpl implements 
             buff.append(" - " + e.getMessage());
             logger.error(buff);
             logger.trace(e);
+            throw new SystemException(e);
         }
         finally
         {

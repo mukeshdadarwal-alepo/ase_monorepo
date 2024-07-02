@@ -144,7 +144,8 @@ create table sqlquery (
 	queryid VARCHAR(75) null,
 	sqlquery VARCHAR(75) null,
 	databasetype VARCHAR(75) null,
-	description VARCHAR(75) null
+	description VARCHAR(75) null,
+	exportEnabled BOOLEAN
 );
 
 create table subsystems (
