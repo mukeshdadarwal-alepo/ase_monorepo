@@ -212,6 +212,8 @@ function getAccountName(accountIndex)
 				}
 			</fnrender>			
 			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-				<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" class="backButton" onclick="backButton();"/>
+				<button id="cancel-button" type="button" class="backButton" onclick="backButton();">
+					<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+				</button>
 			</alepo-core:div>
 		</alepo-datatable:datatable>		

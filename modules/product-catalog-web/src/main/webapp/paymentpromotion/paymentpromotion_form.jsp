@@ -463,7 +463,7 @@ var cashBackEle;
 				<%
 					if (recordId == 0) {
 				%>
-				<alepo-core:submit id="save-button" class="submitbutton" languageKey='SAVE' onclick="return validate();" dependson="save" iconClass="fa-solid fa-plus btn-icon"/>
+				<alepo-core:submit id="save-button" class="submitbutton" languageKey='SAVE' onclick="return validate();" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 					<button type="button" id="reset-button" onclick="resetForm('paymentPromotion-general-fm');">
                       <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET" />
                     </button>

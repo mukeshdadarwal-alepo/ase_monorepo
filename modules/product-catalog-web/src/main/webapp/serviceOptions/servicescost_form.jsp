@@ -501,10 +501,10 @@ function Close()
 						
 					</alepo-core:div>
 				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-					<alepo-core:submit id="general-add" class="save-button"  languageKey="SAVE"  onclick="return OptionvalidateFields();" dependson="addServiceOptions"/>
+					<alepo-core:submit id="general-add" class="save-button"  languageKey="SAVE" iconClass="fa-solid fa-floppy-disk btn-icon"  onclick="return OptionvalidateFields();" dependson="addServiceOptions"/>
 					<%if(serviceIndex!=null && serviceIndex.equals("TO_BE_CHOSEN") && serviceName.equals("TO_BE_CHOSEN")){ %>
 					<%}else{%>
-					 <alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="Close()"/>
+					 <alepo-core:button id="cancel-button" languageKey="Cancel" iconClass="fa-solid fa-xmark btn-outline-icon" dependson="cancel" onclick="Close()"/>
 					<%}%>
 				</alepo-core:div>
 </div>

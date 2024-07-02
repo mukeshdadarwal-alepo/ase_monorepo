@@ -77,8 +77,10 @@
 	beforecallbackfunction="availableContract"
 	addVisible="false">
 	<actionHTML>
-		<input id="associateContract-button" class="associate-button add-button float-right" type="Button" value="<liferay-ui:message key='ASSOCIATE_WITH_CONTRACT'/>" 
-		onClick="javascript: associateContract();" style='display:none'/>
+		<button id="associateContract-button" class="associate-button add-button float-right" type="button" 
+        onClick="javascript: associateContract();" style="display:none;">
+    <i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key='ASSOCIATE_WITH_CONTRACT'/>
+</button>
 	</actionHTML>
 	<fnrender columnIndex="0">
 		return "<input type='checkbox' name='associateItem' value='"+ row['contractIndex'] + "' onClick=\"checkAllRev('associateItem','check','associateContract-button');\" />";

@@ -502,11 +502,20 @@ function renewalPointOnExpiresAfterCycles(){
 </alepo-core:div>
 <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
    <%if (mode.equals("clone")){%>
-   <input id="general-update" class="save-button" type="submit" value='<alepo-core:message key="CLONE" />' onclick="return OptionvalidateFields();"/>					
-   <input id="cancel-button" type="button" class="cancel" dependson="cancel" value="<alepo-core:message key="Cancel" />" onClick="location.href='<%=backURL.toString()%>'"/>
+      <button id="general-update" class="save-button" type="submit" onclick="return OptionvalidateFields();">
+          <i class="fa-solid fa-clone btn-icon"></i> <alepo-core:message key="CLONE" />
+      </button>					
+      <button id="cancel-button" type="button" class="cancel" dependson="cancel" onClick="location.href='<%=backURL.toString()%>'">
+          <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="Cancel" />
+      </button>
    <%}else{ %>
-   <alepo-core:submit class="update-button" languageKey="UPDATE" onclick="return OptionvalidateFields();" dependson="updateServiceOptions"/>
-   <input id="clone-button" class="save-button" type="button" value='<alepo-core:message key="CLONE" />' onclick="return cloneServiceOptions('<liferay-ui:message key="SERVICE_OPTION_CLONE" />','<%=cloneServiceOption%>');"/>	
-   <input id="cancel-button" type="button" class="cancel" dependson="cancel" value="<alepo-core:message key="Cancel" />" onClick="location.href='<%=backURL.toString()%>'"/>
+      <alepo-core:submit class="update-button" languageKey="UPDATE" onclick="return OptionvalidateFields();" iconClass="fa-solid fa-pencil btn-icon" dependson="updateServiceOptions"><alepo-core:message key="UPDATE" />
+      </alepo-core:submit>
+      <button id="clone-button" class="save-button" type="button" onclick="return cloneServiceOptions('<liferay-ui:message key="SERVICE_OPTION_CLONE" />','<%=cloneServiceOption%>');">
+          <i class="fa-solid fa-clone  btn-icon"></i> <alepo-core:message key="CLONE" />
+      </button>	
+      <button id="cancel-button" type="button" class="cancel" dependson="cancel" onClick="location.href='<%=backURL.toString()%>'">
+          <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="Cancel" />
+      </button>
    <%} %>
 </alepo-core:div>

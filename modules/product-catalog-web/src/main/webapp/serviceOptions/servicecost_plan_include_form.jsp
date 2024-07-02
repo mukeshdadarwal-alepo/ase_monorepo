@@ -204,9 +204,15 @@ function testpushnew(formId, data){
            
 					
 			<actionHTML>
-				<input id="load-plan-listPage" class="add-button float-right" type="Button" value="<liferay-ui:message key="ASSOSIATE_WITH_EXISTING_PLAN"/>" onclick="associatewithexistingplan()"/>
-				<input id="load-plan-addPage" class="add-button float-right" type="Button" value="<liferay-ui:message key="ASSOSIATE_NEW_PLAN"/>"  onclick="loadAddPlanPage()"/>
-				<input id="delete-button" class="oTableDisPlanServicesCost_delete-button float-right" type="Button"  value="<liferay-ui:message key="DELETE_PLAN_ASSOSIATION"/>" style="display: none;" onclick="dissociatePlanFromServiceOption()" />
+				<button id="load-plan-listPage" class="add-button float-right" type="button" onclick="associatewithexistingplan()">
+					<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOSIATE_WITH_EXISTING_PLAN"/>
+				</button>
+				<button id="load-plan-addPage" class="add-button float-right" type="button" onclick="loadAddPlanPage()">
+					<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOSIATE_NEW_PLAN"/>
+				</button>
+				<button id="delete-button" class="oTableDisPlanServicesCost_delete-button float-right" type="button" style="display: none;" onclick="dissociatePlanFromServiceOption()">
+					<i class="fa-regular fa-trash-can btn-icon"></i> <liferay-ui:message key="DELETE_PLAN_ASSOSIATION"/>
+				</button>
 			</actionHTML>
 			
 			
@@ -217,7 +223,8 @@ function testpushnew(formId, data){
 		</alepo-datatable:datatable>
 		</div>
 		</br>
-		<input class="cancel-button float-right" type="button" class="cancel" value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=backURL.toString()%>'"/>
+		<button class="cancel-button float-right cancel" type="button" onClick="location.href='<%=backURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+		</button>
 			
 	
 <div id="planCreatePageHolder"> </div>

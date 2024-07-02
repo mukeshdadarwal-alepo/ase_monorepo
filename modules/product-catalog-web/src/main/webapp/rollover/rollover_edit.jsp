@@ -366,7 +366,7 @@
 		<div class="actions alepo-card-footer p-3 mx-2">
 			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="save" iconClass="fa-solid fa-pencil btn-icon" />
             <button type="reset" id="reset-button">
-                <i class="fa fa-pencil btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+                <i class="fa fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
             </button>
 			<alepo-core:button  id="cancel-button" class="cancel"  languageKey="CANCEL"  onClick="back()" iconClass="fa-solid fa-xmark btn-outline-icon" /> 
         </div>

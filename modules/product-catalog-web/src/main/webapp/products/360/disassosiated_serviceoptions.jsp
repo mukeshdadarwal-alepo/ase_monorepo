@@ -101,9 +101,11 @@
 	aaSorting="[[2,'asc']]"
 	addVisible="false" >
 	<actionHTML>
-		<input id="assosiateServiceOption-button" class="add-button" type="Button" value="<liferay-ui:message key='ASSOSIATE_WITH_SERVICEOPTION'/>"
-		<input id="oTableDisPlanServicesCost_delete-button" class="delete-button float-right" type="Button" value="<liferay-ui:message key='ASSOSIATE_WITH_SERVICEOPTION'/>" 
-		onClick="associateServiceOption();" style='display:none';/>
+		<button id="associateServiceOption-button" class="add-button" type="button"><i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key='ASSOCIATE_WITH_SERVICEOPTION'/>
+		</button>
+		<button id="oTableDisPlanServicesCost_delete-button" class="delete-button float-right" type="button" 
+        onClick="associateServiceOption();" style="display:none;"><i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key='ASSOSIATE_WITH_SERVICEOPTION'/>
+       </button>
 	</actionHTML>
 	
 	<fnrender columnIndex="2">

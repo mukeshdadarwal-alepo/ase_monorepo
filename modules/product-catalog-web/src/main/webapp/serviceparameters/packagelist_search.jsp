@@ -104,8 +104,12 @@ input[type=text] {
                </alepo-core:div>
                <alepo-core:div class="alepo-card-footer">
                   <br />
-                  <input class="search-button" TYPE="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="addTags(); doSearch();"/>
-                  <input class="reset-button" TYPE="button"	value="<liferay-ui:message key='RESET'/>" onclick="resetForm('searchPCPackage');listAllPackages();resetClicked();oPcPackageTable.fnClearTable();"/
+                  <button class="search-button" type="button" onclick="addTags(); doSearch();">
+                     <i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/>
+                 </button>
+                 <button class="reset-button" type="button" onclick="resetForm('searchPCPackage');listAllPackages();resetClicked();oPcPackageTable.fnClearTable();">
+                     <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key='RESET'/>
+                 </button>
                </alepo-core:div>
             </div>
          </div>
