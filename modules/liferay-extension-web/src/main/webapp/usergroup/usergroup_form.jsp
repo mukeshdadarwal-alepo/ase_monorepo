@@ -133,7 +133,7 @@
 			{
 		  %>
 		  <button type="button" class="btn btn-outline-danger" onclick="javascript: if(confirm('Are you sure you want to delete this record?')){submitAjaxAction('<%=deleteUrl%>','alepo-usergroup-fm',true);}">
-			<i class="fa-solid fa-trash-can btn-icon"></i>
+			<i class="fa-regular fa-trash-can btn-icon"></i>
 			<liferay-ui:message key="DELETE"/>
 		  </button>
 		  <%
