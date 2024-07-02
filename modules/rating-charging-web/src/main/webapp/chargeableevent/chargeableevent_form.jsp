@@ -189,7 +189,7 @@
 		
 		</div>
 		<div class="actions alepo-card-footer p-3 mx-2">
-			<alepo-core:submit languageKey="SAVE" id="save-button" onclick="preSubmitActions()" dependson="save" iconClass="fa-solid fa-plus btn-icon"></alepo-core:submit>
+			<alepo-core:submit languageKey="SAVE" id="save-button" onclick="preSubmitActions()" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"></alepo-core:submit>
 			<button type="button" id="reset-button" onclick="resetForm('alepo-chargeableevent-fm');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" /></button>
 			<button type="button" id="cancel-button" onclick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" /></button>
 			<button type="button" id="view-edit-script-button" class="btn btn-outline-secondary"><i class="fa-solid fa-eye btn-outline-icon"></i> <liferay-ui:message key='VIEW_EDIT_SCRIPT'/></button>

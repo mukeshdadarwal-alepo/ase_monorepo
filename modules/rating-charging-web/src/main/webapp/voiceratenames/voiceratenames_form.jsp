@@ -50,7 +50,7 @@
             </div>
             <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
                 <c:if test="${recId == 0}">
-                    <alepo-core:submit id="save-button" languageKey="SAVE" iconClass="fa-solid fa-plus btn-icon" dependson="save-voiceratenames-button"></alepo-core:submit>
+                    <alepo-core:submit id="save-button" languageKey="SAVE" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="save-voiceratenames-button"></alepo-core:submit>
                     <alepo-core:button  id="reset-button" type="reset" class="reset-button" languageKey="RESET" iconClass="fa-solid fa-arrows-rotate btn-outline-icon" onClick="resetForm(\"alepo-zoneratenames-fm\")"/>
                     </button>
                 </c:if>

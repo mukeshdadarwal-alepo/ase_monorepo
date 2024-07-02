@@ -36,7 +36,7 @@
 		
 	<actionHTML>
 		 <button type="button" id="oTableHolidayPolicy_delete-button" class="delete-button float-right" style="display: none;" onclick="deleteHolidayPolicy();">
-             <i class="fa-solid fa-trash-can btn-icon"></i> <liferay-ui:message key="HOLIDAYPOLICY_DELETE" />
+             <i class="fa-regular fa-trash-can btn-icon"></i> <liferay-ui:message key="HOLIDAYPOLICY_DELETE" />
          </button>
 
 	</actionHTML>

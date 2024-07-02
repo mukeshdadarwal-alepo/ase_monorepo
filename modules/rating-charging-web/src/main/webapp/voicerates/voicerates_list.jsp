@@ -173,13 +173,13 @@
 	<actionHTML>
 		<alepo-core:button  id="add-voiceratename" class="add-button float-right" languageKey="ZONERATENAMES_ADD_ZONE_RATE_NAMES" onClick="goToAddZoneRateName()" iconClass="fa-solid fa-plus btn-icon" dependson="add-voiceratename"/>
 		<alepo-core:button  id="add-voicerate" class="add-button float-right" languageKey="ZONERATES_ADD" onClick="goToAddZoneRate()" iconClass="fa-solid fa-plus btn-icon" dependson="add-voicerate"/>
-		<alepo-core:button  id="delete-voiceratename" class="delete-button delete-voiceratename oTableZoneRates_delete-button float-right" onClick="deleteZoneRateName()" iconClass="fa-solid fa-trash-can btn-icon" languageKey="ZONERATENAMES_DELETE_ZONE_RATE_NAMES" style="width:150px;display:none;" dependson="delete-voiceratename"/>
+		<alepo-core:button  id="delete-voiceratename" class="delete-button delete-voiceratename oTableZoneRates_delete-button float-right" onClick="deleteZoneRateName()" iconClass="fa-regular fa-trash-can btn-icon" languageKey="ZONERATENAMES_DELETE_ZONE_RATE_NAMES" style="width:150px;display:none;" dependson="delete-voiceratename"/>
 		<alepo-core:span >
 		<button type="button" id="block-button" class="delete-button oTableZoneRates_delete-button float-right" style="display:none;" onclick="javascript:confirmDelRecords('delmultiple',getActionURL(2),oTableZoneRates,'#oTableZoneRates-table','Are you sure you want to Block selected Voice Rates?','json','deleteItem1','check');"><i class="fa-solid fa-ban btn-icon"></i> <liferay-ui:message key="ZONERATE_BLOCK"/>
 	    </button>
 		<button type="button" id="unblock-button" class="delete-button oTableZoneRates_delete-button float-right" style="display:none;" onclick="javascript:confirmDelRecords('delmultiple',getActionURL(3),oTableZoneRates,'#oTableZoneRates-table','Are you sure you want to Unblock selected Voice Rates?','json','deleteItem1','check');"><i class="fa-solid fa-unlock btn-icon"></i> <liferay-ui:message key="ZONERATE_UNBLOCK"/>
 		</button>	
-		<button type="button" class="delete-button oTableZoneRates_delete-button float-right" style="display:none;" onclick="javascript:confirmDelRecords('delmultiple',getActionURL(1),oTableZoneRates,'#oTableZoneRates-table','','json','deleteItem1','check');"><i class="fa-solid fa-trash-can btn-icon"></i> <liferay-ui:message key="ZONERATE_DELETE_ZONE_RATE"/>
+		<button type="button" class="delete-button oTableZoneRates_delete-button float-right" style="display:none;" onclick="javascript:confirmDelRecords('delmultiple',getActionURL(1),oTableZoneRates,'#oTableZoneRates-table','','json','deleteItem1','check');"><i class="fa-regular fa-trash-can btn-icon"></i> <liferay-ui:message key="ZONERATE_DELETE_ZONE_RATE"/>
 		</button>
 		</alepo-core:span>	
 	</actionHTML>
