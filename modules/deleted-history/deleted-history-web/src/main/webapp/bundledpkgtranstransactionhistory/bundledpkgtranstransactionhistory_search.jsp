@@ -72,8 +72,10 @@
             <hr>
             <br/>
             <div class="actions alepo-card-footer p-3 mx-2">
-                <input id="search-button" TYPE="button"	value="<liferay-ui:message key="SEARCH"/>" onclick="doSearch(oTableBundledPkgTransHistory, 'searchBundledPkgTransHistory');"/>
-                <input id="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTableBundledPkgTransHistory, 'searchBundledPkgTransHistory');"/>
+                <button id="search-button" type="button" onclick="doSearch(oTableBundledPkgTransHistory, 'searchBundledPkgTransHistory');"><i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH"/>
+                </button>
+                <button id="reset-button" type="button" onclick="doReset(oTableBundledPkgTransHistory, 'searchBundledPkgTransHistory');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
+                </button>
             </div>
         </div>
     </form>

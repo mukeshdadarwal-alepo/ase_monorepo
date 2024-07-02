@@ -255,8 +255,10 @@ jQuery(document).ready(function()
 					</div>			
 					<alepo-core:div class="alepo-card-footer">
 						<br/>
-						<input id="search-button" class="search-button btn btn-primary" type="submit" value="Search" onclick="oTableCustomerDetails.draw(true);return false;"/>
-						<input class="reset-button btn btn-outline-secondary" type="button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('oTableCustomerDetails-search');oTableCustomerDetails.draw(true);"/>
+						<button id="search-button" class="search-button btn btn-primary" type="submit" onclick="oTableCustomerDetails.draw(true);return false;"><i class="fa-solid fa-magnifying-glass btn-icon "></i> <liferay-ui:message key="SEARCH"/>
+						</button>
+						<button class="reset-button btn btn-outline-secondary" type="button" onclick="resetForm('oTableCustomerDetails-search');oTableCustomerDetails.draw(true);"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
+						</button>
 					</alepo-core:div>
 				</div>	
 			</div>

@@ -35,7 +35,8 @@
 				<td colspan="2"> <hr/></td>
 			</tr>
 			<tr>
-				<td colspan="2"> <input type="button" id="cancel-button" onClick="Liferay.Popup.close(this);" value="<liferay-ui:message key="Close"/>" ></td>
+				<td colspan="2"><button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="Close"/>
+				</button></td>
 			</tr>
 		</table>
 	</fieldset>
