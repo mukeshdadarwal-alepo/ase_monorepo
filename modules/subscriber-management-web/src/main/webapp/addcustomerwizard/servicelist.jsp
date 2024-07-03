@@ -384,7 +384,7 @@
 		}
 		
 	</script>
-<div id="service-renderer" class="portal-add-content">
+<div id="service-renderer" class="portal-add-content alpservicetablewrapper">
 <liferay-ui:panel-container id="panel-manage-container">
 <% 	if (delegateResponse.getStatusCode() == 0) { %>
 	<table width='100%' class='taglib-search-iterator'>

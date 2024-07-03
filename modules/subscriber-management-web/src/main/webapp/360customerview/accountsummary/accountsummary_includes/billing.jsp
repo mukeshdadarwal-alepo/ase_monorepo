@@ -395,7 +395,11 @@
 	%>
 	var currSymbol = CurrrMap.get("<%=payment.getPaymentCurrency()%>");
 	if(CurrrMap.has("<%= payment.getPaymentCurrency()%>")){
-		$('#currencySymbolCls').text(currSymbol);
+		 if ("<%= payment.getPaymentCurrency()%>" === "Dollar") {
+		        $('#currencySymbolCls').text("<%=currencySymbol%>");
+		    } else {
+		        $('#currencySymbolCls').text(currSymbol);
+		    }
 	}
 	else{
 		$('#currencySymbolCls').text("<%=currencySymbol%>");
