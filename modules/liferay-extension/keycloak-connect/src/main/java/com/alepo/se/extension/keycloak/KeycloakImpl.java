@@ -22,7 +22,10 @@ import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProvider;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectServiceException.ProviderException;
 
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
 import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse.BodyHandlers;
@@ -36,6 +39,12 @@ import java.util.stream.Collectors;
 
 import javax.ws.rs.core.Response;
 
+import org.apache.http.HttpResponse;
+import org.apache.http.client.methods.HttpPut;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.impl.client.CloseableHttpClient;
+import org.apache.http.impl.client.HttpClients;
+import org.apache.http.util.EntityUtils;
 import org.jboss.resteasy.client.jaxrs.ResteasyClientBuilder;
 import org.keycloak.RSATokenVerifier;
 import org.keycloak.admin.client.Keycloak;
@@ -287,42 +296,64 @@ public class KeycloakImpl implements KeycloakService
      * security, allowing for password updates and resets as needed.
      *
      * @param userObj The user object whose password is to be changed.
-     * @param password The new password to be set for the user.
+     * @param newPassword The new password to be set for the user.
      * @param passwordReset A flag indicating whether the user should be prompted to reset
      *            their password upon next login.
+     * @throws AlepoCustomException
      * @throws PortalException If the password change process fails.
      *
      * @AIGeneratedComment.
      */
     @Override
-    public void changePassword(User userObj, String password, boolean passwordReset) throws PortalException
+    public void changePassword(User userObj, String newPassword, boolean passwordReset) throws PortalException
     {
-        if (isSSOEnabled)
+        String keycloakUserId = getKeycloakUserId(userObj);
+        if (isSSOEnabled && !keycloakUserId.isEmpty())
         {
-            try
+            try (CloseableHttpClient client = HttpClients.createDefault())
             {
-                CredentialRepresentation credential = new CredentialRepresentation();
-                credential.setType(CredentialRepresentation.PASSWORD);
-                credential.setValue(password);
-                credential.setTemporary(passwordReset);
-                List<UserRepresentation> userResource = getKeycloak().realm(getClientRealm()).users().search(userObj.getScreenName(), "", "",
-                        userObj.getEmailAddress(), 0, 1);
-                if (!userResource.isEmpty())
+                URI uri = new URI(getServerURL() + "/admin/realms/" + getClientRealm() + "/users/" + keycloakUserId + "/reset-password");
+                JSONObject jsonObj = JSONFactoryUtil.createJSONObject();
+                jsonObj.put("type", "password");
+                jsonObj.put("value", newPassword);
+                jsonObj.put("temporary", passwordReset);
+                StringEntity stringEntity = new StringEntity(jsonObj.toString());
+                HttpPut httpPut = new HttpPut(uri);
+                httpPut.setHeader("Content-Type", "application/json");
+                httpPut.setHeader("Authorization", "Bearer " + keycloak.tokenManager().getAccessTokenString());
+                httpPut.setEntity(stringEntity);
+                HttpResponse response = client.execute(httpPut);
+                int statusCode = response.getStatusLine().getStatusCode();
+                if (statusCode == 204)
                 {
-                    UserRepresentation user = userResource.get(0);
-                    getKeycloak().realm(getClientRealm()).users().get(user.getId()).resetPassword(credential);
+                    _log.info("User Password changed successfully in Keycloak");
                 }
-                _log.debug("Keycloak call executed successfully - User Password Updated");
+                else
+                {
+                    String responseString = EntityUtils.toString(response.getEntity());
+                    JSONObject jsonObject = JSONFactoryUtil.createJSONObject(responseString);
+                    String errorDescription = jsonObject.getString("error_description");
+                    _log.error("Failed to change user password in Keycloak: " + errorDescription);
+                    throw new PortalException(errorDescription);
+                }
             }
-            catch (Exception ex)
+            catch (URISyntaxException | IOException | JSONException ex)
             {
-                _log.error(ex);
-                _log.error("Error while changing keycloak user password: " + ex.getMessage());
-                _log.trace(ex);
-                // Throw a PortalException to propagate the error
-                throw new PortalException("Failed to change password in Keycloak: " + ex.getMessage(), ex);
+                throw new PortalException("Failed to change user password in Keycloak: " + ex.getMessage());
             }
         }
+    }
+
+
+    private String getKeycloakUserId(User userObj)
+    {
+        String keycloakUserId = StringPool.BLANK;
+        List<UserRepresentation> userResource = getKeycloak().realm(getClientRealm()).users().search(userObj.getScreenName(), 0, 1);
+        if (!userResource.isEmpty())
+        {
+            keycloakUserId = userResource.get(0).getId();
+        }
+        return keycloakUserId;
     }
 
 
@@ -732,6 +763,12 @@ public class KeycloakImpl implements KeycloakService
     public String getClientRealm()
     {
         return clientRealm;
+    }
+
+
+    public String getServerURL()
+    {
+        return serverURL;
     }
 
 
