@@ -148,7 +148,7 @@ function onSuccessExecute(data){
 	</fnrender>
 
 	<actionHTML> 
-		<alepo-core:button id="add-button" class="add-button" iconClass="fa-solid fa-plus btn-icon" languageKey="ADD_NEW_AFFILIATE" onclick="addAffiliates()" dependson="add"/>
+		<alepo-core:button id="add-button" class="add-button d-flex align-items-center" iconClass="fa-solid fa-plus btn-icon mr-1" languageKey="ADD_NEW_AFFILIATE" onclick="addAffiliates()" dependson="add"></alepo-core:button>
 	</actionHTML>
 
 </alepo-datatable:datatable>

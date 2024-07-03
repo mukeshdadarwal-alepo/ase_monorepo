@@ -206,7 +206,7 @@
 	</fnrender>
 	
 	<actionHTML>
-	<button id="add-button" class="add-button btn btn-primary" onClick="location.href='<%=addURL.toString()%>'" type="button"><i class="fa-solid fa-plus btn-icon"></i><liferay-ui:message key="ADD_AGENT_DETAILS"/>
+	<button id="add-button" class="add-button btn btn-primary d-flex align-items-center" onClick="location.href='<%=addURL.toString()%>'" type="button"><i class="fa-solid fa-plus btn-icon mr-1"></i><liferay-ui:message key="ADD_AGENT_DETAILS"/>
 	</button>
 	<%	if(RoleBasedAccessUtility.getInstance().hasRole("Super Admin",user.getUserId())) { %>
 		<jsp:include page="updateassociation.jsp"></jsp:include>
