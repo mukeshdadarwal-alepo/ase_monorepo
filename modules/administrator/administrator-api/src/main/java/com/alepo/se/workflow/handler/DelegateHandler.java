@@ -19,6 +19,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.logger.PerformanceLogger;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.annotations.Loggable;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
@@ -803,6 +804,8 @@ public class DelegateHandler implements DelegateHandlerService
         else
         {
             user = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
+            UserThreadObject thObj = new UserThreadObject(user);
+            UserObjectThreadLocal.setObject(thObj);
         }
         ctx.setUser(user);
         ctx.setPerformedBy(user.getUserId());
