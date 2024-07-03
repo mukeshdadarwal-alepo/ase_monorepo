@@ -226,7 +226,7 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
             }
             return baseModelObject;
         }
-        catch (Exception e)
+        catch (RuntimeException | ClassNotFoundException | NoSuchMethodException | IllegalAccessException | InvocationTargetException e)
         {
             return auditedObject;
         }
