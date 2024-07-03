@@ -1641,4 +1641,22 @@
     <changeSet author='shubham.mahajan' id='02July2024_15:00:00_tag'>
         <tagDatabase tag='12.0.0_02July2024_15:00:00' />
     </changeSet>
+	<changeSet author='shubham.mahajan' id='03July2024_15:00:00'>
+        <comment>CRMUP-1608 : Add indexes to improve query performance. </comment>
+        <sql>
+            <![CDATA[
+				CREATE INDEX idx_subscription_search ON subscriptionIdentifier (subscriberIndex, identifierKey, identifierValue, subscriptionType);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DROP INDEX idx_subscription_search ON subscriptionIdentifier;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='03July2024_15:00:00_tag'>
+        <tagDatabase tag='12.0.0_03July2024_15:00:00' />
+    </changeSet>
 </databaseChangeLog>
