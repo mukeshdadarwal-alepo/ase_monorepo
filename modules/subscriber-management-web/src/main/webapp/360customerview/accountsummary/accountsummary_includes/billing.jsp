@@ -469,7 +469,7 @@
                     <alepo-core:div class="row pb-2 main-gray-text">
                         <liferay-ui:message key="MAIN_WALLET_BALANCE"/>
                     </alepo-core:div>
-                    <alepo-core:div class="row">
+                    <alepo-core:div class="row textWrap">
                         <c:if test="${subscriberMainWalletBalance eq 0 || subscriberMainWalletBalance lt 0}">
                         <span style="color:#980000;font-weight:bold" >
                             <label for="mainWalletBalance" class="font-big">
@@ -490,7 +490,7 @@
                     <alepo-core:div class="row pb-2 main-gray-text">
                         <liferay-ui:message key="MAIN_WALLET_BALANCE"/>
                     </alepo-core:div>
-                    <alepo-core:div class="row">
+                    <alepo-core:div class="row textWrap">
                         <c:if test="${subscriberMainWalletBalance eq 0 || subscriberMainWalletBalance lt 0}">
                         <span style="color:#980000;font-weight:bold">
                             <label for="mainWalletBalance" class="font-big">
@@ -511,7 +511,7 @@
                     <alepo-core:div class="row pb-2 main-gray-text">
                         <liferay-ui:message key="OUTSTANDING_BALANCE"/>
                     </alepo-core:div>
-                    <alepo-core:div class="row">
+                    <alepo-core:div class="row textWrap">
                         <c:if test="${cusPojo.subscriber.userPaymentBalance eq 0 || cusPojo.subscriber.userPaymentBalance lt 0}">
                             <span style="color:#980000;font-weight:bold" >
                                 <label for="outstandingBalance" class="font-big">
@@ -532,7 +532,7 @@
                     <alepo-core:div class="row pb-2 main-gray-text">
                         <liferay-ui:message key="OUTSTANDING_BALANCE"/>
                     </alepo-core:div>
-                    <alepo-core:div class="row">
+                    <alepo-core:div class="row textWrap">
                         <c:if test="${cusPojo.subscriber.userPaymentBalance eq 0 || cusPojo.subscriber.userPaymentBalance lt 0}">
                             <span style="color:#980000;font-weight:bold" >
                                 <label for="outstandingBalance" class="font-big">
@@ -549,11 +549,11 @@
                         </c:if>
                     </alepo-core:div>
                 </alepo-core:div>
-                <alepo-core:div class="col-md-3 pb-2" id="block2_allowedOutstanding" dependson="maxDebt">
+                <alepo-core:div class="col-md-3 pb-2 textWrap" id="block2_allowedOutstanding" dependson="maxDebt">
                     <alepo-core:div class="row pb-2 main-gray-text">
                         <liferay-ui:message key="MAX_DEBT" />
                     </alepo-core:div>
-                    <alepo-core:div class="row">
+                    <alepo-core:div class="row textWrap">
                         <label for="allowedOutstanding" class="font-big">${currencySymbol}<alepo-core:span currencyFormat="true"  class="font-big">${cusPojo.subscriber.maxDebt}</alepo-core:span></label>
                         <%	if(isShowable("updateMaxDebt")) { %>
                                 <a href="javascript: void(0);" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/maxDebtEdit.jsp', 400, 300);">
@@ -566,7 +566,7 @@
                     <alepo-core:div class="row pb-2 main-gray-text">
                         <liferay-ui:message key="MAX_DEBT" />
                     </alepo-core:div>
-                    <alepo-core:div class="row">
+                    <alepo-core:div class="row textWrap">
                         <label for="allowedOutstanding" class="font-big">${preferredCurrencySymbol}<alepo-core:span currencyFormat="true"  class="font-big">${maxdebitBalanceBasedOnPreferredCurrency}</alepo-core:span></label>
                         <%	if(isShowable("updateMaxDebt")) { %>
                             <a href="javascript: void(0);" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/maxDebtEdit.jsp', 400, 300);">
@@ -579,7 +579,7 @@
                     <alepo-core:div class="row pb-2 main-gray-text">
                         <liferay-ui:message key="LAST_INVOICE_AMOUNT"/>
                     </alepo-core:div>
-                    <alepo-core:div class="row">
+                    <alepo-core:div class="row textWrap">
                         <label for="allowedOutstanding" class="font-big">${currencySymbol}<alepo-core:span currencyFormat="true"  class="font-big">${lastBillTotal}</alepo-core:span></label>
                     </alepo-core:div>
                 </alepo-core:div>
@@ -587,7 +587,7 @@
                     <alepo-core:div class="row pb-2 main-gray-text">
                         <liferay-ui:message key="LAST_INVOICE_AMOUNT"/>
                     </alepo-core:div>
-                    <alepo-core:div class="row">
+                    <alepo-core:div class="row textWrap">
                         <label for="allowedOutstanding" class="font-big">${preferredCurrencySymbol}<alepo-core:span currencyFormat="true" class="font-big" >${lastBillTotalBasedOnPreferredCurrency}</alepo-core:span></label>
                     </alepo-core:div>
                 </alepo-core:div>

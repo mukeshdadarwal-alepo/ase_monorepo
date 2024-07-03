@@ -577,7 +577,7 @@
                             <div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
                                 <label class="pull-text-right"><liferay-ui:message key="PLAN_NAME" /></label>
                             </div>
-                            <div class="col-lg-6 col-md-6 col-xs-6 textWrap  planName">
+                            <div class="col-lg-6 col-md-6 col-xs-6 planName">
                                 ${sInfo.planName}&nbsp;<i class="fa-solid fa-circle-info gray-icon" data-bs-toggle="tooltip" data-placement="right" title="${sInfo.planDescription}"></i>
                             </div>
                         </alepo-core:div>
@@ -614,7 +614,7 @@
 								<c:when test="${_currentState ne 'FINALIZED'}">
 								<alepo-core:span  dependson="userAccountType" >
 									<a href="javascript: void(0);"  class="editAccountType" onClick="modalPopup('<liferay-ui:message key="UPDATE_USER_ACCOUNT_TYPE" />',
-									'${openPageUrl}&CMD=accountTypeEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountTypeEdit.jsp', '700', '320');">
+									'${openPageUrl}&CMD=accountTypeEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountTypeEdit.jsp', '500', '290');">
 										<i class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1" id="block1_edit_accounttype"></i>
 									</a>
 
