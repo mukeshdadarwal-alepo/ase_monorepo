@@ -30,7 +30,7 @@
                <label><alepo-core:message key="ALLOTMENT" /><font color="red">*</font></label>
             </alepo-core:div>
             <alepo-core:div class="row">
-               <alepo-core:input id="expireValue" min="1" name="allotment" class="required digit" style="width:80%"/><span class="pt-2">(in MB)</span>
+               <alepo-core:input id="expireValue" min="1" name="allotment" class="required digit"/><span class="pt-2">MB</span>
             </alepo-core:div>
          </alepo-core:div>
          <alepo-core:div class="col-md-6 pb-2" dependson="startDate" id="expiresOn">
