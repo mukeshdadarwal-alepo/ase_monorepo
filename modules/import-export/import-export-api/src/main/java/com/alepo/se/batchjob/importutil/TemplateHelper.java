@@ -247,7 +247,11 @@ public class TemplateHelper
                 for (Object object : values)
                 {
                     String stringValue = String.valueOf(object);
-                    stringValue = getExportValue(queryType, tableName, columns[index], stringValue);
+                    if(queryType == BUILD_QUERY && stringValue.contains(",")){
+                        stringValue = stringValue.replaceAll(",", " ");
+                    } else if(queryType == CUSTOM_QUERY){
+                        stringValue = getExportValue(queryType, tableName, columns[index], stringValue);
+                    }
                     forCommaIssue.add(stringValue);
                     index++;
                 }
@@ -267,6 +271,21 @@ public class TemplateHelper
         return returnList;
     }
 
+    /**
+     * The method getExportValue processes the given value based on the query type and table name.
+     * For CUSTOM_QUERY type, it formats the value according to specific business logic defined for different table names.
+     * 
+     * <p>This method supports several tables such as "Add/Update Group", "Add/Update NAS", "Add AAAServers", 
+     * "Update AAAServers", "Add IpPool", and "Update IpPool". Depending on the table, the method delegates 
+     * the formatting task to the appropriate helper method.</p>
+     * 
+     * @param queryType The type of query being processed. Expected to be CUSTOM_QUERY for formatting to take place.
+     * @param tableName The name of the table for which the data is being processed.
+     * @param column The column name within the table.
+     * @param value The value to be formatted.
+     * @return The formatted value if the query type is CUSTOM_QUERY and the table name matches one of the predefined cases; otherwise, the original value.
+     * @AIGeneratedComment
+     */
 	private static String getExportValue(int queryType, String tableName, String column, String value) {
 		if (queryType == CUSTOM_QUERY) {
 			switch (tableName) {
