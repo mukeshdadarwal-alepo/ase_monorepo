@@ -42,7 +42,6 @@ jQuery(document).ready(function() {
 <alepo-core:div class="container-fluid">
 	<form id="alepo-sendsms-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 		<input type="hidden" name="<portlet:namespace/>userIndex" value="<%=recId%>" />
-		<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="CUSTOMER_DETAILS_SMS_COMPOSER"/></h4>
 		<alepo-core:div class="row px-4 taglib-search-iterator">
 		<%if(mobileNo.isEmpty() && email.isEmpty()) { 
 			send = false;

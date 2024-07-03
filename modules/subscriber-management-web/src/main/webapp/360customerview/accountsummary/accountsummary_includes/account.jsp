@@ -224,7 +224,7 @@
 		    }else if($(this).parent().attr('class').indexOf('resetPassword')>-1){
 		    	modalPopup('<liferay-ui:message key="RESET_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,250);
 		    }else if($(this).parent().attr('class').indexOf('sendSms')>-1){
-		    	modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,300);
+		    	modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,250);
 		    }else if($(this).parent().attr('class').indexOf('viewPassword')>-1){
 		    	modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',330,240);
 		    }else if($(this).parent().attr('class').indexOf('unBlock')>-1){
