@@ -315,12 +315,10 @@
 			</div>
 			<div class="usage-card-body py-2">
 				<alepo-core:div class="row py-2 nowrap" dependson="subscriptionIdentifier" id="block3_subscriptionIdentifier">
-						<div class="col-md-6 row pb-2">
-                            <div class="col-md-4 pt-3">
-                                <label class="ml-5"><liferay-ui:message key="SUBSCRIPTION_IDENTIFIER" /></label>
+                            <div class="col-lg-4 col-md-4 col-xs-4 textWrap pt-3">
+                                <label class="ml-3"><liferay-ui:message key="SUBSCRIPTION_IDENTIFIER" /></label>
                             </div>
-                                <div class="col-lg-6 col-md-6 col-xs-6 identifier">
-                                    <div class="row">
+                                <div class="col-lg-4 col-md-4 col-xs-4 textWrap identifier">
                                     <select name="block3_identifier" id="block3_identifier" style="width:100%">
                                         <c:forEach items="${sInfo.blocks}" var="block">
                                             <option value="${block.indentifier}-${block.iType}">
@@ -330,11 +328,8 @@
                                             </option>
                                         </c:forEach>
                                     </select>
-                                    </div>
                                 </div>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6">
-						</div>
+		
 					</alepo-core:div> 
 				<alepo-core:div dependson="subscriptionBanks">
 					<c:if test="${bankChartEnabled}">
