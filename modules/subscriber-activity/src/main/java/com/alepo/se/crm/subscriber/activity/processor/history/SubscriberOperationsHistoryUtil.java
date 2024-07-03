@@ -169,7 +169,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             logger_.warn("userThreadObject is null; cannot validate IP address.");
             return;
         }
-        String ip = this.userThreadObject.getRemoteIp().toLowerCase();
+        String ip = this.userThreadObject.getRemoteIp() != null ? this.userThreadObject.getRemoteIp().toLowerCase() : "0.0.0.0";
         // Try to set the correct IP address if it's a loopback address.
         if ("127.0.0.1".equals(ip) || "0.0.0.0".equals(ip))
         {
