@@ -4,6 +4,18 @@ import com.alepo.se.utils.constants.StringPoolExt;
 import com.liferay.portal.kernel.model.BaseModel;
 
 
+/**
+ * The CacheRefreshHelperInterface defines the contract for cache refresh operations.
+ *
+ * Implementing classes are expected to provide mechanisms to refresh or invalidate cache
+ * entries based on specific triggers or conditions. This interface is crucial for
+ * maintaining data consistency and ensuring high availability of up-to-date information
+ * across the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public interface CacheRefreshHelperInterface
 {
 

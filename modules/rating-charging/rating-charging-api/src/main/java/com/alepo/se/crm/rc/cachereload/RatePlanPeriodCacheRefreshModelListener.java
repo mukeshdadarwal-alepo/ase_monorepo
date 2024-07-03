@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.rc.cachereload;
 
 import com.alepo.se.crm.rc.model.RatePlanPeriod;
@@ -15,25 +12,36 @@ import org.osgi.service.component.annotations.Reference;
 
 
 /**
- * The class CacheRefreshModelListener interface receives cache refresh model events. The
- * class that is interested in processing a cache refresh model event implements this
- * interface and the object created with that class is registered with a component using
- * the component's <code>addCacheRefreshModelListener <code> method. When the cache
- * refresh model event occurs, that object's appropriate method is invoked.
+ * Listens to events related to RatePlanPeriod models and refreshes the cache as needed.
  *
- * @see RatePlanPeriodCacheRefreshModelListener
+ * This class extends the BaseModelListener to listen for create, update, and remove
+ * events on RatePlanPeriod models. It implements CacheRefreshHelperInterface to provide
+ * cache refresh logic specific to RatePlanPeriod entities.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(immediate = true, service = ModelListener.class)
 public class RatePlanPeriodCacheRefreshModelListener extends BaseModelListener<RatePlanPeriod> implements CacheRefreshHelperInterface
 {
 
-    /** The logger. */
     private static final Log logger = LogFactoryUtil.getLog(RatePlanPeriodCacheRefreshModelListener.class);
     //
     @Reference
     CacheRefreshHelper helper;
 
 
+    /**
+     * Handles the logic after a new RatePlanPeriod model is created. This method is
+     * triggered to perform tasks such as updating caches or notifying other systems of
+     * the creation of a new RatePlanPeriod.
+     *
+     * @param model The newly created RatePlanPeriod model.
+     * @throws ModelListenerException if there is an error in the post-creation process.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void onAfterCreate(RatePlanPeriod model) throws ModelListenerException
     {
@@ -42,6 +50,17 @@ public class RatePlanPeriodCacheRefreshModelListener extends BaseModelListener<R
     }
 
 
+    /**
+     * Handles the logic after a RatePlanPeriod model is updated. This method is called to
+     * perform operations such as cache refresh or related data synchronization that are
+     * necessary after the update of a RatePlanPeriod.
+     *
+     * @param model The RatePlanPeriod model that has been updated.
+     * @throws ModelListenerException if there is an issue executing the post-update
+     *             operations.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void onAfterUpdate(RatePlanPeriod model) throws ModelListenerException
     {
@@ -50,6 +69,17 @@ public class RatePlanPeriodCacheRefreshModelListener extends BaseModelListener<R
     }
 
 
+    /**
+     * Handles the logic after a RatePlanPeriod model is removed. This method is invoked
+     * to perform additional operations such as cache invalidation or related data updates
+     * that need to occur after a RatePlanPeriod is removed.
+     *
+     * @param model The RatePlanPeriod model that has been removed.
+     * @throws ModelListenerException if an error occurs during the post-remove
+     *             operations.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void onAfterRemove(RatePlanPeriod model) throws ModelListenerException
     {

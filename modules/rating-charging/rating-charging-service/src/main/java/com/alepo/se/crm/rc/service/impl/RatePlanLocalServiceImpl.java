@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.rc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -31,32 +20,36 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the rate plan local service.
+ * Provides the local service implementation for managing rate plans. This class handles
+ * the business logic for adding, updating, retrieving, and deleting rate plans. It
+ * extends RatePlanLocalServiceBaseImpl to inherit common infrastructure operations.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.rc.service.RatePlanLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see RatePlanLocalServiceBaseImpl
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.rc.model.RatePlan", service = AopService.class)
 public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl
 {
-
     /*
-     * (non-Javadoc)
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.rc.service.RatePlanLocalService</code> via injection or a
+     * <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.rc.service.RatePlanLocalServiceUtil</code>.
+     */
+
+    /**
+     * Adds a new rate plan to the system. Throws a SystemException if the addition
+     * process fails.
      * 
-     * @see
-     * com.alepo.product.ase.service.base.RatePlanLocalServiceBaseImpl#addRatePlan(com.
-     * alepo.product.ase.model.RatePlan)
+     * @param ratePlan The new RatePlan object to be added to the system.
+     * @return The RatePlan object that was added.
+     * @throws SystemException If there is a system-level error during the addition
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public RatePlan addRatePlan(RatePlan ratePlan) throws SystemException
@@ -69,12 +62,15 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Updates an existing rate plan with new information. Throws a SystemException if the
+     * update process fails.
      * 
-     * @see
-     * com.alepo.product.ase.service.base.RatePlanLocalServiceBaseImpl#updateRatePlan(com.
-     * alepo.product.ase.model.RatePlan)
+     * @param ratePlan The RatePlan object to be updated with new information.
+     * @return The updated RatePlan object.
+     * @throws SystemException If there is a system-level error during the update process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public RatePlan updateRatePlan(RatePlan ratePlan) throws SystemException
@@ -86,11 +82,15 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Retrieves a rate plan by its unique name. Throws a SystemException if there is an
+     * issue accessing the data.
      * 
-     * @see
-     * com.alepo.product.ase.service.RatePlanLocalService#getRatePlan(java.lang.String)
+     * @param name The name of the rate plan to retrieve.
+     * @return The RatePlan object if found, otherwise null.
+     * @throws SystemException If there is a system-level error.
+     *
+     * @AIGeneratedComment.
      */
     public RatePlan getRatePlan(String name) throws SystemException
     {
@@ -107,12 +107,16 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Deletes a rate plan from the system. Throws a SystemException if the deletion
+     * process fails.
      * 
-     * @see
-     * com.alepo.product.ase.service.base.RatePlanLocalServiceBaseImpl#deleteRatePlan(com.
-     * alepo.product.ase.model.RatePlan)
+     * @param ratePlan The RatePlan object to be deleted.
+     * @return The RatePlan object that was deleted.
+     * @throws SystemException If there is a system-level error during the deletion
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public RatePlan deleteRatePlan(RatePlan ratePlan) throws SystemException
@@ -124,10 +128,13 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl
 
 
     /**
-     * Converts the rate plan quota value.
+     * Converts quota values within the given rate plan. This method is responsible for
+     * converting data formats or units of quota-related fields in the RatePlan object.
+     * 
+     * @param ratePlan The RatePlan object to be converted.
+     * @return The RatePlan object with converted quota values.
      *
-     * @param ratePlan the rate plan
-     * @return the rate plan
+     * @AIGeneratedComment.
      */
     private RatePlan convertQuataValues(RatePlan ratePlan)
     {
@@ -153,12 +160,15 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Retrieves a list of rate plans associated with a specific service identifier.
+     * Throws a SystemException if there is an issue accessing the data.
      * 
-     * @see
-     * com.alepo.product.ase.service.RatePlanLocalService#getRatePlanByServiceIdentifier(
-     * int)
+     * @param serviceIdentifier The identifier for the service.
+     * @return A list of RatePlan objects associated with the given service identifier.
+     * @throws SystemException If there is a system-level error.
+     *
+     * @AIGeneratedComment.
      */
     public List<RatePlan> getRatePlanByServiceIdentifier(int serviceIdentifier) throws SystemException
     {
@@ -167,11 +177,16 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Retrieves a list of rate plans associated with a specific rating group identifier.
+     * Throws a SystemException if there is an issue accessing the data.
      * 
-     * @see com.alepo.product.ase.service.RatePlanLocalService#
-     * getRatePlanByRatingGroupIdentifier(int)
+     * @param ratingGroupIdentifier The identifier for the rating group.
+     * @return A list of RatePlan objects associated with the given rating group
+     *         identifier.
+     * @throws SystemException If there is a system-level error.
+     *
+     * @AIGeneratedComment.
      */
     public List<RatePlan> getRatePlanByRatingGroupIdentifier(int ratingGroupIdentifier) throws SystemException
     {
@@ -181,11 +196,16 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Retrieves a rate plan by its name and associated identifiers for the rating group
+     * and service. Throws a SystemException if there is an issue accessing the data.
      * 
-     * @see com.alepo.product.ase.service.RatePlanLocalService#
-     * getRatePlanByRatingGroupIdentifier(int)
+     * @param ratingGroupIdentifier The identifier for the rating group.
+     * @param serviceIdentifier The identifier for the service.
+     * @return The RatePlan object if found, otherwise null.
+     * @throws SystemException If there is a system-level error.
+     *
+     * @AIGeneratedComment.
      */
     public RatePlan getRatePlanByNameAndIdentifiers(Integer ratingGroupIdentifier, Integer serviceIdentifier) throws SystemException
     {
@@ -194,13 +214,16 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl
 
 
     /**
-     * Processes the unique checks on tiered tariff policy.
+     * Processes unique checks on a tiered tariff policy based on the operation name
+     * provided. It ensures that the name of the tariff policy is unique within the
+     * context of the given service and rating group identifiers.
+     * 
+     * @param operationName The name of the operation to be performed.
+     * @param name The name of the tiered tariff policy.
+     * @param serviceIdentifier The identifier for the service.
+     * @param ratingGroupIdentifier The identifier for the rating group.
      *
-     * @param operationName the operation name
-     * @param name the name
-     * @param serviceIdentifier the service identifier
-     * @param ratingGroupIdentifier the rating group identifier
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @AIGeneratedComment.
      */
     private void processUniqueChecksOnTieredTariffPolicy(String operationName, String name, Integer serviceIdentifier, Integer ratingGroupIdentifier)
             throws AlepoRollBackException

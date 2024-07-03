@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.rc.utils;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -17,32 +14,49 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * Enumerates the different categories of bank types.
+ *
+ * This enumeration defines the various categories used within the BankTypesHelper class.
+ * It is used to ensure consistent handling of predefined bank type categories.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 enum BankCategory {
     Time, Wallet, DataVolume, RingTones, SMS, MMS, CallerTune, BonusPoints
 }
 
 
 /**
- * The class BankTypesHelper is used to identify and manage the different bank type
- * operation.
+ * The BankTypesHelper class provides utility methods for handling bank type categories.
+ *
+ * This class includes methods to parse and manipulate bank type information, such as
+ * retrieving values based on category keys, removing spaces from strings, and obtaining
+ * unit and value information from category values.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class BankTypesHelper
 {
 
-    /** The bank types helper. */
     private static BankTypesHelper bankTypesHelper;
-    /** The bank category map. */
     private Map<String, String> bankCategoryMap = ConfUtil.getInstance().getKeyValues("[BankCategory]", "admin.conf");
-    /** The new str. */
     private String newStr = "";
-    /** The _logger. */
     private static Log _logger = LogFactoryUtil.getLog(BankTypesHelper.class);
 
 
     /**
-     * Returns the instance of class common utils.
+     * Provides a singleton instance of the BankTypesHelper class. This method ensures
+     * that only one instance of the BankTypesHelper class is created, following the
+     * singleton design pattern.
      *
-     * @return CommonUtils return instance of class
+     * @return The singleton instance of the BankTypesHelper class.
+     *
+     * @AIGeneratedComment.
      */
     public static BankTypesHelper getInstance()
     {
@@ -55,10 +69,13 @@ public class BankTypesHelper
 
 
     /**
-     * Removes the space.
+     * Removes all spaces from the provided string. This method is used to sanitize the
+     * input string by eliminating spaces, possibly for formatting or storage reasons.
      *
-     * @param str the str
-     * @return the string
+     * @param str The string from which spaces are to be removed.
+     * @return The string with all spaces removed.
+     *
+     * @AIGeneratedComment.
      */
     public String removeSpace(String str)
     {
@@ -76,10 +93,13 @@ public class BankTypesHelper
 
 
     /**
-     * Returns the category value.
+     * Fetches the category value corresponding to the provided category key. This method
+     * looks up the category value using the categoryKey and returns it.
      *
-     * @param categoryKey the category key
-     * @return the category value
+     * @param categoryKey The key for which the category value is to be retrieved.
+     * @return The category value corresponding to the given key, or null if not found.
+     *
+     * @AIGeneratedComment.
      */
     public String getCategoryValue(String categoryKey)
     {
@@ -99,10 +119,15 @@ public class BankTypesHelper
 
 
     /**
-     * Returns the bank type unit and value.
+     * Retrieves the bank type, unit, and value from a given category value. This method
+     * parses the categoryValue string to extract the bank type, unit, and associated
+     * value as separate elements of an array.
      *
-     * @param categoryValue the category value
-     * @return the bank type unit and value
+     * @param categoryValue The string containing the category value to be parsed.
+     * @return An array of strings where the first element is the bank type, the second is
+     *         the unit, and the third is the value.
+     *
+     * @AIGeneratedComment.
      */
     public String[] getBankTypeUnitAndValue(String categoryValue)
     {
@@ -160,11 +185,14 @@ public class BankTypesHelper
 
 
     /**
-     * Converts the big unit to small unit.
+     * Converts a value from a larger unit to a smaller unit within a given category.
      *
-     * @param categoryValue the category value
-     * @param value the value
-     * @return the long
+     * @param categoryValue The category indicating the type of units involved (e.g.,
+     *            'weight', 'volume').
+     * @param value The string representing the value in the larger unit.
+     * @return The numerical value in the smaller unit.
+     *
+     * @AIGeneratedComment.
      */
     public long convertBigUnitToSmallUnit(String categoryValue, String value)
     {
@@ -213,11 +241,15 @@ public class BankTypesHelper
 
 
     /**
-     * Converts the small unit to big unit.
+     * Converts a numerical value from a smaller unit to a larger unit within a given
+     * category. This method handles long integer values.
      *
-     * @param categoryValue the category value
-     * @param value the value
-     * @return the string
+     * @param categoryValue The category indicating the type of units involved (e.g.,
+     *            'weight', 'volume').
+     * @param value The value in the smaller unit.
+     * @return A string representing the value in a larger unit.
+     *
+     * @AIGeneratedComment.
      */
     public String convertSmallUnitToBigUnit(String categoryValue, long value)
     {
@@ -266,11 +298,15 @@ public class BankTypesHelper
 
 
     /**
-     * Converts the small unit to big unit.
+     * Converts a numerical value from a smaller unit to a larger unit within a given
+     * category.
      *
-     * @param categoryValue the category value
-     * @param value the double value
-     * @return the string
+     * @param categoryValue The category indicating the type of units involved (e.g.,
+     *            'weight', 'volume').
+     * @param value The value in the smaller unit.
+     * @return A string representing the value in a larger unit.
+     *
+     * @AIGeneratedComment.
      */
     public String convertSmallUnitToBigUnit(String categoryValue, double value)
     {
@@ -319,13 +355,12 @@ public class BankTypesHelper
 
 
     /**
-     * Converts second to dd hh mm.
+     * Converts a time duration in seconds to a string in the format DD:HH:MM.
      *
-     * @param secondNo the second no
-     * @return the string
-     */
-    /*
-     * Data Conversion Function
+     * @param secondNo The number of seconds.
+     * @return A string representing the time duration in days, hours, and minutes.
+     *
+     * @AIGeneratedComment.
      */
     public String convertSecondToDdHhMm(long secondNo)
     {
@@ -365,10 +400,12 @@ public class BankTypesHelper
 
 
     /**
-     * Converts dd hh mm to second.
+     * Converts a time string in the format DD:HH:MM to the total number of seconds.
      *
-     * @param inputTime the input time
-     * @return the long
+     * @param inputTime The time string in the format of days, hours, and minutes.
+     * @return The total number of seconds represented by the input string.
+     *
+     * @AIGeneratedComment.
      */
     public long convertDdHhMmToSecond(String inputTime)
     {
@@ -386,10 +423,12 @@ public class BankTypesHelper
 
 
     /**
-     * Converts byte to gb mb kb.
+     * Converts a data volume in bytes to a human-readable string in GB, MB, or KB.
      *
-     * @param byteData the byte data
-     * @return the string
+     * @param byteData The data volume in bytes.
+     * @return A string representing the data volume in a larger unit.
+     *
+     * @AIGeneratedComment.
      */
     public String convertByteToGbMbKb(long byteData)
     {
@@ -401,8 +440,9 @@ public class BankTypesHelper
         strGBData = String.valueOf(gbData);
         strMBData = String.valueOf(mbData);
         strKBData = String.valueOf(kbData);
-        String data = "";
+        // Initializes a StringBuilder instance for constructing strings.
         StringBuilder dataBuilder = new StringBuilder();
+        String data = "";
         dataBuilder.append(strGBData).append(StringPool.COLON).append(strMBData).append(StringPool.COLON).append(strKBData);
         if (byteData < 0)
         {
@@ -418,10 +458,13 @@ public class BankTypesHelper
 
 
     /**
-     * Converts gb mb kb to byte.
+     * Converts a string representing data volume in GB, MB, or KB to its equivalent in
+     * bytes.
      *
-     * @param inputVolume the input volume
-     * @return the long
+     * @param inputVolume The data volume as a string.
+     * @return The equivalent number of bytes.
+     *
+     * @AIGeneratedComment.
      */
     public long convertGbMbKbToByte(String inputVolume)
     {
@@ -438,6 +481,14 @@ public class BankTypesHelper
     }
 
 
+    /**
+     * Converts the deducted amount from banks into a standardized string format.
+     *
+     * @param inputValue The string representing the deducted amount from the bank.
+     * @return A formatted string representing the deducted amount.
+     *
+     * @AIGeneratedComment.
+     */
     public String convertBanksDedcuted(String inputValue)
     {
         if (!StringUtils.isEmpty(inputValue))
@@ -476,6 +527,14 @@ public class BankTypesHelper
     }
 
 
+    /**
+     * Retrieves the bank name from an array of values.
+     *
+     * @param getSingleValue An array containing bank related information.
+     * @return The name of the bank if present in the array, otherwise null.
+     *
+     * @AIGeneratedComment.
+     */
     private String getBankName(String[] getSingleValue)
     {
         String bankName = "";

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.rc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -21,24 +18,34 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class ActivateDeActivateBankProcessor extends request processor abstract class to
- * activate and/or de-activate the banks.
+ * Handles the activation and deactivation of bank records.
+ *
+ * This class extends RequestProcessorAbstract and provides a concrete implementation for
+ * processing bank activation and deactivation requests. It manages the business logic
+ * associated with changing the active status of bank records in the system.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
 {
 
-    /** The Constant ACTIVATEBANK. */
     public static final String ACTIVATEBANK = "activateBank";
-    /** The Constant DEACTIVATEBANK. */
     public static final String DEACTIVATEBANK = "deActivateBank";
 
 
     /**
-     * Instantiates a new activation and/or de-activation of the bank processor.
+     * Constructs an ActivateDeActivateBankProcessor with the specified configuration
+     * parameter. The constructor initializes the processor with the necessary settings to
+     * handle bank activation and deactivation requests.
      *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * @param configurationParam The configuration parameter used to set up the processor.
+     * @throws AlepoCustomException If there is an error in setting up the processor with
+     *             the given configuration.
+     *
+     * @AIGeneratedComment.
      */
     public ActivateDeActivateBankProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -46,12 +53,16 @@ public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a request to either activate or deactivate banks. This method determines
+     * the nature of the request and delegates to either activateBanks or deActivateBanks
+     * methods accordingly.
+     *
+     * @param ctx The DelegateContext containing the necessary information to process the
+     *            request.
+     * @return A DelegateResponse indicating the result of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -72,10 +83,15 @@ public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
 
 
     /**
-     * De-activates the banks.
+     * Deactivates bank records based on the context provided. This method is responsible
+     * for processing the deactivation of banks and handling any associated business
+     * logic.
      *
-     * @param ctx the ctx
-     * @return the delegate response
+     * @param ctx The DelegateContext containing the necessary information to process the
+     *            deactivation.
+     * @return A DelegateResponse indicating the result of the deactivation process.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse deActivateBanks(DelegateContext ctx)
     {
@@ -83,6 +99,12 @@ public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
         String[] pKeys = UIHelper.getStringValues(ctx.getKeyparamMap(), "activateDeActiveBankTypeIndex");
         int deletedRecords = 0;
         int notDeletedRecords = 0;
+        /**
+         * Stores error codes and their corresponding messages. This map is used to keep
+         * track of errors that occur during the deactivation process of banks.
+         *
+         * @AIGeneratedComment.
+         */
         Map<Integer, String> errorMap = new HashMap<Integer, String>();
         for (String pkey : pKeys)
         {
@@ -119,10 +141,14 @@ public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Activates the banks.
+     * Activates bank records based on the context provided. This method is responsible
+     * for processing the activation of banks and handling any associated business logic.
      *
-     * @param ctx the ctx
-     * @return the delegate response
+     * @param ctx The DelegateContext containing the necessary information to process the
+     *            activation.
+     * @return A DelegateResponse indicating the result of the activation process.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse activateBanks(DelegateContext ctx)
     {
@@ -131,6 +157,12 @@ public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
         String[] pKeys = UIHelper.getStringValues(ctx.getKeyparamMap(), "activateDeActiveBankTypeIndex");
         int deletedRecords = 0;
         int notDeletedRecords = 0;
+        /**
+         * Stores error codes and their corresponding messages. This map is used to keep
+         * track of errors that occur during the activation process of banks.
+         *
+         * @AIGeneratedComment.
+         */
         Map<Integer, String> errorMap = new HashMap<Integer, String>();
         for (String pkey : pKeys)
         {

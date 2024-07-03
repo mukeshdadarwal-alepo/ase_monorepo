@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.rc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -30,33 +19,36 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the tiered tariff policy local service.
+ * Provides the local service implementation for managing TieredTariffPolicy entities.
+ * This class implements the business logic for adding, updating, retrieving, and deleting
+ * tiered tariff policies. It acts as a bridge between the application's data layer and
+ * the service layer.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.rc.service.TieredTariffPolicyLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see TieredTariffPolicyLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.rc.model.TieredTariffPolicy", service = AopService.class)
 public class TieredTariffPolicyLocalServiceImpl extends TieredTariffPolicyLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.rc.service.TieredTariffPolicyLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.rc.service.TieredTariffPolicyLocalServiceUtil</code>.
+     */
 
     /**
-     * Deletes the tiered tariff policy with given tiered tariff policy object if it's not
-     * associated with CUG.
-     * 
-     * @param tieredTariffPolicy the tiered tariff policy
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Adds a new TieredTariffPolicy entity to the system. This method creates a new
+     * tariff policy and saves it to the database.
+     *
+     * @param tieredTariffPolicy The new TieredTariffPolicy entity to add.
+     * @return The newly added TieredTariffPolicy entity.
+     * @throws SystemException If a system-level error occurs during the add operation.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public TieredTariffPolicy addTieredTariffPolicy(TieredTariffPolicy tieredTariffPolicy) throws SystemException
@@ -68,6 +60,16 @@ public class TieredTariffPolicyLocalServiceImpl extends TieredTariffPolicyLocalS
     }
 
 
+    /**
+     * Updates an existing TieredTariffPolicy entity in the system. This method applies
+     * changes to a tariff policy and persists those changes to the database.
+     *
+     * @param tieredTariffPolicy The TieredTariffPolicy entity with updated information.
+     * @return The updated TieredTariffPolicy entity.
+     * @throws SystemException If a system-level error occurs during the update process.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public TieredTariffPolicy updateTieredTariffPolicy(TieredTariffPolicy tieredTariffPolicy) throws SystemException
     {
@@ -77,6 +79,16 @@ public class TieredTariffPolicyLocalServiceImpl extends TieredTariffPolicyLocalS
     }
 
 
+    /**
+     * Deletes a TieredTariffPolicy entity from the system. This method removes the
+     * specified tariff policy from the database.
+     *
+     * @param tieredTariffPolicy The TieredTariffPolicy entity to delete.
+     * @return The deleted TieredTariffPolicy entity.
+     * @throws SystemException If a system-level error occurs during the deletion process.
+     *
+     * @AIGeneratedComment.
+     */
     public TieredTariffPolicy deleteTieredTariffPolicy(TieredTariffPolicy tieredTariffPolicy) throws SystemException
     {
         DependentCheckUtil.getInstance().validateDependencies("tieredTariffPolicy", tieredTariffPolicy.getName(), tieredTariffPolicy);
@@ -84,12 +96,14 @@ public class TieredTariffPolicyLocalServiceImpl extends TieredTariffPolicyLocalS
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.product.ase.service.TieredTariffPolicyLocalService#getTieredTariffPolicy
-     * (java.lang.String)
+    /**
+     * Retrieves a TieredTariffPolicy entity by its name. This method is used to fetch a
+     * specific tariff policy given its unique name.
+     *
+     * @param name The name of the TieredTariffPolicy to retrieve.
+     * @return The TieredTariffPolicy entity if found, otherwise null.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public TieredTariffPolicy getTieredTariffPolicy(String name)
@@ -110,11 +124,18 @@ public class TieredTariffPolicyLocalServiceImpl extends TieredTariffPolicyLocalS
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.TieredTariffPolicyLocalService#
-     * getTieredTariffPolicyByServiceIdentifier(int)
+    /**
+     * Retrieves a list of TieredTariffPolicy entities by their associated service
+     * identifier. This method fetches all tariff policies that are linked to a specific
+     * service.
+     *
+     * @param serviceIdentifier The unique identifier of the service.
+     * @return A list of TieredTariffPolicy entities associated with the given service
+     *         identifier.
+     * @throws SystemException If a system-level error occurs during the retrieval
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<TieredTariffPolicy> getTieredTariffPolicyByServiceIdentifier(int serviceIdentifier) throws SystemException
@@ -125,11 +146,18 @@ public class TieredTariffPolicyLocalServiceImpl extends TieredTariffPolicyLocalS
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.TieredTariffPolicyLocalService#
-     * getTieredTariffPolicyByRatingGroupIdentifier(int)
+    /**
+     * Retrieves a list of TieredTariffPolicy entities by their associated rating group
+     * identifier. This method fetches all tariff policies that are linked to a specific
+     * rating group.
+     *
+     * @param ratingGroupIdentifier The unique identifier of the rating group.
+     * @return A list of TieredTariffPolicy entities associated with the given rating
+     *         group identifier.
+     * @throws SystemException If a system-level error occurs during the retrieval
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<TieredTariffPolicy> getTieredTariffPolicyByRatingGroupIdentifier(int ratingGroupIdentifier) throws SystemException
@@ -141,14 +169,18 @@ public class TieredTariffPolicyLocalServiceImpl extends TieredTariffPolicyLocalS
 
 
     /**
-     * Processes the unique check on rate plan.
-     * 
-     * @param operationName the operation name
-     * @param name the name
-     * @param serviceIdentifier the service identifier
-     * @param ratingGroupIdentifier the rating group identifier
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws SystemException the system exception
+     * Processes unique checks on a rate plan based on the operation performed. This
+     * method ensures that the rate plan name is unique within the service identifier and
+     * rating group. It is used internally to maintain the integrity of rate plan data.
+     *
+     * @param operationName The name of the operation being performed.
+     * @param name The name of the rate plan to check for uniqueness.
+     * @param serviceIdentifier The identifier of the service associated with the rate
+     *            plan.
+     * @param ratingGroupIdentifier The identifier of the rating group associated with the
+     *            rate plan.
+     *
+     * @AIGeneratedComment.
      */
     private void processUniqueChecksOnRatePlan(String operationName, String name, Integer serviceIdentifier, Integer ratingGroupIdentifier)
             throws AlepoRollBackException, SystemException

@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.rc.service.impl;
 
 import com.alepo.se.crm.rc.exception.NoSuchZoneRateNamesException;
@@ -23,31 +12,35 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the zone rate names local service.
+ * Provides a local service implementation for managing ZoneRateNames entities. This
+ * service is responsible for data operations related to ZoneRateNames without the need
+ * for remote calls, such as retrieval and deletion.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.rc.service.ZoneRateNamesLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see ZoneRateNamesLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.rc.model.ZoneRateNames", service = AopService.class)
 public class ZoneRateNamesLocalServiceImpl extends ZoneRateNamesLocalServiceBaseImpl
 {
-
     /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.base.ZoneRateNamesLocalServiceBaseImpl#
-     * deleteZoneRateNames(com.alepo.product.ase.model.ZoneRateNames)
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.rc.service.ZoneRateNamesLocalService</code> via injection or
+     * a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.rc.service.ZoneRateNamesLocalServiceUtil</code>.
+     */
+
+    /**
+     * Deletes the specified ZoneRateNames object from the system.
+     *
+     * @param zoneRateNames The ZoneRateNames object to delete.
+     * @return The deleted ZoneRateNames object.
+     * @throws PortalException if a portal-related error occurs during deletion.
+     * @throws SystemException if a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public ZoneRateNames deleteZoneRateNames(ZoneRateNames zoneRateNames) throws PortalException, SystemException
@@ -58,12 +51,15 @@ public class ZoneRateNamesLocalServiceImpl extends ZoneRateNamesLocalServiceBase
 
 
     /**
-     * Returns the zone rate name based on its name.
+     * Retrieves a ZoneRateNames object based on the provided zone rate name.
      *
-     * @param zoneRateName the zone rate name
-     * @return object Of ZonerateNames
-     * @throws NoSuchZoneRateNamesException the no such zone rate names exception
-     * @throws SystemException the system exception
+     * @param zoneRateName The name of the zone rate to retrieve.
+     * @return The ZoneRateNames object associated with the given name.
+     * @throws NoSuchZoneRateNamesException if no ZoneRateNames is found with the provided
+     *             name.
+     * @throws SystemException if a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public ZoneRateNames getByZoneRateName(String zoneRateName) throws NoSuchZoneRateNamesException, SystemException
     {

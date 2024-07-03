@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.rc.utils;
 
 import com.liferay.portal.kernel.log.Log;
@@ -8,22 +5,32 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 /**
- * The class TimeConversionUtil converts time into different units. For example, hour into
- * second or second into minute.
+ * Provides utility methods for time conversion between seconds, minutes, and hours. As a
+ * final class, it cannot be subclassed. It follows the singleton pattern to provide a
+ * single instance for time conversion utilities.
+ *
+ * @AIGeneratedComment.
  * 
- * 
+ * @author jitendra.jaware
  */
 public final class TimeConversionUtil
 {
 
-    /** The convert data. */
+    /**
+     * The single instance of TimeConversionUtil created and stored upon class loading.
+     * This instance is returned by getInstance() method.
+     *
+     * @AIGeneratedComment.
+     */
     private static TimeConversionUtil convertData = new TimeConversionUtil();
-    /** The logger. */
     private final Log logger = LogFactoryUtil.getLog(TimeConversionUtil.class);
 
 
     /**
-     * Instantiates a new time conversion util.
+     * Private constructor to prevent instantiation from outside the class. This is part
+     * of the singleton pattern to ensure only one instance of the class is created.
+     *
+     * @AIGeneratedComment.
      */
     private TimeConversionUtil()
     {
@@ -31,9 +38,11 @@ public final class TimeConversionUtil
 
 
     /**
-     * Returns the single instance of time conversion util.
+     * Provides access to the singleton instance of the TimeConversionUtil class.
      *
-     * @return single instance of TimeConversionUtil
+     * @return The singleton instance of TimeConversionUtil.
+     *
+     * @AIGeneratedComment.
      */
     public static TimeConversionUtil getInstance()
     {
@@ -42,10 +51,12 @@ public final class TimeConversionUtil
 
 
     /**
-     * Converts hours into seconds.
+     * Converts a time value from hours to seconds.
      *
-     * @param hour the hour
-     * @return the double
+     * @param hour The time value in hours to convert.
+     * @return The equivalent time in seconds.
+     *
+     * @AIGeneratedComment.
      */
     public double convertHoursIntoSeconds(double hour)
     {
@@ -57,10 +68,12 @@ public final class TimeConversionUtil
 
 
     /**
-     * Converts minutes into seconds.
+     * Converts a time value from minutes to seconds.
      *
-     * @param minutes the minutes
-     * @return the double
+     * @param minutes The time value in minutes to convert.
+     * @return The equivalent time in seconds.
+     *
+     * @AIGeneratedComment.
      */
     public double convertMinutesIntoSeconds(double minutes)
     {
@@ -72,10 +85,12 @@ public final class TimeConversionUtil
 
 
     /**
-     * Converts seconds into minutes.
+     * Converts a time value from seconds to minutes.
      *
-     * @param seconds the seconds
-     * @return the double
+     * @param seconds The time value in seconds to convert.
+     * @return The equivalent time in minutes.
+     *
+     * @AIGeneratedComment.
      */
     public double convertSecondsIntoMinutes(double seconds)
     {
@@ -87,10 +102,12 @@ public final class TimeConversionUtil
 
 
     /**
-     * Converts seconds into hours.
+     * Converts a time value from seconds to hours.
      *
-     * @param seconds the seconds
-     * @return the double
+     * @param seconds The time value in seconds to convert.
+     * @return The equivalent time in hours.
+     *
+     * @AIGeneratedComment.
      */
     public double convertSecondsIntoHours(double seconds)
     {
