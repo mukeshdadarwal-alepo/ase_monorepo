@@ -247,7 +247,15 @@ public class TemplateHelper
                 for (Object object : values)
                 {
                     String stringValue = String.valueOf(object);
-                    stringValue = getExportValue(queryType, tableName, columns[index], stringValue);
+                    if(queryType == BUILD_QUERY){
+                        if (stringValue.contains(","))
+                        {
+                            stringValue = stringValue.replaceAll(",", " ");
+                        }
+                    }
+                    if(queryType == CUSTOM_QUERY){
+                        stringValue = getExportValue(queryType, tableName, columns[index], stringValue);
+                    }
                     forCommaIssue.add(stringValue);
                     index++;
                 }
