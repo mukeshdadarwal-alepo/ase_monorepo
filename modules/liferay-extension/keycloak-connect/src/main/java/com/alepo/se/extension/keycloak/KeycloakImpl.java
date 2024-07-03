@@ -291,18 +291,17 @@ public class KeycloakImpl implements KeycloakService
 
 
     /**
-     * Changes the password of a user's account in the system and optionally forces a
-     * password reset on next login. This method is critical for maintaining account
-     * security, allowing for password updates and resets as needed.
+     * Changes the password of a specified user. If SSO is enabled, the password is also
+     * updated in Keycloak.
      *
-     * @param userObj The user object whose password is to be changed.
+     * @param userObj The user object representing the user whose password is to be
+     *            changed.
      * @param newPassword The new password to be set for the user.
-     * @param passwordReset A flag indicating whether the user should be prompted to reset
-     *            their password upon next login.
-     * @throws AlepoCustomException
-     * @throws PortalException If the password change process fails.
-     *
-     * @AIGeneratedComment.
+     * @param passwordReset A boolean flag indicating whether the password is temporary
+     *            and needs to be reset on next login.
+     * @throws PortalException If there is an error changing the password, either locally
+     *             or in Keycloak.
+     * @AIGeneratedComment.            
      */
     @Override
     public void changePassword(User userObj, String newPassword, boolean passwordReset) throws PortalException
@@ -323,8 +322,7 @@ public class KeycloakImpl implements KeycloakService
                 httpPut.setHeader("Authorization", "Bearer " + keycloak.tokenManager().getAccessTokenString());
                 httpPut.setEntity(stringEntity);
                 HttpResponse response = client.execute(httpPut);
-                int statusCode = response.getStatusLine().getStatusCode();
-                if (statusCode == 204)
+                if (response.getStatusLine().getStatusCode() == 204)
                 {
                     _log.info("User Password changed successfully in Keycloak");
                 }
@@ -345,6 +343,17 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Retrieves the Keycloak user ID associated with the given user object. This method
+     * is used internally to map the application's user representation to the Keycloak
+     * user ID.
+     *
+     * @param userObj The user object whose Keycloak user ID is to be retrieved.
+     * @return The Keycloak user ID as a String, or null if the user cannot be found in
+     *         Keycloak.
+     *
+     * @AIGeneratedComment.
+     */
     private String getKeycloakUserId(User userObj)
     {
         String keycloakUserId = StringPool.BLANK;
@@ -766,6 +775,13 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Retrieves the server URL where this service is hosted.
+     *
+     * @return The server URL as a string.
+     *
+     * @AIGeneratedComment.
+     */
     public String getServerURL()
     {
         return serverURL;
