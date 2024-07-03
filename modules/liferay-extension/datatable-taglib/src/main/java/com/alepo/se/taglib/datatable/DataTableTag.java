@@ -755,7 +755,11 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         }
         out.append("],");
         out.append("'colReorder': true,");
-        out.append(String.format("'pagingType': '%s','dom': '%s','autoWidth':%s,'order':%s ,", sPaginationType, getsDom(), bAutoWidth, aaSorting));
+        out.append(String.format("'pagingType': '%s','dom': '%s','autoWidth':%s,", sPaginationType, getsDom(), bAutoWidth));
+        if (aaSorting != null)
+        {
+            out.append(String.format("'order':%s ,", aaSorting)); 
+        }
         out.append(String.format("'sTaglibTable': '%s' ,", sTaglibTable));
         out.append(String.format("'sTaglibSearchColumns': '%s' ,", getSearchColumns()));
         String usePostMethod = GetterUtil.getBoolean(getUsePostMethod(), false) ? "'type': 'POST'," : StringPool.BLANK;
