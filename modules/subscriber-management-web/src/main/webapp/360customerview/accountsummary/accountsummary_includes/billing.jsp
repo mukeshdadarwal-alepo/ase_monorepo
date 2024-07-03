@@ -726,13 +726,11 @@
 							<label class="pull-text-right"><liferay-ui:message key="ENABLE_DIRECT_DEBIT"/></label>
 						</div>
 						<div class="col-lg-6 col-md-6 col-xs-6 textWrap">
-							<div class="row">
-	    						<div class="">
+							<div class="row px-2">
 	      							<label class="switch">
 										<input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
 										<div class="slider round"></div>
 									</label>
-	    						</div>
 	    						<div class="" id="EnableDirectDebit">
 										<div class="col-lg-9 col-md-9 col-xs-9">
 										<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 600);">
