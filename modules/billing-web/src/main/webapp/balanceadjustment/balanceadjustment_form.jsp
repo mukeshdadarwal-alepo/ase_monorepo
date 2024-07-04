@@ -29,23 +29,25 @@
 <alepo-core:div class="container-fluid">    
     <form id="alepo-balanceadjustment-fm"  action="<%=actionURL %>" method="POST">
         <div class="taglib-search-iterator row px-4">
-            <alepo-core:div class="col-md-6 pb-2">
-                <alepo-core:div class="row">
-                    <label>
-                        <alepo-core:message key="USER_ID" />
-                    </label>
-                </alepo-core:div>
-                <alepo-core:div class="row">
-                   <c:choose>
-  					<c:when test="${userId !='userId'}"> 
-                        <b>${userId}</b>
-                        <input type="hidden" name="subscriberId" value="<%=userId%>"/>
-					</c:when>
-					<c:otherwise>
-                        <alepo-core:input name="subscriberId" class="userIndex w-100" />
-					</c:otherwise>
-				  </c:choose>
-                </alepo-core:div>
+        	<alepo-core:div class="col-md-12 pb-2 px-0">
+	            <alepo-core:div class="row">
+	                <alepo-core:div class="col-3">
+	                    <label>
+	                        <alepo-core:message key="USER_ID" />
+	                    </label>
+	                </alepo-core:div>
+	                <alepo-core:div class="col-3">
+	                   <c:choose>
+	  					<c:when test="${userId !='userId'}"> 
+	                        <b>${userId}</b>
+	                        <input type="hidden" name="subscriberId" value="<%=userId%>"/>
+						</c:when>
+						<c:otherwise>
+	                        <alepo-core:input name="subscriberId" class="userIndex w-100" />
+						</c:otherwise>
+					  </c:choose>
+	                </alepo-core:div>
+	            </alepo-core:div>
             </alepo-core:div>
             <alepo-core:div class="col-md-6 pb-2">
                 <alepo-core:div class="row">
