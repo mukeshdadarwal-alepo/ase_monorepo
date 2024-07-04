@@ -103,16 +103,30 @@ function resetForm(formId){
 }
 
 function hideSearch(searchForm, listForm){
-	$(searchForm).parent('fieldset').hide();
 	$('.search-button', listForm).show();
-	if($('.alepo-card-header').attr('aria-expanded')=='true'){
-		$('.alepo-card-header').click();
+	$(searchForm).parent().parent().removeClass('show');
+	if($('.alepo-list-search').attr('aria-expanded')=='true')
+	{
+		$('.alepo-list-search').addClass("collapsed");
 	}
+	else
+	{
+	  $('.alepo-list-search').removeClass("collapsed");
+	}
+
 }
 
 function showSearch(searchForm, listForm){
-	$(searchForm).parent('fieldset').show();
+	$(searchForm).parent().parent().addClass('show');
 	$('.search-button', listForm).hide();
+	if($('.alepo-list-search').attr('aria-expanded')=='true')
+	{
+       $('.alepo-list-search').addClass("collapsed");
+    }
+    else
+    {
+      $('.alepo-list-search').removeClass("collapsed");
+    }
 }
 
 function toggleSearch(searchForm, listForm){
