@@ -115,7 +115,7 @@
 		</div>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
-		<button class="add-button" type="submit"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
+		<button class="add-button"  id="save-button" type="submit"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
 		</button>
 		<input type="hidden" id="eventtypeid" name="<portlet:namespace/>eventtypeid" value="" />
 		<input type="hidden"  name="<portlet:namespace/>uniqueCheckColumns" value="typename" />
