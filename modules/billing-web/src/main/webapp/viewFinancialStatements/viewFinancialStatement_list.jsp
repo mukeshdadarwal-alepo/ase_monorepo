@@ -58,7 +58,7 @@
 		<% if(request.getParameter("userId")!=null){ %>
 			jQuery("[name='table.users.userId']").val("<%=request.getParameter("userId")%>");
 			oTableFinancialTransactions.draw();
-			jQuery("[name='table.users.userId']").prop("readonly", true);
+			$("[for='table.users.userId']").parent().css("display", "none");
 		<% }%>
 	});
 </script>
