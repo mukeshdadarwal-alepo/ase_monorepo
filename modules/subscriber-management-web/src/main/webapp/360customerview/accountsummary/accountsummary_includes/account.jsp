@@ -187,7 +187,7 @@
         $('[data-toggle="tooltip"]').tooltip();
     });
     function approveAccountPopUp() {
-        modalPopup('<liferay-ui:message key="APPROVE_ACCOUNT" />', '${openPageUrl}&CMD=approveAccount&mvcPath=/360customerview/accountsummary/approveAccount.jsp', 300, 270);
+        modalPopup('<liferay-ui:message key="APPROVE_ACCOUNT" />', '${openPageUrl}&CMD=approveAccount&mvcPath=/360customerview/accountsummary/approveAccount.jsp', 400, 270);
     }
 
     function approvePaymentPendingPopUp() {
