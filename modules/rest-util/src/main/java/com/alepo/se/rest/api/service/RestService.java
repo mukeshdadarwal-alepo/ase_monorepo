@@ -24,11 +24,17 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.helper.PipelineImportHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.audit.AuditRequestThreadLocal;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+import com.liferay.portal.kernel.servlet.PortalSessionContext;
+import com.liferay.portal.kernel.servlet.PortalSessionThreadLocal;
+import com.liferay.portal.kernel.servlet.SessionMessages;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
 import javax.ws.rs.core.MultivaluedMap;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -57,6 +63,7 @@ public interface RestService
         {
             delegateResponse.setStatus(ae);
         }
+        clearSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
@@ -74,6 +81,7 @@ public interface RestService
         {
             delegateResponse.setStatus(ae);
         }
+        clearSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
@@ -91,6 +99,7 @@ public interface RestService
         {
             delegateResponse.setStatus(ae);
         }
+        clearSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
@@ -108,6 +117,7 @@ public interface RestService
         {
             delegateResponse.setStatus(ae);
         }
+        clearSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
@@ -180,5 +190,25 @@ public interface RestService
         String operationName = GetterUtil.getString(queryParams.getFirst(StringPoolExt.OPERATION), StringPool.BLANK);
         delegateResponse.setStatusKey(operationName, "INVALID_PARAMETER_NAME", queryParams.entrySet().stream().findFirst().get().getKey());
         return RestConverter.createRestResponse(delegateResponse);
+    }
+
+
+    private void clearSession(HttpServletRequest httpServletRequest)
+    {
+        HttpSession session = httpServletRequest.getSession(false);
+        if (session != null)
+        {
+            session.setMaxInactiveInterval(1);
+            httpServletRequest.removeAttribute("HTTPS_INITIAL");
+            PortalSessionContext.remove(session.getId());
+            SessionMessages.clear(httpServletRequest);
+            session.invalidate();
+        }
+        AuditRequestThreadLocal.removeAuditThreadLocal();
+        ServiceContextThreadLocal.pushServiceContext(null);
+        if (PortalSessionThreadLocal.getHttpSession() != null)
+        {
+            PortalSessionThreadLocal.setHttpSession(null);
+        }
     }
 }
