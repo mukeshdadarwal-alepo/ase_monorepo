@@ -3371,3 +3371,9 @@ span.cke_skin_kama {
 .textWrap{
     text-wrap: nowrap !important;
 }
+.btn.btn-outline-danger:hover
+{
+  .btn-outline-icon {
+      color: var(--alepo-color0);
+  }
+}
