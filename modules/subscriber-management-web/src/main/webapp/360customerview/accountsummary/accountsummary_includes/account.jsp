@@ -187,11 +187,11 @@
         $('[data-toggle="tooltip"]').tooltip();
     });
     function approveAccountPopUp() {
-        modalPopup('<liferay-ui:message key="APPROVE_ACCOUNT" />', '${openPageUrl}&CMD=approveAccount&mvcPath=/360customerview/accountsummary/accountsummary_includes/approveAccount.jsp', 400, 300);
+        modalPopup('<liferay-ui:message key="APPROVE_ACCOUNT" />', '${openPageUrl}&CMD=approveAccount&mvcPath=/360customerview/accountsummary/approveAccount.jsp', 300, 270);
     }
 
     function approvePaymentPendingPopUp() {
-        modalPopup('<liferay-ui:message key="APPROVE_PAYMENT_PENDING" />', '${openPageUrl}&CMD=approvePaymentPending&mvcPath=/360customerview/accountsummary/accountsummary_includes/approvePaymentPending.jsp', 400, 300);
+        modalPopup('<liferay-ui:message key="APPROVE_PAYMENT_PENDING" />', '${openPageUrl}&CMD=approvePaymentPending&mvcPath=/360customerview/accountsummary/approvePaymentPending.jsp', 400, 300);
     }
 
     function getURL(subscriberId, subscriberIndex) {
