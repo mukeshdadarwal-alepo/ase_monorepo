@@ -29,10 +29,12 @@
 	try {
 	    List<Role> roles = RoleLocalServiceUtil.getRoles(1, "System Admin");
 	    List<Long> roleIdList = LongStream.of(themeDisplay.getUser().getRoleIds()).boxed().collect(Collectors.toList());
-        boolean hasRoleUser = UserLocalServiceUtil.hasRoleUser(themeDisplay.getCompanyId(), "Administrator", themeDisplay.getUserId(), false);
-        if (hasRoleUser)
+        boolean hasAdminRole = UserLocalServiceUtil.hasRoleUser(themeDisplay.getCompanyId(), "Administrator", themeDisplay.getUserId(), false);
+        boolean hasCoAdminRole = UserLocalServiceUtil.hasRoleUser(themeDisplay.getCompanyId(), "Co-Admin", themeDisplay.getUserId(), false);
+        if (hasAdminRole || hasCoAdminRole )
         {
             roleIdList.add(RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), "Administrator").getRoleId());
+            roleIdList.add(RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), "Co-Admin").getRoleId());
             for (Role role : roles) {
                 roleIdList.add(role.getRoleId());
             }
