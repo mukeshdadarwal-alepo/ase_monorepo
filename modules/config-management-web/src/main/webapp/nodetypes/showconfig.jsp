@@ -65,12 +65,12 @@
 	<% if(request.getParameter("global").equals("1")){ %>
 	<input type="hidden" name="<portlet:namespace/>nodeTypeId" value="<%=request.getParameter("nodeTypeId") %>" />
 	<button id="save-button" style="display:none" type="submit" onclick="loadContentsInTextArea()">
-		<i class="fa-solid fa-pencil btn-icon"></i><liferay-ui:message key="UPDATE_ON_CLUSTER"/>
+		<i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE_ON_CLUSTER"/>
 	</button>
 	<% }else{ %>
 	<input type="hidden" name="<portlet:namespace/>nodeId" value="<%=request.getParameter("nodeId") %>" />	
 	<button id="save-button" style="display:none" type="submit" onclick="loadContentsInTextArea()">
-		<i class="fa-solid fa-pencil btn-icon"></i><liferay-ui:message key="UPDATE_ON_NODE"/>
+		<i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE_ON_NODE"/>
 	</button>
 	<% } %>
 	<input type="hidden" name="<portlet:namespace/>global" value="<%=request.getParameter("global") %>" />
