@@ -161,7 +161,7 @@ function resetDepartmentData()
          </div>
       </div>
       <div class="actions alepo-card-footer p-3 mx-2"> 
-       <button class="save-button"  type="submit"><i class="fa-solid fa-pencil btn-icon"></i> <liferay-ui:message key="UPDATE" />
+       <button class="save-button"  type="submit"><i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE" />
 		 </button>
 		 <button class="reset-button" type="reset" onClick="resetForm('alepo-troubleticketkb-fm'); setResetValues();"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key='RESET'/>
 		 </button>

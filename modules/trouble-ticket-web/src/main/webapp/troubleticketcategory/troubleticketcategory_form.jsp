@@ -108,7 +108,7 @@
       </div>
 		<div class="actions alepo-card-footer p-3 mx-2"> 
 	         <%if(!isNew){ %>
-				<button class="save-button" type="submit"><i class="fas fa-pencil btn-icon"></i><liferay-ui:message key="UPDATE" />
+				<button class="save-button" type="submit"><i class="fas fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE" />
 				</button>
 			<%}else{ %>
 				<button class="save-button" type="submit"><i class="fas fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
