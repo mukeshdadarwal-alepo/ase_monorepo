@@ -650,7 +650,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
          <%	if (recordId == 0L ) 
             { %>
          <% if(affiliateH == null || (affiliateH != null && affiliateH.getNoOfChildAllowed()>0)){%>
-         <alepo-core:submit  id="save-button" class="submitbutton" languageKey="SAVE"  onclick="return chkFields();" dependson="save"/>
+         <alepo-core:submit  id="save-button" class="submitbutton" languageKey="SAVE" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return chkFields();" dependson="save"/>
          <%}%>
          <%	} 
             else 
@@ -658,7 +658,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
          <input type="hidden" name="<portlet:namespace/>affiliateIndex" value="<%=affiliates.getAffiliateIndex() %>" />
          <input type="hidden" name="<portlet:namespace/>firstName" class="firstName"/>
          <input type="hidden" name="<portlet:namespace/>lastName" class="lastName" />
-         <alepo-core:submit  id="update-button" class="submitbutton" iconClass="fa-solid fa-pencil btn-icon"  languageKey="UPDATE"  onclick="return chkFields();" dependson="update"/>
+         <alepo-core:submit  id="update-button" class="submitbutton" iconClass="fa-solid fa-floppy-disk btn-icon"  languageKey="UPDATE"  onclick="return chkFields();" dependson="update"/>
          <%	}	%>
 		 <button id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><alepo-core:message key="RESET" />
 		  </button>
