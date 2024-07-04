@@ -637,7 +637,8 @@ function openInvoicePopUp(billIndex, ele) {
     <searchColumnValues columnName="table.a.status">
      <%=SearchCriteriasHelper.getCriteriaByMap(statusMap, true) %>
     </searchColumnValues> 
-     
+     <searchColumnCriterias columnName="table.a.status">
+    </searchColumnCriterias> 
 	<fnrender columnIndex="6">
     return getPC(row["BillIndex@InvoiceNumber"]) + ' ' + currencyFormater(getPCInvoiceAmount(row["BillIndex@InvoiceNumber"]), '<%=currencyPattern%>');
 	</fnrender>
