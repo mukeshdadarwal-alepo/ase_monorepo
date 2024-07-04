@@ -275,13 +275,11 @@
           <%=targetOption %>
 	 </searchColumnValues>
 	 <searchColumnCriterias columnName="table.ProvisioningLogs.provisioningTargetIndex">
-            eq=Equals
     </searchColumnCriterias>
     <searchColumnValues columnName="table.ProvisioningLogs.errorCode">
 		  <%=errorCodeOption %>
 	 </searchColumnValues>
 	 <searchColumnCriterias columnName="table.ProvisioningLogs.errorCode">
-            eq=Equals
     </searchColumnCriterias>
     <fnrender columnIndex="5">
         if(row['errorCode'] == 0){
