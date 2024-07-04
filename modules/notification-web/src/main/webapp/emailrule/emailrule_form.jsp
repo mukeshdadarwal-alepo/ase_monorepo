@@ -413,7 +413,7 @@
 				<button class="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
 				</button>
 		<%	} else { %>
-				<button type="submit" id="update-button" class="submitbutton"><i class="fa-solid fa-pencil btn-icon"></i><liferay-ui:message key="UPDATE" />
+				<button type="submit" id="update-button" class="submitbutton"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE" />
 				</button>
 				<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
 				</button>
