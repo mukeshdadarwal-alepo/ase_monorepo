@@ -93,7 +93,7 @@
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
 		<button type="submit" class="save-button">
-			<i class="fa-solid fa-pencil btn-icon"></i> 
+			<i class="fa-solid fa-floppy-disk btn-icon"></i> 
 			<alepo-core:message key="UPDATE"/>
 		</button>
 		<button type="button" class="cancel-button" onclick="closeForm('<%=renderURL.toString()%>')">
