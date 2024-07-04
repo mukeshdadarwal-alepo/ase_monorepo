@@ -16,16 +16,45 @@ import java.util.Map;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * Handles the post-processing of usage charge requests.
+ *
+ * This class extends the RequestProcessor and is responsible for performing additional
+ * operations on usage charge data after the initial processing is complete.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class UsageChargePostProcessor extends RequestProcessor
 {
 
+    /**
+     * Constructs a new UsageChargePostProcessor and initializes any necessary resources.
+     * It may throw an exception if initialization fails.
+     *
+     * @throws AlepoCustomException if there is an error during the post processor's
+     *             initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public UsageChargePostProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request by extracting usage charge information from the
+     * delegate context. This method orchestrates the retrieval and processing of usage
+     * charges.
+     *
+     * @param ctx The delegate context containing the request data to be processed.
+     * @return A DelegateResponse with the result of the processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -33,6 +62,15 @@ public class UsageChargePostProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Retrieves a list of usage charges based on the provided delegate context. The
+     * method processes the context to extract relevant usage charge data.
+     *
+     * @param ctx The delegate context containing information for usage charge retrieval.
+     * @return A DelegateResponse containing the list of usage charges.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse getUsageChargeList(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
@@ -40,10 +78,22 @@ public class UsageChargePostProcessor extends RequestProcessor
         {
             if (ctx.containsKey("rowMap"))
             {
+                /**
+                 * Creates a new ArrayList to store maps of parameters related to multiple
+                 * usage charges.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 List<Map<String, String>> mapObj = new ArrayList<Map<String, String>>();
                 Map<String, String>[] maps = (Map<String, String>[]) ctx.getValue("rowMap");
                 for (int i = 0; i < maps.length; i++)
                 {
+                    /**
+                     * Initializes a new HashMap to hold parameters for the usage charge
+                     * processing.
+                     *
+                     * @AIGeneratedComment.
+                     */
                     Map<String, String> parameterMap = new HashMap<String, String>();
                     Map<String, String> tempMap = maps[i];
                     parameterMap.put("ipaddress", tempMap.get("ipaddress"));

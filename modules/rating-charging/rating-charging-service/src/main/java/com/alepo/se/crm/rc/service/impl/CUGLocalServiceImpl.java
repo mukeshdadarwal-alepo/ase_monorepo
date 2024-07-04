@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.rc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -23,33 +12,35 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the cug local service.
+ * Provides local service implementation for managing CUG (Closed User Group) entities.
+ * This service handles business logic related to creating, updating, and deleting CUGs.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.rc.service.CUGLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see CUGLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.rc.model.CUG", service = AopService.class)
 public class CUGLocalServiceImpl extends CUGLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.rc.service.CUGLocalService</code> via injection or a
+     * <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.rc.service.CUGLocalServiceUtil</code>.
+     */
 
     /**
-     * Returns the rate plan name based on cug Id or cug name.
+     * Retrieves an authentication token for the CUG (Closed User Group) identified by the
+     * given ID.
      *
-     * @param cugId the cug id
-     * @return the token
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param cugId The unique identifier of the CUG for which to retrieve the token.
+     * @return A string representing the authentication token.
+     * @throws PortalException if the CUG cannot be found or accessed.
+     * @throws SystemException if a system-level error occurs during token retrieval.
+     *
+     * @AIGeneratedComment.
      */
     public String getToken(String cugId) throws PortalException, SystemException
     {
@@ -57,12 +48,14 @@ public class CUGLocalServiceImpl extends CUGLocalServiceBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.product.ase.service.base.CUGLocalServiceBaseImpl#deleteCUG(com.alepo.
-     * product.ase.model.CUG)
+    /**
+     * Deletes the specified CUG (Closed User Group) from the system.
+     *
+     * @param cug The CUG object to delete.
+     * @return The deleted CUG object.
+     * @throws SystemException if a system-level error occurs during deletion.
+     *
+     * @AIGeneratedComment.
      */
     public CUG deleteCUG(CUG cug) throws SystemException
     {

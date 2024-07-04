@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.rc.cachereload;
 
 import com.alepo.se.crm.rc.model.CUG;
@@ -15,25 +12,35 @@ import org.osgi.service.component.annotations.Reference;
 
 
 /**
- * The class CacheRefreshModelListener interface receives cache refresh model events. The
- * class that is interested in processing a cache refresh model event implements this
- * interface and the object created with that class is registered with a component using
- * the component's <code>addCacheRefreshModelListener <code> method. When the cache
- * refresh model event occurs, that object's appropriate method is invoked.
+ * Listens to changes in CUG (Closed User Group) models and handles cache refresh. This
+ * class extends the base model listener functionality to include cache management
+ * specific to CUG models. It ensures that any changes to CUG models are reflected in the
+ * cache state, maintaining data consistency across the system.
  *
- * @see CUGCacheRefreshModelListener
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(immediate = true, service = ModelListener.class)
 public class CUGCacheRefreshModelListener extends BaseModelListener<CUG> implements CacheRefreshHelperInterface
 {
 
-    /** The logger. */
     private static final Log logger = LogFactoryUtil.getLog(CUGCacheRefreshModelListener.class);
     //
     @Reference
     CacheRefreshHelper helper;
 
 
+    /**
+     * Executes after a new CUG (Closed User Group) model is created. This method is
+     * designed to perform post-creation operations such as updating caches, notifying
+     * other system components, or logging the creation event.
+     *
+     * @param model The newly created CUG model.
+     * @throws ModelListenerException if there is an issue with the post-creation process.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void onAfterCreate(CUG model) throws ModelListenerException
     {
@@ -42,6 +49,16 @@ public class CUGCacheRefreshModelListener extends BaseModelListener<CUG> impleme
     }
 
 
+    /**
+     * Processes tasks after a CUG (Closed User Group) model is updated. This method is
+     * invoked to handle any additional operations that need to occur right after a CUG
+     * model has been updated, such as refreshing caches or updating related data.
+     *
+     * @param model The CUG model that has been updated.
+     * @throws ModelListenerException if there is an error in the post-update execution.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void onAfterUpdate(CUG model) throws ModelListenerException
     {
@@ -50,6 +67,17 @@ public class CUGCacheRefreshModelListener extends BaseModelListener<CUG> impleme
     }
 
 
+    /**
+     * Handles the logic after a CUG (Closed User Group) model is removed. This method is
+     * called to perform any necessary cleanup or cache refresh operations required after
+     * a CUG model is deleted from the system.
+     *
+     * @param model The CUG model that has been removed.
+     * @throws ModelListenerException if there is an error during the post-remove
+     *             processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void onAfterRemove(CUG model) throws ModelListenerException
     {

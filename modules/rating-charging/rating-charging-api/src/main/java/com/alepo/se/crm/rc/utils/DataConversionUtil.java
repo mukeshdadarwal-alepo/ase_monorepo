@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.rc.utils;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -12,25 +9,35 @@ import java.util.Map;
 
 
 /**
- * The class DataConversionUtil converts data into different units. For example, GB to
- * Bytes, Bytes to MB.
+ * The DataConversionUtil class provides methods for converting data sizes between
+ * different units. It includes methods for converting bytes to kilobytes, megabytes, and
+ * vice versa. The class follows the singleton design pattern to ensure that only one
+ * instance is used throughout the application.
+ *
+ * @AIGeneratedComment.
  * 
+ * @author jitendra.jaware
  */
 public final class DataConversionUtil
 {
 
-    /** The Constant MISCGROUP. */
     private static final String MISCGROUP = "[Misc]";
-    /** The Constant KBIS1000. */
     private static final String KBIS1000 = "KbIs1000";
-    /** The Constant convertData. */
+    /**
+     * The singleton instance of DataConversionUtil class, initialized on class loading.
+     *
+     * @AIGeneratedComment.
+     */
     private static final DataConversionUtil convertData = new DataConversionUtil();
-    /** The logger. */
     private final Log logger = LogFactoryUtil.getLog(DataConversionUtil.class);
 
 
     /**
-     * Instantiates a new data conversion util.
+     * Private constructor for the DataConversionUtil class to prevent instantiation. The
+     * class follows the singleton pattern and should be accessed via the getInstance()
+     * method.
+     *
+     * @AIGeneratedComment.
      */
     private DataConversionUtil()
     {
@@ -38,9 +45,11 @@ public final class DataConversionUtil
 
 
     /**
-     * Returns the single instance of data conversion util.
+     * Provides access to the singleton instance of the DataConversionUtil class.
      *
-     * @return single instance of DataConversionUtil
+     * @return The singleton instance of DataConversionUtil.
+     *
+     * @AIGeneratedComment.
      */
     public static DataConversionUtil getInstance()
     {
@@ -49,10 +58,13 @@ public final class DataConversionUtil
 
 
     /**
-     * Converts the data from KB to Bytes.
+     * Converts a value in kilobytes (KB) to bytes using the standard conversion rate
+     * where 1 KB equals 1024 bytes.
      *
-     * @param kb the kb
-     * @return the double
+     * @param kb The value in kilobytes to convert.
+     * @return The equivalent value in bytes.
+     *
+     * @AIGeneratedComment.
      */
     public double convertKBintoBytes(double kb)
     {
@@ -74,10 +86,13 @@ public final class DataConversionUtil
 
 
     /**
-     * Converts the data from MB to Bytes.
+     * Converts a value in megabytes (MB) to bytes using the standard conversion rate
+     * where 1 MB equals 1024^2 bytes.
      *
-     * @param mb the mb
-     * @return the double
+     * @param mb The value in megabytes to convert.
+     * @return The equivalent value in bytes.
+     *
+     * @AIGeneratedComment.
      */
     public double convertMBintoBytes(double mb)
     {
@@ -99,10 +114,13 @@ public final class DataConversionUtil
 
 
     /**
-     * Converts the data from Bytes to MB.
+     * Converts a value in bytes to megabytes (MB) using the standard conversion rate
+     * where 1 MB equals 1024^2 bytes.
      *
-     * @param bytes the bytes
-     * @return the double
+     * @param bytes The value in bytes to convert.
+     * @return The equivalent value in megabytes.
+     *
+     * @AIGeneratedComment.
      */
     public double convertBytesIntoMB(double bytes)
     {
@@ -124,10 +142,13 @@ public final class DataConversionUtil
 
 
     /**
-     * Converts the data from Bytes to KB.
+     * Converts a value in bytes to kilobytes (KB) using the standard conversion rate
+     * where 1 KB equals 1024 bytes.
      *
-     * @param bytes the bytes
-     * @return the double
+     * @param bytes The value in bytes to convert.
+     * @return The equivalent value in kilobytes.
+     *
+     * @AIGeneratedComment.
      */
     public double convertBytesIntoKB(double bytes)
     {
@@ -149,11 +170,14 @@ public final class DataConversionUtil
 
 
     /**
-     * Converts the data and time into respective units.
+     * Displays the quota based on the unit provided. The quota is converted into the
+     * specified unit before being displayed.
      *
-     * @param quota the quota
-     * @param quotaUnit the quota unit
-     * @return the double
+     * @param quota The quota to be shown.
+     * @param quotaUnit The unit in which the quota will be displayed.
+     * @return The quota value converted into the specified unit.
+     *
+     * @AIGeneratedComment.
      */
     public double showQuota(double quota, int quotaUnit)
     {

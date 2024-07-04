@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.rc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -36,39 +25,42 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the subscriptions local service.
+ * Implements the local service for managing subscriptions. This class provides the local
+ * service implementation for handling CRUD operations on subscriptions. It extends the
+ * base implementation to provide additional business logic and data access.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.rc.service.SubscriptionsLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see SubscriptionsLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.rc.model.Subscriptions", service = AopService.class)
 public class SubscriptionsLocalServiceImpl extends SubscriptionsLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.rc.service.SubscriptionsLocalService</code> via injection or
+     * a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.rc.service.SubscriptionsLocalServiceUtil</code>.
+     */
 
-    /** The Constant _logger. */
     private static final Log _logger = LogFactoryUtil.getLog(SubscriptionsLocalServiceImpl.class);
-    /** The Constant SQL_QUERIES. */
     private static final List<String> SQL_QUERIES = Collections
             .unmodifiableList(Arrays.asList("INSERT INTO SUBSCRIPTIONSHISTORY SELECT SUBSCRIPTIONS.*,[SYSTEM_DATE] AS HISTORYDATE FROM SUBSCRIPTIONS"
                     + " WHERE SUBSCRIPTIONINDEX = '[SUBSCRIPTIONINDEX]'"));
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.SubscriptionsLocalService#
-     * getSubscriptionsBySubscriberIndex(java.lang.String)
+    /**
+     * Retrieves a subscription by the subscriber index. This method queries the database
+     * for a subscription associated with the provided subscriber index. The subscriber
+     * index is a unique identifier for the subscriber within the system.
+     *
+     * @param subscriberIndex The unique index of the subscriber.
+     * @return The Subscriptions object associated with the specified subscriber index, or
+     *         null if not found.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("unchecked")
     public Subscriptions getSubscriptionsBySubscriberIndex(String subscriberIndex)
@@ -91,11 +83,18 @@ public class SubscriptionsLocalServiceImpl extends SubscriptionsLocalServiceBase
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.base.SubscriptionsLocalServiceBaseImpl#
-     * addSubscriptions (com.alepo.product.ase.model.Subscriptions)
+    /**
+     * Adds a new subscription to the system. This method is responsible for creating a
+     * new subscription record in the database. It ensures that all necessary validations
+     * are performed before the subscription is added.
+     *
+     * @param subscriptions The Subscriptions object to be added to the database.
+     * @return The Subscriptions object that was added, including any generated
+     *         identifiers.
+     * @throws SystemException If there is a system-level error during the addition
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public Subscriptions addSubscriptions(Subscriptions subscriptions) throws SystemException
@@ -110,6 +109,21 @@ public class SubscriptionsLocalServiceImpl extends SubscriptionsLocalServiceBase
     }
 
 
+    /**
+     * Updates the subscription details in the system. This method updates the record of a
+     * subscription in the database. The merge parameter determines whether the update
+     * should be a full replacement or a merge with existing data.
+     *
+     * @param subscriptions The Subscriptions object containing the updated details.
+     * @param merge A boolean flag indicating if the update should be merged with the
+     *            existing record.
+     * @return The updated Subscriptions object.
+     * @throws SystemException If there is a system-level error during the update process.
+     * @throws AlepoRollBackException If the update cannot be completed and requires a
+     *             transaction rollback.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public Subscriptions updateSubscriptions(Subscriptions subscriptions, boolean merge) throws SystemException, AlepoRollBackException
     {
@@ -124,11 +138,18 @@ public class SubscriptionsLocalServiceImpl extends SubscriptionsLocalServiceBase
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.base.SubscriptionsLocalServiceBaseImpl#
-     * deleteSubscriptions(com.alepo.product.ase.model.Subscriptions)
+    /**
+     * Deletes the specified subscription from the system. This method removes a
+     * subscription from the database. It is responsible for ensuring that all related
+     * records and resources are also cleaned up accordingly.
+     *
+     * @param subscriptions The Subscriptions object to be deleted.
+     * @return The Subscriptions object that was deleted, or null if the deletion was
+     *         unsuccessful.
+     * @throws SystemException If there is a system-level error during the deletion
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public Subscriptions deleteSubscriptions(Subscriptions subscriptions) throws SystemException
@@ -139,9 +160,13 @@ public class SubscriptionsLocalServiceImpl extends SubscriptionsLocalServiceBase
 
 
     /**
-     * Writes the subscription history.
-     * 
-     * @param subscriptions the subscriptions
+     * Records the history of the given Subscriptions object. This private method is used
+     * to log or record the changes made to a subscription for auditing or tracking
+     * purposes.
+     *
+     * @param subscriptions The Subscriptions object whose history is to be recorded.
+     *
+     * @AIGeneratedComment.
      */
     private void writeHistory(Subscriptions subscriptions)
     {
@@ -154,9 +179,13 @@ public class SubscriptionsLocalServiceImpl extends SubscriptionsLocalServiceBase
 
 
     /**
-     * Executes the query.
-     * 
-     * @param query the query
+     * Executes the given SQL query. This private method is used to execute a database
+     * query provided as a string. It is a utility method for internal operations and is
+     * not exposed publicly.
+     *
+     * @param query The SQL query string to be executed.
+     *
+     * @AIGeneratedComment.
      */
     private void execute(String query)
     {
@@ -179,12 +208,17 @@ public class SubscriptionsLocalServiceImpl extends SubscriptionsLocalServiceBase
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.product.ase.service.SubscriptionsLocalService#fetchFromDatabase(com.alepo
-     * .product.ase.model.Subscriptions)
+    /**
+     * Fetches a subscription from the database using the provided Subscriptions object.
+     * This method uses the details in the provided subscriptions object to query the
+     * database and populate the object with additional details as retrieved.
+     *
+     * @param subscriptions The Subscriptions object to use for the database query.
+     * @return The Subscriptions object populated with data from the database.
+     * @throws SystemException If there is a system-level error during the database
+     *             operation.
+     *
+     * @AIGeneratedComment.
      */
     public Subscriptions fetchFromDatabase(Subscriptions subscriptions) throws SystemException
     {
@@ -220,6 +254,20 @@ public class SubscriptionsLocalServiceImpl extends SubscriptionsLocalServiceBase
     }
 
 
+    /**
+     * Fetches a subscription using its unique identifier encapsulated within the provided
+     * Subscriptions object. This method is used to retrieve a subscription record from
+     * the system using the identifier that is already a part of the subscriptions object
+     * passed to it.
+     *
+     * @param subscriptions The Subscriptions object containing the unique identifier.
+     * @return The retrieved Subscriptions object with full details from the database.
+     * @throws SystemException If there is a system-level failure.
+     * @throws AlepoRollBackException If there is a failure that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
+     */
     public Subscriptions fetchSubscriptionByIdentifier(Subscriptions subscriptions) throws SystemException, AlepoRollBackException
     {
         DynamicQuery dynamicQuery = SubscriptionsLocalServiceUtil.dynamicQuery();
@@ -264,6 +312,17 @@ public class SubscriptionsLocalServiceImpl extends SubscriptionsLocalServiceBase
     }
 
 
+    /**
+     * Retrieves a subscription based on the service identifier name and value. This
+     * method searches for a subscription that matches the given service identifier name
+     * and value pair.
+     *
+     * @param serviceIdentifierName The name of the service identifier to match.
+     * @param serviceIdentifierValue The value of the service identifier to match.
+     * @return The matching Subscriptions object, or null if no match is found.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public Subscriptions fetchSubscriptionUsingServiceIdentifier(String serviceIdentifierName, String serviceIdentifierValue)
             throws SystemException, AlepoRollBackException

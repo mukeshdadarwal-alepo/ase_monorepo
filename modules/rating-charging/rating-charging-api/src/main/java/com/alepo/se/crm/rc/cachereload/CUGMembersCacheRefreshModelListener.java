@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.rc.cachereload;
 
 import com.alepo.se.crm.rc.model.CUGMembers;
@@ -15,25 +12,38 @@ import org.osgi.service.component.annotations.Reference;
 
 
 /**
- * The class CacheRefreshModelListener interface receives cache refresh model events. The
- * class that is interested in processing a cache refresh model event implements this
- * interface and the object created with that class is registered with a component using
- * the component's <code>addCacheRefreshModelListener <code> method. When the cache
- * refresh model event occurs, that object's appropriate method is invoked.
+ * The CUGMembersCacheRefreshModelListener class listens to model events for CUGMembers
+ * and performs cache refresh operations.
  *
- * @see CUGMembersCacheRefreshModelListener
+ * This class extends BaseModelListener to handle create, update, and remove events on
+ * CUGMembers models. It ensures that the cache is consistent with the latest changes made
+ * to the models.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(immediate = true, service = ModelListener.class)
 public class CUGMembersCacheRefreshModelListener extends BaseModelListener<CUGMembers> implements CacheRefreshHelperInterface
 {
 
-    /** The logger. */
     private static final Log logger = LogFactoryUtil.getLog(CUGMembersCacheRefreshModelListener.class);
     //
     @Reference
     CacheRefreshHelper helper;
 
 
+    /**
+     * Executes logic after a new CUGMembers model is created. This method is used for
+     * post-creation tasks such as initializing related data, sending notifications, or
+     * updating caches associated with the CUGMembers instance.
+     *
+     * @param model The newly created CUGMembers model.
+     * @throws ModelListenerException if there is an issue during the post-creation
+     *             processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void onAfterCreate(CUGMembers model) throws ModelListenerException
     {
@@ -42,6 +52,17 @@ public class CUGMembersCacheRefreshModelListener extends BaseModelListener<CUGMe
     }
 
 
+    /**
+     * Handles the logic after a CUGMembers model is updated. This method is invoked to
+     * perform additional tasks such as cache refreshing or audit logging when a
+     * CUGMembers instance has been modified in the system.
+     *
+     * @param model The CUGMembers model that has been updated.
+     * @throws ModelListenerException if there is an issue during the post-update
+     *             processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void onAfterUpdate(CUGMembers model) throws ModelListenerException
     {
@@ -50,6 +71,17 @@ public class CUGMembersCacheRefreshModelListener extends BaseModelListener<CUGMe
     }
 
 
+    /**
+     * Handles the logic after a CUGMembers model is removed. This method is called to
+     * perform additional operations such as cache invalidation or related data cleanup
+     * once a CUGMembers instance is deleted from the system.
+     *
+     * @param model The CUGMembers model that has been removed.
+     * @throws ModelListenerException if there is an issue during the post-remove
+     *             processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void onAfterRemove(CUGMembers model) throws ModelListenerException
     {
