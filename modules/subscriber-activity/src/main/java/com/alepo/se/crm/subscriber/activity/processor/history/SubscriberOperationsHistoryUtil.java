@@ -670,9 +670,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             operationsHistory.setOperatorID(ctx.getUser().getScreenName());
         }
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-        String subscriberId = subscriber.getSubscriberId();
-        logger_.info("Processing request for Subscriber ID: " + subscriberId);
-        if (!subscriber.fetchWalletBanks().isEmpty())
+        if (subscriber != null && !subscriber.fetchWalletBanks().isEmpty())
         {
             ctx.setValue("MAINWALLETBALANCE", String.valueOf(subscriber.fetchWalletBalance()));
         }
