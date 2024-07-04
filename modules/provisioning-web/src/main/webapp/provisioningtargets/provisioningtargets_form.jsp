@@ -32,7 +32,7 @@
 		    					"</td>" +
 								"<td align='center'>" +
 									"<button type='button' onclick='deleteParameterRow(" + parameters.getTargetParameterIndex() + ");' class='cancel-button'>" +
-										"<i class='fa-solid fa-trash-can btn-icon'></i> Delete Parameter" +
+										"<i class='fa-regular fa-trash-can btn-outline-icon'></i><liferay-ui:message key='DELETE_PARAMETER'/>" +
 									  "</button>" +
 								"</td>" +
 							"</tr>";
@@ -56,8 +56,8 @@
 								" <input type='text' name='parameterdescription'/> " +
 							" </td> " +
 							" <td align='center'> " +
-								" <button type='button' onclick='deleteParameterRow(" + rowNumber + ");' class='cancel-button btn btn-outline-secondary'>" + "<i class='fa-solid fa-trash btn-icon'></i><liferay-ui:message key="DELETE_PARAMETER_ROW"/>" +
-"</button> " +
+								" <button type='button' onclick='deleteParameterRow(" + rowNumber + ");' class='cancel-button btn btn-outline-secondary'>" + "<i class='fa-regular fa-trash-can btn-outline-icon'></i><liferay-ui:message key='DELETE_PARAMETER_ROW'/>" +
+                               "</button> " +
 							" </td> " +
 						"</tr>";
 		$("#targetParameterTableBody").append(rowTemplate);
@@ -267,7 +267,7 @@
 			                    <alepo-core:message key="TARGET_SYSTEM_PARAMETER" /></label>
 			                </legend>
 			                <alepo-core:div>
-			                    <input type="button" onclick="addParameterRow();" value="<alepo-core:message key='Add' />" class="add-button float-right">
+								<button type="button" onclick="addParameterRow();" class="add-button float-right"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key='ADD' /></button>
 			                </alepo-core:div>
 			                <br>
 			                <table border="1" id="targetParameterTable">
@@ -300,7 +300,7 @@
 				                <% if (provisioningTargetIndex == 0L) { %>
 				                    <alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validate();" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon" />
 				                <% } else { %>
-				                    <alepo-core:submit id="save-button" languageKey="UPDATE" onclick="return validate();" dependson="update" iconClass="fa-solid fa-pencil btn-icon" />
+				                    <alepo-core:submit id="save-button" languageKey="UPDATE" onclick="return validate();" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon" />
 				                <% } %>
 				                <button class="cancel-button" type="button" onClick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL"/>
 								</button>
