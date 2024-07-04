@@ -27,11 +27,15 @@
 	LinkedHashMap<Long, long[]> scopes = announcementsDisplayContext.getAnnouncementScopes();
 
 	try {
+	    List<Role> roles = RoleLocalServiceUtil.getRoles(1, "System Admin");
 	    List<Long> roleIdList = LongStream.of(themeDisplay.getUser().getRoleIds()).boxed().collect(Collectors.toList());
         boolean hasRoleUser = UserLocalServiceUtil.hasRoleUser(themeDisplay.getCompanyId(), "Administrator", themeDisplay.getUserId(), false);
         if (hasRoleUser)
         {
             roleIdList.add(RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), "Administrator").getRoleId());
+            for (Role role : roles) {
+                roleIdList.add(role.getRoleId());
+            }
         }
         long[] roleIds = roleIdList.stream().mapToLong(l -> l).toArray();
 	    ClassName clazzName = ClassNameLocalServiceUtil.getClassName("com.liferay.portal.kernel.model.Role");
