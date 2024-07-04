@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
@@ -66,7 +67,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
     boolean _withoutWhereAllowed = false;
     private String _query;
     private static String IPSTRING = "[ip]";
-    private List<String> filterParameters;
+    private List<String> filterParameters = new ArrayList<>();
     /**
      * A static list of strings representing the range of serial numbers. This list is
      * used to define the starting and ending serial number fields that are commonly used
@@ -505,7 +506,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      */
     protected String appendWhereClause(String query, Map<String, String> inputMap) throws AlepoCustomException
     {
-        filterParameters = new ArrayList<>();
+        List<String> filterList = new ArrayList<>();
         if (!_withoutWhereAllowed && (_requestMap == null || _requestMap.isEmpty()))
         {
             logger_.debug("no criteria to add to where clause");
@@ -537,7 +538,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                     if (columnCondition.equals("like"))
                     {
                         whereClause.append(" AND ").append(columnName).append(" like ?");
-                        filterParameters.add("%" + actualValue + "%");
+                        filterList.add("%" + actualValue + "%");
                     }
                     else
                     {
@@ -563,8 +564,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                             }
                             whereClause.append(" AND ").append(columnName.replace("[d]", "")).append(" ")
                                     .append(AjaxHelper.getSQLOperator(columnCondition)).append(dateFunction);
-                            filterParameters
-                                    .add(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT).format(AjaxHelper.convertStringToDate(actualValue)));
+                            filterList.add(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT).format(AjaxHelper.convertStringToDate(actualValue)));
                         }
                         else if (columnName.contains(IPSTRING))
                         {
@@ -572,7 +572,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                                     + CommonUtils.getInstance().convertIpIntoLong(actualValue));
                             whereClause.append(" AND ").append(columnName.replace(IPSTRING, "")).append(" ")
                                     .append(AjaxHelper.getSQLOperator(columnCondition)).append(" ?");
-                            filterParameters.add(String.valueOf(CommonUtils.getInstance().convertIpIntoLong(actualValue)));
+                            filterList.add(String.valueOf(CommonUtils.getInstance().convertIpIntoLong(actualValue)));
                         }
                         else
                         {
@@ -601,7 +601,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                                     {
                                         whereClause.append(",");
                                     }
-                                    filterParameters.add(valuesList.get(i));
+                                    filterList.add(valuesList.get(i));
                                 }
                                 whereClause.append(")");
                             }
@@ -610,13 +610,13 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                                 String modifiedvalue = "cast(? as int)";
                                 whereClause.append(" AND ").append(columnName).append(" ").append(AjaxHelper.getSQLOperator(columnCondition))
                                         .append(" ").append(modifiedvalue);
-                                filterParameters.add(actualValue);
+                                filterList.add(actualValue);
                             }
                             else
                             {
                                 whereClause.append(" AND ").append(columnName).append(" ").append(AjaxHelper.getSQLOperator(columnCondition))
                                         .append(" ?");
-                                filterParameters.add(actualValue);
+                                filterList.add(actualValue);
                             }
                         }
                     }
@@ -631,6 +631,12 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             {
                 throw new AlepoCustomException(operation, BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, _requestMap.keySet().toString());
             }
+        }
+        Pattern pattern = Pattern.compile("\\[WHERE_CLAUSE\\]");
+        Matcher matcher = pattern.matcher(query);
+        while (matcher.find())
+        {
+            filterParameters.addAll(filterList);
         }
         return query.replaceAll("\\[WHERE_CLAUSE\\]", Matcher.quoteReplacement(whereClause.toString()));
     }
