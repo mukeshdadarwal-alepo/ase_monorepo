@@ -277,7 +277,7 @@
 				<button id="reset-button" type="button" onclick="resetForm('cashRegister-general-fm');setDefaultValues()"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
 				</button>
 			<%}else{ %>
-				<alepo-core:submit id="update-button" class="submitbutton" iconClass="fa-solid fa-pencil btn-icon" languageKey='UPDATE' dependson="update"/>
+				<alepo-core:submit id="update-button" class="submitbutton" iconClass="fa-solid fa-floppy-disk btn-icon" languageKey='UPDATE' dependson="update"/>
 			<%} %>				
 			<alepo-core:button class="cancel-button"  languageKey="Close" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="redirectList()"/>
 			</alepo-core:div>
