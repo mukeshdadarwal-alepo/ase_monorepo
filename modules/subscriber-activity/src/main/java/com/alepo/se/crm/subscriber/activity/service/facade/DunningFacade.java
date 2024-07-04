@@ -12,6 +12,7 @@ import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -81,12 +82,12 @@ public class DunningFacade
             logger.debug("type = " + type);
             return;
         }
-        if (ctx.getOperationCode().equalsIgnoreCase("suspendDunning"))
+        if (PipelineOperationsConstants.SUSPENDDUNNING.equalsIgnoreCase(ctx.getOperationCode()))
         {
             subscriber.setDunningActionStatus(DunningActionStatus.SUSPENDDUNNING.getIntValue());
             return;
         }
-        if (ctx.getOperationCode().equalsIgnoreCase("resumeDunning"))
+        if (PipelineOperationsConstants.RESUMEDUNNING.equalsIgnoreCase(ctx.getOperationCode()))
         {
             subscriber.setDunningActionStatus(DunningActionStatus.RESUMEDUNNING.getIntValue());
             return;
@@ -101,29 +102,27 @@ public class DunningFacade
                         GetterUtil.getString(String.valueOf(ctx.getValue("action"))));
                 if (type.equalsIgnoreCase("RemoveDunning"))
                 {
-                    // SER-4867:On performing post amount credit operation of the
-                    // entire due amount on a customer, the customer is moved out of
-                    // Dunning but account status remains 'DUNNING' on customer 360
-                    // page
-                    // so don't activate subscriber when revokeSuspention pipeline
-                    // operation
-                    // and for other operation like revokeAllSuspention and removeDunning
-                    // activate subscriber
-                    if (!ctx.getOperationCode().equalsIgnoreCase("revokeSuspention"))
+                    // SER-4867: On performing post amount credit operation of the entire
+                    // due amount for a customer, the customer is moved out of Dunning but
+                    // account status remains 'DUNNING' on customer 360 page, so don't
+                    // activate subscriber when revokeSuspention operation is invoked and
+                    // for other operation like revokeAllSuspention and removeDunning
+                    // activate the subscriber
+                    if (!PipelineOperationsConstants.REVOKESUSPENTION.equalsIgnoreCase(ctx.getOperationCode()))
                     {
                         subscriber.unsuspendSubscriber();
                         SubscriberLocalServiceUtil.updateSubscriber(subscriber);
                     }
                 }
-                if (ctx.getOperationCode().equalsIgnoreCase("removeDunning"))
+                if (PipelineOperationsConstants.REMOVEDUNNING.equalsIgnoreCase(ctx.getOperationCode()))
                 {
                     subscriber.setDunningActionStatus(DunningActionStatus.REMOVEDUNNING.getIntValue());
                 }
-                else if (ctx.getOperationCode().equalsIgnoreCase("revokeSuspendDunning"))
+                else if (PipelineOperationsConstants.REVOKESUSPENDDUNNING.equalsIgnoreCase(ctx.getOperationCode()))
                 {
                     subscriber.setDunningActionStatus(DunningActionStatus.REVOKESUSNPENDDUNNING.getIntValue());
                 }
-                else if (ctx.getOperationCode().equalsIgnoreCase("revokeDunning"))
+                else if (PipelineOperationsConstants.REVOKEDUNNING.equalsIgnoreCase(ctx.getOperationCode()))
                 {
                     subscriber.setDunningActionStatus(DunningActionStatus.REVOKEDUNNING.getIntValue());
                 }
