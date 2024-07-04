@@ -186,13 +186,6 @@
     $(document).ready(function() {
         $('[data-toggle="tooltip"]').tooltip();
     });
-    function approveAccountPopUp() {
-        modalPopup('<liferay-ui:message key="APPROVE_ACCOUNT" />', '${openPageUrl}&CMD=approveAccount&mvcPath=/360customerview/accountsummary/accountsummary_includes/approveAccount.jsp', 400, 300);
-    }
-
-    function approvePaymentPendingPopUp() {
-        modalPopup('<liferay-ui:message key="APPROVE_PAYMENT_PENDING" />', '${openPageUrl}&CMD=approvePaymentPending&mvcPath=/360customerview/accountsummary/accountsummary_includes/approvePaymentPending.jsp', 400, 300);
-    }
 
     function getURL(subscriberId, subscriberIndex) {
         var url = '${openPageUrl}&subscriberId=' + subscriberId + '&subscriberIndex=' + subscriberIndex + '&mvcPath=/360customerview/view.jsp';
@@ -721,6 +714,27 @@
                         ${cusPojo.subscriber.lastModifyString}
                     </div>
                 </div>
+                
+                <alepo-core:div  dependson="hotlinestatus" id="hotlinestatus">
+					<div class="row nowrap"  id="block1_hotlineStatus">
+		    			<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+		    				<label class="pull-text-right"><liferay-ui:message key="HOTLINESTATUS" /></label>
+		    			</div>
+		    			<div class="col-lg-6 col-md-6 col-xs-6 textWrap lastModified">
+							${cusPojo.subscriber.hotlineStatusText}
+							<c:choose>
+								<c:when test="${_currentState ne 'FINALIZED'}">
+								 <alepo-core:span dependson="hotlineStatus_edit" >
+									<a href="javascript: void(0);"  class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="HOTLINESTATUS" />', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=hotlineStatus&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 320);">
+										<i id="block1_edit_hotlineStatus" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
+									</a>
+								</alepo-core:span>	
+								</c:when>
+							</c:choose>
+						</div>
+					</div>
+				</alepo-core:div>
+                
                 <div class="h-line"></div>
                 <alepo-core:div id="block2_affiliateId" dependson="updateAffiliateBlock">
                     <div class="row nowrap pb-2 mb-1"  id="block1_affiliateId">
@@ -838,7 +852,6 @@
 				</alepo-core:div>
 			<%	}	%>
 
-			<div id="showMoreAccContent">
 				<c:choose>
 					<c:when test="${cusPojo.subscriberDetail.mbrUserIndex gt 0}">
 						<alepo-core:div class="row nowrap pb-2 mb-1" dependson="parentMbrUser" id="block1_parentMbrUser">
@@ -904,7 +917,6 @@
 				</alepo-core:div>
 				<%}%>
 
-			  </div>
 			</alepo-core:div>
 		</div>
 	</alepo-core:div>
