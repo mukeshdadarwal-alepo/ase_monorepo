@@ -1659,11 +1659,11 @@
     <changeSet author='shubham.mahajan' id='03July2024_15:00:00_tag'>
         <tagDatabase tag='12.0.0_03July2024_15:00:00' />
     </changeSet>
-	<changeSet author='jitendra.jaware' id='03July2024_15:00:00'>
+	<changeSet author='jitendra.jaware' id='03July2024_18:00:00'>
         <comment>CRMUP-605 : Configuration added to maintain , for which tables it should fetched and reset in the actionlog table. </comment>
         <sql>
             <![CDATA[
-				INSERT INTO `systemconfigurations` VALUES ('com.alepo.se.crm.rc.model.BankTypes', 'bankName', 'text', 1, 'AuditTrailPrimaryIdentifier', NULL, NULL, 0, '0', NULL);
+				INSERT INTO systemconfigurations VALUES ('com.alepo.se.crm.rc.model.BankTypes', 'bankName', 'text', 1, 'AuditTrailPrimaryIdentifier', NULL, NULL, 0, '0', NULL);
 			]]>
         </sql>
         <rollback>
@@ -1674,7 +1674,7 @@
             </sql>
         </rollback>
     </changeSet>
-    <changeSet author='jitendra.jaware' id='03July2024_15:00:00_tag'>
-        <tagDatabase tag='12.3.0_03July2024_15:00:00' />
+    <changeSet author='jitendra.jaware' id='03July2024_18:00:00_tag'>
+        <tagDatabase tag='12.3.0_03July2024_18:00:00' />
     </changeSet>
 </databaseChangeLog>
