@@ -346,10 +346,18 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             if (authticatedUserId == 0)
                 throw new AlepoCustomException("", LiferayExtensionErrorKeys.KEY_PASSWORDS_DO_NOT_MATCH_ERROR);
         }
-        UserLocalServiceUtil.updatePassword(userId, password, confirmPassword, passwordReset);
         DelegateResponse response = new DelegateResponse();
-        response.setStatusKey("agentChangePassword", LiferayExtensionErrorKeys.KEY_SUCCESS);
-        return new ActionResponseClass(response.getStatusCode(), response.getStatusMessage());
+        try
+        {
+            UserLocalServiceUtil.updatePassword(userId, password, confirmPassword, passwordReset);
+            response.setStatusKey("agentChangePassword", LiferayExtensionErrorKeys.KEY_SUCCESS);
+            return new ActionResponseClass(response.getStatusCode(), response.getStatusMessage());
+        }
+        catch (PortalException ex)
+        {
+            response.setStatusKey("agentChangePassword", LiferayExtensionErrorKeys.KEY_FAILED);
+            return new ActionResponseClass(response.getStatusCode(), ex.getMessage());
+        }
     }
 
 
