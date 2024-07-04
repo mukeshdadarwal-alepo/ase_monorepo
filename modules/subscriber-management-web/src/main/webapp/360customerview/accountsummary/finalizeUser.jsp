@@ -109,7 +109,7 @@
 		<%-- <%if(userDetails.getIsMbr()){ %>
 			<alepo-core:tr> <alepo-core:td> <label><liferay-ui:message key="finalize.user.parent" /> </label></td> </tr>
 		<%} %> --%>
-			<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="col-md-12 pb-2 px-4">
 				<alepo-core:div class="row">
 					<label><liferay-ui:message key="finalize.user" /></label>
 				</alepo-core:div>

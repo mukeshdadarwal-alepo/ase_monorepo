@@ -117,7 +117,7 @@
                           <div class="input-group-prepend">
                             <span class="input-group-text input-group-left"><%=currencySymbol%></span>
                           </div>
-                          <input id="charge" Onchange="CalculateTax()" type="text" class="required mx-0 mr-2 prepend-left" name="Charge">
+                          <input id="charge" Onchange="CalculateTax()" type="text" class="required mx-0 prepend-left" name="Charge">
                     </div>
                 </alepo-core:div>
                 <span id="chargeRow"></span>
