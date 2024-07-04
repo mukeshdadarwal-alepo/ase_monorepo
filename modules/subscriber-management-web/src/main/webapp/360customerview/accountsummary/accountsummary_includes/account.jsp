@@ -186,13 +186,6 @@
     $(document).ready(function() {
         $('[data-toggle="tooltip"]').tooltip();
     });
-    function approveAccountPopUp() {
-        modalPopup('<liferay-ui:message key="APPROVE_ACCOUNT" />', '${openPageUrl}&CMD=approveAccount&mvcPath=/360customerview/accountsummary/approveAccount.jsp', 400, 270);
-    }
-
-    function approvePaymentPendingPopUp() {
-        modalPopup('<liferay-ui:message key="APPROVE_PAYMENT_PENDING" />', '${openPageUrl}&CMD=approvePaymentPending&mvcPath=/360customerview/accountsummary/approvePaymentPending.jsp', 400, 300);
-    }
 
     function getURL(subscriberId, subscriberIndex) {
         var url = '${openPageUrl}&subscriberId=' + subscriberId + '&subscriberIndex=' + subscriberIndex + '&mvcPath=/360customerview/view.jsp';
