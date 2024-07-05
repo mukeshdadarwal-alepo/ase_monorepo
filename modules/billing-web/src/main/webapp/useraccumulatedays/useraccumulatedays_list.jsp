@@ -52,7 +52,7 @@ String currentTime = String.valueOf(System.currentTimeMillis());
 	jQuery(document).ready(function() {
 		<%if(StringUtils.isNotEmpty(userId)){%>
 			$("[name='table.users.userId']").val('<%=userId%>'); 
-			$("[name='table.users.userId']").prop('readonly', 'true');
+			$("[for='table.users.userId']").parent().css("display", "none");
 			$('#USERS_USERID').prop('disabled', 'true');
 		<%}%>		
 	});
