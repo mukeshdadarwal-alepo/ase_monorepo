@@ -10,6 +10,11 @@
 	users360URL.setParameter("CMD", "view");
 	users360URL.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
 	
+	long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"addcustomerwizard_WAR_subscribermanagement");
+	String pNameADD = "addcustomerwizard_WAR_subscribermanagement";
+	PortletURL addURLwizard = PortletURLFactoryUtil.create(request, pNameADD, plidValADD, PortletRequest.RENDER_PHASE);
+	addURLwizard.setWindowState(WindowState.NORMAL);
+	
 	String pNameUserList = "subscriberdetails_WAR_subscribermanagement"; 
 	long plidValUserList = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pNameUserList);
 	PortletURL usersListURL = PortletURLFactoryUtil.create(request, pNameUserList, plidValUserList, PortletRequest.RENDER_PHASE);
@@ -66,7 +71,20 @@ function createUserSearchURL(formId) {
 
 <div class="card">
     <form id="alepo-searchUserAccounts-fm" name="<portlet:namespace/>fm" action="<%=usersListURL%>" method="POST">
-      <h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="SEARCH_CUSTOMER"/></h4>
+      	<div class="alepo-list-header card-header list-header-padding border-bottom card-border-color">
+	    	<div class="row">
+	                  <div class="col-4 generic-text-color list-header-align">
+	                        <liferay-ui:message key="SEARCH_CUSTOMER" />
+	                  </div>
+	                  <div class="col actions list-button-padding">
+	                        	<div class="btn-group float-right">
+	                           		<div class="btn-group-item">
+	                        			<button type="button" id="add-button" class="add-button oTableBillingPolicy-list_addbutton btn btn-primary" onclick="location.href='<%=addURLwizard.toString()%>'"><i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="Add"/></button>
+	                        		</div>
+	                        	</div>
+	                  </div>
+	        </div>
+		</div>
         <div class="alepo-card-body">
             <div class="row px-4">
                 <div class="col-md-6 pb-2" >
