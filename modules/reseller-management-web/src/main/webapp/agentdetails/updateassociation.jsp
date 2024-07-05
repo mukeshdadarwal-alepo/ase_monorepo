@@ -31,7 +31,7 @@
 </script>
 
 
-<alepo-core:button id="update-admin" class="update-button" iconClass="fa-solid fa-pencil btn-icon" languageKey="update-associations" />
+<alepo-core:button id="update-admin" class="update-button" iconClass="fa-solid fa-floppy-disk btn-icon" languageKey="update-associations" />
   
 	
 		
