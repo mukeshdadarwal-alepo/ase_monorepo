@@ -76,9 +76,9 @@
 						'&serviceOptionElementName='+serviceOptionElementName;
 			
 			if(affName != "") {
-				modalPopup('<liferay-ui:message key="INVENTORY"/>', url+"&fromAddUserAffiliateName="+affName ,'700','600');
+				modalPopup('<liferay-ui:message key="INVENTORY"/>', url+"&fromAddUserAffiliateName="+affName ,'900','480');
 			} else {
-				modalPopup('<liferay-ui:message key="INVENTORY"/>', url, '700','600');
+				modalPopup('<liferay-ui:message key="INVENTORY"/>', url, '900','480');
 			}
 		}
 		
