@@ -100,8 +100,8 @@ function getBackUrl()
 	 </searchColumnValues>
 	 
 	<actionHTML> 
-		<alepo-core:button id="import-customer-to-list-button" class="add-button oTableBillTestCustomer_delete-button" languageKey="IMPORT_TO_TEST_TARGET" iconClass="fa-solid fa-file-import btn-icon" onClick="javascript:importCustomersToTargetList();" />
-		<alepo-core:button id="add-customer-to-list-button" class="add-button" iconClass="fa-solid fa-plus btn-outline-icon"  languageKey="ADD_TO_TEST_TARGET" onClick="javascript:addCustomers();" />
+		<alepo-core:button id="import-customer-to-list-button" class="add-button oTableBillTestCustomer_delete-button d-flex align-items-center" languageKey="IMPORT_TO_TEST_TARGET" iconClass="fa-solid fa-file-import btn-icon mr-1" onClick="javascript:importCustomersToTargetList();" />
+		<alepo-core:button id="add-customer-to-list-button" class="add-button d-flex align-items-center" iconClass="fa-solid fa-plus btn-icon mr-1"  languageKey="ADD_TO_TEST_TARGET" onClick="javascript:addCustomers();" />
 	</actionHTML>
 
 </alepo-datatable:datatable>
