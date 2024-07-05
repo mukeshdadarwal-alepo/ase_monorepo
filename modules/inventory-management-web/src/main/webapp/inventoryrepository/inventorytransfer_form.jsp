@@ -214,7 +214,6 @@
 </style>
 
 
-<div class="card">
 	<form id="alepo-inventorytransfer-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 		<liferay-ui:error exception="<%= AlepoRollBackException.class %>" message="policynotdefined" />
 
@@ -225,7 +224,7 @@
 						<label class="float-right"><alepo-core:message key="TRANSFER_TO"></alepo-core:message><font color="red">*</font></label></label>
 					</alepo-core:div>
 					<alepo-core:div colspan="2" class="row">
-						<alepo-core:buttonsearch name="transferTo" class="required"  id="affiliateIndex" readOnly="readonly" buttonId="affiliate-assign-search" buttonName="searchReferingUser" buttonClass="mt-4 mr-0" iconClass="pt-2" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="700" popupheight="600" popupId="affiliateListPopup" />
+						<alepo-core:buttonsearch name="transferTo" class="required"  id="affiliateIndex" readOnly="readonly" buttonId="affiliate-assign-search" buttonName="searchReferingUser" buttonClass="mt-4 mr-0" iconClass="pt-2" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="800" popupheight="600" popupId="affiliateListPopup" />
 					</alepo-core:div>
 				</alepo-core:div>
 				<alepo-core:div class="col-md-6 pb-2">
@@ -300,7 +299,7 @@
 
 			<%@ include file="inventoryTypeWiseCost.jsp"%>
 			<span id="processing">&nbsp;</span>
-			<div class="actions alepo-card-footer p-3 mx-2">
+			<div class="actions alepo-card-footer p-2 mx-2">
 				<button id="save-button" type="submit"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
                 </button>
                 <button id="cancel-button" type="button" class="cancel"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
@@ -313,4 +312,3 @@
 			<input type="hidden" value ="${item}" name="inventoryIndex" />
 		</c:forEach>
 	</form>
-</div>

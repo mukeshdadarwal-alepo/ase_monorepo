@@ -251,7 +251,12 @@ var  autoAcceptSet = new Set();
 		});
 	}
 
-</script>	
+</script>
+<style>
+.error{
+  color:#da1414 !important;
+}
+</style>
 	<div id="quantityBasedInventoryTransferView">
 		<div class="card">
 		   <form id="quantityBasedInventoryTransfer">
@@ -332,7 +337,8 @@ var  autoAcceptSet = new Set();
 				
 			  </div>
 			  <div class="actions alepo-card-footer p-3 mx-2">
-				<input id="QuantityBased-transfer-button" class="btn btn-outline-primary" type="submit" value="Proceed" />
+				<button id="QuantityBased-transfer-button" class="btn btn-outline-secondary" type="submit"><i class="fa-solid fa-arrow-right btn-outline-icon"></i><liferay-ui:message key="PROCEED"/>
+                </button>
 			  </div>
 		   </form>
 		</div>

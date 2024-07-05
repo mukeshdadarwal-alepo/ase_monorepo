@@ -114,7 +114,7 @@
           </alepo-core:div>
           <alepo-core:div class="col-md-6 pb-2">
             
-             <alepo-core:div class="row py-2">
+             <alepo-core:div class="row py-2 align-items-center">
               <label class="mr-2">
                 <alepo-core:message key="INVENTORY_REPOSITORY_USER_INDEX" />
               </label>
