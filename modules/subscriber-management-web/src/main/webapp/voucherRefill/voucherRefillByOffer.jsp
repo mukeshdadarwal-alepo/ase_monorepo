@@ -87,8 +87,8 @@
 								</alepo-core:div>
 							</alepo-core:div>
 							
-							<fieldset class="w80">
-								<alepo-core:div class="col-md-12 pb-2 pt-2 px-3 w80">
+							<fieldset>
+								<alepo-core:div class="col-md-12 pb-2 pt-2 px-3">
 									<alepo-core:div class="row">
 										<table class="display taglib-search-iterator" id="pcOfferTable" >
 											<thead>
