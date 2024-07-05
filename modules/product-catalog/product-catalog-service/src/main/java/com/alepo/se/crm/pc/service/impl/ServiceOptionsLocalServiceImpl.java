@@ -326,13 +326,13 @@ public class ServiceOptionsLocalServiceImpl extends ServiceOptionsLocalServiceBa
     {
         int existingPurchaseCount = 0;
         try
-        /**
-         * Initializes a new HashMap to store key-value pairs. This map is typically used
-         * for passing data between methods or storing temporary data.
-         *
-         * @AIGeneratedComment.
-         */
         {
+            /**
+             * Initializes a new HashMap to store key-value pairs. This map is typically
+             * used for passing data between methods or storing temporary data.
+             *
+             * @AIGeneratedComment.
+             */
             Map<String, Object> map = new HashMap<String, Object>();
             map.put("users.userIndex", subscriberIndex);
             map.put("servicestransactions.serviceOptionIndex", serviceOptions.getServiceOptionIndex());
@@ -509,8 +509,8 @@ public class ServiceOptionsLocalServiceImpl extends ServiceOptionsLocalServiceBa
          *
          * @AIGeneratedComment.
          */
-        Services service = serviceOption.fetchService();
         BigInteger endDate = new BigInteger(String.valueOf(serviceTxnEndDate.getTime() / 1000));
+        Services service = serviceOption.fetchService();
         int ocsIdx = 3;
         String provisioningQuery = SqlQueriesUtil.getInstance().getQuery("fetchTargetIndex");
         logger.info("Executing query:" + provisioningQuery);

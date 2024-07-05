@@ -124,8 +124,8 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
     public void checkAlacarteTag(ServiceOptions serviceOption, DelegateContext ctx)
     {
         logger.info("Checking for Alacarte tag for service option" + serviceOption.getServiceOptionIndex());
-        // A list to store service tags.
         long serviceIndex = serviceOption.getServiceIndex();
+        // A list to store service tags.
         List<String> serviceTagsList = new ArrayList<String>();
         try
         {

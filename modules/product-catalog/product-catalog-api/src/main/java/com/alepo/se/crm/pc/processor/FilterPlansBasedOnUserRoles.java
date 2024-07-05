@@ -90,14 +90,14 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
         try
         {
             if (ctx.containsKey("rowMap"))
-            /**
-             * Initializes a new ArrayList to store maps of string key-value pairs. Each
-             * map in the list mapObj represents a set of attributes or parameters
-             * associated with an object.
-             *
-             * @AIGeneratedComment.
-             */
             {
+                /**
+                 * Initializes a new ArrayList to store maps of string key-value pairs.
+                 * Each map in the list mapObj represents a set of attributes or
+                 * parameters associated with an object.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 List<Map<String, String>> mapObj = new ArrayList<Map<String, String>>();
                 Map<String, String>[] maps = (Map<String, String>[]) ctx.getValue("rowMap");
                 User user = ctx.getUser();
@@ -108,18 +108,18 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
                  *
                  * @AIGeneratedComment.
                  */
-                List<Role> userRoles = user.getRoles();
                 List<String> planList = new ArrayList<>();
+                List<Role> userRoles = user.getRoles();
                 logger_.debug("Product List size before adding filter : " + maps.length);
                 for (int i = 0; i < maps.length; i++)
-                /**
-                 * Initializes a new HashMap to store parameters as key-value pairs. The
-                 * parameterMap is used to hold various parameters that may be required
-                 * throughout the processing.
-                 *
-                 * @AIGeneratedComment.
-                 */
                 {
+                    /**
+                     * Initializes a new HashMap to store parameters as key-value pairs.
+                     * The parameterMap is used to hold various parameters that may be
+                     * required throughout the processing.
+                     *
+                     * @AIGeneratedComment.
+                     */
                     Map<String, String> parameterMap = new HashMap<String, String>();
                     Map<String, String> tempMap = maps[i];
                     String planRoles = tempMap.get("planRoles");

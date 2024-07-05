@@ -101,8 +101,8 @@ public class GetPromotionalDetailsProcessor extends RequestProcessorAbstract
          *
          * @AIGeneratedComment.
          */
-        Set<Integer> configKeySet = new HashSet<>();
         Map<String, Object> responseMap = new HashMap<String, Object>();
+        Set<Integer> configKeySet = new HashSet<>();
         try
         {
             if (ctx.getValue("discountType") == null && ctx.getValue("discountTypeName") == null)
@@ -142,8 +142,8 @@ public class GetPromotionalDetailsProcessor extends RequestProcessorAbstract
              *
              * @AIGeneratedComment.
              */
-            int i = 0;
             Map<String, String>[] rowMap = new Map[result.size()];
+            int i = 0;
             for (DiscountPolicies discountPolicies : result)
             {
                 // TODO: To case insensitive

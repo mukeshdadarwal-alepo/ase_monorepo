@@ -28,6 +28,7 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.pc.model.ParameterMapping", service = AopService.class)
 public class ParameterMappingLocalServiceImpl extends ParameterMappingLocalServiceBaseImpl
 {
+
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -36,28 +37,27 @@ public class ParameterMappingLocalServiceImpl extends ParameterMappingLocalServi
      * or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>com.alepo.se.crm.pc.service.ParameterMappingLocalServiceUtil</code>.
      */
-
+    private static final Log logger = LogFactoryUtil.getLog(ServiceParametersLocalServiceImpl.class);
     /**
      * A cache for individual ParameterMapping objects, accessible by a string key. The
      * use of ConcurrentHashMap ensures that operations on this map are thread-safe.
      *
      * @AIGeneratedComment.
      */
-    private static final Log logger = LogFactoryUtil.getLog(ServiceParametersLocalServiceImpl.class);
+    private static Map<String, ParameterMapping> allParameterMapping = new ConcurrentHashMap<String, ParameterMapping>();
     /**
      * A cache that holds lists of ParameterMapping objects keyed by a string identifier.
      * This concurrent hash map allows for thread-safe operations on the cache.
      *
      * @AIGeneratedComment.
      */
-    private static Map<String, ParameterMapping> allParameterMapping = new ConcurrentHashMap<String, ParameterMapping>();
+    private static Map<String, List<ParameterMapping>> allParameterMappingList = new ConcurrentHashMap<String, List<ParameterMapping>>();
     /**
      * A cache of parameter mappings organized by provisioning target index. The
      * ConcurrentHashMap ensures thread-safe access to the parameter mappings.
      *
      * @AIGeneratedComment.
      */
-    private static Map<String, List<ParameterMapping>> allParameterMappingList = new ConcurrentHashMap<String, List<ParameterMapping>>();
     private static Map<Long, List<ParameterMapping>> parameterMappingByTarget = new ConcurrentHashMap<Long, List<ParameterMapping>>();
 
 

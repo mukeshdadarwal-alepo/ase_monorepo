@@ -78,12 +78,12 @@ public class TagsAndTokensLocalServiceImpl extends TagsAndTokensLocalServiceBase
     public String getTag(long entityIndex, Class<?> entity) throws SystemException
     {
         String tags = "";
+        List<TagsAndTokens> list = getTagsAndTokens(entityIndex, entity);
         /**
          * Initializes an ArrayList to store tag strings.
          *
          * @AIGeneratedComment.
          */
-        List<TagsAndTokens> list = getTagsAndTokens(entityIndex, entity);
         List<String> listTag = new ArrayList<String>();
         for (TagsAndTokens tagAndToken : list)
         {

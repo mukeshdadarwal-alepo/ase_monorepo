@@ -150,9 +150,9 @@ public class AddUpdateParameterMapping extends RequestProcessorAbstract
      */
     private void deleteUnUsedParameter(ServiceParameters serviceParameters, List<ParameterMapping> existingParameterMappingList,
             String[] targetParameters) throws NumberFormatException
-    // Converts the array of target parameters into a LinkedList for easier manipulation.
-    // @AIGeneratedComment.
     {
+        // Converts the array of target parameters into a LinkedList for easier
+        // manipulation.
         List<String> list = new LinkedList<String>(Arrays.asList(targetParameters));
         list.removeAll(Collections.singleton(""));
         List<Long> longList = new ArrayList<Long>();

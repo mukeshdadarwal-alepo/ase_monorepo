@@ -457,9 +457,8 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
         }
         else
         {
-            // Retrieves the current day of the month to initialize the service start day.
-            // @AIGeneratedComment.
             logger.debug("totalDuration " + totalDuration);
+            // Retrieves the current day of the month to initialize the service start day.
             int serviceStartDay = new Date().getDate();
             logger.debug("service start date " + serviceStartDay);
             int serviceEndDay = servicEndDate.getDate();

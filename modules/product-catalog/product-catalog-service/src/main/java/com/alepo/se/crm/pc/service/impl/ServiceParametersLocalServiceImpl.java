@@ -61,13 +61,14 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
      * <code>com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil</code>.
      */
 
+    private static final Log logger = LogFactoryUtil.getLog(ServiceParametersLocalServiceImpl.class);
     /**
      * A concurrent hash map to store lists of all service parameters, indexed by a string
      * key. This provides thread-safe access to service parameters lists.
      *
      * @AIGeneratedComment.
      */
-    private static final Log logger = LogFactoryUtil.getLog(ServiceParametersLocalServiceImpl.class);
+    private static Map<String, List<ServiceParameters>> allServiceParamListMap = new ConcurrentHashMap<String, List<ServiceParameters>>();
     /**
      * A concurrent hash map that maps service option IDs to their corresponding maps of
      * service parameters. This allows for thread-safe access and modification of service
@@ -75,14 +76,13 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
      *
      * @AIGeneratedComment.
      */
-    private static Map<String, List<ServiceParameters>> allServiceParamListMap = new ConcurrentHashMap<String, List<ServiceParameters>>();
+    private static Map<Long, Map<String, ServiceParameters>> parameterMapByServiceOption = new ConcurrentHashMap<Long, Map<String, ServiceParameters>>();
     /**
      * A concurrent hash map to store service parameters indexed by service option input
      * column names. This structure is thread-safe and allows concurrent access.
      *
      * @AIGeneratedComment.
      */
-    private static Map<Long, Map<String, ServiceParameters>> parameterMapByServiceOption = new ConcurrentHashMap<Long, Map<String, ServiceParameters>>();
     private static Map<String, ServiceParameters> serviceParameterMapByServiceOptionInputColumn = new ConcurrentHashMap<String, ServiceParameters>();
 
 
@@ -136,14 +136,14 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
         if (parameterMapByServiceOption.isEmpty() || !parameterMapByServiceOption.containsKey(serviceOption.getServiceOptionIndex()))
         {
             synchronized (parameterMapByServiceOption)
-            /**
-             * Creates a LinkedTreeMap to store service parameters with case-insensitive
-             * keys for ordering. This ensures that parameter lookups are not sensitive to
-             * the case of the key.
-             *
-             * @AIGeneratedComment.
-             */
             {
+                /**
+                 * Creates a LinkedTreeMap to store service parameters with
+                 * case-insensitive keys for ordering. This ensures that parameter lookups
+                 * are not sensitive to the case of the key.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 Map<String, ServiceParameters> parameterMap = new LinkedTreeMap<String, ServiceParameters>(String.CASE_INSENSITIVE_ORDER);
                 // GET SERVICE OPTION LEVEL PARAMETER LIST
                 List<ServiceParameters> listServiceOptionParameters = getOverridenServiceParamters(serviceOption.getServiceIndex(),
@@ -238,13 +238,13 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
             synchronized (allServiceParamListMap)
             {
                 List<ServiceParameters> allParameters = ServiceParametersUtil.findByOverridenAllParameter(serviceIndex, 0);
+                List<ServiceParameters> overridenParameters = ServiceParametersUtil.findByOverridenAllParameter(serviceIndex, serviceOptionIndex);
                 /**
                  * Initializes an empty HashMap to store overridden service parameters
                  * with case-sensitive keys.
                  *
                  * @AIGeneratedComment.
                  */
-                List<ServiceParameters> overridenParameters = ServiceParametersUtil.findByOverridenAllParameter(serviceIndex, serviceOptionIndex);
                 Map<String, ServiceParameters> overridenParameterMap = new HashMap<String, ServiceParameters>();
                 for (ServiceParameters parameter : overridenParameters)
                 {
@@ -619,9 +619,9 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
      * @AIGeneratedComment.
      */
     public Set<String> getSubscriptionIdentifierParameterNameSet()
-    // Initializes a set to store unique subscription identifier parameter names while
-    // preserving insertion order.
     {
+        // Initializes a set to store unique subscription identifier parameter names while
+        // preserving insertion order.
         Set<String> identifierSet = new LinkedHashSet<>();
         List<ServiceParameters> serviceParameterList;
         try
@@ -663,9 +663,9 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
      * @AIGeneratedComment.
      */
     public Set<String> getSubscriptionIdentifierParameterNameSet(int serviceIndex)
-    // Initializes a set to store unique subscription identifier parameter names while
-    // preserving insertion order.
     {
+        // Initializes a set to store unique subscription identifier parameter names while
+        // preserving insertion order.
         Set<String> identifierSet = new LinkedHashSet<>();
         List<ServiceParameters> serviceParameterList;
         try
