@@ -134,13 +134,14 @@ public class ProvisioningAdviceUtil
     private static boolean skipCheckForOperation()
     {
         String operationCode = "";
-        String[] skipOperationList = {"addSubscriber", "addSubscriberMigration", "purchaseService", "LoginWSC"};
+        // Converted operation names to lower case for case-insensitive comparison.
+        String[] skipOperationList = {"addsubscriber", "addsubscribermigration", "purchaseservice", "loginwsc"};
         if (DelegateHandlerThreadLocal.getThreadObect() != null && DelegateHandlerThreadLocal.getThreadObect().getContext() != null
                 && DelegateHandlerThreadLocal.getThreadObect().getContext().getOperationCode() != null)
         {
             operationCode = DelegateHandlerThreadLocal.getThreadObect().getContext().getOperationCode();
         }
-        return Arrays.asList(skipOperationList).contains(operationCode);
+        return Arrays.asList(skipOperationList).contains(operationCode.toLowerCase());
     }
 
 
