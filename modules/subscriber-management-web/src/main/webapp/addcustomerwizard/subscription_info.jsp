@@ -184,7 +184,7 @@ $("input[name=searchCouponCodes]").show();
 											<portlet:param name="mvcPath" value="/addcustomerwizard/couponCode_popup.jsp" />
 											<portlet:param name="CMD" value="couponCode_popup" />
 									</portlet:renderURL>
-									<alepo-core:buttonsearch id="promotionalCode" inputValue="" readOnly="readonly" buttonName="searchCouponCodes" buttonClass="mt-4 mr-4" iconClass="pr-2 pt-1" name="promotionalCode" popuptitle="APPLY_COUPON_CODE" modalurl='<%=couponCodeByUrl%>' popupwidth="700" popupheight="600" popupId="" />
+									<alepo-core:buttonsearch id="promotionalCode" inputValue="" readOnly="readonly" buttonName="searchCouponCodes" buttonClass="" iconClass="" name="promotionalCode" popuptitle="APPLY_COUPON_CODE" modalurl='<%=couponCodeByUrl%>' popupwidth="700" popupheight="600" popupId="" />
 									<a href="javascript: void(0);" id="remove" onClick="removeOfferDetails()">&nbsp;Remove&nbsp;</a>	
 							</alepo-core:div>							
 							</alepo-core:div>
@@ -216,13 +216,15 @@ $("input[name=searchCouponCodes]").show();
                                 <label><alepo-core:message key="Select Parent" /></label>
                             </alepo-core:div>
 							<alepo-core:div id="parentBlock" class="row">
+							    <div class="search-input-container">
 								<input type="hidden" name="mbrUserIndex" id="mbrUserIndex" value="">
 								<input type="text"  name="mbrUserName" id="mbrUserName" readonly="readonly" class="" value="">
 								<portlet:renderURL var="mbrSearchUrl" windowState="<%= LiferayWindowState.POP_UP.toString() %>">
 									<portlet:param name="mvcPath" value="/addcustomerwizard/user_popup.jsp" />
 									<portlet:param name="CMD" value="parent_popup" />
 								</portlet:renderURL>
-								<button type="button" name="search" class="btn btn-outline-primary input-search-icon mt-4" onclick="var acWindow = modalPopup('<liferay-ui:message key="PARENT_USER"/>','<%=mbrSearchUrl%>',700, 600); acWindow.focus();"><i class="fa-solid fa-magnifying-glass mt-2 mr-4"></i></button>
+								<button type="button" name="search" class="search-icon-button " onclick="var acWindow = modalPopup('<liferay-ui:message key="PARENT_USER"/>','<%=mbrSearchUrl%>',700, 600); acWindow.focus();"><i class="fa-solid fa-magnifying-glass  gray-icon"></i></button>
+						        </div>
 						</alepo-core:div>
 					</alepo-core:div>
 
@@ -251,14 +253,11 @@ $("input[name=searchCouponCodes]").show();
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2">
 						<alepo-core:div class="row"><label><alepo-core:message key="GRACE_PERIOD_DAYS_ACCOUNT" /></label></alepo-core:div>
-						<div class="input-group row  pr-3 mb-3">
-                              <div class="input-group-prepend">
-                                <span class="input-group-text input-group-left">Days</span>
-                              </div>
-                               <alepo-core:input maxlength="6" class="mx-0 prepend-left digits" name="gracePeriodDays" />
+						<div class="input-group row  pr-3 mb-3" style="width: 97%;">
+                               <alepo-core:input maxlength="6" class="digits" name="gracePeriodDays" />
                         </div>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-6 pb-2" dependson="invoicePreference" >
+					<%--<alepo-core:div class="col-md-6 pb-2" dependson="invoicePreference" >
 						<alepo-core:div class="row">
 							<label><alepo-core:message key="INVOICE_PREFERENCE" dependson="invoicePreference"/></label>
 						</alepo-core:div>
@@ -274,7 +273,7 @@ $("input[name=searchCouponCodes]").show();
 							<label for="itemizedBill">
 							<alepo-core:check checked="false" id="itemizedBill" name="itemizedBill"  class=""/>
 							<alepo-core:message key="ITEMIZED_BILL" /></label>
-					</alepo-core:div>
+					</alepo-core:div>--%>
 				</div>
 			</alepo-core:div>
 		</alepo-core:div>

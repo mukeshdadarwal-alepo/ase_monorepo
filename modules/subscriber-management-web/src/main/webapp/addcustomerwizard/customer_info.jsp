@@ -42,6 +42,12 @@
 	jQuery(document).ready(function() {
 	    $('.sw-btn-next').html('Next  <i class="fa-solid fa-angles-right btn-icon"></i>');
         $('.sw-btn-prev').html('<i class="fa-solid fa-angles-left btn-icon"></i> Previous');
+        $('.sw-btn-next, .sw-btn-prev').on('click', function(e) {
+            if ($(e.target).hasClass('btn-icon')) {
+                e.stopPropagation();
+                $(this).trigger('click');
+            }
+        });
 		var val="private";
 		var attrVal = 1;
 		$("[name=<portlet:namespace/>userSubCategory] option").each(function(){
@@ -329,7 +335,7 @@
                                             <portlet:param name="mvcPath" value="/addcustomerwizard/referredByUser_popup.jsp" />
                                             <portlet:param name="CMD" value="referreduser_popup" />
                                     </portlet:renderURL>
-                                    <alepo-core:buttonsearch id="referredByUserId" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonName="searchReferingUser" buttonClass="mt-4 mx-4" name="referredByUserId" popuptitle="REFERRED_BY_USER" modalurl="<%=referredByUrl.toString()%>" popupwidth="900" popupheight="600" popupId="" />
+                                    <alepo-core:buttonsearch id="referredByUserId" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonName="searchReferingUser" buttonClass="" name="referredByUserId" popuptitle="REFERRED_BY_USER" modalurl="<%=referredByUrl.toString()%>" popupwidth="900" popupheight="600" popupId="" />
                                 </alepo-core:div>
                             </alepo-core:div>
                             <alepo-core:div class="col-md-6 pb-2"	dependson="tags">
@@ -346,14 +352,16 @@
                             <alepo-core:div class="col-md-6 pb-2" dependson="updateAffiliate">
                                 <alepo-core:div class="row"><label> <alepo-core:message key="AFFILIATE_ID" /></label></alepo-core:div>
                                 <alepo-core:div class="row">
+                                <div class="search-input-container">
                                 <alepo-core:input type="text" readonly="readonly" id="affiliateName"  value="<%=loggedInAffiliateId%>" name="affiliateName" class="" />
                                 <% if (loggedInAffiliateIndex <=	 0){%>
                                     <portlet:renderURL var="affiliateByUrl" windowState="pop_up">
                                             <portlet:param name="mvcPath" value="/addcustomerwizard/affiliate_popup.jsp" />
                                             <portlet:param name="CMD" value="affiliate_popup" />
                                     </portlet:renderURL>
-                                    <button type="button" name="searchActiveAffiliates" onclick="var acWindow = modalPopup('<liferay-ui:message key="AFFILIATE_ACTIVE_USERS"/>','<%=affiliateByUrl%>',800, 700); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-4"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    <button type="button" name="searchActiveAffiliates" onclick="var acWindow = modalPopup('<liferay-ui:message key="AFFILIATE_ACTIVE_USERS"/>','<%=affiliateByUrl%>',800, 700); acWindow.focus();" class="search-icon-button "><i class="fa-solid fa-magnifying-glass  gray-icon"></i></button>
                                 <%}%>
+                                </div>
                                 </alepo-core:div>
                             </alepo-core:div>
                         </div>

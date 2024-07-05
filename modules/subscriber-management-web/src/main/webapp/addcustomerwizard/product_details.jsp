@@ -56,7 +56,7 @@
        <alepo-core:div class="row">
          <label><alepo-core:message key="PRODUCT_LOCATION"/></label>
        </alepo-core:div>
-       <alepo-core:div class="row">
+       <alepo-core:div class="row pb-2">
            <alepo-core:select id="location"  name="location" onchange="loadProducts();">
                  <option selected value="All"> All</option>
               <% Map<String ,String> allowedLocations =ConfUtil.getInstance().getKeyValues("allowedplanlocations",""); 
@@ -70,7 +70,7 @@
        <alepo-core:div class="row">
          <label><alepo-core:message key="PLAN_TYPE"/></label>
        </alepo-core:div>
-       <alepo-core:div class="row">
+       <alepo-core:div class="row pb-2">
            <alepo-core:select id="contractType"  name="contractType" onchange="loadProducts();">
               <option value="">Both</option>
               <option value="1"><alepo-core:message key="PREPAID"/></option>
@@ -82,7 +82,7 @@
         <alepo-core:div class="row">
             <label for="productIndex"><alepo-core:message key="PRODUCT_TYPE"  dependson="productName"/></label>
         </alepo-core:div>
-        <alepo-core:div class="row">
+        <alepo-core:div class="row pb-2">
             <alepo-core:select id="productName"  name="productName" class="" >
                 <option value="">--select plan--</option> 
             </alepo-core:select>
@@ -92,15 +92,18 @@
         <alepo-core:div class="row">
             <label><alepo-core:message key="DESCRIPTION" /></label>
         </alepo-core:div>
-        <alepo-core:div class="row">
-            <textarea name="textarea"  class="productDescription" readonly></textarea> 
+        <alepo-core:div class="row pb-2">
+            <div class="description-container">
+                <p name="textarea" class="productDescription gray-text" readonly></p>
+                <div class="description-popover"></div>
+            </div>
         </alepo-core:div>
     </alepo-core:div>
     <alepo-core:div class="col-md-6 pb-2">
         <alepo-core:div class="row">
               <label><alepo-core:message key="SUBSCRIPTION_TYPE"/></label>
            </alepo-core:div>
-           <alepo-core:div class="row">
+           <alepo-core:div class="row pb-2">
                 <select class="form-control" name="subscriptionTypeSelect" id="subscriptionTypeSelect" placeholder="Select Tag"
                     multiple>
                     <%
@@ -118,7 +121,7 @@
           <alepo-core:div class="row">
                 <label><liferay-ui:message key="CONTRACT"/></label>
           </alepo-core:div>
-          <alepo-core:div class="row">
+          <alepo-core:div class="row pb-2">
                     <select class="form-control" name="contractIndex" id="contractIndex">
                         <option value="">None</option>
             </select>
@@ -127,14 +130,14 @@
 </div>
 	<br/>
 	<div>
-		<div style="text-align:right">
-			<div class="status statusvalue">
-				<div class="toggle-btn">
-				  <input type="checkbox" class="cb-value" />
-				  <span class="toggle-text"></span>
-				  <span class="round-btn"></span>
-				</div>
-			</div>
+		<div class="row d-flex flex-row-reverse pr-7 mb-3">
+           <label class="switch">
+                <input type="checkbox" class="cb-value" >
+                <div class="slider round"></div>
+            </label>
+            <label class="pt-2">
+              <liferay-ui:message key="HIDE_OPTIONAL_SERVICES" />
+           </label>
 		</div>
 		<div id="ServiceViewer"></div>
 	</div>	 

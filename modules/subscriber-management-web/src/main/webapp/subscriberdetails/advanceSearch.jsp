@@ -350,11 +350,13 @@
                <label>
                   <liferay-ui:message key="AFFILIATE" />
                </label>
-               <br> 
-               <input id="checkAffiliateIndexValue" type="text" class="search" name="table.userDetails.affiliateIndex" searchCondition="checkAffiliateIndex" style="display: none;"/>
-               <input id="checkAffiliateIndexName" class="search" type="text"/>
-               <button  id="affiliate-assign-search" type="button" name="search" class="btn input-search-icon btn-outline-primary mt-4"
-                  onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=affListURL%>',800,600,'affiliatesPopup');"><i class="fa-solid fa-magnifying-glass pt-3"></i></button>
+               <br>
+               <div class="search-input-container w-100">
+                   <input id="checkAffiliateIndexValue" type="text" class="search" name="table.userDetails.affiliateIndex" searchCondition="checkAffiliateIndex" style="display: none;"/>
+                   <input id="checkAffiliateIndexName" class="search bdr-pill" type="text"/>
+                   <button  id="affiliate-assign-search" type="button" name="search" class="search-icon-button"
+                      onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=affListURL%>',800,600,'affiliatesPopup');"><i class="fa-solid fa-magnifying-glass  gray-icon"></i></button>
+               </div>
             </alepo-core:div>
             <% } %>
          </div>
