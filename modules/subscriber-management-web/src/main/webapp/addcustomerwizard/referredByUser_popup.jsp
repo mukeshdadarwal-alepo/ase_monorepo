@@ -21,6 +21,7 @@
     }
 
 </script>
+<div class="container-fluid">
          <alepo-datatable:datatable tableIdentifier="oTableReferredByUsers"
  datatableColumns="table.users.userIndex,
   table.users.userId,
@@ -52,4 +53,4 @@
     </fnrender>
 </alepo-datatable:datatable>	
 <input type="button" id='cancel-button' class="float-right cancel-button-userpopup" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
-	
+	</div>
