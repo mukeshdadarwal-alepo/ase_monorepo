@@ -92,7 +92,7 @@ try{
              </alepo-core:div>
              </alepo-core:div>
 			<div class="actions alepo-card-footer p-2 mx-2">
-                  <alepo-core:submit id="update-button" onclick="return processRefund();" class="update-button" languageKey="Confirm" iconClass="fa-solid fa-pencil btn-icon"/>
+                  <alepo-core:submit id="update-button" onclick="return processRefund();" class="update-button" languageKey="Confirm" iconClass="fa-solid fa-floppy-disk btn-icon"/>
                   <alepo-core:button class="cancel-button" id="cancel-button" dependson="cancel" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onClick="Liferay.Popup.close(this);"/>
             </div>
 </form>

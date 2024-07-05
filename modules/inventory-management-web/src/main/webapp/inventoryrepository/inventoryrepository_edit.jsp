@@ -676,7 +676,7 @@
 
                 <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
                     <c:if test="${(inventoryRepository.status !='1')}">
-                        <alepo-core:submit  id="update-button" languageKey="UPDATE"  iconClass="fa-solid fa-pencil btn-icon" dependson="update"/>
+                        <alepo-core:submit  id="update-button" languageKey="UPDATE"  iconClass="fa-solid fa-floppy-disk btn-icon" dependson="update"/>
                     </c:if>
 
                     <alepo-core:button id="cancel-button" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="cancelPage()" languageKey="CANCEL" />

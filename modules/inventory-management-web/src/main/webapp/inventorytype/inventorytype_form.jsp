@@ -623,7 +623,7 @@
                         <button name="reset-button" id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i>
                           <liferay-ui:message key="RESET" />
                         </button><%}else{ %>
-                        <alepo-core:submit id="save-button" languageKey="UPDATE" iconClass="fa-solid fa-pencil btn-icon" dependson="update"/><%} %>
+                        <alepo-core:submit id="save-button" languageKey="UPDATE" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="update"/><%} %>
                         <alepo-core:button id="cancel-button" languageKey="CANCEL" dependson="cancel" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="navigateToListPage()" />
                     </alepo-core:div>
                 <input type="hidden" name="inventoryTypeIndex" value="${inventoryType.inventoryTypeIndex}" />
