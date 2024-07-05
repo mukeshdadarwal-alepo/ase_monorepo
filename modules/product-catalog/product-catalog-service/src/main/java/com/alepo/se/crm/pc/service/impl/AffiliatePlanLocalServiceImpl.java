@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.crm.pc.model.AffiliatePlan;
@@ -26,32 +15,35 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the affiliate plan local service.
+ * Provides the local service implementation for managing affiliate plan mappings. This
+ * class handles the business logic for creating, retrieving, and deleting the mappings
+ * between affiliates and plans within the system.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.pc.service.AffiliatePlanLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see AffiliatePlanLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.pc.model.AffiliatePlan", service = AopService.class)
 public class AffiliatePlanLocalServiceImpl extends AffiliatePlanLocalServiceBaseImpl
 {
-
     /*
-     * Creates the affiliate plan mapping.
-     * 
-     * @see
-     * com.alepo.product.ase.service.AffiliatePlanLocalService#createAffiliatePlanMaping(
-     * long, java.lang.String)
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.AffiliatePlanLocalService</code> via injection or
+     * a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.AffiliatePlanLocalServiceUtil</code>.
+     */
+
+    /**
+     * Creates a new mapping between an affiliate and a plan using the provided indices.
+     * This method is exposed publicly to allow the creation of new associations.
+     *
+     * @param planIndex The index of the plan to which the affiliate will be mapped.
+     * @param affiliateIndex The index of the affiliate to be mapped to the plan.
+     * @throws SystemException if there is an error during the mapping creation.
+     *
+     * @AIGeneratedComment.
      */
     public void createAffiliatePlanMaping(long planIndex, String affiliateIndex) throws SystemException
     {
@@ -75,11 +67,15 @@ public class AffiliatePlanLocalServiceImpl extends AffiliatePlanLocalServiceBase
 
 
     /**
-     * Creates the mapping.
+     * Creates a mapping between an affiliate and a plan using the affiliate ID and plan
+     * index. This is a private method used internally to manage the associations.
      *
-     * @param affiliateId the affiliate id
-     * @param planIndex the plan index
-     * @throws SystemException the system exception
+     * @param affiliateId The ID of the affiliate to be mapped.
+     * @param planIndex The index of the plan to which the affiliate is to be mapped.
+     * @throws SystemException if there is an error creating the mapping in the data
+     *             store.
+     *
+     * @AIGeneratedComment.
      */
     private void createMapping(String affiliateId, long planIndex) throws SystemException
     {
@@ -91,12 +87,15 @@ public class AffiliatePlanLocalServiceImpl extends AffiliatePlanLocalServiceBase
     }
 
 
-    /*
-     * Removes the affiliate plan mapping.
-     * 
-     * @see
-     * com.alepo.product.ase.service.AffiliatePlanLocalService#removeAffiliatePlanMapping(
-     * long)
+    /**
+     * Removes the mapping between an affiliate and a plan using the plan's index. This
+     * method deletes the association from the persistent store.
+     *
+     * @param planIndex The index of the plan for which the affiliate plan mapping should
+     *            be removed.
+     * @throws SystemException if there is an error performing the removal operation.
+     *
+     * @AIGeneratedComment.
      */
     public void removeAffiliatePlanMapping(long planIndex) throws SystemException
     {
@@ -111,11 +110,14 @@ public class AffiliatePlanLocalServiceImpl extends AffiliatePlanLocalServiceBase
     }
 
 
-    /*
-     * Returns the affiliate plan.
-     * 
-     * @see
-     * com.alepo.product.ase.service.AffiliatePlanLocalService#getAffiliatePlans(long)
+    /**
+     * Retrieves a list of AffiliatePlan objects associated with the specified plan index.
+     *
+     * @param planIndex The index of the plan for which to retrieve the affiliate plans.
+     * @return A list of AffiliatePlan objects associated with the given plan index.
+     * @throws SystemException if there is an error accessing the data.
+     *
+     * @AIGeneratedComment.
      */
     public List<AffiliatePlan> getAffiliatePlans(long planIndex) throws SystemException
     {
@@ -123,10 +125,14 @@ public class AffiliatePlanLocalServiceImpl extends AffiliatePlanLocalServiceBase
     }
 
 
-    /*
-     * Returns the affiliate list.
-     * 
-     * @see com.alepo.product.ase.service.AffiliatePlanLocalService#getAffiliates(long)
+    /**
+     * Retrieves a list of affiliate IDs associated with the given plan index.
+     *
+     * @param planIndex The index of the plan for which to retrieve associated affiliates.
+     * @return A list of affiliate IDs associated with the plan index.
+     * @throws SystemException if there is an error accessing the data.
+     *
+     * @AIGeneratedComment.
      */
     public List<Long> getAffiliates(long planIndex) throws SystemException
     {

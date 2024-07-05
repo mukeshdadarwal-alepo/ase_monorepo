@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.pc.model.impl;
 
 import com.alepo.se.administrator.security.EncoderAlgo;
@@ -29,38 +18,46 @@ import java.util.Set;
 
 
 /**
- * The extended model implementation for the ServiceParameters service. Represents a row
- * in the &quot;ServiceParameters&quot; database table, with each column mapped to a
- * property of this class.
+ * Implements service parameters specific to the service implementation.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.pc.model.ServiceParameters</code> interface.
- * </p>
+ * This class provides the functionality to manage service parameters, including default
+ * values, identifiers for addons, and other service-specific properties.
  *
- * @author Brian Wing Shun Chan
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ServiceParametersImpl extends ServiceParametersBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link
+     * com.alepo.se.crm.pc.model.ServiceParameters} instead.
+     */
 
-    /** The Constant serialVersionUID. */
     private static final long serialVersionUID = 1L;
     private static final Log logger = LogFactoryUtil.getLog(ServiceParametersImpl.class);
 
 
     /**
-     * Instantiates a new service parameters impl.
+     * Constructor for ServiceParametersImpl. Initializes a new instance of the
+     * ServiceParametersImpl class.
+     *
+     * @AIGeneratedComment.
      */
     public ServiceParametersImpl()
     {
     }
 
 
-    /*
-     * Returns the default value.
-     * 
-     * @see com.alepo.product.ase.model.ServiceParameters#getDefaultValue()
+    /**
+     * Retrieves the default value of a service parameter.
+     *
+     * @return The default value of the service parameter.
+     *
+     * @AIGeneratedComment.
      */
     public String getDefaultValue()
     {
@@ -81,11 +78,12 @@ public class ServiceParametersImpl extends ServiceParametersBaseImpl
     }
 
 
-    /*
-     * Sets the default value.
-     * 
-     * @see com.alepo.product.ase.model.ServiceParameters#setDefaultValue(java.lang.
-     * String)
+    /**
+     * Sets the default value for a service parameter.
+     *
+     * @param value_ The default value to set for the service parameter.
+     *
+     * @AIGeneratedComment.
      */
     public void setDefaultValue(String value_)
     {
@@ -112,6 +110,14 @@ public class ServiceParametersImpl extends ServiceParametersBaseImpl
     }
 
 
+    /**
+     * Checks if the current service parameters are set as identifiers for an addon.
+     *
+     * @return True if the current service parameters are identifiers for an addon, false
+     *         otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean isIdentifierForAddon()
     {
         boolean isIdentifierForAddon = false;
@@ -120,6 +126,8 @@ public class ServiceParametersImpl extends ServiceParametersBaseImpl
             Services service = ServicesLocalServiceUtil.getServices((long) this.getServiceIndex());
             List<Services> servicesList = ServicesLocalServiceUtil.getServicesBySubscriptionType(service.getSubscriptionType());
             // if the subscription type is empty then it would return all the services
+            // Holds a set of identifier parameters in the order they were inserted.
+            // @AIGeneratedComment.
             // list with empty subscription type, which is logically incorrect
             Set<String> identifierParameterSet = new LinkedHashSet<>();
             for (Services service1 : servicesList)
@@ -136,6 +144,16 @@ public class ServiceParametersImpl extends ServiceParametersBaseImpl
     }
 
 
+    /**
+     * Determines if the service option at the specified index is an identifier for an
+     * addon.
+     *
+     * @param serviceOptionIndex The index of the service option to check.
+     * @return True if the service option at the given index is an identifier for an
+     *         addon, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean isIdentifierForAddon(int serviceOptionIndex)
     {
         logger.debug("Verifying whether the Identifier is For Addon service option with service Option Index: " + serviceOptionIndex);

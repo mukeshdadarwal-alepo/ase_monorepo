@@ -16,16 +16,52 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The CloneOverRidenProcessor class extends RequestProcessorAbstract to provide a custom
+ * implementation for processing requests.
+ *
+ * This class overrides the default behavior provided by the RequestProcessorAbstract and
+ * implements custom logic for handling requests. It is designed to be used in scenarios
+ * where the standard request processing needs to be modified or extended.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class CloneOverRidenProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructs a new CloneOverRidenProcessor instance.
+     *
+     * This constructor initializes the processor, setting up any necessary state or
+     * dependencies that are needed for the request processing. It may throw an
+     * AlepoCustomException if there is an issue during the initialization phase.
+     *
+     * @throws AlepoCustomException if initialization fails.
+     *
+     * @AIGeneratedComment.
+     */
     public CloneOverRidenProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes a delegate request using the provided context.
+     *
+     * This method is responsible for handling the request logic that is specific to the
+     * delegate's implementation. It uses the context information to perform operations
+     * and returns the processed response.
+     *
+     * @param ctx The delegate context containing necessary data for processing the
+     *            request.
+     * @return The response resulting from processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

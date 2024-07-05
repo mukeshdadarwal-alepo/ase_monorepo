@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -34,36 +23,47 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the service allowance local service.
+ * Provides a concrete implementation of the ServiceAllowanceLocalService interface. This
+ * class implements the business logic for service allowances and extends the base service
+ * implementation to provide local service functionality specific to service allowances.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.pc.service.ServiceAllowanceLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see ServiceAllowanceLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.pc.model.ServiceAllowance", service = AopService.class)
 public class ServiceAllowanceLocalServiceImpl extends ServiceAllowanceLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.ServiceAllowanceLocalService</code> via injection
+     * or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.ServiceAllowanceLocalServiceUtil</code>.
+     */
 
+    /**
+     * A thread-safe map to store lists of service allowances indexed by service option
+     * IDs. This map is used to cache service allowance data for quick access.
+     *
+     * @AIGeneratedComment.
+     */
     private static final Log logger = LogFactoryUtil.getLog(ServiceAllowanceLocalServiceImpl.class);
     private static Map<Long, List<ServiceAllowance>> allServiceAllowanceListMap = new ConcurrentHashMap<Long, List<ServiceAllowance>>();
 
 
     /**
-     * Returns the list of banks associated with service options.
-     * 
-     * @param serviceOptionIndex the service option index
-     * @return the service option banks
-     * @throws SystemException the system exception
+     * Retrieves all service banks associated with a given service option. This method
+     * fetches a list of all service allowance banks linked to a specific service option.
+     *
+     * @param serviceOptionIndex The index of the service option for which to retrieve the
+     *            banks.
+     * @return A list of service allowance banks associated with the specified service
+     *         option.
+     * @throws SystemException if there is an error during the retrieval process.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<ServiceAllowance> getServiceOptionBanks(long serviceOptionIndex) throws SystemException
@@ -80,13 +80,16 @@ public class ServiceAllowanceLocalServiceImpl extends ServiceAllowanceLocalServi
 
 
     /**
-     * Returns the banks associated with service options based on bank type index. Only
-     * one bank type can be associated with one service option.
-     * 
-     * @param bankTyeIndex the bank tye index
-     * @param serviceOptionIndex the service option index
-     * @return the service bank
-     * @throws SystemException the system exception
+     * Retrieves a specific service bank based on the bank type and service option
+     * indices. This method fetches a single service allowance bank from the system using
+     * its identifying indices.
+     *
+     * @param bankTyeIndex The index of the bank type.
+     * @param serviceOptionIndex The index of the service option.
+     * @return The retrieved service allowance bank object, or null if not found.
+     * @throws SystemException if there is an error during the retrieval process.
+     *
+     * @AIGeneratedComment.
      */
     public ServiceAllowance getServiceBank(Long bankTyeIndex, Long serviceOptionIndex) throws SystemException
     {
@@ -104,10 +107,15 @@ public class ServiceAllowanceLocalServiceImpl extends ServiceAllowanceLocalServi
 
 
     /**
-     * Deletes all the banks associated with service option.
-     * 
-     * @param serviceOptionIndex the service option index
-     * @throws SystemException the system exception
+     * Deletes all service banks associated with the specified service option. This method
+     * removes all service allowance banks linked to a service option from persistent
+     * storage.
+     *
+     * @param serviceOptionIndex The index of the service option whose banks are to be
+     *            deleted.
+     * @throws SystemException if there is an error during the deletion process.
+     *
+     * @AIGeneratedComment.
      */
     public void serviceBanksDelete(Long serviceOptionIndex) throws SystemException
     {
@@ -123,17 +131,19 @@ public class ServiceAllowanceLocalServiceImpl extends ServiceAllowanceLocalServi
 
 
     /**
-     * Adds the service allowance for service option bank value accepted as
-     * "bankTypeIndex:isUnlimited:bankCreditValue:bankCreditLimitValue:bankValidityValue:carryForwordBank"
-     * .
-     * 
-     * 
-     * @param bankValue the bank value
-     * @param serviceOptionIndex the service option index
-     * @return the service allowance
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws PortalException the portal exception
+     * Adds a new service bank with the specified value to a service option. This method
+     * creates a new service allowance bank and associates it with the given service
+     * option.
+     *
+     * @param bankValue The value to assign to the new service bank.
+     * @param serviceOptionIndex The index of the service option to which the new bank
+     *            will be added.
+     * @return The newly created service allowance bank object.
+     * @throws SystemException if there is an error during the creation process.
+     * @throws AlepoRollBackException if a rollback occurs during the process.
+     * @throws PortalException if a portal-specific exception occurs.
+     *
+     * @AIGeneratedComment.
      */
     public ServiceAllowance serviceBankAdd(String bankValue, Long serviceOptionIndex) throws SystemException, AlepoRollBackException, PortalException
     {
@@ -193,7 +203,16 @@ public class ServiceAllowanceLocalServiceImpl extends ServiceAllowanceLocalServi
 
 
     /**
-     * clone existing serviceOption bank with update service Options
+     * Clones the service allowance from one service option to another. This method copies
+     * the allowance configurations from an existing service option to a new one.
+     *
+     * @param oldServiceOptionIndex The index of the service option from which to clone
+     *            allowances.
+     * @param newServiceOptionIndex The index of the service option to which the
+     *            allowances will be cloned.
+     * @throws SystemException if there is an error during the cloning process.
+     *
+     * @AIGeneratedComment.
      */
     public void cloneServiceAllowance(long oldServiceOptionIndex, long newServiceOptionIndex) throws SystemException
     {
@@ -208,6 +227,16 @@ public class ServiceAllowanceLocalServiceImpl extends ServiceAllowanceLocalServi
     }
 
 
+    /**
+     * Adds a new service allowance to the system. This method creates a new record for
+     * the service allowance in the persistent storage.
+     *
+     * @param serviceAllowance The service allowance object to add.
+     * @return The newly created service allowance object.
+     * @throws SystemException if there is an error during the creation process.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public ServiceAllowance addServiceAllowance(ServiceAllowance serviceAllowance) throws SystemException
     {
@@ -216,6 +245,16 @@ public class ServiceAllowanceLocalServiceImpl extends ServiceAllowanceLocalServi
     }
 
 
+    /**
+     * Updates the provided service allowance in the system. This method applies the
+     * changes made to the service allowance object to the persistent storage.
+     *
+     * @param serviceAllowance The service allowance object with updated information.
+     * @return The updated service allowance object reflecting the changes.
+     * @throws SystemException if there is an error during the update process.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public ServiceAllowance updateServiceAllowance(ServiceAllowance serviceAllowance) throws SystemException
     {
@@ -224,6 +263,16 @@ public class ServiceAllowanceLocalServiceImpl extends ServiceAllowanceLocalServi
     }
 
 
+    /**
+     * Deletes the specified service allowance from the system. This method removes the
+     * service allowance record from persistent storage.
+     *
+     * @param serviceAllowance The service allowance to delete.
+     * @return The deleted service allowance object.
+     * @throws SystemException if there is an error during the deletion process.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public ServiceAllowance deleteServiceAllowance(ServiceAllowance serviceAllowance) throws SystemException
     {
@@ -232,6 +281,12 @@ public class ServiceAllowanceLocalServiceImpl extends ServiceAllowanceLocalServi
     }
 
 
+    /**
+     * Clears the cache of service allowances. This method should be called when the
+     * cached data is no longer valid or needs to be refreshed.
+     *
+     * @AIGeneratedComment.
+     */
     public void clearCache()
     {
         synchronized (allServiceAllowanceListMap)

@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.pc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -16,15 +13,29 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * @author KailasChougule
+ * Manages the processing of associations between plans and contracts.
  *
+ * Extends RequestProcessorAbstract to utilize the framework's request processing
+ * capabilities. This class specifically deals with the logic of associating contracts
+ * with various plans within a service provider's infrastructure.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class PlanContractAssociationProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * @throws AlepoCustomException
+     * Constructor for PlanContractAssociationProcessor. Initializes a new instance of the
+     * processor which is responsible for handling plan and contract associations. It can
+     * throw an AlepoCustomException if initialization fails.
+     *
+     * @throws AlepoCustomException if there is an error during the processor
+     *             initialization.
+     *
+     * @AIGeneratedComment.
      */
     public PlanContractAssociationProcessor() throws AlepoCustomException
     {
@@ -32,12 +43,17 @@ public class PlanContractAssociationProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming plan contract association request. This method is
+     * responsible for handling the request logic and returning the appropriate response.
+     * It acts as an entry point for the request processing flow in the
+     * PlanContractAssociationProcessor.
+     *
+     * @param ctx The delegate context containing request data and environmental
+     *            information.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -57,6 +73,19 @@ public class PlanContractAssociationProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Creates an association between a plan and a contract in the system. This method
+     * takes a context, contract object, and a response container. It performs the
+     * necessary logic to associate the given contract with a plan and updates the
+     * response accordingly.
+     *
+     * @param ctx The context of the delegate, providing environmental data.
+     * @param contractObj The contract object to associate with a plan.
+     * @param response The response object to record any results or errors.
+     * @throws AlepoCustomException if there is an issue during the association process.
+     *
+     * @AIGeneratedComment.
+     */
     private void createPlanContractAssoication(DelegateContext ctx, Contract contractObj, DelegateResponse response) throws AlepoCustomException
     {
         // ctx contains pIndex which means request of coming from plan 360 to creating

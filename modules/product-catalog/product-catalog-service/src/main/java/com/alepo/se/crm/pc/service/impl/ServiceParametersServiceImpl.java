@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.crm.pc.service.base.ServiceParametersServiceBaseImpl;
@@ -18,20 +7,16 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the service parameters remote service.
+ * The ServiceParametersServiceImpl class extends the ServiceParametersServiceBaseImpl to
+ * provide concrete implementation of service parameter management functions.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.pc.service.ServiceParametersService</code> interface.
+ * This class is responsible for handling the business logic that is specific to the
+ * retrieval, update, and storage of service parameters within the application. It may
+ * interact with persistence layers and other services to perform its duties.
  *
- * <p>
- * This is a remote service. Methods of this service are expected to have security checks
- * based on the propagated JAAS credentials because this service can be accessed remotely.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see ServiceParametersServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = {"json.web.service.context.name=productcatalog", "json.web.service.context.path=ServiceParameters"}, service = AopService.class)
 public class ServiceParametersServiceImpl extends ServiceParametersServiceBaseImpl
@@ -39,8 +24,8 @@ public class ServiceParametersServiceImpl extends ServiceParametersServiceBaseIm
     /*
      * NOTE FOR DEVELOPERS:
      *
-     * Never reference this class directly. Always use
-     * <code>com.alepo.se.crm.pc.service.ServiceParametersServiceUtil</code> to access the
-     * service parameters remote service.
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link
+     * com.alepo.se.crm.pc.service.ServiceParametersService} instead.
      */
 }

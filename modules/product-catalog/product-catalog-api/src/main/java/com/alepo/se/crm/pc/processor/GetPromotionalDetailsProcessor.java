@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.pc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -34,8 +31,16 @@ import org.springframework.util.LinkedCaseInsensitiveMap;
 
 
 /**
- * The class GetPromotionalDetailsProcessor extends a request processor class which
- * fetches the discount policy information.
+ * The GetPromotionalDetailsProcessor class processes requests to retrieve promotional
+ * details.
+ *
+ * It extends RequestProcessorAbstract, inheriting the ability to process various types of
+ * requests related to promotions. The class is responsible for orchestrating the flow of
+ * data and handling business logic associated with promotional details retrieval.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class GetPromotionalDetailsProcessor extends RequestProcessorAbstract
@@ -44,12 +49,31 @@ public class GetPromotionalDetailsProcessor extends RequestProcessorAbstract
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Constructor for GetPromotionalDetailsProcessor. Initializes the processor and
+     * throws an AlepoCustomException if initialization fails.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     public GetPromotionalDetailsProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request encapsulated by the DelegateContext. This method is
+     * a core part of the request handling logic, responsible for processing the context
+     * and generating an appropriate response.
+     *
+     * @param ctx The delegate context representing the incoming request.
+     * @return The DelegateResponse resulting from processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -57,9 +81,26 @@ public class GetPromotionalDetailsProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the delegate context and constructs a response object. This method is
+     * responsible for handling the logic to create a DelegateResponse based on the data
+     * present in the DelegateContext.
+     *
+     * @param ctx The delegate context containing the data to be processed.
+     * @return The constructed DelegateResponse object.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse processResponse(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
+        /**
+         * Creates a new HashMap to store the response data with string keys and object
+         * values. This map is used to accumulate data that will be part of the final
+         * response.
+         *
+         * @AIGeneratedComment.
+         */
         Set<Integer> configKeySet = new HashSet<>();
         Map<String, Object> responseMap = new HashMap<String, Object>();
         try
@@ -94,6 +135,13 @@ public class GetPromotionalDetailsProcessor extends RequestProcessorAbstract
                 response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
                 return response;
             }
+            /**
+             * Initializes an array of maps to hold the rows of data with a size
+             * corresponding to the result set. Each map in the array represents a single
+             * row with string keys and values.
+             *
+             * @AIGeneratedComment.
+             */
             int i = 0;
             Map<String, String>[] rowMap = new Map[result.size()];
             for (DiscountPolicies discountPolicies : result)
@@ -118,6 +166,20 @@ public class GetPromotionalDetailsProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves a set of configuration keys based on the promotion type defined in the
+     * context. This method uses the given configuration map to determine which keys are
+     * relevant for the current promotion type and returns them as a set.
+     *
+     * @param ctx The delegate context containing the promotion type information.
+     * @param configuration The map of configuration settings to filter the relevant keys.
+     * @return A set of integers representing the configuration keys relevant to the
+     *         promotion type.
+     * @throws SystemException if there is an error processing the promotion type or
+     *             configuration.
+     *
+     * @AIGeneratedComment.
+     */
     private Set<Integer> getConfigKeyBasedOnPromotionType(DelegateContext ctx, Map<String, String> configuration) throws SystemException
     {
         Set<Integer> configKey = new HashSet<>();

@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.pc.model.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -27,28 +16,40 @@ import java.util.List;
 
 
 /**
- * The extended model implementation for the Plan service. Represents a row in the
- * &quot;plans&quot; database table, with each column mapped to a property of this class.
+ * The PlanImpl class provides a concrete implementation of the Plan interface.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.pc.model.Plan</code> interface.
- * </p>
+ * This class extends PlanBaseImpl and is responsible for implementing plan-related
+ * operations such as validation, purchase eligibility checks, and interactions with
+ * billing policies.
  *
- * @author Brian Wing Shun Chan
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class PlanImpl extends PlanBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link com.alepo.se.crm.pc.model.Plan}
+     * instead.
+     */
 
-    /** The Constant _logger. */
     private static final Log _logger = LogFactoryUtil.getLog(PlanImpl.class);
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.model.Plan#validatePlanForPurchase()
+    /**
+     * Performs validation checks to ensure the plan is eligible for purchase.
+     *
+     * This method encompasses various checks such as availability, restrictions, and
+     * prerequisites. If any validation fails, an AlepoRollBackException is thrown to
+     * indicate the purchase cannot proceed.
+     *
+     * @throws AlepoRollBackException if the validation fails and the purchase cannot
+     *             proceed.
+     *
+     * @AIGeneratedComment.
      */
     public void validatePlanForPurchase() throws AlepoRollBackException
     {
@@ -64,10 +65,15 @@ public class PlanImpl extends PlanBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.model.Plan#checkPlanIsAvilableToPurchaseByDay()
+    /**
+     * Validates if the plan is available for purchase on the current day of the week.
+     *
+     * This method checks if the plan has restrictions on specific days of the week. An
+     * exception is thrown if the plan is not available for purchase on the current day.
+     *
+     * @throws AlepoRollBackException if the plan is not available on the current day.
+     *
+     * @AIGeneratedComment.
      */
     public void checkPlanIsAvailableToPurchaseByDay() throws AlepoRollBackException
     {
@@ -91,10 +97,16 @@ public class PlanImpl extends PlanBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.model.Plan#checkPlanIsAvilableToPurchaseByDate()
+    /**
+     * Validates if the plan is available for purchase based on the current date.
+     *
+     * This method checks whether the plan's availability date range aligns with the
+     * current date. If the plan is not available, an AlepoRollBackException is thrown.
+     *
+     * @throws AlepoRollBackException if the plan is not available for purchase on the
+     *             current date.
+     *
+     * @AIGeneratedComment.
      */
     public void checkPlanIsAvailableToPurchaseByDate() throws AlepoRollBackException
     {
@@ -126,6 +138,19 @@ public class PlanImpl extends PlanBaseImpl
     }
 
 
+    /**
+     * Checks if the current billing policy has been withdrawn.
+     *
+     * This method ensures that operations are not performed against a withdrawn billing
+     * policy. An exception is thrown if the policy is found to be withdrawn.
+     *
+     * @throws PortalException if there is a portal-related exception.
+     * @throws SystemException if there is a system-level error.
+     * @throws AlepoRollBackException if the billing policy is withdrawn and a rollback is
+     *             required.
+     *
+     * @AIGeneratedComment.
+     */
     public void checkIfBillingPolicyIsWithdrawn() throws PortalException, SystemException, AlepoRollBackException
     {
         BillingPolicy billingPolicy = billingPolicy();
@@ -138,10 +163,15 @@ public class PlanImpl extends PlanBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.model.Plan#billingPolicy()
+    /**
+     * Retrieves the current BillingPolicy instance.
+     *
+     * @return The BillingPolicy instance representing the current billing rules and
+     *         calculations.
+     * @throws PortalException if there is a portal-related exception.
+     * @throws SystemException if there is a system-level error.
+     *
+     * @AIGeneratedComment.
      */
     public BillingPolicy billingPolicy() throws PortalException, SystemException
     {

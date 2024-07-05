@@ -23,21 +23,49 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The TaxTypeValidationProcessor class is responsible for validating tax types in
+ * processing requests.
+ *
+ * It extends RequestProcessorAbstract to inherit the request processing framework and
+ * adds tax type specific validation.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class TaxTypeValidationProcessor extends RequestProcessorAbstract
 {
 
-    /** The OPERATION_NAME_LIST constant */
     private static List<String> OPERATION_NAME_LIST = Arrays.asList(PipelineOperationsConstants.ADDTAXTYPES,
             PipelineOperationsConstants.UPDATETAXTYPES);
 
 
+    /**
+     * Constructs a new TaxTypeValidationProcessor instance. Initialization involves
+     * setting up necessary states or configurations.
+     *
+     * @throws AlepoCustomException If an error occurs during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public TaxTypeValidationProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes a request using the given delegate context and returns the response. This
+     * method encapsulates the core logic for request processing in the
+     * TaxTypeValidationProcessor.
+     *
+     * @param ctx The delegate context containing the request information.
+     * @return The processed delegate response.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -60,11 +88,14 @@ public class TaxTypeValidationProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Method to validate taxTypes object and description of tax1, tax2, tax3.
+     * Validates the tax types within the given delegate context and updates the response
+     * accordingly. Throws an exception if validation fails.
      *
-     * @param ctx the DelegateContext
-     * @param response the DelegateResponse
-     * @throws AlepoCustomException the AlepoCustomException
+     * @param ctx The delegate context containing tax type information.
+     * @param response The delegate response to be updated with validation results.
+     * @throws AlepoCustomException If validation fails or an error occurs.
+     *
+     * @AIGeneratedComment.
      */
     private void validateTaxTypesObject(DelegateContext ctx, DelegateResponse response) throws AlepoCustomException
     {
@@ -131,11 +162,13 @@ public class TaxTypeValidationProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Method to check if non empty strings are equal.
+     * Compares two strings for equality, ensuring neither is null or empty.
      *
-     * @param input1 the input1 string.
-     * @param input2 the input2 string.
-     * @return true if both strings are not empty and equal.
+     * @param _input1 The first string to compare.
+     * @param _input2 The second string to compare.
+     * @return True if both strings are non-empty and equal, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean areNonEmptyStringsEquals(String _input1, String _input2)
     {
@@ -145,7 +178,6 @@ public class TaxTypeValidationProcessor extends RequestProcessorAbstract
         {
             return false;
         }
-        /* To avoid potential null pointer exception */
         input1 = input1 == null ? "" : input1;
         return input1.equals(input2);
     }

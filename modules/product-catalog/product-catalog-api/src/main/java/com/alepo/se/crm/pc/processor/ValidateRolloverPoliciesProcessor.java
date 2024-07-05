@@ -20,6 +20,18 @@ import org.osgi.service.component.annotations.Component;
 import org.springframework.util.CollectionUtils;
 
 
+/**
+ * The ValidateRolloverPoliciesProcessor class is responsible for validating rollover
+ * policy requests.
+ *
+ * This class extends RequestProcessorAbstract and provides specific implementations for
+ * handling validation logic related to add, update, and delete operations of rollover
+ * policies within the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateRolloverPoliciesProcessor extends RequestProcessorAbstract
 {
@@ -31,12 +43,30 @@ public class ValidateRolloverPoliciesProcessor extends RequestProcessorAbstract
     private static Log logger = LogFactoryUtil.getLog(ValidateRolloverPoliciesProcessor.class);
 
 
+    /**
+     * Constructor for ValidateRolloverPoliciesProcessor which may throw an exception if
+     * initialization fails.
+     *
+     * @throws Exception if initialization of the processor encounters an issue.
+     *
+     * @AIGeneratedComment.
+     */
     public ValidateRolloverPoliciesProcessor() throws Exception
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes a delegate request for rollover policy validation and returns a response
+     * with the validation results.
+     *
+     * @param ctx The delegate context containing information needed to process the
+     *            request.
+     * @return A DelegateResponse object containing the results of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -54,6 +84,17 @@ public class ValidateRolloverPoliciesProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the addition of a new rollover policy using the provided context and
+     * updates the delegate response.
+     *
+     * @param ctx The delegate context containing necessary information for validation.
+     * @param delegateResponse The response object to record validation results and
+     *            messages.
+     * @return True if the addition of the rollover policy is valid, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean validateAddRolloverPolicy(DelegateContext ctx, DelegateResponse delegateResponse)
     {
         logger.info("Validating add rollover policy with name:" + ctx.getStringValue("rolloverpolicyname"));
@@ -104,6 +145,19 @@ public class ValidateRolloverPoliciesProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Attempts to parse a string into an integer. If parsing fails, an error is recorded
+     * in the delegate response.
+     *
+     * @param input The string to parse.
+     * @param fieldName The name of the field, used for error messaging in the context of
+     *            validation.
+     * @param ctx The delegate context, possibly used for additional validation context.
+     * @param delegateResponse The response object to record any parsing errors.
+     * @return The parsed integer or null if parsing fails.
+     *
+     * @AIGeneratedComment.
+     */
     private Integer parseStringToInt(String input, String fieldName, DelegateContext ctx, DelegateResponse delegateResponse)
     {
         try
@@ -119,6 +173,17 @@ public class ValidateRolloverPoliciesProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates if the rollover policies can be deleted based on the provided context and
+     * updates the response accordingly.
+     *
+     * @param ctx The delegate context containing necessary information for validation.
+     * @param delegateResponse The response object to record validation results and
+     *            messages.
+     * @return True if the deletion of rollover policies is valid, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean validateDeleteRolloverPolicies(DelegateContext ctx, DelegateResponse delegateResponse)
     {
         logger.info("Validating delete of rollover policy with index:" + ctx.getValue("primaryKey"));

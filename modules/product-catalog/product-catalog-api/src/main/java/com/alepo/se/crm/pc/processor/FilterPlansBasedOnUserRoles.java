@@ -25,6 +25,15 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * This class is responsible for filtering plans based on user roles. It extends the
+ * RequestProcessorAbstract class and provides functionality to process requests that
+ * involve determining which plans a user is allowed to access according to their roles.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
 {
@@ -32,12 +41,31 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
     private static final Log logger_ = LogFactoryUtil.getLog(FilterPlansBasedOnUserRoles.class.getName());
 
 
+    /**
+     * Constructor for FilterPlansBasedOnUserRoles. Initializes the object and throws an
+     * AlepoCustomException if an error occurs during initialization.
+     *
+     * @throws AlepoCustomException If an initialization error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public FilterPlansBasedOnUserRoles() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and filters plans based on user roles. This method
+     * is the core of the class functionality, where it uses the context to determine
+     * which plans are accessible to the user.
+     *
+     * @param ctx The DelegateContext containing information about the request and user
+     *            roles.
+     * @return A DelegateResponse with the filtered plans based on user roles.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -45,6 +73,16 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves a list of usage charges based on the provided context. This method
+     * queries the system for usage charges applicable to the current context and
+     * encapsulates the result within a DelegateResponse.
+     *
+     * @param ctx The DelegateContext containing information relevant to the request.
+     * @return A DelegateResponse containing the usage charge list.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse getUsageChargeList(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
@@ -52,14 +90,35 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
         try
         {
             if (ctx.containsKey("rowMap"))
+            /**
+             * Initializes a new ArrayList to store maps of string key-value pairs. Each
+             * map in the list mapObj represents a set of attributes or parameters
+             * associated with an object.
+             *
+             * @AIGeneratedComment.
+             */
             {
                 List<Map<String, String>> mapObj = new ArrayList<Map<String, String>>();
                 Map<String, String>[] maps = (Map<String, String>[]) ctx.getValue("rowMap");
                 User user = ctx.getUser();
+                /**
+                 * Initializes a new ArrayList to store plan identifiers. The planList is
+                 * used to collect and manage a list of plan IDs that will be processed or
+                 * filtered.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 List<Role> userRoles = user.getRoles();
                 List<String> planList = new ArrayList<>();
                 logger_.debug("Product List size before adding filter : " + maps.length);
                 for (int i = 0; i < maps.length; i++)
+                /**
+                 * Initializes a new HashMap to store parameters as key-value pairs. The
+                 * parameterMap is used to hold various parameters that may be required
+                 * throughout the processing.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 {
                     Map<String, String> parameterMap = new HashMap<String, String>();
                     Map<String, String> tempMap = maps[i];
@@ -95,6 +154,19 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Checks if a product is allowed for a user based on the user's roles. This method
+     * compares the roles assigned to the user with the allowed roles for the product.
+     *
+     * @param allowedRoles A comma-separated string of roles that are permitted to access
+     *            the product.
+     * @param productName The name of the product to check access for.
+     * @param userRolesList A list of roles assigned to the user.
+     * @return True if the user has at least one role that is allowed to access the
+     *         product, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean isProductAllowedBasedOnUserRole(String allowedRoles, String productName, List<Role> userRolesList)
     {
         if (StringUtils.isEmpty(allowedRoles))
@@ -121,6 +193,16 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Determines if a product is allowed based on the tags associated with it. This
+     * method checks if the specified planTag is present within the planTags string.
+     *
+     * @param planTags A comma-separated string of tags associated with a plan.
+     * @param planTag The tag to check for within the planTags.
+     * @return True if the planTag is found within the planTags, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean isProductAllowedBasedOnTags(String planTags, String planTag)
     {
         if (StringUtils.isEmpty(planTag))

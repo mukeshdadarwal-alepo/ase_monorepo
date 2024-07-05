@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -48,40 +37,41 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the billing policy local service.
+ * The BillingPolicyLocalServiceImpl class provides a concrete implementation for handling
+ * billing policy operations. It extends the BillingPolicyLocalServiceBaseImpl to utilize
+ * common infrastructure while providing specific logic for billing policy management.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.pc.service.BillingPolicyLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see BillingPolicyLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.pc.model.BillingPolicy", service = AopService.class)
 public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.BillingPolicyLocalService</code> via injection or
+     * a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil</code>.
+     */
 
-    /** The Constant logger. */
     protected static final Log logger = LogFactoryUtil.getLog(BillingPolicyLocalServiceImpl.class);
 
 
     /**
-     * purpose of this function is to check wither given billing policy has Duplicate
-     * Discount configuration.
-     * 
-     * @param billingPolicy the billing policy
-     * @return Exception if Duplicate Discount is configured.
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws NumberFormatException the number format exception
-     * @throws PortalException the portal exception
+     * Adds a new billing policy to the system.
+     *
+     * @param billingPolicy The billing policy object to be added.
+     * @return The newly added billing policy object.
+     * @throws SystemException If there is a system-level error during the addition.
+     * @throws AlepoRollBackException If the addition cannot be completed and a rollback
+     *             is required.
+     * @throws NumberFormatException If there is a formatting error in the billing
+     *             policy's data.
+     *
+     * @AIGeneratedComment.
      */
     public BillingPolicy addBillingPolicy(BillingPolicy billingPolicy) throws SystemException, AlepoRollBackException, NumberFormatException
     {
@@ -98,12 +88,13 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.product.ase.service.BillingPolicyLocalService#getBillingPolicy(java.lang
-     * .String)
+    /**
+     * Retrieves the billing policy object based on its name.
+     *
+     * @param billingPolicyName The name of the billing policy to retrieve.
+     * @return The billing policy object if found, otherwise throws SystemException.
+     *
+     * @AIGeneratedComment.
      */
     public BillingPolicy getBillingPolicy(String billingPolicyName) throws SystemException
     {
@@ -121,15 +112,17 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
 
 
     /**
-     * purpose of this function is to check wither given billing policy has Duplicate
-     * Discount configuration.
-     * 
-     * @param billingPolicy the billing policy
-     * @return Exception if Duplicate Discount is configured.
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws NumberFormatException the number format exception
-     * @throws PortalException the portal exception
+     * Updates the given billing policy in the system.
+     *
+     * @param billingPolicy The billing policy object to be updated.
+     * @return The updated billing policy object.
+     * @throws SystemException If there is a system-level error during the update.
+     * @throws AlepoRollBackException If the update cannot be completed and a rollback is
+     *             required.
+     * @throws NumberFormatException If there is a formatting error in the billing
+     *             policy's data.
+     *
+     * @AIGeneratedComment.
      */
     public BillingPolicy updateBillingPolicy(BillingPolicy billingPolicy) throws SystemException, AlepoRollBackException, NumberFormatException
     {
@@ -150,12 +143,16 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
 
 
     /**
-     * purpose of this function is to check wither given billing policy index is
-     * associated with subscriber.
-     * 
-     * @param billingPolicyIndex the billing policy index
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Checks if the billing policy with the given index is associated with any
+     * subscriber.
+     *
+     * @param billingPolicyIndex The index of the billing policy to check for association
+     *            with subscribers.
+     * @throws SystemException If there is a system-level error during the check.
+     * @throws AlepoRollBackException If there is an error that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     public void isBillingPolicyAssociateWithSubscriber(Long billingPolicyIndex) throws SystemException, AlepoRollBackException
     {
@@ -174,15 +171,16 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
 
 
     /**
-     * purpose of this function is to check wither given billing policy is associated with
-     * Plan or Affiliate.
-     * 
-     * @param billingPolicy the billing policy
-     * @return Exceptiion if associated with Plan Exception if associated with Affiliate
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws NoSuchPlanException the no such plan exception
-     * @throws PortalException the portal exception
+     * Deletes the specified billing policy from the system.
+     *
+     * @param billingPolicy The billing policy object to be deleted.
+     * @return The deleted billing policy object.
+     * @throws SystemException If there is a system-level error during deletion.
+     * @throws AlepoRollBackException If the deletion cannot be completed and a rollback
+     *             is required.
+     * @throws PortalException If the billing policy cannot be found or is invalid.
+     *
+     * @AIGeneratedComment.
      */
     public BillingPolicy deleteBillingPolicy(BillingPolicy billingPolicy) throws SystemException, AlepoRollBackException, PortalException
     {
@@ -192,12 +190,15 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
 
 
     /**
-     * purpose of this function is to check wither given billing policy is cyclic.
-     * 
-     * @param billingPolicyIndex the billing policy index
-     * @return cyclic or not
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Determines if the billing policy identified by the given index is cyclic.
+     *
+     * @param billingPolicyIndex The index of the billing policy to check for cyclic
+     *            nature.
+     * @return True if the billing policy is cyclic, false otherwise.
+     * @throws PortalException If the billing policy index is invalid or not found.
+     * @throws SystemException If there is a system-level error.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isCyclic(Long billingPolicyIndex) throws PortalException, SystemException
     {
@@ -215,13 +216,13 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
 
 
     /**
-     * purpose of this function to return billing policy name on the base of billing
-     * index.
-     * 
-     * @param billingPolicyIndex the billing policy index
-     * @return billing policy name
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Retrieves the name of the billing policy corresponding to the given index.
+     *
+     * @param billingPolicyIndex The index of the billing policy to retrieve the name for.
+     * @return The name of the billing policy if found, otherwise throws PortalException
+     *         or SystemException.
+     *
+     * @AIGeneratedComment.
      */
     public String getBillingPolicyName(Long billingPolicyIndex) throws PortalException, SystemException
     {
@@ -229,11 +230,19 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.BillingPolicyLocalService#getEndDate(long,
-     * com.alepo.product.ase.model.ServiceOptions, java.util.Date, java.util.Date)
+    /**
+     * Determines the end date for a service based on the account index, service option,
+     * and start date.
+     *
+     * @param accountIndex The index of the account for which to calculate the end date.
+     * @param serviceOption The service option associated with the account.
+     * @param startDate The start date of the service.
+     * @param dateStamp The current date used for calculation.
+     * @return The calculated end date as a Date object.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public Date getEndDate(long accountIndex, ServiceOptions serviceOption, Date startDate, Date dateStamp) throws PortalException, SystemException
     {
@@ -294,6 +303,23 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
     }
 
 
+    /**
+     * Calculates the end date of a renew option based on various billing parameters.
+     *
+     * @param cycleDuration The duration of a billing cycle.
+     * @param cyclesBeforeInvoicing The number of cycles before invoicing is required.
+     * @param billOnAnniversary Whether billing should occur on the anniversary date.
+     * @param cycleDate The specific day of the cycle to consider.
+     * @param autoRenew Whether the renewal is automatic.
+     * @param recurringFeeCycle The recurring fee cycle.
+     * @param startDate The start date of the service.
+     * @param dateStamp The date stamp used for calculation.
+     * @return The calculated end date as a Date object.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public Date getEndDateOfRenewOption(int cycleDuration, int cyclesBeforeInvoicing, boolean billOnAnniversary, int cycleDate, boolean autoRenew,
             int recurringFeeCycle, Date startDate, Date dateStamp) throws PortalException, SystemException
     {
@@ -339,10 +365,12 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
 
 
     /**
-     * This method will return list of active billing policies.
-     * 
-     * @return list of Billing Policy
-     * @throws SystemException the system exception
+     * Retrieves a list of all active billing policies.
+     *
+     * @return An ArrayList of active BillingPolicy objects.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public ArrayList<BillingPolicy> getActiveBillingPolicies() throws SystemException
     {
@@ -361,12 +389,15 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
 
 
     /**
-     * This method will give Billing Policy details according to the TaxType Index.
-     * 
-     * @param taxTypeIndex the tax type index
-     * @return Billing Policy Object
-     * @throws SystemException the system exception
-     * @throws NoSuchBillingPolicyException the no such billing policy exception
+     * Retrieves a list of billing policies associated with a specific tax type index.
+     *
+     * @param taxTypeIndex The index of the tax type used to filter billing policies.
+     * @return A list of BillingPolicy objects that match the given tax type index.
+     * @throws SystemException If a system-level error occurs.
+     * @throws NoSuchBillingPolicyException If no billing policies are found for the given
+     *             tax type index.
+     *
+     * @AIGeneratedComment.
      */
     public List<BillingPolicy> getBillingPolicyByTaxType(int taxTypeIndex) throws SystemException, NoSuchBillingPolicyException
     {
@@ -375,12 +406,15 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
 
 
     /**
-     * This method will give Billing Policy details according to the billing Policy Name.
-     * 
-     * @param billingPolicyName
-     * @return
-     * @throws SystemException
-     * @throws NoSuchBillingPolicyException
+     * Retrieves a billing policy by its name.
+     *
+     * @param billingPolicyName The name of the billing policy to retrieve.
+     * @return The BillingPolicy object if found.
+     * @throws SystemException If a system-level error occurs.
+     * @throws NoSuchBillingPolicyException If no billing policy is found with the given
+     *             name.
+     *
+     * @AIGeneratedComment.
      */
     public BillingPolicy getBillingPolicyName(String billingPolicyName) throws SystemException, NoSuchBillingPolicyException
     {
@@ -389,12 +423,17 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
 
 
     /**
-     * This method calculate proratedCofficent as per service start date and end date
-     * 
-     * @param proratedCofficent
-     * @return
-     * @throws SystemException
-     * @throws PortalException
+     * Calculates the prorate coefficient for a given billing policy and service option up
+     * to a specified end date.
+     *
+     * @param billingPolicyIndex The index of the billing policy.
+     * @param servicEndDate The end date for the prorate calculation.
+     * @param serviceOptionIndex The index of the service option.
+     * @return The prorate coefficient as a double.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public double getProrateCoefficient(long billingPolicyIndex, Date servicEndDate, long serviceOptionIndex) throws PortalException, SystemException
     {
@@ -418,6 +457,8 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
         }
         else
         {
+            // Retrieves the current day of the month to initialize the service start day.
+            // @AIGeneratedComment.
             logger.debug("totalDuration " + totalDuration);
             int serviceStartDay = new Date().getDate();
             logger.debug("service start date " + serviceStartDay);
@@ -451,6 +492,18 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
     }
 
 
+    /**
+     * Calculates the duration in terms of billing cycles based on the service option
+     * index and billing policy.
+     *
+     * @param serviceOptionIndex The index of the service option.
+     * @param billingPolicy The billing policy used for the calculation.
+     * @return The calculated duration as a double.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     private double getDurationWithBillingCycles(long serviceOptionIndex, BillingPolicy billingPolicy) throws PortalException, SystemException
     {
         // code added to consider billing cycles configured in billing policy or service
@@ -474,11 +527,13 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
 
 
     /**
-     * Purpose of this function is to check given billing policy contain advance advance
-     * payment discount type.
-     * 
-     * @param billingPolicy the billing policy
-     * @return true or false
+     * Checks if the provided billing policy includes an advance payment promotion type.
+     *
+     * @param billingPolicy The billing policy to check.
+     * @return True if the billing policy includes an advance payment promotion, false
+     *         otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean hasAdvancePaymentPromotionType(BillingPolicy billingPolicy)
     {
@@ -514,12 +569,12 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
 
 
     /**
-     * This method is used to fetch freeze policy associated with the billing policy.
-     * 
-     * @param billingPolicyIndex
-     * @return
-     * @throws PortalException
-     * @throws SystemException
+     * Retrieves the freeze account policy associated with the given billing policy index.
+     *
+     * @param billingPolicyIndex The index of the billing policy.
+     * @return The FreezeAccountPolicy object if found, otherwise null.
+     *
+     * @AIGeneratedComment.
      */
     public FreezeAccountPolicy fetchFreezeAccountPolicy(long billingPolicyIndex)
     {

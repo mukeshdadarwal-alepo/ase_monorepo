@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.pc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -38,6 +35,17 @@ import org.apache.commons.collections.MapUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The AddUpdateServiceOptionsFees class extends the RequestProcessorAbstract to provide
+ * specific implementations for adding or updating service option fees.
+ *
+ * This class handles the logic related to the creation and modification of service
+ * options fees, ensuring that all business rules and validations are applied correctly.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
 {
@@ -46,6 +54,16 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
     protected final Log logger = LogFactoryUtil.getLog(AddUpdateServiceOptionsFees.class);
 
 
+    /**
+     * Constructor for AddUpdateServiceOptionsFees. Initializes a new instance of the
+     * service options fees addition or update process. It can throw a custom exception if
+     * initialization fails due to system-specific issues.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     // Constructor
     public AddUpdateServiceOptionsFees() throws AlepoCustomException
     {
@@ -53,6 +71,16 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the incoming request and returns a delegate response. This method is the
+     * core business logic entry point for handling requests. It takes the context of the
+     * request and processes it to return an appropriate response.
+     *
+     * @param ctx The context of the delegate request.
+     * @return The response of the delegate after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -85,11 +113,18 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
 
 
     /**
-     * This function check for the Alacarte tag for a service option creation.
+     * Checks if the provided service option has an a la carte tag and processes it
+     * accordingly.
+     *
+     * @param serviceOption The service option to check for an a la carte tag.
+     * @param ctx The delegate context for the current operation.
+     *
+     * @AIGeneratedComment.
      */
     public void checkAlacarteTag(ServiceOptions serviceOption, DelegateContext ctx)
     {
         logger.info("Checking for Alacarte tag for service option" + serviceOption.getServiceOptionIndex());
+        // A list to store service tags.
         long serviceIndex = serviceOption.getServiceIndex();
         List<String> serviceTagsList = new ArrayList<String>();
         try
@@ -112,7 +147,14 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
 
 
     /**
-     * This function handles fee types processing for a particular service
+     * Handles the processing of fee types for a service option based on the provided
+     * index map.
+     *
+     * @param ctx The delegate context for the current operation.
+     * @param serviceOption The service option for which fee types are to be processed.
+     * @param optionFeeTypeIndexMap A map containing option fee type indices.
+     *
+     * @AIGeneratedComment.
      */
     private void handleFeeTypesProcessing(DelegateContext ctx, ServiceOptions serviceOption, SortedMap<String, Object> optionFeeTypeIndexMap)
             throws AlepoCustomException
@@ -129,7 +171,12 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
 
 
     /**
-     * Function to fetch fee type indexes from user input
+     * Extracts fee type indices from the input map and returns them as a set.
+     *
+     * @param optionFeeTypeIndexMap A map containing option fee type indices.
+     * @return A HashSet containing the extracted fee type indices from the input map.
+     *
+     * @AIGeneratedComment.
      */
     private HashSet<Long> getfeeTypeIndicesFromInput(SortedMap<String, Object> optionFeeTypeIndexMap)
     {
@@ -143,9 +190,17 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
 
 
     /**
-     * This method adds default service option fees based on whether fee is formula-based
-     * or not, checks if fee type indices from input contain default fee type index. If
-     * not, it will be inserted.
+     * Adds default service option fees to the system based on the provided indices and
+     * fee formula flag.
+     *
+     * @param ctx The delegate context for the current operation.
+     * @param optionFeeTypeIndexMap A map containing option fee type indices.
+     * @param isFeeFormulaBased A flag indicating whether the fees are based on a formula.
+     * @param defaultFeeTypeIndices A list of default fee type indices to be added.
+     * @param feeTypeIndicesFromInput A set of fee type indices obtained from the input
+     *            data.
+     *
+     * @AIGeneratedComment.
      */
     private void addDefaultServiceOptionFees(DelegateContext ctx, SortedMap<String, Object> optionFeeTypeIndexMap, boolean isFeeFormulaBased,
             List<Long> defaultFeeTypeIndices, Set<Long> feeTypeIndicesFromInput)
@@ -177,8 +232,17 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
 
 
     /**
-     * This function updates service option fees and deletes any unupdated service option
-     * fees.
+     * Updates the fees associated with a service option based on the provided fee type
+     * index map.
+     *
+     * @param ctx The delegate context for the current operation.
+     * @param serviceOption The service option whose fees are to be updated.
+     * @param optionFeeTypeIndexMap A map containing option fee type indices.
+     * @param isFeeFormulaBased A flag indicating whether the fees are based on a formula.
+     * @throws AlepoCustomException If a custom exception occurs during the update
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     private void updateServiceOptionFees(DelegateContext ctx, ServiceOptions serviceOption, SortedMap<String, Object> optionFeeTypeIndexMap,
             boolean isFeeFormulaBased) throws AlepoCustomException
@@ -201,8 +265,17 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
 
 
     /**
-     * This function parses all the entries in the option types index map and update each
-     * single service option fee
+     * Updates the indices of option fee types and returns a list of updated indices.
+     *
+     * @param ctx The delegate context for the current operation.
+     * @param optionFeeTypeIndexMap A map containing option fee type indices.
+     * @param serviceOptionIndex The index of the service option.
+     * @param isFeeFormulaBased A flag indicating whether the fee is based on a formula.
+     * @return A list of updated option fee type indices.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-specific error occurs.
+     *
+     * @AIGeneratedComment.
      */
     private List<Long> updateOptionFeeTypeIndexes(DelegateContext ctx, SortedMap<String, Object> optionFeeTypeIndexMap, long serviceOptionIndex,
             boolean isFeeFormulaBased) throws SystemException, PortalException
@@ -224,7 +297,18 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
 
 
     /**
-     * Updates single service option fee
+     * Updates a single service option fee based on the provided indices and fee formula
+     * flag.
+     *
+     * @param ctx The delegate context for the current operation.
+     * @param indexValue The index value used for updating the fee.
+     * @param serviceOptionIndex The index of the service option.
+     * @param optionFeeTypeIndex The index of the fee type.
+     * @param isFeeFormulaBased A flag indicating whether the fee is based on a formula.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-specific error occurs.
+     *
+     * @AIGeneratedComment.
      */
     private void updateSingleServiceOptionFee(DelegateContext ctx, String indexValue, long serviceOptionIndex, long optionFeeTypeIndex,
             boolean isFeeFormulaBased) throws SystemException, PortalException
@@ -253,7 +337,14 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
 
 
     /**
-     * Deletes service options fees that were not updated
+     * Deletes service option fees that have not been updated from the list of existing
+     * fees.
+     *
+     * @param existingServiceOptionsFeesList The list of existing service option fees.
+     * @param updatedOptionFeeTypeIndexList The list of indices representing the updated
+     *            option fee types.
+     *
+     * @AIGeneratedComment.
      */
     private void deleteUnupdatedServiceOptionFees(List<ServiceOptionsFees> existingServiceOptionsFeesList, List<Long> updatedOptionFeeTypeIndexList)
             throws PortalException, SystemException
@@ -270,7 +361,15 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
 
 
     /**
-     * Helper method to get a submap from input map where keys start with a certain prefix
+     * Retrieves a sorted map of key-value pairs from the input map where keys start with
+     * the specified prefix.
+     *
+     * @param inputMap The navigable map from which to extract the key-value pairs.
+     * @param keyPrefix The prefix to filter the keys in the map.
+     * @return A sorted map containing all key-value pairs with keys that start with the
+     *         specified prefix.
+     *
+     * @AIGeneratedComment.
      */
     private static SortedMap<String, Object> getKeysWithPrefix(NavigableMap<String, Object> inputMap, String keyPrefix)
     {

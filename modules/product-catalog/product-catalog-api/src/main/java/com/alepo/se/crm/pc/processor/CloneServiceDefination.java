@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.pc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -21,17 +18,33 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class CloneServiceDefinition extends a request processor class to clone the service
- * parameters.
+ * The CloneServiceDefination class extends RequestProcessorAbstract to provide specific
+ * implementation for cloning service definitions.
+ *
+ * This class is tasked with handling the cloning of service definitions as part of the
+ * request processing. It leverages the abstract functionalities provided by
+ * RequestProcessorAbstract and implements the necessary logic to fulfill its
+ * responsibilities.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class CloneServiceDefination extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new clone service definition.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Initializes a new instance of CloneServiceDefination.
+     *
+     * This constructor is responsible for setting up the CloneServiceDefination object.
+     * It may throw an AlepoCustomException if an error occurs during the initialization
+     * process.
+     *
+     * @throws AlepoCustomException If initialization fails due to custom business logic
+     *             conditions.
+     *
+     * @AIGeneratedComment.
      */
     public CloneServiceDefination() throws AlepoCustomException
     {
@@ -39,12 +52,17 @@ public class CloneServiceDefination extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response.
+     *
+     * This method is responsible for the core logic of handling a delegate request within
+     * the system. It takes a context object containing necessary information and returns
+     * a response object that encapsulates the result of the request processing.
+     *
+     * @param ctx The context of the delegate request.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
