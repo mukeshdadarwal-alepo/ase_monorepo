@@ -879,7 +879,7 @@
 															<alepo-core:span id='<%="PeriodFee_"+serviceOptionIndex+"_"+feeName%>'><%=feeName%></alepo-core:span>
 															<input type="hidden" class='<%= "PeriodFee_" + serviceOptionIndex%>' id= '<%= "PeriodFee_" + serviceOptionIndex + "_"+feeName %>' value="<%= feeName %>">
 														</td>
-														<td style="width:50%;vertical-align: top">
+														<td class="textWrap"  style="width:50%;vertical-align: top">
 															<%=currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><alepo-core:span currencyFormat="true" id='<%="PeriodFee_"+serviceOptionIndex+"_"+feeName%>' class='<%="PeriodFees_"+serviceOptionIndex%>'><%=feeAmount%></alepo-core:span>
 															<input type="hidden" class='<%="Actual_PeriodFee_"+serviceOptionIndex %>' id='<%="Actual_PeriodFee_"+serviceOptionIndex+"_"+feeName%>' value="<%=feeAmount%>">
 														</td>
@@ -915,7 +915,7 @@
 														<alepo-core:span id='<%="SetupFee_"+serviceOptionIndex+"_"+feeName%>'><%=feeName%></alepo-core:span>
 														<input type="hidden" class='<%= "SetupFee_"+serviceOptionIndex%>' id= '<%= "SetupFee_"+serviceOptionIndex+"_"+feeName%>' value="<%= feeName %>">
 													</td>
-													<td style="width:50%;vertical-align: top">
+													<td class="textWrap" style="width:50%;vertical-align: top">
 														<%=currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><alepo-core:span currencyFormat="true" id='<%="SetupFee_"+serviceOptionIndex+"_"+feeName%>'class='<%="SetupFees_"+serviceOptionIndex%>'><%=feeAmount%></alepo-core:span>
 														<input type="hidden" class='<%="Actual_SetupFee_"+serviceOptionIndex%>' id='<%="Actual_SetupFee_"+serviceOptionIndex+"_"+feeName%>' value="<%=feeAmount%>">
 													</td>
@@ -968,7 +968,7 @@
 															<alepo-core:span id='<%="DepositFee_"+serviceOptionIndex+feeName%>'><%=feeName%></alepo-core:span>
 															<input type="hidden" class='<%= "DepositFee_"+serviceOptionIndex%>' id= '<%= "DepositFee_"+serviceOptionIndex+"_"+feeName%>' value="<%= feeName %>">
 														</td>
-														<td style="width:50%;vertical-align: top">
+														<td class="textWrap" style="width:50%;vertical-align: top">
 															<%=currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><alepo-core:span currencyFormat="true" id='<%="DepositFee_"+serviceOptionIndex+"_"+feeName%>' class='<%="DepositFees_"+serviceOptionIndex%>'><%=feeAmount%></alepo-core:span>
 															<input type="hidden" class='<%="Actual_DepositFee_"+serviceOptionIndex%>' id='<%="Actual_DepositFee_"+serviceOptionIndex+"_"+feeName%>' value="<%=feeAmount%>">
 														</td>
@@ -1433,7 +1433,7 @@
 														<alepo-core:span id='<%="PeriodFee_"+serviceOptionIndex+"_"+feeName%>'><%=feeName%></alepo-core:span>
 														<input type="hidden" class='<%= "PeriodFee_" + serviceOptionIndex%>' id= '<%= "PeriodFee_"+serviceOptionIndex+"_"+feeName%>' value="<%= feeName %>">
 													</td>
-													<td style="width:50%;vertical-align: top">
+													<td class="textWrap" style="width:50%;vertical-align: top">
 														<%=currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><alepo-core:span currencyFormat="true" id='<%="PeriodFee_"+serviceOptionIndex+"_"+feeName%>' class='<%="PeriodFee_"+serviceOptionIndex%>'><%=feeAmount%></alepo-core:span>
 														<input type="hidden" class='<%="Actual_PeriodFee_"+serviceOptionIndex %>' id='<%="Actual_PeriodFee_"+serviceOptionIndex+"_"+feeName%>' value="<%=feeAmount%>">
 													</td>
@@ -1467,7 +1467,7 @@
 													<td>
 														<alepo-core:span id='<%="SetupFee_"+serviceOptionIndex+feeName%>'><%=feeName%></alepo-core:span>
 													</td>
-													<td style="width:50%;vertical-align: top">
+													<td class="textWrap" style="width:50%;vertical-align: top">
 														<%=currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><alepo-core:span currencyFormat="true" id='<%="SetupFee_"+serviceOptionIndex+"_"+feeName%>' class='<%="SetupFee_"+serviceOptionIndex%>'><%=feeAmount%></alepo-core:span>
 														<input type="hidden" class='<%="Actual_SetupFee_"+serviceOptionIndex%>' id='<%="Actual_SetupFee_"+serviceOptionIndex+"_"+feeName%>' value="<%=feeAmount%>">
 													</td>
@@ -1518,7 +1518,7 @@
 													<td>
 														<alepo-core:span id='<%="DepositFee_"+serviceOptionIndex+"_"+feeName%>'><%=feeName%></alepo-core:span>
 													</td>
-													<td style="width:50%;vertical-align: top">
+													<td class="textWrap" style="width:50%;vertical-align: top">
 														<%=currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><alepo-core:span currencyFormat="true" id='<%="DepositFee_"+serviceOptionIndex+"_"+feeName%>' class='<%="DepositFee_"+serviceOptionIndex%>'><%=feeAmount%></alepo-core:span>
 														<input type="hidden" class='<%="Actual_DepositFee_"+serviceOptionIndex%>' id='<%="Actual_DepositFee_"+serviceOptionIndex+"_"+feeName%>' value="<%=feeAmount%>">
 													</td>
