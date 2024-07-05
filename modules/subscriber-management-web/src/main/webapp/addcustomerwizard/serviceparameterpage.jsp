@@ -156,7 +156,7 @@
                 <% if(valueInputControl==1 && serviceParameter.isIdentifierForAddon(serviceOptionIndex)){ %>
                     <select name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
                             id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
-                            class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'>
+                            class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control width80'>
                         <option value="">New Subscription</option>
                         <%
                         if(subscriberIndex > 0){
@@ -172,7 +172,7 @@
                 <% } else if(valueInputControl==0){ %>
                     <select name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
                             id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
-                            class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'>
+                            class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control width80'>
                         <option value="">None</option>
                         <%
                         Map<String, String> parameterValueMap = ConfUtil.getInstance().getKeyValues("["+parameterName+"]", "admin.conf");
@@ -185,14 +185,14 @@
                     </select>
                 <% } else if(valueInputControl==1){ %>
                     <input  type="<%=validation.contains("mask")?"password":"text" %>" <%=displayType==3?"readonly":"" %>
-                            class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control' <%=expression %> value="<%=stiValue%>"
+                            class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control width80' <%=expression %> value="<%=stiValue%>"
                             name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>" maxlength="50"
                             id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"/>
                 <% } else if(valueInputControl==2){ %>
                     <select name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
                             multiple="multiple" size="5"
                             id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
-                            class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'>
+                            class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control width80'>
                         <%
                         String serviceTransactionColumnValue=stiValue;
                         Map<String, String> objMap1 = ConfUtil.getInstance().getKeyValues("["+parameterName+"]", "admin.conf");
@@ -215,11 +215,11 @@
                     </select>
                 <% } else if(valueInputControl==3 || valueInputControl==9 || valueInputControl==10){ %>
                     <input  type="<%=validation.contains("mask")?"password":"text" %>" <%=displayType==3?"readonly":"" %>
-                            class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control' maxlength="50"
+                            class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control width80' maxlength="50"
                             name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>" value="<%=stiValue%>"
                             id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>">
                 <% } else if(valueInputControl==12){ %>
-                    <textarea <%=displayType==3?"readonly":"" %> class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'
+                    <textarea <%=displayType==3?"readonly":"" %> class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control width80'
                             name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
                             id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"><%=stiValue%></textarea>
                 <% } else if(valueInputControl==11 && "inventorylist".equalsIgnoreCase(externalProcessor) && serviceParameter.getInventoryTypeIndex() >0 ){
@@ -235,7 +235,7 @@
                             }
                         }
                 %>
-                    <div class="search-input-container">
+                    <div class="search-input-container width80">
                         <input  type="<%=validation.contains("mask")?"password":"text" %>" <%=displayType==3?"readonly":"" %>
                                 maxlength="50" value="<%=""%>"
                                 name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
@@ -250,10 +250,10 @@
                             maxlength="50" value="<%=stiValue%>"
                             name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
                             id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
-                            class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'/>
+                            class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control width80'/>
                 <% } %>
                 <% } else if(valueInputControl==11 && "listAccessprofiletemplate".equalsIgnoreCase(externalProcessor) ){ %>
-                    <div class="search-input-container">
+                    <div class="search-input-container width80">
                         <input  type="<%=validation.contains("mask")?"password":"text" %>" <%=displayType==3?"readonly":"" %>
                                 maxlength="50" value="<%=stiValue%>"
                                 name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
@@ -264,7 +264,7 @@
                                 class="search-icon-button"><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
                     </div>
                 <% } else if(valueInputControl==11 && "CUGLIst".equalsIgnoreCase(externalProcessor) ){ %>
-                    <div class="search-input-container">
+                    <div class="search-input-container width80">
                         <input  type="<%=validation.contains("mask")?"password":"text" %>" <%=displayType==3?"readonly":"" %>
                                 maxlength="50" value="<%=stiValue%>"
                                 name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
@@ -278,7 +278,7 @@
                     String[] optionElementName = serviceOptionElementName.split("_");
                     String result = optionElementName[1];
                 %>
-                    <div class="search-input-container">
+                    <div class="search-input-container width80">
                         <input  type="<%=validation.contains("mask")?"password":"text" %>" <%=displayType==3?"readonly":"" %>
                                 maxlength="50" value="<%=stiValue%>"
                                 name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"

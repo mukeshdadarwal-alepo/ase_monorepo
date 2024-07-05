@@ -7,12 +7,15 @@ $(document).ready(function() {
 		$('.productDescription').html('');
 		var productName=$("#productName").val();
 			getPlanContractList($("#productName").val());
+			$('.description-div').removeClass('d-none');
 			callServiceList();
 	});
 	$("#subscriptionTypeSelect").change(function() {
+	    $('.description-div').removeClass('d-none');
 		callServiceList();
 	});
 	$("#contractIndex").change(function() {
+	    $('.description-div').removeClass('d-none');
 		callServiceList();
 	});
 

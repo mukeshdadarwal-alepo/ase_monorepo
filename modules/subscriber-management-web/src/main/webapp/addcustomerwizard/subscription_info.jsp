@@ -228,42 +228,71 @@ $("input[name=searchCouponCodes]").show();
     	   			 <input type="hidden" name="promotionalOfferName" value=""/>
           			 <input type="hidden" name="promotionalDiscountIndex" value=""/>
 					<span id="couponCodeDesc"/>
-				<%}%>
-				
-				<alepo-core:div class="row"><label><alepo-core:message key="PREFERRED_CURRENCY"/></label></alepo-core:div>
-				<alepo-core:div class="row pb-2">
-					<alepo-core:select name="preferredCurrency"  class="">
-						<c:forEach var="entry" items="${preferedCurrencyMap}">
-							<option value="${entry.key}">${entry.key}</option>
-						</c:forEach>
-					</alepo-core:select>
-				</alepo-core:div>
-				
-				<alepo-core:div class="row"><label><alepo-core:message key="GRACE_PERIOD_DAYS_ACCOUNT" /></label></alepo-core:div>
-					<div class="input-group row  pr-3 mb-3">
-                      <alepo-core:input maxlength="6" class="digits" name="gracePeriodDays" />
-                 	</div>	
-			
-			
-				<alepo-core:div class="row pb-2" id="mbrUserContainer">
-				   <alepo-core:div class="row">
-	                       <label><alepo-core:message key="Select Parent" /></label>
-	               </alepo-core:div>
-				   <alepo-core:div id="parentBlock" class="row">
-						<div class="search-input-container">
-							<input type="hidden" name="mbrUserIndex" id="mbrUserIndex" value="">
-							<input type="text"  name="mbrUserName" id="mbrUserName" readonly="readonly" class="" value="">
-							<portlet:renderURL var="mbrSearchUrl" windowState="<%= LiferayWindowState.POP_UP.toString() %>">
-								<portlet:param name="mvcPath" value="/addcustomerwizard/user_popup.jsp" />
-								<portlet:param name="CMD" value="parent_popup" />
-							</portlet:renderURL>
-							<button type="button" name="search" class="search-icon-button " onclick="var acWindow = modalPopup('<liferay-ui:message key="PARENT_USER"/>','<%=mbrSearchUrl%>',700, 600); acWindow.focus();"><i class="fa-solid fa-magnifying-glass  gray-icon"></i></button>
-						</div>
-				    </alepo-core:div>
-				</alepo-core:div>
-			</alepo-core:div>
-		</alepo-core:div>		
-				
+					<%}%>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
+							<label for="isMBR"><alepo-core:message key="Account Type" /></label>
+						</alepo-core:div>
+						<alepo-core:div class="row">
+							<alepo-core:select name="isMBR" id="isMBR" onchange="hideView(this);">
+								<option value="0">Individual Account</option>
+								<option value="1">Root Account</option>
+								<option value="2">Child Account</option>
+							</alepo-core:select>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div id="paymentResponsibleContainer" class="col-md-6 pb-2 mt-1 pt-4 px-0">
+                        <label for="paymentResponsible">
+                            <alepo-core:check checked="false" name="paymentResponsible" id="paymentResponsible" class=""/>
+                            <alepo-core:message key="PAYMENT_RESPONSIBLE" /></label>
+                            <input type="hidden" name="paymentResponsible" value="false" />
+                    </alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2" id="mbrUserContainer">
+					        <alepo-core:div class="row">
+                                <label><alepo-core:message key="Select Parent" /></label>
+                            </alepo-core:div>
+							<alepo-core:div id="parentBlock" class="row">
+							    <div class="search-input-container">
+								<input type="hidden" name="mbrUserIndex" id="mbrUserIndex" value="">
+								<input type="text"  name="mbrUserName" id="mbrUserName" readonly="readonly" class="" value="">
+								<portlet:renderURL var="mbrSearchUrl" windowState="<%= LiferayWindowState.POP_UP.toString() %>">
+									<portlet:param name="mvcPath" value="/addcustomerwizard/user_popup.jsp" />
+									<portlet:param name="CMD" value="parent_popup" />
+								</portlet:renderURL>
+								<button type="button" name="search" class="search-icon-button " onclick="var acWindow = modalPopup('<liferay-ui:message key="PARENT_USER"/>','<%=mbrSearchUrl%>',700, 600); acWindow.focus();"><i class="fa-solid fa-magnifying-glass  gray-icon"></i></button>
+						        </div>
+						</alepo-core:div>
+					</alepo-core:div>
+
+					<alepo-core:div class="col-md-6 pb-2">
+						<div class="row"><label><alepo-core:message key="PREFERRED_CURRENCY"/></label></div>
+						<alepo-core:div class="row">
+							<alepo-core:select name="preferredCurrency"  class="">
+								<c:forEach var="entry" items="${preferedCurrencyMap}">
+									<option value="${entry.key}">${entry.key}</option>
+								</c:forEach>
+							</alepo-core:select>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
+							<label>
+								<alepo-core:message key="PAYMENT_METHOD" /></label>
+						</alepo-core:div>
+						<alepo-core:div class="row">
+							<alepo-core:select  name="paymentMethod" id="paymentMethod">
+								<c:forEach var="entry" items="${paymentMethodSubscriptionMap}">
+									<option value="${entry.key}">${entry.value}</option>
+							 	</c:forEach>
+							</alepo-core:select>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row"><label><alepo-core:message key="GRACE_PERIOD_DAYS_ACCOUNT" /></label></alepo-core:div>
+						<div class="input-group row  pr-3 mb-3" >
+                               <alepo-core:input maxlength="6" class="digits" name="gracePeriodDays" />
+                        </div>
+					</alepo-core:div>
 					<%--<alepo-core:div class="col-md-6 pb-2" dependson="invoicePreference" >
 						<alepo-core:div class="row">
 							<label><alepo-core:message key="INVOICE_PREFERENCE" dependson="invoicePreference"/></label>
