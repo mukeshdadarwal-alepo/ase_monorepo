@@ -1664,17 +1664,43 @@
         <sql>
             <![CDATA[
 				INSERT INTO systemconfigurations VALUES ('com.alepo.se.crm.rc.model.BankTypes', 'bankName', 'text', 1, 'AuditTrailPrimaryIdentifier', NULL, NULL, 0, '0', NULL);
+				INSERT INTO `systemconfigurations` VALUES ('com.alepo.se.crm.pc.model.TaxTypes', 'name', 'text', 1, 'AuditTrailPrimaryIdentifier', NULL, NULL, 0, '0', NULL);
+				INSERT INTO `systemconfigurations` VALUES ('com.alepo.se.crm.pc.model.BillingPolicy', 'billingPolicyName', 'text', 1, 'AuditTrailPrimaryIdentifier', NULL, NULL, 0, '0', NULL);
+				INSERT INTO `systemconfigurations` VALUES ('com.alepo.se.crm.subscriber.model.BankInstances', 'crmSystemId', 'text', 1, 'AuditTrailPrimaryIdentifier', NULL, NULL, 0, '0', NULL);
+				INSERT INTO `systemconfigurations` VALUES ('com.alepo.se.extension.model.RoleMapping', 'childRole', 'text', 1, 'AuditTrailPrimaryIdentifier', NULL, NULL, 0, '0', NULL);
 			]]>
         </sql>
         <rollback>
             <sql>
                 <![CDATA[
 					DELETE FROM systemconfigurations WHERE  CONFIGKEY='com.alepo.se.crm.rc.model.BankTypes' AND CONFIGGROUP='AuditTrailPrimaryIdentifier' AND SUBSYSTEMINDEX=1;
+					DELETE FROM systemconfigurations WHERE  CONFIGKEY='com.alepo.se.crm.pc.model.TaxTypes' AND CONFIGGROUP='AuditTrailPrimaryIdentifier' AND SUBSYSTEMINDEX=1;
+					DELETE FROM systemconfigurations WHERE  CONFIGKEY='com.alepo.se.crm.pc.model.BillingPolicy' AND CONFIGGROUP='AuditTrailPrimaryIdentifier' AND SUBSYSTEMINDEX=1;
+					DELETE FROM systemconfigurations WHERE  CONFIGKEY='com.alepo.se.crm.subscriber.model.BankInstances' AND CONFIGGROUP='AuditTrailPrimaryIdentifier' AND SUBSYSTEMINDEX=1;
+					DELETE FROM systemconfigurations WHERE  CONFIGKEY='com.alepo.se.extension.model.RoleMapping' AND CONFIGGROUP='AuditTrailPrimaryIdentifier' AND SUBSYSTEMINDEX=1;
 				]]>
             </sql>
         </rollback>
     </changeSet>
     <changeSet author='jitendra.jaware' id='03July2024_18:00:00_tag'>
         <tagDatabase tag='12.3.0_03July2024_18:00:00' />
+    </changeSet>
+		<changeSet author='mayur.jaware' id='05July2024_15:00:00'>
+        <comment>CRMUP-605 : Configuration added to maintain , for which tables it should fetched and reset in the actionlog table. </comment>
+        <sql>
+            <![CDATA[
+				update systemconfigurations SET CONFIGVALUE= 'payments,financialtransactions'  where CONFIGKEY="SKipAuditTrail";
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					update systemconfigurations SET CONFIGVALUE= 'correlationids'  where CONFIGKEY="SKipAuditTrail";
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='mayur.jaware' id='05July2024_15:00:00_tag'>
+        <tagDatabase tag='12.3.0_05July2024_15:00:00' />
     </changeSet>
 </databaseChangeLog>
