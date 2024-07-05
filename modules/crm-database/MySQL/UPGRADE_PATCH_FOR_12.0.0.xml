@@ -1673,11 +1673,14 @@
         <rollback>
             <sql>
                 <![CDATA[
-					DELETE FROM systemconfigurations WHERE  CONFIGKEY='com.alepo.se.crm.rc.model.BankTypes' AND CONFIGGROUP='AuditTrailPrimaryIdentifier' AND SUBSYSTEMINDEX=1;
-					DELETE FROM systemconfigurations WHERE  CONFIGKEY='com.alepo.se.crm.pc.model.TaxTypes' AND CONFIGGROUP='AuditTrailPrimaryIdentifier' AND SUBSYSTEMINDEX=1;
-					DELETE FROM systemconfigurations WHERE  CONFIGKEY='com.alepo.se.crm.pc.model.BillingPolicy' AND CONFIGGROUP='AuditTrailPrimaryIdentifier' AND SUBSYSTEMINDEX=1;
-					DELETE FROM systemconfigurations WHERE  CONFIGKEY='com.alepo.se.crm.subscriber.model.BankInstances' AND CONFIGGROUP='AuditTrailPrimaryIdentifier' AND SUBSYSTEMINDEX=1;
-					DELETE FROM systemconfigurations WHERE  CONFIGKEY='com.alepo.se.extension.model.RoleMapping' AND CONFIGGROUP='AuditTrailPrimaryIdentifier' AND SUBSYSTEMINDEX=1;
+					DELETE FROM systemconfigurations 
+					WHERE CONFIGKEY IN (
+						'com.alepo.se.crm.rc.model.BankTypes',
+						'com.alepo.se.crm.pc.model.TaxTypes',
+						'com.alepo.se.crm.pc.model.BillingPolicy',
+						'com.alepo.se.crm.subscriber.model.BankInstances',
+						'com.alepo.se.extension.model.RoleMapping'
+					) AND CONFIGGROUP='AuditTrailPrimaryIdentifier' AND SUBSYSTEMINDEX=1;
 				]]>
             </sql>
         </rollback>
