@@ -1,0 +1,21 @@
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.liferay.portal.kernel.exception.PortalException;
+
+try {	
+  DelegateContext ctx = new DelegateContext();
+  		SubscriberDetail subscriber = SubscriberDetailLocalServiceUtil
+					.getSubscriberDetail(Long.valueOf(resultMap.get("subscriberIndex")));
+  
+  	resultMap.put("firstname",subscriber.getFirstName());
+  	resultMap.put("lastname",subscriber.getLastName());
+	resultMap.put("currencySymbol",resultMap.get("currencySymbol"));
+  	resultMap.put("totalairtimeamount",resultMap.get("costTotal"));
+  	resultMap.put("email",subscriber.getEmail());
+  } catch (PortalException e) {
+	logger.error(e);
+}
