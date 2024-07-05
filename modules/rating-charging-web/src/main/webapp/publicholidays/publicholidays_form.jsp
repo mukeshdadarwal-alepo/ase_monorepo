@@ -89,7 +89,7 @@
                   <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
                 </button>
 			<% }else {%>
-				<alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-publicholidays-button" iconClass="fa-solid fa-pencil btn-icon"/>
+				<alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-publicholidays-button" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 			<%} %>
 				<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);">
                   <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>

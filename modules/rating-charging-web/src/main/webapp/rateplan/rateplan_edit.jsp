@@ -836,7 +836,7 @@
 				<alepo-core:submit id="update-button" onclick="return chkSelectedBanks();" languageKey="CLONE" iconClass="fa-solid fa-clone btn-icon" dependson="update"/>	
 				<alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="goRatePlanListPage()" />
 			<%}else{ %>
-				<alepo-core:submit id="update-button" onclick="return chkSelectedBanks();" languageKey="UPDATE" dependson="update" iconClass="fa-solid fa-pencil btn-icon" />
+				<alepo-core:submit id="update-button" onclick="return chkSelectedBanks();" languageKey="UPDATE" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon" />
 				<button type="button" id="clone-button" class="save-button" onclick="return modalPopup('<liferay-ui:message key="RATEPLAN_CLONE"/>','<%=cloneRatePlan%>', '450','400');"><i class="fa-regular fa-clone btn-icon"></i> <alepo-core:message key="CLONE" /></button>
 				<alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" onclick="goRatePlanListPage()" iconClass="fa-solid fa-xmark btn-outline-icon" />
 				</button>

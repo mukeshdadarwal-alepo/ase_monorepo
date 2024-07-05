@@ -217,7 +217,7 @@
 			<textarea id="policyModifiedScriptTextArea" name="policyModifiedScriptTextArea" cols="5" rows="2" class="focus" value=""></textarea>
 		</div>
 		<div class="float-right mr-3 dialogbutton mt-2">
-			<button type="button" class="update-button btn btn-outline-primary" id="update-button-script" onclick="closeDialog()"><i class="fa-solid fa-pencil btn-outline-icon"></i> <liferay-ui:message key="UPDATE"/></button>
+			<button type="button" class="update-button btn btn-outline-primary" id="update-button-script" onclick="closeDialog()"><i class="fa-solid fa-floppy-disk btn-outline-icon"></i> <liferay-ui:message key="UPDATE"/></button>
 			<button type="button" class="btn btn-outline-secondary" onclick="closeDialog()" id="cancel-button"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/></button>
 		</div>
 	</div>

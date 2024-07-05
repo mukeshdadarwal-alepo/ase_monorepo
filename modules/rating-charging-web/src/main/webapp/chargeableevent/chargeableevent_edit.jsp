@@ -176,7 +176,7 @@
 		<input type="hidden" name="<portlet:namespace/>command" value="1" />
 		</div>
 		<div class="actions alepo-card-footer p-3 mx-2">
-			<button type="submit" id="save-button"><i class="fa-solid fa-pencil btn-icon"></i> <liferay-ui:message key="UPDATE" />
+			<button type="submit" id="save-button"><i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE" />
 			</button>
 			<button type="button" id="cancel-button" onclick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
 			</button>
@@ -215,7 +215,7 @@
 				<textarea id="policyModifiedScriptTextArea" name="policyModifiedScriptTextArea" cols="5" rows="2" class="focus" value=""></textarea>
 			</div>
 			<div class="float-right mr-3 dialogbutton mt-2">
-				<button type="button" class="update-button btn btn-outline-primary" id="update-button-script" onclick="closeDialog()" dependson="update-button-script"><i class="fa-solid fa-pencil btn-outline-icon"></i> <liferay-ui:message key='UPDATE'/>
+				<button type="button" class="update-button btn btn-outline-primary" id="update-button-script" onclick="closeDialog()" dependson="update-button-script"><i class="fa-solid fa-floppy-disk btn-outline-icon"></i> <liferay-ui:message key='UPDATE'/>
 				</button>
 			    <button type="button" class="btn btn-outline-secondary" onclick="closeDialog()" id="cancel-button"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/></button>
 			</div>

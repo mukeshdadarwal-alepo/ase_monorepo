@@ -55,7 +55,7 @@
                     </button>
                 </c:if>
                 <c:if test="${recId != 0}">
-                    <alepo-core:submit id="update-button" languageKey="UPDATE" class="voiceRateUpdate" dependson="update-voiceratenames-button" iconClass="fa-solid fa-pencil btn-icon"/>
+                    <alepo-core:submit id="update-button" languageKey="UPDATE" class="voiceRateUpdate" dependson="update-voiceratenames-button" iconClass="fa-solid fa-floppy-disk btn-icon"/>
                     <button type="button" id="close" class="cancel-button" onclick="Liferay.Popup.close(this);" style="display:none;"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL" />
                     </button>
                 </c:if>
