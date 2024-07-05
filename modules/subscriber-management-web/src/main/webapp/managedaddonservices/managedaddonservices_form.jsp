@@ -82,7 +82,7 @@ function onSuccessExecute(data){
 	
 	<%@ include file="addonservices_content.jsp"%>
 	<div class="actions alepo-card-footer pt-2 mr-0 pr-0">
-		<button type="submit" id="savebutton" class="save-button"><i class="fa-solid fa-pencil btn-icon"></i> <liferay-ui:message key="UPDATE"/>
+		<button type="submit" id="savebutton" class="save-button"><i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/>
         </button>
         <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
         </button

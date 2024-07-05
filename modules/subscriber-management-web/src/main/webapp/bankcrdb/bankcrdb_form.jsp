@@ -203,7 +203,7 @@
                 </div>
             <div class="actions alepo-card-footer p-2 mx-2">
                 <button id="update-button" class="update-button" type="submit" onclick="return chkValidity()">
-					<i class="fa-solid fa-pencil btn-icon"></i> 
+					<i class="fa-solid fa-floppy-disk btn-icon"></i> 
 					<liferay-ui:message key="UPDATE" />
 				</button>
 				<button id="cancel-button" class="cancel-button" type="button" onclick="Liferay.Popup.close(this);">

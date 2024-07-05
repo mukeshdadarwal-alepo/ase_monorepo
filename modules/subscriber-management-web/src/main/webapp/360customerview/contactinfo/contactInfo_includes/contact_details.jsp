@@ -72,7 +72,7 @@
             <br/>  
             <%if(currentState != SubscriberState.FINALIZED){%>    
                 <button class="update-button" style="float: right;" type="button" onClick="validateAndPopup('contactdetails-fm','Update Contact Details', '<%=openPup.toString() %>',450,300);">
-                    <i class="fa-solid fa-pencil btn-icon"></i> 
+                    <i class="fa-solid fa-floppy-disk btn-icon"></i> 
                     <alepo-core:message key='UPDATE'/>
                 </button>
              <%}%>      
