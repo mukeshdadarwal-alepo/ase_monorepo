@@ -1685,7 +1685,7 @@
     <changeSet author='jitendra.jaware' id='03July2024_18:00:00_tag'>
         <tagDatabase tag='12.3.0_03July2024_18:00:00' />
     </changeSet>
-		<changeSet author='mayur.jaware' id='05July2024_15:00:00'>
+	<changeSet author='mayur.jaware' id='05July2024_15:00:00'>
         <comment>CRMUP-605 : Configuration added to maintain , for which tables it should fetched and reset in the actionlog table. </comment>
         <sql>
             <![CDATA[
