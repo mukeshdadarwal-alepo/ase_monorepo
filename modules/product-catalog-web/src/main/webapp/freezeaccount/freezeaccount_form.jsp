@@ -272,7 +272,7 @@
                         </button>
             		</c:when>
             		<c:otherwise>
-            			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="update" iconClass="fa-solid fa-pencil btn-icon" />
+            			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon" />
 					</c:otherwise>
             	</c:choose>
             	<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="goToListPage()" iconClass="fa-solid fa-xmark btn-outline-icon"/>

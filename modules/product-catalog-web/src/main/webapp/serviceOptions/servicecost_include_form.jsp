@@ -509,7 +509,7 @@ function renewalPointOnExpiresAfterCycles(){
           <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="Cancel" />
       </button>
    <%}else{ %>
-      <alepo-core:submit class="update-button" languageKey="UPDATE" onclick="return OptionvalidateFields();" iconClass="fa-solid fa-pencil btn-icon" dependson="updateServiceOptions"><alepo-core:message key="UPDATE" />
+      <alepo-core:submit class="update-button" languageKey="UPDATE" onclick="return OptionvalidateFields();" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="updateServiceOptions"><alepo-core:message key="UPDATE" />
       </alepo-core:submit>
       <button id="clone-button" class="save-button" type="button" onclick="return cloneServiceOptions('<liferay-ui:message key="SERVICE_OPTION_CLONE" />','<%=cloneServiceOption%>');">
           <i class="fa-solid fa-clone  btn-icon"></i> <alepo-core:message key="CLONE" />

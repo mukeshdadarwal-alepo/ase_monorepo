@@ -1357,7 +1357,7 @@ function renderStringUrl(){
                    <alepo-core:button id="cancel-button" onclick="renderStringUrl();" languageKey="Cancel" dependson="cancel" iconClass="fa-solid fa-xmark btn-outline-icon" />
                 </c:when>
                 <c:when test="${param.CMD == 'edit'}">
-                    <alepo-core:submit id="update-button" onClick="return validateTitles()" languageKey="UPDATE" dependson="update" iconClass="fa-solid fa-pencil btn-icon" />
+                    <alepo-core:submit id="update-button" onClick="return validateTitles()" languageKey="UPDATE" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon" />
                     <button type="reset" name="reset-button" id="reset-button">
                       <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
                     </button>

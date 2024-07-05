@@ -470,7 +470,7 @@ var cashBackEle;
 				<%
 					} else {
 				%>
-				<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' onclick="return validate();" dependson="update" iconClass="fa-solid fa-pencil btn-icon"/>
+				<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' onclick="return validate();" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 				<%
 					}
 				%>
