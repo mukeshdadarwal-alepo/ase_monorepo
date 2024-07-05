@@ -343,7 +343,7 @@
                                 <alepo-core:div class="row" dependson="tags">
                                     <div class="scrollContainer">
                                         <div class="tagContainer">
-                                            <div id="myTags" class=" mt-1 simple-tags autocomplete" ></div>
+                                            <div id="myTags" class=" mt-1 mb-1 simple-tags autocomplete" ></div>
                                         </div>
                                     </div>
                                     <input type="hidden" id="tags" name="tags" value=""/>
