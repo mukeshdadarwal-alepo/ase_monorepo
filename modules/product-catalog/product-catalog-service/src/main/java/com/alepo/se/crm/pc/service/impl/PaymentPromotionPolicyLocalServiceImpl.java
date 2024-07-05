@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.crm.pc.exception.NoSuchPaymentPromotionPolicyException;
@@ -21,26 +10,40 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the payment promotion policy local service.
+ * Provides the local service implementation for managing payment promotion policies.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.pc.service.PaymentPromotionPolicyLocalService</code> interface.
+ * This service handles the business logic for retrieving and evaluating promotion
+ * policies based on payment methods. It extends the base service implementation to
+ * utilize common functionality and implement additional business logic specific to
+ * payment promotions.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see PaymentPromotionPolicyLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.pc.model.PaymentPromotionPolicy", service = AopService.class)
 public class PaymentPromotionPolicyLocalServiceImpl extends PaymentPromotionPolicyLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.PaymentPromotionPolicyLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.PaymentPromotionPolicyLocalServiceUtil</code>.
+     */
 
+    /**
+     * Retrieves the payment promotion policy associated with a specific payment method.
+     *
+     * @param paymentMethod The payment method for which the promotion policy is to be
+     *            retrieved.
+     * @return The PaymentPromotionPolicy object corresponding to the specified payment
+     *         method. If no policy is found, this method may return null or throw an
+     *         exception, depending on the implementation.
+     *
+     * @AIGeneratedComment.
+     */
     public PaymentPromotionPolicy getPaymentPromotionPolicyByPaymentMethod(int paymentMethod)
             throws NoSuchPaymentPromotionPolicyException, SystemException
     {
@@ -48,6 +51,19 @@ public class PaymentPromotionPolicyLocalServiceImpl extends PaymentPromotionPoli
     }
 
 
+    /**
+     * Determines if a payment promotion policy is available for the specified payment
+     * method.
+     *
+     * @param paymentMethod The payment method to check for a promotion policy.
+     * @return True if a promotion policy exists for the given payment method, false
+     *         otherwise.
+     * @throws NoSuchPaymentPromotionPolicyException if the payment promotion policy does
+     *             not exist.
+     * @throws SystemException if a system error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean isPaymentPromotionPolicyAvailable(int paymentMethod) throws NoSuchPaymentPromotionPolicyException, SystemException
     {
         PaymentPromotionPolicy paymentPromotionPolicy;

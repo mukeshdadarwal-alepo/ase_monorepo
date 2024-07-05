@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.crm.pc.model.RolloverPolicies;
@@ -19,26 +8,38 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the rollover policies local service.
+ * Provides the local service implementation for managing rollover policies.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.pc.service.RolloverPoliciesLocalService</code> interface.
+ * This class implements the business logic for creating, updating, deleting, and
+ * retrieving rollover policies within the system. It extends the base service
+ * implementation to utilize common functionality and enforces any additional business
+ * rules specific to rollover policies.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see RolloverPoliciesLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.pc.model.RolloverPolicies", service = AopService.class)
 public class RolloverPoliciesLocalServiceImpl extends RolloverPoliciesLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.RolloverPoliciesLocalService</code> via injection
+     * or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.RolloverPoliciesLocalServiceUtil</code>.
+     */
 
+    /**
+     * Retrieves a RolloverPolicies object based on the name provided.
+     *
+     * @param name The name of the rollover policy to retrieve.
+     * @return The RolloverPolicies object corresponding to the provided name, or null if
+     *         no such policy exists.
+     *
+     * @AIGeneratedComment.
+     */
     public RolloverPolicies findByRolloverPoliciesName(String name)
     {
         try

@@ -19,16 +19,46 @@ import com.liferay.portal.kernel.exception.SystemException;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The CloneServiceOptionProcessor class is responsible for processing service option
+ * cloning requests.
+ *
+ * This class extends RequestProcessorAbstract and is designed to handle the specific
+ * logic required to clone service options within the system, ensuring that all necessary
+ * checks and operations are performed.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class CloneServiceOptionProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for CloneServiceOptionProcessor. Initializes the processor and throws
+     * an AlepoCustomException if initialization fails.
+     *
+     * @throws AlepoCustomException If an error occurs during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public CloneServiceOptionProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request encapsulated in the DelegateContext. This method
+     * handles the specific business logic associated with the request and returns an
+     * appropriate response.
+     *
+     * @param ctx The context of the delegate request containing necessary data.
+     * @return The response after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -69,6 +99,17 @@ public class CloneServiceOptionProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Checks for the existence of a service option name in the system to prevent
+     * duplicates. If a duplicate is found, it throws an AlepoCustomException.
+     *
+     * @param newServiceOptionName The name of the new service option to check for
+     *            duplicates.
+     * @throws SystemException If there is a system-level error during the check.
+     * @throws AlepoCustomException If a duplicate service option name is found.
+     *
+     * @AIGeneratedComment.
+     */
     protected void checkForDublicateServiceOptionName(String newServiceOptionName) throws SystemException, AlepoCustomException
     {
         try

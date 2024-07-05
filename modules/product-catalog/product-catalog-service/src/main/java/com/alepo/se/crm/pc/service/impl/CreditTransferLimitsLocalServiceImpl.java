@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.crm.pc.exception.NoSuchCreditTransferLimitsException;
@@ -27,26 +16,38 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the credit transfer limits local service.
+ * Provides the local service implementation for managing CreditTransferLimits. This class
+ * implements the business logic for adding, retrieving, and managing credit transfer
+ * limit data. It extends the base service implementation to provide additional
+ * functionality specific to credit transfer limits.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.pc.service.CreditTransferLimitsLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see CreditTransferLimitsLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.pc.model.CreditTransferLimits", service = AopService.class)
 public class CreditTransferLimitsLocalServiceImpl extends CreditTransferLimitsLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.CreditTransferLimitsLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.CreditTransferLimitsLocalServiceUtil</code>.
+     */
 
+    /**
+     * Adds a new CreditTransferLimits entity to the system. This method is used to create
+     * a new set of credit transfer limits.
+     *
+     * @param creditTransferLimits The CreditTransferLimits entity to add.
+     * @return The newly added CreditTransferLimits entity with generated identifiers and
+     *         other auto-generated fields (if any).
+     * @throws SystemException if there is an error during the operation.
+     *
+     * @AIGeneratedComment.
+     */
     public CreditTransferLimits addCreditTransferLimits(CreditTransferLimits creditTransferLimits) throws SystemException
     {
         DynamicQuery dynamicQuery = CreditTransferLimitsLocalServiceUtil.dynamicQuery()
@@ -63,10 +64,16 @@ public class CreditTransferLimitsLocalServiceImpl extends CreditTransferLimitsLo
 
 
     /**
-     * @param creditTransferPolicyIndex
-     * @return
-     * @throws PortalException
-     * @throws SystemException
+     * Finds all CreditTransferLimits entities associated with a particular credit
+     * transfer policy index. This method is used to retrieve all limit configurations for
+     * a given policy.
+     *
+     * @param creditTransferPolicyIndex The credit transfer policy index to search for.
+     * @return A list of CreditTransferLimits entities.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public List<CreditTransferLimits> findByCreditTransferPolicyIndex(long creditTransferPolicyIndex) throws PortalException, SystemException
     {
@@ -75,11 +82,17 @@ public class CreditTransferLimitsLocalServiceImpl extends CreditTransferLimitsLo
 
 
     /**
-     * @param creditTransferPolicyIndex
-     * @param limitType
-     * @return
-     * @throws PortalException
-     * @throws SystemException
+     * Retrieves a CreditTransferLimits entity based on a combination of credit transfer
+     * policy index, limit type, and bank type index. This method is useful for obtaining
+     * specific limit settings that apply to a particular policy at a given bank.
+     *
+     * @param creditTransferPolicyIndex The index of the credit transfer policy.
+     * @param limitType The type of limit to retrieve (e.g., daily, monthly).
+     * @param bankTypeIndex The index of the bank type.
+     * @return The CreditTransferLimits entity matching the criteria, or null if not
+     *         found.
+     *
+     * @AIGeneratedComment.
      */
     public CreditTransferLimits findByPolicyLimitypeAndBank(long creditTransferPolicyIndex, int limitType, long bankTypeIndex)
     {

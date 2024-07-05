@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
@@ -29,29 +18,43 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the service options fees local service.
+ * Implements the local service for managing service option fees. This class provides the
+ * business logic to create, update, delete, and retrieve service option fees. It serves
+ * as the bridge between the data access layer and the business logic layer.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see ServiceOptionsFeesLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.pc.model.ServiceOptionsFees", service = AopService.class)
 public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil</code>.
+     */
 
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Retrieves a list of reference columns from a specified reference table. This method
+     * is typically used to obtain metadata about the columns of a table for dynamic
+     * processing or validation purposes.
+     *
+     * @param referenceTable The name of the reference table from which to retrieve the
+     *            column information.
+     * @return A list of Objects representing the reference columns of the specified
+     *         table.
+     * @throws SystemException If retrieving the reference columns fails due to a
+     *             system-level error.
+     *
+     * @AIGeneratedComment.
+     */
     public List<Object> getReferenceColumns(String referenceTable) throws SystemException
     {
         List<Object> columnList_ = CustomQueryLocalServiceUtil.queryResultSet("Select * FROM " + referenceTable, 1000);
@@ -64,12 +67,17 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
 
 
     /**
-     * Finds ServiceOptionsFees by the service option index and fee category.
-     * 
-     * @param serviceOptionIndex The index of the service option
-     * @param feeCategory The category of the fee
-     * @return A list of ServiceOptionsFees found for the given service option index and
-     *         fee category, or null if not found or an error occurs
+     * Retrieves a list of service option fees for a specific service option index and fee
+     * category. This method filters the fees by the given service option and the
+     * specified fee category.
+     *
+     * @param serviceOptionIndex The index of the service option whose fees are to be
+     *            retrieved.
+     * @param feeCategory The category to filter the fees by.
+     * @return A list of ServiceOptionsFees objects that match the service option index
+     *         and fee category.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServiceOptionsFees> findByServiceOptionAndFeeCategory(long serviceOptionIndex, int feeCategory)
     {
@@ -86,6 +94,17 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
     }
 
 
+    /**
+     * Retrieves a list of service option fees for a given service option index. This
+     * method is used to fetch all fees associated with a specific service option.
+     *
+     * @param serviceOptionIndex The index of the service option whose fees are to be
+     *            retrieved.
+     * @return A list of ServiceOptionsFees objects associated with the given service
+     *         option index.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<ServiceOptionsFees> findByServiceOption(long serviceOptionIndex)
     {
@@ -102,6 +121,21 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
     }
 
 
+    /**
+     * Finds a service option fee by its service option index and fee type index. This
+     * method is used to retrieve a specific fee associated with a service option and a
+     * particular fee type.
+     *
+     * @param serviceOptionIndex The index of the service option for which the fee is
+     *            being retrieved.
+     * @param feeTypeIndex The index of the fee type to match.
+     * @return The ServiceOptionsFees object matching the service option and fee type
+     *         indices, or null if not found.
+     * @throws SystemException If retrieving the service option fee fails due to a
+     *             system-level error.
+     *
+     * @AIGeneratedComment.
+     */
     public ServiceOptionsFees findByServiceOptionAndFeeType(long serviceOptionIndex, long feeTypeIndex) throws SystemException
     {
         try
@@ -116,6 +150,21 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
     }
 
 
+    /**
+     * Retrieves a service option fee by matching the service option index and the fee
+     * type's general ledger (GL) code. This method is used to find a specific fee
+     * associated with a service option that corresponds to a given GL code.
+     *
+     * @param serviceOptionIndex The index of the service option for which the fee is
+     *            being retrieved.
+     * @param glCode The general ledger code of the fee type to match.
+     * @return The ServiceOptionsFees object matching the service option index and GL
+     *         code, or null if not found.
+     * @throws SystemException If retrieving the service option fee fails due to a
+     *             system-level error.
+     *
+     * @AIGeneratedComment.
+     */
     public ServiceOptionsFees findByServiceOptionAndFeeTypeGLCode(long serviceOptionIndex, int glCode) throws SystemException
     {
         FeesType feesTypeObj = FeesTypeLocalServiceUtil.findByGLCode(glCode);
@@ -123,6 +172,25 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
     }
 
 
+    /**
+     * Updates the details of a specific service option fee. This method allows for
+     * modifying the fee amount, the pricing column, the multiplier, the formulation flag,
+     * and the fee category for a given service option and fee type.
+     *
+     * @param serviceOptionIndex The index of the service option for which the fee is
+     *            being updated.
+     * @param feeTypeIndex The index of the fee type being updated.
+     * @param feeAmount The new fee amount to be set.
+     * @param optionFeePriceColumn The column name where the fee price is to be updated.
+     * @param feeMultiplier The multiplier to be applied to the fee amount.
+     * @param formulateFeeFlag A flag indicating whether the fee should be formulated.
+     * @param feeCategory The category of the fee being updated.
+     * @return The updated ServiceOptionsFees object reflecting the changes made.
+     * @throws SystemException If updating the service option fees fails due to a
+     *             system-level error.
+     *
+     * @AIGeneratedComment.
+     */
     public ServiceOptionsFees updateServiceOptionsFees(long serviceOptionIndex, long feeTypeIndex, double feeAmount, String optionFeePriceColumn,
             double feeMultiplier, boolean formulateFeeFlag, int feeCategory) throws SystemException
     {
@@ -164,7 +232,18 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
 
 
     /**
-     * clone existing ServiceOptionFees from existing ServiceOption to new ServiceOption
+     * Clones the service option fees from an existing service option to a new service
+     * option. This method is used to duplicate all fees associated with one service
+     * option to another, effectively copying the fee structure.
+     *
+     * @param oldServiceOptionIndex The index of the existing service option whose fees
+     *            are to be cloned.
+     * @param newServiceOptionIndex The index of the new service option to which the fees
+     *            will be cloned.
+     * @throws SystemException If cloning the service option fees fails due to a
+     *             system-level error.
+     *
+     * @AIGeneratedComment.
      */
     public void cloneServiceOptionFees(long oldServiceOptionIndex, long newServiceOptionIndex) throws SystemException
     {

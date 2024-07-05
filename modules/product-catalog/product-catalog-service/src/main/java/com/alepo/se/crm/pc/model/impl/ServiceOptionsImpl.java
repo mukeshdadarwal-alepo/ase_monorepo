@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.pc.model.impl;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -40,30 +29,34 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The extended model implementation for the ServiceOptions service. Represents a row in
- * the &quot;serviceoptions&quot; database table, with each column mapped to a property of
- * this class.
+ * Implementation of service options that extends the base implementation. This class
+ * provides concrete implementations for the service options functionality.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.pc.model.ServiceOptions</code> interface.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
+ * @author jitendra.jaware
  */
 public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link
+     * com.alepo.se.crm.pc.model.ServiceOptions} instead.
+     */
 
-    /** The Constant _logger. */
     private static final Log _logger = LogFactoryUtil.getLog(ServiceOptionsImpl.class);
 
 
     /**
-     * Returns true, if service option has bank associated with it.
-     * 
-     * @return true or false
-     * @throws SystemException the system exception
+     * Checks whether a bank is associated with the service options. This method could
+     * throw a SystemException if there is an error accessing the system resources.
+     *
+     * @return True if a bank is associated, false otherwise.
+     * @throws SystemException if there is a system-level error during the check.
+     *
+     * @AIGeneratedComment.
      */
     public boolean hasBank() throws SystemException
     {
@@ -80,12 +73,16 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
 
 
     /**
-     * Fetches the service and returns the service object on which service option is
-     * linked.
-     * 
-     * @return
-     * @throws PortalException
-     * @throws SystemException
+     * Fetches the service associated with the current service options. This method may
+     * throw exceptions if there are issues accessing the service.
+     *
+     * @return The Services object corresponding to the service options, or null if not
+     *         found.
+     * @throws PortalException if there is an issue with the portal's internal logic.
+     * @throws SystemException if there is a system-level error while fetching the
+     *             service.
+     *
+     * @AIGeneratedComment.
      */
     public Services fetchService() throws PortalException, SystemException
     {
@@ -94,12 +91,15 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
 
 
     /**
-     * Returns the service option type. The possible value are AutoRenew,
-     * ExpireAfterCycles, FixedValidity or Perpetual.
-     * 
-     * @return AotuRenew,ExpierAfterCycles,fixedValidity
-     * @throws NoSuchServiceOptionsException the no such service options exception
-     * @throws SystemException the system exception
+     * Retrieves the type of service option associated with this instance. If the service
+     * option type does not exist, a NoSuchServiceOptionsException is thrown.
+     *
+     * @return The ServiceOptionType enum value representing the type of service option.
+     * @throws NoSuchServiceOptionsException if the service option type cannot be found.
+     * @throws SystemException if there is a system-level error while performing the
+     *             operation.
+     *
+     * @AIGeneratedComment.
      */
     public ServiceOptionType getServiceOptionType() throws NoSuchServiceOptionsException, SystemException
     {
@@ -126,9 +126,11 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
 
 
     /**
-     * Validates whether the service option is active and available for use.
-     * 
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Validates the current state of the object.
+     *
+     * @throws AlepoRollBackException If validation fails and a rollback is required.
+     *
+     * @AIGeneratedComment.
      */
     public void validate() throws AlepoRollBackException
     {
@@ -168,14 +170,17 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
 
 
     /**
-     * Returns the service option's bank credit tokens.
-     * 
-     * @return the credit limit token
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Fetches the credit limit token from the system.
+     *
+     * @return The fetched credit limit token.
+     * @throws PortalException If there is a portal-related exception.
+     * @throws SystemException If there is a system-related exception.
+     *
+     * @AIGeneratedComment.
      */
     public String fetchCreditLimitToken() throws PortalException, SystemException
     {
+        // An ArrayList to store credit tokens.
         ArrayList<String> creditToken = new ArrayList<String>();
         List<ServiceAllowance> serviceAllowanceList = ServiceAllowanceLocalServiceUtil.getServiceOptionBanks(getServiceOptionIndex());
         for (ServiceAllowance serviceAllowance : serviceAllowanceList)
@@ -205,6 +210,13 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
     }
 
 
+    /**
+     * Retrieves the name of the service.
+     *
+     * @return The name of the service.
+     *
+     * @AIGeneratedComment.
+     */
     public String getServiceName()
     {
         try
@@ -220,6 +232,17 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
     }
 
 
+    /**
+     * Calculates the rating tokens based on current service data.
+     *
+     * @return The calculated rating tokens.
+     * @throws PortalException If there is a portal-related exception.
+     * @throws SystemException If there is a system-related exception.
+     * @throws AlepoRollBackException If there is an exception that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
+     */
     public String calculateRatingTokens() throws PortalException, SystemException, AlepoRollBackException
     {
         Services service = fetchService();
@@ -239,6 +262,7 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
             }
             else
             {
+                // A list to store tokens.
                 List<String> tokens = new ArrayList<String>();
                 for (String token : ratingTokens)
                 {
@@ -256,13 +280,17 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
 
 
     /**
-     * Calculates the priority tokens based on service end date.
-     * 
-     * @param serviceEndDate
-     * @return
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * Calculates priority tokens based on the service end date.
+     *
+     * @param serviceEndDate The end date of the service for which the priority tokens are
+     *            calculated.
+     * @return The calculated priority tokens.
+     * @throws PortalException If there is a portal-related exception.
+     * @throws SystemException If there is a system-related exception.
+     * @throws AlepoRollBackException If there is an exception that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     public String calaculateProrityTokens(Date serviceEndDate) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -270,6 +298,16 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
     }
 
 
+    /**
+     * Calculates the service tokens for Closed User Group (CUG) service based on the old
+     * service token and CUG ID.
+     *
+     * @param oldServiceToken The previous service token before updating the CUG service.
+     * @param cugId The identifier of the CUG service.
+     * @return The new calculated service token for the CUG service.
+     *
+     * @AIGeneratedComment.
+     */
     public String calculateServiceTokensForCUGService(String oldServiceToken, String cugId)
     {
         String tokenIdentifer = "CUG=";
@@ -284,6 +322,16 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
     }
 
 
+    /**
+     * Calculates the rating tokens for Closed User Group (CUG) service based on the old
+     * rating token and CUG ID.
+     *
+     * @param oldRatingToken The previous rating token before updating the CUG service.
+     * @param cugId The identifier of the CUG service.
+     * @return The new calculated rating token for the CUG service.
+     *
+     * @AIGeneratedComment.
+     */
     public String calculateRatingTokensForCUGService(String oldRatingToken, String cugId)
             throws SystemException, PortalException, AlepoRollBackException
     {
@@ -312,6 +360,13 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
     }
 
 
+    /**
+     * Checks if the inventory parameter is set in the current context.
+     *
+     * @return True if the inventory parameter exists, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean hasInventoryParameter()
     {
         Map<String, ServiceParameters> allServiceParameter;

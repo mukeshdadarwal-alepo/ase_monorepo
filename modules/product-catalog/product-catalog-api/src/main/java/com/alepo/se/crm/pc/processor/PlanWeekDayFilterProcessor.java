@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.pc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -15,17 +12,25 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class PlanWeekDayFilterProcessor extends a request processor to filter the plans
- * based on weekdays.
+ * The PlanWeekDayFilterProcessor class extends the functionality of
+ * RequestProcessorAbstract. It provides specific implementations for filtering requests
+ * based on the plan and the day of the week.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class PlanWeekDayFilterProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new plan week day filter processor.
+     * Constructor for PlanWeekDayFilterProcessor. Initializes a new instance of the
+     * processor and may throw an exception if initialization fails.
      *
-     * @throws AlepoCustomException the alepo custom exception
+     * @throws AlepoCustomException If there is an error during processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public PlanWeekDayFilterProcessor() throws AlepoCustomException
     {
@@ -33,12 +38,15 @@ public class PlanWeekDayFilterProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response. This method orchestrates the
+     * handling of a request within the delegate context.
+     *
+     * @param ctx The delegate context containing request data.
+     * @return A DelegateResponse object encapsulating the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -53,9 +61,11 @@ public class PlanWeekDayFilterProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Returns the week.
+     * Retrieves the current week of the year.
      *
-     * @return the week
+     * @return The week number within the current year.
+     *
+     * @AIGeneratedComment.
      */
     private int getWeek()
     {

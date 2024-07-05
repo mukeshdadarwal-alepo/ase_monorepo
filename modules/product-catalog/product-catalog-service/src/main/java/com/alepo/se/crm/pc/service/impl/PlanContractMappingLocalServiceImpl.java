@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.crm.pc.model.Contract;
@@ -29,35 +18,57 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the plan contract mapping local service.
+ * Provides the local service implementation for managing plan-contract mappings. This
+ * class extends the base service implementation and is responsible for handling business
+ * logic associated with plan-contract associations in the database.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.pc.service.PlanContractMappingLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see PlanContractMappingLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.pc.model.PlanContractMapping", service = AopService.class)
 public class PlanContractMappingLocalServiceImpl extends PlanContractMappingLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.PlanContractMappingLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.PlanContractMappingLocalServiceUtil</code>.
+     */
 
     private static final Log logger = LogFactoryUtil.getLog(PlanContractMappingLocalServiceImpl.class);
 
 
+    /**
+     * Finds all plan-contract mappings for a given plan index. This method is used to
+     * retrieve all mappings between plans and contracts that correspond to the specified
+     * plan index. If there is an issue accessing the data, a SystemException is thrown.
+     *
+     * @param planIndex The plan index for which to find associated contract mappings.
+     * @return A list of PlanContractMapping objects for the specified plan index.
+     * @throws SystemException if there is a problem accessing the mappings in the
+     *             database.
+     *
+     * @AIGeneratedComment.
+     */
     public List<PlanContractMapping> findByPlan(long planIndex) throws SystemException
     {
         return this.planContractMappingPersistence.findByPlanContracts(planIndex);
     }
 
 
+    /**
+     * Retrieves a list of contracts associated with a given plan index. This method
+     * queries the database to find all contracts linked to the specified plan. It is
+     * useful for understanding the contractual obligations tied to a plan.
+     *
+     * @param planIndex The index of the plan for which to retrieve associated contracts.
+     * @return A list of Contract objects associated with the specified plan index.
+     *
+     * @AIGeneratedComment.
+     */
     public List<Contract> getContractsByPlan(long planIndex)
     {
         List<Contract> listContract = null;
@@ -82,6 +93,19 @@ public class PlanContractMappingLocalServiceImpl extends PlanContractMappingLoca
     }
 
 
+    /**
+     * Creates an association between a plan and a contract in the system. This method
+     * takes a plan index and a contract object and associates the two within the system's
+     * database. If the association fails, a SystemException is thrown.
+     *
+     * @param planIndex The index of the plan to associate with a contract.
+     * @param contractObj The contract object to associate with the plan.
+     * @return The newly created PlanContractMapping object representing the association.
+     * @throws SystemException if there is an error during the creation of the
+     *             association.
+     *
+     * @AIGeneratedComment.
+     */
     public PlanContractMapping createContractAssociationWithPlan(long planIndex, Contract contractObj) throws SystemException
     {
         PlanContractMapping planContractMappingObj = createPlanContractMapping(

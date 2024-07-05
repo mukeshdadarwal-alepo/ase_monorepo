@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.pc.model.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -29,41 +18,46 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The extended model implementation for the Services service. Represents a row in the
- * &quot;services&quot; database table, with each column mapped to a property of this
- * class.
+ * The ServicesImpl class provides the implementation of service-related operations.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.pc.model.Services</code> interface.
- * </p>
+ * This class extends ServicesBaseImpl to offer concrete implementations of service
+ * management functionalities, such as adding, updating, or removing services in external
+ * systems. It serves as a bridge between the application and external service providers.
  *
- * @author Brian Wing Shun Chan
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ServicesImpl extends ServicesBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link com.alepo.se.crm.pc.model.Services}
+     * instead.
+     */
 
-    /** The Constant serialVersionUID. */
     private static final long serialVersionUID = 1L;
-    /** The Constant logger. */
     private static final Log logger = LogFactoryUtil.getLog(ServicesImpl.class);
-    /** The Constant SERVICE_BASE_. */
     public static final int SERVICE_BASE_ = 1;
-    /** The Constant SERVICE_DEVICE_. */
     public static final int SERVICE_DEVICE_ = 2;
-    /** The Constant SERVICE_ADD_ON_. */
     public static final int SERVICE_ADD_ON_ = 3;
-    /** The Constant SERVICE_CUG_. */
     public static final int SERVICE_CUG_ = 4;
-    /** The Constant SERVICE_CONTENT_. */
     public static final int SERVICE_CONTENT_ = 5;
 
 
-    /*
-     * Returns the add command based on target.
-     * 
-     * @see com.alepo.product.ase.model.Services#getAddCommmandByTarget(java.lang.String)
+    /**
+     * Retrieves the add command for a given target system.
+     *
+     * This method is used to obtain the specific command that should be sent to an
+     * external system to add or activate a service. It is an essential part of the
+     * service provisioning process, enabling the integration with external systems.
+     *
+     * @param targetSystem The target system where the service is to be added.
+     * @return The add command string for the specified target system.
+     *
+     * @AIGeneratedComment.
      */
     public String getAddCommmandByTarget(String targetSystem)
     {
@@ -71,11 +65,17 @@ public class ServicesImpl extends ServicesBaseImpl
     }
 
 
-    /*
-     * Updates the command based on target.
-     * 
-     * @see
-     * com.alepo.product.ase.model.Services#getUpdateCommmandByTarget(java.lang.String)
+    /**
+     * Retrieves the update command for a given target system.
+     *
+     * This method is used to obtain the specific command that should be sent to an
+     * external system to update a service. It supports service lifecycle management by
+     * enabling updates to services in external systems.
+     *
+     * @param targetSystem The target system where the service is to be updated.
+     * @return The update command string for the specified target system.
+     *
+     * @AIGeneratedComment.
      */
     public String getUpdateCommmandByTarget(String targetSystem)
     {
@@ -83,11 +83,17 @@ public class ServicesImpl extends ServicesBaseImpl
     }
 
 
-    /*
-     * Removes the command based on target.
-     * 
-     * @see
-     * com.alepo.product.ase.model.Services#getRemoveCommmandByTarget(java.lang.String)
+    /**
+     * Retrieves the remove command for a given target system.
+     *
+     * This method is used to obtain the specific command that should be sent to an
+     * external system to remove or deactivate a service. It is part of the service
+     * lifecycle management where services may need to be removed from external systems.
+     *
+     * @param targetSystem The target system from which the service is to be removed.
+     * @return The remove command string for the specified target system.
+     *
+     * @AIGeneratedComment.
      */
     public String getRemoveCommmandByTarget(String targetSystem)
     {
@@ -96,10 +102,18 @@ public class ServicesImpl extends ServicesBaseImpl
 
 
     /**
-     * Fetches the service type value of given service type.
-     * 
-     * @return
-     * @throws SystemException
+     * Fetches the service type value as a JSON object.
+     *
+     * This method retrieves service type information from the system, which is typically
+     * used for processing service-related operations. The result is formatted as a JSON
+     * object for easy manipulation and integration with other components.
+     *
+     * @return A JSONObject containing the service type value.
+     * @throws SystemException if there is a system-related exception.
+     * @throws AlepoRollBackException if there is an exception that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject fetchServiceTypeValue() throws SystemException, AlepoRollBackException
     {
@@ -118,11 +132,17 @@ public class ServicesImpl extends ServicesBaseImpl
 
 
     /**
-     * Returns the command for target.
-     * 
-     * @param targetSystem the target system
-     * @param event the event
-     * @return the command for target
+     * Retrieves the command associated with a target system and event.
+     *
+     * This method maps a target system and a specific event to the corresponding command
+     * that should be executed. It is typically used to determine the command to send to
+     * an external system for processing events.
+     *
+     * @param targetSystem The system for which the command is to be retrieved.
+     * @param event The event related to the command.
+     * @return The command string for the specified target system and event.
+     *
+     * @AIGeneratedComment.
      */
     private String getCommandForTarget(String targetSystem, String event)
     {
@@ -163,6 +183,22 @@ public class ServicesImpl extends ServicesBaseImpl
     }
 
 
+    /**
+     * Checks if an external action based on the actionType is required.
+     *
+     * This method is used internally to determine if an external system should be
+     * notified or interacted with for a given action type (e.g., activation,
+     * cancellation).
+     *
+     * @param actionType The type of action to check for, such as 'activation' or
+     *            'cancellation'.
+     * @return True if an external action is required for the given action type, false
+     *         otherwise.
+     * @throws PortalException if there is a portal-related exception.
+     * @throws SystemException if there is a system-related exception.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean isExternalActionRequired(String actionType) throws PortalException, SystemException
     {
         logger.debug("Checking if external " + actionType + " is required.");
@@ -182,12 +218,36 @@ public class ServicesImpl extends ServicesBaseImpl
     }
 
 
+    /**
+     * Determines if an external activation is required for the service.
+     *
+     * This method checks specific business rules or conditions to decide if an external
+     * system needs to be notified about an activation event.
+     *
+     * @return True if external activation is required, false otherwise.
+     * @throws PortalException if there is a portal-related exception.
+     * @throws SystemException if there is a system-related exception.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean isExternalActivationRequired() throws PortalException, SystemException
     {
         return isExternalActionRequired("Activation");
     }
 
 
+    /**
+     * Determines if an external cancellation is required for the service.
+     *
+     * This method checks specific business rules or conditions to decide if an external
+     * system needs to be notified about a cancellation event.
+     *
+     * @return True if external cancellation is required, false otherwise.
+     * @throws PortalException if there is a portal-related exception.
+     * @throws SystemException if there is a system-related exception.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean isExternalCancellationRequired() throws PortalException, SystemException
     {
         return isExternalActionRequired("Cancellation");

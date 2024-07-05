@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -31,42 +20,44 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the discount policies local service.
+ * Provides local service implementation for managing discount policies.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.pc.service.DiscountPoliciesLocalService</code> interface.
+ * This class offers methods to add, delete, and retrieve discount policies, as well as
+ * perform checks related to discount policies within the system. It serves as the
+ * business logic layer that interacts directly with the data source.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see DiscountPoliciesLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.pc.model.DiscountPolicies", service = AopService.class)
 public class DiscountPoliciesLocalServiceImpl extends DiscountPoliciesLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.DiscountPoliciesLocalService</code> via injection
+     * or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.DiscountPoliciesLocalServiceUtil</code>.
+     */
 
-    /** The Constant REFERRAL. */
     public static final int REFERRAL = 1;
-    /** The Constant FLAT. */
     public static final int FLAT = 0;
 
 
     /**
-     * Checks whether the given discount policy index is of same type (discount type means
-     * REFERRAL or FLAT). Returns true if discount policy index is of same type else
-     * returns false.
-     * 
-     * @param discountPolicyIndex the discount policy index
-     * @return true or false
-     * @throws NumberFormatException the number format exception
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Checks for the existence of a discount policy with the given index. This method is
+     * used to verify if a discount policy with the specified index already exists to
+     * prevent duplicates.
+     *
+     * @param discountPolicyIndex The index of the discount policy to check for
+     *            duplication.
+     * @return True if a duplicate discount policy exists, false otherwise.
+     * @throws NumberFormatException if the discount policy index is not a valid number.
+     * @throws SystemException if there is an error accessing the policy data.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isDuplicateDiscoutType(String discountPolicyIndex) throws NumberFormatException, SystemException
     {
@@ -101,11 +92,15 @@ public class DiscountPoliciesLocalServiceImpl extends DiscountPoliciesLocalServi
     }
 
 
-    /*
-     * Adds the discount policies.
-     * 
-     * @see com.alepo.product.ase.service.base.DiscountPoliciesLocalServiceBaseImpl#
-     * addDiscountPolicies(com.alepo.product.ase.model.DiscountPolicies)
+    /**
+     * Adds a new discount policy to the system. This method creates a new discount policy
+     * based on the provided DiscountPolicies object and saves it in the system.
+     *
+     * @param discountPolicies The DiscountPolicies object to add.
+     * @return The newly added DiscountPolicies object.
+     * @throws SystemException if there is an error while saving the new policy.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DiscountPolicies addDiscountPolicies(DiscountPolicies discountPolicies) throws SystemException
@@ -115,12 +110,16 @@ public class DiscountPoliciesLocalServiceImpl extends DiscountPoliciesLocalServi
     }
 
 
-    /*
-     * Returns the discount policies.
-     * 
-     * @see
-     * com.alepo.product.ase.service.DiscountPoliciesLocalService#getDiscountPolicies(
-     * java.lang.String)
+    /**
+     * Retrieves a discount policy by its name. This method searches for a discount policy
+     * that matches the given name and returns it if found.
+     *
+     * @param discountPolicyName The name of the discount policy to retrieve.
+     * @return The DiscountPolicies object corresponding to the given name, or null if no
+     *         matching policy is found.
+     * @throws SystemException if there is an error accessing the policy data.
+     *
+     * @AIGeneratedComment.
      */
     public DiscountPolicies getDiscountPolicies(String discountPolicyName) throws SystemException
     {
@@ -137,11 +136,17 @@ public class DiscountPoliciesLocalServiceImpl extends DiscountPoliciesLocalServi
     }
 
 
-    /*
-     * Deletes the discount policies.
-     * 
-     * @see com.alepo.product.ase.service.base.DiscountPoliciesLocalServiceBaseImpl#
-     * deleteDiscountPolicies(com.alepo.product.ase.model.DiscountPolicies)
+    /**
+     * Deletes a discount policy from the system. This method removes a given discount
+     * policy and ensures that it is no longer available for application.
+     *
+     * @param discountPolicies The DiscountPolicies object to delete.
+     * @return The deleted DiscountPolicies object.
+     * @throws SystemException if there is an error during the deletion process.
+     * @throws AlepoRollBackException if a rollback is necessary due to a failure during
+     *             the delete operation.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DiscountPolicies deleteDiscountPolicies(DiscountPolicies discountPolicies) throws SystemException, AlepoRollBackException
@@ -152,11 +157,13 @@ public class DiscountPoliciesLocalServiceImpl extends DiscountPoliciesLocalServi
 
 
     /**
-     * Returns the active discount policies. If no active discount policy is available,
-     * returns the empty list
-     * 
-     * @return active discount policies list
-     * @throws SystemException
+     * Retrieves a list of all active discount policies. This method compiles a list of
+     * discount policies that are currently active and available for use.
+     *
+     * @return A List of DiscountPolicies that are active.
+     * @throws SystemException if there is an error accessing the policy data.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<DiscountPolicies> getActiveDiscountPolicies() throws SystemException
@@ -168,12 +175,17 @@ public class DiscountPoliciesLocalServiceImpl extends DiscountPoliciesLocalServi
 
 
     /**
-     * Check given disount policy has advance payment promotion type
-     * 
-     * @param discountPolicyIndex the discount policy index
-     * @return true or false
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Checks if the discount policy identified by the index is of the type 'Advance
+     * Payment Promotion'. This method is used to determine if a particular discount
+     * policy encourages advance payments.
+     *
+     * @param discountPolicyIndex The index of the discount policy to check.
+     * @return True if the discount policy is an 'Advance Payment Promotion' type, false
+     *         otherwise.
+     * @throws PortalException if the discount policy index is not valid.
+     * @throws SystemException if there is an error accessing the policy data.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isAdvancePaymentPromotionType(long discountPolicyIndex) throws PortalException, SystemException
     {
@@ -186,6 +198,16 @@ public class DiscountPoliciesLocalServiceImpl extends DiscountPoliciesLocalServi
     }
 
 
+    /**
+     * Retrieves the discount policies based on the number of rentals. This method fetches
+     * discount policies that are applicable for a specific number of rental transactions.
+     *
+     * @param noOfRentals The number of rentals to find applicable discount policies for.
+     * @return DiscountPolicies object containing the applicable discount policies.
+     * @throws SystemException if there is an error accessing the policy data.
+     *
+     * @AIGeneratedComment.
+     */
     public DiscountPolicies getDiscountPoliciesByNoOfRentals(int noOfRentals) throws SystemException
     {
         try

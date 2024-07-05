@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.pc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -14,20 +11,27 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * @author alepo
+ * The AssociatePlanWithContract class is responsible for the business logic that
+ * associates plans with contracts within a system. It extends GenericEntityProcessor to
+ * leverage common processing capabilities.
  *
- *         The class AssociatePlanWithContract extends a generic entity processor class to
- *         associate plan with the contract.
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AssociatePlanWithContract extends GenericEntityProcessor
 {
 
     /**
-     * Instantiates a new associate plan.
-     * 
-     * @param configurationParam
-     * @throws AlepoCustomException
+     * Associates a plan with a contract based on the provided configuration parameter.
+     *
+     * @param configurationParam The configuration parameter that guides the association
+     *            process.
+     * @throws AlepoCustomException if the association process fails due to invalid
+     *             configuration or other issues.
+     *
+     * @AIGeneratedComment.
      */
     public AssociatePlanWithContract(String configurationParam) throws AlepoCustomException
     {
@@ -35,12 +39,13 @@ public class AssociatePlanWithContract extends GenericEntityProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.GenericEntityProcessor#processRequest(com.alepo.
-     * delegate.handler.DelegateContext)
+    /**
+     * Processes a delegate request using the provided context.
+     *
+     * @param ctx The context of the delegate request containing necessary data.
+     * @return A DelegateResponse object representing the outcome of the processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
