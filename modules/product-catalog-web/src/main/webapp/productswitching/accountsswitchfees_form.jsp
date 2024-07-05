@@ -176,7 +176,7 @@
               <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
             </button>
 		<%}else{%>
-			<alepo-core:submit id="save-button"  languageKey='UPDATE' class="update-button" dependson="update" iconClass="fa-solid fa-pencil btn-icon"/>
+			<alepo-core:submit id="save-button"  languageKey='UPDATE' class="update-button" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 		<%}%>
 			<button type="button" class="cancel-button" onclick="location.href='<%=renderURL.toString()%>'">
               <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />

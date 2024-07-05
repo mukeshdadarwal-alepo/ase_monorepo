@@ -276,7 +276,7 @@ function convertCommand(){
 				  <button type="reset" class="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><alepo-core:message key="RESET"/>
 				  </button>
 				 <%}else{%>
-				<alepo-core:submit  class="update-button"  languageKey="UPDATE"  iconClass="fa-solid fa-pencil btn-icon" onclick="return convertCommand();return validateServicesForm();" dependson="update"/>
+				<alepo-core:submit  class="update-button"  languageKey="UPDATE"  iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return convertCommand();return validateServicesForm();" dependson="update"/>
 					<%} %>
 				<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="closeService()"/>
 				</alepo-core:div>

@@ -162,7 +162,7 @@ backURL.setParameter("mvcPath", "");
 
 <%if(flag){ %> 
 <%if(isShowable("update")){%>
-	<button id="update-button" type="submit" onclick="return validateFields();"><i class="fa-solid fa-pencil btn-icon"></i> <liferay-ui:message key="UPDATE" />
+	<button id="update-button" type="submit" onclick="return validateFields();"><i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE" />
 	</button>
 <%} %>
 <%}else{ %>

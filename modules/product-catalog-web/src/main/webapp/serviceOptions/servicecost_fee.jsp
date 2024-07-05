@@ -651,7 +651,7 @@
         <button type="submit" id="fee-add" class="save-button" languageKey="CLONE" onclick="return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');"><i class="fa-solid  fa-clone btn-icon"></i> <alepo-core:message key="CLONE" />
         </button>
     <%  } else { %>    
-        <button id="fee-update" class="update-button" type="submit" onclick="return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');"><i class="fa-solid  fa-pencil btn-outline-icon"></i> <alepo-core:message key="UPDATE" />
+        <button id="fee-update" class="update-button" type="submit" onclick="return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');"><i class="fa-solid  fa-floppy-disk btn-outline-icon"></i> <alepo-core:message key="UPDATE" />
         </button>
     <%  } %>
 	<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="Close()"/>

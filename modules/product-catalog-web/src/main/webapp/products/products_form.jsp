@@ -472,7 +472,7 @@
                     <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL" />
                 </button>
 	<%		} else { %>
-		        <alepo-core:submit id="update-button" languageKey="UPDATE" onclick="return check1();" dependson="update" iconClass="fa-solid fa-pencil btn-icon"/>
+		        <alepo-core:submit id="update-button" languageKey="UPDATE" onclick="return check1();" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 				<button type="button" id="clone-button" class="save-button" onclick="return modalPopup('<liferay-ui:message key="CLONE" />', '<%=clonePlan%>', 440, 230);">
                     <i class="fa-solid fa-copy btn-icon"></i> <alepo-core:message key="CLONE" />
                 </button>
