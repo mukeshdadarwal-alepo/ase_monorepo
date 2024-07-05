@@ -249,7 +249,7 @@
 		<jsp:include page="updateassociation.jsp"></jsp:include>
     <%}%>
 	<%	if(affiliateIndex == null || StringUtils.isEmpty(affiliateIndex)) { %>
-	    <alepo-core:button id="add-button" languageKey="IMPORT_SYSTEM_USERS" onClick="openImportUsersPopup();" class="float-right"/>
+	    <alepo-core:button id="add-button" languageKey="IMPORT_SYSTEM_USERS" iconClass="fa-solid fa-file-import btn-icon" onClick="openImportUsersPopup();" class="float-right"/>
 	    <%}%>
 	</actionHTML>
 	

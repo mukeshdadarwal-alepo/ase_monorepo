@@ -659,12 +659,13 @@
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
 			<%if(createUser){ %>
-	        <alepo-core:submit class="save-button" languageKey="SAVE" onclick="return saveCustomerForm();" dependson="save"/>
+	        <alepo-core:submit class="save-button" languageKey="SAVE" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return saveCustomerForm();" dependson="save"/>
 	     <!--    <input class="reset-button" onclick="resetFormLater()" type="reset" value="<liferay-ui:message key="RESET" />">  -->
         <%}else{ %>
-          	<alepo-core:submit class="save-button" languageKey="UPDATE" onclick="return saveCustomerForm();" dependson="update"/>
+          	<alepo-core:submit class="save-button" languageKey="UPDATE" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return saveCustomerForm();" dependson="update"/>
         <% }%>
-         	<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="location.href='<%=renderURL.toString()%>'">
+			 <button type="button" class="cancel-button" onclick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL"/>
+			</button>
       </div>
       <input  type="hidden" value="<%=selectedUser.getUserId() %>" name="<portlet:namespace/>p_u_i_d">
 	</div>
