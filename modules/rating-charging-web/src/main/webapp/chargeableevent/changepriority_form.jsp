@@ -88,7 +88,7 @@
 		</div>
 		</alepo-core:div>
 		<div class="actions alepo-card-footer p-3 mx-2">
-			<button type="button" id="save-button" onclick="update()"><i class="fa-solid fa-pencil btn-icon"></i><liferay-ui:message key='UPDATE'/>
+			<button type="button" id="save-button" onclick="update()"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key='UPDATE'/>
 			</button>
 			<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/>
 			</button>

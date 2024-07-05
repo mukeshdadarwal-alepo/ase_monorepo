@@ -224,7 +224,7 @@
 		</button>
 	<%	} 
 		else {%>
-			<alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-tieredtariffpolicy-button" onclick="setUsageAccumulatorvalue()" iconClass="fa-solid fa-pencil btn-icon" />
+			<alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-tieredtariffpolicy-button" onclick="setUsageAccumulatorvalue()" iconClass="fa-solid fa-floppy-disk btn-icon" />
 		<%} %>
 		<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListpage()" iconClass="fa-solid fa-xmark btn-outline-icon"/> 
 	</alepo-core:div>

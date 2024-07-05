@@ -998,7 +998,7 @@
 			</button>			
 		<%}else{ %>
 			<button type="submit" id="save-button" onclick="return frmSubmitCheckEdit(); chkSelectedBanksRPPEdit();" class="save-button">
-				<i class="fa-solid fa-pencil btn-icon"></i> <liferay-ui:message key='UPDATE' />
+				<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key='UPDATE' />
 			</button>			
 		<%} %>	
 		<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);" class="cancel-button">

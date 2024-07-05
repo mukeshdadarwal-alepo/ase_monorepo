@@ -75,7 +75,7 @@
                       <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
                     </button>
                 <%}else{%>
-                    <alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-cug-button" iconClass="fa-solid fa-pencil btn-icon"/>
+                    <alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-cug-button" iconClass="fa-solid fa-floppy-disk btn-icon"/>
                 <%}%>
                 <alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListPage()" iconClass="fa-solid fa-xmark btn-outline-icon"/> 
             </div>
