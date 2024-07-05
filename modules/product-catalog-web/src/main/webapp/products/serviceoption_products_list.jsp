@@ -132,9 +132,9 @@ function getAccountName(accountIndex)
 			aaSorting="[[2,'asc']]"
 			sAjaxSource="<%=cleanResourceURL.toString() %>">
 			<actionHTML>
-				<input id="oTablePlanNotAssosiated_delete-button" class="delete-button float-right" type="Button"
-						value="<liferay-ui:message key="ASSOSIATE_WITH_SERVICEOPTION"/>"
-						onClick="associatePlan();" style="display: none;" />
+				<button id="oTablePlanNotAssosiated_delete-button" class="delete-button float-right" type="button" onClick="associatePlan();" style="display: none;">
+                    <i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOSIATE_WITH_SERVICEOPTION"/>
+                </button>
 			</actionHTML>
 			<searchColumnCriterias columnName="table.Plans.planIndex">
 				eq=Is,ge=Greater Than Equals,le=Less Than Equals
