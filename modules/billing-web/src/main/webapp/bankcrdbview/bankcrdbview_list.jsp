@@ -31,7 +31,7 @@
 		<%if(StringUtils.isNotEmpty(userId)){%>
 			<!--TODO:Can only be tested once Customer View is implemented-->
 			$('[name="table.USERS.USERID"]').val('<%=userId%>'); 
-			$('[name="table.USERS.USERID"]').attr('readonly', 'readonly');				
+			$("[for='table.USERS.USERID']").parent().css("display", "none");				
 			<!--TODO:REPLACE-END-->
 		<%}%>		
 	});
