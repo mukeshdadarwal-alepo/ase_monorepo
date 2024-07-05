@@ -79,7 +79,7 @@
 }
 
 .simple-tags input {
-	padding: .4em .4em;
+	padding: .5em .5em;
 	box-sizing: border-box;
 	-webkit-box-flex: 1;
 	flex-grow: 1;
