@@ -4,22 +4,18 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.rest.api.service.RestService;
 import com.alepo.se.rest.api.util.RestConverter;
+import com.alepo.se.rest.api.util.RestUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.liferay.portal.kernel.audit.AuditRequestThreadLocal;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
-import com.liferay.portal.kernel.servlet.PortalSessionContext;
-import com.liferay.portal.kernel.servlet.PortalSessionThreadLocal;
-import com.liferay.portal.kernel.servlet.SessionMessages;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
 import javax.ws.rs.core.MultivaluedMap;
 
 import org.osgi.service.component.annotations.Component;
@@ -54,7 +50,7 @@ public class RestImpl implements RestService
         {
             delegateResponse.setValue("listName", queryParams.getFirst("listName"));
         }
-        clearSession(httpServletRequest);
+        RestUtil.clearAndInvalidateSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
@@ -79,7 +75,7 @@ public class RestImpl implements RestService
         {
             delegateResponse.setStatusKey("", BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
         }
-        clearSession(httpServletRequest);
+        RestUtil.clearAndInvalidateSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
@@ -95,6 +91,7 @@ public class RestImpl implements RestService
             serviceContext.setUserId(user.getUserId());
             DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
             delegateResponse = _delegateHandlerService.process(context);
+            RestUtil.clearAndInvalidateSession(httpServletRequest);
         }
         catch (AlepoCustomException ae)
         {
@@ -104,7 +101,7 @@ public class RestImpl implements RestService
         {
             delegateResponse.setStatusKey("", BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
         }
-        clearSession(httpServletRequest);
+        RestUtil.clearAndInvalidateSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
@@ -123,24 +120,4 @@ public class RestImpl implements RestService
     }
 
     private DelegateHandlerService _delegateHandlerService;
-
-
-    private void clearSession(HttpServletRequest httpServletRequest)
-    {
-        HttpSession session = httpServletRequest.getSession(false);
-        if (session != null)
-        {
-            session.setMaxInactiveInterval(1);
-            httpServletRequest.removeAttribute("HTTPS_INITIAL");
-            PortalSessionContext.remove(session.getId());
-            SessionMessages.clear(httpServletRequest);
-            session.invalidate();
-        }
-        AuditRequestThreadLocal.removeAuditThreadLocal();
-        ServiceContextThreadLocal.pushServiceContext(null);
-        if (PortalSessionThreadLocal.getHttpSession() != null)
-        {
-            PortalSessionThreadLocal.setHttpSession(null);
-        }
-    }
 }
