@@ -1689,13 +1689,13 @@
         <comment>CRMUP-605 : Configuration added to maintain , for which tables it should fetched and reset in the actionlog table. </comment>
         <sql>
             <![CDATA[
-				update systemconfigurations SET CONFIGVALUE= 'payments,financialtransactions'  where CONFIGKEY="SKipAuditTrail";
+				update systemconfigurations SET CONFIGVALUE= 'payments,financialtransactions'  where CONFIGKEY="SkipAuditTrail";
 			]]>
         </sql>
         <rollback>
             <sql>
                 <![CDATA[
-					update systemconfigurations SET CONFIGVALUE= 'correlationids'  where CONFIGKEY="SKipAuditTrail";
+					update systemconfigurations SET CONFIGVALUE= 'correlationids'  where CONFIGKEY="SkipAuditTrail";
 				]]>
             </sql>
         </rollback>
