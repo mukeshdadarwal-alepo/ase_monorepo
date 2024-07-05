@@ -202,7 +202,7 @@
 			</alepo-core:div>
 		</div>
 		<div class="actions alepo-card-footer p-3 mx-2"> 
-			<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' onclick="" iconClass="fa-solid fa-pencil btn-icon"/>
+			<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' onclick="" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 			<button id="reset-button" type="button" onclick="resetForm('alepo-bankAccountDetails-fm');resetDirectDebitDays();" class="btn-outline-icon"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
 			</button>
 			<alepo-core:button class="cancel-button"  languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onClick="Liferay.Popup.close(this);"/> 

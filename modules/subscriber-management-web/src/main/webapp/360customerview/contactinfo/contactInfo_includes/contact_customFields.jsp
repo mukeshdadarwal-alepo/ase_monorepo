@@ -56,7 +56,7 @@
 		if(isShowable("updateOtherDetails")){%>
 			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 				<button class="update-button float-right" type="button" onclick="validateAndPopup('customFields-fm', 'Update Custom Details', '<%=openUpdatePopup1.toString() %>', 450, 300);">
-					<i class="fa-solid fa-pencil btn-icon"></i> <liferay-ui:message key="UPDATE"/>
+					<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/>
 				</button>				
 			</alepo-core:div>
 		<%}}%>

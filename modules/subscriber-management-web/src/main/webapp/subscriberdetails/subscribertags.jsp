@@ -155,7 +155,7 @@
 		  </alepo-core:div>
 		</div>
 		<div class="actions alepo-card-footer p-2 mx-2">
-			<alepo-core:button id="delete-button"  class="delete-button" languageKey="UPDATE"  onClick="javascript:submitForm();" iconClass="fa-solid fa-pencil btn-outline-icon" />
+			<alepo-core:button id="delete-button"  class="delete-button" languageKey="UPDATE"  onClick="javascript:submitForm();" iconClass="fa-solid fa-floppy-disk btn-outline-icon" />
 			<alepo-core:button class="cancel-button" languageKey="Cancel" iconClass="fa-solid fa-xmark btn-icon" onclick="Liferay.Popup.close(this);"/>
 		</div>
 	</div>
