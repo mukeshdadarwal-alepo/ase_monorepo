@@ -109,7 +109,7 @@
 			<alepo-core:div class="row">
 				<label><liferay-ui:message key="OPERATION"/> </label>
 				<alepo-core:div class="ml-6 pl-2">
-					<span><liferay-ui:message key="CHANGE_PLAN"/><input type="hidden" name="<portlet:namespace/>onExpireAction" value="1"/></span>
+					<span><liferay-ui:message key="CHANGE_PLAN_EOP"/><input type="hidden" name="<portlet:namespace/>onExpireAction" value="1"/></span>
 				</alepo-core:div>
 			</alepo-core:div>	
 		</alepo-core:div>
