@@ -251,7 +251,12 @@ var  autoAcceptSet = new Set();
 		});
 	}
 
-</script>	
+</script>
+<style>
+.error{
+  color:#da1414 !important;
+}
+</style>
 	<div id="quantityBasedInventoryTransferView">
 		<div class="card">
 		   <form id="quantityBasedInventoryTransfer">
