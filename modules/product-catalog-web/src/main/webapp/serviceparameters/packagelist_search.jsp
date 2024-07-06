@@ -6,7 +6,7 @@
 select {
  max-width: 100px;
  min-width: 90px !important;
-  border-bottom-right-radius: 0px !important;
+ border-bottom-right-radius: 0px !important;
 }
 input[type=text] {
      width: 90px;
@@ -94,7 +94,7 @@ input[type=text] {
                         <br />
                         <div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
                            <div class="input-group-prepend">
-                              <select id="packageCategoryCheck" style="border-top-right-radius:: 0px">
+                              <select id="packageCategoryCheck" style="border-top-right-radius: 0px">
                                  <option value="eq">Is</option>
                               </select>
                            </div>
