@@ -111,7 +111,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     protected String sPaginationType = "numbers";
     protected String sDom = "<\"alptabletop\"lB>r<\"alptablewrapper\"t>ip<\"alptablebottom\">";
     protected String bAutoWidth = "false";
-    protected String aaSorting = "[[ 2, \"asc\" ]]";
+    protected String aaSorting;
     protected String processorClass = SQLTableAjaxProcessor.class.getName();
     protected String datatableColumns;
     protected String queryId;
