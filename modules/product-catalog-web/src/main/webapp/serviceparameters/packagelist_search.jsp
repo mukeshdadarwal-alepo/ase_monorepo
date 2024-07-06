@@ -5,11 +5,12 @@
 <style type="text/css">
 select {
  max-width: 100px;
+ min-width: 90px !important;
+  border-bottom-right-radius: 0px !important;
 }
 input[type=text] {
      width: 90px;
 }
-
 </style>
 
 <%
@@ -45,7 +46,7 @@ input[type=text] {
             data-target="#collapse-PCPackage-Acc-searchtab" aria-expanded="false">
             <a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse-PCPackage-Acc-searchtab"
                aria-expanded="false">
-               <liferay-ui:message key="Filters" />
+               <liferay-ui:message key="SEARCH" />
             </a>
          </div>
          <div id="collapse-PCPackage-Acc-searchtab" class="collapse" data-parent="#alepo-search-accordion-PCPackage-Acc-searchtab"
@@ -60,7 +61,7 @@ input[type=text] {
                         <br />
                         <div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
                            <div class="input-group-prepend">
-                              <select id="packageNameCheck">
+                              <select id="packageNameCheck" style="border-top-right-radius:0px">
                                  <option value="eq">Is</option>
                               </select>
                            </div>
@@ -93,7 +94,7 @@ input[type=text] {
                         <br />
                         <div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
                            <div class="input-group-prepend">
-                              <select id="packageCategoryCheck">
+                              <select id="packageCategoryCheck" style="border-top-right-radius:: 0px">
                                  <option value="eq">Is</option>
                               </select>
                            </div>

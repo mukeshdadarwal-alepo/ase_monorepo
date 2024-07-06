@@ -169,7 +169,6 @@
 </script>
 
 <input type="hidden" id ="index" name="indexData">
-		<h2><label><alepo-core:message key="PACKAGE_LIST"/></label></h2>
 		<jsp:include page="/serviceparameters/packagelist_search.jsp" />		
 <div class="table-responsive alptablewrapper">
     <table class="table table-striped table-bordered table-hover" id="pcPackageTable alepo-table">

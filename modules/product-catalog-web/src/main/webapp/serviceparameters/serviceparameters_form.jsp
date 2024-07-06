@@ -306,8 +306,13 @@ function setDefaultValue(defaultValue,eleID){
 		jQuery('#'+eleID).val(defaultValue);
 	}
 </script>
+<style>
+#packageListTD{
+ border-radius:30px;
+ margin-top:3px;
+}
+</style>
 
-<fieldset>
 <alepo-core:div class="accordion" id="alepo-serviceparameters-accordion">
    <form id="alepo-serviceparameters-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST" >
       <alepo-core:div class="card">
@@ -433,7 +438,7 @@ function setDefaultValue(defaultValue,eleID){
                            }
                            %>
                      </alepo-core:select>
-                     <button name="search" id="packageListTD" type="button" onclick="openPackageList();" class="btn btn-outline-primary"><alepo-core:message key="BROWSE_LIST"/></button>
+                     <button name="search" id="packageListTD" type="button" onclick="openPackageList();" class="btn btn-outline-secondary"><i class="fa-solid fa-magnifying-glass btn-outline-icon"></i><alepo-core:message key="BROWSE_LIST"/></button>
                   </alepo-core:div>
                 </alepo-core:div>
                   <alepo-core:div class="col-md-6 pb-2">
@@ -446,7 +451,7 @@ function setDefaultValue(defaultValue,eleID){
                         <input type="text" id="defaultValue" name="defaultValue" size="14" maxchars="50" value="${serviceParametersEntity.defaultValue}">
                         <div id="defaultListTR">
                             <div id="externalSystemListPopupButtonDiv">
-                                <button name="search" type="button" onclick="openExternalPopup();" class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                <button name="search" type="button" onclick="openExternalPopup();" class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass btn-outline-icon"></i></button>
                             </div>
                         </div>
                      </alepo-core:div>
@@ -729,4 +734,3 @@ function setDefaultValue(defaultValue,eleID){
 	
    </form>
 </alepo-core:div>
-</fieldset>
