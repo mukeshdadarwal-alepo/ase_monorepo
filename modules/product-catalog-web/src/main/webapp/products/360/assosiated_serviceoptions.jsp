@@ -225,7 +225,7 @@
 										<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOSIATE_WITH_EXISTING_SERVICEOPTION"/>
 									</button>
 									<button id="oTablePlanServicesCost_delete-button" class="delete-button float-right" type="button" style="display: none;" onclick="dissacisateServiceOptions();">
-										<i class="fa-regular fa-trash-can btn-outline-icon"></i> <liferay-ui:message key="DELETE_PLAN_ASSOSIATION"/>
+										<i class="fa-solid fa-minus btn-icon"></i> <liferay-ui:message key="DELETE_PLAN_ASSOSIATION"/>
 									</button>
 								</actionHTML>
 								
