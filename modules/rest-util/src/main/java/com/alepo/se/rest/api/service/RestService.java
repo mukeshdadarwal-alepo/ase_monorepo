@@ -16,7 +16,6 @@ package com.alepo.se.rest.api.service;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.rest.api.util.RestConverter;
-import com.alepo.se.rest.api.util.RestUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -58,7 +57,6 @@ public interface RestService
         {
             delegateResponse.setStatus(ae);
         }
-        RestUtil.clearAndInvalidateSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
@@ -76,7 +74,6 @@ public interface RestService
         {
             delegateResponse.setStatus(ae);
         }
-        RestUtil.clearAndInvalidateSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
@@ -94,7 +91,6 @@ public interface RestService
         {
             delegateResponse.setStatus(ae);
         }
-        RestUtil.clearAndInvalidateSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
@@ -112,7 +108,6 @@ public interface RestService
         {
             delegateResponse.setStatus(ae);
         }
-        RestUtil.clearAndInvalidateSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
@@ -166,7 +161,6 @@ public interface RestService
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
         delegateResponse.setStatusKey(GetterUtil.getString(formParams.getFirst(StringPoolExt.OPERATION), StringPool.BLANK),
                 BasicErrorCodes.KEY_MESSAGE_RECORD_NOT_FOUND);
-        RestUtil.clearAndInvalidateSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
@@ -176,7 +170,6 @@ public interface RestService
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
         delegateResponse.setStatusKey(GetterUtil.getString(formParams.getFirst(StringPoolExt.OPERATION), StringPool.BLANK),
                 BasicErrorCodes.KEY_RESOURCE_NOT_FOUND);
-        RestUtil.clearAndInvalidateSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
