@@ -466,7 +466,7 @@
 		{ 
 	    	if(request.getParameter("clone") != null) { %>
 				<button type="submit" id="clone-button" class="btn btn-outline-primary" onclick="return clone();">
-                    <i class="fa-solid fa-copy btn-outline-icon"></i> <alepo-core:message key="CLONE" />
+                    <i class="fa-solid fa-clone btn-outline-icon"></i> <alepo-core:message key="CLONE" />
                 </button>
 				<button type="button" id="cancel-button" onclick="location.href='<%=renderURL2.toString()%>'">
                     <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL" />
@@ -474,7 +474,7 @@
 	<%		} else { %>
 		        <alepo-core:submit id="update-button" languageKey="UPDATE" onclick="return check1();" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 				<button type="button" id="clone-button" class="save-button" onclick="return modalPopup('<liferay-ui:message key="CLONE" />', '<%=clonePlan%>', 440, 230);">
-                    <i class="fa-solid fa-copy btn-icon"></i> <alepo-core:message key="CLONE" />
+                    <i class="fa-solid fa-clone btn-icon"></i> <alepo-core:message key="CLONE" />
                 </button>
 		
 			<!--this is to add the back button for serviceoption360-->
