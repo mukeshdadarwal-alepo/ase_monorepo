@@ -11,14 +11,13 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.Produces;
-import javax.ws.rs.WebApplicationException;
 import javax.ws.rs.core.Context;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 import javax.ws.rs.ext.ExceptionMapper;
 
 
-public class CustomExceptionMapper implements ExceptionMapper<WebApplicationException>
+public class CustomExceptionMapper implements ExceptionMapper<Throwable>
 {
 
     private final Log logger_ = LogFactoryUtil.getLog(CustomExceptionMapper.class);
@@ -28,7 +27,7 @@ public class CustomExceptionMapper implements ExceptionMapper<WebApplicationExce
 
     @Override
     @Produces(MediaType.APPLICATION_JSON)
-    public Response toResponse(WebApplicationException arg0)
+    public Response toResponse(Throwable arg0)
     {
         logger_.error(" Error occurred while calling rest api " + arg0.getMessage());
         DelegateResponse delegateResponse = DelegateResponse.createResponse();

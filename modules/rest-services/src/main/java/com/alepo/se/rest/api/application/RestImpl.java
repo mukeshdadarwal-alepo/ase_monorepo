@@ -4,7 +4,6 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.rest.api.service.RestService;
 import com.alepo.se.rest.api.util.RestConverter;
-import com.alepo.se.rest.api.util.RestUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
@@ -50,7 +49,6 @@ public class RestImpl implements RestService
         {
             delegateResponse.setValue("listName", queryParams.getFirst("listName"));
         }
-        RestUtil.clearAndInvalidateSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
@@ -75,7 +73,6 @@ public class RestImpl implements RestService
         {
             delegateResponse.setStatusKey("", BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
         }
-        RestUtil.clearAndInvalidateSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
@@ -91,7 +88,6 @@ public class RestImpl implements RestService
             serviceContext.setUserId(user.getUserId());
             DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
             delegateResponse = _delegateHandlerService.process(context);
-            RestUtil.clearAndInvalidateSession(httpServletRequest);
         }
         catch (AlepoCustomException ae)
         {
@@ -101,7 +97,6 @@ public class RestImpl implements RestService
         {
             delegateResponse.setStatusKey("", BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
         }
-        RestUtil.clearAndInvalidateSession(httpServletRequest);
         return RestConverter.createRestResponse(delegateResponse);
     }
 
