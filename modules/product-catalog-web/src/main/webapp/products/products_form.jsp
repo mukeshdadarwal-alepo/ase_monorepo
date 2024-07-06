@@ -91,6 +91,7 @@
 <script type="text/javascript">
 	jQuery(document).ready(function() {
 		$('#alepo-products-fm-customfields .col-sm-6.pb-2').addClass('col-sm-12').removeClass('col-sm-6');
+		$('#alepo-products-fm-customfields .row.px-4').addClass('pl-2 pr-4').removeClass('px-3');
 		<%	if(clone != null) { %>
 			$("#planName_to_display_on_tab").val("");
 		<%	}	%>
