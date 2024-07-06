@@ -207,7 +207,7 @@ function Close()
 								    </alepo-core:div>
 								</alepo-core:div>
 								
-								<alepo-core:div class="row px-4 pb-2" dependson="active">
+								<alepo-core:div class="row pr-4 pl-2 pb-2" dependson="active">
 								        	<alepo-core:check name="active" checked="true"/>
 								            <label><alepo-core:message key="ACTIVE"/></label>
 								</alepo-core:div>
@@ -373,7 +373,7 @@ function Close()
 								  <legend><label><alepo-core:message key="SERVICECOST_SERVICE_VALIDITY" /></label></legend>
 								  <alepo-core:div class="row px-4" dependson="autoRenew">
 											<alepo-core:div class="col-sm-3 pb-2">
-												<alepo-core:div class="row" >
+												<alepo-core:div class="row pt-2" >
 													<input type="radio" name="<portlet:namespace/>autoRenew" id="autoRenew" class="autorenewRadio" checked="checked" value="true" onchange="javascript:enableExpiryDays();renewalPointOnAutoRenew();" />
 													<alepo-core:div class="services-radio"><b><alepo-core:message key="PREPAY_CARD_AUTO_RENEW" /></b></alepo-core:div>
 												</alepo-core:div>
@@ -390,7 +390,7 @@ function Close()
 									
 									<alepo-core:div class="row px-4" dependson="autoRenew">
 										<alepo-core:div class="col-sm-3 pb-2">
-											<alepo-core:div class="row" >
+											<alepo-core:div class="row pt-2" >
 												<input type="radio" name="<portlet:namespace/>autoRenew" id="autoRenew1" class="expiresafterRadio" value="false" onchange="javascript:enableExpiryDays();renewalPointOnExpiresAfterCycles();" />
 												<alepo-core:div class="services-radio"><b><alepo-core:message key="SERVICECOST_EXPIRES_AFTER" class="services-radio" /></b></alepo-core:div>
 											</alepo-core:div>
@@ -407,7 +407,7 @@ function Close()
 									
 									<alepo-core:div class="row px-4" dependson="validityHours">
 										<alepo-core:div class="col-sm-3 pb-2" >
-											<alepo-core:div class="services-radio"><b><alepo-core:message key="OR" /></b></alepo-core:div>
+											<alepo-core:div class="services-radio pt-2"><b><alepo-core:message key="OR" /></b></alepo-core:div>
 									</alepo-core:div>	
 									<alepo-core:div class="col-sm-9">
 												<div class="input-group row mb-3" >
@@ -421,7 +421,7 @@ function Close()
 									
 									<alepo-core:div class="row px-4" dependson="expiresAfterCycles">
 										<alepo-core:div class="col-sm-3 pb-2" >
-											<alepo-core:div class="services-radio"><b><alepo-core:message key="OR" /></b></alepo-core:div>
+											<alepo-core:div class="services-radio pt-2"><b><alepo-core:message key="OR" /></b></alepo-core:div>
 										</alepo-core:div>
 										<alepo-core:div class="col-sm-9 pb-2">
 												<div class="input-group row mb-3" >
@@ -455,12 +455,9 @@ function Close()
 									<alepo-core:div class="row px-4 pb-2" dependson="cancelAllowedAfterDays">
 									 <alepo-core:div class="col-sm-12 pb-2" >
 										<alepo-core:div class="row">
-												 <alepo-core:check name="cancelAllowed" checked="false"/><label class="pt-1"><alepo-core:message key="ALLOWED_CANCEL"/></label>
-											  <label class="pt-1"><alepo-core:message key="AFTER"/></label> &nbsp; 
-										
-											<div class="input-group mb-3" >
-												<alepo-core:check name="cancelAllowed" checked="false"/><label class="pt-1"><alepo-core:message key="ALLOWED_CANCEL"/></label>
-												<label><alepo-core:message key="AFTER"/></label>
+											<div class="input-group mb-3 d-flex align-items-center" >
+												<alepo-core:check name="cancelAllowed" checked="false"/><label class ="pt-1"><alepo-core:message key="ALLOWED_CANCEL"/></label>
+												<label class ="pt-1"><alepo-core:message key="AFTER"/></label>
 												<div class="input-group-prepend">
 													<span class="input-group-text input-group-left"><alepo-core:message key="DAYS" /></span>
 												</div>
