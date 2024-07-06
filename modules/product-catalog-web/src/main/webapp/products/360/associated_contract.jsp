@@ -137,7 +137,7 @@
 											<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOSIATE_NEW_CONTRACT"/>
 										</button>
 										<button id="deleteContractAssociation" class="delete-button float-right" type="button" style="display: none;" onclick="disassociteContract();">
-											<i class="fa-regukar fa-trash-can btn-icon"></i> <liferay-ui:message key="DELETE_PLAN_ASSOCIATION"/>
+											<i class="fa-solid fa-minus btn-icon"></i> <liferay-ui:message key="DELETE_PLAN_ASSOCIATION"/>
 										</button>
                                     </actionHTML>
                                     <fnrender columnIndex="0"> 
