@@ -137,6 +137,11 @@ function Close()
  .text{
  text-align:left;
  }
+ #serviceIndexTypeName
+  {
+   width:270px !important;
+  }
+
 </style>
 
 <input type="hidden" id="serviceOptionIndex" value=""/>
@@ -151,7 +156,7 @@ function Close()
 								<legend><label><alepo-core:message key="GENERAL_INFORMATION" /></label></legend>
 								
 								<alepo-core:div class="row px-3">
-								        <alepo-core:div class="col-sm-6 pb-2 text">
+								        <alepo-core:div class="col-sm-3 pt-2 pb-2 text">
 								            	<label><alepo-core:message key="SERVICES_SERVICE_NAME" /><%=serviceIndex.equals("TO_BE_CHOSEN")?"<font color='red'>*</font>":""%></label>
 								        	</alepo-core:div>
 											<alepo-core:div class="col-sm-6 pb-2">
