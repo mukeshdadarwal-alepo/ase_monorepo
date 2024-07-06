@@ -190,7 +190,7 @@ getSearchCriteria = planSearchCriteria;
 			  table.plans.AVAILABLEONDAYS,
 			  table.group_concat(TAGSANDTOKENS.TAG_TOKEN)@tokensValue,
 			  table.plans.active,
-			  clone"
+			  Clone"
 	searchColumns="
 	        table.plans.planName,
 			table.billingPolicies.billingPolicyIndex,
