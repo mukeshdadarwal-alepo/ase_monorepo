@@ -110,7 +110,7 @@ var transferTypeMap = new Map();
 			<select id="transferFromAffiliateCheck"  style="display:none;">
 						<option value="in">In</option>
 			</select>
-			<alepo-core:buttonsearch id="transferFromAffiliates" buttonId="affiliate-TRANSFERFROM-search"  buttonClass="mt-1" readOnly="readonly" name="table.StockTransferNotes.TRANSFERFROM" searchcondition="transferFromAffiliateCheck" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="700" popupheight="600" popupId="affiliatesPopup" />
+			<alepo-core:buttonsearch id="transferFromAffiliates" buttonId="affiliate-TRANSFERFROM-search"  buttonClass="" readOnly="readonly" name="table.StockTransferNotes.TRANSFERFROM" searchcondition="transferFromAffiliateCheck" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="700" popupheight="600" popupId="affiliatesPopup" />
 		</div>									
 	 </searchFieldHTML>
   
@@ -135,7 +135,7 @@ var transferTypeMap = new Map();
 			<select id="transferToAffiliate"  style="display:none;">
 				<option value="in">In</option>
 			</select>
-			<alepo-core:buttonsearch id="transferTo" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonClass="mt-1" name="table.StockTransferNotes.TRANSFERTO" searchcondition="transferToAffiliate" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL2.toString()%>" popupwidth="700" popupheight="600" popupId="affiliatesPopup" />
+			<alepo-core:buttonsearch id="transferTo" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonClass="" name="table.StockTransferNotes.TRANSFERTO" searchcondition="transferToAffiliate" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL2.toString()%>" popupwidth="700" popupheight="600" popupId="affiliatesPopup" />
 		</div>	
 	  </searchFieldHTML>
 
