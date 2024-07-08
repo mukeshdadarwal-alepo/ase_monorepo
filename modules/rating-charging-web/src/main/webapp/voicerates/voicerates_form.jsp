@@ -210,7 +210,7 @@
                             </button>
                         </div>
                         <div class="row pt-4">
-                            <button type="button" class="btn-remove delete-button w-50 d-flex" style="align-items:center;" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-minus btn-icon"></i> <liferay-ui:message key="REMOVE_DATA"/>
+                            <button type="button" class="btn-remove delete-button w-50 d-flex" style="align-items:center;" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-minus pr-1 btn-icon"></i> <liferay-ui:message key="REMOVE_DATA"/>
                             </button>
                         </div>
                     </alepo-core:div>
@@ -226,10 +226,10 @@
                         </div>
                     </alepo-core:div>
                     <alepo-core:div class="col-md-2 pb-2">
-                        <div class="row pt-5">
+                        <div class="row pt-3">
                             <img src="<%=ctxPath%>/images/Up.png" class="btn-up" to="<portlet:namespace/>destinationBanks"/>
                         </div>
-                        <div class="row pt-4">
+                        <div class="row pt-3">
                             <img src="<%=ctxPath%>/images/Down.png" class="btn-down" to="<portlet:namespace/>destinationBanks"/>
                         </div>
                     </alepo-core:div>
@@ -237,7 +237,7 @@
             </div>
             <div class="actions alepo-card-footer p-3 mx-2">
                 <alepo-core:submit  id="save-button" languageKey="SAVE" onclick="chkSelectedBanksAdd();" dependson="save-voicerates-button" iconClass="fa-solid fa-floppy-disk btn-icon"/>
-                <alepo-core:button  id="reset-button" type="reset" class="reset-button" languageKey="RESET" iconClass="fa-solid fa-arrows-rotate btn-icon" onClick="resetForm(\"alepo-zonerate-fm\")"/>
+                <alepo-core:button  id="reset-button" type="reset" class="reset-button" languageKey="RESET" iconClass="fa-solid fa-arrows-rotate btn-outline-icon" onClick="resetForm(\"alepo-zonerate-fm\")"/>
                 <alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onClick="goToAddVoiceRatesPage()"/>
             </div>
         </form>

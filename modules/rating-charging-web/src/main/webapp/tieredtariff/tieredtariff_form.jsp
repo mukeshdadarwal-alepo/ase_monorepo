@@ -117,7 +117,7 @@
 				</alepo-core:div>
 				<alepo-core:div class="row">
 					<c:set var="ratePlanIndex" scope="request" value="${tieredTariff.ratePlanIndex}"/>
-					<alepo-core:select name="ratePlanIndex" class="required">
+					<alepo-core:select name="ratePlanIndex" class=" w-100 mr-4 required">
 						<c:forEach items="${ratePlanList}" var="ratePlanobj">
 							<option value="${ratePlanobj.ratePlanIndex}" <c:out value="${ratePlanIndex == ratePlanobj.ratePlanIndex?'selected':''}" />>${ratePlanobj.name}</option>
 						</c:forEach>

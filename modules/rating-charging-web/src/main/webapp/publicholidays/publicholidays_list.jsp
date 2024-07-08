@@ -25,7 +25,7 @@
 		var URL = '<%=editURL%>' ;
 		URL = URL +'&recId=' +recId ;
 		URL = URL +'&recordId=' +holidayPolicyIndex;
-		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="PUBLIC_HOLIDAYS_INFORMATION"/>\',\'' + URL + '\',\'380\',\'380\')"';
+		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="PUBLIC_HOLIDAYS_INFORMATION"/>\',\'' + URL + '\',\'380\',\'335\')"';
 		return "<a href='javascript:;;' "+return_url +">"+ holidayTitle+ "</a>";
 	}
 	
@@ -34,7 +34,7 @@
 		var holidayPolicyIndex = document.getElementById('holidayPolicyIndex').value;
 		var url = "<%= addURL%>";
 		url = url +'&recordId=' +holidayPolicyIndex;
-		modalPopup('<liferay-ui:message key="PUBLIC_HOLIDAYS_INFORMATION"/>',url,'380','380');
+		modalPopup('<liferay-ui:message key="PUBLIC_HOLIDAYS_INFORMATION"/>',url,'380','335');
 	}
 	
 	function getHolidayPolicyIndex(formId, data){
