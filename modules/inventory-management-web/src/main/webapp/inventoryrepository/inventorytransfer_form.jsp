@@ -224,7 +224,7 @@
 						<label class="float-right"><alepo-core:message key="TRANSFER_TO"></alepo-core:message><font color="red">*</font></label></label>
 					</alepo-core:div>
 					<alepo-core:div colspan="2" class="row">
-						<alepo-core:buttonsearch name="transferTo" class="required"  id="affiliateIndex" readOnly="readonly" buttonId="affiliate-assign-search" buttonName="searchReferingUser" buttonClass="mt-4 mr-0" iconClass="pt-2" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="800" popupheight="600" popupId="affiliateListPopup" />
+						<alepo-core:buttonsearch name="transferTo" class="required"  id="affiliateIndex" readOnly="readonly" buttonId="affiliate-assign-search" buttonName="searchReferingUser" buttonClass="mt-4 mr-0" iconClass="pt-2" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="700" popupheight="600" popupId="affiliateListPopup" />
 					</alepo-core:div>
 				</alepo-core:div>
 				<alepo-core:div class="col-md-6 pb-2">
