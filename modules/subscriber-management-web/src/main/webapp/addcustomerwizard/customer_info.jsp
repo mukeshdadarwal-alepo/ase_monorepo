@@ -40,6 +40,14 @@
 	});
 
 	jQuery(document).ready(function() {
+	    $('.sw-btn-next').html('Next  <i class="fa-solid fa-angles-right btn-icon"></i>');
+        $('.sw-btn-prev').html('<i class="fa-solid fa-angles-left btn-icon"></i> Previous');
+        $('.sw-btn-next, .sw-btn-prev').on('click', function(e) {
+            if ($(e.target).hasClass('btn-icon')) {
+                e.stopPropagation();
+                $(this).trigger('click');
+            }
+        });
 		var val="private";
 		var attrVal = 1;
 		$("[name=<portlet:namespace/>userSubCategory] option").each(function(){
@@ -101,87 +109,139 @@
 </script>
 
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<alepo-core:div class="content-tab" style="border:0px; display: flex; flex-wrap: wrap;">	
-<alepo-core:div style="display: flex;" class="col-md-12">
-	<div class="row px-4">
-		<alepo-core:div class="col-md-12 pb-2">
-			<alepo-core:div class="row"><label>&nbsp;<alepo-core:message key="CUSTOMER_NAME" dependson="firstName"/></label></alepo-core:div>
-			<alepo-core:div class="row ">
-				<alepo-core:select name="salutation">
-			<% 	for (String option : salutationOptions.keySet()) {	%>
-					<option value="<%=option%>"><%=salutationOptions.get(option)%></option>
-			<%	} %>
-				</alepo-core:select>					
-			</alepo-core:div>
-		</alepo-core:div>
-	</div>
-	<div class="taglib-search-iterator row px-4" style="display: inline-flex">
-		<div class="col-md-4 pb-2 pt-4">
-			<alepo-core:div class=" row" dependson="firstName">
-				<alepo-core:input  placeholder="First Name *" name="firstName"  maxchars="384" />						
-			</alepo-core:div>
-		</div>
-		<div class="col-md-4 pb-2 pt-4">
-			<alepo-core:div class=" row">
-				<alepo-core:input  placeholder="Middle Name" name="middleName"  maxchars="120"
-					class=""  />
-			</alepo-core:div>
-		</div>
-		<div class="col-md-4 pb-2 pt-4">
-			<alepo-core:div class=" row">
-				<alepo-core:input type="text"  placeholder="Last Name" name="lastName" maxchars="120" 
-					class="" />		
-			</alepo-core:div> 
-		</div>
-	</div>
-</alepo-core:div>
-<alepo-core:div style="flex: 1; " class="col-md-12">
-	<div class="taglib-search-iterator row px-4">
-	<alepo-core:div dependson="userCategory" class="col-md-6 pb-2">
-		<alepo-core:div class="row">
-			<label>
-				<alepo-core:message key="CUSTOMER_TYPE" dependson="userCategory" /></label>
-		</alepo-core:div>
-		<alepo-core:div class="row">
-			<alepo-core:select name="userCategory" class="alepo-customtag-element" id="userCategory" onchange="populateSubType(this)" >
-					<%
-						if(userCategory!=null){
-							Iterator<String> iter = userCategory.keySet().iterator();
-							while(iter.hasNext()){
-								String key = iter.next();
-					%>
-					<option systemKey="<%=key %>" value="<%=key%>"><%= userCategory.get(key)%></option>
-						<%	}
-						}
-					%>
-				</alepo-core:select>
-		</alepo-core:div>
-		</alepo-core:div>
-		<alepo-core:div dependson="userSubCategory" class="col-md-6 pb-2 pl-4">
-			<alepo-core:div class="row">
-				<label><alepo-core:message key="SUB_TYPE"/></label>
-			</alepo-core:div>
-			<alepo-core:div class="row">
-				<alepo-core:select class="alepo-customtag-element w-100" name="userSubCategory" id="userSubCategory">
-					<option value=""><liferay-ui:message key="--None--"/></option>
-				</alepo-core:select>
-			</alepo-core:div>
-		</alepo-core:div>
-</div>
-</alepo-core:div>
+<alepo-core:div class="content-tab" style="border:0px; display: flex; flex-wrap: wrap;">
 	  <div class="taglib-search-iterator row px-4 pb-2" >
+	  <alepo-core:div class="col-md-6 pb-2">
+	        <fieldset><legend><h4><alepo-core:message key="CUSTOMER_PERSONAL_DETAILS"/></h4></legend>
+                <div class="taglib-search-iterator row px-4">
+                    <alepo-core:div class="col-md-6 pb-2">
+                        <alepo-core:div class="row">
+                            <label>
+                               <label>&nbsp;<alepo-core:message key="SALUTATION" dependson="firstName"/></label>
+                            </label>
+                        </alepo-core:div>
+                        <alepo-core:div class="row">
+                            <alepo-core:select name="salutation">
+                                <% 	for (String option : salutationOptions.keySet()) {	%>
+                                        <option value="<%=option%>"><%=salutationOptions.get(option)%></option>
+                                <%	} %>
+                            </alepo-core:select>
+                        </alepo-core:div>
+                    </alepo-core:div>
+                    <alepo-core:div class="col-md-6 pb-2">
+                        <alepo-core:div class="row">
+                            <label>
+                                <alepo-core:message key="FIRST_NAME" /></label>
+                        </alepo-core:div>
+                        <alepo-core:div class="row">
+                            <alepo-core:input  placeholder="First Name *" name="firstName"  maxchars="384" />
+                        </alepo-core:div>
+                    </alepo-core:div>
+                    <alepo-core:div class="col-md-6 pb-2">
+                        <alepo-core:div class="row"><label><alepo-core:message key="MIDDLE_NAME"/></label></alepo-core:div>
+                        <alepo-core:div class="row">
+                            <alepo-core:input  placeholder="Middle Name" name="middleName"  maxchars="120" class=""  />
+                         </alepo-core:div>
+                    </alepo-core:div>
+                    <alepo-core:div class="col-md-6 pb-2">
+                        <div class="row"><label><alepo-core:message key="LAST_NAME"/> </label></div>
+                        <alepo-core:div class="row">
+                            <alepo-core:input type="text"  placeholder="Last Name" name="lastName" maxchars="120" class="" />
+                         </alepo-core:div>
+                    </alepo-core:div>
+                    <alepo-core:div class="col-md-6 pb-2" dependson="userCategory">
+                        <div class="row"><alepo-core:message key="CUSTOMER_TYPE" dependson="userCategory" /></label></div>
+                        <alepo-core:div class="row">
+                            <alepo-core:select name="userCategory" class="alepo-customtag-element" id="userCategory" onchange="populateSubType(this)" >
+                                <%
+                                    if(userCategory!=null){
+                                        Iterator<String> iter = userCategory.keySet().iterator();
+                                        while(iter.hasNext()){
+                                            String key = iter.next();
+                                %>
+                                <option systemKey="<%=key %>" value="<%=key%>"><%= userCategory.get(key)%></option>
+                                    <%	}
+                                    }
+                                %>
+                            </alepo-core:select>
+                         </alepo-core:div>
+                    </alepo-core:div>
+                    <alepo-core:div class="col-md-6 pb-2" dependson="userSubCategory">
+                        <div class="row"><label><alepo-core:message key="SUB_TYPE"/></label></div>
+                        <alepo-core:div class="row">
+                              <alepo-core:select class="alepo-customtag-element" name="userSubCategory" id="userSubCategory">
+                                  <option value=""><liferay-ui:message key="--None--"/></option>
+                              </alepo-core:select>
+                         </alepo-core:div>
+                    </alepo-core:div>
+                    <alepo-core:div class="col-md-6 pb-2">
+                        <alepo-core:div class="row" >
+                            <label>
+                                <alepo-core:message key="CUSTOMER_DETAILS_MOBILE" /></label>
+                        </alepo-core:div>
+                        <alepo-core:div class="row">
+                            <alepo-core:input  type="text" name="mobile"  id="mobile" maxchars="14" class="mobile " />
+                        </alepo-core:div>
+                    </alepo-core:div>
+                    <alepo-core:div class="col-md-6 pb-2">
+                        <alepo-core:div class="row">
+                            <label>
+                                <alepo-core:message key="EMAIL" /></label>
+                        </alepo-core:div>
+                        <alepo-core:div class="row">
+                            <alepo-core:input type="text" name="email"
+                                class="email"/>
+                        </alepo-core:div>
+                    </alepo-core:div>
+                </div>
+            </fieldset>
+      		<fieldset><legend><h4><alepo-core:message key="PERSONAL_INFORMATION"/></h4></legend>
+      						<div class="taglib-search-iterator row pb-2 px-4">
+      							<alepo-core:div class="col-md-6 pb-2">
+          							<alepo-core:div class="row">
+              							<label>
+                  							<alepo-core:message key="GENDER"/>
+              							</label>
+          							</alepo-core:div>
+          							<alepo-core:div class="row">
+              							<alepo-core:select name="Gender" id="Gender" class="form-control">
+                  							<option value="0"><alepo-core:message key="--None--"/></option>
+                  							<% if(userGenderMap != null) {
+                      							Iterator<String> iterator = userGenderMap.keySet().iterator();
+                      							while(iterator.hasNext()) {
+                          						String key = iterator.next();
+                  							%>
+                  								<option value="<%=key%>"><%= userGenderMap.get(key)%></option>
+                  							<%    }
+                  							}
+                  							%>
+              							</alepo-core:select>
+          							</alepo-core:div>
+      							</alepo-core:div>
+      							<alepo-core:div class="col-md-6 pb-2">
+      								<alepo-core:div class="row">
+      									<label>
+      										<alepo-core:message key="DATE_OF_BIRTH" /></label>
+      								</alepo-core:div>
+      								<alepo-core:div class="row">
+      									<input type="hidden" name="dateOfBirth"  id="dateOfBirth1_Field" readonly="readonly" />
+      									<alepo-core:input name="dateOfBirth1"  id="dateOfBirth" readonly="readonly" class="datePicker notFutureDOB"/>
+      								</alepo-core:div>
+      							</alepo-core:div>
+      							<alepo-core:div class="col-md-6 pb-2">
+      								<alepo-core:div class="row"><label><alepo-core:message key="NATIONALID_PASSPORT"/></label></alepo-core:div>
+      								<alepo-core:div class="row"><alepo-core:input  name="userIdentificationNo"  class=""/></alepo-core:div>
+      							</alepo-core:div>
+      							<alepo-core:div class="col-md-6 pb-2">
+      								<div class="row"><label><alepo-core:message key="COMPANY_NAME"/> </label></div>
+      								<div class="row"><alepo-core:input  name="company"  class=""  /></div>
+      							</alepo-core:div>
+      						</div>
+      					</fieldset>
+      		</alepo-core:div>
 	<alepo-core:div class="col-md-6 pb-2">
 		<fieldset><legend><h4><alepo-core:message key="CONTACT_INFORMATION" /></h4></legend>
 				<div class="taglib-search-iterator row px-4">
-					<alepo-core:div class="col-md-6 pb-2">
-						<alepo-core:div class="row" >
-							<label>
-								<alepo-core:message key="CUSTOMER_DETAILS_MOBILE" /></label>
-						</alepo-core:div>
-						<alepo-core:div class="row">
-							<alepo-core:input  type="text" name="mobile"  id="mobile" maxchars="14" class="mobile " />
-						</alepo-core:div>
-					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2">
 						<alepo-core:div class="row">
 							<label>
@@ -198,16 +258,6 @@
 						</alepo-core:div>
 						<alepo-core:div class="row">
 							<alepo-core:input  type="text" name="phoneWork"  maxchars="14" id="phoneWork" class="mobile " />
-						</alepo-core:div>
-					</alepo-core:div>
-					<alepo-core:div class="col-md-6 pb-2">
-						<alepo-core:div class="row">
-							<label>
-								<alepo-core:message key="EMAIL" /></label>
-						</alepo-core:div>
-						<alepo-core:div class="row">
-							<alepo-core:input type="text" name="email"  
-								class="email"/>
 						</alepo-core:div>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2">
@@ -266,100 +316,57 @@
 					</alepo-core:div>
 				</div>
 		</fieldset>
+		<fieldset><legend><h4><alepo-core:message key="OTHER_INFORMATION" /></h4></legend>
+                        <div class="taglib-search-iterator row px-4" style="display: flex; padding-left: 58px;">
+                            <alepo-core:div class="col-md-6 mb-1 pb-2">
+                                <alepo-core:div class="row"><label for="language"><liferay-ui:message key="LANGUAGE" /></label></alepo-core:div>
+                                <alepo-core:div class="row">
+                                    <alepo-core:select name="language" >
+                                        <c:forEach var="entry" items="${preferredLanguage}">
+                                                <option value="${entry.key}">${entry.value}</option>
+                                        </c:forEach>
+                                   </alepo-core:select>
+                                </alepo-core:div>
+                            </alepo-core:div>
+                            <alepo-core:div class="col-md-6 pb-2">
+                                <alepo-core:div class="row"><label> <alepo-core:message key="REFERRED_BY_USER" /></label></alepo-core:div>
+                                <alepo-core:div class="row"><input type="hidden" name="referredByUserIndex" id="userIndex"/>
+                                    <portlet:renderURL var="referredByUrl" windowState="pop_up">
+                                            <portlet:param name="mvcPath" value="/addcustomerwizard/referredByUser_popup.jsp" />
+                                            <portlet:param name="CMD" value="referreduser_popup" />
+                                    </portlet:renderURL>
+                                    <alepo-core:buttonsearch id="referredByUserId" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonName="searchReferingUser" buttonClass="" name="referredByUserId" popuptitle="REFERRED_BY_USER" modalurl="<%=referredByUrl.toString()%>" popupwidth="900" popupheight="600" popupId="" />
+                                </alepo-core:div>
+                            </alepo-core:div>
+                            <alepo-core:div class="col-md-6 pb-2"	dependson="tags">
+                                <alepo-core:div class="row"><label><alepo-core:message key="SUBSCRIBER_TAGS" dependson="tags"/></label></alepo-core:div>
+                                <alepo-core:div class="row" dependson="tags">
+                                    <div class="scrollContainer">
+                                        <div class="tagContainer">
+                                            <div id="myTags" class=" mt-1 mb-1 simple-tags autocomplete" ></div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" id="tags" name="tags" value=""/>
+                                </alepo-core:div>
+                            </alepo-core:div>
+                            <alepo-core:div class="col-md-6 pb-2" dependson="updateAffiliate">
+                                <alepo-core:div class="row"><label> <alepo-core:message key="AFFILIATE_ID" /></label></alepo-core:div>
+                                <alepo-core:div class="row">
+                                <div class="search-input-container">
+                                <alepo-core:input type="text" readonly="readonly" id="affiliateName"  value="<%=loggedInAffiliateId%>" name="affiliateName" class="" />
+                                <% if (loggedInAffiliateIndex <=	 0){%>
+                                    <portlet:renderURL var="affiliateByUrl" windowState="pop_up">
+                                            <portlet:param name="mvcPath" value="/addcustomerwizard/affiliate_popup.jsp" />
+                                            <portlet:param name="CMD" value="affiliate_popup" />
+                                    </portlet:renderURL>
+                                    <button type="button" name="searchActiveAffiliates" onclick="var acWindow = modalPopup('<liferay-ui:message key="AFFILIATE_ACTIVE_USERS"/>','<%=affiliateByUrl%>',800, 700); acWindow.focus();" class="search-icon-button "><i class="fa-solid fa-magnifying-glass  gray-icon"></i></button>
+                                <%}%>
+                                </div>
+                                </alepo-core:div>
+                            </alepo-core:div>
+                        </div>
+        </fieldset>
 </alepo-core:div>
-<alepo-core:div class="col-md-6 pb-2">						
-		<fieldset><legend><h4><alepo-core:message key="PERSONAL_INFORMATION"/></h4></legend>
-						<div class="taglib-search-iterator row px-4">
-							<alepo-core:div class="col-md-6 pb-2">
-    							<alepo-core:div class="row">
-        							<label>
-            							<alepo-core:message key="GENDER"/>
-        							</label>
-    							</alepo-core:div>
-    							<alepo-core:div class="row">
-        							<alepo-core:select name="Gender" id="Gender" class="form-control">
-            							<option value="0"><alepo-core:message key="--None--"/></option>
-            							<% if(userGenderMap != null) {
-                							Iterator<String> iterator = userGenderMap.keySet().iterator();
-                							while(iterator.hasNext()) {
-                    						String key = iterator.next();
-            							%>
-            								<option value="<%=key%>"><%= userGenderMap.get(key)%></option>
-            							<%    }
-            							}
-            							%>
-        							</alepo-core:select>
-    							</alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
-								<alepo-core:div class="row">
-									<label>
-										<alepo-core:message key="DATE_OF_BIRTH" /></label>
-								</alepo-core:div>
-								<alepo-core:div class="row">
-									<input type="hidden" name="dateOfBirth"  id="dateOfBirth1_Field" readonly="readonly" />
-									<alepo-core:input name="dateOfBirth1"  id="dateOfBirth" readonly="readonly" class="datePicker notFutureDOB"/>
-								</alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
-								<alepo-core:div class="row"><label><alepo-core:message key="NATIONALID_PASSPORT"/></label></alepo-core:div>
-								<alepo-core:div class="row"><alepo-core:input  name="userIdentificationNo"  class=""/></alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
-								<div class="row"><label><alepo-core:message key="COMPANY_NAME"/> </label></div>
-								<div class="row"><alepo-core:input  name="company"  class=""  /></div>
-							</alepo-core:div>
-						</div>	
-					</fieldset>	
-					<fieldset><legend><h4><alepo-core:message key="OTHER_INFORMATION" /></h4></legend>
-						<div class="taglib-search-iterator row px-4" style="display: flex; padding-left: 58px;">
-							<alepo-core:div class="col-md-6 pb-2">
-								<alepo-core:div class="row"><label for="language"><liferay-ui:message key="LANGUAGE" /></label></alepo-core:div>
-								<alepo-core:div class="row">
-									<alepo-core:select name="language" >
-										<c:forEach var="entry" items="${preferredLanguage}">
-  										    <option value="${entry.key}">${entry.value}</option>
-										</c:forEach>
-								   </alepo-core:select>
-								</alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
-								<alepo-core:div class="row"><label> <alepo-core:message key="REFERRED_BY_USER" /></label></alepo-core:div>
-								<alepo-core:div class="row"><input type="hidden" name="referredByUserIndex" id="userIndex"/>
-									<portlet:renderURL var="referredByUrl" windowState="pop_up">
-											<portlet:param name="mvcPath" value="/addcustomerwizard/referredByUser_popup.jsp" />
-											<portlet:param name="CMD" value="referreduser_popup" />
-									</portlet:renderURL>
-									<alepo-core:buttonsearch id="referredByUserId" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonName="searchReferingUser" buttonClass="mt-4 mx-4" name="referredByUserId" popuptitle="REFERRED_BY_USER" modalurl="<%=referredByUrl.toString()%>" popupwidth="900" popupheight="600" popupId="" />
-								</alepo-core:div>							
-							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2"	dependson="tags">
-								<alepo-core:div class="row"><label><alepo-core:message key="SUBSCRIBER_TAGS" dependson="tags"/></label></alepo-core:div>
-								<alepo-core:div class="row" dependson="tags">	
-									<div class="scrollContainer">
-										<div class="tagContainer">
-											<div id="myTags" class="simple-tags autocomplete" ></div>
-										</div>
-									</div>
-									<input type="hidden" id="tags" name="tags" value=""/>
-								</alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2" dependson="updateAffiliate">
-								<alepo-core:div class="row"><label> <alepo-core:message key="AFFILIATE_ID" /></label></alepo-core:div>
-								<alepo-core:div class="row">
-								<alepo-core:input type="text" readonly="readonly" id="affiliateName"  value="<%=loggedInAffiliateId%>" name="affiliateName" class="" />
-								<% if (loggedInAffiliateIndex <=	 0){%>
-									<portlet:renderURL var="affiliateByUrl" windowState="pop_up">
-											<portlet:param name="mvcPath" value="/addcustomerwizard/affiliate_popup.jsp" />
-											<portlet:param name="CMD" value="affiliate_popup" />
-									</portlet:renderURL>
-									<button type="button" name="searchActiveAffiliates" onclick="var acWindow = modalPopup('<liferay-ui:message key="AFFILIATE_ACTIVE_USERS"/>','<%=affiliateByUrl%>',800, 700); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-4"><i class="fa-solid fa-magnifying-glass"></i></button>
-								<%}%>	
-								</alepo-core:div>							
-							</alepo-core:div>
-						</div>
-		</fieldset>
-		</alepo-core:div>	
 		</alepo-core:div>	
 <script>
 var availableGlobalTagsArray = [];

@@ -62,8 +62,8 @@ function getBanksByCategory(bankCategory) {
                         html +=              totalWithUnit;
                         html += '        </div>';
                         html += '        <div class="row">';
-                        html += '            <label class="gray-text">Expires On :</label> ';
-                        html += '        <div class="gray-text px-1 text-pad">';
+                        html += '            <label class="gray-text  px-1">Expires On :</label> ';
+                        html += '        <div class="gray-text text-pad">';
                         html +=              validityDate;
                         html += '        </div>';
                         html += '        </div>';
@@ -85,8 +85,8 @@ function getBanksByCategory(bankCategory) {
                         html += '        </div>';
                         if (data.creditLimitString && data.creditLimitString !== '$0.00') {
                             html += '        <div class="row">';
-                            html += '            <label class="gray-text">Valid Up to :</label>';
-                            html += '        <div class="gray-text px-1 text-pad">';
+                            html += '            <label class="gray-text  px-1">Valid Up to :</label>';
+                            html += '        <div class="gray-text text-pad">';
                             html +=              data.creditLineValidity;
                             html += '        </div>';
                             html += '        </div>';

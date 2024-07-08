@@ -200,7 +200,7 @@ function activateSubmitButton(){
                   <portlet:param name="mvcPath" value="/360customerview/accountsummary/userpopup.jsp" />
                   <portlet:param name="CMD" value="user_popup" />
                </portlet:renderURL>
-               <alepo-core:buttonsearch id="name" readOnly="readonly" preJs="activateSubmitButton();" buttonName="search" buttonClass="mt-4 mr-4" iconClass="pt-3 pr-3" name="mbrUserName" popuptitle="PARENT_USER" modalurl="<%=mbrSearchUrl.toString()%>" popupwidth="700" popupheight="600" popupId="listsPopup" />
+               <alepo-core:buttonsearch id="name" readOnly="readonly" preJs="activateSubmitButton();" buttonName="search" buttonClass="" iconClass="" name="mbrUserName" popuptitle="PARENT_USER" modalurl="<%=mbrSearchUrl.toString()%>" popupwidth="700" popupheight="600" popupId="listsPopup" />
             </div>
             <div class="row" id="paymentResponsibleBlock" style="display:none">
                <input type="checkbox" id="payRes"/>&nbsp;

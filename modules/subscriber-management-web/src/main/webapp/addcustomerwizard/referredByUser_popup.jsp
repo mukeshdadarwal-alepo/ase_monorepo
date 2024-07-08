@@ -21,6 +21,7 @@
     }
 
 </script>
+<div class="container-fluid">
          <alepo-datatable:datatable tableIdentifier="oTableReferredByUsers"
  datatableColumns="table.users.userIndex,
   table.users.userId,

@@ -111,14 +111,16 @@
 </div>
 	<br/>
 	<div>
-		<div style="text-align:right">
-			<div class="status statusvalue">
+		<div style="col-12">
+
+			<div class="status statusvalue d-flex flex-row-reverse">
 				<div class="toggle-btn">
-				  <input type="checkbox" class="cb-value" />
-				  <span class="toggle-text"></span>
-				  <span class="round-btn"></span>
-				</div>
+                  <input type="checkbox" class="cb-value" />
+                  <span class="toggle-text"></span>
+                  <span class="round-btn"></span>
+                </div>
 			</div>
+
 		</div>
 		<div id="ServiceViewer"></div>
 	</div>	 

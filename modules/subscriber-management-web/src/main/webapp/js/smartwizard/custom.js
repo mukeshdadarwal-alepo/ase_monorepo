@@ -50,9 +50,9 @@ function showConfirm() {
     $('.Parameter').html($('[name=' + nameSpaceExtract + 'Parameter]').val());
 
     if ($('[name=enableSelfCare]').val() == 'true') {
-        $('.enableSelfCare').html('<i class="fa-regular fa-circle-check"></i>');
+        $('.enableSelfCare').html('<i class="fa-regular fa-circle-check gray-icon"></i>');
     } else {
-        $('.enableSelfCare').html('<i class="fa-regular fa-circle-xmark"></i>');
+        $('.enableSelfCare').html('<i class="fa-regular fa-circle-xmark gray-icon"></i>');
     }
 
     $('.isMBR').html($('[name=' + nameSpaceExtract + 'isMBR] option:selected').html());
@@ -91,7 +91,10 @@ function showConfirm() {
         }
     }
     $('.userCategory').html($('[name=' + nameSpaceExtract + 'userCategory] option:selected').html());
-    $('.userSubCategory').html($('[name='+nameSpaceExtract+'userSubCategory] option:selected').html());
+    $('.userSubCategory').html(function() {
+        var selectedText = $('[name=' + nameSpaceExtract + 'userSubCategory] option:selected').html();
+        return selectedText === '--None--' ? '' : selectedText;
+    });
     $('.mobile').html($('[name=' + nameSpaceExtract + 'mobile]').val());
     $('.phoneHome').html($('[name=' + nameSpaceExtract + 'phoneHome]').val());
     $('.email').html($('[name=' + nameSpaceExtract + 'email]').val());
@@ -103,15 +106,93 @@ function showConfirm() {
     var productName = productNameElement.value;
     $('.productName').html(productName);
 
-    var customFieldsHtml = '<div class="content-tab"><div  class="customer360card"><div class="customer-card-header "><h4>Additional Details</h4></div><div class="customer-card-body">';
-    $("[name^='CUSTOMINFO']","#step-4").each(function () {
-        if ($.trim($(this).val()) != "") {
-            console.log("$(this).val() : " + $(this).val());
-            $("#customInfo").css("display", "block");
-            customFieldsHtml += '<div class="row px-4"><div class="col-md-6 pb-2"><label>' + ($(this).parent().prev().html()) + '</label></div><div class="col-md-6" >' + $(this).val() + '</div></div>';
+var customFieldsHtml = '<div class="accordion" id="additionalDetailsAccordion">' +
+    '<div class="card">' +
+    '<div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color" data-toggle="collapse" data-target="#collapseAdditionalDetails" aria-expanded="true">' +
+    '<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#additionalDetailsAccordion" href="#collapseAdditionalDetails">' +
+    'Additional Details' +
+    '</a>' +
+    '</div>' +
+    '<div id="collapseAdditionalDetails" class="collapse show" data-parent="#additionalDetailsAccordion">' +
+    '<div class="card-body">';
+
+var rowCount = 0;
+var hasCustomInfo = false;
+var hasCustomField = false;
+var hasCustomNumField = false;
+
+function addFieldPair(label, value) {
+    if (rowCount % 2 === 0) {
+        customFieldsHtml += '<div class="row px-4">';
+    }
+    customFieldsHtml += '<div class="col-md-3 pb-2"><label>' + label + '</label></div><div class="col-md-3 pb-2">' + value + '</div>';
+    if (rowCount % 2 === 1) {
+        customFieldsHtml += '</div>';
+    }
+    rowCount++;
+}
+
+function closeOpenRow() {
+    if (rowCount % 2 !== 0) {
+        customFieldsHtml += '</div>';
+        rowCount = 0;
+    }
+}
+
+function addDivider() {
+    customFieldsHtml += '<div class="row h-line"></div>';
+}
+
+// Process CUSTOMINFO
+$("[name^='CUSTOMINFO']", "#step-4").each(function () {
+    if ($.trim($(this).val()) !== "") {
+        $("#customInfo").css("display", "block");
+        addFieldPair($(this).parent().prev().html(), $(this).val());
+        hasCustomInfo = true;
+    }
+});
+
+closeOpenRow();
+
+// Process CUSTOMFIELD
+$("[name^='CUSTOMFIELD']", "#step-4").each(function () {
+    if ($.trim($(this).val()) !== "") {
+        if (hasCustomInfo) {
+            addDivider();
+            hasCustomInfo = false; // Reset to avoid adding multiple dividers
         }
-    });
-    customFieldsHtml += '</div></div></div>';
+        $("#customInfo").css("display", "block");
+        addFieldPair($(this).parent().prev().html(), $(this).val());
+        hasCustomField = true;
+    }
+});
+
+closeOpenRow();
+
+// Process CUSTOMNUMFIELD
+$("[name^='CUSTOMNUMFIELD']", "#step-4").each(function () {
+    if ($.trim($(this).val()) !== "0.0") {
+        if (hasCustomField || hasCustomInfo) {
+            addDivider();
+            hasCustomField = false; // Reset to avoid adding multiple dividers
+            hasCustomInfo = false;
+        }
+        $("#customInfo").css("display", "block");
+        addFieldPair($(this).parent().prev().html(), $(this).val());
+        hasCustomNumField = true;
+    }
+});
+
+closeOpenRow();
+
+customFieldsHtml += '</div></div></div></div>';
+
+// Only append the HTML if there's any content
+if (hasCustomInfo || hasCustomField || hasCustomNumField) {
+    $("#customInfo").html(customFieldsHtml);
+} else {
+    $("#customInfo").html(''); // Clear the content if no data
+}
 
     $("#customInfo").html(customFieldsHtml);
     var currency = document.getElementById("currency").value;
@@ -119,100 +200,116 @@ function showConfirm() {
     var totalSetupFees = 0.0;
    	var totalDepositFees = 0.0;
    	var decimalPlaces = document.getElementById("decimalPlaces").value;
-    var serviceHtml='<style>.subscriptioninfo td {border: 1px solid #CCC;} .note ul li, .note ol ul li {list-style: disc;}</style>'+
+    var serviceHtml='<style>.note ul li, .note ol ul li {list-style: disc;}</style>'+
     							'<div class=""><table class="subscriptioninfo" style="width:100%;border-collapse: collapse;" name="subscriptionInfoTable">'+
-    							'<caption class="px-5"><b>Plan : </b><p id="productName" class="productName" style="display:inline;">'+productName+'</p></caption>'+
-                                '<tr class="bg-300"><th><label style="text-align: center;" class="color-white">Sr.No</label></th><th><label style="text-align: center;" class="color-white">Service</label></th><th><label style="text-align: center;" class="color-white" >Service Option</label></th><th style="width:12%;"><label style="text-align: center;" class="color-white">Period<br>Fees ('+currency+')</label></th><th style="width:12%;"><label style="text-align: center;" class="color-white">Setup<br>Fees ('+currency+')'+
-                                '</label></th><th style="width:12%;"><label style="text-align: center;" class="color-white">Deposit<br>Fees ('+currency+')</label></th></tr>';
+    							'<caption class="px-5 py-4"><b>Plan : </b><p id="productName" class="productName" style="display:inline;">'+productName+'</p></caption>'+
+                                '<tr class="bg-thead"><th class="py-2"><label  class="color-white px-2 pl-5">Sr. No</label></th><th><label  class="color-white px-2">Service</label></th><th><label class="color-white px-2" >Service Option</label></th><th style="width:12%;"><label class="color-white px-2">Period Fees ('+currency+')</label></th><th style="width:12%;"><label class="color-white px-2">Setup Fees ('+currency+')'+
+                                '</label></th><th style="width:12%;"><label  class="color-black">Deposit Fees ('+currency+')</label></th></tr>';
 
                 var counter = 1;
+
                 $('#service-renderer [type=radio]').each(function(){
-    				if($(this).is(":checked")){
+                    if($(this).is(":checked")){
 
-    				var serviceName=$(this).attr('optionname').split('@')[0];
-    				var optionName=$(this).attr('optionname').split('@')[1];
-    				var serviceoptionindex=$(this).attr('counterval');
-    				var periodfeeName=document.getElementsByClassName("PeriodFee_"+serviceoptionindex);
-    				var actual_periodfeeAmount=document.getElementsByClassName("Actual_PeriodFee_"+serviceoptionindex);
-    				var setupfeeName=document.getElementsByClassName("SetupFee_"+serviceoptionindex);
-    				var actual_setupfeeAmount=document.getElementsByClassName("Actual_SetupFee_"+serviceoptionindex);
-    				var depositfeeName=document.getElementsByClassName("DepositFee_"+serviceoptionindex);
-    				var actual_depositfeeAmount=document.getElementsByClassName("Actual_DepositFee_"+serviceoptionindex);
+                    var serviceName=$(this).attr('optionname').split('@')[0];
+                    var optionName=$(this).attr('optionname').split('@')[1];
+                    var serviceoptionindex=$(this).attr('counterval');
+                    var periodfeeName=document.getElementsByClassName("PeriodFee_"+serviceoptionindex);
+                    var actual_periodfeeAmount=document.getElementsByClassName("Actual_PeriodFee_"+serviceoptionindex);
+                    var setupfeeName=document.getElementsByClassName("SetupFee_"+serviceoptionindex);
+                    var actual_setupfeeAmount=document.getElementsByClassName("Actual_SetupFee_"+serviceoptionindex);
+                    var depositfeeName=document.getElementsByClassName("DepositFee_"+serviceoptionindex);
+                    var actual_depositfeeAmount=document.getElementsByClassName("Actual_DepositFee_"+serviceoptionindex);
 
-    			    serviceHtml+='<tr><td style="text-align: center">'+counter+'</td><td><label style="text-align: left;">Name : </label><p id="serviceName_SOIndex_'+serviceoptionindex+'" style="display:inline;">'+serviceName+'<p><label style="text-align: left;">Parameters :</label></p>';
+                    serviceHtml+='<tr><td class="pl-5 b-btm" width="7%" >'+counter+'</td><td class="b-btm" width="12%"><p id="serviceName_SOIndex_'+serviceoptionindex+'" style="display:inline;">'+serviceName+'</p></td>';
 
-    			 var optionElementName=$(this).attr('name');
-    			 $('#service-renderer [name=parameterName_'+optionElementName+']').each(function(){
-    			 	if($(this).attr('displayType')!=4){
-    				serviceHtml+='<p id="parameterName_SOIndex_'+serviceoptionindex+'_'+$(this).val()+'" style=display:inline;">'+$(this).val()+'</p> :<p id="parameterValue_SOIndex_'+serviceoptionindex+'_'+$(this).val()+'" style="display:inline;">'+$('[name=parameterValue_'+optionElementName+'_'+$(this).val()+']').val()+'</p><br>';
-    				}
-    			});
-    			 serviceHtml+='</td><td style="text-align: center" id="optionName_'+serviceoptionindex+'">'+optionName+'</td><td style="text-align: center" id="periodFee_' + serviceoptionindex + '">'+'<style>.fee_border tr td {border:hidden;}</style>'+'<table class="fee_border">';
-		           
-    				var maxLength = Math.max(periodfeeName.length, actual_periodfeeAmount.length);
-    					for (var i = 0; i < maxLength; i++) {
-    							
-    					    if (i < periodfeeName.length) {
+                    serviceHtml+='<td id="optionName_'+serviceoptionindex+'" width="12%" class="b-btm">'+optionName+'</td><td class="b-btm" id="periodFee_' + serviceoptionindex + '">'+'<style>.fee_border tr td {border:hidden;}</style>'+'<table class="fee_border">';
 
-    							serviceHtml += '<tr><td style="text-align: left">'+periodfeeName[i].value+'</td>';
-    						} 
-    							
-    						if (i < actual_periodfeeAmount.length) {
+                    var maxLength = Math.max(periodfeeName.length, actual_periodfeeAmount.length);
+                        for (var i = 0; i < maxLength; i++) {
 
-    						  serviceHtml += '<td style ="vertical-align: top">'+ currencyFormater(actual_periodfeeAmount[i].value, decimalPlaces) +'</td></tr>';
-    						  totalPeriodFees+=parseFloat(currencyFormater(actual_periodfeeAmount[i].value, decimalPlaces));
-    						} 
-    					}
+                            if (i < periodfeeName.length) {
 
-    				serviceHtml+='</table></td><td style="text-align: center" id="setupFee_'+serviceoptionindex+'">'+'<style>.fee_border tr td {border:hidden;}</style>'+'<table class="fee_border">';
+                                serviceHtml += '<tr><td style="text-align: left">'+periodfeeName[i].value+'</td>';
+                            }
 
-    					 maxLength=Math.max(setupfeeName.length,  actual_setupfeeAmount.length);
-    						for (var i = 0; i < maxLength; i++) {
-    							
-    							if (i < setupfeeName.length) {
-    									serviceHtml += '<tr><td style="text-align: left">'+setupfeeName[i].value+'</td>';
-    							 } 
-    							if (i < actual_setupfeeAmount.length) {
-    								    var actual_setupwaiveramount = document.getElementById(serviceName+"_SetupFeeWaiverAmount_"+setupfeeName[i].value)?.value ?? 0;						
-    									var totalSetupAfterWaiverDeduction = actual_setupfeeAmount[i].value - actual_setupwaiveramount;
-    									serviceHtml += '<td style ="vertical-align: top">'+ currencyFormater(totalSetupAfterWaiverDeduction, decimalPlaces) + '</td></tr>';	
-    									totalSetupFees+=parseFloat(currencyFormater(totalSetupAfterWaiverDeduction, decimalPlaces));
-    							 } 
-    						}
-    				serviceHtml+='</table></td><td style="text-align: center" id="depositFee_'+serviceoptionindex+'">'+'<style>.fee_border tr td {border:hidden;}</style>'+'<table class="fee_border">';
+                            if (i < actual_periodfeeAmount.length) {
 
-    					maxLength=Math.max(depositfeeName.length,  actual_depositfeeAmount.length);
-    					    for (var i = 0; i < maxLength; i++) {
-    							
-    					        if (i < depositfeeName.length) {
-    									serviceHtml += '<tr><td style="text-align: left">'+depositfeeName[i].value+ '</td>';
-    							} 
-    							
-    							 if (i < actual_depositfeeAmount.length) {
-    								    var actual_depositwaiveramount = document.getElementById(serviceName+"_DepositWaiverAmount_"+depositfeeName[i].value) ?.value ?? 0;
-    									var totalDepositAfterWaiverDeduction = actual_depositfeeAmount[i].value - actual_depositwaiveramount;
-    									serviceHtml += '<td style ="vertical-align: top">' + currencyFormater(totalDepositAfterWaiverDeduction, decimalPlaces)+'</td></tr>';
-    									totalDepositFees+=parseFloat(currencyFormater(totalDepositAfterWaiverDeduction, decimalPlaces));
-    								 } 
-    							}
-    						serviceHtml+='</table></td>';
+                              serviceHtml += '<td style ="vertical-align: top">'+ currencyFormater(actual_periodfeeAmount[i].value, decimalPlaces) +'</td></tr>';
+                              totalPeriodFees+=parseFloat(currencyFormater(actual_periodfeeAmount[i].value, decimalPlaces));
+                            }
+                        }
+
+                    serviceHtml+='</table></td><td class="b-btm" id="setupFee_'+serviceoptionindex+'">'+'<style>.fee_border tr td {border:hidden;}</style>'+'<table class="fee_border">';
+
+                         maxLength=Math.max(setupfeeName.length,  actual_setupfeeAmount.length);
+                            for (var i = 0; i < maxLength; i++) {
+
+                                if (i < setupfeeName.length) {
+                                        serviceHtml += '<tr class="b-btm"><td style="text-align: left">'+setupfeeName[i].value+'</td>';
+                                 }
+                                if (i < actual_setupfeeAmount.length) {
+                                        var actual_setupwaiveramount = document.getElementById(serviceName+"_SetupFeeWaiverAmount_"+setupfeeName[i].value)?.value ?? 0;
+                                        var totalSetupAfterWaiverDeduction = actual_setupfeeAmount[i].value - actual_setupwaiveramount;
+                                        serviceHtml += '<td style ="vertical-align: top">'+ currencyFormater(totalSetupAfterWaiverDeduction, decimalPlaces) + '</td></tr>';
+                                        totalSetupFees+=parseFloat(currencyFormater(totalSetupAfterWaiverDeduction, decimalPlaces));
+                                 }
+                            }
+                    serviceHtml+='</table></td><td class="b-btm" id="depositFee_'+serviceoptionindex+'">'+'<style>.fee_border tr td {border:hidden;}</style>'+'<table class="fee_border">';
+
+                        maxLength=Math.max(depositfeeName.length,  actual_depositfeeAmount.length);
+                            for (var i = 0; i < maxLength; i++) {
+
+                                if (i < depositfeeName.length) {
+                                        serviceHtml += '<tr class="b-btm"><td style="text-align: left">'+depositfeeName[i].value+ '</td>';
+                                }
+
+                                 if (i < actual_depositfeeAmount.length) {
+                                        var actual_depositwaiveramount = document.getElementById(serviceName+"_DepositWaiverAmount_"+depositfeeName[i].value) ?.value ?? 0;
+                                        var totalDepositAfterWaiverDeduction = actual_depositfeeAmount[i].value - actual_depositwaiveramount;
+                                        serviceHtml += '<td style ="vertical-align: top">' + currencyFormater(totalDepositAfterWaiverDeduction, decimalPlaces)+'</td></tr>';
+                                        totalDepositFees+=parseFloat(currencyFormater(totalDepositAfterWaiverDeduction, decimalPlaces));
+                                     }
+                                }
+                    serviceHtml+='</table></td></tr>';
+
+                    // Add a new row for parameters
+                    serviceHtml += '<tr><td colspan="6" class="parameters-row"><div class="service-divider"><span>Parameters</span></div>';
+                    serviceHtml += '<div class="parameters-container pl-5" style="display: flex; flex-wrap: wrap;">';
+
+                    var optionElementName=$(this).attr('name');
+                    $('#service-renderer [name=parameterName_'+optionElementName+']').each(function(){
+                        if($(this).attr('displayType')!=4){
+                            serviceHtml +=
+                                '<div class="parameter-pair" style="width: 25%; margin-bottom: 5px;">' +
+                                    '<span id="parameterName_SOIndex_'+serviceoptionindex+'_'+$(this).val()+'">'+$(this).val()+'</span>: ' +
+                                    '<span id="parameterValue_SOIndex_'+serviceoptionindex+'_'+$(this).val()+'">' +
+                                        $('[name=parameterValue_'+optionElementName+'_'+$(this).val()+']').val() +
+                                    '</span>' +
+                                '</div>';
+                        }
+                    });
+
+                    serviceHtml += '</div></td></tr>';
+
                     counter++;
-    			    }
-    			});
+                    }
+                });
+
     			totalPeriodFees = currencyFormater(totalPeriodFees,decimalPlaces);
     			totalSetupFees = currencyFormater(totalSetupFees,decimalPlaces);
     			totalDepositFees = currencyFormater(totalDepositFees,decimalPlaces);
-    			serviceHtml+='<tr><td></td><td style="text-align: center"><label style="text-align:center;">Total</label></td><td></td><td style="text-align: center" id="totalPeriodFee">'+totalPeriodFees+'</td>'+
-    			'<td style="text-align: center" id="totalSetupFee">'+totalSetupFees+'</td><td style="text-align: center" id="totalDepositFee">'+totalDepositFees+'</td></tr></table></div>';
-    			serviceHtml+='<br><div class="my-1 px-4">'+
-                             '<br><label style="text-align: left">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Note :</label>'+
+    			serviceHtml+='<tr><td></td><td ><label style="text-align:center;">Total</label></td><td></td><td  id="totalPeriodFee">'+totalPeriodFees+'</td>'+
+    			'<td  id="totalSetupFee">'+totalSetupFees+'</td><td  id="totalDepositFee">'+totalDepositFees+'</td></tr></table></div>';
+    			serviceHtml+='<br><div class="my-0 px-4">'+
+                             '<label style="text-align: left">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Note :</label>'+
                              '<ul><li>Displayed payable amount is exclusive of discounts, taxes and proration.</li>'+
                              '<li>One time charges will be invoiced only for first period.</li></ul> </div>'+
-                             '<div class="col my-2 px-5 pb-4">'+
-                             '<br><table style="width:100%;"><tr><td style="width:75%;text-align:right;">Monthly Recurring charges ('+currency+') :</td><td style="text-align:center;" id="monthlyRecurringCharges">'+totalPeriodFees+'</td></tr>'+
+                             '<div class="col my-2 px-5 pt-1 pb-4">'+
+                             '<table style="width:100%;"><tr><td style="width:75%;text-align:right;">Monthly Recurring charges ('+currency+') :</td><td style="text-align:center;" id="monthlyRecurringCharges">'+totalPeriodFees+'</td></tr>'+
                              '<tr><td style="text-align:right;">One Time Charges ('+currency+') :</td><td style="text-align:center;" id="totalOneTimeCharges">'+currencyFormater(parseFloat(totalSetupFees)+parseFloat(totalDepositFees),decimalPlaces)+'</td></tr>'+
-                             '<tr><td colspan="2"><hr></td></tr>'+
-                             '<tr><td style="text-align:right;"><label>Total Payable ('+currency+') :</label></td><td style="text-align:center;" id="totalPayableCharges"><label>'+currencyFormater(parseFloat(totalPeriodFees)+parseFloat(totalSetupFees)+parseFloat(totalDepositFees),decimalPlaces)+'</label></td></tr>'+
+                             '<tr><td colspan="2"><div class="qk-line"></div></td></tr>'+
+                             '<tr><td class="float-right"><label>Total Payable ('+currency+') :</label></td><td  id="totalPayableCharges"><label class="text-center">'+currencyFormater(parseFloat(totalPeriodFees)+parseFloat(totalSetupFees)+parseFloat(totalDepositFees),decimalPlaces)+'</label></td></tr>'+
                              '</table>'+
                              '</div>';
     			$("#serviceview").html(serviceHtml);
@@ -222,6 +319,8 @@ function showConfirm() {
 }
 
 $(document).ready(function () {
+
+
     //Adding validation for all form 
     $('#releaseId').validate();
     var totalSteps = $('#smartwizard').smartWizard('getTotalSteps');
@@ -294,12 +393,16 @@ $(document).ready(function () {
         transition: {
             animation: 'none'
         },
+        lang: {
+            next: '<i class="fas fa-chevron-right"></i> Next',
+            previous: '<i class="fas fa-chevron-left"></i> Previous'
+          },
         toolbar: {
             showNextButton: true, // show/hide a Next button
-            showPreviousButton: true, // show/hide a Previous button
+            showPreviousButton: true, // show/hide a Previous button$('.sw-btn-next')
             position: 'bottom', // none/ top/ both bottom
-            extraHtml: `<button class="btn btn-primary" type="submit" id="btnFinish" disabled onclick="onConfirm()" >Register</button>
-							<button class="btn btn-outline-primary" id="btnCancel" onclick="onCancel()">Cancel</button>`
+            extraHtml: `<button class="btn btn-primary" type="submit" id="btnFinish" disabled onclick="onConfirm()" ><i class="fa-regular fa-address-card btn-icon"></i> Register</button>
+							<button class="btn btn-outline-secondary" id="btnCancel" onclick="onCancel()"><i class="fa-solid fa-xmark btn-outline-icon"></i> Cancel</button>`
         },
         anchor: {
             enableNavigation: true, // Enable/Disable anchor navigation 

@@ -167,9 +167,9 @@ function onfailureExecute(data){
 			var totalSetupFees = 0.0;
 			var totalDepositFees = 0.0;
 			var decimalPlaces = document.getElementById("decimalPlaces").value;
-			var serviceHtml='<style>.subscriptioninfo td {border: 1px solid #CCC;} ul li, ol ul li {list-style: disc;}</style>'+
+			var serviceHtml='<style>ul li, ol ul li {list-style: disc;}</style>'+
 							'<br><table class="subscriptioninfo" style="width:100%;border-collapse: collapse;" name="subscriptionInfoTable">'+
-							'<caption class="px-5"><b>Plan : </b><p id="productName" style="display:inline;">'+productName+'</p></caption>'+
+							'<caption class="p-4"><b>Plan : </b><p id="productName" style="display:inline;">'+productName+'</p></caption>'+
                             '<tr style="background-color: #dddddd;"><td><label style="text-align: center;">Sr.No</label></td><td><label style="text-align: center;">Service</label></td><td><label style="text-align: center;">Service Option</label></td><td style="width:12%;"><label style="text-align: left; margin-left:35px;;">Period<br>Fees ('+currency+')</label></td><td style="width:12%;"><label style="text-align: center;">Setup<br>Fees ('+currency+')'+
                             '</label></td><td style="width:12%;"><label style="text-align: center;">Deposit<br>Fees ('+currency+')</label></td></tr>';
                             

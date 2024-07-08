@@ -44,14 +44,14 @@
 
 /***************************/
 .simple-tags {
-	border: 3px solid var(--alepo-nav200) !important;
+	border: 2px solid var(--alepo-nav200) !important;
 	box-sizing: border-box;
 	display: -webkit-box;
 	display: flex;
 	width: 92%;
 	flex-wrap: wrap;
 	font-size: inherit;
-	border-radius: 5px
+	border-radius: 8px
 }
 
 .simple-tags>ul {
@@ -64,22 +64,22 @@
 }
 
 .simple-tags ul li {
-	margin: .5em .2em;
-	padding: .5em;
+	margin: .2em .2em .2em .2em;
+	padding: 1px;
 	color: #fff;
 	background-color: var(--alepo-color400);
 	border-radius: 5px
 }
 
 .simple-tags ul li a {
-	margin: .5em .2em;
+	margin: .3em .1em;
 	text-decoration: none;
 	color: var(--alepo-color900) !important;
 	cursor: pointer;
 }
 
 .simple-tags input {
-	padding: .9em .5em;
+	padding: .5em .5em;
 	box-sizing: border-box;
 	-webkit-box-flex: 1;
 	flex-grow: 1;

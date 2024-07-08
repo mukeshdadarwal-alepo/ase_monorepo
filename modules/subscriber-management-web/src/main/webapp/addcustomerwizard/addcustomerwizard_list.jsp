@@ -63,32 +63,42 @@ Date currentTime=new Date();
 		            <li class="nav-item">
 		              <a class="nav-link" href="#step-1">
 		                <div class="num">1</div>
-		               <alepo-core:message key="CUSTOMER_INFORMATION" />
+		               <span class="wiz-head">
+		                <alepo-core:message key="CUSTOMER_INFORMATION" />
+		               </span>
 		              </a>
 		            </li>
 		            <li class="nav-item">
 		              <a class="nav-link" href="#step-2">
 		                <span class="num">2</span>
-		                <alepo-core:message key="SUBSCRIPTION_INFORMATION" />
+		                <span class="wiz-head wiz-head-pos">
+		                    <alepo-core:message key="SUBSCRIPTION_INFORMATION" />
+		                </span>
 		              </a>
 		            </li>
 		            <li class="nav-item">
 		              <a class="nav-link" href="#step-3">
 		                <span class="num">3</span>
-		                <alepo-core:message key="ACCOUNT_INFORMATION" />
+		                <span class="wiz-head">
+		                    <alepo-core:message key="ACCOUNT_INFORMATION" />
+		                </span>
 		              </a>
 		            </li>
 		            <li class="nav-item">
 		              <a class="nav-link " href="#step-4">
 		                <span class="num">4</span>
-		                <alepo-core:message key="ADDITIONAL_DETAILS" />
+		                <span class="wiz-head">
+		                    <alepo-core:message key="ADDITIONAL_DETAILS" />
+		                </span>
 		              </a>
 		            </li>
 		            
 		            <li class="nav-item">
 		              <a class="nav-link " href="#step-5">
 		                <span class="num">5</span>
-		                <alepo-core:message key="CONFIRM_DETAILS" />
+		                <span class="wiz-head">
+		                    <alepo-core:message key="CONFIRM_DETAILS" />
+		                </span>
 		              </a>
 		            </li>
 		        </ul>

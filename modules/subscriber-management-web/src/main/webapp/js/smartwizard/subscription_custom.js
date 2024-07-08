@@ -179,7 +179,7 @@ $(document).ready(function () {
             showPreviousButton: true, // show/hide a Previous button
             position: 'bottom', // none/ top/ both bottom
             extraHtml: `<button class="btn btn-primary" type="submit" id="btnFinish" disabled onclick="onConfirm()" >Register</button>
-							<button type="button" class="btn btn-outline-primary" id="buttonCancel" onclick="onCancel()">Cancel</button>`
+							<button type="button" class="btn btn-outline-secondary" id="buttonCancel" onclick="onCancel()">Cancel</button>`
         },
         anchor: {
             enableNavigation: true, // Enable/Disable anchor navigation

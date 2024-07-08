@@ -147,29 +147,26 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
 }
 </style>
 <div class="portal-add-content alpservicetablewrapper" id="service-renderer">
-<liferay-ui:panel-container id="panel-manage-container">
-<table class="table table-bordered">
-        <thead class="">
-            <tr>
-                <th scope="col" width="5%"></th>
-                <th width="47%" ><liferay-ui:message key="SERVICES"/></th>
-            	<th width="15%"><span style="margin-left:30px;"><liferay-ui:message key="PERIOD_FEES"/></span></th>
-            	<th width="15%"><span style="margin-left:30px;"><liferay-ui:message key="SETUP_FEES"/></span></th>
-            	<th width="15%"><span style="margin-left:30px;"><liferay-ui:message key="DEPOSIT_FEES"/></span></th>
-            </tr>
-        </thead>
-    </table>
-    <div class="service-renderer-div">
-    <%
-        if (request.getAttribute("serviceOptionListMap") != null)
-        {
-            Map<String, List<ServiceOptionConf>> serviceOptionListMap = (Map<String, List<ServiceOptionConf>>) request.getAttribute("serviceOptionListMap");
-            for(Map.Entry entry:serviceOptionListMap.entrySet()){
-                String title=String.valueOf(entry.getKey());
-                title=StringUtils.isEmpty(title)?"":title;
-                %>
-                  <liferay-ui:panel id='<%=title %>' title='<%=title %>'>
-                    <table width='100%' class='table serviceTable'>
+    <liferay-ui:panel-container id="panel-manage-container">
+        <div class="container-fluid">
+            <div class="row font-weight-bold py-2 service-head">
+                <div class="col-3 px-3"><liferay-ui:message key="SERVICES"/></div>
+                <div class="col-3"><liferay-ui:message key="PERIOD_FEES"/></div>
+                <div class="col-3"><liferay-ui:message key="SETUP_FEES"/></div>
+                <div class="col-3"><liferay-ui:message key="DEPOSIT_FEES"/></div>
+            </div>
+        </div>
+        <div class="service-renderer-div">
+            <%
+            if (request.getAttribute("serviceOptionListMap") != null)
+            {
+                Map<String, List<ServiceOptionConf>> serviceOptionListMap = (Map<String, List<ServiceOptionConf>>) request.getAttribute("serviceOptionListMap");
+                for(Map.Entry entry:serviceOptionListMap.entrySet()){
+                    String title=String.valueOf(entry.getKey());
+                    title=StringUtils.isEmpty(title)?"ACCOUNT LEVEL":title;
+            %>
+                <liferay-ui:panel id='<%=title %>' title='<%=title %>'>
+                    <div class="service-options">
                     <%
                     String oldServiceName="";
                     List<ServiceOptionConf> serviceOptionList = (List<ServiceOptionConf>)  entry.getValue();
@@ -178,11 +175,10 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                     for(ServiceOptionConf serviceOptionConf:serviceOptionList){
                         String newServiceName=serviceOptionConf.getServiceName();
                         boolean isMandatoryServiceOption=false;
-                        //logger.info("serviceOptionConf.getPurchaseOption()"+serviceOptionConf.getPurchaseOption());
                         if (0==serviceOptionConf.getPurchaseOption()){
                             if (checkedmandatoryServicesSet.contains(serviceOptionConf.getServiceName())) {
                                 isMandatoryServiceOption=false;
-                            } 
+                            }
                             else {
                                 checkedmandatoryServicesSet.add(serviceOptionConf.getServiceName());
                                 isMandatoryServiceOption=true;
@@ -190,21 +186,18 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                         }
                         if (!oldServiceName.equalsIgnoreCase(newServiceName))
                         {%>
-                            <tr class='<%=isMandatoryServiceOption?"mandatory":"header" %>'>
-                                <td class="bdr-none" width="5%">
+                            <div class="row mb-2 pt-3 <%=isMandatoryServiceOption?"font-weight-bold":"" %>">
+                                <div class="col-auto pt-1 pl-4 pr-1">
                                     <input name='services' type='checkbox' <%=isMandatoryServiceOption?"checked":"" %> optionval='<%=serviceOptionConf.getServiceName()%>'
-                                        onclick="return enabledServiceOption('<%=isMandatoryServiceOption%>','<%=serviceOptionConf.getServiceIndex()%>');" 
+                                        onclick="return enabledServiceOption('<%=isMandatoryServiceOption%>','<%=serviceOptionConf.getServiceIndex()%>');"
                                         value="<%=serviceOptionConf.getServiceIndex()%>" serviceid='services<%=serviceOptionConf.getServiceIndex()%>'/>
-                                </td>
-                                <td class="bdr-none" width="50%"><%=serviceOptionConf.getServiceDisplayName()%>
-                                </td>
-                                <td class="bdr-none" width="15%">
-                                    
-                                </td>
-                                <td class="bdr-none" width="30%" colspan="3" class="serviceMessage" id="serviceMessage<%=serviceOptionConf.getServiceIndex()%>"></td>
-                            </tr>
+                                </div>
+                                <div class="col-5 px-0 main-text"><%=serviceOptionConf.getServiceDisplayName()%></div>
+                                <div class="col-6">
+                                    <div id="serviceMessage<%=serviceOptionConf.getServiceIndex()%>" class="serviceMessage"></div>
+                                </div>
+                            </div>
                         <%}
-                        //Change Http parameter name if purchase count > 1 
                         String serviceOptionElementName=String.valueOf(serviceOptionConf.getServiceIndex())+"_"+String.valueOf(serviceOptionConf.getServiceOptionIndex());
                         if(serviceOptionConf.getPurchaseCount()>1){
                             serviceOptionElementName=serviceOptionElementName+"_"+1;
@@ -212,159 +205,139 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                             serviceOptionElementName=serviceOptionElementName+"_"+0;
                         }
                         %>
-                        <tbody id="<%=serviceOptionElementName%>">
-                            <tr>
-                                <td class="bdr-none" width="5%">
-                                    <input  name='<%=serviceOptionElementName%>' type="radio" <%=isMandatoryServiceOption?"checked":"" %>  id="<%=serviceOptionConf.getServiceName() +"@"+ serviceOptionConf.getServiceOptionName() %>" optionname="<%=serviceOptionConf.getServiceDisplayName() +"@"+ serviceOptionConf.getServiceOptionDisplayName() %>"
-                                            optionval='<%=serviceOptionConf.getServiceIndex()%>' counterval='<%=serviceOptionConf.getServiceOptionIndex()%>'
-                                            onclick="return checkIfServiceIsChecked('<%=serviceOptionConf.getServiceIndex()%>','<%=serviceOptionConf.getServiceOptionIndex()%>','<%=serviceOptionElementName%>',this);"
-                                            value="<%=serviceOptionConf.getServiceOptionIndex()%>-<%=serviceOptionConf.getServiceIndex()%>"/>
-                                            <%if(isMandatoryServiceOption){%>
-                                               <script>
-                                                displayServiceParametersPage('<%=serviceOptionElementName%>','<%=serviceOptionConf.getServiceIndex()%>','<%=serviceOptionConf.getServiceOptionIndex()%>');
-                                               </script>
-                                            <%}%>
-                                </td>
-                                <td class="bdr-none" width='50%'><%=serviceOptionConf.getServiceOptionDisplayName()%>&nbsp;&nbsp;<%=serviceOptionConf.getDescription()%></td>
-                                <td class="bdr-none" width='15%'>
-                                </td>
-                                <td class="bdr-none" width='15%'>
-                                </td>
-                                <td class="bdr-none" width='15%'>
-                                </td>
-                                <td class="bdr-none" width="5%">
+                        <div id="<%=serviceOptionElementName%>" class="pb-3 border-bottom">
+                            <div class="row mb-2 pt-3">
+                                <div class="col-auto pt-1 pl-4 pr-1">
+                                    <input name='<%=serviceOptionElementName%>' type="radio" <%=isMandatoryServiceOption?"checked":"" %>
+                                           id="<%=serviceOptionConf.getServiceName() +"@"+ serviceOptionConf.getServiceOptionName() %>"
+                                           optionname="<%=serviceOptionConf.getServiceDisplayName() +"@"+ serviceOptionConf.getServiceOptionDisplayName() %>"
+                                           optionval='<%=serviceOptionConf.getServiceIndex()%>' counterval='<%=serviceOptionConf.getServiceOptionIndex()%>'
+                                           onclick="return checkIfServiceIsChecked('<%=serviceOptionConf.getServiceIndex()%>','<%=serviceOptionConf.getServiceOptionIndex()%>','<%=serviceOptionElementName%>',this);"
+                                           value="<%=serviceOptionConf.getServiceOptionIndex()%>-<%=serviceOptionConf.getServiceIndex()%>"/>
+                                    <%if(isMandatoryServiceOption){%>
+                                        <script>
+                                            displayServiceParametersPage('<%=serviceOptionElementName%>','<%=serviceOptionConf.getServiceIndex()%>','<%=serviceOptionConf.getServiceOptionIndex()%>');
+                                        </script>
+                                    <%}%>
+                                </div>
+                                <div class="col-2 font-small"><%=serviceOptionConf.getServiceOptionDisplayName()%></div>
+                                <div class="col-9">
                                     <%if(serviceOptionConf.getAvailableCount() >1){%>
-                                                <button type='button' name='<%=serviceOptionElementName%>' class="add-button" 
-                                                    onclick="return addOptionInstance('<%=serviceOptionElementName%>','<%=serviceOptionConf.getServiceOptionIndex()%>','<%=serviceOptionConf.getServiceIndex()%>','<%=serviceOptionConf.getAvailableCount() %>');" 
-                                                    style='display:none'>
-                                                <i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ADD"/>
-                                            </button>
-                                    <%} %>
-                                </td>
-                            </tr>
-                            <tr >
-                                <td class="bdr-none" width="5%">&nbsp;</td>
-                                <td class="bdr-none" width='50%'>
-                                    <div style="display:none;table-layout: fixed" class='parametersview' id="optionview<%=serviceOptionElementName%>"></div>
-                                </td>
-                                <td class="bdr-none" width="15%" style="vertical-align:top;">
-                                    <table id="periodfeesData" style="border:none;width:100%;table-layout: fixed;">
-                                        <%
-                                            JSONArray periodFeesArray = JSONFactoryUtil.createJSONArray(serviceOptionConf.getPeriodFees());
-                                            for(int i = 0; i < periodFeesArray.length(); i++){
+                                        <!-- <input type='button' name='<%=serviceOptionElementName%>' value="Add" class="add-button btn btn-sm btn-primary"
+                                                onclick="return addOptionInstance('<%=serviceOptionElementName%>','<%=serviceOptionConf.getServiceOptionIndex()%>','<%=serviceOptionConf.getServiceIndex()%>','<%=serviceOptionConf.getAvailableCount() %>');"
+                                                style='display:none'/> -->
+                                    <%}%>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="padding-left: 55px;" class="col-3 gray-text"><%=serviceOptionConf.getDescription()%></div>
+                                <div class="col-3 px-3">
+                                    <!-- Period Fees -->
+                                    <%
+                                        JSONArray periodFeesArray = JSONFactoryUtil.createJSONArray(serviceOptionConf.getPeriodFees());
+                                        for(int i = 0; i < periodFeesArray.length(); i++){
                                             JSONObject fee = periodFeesArray.getJSONObject(i);
                                             String feeName = fee.getString("feeName");
                                             double feeAmount = fee.getDouble("feeAmount");
-                                        %>
-                                        <tr>
-                                            <td style="padding:3px;width:50%;">
-                                                <alepo-core:div id='<%= "PeriodFee_" + serviceOptionConf.getServiceOptionIndex()+"_"+feeName%>'><%= feeName %> </alepo-core:div>
-                                                <input type="hidden" class='<%= "PeriodFee_" + serviceOptionConf.getServiceOptionIndex()%>' id= '<%= "PeriodFee_" + serviceOptionConf.getServiceOptionIndex() + "_"+feeName%>' value="<%= feeName %>">
-                                            </td>
-                                            <td style="padding:2px;vertical-align: top">
-                                                <%=serviceOptionConf.getServiceOptionCurrency() %><alepo-core:span currencyFormat="true" id='<%= "PeriodFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+feeName%>' class='<%="PeriodFees_"+serviceOptionConf.getServiceOptionIndex()%>'><%= feeAmount %> </alepo-core:span>
-                                                <input type="hidden" class='<%="Actual_PeriodFee_"+serviceOptionConf.getServiceOptionIndex()%>' id='<%="Actual_PeriodFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+feeName%>' value="<%=feeAmount%>">
-                                            </td>
-                                        </tr>
-                                        <%}%>
-                                    </table>
-                                </td>
-                                <input type="hidden" id="currency" value="<%=serviceOptionConf.getServiceOptionCurrency() %>">
-								<input type="hidden" id="decimalPlaces" value="<%=SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat") %>">
-                                <td class="bdr-none" width="15%" style="vertical-align:top;">
-                                    <table id="setupfeesData" style="border:none;width:100%;table-layout: fixed;">
-                                        <%
-                                            JSONArray setupFeesArray = JSONFactoryUtil.createJSONArray(serviceOptionConf.getSetupFees());
-                                            for(int i = 0; i < setupFeesArray.length(); i++){
+                                    %>
+                                    <div class="mb-2">
+                                        <alepo-core:div id='<%= "PeriodFee_" + serviceOptionConf.getServiceOptionIndex()+"_"+feeName%>'><label><%= feeName %></label></alepo-core:div>
+                                        <input type="hidden" class='<%= "PeriodFee_" + serviceOptionConf.getServiceOptionIndex()%>' id= '<%= "PeriodFee_" + serviceOptionConf.getServiceOptionIndex() + "_"+feeName%>' value="<%= feeName %>">
+                                        <%=serviceOptionConf.getServiceOptionCurrency() %><alepo-core:span currencyFormat="true" id='<%= "PeriodFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+feeName%>' class='<%="PeriodFees_"+serviceOptionConf.getServiceOptionIndex()%>'><%= feeAmount %></alepo-core:span>
+                                        <input type="hidden" class='<%="Actual_PeriodFee_"+serviceOptionConf.getServiceOptionIndex()%>' id='<%="Actual_PeriodFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+feeName%>' value="<%=feeAmount%>">
+                                    </div>
+                                    <%}%>
+                                </div>
+                                <div class="col-3 px-3">
+                                    <!-- Setup Fees -->
+                                    <%
+                                        JSONArray setupFeesArray = JSONFactoryUtil.createJSONArray(serviceOptionConf.getSetupFees());
+                                        for(int i = 0; i < setupFeesArray.length(); i++){
                                             JSONObject fee = setupFeesArray.getJSONObject(i);
                                             String setupfeeName = fee.getString("feeName");
                                             double setupfeeAmount = fee.getDouble("feeAmount");
-                                        %>
-                                        <tr>
-                                            <td style="padding:3px">
-                                                <alepo-core:div id='<%="SetupFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+setupfeeName%>' style="margin-left: 10px;"> <%=setupfeeName%> </alepo-core:div> 
-                                                <input type="hidden" class='<%= "SetupFee_"+serviceOptionConf.getServiceOptionIndex()%>' id= '<%= "SetupFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+setupfeeName%>' value="<%= setupfeeName %>">
-                                            </td>
-                                            <td style="padding:3px;vertical-align: top">
-                                                <%=serviceOptionConf.getServiceOptionCurrency() %><alepo-core:span currencyFormat="true" id='<%= "SetupFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+setupfeeName%>' class='<%="SetupFees_"+serviceOptionConf.getServiceOptionIndex()%>'><%= setupfeeAmount %> </alepo-core:span>
-                                                <input type="hidden" class='<%="Actual_SetupFee_"+serviceOptionConf.getServiceOptionIndex()%>' id='<%="Actual_SetupFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+setupfeeName%>' value="<%=setupfeeAmount%>">
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            
-                                            <td style="padding:3px">
-                                                <%if(isShowable("SetupFeeWaiverAmount") || isSupervisorRoleAssigned) { 
-                                                    if(serviceOptionConf.getSetupFees() != "" && "1".equals(serviceOptionConf.getSetupFeeInstalmentPeriod())){ %>
-                                                        <input type="text" placeholder="<liferay-ui:message key="SETUPFEE_WAIVER"/>" id="<%=serviceOptionConf.getServiceName()%>_SetupFeeWaiverAmount_<%=setupfeeName%>" 
-                                                            name="<%=serviceOptionConf.getServiceName()%>_SetupFeeWaiverAmount_<%=setupfeeName%>" class="SetupFeeWaiverAmount form-control number" style="width: 110px;" oninput="validateDecimalInput(event)"
-                                                            <% if (getReadonly("SetupFeeWaiverAmount") != "") { %>
-                                                                readonly="readonly"
-                                                            <% } %> />               
-                                                    <%}
-                                                }%>
-                                            </td>
-                                        </tr>
-                                        <%}%>
-                                    </table>
-                                </td>
-                                <td class="bdr-none" width="15%" style="vertical-align:top;">
-                                    <table id="depositfeesData" style="border:none;width:100%;table-layout: fixed;">
-                                        <%
-                                            JSONArray depositFeesArray = JSONFactoryUtil.createJSONArray(serviceOptionConf.getServiceOptionDeposit());
-                                            for(int i = 0; i < depositFeesArray.length(); i++){
+                                    %>
+                                    <div class="mb-2 row">
+                                        <div class="col-auto">
+                                            <alepo-core:div id='<%="SetupFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+setupfeeName%>'> <label><%=setupfeeName%> </label></alepo-core:div>
+                                            <input type="hidden" class='<%= "SetupFee_"+serviceOptionConf.getServiceOptionIndex()%>' id= '<%= "SetupFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+setupfeeName%>' value="<%= setupfeeName %>">
+                                            <p class=""><%=serviceOptionConf.getServiceOptionCurrency() %><alepo-core:span currencyFormat="true" id='<%= "SetupFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+setupfeeName%>' class='<%="SetupFees_"+serviceOptionConf.getServiceOptionIndex()%>'><%= setupfeeAmount %> </alepo-core:span></p>
+                                            <input type="hidden" class='<%="Actual_SetupFee_"+serviceOptionConf.getServiceOptionIndex()%>' id='<%="Actual_SetupFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+setupfeeName%>' value="<%=setupfeeAmount%>">
+
+                                        </div>
+
+                                            <%if(isShowable("SetupFeeWaiverAmount") || isSupervisorRoleAssigned) {
+                                                if(serviceOptionConf.getSetupFees() != "" && "1".equals(serviceOptionConf.getSetupFeeInstalmentPeriod())){ %>
+                                                <div class="col-6 left-line">
+                                                    <label><liferay-ui:message key="SETUPFEE_WAIVER"/></label>
+                                                    <input type="text"  title="<liferay-ui:message key="SETUPFEE_WAIVER"/>" id="<%=serviceOptionConf.getServiceName()%>_SetupFeeWaiverAmount_<%=setupfeeName%>"
+                                                        name="<%=serviceOptionConf.getServiceName()%>_SetupFeeWaiverAmount_<%=setupfeeName%>" class=" SetupFeeWaiverAmount form-control number mt-1" style="width: 110px;" oninput="validateDecimalInput(event)"
+                                                        <% if (getReadonly("SetupFeeWaiverAmount") != "") { %>
+                                                            readonly="readonly"
+                                                        <% } %> />
+                                                </div>
+                                                <%}
+                                            }%>
+                                    </div>
+                                    <%}%>
+                                </div>
+                                <div class="col-3 px-3">
+                                    <!-- Deposit Fees -->
+                                    <%
+                                        JSONArray depositFeesArray = JSONFactoryUtil.createJSONArray(serviceOptionConf.getServiceOptionDeposit());
+                                        for(int i = 0; i < depositFeesArray.length(); i++){
                                             JSONObject fee = depositFeesArray.getJSONObject(i);
                                             String depositfeeName = fee.getString("feeName");
                                             double depositfeeAmount = fee.getDouble("feeAmount");
-                                        %>
-                                        <tr>
-                                            <td style="padding:3px">
-                                                <alepo-core:div id='<%="DepositFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+depositfeeName%>' style="width:50%"> <%=depositfeeName%> </alepo-core:div>
-                                                <input type="hidden" class='<%= "DepositFee_"+serviceOptionConf.getServiceOptionIndex()%>' id= '<%= "DepositFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+depositfeeName%>' value="<%= depositfeeName %>"> 
-                                            </td>
-                                            <td style="padding:3px;vertical-align: top">
-                                                <%=serviceOptionConf.getServiceOptionCurrency() %><alepo-core:span currencyFormat="true" id='<%= "DepositFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+depositfeeName%>' class='<%="DepositFees_"+serviceOptionConf.getServiceOptionIndex()%>'><%= depositfeeAmount %> </alepo-core:span>
-                                                <input type="hidden" class='<%="Actual_DepositFee_"+serviceOptionConf.getServiceOptionIndex()%>' id='<%="Actual_DepositFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+depositfeeName%>' value="<%=depositfeeAmount%>">
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            
-                                            <td style="padding:3px">
-                                                <%if(isShowable("DepositWaiverAmount") || isSupervisorRoleAssigned) { 
-                                                    if(serviceOptionConf.getServiceOptionDeposit() != ""){ %>
-                                                    <input type="text" placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" 
-                                                            id="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount_<%=depositfeeName%>" style="width: 110px"
-                                                            name="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount_<%=depositfeeName%>" class="waiverDepositAmount form-control number" size="12px" oninput="validateDecimalInput(event)"
-                                                            <% if (getReadonly("DepositWaiverAmount") != "") { %>
-                                                                readonly="readonly"
-                                                            <% } %> />
-                                                        <%}
-                                                }%>
-                                            </td>
-                                        </tr>
-                                        <%}%>
-                                    </table>
-                                </td> 
-                                <td style="width:5%">
-                                </td>     
-                            </tr>
-                        </tbody>    
-                        <%
+                                    %>
+                                    <div class="mb-2 row">
+                                         <div class="col-auto">
+                                            <alepo-core:div id='<%="DepositFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+depositfeeName%>' > <label><%=depositfeeName%> </label></alepo-core:div>
+                                            <input type="hidden" class='<%= "DepositFee_"+serviceOptionConf.getServiceOptionIndex()%>' id= '<%= "DepositFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+depositfeeName%>' value="<%= depositfeeName %>">
+                                            <p class=""><%=serviceOptionConf.getServiceOptionCurrency() %><alepo-core:span currencyFormat="true" id='<%= "DepositFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+depositfeeName%>' class='<%="DepositFees_"+serviceOptionConf.getServiceOptionIndex()%>'><%= depositfeeAmount %> </alepo-core:span></p>
+                                            <input type="hidden" class='<%="Actual_DepositFee_"+serviceOptionConf.getServiceOptionIndex()%>' id='<%="Actual_DepositFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+depositfeeName%>' value="<%=depositfeeAmount%>">
+                                         </div>
+
+                                            <%if(isShowable("DepositWaiverAmount") || isSupervisorRoleAssigned) {
+                                                if(serviceOptionConf.getServiceOptionDeposit() != ""){ %>
+                                                <div class="col-6 left-line">
+                                                 <label><liferay-ui:message key="WAIVER_AMOUNT"/></label>
+                                                <input type="text" title="<liferay-ui:message key="WAIVER_AMOUNT"/>"
+                                                        id="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount_<%=depositfeeName%>" style="width: 110px"
+                                                        name="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount_<%=depositfeeName%>" class="waiverDepositAmount form-control number mt-1" size="12px" oninput="validateDecimalInput(event)"
+                                                        <% if (getReadonly("DepositWaiverAmount") != "") { %>
+                                                            readonly="readonly"
+                                                        <% } %> />
+                                                        </div>
+                                                <%}
+                                            }%>
+                                    </div>
+                                    <%}%>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <div style="display:none;" class='parametersview' id="optionview<%=serviceOptionElementName%>"></div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="currency" value="<%=serviceOptionConf.getServiceOptionCurrency() %>">
+                            <input type="hidden" id="decimalPlaces" value="<%=SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat") %>">
+                        </div>
+                    <%
                     oldServiceName=newServiceName;
                     counter++;
                     }%>
-                    </table>
+                    </div>
                 </liferay-ui:panel>
                 <%
             }
         }else{%>
+            <div class="alert alert-info">
+                <liferay-ui:message key="NO_RECORD_FOUND"/>
             </div>
-            <table class='taglib-search-iterator'>
-            <tr><td>
-            <div class="response portlet-msg-error"><liferay-ui:message key="SERVICE_OPTION_NOT_AVAILABLE"/></div>
-            </td></tr>
-            </table>
         <%}
-    %>
-</liferay-ui:panel-container>
+        %>
+        </div>
+    </liferay-ui:panel-container>
 </div>
-</html>	
+</html>

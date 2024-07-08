@@ -39,7 +39,7 @@ function onSuccessExecute(data){
 				<portlet:param name="CMD" value="affiliateIdUpdate_popup" />
 				<portlet:param name="isFromCust360" value="true" />
 				</portlet:renderURL>
-				<alepo-core:buttonsearch id="affiliateName" class="required" inputValue="<%=affiliateName%>" readOnly="readonly" buttonName="searchActiveAffiliates" buttonClass="mt-4" iconClass="pt-3 pr-3" name="affiliateName" popuptitle="AFFILIATE_ACTIVE_USERS" modalurl='${affiliateByUrl}' popupwidth="850" popupheight="600" popupId="affiliateListPopup" />
+				<alepo-core:buttonsearch id="affiliateName" class="required" inputValue="<%=affiliateName%>" readOnly="readonly" buttonName="searchActiveAffiliates" buttonClass="" iconClass="" name="affiliateName" popuptitle="AFFILIATE_ACTIVE_USERS" modalurl='${affiliateByUrl}' popupwidth="850" popupheight="600" popupId="affiliateListPopup" />
             </alepo-core:div>
          </alepo-core:div>
          <alepo-core:div class="col-md-6 pb-2" >
