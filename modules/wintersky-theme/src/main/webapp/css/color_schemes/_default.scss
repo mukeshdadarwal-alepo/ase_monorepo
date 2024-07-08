@@ -861,7 +861,7 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
 .form-control:focus, .form-control.focus {
     background-color: var(--alepo-dark700);
     border-color: var(--alepo-color100) !important;
-    box-shadow: 0 0 5px var(--alepo-color300);
+    box-shadow: 0 0 5px var(--alepo-color300) !important;
     color: var(--alepo-color1000);
     outline: 0;
 }
@@ -1697,6 +1697,7 @@ label {
     font-size: 0.8rem !important;
     font-weight: 500 !important;
     color: var(--alepo-color1000);
+    margin-left: var(--spacer-1) !important;
 }
 
 .moon label {
