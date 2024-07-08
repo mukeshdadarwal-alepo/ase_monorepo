@@ -114,7 +114,7 @@
                             </alepo-core:div>
                             <alepo-core:div class="row">
                                  <input type="text" onchange="validateNum(this);" class="required" value="<%=recordId != 0L ? creditTransferLimits.getMinTransactionValue():""%>" name="minTransactionValue" />
-								 <div style="display:inline" id="unitsmin"></div>
+								 <div style="display:inline" class="mt-2" id="unitsmin"></div>
                             </alepo-core:div>
                         </alepo-core:div>
 						
@@ -126,7 +126,7 @@
                             </alepo-core:div>
                             <alepo-core:div class="row">
                                  <input type="text" onchange="validateNum(this);" class="required" value="<%=recordId != 0L ?creditTransferLimits.getMaxTransactionValue():""%>" name="maxTransactionValue" />
-								 <div style="display:inline" id="unitsmax"></div>
+								 <div style="display:inline" class="mt-2" id="unitsmax"></div>
                             </alepo-core:div>
                         </alepo-core:div>
                     </alepo-core:div>
