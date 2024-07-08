@@ -142,9 +142,7 @@ function callServiceList() {
 	
 	if (productName != "" && productName != undefined) {
 		$('.productDescription').html(planMap[productName]);
-			$.blockUI({
-				message : "<h2><img src='/o/alepo-theme/images/ase/loading.gif' /> Loading data, Please wait...</h2>"
-			});
+
 		$("#avptreepane").html($("#loadingdivcontent").html());
 		// call ajax to populate services...
 		/*if (previousrequest != null) {
@@ -156,12 +154,12 @@ function callServiceList() {
 		   url: renderURL,
 		   success: function(data){
 			   $("#ServiceViewer").html(data);
-				$.unblockUI();
+
 		   },
 		   error: function(data){
 			   $("#ServiceViewer").html('');
 			    showErrorAlert('', '<liferay-ui:message key="SOMETHING_WENT_WRONG"/>');
-				$.unblockUI();
+				
 		   },
 		   timeout: 3000
 		});
