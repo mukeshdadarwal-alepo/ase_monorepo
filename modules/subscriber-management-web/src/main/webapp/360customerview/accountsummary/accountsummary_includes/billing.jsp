@@ -711,7 +711,7 @@
 
 				</c:if>
 
-				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_lastPaymentDate" dependson="lastPaymentDate">
+				<alepo-core:div class="row nowrap" id="block2_lastPaymentDate" dependson="lastPaymentDate">
 					<div class="col-lg-6 col-md-6 col-xs-6 textWrap">
 						<label class="pull-text-right"><liferay-ui:message key="LAST_PAYMENT_DATE"/></label>
 					</div>
@@ -722,11 +722,10 @@
 
 				<alepo-core:div  id="block2_paymentType" dependson="paymentType">
 					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_paymentType" dependson="paymentType">
-						<div class="col-lg-6 col-md-6 col-xs-6 textWrap">
+						<div class="col-lg-6 col-md-6 col-xs-6 pt-2 textWrap">
 							<label class="pull-text-right"><liferay-ui:message key="ENABLE_DIRECT_DEBIT"/></label>
 						</div>
 						<div class="col-lg-6 col-md-6 col-xs-6 textWrap">
-							<div class="row px-2">
 	      							<label class="switch">
 										<input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
 										<div class="slider round"></div>
@@ -738,7 +737,6 @@
 										</a>
 										</div>
 	   						 	</div>
-	  						</div>
 						</div>
 					</alepo-core:div>
 				</alepo-core:div>
@@ -774,7 +772,7 @@
 				</alepo-core:div>
 				<%}%>
 
-				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_lastPaidAmount" dependson="lastPaidAmount">
+				<alepo-core:div class="row nowrap" id="block2_lastPaidAmount" dependson="lastPaidAmount">
 					<div class="col-lg-6 col-md-6 col-xs-6 textWrap">
 						<label class="pull-text-right"><liferay-ui:message key="LAST_PAID_AMOUNT"/></label>
 					</div>
@@ -814,7 +812,7 @@
 
 				<c:if test="${!cusPojo.subscriber.isPrepaid }">
 					<alepo-core:div id="block2_gracePeriodDate" dependson="gracePeriodDate">
-						<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_gracePeriodDate" dependson="gracePeriodDate">
+						<alepo-core:div class="row nowrap" id="block2_gracePeriodDate" dependson="gracePeriodDate">
 							<div class="col-lg-6 col-md-6 col-xs-6 textWrap">
 								<label class="pull-text-right"><liferay-ui:message key="GRACE_PERIOD_DATE"/></label>
 							</div>
@@ -827,7 +825,7 @@
 
 				<alepo-core:div  id="block2_itemizedBill" dependson="itemizedBill">
 					<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_itemizedBill" dependson="itemizedBill">
-						<div class="col-lg-6 col-md-6 col-xs-6 textWrap">
+						<div class="col-lg-6 col-md-6 col-xs-6 pt-2 textWrap">
 							<label class="pull-text-right"><liferay-ui:message key="ITEMIZED_BILL"/></label>
 						</div>
 						<div class="col-lg-6 col-md-6 col-xs-6 textWrap">
