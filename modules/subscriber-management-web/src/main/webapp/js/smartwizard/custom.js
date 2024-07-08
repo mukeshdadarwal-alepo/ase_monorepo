@@ -374,7 +374,7 @@ $(document).ready(function () {
             showConfirm();
             $("#btnFinish").removeClass('disabled').prop('disabled', false);
             enableAdd=true;
-        } else if(enableAdd === true) {
+        } else if(enableAdd) {
         	$("#btnFinish").removeClass('disabled').prop('disabled', false);
     	}
         else{
