@@ -221,7 +221,7 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
      *
      * @param tableName The name of the table in the database.
      * @param recordId The unique identifier of the record in the specified table.
-     * @return A list of ActionLog objects that contain the historical actions taken oncd
+     * @return A list of ActionLog objects that contain the historical actions taken on
      *         the specified record.
      * @throws SystemException If there is an error accessing the database.
      *
