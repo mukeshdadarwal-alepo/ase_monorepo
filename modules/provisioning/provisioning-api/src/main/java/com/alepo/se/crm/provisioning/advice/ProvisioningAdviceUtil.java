@@ -14,6 +14,7 @@ import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.pojo.Subsystem;
@@ -135,7 +136,9 @@ public class ProvisioningAdviceUtil
     {
         String operationCode = "";
         // Converted operation names to lower case for case-insensitive comparison.
-        String[] skipOperationList = {"addsubscriber", "addsubscribermigration", "purchaseservice", "loginwsc"};
+        String[] skipOperationList = {PipelineOperationsConstants.ADDSUBSCRIBER.toLowerCase(),
+                PipelineOperationsConstants.ADDSUBSCRIBERMIGRATION.toLowerCase(), PipelineOperationsConstants.PURCHASESERVICE.toLowerCase(),
+                PipelineOperationsConstants.LOGINWSC.toLowerCase()};
         if (DelegateHandlerThreadLocal.getThreadObect() != null && DelegateHandlerThreadLocal.getThreadObect().getContext() != null
                 && DelegateHandlerThreadLocal.getThreadObect().getContext().getOperationCode() != null)
         {
