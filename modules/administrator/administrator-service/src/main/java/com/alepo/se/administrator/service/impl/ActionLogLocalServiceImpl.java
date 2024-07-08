@@ -7,6 +7,8 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.base.ActionLogLocalServiceBaseImpl;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
@@ -85,8 +87,6 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
             actionLog.setActionTime(new Date());
             actionLog.setOperation(operation);
             actionLog.setUserId(screenName); // PortalUtil.getUser(req).getScreenName()
-            String actionlog = obj.toString();
-            actionlog = actionlog.replace("null", "");
             stringObject = getActionLogDataAsJSONString(obj);
             actionLog.setActionLogData(stringObject);
             actionLog.setTableName(tableName);
@@ -109,6 +109,9 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
                 actionLog.setIPAddress(CommonUtils.getInstance().convertIpIntoLong(ipAddress));
             }
             actionLog.setUserId(UserObjectThreadLocal.getObject().getUser().getScreenName());
+            DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
+            String reason = "[Operation=" + context.getOperationCode() + "]";
+            actionLog.setComments(reason);
             return super.addActionLog(actionLog);
         }
         return null;
@@ -127,7 +130,14 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
      */
     private String getActionLogDataAsJSONString(Object obj)
     {
-        return getEntityJSONObject(obj).toJSONString();
+        try
+        {
+            return getEntityJSONObject(obj).toJSONString();
+        }
+        catch (Exception e)
+        {
+            return String.valueOf(obj);
+        }
     }
 
 
@@ -211,7 +221,7 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
      *
      * @param tableName The name of the table in the database.
      * @param recordId The unique identifier of the record in the specified table.
-     * @return A list of ActionLog objects that contain the historical actions taken on
+     * @return A list of ActionLog objects that contain the historical actions taken oncd
      *         the specified record.
      * @throws SystemException If there is an error accessing the database.
      *
