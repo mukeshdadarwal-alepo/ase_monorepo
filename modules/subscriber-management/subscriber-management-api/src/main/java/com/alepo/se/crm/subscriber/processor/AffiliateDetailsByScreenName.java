@@ -45,8 +45,6 @@ public class AffiliateDetailsByScreenName extends RequestProcessorAbstract
     private static Log logger = LogFactoryUtil.getLog(AffiliateDetailsByScreenName.class);
     private static final String SCREEN_NAME = "screenName";
     private final String SCREENNAME_QUERY_ID = "affiliatedetails.screenname";
-    boolean associateAffiliateWithPlan = GetterUtil
-            .getBoolean(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan"));
 
 
     /**
@@ -161,12 +159,18 @@ public class AffiliateDetailsByScreenName extends RequestProcessorAbstract
             return response;
         }
         Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(affiliate.getUserIndex());
-        double balance = subscriber.getUserPaymentBalance();
-        double allocatedLimit = subscriber.getMaxDebt();
-        double remainingLimit = subscriber.getUserPaymentBalance() > 0
-                ? subscriber.getMaxDebt()
-                : subscriber.getUserPaymentBalance() + subscriber.getMaxDebt();
-        if (!associateAffiliateWithPlan)
+        boolean associateAffiliateWithPlan = GetterUtil
+                .getBoolean(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan"));
+        double balance, allocatedLimit, remainingLimit = 0.0;
+        if (associateAffiliateWithPlan)
+        {
+            balance = subscriber.getUserPaymentBalance();
+            allocatedLimit = subscriber.getMaxDebt();
+            remainingLimit = subscriber.getUserPaymentBalance() > 0
+                    ? subscriber.getMaxDebt()
+                    : subscriber.getUserPaymentBalance() + subscriber.getMaxDebt();
+        }
+        else
         {
             logger.debug("The affiliate is not associated with any plan");
             balance = affiliate.getUserPaymentBalance();
