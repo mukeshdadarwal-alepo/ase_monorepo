@@ -1706,4 +1706,22 @@
     <changeSet author='mayur.jaware' id='05July2024_15:00:00_tag'>
         <tagDatabase tag='12.3.0_05July2024_15:00:00' />
     </changeSet>
+	<changeSet author='ruhi.sharma' id='06July2024_11:30:00'>
+        <comment>CRMUP-1888 : QuickLinks by default is not enabled.</comment>
+        <sql>
+            <![CDATA[
+				 UPDATE systemconfigurations SET CONFIGVALUE = 'true' WHERE (CONFIGKEY = 'enabled') and (CONFIGGROUP = 'QuickLinks') and (SUBSYSTEMINDEX = '1');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE systemconfigurations SET CONFIGVALUE = 'false' WHERE (CONFIGKEY = 'enabled') and (CONFIGGROUP = 'QuickLinks') and (SUBSYSTEMINDEX = '1');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='06July2024_11:30:00_tag'>
+        <tagDatabase tag='12.0.0_06July2024_11:30:00' />
+    </changeSet>
 </databaseChangeLog>
