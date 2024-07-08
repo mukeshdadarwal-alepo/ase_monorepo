@@ -46,7 +46,7 @@ public class RestUtil
 
     public static void clearAndInvalidateSession(HttpServletRequest httpServletRequest)
     {
-        logger_.info("trying to clear and invalidate the session ");
+        logger_.trace("trying to clear and invalidate the session ");
         HttpSession session = httpServletRequest.getSession(false);
         if (session != null)
         {
