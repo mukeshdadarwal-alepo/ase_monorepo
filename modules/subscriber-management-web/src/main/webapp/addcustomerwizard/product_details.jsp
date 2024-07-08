@@ -118,7 +118,7 @@
                    <option value="0"><alepo-core:message key="POSTPAID"/></option>
                </alepo-core:select>
            </alepo-core:div>
-        <alepo-core:div class="row description-div d-none">
+        <alepo-core:div class="row description-div d-none pb-2 ">
             <label><alepo-core:message key="DESCRIPTION" /></label>
         </alepo-core:div>
         <alepo-core:div class="row pb-2">
