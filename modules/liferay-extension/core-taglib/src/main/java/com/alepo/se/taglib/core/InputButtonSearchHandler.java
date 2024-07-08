@@ -183,21 +183,21 @@ public class InputButtonSearchHandler extends AlepoBodyTagSupport implements Dyn
             }
             if (isReadOnly)
             {
-                out.println("<input id=" + getElementIdentifier() + " type='text' class='form-control " + getInputClass()
+                out.println("<div class=\"search-input-container\"><input id=" + getElementIdentifier() + " type='text' class='form-control " + getInputClass()
                         + "' readonly='readonly' name='" + getNameSpace(pageContext.getRequest()) + name + "'" + dependson + attributes.toString()
                         + " " + fixedAttr + " value='" + inputValue + "'/><button id='" + buttonId + "' name='" + buttonName
                         + "' type='button' onclick=\"javascript:" + preJs + " modalPopup('" + popupTitleValue + "','" + modalurl + "','" + popupwidth
-                        + "','" + popupheight + "', '" + popupId + "');" + postJs + "\" class='btn btn-outline-primary input-search-icon "
-                        + buttonClass + "'><i class='fa-solid fa-magnifying-glass " + iconClass + "'></i></button>");
+                        + "','" + popupheight + "', '" + popupId + "');" + postJs + "\" class='search-icon-button "
+                        + buttonClass + "'><i class='fa-solid fa-magnifying-glass gray-icon " + iconClass + "'></i></button></div>");
             }
             else
             {
-                out.println("<input id=" + getElementIdentifier() + " type='text' class='form-control " + getInputClass() + "' name='"
+                out.println("<div class=\"search-input-container\"><input id=" + getElementIdentifier() + " type='text' class='form-control " + getInputClass() + "' name='"
                         + getNameSpace(pageContext.getRequest()) + name + "'" + dependson + attributes.toString() + " " + fixedAttr + " value='"
                         + inputValue + "'/><button id='" + buttonId + "' name='" + buttonName + "' type='button' onclick=\"javascript:" + preJs
                         + " modalPopup('" + popupTitleValue + "','" + modalurl + "','" + popupwidth + "','" + popupheight + "', '" + popupId + "');"
-                        + postJs + "\" class='btn btn-outline-primary input-search-icon " + buttonClass + "'><i class='fa-solid fa-magnifying-glass "
-                        + iconClass + "'></i></button>");
+                        + postJs + "\" class='search-icon-button " + buttonClass + "'><i class='fa-solid fa-magnifying-glass gray-icon "
+                        + iconClass + "'></i></button></div>");
             }
         }
         catch (Exception e)
