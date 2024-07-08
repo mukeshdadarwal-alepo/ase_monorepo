@@ -198,10 +198,12 @@
                                 <alepo-core:div class="accordion" id="alepo-search-accordion">
 	                                <alepo-core:div class="card">
 	                                  <alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse"  aria-expanded="true">	
-	                                  	<a class="accordion-toggle generic-text-color" data-toggle="collapse" href="#collapseOne" onclick="return showHelp('paymentParam','parameters');">
+	                                  	<a class="accordion-toggle generic-text-color" data-toggle="collapse" href="#collapseOne" >
 											<liferay-ui:message key="PaymentGatewayConfig_PaymentParameters"/>
-											<img src="/o/wintersky-theme/images/portlet/help.png" align="top" style="vertical-align: top;" />
 										</a>
+										<a href="#"onclick="return showHelp('paymentParam','parameters');">
+                                        	<img src="/o/wintersky-theme/images/portlet/help.png" />
+                                        </a>
 									  </alepo-core:div>
 	                                    <div style="padding: 10px 10px 0px;">
 	                                        <table id="dynamicRuleTable" style="width:100%;" >
