@@ -58,7 +58,7 @@
 	function CreditTransferLimits_updateRecord(policyIndex){			
 			var link="<%=addURL%>";
 			link = link + "&&creditLimitsRecId="+policyIndex;	
-			modalPopup("Update Limits",link,470,420);
+			modalPopup("Update Limits",link,470,470);
 	}
 	
 	function updateLink(policyIndex,bankName)
