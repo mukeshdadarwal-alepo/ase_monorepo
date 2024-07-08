@@ -352,27 +352,32 @@ $(document).ready(function () {
     });
 
     // Step show event
+    var enableAdd=false;
     $("#smartwizard").on("showStep", function (e, anchorObject, stepIndex, stepDirection, stepPosition) {
-		$("#prev-btn").removeClass('disabled').prop('disabled', false);
-        $("#next-btn").removeClass('disabled').prop('disabled', false);
+    	$(".sw-btn-prev").removeClass('d-none');
+        $(".sw-btn-next").removeClass('d-none');
         if (stepPosition === 'first') {
-            $("#prev-btn").addClass('disabled').prop('disabled', true);
+            $(".sw-btn-prev").addClass('d-none');
         } else if (stepPosition === 'last') {
-            $("#next-btn").addClass('disabled').prop('disabled', true);
+            $(".sw-btn-next").addClass('d-none');
         } else {
-            $("#prev-btn").removeClass('disabled').prop('disabled', false);
-            $("#next-btn").removeClass('disabled').prop('disabled', false);
+            $(".sw-btn-prev").removeClass('d-none');
+            $(".sw-btn-next").removeClass('d-none');
         }
 
         // Get step info from Smart Wizard
         let stepInfo = $('#smartwizard').smartWizard("getStepInfo");
         $("#sw-current-step").text(stepInfo.currentStep + 1);
         $("#sw-total-step").text(stepInfo.totalSteps);
-
+        
         if (stepIndex >= 2) {
             showConfirm();
             $("#btnFinish").removeClass('disabled').prop('disabled', false);
-        } else {
+            enableAdd=true;
+        } else if(enableAdd === true) {
+        	$("#btnFinish").removeClass('disabled').prop('disabled', false);
+    	}
+        else{
             $("#btnFinish").addClass('disabled').prop('disabled', true);
         }
 
@@ -401,7 +406,7 @@ $(document).ready(function () {
             showNextButton: true, // show/hide a Next button
             showPreviousButton: true, // show/hide a Previous button$('.sw-btn-next')
             position: 'bottom', // none/ top/ both bottom
-            extraHtml: `<button class="btn btn-primary" type="submit" id="btnFinish" disabled onclick="onConfirm()" ><i class="fa-regular fa-address-card btn-icon"></i> Register</button>
+            extraHtml: `<button class="btn btn-primary" type="submit" id="btnFinish" disabled onclick="onConfirm()" ><i class="fa-regular fa-address-card btn-icon"></i> Add</button>
 							<button class="btn btn-outline-secondary" id="btnCancel" onclick="onCancel()"><i class="fa-solid fa-xmark btn-outline-icon"></i> Cancel</button>`
         },
         anchor: {
