@@ -206,7 +206,7 @@
 		<select id="transferFromAffiliateCheck" style="display:none;">
 			<option value="in">In</option>
 		</select>
-		<alepo-core:buttonsearch id="transferFromAffiliates" class="search" readOnly="readonly" buttonId="affiliate-TRANSFERFROM-search" buttonClass="mt-1" name="table.AirtimeTransferHistory.TRANSFERFROM"   searchcondition="transferFromAffiliateCheck" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="700" popupheight="600" popupId="affiliatesPopup" />
+		<alepo-core:buttonsearch id="transferFromAffiliates" class="search" readOnly="readonly" buttonId="affiliate-TRANSFERFROM-search" buttonClass="" name="table.AirtimeTransferHistory.TRANSFERFROM"   searchcondition="transferFromAffiliateCheck" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="700" popupheight="600" popupId="affiliatesPopup" />
 	</div>		
 	</searchFieldHTML>
 	<searchFieldHTML columnName="table.AirtimeTransferHistory.transferTo">
@@ -214,7 +214,7 @@
 		<select id="transferToAffiliate"  style="display:none;">
 					 <option value="in">In</option>
 		</select>
-		<alepo-core:buttonsearch id="transferTo" class="search" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search"  buttonClass="mt-1" searchcondition="transferToAffiliate" name="table.AirtimeTransferHistory.TRANSFERTO" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL2.toString()%>" popupwidth="700" popupheight="600" popupId="affiliatesPopup" />
+		<alepo-core:buttonsearch id="transferTo" class="search" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search"  buttonClass="" searchcondition="transferToAffiliate" name="table.AirtimeTransferHistory.TRANSFERTO" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL2.toString()%>" popupwidth="700" popupheight="600" popupId="affiliatesPopup" />
 	</div>		
 	</searchFieldHTML>
 </alepo-datatable:datatable>
