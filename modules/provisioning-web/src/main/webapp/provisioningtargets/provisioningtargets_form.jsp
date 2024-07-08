@@ -50,13 +50,13 @@
 		var rowTemplate = "<tr class='new' id='" + rowId + "'> " +
 							" <td align='center'> " +
 								" <input type='hidden' name='targetparameterindex' value='" + rowNumber + "'/> " +
-								" <input type='text' name='targetparametername' class='noRepeatValue'/> " +
+								" <input type='text' name='targetparametername' class='noRepeatValue form-control'/> " +
 							" </td> " +
 							" <td align='center'> " +
-								" <input type='text' name='parameterdescription'/> " +
+								" <input type='text' name='parameterdescription' class='form-control'/> " +
 							" </td> " +
 							" <td align='center'> " +
-								" <button type='button' onclick='deleteParameterRow(" + rowNumber + ");' class='cancel-button btn btn-outline-secondary'>" + "<i class='fa-regular fa-trash-can btn-outline-icon'></i><liferay-ui:message key='DELETE_PARAMETER_ROW'/>" +
+								" <button type='button' onclick='deleteParameterRow(" + rowNumber + ");' class='cancel-button btn btn-outline-secondary btn-outline-danger valid'>" + "<i class='fa-regular fa-trash-can btn-outline-icon'></i><liferay-ui:message key='DELETE_PARAMETER_ROW'/>" +
                                "</button> " +
 							" </td> " +
 						"</tr>";
@@ -150,7 +150,7 @@
 	<alepo-core:div class="card-body">
 	    <form id="target-system-fm" name="<portlet:namespace/>fm" action="${actionURL}" method="POST">
 	    <h4 class="alepo-card-header generic-text-color"><alepo-core:message key="TARGET_SYSTEM" /></h4>
-	    <alepo-core:div class="row px-4 taglib-search-iterator">
+	    <alepo-core:div class="row px-4 pt-3 taglib-search-iterator">
 		   
 			    <alepo-core:div class="col-md-6 pb-2">
 			        <alepo-core:div class="row" dependson="provisioningTargetName">
