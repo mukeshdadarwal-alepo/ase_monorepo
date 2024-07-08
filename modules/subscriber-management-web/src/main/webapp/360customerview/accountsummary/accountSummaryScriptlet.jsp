@@ -577,7 +577,7 @@
 	function approveAccountPopUp()
 	{
 		var approveAccountURL = "<%=approveAccountURL%>";
-		modalPopup('<liferay-ui:message key="APPROVE_ACCOUNT" />', approveAccountURL, '500', '260');
+		modalPopup('<liferay-ui:message key="APPROVE_ACCOUNT" />', approveAccountURL, '500', '270');
 	}
 	function approvePaymentPendingPopUp()
 	{

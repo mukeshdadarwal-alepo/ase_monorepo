@@ -126,6 +126,8 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	<searchColumnCriterias columnName="table.BANKTYPES.BANKNAME">
             eq=Is
 	</searchColumnCriterias>
+	<searchColumnCriterias columnName="table.BANKCATEGORY.CONFIGVALUE">
+	</searchColumnCriterias>
 	
 	<searchColumnValues columnName="table.BANKTYPES.BANKNAME">
 	=All,

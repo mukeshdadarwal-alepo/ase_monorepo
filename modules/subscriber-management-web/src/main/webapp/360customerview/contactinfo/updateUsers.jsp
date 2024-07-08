@@ -45,9 +45,13 @@ String operationComment=request.getParameter("operationComment");
 	</alepo-core:div>
 
 	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-	<input id="u1" type="button" class="save-button"
-		value="<liferay-ui:message key="UPDATE"/>">
-	<input type="button" class="cancel-button" value="Cancel" onclick="Liferay.Popup.close(this);" name="popup-close">
+		<button id="u1" type="button" class="save-button">
+			<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/>
+		</button>
+		
+		<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" name="popup-close">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+		</button>		
 	</alepo-core:div>
 </form>	
 </alepo-core:div>

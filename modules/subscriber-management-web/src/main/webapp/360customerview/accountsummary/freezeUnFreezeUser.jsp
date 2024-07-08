@@ -225,7 +225,7 @@ jQuery(document).ready(function() {
         			<alepo-core:submit id="unfreeze-button" class="unfreeze-button btn btn-primary" languageKey="CANCEL_REQUEST" dependson="unfreeze" onclick="return checkConfirmation()"/>
         		</c:otherwise>
 			</c:choose>
-            <alepo-core:button class="cancel-button" languageKey="CANCEL" onclick="Liferay.Popup.close(this);"/>
+            <alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="Liferay.Popup.close(this);"/>
         </alepo-core:div>
     </form>
 </alepo-core:div>

@@ -123,8 +123,8 @@
 		<br>
 	
 		<div class="actions alepo-card-footer p-3 mx-2"> 
-				<alepo-core:submit id="save-button" type="submit" languageKey="RECHRGE"/>
-				<alepo-core:button class="cancel-button" onclick="Liferay.Popup.close(this);" languageKey="CANCEL" />
+				<alepo-core:submit id="save-button" type="submit" languageKey="RECHRGE" iconClass="fa-solid fa-outline btn-icon" />
+				<alepo-core:button class="cancel-button" onclick="Liferay.Popup.close(this);" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" />
 		</div>
 	</c:if>
 	<c:if test="${noOfOffers == 0}">

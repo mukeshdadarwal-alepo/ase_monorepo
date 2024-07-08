@@ -63,11 +63,15 @@
 		
 		<alepo-core:div class="actions alepo-card-footer p-3 mx-2"> 
 		<%	if (mode.equals("manualrenew")) { %>
-				<input id="update-button" type="submit" value="<liferay-ui:message key="RENEW" />">
+			<button id="update-button" type="submit">
+				<liferay-ui:message key="RENEW" />
+			</button>
 		<%	} else if (mode.equals("warn")) { %>
-				<input id="update-button" type="submit" value="Renew Anyway">
+			<button id="update-button" type="submit" value="Renew Anyway">
+			</button>
 		<%	} %>
-			<input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
+		<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+		</button>
 		</alepo-core:div>
 	</form>
 </alepo-core:div>

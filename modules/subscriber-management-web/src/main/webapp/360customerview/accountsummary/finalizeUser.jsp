@@ -109,7 +109,7 @@
 		<%-- <%if(userDetails.getIsMbr()){ %>
 			<alepo-core:tr> <alepo-core:td> <label><liferay-ui:message key="finalize.user.parent" /> </label></td> </tr>
 		<%} %> --%>
-			<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="col-md-12 pb-2 px-4">
 				<alepo-core:div class="row">
 					<label><liferay-ui:message key="finalize.user" /></label>
 				</alepo-core:div>
@@ -127,8 +127,8 @@
 		</alepo-core:div>
 		
 		<alepo-core:div class="actions alepo-card-footer p-2 mx-2">
-			<alepo-core:submit id="update-button" class="submitbutton" languageKey='FINALISE_USER'/>
-			<alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/> 
+			<alepo-core:submit id="update-button" class="submitbutton" iconClass="fa-solid fa-circle-check btn-icon" languageKey='FINALISE_USER'/>
+			<alepo-core:button class="cancel-button"  languageKey="CANCEL" iconClass="fa-solid  fa-xmark btn-outline-icon" onClick="Liferay.Popup.close(this);"/> 
 		</alepo-core:div>
 	</form>
 </alepo-core:div>

@@ -60,7 +60,10 @@ jQuery(document).ready(function() {
 	</fnrender>
 </alepo-datatable:datatable>
 <div class="actions">
-	<input id="save-button" type="submit"  value="Save" class="float-right" onClick="returnJavascript();"></input>
-	<input id="cancel-button" type="button" value="Close" 	class="float-right" onClick="Liferay.Popup.close(this);"></input>
+	<button id="save-button" type="submit" class="float-right" onClick="returnJavascript();">
+	 <i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE"/>
+	</button>
+	<button id="cancel-button" type="button" class="float-right" onClick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CLOSE"/>
+	</button>
 </div>
 </div>

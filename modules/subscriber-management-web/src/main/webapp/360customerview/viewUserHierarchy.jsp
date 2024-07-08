@@ -144,8 +144,13 @@ function addHierarchyRowData(user_id, user_index, first_name, last_name)
 						</div>
 					</alepo-core:div>
 					<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-						<input id="search-button" class="search-button" TYPE="submit" onclick="addSearchValues(); toggleSearch('#viewUserHierarchySearch','#alepo-viewUserHierarchy-table-list'); return false;" value='<liferay-ui:message key="SEARCH_BUTTON"/>'/>
-                		<input id="reset-button" TYPE="button" onclick="resetForm('viewUserHierarchySearch');removeCurrentHierarchyList();loadDefaultHierarchy();" value='<liferay-ui:message key="RESET"/>'/>
+						<button id="search-button" class="search-button" type="submit" onclick="addSearchValues(); toggleSearch('#viewUserHierarchySearch','#alepo-viewUserHierarchy-table-list'); return false;">
+							<i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/>
+						</button>
+						
+						<button id="reset-button" type="button" onclick="resetForm('viewUserHierarchySearch'); removeCurrentHierarchyList(); loadDefaultHierarchy();">
+							<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
+						</button>						
 					</alepo-core:div>
 				</div>
 			</div>	

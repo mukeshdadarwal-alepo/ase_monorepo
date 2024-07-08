@@ -109,7 +109,7 @@
 			<alepo-core:div class="row">
 				<label><liferay-ui:message key="OPERATION"/> </label>
 				<alepo-core:div class="ml-6 pl-2">
-					<span><liferay-ui:message key="CHANGE_PLAN"/><input type="hidden" name="<portlet:namespace/>onExpireAction" value="1"/></span>
+					<span><liferay-ui:message key="CHANGE_PLAN_EOP"/><input type="hidden" name="<portlet:namespace/>onExpireAction" value="1"/></span>
 				</alepo-core:div>
 			</alepo-core:div>	
 		</alepo-core:div>
@@ -169,8 +169,8 @@
 
 	
 	 <alepo-core:div class="actions alepo-card-footer p-3 mx-2"> 
-		<alepo-core:submit class="update-button" languageKey="UPDATE" />
-		<alepo-core:button class="cancel-button" languageKey="CANCEL" onclick="Liferay.Popup.close(this);"/>
+		<alepo-core:submit class="update-button" languageKey="UPDATE" iconClass="fa-solid fa-floppy-disk btn-icon" />
+		<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="Liferay.Popup.close(this);"/>
 	</alepo-core:div>
 </form>
 </alepo-core:div>

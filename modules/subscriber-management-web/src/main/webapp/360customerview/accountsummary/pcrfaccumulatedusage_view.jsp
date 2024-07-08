@@ -47,8 +47,9 @@
    	String dataByteConversion = SystemConfigurationsLocalServiceUtil.get("dataByteConversion", "1024");
 %>	
 	
-<link href="<%=ctxPath%>/js/nvd3/build/nv.d3.css" rel="stylesheet" type="text/css">
-<script src="<%=ctxPath%>/js/nvd3/build/nv.d3.js"></script>
+<link href="<%=ctxPath%>/js/nvd3/nv.d3.css" rel="stylesheet" type="text/css">
+<script src="<%=ctxPath%>/js/nvd3/d3.v3.min.js"></script>
+<script src="<%=ctxPath%>/js/nvd3/nv.d3.js"></script>
 <script src="<%=ctxPath%>/js/commonFunctions.js?date=<%=new Date() %>"></script>
 <script src="<%=ctxPath%>/js/jsonLimitDataParsing.js?date=<%=new Date() %>"></script>
 <script src="<%=ctxPath%>/js/jsonSharedDataParsing.js?date=<%=new Date() %>"></script>	

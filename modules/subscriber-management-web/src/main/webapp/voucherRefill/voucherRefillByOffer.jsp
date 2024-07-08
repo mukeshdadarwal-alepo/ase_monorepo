@@ -87,8 +87,8 @@
 								</alepo-core:div>
 							</alepo-core:div>
 							
-							<fieldset class="w80">
-								<alepo-core:div class="col-md-12 pb-2 pt-2 px-3 w80">
+							<fieldset>
+								<alepo-core:div class="col-md-12 pb-2 pt-2 px-3">
 									<alepo-core:div class="row">
 										<table class="display taglib-search-iterator" id="pcOfferTable" >
 											<thead>
@@ -125,8 +125,8 @@
 		</div>
 
 			<div class="actions alepo-card-footer p-3 mx-2"> 
-				<alepo-core:submit id="save-button" type="submit" languageKey="RECHRGE"/>
-				<alepo-core:button class="cancel-button" onclick="Liferay.Popup.close(this);" languageKey="CANCEL" />
+				<alepo-core:submit id="save-button" type="submit" languageKey="RECHRGE" iconClass="fa-solid fa-bolt btn-icon" />
+				<alepo-core:button class="cancel-button" onclick="Liferay.Popup.close(this);" iconClass="fa-solid fa-xmark btn-outline-icon" languageKey="CANCEL" />
 			</div>
 	</c:if>
 	<c:if test="${noOfOffers == 0}">

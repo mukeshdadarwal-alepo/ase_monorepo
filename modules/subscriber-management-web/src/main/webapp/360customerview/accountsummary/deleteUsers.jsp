@@ -89,8 +89,8 @@
 				</alepo-core:div>
 			</alepo-core:div>
 		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-			<alepo-core:button id="delete-button"  class="delete-button" languageKey="CUSTOMER_DETAILS_DELETECUSTOMER"  onClick="javascript:submitForm();" />
-			<alepo-core:button class="cancel-button" languageKey="Cancel" onclick="closePopup();"/>
+			<alepo-core:button id="delete-button"  class="delete-button" iconClass="fa-solid fa-trash-can btn-icon" languageKey="CUSTOMER_DETAILS_DELETECUSTOMER"  onClick="javascript:submitForm();" />
+			<alepo-core:button class="cancel-button" languageKey="Cancel"  iconClass="fa-solid fa-xmark btn-outline-icon" onclick="closePopup();"/>
 		</alepo-core:div>
 		<%} %>
 

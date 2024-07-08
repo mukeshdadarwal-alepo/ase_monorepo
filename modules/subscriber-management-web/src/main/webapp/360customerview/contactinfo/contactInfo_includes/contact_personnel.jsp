@@ -333,7 +333,7 @@ function dobValidate()
 	<br/>
 	<div class="actions alepo-card-footer p-3 mx-2">
 		<%if(currentState != SubscriberState.FINALIZED){%>
-			<alepo-core:button class="update-button" id="update-button" languageKey="UPDATE" onclick="return dobValidate();" dependson="updatePersonalDetails"/>
+			<alepo-core:button class="update-button" id="update-button" languageKey="UPDATE" onclick="return dobValidate();" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="updatePersonalDetails"/>
 		<%}%>
 		<input type="hidden" name="<portlet:namespace/>operationComment" id="operationComment1" />
 	</div>

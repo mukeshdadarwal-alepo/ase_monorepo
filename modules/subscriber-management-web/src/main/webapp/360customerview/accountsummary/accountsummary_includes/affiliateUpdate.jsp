@@ -39,7 +39,7 @@ function onSuccessExecute(data){
 				<portlet:param name="CMD" value="affiliateIdUpdate_popup" />
 				<portlet:param name="isFromCust360" value="true" />
 				</portlet:renderURL>
-				<alepo-core:buttonsearch id="affiliateName" class="required" inputValue="<%=affiliateName%>" readOnly="readonly" buttonName="searchActiveAffiliates" buttonClass="" iconClass="" name="affiliateName" popuptitle="AFFILIATE_ACTIVE_USERS" modalurl='${affiliateByUrl}' popupwidth="700" popupheight="600" popupId="affiliateListPopup" />
+				<alepo-core:buttonsearch id="affiliateName" class="required" inputValue="<%=affiliateName%>" readOnly="readonly" buttonName="searchActiveAffiliates" buttonClass="" iconClass="" name="affiliateName" popuptitle="AFFILIATE_ACTIVE_USERS" modalurl='${affiliateByUrl}' popupwidth="850" popupheight="600" popupId="affiliateListPopup" />
             </alepo-core:div>
          </alepo-core:div>
          <alepo-core:div class="col-md-6 pb-2" >
@@ -52,8 +52,10 @@ function onSuccessExecute(data){
          </alepo-core:div>
       </alepo-core:div>
       <div class="actions alepo-card-footer p-3 mx-2"> 
-         <input type="submit" class="update-button" value="<liferay-ui:message key="UPDATE"/>">
-         <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
+         <button type="submit" class="update-button"><i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/>
+         </button>
+        <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+        </button>
       </div>
    </form>
 </div>

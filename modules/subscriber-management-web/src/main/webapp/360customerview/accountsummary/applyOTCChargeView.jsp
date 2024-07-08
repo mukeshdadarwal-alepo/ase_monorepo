@@ -117,7 +117,7 @@
                           <div class="input-group-prepend">
                             <span class="input-group-text input-group-left"><%=currencySymbol%></span>
                           </div>
-                          <input id="charge" Onchange="CalculateTax()" type="text" class="required mx-0 mr-2 prepend-left" name="Charge">
+                          <input id="charge" Onchange="CalculateTax()" type="text" class="required mx-0 prepend-left" name="Charge">
                     </div>
                 </alepo-core:div>
                 <span id="chargeRow"></span>
@@ -155,8 +155,10 @@
             </div>
 
         <div class="actions alepo-card-footer p-3 mx-2"> 
-            <input id="update-button" type="submit" value="<liferay-ui:message key="APPLY_OTC_CHARGE"/>">
-            <input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
+            <button id="update-button" type="submit" iconClass="fa-solid fa-circle-check btn-icon"><liferay-ui:message key="APPLY_OTC_CHARGE"/>
+            </button> 
+            <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+            </button>
         </div>
     </form>
 </div>

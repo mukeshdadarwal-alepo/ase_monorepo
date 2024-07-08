@@ -48,7 +48,8 @@
 	</fnrender>
 	
 	<actionHTML>
-			<input type="button" class="cancel-button float-right mr-4 mt-4" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
+	<button type="button" class="cancel-button float-right mr-4 mt-4" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+	</button>
 	</actionHTML>
 	
 </alepo-datatable:datatable>

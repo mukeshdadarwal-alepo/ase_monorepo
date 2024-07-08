@@ -29,10 +29,10 @@ request.setAttribute("dir", dir);
 
 <div class="container-fluid px-0">
     <div class="user-profile-card mb-3">
-        <div class="row">
+        <div class="row px-4">
             <div class="col-6" id="header_profile_pic" dependson="profile_pic">
                 <div class="row">
-                    <div class="col-auto">
+                    <div class="px-0 col-auto">
                     	
                         <%if(null!=userDocuments){ %>
                             <img onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />', '${uploadPhoto}&CMD=uploadPhoto');" src="<%= downloadPhotoURL%>&fileName=${cusPojo.profilePicDocument.filePathForBrowserDisplay}" class="profile-pic"/>

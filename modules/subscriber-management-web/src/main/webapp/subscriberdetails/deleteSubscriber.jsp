@@ -120,8 +120,8 @@
 			</alepo-core:div>
 		</div>
 		<div class="actions alepo-card-footer p-3 mx-2">
-			<alepo-core:button id="delete-button"  class="delete-button" languageKey="CUSTOMER_DETAILS_DELETECUSTOMER"  onClick="javascript:submitForm();" />
-			<alepo-core:button class="cancel-button" id="cancel-button" languageKey="Cancel" onclick="Liferay.Popup.close(this);"/>
+			<alepo-core:button id="delete-button"  class="delete-button" languageKey="CUSTOMER_DETAILS_DELETECUSTOMER" iconClass="fa-regular fa-trash-can btn-icon"  onClick="javascript:submitForm();" />
+			<alepo-core:button class="cancel-button" id="cancel-button" iconClass="fa-solid fa-xmark btn-outline-icon"languageKey="Cancel" onclick="Liferay.Popup.close(this);"/>
 		</div>
 	</div>
 </form>

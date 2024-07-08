@@ -220,8 +220,10 @@ function activateSubmitButton(){
          </alepo-core:div>
       </alepo-core:div>
       <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-         <input type="submit" id="updateAccountType" class="update-button" value="<liferay-ui:message key="UPDATE"/>" onclick="formValidation()">
-         <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
+		 <button type="submit" id="updateAccountType" class="update-button" onclick="formValidation()"><i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/>
+		</button>
+		<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+		</button>
       </alepo-core:div>
    </form>
 </alepo-core:div>

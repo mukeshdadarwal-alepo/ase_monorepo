@@ -149,6 +149,9 @@ function UpdateMauticNotificationPreferences()
 <span id="processing_Campaign">&nbsp;</span>
 <hr>
 <br>
-<input class="update-button" type="submit" style="float:right;" value="Update" onClick="UpdateMauticNotificationPreferences();" />
-<input type="button" id="Campaign_Cancel" class="cancel-button" style="float:right;" value="Cancel" onclick="Liferay.Popup.close(this);" name="popup-close"/>
+<button type="submit" class="update-button" style="float:right;" onClick="UpdateMauticNotificationPreferences();"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE"/>
+</button>
+<button type="button" id="Campaign_Cancel" class="cancel-button"  style="float:right;" onclick="Liferay.Popup.close(this);" name="popup-close"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+</button>
+
 </div>

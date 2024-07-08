@@ -259,10 +259,16 @@ function populateSearch(){
 	   		 if (!isIndividualSMS)
 		    {
 			%> 
-			<input type="SUBMIT" class="sms-button save-button" value="<liferay-ui:message key="SEND"/>" onclick="populateSearch('searchCustomerDetails')" />
-			<input id="reset-button" type="reset"  value="<liferay-ui:message key="RESET"/>" onclick="resetForm('sms_fm<%=formAppend%>');"> <%
+			<button type="submit" class="sms-button save-button" onclick="populateSearch('searchCustomerDetails')">
+				<i class="fa-solid fa-comment-sms btn-icon"></i> <liferay-ui:message key="SEND"/>
+			</button>
+			<button id="reset-button" type="reset" onclick="resetForm('sms_fm<%=formAppend%>');">
+				<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
+			</button><%			
 	     	}else{	%>
-			 <input type="SUBMIT" class="sms-button save-button" value="<liferay-ui:message key="SEND"/>" /> 
+				<button type="submit" class="sms-button save-button">
+					<i class="fa-solid fa-comment-sms btn-icon"></i> <liferay-ui:message key="SEND"/>
+				</button>				 
 			
 			 <%
 	     	}
