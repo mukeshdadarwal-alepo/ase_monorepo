@@ -127,7 +127,7 @@
  	<actionHTML>
 	    <button type="button" class="view-button float-right" onclick="javascript:modalPopup('<liferay-ui:message key="VIEW_LUA" />','<%=viewURL.toString()%>','750','600');"><i class="fa-solid fa-eye btn-outline-icon"></i> <liferay-ui:message key="VIEW_LUA_FILE"/>
         </button>
-    	<button type="button" id="changepriority-button" class="update-button float-right" onclick="javascript:modalPopup('<liferay-ui:message key="CHANGE_PRIORITY" />','<%=changePriorityURL %>','620','300');"><i class="fa-solid fa-sort btn-icon"></i> <liferay-ui:message key="CHARGEABLEEVENT_CHANGE_PRIORITY"/>
+    	<button type="button" id="changepriority-button" class="update-button float-right" onclick="javascript:modalPopup('<liferay-ui:message key="CHANGE_PRIORITY" />','<%=changePriorityURL %>','500','300');"><i class="fa-solid fa-sort btn-icon"></i> <liferay-ui:message key="CHARGEABLEEVENT_CHANGE_PRIORITY"/>
         </button>
     	<button type="button" id="add-button" class="float-right" onclick="location.href='<%=addURL.toString()%>'"><i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="CHARGEABLEEVENT_ADD_EVENTCHANGE"/>
 		</button>

@@ -164,10 +164,13 @@
 	</fnrender>
  	
  	<actionHTML>
-		<input type="button" id="add-button" class="addbutton float-right" value='<liferay-ui:message key="RATEPLANPERIOD_ADD"/>' onClick="javascript:getRatePlanPeriodUrl();"/>
-		
-		<input id="oTableRatePlanPeriod_delete-button" class="delete-button float-right" type="Button" value="<liferay-ui:message key="RATEPLANPERIOD_DELETE"/>"
-		onClick="javascript:confirmDelRecords('delmultiple', '<%=deleteRatePlanPeriod.toString()%>', oTableRatePlanPeriod,'','','json','deleteItem1','');" style="display: none;" />
+		<button type="button" id="add-button" class="addbutton float-right" onClick="javascript:getRatePlanPeriodUrl();">
+            <i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="RATEPLANPERIOD_ADD"/>
+        </button>
+        <button id="oTableRatePlanPeriod_delete-button" class="delete-button float-right" type="button"
+        onClick="javascript:confirmDelRecords('delmultiple', '<%=deleteRatePlanPeriod.toString()%>', oTableRatePlanPeriod,'','','json','deleteItem1','');" style="display: none;">
+            <i class="fa-regular fa-trash-can btn-icon"></i> <liferay-ui:message key="RATEPLANPERIOD_DELETE"/>
+        </button>
     </actionHTML>
    
 </alepo-datatable:datatable>

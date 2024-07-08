@@ -43,7 +43,7 @@
                             <label><alepo-core:message key="ZONERATENAMES_ZONE_RATE_DESCRIPTION" /></label>
                         </div>
                         <div class="row">
-                            <alepo-core:textarea name="zoneRateDescription" style="height: 48px;" maxchars="255" class="">${zoneRateNames.zoneRateDescription}</alepo-core:textarea>
+                            <alepo-core:textarea name="zoneRateDescription" maxchars="255" class="">${zoneRateNames.zoneRateDescription}</alepo-core:textarea>
                         </div>
                     </alepo-core:div>
                 </div>
@@ -59,7 +59,7 @@
                     <button type="button" id="close" class="cancel-button" onclick="Liferay.Popup.close(this);" style="display:none;"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL" />
                     </button>
                 </c:if>
-                <alepo-core:button id="cancel-button" class="cancel-button voiceRateback" languageKey="CANCEL"  iconClass="fa-solid fa-xmark btn-icon" onClick="goToAddVoiceRatesPage()"/>
+                <alepo-core:button id="cancel-button" class="cancel-button voiceRateback" languageKey="CANCEL"  iconClass="fa-solid fa-xmark btn-outline-icon" onClick="goToAddVoiceRatesPage()"/>
             </alepo-core:div>
         </form>
 </div>
