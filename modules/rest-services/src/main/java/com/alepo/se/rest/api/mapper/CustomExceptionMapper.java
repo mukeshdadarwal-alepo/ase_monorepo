@@ -31,7 +31,7 @@ public class CustomExceptionMapper implements ExceptionMapper<Throwable>
     {
         logger_.error(" Error occurred while calling rest api " + arg0.getMessage());
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
-        delegateResponse.setStatusKey(StringPool.BLANK, BasicErrorCodes.KEY_RESOURCE_NOT_FOUND);
+        delegateResponse.setStatusKey(StringPool.BLANK, BasicErrorCodes.KEY_INTERNAL_ERROR_IN_PROCESSING_REQUEST);
         RestResponse restResponse = RestConverter.createRestResponse(delegateResponse);
         RestUtil.clearAndInvalidateSession(httpServletRequest);
         return restResponse.createResponse(true);
