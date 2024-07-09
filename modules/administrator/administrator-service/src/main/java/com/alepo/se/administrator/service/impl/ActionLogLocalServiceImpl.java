@@ -7,8 +7,12 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.base.ActionLogLocalServiceBaseImpl;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.audit.AuditTrailHelper;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
@@ -64,6 +68,7 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
     public ActionLog addActionLog(String screenName, int operation, Object obj) throws Exception
     {
         String tableName = (String) obj.getClass().getField("TABLE_NAME").get(obj);
+        String stringObject = StringPool.BLANK;
         if (canSkipToAuditLog(tableName))
         {
             ActionLog actionLog = new ActionLogImpl();
@@ -71,13 +76,8 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
             actionLog.setActionTime(new Date());
             actionLog.setOperation(operation);
             actionLog.setUserId(screenName); // PortalUtil.getUser(req).getScreenName()
-            String actionlog = obj.toString();
-            actionlog = actionlog.replace("null", "");
-            if (actionlog.startsWith("{"))
-            {
-                actionlog = actionlog.substring(1, actionlog.length() - 1);
-            }
-            actionLog.setActionLogData(actionlog);
+            stringObject = AuditTrailHelper.getActionLogDataAsJSONStringFormat(obj);
+            actionLog.setActionLogData(stringObject);
             actionLog.setTableName(tableName);
             String columnName = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "AuditTrailURLConfigurations",
                     "ActionLog." + tableName);
@@ -98,6 +98,9 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
                 actionLog.setIPAddress(CommonUtils.getInstance().convertIpIntoLong(ipAddress));
             }
             actionLog.setUserId(UserObjectThreadLocal.getObject().getUser().getScreenName());
+            DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
+            String reason = "[Operation=" + context.getOperationCode() + "]";
+            actionLog.setComments(reason);
             return super.addActionLog(actionLog);
         }
         return null;
