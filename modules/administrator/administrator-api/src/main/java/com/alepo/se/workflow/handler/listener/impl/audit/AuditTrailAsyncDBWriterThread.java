@@ -5,6 +5,7 @@ import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.user.UserThreadObject;
+import com.alepo.se.workflow.audit.AuditTrailHelper;
 import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
@@ -53,9 +54,6 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
     private List<String> skipTableList;
     private List<String> defaultSkipOperationName;
     //
-    private static String[] KEYS = {"cachedModel", "columnBitmask", "entityCacheEnabled", "escapedModel", "finderCacheEnabled", "modelClass",
-            "modelClassName", "new", "primaryKeyObj", "encryptedPassword"};
-    private static List<String> KEY_CONSTANT_LIST = Arrays.asList(KEYS);
     //
     private String subscriberIndex;
     private String subscriberId;
@@ -152,8 +150,8 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
                 {
                     auditedObject = getEntityFromDBForPrimaryKey(auditedObject, tableName);
                 }
-                stringObject = getActionLogDataAsJSONString(auditedObject);
-                //
+                // convert the object into json format
+                stringObject = AuditTrailHelper.getActionLogDataAsJSONStringFormat(auditedObject);
                 ActionLog actionLog = ActionLogLocalServiceUtil.createActionLog(CounterLocalServiceUtil.increment(ActionLog.class.getName()));
                 actionLog.setActionTime(new Date());
                 actionLog.setOperation(command);
@@ -254,69 +252,6 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
             actionlog = actionlog.substring(1, actionlog.length() - 1);
         }
         return actionlog;
-    }
-
-
-    /**
-     * Serializes the action log data into a JSON formatted string. This method takes an
-     * object that contains action log data and converts it into a JSON string for logging
-     * or further processing.
-     *
-     * @param obj The object containing the action log data.
-     * @return A JSON formatted string representing the action log data.
-     *
-     * @AIGeneratedComment.
-     */
-    private String getActionLogDataAsJSONString(Object obj)
-    {
-        return getEntityJSONObject(obj).toJSONString();
-    }
-
-
-    /**
-     * Converts an entity object to a JSONObject. This method serializes the provided
-     * entity object into a JSON representation to facilitate data manipulation and
-     * storage.
-     *
-     * @param entityObject The entity object to be converted.
-     * @return A JSONObject representing the entity object.
-     *
-     * @AIGeneratedComment.
-     */
-    private JSONObject getEntityJSONObject(Object entityObject)
-    {
-        JSONObject object = JSONFactoryUtil.createJSONObject();
-        try
-        {
-            String jsonObjtoString = entityObject.toString();
-            String jsonSubString = jsonObjtoString.substring(1, jsonObjtoString.length() - 1);
-            String[] keyValuePairs = jsonSubString.split(",(?=[^,]+=)");
-            JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
-            for (String pair : keyValuePairs)
-            {
-                String[] entry = pair.split("=");
-                if (entry.length >= 2)
-                {
-                    String key = entry[0].trim();
-                    String value = entry[1].trim();
-                    jsonObject.put(key, value);
-                }
-            }
-            Iterator<String> iterator = jsonObject.keys();
-            while (iterator.hasNext())
-            {
-                String key = iterator.next();
-                if (!KEY_CONSTANT_LIST.contains(key) && !StringUtils.startsWith(key, "original"))
-                {
-                    object.put(key, jsonObject.get(key));
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            logger.error("Error occurred: " + e.getMessage());
-        }
-        return object;
     }
 
 

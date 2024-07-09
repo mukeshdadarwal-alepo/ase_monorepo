@@ -7,6 +7,7 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.base.ActionLogLocalServiceBaseImpl;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.audit.AuditTrailHelper;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.utils.UIHelper;
@@ -17,15 +18,9 @@ import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
-import com.liferay.portal.kernel.json.JSONObject;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.lang.reflect.Method;
-import java.util.Arrays;
 import java.util.Date;
-import java.util.Iterator;
 import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
@@ -46,11 +41,6 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.administrator.model.ActionLog", service = AopService.class)
 public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
 {
-
-    private static Log logger = LogFactoryUtil.getLog(ActionLog.class);
-    private static String[] KEYS = {"cachedModel", "columnBitmask", "entityCacheEnabled", "escapedModel", "finderCacheEnabled", "modelClass",
-            "modelClassName", "new", "primaryKeyObj", "encryptedPassword"};
-    private static List<String> KEY_CONSTANT_LIST = Arrays.asList(KEYS);
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -59,7 +49,6 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
      * or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>com.alepo.se.administrator.service.ActionLogLocalServiceUtil</code>.
      */
-
 
     /**
      * Creates and persists a new ActionLog entry based on the operation performed on a
@@ -87,7 +76,7 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
             actionLog.setActionTime(new Date());
             actionLog.setOperation(operation);
             actionLog.setUserId(screenName); // PortalUtil.getUser(req).getScreenName()
-            stringObject = getActionLogDataAsJSONString(obj);
+            stringObject = AuditTrailHelper.getActionLogDataAsJSONStringFormat(obj);
             actionLog.setActionLogData(stringObject);
             actionLog.setTableName(tableName);
             String columnName = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "AuditTrailURLConfigurations",
@@ -115,76 +104,6 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl
             return super.addActionLog(actionLog);
         }
         return null;
-    }
-
-
-    /**
-     * Serializes the action log data into a JSON formatted string. This method takes an
-     * object that contains action log data and converts it into a JSON string for logging
-     * or further processing.
-     *
-     * @param obj The object containing the action log data.
-     * @return A JSON formatted string representing the action log data.
-     *
-     * @AIGeneratedComment.
-     */
-    private String getActionLogDataAsJSONString(Object obj)
-    {
-        try
-        {
-            return getEntityJSONObject(obj).toJSONString();
-        }
-        catch (Exception e)
-        {
-            return String.valueOf(obj);
-        }
-    }
-
-
-    /**
-     * Converts an entity object to a JSONObject. This method serializes the provided
-     * entity object into a JSON representation to facilitate data manipulation and
-     * storage.
-     *
-     * @param entityObject The entity object to be converted.
-     * @return A JSONObject representing the entity object.
-     *
-     * @AIGeneratedComment.
-     */
-    private JSONObject getEntityJSONObject(Object entityObject)
-    {
-        JSONObject object = JSONFactoryUtil.createJSONObject();
-        try
-        {
-            String jsonObjtoString = entityObject.toString();
-            String jsonSubString = jsonObjtoString.substring(1, jsonObjtoString.length() - 1);
-            String[] keyValuePairs = jsonSubString.split(",(?=[^,]+=)");
-            JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
-            for (String pair : keyValuePairs)
-            {
-                String[] entry = pair.split("=");
-                if (entry.length >= 2)
-                {
-                    String key = entry[0].trim();
-                    String value = entry[1].trim();
-                    jsonObject.put(key, value);
-                }
-            }
-            Iterator<String> iterator = jsonObject.keys();
-            while (iterator.hasNext())
-            {
-                String key = iterator.next();
-                if (!KEY_CONSTANT_LIST.contains(key) && !StringUtils.startsWith(key, "original"))
-                {
-                    object.put(key, jsonObject.get(key));
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            logger.error("Error occurred: " + e.getMessage());
-        }
-        return object;
     }
 
 
