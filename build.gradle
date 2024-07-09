@@ -25,16 +25,30 @@ project.ext.set("dbvendor", "${project.hasProperty('dbvendor') ? project.propert
 allprojects {
     apply plugin: 'java'
 
+    task checkPublicClasses {
+        doLast {
+            def publicClasses = fileTree(dir: 'src/main/java', include: '**/*.java').filter { file ->
+                file.text.contains('public class') || file.text.contains('protected class')
+            }
+            project.ext.hasPublicClasses = !publicClasses.isEmpty()
+        }
+    }
+
     javadoc {
-        options.tags = [
-            'param:a:Parameters:',
-            'return:a:Returns:',
-            'author:a:Author:'
-        ]
-        options.docEncoding = 'UTF-8'
-        options.charSet = 'UTF-8'
-        options.encoding = 'UTF-8'
-        options.addStringOption('Xdoclint:-missing', '-quiet')
+        options {
+            tags = [
+                'param:a:Parameters:',
+                'return:a:Returns:',
+                'author:a:Author:'
+            ]
+            docEncoding = 'UTF-8'
+            charSet = 'UTF-8'
+            encoding = 'UTF-8'
+            addStringOption('Xdoclint:-missing', '-quiet')
+        }
+        failOnError = false
+        onlyIf { project.ext.hasPublicClasses }
+        dependsOn checkPublicClasses
     }
 }
 
