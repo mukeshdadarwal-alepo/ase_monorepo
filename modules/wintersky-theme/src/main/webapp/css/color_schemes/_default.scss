@@ -3767,3 +3767,19 @@ border-bottom: none !important;
         background-color: var(--alepo-dark900);
     }
 }
+.moon .cke_top {
+    background: var(--alepo-dark600) !important;
+}
+.moon .cke_bottom {
+    background: var(--alepo-dark600) !important;
+}
+.moon .cke_chrome {
+    border: 2px solid var(--alepo-dark800) !important;
+}    
+.moon .cke_editable {
+    background-color: var(--alepo-dark700) !important;
+    color: var(--alepo-gray-light) !important;
+}
+.moon a.cke_button:hover,.moon a.cke_button:active{
+    background-color: var(--alepo-dark800) !important;
+}
