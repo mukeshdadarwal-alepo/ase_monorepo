@@ -135,6 +135,17 @@ $("input[name=searchCouponCodes]").show();
                 <alepo-core:div class="row pb-2">
                       <alepo-core:password name="confirmPassword" onblur="chkPWD();" id="confirmPasswordId" class="" autocomplete="off" maxlength="64" />
                 </alepo-core:div>
+                
+                <alepo-core:div class="row" dependson="invoicePreference">
+							<label><alepo-core:message key="INVOICE_PREFERENCE" dependson="invoicePreference"/></label>
+						</alepo-core:div>
+                <alepo-core:div class="row pb-2">
+							<alepo-core:select name="invoicePreference" id="invoicePreference">
+								<c:forEach var="choice" items="${invoicePreferences}">
+									<option value="${choice.key}">${choice.value}</option>
+							 	</c:forEach>
+							</alepo-core:select>
+				</alepo-core:div>
 
 				<alepo-core:div class="row">
 					<label><alepo-core:message key="DISCOUNT_POLICY_INDEX" /></label>
@@ -211,9 +222,14 @@ $("input[name=searchCouponCodes]").show();
 					</alepo-core:div>
 
 				</alepo-core:div>
+				<alepo-core:div class="row pb-2 pt-4 pb-2 mt-1 px-0">
+							<label for="itemizedBill">
+							<alepo-core:check checked="false" id="itemizedBill" name="itemizedBill"  class=""/>
+							<alepo-core:message key="ITEMIZED_BILL" /></label>
+				</alepo-core:div>
 
 				<%if(promotionalCodeRegistration.equals("1")){%>
-					<alepo-core:div id="offerDet" class="pb-2">
+					<alepo-core:div id="offerDet" class="pb-2 pt-2 mt-1">
 						<alepo-core:div class="row"><label> <alepo-core:message key="PROMOTIONAL_COUPON_CODE" /></label></alepo-core:div>
 								<alepo-core:div class="row">
 									<portlet:renderURL var="couponCodeByUrl" windowState="pop_up">
@@ -263,25 +279,6 @@ $("input[name=searchCouponCodes]").show();
 				</alepo-core:div>
 			</alepo-core:div>
 		</alepo-core:div>
-
-					<%--<alepo-core:div class="col-md-6 pb-2" dependson="invoicePreference" >
-						<alepo-core:div class="row">
-							<label><alepo-core:message key="INVOICE_PREFERENCE" dependson="invoicePreference"/></label>
-						</alepo-core:div>
-						<alepo-core:div class="row">
-							<alepo-core:select name="invoicePreference" id="invoicePreference">
-								<c:forEach var="choice" items="${invoicePreferences}">
-									<option value="${choice.key}">${choice.value}</option>
-							 	</c:forEach>
-							</alepo-core:select>
-						</alepo-core:div>
-					</alepo-core:div>
-					<alepo-core:div class="col-md-6 pb-2 pt-4 mt-1 px-0">
-							<label for="itemizedBill">
-							<alepo-core:check checked="false" id="itemizedBill" name="itemizedBill"  class=""/>
-							<alepo-core:message key="ITEMIZED_BILL" /></label>
-					</alepo-core:div>--%>
-
 	</div>
     </div>
 </form>
