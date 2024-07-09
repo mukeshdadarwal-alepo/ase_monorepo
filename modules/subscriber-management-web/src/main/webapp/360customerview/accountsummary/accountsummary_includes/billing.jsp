@@ -1,12 +1,4 @@
-<%@page import="com.alepo.se.crm.pc.model.FreezeAccountPolicy"%>
-<%@page import="com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException"%>
-<%@page import="org.apache.commons.lang.time.DateUtils"%>
-<%@page import="com.alepo.se.crm.billing.service.*"%>
-<%@page import="java.text.DateFormat"%>
-<%@page import="java.text.SimpleDateFormat"%>
-<%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState"%>
-<%@page import="com.liferay.petra.string.StringPool"%>
-<%@page import="com.alepo.se.crm.billing.model.Payments"%>
+
 <%
     FreezeAccountPolicy freezeAccountPolicy = null;
 	boolean isActive = false;
@@ -17,22 +9,19 @@
 	boolean isParentChildType = false;
 	boolean viewTransferredInvoices = false;
 
-	Subscriber subscriberObj = SubscriberLocalServiceUtil.getSubscriber(new Long(recId));
-	SubscriberState subscriberState = SubscriberLocalServiceUtil.getSubscriber(new Long(recId)).getState();
+	Subscriber subscriberObj = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
+	SubscriberState subscriberState = subscriberObj.getState();
 	float subscriberMainWalletBalance = subscriberObj.fetchWalletBalance();
 
 	isActive = subscriberObj.hasFreezePolicy();
-	if (isActive)
-	{
+	if (isActive) {
 		freezeAccountPolicy = BillingPolicyLocalServiceUtil.fetchFreezeAccountPolicy(subscriberObj.getBillingPolicyIndex());
 		freezeAccountPolicyName = freezeAccountPolicy.getFreezeAccountPolicyName();
 	}
 
-
 	if(subscriberState == SubscriberState.FREEZE) {
 	    List<FreezeRequests> freezeReqList = FreezeRequestsLocalServiceUtil.getSubscriberCurrentYearActiveFreezeRequests(subscriberObj.getSubscriberIndex());
-	    if(freezeReqList != null)
-	    {
+	    if(freezeReqList != null && !freezeReqList.isEmpty()) {
 	        FreezeRequests freezeRequests = freezeReqList.get(0);
 	        endFreezeDate = dateFormat.format(freezeRequests.getEndFreezeDate());
 	        startFreezeDate = dateFormat.format(freezeRequests.getStartFreezeDate());
@@ -42,22 +31,16 @@
 	Map<String, String> invoicePreferenceMap = ConfUtil.getInstance().getKeyValues("[invoicePreference]", "admin.conf");
 	boolean perpetualServiceAvailable = false;
 	String perpetualExpirayDate = "";
-	try
-	{
-        if(SubscriberLocalServiceUtil.isActivePerpetualServiceAvailableOfSubscriber(subscriberObj.getSubscriberId()))
-        {
-    perpetualServiceAvailable = true;
-        }
-		if(perpetualServiceAvailable)
-		{
+	try {
+		if(SubscriberLocalServiceUtil.isActivePerpetualServiceAvailableOfSubscriber(subscriberObj.getSubscriberId())) {
+		    perpetualServiceAvailable = true;
 		    SimpleDateFormat sDateFormat = new SimpleDateFormat(ConfUtil.get("admin.date.format") + " " + ConfUtil.get("admin.time.format"));
 		    Date pExpirayDate =  DateUtils.addYears(subscriberDetail.getCreateDate(), 99);
 		    perpetualExpirayDate = sDateFormat.format(pExpirayDate);
 		}
-
-	}
-	catch(Exception e)
-	{}
+	} catch(Exception e) {
+        // Log exception if needed
+    }
 
     String invoicePreferenceIndex = String.valueOf(subscriberDetail.getInvoicePreference());
     String invoicePreference = invoicePreferenceMap.get(invoicePreferenceIndex);
@@ -71,6 +54,7 @@
 	if(!subscriberDetail.getPreferredCurrency().equalsIgnoreCase(CurrencyName)){
 		exchangeRate=CurrencyExchangeRatesLocalServiceUtil.getCurrencyExchangeRate(CurrencyName,subscriberDetail.getPreferredCurrency()).getExchangeRate();
 	}
+
     request.setAttribute("invoicePreference", invoicePreference);
     request.setAttribute("isActive", isActive);
 	request.setAttribute("endFreezeDate", endFreezeDate);
@@ -93,70 +77,53 @@
     String subscriberAccountStatus = "";
     String accountIndex = "0";
     SubscriberAccount subscriberAccount = null;
-    if (subscriberObj.getPaymentType() == 1)
-    {
+    if (subscriberObj.getPaymentType() == 1) {
         subscriberAccount = SubscriberAccountLocalServiceUtil.getSubscriberAccountBySubscriberIndex(subscriberObj.getSubscriberIndex());
         accountIndex = String.valueOf(subscriberAccount.getAccountIndex());
         subscriberAccountStatus = String.valueOf(subscriberAccount.getStatus());
-        for (int i = 0; i < statusList.length; i++)
-        {
-            String[] statusVal = statusList[i].split("=");
-            if (statusVal[0].equalsIgnoreCase(subscriberAccountStatus))
-            {
+        for (String status : statusList) {
+            String[] statusVal = status.split("=");
+            if (statusVal[0].equalsIgnoreCase(subscriberAccountStatus)) {
                 subscriberAccountStatus = statusVal[1];
+                break;
             }
         }
     }
-    String autoTopUpValue = "No";
-    int autoTopup = subscriberObj.getAutoTopup();
-    if (autoTopup != 0 && StringUtils.isNotBlank(subscriberObj.getAutoTopAssociatedServiceOption()))
-    {
-        autoTopUpValue = "Yes";
-    }
+    String autoTopUpValue = (subscriberObj.getAutoTopup() != 0 && StringUtils.isNotBlank(subscriberObj.getAutoTopAssociatedServiceOption())) ? "Yes" : "No";
+
     PortletURL editSubscriberAccount = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-    subscriberAccount = SubscriberAccountLocalServiceUtil.getSubscriberAccountBySubscriberIndex(subscriberObj.getSubscriberIndex());
-    if (subscriberAccount == null)
-    {
-        editSubscriberAccount.setParameter("CMD", "addSubscriberAccount");
-    }
-    else
-    {
-        editSubscriberAccount.setParameter("CMD", "updateSubscriberAccount");
-        accountIndex = String.valueOf(subscriberAccount.getAccountIndex());
-        editSubscriberAccount.setParameter("accountIndex", accountIndex);
-    }
+    editSubscriberAccount.setParameter("CMD", subscriberAccount == null ? "addSubscriberAccount" : "updateSubscriberAccount");
     editSubscriberAccount.setParameter("SubscriberIndex", String.valueOf(subscriberObj.getSubscriberIndex()));
     editSubscriberAccount.setParameter("ENTITY", SubscriberAccount.class.getName());
+    if (subscriberAccount != null) {
+        editSubscriberAccount.setParameter("accountIndex", accountIndex);
+    }
+
     PortletURL editItemizedBill = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     editItemizedBill.setParameter("CMD", "UpdateAccountInformation");
     editItemizedBill.setParameter("SubscriberIndex", String.valueOf(subscriberObj.getSubscriberIndex()));
     editItemizedBill.setParameter("ENTITY", Subscriber.class.getName());
-    SubscriberDetail subdetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(new Long(recId));
+
+    SubscriberDetail subdetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(recId));
     String rootId = subdetails.getParentMbrSubscriberId();
     long rootIndex = subdetails.getMbrUserIndex();
-    if (subdetails.getMbrUserIndex() > 0)
-    {
-        SubscriberHierarchy subscriberHierarchy = SubscriberHierarchyLocalServiceUtil.findBySubscriberIndex(new Long(recId));
-        if (subscriberHierarchy != null)
-        {
+    if (subdetails.getMbrUserIndex() > 0) {
+        SubscriberHierarchy subscriberHierarchy = SubscriberHierarchyLocalServiceUtil.findBySubscriberIndex(Long.parseLong(recId));
+        if (subscriberHierarchy != null) {
             rootIndex = subscriberHierarchy.getRootUserIndex();
-            try
-            {
+            try {
                 Subscriber root = SubscriberLocalServiceUtil.getSubscriber(rootIndex);
                 rootId = root.getSubscriberId();
                 isParentChildType = true;
-                if(subscriberHierarchy.getIsParent()>0)
-                {
+                if(subscriberHierarchy.getIsParent() > 0) {
                     viewTransferredInvoices = true;
                 }
-            }
-            catch (NoSuchSubscriberException e)
-            {
+            } catch (NoSuchSubscriberException e) {
+                // Log exception if needed
             }
         }
     }
-    if (subdetails.getIsMbr())
-    {
+    if (subdetails.getIsMbr()) {
         isParentChildType = true;
         viewTransferredInvoices = true;
     }
