@@ -8,9 +8,30 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
+/**
+ * Serves as a utility class providing methods to handle various calculations related to
+ * inventory transfers. This includes calculating taxes, discounts, and total costs
+ * associated with transferring inventory items. The class methods expect
+ * InventoryTransferData objects as input and manipulate them according to business logic.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class InventoryTransferHelper
 {
 
+    /**
+     * Calculates the total discount amount for the inventory transfer. This method
+     * determines the discount based on the items in the InventoryTransferData and updates
+     * it with the total discount value. The calculation is based on the discount rules
+     * applicable to the inventory items or categories.
+     *
+     * @param data The InventoryTransferData object to be updated with the total discount
+     *            amount.
+     *
+     * @AIGeneratedComment.
+     */
     public static void calculateDiscountTotal(InventoryTransferData data)
     {
         if (data.taxExclusiveAmount <= 0)
@@ -33,6 +54,18 @@ public class InventoryTransferHelper
     }
 
 
+    /**
+     * Computes the total cost including tax for the inventory transfer data. This method
+     * applies the provided taxPercent to the pre-tax total cost of the items, and then
+     * adds it to obtain the final total cost. The InventoryTransferData object is updated
+     * with the new total cost including tax.
+     *
+     * @param taxPercent The tax percentage to be applied to the inventory transfer.
+     * @param data The InventoryTransferData object that will be updated with the total
+     *            cost including tax.
+     *
+     * @AIGeneratedComment.
+     */
     public static void calculateTaxTotal(double taxPercent, InventoryTransferData data)
     {
         data.calculatedTax = ((data.total * taxPercent) / 100);;
@@ -40,6 +73,18 @@ public class InventoryTransferHelper
     }
 
 
+    /**
+     * Calculates the tax amount for the inventory transfer data, excluding the tax from
+     * the total cost. The tax amount is computed by applying the taxPercent to the net
+     * cost of the items being transferred. This method updates the InventoryTransferData
+     * object with the calculated tax.
+     *
+     * @param taxPercent The tax percentage to be applied to the inventory transfer.
+     * @param data The InventoryTransferData object that will be updated with the
+     *            calculated tax amount.
+     *
+     * @AIGeneratedComment.
+     */
     public static void calculateTaxExclusive(double taxPercent, InventoryTransferData data)
     {
         if (data.isInclusive)
@@ -53,9 +98,21 @@ public class InventoryTransferHelper
     }
 
 
-    /*
-     * It calculates tax percentage that is applied on the products at the time of sale
-     * according to the state of the affiliate
+    /**
+     * Retrieves the applicable tax percentage for the inventory transfer data provided.
+     * This method looks up the tax percentage based on the inventory item's category or
+     * other attributes. It may throw exceptions if the data is invalid or if there is an
+     * issue accessing the necessary system resources.
+     *
+     * @param data The InventoryTransferData object containing details about the inventory
+     *            transfer.
+     * @return The tax percentage to be applied.
+     * @throws PortalException If there are portal-specific errors during the retrieval
+     *             process.
+     * @throws SystemException If there are system-level errors encountered during the
+     *             operation.
+     *
+     * @AIGeneratedComment.
      */
     public static double getTaxPercent(InventoryTransferData data) throws PortalException, SystemException
     {

@@ -30,16 +30,50 @@ import java.util.Date;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * Handles the business logic associated with processing inventory returns.
+ *
+ * The ReturnInventoryProcessor class extends the functionality of the
+ * RequestProcessorAbstract class to implement the specific logic required to process
+ * inventory return requests. It is responsible for coordinating the various tasks
+ * involved in the return process, such as updating inventory levels, generating return
+ * documentation, and managing transaction records.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class ReturnInventoryProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for ReturnInventoryProcessor. Initializes a new instance of the
+     * processor used for handling inventory returns. This may involve setting up
+     * necessary state or resources needed by the processor.
+     *
+     * @throws AlepoCustomException If an error occurs during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public ReturnInventoryProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes a return inventory request. This is the entry point for handling a
+     * request to return items to inventory. It delegates to specific methods based on the
+     * context of the request.
+     *
+     * @param ctx The delegate context containing information about the request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -47,6 +81,17 @@ public class ReturnInventoryProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Handles the inventory return process for a delegate context. This method is
+     * responsible for the logic to return items back to inventory.
+     *
+     * @param ctx The delegate context containing information about the transaction and
+     *            environment.
+     * @return A DelegateResponse object encapsulating the result of the inventory return
+     *         operation.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse returnInventory(DelegateContext ctx)
     {
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
@@ -114,6 +159,18 @@ public class ReturnInventoryProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Sets the parameters required for generating a PDF document for a sales return. This
+     * method prepares the data that will be used in the PDF template.
+     *
+     * @param ctx The delegate context containing information relevant to the current
+     *            operation.
+     * @param salesReturn The sales return object containing the data to be included in
+     *            the PDF.
+     * @return A string representing the parameters set for the PDF generation.
+     *
+     * @AIGeneratedComment.
+     */
     private String setParametersForPdfGeneration(DelegateContext ctx, SalesReturn salesReturn)
     {
         String globalFilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
@@ -128,6 +185,16 @@ public class ReturnInventoryProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Updates the dispatch details of an order. This method is responsible for persisting
+     * any changes made to the dispatch information.
+     *
+     * @param dispatchOrderDetail The object containing the details of the dispatch order
+     *            to be updated.
+     * @throws SystemException If an error occurs during the update process.
+     *
+     * @AIGeneratedComment.
+     */
     private void updateDispathDetails(DispatchOrderDetail dispatchOrderDetail) throws SystemException
     {
         dispatchOrderDetail.setIsReturned(true);
@@ -135,6 +202,18 @@ public class ReturnInventoryProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Constructs a file path for the return order based on the provided return date and
+     * index. This path is typically used for storing or retrieving the return order
+     * document from a file system.
+     *
+     * @param returnDate The date of the return order to be used in the file path.
+     * @param returnIndex The unique index of the return order to be used in the file
+     *            path.
+     * @return A string representing the file path for the return order.
+     *
+     * @AIGeneratedComment.
+     */
     private String getReturnOrderPath(Date returnDate, long returnIndex)
     {
         DateFormat df = new SimpleDateFormat("yyyyMMdd");

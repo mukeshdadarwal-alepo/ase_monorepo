@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.inventory.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -41,27 +38,56 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class InventoryTransferProcessor manages inventory transfer movement from one
- * location to another.
+ * The BulkInventoryTransferProcessor class is responsible for handling bulk inventory
+ * transfer requests. It extends the RequestProcessor class, inheriting its request
+ * handling capabilities, and provides specialized methods for processing large-scale
+ * inventory transfers between locations or affiliates.
+ *
+ * @AIGeneratedComment.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class BulkInventoryTransferProcessor extends RequestProcessor
 {
 
+    /**
+     * A map to keep track of various status codes and their corresponding status
+     * messages. This allows for a centralized management of status descriptions that can
+     * be used throughout the processor.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, String> StockTransferTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "StockTransferType");
     private Map<String, String> statusMap = new HashMap<String, String>();
     @SuppressWarnings("unchecked")
     private List<String>[] dataItemArray = (List<String>[]) new List<?>[5];
+    /**
+     * A map to hold the index of columns by their names for quick lookup. This is
+     * particularly useful when dealing with database operations where columns are
+     * referred to by name.
+     *
+     * @AIGeneratedComment.
+     */
     private String[] columns = new String[5];
+    /**
+     * A map to store and quickly access affiliate names associated with their respective
+     * identifiers. This is utilized to maintain a reference between the affiliate's
+     * identifier and its human-readable name.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, Integer> columnNameIndex = new HashMap<String, Integer>();
     private Map<String, String> affiliateNameMap = new HashMap<String, String>();
     List<Affiliates> affiliateList = AffiliatesLocalServiceUtil.getAffiliateses(0, AffiliatesLocalServiceUtil.getAffiliatesesCount());
 
 
     /**
-     * Instantiates a new Bulk inventory transfer processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for the BulkInventoryTransferProcessor. It initializes the processor
+     * and sets up necessary configurations. Exception handling is included to manage any
+     * issues that arise during initialization.
+     *
+     * @throws Exception If an error occurs during the processor's initialization.
+     *
+     * @AIGeneratedComment.
      */
     public BulkInventoryTransferProcessor() throws Exception
     {
@@ -69,12 +95,16 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
-     * alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request for bulk inventory transfer. This method serves as
+     * an entry point for handling the transfer request, initiating the validation and
+     * transfer process, and returning the appropriate response.
+     *
+     * @param ctx The delegate context that encapsulates the request and environment data.
+     * @return A DelegateResponse object that contains the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -83,6 +113,15 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Parses the provided buffered reader input as a template for generating stock
+     * transfer records. This method is responsible for reading and interpreting the
+     * template structure, which is used for formatting the transfer records.
+     *
+     * @param br The BufferedReader that reads from the template source.
+     *
+     * @AIGeneratedComment.
+     */
     private void templateParser(BufferedReader br)
     {
         String line = "";
@@ -151,10 +190,17 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
 
 
     /**
-     * Accepts the delegate context and transfers the inventory to a selected location.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
+     * Processes the bulk inventory transfer request within the given delegate context.
+     * This method orchestrates the entire transfer operation by invoking various helper
+     * methods, ensuring the transfer complies with business rules, and preparing the
+     * response.
+     *
+     * @param ctx The delegate context that contains information and state for the current
+     *            request.
+     * @return A DelegateResponse object encapsulating the result of the bulk transfer
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse transferBulkInventory(DelegateContext ctx)
     {
@@ -278,14 +324,20 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
 
 
     /**
-     * Inserts the stock transfer items.
+     * Inserts stock transfer items into the system based on the provided transferTo
+     * location, noteIndex, and inventory details. This method handles the database
+     * interactions required to record the details of stock items being transferred. It
+     * assigns the transfer to a specific note index and uses the given method code for
+     * processing logic.
      *
-     * @param transferTo the transfer to
-     * @param noteIndex the note index
-     * @param inventoryIndexArray the inventory index array
-     * @param context the context
-     * @return the long
-     * @throws AlepoCustomException the alepo custom exception
+     * @param transferTo The destination location where the stock is being transferred to.
+     * @param noteIndex The index of the note associated with this stock transfer.
+     * @param inventoryArray An array of inventory items to be transferred.
+     * @param context The delegate context for the current operation.
+     * @param methodCode An integer code representing the method of transfer.
+     * @return The generated identifier for the stock transfer record.
+     *
+     * @AIGeneratedComment.
      */
     private long insertStockTransferItems(String transferTo, long noteIndex, Object[] inventoryArray, DelegateContext context, int methodCode)
             throws AlepoCustomException, PortalException

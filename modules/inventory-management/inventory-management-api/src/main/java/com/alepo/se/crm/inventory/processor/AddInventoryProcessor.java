@@ -15,16 +15,54 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * Represents a processor dedicated to handling the addition of new inventory items. The
+ * AddInventoryProcessor extends the GenericEntityProcessor, indicating that it provides
+ * specialized behavior for processing inventory-related entities within the system. It is
+ * responsible for validating, persisting, and managing inventory data.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class AddInventoryProcessor extends GenericEntityProcessor
 {
 
+    /**
+     * Constructs a new AddInventoryProcessor with the specified configuration parameter.
+     * This constructor initializes the processor with necessary configuration to handle
+     * inventory addition tasks. It may throw an exception if the configuration is invalid
+     * or if any issues arise during the initialization process.
+     *
+     * @param configurationParam A string containing configuration data needed for the
+     *            processor.
+     * @throws AlepoCustomException If an error occurs during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public AddInventoryProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam);
     }
 
 
+    /**
+     * Processes the creation of a new entity within the system. This method is called
+     * when a new record needs to be added to the database. It uses the provided
+     * DelegateContext to access necessary resources and services, ensuring the entity is
+     * created according to system rules and workflows.
+     *
+     * @param ctx The context carrying the necessary information for processing the entity
+     *            creation.
+     * @param entity The class of the entity that is to be created.
+     * @return A DelegateResponse object containing the result of the entity creation
+     *         process.
+     * @throws AlepoCustomException If an error occurs during the entity creation process.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
     {
