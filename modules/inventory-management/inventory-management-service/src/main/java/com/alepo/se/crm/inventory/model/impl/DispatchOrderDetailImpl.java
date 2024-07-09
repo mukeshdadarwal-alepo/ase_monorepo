@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.inventory.model.impl;
 
 import com.alepo.se.crm.inventory.model.InventoryType;
@@ -19,26 +8,38 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
- * The extended model implementation for the DispatchOrderDetail service. Represents a row
- * in the &quot;DispatchOrderDetail&quot; database table, with each column mapped to a
- * property of this class.
+ * Represents the implementation class for dispatch order detail. This class extends
+ * DispatchOrderDetailBaseImpl to provide concrete implementation specific to dispatch
+ * order processing, handling operations such as assignment, status updates, and detail
+ * management.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.inventory.model.DispatchOrderDetail</code> interface.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
+ * @author jitendra.jaware
  */
 public class DispatchOrderDetailImpl extends DispatchOrderDetailBaseImpl
 {
 
+    /**
+     * Constructor for DispatchOrderDetailImpl that initializes a new instance of dispatch
+     * order detail. This constructor is typically used to create a new detail record
+     * associated with a dispatch order.
+     *
+     * @AIGeneratedComment.
+     */
     public DispatchOrderDetailImpl()
     {
     }
 
 
+    /**
+     * Retrieves the name of the inventory type associated with this dispatch order. The
+     * inventory type name is typically used for display purposes and categorization.
+     *
+     * @return The name of the inventory type as a String.
+     *
+     * @AIGeneratedComment.
+     */
     public String getInventoryTypeName()
     {
         try

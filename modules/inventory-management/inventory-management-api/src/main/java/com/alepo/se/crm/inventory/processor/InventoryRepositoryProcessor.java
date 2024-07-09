@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.inventory.processor;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -35,11 +32,14 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * 
- * This pipeline Processor will fetch Inventory details on the request of any parameter of
- * the requesting inventory.
+ * The InventoryRepositoryProcessor class is responsible for processing requests related
+ * to inventory repositories. It extends the RequestProcessor class, inheriting its
+ * request handling capabilities, and provides additional functionality specific to
+ * inventory management operations.
  *
+ * @AIGeneratedComment.
  *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class InventoryRepositoryProcessor extends RequestProcessor
@@ -53,9 +53,14 @@ public class InventoryRepositoryProcessor extends RequestProcessor
 
 
     /**
-     * Instantiates a new InventoryRepositoryProcessor processor.
-     * 
-     * @throws Exception the exception
+     * Constructs a new InventoryRepositoryProcessor using the provided configuration
+     * parameter. This constructor initializes the processor with necessary configurations
+     * that dictate its behavior during inventory operations.
+     *
+     * @param configurationParam A string parameter used to configure the processor.
+     * @throws Exception If an error occurs during the initialization of the processor.
+     *
+     * @AIGeneratedComment.
      */
     public InventoryRepositoryProcessor(String configurationParam) throws Exception
     {
@@ -69,12 +74,17 @@ public class InventoryRepositoryProcessor extends RequestProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com
-     * .alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes a request in the context of inventory management. This method acts as a
+     * delegate that handles specific operations or transactions related to inventory
+     * items based on the provided context.
+     *
+     * @param ctx The DelegateContext containing information and resources required to
+     *            process the request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -135,11 +145,17 @@ public class InventoryRepositoryProcessor extends RequestProcessor
 
 
     /**
-     * Returns All the parameters of the Inventory
-     * 
-     * @param inventoryRepository
-     * @return
-     * @throws Exception
+     * Obtains a map of parameter names and their corresponding values from an inventory
+     * repository. This method is typically used to collect all necessary parameters for
+     * processing or displaying inventory items.
+     *
+     * @param inventoryRepository The inventory repository from which to retrieve
+     *            parameter names and values.
+     * @return A map where keys are parameter names and values are the corresponding
+     *         objects.
+     * @throws Exception If an error occurs during the data retrieval from the repository.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, Object> getInventoryRepositParameterName(InventoryRepository inventoryRepository) throws Exception
     {
@@ -193,12 +209,17 @@ public class InventoryRepositoryProcessor extends RequestProcessor
 
 
     /**
-     * Return All InvertoryTypes column Name
-     * 
-     * @param inventoryType
-     * @param parameter
-     * @return
-     * @throws Exception
+     * Retrieves the name of a parameter specific to a given inventory type. This method
+     * is used to abstract the parameter naming conventions used in different inventory
+     * types and provide a consistent way to access them.
+     *
+     * @param inventoryType The type of inventory for which the parameter name is
+     *            requested.
+     * @param parameter The parameter whose name is to be retrieved.
+     * @return The name of the parameter as defined for the given inventoryType.
+     * @throws Exception If an error occurs during the retrieval process.
+     *
+     * @AIGeneratedComment.
      */
     public String getParameterName(InventoryType inventoryType, String parameter) throws Exception
     {

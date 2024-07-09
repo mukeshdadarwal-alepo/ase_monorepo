@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.inventory.processor;
 
 import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
@@ -25,17 +22,25 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class FetchPolicyForTransferProcessor manages inventory transfer operation from one
- * location to another.
+ * The FetchPolicyForTransferProcessor class extends the RequestProcessor to handle the
+ * retrieval and application of policies for inventory transfers. It provides mechanisms
+ * to override inventory transfer costs and prepare necessary data for policy enforcement.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class FetchPolicyForTransferProcessor extends RequestProcessor
 {
 
     /**
-     * Instantiates a new inventory transfer processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for FetchPolicyForTransferProcessor. Initializes a new instance of the
+     * processor which is responsible for fetching and applying transfer policies.
+     *
+     * @throws Exception If there is an error during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public FetchPolicyForTransferProcessor() throws Exception
     {
@@ -43,12 +48,14 @@ public class FetchPolicyForTransferProcessor extends RequestProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
-     * alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the request contained within the DelegateContext. This is the entry point
+     * for handling inventory transfer requests and applying the relevant policies.
+     *
+     * @param ctx The DelegateContext containing the request and associated data.
+     * @return A DelegateResponse representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -70,10 +77,12 @@ public class FetchPolicyForTransferProcessor extends RequestProcessor
 
 
     /**
-     * Accepts the delegate context and transfers the inventory to a selected location.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
+     * Processes the inventory cost without applying any overrides. This method is used
+     * when the delegate context's policies do not require any cost modifications.
+     *
+     * @param ctx The DelegateContext containing the inventory data.
+     *
+     * @AIGeneratedComment.
      */
     private void noOverRideInventoryCost(DelegateContext ctx)
     {
@@ -98,6 +107,18 @@ public class FetchPolicyForTransferProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Prepares the data required for processing stock transfer policies by organizing the
+     * provided details. It may modify the DelegateContext to include additional data
+     * needed for subsequent operations.
+     *
+     * @param details A map of stock transfer policy details keyed by their identifiers.
+     * @param ctx The DelegateContext to be updated with the prepared data.
+     * @param inventoryIndexArray An array of inventory indices used to identify specific
+     *            inventory items.
+     *
+     * @AIGeneratedComment.
+     */
     private void prepairData(Map<Long, StockTransferPolicyDetail> details, DelegateContext ctx, String[] inventoryIndexArray)
     {
         try
@@ -133,6 +154,17 @@ public class FetchPolicyForTransferProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Overrides the inventory transfer cost based on the policies defined in the
+     * DelegateContext. This method calculates the new cost and updates the context with
+     * the overridden values.
+     *
+     * @param ctx The DelegateContext containing the necessary data for processing the
+     *            cost override.
+     * @return A DelegateResponse containing the result of the cost override operation.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse overRideInventoryTransferCost(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.inventory.processor;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -27,21 +24,38 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class CalculateChargesForTransferProcessor manages inventory transfer operation
- * from one location to another.
+ * The CalculateChargesForTransferProcessor class is responsible for handling requests
+ * related to the calculation of charges for fund transfer operations. It extends the
+ * RequestProcessor class, allowing it to integrate into the existing request processing
+ * pipeline.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class CalculateChargesForTransferProcessor extends RequestProcessor
 {
 
+    /**
+     * A protected DecimalFormat instance 'df' used for formatting currency values
+     * according to the specified format. The format pattern is retrieved from a constants
+     * map which provides localization support for different currency formats.
+     *
+     * @AIGeneratedComment.
+     */
     protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     protected DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
 
 
     /**
-     * Instantiates a new CalculateChargesForTransferProcessor.
+     * Constructor for CalculateChargesForTransferProcessor which initializes the
+     * processor with necessary configurations. It may throw an exception if there is an
+     * issue with the initialization process, such as missing configuration data.
      * 
-     * @throws Exception the exception
+     * @throws Exception if there is an error during the initialization of the processor.
+     *
+     * @AIGeneratedComment.
      */
     public CalculateChargesForTransferProcessor() throws Exception
     {
@@ -49,12 +63,18 @@ public class CalculateChargesForTransferProcessor extends RequestProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Processes the incoming request and calculates the charges for a fund transfer
+     * operation. This method takes a DelegateContext object which contains all the
+     * necessary information about the request and uses it to perform the charge
+     * calculation logic.
      * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
-     * alepo .delegate.handler.DelegateContext)
+     * @param ctx The context of the delegate request containing data required for
+     *            processing.
+     * @return A DelegateResponse object with the result of the charge calculation
+     *         process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

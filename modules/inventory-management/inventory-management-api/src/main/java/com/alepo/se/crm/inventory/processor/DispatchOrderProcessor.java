@@ -55,6 +55,19 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The DispatchOrderProcessor class extends the functionality of RequestProcessorAbstract
+ * to specifically handle the processing of dispatch orders. It is designed to manage the
+ * workflow associated with dispatching, including validation of order details, updating
+ * inventory, and notifying relevant parties of the dispatch status.
+ *
+ * This class may interact with other systems such as shipping, inventory management, and
+ * customer services to ensure a smooth and efficient dispatch process.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class DispatchOrderProcessor extends RequestProcessorAbstract
 {
@@ -63,12 +76,33 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
     private final String SUBSCRIBER_QUERY_ID = "airtimereversal.userindex";
 
 
+    /**
+     * Constructor for DispatchOrderProcessor class. Initializes a new instance of the
+     * DispatchOrderProcessor, setting up any necessary resources or configurations
+     * required for processing dispatch orders.
+     *
+     * @throws AlepoCustomException If an error occurs during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public DispatchOrderProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes a generic request within the delegate context. This method serves as an
+     * entry point for processing various types of requests that come through the delegate
+     * context. It abstracts the common logic for request handling and delegates specific
+     * actions to more specialized methods.
+     *
+     * @param ctx The delegate context within which the request is processed.
+     * @return A DelegateResponse object containing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -76,6 +110,17 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes a dispatch order within the given delegate context. This method
+     * encapsulates the logic for processing a dispatch order, including the validation,
+     * preparation, and finalization of the order within the system's workflow.
+     *
+     * @param ctx The delegate context within which the dispatch order is processed.
+     * @return A DelegateResponse object containing the result of the dispatch order
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse processDispatchOrder(DelegateContext ctx)
     {
         DelegateResponse response = DelegateResponse.createResponse();
@@ -114,6 +159,20 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Configures parameters for recording a cash register transaction related to a
+     * dispatch order. This method defines the parameters necessary to log a transaction
+     * in the cash register system, which corresponds to the financial aspect of the
+     * dispatch order.
+     *
+     * @param ctx The delegate context for the transaction.
+     * @param dispatchOrder The dispatch order associated with the cash register
+     *            transaction.
+     * @throws AlepoRollBackException If a rollback is necessary due to a processing
+     *             error.
+     *
+     * @AIGeneratedComment.
+     */
     private void setParametersForCashRegisterTransaction(DelegateContext ctx, DispatchOrder dispatchOrder) throws AlepoRollBackException
     {
         Double totalAmount = dispatchOrder.getTotalPayable();
@@ -154,6 +213,17 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Sets parameters required for generating a PDF document of the dispatch order. This
+     * method prepares the necessary parameters, such as order details and context, which
+     * are required to generate a PDF document representing the dispatch order.
+     *
+     * @param ctx The delegate context for the transaction.
+     * @param dispatchOrder The dispatch order for which the PDF is generated.
+     * @return The string representing the parameters for PDF generation.
+     *
+     * @AIGeneratedComment.
+     */
     private String setParametersForPdfGeneration(DelegateContext ctx, DispatchOrder dispatchOrder)
     {
         String globalFilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
@@ -168,6 +238,17 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Generates a file path for storing or retrieving dispatch order details. This method
+     * constructs a file path string based on the dispatch date and a unique dispatch
+     * index, which can be used to store or access dispatch order files.
+     *
+     * @param dispatchDate The date of the dispatch.
+     * @param dispatchIndex The unique index identifying the dispatch order.
+     * @return The generated file path string for the dispatch order.
+     *
+     * @AIGeneratedComment.
+     */
     private String getDispatchOrderPath(Date dispatchDate, long dispatchIndex)
     {
         DateFormat df = new SimpleDateFormat("yyyyMMdd");
@@ -176,6 +257,21 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Creates and adds a new dispatch order based on a sales order. This method generates
+     * a dispatch order from the provided sales order and adds it to the system, ensuring
+     * that all necessary details and context are included.
+     *
+     * @param salesOrder The sales order based on which the dispatch order is created.
+     * @param ctx The delegate context for the transaction.
+     * @return The newly created DispatchOrder object.
+     * @throws SystemException If an error occurs during the creation of the dispatch
+     *             order.
+     * @throws AlepoRollBackException If a rollback is necessary due to a processing
+     *             error.
+     *
+     * @AIGeneratedComment.
+     */
     private DispatchOrder addDispatchOrder(SalesOrder salesOrder, DelegateContext ctx) throws SystemException, AlepoRollBackException
     {
         String mandatoryInventories = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
@@ -269,6 +365,16 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Marks a sales order as dispatched in the system. This method updates the status of
+     * a sales order to reflect that it has been dispatched, indicating that the goods or
+     * services have been sent to the customer.
+     *
+     * @param salesOrder The sales order to be marked as dispatched.
+     * @throws SystemException If an error occurs while updating the order status.
+     *
+     * @AIGeneratedComment.
+     */
     private void markSalesOrderAsDispatched(SalesOrder salesOrder) throws SystemException
     {
         salesOrder.setDispatched(true);
@@ -276,6 +382,18 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Adds details to a dispatch order and associates it with a file path for download.
+     * This method populates the dispatch order with necessary details and links it to a
+     * file that can be downloaded, typically containing the order information.
+     *
+     * @param ctx The delegate context for the transaction.
+     * @param dispatchOrder The dispatch order to which details are added.
+     * @param downloadFilePath The file path where the order details can be downloaded
+     *            from.
+     *
+     * @AIGeneratedComment.
+     */
     private void addDispatchOrderDetails(DelegateContext ctx, DispatchOrder dispatchOrder, String downloadFilePath)
             throws SystemException, PortalException, AlepoRollBackException
     {
@@ -355,6 +473,26 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves and marks a serial number as sold in the inventory repository. The method
+     * takes a serial number, identifies the inventory type, and marks the item as sold in
+     * the corresponding inventory repository. This action is performed within the context
+     * of an affiliate, as indicated by the affiliate index.
+     *
+     * @param typeIndex The index representing the type of inventory.
+     * @param serialNumberInput The array of serial numbers to process.
+     * @param index The position of the current serial number in the array.
+     * @param affiliateIndex The index of the affiliate in whose context the operation is
+     *            performed.
+     * @param ctx The delegate context for the transaction.
+     * @return The updated InventoryRepository instance after marking the serial number as
+     *         sold.
+     * @throws AlepoRollBackException If a rollback is necessary due to a processing
+     *             error.
+     * @throws PortalException If a portal-related exception occurs.
+     *
+     * @AIGeneratedComment.
+     */
     private InventoryRepository getAndMarkSerialNumberAsSold(int typeIndex, String serialNumberInput[], int index, long affiliateIndex,
             DelegateContext ctx) throws AlepoRollBackException, PortalException
     {

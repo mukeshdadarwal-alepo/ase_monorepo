@@ -25,16 +25,52 @@ import java.util.StringTokenizer;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * Manages the processing of stock transfer policy requests within a business system.
+ *
+ * The StockTransferPolicyProcessor class extends from RequestProcessorAbstract and
+ * provides the functionality to handle requests related to the creation, update, and
+ * management of stock transfer policies. It encapsulates business logic associated with
+ * stock transfer policy operations and ensures that these operations are performed in
+ * accordance with the system's business rules and requirements.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class StockTransferPolicyProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Initializes a new instance of the StockTransferPolicyProcessor class. This
+     * constructor may perform any necessary setup or initialization required for the
+     * processor to function correctly. It may throw an AlepoCustomException if an error
+     * occurs during the initialization process.
+     * 
+     * @throws AlepoCustomException If initialization cannot be completed due to a custom
+     *             exception condition.
+     *
+     * @AIGeneratedComment.
+     */
     public StockTransferPolicyProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes incoming requests related to stock transfer policies and delegates the
+     * request to appropriate handlers. This method serves as an entry point for handling
+     * requests in the StockTransferPolicyProcessor, determining the nature of the request
+     * and routing it to the correct method for processing.
+     * 
+     * @param ctx The DelegateContext containing the necessary context for processing the
+     *            request.
+     * @return A DelegateResponse encapsulating the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -42,6 +78,18 @@ public class StockTransferPolicyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Orchestrates the creation or updating of a StockTransferPolicy and returns the
+     * outcome as a DelegateResponse. This method acts as a controller for managing the
+     * persistence of stock transfer policies, ensuring that the operation is completed
+     * successfully or providing feedback if an error occurs.
+     * 
+     * @param ctx The DelegateContext containing the necessary context for the operation.
+     * @return A DelegateResponse indicating the result of the operation, including
+     *         success or failure information.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse createOrUpdateStockTransferPolicy(DelegateContext ctx)
     {
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
@@ -116,6 +164,19 @@ public class StockTransferPolicyProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Handles the creation or update of StockTransferPolicyDetail based on the provided
+     * stock transfer policy. This method is responsible for persisting the details of a
+     * stock transfer policy in the system's database. It ensures that all necessary
+     * validations and checks are performed before the update or creation process.
+     * 
+     * @param ctx The DelegateContext containing the necessary context for processing.
+     * @param stockTransferPolicy The StockTransferPolicy object containing the policy
+     *            details to be persisted.
+     * @throws SystemException If there is any issue during the database operation.
+     *
+     * @AIGeneratedComment.
+     */
     private void createOrUpdateStockTransferPolicyDetail(DelegateContext ctx, StockTransferPolicy stockTransferPolicy) throws SystemException
     {
         if (ctx.containsKey("inventoryTypeIndex"))

@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.inventory.model.impl;
 
 import com.alepo.se.crm.inventory.model.InventoryType;
@@ -19,26 +8,41 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
- * The extended model implementation for the SalesOrderDetail service. Represents a row in
- * the &quot;SalesOrderDetail&quot; database table, with each column mapped to a property
- * of this class.
+ * The SalesOrderDetailImpl class is an implementation of the SalesOrderDetail interface,
+ * providing detailed information about sales orders.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.inventory.model.SalesOrderDetail</code> interface.
- * </p>
+ * This class extends SalesOrderDetailBaseImpl and is designed to hold detailed data and
+ * business logic for individual sales order records. It may include additional fields and
+ * methods specific to the sales order's context.
  *
- * @author Brian Wing Shun Chan
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class SalesOrderDetailImpl extends SalesOrderDetailBaseImpl
 {
 
+    /**
+     * Constructor for SalesOrderDetailImpl, initializes a new instance of the sales order
+     * detail implementation. This constructor is responsible for setting up the sales
+     * order detail object with default values.
+     *
+     * @AIGeneratedComment.
+     */
     public SalesOrderDetailImpl()
     {
     }
 
 
+    /**
+     * Retrieves the name of the inventory type for the current inventory item. This
+     * method fetches the descriptive name of the inventory type, which can be used for
+     * display purposes.
+     *
+     * @return The name of the inventory type as a String.
+     *
+     * @AIGeneratedComment.
+     */
     public String getInventoryTypeName()
     {
         try

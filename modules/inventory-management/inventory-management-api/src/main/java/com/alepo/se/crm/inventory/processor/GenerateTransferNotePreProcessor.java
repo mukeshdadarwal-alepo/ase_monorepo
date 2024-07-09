@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.inventory.processor;
 
 import static com.alepo.se.crm.inventory.constants.InventoryErrorKeys.KEY_FAILED_TO_CREATE_TRANSFER_NOTE;
@@ -28,19 +25,29 @@ import java.io.File;
 import org.osgi.service.component.annotations.Component;
 
 
-/**
- * The class GenerateTransferNotePreProcessor reads data from the request processor and
- * generates transfer notes.
- */
 @SuppressWarnings("serial")
+/**
+ * The GenerateTransferNotePreProcessor class is designed to preprocess requests for
+ * generating transfer notes. It extends the RequestProcessor class, inheriting its
+ * request handling capabilities and providing additional logic specific to transfer note
+ * generation.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateTransferNotePreProcessor extends RequestProcessor
 {
 
     /**
-     * Instantiates a new generate transfer note from the pre processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for GenerateTransferNotePreProcessor. Initializes a new instance of the
+     * preprocessor which is responsible for setting up any required state or dependencies
+     * needed for transfer note generation.
+     *
+     * @throws Exception If an error occurs during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public GenerateTransferNotePreProcessor() throws Exception
     {
@@ -48,12 +55,18 @@ public class GenerateTransferNotePreProcessor extends RequestProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
-     * alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and initiates the generation of a transfer note.
+     * This method serves as an entry point for handling request processing in the context
+     * of transfer note generation. It delegates the actual creation of the transfer note
+     * to the generateTransferNote method.
+     *
+     * @param ctx The delegate context containing the information necessary to process the
+     *            request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -63,10 +76,15 @@ public class GenerateTransferNotePreProcessor extends RequestProcessor
 
 
     /**
-     * Generates the transfer note.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
+     * Generates a transfer note based on the provided delegate context. This method is
+     * responsible for creating the necessary data structure that represents a transfer
+     * note, using the information contained within the context.
+     *
+     * @param ctx The delegate context containing the information required to generate the
+     *            transfer note.
+     * @return A DelegateResponse object containing the generated transfer note.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse generateTransferNote(DelegateContext ctx)
     {

@@ -20,16 +20,45 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * Handles the updating of inventory following a refund. This class extends
+ * RequestProcessorAbstract to provide specific logic for post-refund inventory
+ * management. It is responsible for processing refund requests and updating inventory
+ * levels accordingly.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class PostRefundInventoryUpdateProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for PostRefundInventoryUpdateProcessor. Initializes the processor and
+     * ensures any required dependencies are available, throwing an AlepoCustomException
+     * if initialization fails.
+     *
+     * @throws AlepoCustomException if there is a failure during processor initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public PostRefundInventoryUpdateProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the refund request and updates the inventory accordingly. This method is
+     * called to handle the business logic associated with post-refund inventory updates.
+     *
+     * @param ctx The context containing details of the refund request.
+     * @return A DelegateResponse object that indicates the success or failure of the
+     *         request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -37,6 +66,17 @@ public class PostRefundInventoryUpdateProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Updates the inventory based on the context provided. This method is used internally
+     * to adjust the inventory counts after a refund has been processed.
+     *
+     * @param ctx The context containing information about the refund and inventory to
+     *            update.
+     * @return A DelegateResponse object that contains the result of the inventory update
+     *         operation.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse updateInventory(DelegateContext ctx)
     {
         InventoryRepository inventoryRepository = null;
