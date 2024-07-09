@@ -37,7 +37,7 @@
 	function updateCategory(elem)
 	{
 		var categoryName = $(elem).parent().text().replace('<liferay-ui:message key="UPDATE" /><liferay-ui:message key="DELETE" />',"");
-		modalPopup('<liferay-ui:message key="EDIT_CATEGORY" />','<%=renderURL.toString()%>&ttCategoryName='+categoryName, '450', '420');
+		modalPopup('<liferay-ui:message key="EDIT_CATEGORY" />','<%=renderURL.toString()%>&ttCategoryName='+categoryName, '450', '450');
 		oTableCategory.draw();
 		return false;
 	}
@@ -93,7 +93,7 @@
 	hiddenColumnsIndex="1,3,4,6,8,9"
 	deleteKeyColumnIndex="1"
 	aaSorting="[[ 3, 'asc' ],[ 2, 'asc' ]]"
-	popupWidthHeight = "450,420">
+	popupWidthHeight = "450,450">
 	<searchColumnCriterias columnName="table.B.TTType">
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.B.TTType">
