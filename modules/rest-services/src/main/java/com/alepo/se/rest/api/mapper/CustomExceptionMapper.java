@@ -17,6 +17,11 @@ import javax.ws.rs.core.Response;
 import javax.ws.rs.ext.ExceptionMapper;
 
 
+/**
+ * A custom exception mapper that converts thrown exceptions into JAX-RS Responses. This
+ * mapper logs the error, creates a RestResponse with an error status, clears the session,
+ * and returns the response as a JSON object.
+ */
 public class CustomExceptionMapper implements ExceptionMapper<Throwable>
 {
 
@@ -25,6 +30,12 @@ public class CustomExceptionMapper implements ExceptionMapper<Throwable>
     private HttpServletRequest httpServletRequest;
 
 
+    /**
+     * Converts a thrown exception into a JAX-RS Response.
+     *
+     * @param arg0 the thrown exception
+     * @return a Response object representing the exception
+     */
     @Override
     @Produces(MediaType.APPLICATION_JSON)
     public Response toResponse(Throwable arg0)
