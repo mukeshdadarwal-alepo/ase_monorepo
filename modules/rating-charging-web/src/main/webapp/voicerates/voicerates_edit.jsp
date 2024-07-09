@@ -216,11 +216,17 @@
                     </alepo-core:div>
                      <alepo-core:div class="col-sm-2 pb-2">
                         <div class="row pt-4">
-                            <input type="hidden" name="defaultValue" id="defaultValue" /><input type="hidden" name="dataTypes" id="dataTypes" /><br/>
-                   <input type="button" id="add-button" value="&nbsp;&nbsp;&nbsp;<liferay-ui:message key="ADD_SELECTED" />&gt;&gt;" class="btn-add w-75" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
+                           <input type="hidden" name="defaultValue" id="defaultValue" />
+                           <input type="hidden" name="dataTypes" id="dataTypes" />
+                           <br/>
+                           <button type="button" id="add-button" class="btn-add w-75" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
+                               <i class="fa-solid fa-plus btn-icon"></i><liferay-ui:message key="ADD_SELECTED" />
+                           </button>
                         </div>
                         <div class="row pt-4">
-                            <input type="button" value="&lt;&lt;<liferay-ui:message key="REMOVE_DATA"/>" class="btn-remove delete-button w-75" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
+                            <button type="button" class="btn-remove delete-button w-75" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
+                                <i class="fa-solid fa-minus btn-icon"></i><liferay-ui:message key="REMOVE_DATA"/>
+                            </button>
                         </div>
                     </alepo-core:div>
                      <alepo-core:div dependson="destinationBanks"  class="col-sm-4 pb-2">
@@ -249,10 +255,10 @@
                         </div>
                     </alepo-core:div>
                     <alepo-core:div class="col-sm-2 pb-2">
-                        <div class="row pt-5">
+                        <div class="row pt-3">
                             <img src="<%=ctxPath%>/images/Up.png" class="btn-up" to="<portlet:namespace/>destinationBanks" />
                         </div>
-                        <div class="row pt-4">
+                        <div class="row pt-3">
                             <img src="<%=ctxPath%>/images/Down.png" class="btn-down" to="<portlet:namespace/>destinationBanks" />
                         </div>
                     </alepo-core:div>

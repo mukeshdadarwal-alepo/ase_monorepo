@@ -7,13 +7,13 @@
 <script type="text/javascript">
 function addtableName(param, url, oTable, resultId, message, type)
 {
-	url = url + "&rateReferenceTableName=" + encodeURIComponent($(".tableName").val());
+	url = url + "&rateReferenceTableName=" + encodeURIComponent($("#rateReferenceTableName").val());
 	confirmDelRecords(param, url, oTable,resultId,message, type); 
 }
 
 function getTableName(formId, data)
 {
-	data['rateReferenceTableName'] = $(".tableName").val();
+	data['rateReferenceTableName'] = $("#rateReferenceTableName").val();
 }
 </script>
 	
@@ -34,7 +34,7 @@ function getTableName(formId, data)
 	sortedColumnIndex="1"
 	aaSorting="[[ 1, 'asc' ]]"
 	addVisible="false"
-	beforecallbackfunction="getTableName" 	
+	beforecallbackfunction="getTableName"
 	deleteVisible="false" showUpdateLink="false">
 	<fnrender columnIndex="0"> 
 		return "<input type='checkbox' name='deleteItem'" + " value="+row['servicecategoryindex']+" 
