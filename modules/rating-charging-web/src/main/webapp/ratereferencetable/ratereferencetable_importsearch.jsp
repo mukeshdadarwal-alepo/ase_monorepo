@@ -26,8 +26,7 @@
 		var value=$("#rateReferenceTableName").val();
 		if(value !="" || value.length != 0)
 		{
-				$(".tableName").val(value);
-				doSearch(oTableRateReferenceImport, 'searchRateReferenceImport');
+			doSearch(oTableRateReferenceImport, 'searchRateReferenceImport');
 		}
 		else
 		{
