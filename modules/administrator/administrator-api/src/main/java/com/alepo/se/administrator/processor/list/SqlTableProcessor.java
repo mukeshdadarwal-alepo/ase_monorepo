@@ -399,6 +399,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             logger_.error(" Error occurred while processing the request:" + th.getMessage());
             delegateResponse.setStatusKey(operation, BasicErrorCodes.KEY_UNABLE_TO_EXECUTE_QUERY, th.getMessage());
         }
+        filterParameters.clear();
         return delegateResponse;
     }
 
@@ -506,6 +507,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      */
     protected String appendWhereClause(String query, Map<String, String> inputMap) throws AlepoCustomException
     {
+        filterParameters.clear();
         List<String> filterList = new ArrayList<>();
         if (!_withoutWhereAllowed && (_requestMap == null || _requestMap.isEmpty()))
         {
