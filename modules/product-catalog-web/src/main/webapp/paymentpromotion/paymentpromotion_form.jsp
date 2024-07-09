@@ -358,7 +358,7 @@ var cashBackEle;
 	}
 </script>
 <style>
-.moon #paymentPromotionTypeBody tr{
+.moon table.dataTable tbody tr{
  background-color: var(--alepo-dark1000) !important;
 }
 </style>
