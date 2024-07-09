@@ -3717,3 +3717,53 @@ border-bottom: none !important;
 {
   color:  var(--alepo-dark1000) !important;
 }
+.custom-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.custom-dropdown .dropdown-toggle {
+    cursor: pointer;
+}
+
+.custom-dropdown .dropdown-menu {
+    display: none;
+    position: absolute;
+    left: 100%; /* This positions the dropdown to the left of the icon */
+    top: 50%; /* Align with the middle of the icon */
+    transform: translateY(-50%); /* Center vertically */
+    background-color: #f9f9f9;
+    min-width: 120px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000;
+    .moon & {
+        background-color: var(--alepo-dark700);
+    }
+}
+
+.custom-dropdown .dropdown-menu a {
+    color: var(--alepo-color1000) !important;
+    padding: 6px 20px;
+    text-decoration: none;
+    display: block;
+    white-space: nowrap;
+}
+
+.custom-dropdown .dropdown-menu a:hover {
+    background-color: #f1f1f1;
+    .moon & {
+        background-color: var(--alepo-dark800);
+    }
+}
+
+.custom-dropdown.show .dropdown-menu {
+    display: block !important;
+}
+
+.custom-dropdown .fa-solid.fa-sliders.dropdown-toggle:hover{
+    background-color: var(--alepo-nav200);
+    border-radius: 15px;
+    .moon & {
+        background-color: var(--alepo-dark900);
+    }
+}
