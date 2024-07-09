@@ -357,6 +357,11 @@ var cashBackEle;
 		return (val === undefined || val == null || val.length <= 0) ? true : false;
 	}
 </script>
+<style>
+.moon #paymentPromotionTypeBody tr{
+ background-color: var(--alepo-dark1000) !important;
+}
+</style>
 
 <alepo-core:div class="card">
 <form id="paymentPromotion-general-fm" name="<portlet:namespace/>fm" action='<%=actionURL %>' method="POST">
