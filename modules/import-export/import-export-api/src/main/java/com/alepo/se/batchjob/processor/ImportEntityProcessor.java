@@ -21,21 +21,58 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * Handles the import of entities into the system. The ImportEntityProcessor extends the
+ * GenericEntityRequest class to provide specialized functionality for importing entities
+ * based on configuration parameters.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ImportEntityProcessor extends GenericEntityRequest
 {
 
     private static Log log = LogFactoryUtil.getLog(ImportEntityProcessor.class);
 
 
+    /**
+     * Constructs a new ImportEntityProcessor with the specified configuration parameter.
+     * This constructor initializes the processor with necessary configurations to handle
+     * entity import.
+     *
+     * @param configurationParam The configuration parameter required to set up the
+     *            processor.
+     * @throws AlepoCustomException If there is an error during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public ImportEntityProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam);
     }
 
 
+    /**
+     * Processes the incoming request encapsulated by the DelegateContext. This method is
+     * responsible for handling the request and returning an appropriate DelegateResponse.
+     *
+     * @param ctx The DelegateContext containing information about the request to be
+     *            processed.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
+        /**
+         * Creates a new HashMap to store index mappings for various entities.
+         *
+         * @AIGeneratedComment.
+         */
         Map<String, List<IndexMapper>> indexMapperFactory = new HashMap<String, List<IndexMapper>>();
         DelegateResponse delegateResponse = new DelegateResponse();
         try
@@ -102,6 +139,19 @@ public class ImportEntityProcessor extends GenericEntityRequest
     }
 
 
+    /**
+     * Imports data from the given JSON object into the system, processing many-to-many
+     * relationships and updating index mappings as necessary.
+     *
+     * @param Jobj The JSON object containing data to be imported.
+     * @param manyToManyList A list of many-to-many relationships to be processed during
+     *            import.
+     * @param indexMapperFactory A map of index mappings to be updated with new entries
+     *            during the import.
+     * @return A DelegateResponse object indicating the result of the import operation.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse importData(JSONObject Jobj, List<ManyToMany> manyToManyList, Map<String, List<IndexMapper>> indexMapperFactory)
             throws AlepoCustomException, ClassNotFoundException
     {
@@ -110,6 +160,11 @@ public class ImportEntityProcessor extends GenericEntityRequest
         String entity = Jobj.getString("entity");
         JSONArray uploadValues = Jobj.getJSONArray("uploadValues");
         DelegateResponse delegateResponse = new DelegateResponse();
+        /**
+         * Initializes a new ArrayList to hold strings.
+         *
+         * @AIGeneratedComment.
+         */
         List<String> sList = new ArrayList<String>();
         for (int i = 0; i < uploadValues.length(); i++)
         {
@@ -134,9 +189,6 @@ public class ImportEntityProcessor extends GenericEntityRequest
                     }
                 }
             }
-            /**
-             * creates a map with all the values to be added for the entity
-             */
             Iterator<String> iterator = uploadValue.keys();
             while (iterator.hasNext())
             {
@@ -149,14 +201,8 @@ public class ImportEntityProcessor extends GenericEntityRequest
             }
             String alreadyAddedIndex = getIndexIfAlreadyAdded(indexMapperFactory, entity, uploadValue);
             String addedIndexValue = "";
-            /**
-             * If the index is already present then add the index else add the entity
-             */
             if (StringUtils.isEmpty(alreadyAddedIndex))
             {
-                /**
-                 * Special case handling for rate plan quota limit exceeds problem
-                 */
                 if (entity.equals("RatePlan") || entity.equals("RatePlanPeriod"))
                 {
                     ImportExportHook ratePlanHook = null;
@@ -186,11 +232,6 @@ public class ImportEntityProcessor extends GenericEntityRequest
             processManyToMany(entity, getIndexName(entity), addedIndexValue, manyToManyList);
             sList.add(addedIndexValue);
             JSONArray depEntitiesChild = uploadValue.getJSONArray("fk_child");
-            /**
-             *
-             * Imports the value of a child entity if present and returns the index of the
-             * added entity
-             */
             if (depEntitiesChild != null)
             {
                 for (int f = 0; f < depEntitiesChild.length(); f++)
@@ -219,10 +260,15 @@ public class ImportEntityProcessor extends GenericEntityRequest
 
 
     /**
-     * Returns NULL in case there is no index, else wise returns index of previously added
-     * same entity
-     * 
-     * @return
+     * Checks if an index for a given entity is already added to the indexMapperFactory.
+     * If so, returns the index; otherwise, returns null.
+     *
+     * @param indexMapperFactory The factory containing index mappings.
+     * @param entity The entity to check for an existing index.
+     * @param jsonObject The JSON object that may contain the index information.
+     * @return The existing index for the entity if present, otherwise null.
+     *
+     * @AIGeneratedComment.
      */
     private String getIndexIfAlreadyAdded(Map<String, List<IndexMapper>> indexMapperFactory, String entity, JSONObject jsonObject)
     {
@@ -246,12 +292,15 @@ public class ImportEntityProcessor extends GenericEntityRequest
 
 
     /**
-     * Creates a in memory cache of the objects that are already added
-     * 
-     * @param indexMapperFactory
-     * @param entity
-     * @param jsonObject
-     * @param index
+     * Adds an index mapping for a given entity to the indexMapperFactory. The mapping is
+     * constructed from the provided jsonObject and index.
+     *
+     * @param indexMapperFactory The factory holding index mappings for various entities.
+     * @param entity The entity for which the index mapping is to be added.
+     * @param jsonObject The JSON object containing the index data.
+     * @param index The index identifier to be used in the mapping.
+     *
+     * @AIGeneratedComment.
      */
     private void addToFactory(Map<String, List<IndexMapper>> indexMapperFactory, String entity, JSONObject jsonObject, String index)
     {
@@ -268,6 +317,18 @@ public class ImportEntityProcessor extends GenericEntityRequest
     }
 
 
+    /**
+     * Processes many-to-many relationships for the given entity by updating the
+     * manyToManyList with the provided keyName and value pairs.
+     *
+     * @param entity The entity involved in the many-to-many relationship.
+     * @param keyName The key name representing the relationship.
+     * @param value The value associated with the key in the relationship.
+     * @param manyToManyList The list of ManyToMany objects to be updated with the
+     *            relationship data.
+     *
+     * @AIGeneratedComment.
+     */
     protected void processManyToMany(String entity, String keyName, String value, List<ManyToMany> manyToManyList)
     {
         for (ManyToMany manyToMany : manyToManyList)
@@ -280,6 +341,14 @@ public class ImportEntityProcessor extends GenericEntityRequest
     }
 
 
+    /**
+     * Retrieves the index name for the given entity from a predefined mapping.
+     *
+     * @param entity The entity for which the index name is to be retrieved.
+     * @return The index name associated with the given entity.
+     *
+     * @AIGeneratedComment.
+     */
     protected String getIndexName(String entity)
     {
         if (entity.endsWith("ies"))

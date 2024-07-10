@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.batchjob.importutil.helper;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -31,22 +28,40 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class BatchImportHelper is used to generate and compile the batch import data while
- * performing the batch import operation.
+ * Provides utility methods and business logic for batch import operations.
+ *
+ * This final class cannot be extended and is designed to handle tasks related to the
+ * batch import of data, such as parsing, validation, and insertion into the database. It
+ * encapsulates the necessary logic to ensure data consistency and adherence to import
+ * protocols.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public final class BatchImportHelper
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(BatchImportHelper.class);
-    /** The instance. */
+    /**
+     * Singleton instance of BatchImportHelper class.
+     *
+     * This field holds the single instance of the BatchImportHelper that is created upon
+     * the first usage of the class. This pattern ensures that there is only one instance
+     * of the helper class throughout the application, providing a centralized point of
+     * access to its functionality.
+     *
+     * @AIGeneratedComment.
+     */
     private static BatchImportHelper instance = new BatchImportHelper();
-    /** The network identifier. */
     private String networkIdentifier;
 
 
     /**
-     * Instantiates a new batch import helper.
+     * Private constructor for the BatchImportHelper class. This constructor is private to
+     * prevent instantiation from outside the class, supporting the Singleton pattern.
+     *
+     * @AIGeneratedComment.
      */
     private BatchImportHelper()
     {
@@ -55,9 +70,13 @@ public final class BatchImportHelper
 
 
     /**
-     * Sets the network uuid.
+     * Sets the network UUID for the current instance. This method is used to assign a
+     * unique identifier to the network associated with this instance of the import
+     * helper.
      *
-     * @param netWorkUUID the new net work uuid
+     * @param netWorkUUID The unique identifier for the network.
+     *
+     * @AIGeneratedComment.
      */
     public void setNetWorkUUID(String netWorkUUID)
     {
@@ -66,9 +85,13 @@ public final class BatchImportHelper
 
 
     /**
-     * Returns the single instance of batch import helper.
+     * Provides a singleton instance of the BatchImportHelper class. This method ensures
+     * that only one instance of the BatchImportHelper is used throughout the application,
+     * implementing the Singleton pattern.
      *
-     * @return single instance of BatchImportHelper
+     * @return The singleton instance of BatchImportHelper.
+     *
+     * @AIGeneratedComment.
      */
     public static BatchImportHelper getInstance()
     {
@@ -77,11 +100,15 @@ public final class BatchImportHelper
 
 
     /**
-     * Imports the batch data.
+     * Processes a batch import using the provided import data and returns the import
+     * logs. This method is responsible for handling the import of a batch of data into
+     * the system, and it captures the outcome in the import logs.
      *
-     * @param data the data
-     * @return the batch import logs
-     * @throws AlepoCustomException the alepo custom exception
+     * @param data The BatchImportData object containing the data to be imported.
+     * @return The BatchImportLogs object containing the logs of the import operation.
+     * @throws AlepoCustomException if there is an error during the import process.
+     *
+     * @AIGeneratedComment.
      */
     public BatchImportLogs importBatchImport(BatchImportData data) throws AlepoCustomException
     {
@@ -116,9 +143,12 @@ public final class BatchImportHelper
 
 
     /**
-     * Returns the network uuid.
+     * Retrieves the unique identifier (UUID) of the network. This method is used to
+     * obtain the UUID that uniquely identifies the network within the system.
      *
-     * @return the network uuid
+     * @return The UUID of the network as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getNetworkUUID()
     {
@@ -141,10 +171,14 @@ public final class BatchImportHelper
 
 
     /**
-     * Returns the hex string.
+     * Converts a byte array into a hexadecimal String representation. This method is
+     * useful for displaying binary data in a human-readable format, such as in logs or
+     * debugging output.
      *
-     * @param array the array
-     * @return the string
+     * @param array The byte array to convert to a hexadecimal string.
+     * @return A String containing the hexadecimal representation of the byte array.
+     *
+     * @AIGeneratedComment.
      */
     public static String toHexString(byte[] array)
     {
@@ -153,10 +187,14 @@ public final class BatchImportHelper
 
 
     /**
-     * Returns the byte array.
+     * Converts a String into a byte array using the platform's default charset. This
+     * method is commonly used when the string needs to be stored or transmitted as raw
+     * bytes.
      *
-     * @param string the string
-     * @return the byte[]
+     * @param string The string to convert to a byte array.
+     * @return The byte array representation of the string.
+     *
+     * @AIGeneratedComment.
      */
     public static byte[] toByteArray(String string)
     {
@@ -165,11 +203,15 @@ public final class BatchImportHelper
 
 
     /**
-     * Creates the view file.
+     * Creates a viewable file for the import operation identified by the given import
+     * index. This method is typically used to generate a preview or report of the import
+     * data for review purposes.
      *
-     * @param importIndex the import index
-     * @return the file
-     * @throws Exception the exception
+     * @param importIndex The index of the import operation for which to create the file.
+     * @return A File object representing the created view file.
+     * @throws Exception if there is an error in creating the view file.
+     *
+     * @AIGeneratedComment.
      */
     public File createViewFile(long importIndex) throws Exception
     {
@@ -183,10 +225,14 @@ public final class BatchImportHelper
 
 
     /**
-     * Cancels the import.
+     * Cancels an ongoing import operation identified by the given import index. This
+     * method is used to abort an import process in case of an error or a user-initiated
+     * cancellation.
      *
-     * @param importIndex the import index
-     * @throws Exception the exception
+     * @param importIndex The index of the import operation to cancel.
+     * @throws Exception if the cancellation process encounters an issue.
+     *
+     * @AIGeneratedComment.
      */
     public void cancelImport(long importIndex) throws Exception
     {
@@ -195,7 +241,11 @@ public final class BatchImportHelper
 
 
     /**
-     * Cancels the pending import during shut down.
+     * Cancels any import operations that are pending due to a system shutdown. This
+     * method ensures that no partial or incomplete imports are left when the system is
+     * shutting down.
+     *
+     * @AIGeneratedComment.
      */
     public void cancelImportsPendingInShutdown()
     {

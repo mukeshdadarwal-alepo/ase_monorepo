@@ -26,6 +26,15 @@ import com.liferay.portal.kernel.model.ClassName;
 import com.liferay.portal.kernel.service.ClassNameLocalServiceUtil;
 
 
+/**
+ * The TemplateContentGenerator class is responsible for generating content based on
+ * templates. It provides functionality to parse and replace placeholders with actual
+ * data.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class TemplateContentGenerator
 {
 
@@ -33,8 +42,21 @@ public class TemplateContentGenerator
     private static Map<String, Class<?>> entityClassMap_ = new HashMap<String, Class<?>>();
 
 
+    /**
+     * Parses a list of column names and generates a string representation for a specified
+     * table.
+     *
+     * @param tableName The name of the table.
+     * @param columnList The list of column names to parse.
+     * @return A string representation of the column list.
+     * @throws Exception if an error occurs during parsing.
+     *
+     * @AIGeneratedComment.
+     */
     public static String parseColumnList(String tableName, List<String> columnList) throws Exception
     {
+        // Creates a StringBuilder instance for constructing the return string.
+        // @AIGeneratedComment.
         StringBuilder returnString = new StringBuilder();
         Map<String, String> allColumns = columnNameList(tableName);
         for (Iterator iterator = columnList.iterator(); iterator.hasNext();)
@@ -59,8 +81,17 @@ public class TemplateContentGenerator
     }
 
 
+    /**
+     * Retrieves a list of all table names in the database.
+     *
+     * @return A list of table names.
+     *
+     * @AIGeneratedComment.
+     */
     public static List<String> fetchTables()
     {
+        // Initializes a list to store the names of tables.
+        // @AIGeneratedComment.
         List<String> tablesList = new ArrayList<String>();
         try
         {
@@ -72,8 +103,8 @@ public class TemplateContentGenerator
                 try
                 {
                     String entitySimpleName = entity.toString().substring(entity.toString().lastIndexOf(".") + 1, entity.toString().length());
-                    String entityPackageName = entity.toString().substring(0,entity.toString().lastIndexOf("."));
-                    Class<?> entityClass = Class.forName(entityPackageName+".impl." + entitySimpleName + "ModelImpl");
+                    String entityPackageName = entity.toString().substring(0, entity.toString().lastIndexOf("."));
+                    Class<?> entityClass = Class.forName(entityPackageName + ".impl." + entitySimpleName + "ModelImpl");
                     Field tableColumnField = entityClass.getDeclaredField("TABLE_NAME");
                     tableColumnField.setAccessible(true);
                     String tableName = (String) tableColumnField.get(null);
@@ -95,8 +126,17 @@ public class TemplateContentGenerator
     }
 
 
+    /**
+     * Fetches a list of model class names for all tables in the database.
+     *
+     * @return A list containing the model class names of the tables.
+     *
+     * @AIGeneratedComment.
+     */
     public static List<String> fetchTablesModelClasses()
     {
+        // Initializes a list to store the names of tables.
+        // @AIGeneratedComment.
         List<String> tablesList = new ArrayList<String>();
         try
         {
@@ -118,6 +158,14 @@ public class TemplateContentGenerator
     }
 
 
+    /**
+     * Retrieves the case-sensitive model class name for the specified table.
+     *
+     * @param tableName The name of the table for which the model class name is required.
+     * @return The case-sensitive model class name corresponding to the given table name.
+     *
+     * @AIGeneratedComment.
+     */
     public static String getCaseSesitiveModelClass(String tableName)
     {
         logger.debug("entering getCaseSesitiveDBModelClass. tableName : " + tableName);
@@ -139,6 +187,14 @@ public class TemplateContentGenerator
     }
 
 
+    /**
+     * Determines the data type of the given object.
+     *
+     * @param i The object whose data type is to be determined.
+     * @return A string representing the data type of the object.
+     *
+     * @AIGeneratedComment.
+     */
     public static String getDataType(Object i)
     {
         String dataType = "";
@@ -164,6 +220,16 @@ public class TemplateContentGenerator
     }
 
 
+    /**
+     * Parses the provided data type string and returns a standardized version of it. This
+     * method is typically used to normalize the data types obtained from the database
+     * metadata.
+     *
+     * @param dataType The data type string to parse.
+     * @return The parsed and standardized data type string.
+     *
+     * @AIGeneratedComment.
+     */
     public static String parseDataType(String dataType)
     {
         String parseDataType = "";
@@ -197,8 +263,24 @@ public class TemplateContentGenerator
     }
 
 
+    /**
+     * Retrieves a map of column names for a given table name in the database. This method
+     * is used to obtain the schema details of a table to assist in various database
+     * operations.
+     *
+     * @param tableName The name of the table for which the column names are to be
+     *            retrieved.
+     * @return A map where each key-value pair corresponds to a column name and its
+     *         associated value as a string.
+     * @throws Exception if there is an error accessing the database schema information.
+     *
+     * @AIGeneratedComment.
+     */
     public static Map<String, String> columnNameList(String tableName) throws Exception
     {
+        // Creates a new HashMap to store the mapping of column names to their respective
+        // values as Strings.
+        // @AIGeneratedComment.
         Map<String, String> columnMap = new HashMap<String, String>();
         Class<?> entity = entityClassMap_.get(tableName);
         Field tableColumnField = entity.getDeclaredField("TABLE_COLUMNS");
@@ -216,17 +298,40 @@ public class TemplateContentGenerator
     }
 
 
+    /**
+     * Parses the data to be inserted into the database and organizes it into a map where
+     * the column names are keys. This method is used to ensure that the data is correctly
+     * formatted for insertion into the database.
+     *
+     * @param columnList A comma-separated list of column names.
+     * @param dataToInsert A list of data values to be inserted corresponding to the
+     *            column names.
+     * @return A map with column names as keys and array of string values as the
+     *         associated data to be inserted.
+     * @throws AlepoCustomException if there is an error during data parsing.
+     *
+     * @AIGeneratedComment.
+     */
     public static Map<String, String[]> parseInsertableData(String columnList, List<String> dataToInsert) throws AlepoCustomException
     {
         String[] columns = shredDataType(columnList, true).split("\\,", -1);
+        // Initializes a new String array to hold the data values to be inserted, with the
+        // size based on the dataToInsert list.
+        // @AIGeneratedComment.
         String[] dataValues = new String[dataToInsert.size()];
         String[] invalidDaaValues = null;
+        // Creates a new HashMap to store the result mapping of String keys to String
+        // array values.
+        // @AIGeneratedComment.
         Map<String, String[]> resultMap = new HashMap<String, String[]>();
         int j = 0;
         for (Iterator iterator = dataToInsert.iterator(); iterator.hasNext();)
         {
             String _data = (String) iterator.next();
             String[] _columnData = _data.split("\\,", -1);
+            // Initializes a new StringBuilder instance to build a string for return
+            // values.
+            // @AIGeneratedComment.
             StringBuilder returnValuesString = new StringBuilder();
             boolean validBankRecordFlag = true;
             for (int i = 0; i < columns.length; i++)
@@ -344,8 +449,22 @@ public class TemplateContentGenerator
     }
 
 
+    /**
+     * Processes a list of column data types and optionally shreds them based on the flag
+     * provided. This method is typically used to manipulate the data type information for
+     * further processing.
+     *
+     * @param columnList A comma-separated list of column data types.
+     * @param flag A boolean flag indicating whether to perform shredding of the data
+     *            types.
+     * @return A processed string based on the column data types and the flag.
+     *
+     * @AIGeneratedComment.
+     */
     public static String shredDataType(String columnList, boolean flag)
     {
+        // Initializes a new StringBuilder instance to build a return string.
+        // @AIGeneratedComment.
         StringBuilder returnString = new StringBuilder();
         List<String> columns = Arrays.asList(columnList.split("\\,", -1));
         for (Iterator iterator = columns.iterator(); iterator.hasNext();)
@@ -380,6 +499,15 @@ public class TemplateContentGenerator
     }
 
 
+    /**
+     * Retrieves the data type of a specified column in the database.
+     *
+     * @param columnName The name of the column for which the data type is to be
+     *            retrieved.
+     * @return The data type of the column as a String.
+     *
+     * @AIGeneratedComment.
+     */
     public static String getDataType(String columnName)
     {
         String actualColumName = columnName.replaceAll("@", "");
