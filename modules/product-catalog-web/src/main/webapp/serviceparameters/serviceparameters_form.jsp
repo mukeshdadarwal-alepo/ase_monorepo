@@ -448,11 +448,13 @@ function setDefaultValue(defaultValue,eleID){
                         </label>
                      </alepo-core:div>
                      <alepo-core:div class="row">
+                       <div class="search-input-container">
                         <input type="text" id="defaultValue" name="defaultValue" size="14" maxchars="50" value="${serviceParametersEntity.defaultValue}">
                         <div id="defaultListTR">
                             <div id="externalSystemListPopupButtonDiv">
-                                <button name="search" type="button" onclick="openExternalPopup();" class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass btn-outline-icon"></i></button>
+                                <button name="search" type="button" onclick="openExternalPopup();" class="search-icon-button"><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
                             </div>
+                        </div>
                         </div>
                      </alepo-core:div>
                   </alepo-core:div>
