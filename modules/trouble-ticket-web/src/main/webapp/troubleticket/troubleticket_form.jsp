@@ -570,13 +570,15 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
                			<label><liferay-ui:message key="AFFILIATE" /><%=getRequiredFont("affiliates")%></label>
                		</div>
                		<div class="row">
+               		    <div class="search-input-container">
                			<input name="<portlet:namespace/>assignedAffiliateName"  readonly type="text" class="" value="">
                			<button id="affiliate-assign-search" type="button" <%=getDisabled("affiliates")%> 
                			onClick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=selectAffiliateURL%>','800','800','affiliatePopup');" 
-               			class="btn btn-outline-primary input-search-icon mt-4 mr-4">
-							<i class="fa-solid fa-magnifying-glass pt-1 pr-3"></i>
+               			class="search-icon-button">
+							<i class="fa-solid fa-magnifying-glass gray-icon"></i>
 						</button>
                			<input type="hidden" name="<portlet:namespace/>assignedAffiliateIndex" value="">
+               			</div>
                		</div>
             	</div>
             	<div <%=getDisplay("ticketOwner")%> class="col-md-6 pb-2">
