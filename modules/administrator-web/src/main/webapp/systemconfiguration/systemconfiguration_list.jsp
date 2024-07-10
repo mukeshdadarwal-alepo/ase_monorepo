@@ -108,7 +108,7 @@
 
 	function fnFormatSystemConfigurationDetails(row) {
 		// `d` is the original data object for the row
-		return '<table cellpadding="5" cellspacing="0" border="0" style="padding-left:50px;">'
+		return '<table class="w-100" cellpadding="5" cellspacing="0" border="0" style="padding-left:50px;">'
 				+ '<tr>'
 				+ '<td nowrap><label><liferay-ui:message key="SUBSYSTEM_TYPE" /></label>:</td>'
 				+ '<td> '+ row['configGroup']+' </td>'
