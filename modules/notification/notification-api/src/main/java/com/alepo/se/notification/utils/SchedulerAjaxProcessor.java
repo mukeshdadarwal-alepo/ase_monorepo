@@ -138,9 +138,11 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
             for (SchedulerRequestNotification item : items_)
             {
                 SchedulerRequestNotification obj = item;
-                logger.info("TriggerNow value :" + GetterUtil.getBoolean(obj.getMessageBodyMap().get("TriggerNow"), false));
-                if (obj.getMessageBodyMap().containsKey("TriggerNow") && GetterUtil.getBoolean(obj.getMessageBodyMap().get("TriggerNow"), false))
+                boolean triggerNow = GetterUtil.getBoolean(obj.getMessageBodyMap().get("TriggerNow"), false);
+                logger.info("TriggerNow value: " + triggerNow);
+                if (obj.getMessageBodyMap().containsKey("TriggerNow") && triggerNow)
                 {
+                    logger.info("Skipping item due to TriggerNow being true: " + obj);
                     continue;
                 }
                 JSONObject jsonObject = new JSONObject();
@@ -153,11 +155,11 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
                         Method getMethod = methodMap_.get(columnName);
                         value = getMethod.invoke(obj);
                         jsonObject.put(columnName, valueToDisplay(columnName, obj, value));
-                        // ja.put(i, getRenderURL(obj, valueToDisplay(entityAttr, obj,
-                        // value)));
+                        logger.debug("Added key-value pair to JSON object: " + columnName + " : " + valueToDisplay(columnName, obj, value));
                     }
                 }
                 array.put(jsonObject);
+                logger.debug("JSON object added to array: " + jsonObject);
             }
         }
         catch (Exception e)
