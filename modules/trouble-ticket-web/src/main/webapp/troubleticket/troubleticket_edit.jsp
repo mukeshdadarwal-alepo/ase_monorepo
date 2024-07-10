@@ -602,12 +602,14 @@
 						<label><liferay-ui:message key="MASTER_TICKET_ID" /><%=getRequiredFont("masterTicketId")%></label>
 					</div>
 					<div class="col-9">
+					    <div class="search-input-container">
 						<input id="masterTid" type="text" name="<portlet:namespace/>masterTicketId" readonly="readonly"
-							value="<%=(ticketObj.getMasterTicketId() == null) ? "" : ticketObj.getMasterTicketId()%>" class="<%=getRequiredClass("masterTicketId")%>" <%=getDisabled("masterTicketId")%>>
+							value="<%=(ticketObj.getMasterTicketId() == null) ? "" : ticketObj.getMasterTicketId()%>" class="<%=getRequiredClass("masterTicketId")%>" <%=getDisabled("masterTicketId")%>/>
 						<button id="search-masterTicket" type="button" onClick="clearcheckbox(); modalPopup('<liferay-ui:message key="OPEN_TICKETS" />',
-						'<%=selectMasterTicketURL%>','1200','800','masterTidPopup');" class="btn btn-outline-primary input-search-icon mt-1 mr-3">
-						<i class="fa-solid fa-magnifying-glass pt-0 pr-3"></i>
+						'<%=selectMasterTicketURL%>','1200','800','masterTidPopup');" class="search-icon-button">
+						<i class="fa-solid fa-magnifying-glass gray-icon"></i>
 					    </button>
+					    </div>
 					</div>
 				</div>
 				<div class="row pb-2">
@@ -880,13 +882,14 @@
 					<label><liferay-ui:message key="AFFILIATE" /><%=getRequiredFont("affiliates")%></label>
 				</div>
 				<div class="row">
+				    <div class="search-input-container">
 					<input name="<portlet:namespace/>assignedAffiliateName"  readonly type="text" class="" value="<%=assignedAffiliateName%>">
 					<button id="affiliate-assign-search" type="button" <%=getDisabled("affiliates")%> 
                			onClick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=selectAffiliateURL%>','800','800','affiliatePopup');" 
-               			class="btn btn-outline-primary input-search-icon mt-4 mr-4">
-							<i class="fa-solid fa-magnifying-glass pt-1 pr-3"></i>
+               			class="search-icon-button">
+							<i class="fa-solid fa-magnifying-glass gray-icon"></i>
 					</button>
-						
+					</div>
 					<input type="hidden" name="<portlet:namespace/>assignedAffiliateIndex" value="<%=ticketObj.getAssignedAffiliateIndex()%>">
 				</div>
 			</div>
