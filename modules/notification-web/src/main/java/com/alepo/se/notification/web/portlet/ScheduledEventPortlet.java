@@ -271,26 +271,30 @@ public class ScheduledEventPortlet extends GenericPortlet
     private ActionResponseClass buildAndValidateExpression(ActionRequest req) throws ParseException, AlepoCustomException
     {
         String cronExpression = GetterUtil.getString(req.getParameter("cronExpression"));
+        log.debug("Received cron expression: " + cronExpression);
         if (StringUtils.isEmpty(cronExpression))
         {
+            log.error("Invalid cron expression: empty or null");
             throw new AlepoCustomException("Invalid cron expression");
         }
         JSONObject additionalAttributes = JSONFactoryUtil.createJSONObject();
         StringBuilder nextFireDates = new StringBuilder();
-        // TODO: compiler resolve
-        // CronExpression exp = new CronExpression(cronExpression);
-        Date dd = new Date();
-        additionalAttributes.put("startDate", AjaxHelper.formatDate(dd));
-        for (int itrator = 1; itrator <= 8; itrator++)
+        Date currentDate = new Date();
+        additionalAttributes.put("startDate", AjaxHelper.formatDate(currentDate));
+        for (int iterator = 1; iterator <= 8; iterator++)
         {
-            // dd = exp.getNextValidTimeAfter(dd);
-            nextFireDates.append(itrator + ". " + AjaxHelper.formatDate(dd) + "</br>");
-            dd.setTime(dd.getTime() + 1000);
+            currentDate = factory.calculateNextExecutionDate(cronExpression, currentDate);
+            String formattedDate = AjaxHelper.formatDate(currentDate);
+            log.info("Execution " + iterator + ": next fire date formatted as " + formattedDate);
+            nextFireDates.append(iterator).append(". ").append(formattedDate).append("<br>");
+            currentDate = new Date(currentDate.getTime() + 1000); // Add 1 second
         }
         ActionResponseClass response = new ActionResponseClass(0, "Request processed successfully");
         additionalAttributes.put("nextFireDates", nextFireDates.toString());
         additionalAttributes.put("cronExpression", cronExpression);
+        log.debug("Additional attributes: " + additionalAttributes);
         response.setAdditionalAttributes(additionalAttributes);
+        log.info("Response prepared successfully with 8 next fire dates for cron expression: " + cronExpression);
         return response;
     }
 }
