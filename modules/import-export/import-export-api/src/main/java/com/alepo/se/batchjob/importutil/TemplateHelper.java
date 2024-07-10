@@ -87,8 +87,9 @@ public class TemplateHelper
      * @AIGeneratedComment.
      */
     public static List<String> tplReader(String fileName)
-    {// Initializes an ArrayList to hold the content read from a file.
-     // @AIGeneratedComment.
+    {
+        // Initializes an ArrayList to hold the content read from a file.
+        // @AIGeneratedComment.
         List<String> readContent = new ArrayList<String>();
         String fileLocation = ConfUtil.get("tpl.file.location");
         logger.info("File Location defined in Portal-ext.properties : " + fileLocation);
@@ -153,13 +154,14 @@ public class TemplateHelper
      * @AIGeneratedComment.
      */
     public static List<String> parseDataContent(List dataContent, boolean flag, int columnNumbers, String parsingChar)
-    {/**
-      * Initializes a list to store the parsed data content. This list is used to
-      * accumulate the data strings that have been parsed based on a specific parsing
-      * character.
-      *
-      * @AIGeneratedComment.
-      */
+    {
+        /**
+         * Initializes a list to store the parsed data content. This list is used to
+         * accumulate the data strings that have been parsed based on a specific parsing
+         * character.
+         *
+         * @AIGeneratedComment.
+         */
         List<String> parsedDataContent = new ArrayList<String>();
         if (flag)
         {
@@ -194,13 +196,14 @@ public class TemplateHelper
      * @AIGeneratedComment.
      */
     public static Map<String, String[]> generateDataMap(String columnList, List<String> fileData) throws Exception
-    {/**
-      * Initializes a map to store column data arrays associated with their respective
-      * column names. This map is used to return the processed data where each column name
-      * is mapped to an array of values.
-      *
-      * @AIGeneratedComment.
-      */
+    {
+        /**
+         * Initializes a map to store column data arrays associated with their respective
+         * column names. This map is used to return the processed data where each column
+         * name is mapped to an array of values.
+         *
+         * @AIGeneratedComment.
+         */
         Map<String, String[]> returnDataMap = new HashMap<String, String[]>();
         if (TemplateValidator.validateDataFile(columnList, fileData))
         {
@@ -306,12 +309,13 @@ public class TemplateHelper
      */
     public static List<String> exportData(String tableName, String columnList, String whereclause, int start, int maxLimit)
             throws Exception, SystemException
-    {/**
-      * Initializes a list to store strings that are to be returned by the method. This
-      * list accumulates the processed data that will be the output of the method.
-      *
-      * @AIGeneratedComment.
-      */
+    {
+        /**
+         * Initializes a list to store strings that are to be returned by the method. This
+         * list accumulates the processed data that will be the output of the method.
+         *
+         * @AIGeneratedComment.
+         */
         List<String> returnList = new ArrayList<String>();
         String customQuery = buildQuery(tableName, columnList, whereclause);
         logger.debug("custom query form " + customQuery);

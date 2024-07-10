@@ -158,12 +158,13 @@ public class ExportEntityProcessor extends GenericEntityRequest
     {
         DelegateResponse response = new DelegateResponse();
         try
-        {/**
-          * Initializes a new HashMap to store mappings between Strings and sets of
-          * Strings.
-          *
-          * @AIGeneratedComment.
-          */
+        {
+            /**
+             * Initializes a new HashMap to store mappings between Strings and sets of
+             * Strings.
+             *
+             * @AIGeneratedComment.
+             */
             Map<String, Set<String>> map = new HashMap<String, Set<String>>();
             Map<String, Object> Params = ctx.getKeyparamMap();
             String entityClass = Params.get("ENTITY").toString();
@@ -186,12 +187,14 @@ public class ExportEntityProcessor extends GenericEntityRequest
                 e.printStackTrace();
             }
             if (!map.isEmpty())
-            {/**
-              * Initializes a new map with String keys and Set<String> values. This map is
-              * typically used for storing and organizing data for processing purposes.
-              *
-              * @AIGeneratedComment.
-              */
+            {
+                /**
+                 * Initializes a new map with String keys and Set<String> values. This map
+                 * is typically used for storing and organizing data for processing
+                 * purposes.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 Map<String, Set<String>> newMap = new HashMap<String, Set<String>>();
                 JSONArray array = JSONFactoryUtil.createJSONArray();
                 for (Entry<String, Set<String>> e : map.entrySet())

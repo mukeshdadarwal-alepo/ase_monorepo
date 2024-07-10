@@ -67,11 +67,12 @@ public class ImportEntityProcessor extends GenericEntityRequest
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
-    {/**
-      * Creates a new HashMap to store index mappings for various entities.
-      *
-      * @AIGeneratedComment.
-      */
+    {
+        /**
+         * Creates a new HashMap to store index mappings for various entities.
+         *
+         * @AIGeneratedComment.
+         */
         Map<String, List<IndexMapper>> indexMapperFactory = new HashMap<String, List<IndexMapper>>();
         DelegateResponse delegateResponse = new DelegateResponse();
         try

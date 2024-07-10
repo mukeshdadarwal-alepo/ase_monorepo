@@ -134,8 +134,9 @@ public class TemplateContentGenerator
      * @AIGeneratedComment.
      */
     public static List<String> fetchTablesModelClasses()
-    {// Initializes a list to store the names of tables.
-     // @AIGeneratedComment.
+    {
+        // Initializes a list to store the names of tables.
+        // @AIGeneratedComment.
         List<String> tablesList = new ArrayList<String>();
         try
         {
@@ -276,9 +277,10 @@ public class TemplateContentGenerator
      * @AIGeneratedComment.
      */
     public static Map<String, String> columnNameList(String tableName) throws Exception
-    {// Creates a new HashMap to store the mapping of column names to their respective
-     // values as Strings.
-     // @AIGeneratedComment.
+    {
+        // Creates a new HashMap to store the mapping of column names to their respective
+        // values as Strings.
+        // @AIGeneratedComment.
         Map<String, String> columnMap = new HashMap<String, String>();
         Class<?> entity = entityClassMap_.get(tableName);
         Field tableColumnField = entity.getDeclaredField("TABLE_COLUMNS");
@@ -460,8 +462,9 @@ public class TemplateContentGenerator
      * @AIGeneratedComment.
      */
     public static String shredDataType(String columnList, boolean flag)
-    {// Initializes a new StringBuilder instance to build a return string.
-     // @AIGeneratedComment.
+    {
+        // Initializes a new StringBuilder instance to build a return string.
+        // @AIGeneratedComment.
         StringBuilder returnString = new StringBuilder();
         List<String> columns = Arrays.asList(columnList.split("\\,", -1));
         for (Iterator iterator = columns.iterator(); iterator.hasNext();)
