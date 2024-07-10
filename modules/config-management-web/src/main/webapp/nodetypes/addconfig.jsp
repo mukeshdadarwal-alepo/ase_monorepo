@@ -174,7 +174,7 @@ String allowedFileNames = ConfUtil.getInstance().getKeyValue("ConfigurationManag
 		</div>
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
-		<button id="save-button" type="submit" onClick="return updateOperations()"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key="SAVE" />
+		<button id="save-button" type="submit" onClick="return updateOperations()"><i class="fa-solid fa-floppy-disk btn-icon"></i> <alepo-core:message key="SAVE" />
 		</button>
 		<button id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><alepo-core:message key="RESET" />
 		</button>
