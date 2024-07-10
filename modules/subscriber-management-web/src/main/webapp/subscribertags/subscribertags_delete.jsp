@@ -16,16 +16,16 @@
 		parent.oTableSubscriberTags.draw(false);
 	}
 </script>
-<div class="card">
+<div class="container-fluid">
 <form id="delete-subscribertags-form" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 	<h4 class="alepo-card-header generic-text-color">Are you sure you want to delete this tag?</h4>
 	<div class="alepo-card-body">
 		<div class="alert alert-danger">
 			Are you sure you want to delete this tag? <%if(tagaction.equalsIgnoreCase("disassociate")){%> This will also dissociate the tag from the customers.<%}%>	
 		</div>
-		<div class="row px-4 taglib-search-iterator">
+		<div class="row taglib-search-iterator">
 			<div class="col-md-6 pb-2" >
-				<div class="row"><label>	<liferay-ui:message key="subscribertags_configValue"/><font color="red">*</font></label>							
+				<div class="row"><label><liferay-ui:message key="subscribertags_configValue"/><font color="red">*</font></label>							
 				</div>
 				<div class="row">
 					<input type="hidden" name="<portlet:namespace/>subSystemIndex" value="1"/>

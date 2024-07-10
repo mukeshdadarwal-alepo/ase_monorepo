@@ -24,11 +24,10 @@
 		parent.oTableSubscriberTags.draw(false);
 	}
 </script>
-<div class="card">
+<div class="container-fluid">
 <form id="add-subscribertagsform" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-	<h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="subscribertags_configValue"/></h4>
 	<div class="alepo-card-body">
-		<div class="row px-4 taglib-search-iterator">
+		<div class="row taglib-search-iterator">
 			<div class="col-md-6 pb-2" >
 				<div class="row"><label>	<liferay-ui:message key="subscribertags_configValue"/><font color="red">*</font></label>							
 				</div>
