@@ -283,10 +283,10 @@
 	</fnrender>
 	<actionHTML> 
 	<%if(currentState != SubscriberState.FINALIZED){ %>
-		<button <%=getDisplay("addTicket")%> class="add-button d-flex" style="align-items:center;" type="Button" onClick="addTicket();"><i class="fa-solid fa-plus btn-icon"></i><liferay-ui:message key="ADD_TICKET"/>
+		<button <%=getDisplay("addTicket")%> class="add-button float-right" style="align-items:center;" type="Button" onClick="addTicket();"><i class="fa-solid fa-plus btn-icon"></i><liferay-ui:message key="ADD_TICKET"/>
 		</button>
 	<%}%>
-		<button <%=getDisplay("bulkModify")%> type="button" class="oTroubleTicket_delete-button btn btn-primary" id="bulkmodify-button" onclick="return bulkModify();" style="display:none"><liferay-ui:message key="BULK_MODIFY" />
+		<button <%=getDisplay("bulkModify")%> type="button" class="oTroubleTicket_delete-button btn btn-primary float-right" id="bulkmodify-button" onclick="return bulkModify();" style="display:none"><i class="fa-solid fa-file-pen"></i> <liferay-ui:message key="BULK_MODIFY" />
 		</button>
 	</actionHTML>
 	

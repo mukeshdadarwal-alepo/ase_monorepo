@@ -38,6 +38,11 @@ function overrideReset(datatableName, formId){
 	call_ajax_search(datatableName);
 }
 </script>
+<style>
+   .rounded-input{
+      border-radius: 8px;
+   }
+</style>
 
 <div class="accordion" id="alepo-search-accordion-oTroubleTicket-Acc-searchtab">
    <div class="card">
@@ -52,7 +57,7 @@ function overrideReset(datatableName, formId){
                      <div class="col-md-4">
                         <label><liferay-ui:message key="TROUBLETICKETS_TROUBLETICKETINDEX" /></label>
                         <br>
-                        <input class="search form-control" type="text" size="39" name="table.TROUBLETICKETS.TROUBLETICKETINDEX" searchcondition="TROUBLETICKETS_TROUBLETICKETINDEX">
+                        <input class="search form-control rounded-input" type="text" size="39" name="table.TROUBLETICKETS.TROUBLETICKETINDEX" searchcondition="TROUBLETICKETS_TROUBLETICKETINDEX">
                      </div>
                      <div class="col-md-4">
                         <label><liferay-ui:message key="STATUS_CONFIGKEY" /></label>
@@ -145,7 +150,7 @@ function overrideReset(datatableName, formId){
                         <label><liferay-ui:message key="RAISEDFOR" /></label>
                         <br>
                         <div class="search-input-container w-100">
-                        <input name="table.RAISEDFOR" type="text" readonly="true" class="form-control">
+                        <input name="table.RAISEDFOR" type="text" readonly="true" class="form-control rounded-input">
                         <input type="text" class="search form-control" name="table.CUSTOMERS.USERID" searchcondition="userId" style="display:none">
                         <input type="text" class="search form-control" name="table.AFFILIATES.AFFILIATENAME" searchcondition="affiliateName" style="display:none">
                         <portlet:renderURL var="raisedforUrl" windowState="pop_up">
@@ -226,7 +231,7 @@ function overrideReset(datatableName, formId){
                         <label><liferay-ui:message key="ASSIGNEDUSER_SCREENNAME" /></label>
                         <br>
                         <div class="search-input-container w-100">
-                        <input class="search form-control" name="table.ASSIGNEDUSER.SCREENNAME" searchcondition="assigneduser" type="text" readonly="true">
+                        <input class="search form-control rounded-input" name="table.ASSIGNEDUSER.SCREENNAME" searchcondition="assigneduser" type="text" readonly="true">
                         <portlet:renderURL	var="systemUserUrl" windowState="pop_up">
 				 			<portlet:param name="mvcPath" value="/troubleticket/systemusers_popup.jsp" />
 				 			<portlet:param name="CMD" value="systemusers" />
@@ -241,7 +246,7 @@ function overrideReset(datatableName, formId){
                         <label><liferay-ui:message key="ASSGINEDAFFILIATES_AFFILIATENAME" /></label>
                         <br>
                         <div class="search-input-container w-100">
-                        <input class="search form-control" name="table.ASSGINEDAFFILIATES.AFFILIATENAME" type="text" readonly="true" searchcondition="assignedaffiliateindex">
+                        <input class="search form-control rounded-input" name="table.ASSGINEDAFFILIATES.AFFILIATENAME" type="text" readonly="true" searchcondition="assignedaffiliateindex">
                         <portlet:renderURL	var="affiliateUrl" windowState="pop_up">
 				 			<portlet:param name="mvcPath" value="/troubleticket/affiliates_popup.jsp" />
 				 			<portlet:param name="CMD" value="affiliates" />

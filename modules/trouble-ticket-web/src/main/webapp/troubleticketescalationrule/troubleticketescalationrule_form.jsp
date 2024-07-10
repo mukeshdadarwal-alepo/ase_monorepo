@@ -241,6 +241,11 @@
 		}
 	}
 </script>
+<style>
+	.wraptext{
+		white-space:normal !important;
+	}
+</style>
 
 <div id="troubleTicketEscalationRule" class="card">
    <form id="troubleTicketEscalationRule-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
@@ -392,8 +397,8 @@
             	<div class="col-2 pl-0">
 					<label><alepo-core:message key="ETESCALATION_USER_ROLE" dependson="autoAssignTo"/></label>
 				</div>
-				<div class="col-6">
-					<label for="userRoles"></label>
+				<div class="col-9">
+					<label for="userRoles" class="wraptext"></label>
 				</div>
             </alepo-core:div>
         </div>
