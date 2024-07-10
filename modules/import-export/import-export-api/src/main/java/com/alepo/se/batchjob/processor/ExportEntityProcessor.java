@@ -37,17 +37,45 @@ import java.util.Set;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The ExportEntityProcessor class handles the processing of entity export requests.
+ *
+ * This class is responsible for managing the export lifecycle, including data retrieval,
+ * transformation, and delivery. It extends the GenericEntityRequest class to leverage
+ * common request handling functionality.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ExportEntityProcessor extends GenericEntityRequest
 {
 
     private static Log log = LogFactoryUtil.getLog(ExportEntityProcessor.class);
 
 
+    /**
+     * Constructs an ExportEntityProcessor with the specified configuration parameter.
+     * This constructor initializes the processor with necessary configuration to handle
+     * export operations.
+     *
+     * @param configurationParam The configuration parameter needed for the processor.
+     * @throws AlepoCustomException If an error occurs during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public ExportEntityProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam);
     }
 
+    /**
+     * Defines an enumeration of keys used within the context of the
+     * ExportEntityProcessor. This enum provides a type-safe way to represent a set of
+     * predefined constants.
+     *
+     * @AIGeneratedComment.
+     */
     enum keys {
         Class, fk_parent, fk_child, parent_keys, child_keys, type, keyType, maps_to, entity, uploadValues, fk_mapping, multipleKeys, key, entityIndex, entityToRefer
     };
@@ -69,30 +97,73 @@ public class ExportEntityProcessor extends GenericEntityRequest
     keys ENTITY_INDEX = keys.entityIndex;
 
 
+    /**
+     * Retrieves the package name for the specified entity. This method is used to
+     * organize classes into namespaces, aiding in class resolution and loading.
+     *
+     * @param entity The entity for which the package name is to be retrieved.
+     * @return The package name as a String.
+     *
+     * @AIGeneratedComment.
+     */
     protected String getPackageName(String entity)
     {
         return "com.alepo.product.ase.model." + entity;
     }
 
 
+    /**
+     * Retrieves the service utility class name for the specified entity. This is often
+     * used to get the utility class responsible for service operations related to the
+     * entity.
+     *
+     * @param entity The entity for which the service utility class name is required.
+     * @return The name of the service utility class as a String.
+     *
+     * @AIGeneratedComment.
+     */
     protected String getServiceUtil(String entity)
     {
         return "com.alepo.product.ase.service." + entity + "LocalServiceUtil";
     }
 
 
+    /**
+     * Retrieves the method name associated with the given entity. This method is
+     * typically used for reflection or dynamic invocation scenarios.
+     *
+     * @param entity The name of the entity for which to retrieve the method name.
+     * @return The method name as a String.
+     *
+     * @AIGeneratedComment.
+     */
     protected String getMethodName(String entity)
     {
         return "get" + entity;
     }
 
 
+    /**
+     * Processes the incoming request and generates an appropriate response. This method
+     * acts as a delegate, handling the specifics of the request processing logic.
+     *
+     * @param ctx The context of the delegate request containing necessary information.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
         try
-        {
+        {/**
+          * Initializes a new HashMap to store mappings between Strings and sets of
+          * Strings.
+          *
+          * @AIGeneratedComment.
+          */
             Map<String, Set<String>> map = new HashMap<String, Set<String>>();
             Map<String, Object> Params = ctx.getKeyparamMap();
             String entityClass = Params.get("ENTITY").toString();
@@ -115,7 +186,12 @@ public class ExportEntityProcessor extends GenericEntityRequest
                 e.printStackTrace();
             }
             if (!map.isEmpty())
-            {
+            {/**
+              * Initializes a new map with String keys and Set<String> values. This map is
+              * typically used for storing and organizing data for processing purposes.
+              *
+              * @AIGeneratedComment.
+              */
                 Map<String, Set<String>> newMap = new HashMap<String, Set<String>>();
                 JSONArray array = JSONFactoryUtil.createJSONArray();
                 for (Entry<String, Set<String>> e : map.entrySet())
@@ -142,6 +218,19 @@ public class ExportEntityProcessor extends GenericEntityRequest
     }
 
 
+    /**
+     * Exports the data for a given entity as a JSONObject. This method uses a map for
+     * context and variable arguments for additional filtering and sorting. It may throw a
+     * generic Exception for any errors encountered during the export process.
+     *
+     * @param entity The entity whose data is to be exported.
+     * @param map A map containing sets of strings for additional data processing.
+     * @param index Variable arguments used for filtering and sorting the data.
+     * @return A JSONObject representing the exported data for the specified entity.
+     * @throws Exception If any error occurs during the data export process.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject exportEntity(String entity, Map<String, Set<String>> map, String... index) throws Exception
     {
         JSONObject jsonObj = JSONFactoryUtil.createJSONObject();
@@ -166,6 +255,22 @@ public class ExportEntityProcessor extends GenericEntityRequest
     }
 
 
+    /**
+     * Fetches data in the form of a JSONArray for a given entity using a template and a
+     * map. This method allows for additional filtering and sorting through the use of
+     * variable arguments (index). It may throw a NoSuchMethodException if a required
+     * method is not found.
+     *
+     * @param entity The entity for which data is to be fetched.
+     * @param tpl The template JSONObject used as a basis for data structure.
+     * @param map A map containing sets of strings for additional data processing.
+     * @param index Variable arguments used for filtering and sorting the data.
+     * @return A JSONArray containing the data for the specified entity.
+     * @throws NoSuchMethodException If a method required for data processing is not
+     *             found.
+     *
+     * @AIGeneratedComment.
+     */
     protected JSONArray getData(String entity, JSONObject tpl, Map<String, Set<String>> map, String... index) throws NoSuchMethodException,
             SecurityException, IllegalAccessException, IllegalArgumentException, InvocationTargetException, ClassNotFoundException, SystemException
     {
@@ -253,6 +358,28 @@ public class ExportEntityProcessor extends GenericEntityRequest
     }
 
 
+    /**
+     * Retrieves the child data for a given entity. This method is responsible for
+     * obtaining related child information by referencing another entity and mapping it to
+     * the current object's state. The process may throw various exceptions related to
+     * class and method access.
+     *
+     * @param entity The entity for which child data is to be retrieved.
+     * @param entityToRefer The entity to reference for obtaining the child data.
+     * @param entityToMap The entity to which the child data will be mapped.
+     * @param currentObject The current state of the object for which child data is
+     *            needed.
+     * @param value The value used to identify or filter the child data.
+     * @param map A map containing sets of strings for additional data processing.
+     * @return A JSONObject containing the child data for the specified entity.
+     * @throws ClassNotFoundException If the class for the referenced entity cannot be
+     *             found.
+     * @throws NoSuchMethodException If a method needed for data retrieval is not found.
+     * @throws SecurityException If a security violation is encountered.
+     * @throws IllegalAccessException If there is illegal access to a class or method.
+     *
+     * @AIGeneratedComment.
+     */
     private JSONObject getChildData(String entity, String entityToRefer, String entityToMap, JSONObject currentObject, String value,
             Map<String, Set<String>> map) throws ClassNotFoundException, NoSuchMethodException, SecurityException, IllegalAccessException,
             IllegalArgumentException, InvocationTargetException, SystemException
@@ -352,6 +479,20 @@ public class ExportEntityProcessor extends GenericEntityRequest
     }
 
 
+    /**
+     * Retrieves the parent data for a given entity. This method is used to fetch
+     * associated parent information based on the current object's state and provided
+     * value, potentially using a map for additional context or constraints.
+     *
+     * @param entity The entity for which parent data is to be retrieved.
+     * @param currentObject The current state of the object whose parent data is needed.
+     * @param value The value used to identify or filter the parent data.
+     * @param map A map containing sets of strings used for additional context or
+     *            constraints.
+     * @return A JSONObject containing the parent data for the specified entity.
+     *
+     * @AIGeneratedComment.
+     */
     protected JSONObject getParentData(String entity, JSONObject currentObject, String value, Map<String, Set<String>> map)
             throws NoSuchMethodException, SecurityException, IllegalAccessException, IllegalArgumentException, InvocationTargetException,
             ClassNotFoundException, SystemException
@@ -403,6 +544,16 @@ public class ExportEntityProcessor extends GenericEntityRequest
     }
 
 
+    /**
+     * Retrieves the template JSONObject for a given entity. This template may define the
+     * structure and default values for the entity's data representation.
+     *
+     * @param entity The entity for which the template is to be retrieved.
+     * @return The template JSONObject for the specified entity.
+     * @throws Exception If there is an error in retrieving the template.
+     *
+     * @AIGeneratedComment.
+     */
     protected JSONObject getTemplate(String entity) throws Exception
     {
         if (entity == null)
@@ -414,6 +565,21 @@ public class ExportEntityProcessor extends GenericEntityRequest
     }
 
 
+    /**
+     * Constructs the return object for a given entity by merging information from a list
+     * object and a template JSON object. This method may also use a map for additional
+     * data filtering and manipulation during the merge process.
+     *
+     * @param entity The entity for which the return object is to be constructed.
+     * @param listObj The JSON object containing the list data.
+     * @param tplJsonObject The template JSON object to be merged with the list data.
+     * @param map A map containing sets of strings used for additional filtering or data
+     *            enrichment.
+     * @return A JSONObject representing the merged result of the list and template
+     *         objects.
+     *
+     * @AIGeneratedComment.
+     */
     protected JSONObject getReturnObject(String entity, JSONObject listObj, JSONObject tplJsonObject, Map<String, Set<String>> map)
             throws ClassNotFoundException, NoSuchMethodException, SecurityException, IllegalAccessException, IllegalArgumentException,
             InvocationTargetException, SystemException
@@ -496,6 +662,21 @@ public class ExportEntityProcessor extends GenericEntityRequest
     }
 
 
+    /**
+     * Retrieves a list of objects based on the specified criteria. This method is used to
+     * collect data that matches a specific entity and type, which is then mapped and
+     * filtered according to the provided keyType, mapsTo, and value parameters.
+     *
+     * @param entity The entity for which objects are to be retrieved.
+     * @param type The type of objects to be retrieved.
+     * @param keyType The key type used for mapping objects.
+     * @param mapsTo The attribute to which the keyType maps.
+     * @param value The value to be used for filtering the list.
+     * @param map A map containing sets of strings used for additional filtering.
+     * @return A list of objects matching the criteria.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     protected List<Object> getObjectList(String entity, String type, String keyType, String mapsTo, String value, Map<String, Set<String>> map)
             throws ClassNotFoundException
@@ -509,10 +690,20 @@ public class ExportEntityProcessor extends GenericEntityRequest
         {
             indexValue = Integer.parseInt(value);
         }
+        /**
+         * Checks if the provided type matches the primitive data type 'long'.
+         *
+         * @AIGeneratedComment.
+         */
         else if (type.matches("long"))
         {
             indexValue = Long.parseLong(value);
         }
+        /**
+         * Checks if the provided type is a String.
+         *
+         * @AIGeneratedComment.
+         */
         else if (type.equals("String"))
         {
             indexValue = value.toString();

@@ -20,8 +20,12 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 /**
- * The class TemplateHelper acts as a helper for creating templates.
- * 
+ * Provides utility methods for handling template files, including reading, writing, and
+ * purging operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class TemplateHelper
 {
@@ -29,6 +33,14 @@ public class TemplateHelper
     private static Log logger = LogFactoryUtil.getLog(TemplateHelper.class);
 
 
+    /**
+     * Writes a list of strings to a template file with the specified file name.
+     *
+     * @param fileName The name of the file to write to.
+     * @param writingContent The content to be written to the file.
+     *
+     * @AIGeneratedComment.
+     */
     public static void tplWriter(String fileName, List<String> writingContent)
     {
         String fileLocation = ConfUtil.get("tpl.file.location");
@@ -66,8 +78,17 @@ public class TemplateHelper
     }
 
 
+    /**
+     * Reads the content of a template file and returns it as a list of strings.
+     *
+     * @param fileName The name of the file to read from.
+     * @return A List of strings containing the file content.
+     *
+     * @AIGeneratedComment.
+     */
     public static List<String> tplReader(String fileName)
-    {
+    {// Initializes an ArrayList to hold the content read from a file.
+     // @AIGeneratedComment.
         List<String> readContent = new ArrayList<String>();
         String fileLocation = ConfUtil.get("tpl.file.location");
         logger.info("File Location defined in Portal-ext.properties : " + fileLocation);
@@ -90,6 +111,14 @@ public class TemplateHelper
     }
 
 
+    /**
+     * Attempts to delete the template file with the specified file name.
+     *
+     * @param fileName The name of the file to be deleted.
+     * @return True if the file was successfully deleted, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public static boolean purgeTpl(String fileName)
     {
         String fileLocation = ConfUtil.get("tpl.file.location");
@@ -108,29 +137,29 @@ public class TemplateHelper
 
 
     // TODO @Jitendra Jaware Please check
-    /*
-     * public static Map<String, String[]> importData(String tableName, String columnList,
-     * List<String> valueList) throws Exception { String[] invalidDatavalues = null;
-     * Map<String, String[]> resultMap = new HashMap<String, String[]>(); if
-     * (TemplateValidator.validateDataFile(columnList, valueList)) {
-     * logger.debug("Data validated with template defined"); try { Map<String, String[]>
-     * allDataValues = TemplateContentGenerator.parseInsertableData(columnList,
-     * valueList); logger.debug("Column list : " +
-     * TemplateContentGenerator.shredDataType(columnList, false)); int returnCode =
-     * CustomQueryLocalServiceUtil.executeInsert(tableName,
-     * TemplateContentGenerator.shredDataType(columnList, false),
-     * allDataValues.get("validDataValues")); logger.debug(returnCode +
-     * " records successfully imported"); if (allDataValues.get("inValidDataValues") !=
-     * null) { invalidDatavalues = allDataValues.get("inValidDataValues"); } String[]
-     * errorCode = {returnCode + ""}; resultMap.put("errorCode", errorCode); if
-     * (invalidDatavalues != null) { resultMap.put("invalidRecords", invalidDatavalues); }
-     * return resultMap; } catch (Exception e) { logger.warn(e.getMessage());
-     * logger.error(e); logger.debug(e); } } else {
-     * logger.debug("Data validation failed with template defined"); throw new
-     * Exception("Data validation failed with template defined"); } return resultMap; }
+    /**
+     * Parses the data content based on a specified parsing character and other
+     * parameters. This method takes raw data content and parses it into individual data
+     * strings, considering the number of columns and a flag that may alter the parsing
+     * behavior.
+     *
+     * @param dataContent The raw data content to be parsed.
+     * @param flag A boolean flag that may affect the parsing logic.
+     * @param columnNumbers The number of columns to consider during parsing.
+     * @param parsingChar The character used to split the data strings.
+     * @return A list of parsed data strings.
+     * @throws Exception If an error occurs during parsing.
+     *
+     * @AIGeneratedComment.
      */
     public static List<String> parseDataContent(List dataContent, boolean flag, int columnNumbers, String parsingChar)
-    {
+    {/**
+      * Initializes a list to store the parsed data content. This list is used to
+      * accumulate the data strings that have been parsed based on a specific parsing
+      * character.
+      *
+      * @AIGeneratedComment.
+      */
         List<String> parsedDataContent = new ArrayList<String>();
         if (flag)
         {
@@ -152,12 +181,37 @@ public class TemplateHelper
     }
 
 
+    /**
+     * Generates a map of column names to arrays of data extracted from file data. This
+     * method processes the file data and organizes it into a map where each column name
+     * from the column list is associated with an array of corresponding data values.
+     *
+     * @param columnList Comma-separated list of column names.
+     * @param fileData List of file data strings to be processed.
+     * @return A map with keys as column names and values as arrays of data strings.
+     * @throws Exception If an error occurs during data mapping.
+     *
+     * @AIGeneratedComment.
+     */
     public static Map<String, String[]> generateDataMap(String columnList, List<String> fileData) throws Exception
-    {
+    {/**
+      * Initializes a map to store column data arrays associated with their respective
+      * column names. This map is used to return the processed data where each column name
+      * is mapped to an array of values.
+      *
+      * @AIGeneratedComment.
+      */
         Map<String, String[]> returnDataMap = new HashMap<String, String[]>();
         if (TemplateValidator.validateDataFile(columnList, fileData))
         {
             String[] columns = TemplateContentGenerator.shredDataType(columnList, false).split("\\,", -1);
+            /**
+             * Initializes a two-dimensional array to store values from file data for each
+             * column. This array is used to hold the data that will be processed and
+             * mapped to the respective columns.
+             *
+             * @AIGeneratedComment.
+             */
             String[][] valuesArray = new String[columns.length][fileData.size()];
             int j = 0;
             Map<String, String[]> allDataValues = TemplateContentGenerator.parseInsertableData(columnList, fileData);
@@ -191,6 +245,18 @@ public class TemplateHelper
     }
 
 
+    /**
+     * Constructs a SQL query string based on the specified table name, column list, and
+     * where clause. This method is used to dynamically generate a SQL query for data
+     * retrieval operations.
+     *
+     * @param tableName The name of the database table to build the query for.
+     * @param columnList Comma-separated list of columns to include in the query.
+     * @param whereclause The WHERE clause to apply to the query.
+     * @return A string representing the constructed SQL query.
+     *
+     * @AIGeneratedComment.
+     */
     public static String buildQuery(String tableName, String columnList, String whereclause)
     {
         if ((StringUtils.isEmpty(whereclause)))
@@ -201,15 +267,51 @@ public class TemplateHelper
     }
 
 
+    /**
+     * Exports data from a specified table based on the provided query parameters. This
+     * method constructs a query to retrieve data from the table, applying the where
+     * clause without pagination.
+     *
+     * @param tableName The name of the database table to export data from.
+     * @param columnList Comma-separated list of columns to include in the export.
+     * @param whereclause The WHERE clause to apply to the query.
+     * @return A list of strings representing the exported data rows.
+     * @throws Exception If an error occurs during the export process.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public static List<String> exportData(String tableName, String columnList, String whereclause) throws Exception, SystemException
     {
         return exportData(tableName, columnList, whereclause, 0, 10000);
     }
 
 
+    /**
+     * Exports data from a specified table based on the provided query parameters with
+     * pagination support. This method constructs a query to retrieve data from the table,
+     * applying the where clause, and limits the results based on start index and maximum
+     * limit.
+     *
+     * @param tableName The name of the database table to export data from.
+     * @param columnList Comma-separated list of columns to include in the export.
+     * @param whereclause The WHERE clause to apply to the query.
+     * @param start The starting index for result pagination.
+     * @param maxLimit The maximum number of records to return.
+     * @return A list of strings representing the exported data rows.
+     * @throws Exception If an error occurs during the export process.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public static List<String> exportData(String tableName, String columnList, String whereclause, int start, int maxLimit)
             throws Exception, SystemException
-    {
+    {/**
+      * Initializes a list to store strings that are to be returned by the method. This
+      * list accumulates the processed data that will be the output of the method.
+      *
+      * @AIGeneratedComment.
+      */
         List<String> returnList = new ArrayList<String>();
         String customQuery = buildQuery(tableName, columnList, whereclause);
         logger.debug("custom query form " + customQuery);
@@ -217,6 +319,13 @@ public class TemplateHelper
         for (Iterator iterator = exportData.iterator(); iterator.hasNext();)
         {
             Object valueString = (Object) iterator.next();
+            /**
+             * Temporary list to handle comma-related issues in data strings. This list is
+             * used to temporarily store strings that are split incorrectly due to
+             * embedded commas.
+             *
+             * @AIGeneratedComment.
+             */
             List<String> forCommaIssue = new ArrayList<String>();
             if (valueString.getClass().isArray())
             {

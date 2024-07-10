@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.batchjob.importutil;
 
 import com.alepo.se.batchjob.importutil.vo.BatchImportData;
@@ -18,28 +15,54 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class StatusReporter is used to log status report of the import process.
- * 
+ * The StatusReporter class provides functionality to report the status of a batch import
+ * operation. It implements the Runnable interface, allowing it to be run in a separate
+ * thread. The class maintains counters for successful, failed, and total records
+ * processed, and uses these to report on the progress and outcome of the import
+ * operation.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class StatusReporter implements Runnable
 {
 
-    /** The record count_. */
+    /**
+     * A thread-safe counter to keep track of the total number of records processed. It is
+     * initialized to 0 and is incremented for each record that is attempted to be
+     * imported, regardless of success or failure.
+     *
+     * @AIGeneratedComment.
+     */
     private final AtomicInteger recordCount_ = new AtomicInteger(0);
-    /** The failed count_. */
+    /**
+     * A thread-safe counter to keep track of the number of failed import operations. It
+     * is initialized to 0 and is incremented whenever an import operation fails.
+     *
+     * @AIGeneratedComment.
+     */
     private final AtomicInteger failedCount_ = new AtomicInteger(0);
-    /** The success count_. */
+    /**
+     * A thread-safe counter to keep track of the number of successful import operations.
+     * It is initialized to 0 and is incremented as each record is successfully processed.
+     *
+     * @AIGeneratedComment.
+     */
     private final AtomicInteger successCount_ = new AtomicInteger(0);
-    /** The start time_. */
     private final Date startTime_;
-    /** The import data. */
     private final BatchImportData importData;
 
 
     /**
-     * Instantiates a new status reporter. It will initialize from current start time.
+     * Constructs a new StatusReporter with the provided batch import data. The import
+     * data is expected to contain information that the StatusReporter will use to report
+     * on the status of the import operation.
      *
-     * @param importData the import data
+     * @param importData The batch import data containing information for status
+     *            reporting.
+     *
+     * @AIGeneratedComment.
      */
     public StatusReporter(BatchImportData importData)
     {
@@ -48,10 +71,13 @@ public class StatusReporter implements Runnable
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Runnable#run()
+    /**
+     * Executes the primary operation of the StatusReporter when run in a separate thread.
+     * This method is the entry point for the Runnable interface and will typically report
+     * or log the status of the import operation by examining the success, failure, and
+     * total record counts maintained by this class.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void run()
@@ -61,11 +87,12 @@ public class StatusReporter implements Runnable
 
 
     /**
-     * Logs the status in below format.
-     * 
-     * ------------------------------------------- Batch Import Id : API Command : Start
-     * Time : Current Time : Pending Queue Size : Success Count : Failed Count : Current
-     * TPS : Processing Time : -------------------------------------------
+     * Logs the current status of the application or a specific process.
+     *
+     * This method should capture the necessary details to reflect the current state for
+     * monitoring or debugging purposes.
+     *
+     * @AIGeneratedComment.
      */
     public void logStatus()
     {
@@ -85,6 +112,14 @@ public class StatusReporter implements Runnable
                     currentTPS = 0;
                 }
             }
+            /**
+             * Initializes a StringBuilder with a specific capacity of 345 characters.
+             *
+             * This may be used when constructing strings that are intermediate in size
+             * and when the capacity is known to optimize memory usage.
+             *
+             * @AIGeneratedComment.
+             */
             StringBuilder builder = new StringBuilder(345);
             builder.append("\n-------------------------------------------------------------------\nBatch Import Id    : ");
             builder.append(importData.getBatchImportLogObj().getBatchImportLogIndex());
@@ -97,6 +132,14 @@ public class StatusReporter implements Runnable
             builder.append("\nCurrent TPS        : ").append(currentTPS);
             builder.append("\nProcessing Time    : ").append(getDurationBreakdown(current.getTime() - startTime_.getTime()));
             builder.append("\n-------------------------------------------------------------------");
+            /**
+             * Initializes a StringBuilder with a specific capacity of 740 characters.
+             *
+             * This is typically used for constructing database update queries or
+             * statements that are expected to be large in size.
+             *
+             * @AIGeneratedComment.
+             */
             StringBuilder dbUpdateBuf = new StringBuilder(740);
             dbUpdateBuf.append("<table class='statusTable taglib-search-iterator'>");
             dbUpdateBuf.append("<tr><td  class='statusLabel'>Command        </td><td class='statusval'> ");
@@ -123,7 +166,12 @@ public class StatusReporter implements Runnable
 
 
     /**
-     * Logs the record.
+     * Logs a generic record with no specific information.
+     *
+     * This method might be used to log a simple occurrence or event without additional
+     * data.
+     *
+     * @AIGeneratedComment.
      */
     public void logRecord()
     {
@@ -132,9 +180,11 @@ public class StatusReporter implements Runnable
 
 
     /**
-     * Logs and maintains the success count.
+     * Logs a success event with a dataset indicating the successful operation.
      *
-     * @param dataset the dataset
+     * @param dataset An array of strings with data pertinent to the success event.
+     *
+     * @AIGeneratedComment.
      */
     public void logSuccess(String[] dataset)
     {
@@ -145,6 +195,16 @@ public class StatusReporter implements Runnable
     }
 
 
+    /**
+     * Logs a success event with a specific error code, error message, and a dataset
+     * indicating the successful operation.
+     *
+     * @param errorCode The error code that might correspond to a success type.
+     * @param errorMsg A message that might give additional context about the success.
+     * @param dataset An array of strings with data pertinent to the success event.
+     *
+     * @AIGeneratedComment.
+     */
     public void logSuccess(long errorCode, String errorMsg, String[] dataset)
     {
         String recordData = StringUtils.join(dataset, "|");
@@ -155,11 +215,14 @@ public class StatusReporter implements Runnable
 
 
     /**
-     * Logs and maintains the failure count.
+     * Logs a failure event containing an error code, error message, and a dataset related
+     * to the event.
      *
-     * @param errorCode the error code
-     * @param errorMsg the error msg
-     * @param dataset the dataset
+     * @param errorCode The error code indicating the type of failure.
+     * @param errorMsg The message describing the failure.
+     * @param dataset An array of strings containing data related to the failure event.
+     *
+     * @AIGeneratedComment.
      */
     public void logFailure(long errorCode, String errorMsg, String[] dataset)
     {
@@ -171,11 +234,13 @@ public class StatusReporter implements Runnable
 
 
     /**
-     * Logs the record.
+     * Logs a record with an error code, error message, and additional record data.
      *
-     * @param errorCode the error code
-     * @param errorMsg the error msg
-     * @param recordData the record data
+     * @param errorCode The error code associated with the record.
+     * @param errorMsg The error message detailing the issue.
+     * @param recordData Additional data relevant to the record being logged.
+     *
+     * @AIGeneratedComment.
      */
     private void logRecord(long errorCode, String errorMsg, String recordData)
     {
@@ -197,10 +262,13 @@ public class StatusReporter implements Runnable
 
 
     /**
-     * Returns the duration breakdown.
+     * Converts a duration in milliseconds to a human-readable breakdown of hours,
+     * minutes, seconds, and milliseconds.
      *
-     * @param millis the millis
-     * @return the duration breakdown
+     * @param millis The duration in milliseconds to convert.
+     * @return A string representing the duration broken down into larger time units.
+     *
+     * @AIGeneratedComment.
      */
     private String getDurationBreakdown(long millis)
     {
@@ -216,6 +284,14 @@ public class StatusReporter implements Runnable
         long minutes = TimeUnit.MILLISECONDS.toMinutes(resultMillis);
         resultMillis -= TimeUnit.MINUTES.toMillis(minutes);
         long seconds = TimeUnit.MILLISECONDS.toSeconds(resultMillis);
+        /**
+         * Initializes a StringBuilder with a specific capacity of 41 characters.
+         *
+         * This is typically used to construct a string efficiently when the exact size is
+         * known in advance to avoid resizing.
+         *
+         * @AIGeneratedComment.
+         */
         StringBuilder sb = new StringBuilder(41);
         if (days > 0)
         {

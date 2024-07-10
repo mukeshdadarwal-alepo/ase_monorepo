@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.batchjob.importutil;
 
 import com.alepo.se.batchjob.importutil.vo.BatchImportData;
@@ -13,24 +10,48 @@ import java.util.concurrent.Executors;
 
 
 /**
- * The class FileImporter allows to import the data file into the system.
- * 
+ * The FileImporter class provides functionality to import files into the system.
+ *
+ * It is designed as a final class with a private constructor to implement the Singleton
+ * design pattern. This ensures that only one instance of the FileImporter can exist,
+ * providing a centralized point of control over file import operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public final class FileImporter
 {
 
-    /** The instance. */
+    /**
+     * The static instance of the FileImporter class. This is a singleton instance used to
+     * ensure that only one instance of FileImporter is created and used throughout the
+     * application.
+     *
+     * @AIGeneratedComment.
+     */
     private static FileImporter instance = new FileImporter();
-    /** The batch importer. */
     private static ExecutorService batchImporter = Executors.newFixedThreadPool(5);
-    /** The running jobs. */
+    /**
+     * A thread-safe collection that holds the running import jobs indexed by their unique
+     * identifier.
+     *
+     * @AIGeneratedComment.
+     */
     private static ConcurrentSkipListMap<Long, ImportFileProcessor> runningJobs = new ConcurrentSkipListMap<Long, ImportFileProcessor>();
-    /** The lock. */
+    /**
+     * A lock object used for synchronizing access to the singleton instance.
+     *
+     * @AIGeneratedComment.
+     */
     private static Object lock = new Object();
 
 
     /**
-     * Instantiates a new file importer.
+     * Private constructor to prevent instantiation of this class. This constructor is
+     * part of the singleton pattern to ensure only one FileImporter instance exists.
+     *
+     * @AIGeneratedComment.
      */
     private FileImporter()
     {
@@ -38,9 +59,12 @@ public final class FileImporter
 
 
     /**
-     * Returns the single instance of file importer.
+     * Provides access to the singleton instance of the FileImporter. This method ensures
+     * that only one instance of the FileImporter is used throughout the application.
      *
-     * @return single instance of FileImporter
+     * @return The single instance of FileImporter.
+     *
+     * @AIGeneratedComment.
      */
     public static FileImporter getInstance()
     {
@@ -49,9 +73,12 @@ public final class FileImporter
 
 
     /**
-     * Starts the import of data.
+     * Initiates the import process for the provided batch of data. This method sets up
+     * and starts an import job for the given BatchImportData.
      *
-     * @param data the data
+     * @param data The BatchImportData containing information and data to be imported.
+     *
+     * @AIGeneratedComment.
      */
     public void startImport(BatchImportData data)
     {
@@ -63,10 +90,14 @@ public final class FileImporter
 
 
     /**
-     * Adds the import job.
+     * Adds a new import job to the running jobs list. This method registers an import job
+     * so it can be managed and monitored.
      *
-     * @param importLogIndex the import log index
-     * @param importFileProcessor the import file processor
+     * @param importLogIndex The index to associate with the import job.
+     * @param importFileProcessor The ImportFileProcessor instance handling the import
+     *            job.
+     *
+     * @AIGeneratedComment.
      */
     public void addImportJob(Long importLogIndex, ImportFileProcessor importFileProcessor)
     {
@@ -78,9 +109,12 @@ public final class FileImporter
 
 
     /**
-     * Removes the import job.
+     * Removes the import job from the list of running jobs. This method is typically
+     * called after an import job completes or fails to clean up resources.
      *
-     * @param importLogIndex the import log index
+     * @param importLogIndex The index of the import job to remove.
+     *
+     * @AIGeneratedComment.
      */
     public void removeImportJob(Long importLogIndex)
     {
@@ -92,10 +126,13 @@ public final class FileImporter
 
 
     /**
-     * Cancels the import.
+     * Attempts to cancel an ongoing import job identified by the importIndex. If the job
+     * is found and in a cancellable state, it will be terminated.
      *
-     * @param importIndex the import index
-     * @throws Exception the exception
+     * @param importIndex The index of the import job to cancel.
+     * @throws Exception if the import job cannot be cancelled or if the job is not found.
+     *
+     * @AIGeneratedComment.
      */
     public void cancelImport(long importIndex) throws Exception
     {
@@ -111,9 +148,13 @@ public final class FileImporter
 
 
     /**
-     * Returns the running job.
+     * Retrieves a thread-safe snapshot of the currently running import jobs. This method
+     * provides access to the list of import jobs that are actively being processed.
      *
-     * @return the running jobs
+     * @return A ConcurrentSkipListMap where the key is the import job index and the value
+     *         is the ImportFileProcessor handling the job.
+     *
+     * @AIGeneratedComment.
      */
     public static ConcurrentSkipListMap<Long, ImportFileProcessor> getRunningJobs()
     {
@@ -122,9 +163,12 @@ public final class FileImporter
 
 
     /**
-     * Logs the current import status.
+     * Logs the current status of the import process identified by the importIndex. This
+     * method is typically called to audit or debug the state of an ongoing import job.
      *
-     * @param importIndex the import index
+     * @param importIndex The index of the import job whose status needs to be logged.
+     *
+     * @AIGeneratedComment.
      */
     public void logCurrentStatus(long importIndex)
     {
