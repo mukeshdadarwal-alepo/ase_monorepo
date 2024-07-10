@@ -164,7 +164,7 @@ public class AffiliateDetailsByScreenName extends RequestProcessorAbstract
         double balance, allocatedLimit, remainingLimit = 0.0;
         if (associateAffiliateWithPlan)
         {
-            logger.debug("The affiliate is associated with an plan");
+            logger.debug("The affiliate is associated with a plan");
             balance = subscriber.getUserPaymentBalance();
             allocatedLimit = subscriber.getMaxDebt();
             remainingLimit = subscriber.getUserPaymentBalance() > 0
