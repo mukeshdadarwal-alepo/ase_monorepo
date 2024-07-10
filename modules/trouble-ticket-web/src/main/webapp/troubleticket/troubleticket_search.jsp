@@ -144,6 +144,7 @@ function overrideReset(datatableName, formId){
                      <div class="col-md-4">
                         <label><liferay-ui:message key="RAISEDFOR" /></label>
                         <br>
+                        <div class="search-input-container w-100">
                         <input name="table.RAISEDFOR" type="text" readonly="true" class="form-control">
                         <input type="text" class="search form-control" name="table.CUSTOMERS.USERID" searchcondition="userId" style="display:none">
                         <input type="text" class="search form-control" name="table.AFFILIATES.AFFILIATENAME" searchcondition="affiliateName" style="display:none">
@@ -152,9 +153,10 @@ function overrideReset(datatableName, formId){
 				 			<portlet:param name="CMD" value="raisedfor" />
 				 			<portlet:param name="openfrom" value= "searchFilter" />
 						</portlet:renderURL>
-                        <button id="customer-assign-search" type="button" class="btn btn-outline-primary input-search-icon demo mt-4" onclick="modalPopup('<liferay-ui:message key="SELECT_RAISED_FOR"/>', '${raisedforUrl}','800','800','raisedPopup');">
-							<i class="fa-solid fa-magnifying-glass pt-3"></i>
+                        <button id="customer-assign-search" type="button" class="demo search-icon-button" onclick="modalPopup('<liferay-ui:message key="SELECT_RAISED_FOR"/>', '${raisedforUrl}','800','800','raisedPopup');">
+							<i class="fa-solid fa-magnifying-glass gray-icon"></i>
 						</button>
+					   </div>
                      </div>
                      <div class="col-md-4">
                         <label><liferay-ui:message key="CATEGORY_TTCATEGORYNAME" /></label>
@@ -223,28 +225,32 @@ function overrideReset(datatableName, formId){
                      <div class="col-md-4">
                         <label><liferay-ui:message key="ASSIGNEDUSER_SCREENNAME" /></label>
                         <br>
+                        <div class="search-input-container w-100">
                         <input class="search form-control" name="table.ASSIGNEDUSER.SCREENNAME" searchcondition="assigneduser" type="text" readonly="true">
                         <portlet:renderURL	var="systemUserUrl" windowState="pop_up">
 				 			<portlet:param name="mvcPath" value="/troubleticket/systemusers_popup.jsp" />
 				 			<portlet:param name="CMD" value="systemusers" />
 							<portlet:param name="openfrom" value= "searchFilter" />
 						</portlet:renderURL>
-                        <button id="systemuser-assign-search" type="button" class="btn btn-outline-primary input-search-icon mt-4" onclick="modalPopup('<liferay-ui:message key="SELECT_ASSIGNTO"/>', '${systemUserUrl}','800','800','systemUserPopup');">
-							<i class="fa-solid fa-magnifying-glass pt-3"></i>
+                        <button id="systemuser-assign-search" type="button" class="search-icon-button" onclick="modalPopup('<liferay-ui:message key="SELECT_ASSIGNTO"/>', '${systemUserUrl}','800','800','systemUserPopup');">
+							<i class="fa-solid fa-magnifying-glass gray-icon"></i>
 						</button>
+						</div>
                      </div>
                      <div class="col-md-4">
                         <label><liferay-ui:message key="ASSGINEDAFFILIATES_AFFILIATENAME" /></label>
-                        <br> 
+                        <br>
+                        <div class="search-input-container w-100">
                         <input class="search form-control" name="table.ASSGINEDAFFILIATES.AFFILIATENAME" type="text" readonly="true" searchcondition="assignedaffiliateindex">
                         <portlet:renderURL	var="affiliateUrl" windowState="pop_up">
 				 			<portlet:param name="mvcPath" value="/troubleticket/affiliates_popup.jsp" />
 				 			<portlet:param name="CMD" value="affiliates" />
 							<portlet:param name="openfrom" value= "searchFilter" />
 						</portlet:renderURL>
-                        <button id="affiliate-assign-search" type="button" class="btn btn-outline-primary input-search-icon demo mt-4" onclick="modalPopup('<liferay-ui:message key="SELECT_ASSIGNTO"/>', '${affiliateUrl}','800','800','affiliatePopup');">
-							<i class="fa-solid fa-magnifying-glass pt-3"></i>
-						</button> 
+                        <button id="affiliate-assign-search" type="button" class="demo search-icon-button" onclick="modalPopup('<liferay-ui:message key="SELECT_ASSIGNTO"/>', '${affiliateUrl}','800','800','affiliatePopup');">
+							<i class="fa-solid fa-magnifying-glass gray-icon"></i>
+						</button>
+						</div>
                      </div>
                      <div class="col-md-4">
                         <label><liferay-ui:message key="TROUBLETICKETS_TROUBLETICKETTYPE" /></label>
