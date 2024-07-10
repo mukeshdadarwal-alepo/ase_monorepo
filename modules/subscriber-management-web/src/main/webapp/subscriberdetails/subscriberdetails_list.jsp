@@ -697,6 +697,7 @@ $(document).ready(function() {
 		showUpdateLink="false" 
 		addUpdateWithPopup="false"
 		usePostMethod="true"
+		showListCard="false"
 		beforecallbackfunction="getAppFilter"
 		pushVariables="DISPLAY_ALL=false">
 

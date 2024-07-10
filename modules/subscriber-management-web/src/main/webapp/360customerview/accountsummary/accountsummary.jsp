@@ -1,5 +1,14 @@
 <jsp:directive.include file= "360CustomerView.js.jsp"/>
-<jsp:directive.include file= "accountSummaryScriptlet.jsp"/> 
+<jsp:directive.include file= "accountSummaryScriptlet.jsp"/>
+<%@page import="com.alepo.se.crm.pc.model.FreezeAccountPolicy"%>
+<%@page import="com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException"%>
+<%@page import="com.alepo.se.crm.billing.service.*"%>
+<%@page import="com.alepo.se.crm.billing.model.Payments"%>
+<%@page import="com.liferay.petra.string.StringPool"%>
+<%@page import="org.apache.commons.lang.time.DateUtils"%>
+<%@page import="org.apache.commons.lang.StringUtils"%>
+<%@page import="java.text.SimpleDateFormat"%>
+<%@include file="accountsummary_includes/banktypes.js.jsp" %>
 
 <%
 	request.setAttribute("_currentState", currentState.name());

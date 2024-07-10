@@ -15,6 +15,7 @@
 			getBanksByCategory(category);
 		}
 		getBanksByCategory('Wallet');
+		setupDropdowns();
 	});
 	
 function getBanksByCategory(bankCategory) {
@@ -49,8 +50,31 @@ function getBanksByCategory(bankCategory) {
                         var creditLimitStringWithSpace = addSpaceToCurrency(data.creditLimitString);
                         var creditLimitUsedWithSpace = addSpaceToCurrency(data.creditLimitUsed);
                         html += '<div class="banks"><div class="row pb-2">';
-                        html += '<div class="col-md-12 main-text ">';
+                        html += '<div class="col-md-12 main-text">';
                         html += '' + data.bankName + '';
+                        if(data.isUnlimitedBank == 1 ){
+                        }else{
+                        html += '<div class="custom-dropdown">';
+                        html += '<i class="fa-solid fa-sliders dropdown-toggle px-3 ml-2 py-2"></i>';
+                        html += '<div class="dropdown-menu">';
+                        if(${cusPojo.subscriber.isPrepaid}){
+                        <%if(isShowable("bankadjust")) { %>
+                        html += '<a href="javascript: void(0);"    class="bank_adjust" '
+                       	+ ' onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "<%=bankAdjustURL%>&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+data.bankInstanceIndex + '", 450, 490);\'>Adjust Allowance</a> ';
+                        <% } %>
+                        <%if(isShowable("validityadjust")) { %>
+                        html += '<a href="javascript: void(0);" class="bank_validity_adjust" '
+                        + ' onclick=\'modalPopup("<liferay-ui:message key="ADJUST_VALIDITY" />", "<%=bankValidityAdjustURL%>&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankName=' +data.bankName + '&bankInstanceIndex='+data.bankInstanceIndex + '", 450, 490);\'>Adjust Validity</a> ';
+                        <% } %>
+                        }else{
+                        <%if(isShowable("bankadjust")) { %>
+                        html += '<a href="javascript: void(0);"    class="bank_adjust" '
+                        + ' onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "<%=bankAdjustURL%>&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+data.bankInstanceIndex + '", 450, 490);\'>Adjust Allowance</a>';
+                        <% } %>
+                        }
+                        }
+                        html += '</div>';
+                        html += '</div>';
                         html += '</div>';
                         html += '</div>';
                         html += '<div class="row px-3 bankpercent">';
@@ -110,15 +134,19 @@ function getBanksByCategory(bankCategory) {
                 // Clear the existing content in the respective section before appending new content
                 if (bankCategory == 'Wallet') {
                     $('#walletbankssection').empty().append(html);
+                    setupDropdowns();
                 }
                 if (bankCategory == 'Time') {
                     $('#timebankssection').empty().append(html);
+                    setupDropdowns();
                 }
                 if (bankCategory == 'Data Volume') {
                     $('#datavolumebankssection').empty().append(html);
+                    setupDropdowns();
                 }
                 if (bankCategory == 'SMS') {
                     $('#smsbankssection').empty().append(html);
+                    setupDropdowns();
                 }
 
                 $('#banksfrm').before('<span class="response portlet-msg-success"> ' + data.statusText + ' </span>');
@@ -174,6 +202,23 @@ function formatCreditLimitUsed(currencySymbol, creditLimitUsed) {
 			}
 	}
 
+    function setupDropdowns() {
+        document.querySelectorAll('.custom-dropdown .dropdown-toggle').forEach(function(dropdownToggle) {
+            dropdownToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                let dropdown = this.parentNode;
+                dropdown.classList.toggle('show');
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.matches('.dropdown-toggle')) {
+                document.querySelectorAll('.custom-dropdown.show').forEach(function(openDropdown) {
+                    openDropdown.classList.remove('show');
+                });
+            }
+        });
+    }
 </script>
 <form id="banksfrm" name="<portlet:namespace/>fm" action="<%=actionURL2 %>" method="POST">
   <div id="usage-tab" class="container-fluid px-0 alepo-bootstrap-tab pb-1">
