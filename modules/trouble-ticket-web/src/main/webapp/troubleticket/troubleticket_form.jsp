@@ -409,11 +409,13 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
                			<label><liferay-ui:message key="CUSTOMERS_USERID" /><%=getRequiredFont("customerUid")%></label>
                		</div>
                		<div class="row">
+               		    <div class="search-input-container">
                			<input name="<portlet:namespace/>customerName"  type="text" class="<%=getRequiredClass("customerUid")%>" value="<%=userId360%>">						
-                        <button id="user-search" type="button" onclick="getUserList('customer','<%=renderCustomerURL %>');" class="btn btn-outline-primary input-search-icon mt-4 mr-4">
-							<i class="fa-solid fa-magnifying-glass pt-1 pr-3"></i>
+                        <button id="user-search" type="button" onclick="getUserList('customer','<%=renderCustomerURL %>');" class="search-icon-button">
+							<i class="fa-solid fa-magnifying-glass gray-icon"></i>
 						</button>
                         <input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=userIndexFrom360%>">
+                       </div>
                		</div>
             	</div>
             	<div <%=getDisplay("affiliateUid")%> class="col-md-6 pb-2 affilaiteSelection">
@@ -421,11 +423,13 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
                			<label><liferay-ui:message key="TT_AFFILIATE_NAME" /><%=getRequiredFont("affiliateUid")%></label>
                		</div>
                		<div class="row">
+               		    <div class="search-input-container">
                			<input name="<portlet:namespace/>affiliateName"  type="text" class="<%=getRequiredClass("affiliateUid")%>" value="<%=affiliateName%>">						
-                        <button id="affiliate-search" type="button" onclick="getUserList('affiliate','<%=renderAffiliateURL %>');" class="btn btn-outline-primary input-search-icon mt-4 mr-4">
-							<i class="fa-solid fa-magnifying-glass pt-1 pr-3"></i>
+                        <button id="affiliate-search" type="button" onclick="getUserList('affiliate','<%=renderAffiliateURL %>');" class="search-icon-button">
+							<i class="fa-solid fa-magnifying-glass gray-icon"></i>
 						</button>
                         <input type="hidden" name="<portlet:namespace/>affiliateIndex" value="<%=affiliateIndex%>">
+                        </div>
                		</div>
             	</div>
             	<div <%=getDisplay("masterTicketId")%> class="col-md-6 pb-2">
@@ -433,11 +437,13 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
                			<label><liferay-ui:message key="MASTER_TICKET_ID" /><%=getRequiredFont("masterTicketId")%></label>
                		</div>
                		<div class="row">
+               		    <div class="search-input-container">
                			<input id="masterTid" type="text" name="<portlet:namespace/>masterTicketId" readonly="readonly" value=""
                               class="<%=getRequiredClass("masterTicketId")%>" <%=getDisabled("masterTicketId")%>>
-                        <button id="search-masterTicket" type="button" onClick="modalPopup('<liferay-ui:message key="OPEN_TICKETS" />','<%=selectMasterTicketURL%>','1200','800','masterTidPopup');" class="btn btn-outline-primary input-search-icon mt-4 mr-4">
-							<i class="fa-solid fa-magnifying-glass pt-1 pr-3"></i>
+                        <button id="search-masterTicket" type="button" onClick="modalPopup('<liferay-ui:message key="OPEN_TICKETS" />','<%=selectMasterTicketURL%>','1200','800','masterTidPopup');" class="search-icon-button">
+							<i class="fa-solid fa-magnifying-glass gray-icon"></i>
 						</button>
+						</div>
                		</div>
             	</div>
             	<div class="col-md-6"></div>
