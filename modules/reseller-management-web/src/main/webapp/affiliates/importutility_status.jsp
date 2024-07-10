@@ -68,7 +68,7 @@
        		   		 
        		  <div class="actions">
 				<% if(batchImportStatusObj.getStatus() == 1 && !fromDeleteSubscriber){ %>
-					<button type="button" class="remove-button" onclick="return cancelImport('<%=batchImportStatusObj.getBatchImportLogIndex() %>')" id="cancel_button_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><i class="fa-solid fa-ban btn-icon"></i>
+					<button type="button" class="remove-button" onclick="return cancelImport('<%=batchImportStatusObj.getBatchImportLogIndex() %>')" id="cancel_button_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><i class="fa-solid fa-stop btn-icon"></i>
 						<liferay-ui:message key="BATCHIMPORT_CANCELIMPORT" />
 					</button>
 				<% } %>       		  	 

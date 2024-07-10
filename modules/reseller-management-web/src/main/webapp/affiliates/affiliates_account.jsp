@@ -392,14 +392,16 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                     <label><alepo-core:message key="PARENT_AFFILIATE"  dependson="parentAffiliateIndex"/></label>
                 </alepo-core:div>
                 <alepo-core:div class="row">
+                <div class="search-input-container">
                     <%if(affiliateH == null){%>
-                        <input type="text"  name="parentAffiliateName"  id="parentAffiliateName" class="mr-3" >
+                        <input type="text"  name="parentAffiliateName"  id="parentAffiliateName">
                     <%}else{ %>
                     <input type="text"  name="parentAffiliateName" id="parentAffiliateName" value="<%=affiliateH.getAffiliateName()%>" >
                     <%}%>
-                    <button id="parent-affiliate-assign" type="button" class="btn btn-outline-primary input-search-icon mt-3 mx-4" value="&nbsp;"
-                    onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_PARENT_AFFILIATE"/>','<%=parentAffiliateRenderURL%>',800,700);">
-					<i class="fa-solid fa-magnifying-glass pt-3 pr-2"></i></button>
+                    <button id="parent-affiliate-assign" type="button" class="search-icon-button" value="&nbsp;"
+                    onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_PARENT_AFFILIATE"/>','<%=parentAffiliateRenderURL%>',800,750);">
+					<i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
+			    </div>
                 </alepo-core:div>
             </alepo-core:div>
 			<%}else{%>
@@ -414,7 +416,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                     <%} if(affiliates.getAffiliateIndex() != loggedInAffiliateIndex){ %>
 						&nbsp;&nbsp;
 	                    <span>
-	                        <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="UPDATEHIERARCHY"/>', '<%=updateHierarchyRenderURL %>',550,300);  return false;">
+	                        <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="UPDATEHIERARCHY"/>', '<%=updateHierarchyRenderURL %>',550,320);  return false;">
 	                                <alepo-core:message key="UPDATEHIERARCHY"/>
 	                                </a>
 	                    </span>
@@ -431,7 +433,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
 	                    <% if(loggedInAffiliateIndex <= 0 && !serviceProviderNameFlag
 	                     ){%>
 						 &nbsp;
-						<i class="fa-solid fa-pen-to-square" id="affiliates_accountStatus" onclick="javascript:modalPopup('<liferay-ui:message key="UPDATEAFFILIATESTATUS"/>','<%=updateAccountStatusRenderURL%>',500,400);"></i>
+						<i class="fa-solid fa-pen-to-square" id="affiliates_accountStatus" onclick="javascript:modalPopup('<liferay-ui:message key="UPDATEAFFILIATESTATUS"/>','<%=updateAccountStatusRenderURL%>',500,350);"></i>
 	                    <% }%>
                </alepo-core:div>
            	 </alepo-core:div>
