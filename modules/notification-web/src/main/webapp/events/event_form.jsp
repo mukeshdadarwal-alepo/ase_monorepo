@@ -385,7 +385,7 @@
 	<br />
 	<div class="dialogbutton">
 		<button type="button" class="float-right update-button btn btn-outline-primary" onClick="return updateData('aftersc')">
-			<i class="fa-solid fa-floppy-disk btn-icon"></i> <alepo-core:message key='UPDATE' />
+			<i class="fa-solid fa-floppy-disk btn-outline-icon"></i> <alepo-core:message key='UPDATE' />
 		</button> 
 		<button type="button" class="float-right cancel-button btn btn-outline-secondary" onClick="return closeDialog('<portlet:namespace/>afterscdialog')">
 			<i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key='CLOSE' />
