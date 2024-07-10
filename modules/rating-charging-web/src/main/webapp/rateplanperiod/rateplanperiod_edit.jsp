@@ -795,7 +795,7 @@
 					<alepo-core:div class="col-md-4 pb-2" dependson="fieldList">
 						<b><alepo-core:message key="RATEPLAN_BANKSTODEDUCT"/></b>
 						<br>
-						<select id="fieldList" name="<portlet:namespace/>fieldList" class="mulsel-ht" size="8" style="width: 280px;" multiple="multiple">
+						<select id="fieldList" name="<portlet:namespace/>fieldList" class="mulsel-ht-70" size="8" style="width: 280px;" multiple="multiple">
 						<%	String tempBankListRPP = "";
 							List<String> bankOptionsRPP = new ArrayList(); 
 							tempBankListRPP = ratePlanPeriod.getBanksToDeduct();
@@ -837,7 +837,7 @@
 					<alepo-core:div class="col-md-4 pb-2" dependson="banksToDeduct">
 						<b><alepo-core:message key="Selected Banks"/></b>
 						<br>
-						<select id="banksToDeduct" name="<portlet:namespace/>banksToDeduct" size="8" style="width: 280px;" multiple="multiple" class="bankTodeductRPPEdit mulsel-ht">
+						<select id="banksToDeduct" name="<portlet:namespace/>banksToDeduct" size="8" style="width: 280px;" multiple="multiple" class="bankTodeductRPPEdit mulsel-ht-70">
 						<%	String tempBankListRPP = "";
 							String[] selectdeBankOpeionsRPP = {}; 
 							if(ratePlanPeriod != null)
