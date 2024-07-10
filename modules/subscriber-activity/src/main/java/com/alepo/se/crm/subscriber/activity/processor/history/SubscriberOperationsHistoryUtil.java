@@ -78,6 +78,8 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     private String subscriberIndex;
     private String subscriberId;
     private String requestId;
+    private static final String defaultIp = "0.0.0.0";
+    private static final String localIP = "127.0.0.1";
 
 
     /**
@@ -169,9 +171,9 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             logger_.warn("userThreadObject is null; cannot validate IP address.");
             return;
         }
-        String ip = this.userThreadObject.getRemoteIp().toLowerCase();
+        String ip = this.userThreadObject.getRemoteIp() != null ? this.userThreadObject.getRemoteIp().toLowerCase() : defaultIp;
         // Try to set the correct IP address if it's a loopback address.
-        if ("127.0.0.1".equals(ip) || "0.0.0.0".equals(ip))
+        if (localIP.equals(ip) || defaultIp.equals(ip))
         {
             try
             {
