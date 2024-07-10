@@ -797,19 +797,29 @@ public class DelegateHandler implements DelegateHandlerService
     private void addUserInContext(DelegateContext ctx) throws PortalException, SystemException
     {
         User user = null;
-        if (UserObjectThreadLocal.getObject() != null)
+        UserThreadObject userThreadObject = null;
+        try
         {
-            user = UserObjectThreadLocal.getObject().getUser();
+            UserThreadObject userThreadObject = UserObjectThreadLocal.getObject();
+            if (userThreadObject != null)
+            {
+                user = userThreadObject.getUser();
+            }
+            else
+            {
+                user = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
+                UserObjectThreadLocal.setObject(new UserThreadObject(user));
+            }
+            ctx.setUser(user);
+            ctx.setPerformedBy(user.getUserId());
+            ctx.setSource(deriveSourceFromUser(user));
         }
-        else
+        finally
         {
-            user = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
-            UserThreadObject thObj = new UserThreadObject(user);
-            UserObjectThreadLocal.setObject(thObj);
+            UserObjectThreadLocal.setObject(null);
+            user = null;
+            userThreadObject = null;
         }
-        ctx.setUser(user);
-        ctx.setPerformedBy(user.getUserId());
-        ctx.setSource(deriveSourceFromUser(user));
     }
 
 
