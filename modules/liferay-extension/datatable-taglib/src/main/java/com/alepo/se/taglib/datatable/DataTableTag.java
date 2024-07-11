@@ -207,7 +207,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
             getSearchTableHTMLForm(out, prefString);
             out.append("</div></div></div></div>");
         }
-        out.append("<div class=\"card\">");
+        out.append("<div" + (isShowListCard() ? " class=\"card\"" : "") + ">");
         getSearchTableHTML(out);
         getSearchTableJavaScript(out);
         out.append("</div></div>");

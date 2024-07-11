@@ -150,6 +150,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     private String popupWidthHeight = "450,630";
     private boolean externalSearchEnabled = false;
     private boolean showSearchColumnPreferences = true;
+    protected boolean showListCard = true;
 
 
     /**
@@ -179,6 +180,28 @@ public class DataTableTagAttributes extends BodyTagSupport
     public void setTableIdentifier(String tableIdentifier)
     {
         this.tableIdentifier = tableIdentifier;
+    }
+
+    /**
+     * Checks if the list card view is set to be shown.
+     *
+     * @return True if the list card view should be shown, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
+    public boolean isShowListCard() {
+        return showListCard;
+    }
+
+    /**
+     * Sets the visibility of the list card view.
+     *
+     * @param showListCard A boolean flag indicating whether the list card view should be shown.
+     *
+     * @AIGeneratedComment.
+     */
+    public void setShowListCard(boolean showListCard) {
+        this.showListCard = showListCard;
     }
 
 
@@ -1611,7 +1634,7 @@ public class DataTableTagAttributes extends BodyTagSupport
                 + ", updateCMD=" + updateCMD + ", entityClass=" + entityClass + ", languageKeyPrefix=" + languageKeyPrefix + ", hiddenColumnsIndex="
                 + hiddenColumnsIndex + ", sortedColumnIndex=" + sortedColumnIndex + ", sTaglibTable=" + sTaglibTable + ", searchColumnCount="
                 + searchColumnCount + ", beforecallbackfunction=" + beforecallbackfunction + ", pushVariables=" + pushVariables + ", defaultDate="
-                + defaultDate + ", dataColumnToAddDefaultDateSearch=" + dataColumnToAddDefaultDateSearch + ", addUpdateWithPopup="
+                + defaultDate + ", showListCard=" + showListCard + ", dataColumnToAddDefaultDateSearch=" + dataColumnToAddDefaultDateSearch + ", addUpdateWithPopup="
                 + addUpdateWithPopup + ", showUpdateLink=" + showUpdateLink + ", autoAlignDates=" + autoAlignDates + "]";
     }
 
