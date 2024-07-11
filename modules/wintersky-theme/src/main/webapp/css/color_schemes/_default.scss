@@ -2566,7 +2566,7 @@ body.moon,.moon #wrapper{
   background-color: var(--alepo-dark700) !important;
 }
 
-.moon .aleposewrapper fieldset, .notificationwrapper fieldset {
+.moon .aleposewrapper fieldset, .moon .notificationwrapper fieldset {
     border: 0.2px solid var(--alepo-dark950);
 }
 
@@ -3782,4 +3782,7 @@ border-bottom: none !important;
 }
 .moon a.cke_button:hover,.moon a.cke_button:active{
     background-color: var(--alepo-dark800) !important;
+}
+.moon .bg-gray100Color{
+    background-color: var(--alepo-dark700) !important;
 }
