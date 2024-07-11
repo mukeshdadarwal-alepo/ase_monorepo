@@ -11,7 +11,7 @@
 %>
 <label id="PlanNameup">Plan: <%=productsName%></label>
 <br/><br/>
-
+    <alepo-core:div  class="card">
 	<alepo-core:div  id="alepo-liferay-tabs">
 	<liferay-ui:tabs names="Plan,AVAILABLE_WITH_SERVICEOPTION,AVAILABLE_CONTRACT_WITH_PLAN" refresh="false">
 		<liferay-ui:section>
@@ -38,7 +38,7 @@
 	</liferay-ui:section>
 	</liferay-ui:tabs>
 	</alepo-core:div>
-
+</alepo-core:div>
 
 <script type="text/javascript">
 jQuery(document).ready(function() {

@@ -128,7 +128,7 @@ function onSuccessExecute(data)	{
 <input type="hidden" id="serviceIndexForOption" value="<%=request.getParameter("serviceIndex")%>"/>
 <form id="alepo-servicecost-fm" name="<portlet:namespace/>fm"  method="POST">
 	<div id="customtabs" ></div>
-<div class="customtabs">
+<div class="customtabs card">
 	
 	<alepo-core:div  id="alepo-liferay-tabs">
 		<liferay-ui:tabs names="GENERAL," param="recId" refresh="false" >
