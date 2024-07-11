@@ -3783,3 +3783,18 @@ border-bottom: none !important;
 .moon a.cke_button:hover,.moon a.cke_button:active{
     background-color: var(--alepo-dark800) !important;
 }
+button.btn.btn-outline-secondary.ui-button.ui-corner-all.ui-widget
+{
+  border-radius:15px !important;
+}
+.btn.btn-outline-secondary:focus
+{
+ .btn-outline-icon
+{
+ color: var(--alepo-color0) !important;
+}
+}
+.crudform textarea
+{
+height: 34px;
+}
