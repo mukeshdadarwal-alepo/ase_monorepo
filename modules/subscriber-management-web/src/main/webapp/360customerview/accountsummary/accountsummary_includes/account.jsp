@@ -201,6 +201,9 @@
 		    }else if($(this).parent().attr('class').indexOf('removeDunning')>-1){
 		    	 removeDunningPopup();
 		    }
+		    else if($(this).parent().attr('class').indexOf('quickLinkRewardPointRedem')>-1){
+              redeemPopup();
+            }
 		  });
 		
 		if('<%=subscriberObj.getPaymentType()%>' == 0)
@@ -484,6 +487,13 @@
 							<liferay-ui:icon  message="REMOVE_FROM_DUNNING" target="_blank" id="removeDunningURL"  cssClass="removeDunning" url="#"/>
 							<%} %>
 						</c:if>
+						<c:if test="${cusPojo.subscriber.state ne 'FINALIZED' && cusPojo.subscriber.state ne 'BLOCKED' && cusPojo.subscriber.state ne 'UNAPPROVED'  && cusPojo.subscriber.state ne 'INACTIVE' }"  >
+                        		<c:if test="${cusPojo.isRewardPointPolicyDefine }" >
+                        		     <%if(isShowable("quickLinkRewardPointRedem")) {%>
+                        				<liferay-ui:icon  message="REWARD_POINT_REDEEM" target="_blank" id="rewardPointRedeemURL"  cssClass="quickLinkRewardPointRedem" url="#"/>
+                        			 <%} %>
+                        		</c:if>
+                        	</c:if>
 				</liferay-ui:icon-menu>
 				</div>
 		</div>

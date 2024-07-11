@@ -599,6 +599,11 @@
 		var removeDunningURL = "<%=removeDunningURL%>";
 		modalPopup('<liferay-ui:message key="REMOVE_DUNNING" />', removeDunningURL,500,320);
 	}
+	function redeemPopup()
+	{
+	  var rewardPointRedeemURL ="<%=rewardPointRedeemURL%>";
+	  modalPopup('<liferay-ui:message key="REWARD_POINT_REDEEM" />',rewardPointRedeemURL,730,500);
+	}
 	
 	function getURL(userId, userIndex){
 		<%
