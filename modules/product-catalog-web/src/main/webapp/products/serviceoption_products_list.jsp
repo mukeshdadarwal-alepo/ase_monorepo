@@ -132,9 +132,9 @@ function getAccountName(accountIndex)
 			aaSorting="[[2,'asc']]"
 			sAjaxSource="<%=cleanResourceURL.toString() %>">
 			<actionHTML>
-				<input id="oTablePlanNotAssosiated_delete-button" class="delete-button float-right" type="Button"
-						value="<liferay-ui:message key="ASSOSIATE_WITH_SERVICEOPTION"/>"
-						onClick="associatePlan();" style="display: none;" />
+				<button id="oTablePlanNotAssosiated_delete-button" class="delete-button float-right" type="button" onClick="associatePlan();" style="display: none;">
+                    <i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOSIATE_WITH_SERVICEOPTION"/>
+                </button>
 			</actionHTML>
 			<searchColumnCriterias columnName="table.Plans.planIndex">
 				eq=Is,ge=Greater Than Equals,le=Less Than Equals
@@ -212,6 +212,8 @@ function getAccountName(accountIndex)
 				}
 			</fnrender>			
 			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-				<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" class="backButton" onclick="backButton();"/>
+				<button id="cancel-button" type="button" class="backButton" onclick="backButton();">
+					<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+				</button>
 			</alepo-core:div>
 		</alepo-datatable:datatable>		

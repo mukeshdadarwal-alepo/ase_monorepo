@@ -357,6 +357,11 @@ var cashBackEle;
 		return (val === undefined || val == null || val.length <= 0) ? true : false;
 	}
 </script>
+<style>
+.moon table.dataTable tbody tr{
+ background-color: var(--alepo-dark1000) !important;
+}
+</style>
 
 <alepo-core:div class="card">
 <form id="paymentPromotion-general-fm" name="<portlet:namespace/>fm" action='<%=actionURL %>' method="POST">
@@ -463,14 +468,14 @@ var cashBackEle;
 				<%
 					if (recordId == 0) {
 				%>
-				<alepo-core:submit id="save-button" class="submitbutton" languageKey='SAVE' onclick="return validate();" dependson="save" iconClass="fa-solid fa-plus btn-icon"/>
+				<alepo-core:submit id="save-button" class="submitbutton" languageKey='SAVE' onclick="return validate();" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 					<button type="button" id="reset-button" onclick="resetForm('paymentPromotion-general-fm');">
                       <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET" />
                     </button>
 				<%
 					} else {
 				%>
-				<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' onclick="return validate();" dependson="update" iconClass="fa-solid fa-pencil btn-icon"/>
+				<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' onclick="return validate();" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 				<%
 					}
 				%>

@@ -71,6 +71,6 @@ function addNoSelect(formId, data)
 	
 </alepo-datatable:datatable>
 <div class="actions alepo-card-footer pt-3 mr-0 pr-0">
-	<input type="button" class="cancel-button" style="float:right;" value="Cancel" onclick="Liferay.Popup.close(this);" name="popup-close">
+	<button type="button" id="cancel-button" name="popup-close" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/></button
 	<alepo-core:button id="select-button" class="search-button"  style="float:right;" languageKey="Select"   onclick="selectAffiliates()" />
 </div>

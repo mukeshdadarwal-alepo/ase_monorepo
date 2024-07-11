@@ -58,7 +58,9 @@
 			<span class="response portlet-msg-error"> Data Not Present </span>
 		<% } %>	
 	
-	<input type="button" class="cancel-button float-right" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this)" />
+		<button type="button" class="cancel-button float-right" onclick="Liferay.Popup.close(this)">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+		</button>
 	<style>
 	.odd td
 	{

@@ -91,6 +91,7 @@
 <script type="text/javascript">
 	jQuery(document).ready(function() {
 		$('#alepo-products-fm-customfields .col-sm-6.pb-2').addClass('col-sm-12').removeClass('col-sm-6');
+		$('#alepo-products-fm-customfields .row.px-4').addClass('pl-2 pr-4').removeClass('px-3');
 		<%	if(clone != null) { %>
 			$("#planName_to_display_on_tab").val("");
 		<%	}	%>
@@ -390,25 +391,27 @@
 							</alepo-core:div>
 						<% 	if (mode.equals("form") || mode.equals("360")) { %>
 								<alepo-core:div dependson="productAffiliates" class="row">
+								    <div class="search-input-container">
 									<input readonly id="checkAffiliateNames" type="text" value="All">
-										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',800, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-5 searchBtn" ><i class="fa-solid fa-magnifying-glass"></i></button>
+										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',800, 600); acWindow.focus();" class="search-icon-button searchBtn" ><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
 										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="All"/>
+										</div>
 								</alepo-core:div>
 						<%	} else { %>
 								<alepo-core:div dependson="productAffiliates" class="row">
-									
+								<div class="search-input-container">
 								<%	if(affiliateList.size() == 1 && affiliateList.get(0) == 0) { %>
 										<input readonly id="checkAffiliateNames" type="text" value="All">
-										    <button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',800, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-5 searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+										    <button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',800, 600); acWindow.focus();" class=" search-icon-button  searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
 										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="All"/>														
 								<%}
 								 else { %>
 								 <input readonly id="checkAffiliateNames" type="text" value="<%=affiliateNames%>">
-										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',800, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-5 searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',800, 600); acWindow.focus();" class="search-icon-button  searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
 										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="<%=affiliateIndexes%>"/>					
 								<% }
 							    %>
-									
+								</div>
 								</alepo-core:div>
 						<%	} %>			
 						</alepo-core:div>
@@ -447,7 +450,7 @@
 		</alepo-core:div>
 		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 	<%	if (mode.equals("form")) { %>
-		<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return check();" dependson="save" iconClass="fa-solid fa-plus btn-icon"/>
+		<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return check();" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 			<button type="button" id="reset-button" onclick="resetProductAddForm();">
                 <i class="fa fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
             </button>
@@ -466,15 +469,15 @@
 		{ 
 	    	if(request.getParameter("clone") != null) { %>
 				<button type="submit" id="clone-button" class="btn btn-outline-primary" onclick="return clone();">
-                    <i class="fa-solid fa-copy btn-outline-icon"></i> <alepo-core:message key="CLONE" />
+                    <i class="fa-solid fa-clone btn-outline-icon"></i> <alepo-core:message key="CLONE" />
                 </button>
 				<button type="button" id="cancel-button" onclick="location.href='<%=renderURL2.toString()%>'">
                     <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL" />
                 </button>
 	<%		} else { %>
-		        <alepo-core:submit id="update-button" languageKey="UPDATE" onclick="return check1();" dependson="update" iconClass="fa-solid fa-pencil btn-icon"/>
+		        <alepo-core:submit id="update-button" languageKey="UPDATE" onclick="return check1();" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 				<button type="button" id="clone-button" class="save-button" onclick="return modalPopup('<liferay-ui:message key="CLONE" />', '<%=clonePlan%>', 440, 230);">
-                    <i class="fa-solid fa-copy btn-icon"></i> <alepo-core:message key="CLONE" />
+                    <i class="fa-solid fa-clone btn-icon"></i> <alepo-core:message key="CLONE" />
                 </button>
 		
 			<!--this is to add the back button for serviceoption360-->

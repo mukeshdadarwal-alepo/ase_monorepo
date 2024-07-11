@@ -218,9 +218,15 @@
 								
 								<actionHTML>
 									   <label  id="resultMessage" style="display:none" > Association done successfully </label>
-										<input id="load-serviceOptioncreatePage" class="add-button float-right" type="Button" value='<liferay-ui:message key="ASSOSIATE_NEW_SERVICEOPTION"/>'/>
-										<input id="openfirst" type="Button" class="add-button float-right" value='<liferay-ui:message key="ASSOSIATE_WITH_EXISTING_SERVICEOPTION"/>'/>					   
-										<input  class="delete-button float-right" id="oTablePlanServicesCost_delete-button" type="Button" style="display: none;"  value='<liferay-ui:message key="DELETE_PLAN_ASSOSIATION"/>' onclick="dissacisateServiceOptions();"/>
+									   <button id="load-serviceOptioncreatePage" class="add-button float-right" type="button">
+										<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOSIATE_NEW_SERVICEOPTION"/>
+									</button>
+									<button id="openfirst" class="add-button float-right" type="button">
+										<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOSIATE_WITH_EXISTING_SERVICEOPTION"/>
+									</button>
+									<button id="oTablePlanServicesCost_delete-button" class="delete-button float-right" type="button" style="display: none;" onclick="dissacisateServiceOptions();">
+										<i class="fa-solid fa-minus btn-icon"></i> <liferay-ui:message key="DELETE_PLAN_ASSOSIATION"/>
+									</button>
 								</actionHTML>
 								
 								<fnrender columnIndex="2"> 

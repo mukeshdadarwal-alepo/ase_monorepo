@@ -130,9 +130,15 @@
                                     beforecallbackfunction="associatedContract"
                                     addVisible="false">
                                     <actionHTML>
-                                        <input id="openContractFirst" class="add-button float-right" type="Button" value='<liferay-ui:message key="ASSOCIATE_WITH_EXISTING_CONTRACT"/>'/>
-                                        <input id="load-contractcreatePage" class="add-button float-right" type="Button" value='<liferay-ui:message key="ASSOSIATE_NEW_CONTRACT"/>'/>
-                                        <input class="delete-button float-right" id="deleteContractAssociation" type="Button" style="display: none;" value='<liferay-ui:message key="DELETE_PLAN_ASSOCIATION"/>' onclick="disassociteContract();"/>
+                                        <button id="openContractFirst" class="add-button float-right" type="button">
+											<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOCIATE_WITH_EXISTING_CONTRACT"/>
+										</button>
+										<button id="load-contractcreatePage" class="add-button float-right" type="button">
+											<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOSIATE_NEW_CONTRACT"/>
+										</button>
+										<button id="deleteContractAssociation" class="delete-button float-right" type="button" style="display: none;" onclick="disassociteContract();">
+											<i class="fa-solid fa-minus btn-icon"></i> <liferay-ui:message key="DELETE_PLAN_ASSOCIATION"/>
+										</button>
                                     </actionHTML>
                                     <fnrender columnIndex="0"> 
                                         return "<input type='checkbox' name='deleteItem' value='"+ row['plancontractmappingindex'] + "' onClick='checkAllRev()' />";

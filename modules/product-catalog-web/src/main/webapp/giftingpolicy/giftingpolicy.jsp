@@ -146,7 +146,7 @@
 								<alepo-core:div class="row" >
 											<c:choose>
 												<c:when test="${recordId == 0}">
-													<alepo-core:select name="allowedTransfer"  multiple="multiple" class="mulsel-ht">
+													<alepo-core:select name="allowedTransfer"  multiple="multiple" class="mulsel-ht-70">
 															<option value="0"><%=pcrfDataBank%></option>
 														<c:forEach items="${activeBanksList}" var="bankTypes">
 															<option value="${bankTypes.bankTypeIndex}">${bankTypes.bankName}</option>
@@ -154,7 +154,7 @@
 													</alepo-core:select>
 												</c:when>
 												<c:otherwise>
-													<alepo-core:select name="allowedTransfer"  multiple="multiple" class="mulsel-ht">
+													<alepo-core:select name="allowedTransfer"  multiple="multiple" class="mulsel-ht-70">
 													<%	String allowedTransfer = creditTransferPolicy.getAllowedTransfer();
 													List banksList = null;
 													if(allowedTransfer != null){
@@ -214,13 +214,13 @@
 											<alepo-core:div class="col-md-4 px-1 pb-2">
 												<alepo-core:input id="expireValueDataComission" type="text" name="dataCommission" class="number dataCommissionPercentage" value="${creditTransferPolicy.dataCommission}"></alepo-core:input>
 											</alepo-core:div>	
-											<alepo-core:div class="col-md-4 px-0 pb-2">		
+											<alepo-core:div class="col-md-4 px-0 mx-1 pb-2">
 												<alepo-core:select id="dataCommissionType" name="dataCommissionType">
 													<option value="0" > Flat </option>
 													<option value="1" <%if(recordId != 0L &&  creditTransferPolicy!=null && creditTransferPolicy.getDataCommissionType()==1){%> selected="selected" <%} %>> Percentage </option>						
 												</alepo-core:select>
 											</alepo-core:div>
-											<alepo-core:div class="col-md-3 px-0 pb-2">				
+											<alepo-core:div class="col-md-3 px-0 mx-2 pb-2">
 												<alepo-core:select name="dataCommissionUnit" >
 													<option value="MB" > MB </option>
 												</alepo-core:select>
@@ -235,12 +235,12 @@
 					
 				<div class="actions alepo-card-footer p-3 mx-2">
 					<%if(recordId == 0L){%>
-						<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validateCreditTransfer();" dependson="save" iconClass="fa-solid fa-plus btn-icon"/>
+						<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validateCreditTransfer();" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 						<button type="button" id="reset-button" onclick="resetForm('alepo-giftingpolicy-fm');setDefaultValues()">
                           <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
                         </button>
 					<%}else{%>
-						<alepo-core:submit id="update-button" class="" languageKey="UPDATE" onclick="return validateCreditTransfer();" dependson="update" iconClass="fa-solid fa-pencil btn-icon" />
+						<alepo-core:submit id="update-button" class="" languageKey="UPDATE" onclick="return validateCreditTransfer();" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon" />
 					<%}%>
 					<button type="button" class="cancel-button" onclick="closeForm('<%=renderURL.toString()%>')">
                       <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />

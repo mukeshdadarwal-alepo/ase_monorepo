@@ -65,8 +65,8 @@ jQuery(document).ready(function() {
 	$('#alepo-products-fm input:submit').hide();
 	$('#alepo-products-fm textarea').attr('disabled',true);
 	$('#alepo-products-fm select').attr('disabled',true);
-	$("#alepo-products-fm").append('<input type="button" id="cancel-button"  value="Close" onclick="Liferay.Popup.close(this);"/>');
-	$('#assosiatedServicesHolder').append('<input type="button" id="cancel-button" class="cancel" value="Close" onclick="Liferay.Popup.close(this);"/>');
+	$("#alepo-products-fm").append('<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE"/></button>');
+	$('#assosiatedServicesHolder').append('<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE"/></button>');
 	// hiding the paticular column of paticular jqury datatable
 	oTablePlanServicesCost.fnSetColumnVis( 9, false );
 	datepickerDestroyandRecreate();

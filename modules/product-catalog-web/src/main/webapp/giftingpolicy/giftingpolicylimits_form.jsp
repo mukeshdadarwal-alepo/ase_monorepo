@@ -114,7 +114,7 @@
                             </alepo-core:div>
                             <alepo-core:div class="row">
                                  <input type="text" onchange="validateNum(this);" class="required" value="<%=recordId != 0L ? creditTransferLimits.getMinTransactionValue():""%>" name="minTransactionValue" />
-								 <div style="display:inline" id="unitsmin"></div>
+								 <div style="display:inline" class="mt-2" id="unitsmin"></div>
                             </alepo-core:div>
                         </alepo-core:div>
 						
@@ -126,7 +126,7 @@
                             </alepo-core:div>
                             <alepo-core:div class="row">
                                  <input type="text" onchange="validateNum(this);" class="required" value="<%=recordId != 0L ?creditTransferLimits.getMaxTransactionValue():""%>" name="maxTransactionValue" />
-								 <div style="display:inline" id="unitsmax"></div>
+								 <div style="display:inline" class="mt-2" id="unitsmax"></div>
                             </alepo-core:div>
                         </alepo-core:div>
                     </alepo-core:div>
@@ -136,12 +136,12 @@
 	
         <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
             <%if(recordId == 0L){%>
-				<alepo-core:submit id="save-button" languageKey="SAVE"  dependson="save" iconClass="fa-solid fa-plus btn-icon"/>
+				<alepo-core:submit id="save-button" languageKey="SAVE"  dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
            <button type="button" id="reset-button" onclick="resetForm('alepo-giftingpolicylimit-fm');">
                <i class="fa-solid fa- fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
            </button>
             <%}else{%>
-				<alepo-core:submit id="update-button" class="" languageKey="UPDATE" iconClass="fa-solid fa-pencil btn-icon"  dependson="update"/>
+				<alepo-core:submit id="update-button" class="" languageKey="UPDATE" iconClass="fa-solid fa-floppy-disk btn-icon"  dependson="update"/>
             <%}%>
             <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);">
                 <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />

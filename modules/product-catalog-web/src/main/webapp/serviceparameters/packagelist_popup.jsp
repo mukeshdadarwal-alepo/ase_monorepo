@@ -169,7 +169,6 @@
 </script>
 
 <input type="hidden" id ="index" name="indexData">
-		<h2><label><alepo-core:message key="PACKAGE_LIST"/></label></h2>
 		<jsp:include page="/serviceparameters/packagelist_search.jsp" />		
 <div class="table-responsive alptablewrapper">
     <table class="table table-striped table-bordered table-hover" id="pcPackageTable alepo-table">
@@ -189,5 +188,5 @@
 
 <br>
 <alepo-core:div class="actions alepo-card-footer p-3 mx-2 d-flex flex-row-reverse row border-top pt-2" id="packageList">
-		<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Liferay.Popup.close(this);"/>
+		<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Liferay.Popup.close(this);"/>
 </alepo-core:div>	

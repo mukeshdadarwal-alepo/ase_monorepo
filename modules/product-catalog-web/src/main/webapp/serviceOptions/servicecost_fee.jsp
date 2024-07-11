@@ -644,14 +644,17 @@
 </table>
 </div>
 <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-<%	if(request.getParameter("mode") == null) { %>
-		<input id="fee-add" type="submit" class="save-button"  languageKey="SAVE"  onclick="validateCheckbox(); return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');" />
-<% 	} else if(request.getParameter("mode").equals("clone")) { %>
-		<input type="submit" id="fee-add" class="save-button"  languageKey="CLONE"  onclick="return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');" />
-<%	} else { %>		
-		<input id="fee-update" class="update-button" type="submit" value="<alepo-core:message key="UPDATE" />" onclick="return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');" /> 
-<% 	} %>	
-	<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Close()"/>
+	<%  if(request.getParameter("mode") == null) { %>
+        <button id="fee-add" type="submit" class="save-button" languageKey="SAVE" onclick="validateCheckbox(); return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');"><i class="fa-solid fa-floppy-disk btn-icon"></i> <alepo-core:message key="SAVE" />
+        </button>
+   <%  } else if(request.getParameter("mode").equals("clone")) { %>
+        <button type="submit" id="fee-add" class="save-button" languageKey="CLONE" onclick="return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');"><i class="fa-solid  fa-clone btn-icon"></i> <alepo-core:message key="CLONE" />
+        </button>
+    <%  } else { %>    
+        <button id="fee-update" class="update-button" type="submit" onclick="return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');"><i class="fa-solid  fa-floppy-disk btn-outline-icon"></i> <alepo-core:message key="UPDATE" />
+        </button>
+    <%  } %>
+	<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="Close()"/>
 </alepo-core:div>
 <script type="text/javascript">
 	var defaultFeesConfiguredArray = [];

@@ -212,18 +212,19 @@
 			<% 	if(requestFromPlanContractAsssoication != null && StringUtils.isNotBlank(requestFromPlanContractAsssoication))
 				{	%>
 					<input type="hidden" name="<portlet:namespace/>pIndex" value="<%=planIndex%>"/>
-					<alepo-core:submit id="save-button" languageKey="SAVE" dependson="save" class="submitbutton"/>
+					<alepo-core:submit id="save-button" languageKey="SAVE" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="save" class="submitbutton"/>
 			<% 	} else { %>		
 	            	<c:choose>
 	            		<c:when test="${recordId==0}">
-	            			<alepo-core:submit id="save-button" languageKey="SAVE" dependson="save" class="submitbutton" onclick="return checkValidations()"/>
-	                    	<input id="reset-button" type="button" onclick="resetForm('contract-fm');" value="<liferay-ui:message key="RESET" />"/>
+	            			<alepo-core:submit id="save-button" languageKey="SAVE" dependson="save" class="submitbutton" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return checkValidations()"/>
+	                    	<button id="reset-button" type="button" onclick="resetForm('contract-fm');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+                            </button>
 	            		</c:when>
 	            		<c:otherwise>
-	            			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="update" class="submitbutton" onclick="return checkValidations()"/>
+	            			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon" class="submitbutton" onclick="return checkValidations()"/>
 						</c:otherwise>
 	            	</c:choose>
-	            	<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="back()"/>
+	            	<alepo-core:button class="cancel-button" iconClass="fa-solid fa-xmark btn-outline-icon"  languageKey="CANCEL" onclick="back()"/>
 			<% 	}	%>
             </alepo-core:div>
 	</form>

@@ -306,8 +306,13 @@ function setDefaultValue(defaultValue,eleID){
 		jQuery('#'+eleID).val(defaultValue);
 	}
 </script>
+<style>
+#packageListTD{
+ border-radius:30px;
+ margin-top:3px;
+}
+</style>
 
-<fieldset>
 <alepo-core:div class="accordion" id="alepo-serviceparameters-accordion">
    <form id="alepo-serviceparameters-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST" >
       <alepo-core:div class="card">
@@ -433,7 +438,7 @@ function setDefaultValue(defaultValue,eleID){
                            }
                            %>
                      </alepo-core:select>
-                     <button name="search" id="packageListTD" type="button" onclick="openPackageList();" class="btn btn-outline-primary"><alepo-core:message key="BROWSE_LIST"/></button>
+                     <button name="search" id="packageListTD" type="button" onclick="openPackageList();" class="btn btn-outline-secondary"><i class="fa-solid fa-magnifying-glass btn-outline-icon"></i><alepo-core:message key="BROWSE_LIST"/></button>
                   </alepo-core:div>
                 </alepo-core:div>
                   <alepo-core:div class="col-md-6 pb-2">
@@ -443,11 +448,13 @@ function setDefaultValue(defaultValue,eleID){
                         </label>
                      </alepo-core:div>
                      <alepo-core:div class="row">
+                       <div class="search-input-container">
                         <input type="text" id="defaultValue" name="defaultValue" size="14" maxchars="50" value="${serviceParametersEntity.defaultValue}">
                         <div id="defaultListTR">
                             <div id="externalSystemListPopupButtonDiv">
-                                <button name="search" type="button" onclick="openExternalPopup();" class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                <button name="search" type="button" onclick="openExternalPopup();" class="search-icon-button"><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
                             </div>
+                        </div>
                         </div>
                      </alepo-core:div>
                   </alepo-core:div>
@@ -717,14 +724,15 @@ function setDefaultValue(defaultValue,eleID){
       
       <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 	<%if(serviceParameterIndex==0){ %>
-		<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" onclick="setActionLinkAndValdiationText();" dependson="saveServiceParameter"/>
-		<input type="reset" class="reset-button" value="<alepo-core:message key="RESET"/>">
+		<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" iconClass="fa-solid fa-plus btn-icon" onclick="setActionLinkAndValdiationText();" dependson="saveServiceParameter"/>
+		<button type="reset" class="reset-button">
+         <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET"/>
+     </button>
 	<%}else{ %>
-		<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" onclick="setActionLinkAndValdiationText();" dependson="updateServiceParameter"/>
+		<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="setActionLinkAndValdiationText();" dependson="updateServiceParameter"/>
 	<%} %>
-		<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Liferay.Popup.close(this);"/>
+		<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Liferay.Popup.close(this);"/>
 	</alepo-core:div>
 	
    </form>
 </alepo-core:div>
-</fieldset>

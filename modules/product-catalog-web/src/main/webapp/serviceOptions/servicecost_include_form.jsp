@@ -152,7 +152,7 @@ function renewalPointOnExpiresAfterCycles(){
                   </alepo-core:div>
                </alepo-core:div>
             </alepo-core:div>
-            <alepo-core:div class="row px-4 pb-2" dependson="active">
+            <alepo-core:div class="row pr-4 pl-2 pb-2" dependson="active">
                <%String active =(serviceOptions.isActive()) ? "true":"false"; %>
                <alepo-core:check name="active" checked="<%=active %>"/>
                <label>
@@ -343,7 +343,7 @@ function renewalPointOnExpiresAfterCycles(){
             </legend>
             <alepo-core:div class="row px-4" dependson="autoRenew">
                <alepo-core:div class="col-sm-3 pb-2">
-                  <alepo-core:div class="row" >
+                  <alepo-core:div class="row pt-2" >
                      <input type="radio" name="<portlet:namespace/>autoRenew" id="autoRenew" class=" autorenewRadio"  checked="checked" dependson="autoRenew" value="<%=serviceOptions.getAutoRenew() %>" <%=(Boolean.valueOf(serviceOptions.getAutoRenew()) == true) ? "checked": ""%> onchange="javascript:enableExpiryDays(); renewalPointOnAutoRenew();"/>
                      <alepo-core:div class="services-radio">
                         <b>
@@ -365,7 +365,7 @@ function renewalPointOnExpiresAfterCycles(){
             </alepo-core:div>
             <alepo-core:div class="row px-4" dependson="expiresAfterCycles">
                <alepo-core:div class="col-sm-3 pb-2">
-                  <alepo-core:div class="row" >
+                  <alepo-core:div class="row pt-2" >
                      <input type="radio" name="<portlet:namespace/>autoRenew" id="autoRenew" class="expiresafterRadio"  value="<%=serviceOptions.getAutoRenew() %>" <%=(Boolean.valueOf(serviceOptions.getAutoRenew()) == false) ? "checked": ""%> onchange="javascript:enableExpiryDays(); renewalPointOnExpiresAfterCycles();" dependson=expiresAfterCycles/>
                      <alepo-core:div class="services-radio">
                         <b>
@@ -387,7 +387,7 @@ function renewalPointOnExpiresAfterCycles(){
             </alepo-core:div>
             <alepo-core:div class="row px-4" dependson="validityHours">
                <alepo-core:div class="col-sm-3 pb-2" >
-                  <alepo-core:div class="services-radio">
+                  <alepo-core:div class="services-radio pt-2">
                      <b>
                         <alepo-core:message key="OR" />
                      </b>
@@ -406,7 +406,7 @@ function renewalPointOnExpiresAfterCycles(){
             </alepo-core:div>
             <alepo-core:div class="row px-4" dependson="expiresAfterCycles">
                <alepo-core:div class="col-sm-3 pb-2" >
-                  <alepo-core:div class="services-radio">
+                  <alepo-core:div class="services-radio pt-2">
                      <b>
                         <alepo-core:message key="OR" />
                      </b>
@@ -452,17 +452,17 @@ function renewalPointOnExpiresAfterCycles(){
             </alepo-core:div>
             <alepo-core:div class="row px-4 pb-2" dependson="cancelAllowedAfterDays">
                <alepo-core:div class="col-sm-12 pb-2" >
-                  <alepo-core:div class="row">
+                  <alepo-core:div class="row d-flex align-items-center">
                      <%String cancelAllowed =(serviceOptions.isCancelAllowed()) ? "true":"false"; %>
                      <alepo-core:check name="cancelAllowed" checked="<%=cancelAllowed %>"/>
-                     <label class="pt-1">
+                     <label>
                         <alepo-core:message key="ALLOWED_CANCEL"/>
                      </label>
-                     <label class="pt-1">
+                     <label>
                         <alepo-core:message key="AFTER"/>
                      </label>
                      &nbsp;
-                     <div class="input-group col mb-3" >
+                     <div class="input-group col" >
                            <div class="input-group-prepend">
                              <span class="input-group-text input-group-left"><alepo-core:message key="DAYS" dependson="cancelAllowedAfterDays"/></span>
                            </div>
@@ -502,11 +502,20 @@ function renewalPointOnExpiresAfterCycles(){
 </alepo-core:div>
 <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
    <%if (mode.equals("clone")){%>
-   <input id="general-update" class="save-button" type="submit" value='<alepo-core:message key="CLONE" />' onclick="return OptionvalidateFields();"/>					
-   <input id="cancel-button" type="button" class="cancel" dependson="cancel" value="<alepo-core:message key="Cancel" />" onClick="location.href='<%=backURL.toString()%>'"/>
+      <button id="general-update" class="save-button" type="submit" onclick="return OptionvalidateFields();">
+          <i class="fa-solid fa-clone btn-icon"></i> <alepo-core:message key="CLONE" />
+      </button>					
+      <button id="cancel-button" type="button" class="cancel" dependson="cancel" onClick="location.href='<%=backURL.toString()%>'">
+          <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="Cancel" />
+      </button>
    <%}else{ %>
-   <alepo-core:submit class="update-button" languageKey="UPDATE" onclick="return OptionvalidateFields();" dependson="updateServiceOptions"/>
-   <input id="clone-button" class="save-button" type="button" value='<alepo-core:message key="CLONE" />' onclick="return cloneServiceOptions('<liferay-ui:message key="SERVICE_OPTION_CLONE" />','<%=cloneServiceOption%>');"/>	
-   <input id="cancel-button" type="button" class="cancel" dependson="cancel" value="<alepo-core:message key="Cancel" />" onClick="location.href='<%=backURL.toString()%>'"/>
+      <alepo-core:submit class="update-button" languageKey="UPDATE" onclick="return OptionvalidateFields();" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="updateServiceOptions"><alepo-core:message key="UPDATE" />
+      </alepo-core:submit>
+      <button id="clone-button" class="save-button" type="button" onclick="return cloneServiceOptions('<liferay-ui:message key="SERVICE_OPTION_CLONE" />','<%=cloneServiceOption%>');">
+          <i class="fa-solid fa-clone  btn-icon"></i> <alepo-core:message key="CLONE" />
+      </button>	
+      <button id="cancel-button" type="button" class="cancel" dependson="cancel" onClick="location.href='<%=backURL.toString()%>'">
+          <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="Cancel" />
+      </button>
    <%} %>
 </alepo-core:div>
