@@ -32,12 +32,34 @@ import javax.servlet.http.HttpSession;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The ProcessEmailAction class extends the GenericPortlet class to provide email
+ * processing functionalities within a portlet environment. It defines methods to handle
+ * various email related actions such as sending individual, bulk, and specific types of
+ * emails.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ProcessEmailAction extends GenericPortlet
 {
 
     private static Log _log = LogFactoryUtil.getLog(ProcessEmailAction.class);
 
 
+    /**
+     * Processes a specific type of email action request. This method is tailored to
+     * handle particular email actions that require dedicated processing logic.
+     *
+     * @param req The action request with specific email action details.
+     * @param url The portlet URL for response redirection after processing the action.
+     * @param entity The class of the entity associated with the specific email action.
+     * @throws Exception if there is an error in the processing of the specific email
+     *             action.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
@@ -67,6 +89,17 @@ public class ProcessEmailAction extends GenericPortlet
     }
 
 
+    /**
+     * Processes individual email actions from a bulk request. This method iterates over
+     * each entity in a bulk request and triggers the email sending process for each one.
+     *
+     * @param req The action request containing individual email information.
+     * @param url The portlet URL for response redirection after processing each email.
+     * @param entity The class of the entity for which the individual email is processed.
+     * @throws Exception if there is an error during the processing of individual emails.
+     *
+     * @AIGeneratedComment.
+     */
     private ActionResponseClass processIndividualBulkEmail(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
         String usersString = GetterUtil.getString(req.getParameter("userIndexes"));
@@ -86,10 +119,28 @@ public class ProcessEmailAction extends GenericPortlet
     }
 
 
+    /**
+     * Files a bulk email action request for later processing. This method is responsible
+     * for storing the request details to be processed at a later time.
+     *
+     * @param req The action request containing the email details to be filed.
+     * @param url The portlet URL for response redirection after filing the request.
+     * @param entity The class of the entity related to the bulk email.
+     * @throws Exception if there is an error while filing the email request.
+     *
+     * @AIGeneratedComment.
+     */
     private ActionResponseClass fileBulkEmail(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
         String emailTo = "";
         List<String> dataFileContent = null;
+        /**
+         * Initializes a TreeMap to store parameter names and values with case-insensitive
+         * ordering of keys. This map is used to handle the parameters of a request
+         * without considering the case of the parameter names.
+         *
+         * @AIGeneratedComment.
+         */
         Map<String, String[]> parameterMap = new TreeMap<String, String[]>(String.CASE_INSENSITIVE_ORDER);
         parameterMap.putAll(req.getParameterMap());
         logger.debug("Data File Content : " + Arrays.asList(parameterMap.get("file")));
@@ -165,16 +216,25 @@ public class ProcessEmailAction extends GenericPortlet
     }
 
 
+    /**
+     * Processes a bulk email action request. This method handles the processing of email
+     * actions for a collection of entities. It constructs the necessary information and
+     * initiates the email sending process.
+     *
+     * @param req The action request containing the email information.
+     * @param url The portlet URL for response redirection after processing.
+     * @param entity The class of the entity for which the email is being processed.
+     * @throws Exception if there is an error during the email processing.
+     *
+     * @AIGeneratedComment.
+     */
     private ActionResponseClass processBulkEmail(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
-        HttpSession session= PortalUtil.getHttpServletRequest(req).getSession();
+        HttpSession session = PortalUtil.getHttpServletRequest(req).getSession();
         String propertyFile = System.getProperty("catalina.base") + File.separator + "webapps" + File.separator + req.getContextPath()
                 + File.separator + "WEB-INF" + File.separator + "sql" + File.separator + "vanilla-module.properties";
         String type = GetterUtil.getString(req.getParameter("type"));
         String eventType = req.getParameter("eventType");
-        /*
-         * if ("csv-email-userindices".equals(type)) { } else
-         */
         if (!"email".equals(type))
         {
             User user = PortalUtil.getUser(req);

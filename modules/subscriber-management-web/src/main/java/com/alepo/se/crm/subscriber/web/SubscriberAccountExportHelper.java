@@ -40,27 +40,83 @@ import net.lingala.zip4j.model.ZipParameters;
 import net.lingala.zip4j.util.Zip4jConstants;
 
 
+/**
+ * The SubscriberAccountExportHelper class extends the SQLTableAjaxProcessor to assist in
+ * exporting subscriber account data. It provides functionality to process and export data
+ * based on SQL queries and the provided properties file.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class SubscriberAccountExportHelper extends SQLTableAjaxProcessor
 {
 
-    static String ASE_HOME = System.getProperty("catalina.base");
+    /**
+     * Static formatter for date and time used across the SubscriberAccountExportHelper
+     * class. The format is set to 'ddMMyyyy_HHmmssSSS' which includes the day, month,
+     * year, hour, minute, second, and milliseconds.
+     *
+     * @AIGeneratedComment.
+     */
     static SimpleDateFormat format = new SimpleDateFormat("ddMMyyyy_HHmmssSSS");
+    static String ASE_HOME = System.getProperty("catalina.base");
 
 
+    /**
+     * Constructs a new SubscriberAccountExportHelper with the specified properties file.
+     * This constructor loads the properties from the given file and initializes the
+     * helper accordingly.
+     *
+     * @param propertyFile The path to the properties file to load.
+     * @throws Exception If there is an error reading from the properties file or
+     *             initializing the helper.
+     *
+     * @AIGeneratedComment.
+     */
     protected SubscriberAccountExportHelper(String propertyFile) throws Exception
     {
         super();
     }
 
 
+    /**
+     * Constructs a new SubscriberAccountExportHelper with specified property file and
+     * block mode. This constructor initializes the helper with configuration settings and
+     * determines whether to operate in block mode based on the provided flag.
+     *
+     * @param propertyFile The name of the property file containing configuration
+     *            settings.
+     * @param blockMode A flag indicating whether to operate in block mode or not.
+     * @throws Exception if there is an error during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     protected SubscriberAccountExportHelper(String propertyFile, boolean blockMode) throws Exception
     {
         super();
     }
 
 
+    /**
+     * Processes an export request by generating a list of strings based on the query ID
+     * and request parameters. This method is responsible for handling the logic of data
+     * extraction for exports.
+     *
+     * @param request The HTTP request containing export parameters.
+     * @param queryId The identifier of the query to be executed for data export.
+     * @return A list of strings representing the exported data.
+     *
+     * @AIGeneratedComment.
+     */
     public List<String> processExportRequest(HttpServletRequest request, String queryId)
     {
+        /**
+         * Initializes a list to store return values from a method or process. This list
+         * is typically used to accumulate results that will be returned to the caller.
+         *
+         * @AIGeneratedComment.
+         */
         List<String> returnList = new ArrayList<String>();
         try
         {
@@ -76,6 +132,13 @@ public class SubscriberAccountExportHelper extends SQLTableAjaxProcessor
             for (Iterator iterator = exportData.iterator(); iterator.hasNext();)
             {
                 Object valueString = (Object) iterator.next();
+                /**
+                 * Initializes a list to handle issues related to commas in data entries.
+                 * This list may be used to store data elements that need special handling
+                 * for commas.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 List<String> forCommaIssue = new ArrayList<String>();
                 if (valueString.getClass().isArray())
                 {
@@ -111,6 +174,16 @@ public class SubscriberAccountExportHelper extends SQLTableAjaxProcessor
     }
 
 
+    /**
+     * Decrypts the given string value that corresponds to a specific column name. This
+     * method is used to decrypt data that was previously encrypted by the application.
+     *
+     * @param columnName The name of the column associated with the value to decrypt.
+     * @param stringValue The encrypted string to be decrypted.
+     * @return The decrypted string value.
+     *
+     * @AIGeneratedComment.
+     */
     private static String decryptValue(String columnName, String stringValue)
     {
         try
@@ -134,6 +207,15 @@ public class SubscriberAccountExportHelper extends SQLTableAjaxProcessor
     }
 
 
+    /**
+     * Encrypts the given column value using the application's encryption standards. This
+     * method is used to secure sensitive data before storing or transmitting it.
+     *
+     * @param columnValue The value of the column to be encrypted.
+     * @return The encrypted string.
+     *
+     * @AIGeneratedComment.
+     */
     private static String encryptValue(String columnValue)
     {
         try
@@ -148,6 +230,17 @@ public class SubscriberAccountExportHelper extends SQLTableAjaxProcessor
     }
 
 
+    /**
+     * Performs the export operation based on the parameters specified in the action
+     * request. This method handles the extraction of data, file creation, and returns the
+     * resulting export file.
+     *
+     * @param actionRequest The resource request containing export parameters.
+     * @return The file created as a result of the export operation.
+     * @throws AlepoCustomException if there is an error during the export process.
+     *
+     * @AIGeneratedComment.
+     */
     public static File performExportOperation(ResourceRequest actionRequest) throws AlepoCustomException
     {
         File file = new File(
@@ -183,6 +276,17 @@ public class SubscriberAccountExportHelper extends SQLTableAjaxProcessor
     }
 
 
+    /**
+     * Creates a password-protected ZIP file from the given export file. This method takes
+     * an export file and compresses it into a ZIP format with the specified password.
+     *
+     * @param exportFile The file to be zipped.
+     * @param password The password to protect the zip file.
+     * @return A JSONObject containing details about the created ZIP file.
+     * @throws AlepoCustomException if there is an error during the zip creation process.
+     *
+     * @AIGeneratedComment.
+     */
     public static JSONObject createZip(File exportFile, String password) throws AlepoCustomException
     {
         JSONObject additionalInfo = JSONFactoryUtil.createJSONObject();
@@ -211,6 +315,20 @@ public class SubscriberAccountExportHelper extends SQLTableAjaxProcessor
     }
 
 
+    /**
+     * Constructs advanced search criteria based on the request parameters and predefined
+     * columns. This method parses the request to extract filter conditions and combines
+     * them with the provided criteria.
+     *
+     * @param request The HTTP request containing filter parameters.
+     * @param columns The list of columns to be included in the search.
+     * @param criteria The base search criteria to be extended.
+     * @return A string representing the advanced search criteria.
+     * @throws AlepoCustomException if there is an error in constructing the search
+     *             criteria.
+     *
+     * @AIGeneratedComment.
+     */
     protected String getAdvancedSearchCriteria(HttpServletRequest request, List<String> columns, String criteria) throws AlepoCustomException
     {
         String resultCriteria = criteria;
@@ -265,6 +383,12 @@ public class SubscriberAccountExportHelper extends SQLTableAjaxProcessor
                         String[] orKeys = searchKeys.split(",");
                         if (orKeys.length > 0)
                         {
+                            /**
+                             * Initializes a StringBuilder with a starting parenthesis for
+                             * constructing phone number filter queries.
+                             *
+                             * @AIGeneratedComment.
+                             */
                             StringBuilder phoneFilter = new StringBuilder(" ( ");
                             for (int k = 0; k < orKeys.length; k++)
                             {

@@ -32,6 +32,15 @@ import javax.portlet.RenderResponse;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * Represents an action that revokes the End of Processing (EOP) status for a portlet.
+ * This class extends GenericPortlet and provides custom logic to handle the revocation of
+ * EOP status, typically triggered by user actions in the portlet's interface.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class RevokeEOPAction extends GenericPortlet
 {
 
@@ -40,11 +49,30 @@ public class RevokeEOPAction extends GenericPortlet
     public static final String operationFinalizeEOPName = "setForfinalizeSubscriberEOP";
 
 
+    /**
+     * Constructor for RevokeEOPAction. Initializes a new instance of the action
+     * responsible for revoking End of Processing (EOP) status.
+     *
+     * @AIGeneratedComment.
+     */
     public RevokeEOPAction()
     {
     }
 
 
+    /**
+     * Processes a specific action request and creates a response. This method handles
+     * custom business logic associated with an action request and typically updates the
+     * state of the portlet or stores information to a database.
+     *
+     * @param actionRequest The action request object containing the client's request
+     *            data.
+     * @param url The PortletURL to which the response is to be sent.
+     * @param entity The class of the entity involved in the processing.
+     * @throws Exception if a general error occurs during the action processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception
     {
@@ -69,6 +97,20 @@ public class RevokeEOPAction extends GenericPortlet
     }
 
 
+    /**
+     * Renders a specific portion of the Portlet in response to a render request. This
+     * method is called by the portlet container to allow the portlet to generate the
+     * content corresponding to a render request. This is where the portlet's view is
+     * generated.
+     *
+     * @param renderRequest The render request object representing the client's request.
+     * @param renderResponse The render response object representing the portlet's
+     *            response.
+     * @throws IOException if an input or output error occurs while rendering.
+     * @throws PortletException if the portlet cannot fulfill the rendering request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws IOException, PortletException
     {
