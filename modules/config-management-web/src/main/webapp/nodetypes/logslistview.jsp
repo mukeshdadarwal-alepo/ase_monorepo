@@ -9,7 +9,7 @@ addLog.setParameter("mvcPath", "/nodetypes/addlog.jsp");
 %>
 <script>
 function addPopup(){
-	modalPopup('ADD_LOGFILE', '<%=addLog.toString()%>', 500,350);
+	modalPopup('<liferay-ui:message key="ADD_LOGFILE"/>', '<%=addLog.toString()%>', 500,320);
 }
 function onSuccessExecute(data){
 	oTableLogsList.draw(true);
