@@ -9,9 +9,9 @@ import com.alepo.se.administrator.model.ActionLog;
 import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.notification.processor.SchedulerAjaxProcessor;
 import com.alepo.se.notification.processors.factory.CustomScheduleEventProcessor;
 import com.alepo.se.notification.processors.factory.NotificationSchedulerFactory;
-import com.alepo.se.notification.utils.SchedulerAjaxProcessor;
 import com.alepo.se.workflow.audit.AuditTrailHelper;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
@@ -64,6 +64,7 @@ public class ScheduledEventPortlet extends GenericPortlet
      * @see com.alepo.action.GenericAction#processSpecific(javax.portlet.ActionRequest,
      * javax.portlet.PortletURL, java.lang.Class)
      */
+    @SuppressWarnings("deprecation")
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
         String cmd = GetterUtil.getString(req.getParameter("CMD"));
@@ -122,6 +123,7 @@ public class ScheduledEventPortlet extends GenericPortlet
      * @return the action response class
      * @throws Exception the exception
      */
+    @SuppressWarnings("deprecation")
     public ActionResponseClass processSchedulePauseEvent(ActionRequest req, Class<?> entity) throws Exception
     {
         String jobName = GetterUtil.getString(req.getParameter("jobId"));
@@ -138,6 +140,7 @@ public class ScheduledEventPortlet extends GenericPortlet
      * @return the action response class
      * @throws Exception the exception
      */
+    @SuppressWarnings("deprecation")
     public ActionResponseClass processScheduleResumeEvent(ActionRequest req, Class<?> entity) throws Exception
     {
         String jobName = GetterUtil.getString(req.getParameter("jobId"));
@@ -154,6 +157,7 @@ public class ScheduledEventPortlet extends GenericPortlet
      * @return the action response class
      * @throws Exception the exception
      */
+    @SuppressWarnings("deprecation")
     public ActionResponseClass processExecuteNowEvent(ActionRequest req, Class<?> entity) throws Exception
     {
         String jobName = GetterUtil.getString(req.getParameter("jobId"));
@@ -245,7 +249,6 @@ public class ScheduledEventPortlet extends GenericPortlet
         try
         {
             HttpServletRequest request = PortalUtil.getHttpServletRequest(resourceRequest);
-            String cmd = GetterUtil.getString(request.getParameter("CMD"));
             SchedulerAjaxProcessor processor = SchedulerAjaxProcessor.getInstance();
             pw.print(processor.processRequest(request));
         }
@@ -268,6 +271,7 @@ public class ScheduledEventPortlet extends GenericPortlet
      * @throws ParseException the parse exception
      * @throws AlepoCustomException the alepo custom exception
      */
+    @SuppressWarnings("deprecation")
     private ActionResponseClass buildAndValidateExpression(ActionRequest req) throws ParseException, AlepoCustomException
     {
         String cronExpression = GetterUtil.getString(req.getParameter("cronExpression"));

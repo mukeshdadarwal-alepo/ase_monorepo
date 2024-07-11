@@ -1,4 +1,4 @@
-<%@page import="com.alepo.se.notification.utils.SchedulerAjaxProcessor"%>
+<%@page import="com.alepo.se.notification.processor.SchedulerAjaxProcessor"%>
 <%@ include file="../init.jsp"%>
 <%
     //added ajax specific code
