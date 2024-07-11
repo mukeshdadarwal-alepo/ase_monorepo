@@ -206,8 +206,6 @@
 						<label>
 							<alepo-core:message key="NOTIFICATIONS" />
 						</label>
-					</alepo-core:div>
-					<alepo-core:div align="left" class="row">
 						<alepo-core:check id="notificationEnabled" name="notificationEnabled" onclick="showHideNotifPeriodFields()" checked="<%=notifEnabled%>"  />
 					</alepo-core:div>
 				</alepo-core:div>
@@ -224,8 +222,9 @@
 						</label>
 					</alepo-core:div>
 				
-					<alepo-core:div class="row"> <alepo-core:input  type="text" name="notificationPeriod" id="notificationPeriod" class="number w-50" value="<%=customerPasswordPolicy.getNotificationPeriod()%>" />
-					<select name="notificationPeriodUnit" id="notificationPeriodUnit" class="w-25">
+					<alepo-core:div class="row"><alepo-core:div class="col-md-6 px-0"><alepo-core:input  type="text" name="notificationPeriod" id="notificationPeriod" class="number" value="<%=customerPasswordPolicy.getNotificationPeriod()%>" /></alepo-core:div>
+					<alepo-core:div class="col-md-6 pl-0 pr-4">
+					<select name="notificationPeriodUnit" id="notificationPeriodUnit">
 					<%
 						for(Integer opts:notificationPeriodUnitsMap.keySet()){ 
 							String selected = "";
@@ -236,6 +235,7 @@
 					<option <%=selected %> value="<%=opts%>"><%=notificationPeriodUnitsMap.get(opts)%></option>
 					<%} %>
 					</select>
+					</alepo-core:div>
 					</alepo-core:div>
 				</alepo-core:div>
 			</div>
