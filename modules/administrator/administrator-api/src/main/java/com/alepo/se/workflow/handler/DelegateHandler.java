@@ -800,7 +800,7 @@ public class DelegateHandler implements DelegateHandlerService
         UserThreadObject userThreadObject = null;
         try
         {
-            UserThreadObject userThreadObject = UserObjectThreadLocal.getObject();
+            userThreadObject = UserObjectThreadLocal.getObject();
             if (userThreadObject != null)
             {
                 user = userThreadObject.getUser();
