@@ -146,7 +146,7 @@
 								<alepo-core:div class="row" >
 											<c:choose>
 												<c:when test="${recordId == 0}">
-													<alepo-core:select name="allowedTransfer"  multiple="multiple" class="mulsel-ht">
+													<alepo-core:select name="allowedTransfer"  multiple="multiple" class="mulsel-ht-70">
 															<option value="0"><%=pcrfDataBank%></option>
 														<c:forEach items="${activeBanksList}" var="bankTypes">
 															<option value="${bankTypes.bankTypeIndex}">${bankTypes.bankName}</option>
@@ -154,7 +154,7 @@
 													</alepo-core:select>
 												</c:when>
 												<c:otherwise>
-													<alepo-core:select name="allowedTransfer"  multiple="multiple" class="mulsel-ht">
+													<alepo-core:select name="allowedTransfer"  multiple="multiple" class="mulsel-ht-70">
 													<%	String allowedTransfer = creditTransferPolicy.getAllowedTransfer();
 													List banksList = null;
 													if(allowedTransfer != null){
