@@ -84,7 +84,7 @@
 			</div>
 			<div class="row">
 				<% if(record.getRecId()==0) {%>
-				<select name="<portlet:namespace/>type" class="required">					
+				<select name="<portlet:namespace/>type" class="w-100 mr-3 required">
 					<option value="java" <% if(record.getOperationType().equals("java")){ %>selected<%} %>>Java Bean Shell</option>
 					<option value="shell" <% if(record.getOperationType().equals("shell")){ %>selected<%} %>>Shell Script</option>
 				</select>
