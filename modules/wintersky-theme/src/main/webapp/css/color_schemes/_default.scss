@@ -87,7 +87,6 @@ body {
   border-color: var(--alepo-color500);
   background: linear-gradient(var(--alepo-color500), var(--alepo-color600));
   box-shadow: 0px 3px 6px var(--alepo-color100);
-  border-radius: 15px;
 }
 
 .aleposewrapper .actions .btn-primary:not(.alert-btn):not(.dropdown-item),
@@ -1548,6 +1547,7 @@ input.dateTime  {
     color: var(--alepo-color1000) !important;
     padding-bottom: 20px !important;
     padding-top: 20px !important;
+    border-top-left-radius: 15px;
 }
 .moon .aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link {
     background-color: var(--alepo-dark700) !important;
@@ -1754,7 +1754,7 @@ table.dataTable tbody th, table.dataTable tbody td {
 }
 
 table.dataTable thead th, table.dataTable thead td {
-    padding: 12px 14px !important;
+    padding: 12px 10px !important;
 }
 
 .navbar-nav .nav-link {
@@ -2103,10 +2103,6 @@ table.dataTable.row-border tbody th, table.dataTable.row-border tbody td, table.
      background-color: var(--alepo-dark800) !important;
  }
 
- .moon .close {
-           color: var(--alepo-color1000) !important;
- }
-
  .moon select.valid,.moon input.valid,.moon textarea.valid,.moon input[type="file"].valid {
     background-color: transparent;
  }
@@ -2149,8 +2145,12 @@ table.dataTable.no-footer {
 }
 
 .moon .ui-dialog-titlebar.ui-corner-all.ui-widget-header.ui-helper-clearfix.ui-draggable-handle {
-    border-bottom: 1px solid var(--alepo-dark100) !important;
-    background: var(--alepo-dark200) !important;
+    border-bottom: 1px solid var(--alepo-dark900) !important;
+    background: var(--alepo-dark700) !important;
+}
+
+.moon .multiSelectOptions LABEL.checked {
+    background: var(--alepo-dark950) !important;
 }
 
 .moon .ui-widget-header {
@@ -2162,33 +2162,31 @@ table.dataTable.no-footer {
 }
 
 .moon .ui-dialog .ui-dialog-content {
-   background: var(--alepo-dark300) !important;
+   background: var(--alepo-dark700) !important;
 }
 
 .moon .ui-widget-content {
-  border-bottom-right-radius: 15px;
-  border-bottom-left-radius: 15px;
-  border: 1px solid var(--alepo-dark100) !important;
+  border: 1px solid var(--alepo-dark700) !important;
   background-color: var(--alepo-dark700) !important;
   color: var(--alepo-color1000) !important;
 }
 
 .moon .preferences-dialog .row:nth-child(even) {
-  background-color: var(--alepo-dark300) !important;
+  background-color: var(--alepo-dark700) !important;
 }
 
 .moon .preferences-header {
   background-color: var(--alepo-dark600) !important;
 }
 .moon .preferences-container {
-  border: 1px solid var(--alepo-dark100) !important;
+  border: 1px solid var(--alepo-dark700) !important;
 }
 
 .moon .preferences-dialog .row {
   border-bottom: 1px solid var(--alepo-dark100) !important;
 }
 .moon .ui-state-default,.moon .ui-widget-content .ui-state-default,.moon .ui-widget-header .ui-state-default,.moon .ui-button,.moon html .ui-button.ui-state-disabled:hover,.moon html .ui-button.ui-state-disabled:active {
-  background: var(--alepo-dark200) !important;
+  background: var(--alepo-dark700) !important;
 }
 
 .moon .ui-state-default,.moon .ui-widget-content .ui-state-default,.moon .ui-widget-header .ui-state-default,.moon .ui-button,.moon html .ui-button.ui-state-disabled:hover,.moon html .ui-button.ui-state-disabled:active {
@@ -2463,12 +2461,17 @@ table.dataTable.no-footer {
 }
 
 .dataTables_wrapper .dataTables_processing {
-   left: 50% !important;
-   color: var(--alepo-color0) !important;
-}
-
-.dataTables_wrapper .dataTables_processing {
-    color: var(--alepo-color0) !important;
+    left: 50% !important;
+    color: var(--alepo-color1000) !important;
+    .moon & {
+            color: var(--alepo-color0) !important;
+            background: -webkit-gradient(linear, left top, right top, color-stop(0%, rgba(30, 30, 30, 0)), color-stop(25%, rgba(30, 30, 30, 0.9)), color-stop(75%, rgba(30, 30, 30, 0.9)), color-stop(100%, rgba(30, 30, 30, 0))) !important;
+            background: -webkit-linear-gradient(left, rgba(30, 30, 30, 0) 0%, rgba(30, 30, 30, 0.9) 25%, rgba(30, 30, 30, 0.9) 75%, rgba(30, 30, 30, 0) 100%) !important;
+            background: -moz-linear-gradient(left, rgba(30, 30, 30, 0) 0%, rgba(30, 30, 30, 0.9) 25%, rgba(30, 30, 30, 0.9) 75%, rgba(30, 30, 30, 0) 100%) !important;
+            background: -ms-linear-gradient(left, rgba(30, 30, 30, 0) 0%, rgba(30, 30, 30, 0.9) 25%, rgba(30, 30, 30, 0.9) 75%, rgba(30, 30, 30, 0) 100%) !important;
+            background: -o-linear-gradient(left, rgba(30, 30, 30, 0) 0%, rgba(30, 30, 30, 0.9) 25%, rgba(30, 30, 30, 0.9) 75%, rgba(30, 30, 30, 0) 100%) !important;
+            background: linear-gradient(to right, rgba(30, 30, 30, 0) 0%, rgba(30, 30, 30, 0.9) 25%, rgba(30, 30, 30, 0.9) 75%, rgba(30, 30, 30, 0) 100%) !important;
+    }
 }
 
 .moon .customer360card > .customer-card-header {
@@ -3339,8 +3342,10 @@ span.cke_skin_kama {
 }
 
 .dataTables_paginate.paging_numbers.btn-group.btn-group-toggle > span > a:only-child {
-  border-top-right-radius: 8px;
-  border-bottom-right-radius: 8px;
+  border-top-right-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
+    border-top-left-radius: 8px !important;
+    border-bottom-left-radius: 8px !important;
 }
 
 .buttons-colvis{
@@ -3782,6 +3787,63 @@ border-bottom: none !important;
 }
 .moon a.cke_button:hover,.moon a.cke_button:active{
     background-color: var(--alepo-dark800) !important;
+}
+
+.moon .CodeMirror {
+    border: 1px solid var(--alepo-dark800);
+    background: var(--alepo-dark800);
+}
+
+.moon .CodeMirror-gutter {
+    background-color: var(--alepo-dark900);
+    border-right: 1px solid var(--alepo-dark900);
+
+}
+
+.moon .cm-s-neat span.cm-keyword {
+    color: var(--alepo-color1000);
+}
+
+.moon .cm-s-neat span.cm-variable {
+    color: var(--alepo-gray-dark-text);
+}
+
+.cm-s-neat span.cm-string {
+    color: var(--alepo-color500);
+}
+.dataTables_paginate.paging_numbers.btn-group.btn-group-toggle > span > a:last-child {
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+table.dataTable thead .sorting {
+    border-right: 20px solid var(--alepo-gray-thead);
+    .moon & {
+         border-right: 20px solid var(--alepo-dark600);
+    }
+}
+
+.moon .bg-gray100Color{
+    background-color: var(--alepo-dark700) !important;
+}
+
+.moon .ui-widget.ui-widget-content {
+    border: 1px solid var(--alepo-dark900) !important;
+}
+
+.moon .ui-dialog-buttonpane.ui-widget-content {
+    border: 1px solid var(--alepo-dark900);
+}
+
+[type=checkbox] {
+    accent-color: var(--alepo-color500);
+}
+
+.has-success .form-control {
+    color: var(--alepo-color1000);
+    border-color: var(--alepo-nav200);
 }
 button.btn.btn-outline-secondary.ui-button.ui-corner-all.ui-widget
 {
