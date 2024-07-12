@@ -8,6 +8,7 @@ import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -19,6 +20,7 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.Iterator;
 import java.util.List;
 
 import javax.portlet.ActionRequest;
@@ -43,6 +45,9 @@ public class AuditTrailHelper
     public static final int UPDATE = 2;
     public static final int DELETE = 3;
     static Log logger = LogFactoryUtil.getLog(AuditTrailHelper.class);
+    private static String[] KEYS = {"cachedModel", "columnBitmask", "entityCacheEnabled", "escapedModel", "finderCacheEnabled", "modelClass",
+            "modelClassName", "new", "primaryKeyObj", "encryptedPassword"};
+    private static List<String> KEY_CONSTANT_LIST = Arrays.asList(KEYS);
     /**
      * The singleton instance of the AuditTrailHelper class, initialized on class loading.
      * This instance is used to provide a global point of access to the AuditTrailHelper
@@ -414,5 +419,75 @@ public class AuditTrailHelper
     public static List<String> getSkipTableList()
     {
         return skipTableList;
+    }
+
+
+    /**
+     * Serializes the action log data into a JSON formatted string. This method takes an
+     * object that contains action log data and converts it into a JSON string for logging
+     * or further processing.
+     *
+     * @param obj The object containing the action log data.
+     * @return A JSON formatted string representing the action log data.
+     *
+     * @AIGeneratedComment.
+     */
+    public static String getActionLogDataAsJSONStringFormat(Object obj)
+    {
+        try
+        {
+            return getEntityJSONObject(obj).toJSONString();
+        }
+        catch (Exception e)
+        {
+            return String.valueOf(obj);
+        }
+    }
+
+
+    /**
+     * Converts an entity object to a JSONObject. This method serializes the provided
+     * entity object into a JSON representation to facilitate data manipulation and
+     * storage.
+     *
+     * @param entityObject The entity object to be converted.
+     * @return A JSONObject representing the entity object.
+     *
+     * @AIGeneratedComment.
+     */
+    public static JSONObject getEntityJSONObject(Object entityObject)
+    {
+        JSONObject object = JSONFactoryUtil.createJSONObject();
+        try
+        {
+            String jsonObjtoString = entityObject.toString();
+            String jsonSubString = jsonObjtoString.substring(1, jsonObjtoString.length() - 1);
+            String[] keyValuePairs = jsonSubString.split(",(?=[^,]+=)");
+            JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+            for (String pair : keyValuePairs)
+            {
+                String[] entry = pair.split("=");
+                if (entry.length >= 2)
+                {
+                    String key = entry[0].trim();
+                    String value = entry[1].trim();
+                    jsonObject.put(key, value);
+                }
+            }
+            Iterator<String> iterator = jsonObject.keys();
+            while (iterator.hasNext())
+            {
+                String key = iterator.next();
+                if (!KEY_CONSTANT_LIST.contains(key) && !StringUtils.startsWith(key, "original"))
+                {
+                    object.put(key, jsonObject.get(key));
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error("Error occurred: " + e.getMessage());
+        }
+        return object;
     }
 }

@@ -19,6 +19,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.logger.PerformanceLogger;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.annotations.Loggable;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
@@ -796,17 +797,29 @@ public class DelegateHandler implements DelegateHandlerService
     private void addUserInContext(DelegateContext ctx) throws PortalException, SystemException
     {
         User user = null;
-        if (UserObjectThreadLocal.getObject() != null)
+        UserThreadObject userThreadObject = null;
+        try
         {
-            user = UserObjectThreadLocal.getObject().getUser();
+            userThreadObject = UserObjectThreadLocal.getObject();
+            if (userThreadObject != null)
+            {
+                user = userThreadObject.getUser();
+            }
+            else
+            {
+                user = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
+                UserObjectThreadLocal.setObject(new UserThreadObject(user));
+            }
+            ctx.setUser(user);
+            ctx.setPerformedBy(user.getUserId());
+            ctx.setSource(deriveSourceFromUser(user));
         }
-        else
+        finally
         {
-            user = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
+            UserObjectThreadLocal.setObject(null);
+            user = null;
+            userThreadObject = null;
         }
-        ctx.setUser(user);
-        ctx.setPerformedBy(user.getUserId());
-        ctx.setSource(deriveSourceFromUser(user));
     }
 
 
