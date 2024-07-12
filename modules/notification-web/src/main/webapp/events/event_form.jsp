@@ -227,7 +227,7 @@
 				<div class="row">
 					<label><span class="eventtypeLable"><liferay-ui:message key="EVENTTYPE"/></span> <font color="red">*</font></label>
 				</div>
-				<div class="row">
+				<div class="row w100">
 					<select name="<portlet:namespace/>eventtype" id="eventtype" style="width: 92% !important;">
 					<%
 						List<EventType> list =EventTypeLocalServiceUtil.getEventTypes(0, EventTypeLocalServiceUtil.getEventTypesCount());
@@ -245,18 +245,17 @@
 		{
 		%>
 			<div class="col-md-6 pb-2" id="isUpdatableByCustomer" style="display:none;" >
-				<div class="row">
+				<div class="row pt-4">
 					<alepo-core:check name="isUpdatableByCustomer" checked="false"/>&nbsp;<b class="isUpdatableByCustomerLable"><liferay-ui:message key="UPDATABALE_AT_CUSTOMER_LEVEL"/></b> 
 					<liferay-ui:icon-help message="Selecting this will give control to user for enabling/disabling this notification from front end (Selfcare, Customer 360)" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" id="displayName" style="display:none;" >
 				<div class="row">
-					<label><span class="displayNameLable"><liferay-ui:message key="DISPLAY_NAME"/></span> <font color="red">*</font></label>
+					<label><span class="displayNameLable"><liferay-ui:message key="DISPLAY_NAME"/></span> <font color="red">*</font></label><liferay-ui:icon-help message="Name entered here will be displayed on customer facing channels (Customer 360, Selfcare)" />
 				</div>
-				<div class="row">
+				<div class="row w100">
 					<input type="text" class="required" maxchars="20" name="<portlet:namespace/>displayName">
-					<liferay-ui:icon-help message="Name entered here will be displayed on customer facing channels (Customer 360, Selfcare)" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" id="eventCategoryRow" style="display:none;" >
@@ -283,7 +282,7 @@
 				<div class="row">
 					<label><span class="fromLable"><liferay-ui:message key="FROM"/></span></label>
 				</div>
-				<div class="row">
+				<div class="row w100">
 					<input type="text" id="fromText" class="email" name="<portlet:namespace/>sentfrom">
 				</div>
 			</div>
@@ -295,14 +294,14 @@
 					<input type="text" id="subjectText" name="<portlet:namespace/>subject">
 				</div>
 			</div>
-			<div class="col-md-12 pb-2" id="contentsField" >
-				<div class="row">
-					<label><span class="contentsLable"><liferay-ui:message key="CONTENTS"/></span></label>
-				</div>
-				<div class="row mr-4">
-					<textarea name="<portlet:namespace/>contents" id="contents" class=""   cols="50" rows="5" ></textarea>
-				</div>
+		</div>
+		<div class="px-0" id="contentsField">	
+			<div class="row pl-4" >
+				<label><span class="contentsLable"><liferay-ui:message key="CONTENTS"/></span></label>
 			</div>
+		</div>
+		<div class="row pl-4">
+			<textarea name="<portlet:namespace/>contents" id="contents" class=""   cols="50" rows="5" ></textarea>
 		</div>
 		<fieldset class="fieldsetbox">
 		<legend>
@@ -471,11 +470,14 @@ function updateData(id){
 
 <style>
 #contents_parent, #contents_tbl{
-	width: 100% !important;
+	width: 96% !important;
 }
 .codemirrdialog{
 	border:#ddd 1px solid;
 	background:#FFF;
 	max-height: 300px;
+}
+.fieldsetbox{
+	width:93% !important;
 }
 </style>
