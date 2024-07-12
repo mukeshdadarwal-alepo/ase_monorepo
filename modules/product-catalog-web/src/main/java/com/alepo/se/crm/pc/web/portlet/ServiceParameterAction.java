@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.pc.web.portlet;
 
 import com.alepo.se.administrator.portlet.GenericPortlet;
@@ -36,8 +33,17 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class ServiceParameterAction processes the service parameter action request and
- * returns the service parameter list.
+ * The ServiceParameterAction class extends the GenericPortlet class to provide custom
+ * action handling for service parameters within a portlet.
+ *
+ * This class is designed to interpret and process service parameters passed in portlet
+ * requests, facilitating the creation of dynamic and responsive portlet applications. It
+ * typically contains methods for handling specific actions, rendering responses, and
+ * managing state transitions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ServiceParameterAction extends GenericPortlet
 {
@@ -46,12 +52,21 @@ public class ServiceParameterAction extends GenericPortlet
             "RATE1", "RATE2", "RATE3");
 
 
-    /*
-     * Processes the specific action request.
-     * 
-     * @see
-     * com.alepo.se.administrator.portlet.GenericPortlet#processSpecific(ActionRequest,
-     * PortletURL, Class)
+    /**
+     * Processes the specific action request and generates a response. This method is
+     * responsible for handling custom business logic associated with the action phase of
+     * a portlet lifecycle. It may alter the state of the entity or interact with other
+     * systems based on the action request data.
+     *
+     * @param actionRequest The action request containing form submission or other data
+     *            from the client.
+     * @param url The PortletURL to which the client may be redirected after processing.
+     * @param entity The class of the entity that is being processed.
+     * @return An instance of ActionResponseClass representing the result of the action
+     *         processing.
+     * @throws Exception if any error occurs during the processing of the action request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception
@@ -101,6 +116,18 @@ public class ServiceParameterAction extends GenericPortlet
     }
 
 
+    /**
+     * Renders a specific part of the portlet view based on the given render request and
+     * response. This method should handle the rendering logic for a specific scenario or
+     * portlet mode.
+     *
+     * @param renderRequest The render request containing the client's request
+     *            information.
+     * @param renderResponse The render response object to assist in sending a response to
+     *            the client.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse)
     {
@@ -110,6 +137,14 @@ public class ServiceParameterAction extends GenericPortlet
             long serviceOptionIndex = Long.parseLong(renderRequest.getParameter("serviceOptionIndex"));
             try
             {
+                /**
+                 * Initializes an empty list to store fee header column names.
+                 *
+                 * This list will be populated with the names of the columns related to
+                 * fees.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 List<String> feesHeaderColumns = new ArrayList<String>();
                 List<String[]> feesColumns = getFeesColumns(feesHeaderColumns, serviceOptionIndex);
                 String referenceTableName = getTableName(serviceOptionIndex);
@@ -131,6 +166,16 @@ public class ServiceParameterAction extends GenericPortlet
     }
 
 
+    /**
+     * Determines the table name associated with the given service option index.
+     *
+     * @param serviceOptionIndex The index of the service option to determine the table
+     *            name for.
+     * @return The table name associated with the service option index.
+     * @throws SystemException if there is an error accessing the system resources.
+     *
+     * @AIGeneratedComment.
+     */
     private String getTableName(long serviceOptionIndex) throws SystemException
     {
         // At-least one fee is configured for the service option
@@ -140,8 +185,29 @@ public class ServiceParameterAction extends GenericPortlet
     }
 
 
+    /**
+     * Retrieves a list of fee column arrays, each containing fee-related information for
+     * the specified service option index.
+     *
+     * @param additionalfeesHeaderColumns A list of additional fee header columns to be
+     *            included.
+     * @param serviceOptionIndex The index of the service option to get fee columns for.
+     * @return A list of fee column arrays with fee-related information.
+     * @throws SystemException if there is an error accessing the system resources.
+     * @throws PortalException if there is an error specific to the portal operations.
+     *
+     * @AIGeneratedComment.
+     */
     private List<String[]> getFeesColumns(List<String> additionalfeesHeaderColumns, long serviceOptionIndex) throws SystemException, PortalException
     {
+        /**
+         * Initializes an empty list to store arrays of fee column information.
+         *
+         * Each array in the list represents a set of fee-related data for a particular
+         * fee column.
+         *
+         * @AIGeneratedComment.
+         */
         List<String[]> feesColumns = new ArrayList<String[]>();
         ServiceOptionsFees periodFee = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeTypeGLCode(serviceOptionIndex,
                 FeesTypeGLCodeConstant.SERVICE_PERIOD_FEE);
@@ -168,11 +234,36 @@ public class ServiceParameterAction extends GenericPortlet
     }
 
 
+    /**
+     * Retrieves a map of tag names to their corresponding values based on the provided
+     * reference table name.
+     *
+     * @param referenceTableName The name of the reference table to get tags for.
+     * @return A map of tag names to their corresponding values.
+     * @throws SystemException if there is an error accessing the system resources.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, String> getTagsMap(String referenceTableName) throws SystemException
     {
+        /**
+         * Initializes an empty list to store groups of tags.
+         *
+         * This list will hold collections of tags that are logically grouped together.
+         *
+         * @AIGeneratedComment.
+         */
         List<String> tagsGroupList = new ArrayList<String>();
         String tagsQuery = "select CATEGORY from " + referenceTableName;
         tagsGroupList = (List) CustomQueryLocalServiceUtil.queryResultSet(tagsQuery, null, null, null);
+        /**
+         * Initializes a concurrent hash map to store unique tags with their corresponding
+         * values.
+         *
+         * This map allows for thread-safe operations when accessing and modifying tags.
+         *
+         * @AIGeneratedComment.
+         */
         Map<String, String> uniqueTags = new ConcurrentHashMap<String, String>();
         tagsGroupList.parallelStream().forEach(tags -> {
             for (String tag : tags.split(","))
@@ -184,6 +275,14 @@ public class ServiceParameterAction extends GenericPortlet
     }
 
 
+    /**
+     * Converts the ServiceOptionsFees object into an array of fee-related strings.
+     *
+     * @param Fee The ServiceOptionsFees object to be converted.
+     * @return An array of strings representing the fee information.
+     *
+     * @AIGeneratedComment.
+     */
     private String[] getFeeArray(ServiceOptionsFees Fee)
     {
         String[] feesArr = new String[2];
@@ -199,8 +298,24 @@ public class ServiceParameterAction extends GenericPortlet
     }
 
 
+    /**
+     * Retrieves a list of additional column names based on the provided reference table
+     * name.
+     *
+     * @param referenceTableName The name of the reference table to get additional columns
+     *            for.
+     * @return A list of additional column names associated with the reference table.
+     * @throws SystemException if there is an error accessing the system resources.
+     *
+     * @AIGeneratedComment.
+     */
     private List<String> getAdditionalColumns(String referenceTableName) throws SystemException
     {
+        /**
+         * Initializes an empty list to store additional column names.
+         *
+         * @AIGeneratedComment.
+         */
         List<String> additionalColumns = new ArrayList<String>();
         String columnsInfoQuery = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME ='" + referenceTableName + "'";
         List<Object> columnsMetaData = (List) CustomQueryLocalServiceUtil.queryResultSet(columnsInfoQuery, null, null, null);
