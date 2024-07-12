@@ -235,7 +235,7 @@
 		return true;
 	 } 	
 </script>
- <alepo-core:div class="card m-3">
+ <div <%	if (mode.equals("form")) { %> class="card m-3" <%}else if (mode.equals("edit")) { %>class=""<%}%>>
 <form id="alepo-products-fm" name="<portlet:namespace/>fm" action="<%=actionURL %>" method="POST">
 	<h4 class="alepo-card-header generic-text-color">
 	<%	if (mode.equals("form")) { %>
@@ -494,7 +494,7 @@
 	    }	%>
 		</alepo-core:div>
 </form>
-</alepo-core:div>
+</div>
 <style type="text/css">
 	.daysLabel{
 		padding-right:10px;

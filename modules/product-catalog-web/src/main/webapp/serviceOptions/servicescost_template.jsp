@@ -8,7 +8,7 @@
 	
 %>
 
-	<div style="background-color:#EFEFEF">
+	<div>
 		</br>
 		<% if(columns!=null){ %>
 			<b style="text-align:center"> <%= referencetable %></b>

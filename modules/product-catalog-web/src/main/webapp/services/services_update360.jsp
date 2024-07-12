@@ -34,7 +34,7 @@
 	}
 </script>
 <a href="javascript: ;;" style="float:right;" onclick=getBackUrl(); ><liferay-ui:message key="BACK" /></a>
-
+<alepo-core:div  class="card">
 	<alepo-core:div  id="alepo-liferay-tabs">
 		<liferay-ui:tabs names="GENERAL,SERVICE_PARAMETER,SERVICE_OPTION,"   refresh="false" >
 			<liferay-ui:section>
@@ -66,3 +66,4 @@
 			</liferay-ui:section>
 		</liferay-ui:tabs>
 	</alepo-core:div>
+</alepo-core:div>
