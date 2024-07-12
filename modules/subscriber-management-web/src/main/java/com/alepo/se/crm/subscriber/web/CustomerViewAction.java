@@ -51,14 +51,43 @@ import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The CustomerViewAction class is a portlet that provides the view logic for
+ * customer-related actions. It extends GenericPortlet, leveraging the portlet API for
+ * handling requests and responses.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class CustomerViewAction extends GenericPortlet
 {
 
+    /**
+     * A formatter for parsing and formatting dates in the admin-specific configuration
+     * format. This formatter combines both date and time patterns as specified in the
+     * configuration.
+     *
+     * @AIGeneratedComment.
+     */
     private static final SimpleDateFormat df = new SimpleDateFormat(ConfUtil.get("admin.date.format") + " " + ConfUtil.get("admin.time.format"));
     private static boolean isViewEnabled = GetterUtil
             .getBoolean(ConfUtil.getInstance().getKeyValue("ViewAllSubscriber", "ViewAllSubscriber", "Message.properties"));
 
 
+    /**
+     * Processes a specific action request for a given entity and constructs a response.
+     * This method handles custom logic associated with the action request, utilizing the
+     * provided URL and entity class to generate an appropriate response.
+     *
+     * @param actionRequest The action request to process.
+     * @param url The PortletURL to use in processing the request.
+     * @param entity The class of the entity related to the request.
+     * @return An instance of ActionResponseClass representing the processed response.
+     * @throws Exception if a general exception occurs during processing.
+     *
+     * @AIGeneratedComment.
+     */
     public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception
     {
         logger.trace("Opration name :" + actionRequest.getParameter(StringPoolExt.CMD));
@@ -84,6 +113,17 @@ public class CustomerViewAction extends GenericPortlet
     }
 
 
+    /**
+     * Retrieves banks associated with a subscriber's identifier and category from an
+     * action request. This method processes the action request to extract the
+     * subscriber's identifier and category and fetches the corresponding banks.
+     *
+     * @param actionRequest The action request containing the subscriber's identifier and
+     *            category.
+     * @return An instance of ActionResponseClass with the list of banks.
+     *
+     * @AIGeneratedComment.
+     */
     public ActionResponseClass getBanksBySubscriberIdentiferAndCategory(ActionRequest actionRequest)
     {
         ActionResponseClass actionResponseClass = new ActionResponseClass();
@@ -150,9 +190,24 @@ public class CustomerViewAction extends GenericPortlet
     }
 
 
+    /**
+     * Retrieves a map representation of a bank object. This method extracts properties
+     * from a BankInstances object and returns them as a map.
+     *
+     * @param obj The BankInstances object to convert to a map.
+     * @return A map containing the properties of the bank object.
+     * @throws PortalException if a portal-specific exception occurs.
+     * @throws SystemException if a system-level exception occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, String> getBankObject(BankInstances obj) throws PortalException, SystemException
     {
-        // form and banks object as per bank category
+        /**
+         * Initializes a HashMap to store bank object properties as key-value pairs.
+         *
+         * @AIGeneratedComment.
+         */
         Map<String, String> bankObject = new HashMap<String, String>();
         bankObject.put("bankName", obj.getBankName());
         bankObject.put("validityDate", obj.getValidityDateStringified());
@@ -170,6 +225,18 @@ public class CustomerViewAction extends GenericPortlet
     }
 
 
+    /**
+     * Handles the rendering of specific portlet components based on the render request.
+     * This method processes the render request and prepares the render response
+     * accordingly.
+     *
+     * @param renderRequest The render request with the necessary context for rendering.
+     * @param renderResponse The render response to be populated with rendering data.
+     * @throws IOException if an input or output exception occurs.
+     * @throws PortletException if a portlet processing error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws IOException, PortletException
     {
         String cmd = renderRequest.getParameter("CMD");
@@ -201,6 +268,11 @@ public class CustomerViewAction extends GenericPortlet
         {
             session.setAttribute("sessionRecId", recId, PortletSession.APPLICATION_SCOPE);
         }
+        /**
+         * Initializes a HashMap to store the recent view history as key-value pairs.
+         *
+         * @AIGeneratedComment.
+         */
         Map<String, String> recentViewMap = new HashMap<String, String>();
         if (session.getAttribute("recentViewMap", PortletSession.APPLICATION_SCOPE) == null)
         {
@@ -262,6 +334,17 @@ public class CustomerViewAction extends GenericPortlet
     }
 
 
+    /**
+     * Checks if the affiliate index provided is valid for the current user in the render
+     * request. This method validates the affiliate index against the user's affiliate
+     * data in the request.
+     *
+     * @param renderRequest The render request containing the user's data.
+     * @param usersAffiliateIndex The index of the affiliate to validate.
+     * @return True if the affiliate index is valid, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean checkIfValidAffiliate(RenderRequest renderRequest, int usersAffiliateIndex)
     {
         boolean validFlag = false;
@@ -292,6 +375,16 @@ public class CustomerViewAction extends GenericPortlet
     }
 
 
+    /**
+     * Retrieves service tokens associated with a plan from an action request. This method
+     * parses the action request to extract necessary information and processes it to
+     * obtain service tokens related to a plan.
+     *
+     * @param actionRequest The action request containing the plan details.
+     * @return An instance of ActionResponseClass containing the service tokens.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     public ActionResponseClass getServiceTokenFromPlan(ActionRequest actionRequest)
     {
@@ -303,9 +396,18 @@ public class CustomerViewAction extends GenericPortlet
         try
         {
             String planName = ParamUtil.getString(actionRequest, "planName");
+            /**
+             * Initializes an empty ArrayList to store tokens for processing.
+             *
+             * @AIGeneratedComment.
+             */
             List<String> tokenList = new ArrayList<>();
-            //
             String sqlRoleQuery = SqlQueriesUtil.getInstance().getQuery("PLANS.SERVICETOKENS");
+            /**
+             * Initializes an empty HashMap to hold filter clauses for a query.
+             *
+             * @AIGeneratedComment.
+             */
             Map<String, Object> filterClause = new HashMap<>();
             filterClause.put("planName", planName);
             tokenList = (List) CustomQueryLocalServiceUtil.queryResultSet(sqlRoleQuery, null, null, filterClause);

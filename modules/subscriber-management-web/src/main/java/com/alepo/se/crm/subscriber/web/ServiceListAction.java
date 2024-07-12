@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.web;
 
 import com.alepo.se.administrator.portlet.GenericPortlet;
@@ -26,18 +23,36 @@ import javax.portlet.RenderResponse;
 
 
 /**
- * The class ServiceListAction extends an action to get the list of service options and
- * render it on JSPs.
+ * Provides actions related to service listing in a customer view context.
+ *
+ * This class extends the CustomerViewAction and is responsible for handling requests
+ * related to services that a customer can view or interact with. It defines the logic for
+ * displaying and managing the list of services available to customers.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ServiceListAction extends CustomerViewAction
 {
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.administrator.portlet.GenericPortlet#processSpecific(ActionRequest,
-     * PortletURL, Class)
+    /**
+     * Processes a specific action request and generates an appropriate response.
+     *
+     * This method is designed to handle a particular action within the portlet. It
+     * processes the incoming request, performs the necessary business logic, and returns
+     * an object encapsulating the result. The method may throw a generic exception if any
+     * error occurs during the process.
+     *
+     * @param actionRequest The action request object containing the client's request
+     *            information.
+     * @param url The PortletURL to which the response should be directed.
+     * @param entity The class of the entity involved in the action.
+     * @return An instance of ActionResponseClass representing the result of the action
+     *         processing.
+     * @throws Exception if any error occurs during the processing of the action.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception
@@ -56,12 +71,22 @@ public class ServiceListAction extends CustomerViewAction
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.administrator.portlet.GenericPortlet#renderSpecific(ActionMapping,
-     * ActionForm, PortletConfig, RenderRequest, RenderResponse)
+    /**
+     * Renders a custom view for a specific part of the portlet.
+     *
+     * This method handles the rendering logic for a particular section of the portlet UI.
+     * It is responsible for preparing the necessary data and dispatching to the correct
+     * view template. Exceptions are thrown if there are issues with I/O or the portlet's
+     * state.
+     *
+     * @param renderRequest The render request object containing the client's request
+     *            information.
+     * @param renderResponse The render response object used to define the response
+     *            content.
+     * @throws IOException if there is an I/O error in rendering the view.
+     * @throws PortletException if a portlet processing error occurs.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws IOException, PortletException

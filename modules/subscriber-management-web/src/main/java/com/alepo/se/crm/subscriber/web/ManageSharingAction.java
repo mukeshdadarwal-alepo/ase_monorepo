@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.web;
 
 import com.alepo.se.administrator.portlet.GenericPortlet;
@@ -20,14 +17,33 @@ import javax.portlet.PortletURL;
 
 
 /**
- * @author alepo
+ * Manages sharing actions for portlet entities.
  *
+ * This class extends GenericPortlet and is responsible for handling the logic associated
+ * with sharing actions within a portlet context. It typically interacts with the
+ * underlying sharing mechanisms and provides a user interface for managing sharing
+ * permissions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ManageSharingAction extends GenericPortlet
 {
 
     /**
-     * 
+     * Processes a specific action request for an entity and generates a response. This
+     * method takes an action request, processes it according to the entity's business
+     * logic, and generates a URL for the response redirection.
+     *
+     * @param actionRequest The action request to be processed.
+     * @param url The PortletURL to which the response should be redirected.
+     * @param entity The class of the entity for which the action is being processed.
+     * @return An instance of ActionResponseClass containing the result of the action
+     *         processing.
+     * @throws Exception if there is an error during the processing of the action request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception

@@ -37,9 +37,31 @@ import javax.servlet.http.HttpServletResponse;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The ViewInvoiceAction class extends GenericPortlet to provide specific functionality
+ * for viewing invoices. It includes methods to handle rendering and serving resources
+ * related to invoice actions within a portlet environment.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ViewInvoiceAction extends GenericPortlet
 {
 
+    /**
+     * Handles AJAX requests sent to this portlet. This method processes the request,
+     * generates a response, and sends it back to the client.
+     *
+     * @param actionRequest The resource request object containing the client's request
+     *            information.
+     * @param actionResponse The resource response object used to send a response back to
+     *            the client.
+     * @throws IOException if an I/O error occurs during request processing.
+     * @throws PortletException if a portlet processing error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException, PortletException
     {
@@ -137,6 +159,13 @@ public class ViewInvoiceAction extends GenericPortlet
                         SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
                         String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
                         String vatPercentage = ConfUtil.getInstance().getKeyValue("Misc", "VatPercentage", "Message.properties");
+                        /**
+                         * Initializes a HashMap to store changes as key-value pairs. This
+                         * map is intended to capture modifications that need to be
+                         * persisted or processed.
+                         *
+                         * @AIGeneratedComment.
+                         */
                         Map<String, Object> changes = new HashMap<String, Object>();
                         String templateFileName = outputfilePath + File.separator + designFile;
                         outputfilePath = file.getParent() + File.separator;
