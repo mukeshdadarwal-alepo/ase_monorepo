@@ -29,6 +29,7 @@ import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -67,7 +68,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
     boolean _withoutWhereAllowed = false;
     private String _query;
     private static String IPSTRING = "[ip]";
-    private List<String> filterParameters = new ArrayList<>();
+    private List<String> filterParameters;
     /**
      * A static list of strings representing the range of serial numbers. This list is
      * used to define the starting and ending serial number fields that are commonly used
@@ -399,7 +400,6 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             logger_.error(" Error occurred while processing the request:" + th.getMessage());
             delegateResponse.setStatusKey(operation, BasicErrorCodes.KEY_UNABLE_TO_EXECUTE_QUERY, th.getMessage());
         }
-        filterParameters.clear();
         return delegateResponse;
     }
 
@@ -469,8 +469,8 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
     {
         // Execute the parameterized query with filters
         logger_.info("filterParameters: " + filterParameters.toString());
-        List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(resultQuery, filterParameters.toArray(new String[0]), null, null, startIndex,
-                maxCount);
+        List<Object> items = CustomQueryLocalServiceUtil.queryResultSetFromSecondaryDB(resultQuery, filterParameters.toArray(new String[0]), null,
+                null, startIndex, maxCount);
         return items;
     }
 
@@ -507,8 +507,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      */
     protected String appendWhereClause(String query, Map<String, String> inputMap) throws AlepoCustomException
     {
-        filterParameters.clear();
-        List<String> filterList = new ArrayList<>();
+        List<String> filterParametersList = new ArrayList<>();
         if (!_withoutWhereAllowed && (_requestMap == null || _requestMap.isEmpty()))
         {
             logger_.debug("no criteria to add to where clause");
@@ -540,7 +539,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                     if (columnCondition.equals("like"))
                     {
                         whereClause.append(" AND ").append(columnName).append(" like ?");
-                        filterList.add("%" + actualValue + "%");
+                        filterParametersList.add("%" + actualValue + "%");
                     }
                     else
                     {
@@ -566,7 +565,8 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                             }
                             whereClause.append(" AND ").append(columnName.replace("[d]", "")).append(" ")
                                     .append(AjaxHelper.getSQLOperator(columnCondition)).append(dateFunction);
-                            filterList.add(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT).format(AjaxHelper.convertStringToDate(actualValue)));
+                            filterParametersList
+                                    .add(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT).format(AjaxHelper.convertStringToDate(actualValue)));
                         }
                         else if (columnName.contains(IPSTRING))
                         {
@@ -574,7 +574,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                                     + CommonUtils.getInstance().convertIpIntoLong(actualValue));
                             whereClause.append(" AND ").append(columnName.replace(IPSTRING, "")).append(" ")
                                     .append(AjaxHelper.getSQLOperator(columnCondition)).append(" ?");
-                            filterList.add(String.valueOf(CommonUtils.getInstance().convertIpIntoLong(actualValue)));
+                            filterParametersList.add(String.valueOf(CommonUtils.getInstance().convertIpIntoLong(actualValue)));
                         }
                         else
                         {
@@ -603,7 +603,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                                     {
                                         whereClause.append(",");
                                     }
-                                    filterList.add(valuesList.get(i));
+                                    filterParametersList.add(valuesList.get(i));
                                 }
                                 whereClause.append(")");
                             }
@@ -612,13 +612,13 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                                 String modifiedvalue = "cast(? as int)";
                                 whereClause.append(" AND ").append(columnName).append(" ").append(AjaxHelper.getSQLOperator(columnCondition))
                                         .append(" ").append(modifiedvalue);
-                                filterList.add(actualValue);
+                                filterParametersList.add(actualValue);
                             }
                             else
                             {
                                 whereClause.append(" AND ").append(columnName).append(" ").append(AjaxHelper.getSQLOperator(columnCondition))
                                         .append(" ?");
-                                filterList.add(actualValue);
+                                filterParametersList.add(actualValue);
                             }
                         }
                     }
@@ -636,9 +636,20 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         }
         Pattern pattern = Pattern.compile("\\[WHERE_CLAUSE\\]");
         Matcher matcher = pattern.matcher(query);
-        while (matcher.find())
+        if (filterParameters != null)
         {
-            filterParameters.addAll(filterList);
+            filterParameters.clear();
+        }
+        if (matcher.results().count() > 1)
+        {
+            while (matcher.find())
+            {
+                filterParameters.addAll(filterParametersList);
+            }
+        }
+        else
+        {
+            this.filterParameters = filterParametersList;
         }
         return query.replaceAll("\\[WHERE_CLAUSE\\]", Matcher.quoteReplacement(whereClause.toString()));
     }
