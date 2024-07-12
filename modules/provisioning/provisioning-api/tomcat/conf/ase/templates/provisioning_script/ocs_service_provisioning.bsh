@@ -50,7 +50,7 @@ if(SERVICESTATE.equalsIgnoreCase("-1") && !SUBSCRIBERSTATE.equalsIgnoreCase("NOT
 	response.setStatusCode(0);
 	response.setStatusMessage("Provisioning Skipped as service is in PENDING state");
 }
-else if(("blockSubscriberService".equalsIgnoreCase(operationName)) || ("unblockSubscriberService".equalsIgnoreCase(operationName)) || ("ScheduledFreezeJob".equalsIgnoreCase(operationName)) || ("ScheduledUnfreezeJob".equalsIgnoreCase(operationName)) || ("cancelNotActivatedService".equalsIgnoreCase(operationName)))
+else if(("blockSubscriberService".equalsIgnoreCase(operationName)) || ("unblockSubscriberService".equalsIgnoreCase(operationName)) || ("cancelNotActivatedService".equalsIgnoreCase(operationName)))
 {
 	response.setStatusCode(0);
 	response.setStatusMessage("Provisioning is skipped for " + operationName+ " service operation");
