@@ -3845,3 +3845,18 @@ table.dataTable thead .sorting {
     color: var(--alepo-color1000);
     border-color: var(--alepo-nav200);
 }
+button.btn.btn-outline-secondary.ui-button.ui-corner-all.ui-widget
+{
+  border-radius:15px !important;
+}
+.btn.btn-outline-secondary:focus
+{
+ .btn-outline-icon
+{
+ color: var(--alepo-color0) !important;
+}
+}
+.crudform textarea
+{
+height: 34px;
+}
