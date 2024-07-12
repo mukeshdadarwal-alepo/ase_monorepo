@@ -544,7 +544,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
             }
             out.append("</div></div></div>");
         }
-        out.append("</div><br/><br/>");
+        out.append("</div><br/>");
         out.append("<div class=\"alepo-card-footer px-3 pt-3\">");
         out.append(String.format("<button type='submit' id='search-button' class='search-button' onclick='%s.draw(true);return false;'><i class=\"fa-solid fa-magnifying-glass btn-icon\"></i> " + getLanguageValue("SEARCH_BUTTON") + "</button>", tableIdentifier));
         out.append(
