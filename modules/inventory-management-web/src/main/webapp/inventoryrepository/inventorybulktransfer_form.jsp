@@ -117,7 +117,7 @@
 			{
 				var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
 				msgString+='</span>';
-				parent.showErrorAlert(('#oTableInventory-list', msgString);
+				parent.showErrorAlert('#oTableInventory-list', msgString);
 				parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 				$('.cancel').click();
 				parent.window.jQuery(".response").fadeOut(10000);
