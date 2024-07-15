@@ -98,14 +98,14 @@
 					<alepo-core:div class="row input-group">
 						<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
 							<c:set var="tierUnit" scope="request" value="${tieredTariff.tierUnit}"/>
-								<alepo-core:select name="tierUnit" id="tierUnit" class="w-100" >
+								<alepo-core:select name="tierUnit" id="tierUnit" class="w-100 append-right" >
 									<option value="">--Select--</option>
 									<c:forEach items="${unitTypesMap}" var="entryunitTypes">
 									<option value="${entryunitTypes.key}" <c:out value="${tierUnit == entryunitTypes.key?'selected':''}" />>${entryunitTypes.value}</option>
 									</c:forEach>
 								</alepo-core:select>
 						</alepo-core:div>
-							<input type="text" name="tier" value="${tier}" class="tier digits mr-3 required" size="9"/>
+							<input type="text" name="tier" value="${tier}" class="tier digits mr-3 prepend-left required" size="9"/>
 					</alepo-core:div>
 				</alepo-core:div>
 			</alepo-core:div>
