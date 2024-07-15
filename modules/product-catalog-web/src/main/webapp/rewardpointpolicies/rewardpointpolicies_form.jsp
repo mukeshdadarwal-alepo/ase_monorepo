@@ -41,6 +41,7 @@
 </script>
 <alepo-core:div class="card">
 <form id="alepo-RewardPointPolicy-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
+	<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="BONUSPOINTSBALANCES"/></h4>
 	<div class="alepo-card-body border-bottom card-border-color">
 	<alepo-core:div class="taglib-search-iterator">
 		<alepo-core:div class="col-md-6 pb-2" dependson="planIndex">
