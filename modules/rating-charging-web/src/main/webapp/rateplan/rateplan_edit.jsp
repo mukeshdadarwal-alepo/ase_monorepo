@@ -491,7 +491,7 @@
 				</alepo-core:div>
 			</alepo-core:div>
 			<div class="row px-4">
-			<fieldset style="width:96%">
+			<fieldset style="width:98%">
 				<legend>
 					<h4><alepo-core:message key="RATEPLAN_RESERVATIONQUOTAS"/></h4>
 				</legend>
@@ -502,7 +502,7 @@
 						</alepo-core:div>
 						<div class="row input-group">
 							<alepo-core:input type="text" name="quota" value="${convertedQuota}" id="quotaValue" maxchars="20" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" dependson="quota"/>
-							<div class="input-group-postpend wunit">
+							<div class="input-group-postpend wunit mr-2">
 								<alepo-core:select name="quotaUnit" id="quotaUnitId" class="quotaUnitUpdate  w-100">
 									<% if (serviceUnitType.equals("Time")) { %>
 										<option <%= (qunit == 0 ) ? "selected" : "" %> value="0">Hour </option>
