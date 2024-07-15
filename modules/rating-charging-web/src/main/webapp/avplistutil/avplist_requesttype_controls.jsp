@@ -1,8 +1,8 @@
 <div class="container-fluid">	
 <alepo-core:div class="row px-4 pt-6">
 	<alepo-core:div class="col-md-12 pb-2">
-		<alepo-core:div class="row" dependson="requestListSelect">
-				<select id="requestListSelect" style="width: 100%;">
+		<alepo-core:div class="row pb-2" dependson="requestListSelect">
+				<select id="requestListSelect">
 					<option value="equals">Equals</option>
 					<option value="notequals">Not Equals</option>
 					<option value="contains">Contains</option>
@@ -11,7 +11,7 @@
 
 		</alepo-core:div>
 		<alepo-core:div class="row" id="treecontent" dependson="requestListSelectValue">
-				<input type="text" size="35" id="requestListSelectValue" style="width: 100%">
+				<input type="text" size="35" id="requestListSelectValue">
 		</alepo-core:div>
 	</alepo-core:div>
 		

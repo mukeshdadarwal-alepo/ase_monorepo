@@ -41,18 +41,31 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class RateReferenceTableAction is used to process the action request on rate
- * reference table and display the response accordingly.
+ * The RateReferenceTableAction class extends the GenericCRUDPortlet to provide specific
+ * CRUD operations for rate reference tables. It encapsulates the logic required to
+ * create, read, update, and delete entries in rate reference tables, ensuring that all
+ * business rules and validations are enforced.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class RateReferenceTableAction extends GenericCRUDPortlet
 {
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.administrator.portlet.GenericCRUDPortlet#processCreate(javax.portlet.
-     * ActionRequest, java.lang.Class)
+    /**
+     * Processes a create operation for a given entity. This method handles the
+     * validation, persistence, and any additional business logic required to add a new
+     * entity to the system.
+     *
+     * @param req The ActionRequest containing the data for the new entity.
+     * @param entity The class of the entity to be created.
+     * @return An instance of ActionResponseClass containing the result of the create
+     *         operation.
+     * @throws AlepoCustomException if there is an error during the creation process or if
+     *             the entity fails validation.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public ActionResponseClass processCreate(ActionRequest req, Class<?> entity) throws AlepoCustomException
@@ -127,12 +140,19 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.administrator.portlet.GenericCRUDPortlet#processDelete(javax.portlet.
-     * ActionRequest, java.lang.Class)
+    /**
+     * Processes a delete operation for a given entity. It ensures that all relevant
+     * checks are performed and the entity is removed from the system if no constraints
+     * are violated.
+     *
+     * @param req The ActionRequest containing the details of the entity to be deleted.
+     * @param entity The class of the entity to be deleted.
+     * @return An instance of ActionResponseClass containing the result of the delete
+     *         operation.
+     * @throws AlepoCustomException if an error occurs during the delete process or if
+     *             deletion is not permitted.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
@@ -164,14 +184,18 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.administrator.portlet.GenericPortlet#serveResource(org.apache.struts.
-     * action.ActionMapping , org.apache.struts.action.ActionForm,
-     * javax.portlet.PortletConfig, javax.portlet.ResourceRequest,
-     * javax.portlet.ResourceResponse)
+    /**
+     * Handles AJAX calls and resource requests within the portlet, allowing for dynamic
+     * content updates without a full page refresh. It processes the request and generates
+     * the appropriate response.
+     *
+     * @param actionRequest The request object containing the resource data and
+     *            parameters.
+     * @param actionResponse The response object used to return data back to the client.
+     * @throws IOException if an input or output exception occurs.
+     * @throws PortletException if a portlet processing error occurs.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException, PortletException
@@ -210,11 +234,18 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
 
 
     /**
-     * Processes the unique check request.
+     * Processes a request to check for uniqueness constraints on a given entity. This
+     * method is typically called during create or update operations to ensure that entity
+     * attributes that are expected to be unique across the system do not have duplicate
+     * values.
      *
-     * @param req the req
-     * @param entity the entity
-     * @throws AlepoCustomException the alepo custom exception
+     * @param req The ActionRequest containing the data to be checked for uniqueness.
+     * @param entity The class of the entity being checked.
+     * @param entityImplObj The actual entity object to be checked for uniqueness.
+     * @throws AlepoCustomException if a uniqueness constraint is violated or if there is
+     *             an error during processing.
+     *
+     * @AIGeneratedComment.
      */
     public void processUniqueCheck(ActionRequest req, Class<?> entity, Object entityImplObj) throws AlepoCustomException
     {
@@ -252,10 +283,14 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
 
 
     /**
-     * Processes the unique check.
+     * Ensures that the operation being performed does not violate any unique constraints.
+     * The method throws an exception if the uniqueness check fails.
      *
-     * @param operationVO the operation vo
-     * @throws Exception the exception
+     * @param operationVO The object containing the details of the CRUD operation to be
+     *            checked.
+     * @throws Exception if a uniqueness constraint is violated.
+     *
+     * @AIGeneratedComment.
      */
     public void uniqueCheck(CRUDOperationVO operationVO) throws Exception
     {
