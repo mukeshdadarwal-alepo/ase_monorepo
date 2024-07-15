@@ -20,6 +20,7 @@ import com.liferay.portal.kernel.util.MimeTypesUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.WebKeys;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -52,6 +53,10 @@ public class QueryBuilderAction extends GenericCRUDPortlet
 {
 
     private static Log logger = LogFactoryUtil.getLog(QueryBuilderAction.class);
+    private static final String IMPORT_TEMPLATES = "ImportTemplates";
+	private static final int BUILD_QUERY = 0;
+	private static final int CUSTOM_QUERY = 1;
+	private static final int TXT_FORMAT = 1;
 
 
     @Override
@@ -96,84 +101,127 @@ public class QueryBuilderAction extends GenericCRUDPortlet
     }
 
 
-    public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws SystemException, Exception
-    {
-        String cmd = req.getParameter("CMD");
-        logger.debug("CMD in Process Specific : " + cmd);
-        Map<String, String[]> parameterMap = req.getParameterMap();
-        if (cmd != null)
-        {
-            if ("export".equals(cmd))
-            {
-                logger.debug("Parameter Map : " + req.getParameterMap() + PortalUtil.getPortletNamespace(PortalUtil.getPortletId(req)));
-                for (Map.Entry<String, String[]> entry : parameterMap.entrySet())
-                {
-                    logger.debug("Key : " + entry.getKey() + " Values : " + Arrays.toString(entry.getValue()));
-                }
-            }
-            else
-            {
-                try
-                {
-                    return super.processSpecific(req, url, entity);
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
-            }
-        }
-        String tableNames = StringUtils.join(parameterMap.get("tplTables"), ',');
-        String fileName = StringUtils.join(parameterMap.get("templateName"), ',');
-        String columnList = StringUtils.join(parameterMap.get("selectedFields"), ',');
-        String whereClause = StringUtils.join(parameterMap.get("whereClause"), ',');
-        // String fileLocation = ConfUtil.get("tpl.file.location");
-        String ASE_HOME = System.getProperty("catalina.base");
-        /*
-         * File fParent = new File(ASE_HOME); boolean flag = fParent.mkdirs();
-         */
-        SimpleDateFormat format = new SimpleDateFormat("ddMMyyyy_HHmmssSSS");
-        File f = new File(
-                ASE_HOME + File.separator + "Exportdata" + File.separator + fileName.replaceAll(",", "_") + "_" + format.format(new Date()) + ".csv");
-        logger.info("Exported File Location  : " + f.getAbsoluteFile());
-        boolean skipWrittingHeaders = GetterUtil.getBoolean(ConfUtil.get("tpl.file.skipheaders"));
-        if (!skipWrittingHeaders)
-        {
-            try
-            {
-                FileUtils.writeContents(f, TemplateHelper.parseDataContent(Arrays.asList(columnList), true, 1, "\n"), false);
-            }
-            catch (IOException e)
-            {
-                e.printStackTrace();
-            }
-        }
-        int count = 0;
-        List<String> resultValues = null;
-        Map<String, String[]> templteGenerator = null;
-        String templteGeneratorArray[] = null;
-        do
-        {
-            templteGenerator = TemplateContentGenerator.parseInsertableData(columnList,
-                    TemplateHelper.exportData(tableNames, columnList, whereClause, count, 1000));
-            templteGeneratorArray = templteGenerator.get("validDataValues");
-            resultValues = TemplateHelper.parseDataContent(Arrays.asList(templteGeneratorArray), true, 1, "\n");
-            count = count + resultValues.size();
-            FileUtils.writeContents(f, resultValues, true);
-        }
-        while (resultValues.size() == 1000);
-        JSONObject obj = JSONFactoryUtil.createJSONObject();
-        obj.put("fileName", f.getName());
-        //
-        ThemeDisplay themeDisplay = (ThemeDisplay) req.getAttribute(WebKeys.THEME_DISPLAY);
-        PortletURL downloadResourceURL = PortletURLFactoryUtil.create(req, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(),
-                PortletRequest.RESOURCE_PHASE, Copy.NONE);
-        downloadResourceURL.setParameter("downloadRequest", "downloadRequest");
-        downloadResourceURL.setParameter("fileName", f.getName());
-        return new ActionResponseClass(0,
-                count + " Records Exported Successfully <a id='fileToDownload' href='" + downloadResourceURL + "' >(Download File)</a>", obj);
-    }
+	public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity)
+			throws SystemException, Exception {
+		String cmd = req.getParameter("CMD");
+		logger.debug("CMD in Process Specific : " + cmd);
+		Map<String, String[]> parameterMap = req.getParameterMap();
+		if (cmd != null) {
+			if ("export".equals(cmd)) {
+				logger.debug("Parameter Map : " + req.getParameterMap()
+						+ PortalUtil.getPortletNamespace(PortalUtil.getPortletId(req)));
+				for (Map.Entry<String, String[]> entry : parameterMap.entrySet()) {
+					logger.debug("Key : " + entry.getKey() + " Values : " + Arrays.toString(entry.getValue()));
+				}
+			} else {
+				try {
+					return super.processSpecific(req, url, entity);
+				} catch (Exception e) {
+					logger.error("Error occurred: "+ e.getMessage());
+				}
+			}
+		}
+		int outputFormat = Integer.parseInt(ParamUtil.getString(req, "outputFormat"));
+		int queryType = Integer.parseInt(ParamUtil.getString(req, "queryType"));
+		String queryId = ParamUtil.getString(req, "queryId");
 
+		String tableNames = StringUtils.join(parameterMap.get("tplTables"), ',');
+		String fileName = StringUtils.join(parameterMap.get("templateName"), ',');
+		String whereClause = StringUtils.join(parameterMap.get("whereClause"), ',');
+
+		String columnList = "";
+		String entityHeaders = "";
+
+		if (queryType == BUILD_QUERY) {
+			columnList = StringUtils.join(parameterMap.get("selectedFields"), ',');
+		} else if (queryType == CUSTOM_QUERY) {
+			String queryIdTemplateMapping = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin",
+					IMPORT_TEMPLATES, "QueryIdTemplateMapping");
+			String templateId = "";
+			for (String mapping : queryIdTemplateMapping.split(",")) {
+				String[] keyValue = mapping.split(":");
+				if (keyValue[0].trim().equals(queryId)) {
+					templateId = keyValue[1];
+					break;
+				}
+			}
+			entityHeaders = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", IMPORT_TEMPLATES,
+					templateId);
+			String[] lines = entityHeaders.split("\n");
+			entityHeaders = lines[0];
+			columnList = entityHeaders.replace("@", "").replace("|", ",");
+		}
+
+		// String fileLocation = ConfUtil.get("tpl.file.location");
+		String ASE_HOME = System.getProperty("catalina.base");
+		/*
+		 * File fParent = new File(ASE_HOME); boolean flag = fParent.mkdirs();
+		 */
+		SimpleDateFormat format = new SimpleDateFormat("ddMMyyyy_HHmmssSSS");
+		String extension = ".csv";
+
+		if (outputFormat == TXT_FORMAT) {
+			extension = ".txt";
+		}
+
+		StringBuilder fileNameBuilder = new StringBuilder();
+		fileNameBuilder.append(ASE_HOME).append(File.separator).append("Exportdata").append(File.separator)
+			.append(fileName.replaceAll(",", "_")).append("_").append(format.format(new Date())).append(extension);
+		File f = new File(fileNameBuilder.toString());
+		logger.info("Exported File Location  : " + f.getAbsoluteFile());
+		boolean skipWrittingHeaders = GetterUtil.getBoolean(ConfUtil.get("tpl.file.skipheaders"));
+		if (!skipWrittingHeaders) {
+			try {
+				if (queryType == BUILD_QUERY) {
+					FileUtils.writeContents(f,
+							TemplateHelper.parseDataContent(Arrays.asList(columnList), true, 1, "\n"), false);
+				} else if (queryType == CUSTOM_QUERY) {
+					List<String> headersList = Arrays.asList(entityHeaders + "\n");
+					FileUtils.writeContents(f, headersList, true);
+				}
+			}
+
+			catch (Exception e) {
+				logger.error("Error occurred: "+ e.getMessage());
+			}
+		}
+		int count = 0;
+		List<String> resultValues = null;
+		Map<String, String[]> templteGenerator = null;
+		String templteGeneratorArray[] = null;
+		do {
+
+			if (queryType == BUILD_QUERY) {
+				templteGenerator = TemplateContentGenerator.parseInsertableData(columnList,
+						TemplateHelper.exportData(tableNames, columnList, whereClause, count, 1000, queryType),
+						outputFormat);
+			} else if (queryType == CUSTOM_QUERY) {
+				List<String> exportedData = null;
+				exportedData = TemplateHelper.exportData(queryId, columnList, whereClause, count, 1000, queryType);
+
+				if (exportedData == null) {
+					return new ActionResponseClass(9998, "Failed to execute query.");
+				}
+				templteGenerator = TemplateContentGenerator.parseInsertableData(columnList,
+						TemplateHelper.exportData(queryId, columnList, whereClause, count, 1000, queryType),
+						outputFormat);
+			}
+
+			templteGeneratorArray = templteGenerator.get("validDataValues");
+			resultValues = TemplateHelper.parseDataContent(Arrays.asList(templteGeneratorArray), true, 1, "\n");
+			count = count + resultValues.size();
+			FileUtils.writeContents(f, resultValues, true);
+		} while (resultValues.size() == 1000);
+		JSONObject obj = JSONFactoryUtil.createJSONObject();
+		obj.put("fileName", f.getName());
+		ThemeDisplay themeDisplay = (ThemeDisplay) req.getAttribute(WebKeys.THEME_DISPLAY);
+		PortletURL downloadResourceURL = PortletURLFactoryUtil.create(req, themeDisplay.getPortletDisplay().getId(),
+				themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE, Copy.NONE);
+		downloadResourceURL.setParameter("downloadRequest", "downloadRequest");
+		downloadResourceURL.setParameter("fileName", f.getName());
+		return new ActionResponseClass(0, count + " Record(s) Exported Successfully <a id='fileToDownload' href='"
+				+ downloadResourceURL + "' >(Download File)</a>", obj);
+	}
 
     @Override
     public void serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse) throws IOException, PortletException
