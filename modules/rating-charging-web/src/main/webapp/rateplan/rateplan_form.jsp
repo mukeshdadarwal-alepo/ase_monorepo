@@ -359,7 +359,7 @@
                         </div>
                         <div class="row">
                             <alepo-core:select name="ratingMethod" class="ratingMethod" onchange="showRating('ratingMethod', 'banksToDeduct');">
-										<option value="0">None. No usage rating </option>
+										<option value="0">None.No usage rating </option>
 										<option value="1">Timeband based rate </option>
 										<option value="2">Non Timeband based rate </option>
 							</alepo-core:select>
