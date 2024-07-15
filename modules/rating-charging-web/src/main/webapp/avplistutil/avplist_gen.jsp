@@ -57,7 +57,7 @@
 		
 	<%	if(request.getParameter("mode") == null) { %>
 			
-						<alepo-core:div class="col-md-6 pb-2" id="VendorRow" dependson="avpvendor">
+						<alepo-core:div class="col-md-4 ml-3 px-1 pb-2" id="VendorRow" dependson="avpvendor">
 								<div class="row">
 									<label><liferay-ui:message key="TARGET_VENDOR" /></label>
 								</div>
