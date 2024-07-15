@@ -49,7 +49,7 @@
  		<%if(currentState != SubscriberState.FINALIZED){ 
 		if(isShowable("updateCustomDetails")){%>
 			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-				<button class="update-button float-right" type="button" onclick="validateAndPopup('customFieldsUsers-fm', 'Update Custom Users Details', '<%=openUpdatePp.toString() %>', 450, 300);">
+				<button class="update-button float-right" type="button" onclick="validateAndPopup('customFieldsUsers-fm', 'Update Custom Users Details', '<%=openUpdatePp.toString() %>', 450, 400);">
 					<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/>
 				</button>				
 			</alepo-core:div>

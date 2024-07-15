@@ -146,7 +146,7 @@ function dobValidate()
 		$("#securityAnswer").focus();
 		return false;
 		}
-		validateAndPopup('personneldetails-fm','Update Personnel Details', '<%=openUpdatePopup.toString() %>',450,300);
+		validateAndPopup('personneldetails-fm','Update Personal Details', '<%=openUpdatePopup.toString() %>',450,400);
 	if($('#securityQuestion').val()=='')
 	{
 		$('[name="<portlet:namespace/>securityAnswer"]').val('');
