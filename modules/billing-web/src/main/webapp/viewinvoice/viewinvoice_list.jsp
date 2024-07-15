@@ -670,7 +670,7 @@ function openInvoicePopUp(billIndex, ele) {
   	
   	
   	<actionHTML>
-    	<alepo-core:button id="paymentallocation-button" class="oTableInvoices_delete-button viewAllocationButton float-right btn btn-primary" style="display:none;" languageKey="VIEW_PAYMENTS" onClick="return viewAllocatedPayments();"/>
+    	<alepo-core:button id="paymentallocation-button" class="oTableInvoices_delete-button viewAllocationButton float-right btn btn-primary" iconClass="fa-solid fa-eye btn-icon" style="display:none;" languageKey="VIEW_PAYMENTS" onClick="return viewAllocatedPayments();"/>
     </actionHTML>
 	
 </alepo-datatable:datatable>
