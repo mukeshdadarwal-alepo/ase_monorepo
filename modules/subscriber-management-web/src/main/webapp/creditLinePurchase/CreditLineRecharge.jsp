@@ -2,6 +2,7 @@
 
 
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.crm.subscriber.activity.processor.voucher.ListOfferFacade"%>
 
 <%
 	Log logger_ = LogFactoryUtil.getLog(this.getClass());

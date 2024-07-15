@@ -25,12 +25,11 @@ function deleteSubscriberTag(configKey,tagaction){
 	popupurl = '<%= openDeletePopup %>' 
 	+ '&tagaction='+ tagaction
 	+ '&configKey=' + configKey;
-	modalPopup('<liferay-ui:message key="DELETE_AND_DIS"/>', popupurl,450,405);	
+	modalPopup('<liferay-ui:message key="DELETE_AND_DIS"/>', popupurl,450,390);	
 }
 function addSubscriberTags(){
 	modalPopup('<liferay-ui:message key="ADD_SUBSCRIBER_TAG"/>',"<%=addSubscriberTagsURL.toString()%>",500,550);
 }
-	
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableSubscriberTags"	
 	datatableColumns="
@@ -49,7 +48,7 @@ function addSubscriberTags(){
 	hiddenColumnsIndex="0,1,4" 
 	addVisible="true" 
 	addUpdateWithPopup="true"
-	popupWidthHeight = "450,410">
+	popupWidthHeight = "450,350">
 	
 	<fnrender columnIndex="4"> 
         return '<a href="javascript:;;"  onclick=deleteSubscriberTag("'+row['configKey']+'","delete") ><liferay-ui:message key="DELETE" /></a>';
