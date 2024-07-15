@@ -104,12 +104,14 @@ $("#reset-button").click(function(){
 				        </alepo-core:div>
 				    </alepo-core:div>
 				    
-				    <alepo-core:div class="col-md-6 pb-2 active" dependson="active">
-				        <alepo-core:div class="row pt-4">
+				    <alepo-core:div class="col-md-6 pb-2" dependson="description">
+				        <alepo-core:div class="row">
 				            <label>
-				            	 <alepo-core:check id="active" name="active" checked="true" />
-				                <alepo-core:message key="ACTIVE" />
+				                <alepo-core:message key="DISCOUNT_DESCRIPTION" dependson="description" />
 				            </label>
+				        </alepo-core:div>
+				        <alepo-core:div class="row">
+				            <alepo-core:textarea id="discountDescription" name="description"/>
 				        </alepo-core:div>
 				    </alepo-core:div>
 
@@ -134,15 +136,13 @@ $("#reset-button").click(function(){
 		                        <alepo-core:input type="text" name="endDate" readonly="readonly" id="endDate"  class="dateTime" value=''></alepo-core:input>
 							</alepo-core:div>
 		             </alepo-core:div>
-				    
-				    <alepo-core:div class="col-md-6 pb-2" dependson="description">
-				        <alepo-core:div class="row">
+		             
+		             <alepo-core:div class="col-md-6 pb-2 active" dependson="active">
+				        <alepo-core:div class="row pt-4">
 				            <label>
-				                <alepo-core:message key="DISCOUNT_DESCRIPTION" dependson="description" />
+				            	 <alepo-core:check id="active" name="active" checked="true" />
+				                <alepo-core:message key="ACTIVE" />
 				            </label>
-				        </alepo-core:div>
-				        <alepo-core:div class="row">
-				            <alepo-core:textarea id="discountDescription" name="description"/>
 				        </alepo-core:div>
 				    </alepo-core:div>
 				    
@@ -160,6 +160,8 @@ $("#reset-button").click(function(){
 				            <alepo-core:textarea name="offerdetails" id="offerdetails" class="" style="display:none;"></alepo-core:textarea>
 				        </alepo-core:div>
 				    </alepo-core:div>
+				    
+				    <hr class="separator" style="border: 0; border-top: 1px solid #ccc; margin: 15px 0;">
 				    
 				    <alepo-core:div class="col-md-6 pb-2" dependson="type">
 				        <alepo-core:div class="row">
