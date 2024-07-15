@@ -566,14 +566,32 @@
 					</div>
 				</alepo-core:div>
                 <alepo-core:div dependson="subscription">
-                        <alepo-core:div class="row nowrap pb-2 mb-1" dependson="planName" id="block3_planName">
-                            <div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
-                                <label class="pull-text-right"><liferay-ui:message key="PLAN_NAME" /></label>
-                            </div>
-                            <div class="col-lg-6 col-md-6 col-xs-6 planName">
-                                ${sInfo.planName}&nbsp;<i class="fa-solid fa-circle-info gray-icon" data-bs-toggle="tooltip" data-placement="right" title="${sInfo.planDescription}"></i>
-                            </div>
-                        </alepo-core:div>
+					<alepo-core:div class="row nowrap pb-2 mb-1" dependson="planName" id="block3_planName">
+						<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+							<label class="pull-text-right"><liferay-ui:message key="PLAN_NAME" /></label>
+						</div>
+						<div class="col-lg-6 col-md-6 col-xs-6 planName">
+							${sInfo.planName}&nbsp;<i class="fa-solid fa-circle-info gray-icon" data-bs-toggle="tooltip" data-placement="right" title="${sInfo.planDescription}"></i>
+						</div>	
+					</alepo-core:div>	
+					<% if(subscriberDetail.getOnExpireAction()==1){ Plan plandetail=PlanLocalServiceUtil.getPlan(Long.parseLong(String.valueOf(subscriberDetail.getNewPlanIndex())));%>
+						<alepo-core:div class="row nowrap pb-2 mb-1" dependson="planChangeScheduled" id="block3_planScheduled">
+							<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+								<label class="pull-text-right"><liferay-ui:message key="PLAN_CHANGE_SCHEDULED" /></label>
+							</div>
+							<div class="col-lg-6 col-md-6 col-xs-6  planChangeScheduled"> 
+									<%=subscriber.getExpiryDate()!=null?(DateUtil.getDate(subscriber.getExpiryDate(),AjaxHelper.getAlepoDateTimeFormat(),Locale.getDefault())):" " %> 
+							</div>	
+						</alepo-core:div>
+						<alepo-core:div class="row nowrap pb-2 mb-1" dependson="eopPlanName" id="block3_eopPlanName">
+							<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+								<label class="pull-text-right"><liferay-ui:message key="NEW_PLAN_NAME" /></label>
+							</div>
+							<div class="col-lg-6 col-md-6 col-xs-6  NewPlan">   
+								<%=plandetail.getPlanName() %> &nbsp; <a href="javascript: void(0);" style="color:#0080C0" id="revokeChangePlanEOP" onClick="modalPopup('<liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />', '<%=revokechangePlanEOP_URL%>', 430, 350);"><liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" /></a>
+							</div>  
+						</alepo-core:div> 
+					<%} %> 	
                 </alepo-core:div>
 			<%	if(subscriberState == SubscriberState.FREEZE) {	%>
 					<alepo-core:div class="row nowrap pb-2 mb-1" dependson="subscriberState" id="block1_endFreezeDate">
