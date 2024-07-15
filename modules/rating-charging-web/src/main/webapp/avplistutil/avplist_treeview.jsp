@@ -154,7 +154,10 @@
 		color:#FFF;
 	}
 	.nodeselected{
-		background:#FF0;
+		background:var(--alepo-gray-thead);
 		color:#000;
 	}
+	.moon .nodeselected{
+		background:var(--alepo-dark950);
+	}	
 </style>
