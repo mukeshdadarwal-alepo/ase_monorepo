@@ -207,6 +207,7 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
         {
             try
             {
+                newQuery = validateCountQueryMapping(queryId, newQuery);
                 totalRecords = DatatableUtil.getTotalRecordsCount(queryId, newQuery);
             }
             catch (Exception e)
@@ -236,6 +237,29 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
             }
         }
         return totalRecords;
+    }
+
+
+    /**
+     * Validates the count query mapping by checking if a default count query exists for
+     * the given query ID. If a default count query is found and it ends with
+     * ".count.default", the original count query is returned. Otherwise, the default
+     * count query is returned.
+     * 
+     * @param queryId The ID of the query used to fetch the default count query from the
+     *            SQL query map.
+     * @param countQuery The original count query to be validated.
+     * @return The original count query if the default count query ends with
+     *         ".count.default", otherwise the default count query.
+     */
+    private String validateCountQueryMapping(String queryId, String countQuery)
+    {
+        String defaultCountQuery = SqlQueriesUtil.getInstance().getQuery(queryId + ".count.default");
+        if (defaultCountQuery.endsWith(".count.default"))
+        {
+            return countQuery;
+        }
+        return defaultCountQuery;
     }
 
 
