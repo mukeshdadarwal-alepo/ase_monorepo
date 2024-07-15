@@ -26,12 +26,12 @@
 	<div class="px-0" id="treecontents">
 		<div class="addButton col-md-12">	
 			<div style="display:none">							
-				<button type="button" id="manage-license-button" class="btn btn-outline-primary" onclick="return loadContents('<%=manageLicense%>')">
+				<button type="button" id="manage-license-button" class="btn btn-outline-secondary" onclick="return loadContents('<%=manageLicense%>')">
 				<liferay-ui:message key="MANAGE_LICENSE"/>
 				</button>
 			</div>
 			<div>							
-				<button type="button" id="manage-clusters-button" class="btn btn-outline-primary" onclick="return loadContents('<%=manageNode%>')">
+				<button type="button" id="manage-clusters-button" class="btn btn-outline-secondary" onclick="return loadContents('<%=manageNode%>')">
 			    <liferay-ui:message key="MANAGE_CLUSTER"/>
 				</button>
 			</div>
