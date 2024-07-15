@@ -552,7 +552,7 @@
 								<label class="pull-text-right"><liferay-ui:message key="PLAN_CHANGE_SCHEDULED" /></label>
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6  planChangeScheduled"> 
-									<%=subscriber.getExpiryDate()!=null?(DateUtil.getDate(subscriber.getExpiryDate(),AjaxHelper.getAlepoDateTimeFormat(),Locale.getDefault())):" " %> 
+									<%=subscriber.getExpiryDate()!=null?(dateFormat.format(subscriber.getExpiryDate())):" " %> 
 							</div>	
 						</alepo-core:div>
 						<alepo-core:div class="row nowrap pb-2 mb-1" dependson="eopPlanName" id="block3_eopPlanName">
