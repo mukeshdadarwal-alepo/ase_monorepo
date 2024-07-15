@@ -46,7 +46,7 @@
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="ORIG_ACCOUNT_INDEX" dependson="origAccountIndex"/></label>
 							</alepo-core:div>
-							<alepo-core:div class="row">
+							<alepo-core:div class="row pr-1">
 								<alepo-core:select name="origAccountIndex">
 									<option value="0"> All </option>
 									<c:forEach items="${planList}" var="plan">
@@ -61,7 +61,7 @@
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="DEST_ACCOUNT_INDEX" dependson="destAccountIndex"/></label>
 							</alepo-core:div>
-							<alepo-core:div class="row">
+							<alepo-core:div class="row mr-5">
 								<alepo-core:select name="destAccountIndex">
 									<option value="0"> All </option>
 									<c:forEach items="${planList}" var="plan">
@@ -80,7 +80,7 @@
 								<alepo-core:div class="row">
 									<label><alepo-core:message key="SWITCH_CHARGE" dependson="charge"/></label>
 								</alepo-core:div>
-								<div class="input-group row mb-3">
+								<div class="input-group row mb-3 pr-1">
                                       <div class="input-group-prepend">
                                         <span class="input-group-text input-group-left"><%=currencySymbol%></span>
                                       </div>
@@ -88,10 +88,10 @@
                                 </div>
 							</alepo-core:div>
 							<alepo-core:div class="col-md-6 pb-2" dependson="switchGlCode">
-								<alepo-core:div class="row">
+								<alepo-core:div class="row pl-1">
 									<label><alepo-core:message key="SWITCH_GL_CODE" dependson="switchGlCode"/></label>
 								</alepo-core:div>
-								<alepo-core:div class="row">
+								<alepo-core:div class="row pr-2 pl-1">
 									<c:set var="glCode" scope="request" value="520"/>
 									<c:if test="${switchGlCode != 0}">
 										<c:set var="glCode" scope="request" value="${switchGlCode}"/>
