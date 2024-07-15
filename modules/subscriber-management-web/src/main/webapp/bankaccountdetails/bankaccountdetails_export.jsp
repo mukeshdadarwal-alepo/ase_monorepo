@@ -260,9 +260,9 @@
 			</alepo-core:div>
 		</alepo-core:div>	
 		<div class="actions alepo-card-footer p-3 mx-2">
-			<button id="export-button" class="export-button" type="submit" onclick="callSearch();"><i class="fa-solid fa-file-export btn-icon"></i><liferay-ui:message key="EXPORT_BUTTON"/>
+			<button id="export-button" class="export-button" type="submit" onclick="callSearch();"><i class="fa-solid fa-file-export btn-outline-icon"></i><liferay-ui:message key="EXPORT_BUTTON"/>
 			</button>
-			<button class="reset-button" type="button" onclick="resetForm('exportCustomerAccount');"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+			<button class="reset-button" type="button" onclick="resetForm('exportCustomerAccount');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
 			</button>
 		</div>
 	</form>
