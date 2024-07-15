@@ -816,7 +816,6 @@ public class DelegateHandler implements DelegateHandlerService
         }
         finally
         {
-            UserObjectThreadLocal.setObject(null);
             user = null;
             userThreadObject = null;
         }
