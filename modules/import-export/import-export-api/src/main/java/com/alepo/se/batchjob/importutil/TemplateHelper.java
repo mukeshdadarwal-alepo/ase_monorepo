@@ -17,6 +17,7 @@ import com.alepo.se.utils.io.FileUtils;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 
 
 /**
@@ -27,7 +28,10 @@ public class TemplateHelper
 {
 
     private static Log logger = LogFactoryUtil.getLog(TemplateHelper.class);
-
+    private static final int BUILD_QUERY = 0;
+	private static final int CUSTOM_QUERY = 1;
+    private static final int CSV_FORMAT = 0;
+    private static final String COMMA_DELIMITER = ",";
 
     public static void tplWriter(String fileName, List<String> writingContent)
     {
@@ -160,7 +164,7 @@ public class TemplateHelper
             String[] columns = TemplateContentGenerator.shredDataType(columnList, false).split("\\,", -1);
             String[][] valuesArray = new String[columns.length][fileData.size()];
             int j = 0;
-            Map<String, String[]> allDataValues = TemplateContentGenerator.parseInsertableData(columnList, fileData);
+            Map<String, String[]> allDataValues = TemplateContentGenerator.parseInsertableData(columnList, fileData, CSV_FORMAT);
             String[] dataRow = allDataValues.get("validDataValues");
             for (int k = 0; k < dataRow.length; k++)
             {
@@ -203,17 +207,35 @@ public class TemplateHelper
 
     public static List<String> exportData(String tableName, String columnList, String whereclause) throws Exception, SystemException
     {
-        return exportData(tableName, columnList, whereclause, 0, 10000);
+        return exportData(tableName, columnList, whereclause, 0, 10000, BUILD_QUERY);
     }
 
 
-    public static List<String> exportData(String tableName, String columnList, String whereclause, int start, int maxLimit)
+    public static List<String> exportData(String tableName, String columnList, String whereclause, int start, int maxLimit, int queryType)
             throws Exception, SystemException
     {
         List<String> returnList = new ArrayList<String>();
-        String customQuery = buildQuery(tableName, columnList, whereclause);
+		String customQuery = "";
+
+		if (queryType == BUILD_QUERY) {
+			customQuery = buildQuery(tableName, columnList, whereclause);
+		} else if (queryType == CUSTOM_QUERY) {
+			customQuery = SqlQueriesUtil.getInstance().getQuery(tableName) + " where " + whereclause;
+			String baseQuery = "SELECT %s FROM (%s) as subquery";
+			customQuery = String.format(baseQuery, columnList, customQuery);
+		}
+
         logger.debug("custom query form " + customQuery);
-        List<Object> exportData = CustomQueryLocalServiceUtil.queryResultSet(customQuery, start, maxLimit);
+		List<Object> exportData = new ArrayList<Object>();
+		try {
+			exportData = CustomQueryLocalServiceUtil.queryResultSet(customQuery, start, maxLimit);
+		} catch (SystemException e) {
+            logger.error("Error executing custom query: " + e.getMessage(), e);
+			returnList = null;
+			return returnList;
+		}
+		String[] columns = columnList.split(COMMA_DELIMITER);
+		String delimiter = ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter", "admin.conf");
         for (Iterator iterator = exportData.iterator(); iterator.hasNext();)
         {
             Object valueString = (Object) iterator.next();
@@ -221,16 +243,24 @@ public class TemplateHelper
             if (valueString.getClass().isArray())
             {
                 Object[] values = (Object[]) valueString;
+                int index = 0;
                 for (Object object : values)
                 {
                     String stringValue = String.valueOf(object);
-                    if (stringValue.contains(","))
-                    {
+                    if(queryType == BUILD_QUERY && stringValue.contains(",")){
                         stringValue = stringValue.replaceAll(",", " ");
+                    } else if(queryType == CUSTOM_QUERY){
+                        stringValue = getExportValue(queryType, tableName, columns[index], stringValue);
                     }
                     forCommaIssue.add(stringValue);
+                    index++;
                 }
-                returnList.add(StringUtils.join(forCommaIssue, ","));
+                if (queryType == BUILD_QUERY) {
+                    returnList.add(StringUtils.join(forCommaIssue, COMMA_DELIMITER));
+                }
+                else if(queryType == CUSTOM_QUERY) {
+                    returnList.add(StringUtils.join(forCommaIssue, delimiter));
+                }
             }
             else
             {
@@ -240,4 +270,69 @@ public class TemplateHelper
         }
         return returnList;
     }
+
+    /**
+     * The method getExportValue processes the given value based on the query type and table name.
+     * For CUSTOM_QUERY type, it formats the value according to specific business logic defined for different table names.
+     * 
+     * <p>This method supports several tables such as "Add/Update Group", "Add/Update NAS", "Add AAAServers", 
+     * "Update AAAServers", "Add IpPool", and "Update IpPool". Depending on the table, the method delegates 
+     * the formatting task to the appropriate helper method.</p>
+     * 
+     * @param queryType The type of query being processed. Expected to be CUSTOM_QUERY for formatting to take place.
+     * @param tableName The name of the table for which the data is being processed.
+     * @param column The column name within the table.
+     * @param value The value to be formatted.
+     * @return The formatted value if the query type is CUSTOM_QUERY and the table name matches one of the predefined cases; otherwise, the original value.
+     * @AIGeneratedComment
+     */
+	private static String getExportValue(int queryType, String tableName, String column, String value) {
+		if (queryType == CUSTOM_QUERY) {
+			switch (tableName) {
+			case "Add/Update Group":
+				return formatGroupData(column, value);
+			case "Add/Update NAS":
+				return formatNasData(column, value);
+			case "Add AAAServers":
+			case "Update AAAServers":
+				return formatAAAServerData(column, value);
+			case "Add IpPool":
+			case "Update IpPool":
+				return formatIpPoolData(column, value);
+			default:
+				break;
+			}
+		}
+		return value;
+	}
+
+	private static String formatGroupData(String column, String value) {
+		if (column.equalsIgnoreCase("AllowedAccessTypes") || column.toLowerCase().contains("customnumfield")
+				|| column.equalsIgnoreCase("RemoteIp")) {
+			return TemplateContentGenerator.handleGroupsExport(value, column);
+		}
+		return value;
+	}
+
+	private static String formatNasData(String column, String value) {
+		if (column.equalsIgnoreCase("NasIP")) {
+			return TemplateContentGenerator.handleNASExport(value, column);
+		}
+		return value;
+	}
+
+	private static String formatAAAServerData(String column, String value) {
+		if (column.equalsIgnoreCase("IP")) {
+			return TemplateContentGenerator.handleAAAServersExport(value, column);
+		}
+		return value;
+	}
+
+	private static String formatIpPoolData(String column, String value) {
+		if (column.equalsIgnoreCase("StartIp") || column.equalsIgnoreCase("EndIp")
+				|| column.equalsIgnoreCase("DefaultGateway")) {
+			return TemplateContentGenerator.handleIpPoolsExport(value, column);
+		}
+		return value;
+	}
 }

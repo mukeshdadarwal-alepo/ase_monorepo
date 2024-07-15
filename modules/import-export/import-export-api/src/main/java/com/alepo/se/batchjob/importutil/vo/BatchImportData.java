@@ -31,6 +31,7 @@ public class BatchImportData implements Serializable
     /** The file name. */
     private String fileName;
     private String overrideValue;
+    private String postImportOperation;
 
 
     /**
@@ -196,4 +197,24 @@ public class BatchImportData implements Serializable
     {
         return batchImportLogObj;
     }
+    
+	/**
+	 * Returns the value of postImportOperation
+	 *
+	 * @return the value to override with given key.
+	 */
+	public String getPostImportOperation() {
+
+		return postImportOperation;
+	}
+
+    /**
+     * Sets the postImportOperation 
+     *
+     * @param overrideValue value to override with given key.
+     */
+	public void setPostImportOperation(String postImportOperation) {
+
+		this.postImportOperation = postImportOperation;
+	}
 }
