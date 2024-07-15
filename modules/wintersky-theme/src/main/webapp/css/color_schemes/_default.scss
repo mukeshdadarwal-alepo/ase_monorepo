@@ -3872,3 +3872,10 @@ margin-right:9px !important;
 {
  color: var(--alepo-color1000) !important;
 }
+.moon.btn.btn-outline-secondary:focus
+{
+ .btn-outline-icon
+{
+ color: var(--alepo-color1000) !important;
+}
+}
