@@ -519,3 +519,26 @@ display:none;
 .showCenter{
 	text-align: center !important;
 }
+
+/*common for 360 tabs*/
+.ui-tabs-nav {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    -ms-overflow-style: none;  
+    scrollbar-width: none; 
+}
+
+.ui-tabs-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.ui-tabs-nav li {
+    display: inline-block;
+    padding: 0 10px; 
+}
+
+.ui-tabs-nav li {
+    display: inline-block;
+    padding: 0 10px; 
+}

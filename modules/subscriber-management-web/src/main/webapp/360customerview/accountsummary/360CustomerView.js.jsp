@@ -43,7 +43,7 @@
         var currentTabURL = $currentTabAnchor.attr("href"); // Assuming the href contains the URL or selector
         if (!currentTabURL.startsWith("#")) {
             var $currentTabPanel = $(tabs.find(".ui-tabs-panel").get(currentTabIndex));
-            $currentTabPanel.html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
+            $currentTabPanel.html('<span class="processing"><i class="fa-solid fa-spinner fa-spin"></i></span>');
             $.ajax({
                 url: currentTabURL,
                 success: function(data) {
