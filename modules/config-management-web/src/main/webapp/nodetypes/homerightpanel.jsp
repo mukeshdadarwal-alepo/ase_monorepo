@@ -31,7 +31,7 @@
 				</button>
 			</div>
 			<div>							
-				<button type="button" id="manage-clusters-button" class="btn btn-outline-primary" onclick="return loadContents('<%=manageNode%>')">
+				<button type="button" id="manage-clusters-button" class="btn btn-outline-secondary" onclick="return loadContents('<%=manageNode%>')">
 			    <liferay-ui:message key="MANAGE_CLUSTER"/>
 				</button>
 			</div>
