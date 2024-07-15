@@ -4,15 +4,9 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.rest.api.service.RestService;
 import com.alepo.se.rest.api.util.RestConverter;
-import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.model.User;
-import com.liferay.portal.kernel.service.ServiceContext;
-import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
-import com.liferay.portal.kernel.util.PortalUtil;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MultivaluedMap;
@@ -31,19 +25,12 @@ public class RestImpl implements RestService
         DelegateResponse delegateResponse = new DelegateResponse();
         try
         {
-            User user = PortalUtil.getUser(httpServletRequest);
-            ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-            serviceContext.setUserId(user.getUserId());
             DelegateContext context = RestConverter.convertRequestToDelegateContext(queryParams, httpServletRequest);
             delegateResponse = _delegateHandlerService.process(context);
         }
         catch (AlepoCustomException ae)
         {
             delegateResponse.setStatus(ae);
-        }
-        catch (PortalException e)
-        {
-            delegateResponse.setStatusKey("", BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
         }
         if (queryParams.containsKey("listName"))
         {
@@ -59,19 +46,12 @@ public class RestImpl implements RestService
         DelegateResponse delegateResponse = new DelegateResponse();
         try
         {
-            User user = PortalUtil.getUser(httpServletRequest);
-            ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-            serviceContext.setUserId(user.getUserId());
             DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
             delegateResponse = _delegateHandlerService.process(context);
         }
         catch (AlepoCustomException ae)
         {
             delegateResponse.setStatus(ae);
-        }
-        catch (PortalException e)
-        {
-            delegateResponse.setStatusKey("", BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
         }
         return RestConverter.createRestResponse(delegateResponse);
     }
@@ -83,19 +63,12 @@ public class RestImpl implements RestService
         DelegateResponse delegateResponse = new DelegateResponse();
         try
         {
-            User user = PortalUtil.getUser(httpServletRequest);
-            ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-            serviceContext.setUserId(user.getUserId());
             DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
             delegateResponse = _delegateHandlerService.process(context);
         }
         catch (AlepoCustomException ae)
         {
             delegateResponse.setStatus(ae);
-        }
-        catch (PortalException e)
-        {
-            delegateResponse.setStatusKey("", BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
         }
         return RestConverter.createRestResponse(delegateResponse);
     }
