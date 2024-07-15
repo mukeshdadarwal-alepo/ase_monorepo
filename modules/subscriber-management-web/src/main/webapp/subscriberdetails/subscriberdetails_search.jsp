@@ -51,7 +51,6 @@ function clearErrorMessage()
 	$("#oTableCustomerDetails-search").validate().resetForm();
 }
 </script>
-
 <%-- TODO: Review the usage of isGlobalSearchEnabled
 <table class="taglib-search-iterator">
 	<%if(isGlobalSearchEnabled){ %>
@@ -85,8 +84,8 @@ function clearErrorMessage()
 				<alepo-core:div class="taglib-search-iterator">
 					<jsp:include page="advanceSearch.jsp"></jsp:include>					
 				</alepo-core:div>
-				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-					<button type="submit" id="search-button" class="search-button" onclick="callSearch(); toggleSearch('#oTableCustomerDetails-search','#oTableCustomerDetails-list'); return false;"><i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/></button>
+				<alepo-core:div class="actions alepo-card-footer p-3">
+					<button type="submit" id="search-button" class="search-button list-button-search" onclick="callSearch(); toggleSearch('#oTableCustomerDetails-search','#oTableCustomerDetails-list'); return false;"><i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/></button>
 					<button type="button" class="reset-button" onclick="resetForm('oTableCustomerDetails-search');oTableCustomerDetails.draw(true);"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/></button>
 				</alepo-core:div>
 				</div>
