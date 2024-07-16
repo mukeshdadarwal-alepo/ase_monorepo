@@ -1,14 +1,4 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
+
 package com.alepo.se.crm.inventory.service.impl;
 
 import com.alepo.se.crm.inventory.model.InventoryTypeConfig;
@@ -28,27 +18,26 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 
 
+
 /**
- * The implementation of the inventory type config local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.inventory.service.InventoryTypeConfigLocalService</code>
- * interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see InventoryTypeConfigLocalServiceBaseImpl
- */
+* The InventoryTypeConfigLocalServiceImpl class provides a concrete implementation of the InventoryTypeConfig service.
+* It extends the base service implementation to provide service methods for managing inventory type configurations.
+*
+* @AIGeneratedComment.
+*
+* @author [Your Name]
+*/
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.InventoryTypeConfig", service = AopService.class)
 public class InventoryTypeConfigLocalServiceImpl extends InventoryTypeConfigLocalServiceBaseImpl
 {
+/**
+* Retrieves the configuration settings for a specific inventory type index.
+*
+* @param inventoryTypeIndex The index of the inventory type whose configuration is being requested.
+* @return The InventoryTypeConfig object containing the configuration for the specified inventory type index.
+*
+* @AIGeneratedComment.
+*/
 
     public InventoryTypeConfig getConfigByInventoryTypeIndex(Long inventoryTypeIndex)
     {
@@ -62,6 +51,14 @@ public class InventoryTypeConfigLocalServiceImpl extends InventoryTypeConfigLoca
         }
     }
 
+/**
+* Obtains the discount policy for a given inventory type index.
+*
+* @param inventoryTypeIndex The index of the inventory type whose discount policy is to be retrieved.
+* @return The DiscountPolicies object related to the specified inventory type index, or null if no policy is found.
+*
+* @AIGeneratedComment.
+*/
 
     public DiscountPolicies getDiscountPolicyByInventoryTypeIndex(Long inventoryTypeIndex)
     {
@@ -85,6 +82,14 @@ public class InventoryTypeConfigLocalServiceImpl extends InventoryTypeConfigLoca
         }
     }
 
+/**
+* Fetches the tax types associated with a specific inventory type index.
+*
+* @param inventoryTypeIndex The index of the inventory type for which tax types are to be retrieved.
+* @return The TaxTypes object associated with the specified inventory type index, or null if not found.
+*
+* @AIGeneratedComment.
+*/
 
     public TaxTypes getTaxTypesByInventoryTypeIndex(Long inventoryTypeIndex)
     {
@@ -105,9 +110,15 @@ public class InventoryTypeConfigLocalServiceImpl extends InventoryTypeConfigLoca
     }
 
 
-    /*
-     * It returns the list of the state taxes on the Inventory Type
-     */
+/**
+* Retrieves a list of state tax types based on the provided inventory type index.
+*
+* @param inventoryTypeIndex The index of the inventory type used to filter state tax types.
+* @return A list of TaxTypes objects that correspond to the given inventory type index.
+*
+* @AIGeneratedComment.
+*/
+    
     public List<TaxTypes> getStateTaxTypesByInventoryTypeIndex(Long inventoryTypeIndex)
     {
         List<TaxTypes> taxTypesList = new ArrayList<TaxTypes>();

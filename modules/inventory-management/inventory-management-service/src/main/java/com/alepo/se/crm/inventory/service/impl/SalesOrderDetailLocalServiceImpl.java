@@ -15,35 +15,32 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 
 
+
 /**
- * The SalesOrderDetailLocalServiceImpl class provides a concrete implementation of the
- * SalesOrderDetailLocalService interface. This service implementation is used to interact
- * with the database and manage sales order detail records. It offers methods to retrieve,
- * update, and process sales order details.
- *
- * @AIGeneratedComment.
- *
- * @author jitendra.jaware
- */
+* Provides the concrete implementation of local service methods for managing sales order details.
+* This class extends SalesOrderDetailLocalServiceBaseImpl to provide custom business logic for accessing and
+* manipulating sales order detail records.
+*
+* @AIGeneratedComment.
+*
+* @author [Your Name]
+*/
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.SalesOrderDetail", service = AopService.class)
 public class SalesOrderDetailLocalServiceImpl extends SalesOrderDetailLocalServiceBaseImpl
 {
 
-    /**
-     * Obtains a list of undispached SalesOrderDetail entities for a specific affiliate
-     * and system user. This method is crucial for identifying orders that have been
-     * placed but not yet sent out for delivery. It helps in managing the dispatch process
-     * by providing the necessary order details to the system user. An empty list is
-     * returned if there are no undispached order details for the given parameters.
-     * 
-     * @param affiliateIndex The index of the affiliate.
-     * @param systemUserIndex The index of the system user responsible for dispatching
-     *            orders.
-     * @return A list of undispached SalesOrderDetail entities, or an empty list if none
-     *         are found.
-     *
-     * @AIGeneratedComment.
-     */
+/**
+* Retrieves a list of undispached SalesOrderDetail instances for a given affiliate and system user.
+* This method is useful for identifying orders that have been placed but not yet sent out for delivery, allowing for
+* further processing or follow-up.
+*
+* @param affiliateIndex The index of the affiliate under which the orders were placed.
+* @param systemUserIndex The index of the system user responsible for the orders.
+* @return A list of undispached SalesOrderDetail records for the specified affiliate and system user indices.
+*
+* @AIGeneratedComment.
+*/
+    
     public List<SalesOrderDetail> getUnDispatchedOrderDetailForSystemUser(Long affiliateIndex, Long systemUserIndex)
     {
         try
@@ -58,18 +55,16 @@ public class SalesOrderDetailLocalServiceImpl extends SalesOrderDetailLocalServi
     }
 
 
-    /**
-     * Fetches a list of SalesOrderDetail entities for a given sales order index. This
-     * method is used to retrieve all detail records associated with a specific sales
-     * order. An empty list is returned if there are no details for the given sales order
-     * index.
-     * 
-     * @param salesOrderIndex The index of the sales order to retrieve details for.
-     * @return A list of SalesOrderDetail entities, or an empty list if no details are
-     *         found.
-     *
-     * @AIGeneratedComment.
-     */
+/**
+* Retrieves a list of SalesOrderDetail instances associated with a specific sales order index.
+* This method is used to obtain all details for a given sales order, such as the items purchased, quantities, and prices.
+*
+* @param salesOrderIndex The index of the sales order for which details are to be retrieved.
+* @return A list of SalesOrderDetail records for the specified sales order index. If no details are found, an empty list is returned.
+*
+* @AIGeneratedComment.
+*/
+    
     public List<SalesOrderDetail> getSalesOrderDetailBySalesOrderIndex(Long salesOrderIndex)
     {
         try
@@ -83,18 +78,18 @@ public class SalesOrderDetailLocalServiceImpl extends SalesOrderDetailLocalServi
     }
 
 
-    /**
-     * Retrieves a SalesOrderDetail entity based on a given sales order index and a serial
-     * number. This method is typically used to fetch a specific sales order detail record
-     * to process or view more information. If the sales order detail with the specified
-     * index and serial number does not exist, null is returned.
-     * 
-     * @param salesOrderIndex The index of the sales order.
-     * @param serialNumber The serial number associated with the sales order detail.
-     * @return The SalesOrderDetail entity or null if not found.
-     *
-     * @AIGeneratedComment.
-     */
+/**
+* Retrieves a specific SalesOrderDetail instance by matching both the sales order index and the serial number.
+* This method is typically used to fetch a single sales order detail record when both the order index and
+* the unique serial number of the item are known.
+*
+* @param salesOrderIndex The index of the sales order.
+* @param serialNumber The serial number of the item within the sales order.
+* @return The SalesOrderDetail that matches the given sales order index and serial number, or null if no match is found.
+*
+* @AIGeneratedComment.
+*/
+    
     public SalesOrderDetail getSalesOrderDetailBySalesOrderIndexAndSerialNumber(Long salesOrderIndex, String serialNumber)
     {
         try

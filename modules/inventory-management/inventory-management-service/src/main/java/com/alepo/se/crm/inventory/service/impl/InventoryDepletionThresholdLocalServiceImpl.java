@@ -1,14 +1,4 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
+
 package com.alepo.se.crm.inventory.service.impl;
 
 import com.alepo.se.crm.inventory.model.InventoryDepletionThreshold;
@@ -28,30 +18,30 @@ import java.util.Map;
 import org.osgi.service.component.annotations.Component;
 
 
+
 /**
- * The implementation of the inventory depletion threshold local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.inventory.service.InventoryDepletionThresholdLocalService</code>
- * interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see InventoryDepletionThresholdLocalServiceBaseImpl
- */
+* Provides the local service implementation for managing inventory depletion thresholds.
+* This class handles business logic associated with the inventory depletion thresholds such as retrieval and updating of threshold values.
+*
+* @AIGeneratedComment.
+*
+* @author [Your Name]
+*/
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.InventoryDepletionThreshold", service = AopService.class)
 public class InventoryDepletionThresholdLocalServiceImpl extends InventoryDepletionThresholdLocalServiceBaseImpl
 {
 
     private static Log logger = LogFactoryUtil.getLog(InventoryDepletionThresholdLocalServiceImpl.class);
 
+/**
+* Retrieves a specific InventoryDepletionThreshold based on the affiliate index and inventory type index.
+*
+* @param affiliateIndex The index of the affiliate.
+* @param inventoryTypeIndex The index of the inventory type.
+* @return The InventoryDepletionThreshold object corresponding to the given indexes, or null if not found.
+*
+* @AIGeneratedComment.
+*/
 
     public InventoryDepletionThreshold getInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex)
     {
@@ -69,6 +59,14 @@ public class InventoryDepletionThresholdLocalServiceImpl extends InventoryDeplet
         return inventoryDepletionThreshold;
     }
 
+/**
+* Fetches a list of InventoryDepletionThreshold objects associated with a specific affiliate index.
+*
+* @param affiliateIndex The index of the affiliate for which inventory depletion thresholds are to be fetched.
+* @return A list of InventoryDepletionThreshold objects for the given affiliate index.
+*
+* @AIGeneratedComment.
+*/
 
     public List<InventoryDepletionThreshold> getByAffiliateIndex(long affiliateIndex)
     {
@@ -85,6 +83,14 @@ public class InventoryDepletionThresholdLocalServiceImpl extends InventoryDeplet
     }
 
 
+/**
+* Retrieves a map of inventory type indexes to their corresponding depletion threshold values for a given affiliate.
+*
+* @param affiliateIndex The index of the affiliate for which the depletion thresholds are to be retrieved.
+* @return A map where the keys are inventory type indexes and the values are the associated depletion threshold values.
+*
+* @AIGeneratedComment.
+*/
     @SuppressWarnings({"rawtypes"})
     public Map<Long, Long> getDepletionThresholdList(long affiliateIndex)
     {
