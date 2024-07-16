@@ -473,6 +473,7 @@ function updateData(id){
 	width: 96% !important;
 }
 .codemirrdialog{
+	background:#FFF;
 	max-height: 300px;
 }
 .fieldsetbox{
