@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.inventory.service.impl;
 
 import com.alepo.se.crm.inventory.model.StockTransferItems;
@@ -22,27 +11,29 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the stock transfer items local service.
+ * Provides the local service implementation for managing stock transfer items.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.inventory.service.StockTransferItemsLocalService</code>
- * interface.
+ * This service handles the business logic associated with stock transfer items, such as
+ * adding, updating, and retrieving stock transfer items within the system.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see StockTransferItemsLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.StockTransferItems", service = AopService.class)
 public class StockTransferItemsLocalServiceImpl extends StockTransferItemsLocalServiceBaseImpl
 {
 
+    /**
+     * Retrieves a list of StockTransferItems associated with a given transfer note index.
+     *
+     * @param noteIndex The index of the transfer note to search for related stock
+     *            transfer items.
+     * @return A list of StockTransferItems corresponding to the specified note index.
+     * @throws SystemException if there is an error accessing the data source.
+     *
+     * @AIGeneratedComment.
+     */
     public List<StockTransferItems> getByTransferNoteIndex(long noteIndex) throws SystemException
     {
         return this.stockTransferItemsPersistence.findByNoteIndex(noteIndex);

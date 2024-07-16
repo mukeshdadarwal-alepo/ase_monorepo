@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.inventory.service.impl;
 
 import com.alepo.se.crm.inventory.model.InventoryRepository;
@@ -36,22 +25,13 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the stock transfer policy detail local service.
+ * Provides a local service implementation for managing stock transfer policy details.
+ * This class handles operations such as retrieving and deleting policy details, as well
+ * as obtaining cost information by policy or affiliate.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.inventory.service.StockTransferPolicyDetailLocalService</code>
- * interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see StockTransferPolicyDetailLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.StockTransferPolicyDetail", service = AopService.class)
 public class StockTransferPolicyDetailLocalServiceImpl extends StockTransferPolicyDetailLocalServiceBaseImpl
@@ -60,6 +40,18 @@ public class StockTransferPolicyDetailLocalServiceImpl extends StockTransferPoli
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Retrieves a map of inventory type IDs to StockTransferPolicyDetail objects for a
+     * specific affiliate. This method is useful for analyzing the cost associated with
+     * stock transfers for each inventory type within an affiliate.
+     *
+     * @param affiliateIndex The index of the affiliate for which to retrieve the cost
+     *            details.
+     * @return A Map with keys being inventory type IDs and values being
+     *         StockTransferPolicyDetail objects.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<Long, StockTransferPolicyDetail> getInventoryTypeWiseCostForAffiliate(long affiliateIndex)
     {
         Map<Long, StockTransferPolicyDetail> inventoryTypeWiseCostMap = new HashMap<>();
@@ -82,6 +74,17 @@ public class StockTransferPolicyDetailLocalServiceImpl extends StockTransferPoli
     }
 
 
+    /**
+     * Retrieves a map of inventory type IDs to StockTransferPolicyDetail objects based on
+     * a given policy index. This method is used to obtain cost details for different
+     * inventory types under a specific policy.
+     *
+     * @param policyIndex The index of the policy for which to retrieve cost details.
+     * @return A Map with keys being inventory type IDs and values being
+     *         StockTransferPolicyDetail objects.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<Long, StockTransferPolicyDetail> getInventoryTypeWiseCostByPolicyIndex(long policyIndex)
     {
         Map<Long, StockTransferPolicyDetail> inventoryTypeWiseCostMap = new HashMap<>();
@@ -98,6 +101,16 @@ public class StockTransferPolicyDetailLocalServiceImpl extends StockTransferPoli
     }
 
 
+    /**
+     * Retrieves a list of StockTransferPolicyDetail objects associated with a given
+     * policy index. This method is typically used to fetch all cost details related to a
+     * particular stock transfer policy.
+     *
+     * @param policyIndex The index of the policy for which to retrieve the details.
+     * @return A List of StockTransferPolicyDetail objects.
+     *
+     * @AIGeneratedComment.
+     */
     public List<StockTransferPolicyDetail> getPolicyDetailsByPolicyIndex(long policyIndex)
     {
         try
@@ -112,6 +125,18 @@ public class StockTransferPolicyDetailLocalServiceImpl extends StockTransferPoli
     }
 
 
+    /**
+     * Deletes a stock transfer policy and its associated details from the system. This
+     * method ensures that all relevant records are removed when a policy is no longer
+     * needed.
+     *
+     * @param policyIndex The index of the policy to be deleted.
+     * @return The deleted StockTransferPolicy object.
+     * @throws SystemException If a system-level error occurs during deletion.
+     * @throws PortalException If a portal-specific error occurs during deletion.
+     *
+     * @AIGeneratedComment.
+     */
     public StockTransferPolicy deletePolicyAndDetails(long policyIndex) throws SystemException, PortalException
     {
         List<StockTransferPolicyDetail> policyDetailsList = getPolicyDetailsByPolicyIndex(policyIndex);
@@ -127,6 +152,17 @@ public class StockTransferPolicyDetailLocalServiceImpl extends StockTransferPoli
     }
 
 
+    /**
+     * Retrieves the StockTransferPolicyDetail for a specific policy and inventory type.
+     * This method is used to get detailed cost information for stock transfers of a
+     * particular inventory type under a given policy.
+     *
+     * @param policyIndex The index of the policy.
+     * @param inventoryTypeIndex The index of the inventory type.
+     * @return The StockTransferPolicyDetail object if found, otherwise null.
+     *
+     * @AIGeneratedComment.
+     */
     public StockTransferPolicyDetail getStockTransferPolicyDetailByPolicyAndInventory(long policyIndex, long inventoryTypeIndex)
     {
         StockTransferPolicyDetail stockTransferPolicyDetail = null;
@@ -142,6 +178,21 @@ public class StockTransferPolicyDetailLocalServiceImpl extends StockTransferPoli
     }
 
 
+    /**
+     * Retrieves a map of inventory type IDs to StockTransferPolicyDetail objects for a
+     * specific affiliate and policy. This method is particularly useful for determining
+     * the cost implications of stock transfers for an affiliate under a given policy.
+     *
+     * @param affiliateIndex The index of the affiliate for which to retrieve the cost
+     *            details.
+     * @param policyIndex The index of the policy applied to the affiliate.
+     * @param inventoryrepositoryIndex An array of inventory repository indexes used for
+     *            the lookup.
+     * @return A Map with keys being inventory type IDs and values being
+     *         StockTransferPolicyDetail objects.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<Long, StockTransferPolicyDetail> getInventoryTypeWiseCostForAffiliate(long affiliateIndex, long policyIndex,
             String inventoryrepositoryIndex[])
     {
@@ -206,6 +257,19 @@ public class StockTransferPolicyDetailLocalServiceImpl extends StockTransferPoli
     }
 
 
+    /**
+     * Retrieves a map of inventory type IDs to StockTransferPolicyDetail objects based on
+     * a given policy name. This method is used to obtain cost details for different
+     * inventory types under a specified policy.
+     *
+     * @param policyName The name of the policy for which to retrieve cost details.
+     * @param inventoryrepositoryIndex An array of inventory repository indexes used for
+     *            the lookup.
+     * @return A Map with keys being inventory type IDs and values being
+     *         StockTransferPolicyDetail objects.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<Long, StockTransferPolicyDetail> getInventoryTypeWiseCostByPolicyName(String policyName, String inventoryrepositoryIndex[])
     {
         Map<Long, StockTransferPolicyDetail> newStockTransferDetailMap = new HashMap<>();

@@ -13,10 +13,10 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The DispatchOrderDetailLocalServiceImpl class provides the local service implementation
- * for managing dispatch order details. It extends the base service implementation to
- * provide concrete methods for CRUD operations on dispatch order details within the
- * system.
+ * Provides the local service implementation for managing DispatchOrderDetail entities.
+ * This class handles the business logic for adding, updating, and retrieving dispatch
+ * order details. It extends the base service implementation to leverage common
+ * functionality.
  *
  * @AIGeneratedComment.
  *
@@ -27,14 +27,15 @@ public class DispatchOrderDetailLocalServiceImpl extends DispatchOrderDetailLoca
 {
 
     /**
-     * Retrieves a list of DispatchOrderDetail records associated with a given dispatch
-     * order index. This method fetches all the dispatch order details related to a
-     * specific dispatch order from the persistent store, which can be used for further
-     * processing or display.
+     * Retrieves a list of DispatchOrderDetail objects associated with a specific dispatch
+     * order index.
      *
-     * @param dispatchOrderIndex The index of the dispatch order to retrieve details for.
-     * @return A list of DispatchOrderDetail objects.
-     * @throws SystemException If there is a system-level error during data retrieval.
+     * @param dispatchOrderIndex The index of the dispatch order whose details are to be
+     *            retrieved.
+     * @return A list of DispatchOrderDetail objects related to the specified dispatch
+     *         order index.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process.
      *
      * @AIGeneratedComment.
      */
@@ -45,13 +46,11 @@ public class DispatchOrderDetailLocalServiceImpl extends DispatchOrderDetailLoca
 
 
     /**
-     * Adds a new DispatchOrderDetail to the persistent store. This method is used to
-     * create and store a new dispatch order detail record. It ensures that the dispatch
-     * order detail is properly saved in the system's data store.
+     * Adds a new DispatchOrderDetail to the system.
      *
-     * @param dispatchOrderDetail The DispatchOrderDetail object to add.
-     * @return The DispatchOrderDetail object that was added, with updated persistent
-     *         information.
+     * @param dispatchOrderDetail The DispatchOrderDetail object to be added.
+     * @return The DispatchOrderDetail object that was added, with updated information
+     *         (such as generated ID).
      *
      * @AIGeneratedComment.
      */
