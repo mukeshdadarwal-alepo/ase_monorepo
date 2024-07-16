@@ -109,13 +109,13 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
      */
     public HashMap<String, String> getAllSubscriberInvetories(Long subscriberIndex) throws SystemException, PortalException
     {
+        logger.info("Fetching the  inventoryitems for the subscriber: " + subscriberIndex);
         /**
          * A HashMap to maintain the mapping between subscribers and their associated
          * inventory items.
          *
          * @AIGeneratedComment.
          */
-        logger.info("Fetching the  inventoryitems for the subscriber: " + subscriberIndex);
         HashMap<String, String> subscriberInventoryMap = new HashMap<String, String>();
         List<InventoryRepository> inventoryList = this.inventoryRepositoryPersistence.findByUserInventory(subscriberIndex, ALLOCATED_INVENTORY);
         String value = null;
@@ -899,12 +899,12 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     public InventoryRepository getRandomAvailableInventory(int typeIndex, String location, long saleOrderIndex)
             throws SystemException, NoSuchInventoryRepositoryException
     {
+        List<SalesOrderDetail> salesOrderDetailList = SalesOrderDetailLocalServiceUtil.getSalesOrderDetailBySalesOrderIndex(saleOrderIndex);
         /**
          * Initializes a new ArrayList to store serial numbers of inventory items.
          *
          * @AIGeneratedComment.
          */
-        List<SalesOrderDetail> salesOrderDetailList = SalesOrderDetailLocalServiceUtil.getSalesOrderDetailBySalesOrderIndex(saleOrderIndex);
         List<String> serialNumbersList = new ArrayList<String>();
         for (SalesOrderDetail salesOrderDetail : salesOrderDetailList)
         {
@@ -966,13 +966,12 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
             catch (Exception e)
             {
             }
-            /**
-             * Initializes a new HashMap to be used as a filter clause in inventory
-             * queries.
-             *
-             * @AIGeneratedComment.
-             */
         }
+        /**
+         * Initializes a new HashMap to be used as a filter clause in inventory queries.
+         *
+         * @AIGeneratedComment.
+         */
         Map<String, Object> filterClause = new HashMap<String, Object>();
         filterClause.put("inventorytype.inventorytypeindex", typeIndex);
         filterClause.put("inventoryRepository.location", location);
@@ -1011,13 +1010,12 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
             catch (Exception e)
             {
             }
-            /**
-             * Initializes a new HashMap to be used as a filter clause in inventory
-             * queries.
-             *
-             * @AIGeneratedComment.
-             */
         }
+        /**
+         * Initializes a new HashMap to be used as a filter clause in inventory queries.
+         *
+         * @AIGeneratedComment.
+         */
         Map<String, Object> filterClause = new HashMap<String, Object>();
         filterClause.put("inventoryRepository.serialNumber", serialNumber);
         filterClause.put("inventoryRepository.location", location);
