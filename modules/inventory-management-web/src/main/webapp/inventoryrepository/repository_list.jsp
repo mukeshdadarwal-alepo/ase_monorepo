@@ -591,7 +591,7 @@ $(document).ready(function() {
 			<%}%>
 			<% if(isShowable("bulktransferButton")){%>
 				<button id="bulk-transfer-button" type="button" class="btn btn-primary float-right"
-                onClick="javascript:modalPopup('<liferay-ui:message key="INVENTORY_REPOSITORY_BULK_TRANSFER" />', '<%= bulkTransferPopupUrl %>', '','','bulkTransferPopup');"><i class="fa-solid fa-exchange-alt btn-icon"></i><liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_BULK_TRANSFER"/>
+                onClick="javascript:modalPopup('<liferay-ui:message key="INVENTORY_REPOSITORY_BULK_TRANSFER" />', '<%= bulkTransferPopupUrl %>', '1000','600','bulkTransferPopup');"><i class="fa-solid fa-exchange-alt btn-icon"></i><liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_BULK_TRANSFER"/>
                 </button>
 			<%}%>
 
