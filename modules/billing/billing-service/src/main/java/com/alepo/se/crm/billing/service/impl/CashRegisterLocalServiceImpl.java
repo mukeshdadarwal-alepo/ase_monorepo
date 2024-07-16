@@ -1,14 +1,4 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
+
 package com.alepo.se.crm.billing.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -22,26 +12,31 @@ import com.liferay.portal.kernel.exception.SystemException;
 import org.osgi.service.component.annotations.Component;
 
 
+
 /**
- * The implementation of the cash register local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.billing.service.CashRegisterLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see CashRegisterLocalServiceBaseImpl
- */
+* Provides local service implementation for managing CashRegister entities.
+*
+* This class handles business logic associated with CashRegister management, such as creation,
+* deletion, and retrieval of CashRegister records. It extends the base service implementation to
+* utilize common functionalities provided by the framework.
+*
+* @AIGeneratedComment.
+*
+* @author jitendra.jaware
+*/
 @Component(property = "model.class.name=com.alepo.se.crm.billing.model.CashRegister", service = AopService.class)
 public class CashRegisterLocalServiceImpl extends CashRegisterLocalServiceBaseImpl
 {
+/**
+* Retrieves the CashRegister assigned to the user with the given screen name.
+*
+* @param screenName The screen name of the user whose assigned CashRegister is to be retrieved.
+* @return The CashRegister assigned to the user, or null if no assignment is found.
+* @throws PortalException if the user cannot be found or if there's a portal-level issue.
+* @throws SystemException if there is a system-level error during the retrieval process.
+*
+* @AIGeneratedComment.
+*/
 
     public CashRegister getCashRegisterAsignee(String screenName) throws PortalException, SystemException
     {
@@ -49,6 +44,16 @@ public class CashRegisterLocalServiceImpl extends CashRegisterLocalServiceBaseIm
     }
 
 
+/**
+* Deletes the specified CashRegister from the system.
+*
+* @param cashRegister The CashRegister object to be deleted.
+* @return The deleted CashRegister object.
+* @throws SystemException if there is a system-level error during the deletion process.
+* @throws AlepoRollBackException if there is a rollback condition encountered during the deletion.
+*
+* @AIGeneratedComment.
+*/
     @Override
     public CashRegister deleteCashRegister(CashRegister cashRegister) throws SystemException, AlepoRollBackException
     {

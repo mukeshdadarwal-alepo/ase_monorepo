@@ -1,14 +1,4 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
+
 package com.alepo.se.crm.billing.service.impl;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -43,42 +33,46 @@ import org.apache.commons.collections.MapUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+
 /**
- * The implementation of the payments local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.billing.service.PaymentsLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see PaymentsLocalServiceBaseImpl
- */
+* The PaymentsLocalServiceImpl class extends the PaymentsLocalServiceBaseImpl to provide
+* concrete implementation of the payment service's local operations.
+*
+* It is responsible for managing payment transactions, updating payment statuses,
+* and interacting with the underlying payment infrastructure. This class serves as
+* a bridge between the application's business logic and the data layer, ensuring
+* that payment information is processed and stored correctly.
+*
+* @AIGeneratedComment.
+*
+* @author jitendra.jaware
+*/
 @Component(property = "model.class.name=com.alepo.se.crm.billing.model.Payments", service = AopService.class)
 public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
 {
 
-    /**
-     * Executes the post payment against the invoice.
-     * 
-     * @param payment the payment
-     * @param invoiceNumber the invoice number
-     * @param loginUserScreenName the login user screen name
-     * @param description the description
-     * @param transactionType the transaction type
-     * @return the payments
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws SystemException the system exception
-     */
+    
     private static Log _log = LogFactoryUtil.getLog(PaymentsLocalServiceImpl.class);
     private String defaultCurrency = ConfUtil.getInstance().getKeyValue("Constants", "CurrencyName", StringPool.BLANK);
 
+/**
+* Posts a payment against a specific invoice. This method allows for full or partial payment
+* of an invoice and handles currency conversion if necessary.
+*
+* @param payment The payment to be posted.
+* @param invoiceNumber The invoice number to which the payment is to be applied.
+* @param loginUserScreenName The screen name of the user logged in and posting the payment.
+* @param description A description of the payment.
+* @param transactionType The type of transaction being posted.
+* @param paymentCurrency The currency of the payment.
+* @param partialInvoicePayment A flag indicating if the payment is a partial payment of the invoice.
+* @param partialPaymentAmount The amount to be paid if it is a partial payment.
+* @return The Payments object representing the posted payment.
+* @throws AlepoRollBackException if there is a transaction failure necessitating a rollback.
+* @throws SystemException if there is an error during payment processing.
+*
+* @AIGeneratedComment.
+*/
 
     public Payments postPaymentByInvoice(Payments payment, long invoiceNumber, String loginUserScreenName, String description, String transactionType,
             String paymentCurrency, boolean partialInvoicePayment, double partialPaymentAmount) throws AlepoRollBackException, SystemException
@@ -126,30 +120,25 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
     }
 
 
-    /**
-     * Executes the post payment against a specific amount.
-     * 
-     * @param payment the payment
-     * @param loginUserScreenName the login user screen name
-     * @param description the description
-     * @param voucherCardId the voucher card id
-     * @param transactionType the transaction type
-     * @return the payments
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     */
+/**
+* Posts a payment to the system. This method handles the recording of a payment transaction,
+* potentially using a voucher card as the payment method.
+*
+* @param payment The payment to be posted.
+* @param loginUserScreenName The screen name of the user logged in and posting the payment.
+* @param description A description of the payment.
+* @param voucherCardId The ID of the voucher card used, if applicable.
+* @param transactionType The type of transaction being posted.
+* @return The Payments object representing the posted payment.
+*
+* @AIGeneratedComment.
+*/
+    
     public Payments postPayment(Payments payment, String loginUserScreenName, String description, String voucherCardId, String transactionType)
             throws AlepoRollBackException, SystemException, PortalException
     {
         // change reverted to disallow post payment in case of open outstanding invocies.
-        /*
-         * if(payment.getPaymentInfo2().isEmpty()){ List<Bills> bills =
-         * BillsLocalServiceUtil
-         * .getOutstandingInvociesOfSubscriber(payment.getUserIndex()); if(bills.size() >
-         * 0){ throw new
-         * AlepoRollBackException(BillingErrorKeys.KEY_SUBSCRIBER_HAS_OUTSTANDING_INVOCIES
-         * ); } }
-         */
+        
         payment.setRemark(description);
         payment.setCreateDate(new Date());
         double amount = payment.getAmount();
@@ -168,19 +157,23 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
     }
 
 
-    /**
-     * Executes the post payment against a specific amount.
-     * 
-     * @param payment the payment
-     * @param allocateedInvoiceAmountMap Map object
-     * @param loginUserScreenName login screen name
-     * @param description payment description
-     * @param transactionType the transaction type
-     * @return the payments
-     * @throws AlepoRollBackException the alepo rollback exception
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     */
+/**
+* Processes an aging post-payment by allocating the payment to the appropriate invoices based on the
+* provided allocation map. It updates the payment and invoice records accordingly.
+*
+* @param payment The payment to be processed.
+* @param allocateedInvoiceAmountMap A map indicating how the payment should be allocated to invoices.
+* @param loginUserScreenName The screen name of the user logged in and processing the payment.
+* @param description A description of the transaction.
+* @param transactionType The type of transaction being processed.
+* @return The updated Payments object after allocation.
+* @throws AlepoRollBackException if there is a transaction failure necessitating a rollback.
+* @throws SystemException if there is an error during payment processing.
+* @throws PortalException if there is an issue with the portal's configuration or state.
+*
+* @AIGeneratedComment.
+*/
+    
     public Payments agingPostPayment(Payments payment, Map<String, Double> allocateedInvoiceAmountMap, String loginUserScreenName, String description,
             String transactionType) throws AlepoRollBackException, SystemException, PortalException
     {
@@ -199,9 +192,7 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
                     Double amountToAllocate = entry.getValue();
                     bill.setUnpaidAmount(unPaidAmount);
                     BillsLocalServiceUtil.updateBills(bill);
-                    /*
-                     * ADD PAYMENT ALLOCATION
-                     */
+                    
                     PaymentAllocationLocalServiceUtil.addAgingPaymentAllocation(payment, bill, amountToAllocate);
                 }
                 else
@@ -219,13 +210,17 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
     }
 
 
-    /**
-     * Returns the payment after updating the payment resource.
-     * 
-     * @return the payment
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     */
+/**
+* Retrieves a payment from the system. This private method is typically used internally
+* to fetch payment details that are required for processing.
+*
+* @return A Payments object representing the payment details.
+* @throws PortalException if there is an issue with the portal's configuration or state.
+* @throws SystemException if there is a system-level error.
+*
+* @AIGeneratedComment.
+*/
+    
     private Payments getPayment() throws PortalException, SystemException
     {
         Payments payment = null;
@@ -240,6 +235,14 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
         return payment;
     }
 
+/**
+* Retrieves the most recent payment made by a subscriber.
+*
+* @param subscriberIndex The index of the subscriber whose last payment is to be retrieved.
+* @return The latest Payments object if a payment exists, or null if the subscriber has no payments.
+*
+* @AIGeneratedComment.
+*/
 
     public Payments getLastPayment(long subscriberIndex)
     {
@@ -264,17 +267,25 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
     }
 
 
-    /**
-     * This method persists payments into the db.
-     * 
-     * @param amount
-     * @param subscriberIndex
-     * @param loginUserScreenName
-     * @param description
-     * @param transactionType
-     * @param method
-     * @throws SystemException
-     */
+/**
+* Adds a payment record for a subscriber. It includes details such as the amount, transaction type,
+* payment method, and associated fees. The payment can be fully allocated, partially allocated, or
+* unallocated based on the UnAllocatedAmount.
+*
+* @param amount The amount of the payment.
+* @param subscriberIndex The index of the subscriber making the payment.
+* @param loginUserScreenName The screen name of the user logged in and recording the payment.
+* @param description A description of the payment.
+* @param transactionType The type of transaction.
+* @param method The method of payment.
+* @param transactionFee The transaction fee applied to the payment.
+* @param UnAllocatedAmount The amount of the payment that remains unallocated.
+* @throws SystemException if there is an error during the payment addition.
+* @throws AlepoRollBackException if there is a failure in transaction and rollback is required.
+*
+* @AIGeneratedComment.
+*/
+    
     public void addPayments(double amount, long subscriberIndex, String loginUserScreenName, String description, String transactionType, int method,
             float transactionFee, double UnAllocatedAmount) throws SystemException, AlepoRollBackException
     {
@@ -299,29 +310,51 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
     }
 
 
-    /**
-     * fetch payments of the subscribers having unallocated payment amount.
-     * 
-     * @param subscriberIndex
-     * @return
-     */
+/**
+* Retrieves a list of unallocated payments for a given subscriber.
+* Unallocated payments are payments that have not yet been assigned to any invoice or debt.
+*
+* @param subscriberIndex The index of the subscriber whose unallocated payments are to be retrieved.
+* @return A list of Payments objects representing the subscriber's unallocated payments.
+* @throws SystemException if there is an error accessing the data.
+*
+* @AIGeneratedComment.
+*/
+    
     public List<Payments> getUnallocatedPayments(long subscriberIndex) throws SystemException
     {
         return paymentsPersistence.findByUnAllocatedAmount(subscriberIndex, 0d);
     }
 
 
-    /**
-     * fetch payments of the subscribers having unallocated payment amount.
-     * 
-     * @param subscriberIndex
-     * @return
-     */
+/**
+* Retrieves a list of negative unallocated payments for a given subscriber.
+* Negative unallocated payments represent debts or amounts owed by the subscriber.
+*
+* @param subscriberIndex The index of the subscriber whose negative unallocated payments are to be retrieved.
+* @return A list of Payments objects representing the subscriber's debts.
+* @throws SystemException if there is an error accessing the data.
+*
+* @AIGeneratedComment.
+*/
+    
     public List<Payments> getNegativeUnallocatedPayments(long subscriberIndex) throws SystemException
     {
         return paymentsPersistence.findBydebitedPayment(subscriberIndex, 0d);
     }
 
+/**
+* Settles a negative unallocated payment for a subscriber. It applies the specified amount towards
+* reducing the subscriber's debt starting from the current payment number.
+*
+* @param subscriberIndex The index of the subscriber.
+* @param currentPaymentNumber The payment number from which to start debt reduction.
+* @param amount The amount to settle the debt.
+* @return The remaining debt amount after settlement.
+* @throws SystemException if there is an error during the debt reduction process.
+*
+* @AIGeneratedComment.
+*/
 
     public double settleNegativeUnallocatedPayment(long subscriberIndex, long currentPaymentNumber, double amount) throws SystemException
     {
@@ -346,6 +379,18 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
         return amount;
     }
 
+/**
+* Settles a positive unallocated payment for a subscriber. It applies the specified amount towards
+* the subscriber's unallocated payments starting from the current payment number.
+*
+* @param subscriberIndex The index of the subscriber.
+* @param currentPaymentNumber The payment number from which to start settlement.
+* @param amount The amount to settle.
+* @return The remaining unallocated amount after settlement.
+* @throws SystemException if there is an error during the settlement process.
+*
+* @AIGeneratedComment.
+*/
 
     public double settlePostiveUnallocatedPayment(long subscriberIndex, long currentPaymentNumber, double amount) throws SystemException
     {
