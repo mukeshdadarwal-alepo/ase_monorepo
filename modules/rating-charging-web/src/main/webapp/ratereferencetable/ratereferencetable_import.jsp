@@ -82,11 +82,11 @@ jQuery(document).ready(function()
 </script>
 <alepo-core:div class="card">
 <form id="alepo-ratereferenceimport-form" name="<portlet:namespace/>fm" action="<%= createURL %>" method="POST">
-	<alepo-core:div class="card-body">
+	<alepo-core:div class="">
 	<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="CONTENTRATES"/></h4>
 	<input type="hidden" name="uniqueCheckColumns" value="referenceTableName">
-	<alepo-core:div class="alepo-card-body border-bottom card-border-color">
-	<alepo-core:div id="importNewTable">
+	<alepo-core:div class="alepo-card-body border-bottom row card-border-color">
+	<fieldset id="importNewTable" class="col mx-2">
 		<legend><h4><alepo-core:message key="IMPORT_NEW_CONTENT_TYPE"/></h4></legend>
 		<br />
 		<alepo-core:div class="taglib-search-iterator">
@@ -119,9 +119,9 @@ jQuery(document).ready(function()
 				</alepo-core:div>
 			</alepo-core:div>
 		</alepo-core:div>
-	</alepo-core:div>	
+	</fieldset>
 	<br/>
-	<alepo-core:div id="importExistingTable">	
+	<fieldset id="importExistingTable" class="col mx-2">
 		<legend><h4><alepo-core:message key="IMPORT_EXISTING_CONTENT_TYPE"/></h4></legend>
 		<alepo-core:div class="taglib-search-iterator">
 			<alepo-core:div class="row px-4 pb-2" dependson="existingReferenceTableName">
@@ -148,7 +148,7 @@ jQuery(document).ready(function()
 				</alepo-core:div>
 			</alepo-core:div>
 		</alepo-core:div>
-	</alepo-core:div>
+	</fieldset>
 	</alepo-core:div>
 	
 	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">

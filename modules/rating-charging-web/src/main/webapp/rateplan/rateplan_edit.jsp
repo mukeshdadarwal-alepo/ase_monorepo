@@ -409,6 +409,38 @@
 	    	$('#view').show();
 		}
 	});
+
+	$(document).ready(function() {
+        // Function to handle radio button clicks
+        function handleRadioClick(showClass, hideClass) {
+            $('.' + showClass).show();
+            $('.' + hideClass).hide();
+        }
+
+        // Click handler for terminatesessionRBUpdate
+        $('.terminatesessionRBUpdate').click(function() {
+            $('.restrictionFilterRule, .redirectAddressType').hide();
+        });
+
+        // Click handler for redirectRBUpdate
+        $('.redirectRBUpdate').click(function() {
+            handleRadioClick('redirectAddressType', 'restrictionFilterRule');
+        });
+
+        // Click handler for restrictedaccessRBUpdate
+        $('.restrictedaccessRBUpdate').click(function() {
+            handleRadioClick('restrictionFilterRule', 'redirectAddressType');
+        });
+
+        // Initial state setup (assuming terminatesessionRBUpdate is checked by default)
+        if ($('.terminatesessionRBUpdate').is(':checked')) {
+            $('.restrictionFilterRule, .redirectAddressType').hide();
+        } else if ($('.redirectRBUpdate').is(':checked')) {
+            handleRadioClick('redirectAddressType', 'restrictionFilterRule');
+        } else if ($('.restrictedaccessRBUpdate').is(':checked')) {
+            handleRadioClick('restrictionFilterRule', 'redirectAddressType');
+        }
+    });
 	
 </script>
 <div class="card">
@@ -648,7 +680,7 @@
 									<h4><alepo-core:message key="RATEPLAN_CHARGINGMONETARYBALANCE"/></h4>
 								</div>
 								</alepo-core:div>
-								<alepo-core:div class="col-md-4 pb-2" dependson="rate">
+								<alepo-core:div class="col-md-4 pb-4" dependson="rate">
 								<div class="row">
 										<label for="ratePlanRateUpdate">
 										<input type="radio" id="radio1"name="ratespecifiedas" <%=ratePlanPeriod != null ? (ratePlanPeriod.getRatespecifiedas() == 1 ? "checked" : "") : "checked" %> 
@@ -761,14 +793,14 @@
 					</alepo-core:div>		
 				</div>
 			<h4 id="showmenu" class=" col-md-12 pb-2 alepo-theme-color" onclick="more(this);"><liferay-ui:message key="RATEPLAN_SHOWADVANCEDOPTIONS" /></h4>
-            <div class="row px-4">
+            <div class="row px-3">
             <alepo-core:div id="showMoreAdd" class="row px-4 taglib-search-iterator content" >	
 				<fieldset style="width:100%">
 					<legend>
 						<h4><alepo-core:message key="RATEPLAN_BALANCEEXHAUSTIONACTION"/></h4>
 					</legend>
 					<div class="row px-4">
-							<alepo-core:div class="col-md-12 pb-2" dependson="balanceexpiryaction">
+							<alepo-core:div class="col-md-4 pb-4" dependson="balanceexpiryaction">
 							<div class="row">
 								<input type="radio" name="<portlet:namespace/>balanceexpiryaction" class="terminatesessionRBUpdate" <%=ratePlan.getBalanceexpiryaction() == 0 ? "checked" : "" %> 
 										onclick="chkBalanceExpiryActionCommon('terminatesessionRBUpdate', 'redirectRBUpdate', 'restrictedaccessRBUpdate', 'redirectAddressTypeUpdate', 'redirectAddressUpdate', 'rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')"  
@@ -776,7 +808,7 @@
 								<label><liferay-ui:message key="RATEPLAN_TERMINATESESSION" /></label>
 							</div>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-4 pb-2" dependson="balanceexpiryaction">
+							<alepo-core:div class="col-md-4 pb-4" dependson="balanceexpiryaction">
 								<div class="row">
 									<input type="radio" name="<portlet:namespace/>balanceexpiryaction" <%=ratePlan.getBalanceexpiryaction() == 1 ? "checked" : "" %> 
 										onclick="chkBalanceExpiryActionCommon('terminatesessionRBUpdate', 'redirectRBUpdate', 'restrictedaccessRBUpdate', 'redirectAddressTypeUpdate', 'redirectAddressUpdate', 'rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')"  
@@ -784,47 +816,59 @@
 										<label><liferay-ui:message key="RATEPLAN_REDIRECT" /></label>
 								</div>
 							</alepo-core:div>
+							<alepo-core:div class="col-md-4 pb-4" dependson="balanceexpiryaction">
+                                <alepo-core:div class="row" dependson="balanceexpiryaction">
+                                    <input type="radio" name="<portlet:namespace/>balanceexpiryaction" <%= ratePlan.getBalanceexpiryaction() == 2 ? "checked" : "" %>
+                                        onclick="chkBalanceExpiryActionCommon('terminatesessionRBUpdate', 'redirectRBUpdate', 'restrictedaccessRBUpdate', 'redirectAddressTypeUpdate', 'redirectAddressUpdate', 'rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')"
+                                        class="restrictedaccessRBUpdate" value="2"/><label><liferay-ui:message key="RATEPLAN_RESTRICTEDACCESS" /></label>
+                                </alepo-core:div>
+                            </alepo-core:div>
 							
-							<alepo-core:div class="col-md-8 pb-2" dependson="balanceexpiryaction">
-								<alepo-core:div class="row" dependson="redirectAddressType">
-									<label><alepo-core:message key="RATEPLAN_REDIRECTADDRESSTYPE" /></label><br/>
-									<alepo-core:select name="redirectAddressType" class="redirectAddressTypeUpdate">
-										<c:forEach items="${redirectAddressTypeMap}" var="entryredirectAddressType">
-											<option value="${entryredirectAddressType.key}" <c:out value="${redirectAddressTypeIndex == entryredirectAddressType.key?'selected':''}" />>${entryredirectAddressType.value}</option>
-										</c:forEach>
-									</alepo-core:select>
-								</alepo-core:div>
-								<alepo-core:div class="row" dependson="redirectAddress">
-									<label for="redirectAddress"><alepo-core:message key="RATEPLAN_REDIRECTADDRESS"/></label>
-									<br/>
-									<input type="text" name="<portlet:namespace/>redirectAddress" value="${ratePlan.redirectAddress}" maxchars="255" class="redirectAddressUpdate">
-								</alepo-core:div>
-							</alepo-core:div>
-							
-							<alepo-core:div class="col-md-4 pb-2" dependson="balanceexpiryaction">	
-								<alepo-core:div class="row" dependson="balanceexpiryaction">
-									<input type="radio" name="<portlet:namespace/>balanceexpiryaction" <%= ratePlan.getBalanceexpiryaction() == 2 ? "checked" : "" %>  
-										onclick="chkBalanceExpiryActionCommon('terminatesessionRBUpdate', 'redirectRBUpdate', 'restrictedaccessRBUpdate', 'redirectAddressTypeUpdate', 'redirectAddressUpdate', 'rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')"  
-										class="restrictedaccessRBUpdate" value="2"/><label><liferay-ui:message key="RATEPLAN_RESTRICTEDACCESS" /></label>
-								</alepo-core:div>
-							</alepo-core:div>
-							
-							<alepo-core:div class="col-md-8 pb-2" dependson="restrictionFilterRule">
-								<alepo-core:div class="row" dependson="restrictionFilterRule">
-									<input type="radio" name="restrictedaccess" class="rRuleRBUpdate" onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" />
-									<label for="rRuleUpdate"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERRULE" /></label><br/>
-									<textarea name="<portlet:namespace/>restrictionFilterRule" maxchars="4000" class="rRuleUpdate">
-										<%=ratePlan.getRestrictionFilterRule() %>
-									</textarea>
-								</alepo-core:div>
-								<alepo-core:div class="row" dependson="restrictionFilterID">
-									<alepo-core:div class="col-md-6"></alepo-core:div>
-										<input type="radio" name="restrictedaccess" class="rIdRBUpdate" onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" />
-										<label for="rIdUpdate"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERID" /></label><br/>
-										<input type="text" name="<portlet:namespace/>restrictionFilterID" value="${ratePlan.restrictionFilterID}"  
-										maxchars="255" class="rIdUpdate">
-								</alepo-core:div>
-							</alepo-core:div>		
+							<alepo-core:div class="row col-12 px-0 redirectAddressType" dependson="balanceexpiryaction">
+                                <alepo-core:div class="col-md-6 pb-2" dependson="redirectAddressType">
+                                    <alepo-core:div class="mb-3">
+                                        <label class="form-label"><alepo-core:message key="RATEPLAN_REDIRECTADDRESSTYPE" /></label>
+                                        <alepo-core:select name="redirectAddressType" class="form-select redirectAddressTypeUpdate">
+                                            <c:forEach items="${redirectAddressTypeMap}" var="entryredirectAddressType">
+                                                <option value="${entryredirectAddressType.key}" <c:out value="${redirectAddressTypeIndex == entryredirectAddressType.key?'selected':''}" />>${entryredirectAddressType.value}</option>
+                                            </c:forEach>
+                                        </alepo-core:select>
+                                    </alepo-core:div>
+                                </alepo-core:div>
+
+                                <alepo-core:div class="col-md-6 pb-2" dependson="redirectAddress">
+                                    <alepo-core:div class="mb-3">
+                                        <label for="redirectAddress" class="form-label"><alepo-core:message key="RATEPLAN_REDIRECTADDRESS"/></label>
+                                        <input type="text" name="<portlet:namespace/>redirectAddress" value="${ratePlan.redirectAddress}" maxlength="255" class="form-control redirectAddressUpdate">
+                                    </alepo-core:div>
+                                </alepo-core:div>
+                            </alepo-core:div>
+
+                            <alepo-core:div class="row col-12 px-0 restrictionFilterRule" dependson="restrictionFilterRule">
+                                <alepo-core:div class="col-md-6 pb-2">
+                                    <alepo-core:div class="mb-3">
+                                        <div class="form-check">
+                                            <input type="radio" name="restrictedaccess" class="form-check-input rRuleRBUpdate" onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" id="rRuleRB" />
+                                            <label class="form-check-label" for="rRuleRB"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERRULE" /></label>
+                                        </div>
+                                        <br>
+                                        <textarea name="<portlet:namespace/>restrictionFilterRule" maxlength="4000" class="form-control rRuleUpdate" rows="3">
+                                            <%=ratePlan.getRestrictionFilterRule() %>
+                                        </textarea>
+                                    </alepo-core:div>
+                                </alepo-core:div>
+
+                                <alepo-core:div class="col-md-6 pb-2" dependson="restrictionFilterID">
+                                    <alepo-core:div class="mb-3">
+                                        <div class="form-check">
+                                            <input type="radio" name="restrictedaccess" class="form-check-input rIdRBUpdate" onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" id="rIdRB" />
+                                            <label class="form-check-label" for="rIdRB"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERID" /></label>
+                                        </div>
+                                         <br>
+                                        <input type="text" name="<portlet:namespace/>restrictionFilterID" value="${ratePlan.restrictionFilterID}" maxlength="255" class="form-control rIdUpdate">
+                                    </alepo-core:div>
+                                </alepo-core:div>
+                            </alepo-core:div>
 					</div>
 				</fieldset>
 			</alepo-core:div>
