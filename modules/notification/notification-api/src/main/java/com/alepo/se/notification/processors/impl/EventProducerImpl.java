@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 // Home Page: http://members.fortunecity.com/neshkov/dj.html
 // http://www.neshkov.com/dj.html - Check often for new version!
 // Decompiler options: packimports(3)
@@ -45,40 +42,55 @@ import org.apache.activemq.ScheduledMessage;
 
 
 /**
- * The class EventProducerImpl contains the utility methods to manage and send the
- * notifications to the subscriber.
+ * Provides a concrete implementation of the EventProducerIntf. This final class is
+ * responsible for the production and dispatch of events within the system. It ensures
+ * that events are generated and handled according to the specified interfaces and logic.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class EventProducerImpl implements EventProducerIntf
 {
 
-    /** The persistent. */
     public static final boolean persistent = Boolean.parseBoolean(PropertiesUtil.getInstance().getString("activemq.durable"));
-    /** The subject. */
     public static final String subject = PropertiesUtil.getInstance().getString("activemq.queue.name");
-    /** The producer map. */
     private Map<String, MessageProducer> producerMap;
-    /** The session. */
     private Session session;
-    /** The connection. */
     Connection connection;
-    /** The is cleaning. */
     private static volatile boolean isCleaning;
-    /** The is initializing. */
     private static volatile boolean isInitializing;
-    /** The mutex. */
+    /**
+     * A mutex object used for synchronization purposes. This mutex is used to control
+     * access to shared resources or operations to ensure thread safety.
+     *
+     * @AIGeneratedComment.
+     */
     private static Object MUTEX = new Object();
-    /** The MUTE x1. */
+    /**
+     * A mutex object used for synchronization purposes. This particular mutex may be used
+     * to control access to a second set of resources or operations to ensure thread
+     * safety.
+     *
+     * @AIGeneratedComment.
+     */
     private static Object MUTEX1 = new Object();
-    /** The url. */
     private static String url = PropertiesUtil.getInstance().getString("activemq.url");
-    /** The _log. */
     private static final Log _log = LogFactoryUtil.getLog(EventProducerImpl.class);
-    /** The obj. */
+    /**
+     * The singleton instance of EventProducerImpl. This static member holds the single
+     * instance of the EventProducerImpl that will be returned by getInstance().
+     *
+     * @AIGeneratedComment.
+     */
     private static EventProducerIntf obj = new EventProducerImpl();
 
 
     /**
-     * Instantiates a new event producer impl.
+     * Constructs a new instance of EventProducerImpl. This constructor is private to
+     * prevent direct instantiation and to enforce the singleton pattern.
+     *
+     * @AIGeneratedComment.
      */
     private EventProducerImpl()
     {
@@ -87,7 +99,10 @@ public final class EventProducerImpl implements EventProducerIntf
 
 
     /**
-     * Initializes the producers.
+     * Initializes the message producers for the event producer. This method sets up the
+     * necessary message producers for each destination the event producer will use.
+     *
+     * @AIGeneratedComment.
      */
     private void initializeProducers()
     {
@@ -125,9 +140,12 @@ public final class EventProducerImpl implements EventProducerIntf
 
 
     /**
-     * Creates the connection.
-     * 
-     * @throws Exception the exception
+     * Establishes a connection to the messaging service. This method is responsible for
+     * initializing the connection required to send messages.
+     *
+     * @throws Exception if there is an error establishing the connection.
+     *
+     * @AIGeneratedComment.
      */
     private void createConnection() throws Exception
     {
@@ -146,9 +164,12 @@ public final class EventProducerImpl implements EventProducerIntf
 
 
     /**
-     * Creates the session.
-     * 
-     * @throws Exception the exception
+     * Creates a new session for sending messages. It establishes a session within the
+     * context of the current connection, enabling message production.
+     *
+     * @throws Exception if there is an error creating the session.
+     *
+     * @AIGeneratedComment.
      */
     private void createSession() throws Exception
     {
@@ -157,9 +178,12 @@ public final class EventProducerImpl implements EventProducerIntf
 
 
     /**
-     * Returns the single instance of event producer impl.
-     * 
-     * @return single instance of EventProducerImpl
+     * Retrieves the singleton instance of the EventProducerIntf implementation. Ensures
+     * that only one instance of the event producer is used throughout the application.
+     *
+     * @return The singleton instance of the EventProducerIntf.
+     *
+     * @AIGeneratedComment.
      */
     public static EventProducerIntf getInstance()
     {
@@ -167,11 +191,16 @@ public final class EventProducerImpl implements EventProducerIntf
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.notification.processors.intf.EventProducerIntf#publish(
-     * TriggerNotificationRequest)
+    /**
+     * Publishes a notification based on the provided trigger notification request. It
+     * processes the request and triggers the appropriate notification mechanism.
+     *
+     * @param request The trigger notification request containing the necessary
+     *            information to publish the notification.
+     * @return A response object that contains the result of the publish operation.
+     * @throws NotificationServiceException if the publishing process encounters an error.
+     *
+     * @AIGeneratedComment.
      */
     public TriggerResponse publish(TriggerNotificationRequest request) throws NotificationServiceException
     {
@@ -220,13 +249,19 @@ public final class EventProducerImpl implements EventProducerIntf
 
 
     /**
-     * Queues the message.
-     * 
-     * @param producer the producer
-     * @param message the message
-     * @param timeToLive
-     * @throws JMSException the JMS exception
-     * @throws NotificationServiceException the notification service exception
+     * Queues a message for delivery using the specified message producer with a defined
+     * time to live. The message will be sent to the destination associated with the
+     * producer and will be available for the specified duration before it expires.
+     *
+     * @param producer The message producer used to send the message.
+     * @param message The object message to be sent.
+     * @param timeToLive The duration in milliseconds that the message should be available
+     *            for consumption.
+     * @throws JMSException if there is an issue with JMS operations.
+     * @throws NotificationServiceException if there is an issue specific to the
+     *             notification service.
+     *
+     * @AIGeneratedComment.
      */
     private void queueMessage(MessageProducer producer, ObjectMessage message, long timeToLive) throws JMSException, NotificationServiceException
     {
@@ -242,12 +277,16 @@ public final class EventProducerImpl implements EventProducerIntf
 
 
     /**
-     * Creates the object message.
-     * 
-     * @param request the request
-     * @param event the event
-     * @return the object message
-     * @throws JMSException the JMS exception
+     * Creates an ObjectMessage from the given TriggerNotificationRequest and
+     * TriggerRequest. This method packages the provided request and event into a JMS
+     * ObjectMessage for sending.
+     *
+     * @param request The TriggerNotificationRequest to be included in the message.
+     * @param event The TriggerRequest to be included in the message.
+     * @return The newly created ObjectMessage containing the request and event.
+     * @throws JMSException if there is an error during message creation.
+     *
+     * @AIGeneratedComment.
      */
     private ObjectMessage createObjectMessage(TriggerNotificationRequest request, TriggerRequest event) throws JMSException
     {
@@ -276,10 +315,13 @@ public final class EventProducerImpl implements EventProducerIntf
 
 
     /**
-     * Sets the time to live.
-     * 
-     * @param timeToLive the time to live
-     * @param producer the producer
+     * Sets the time-to-live for messages sent by the specified producer. This method
+     * configures how long messages should be considered valid before expiring.
+     *
+     * @param timeToLive The duration in milliseconds that messages should remain valid.
+     * @param producer The MessageProducer whose message time-to-live is to be set.
+     *
+     * @AIGeneratedComment.
      */
     private void setTimeToLive(long timeToLive, MessageProducer producer)
     {
@@ -299,7 +341,10 @@ public final class EventProducerImpl implements EventProducerIntf
 
 
     /**
-     * Checks and initializes the producers.
+     * Checks the current state of producers and initializes them if necessary. This
+     * method ensures that all required producers are ready for sending messages.
+     *
+     * @AIGeneratedComment.
      */
     private void checkAndInitializeProducers()
     {
@@ -320,11 +365,15 @@ public final class EventProducerImpl implements EventProducerIntf
 
 
     /**
-     * Returns the producer.
-     * 
-     * @param typename the typename
-     * @return the producer
-     * @throws Exception the exception
+     * Retrieves the MessageProducer for the specified type. This method fetches an
+     * existing producer or creates a new one if it does not exist for the given type
+     * name.
+     *
+     * @param typename The type name for which the producer is to be retrieved.
+     * @return The MessageProducer associated with the given type name.
+     * @throws Exception if there is an error retrieving or creating the producer.
+     *
+     * @AIGeneratedComment.
      */
     private MessageProducer getProducer(String typename) throws Exception
     {
@@ -347,9 +396,13 @@ public final class EventProducerImpl implements EventProducerIntf
 
 
     /**
-     * Closes the producer.
-     * 
-     * @param typename the typename
+     * Closes the MessageProducer associated with the given type name. This method is
+     * responsible for ensuring that the producer for the specified type is properly
+     * closed.
+     *
+     * @param typename The type name whose producer should be closed.
+     *
+     * @AIGeneratedComment.
      */
     private void closeProducer(String typename)
     {
@@ -362,10 +415,13 @@ public final class EventProducerImpl implements EventProducerIntf
 
 
     /**
-     * Creates the producer.
-     * 
-     * @param typename the typename
-     * @throws Exception the exception
+     * Creates a MessageProducer for the specified type. This method initializes a
+     * producer for sending messages to a destination defined by 'typename'.
+     *
+     * @param typename The type name that identifies the destination for the producer.
+     * @throws Exception if there is an error creating the producer.
+     *
+     * @AIGeneratedComment.
      */
     private void createProducer(String typename) throws Exception
     {
@@ -388,7 +444,11 @@ public final class EventProducerImpl implements EventProducerIntf
 
 
     /**
-     * Does the clean up.
+     * Performs a comprehensive cleanup of resources such as connections, sessions, and
+     * producers. This method is typically called to release resources when they are no
+     * longer needed.
+     *
+     * @AIGeneratedComment.
      */
     private void doCleanup()
     {
@@ -422,7 +482,10 @@ public final class EventProducerImpl implements EventProducerIntf
 
 
     /**
-     * Closes the connection.
+     * Closes the JMS connection used by this instance. This method ensures proper cleanup
+     * of connection resources to prevent resource leaks.
+     *
+     * @AIGeneratedComment.
      */
     private void closeConnection()
     {
@@ -441,7 +504,10 @@ public final class EventProducerImpl implements EventProducerIntf
 
 
     /**
-     * Closes the session.
+     * Closes the JMS session held by this instance. This method is responsible for
+     * ensuring that the session resources are released.
+     *
+     * @AIGeneratedComment.
      */
     private void closeSession()
     {
@@ -460,9 +526,12 @@ public final class EventProducerImpl implements EventProducerIntf
 
 
     /**
-     * Closes the producer.
-     * 
-     * @param messageProducer the message producer
+     * Closes the provided MessageProducer resource if it is not null. This method ensures
+     * that the MessageProducer's resources are cleanly released.
+     *
+     * @param messageProducer The MessageProducer to close.
+     *
+     * @AIGeneratedComment.
      */
     private void closeProducer(MessageProducer messageProducer)
     {

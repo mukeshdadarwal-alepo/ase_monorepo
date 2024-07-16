@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.notification.processors.factory;
 
 import com.alepo.notification.processors.vo.DataItem;
@@ -29,24 +26,33 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class CustomEmailRuleScheduleEventProcessor implements the interface to create
- * custom email rule and scheduled events.
- * 
+ * Processes scheduled events for custom email rules within the system.
+ *
+ * This class implements the ScheduledEventProcessor interface to handle the event
+ * processing logic for email rule-based scheduling. It utilizes the
+ * EmailRuleStatusCodeInterface to manage status codes.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class CustomEmailRuleScheduleEventProcessor implements ScheduledEventProcessor, EmailRuleStatusCodeInterface
 {
 
-    /** The _log. */
     private static Log _log = LogFactoryUtil.getLog(CustomEmailRuleScheduleEventProcessor.class);
 
 
-    /*
-     * Processes the scheduled event.
-     * 
-     * @see com.alepo.notification.processors.factory.ScheduledEventProcessor#
-     * processScheduledEvent (java.lang.String, java.lang.String)
-     */
     @SuppressWarnings({"unchecked", "rawtypes"})
+    /**
+     * Processes a scheduled event based on the specified rule name and job name. This
+     * method retrieves the relevant email rules and initiates the processing of each
+     * rule.
+     *
+     * @param ruleName The name of the rule to process.
+     * @param jobName The name of the job associated with the scheduled event.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processScheduledEvent(String ruleName, String jobName)
     {
@@ -88,13 +94,17 @@ public class CustomEmailRuleScheduleEventProcessor implements ScheduledEventProc
 
 
     /**
-     * Processes the result list.
+     * Processes the result set items for email or SMS event triggering. This method
+     * iterates through the result set, constructs trigger requests, and initiates the
+     * notification process.
      *
-     * @param rsItems the rs items
-     * @param emailRuleObject the email rule object
-     * @param emailRuleLogIndex the email rule log index
-     * @param emailEvent the email event
-     * @param smsEvent the sms event
+     * @param rsItems The list of result set items, each represented as a string array.
+     * @param emailRuleObject The EmailRule object containing the rule details.
+     * @param emailRuleLogIndex The index of the email rule log entry.
+     * @param emailEvent The email event code.
+     * @param smsEvent The SMS event code.
+     *
+     * @AIGeneratedComment.
      */
     private void processResultList(List<String[]> rsItems, EmailRule emailRuleObject, long emailRuleLogIndex, int emailEvent, int smsEvent)
     {
@@ -111,17 +121,11 @@ public class CustomEmailRuleScheduleEventProcessor implements ScheduledEventProc
                     TriggerRequest[] trigerRequests = new TriggerRequest[requestArrList.size()];
                     TriggerRequest[] requestArr = requestArrList.toArray(trigerRequests);
                     TriggerResponse[] trigger = NotificationServiceUtil.trigger(requestArr);
-                    /**
-                     * Check trigger response
-                     */
                     processResponse(trigger, emailEvent, emailRuleLogIndex, userIndex);
                 }
             }
             else
             {
-                /**
-                 * Log this because user not present.
-                 */
                 EmailRuleLogWriter.getInstance().writeEmailRuleTransactionLog(emailRuleLogIndex, null, null, null,
                         EmailRuleStatusCodeInterface.MESSAGE_USERNOT_FOUND);
             }
@@ -130,12 +134,17 @@ public class CustomEmailRuleScheduleEventProcessor implements ScheduledEventProc
 
 
     /**
-     * Processes the response.
+     * Processes the responses received from triggering email or SMS notifications. This
+     * method updates the email rule log based on the responses and the associated user
+     * index.
      *
-     * @param trigger the trigger
-     * @param emailEvent the email event
-     * @param emailRuleLogIndex the email rule log index
-     * @param userIndex the user index
+     * @param trigger An array of TriggerResponse objects received after notification
+     *            triggering.
+     * @param emailEvent The email event code.
+     * @param emailRuleLogIndex The index of the email rule log entry to update.
+     * @param userIndex The index of the user associated with the response.
+     *
+     * @AIGeneratedComment.
      */
     private void processResponse(TriggerResponse[] trigger, int emailEvent, long emailRuleLogIndex, String userIndex)
     {
@@ -187,14 +196,19 @@ public class CustomEmailRuleScheduleEventProcessor implements ScheduledEventProc
 
 
     /**
-     * Returns the trigger request array.
-     * 
-     * @param emailRuleLogIndex the email rule log index
-     * @param emailRuleObject the email rule object
-     * @param usersDetails the users details
-     * @param emailEvent the email event
-     * @param smsEvent the sms event
-     * @return the trigger request array
+     * Constructs an array of TriggerRequest objects based on user details and event
+     * information. This method prepares the data needed to trigger email or SMS
+     * notifications.
+     *
+     * @param emailRuleLogIndex The index of the email rule log entry.
+     * @param emailRuleObject The EmailRule object containing the rule details.
+     * @param usersDetails An array of user details required for the trigger.
+     * @param emailEvent The email event code.
+     * @param smsEvent The SMS event code.
+     * @return An ArrayList of TriggerRequest objects prepared for notification
+     *         triggering.
+     *
+     * @AIGeneratedComment.
      */
     private ArrayList<TriggerRequest> getTriggerRequestArray(long emailRuleLogIndex, EmailRule emailRuleObject, String[] usersDetails, int emailEvent,
             int smsEvent)
@@ -220,11 +234,8 @@ public class CustomEmailRuleScheduleEventProcessor implements ScheduledEventProc
                 }
                 else
                 {
-                    /**
-                     * Log this because user email id not present.
-                     */
-                    EmailRuleLogWriter.getInstance().writeEmailRuleTransactionLog(emailRuleLogIndex,
-                            /* userEmailId */"", "-1", null, EmailRuleStatusCodeInterface.MESSAGE_USER_EMAILID_NOTFOUND);
+                    EmailRuleLogWriter.getInstance().writeEmailRuleTransactionLog(emailRuleLogIndex, "", "-1", null,
+                            EmailRuleStatusCodeInterface.MESSAGE_USER_EMAILID_NOTFOUND);
                     _log.debug("User email id not available");
                 }
             }
@@ -246,9 +257,6 @@ public class CustomEmailRuleScheduleEventProcessor implements ScheduledEventProc
                 }
                 else
                 {
-                    /**
-                     * Log this because user email id not present.
-                     */
                     EmailRuleLogWriter.getInstance().writeEmailRuleTransactionLog(emailRuleLogIndex, userMobileNo, null, "-1",
                             EmailRuleStatusCodeInterface.MESSAGE_USER_MOBILE_NO_NOTFOUND);
                     _log.debug("User mobile number not available");
@@ -260,10 +268,14 @@ public class CustomEmailRuleScheduleEventProcessor implements ScheduledEventProc
 
 
     /**
-     * Returns the result array list.
-     * 
-     * @param userQuery the user query
-     * @return the result array list
+     * Executes the user query and returns the results as a list of string arrays. Each
+     * string array in the list represents a row of the query result.
+     *
+     * @param userQuery The query string to be executed.
+     * @return A list of string arrays, where each array contains the data of a single
+     *         row.
+     *
+     * @AIGeneratedComment.
      */
     private List<String[]> getResultArrayList(String userQuery)
     {
@@ -298,12 +310,16 @@ public class CustomEmailRuleScheduleEventProcessor implements ScheduledEventProc
 
 
     /**
-     * Checks the events.
-     * 
-     * @param eventName the event name
-     * @param emailRuleLogIndex the email rule log index
-     * @param eventType the event type
-     * @return the int
+     * Checks the occurrence of specific events and updates the email rule log
+     * accordingly. This method determines if the event is to be processed based on the
+     * event name and type.
+     *
+     * @param eventName The name of the event to check.
+     * @param emailRuleLogIndex The index of the email rule log entry to update.
+     * @param eventType The type of event to check for.
+     * @return The status code indicating the result of the event check.
+     *
+     * @AIGeneratedComment.
      */
     private int checkEvents(String eventName, long emailRuleLogIndex, String eventType)
     {
@@ -311,9 +327,6 @@ public class CustomEmailRuleScheduleEventProcessor implements ScheduledEventProc
         {
             if (StringUtils.isBlank(eventName))
             {
-                /**
-                 * Event name not configured in emailrule.
-                 */
                 return 1;
             }
             else
@@ -334,19 +347,19 @@ public class CustomEmailRuleScheduleEventProcessor implements ScheduledEventProc
 
 
     /**
-     * Processes the exception.
+     * Handles the processing of exceptions that occur during event handling. This method
+     * logs the exception details and updates the email rule log based on the event type
+     * and log index.
      *
-     * @param e the e
-     * @param eventType the event type
-     * @param emailRuleLogIndex the email rule log index
+     * @param e The exception that occurred.
+     * @param eventType The type of event during which the exception occurred.
+     * @param emailRuleLogIndex The index of the email rule log entry to update.
+     *
+     * @AIGeneratedComment.
      */
     private void processException(Exception e, String eventType, long emailRuleLogIndex)
     {
         _log.debug(e.getMessage());
-        /**
-         * Event name available in emailRule but event not present in Event table. So log
-         * this status against corresponding event name.
-         */
         if ("EMAIL".equals(eventType))
         {
             EmailRuleLogWriter.getInstance().writeEmailRuleTransactionLog(emailRuleLogIndex, null, "-1", null,

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 // Home Page: http://members.fortunecity.com/neshkov/dj.html
 // http://www.neshkov.com/dj.html - Check often for new version!
 // Decompiler options: packimports(3)
@@ -15,14 +12,24 @@ import com.alepo.se.notification.processors.intf.DBProcessor;
 // Referenced classes of package com.alepo.notification.processors.factory:
 // SMSConnectionFactory
 /**
- * The class ProcessorObjectFactory acts as a factory for creating processor object
- * objects.
+ * The ProcessorObjectFactory class provides static factory methods for obtaining
+ * instances of various processor-related objects. As a final class, it cannot be
+ * extended. It is designed to centralize the creation of processor objects such as SMS
+ * connections, database processors, and dispatchers.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class ProcessorObjectFactory
 {
 
     /**
-     * Instantiates a new processor object factory.
+     * Private constructor to prevent instantiation of this utility class. This class is a
+     * factory class and should not be instantiated; it provides static methods to access
+     * shared resources.
+     *
+     * @AIGeneratedComment.
      */
     private ProcessorObjectFactory()
     {
@@ -30,9 +37,14 @@ public final class ProcessorObjectFactory
 
 
     /**
-     * Returns the dispatcher.
+     * Retrieves the singleton instance of the Dispatcher used for managing and
+     * dispatching events or tasks. This method follows the singleton design pattern to
+     * ensure that all event handling is centralized through a single Dispatcher instance
+     * in the application.
      *
-     * @return the dispatcher
+     * @return The singleton instance of the Dispatcher.
+     *
+     * @AIGeneratedComment.
      */
     public static Dispatcher getDispatcher()
     {
@@ -41,9 +53,14 @@ public final class ProcessorObjectFactory
 
 
     /**
-     * Returns the DB processor.
+     * Provides a singleton instance of the DBProcessor for database interactions. This
+     * method ensures that there is a single, shared instance of the DBProcessor used
+     * throughout the application, which can help manage resources efficiently when
+     * interacting with the database.
      *
-     * @return the DB processor
+     * @return The shared instance of the DBProcessor.
+     *
+     * @AIGeneratedComment.
      */
     public static DBProcessor getDBProcessor()
     {
@@ -52,9 +69,13 @@ public final class ProcessorObjectFactory
 
 
     /**
-     * Returns the SMS connection.
+     * Provides an instance of the SMSConnectionFactory that can be used to send SMS
+     * messages. This static method ensures that the application uses a single instance of
+     * the factory, following the singleton pattern.
      *
-     * @return the SMS connection
+     * @return An instance of SMSConnectionFactory.
+     *
+     * @AIGeneratedComment.
      */
     public static SMSConnectionFactory getSMSConnection()
     {

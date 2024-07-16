@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.notification.utils;
 
 import com.alepo.se.notification.model.EmailRuleLog;
@@ -16,24 +13,38 @@ import java.util.Calendar;
 
 
 /**
- * The class EmailRuleLogWriter is used for writing the email rule logs.
- * 
+ * Handles the logging of email rule transactions.
+ *
+ * The EmailRuleLogWriter class is responsible for creating and managing log entries
+ * related to email rule processing. It provides methods to log transactions and outcomes
+ * of email rule evaluations, including successes and failures.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class EmailRuleLogWriter
 {
 
-    /** The _log. */
     private static Log _log = LogFactoryUtil.getLog(EmailRuleLogWriter.class);
-    /** The instance. */
+    /**
+     * The singleton instance of EmailRuleLogWriter. This static variable holds the single
+     * instance of EmailRuleLogWriter that is shared across the application.
+     *
+     * @AIGeneratedComment.
+     */
     private static EmailRuleLogWriter instance = new EmailRuleLogWriter();
-    /** The cal. */
     private final Calendar cal = Calendar.getInstance();
 
 
     /**
-     * Returns the single instance of email rule log writer.
+     * Provides access to the singleton instance of EmailRuleLogWriter. This method
+     * ensures that only one instance of the EmailRuleLogWriter is used throughout the
+     * application.
      *
-     * @return single instance of EmailRuleLogWriter
+     * @return The singleton instance of EmailRuleLogWriter.
+     *
+     * @AIGeneratedComment.
      */
     public static EmailRuleLogWriter getInstance()
     {
@@ -42,10 +53,13 @@ public class EmailRuleLogWriter
 
 
     /**
-     * Writes the email rule log.
+     * Creates a log entry for an email rule and returns the log index. This method is
+     * used to initiate a log entry when an email rule is triggered.
      *
-     * @param ruletName the rulet name
-     * @return the long
+     * @param ruletName The name of the email rule.
+     * @return The index of the created log entry.
+     *
+     * @AIGeneratedComment.
      */
     public long writeEmailRuleLog(String ruletName)
     {
@@ -70,13 +84,17 @@ public class EmailRuleLogWriter
 
 
     /**
-     * Writes the email rule transaction log.
+     * Records a transaction log for an email rule operation. This method logs the outcome
+     * of sending an email and/or SMS based on an email rule, including any failure
+     * reasons.
      *
-     * @param emailRuleLogIndex the email rule log index
-     * @param userIndex the user index
-     * @param emailSend the email send
-     * @param smsSend the sms send
-     * @param failureReason the failure reason
+     * @param emailRuleLogIndex The index of the email rule log entry.
+     * @param userIndex The index of the user associated with the email rule.
+     * @param emailSend The status of the email send operation.
+     * @param smsSend The status of the SMS send operation.
+     * @param failureReason The reason for any failure that occurred during the operation.
+     *
+     * @AIGeneratedComment.
      */
     public void writeEmailRuleTransactionLog(long emailRuleLogIndex, String userIndex, String emailSend, String smsSend, String failureReason)
     {

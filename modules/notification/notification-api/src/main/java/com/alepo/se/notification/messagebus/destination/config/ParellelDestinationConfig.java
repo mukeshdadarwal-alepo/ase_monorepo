@@ -20,10 +20,29 @@ import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
 
+/**
+ * The ParellelDestinationConfig class configures destinations for parallel processing. It
+ * is responsible for managing the settings and configurations that dictate how parallel
+ * processing should occur. This may include thread pool sizes, execution policies, and
+ * other relevant parameters.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, service = ParellelDestinationConfig.class)
 public class ParellelDestinationConfig
 {
 
+    /**
+     * Activates the component within the given BundleContext. This method is called when
+     * the component is starting up. It is typically used to initialize resources,
+     * register services, or perform startup logic specific to the component.
+     *
+     * @param bundleContext The context of the bundle being activated.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     protected void activate(BundleContext bundleContext)
     {
@@ -36,6 +55,17 @@ public class ParellelDestinationConfig
         RejectedExecutionHandler rejectedExecutionHandler = new ThreadPoolExecutor.CallerRunsPolicy()
         {
 
+            /**
+             * Handles the scenario when a task is rejected from being executed by the
+             * ThreadPoolExecutor. This method is called by the ThreadPoolExecutor when it
+             * is unable to accept a new task for execution. Implementations can choose to
+             * log the event, retry execution, or take alternative actions.
+             *
+             * @param runnable The runnable task that was rejected.
+             * @param threadPoolExecutor The executor that rejected the task.
+             *
+             * @AIGeneratedComment.
+             */
             @Override
             public void rejectedExecution(Runnable runnable, ThreadPoolExecutor threadPoolExecutor)
             {
@@ -57,6 +87,13 @@ public class ParellelDestinationConfig
     }
 
 
+    /**
+     * Deactivates the current component. This method is called when the component is
+     * being stopped or deactivated. It is used to perform cleanup and release resources
+     * that the component held during its active state.
+     *
+     * @AIGeneratedComment.
+     */
     @Deactivate
     protected void deactivate()
     {

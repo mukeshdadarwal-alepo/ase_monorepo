@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 // Home Page: http://members.fortunecity.com/neshkov/dj.html
 // http://www.neshkov.com/dj.html - Check often for new version!
 // Decompiler options: packimports(3)
@@ -28,26 +25,51 @@ import org.apache.activemq.transport.TransportListener;
 
 
 /**
- * The class NotificationMain initializes the consumer, communicates with active mq and
- * then send notification messages to the subscriber.
+ * The NotificationMain class is responsible for managing the lifecycle of message
+ * consumers. As a final class, it cannot be subclassed. It follows the Singleton design
+ * pattern to ensure that only one instance manages consumer threads throughout the
+ * application.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public final class NotificationMain
 {
 
-    /** The _log. */
     private static Log _log = LogFactoryUtil.getLog(NotificationMain.class);
-    /** The instance. */
+    /**
+     * The single instance of NotificationMain as part of the Singleton pattern. This
+     * static instance is initialized on class loading and ensures that only one instance
+     * of NotificationMain is ever created.
+     *
+     * @AIGeneratedComment.
+     */
     private static NotificationMain instance = new NotificationMain();
-    /** The event consumer. */
     private EventConsumer eventConsumer;
-    /** The initializing. */
+    /**
+     * An AtomicInteger that keeps track of the initialization state of the consumers. The
+     * volatile keyword ensures that the variable is read from main memory, ensuring
+     * visibility of changes across threads.
+     *
+     * @AIGeneratedComment.
+     */
     private volatile AtomicInteger initializing = new AtomicInteger(0);
-    /** The mutex. */
+    /**
+     * The MUTEX object is used for synchronization purposes to control access to shared
+     * resources within the class.
+     *
+     * @AIGeneratedComment.
+     */
     private final Object MUTEX = new Object();
 
 
     /**
-     * Instantiates a new notification main.
+     * Private constructor for NotificationMain to prevent direct instantiation. This
+     * constructor is part of the Singleton pattern implementation to ensure only one
+     * instance of NotificationMain exists.
+     *
+     * @AIGeneratedComment.
      */
     private NotificationMain()
     {
@@ -55,7 +77,10 @@ public final class NotificationMain
 
 
     /**
-     * Initializes the consumers.
+     * Initializes the consumers for ActiveMQ message queues. This method sets up the
+     * necessary infrastructure for message consumption from ActiveMQ queues.
+     *
+     * @AIGeneratedComment.
      */
     public void initializeActiveMQConsumers()
     {
@@ -74,9 +99,13 @@ public final class NotificationMain
 
 
     /**
-     * Reinitializes all the consumers.
-     * 
-     * @return the int
+     * Attempts to reinitialize all consumers by shutting them down and restarting them.
+     * This may be used in case of a critical failure or when a refresh of consumer
+     * instances is needed.
+     *
+     * @return The number of consumers that were successfully reinitialized.
+     *
+     * @AIGeneratedComment.
      */
     public int reinitializeAllConsumers()
     {
@@ -99,7 +128,11 @@ public final class NotificationMain
 
 
     /**
-     * Starts the consumer factory.
+     * Initiates the consumer factory which is responsible for creating and managing
+     * consumer threads. This method is intended to be invoked internally to start the
+     * process of message consumption.
+     *
+     * @AIGeneratedComment.
      */
     private void startConsumerFactory()
     {
@@ -109,11 +142,20 @@ public final class NotificationMain
 
 
     /**
-     * Returns the consumer count.
-     * 
-     * @return the consumers count
+     * Retrieves a map containing the count of active consumers for each topic.
+     *
+     * @return A Map where each key is a topic name and the corresponding value is the
+     *         number of active consumers.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, Integer> getConsumersCount()
+    /**
+     * Maintains a map of consumers with case-insensitive ordering of keys. This map
+     * stores the consumer identifiers and their respective status codes.
+     *
+     * @AIGeneratedComment.
+     */
     {
         Map<String, Integer> consumersMap = new TreeMap<String, Integer>(String.CASE_INSENSITIVE_ORDER);
         try
@@ -133,10 +175,13 @@ public final class NotificationMain
 
 
     /**
-     * Reinitializes the consumer.
-     * 
-     * @param consumerId the consumer id
-     * @return the int
+     * Attempts to reinitialize a consumer with the given consumerId. This may involve
+     * re-establishing connections or resetting session states.
+     *
+     * @param consumerId The identifier of the consumer to reinitialize.
+     * @return The status code representing the outcome of the reinitialization process.
+     *
+     * @AIGeneratedComment.
      */
     public int reinitializeConsumer(String consumerId)
     {
@@ -154,9 +199,11 @@ public final class NotificationMain
 
 
     /**
-     * Returns the single instance of notification main.
-     * 
-     * @return single instance of NotificationMain
+     * Retrieves the singleton instance of NotificationMain.
+     *
+     * @return The singleton instance of NotificationMain.
+     *
+     * @AIGeneratedComment.
      */
     public static NotificationMain getInstance()
     {
@@ -165,9 +212,11 @@ public final class NotificationMain
 
 
     /**
-     * Sets the exception listeners.
-     * 
-     * @param connectionFactory the new exception listeners
+     * Configures the connection factory with exception listeners for error handling.
+     *
+     * @param connectionFactory The ActiveMQConnectionFactory to configure.
+     *
+     * @AIGeneratedComment.
      */
     public void setExceptionListeners(ActiveMQConnectionFactory connectionFactory)
     {
@@ -177,6 +226,13 @@ public final class NotificationMain
             connectionFactory.setTransportListener(new TransportListener()
             {
 
+                /**
+                 * Invoked when the transport layer resumes after an interruption. This
+                 * method should contain logic to handle the resumption of normal
+                 * operations.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 @Override
                 public void transportResumed()
                 {
@@ -184,6 +240,13 @@ public final class NotificationMain
                 }
 
 
+                /**
+                 * Invoked when the transport layer experiences an interruption. This
+                 * method should contain logic to handle reconnection or alerting
+                 * mechanisms.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 @Override
                 public void transportInterupted()
                 {
@@ -191,6 +254,14 @@ public final class NotificationMain
                 }
 
 
+                /**
+                 * Handles IOExceptions that may occur during input/output operations with
+                 * the JMS provider.
+                 *
+                 * @param error The IOException that occurred.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 @Override
                 public void onException(IOException error)
                 {
@@ -199,6 +270,13 @@ public final class NotificationMain
                 }
 
 
+                /**
+                 * Processes the command object received from the JMS provider.
+                 *
+                 * @param command The command object to be processed.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 @Override
                 public void onCommand(Object command)
                 {
@@ -208,6 +286,13 @@ public final class NotificationMain
             connectionFactory.setExceptionListener(new ExceptionListener()
             {
 
+                /**
+                 * Specifically handles JMSException that may occur during JMS operations.
+                 *
+                 * @param error The JMSException that occurred.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 @Override
                 public void onException(JMSException error)
                 {
@@ -218,6 +303,13 @@ public final class NotificationMain
             connectionFactory.setClientInternalExceptionListener(new ClientInternalExceptionListener()
             {
 
+                /**
+                 * Handles the generic exception that may occur during message processing.
+                 *
+                 * @param exception The exception that occurred.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 @Override
                 public void onException(Throwable exception)
                 {

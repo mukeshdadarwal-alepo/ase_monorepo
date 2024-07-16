@@ -1,14 +1,4 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
+
 package com.alepo.se.notification.service.impl;
 
 import com.alepo.notification.processors.vo.DataItem;
@@ -52,45 +42,51 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
+
 /**
- * The implementation of the notification remote service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.notification.service.NotificationService</code> interface.
- *
- * <p>
- * This is a remote service. Methods of this service are expected to have security checks
- * based on the propagated JAAS credentials because this service can be accessed remotely.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see NotificationServiceBaseImpl
- */
+* Provides implementation for notification service functionality.
+*
+* This class extends NotificationServiceBaseImpl to provide concrete implementations
+* for sending notifications based on triggered events. It includes methods to process
+* trigger requests, create responses, and handle user notification preferences.
+*
+* @AIGeneratedComment.
+*
+* @author jitendra.jaware
+*/
 @Component(property = {"json.web.service.context.name=notification", "json.web.service.context.path=Notification"}, service = AopService.class)
 public class NotificationServiceImpl extends NotificationServiceBaseImpl
 {
 
-    /** The Constant SEPERATOR. */
+    
     public static final String SEPERATOR = "=============================================";
     private static String notificationPrefQuery = " select userIndex from UserNotificationPreferences where userIndex=[USERINDEX] and eventName='[EVENTNAME]'";
 
 
-    /**
-     * Instantiates a new notification service impl.
-     */
+/**
+* Constructor for NotificationServiceImpl.
+* Initializes a new instance of the NotificationServiceImpl class, setting up
+* any necessary resources or initial states.
+*
+* @AIGeneratedComment.
+*/
+    
     public NotificationServiceImpl()
     {
     }
 
 
-    /**
-     * Triggers the request.
-     * 
-     * @param events the events
-     * @return the trigger response[]
-     */
+/**
+* Processes an array of TriggerRequest events and returns an array of TriggerResponse objects.
+* This method serves as the entry point for triggering and processing a batch of events,
+* each of which will receive an individual response indicating the result of the processing.
+*
+* @param events An array of TriggerRequest objects representing the events to be processed.
+* @return An array of TriggerResponse objects corresponding to the input events, each containing the result of processing.
+*
+* @AIGeneratedComment.
+*/
+    
     public TriggerResponse[] trigger(TriggerRequest[] events)
     {
         TriggerResponse[] response = new TriggerResponse[events.length];
@@ -176,11 +172,18 @@ public class NotificationServiceImpl extends NotificationServiceBaseImpl
     }
 
 
-    /**
-     * @param eventNo
-     * @param statusMessage
-     * @return
-     */
+/**
+* Creates a new TriggerResponse object with the specified event number and status message.
+* This method constructs a response object that can be used to convey the outcome
+* of an event processing operation to the caller.
+*
+* @param eventNo The event number associated with the response.
+* @param statusMessage The status message describing the outcome of the event processing.
+* @return A new TriggerResponse object configured with the provided event number and status message.
+*
+* @AIGeneratedComment.
+*/
+    
     private TriggerResponse createResponse(int eventNo, String statusMessage)
     {
         TriggerResponse res = new TriggerResponse();
@@ -191,10 +194,17 @@ public class NotificationServiceImpl extends NotificationServiceBaseImpl
     }
 
 
-    /**
-     * @param event
-     * @return
-     */
+/**
+* Checks if the subscriber associated with the given TriggerRequest event prefers to receive notifications.
+* This method evaluates the subscriber's preferences within the event to determine
+* if a notification should be sent.
+*
+* @param event The TriggerRequest event containing the subscriber's information.
+* @return True if the subscriber prefers notifications, false otherwise.
+*
+* @AIGeneratedComment.
+*/
+    
     private boolean isNotificationPreferredBySubscriber(TriggerRequest event)
     {
         try
@@ -251,13 +261,20 @@ public class NotificationServiceImpl extends NotificationServiceBaseImpl
     }
 
 
-    /**
-     * Writes the response.
-     * 
-     * @param request the request
-     * @param res the res
-     */
+/**
+* Writes the TriggerResponse res to the given TriggerNotificationRequest request.
+* This method is responsible for assigning the response object to the request
+* for the notification system to process the outcome.
+*
+* @param request The request object to which the response is to be written.
+* @param res The response object containing the result of the trigger operation.
+*
+* @AIGeneratedComment.
+*/
+    
     private void writeResponse(TriggerNotificationRequest request, TriggerResponse res)
+// Initializes a new instance of StringBuilder for constructing a string efficiently.
+// @AIGeneratedComment.
     {
         StringBuilder builder = new StringBuilder();
         builder.append(SEPERATOR);
@@ -268,11 +285,16 @@ public class NotificationServiceImpl extends NotificationServiceBaseImpl
     }
 
 
-    /**
-     * Adds the system user in parameters.
-     * 
-     * @param event the event
-     */
+/**
+* Adds system user information to the parameters of the given TriggerRequest event.
+* This method extracts system user details from the event and populates them into
+* the event's parameter map for further processing.
+*
+* @param event The TriggerRequest event containing the system user data to be added.
+*
+* @AIGeneratedComment.
+*/
+    
     private void addSystemUserInParamters(TriggerRequest event)
     {
         try
@@ -300,9 +322,9 @@ public class NotificationServiceImpl extends NotificationServiceBaseImpl
         }
     }
 
-    /** The _log. */
+    
     private static final Log _log = LogFactoryUtil.getLog(NotificationServiceImpl.class);
-    /** The notification disable. */
+    
     public boolean notificationDisable = false;
     //
     @Reference
