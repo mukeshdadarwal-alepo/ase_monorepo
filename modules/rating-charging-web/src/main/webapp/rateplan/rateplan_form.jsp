@@ -359,7 +359,7 @@
                         </div>
                         <div class="row">
                             <alepo-core:select name="ratingMethod" class="ratingMethod" onchange="showRating('ratingMethod', 'banksToDeduct');">
-										<option value="0">None. No usage rating </option>
+										<option value="0">None.No usage rating </option>
 										<option value="1">Timeband based rate </option>
 										<option value="2">Non Timeband based rate </option>
 							</alepo-core:select>
@@ -383,7 +383,7 @@
 							</alepo-core:select>	
                         </div>
                     </alepo-core:div>
-					<fieldset style="width:96%">
+					<fieldset style="width:98%">
 						<legend>
 							<h4><alepo-core:message key="RATEPLAN_RESERVATIONQUOTAS"/></h4>
 						</legend>
@@ -394,7 +394,7 @@
 								</div>
 								<div class="row input-group">
 									<alepo-core:input type="text" name="quota" value ="0" id="quotaValue"  maxchars="20" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" dependson="quota"/>
-									<div class="input-group-postpend wunit">
+									<div class="input-group-postpend wunit mr-2">
 										<alepo-core:select name="quotaUnit" id="quotaUnitId"  class="quotaUnitForm w-100"> 
 										</alepo-core:select>
 									</div>
@@ -416,7 +416,7 @@
 					</fieldset>
                 </div>
                 <alepo-core:div class="row px-4 taglib-search-iterator nontimebandbasedsection">
-                    <fieldset style="width:96%">
+                    <fieldset style="width:98%">
 						<legend>
 							<h4><alepo-core:message key="RATEPLAN_NONTIMEBASED"/></h4>
 						</legend>
