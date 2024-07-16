@@ -31,9 +31,9 @@
 <script type="text/javascript">
     $(document).ready(function() {
         // Add event listener for opening and closing details
-        $('#oTableInventoryType-table tbody').on('click', 'td.dt-control', function() {
+        $('#oTableUserDocuments-table tbody').on('click', 'td.dt-control', function() {
             var tr = $(this).closest('tr');
-            var row = oTableInventoryType.row(tr);
+            var row = oTableUserDocuments.row(tr);
 			var icon = $(this).find('i');
             if (row.child.isShown()) {
                 // This row is already open - close it
@@ -85,12 +85,6 @@
 </script>
 <script type="text/javascript">
 
-
-	function onSuccessExecute(data){		
-		oTableInventoryType.draw(true);	
-		$('#reload-account-summary').click();
-	}
-
 	function createRenderUrl(documentId){
 		modalPopup("<liferay-ui:message key='USERDOCUMENTS_UPDATE' />",'<%=renderURL%>&documentIndex='+documentId);
 		return false;
@@ -116,11 +110,11 @@
     }
     function deleteuserDocument()
     {
-        javascript:confirmDelRecords('delmultiple', '<%=actionURL2.toString()%>', oTableInventoryType,'','','json');
+        javascript:confirmDelRecords('delmultiple', '<%=actionURL2.toString()%>', oTableUserDocuments,'','','json');
     }
 	
 </script>
-<alepo-datatable:datatable tableIdentifier="oTableInventoryType"
+<alepo-datatable:datatable tableIdentifier="oTableUserDocuments"
 		datatableColumns="
 				checkbox,
 				table.t1.documentIndex,
@@ -212,7 +206,7 @@
         </rowGroupingJS>
         <actionHTML>
             <alepo-core:span dependson="deletecheckbox">
-                <alepo-core:button id="oTableInventoryType_delete-button"  iconClass="fa-regular fa-trash-can btn-icon" languageKey="USERDOCUMENTS_DELETE" class="delete-button float-right" onClick="deleteuserDocument();" style="display: none;" />
+                <alepo-core:button id="oTableUserDocuments_delete-button"  iconClass="fa-regular fa-trash-can btn-icon" languageKey="USERDOCUMENTS_DELETE" class="delete-button float-right" onClick="deleteuserDocument();" style="display: none;" />
             </alepo-core:span>
         </actionHTML>
 

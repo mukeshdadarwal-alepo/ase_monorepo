@@ -75,7 +75,6 @@
 		documentFile: true
 	});
 	$("#user_document").change(function(){
-		//alert("called");
 			if($(this).val()=="Subscriber photograph"){
 				$(".imagefiles").show();
 				$(".allfiles").hide();
@@ -91,6 +90,7 @@
  }); 
  
  function onSuccessExecute(data){
+	 	oTableUserDocuments.draw(true);
 		$('.save-button').hide();
  }
   

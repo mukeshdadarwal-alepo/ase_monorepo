@@ -46,7 +46,7 @@
  }); 
  
  function onSuccessExecute(data){		
-		parent.$('#reload-account-summary').click();
+	 	parent.oTableUserDocuments.draw(true);
 		$('.save-button').hide();
 	}
   
