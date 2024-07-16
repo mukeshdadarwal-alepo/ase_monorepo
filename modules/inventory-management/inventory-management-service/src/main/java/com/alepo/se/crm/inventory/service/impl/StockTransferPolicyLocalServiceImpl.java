@@ -1,4 +1,3 @@
-
 package com.alepo.se.crm.inventory.service.impl;
 
 import com.alepo.se.crm.inventory.model.StockTransferPolicy;
@@ -17,30 +16,31 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
-* Provides the local service implementation for managing stock transfer policies.
-* This class handles business logic associated with stock transfer policy entities.
-*
-* @AIGeneratedComment.
-*
-* @author [Your Name]
-*/
+ * Provides the local service implementation for managing stock transfer policies. This
+ * class handles business logic associated with stock transfer policy entities.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.StockTransferPolicy", service = AopService.class)
 public class StockTransferPolicyLocalServiceImpl extends StockTransferPolicyLocalServiceBaseImpl
 {
 
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
 
-/**
-* Retrieves a list of stock transfer policies associated with a specific affiliate.
-*
-* @param affiliateIndex The index of the affiliate to get the stock transfer policies for.
-* @return A list of StockTransferPolicy objects associated with the given affiliate index.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Retrieves a list of stock transfer policies associated with a specific affiliate.
+     *
+     * @param affiliateIndex The index of the affiliate to get the stock transfer policies
+     *            for.
+     * @return A list of StockTransferPolicy objects associated with the given affiliate
+     *         index.
+     *
+     * @AIGeneratedComment.
+     */
     public List<StockTransferPolicy> getStockTransferPolicyByAffiliate(Long affiliateIndex)
     {
         try
@@ -54,14 +54,14 @@ public class StockTransferPolicyLocalServiceImpl extends StockTransferPolicyLoca
     }
 
 
-/**
-* Obtains the stock transfer policy by its index.
-*
-* @param policyIndex The index of the stock transfer policy to be retrieved.
-* @return The StockTransferPolicy object for the given index, or null if not found.
-*
-* @AIGeneratedComment.
-*/
+    /**
+     * Obtains the stock transfer policy by its index.
+     *
+     * @param policyIndex The index of the stock transfer policy to be retrieved.
+     * @return The StockTransferPolicy object for the given index, or null if not found.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public StockTransferPolicy getStockTransferPolicy(long policyIndex)
     {
@@ -77,15 +77,15 @@ public class StockTransferPolicyLocalServiceImpl extends StockTransferPolicyLoca
     }
 
 
-/**
-* Fetches the stock transfer policy by its name.
-*
-* @param policyName The name of the stock transfer policy to retrieve.
-* @return The StockTransferPolicy object with the specified name, or null if it does not exist.
-*
-* @AIGeneratedComment.
-*/
-    
+    /**
+     * Fetches the stock transfer policy by its name.
+     *
+     * @param policyName The name of the stock transfer policy to retrieve.
+     * @return The StockTransferPolicy object with the specified name, or null if it does
+     *         not exist.
+     *
+     * @AIGeneratedComment.
+     */
     public StockTransferPolicy getStockTransferPolicyName(String policyName)
     {
         StockTransferPolicy policy = null;
@@ -100,14 +100,16 @@ public class StockTransferPolicyLocalServiceImpl extends StockTransferPolicyLoca
     }
 
 
-/**
-* Retrieves the stock transfer policy associated with the given affiliate index.
-*
-* @param affiliateIndex The index of the affiliate whose stock transfer policy is to be retrieved.
-* @return The StockTransferPolicy object for the specified affiliate index, or null if not found.
-*
-* @AIGeneratedComment.
-*/
+    /**
+     * Retrieves the stock transfer policy associated with the given affiliate index.
+     *
+     * @param affiliateIndex The index of the affiliate whose stock transfer policy is to
+     *            be retrieved.
+     * @return The StockTransferPolicy object for the specified affiliate index, or null
+     *         if not found.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unused")
     public StockTransferPolicy getStockTransferPolicyWithAffiliateIndex(long affiliateIndex)
     {
@@ -137,45 +139,47 @@ public class StockTransferPolicyLocalServiceImpl extends StockTransferPolicyLoca
         return policy;
     }
 
-/**
-* Verifies whether transfers outside the affiliate's hierarchy are allowed.
-*
-* @param affiliateIndex The index of the affiliate to verify the policy for.
-* @return True if transfers outside the hierarchy are permitted, false otherwise.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Verifies whether transfers outside the affiliate's hierarchy are allowed.
+     *
+     * @param affiliateIndex The index of the affiliate to verify the policy for.
+     * @return True if transfers outside the hierarchy are permitted, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean isAllowedOutsideHierarchcy(long affiliateIndex)
     {
         StockTransferPolicy policy = getStockTransferPolicyWithAffiliateIndex(affiliateIndex);
         return policy != null ? policy.isAllowOutsideHierarchy() : false;
     }
 
-/**
-* Checks if external to internal transfers are permitted for the specified affiliate index.
-*
-* @param affiliateIndex The index of the affiliate to check the transfer policy for.
-* @return True if external to internal transfers are allowed, false otherwise.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Checks if external to internal transfers are permitted for the specified affiliate
+     * index.
+     *
+     * @param affiliateIndex The index of the affiliate to check the transfer policy for.
+     * @return True if external to internal transfers are allowed, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean isAllowExternalToInternalTransfers(long affiliateIndex)
     {
         StockTransferPolicy policy = getStockTransferPolicyWithAffiliateIndex(affiliateIndex);
         return policy != null ? policy.isAllowExternalToInternalTransfers() : false;
     }
 
-/**
-* Determines if transfers upwards in the hierarchy are allowed for the given affiliate.
-*
-* @param affiliateIndex The index of the affiliate to check the policy for.
-* @return True if transfers upwards in the hierarchy are permitted, false otherwise.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Determines if transfers upwards in the hierarchy are allowed for the given
+     * affiliate.
+     *
+     * @param affiliateIndex The index of the affiliate to check the policy for.
+     * @return True if transfers upwards in the hierarchy are permitted, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean isAllowTransfersUpwardsInHierarchy(long affiliateIndex)
     {
         StockTransferPolicy policy = getStockTransferPolicyWithAffiliateIndex(affiliateIndex);

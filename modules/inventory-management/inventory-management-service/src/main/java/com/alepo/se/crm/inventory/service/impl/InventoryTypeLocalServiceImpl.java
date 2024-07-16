@@ -1,4 +1,3 @@
-
 package com.alepo.se.crm.inventory.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -24,33 +23,32 @@ import java.util.Set;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
-* Provides a concrete implementation of the local service for managing inventory types.
-*
-* This service implements the business logic to interact with the underlying data store,
-* providing access to inventory type records. It extends the base implementation to
-* offer additional service methods specific to inventory types.
-*
-* @AIGeneratedComment.
-*
-* @author [Your Name]
-*/
+ * Provides a concrete implementation of the local service for managing inventory types.
+ *
+ * This service implements the business logic to interact with the underlying data store,
+ * providing access to inventory type records. It extends the base implementation to offer
+ * additional service methods specific to inventory types.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.InventoryType", service = AopService.class)
 public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBaseImpl
 {
 
-/**
-* Retrieves an InventoryType object based on the given inventory type name.
-*
-* @param inventoryTypeName The name of the inventory type to retrieve.
-* @return The InventoryType object associated with the given name.
-* @throws NoSuchInventoryTypeException if the inventory type name does not correspond to an existing inventory type.
-* @throws SystemException if there is a system-level error during retrieval.
-*
-* @AIGeneratedComment.
-*/
-    
+    /**
+     * Retrieves an InventoryType object based on the given inventory type name.
+     *
+     * @param inventoryTypeName The name of the inventory type to retrieve.
+     * @return The InventoryType object associated with the given name.
+     * @throws NoSuchInventoryTypeException if the inventory type name does not correspond
+     *             to an existing inventory type.
+     * @throws SystemException if there is a system-level error during retrieval.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryType getInventoryType(String inventoryTypeName) throws NoSuchInventoryTypeException, SystemException
     {
         try
@@ -66,16 +64,15 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
     }
 
 
-    
-/**
-* Adds a new InventoryType to the inventory system.
-*
-* @param inventoryType The InventoryType object to add.
-* @return The added InventoryType object.
-* @throws SystemException if there is a system error during the addition process.
-*
-* @AIGeneratedComment.
-*/
+    /**
+     * Adds a new InventoryType to the inventory system.
+     *
+     * @param inventoryType The InventoryType object to add.
+     * @return The added InventoryType object.
+     * @throws SystemException if there is a system error during the addition process.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public InventoryType addInventoryType(InventoryType inventoryType) throws SystemException
     {
@@ -93,33 +90,32 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
     }
 
 
-/**
-* Deletes the specified InventoryType from the inventory system.
-*
-* @param inventoryType The InventoryType object to delete.
-* @return The deleted InventoryType object.
-* @throws SystemException if there is a system error during the deletion process.
-* @throws AlepoRollBackException if a rollback occurs due to a transaction failure.
-*
-* @AIGeneratedComment.
-*/
-    
+    /**
+     * Deletes the specified InventoryType from the inventory system.
+     *
+     * @param inventoryType The InventoryType object to delete.
+     * @return The deleted InventoryType object.
+     * @throws SystemException if there is a system error during the deletion process.
+     * @throws AlepoRollBackException if a rollback occurs due to a transaction failure.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryType deleteInventoryType(InventoryType inventoryType) throws SystemException, AlepoRollBackException
     {
         DependentCheckUtil.getInstance().validateDependencies("inventoryType", inventoryType.getInventoryTypeName(), inventoryType);
         return inventoryTypePersistence.remove(inventoryType);
     }
 
-/**
-* Retrieves a list of saleable devices from the inventory.
-*
-* @return A list of InventoryType objects representing saleable devices.
-* @throws NoSuchInventoryTypeException if no saleable device InventoryType is found.
-* @throws SystemException if there is a system error while retrieving the devices.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Retrieves a list of saleable devices from the inventory.
+     *
+     * @return A list of InventoryType objects representing saleable devices.
+     * @throws NoSuchInventoryTypeException if no saleable device InventoryType is found.
+     * @throws SystemException if there is a system error while retrieving the devices.
+     *
+     * @AIGeneratedComment.
+     */
     public List<InventoryType> getSaleableDevices() throws NoSuchInventoryTypeException, SystemException
     {
         try
@@ -132,16 +128,16 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
         }
     }
 
-/**
-* Retrieves a list of saleable vouchers from the inventory.
-*
-* @return A list of InventoryType objects representing saleable vouchers.
-* @throws NoSuchInventoryTypeException if no saleable voucher InventoryType is found.
-* @throws SystemException if there is a system error while retrieving the vouchers.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Retrieves a list of saleable vouchers from the inventory.
+     *
+     * @return A list of InventoryType objects representing saleable vouchers.
+     * @throws NoSuchInventoryTypeException if no saleable voucher InventoryType is found.
+     * @throws SystemException if there is a system error while retrieving the vouchers.
+     *
+     * @AIGeneratedComment.
+     */
     public List<InventoryType> getSaleableVouchers() throws NoSuchInventoryTypeException, SystemException
     {
         try
@@ -154,15 +150,15 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
         }
     }
 
-/**
-* Retrieves a list of all InventoryType objects that are marked as saleable.
-*
-* @return A list of all saleable InventoryType objects.
-* @throws SystemException if there is a system error while retrieving the inventory.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Retrieves a list of all InventoryType objects that are marked as saleable.
+     *
+     * @return A list of all saleable InventoryType objects.
+     * @throws SystemException if there is a system error while retrieving the inventory.
+     *
+     * @AIGeneratedComment.
+     */
     public List<InventoryType> getAllSaleableInventory() throws SystemException
     {
         try
@@ -170,17 +166,20 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
             List<InventoryType> saleableInventoryTypeList = inventoryTypePersistence.findByIsSaleable(true);
             List<InventoryType> sortedList = ListUtil.sort(saleableInventoryTypeList, new Comparator<InventoryType>()
             {
-/**
-* Compares two InventoryType objects for order. Returns a negative integer, zero, or a positive integer
-* as the first argument is less than, equal to, or greater than the second.
-*
-* @param inventoryType1 The first InventoryType to be compared.
-* @param inventoryType2 The second InventoryType to be compared.
-* @return A negative integer, zero, or a positive integer as the first InventoryType is less than, equal to, or greater than the second InventoryType.
-*
-* @AIGeneratedComment.
-*/
 
+                /**
+                 * Compares two InventoryType objects for order. Returns a negative
+                 * integer, zero, or a positive integer as the first argument is less
+                 * than, equal to, or greater than the second.
+                 *
+                 * @param inventoryType1 The first InventoryType to be compared.
+                 * @param inventoryType2 The second InventoryType to be compared.
+                 * @return A negative integer, zero, or a positive integer as the first
+                 *         InventoryType is less than, equal to, or greater than the
+                 *         second InventoryType.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 public int compare(InventoryType inventoryType1, InventoryType inventoryType2)
                 {
                     return inventoryType1.compareTo(inventoryType2);
@@ -195,16 +194,17 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
     }
 
 
-/**
-* Retrieves a list of all InventoryType objects that are marked with the specified saleable tag.
-*
-* @param tagName The tag name to filter the InventoryType objects by.
-* @return A list of InventoryType objects that have the specified saleable tag.
-* @throws SystemException if there is a system error while retrieving the inventory types.
-*
-* @AIGeneratedComment.
-*/
-    
+    /**
+     * Retrieves a list of all InventoryType objects that are marked with the specified
+     * saleable tag.
+     *
+     * @param tagName The tag name to filter the InventoryType objects by.
+     * @return A list of InventoryType objects that have the specified saleable tag.
+     * @throws SystemException if there is a system error while retrieving the inventory
+     *             types.
+     *
+     * @AIGeneratedComment.
+     */
     public List<InventoryType> getAllInventoryBySalableTag(String tagName) throws SystemException
     {
         try
@@ -218,20 +218,19 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
     }
 
 
-/**
-* Retrieves all unique tags associated with saleable inventory items.
-*
-* @return A set of unique tags from saleable inventory items.
-* @throws SystemException if there is a system error while retrieving the tags.
-*
-* @AIGeneratedComment.
-*/
-    
+    /**
+     * Retrieves all unique tags associated with saleable inventory items.
+     *
+     * @return A set of unique tags from saleable inventory items.
+     * @throws SystemException if there is a system error while retrieving the tags.
+     *
+     * @AIGeneratedComment.
+     */
     public Set<String> getAllSaleableTags() throws SystemException
     {
         try
-// Initializes an empty HashSet to store unique tag strings.
-// @AIGeneratedComment.
+        // Initializes an empty HashSet to store unique tag strings.
+        // @AIGeneratedComment.
         {
             Set<String> tagList = new HashSet<String>();
             List<InventoryType> getAllSellableList = getAllSaleableInventory();
@@ -248,18 +247,20 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
         }
     }
 
-/**
-* Retrieves a list of InventoryType objects filtered by category and subcategory.
-*
-* @param category The category ID to filter by.
-* @param subCategory The subcategory ID to filter by.
-* @return A list of InventoryType objects that match the given category and subcategory.
-* @throws NoSuchInventoryTypeException if no InventoryType is found for the provided category and subcategory.
-* @throws SystemException if there is a system error while retrieving the data.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Retrieves a list of InventoryType objects filtered by category and subcategory.
+     *
+     * @param category The category ID to filter by.
+     * @param subCategory The subcategory ID to filter by.
+     * @return A list of InventoryType objects that match the given category and
+     *         subcategory.
+     * @throws NoSuchInventoryTypeException if no InventoryType is found for the provided
+     *             category and subcategory.
+     * @throws SystemException if there is a system error while retrieving the data.
+     *
+     * @AIGeneratedComment.
+     */
     public List<InventoryType> getByCategoryAndSubcategory(int category, int subCategory) throws NoSuchInventoryTypeException, SystemException
     {
         try

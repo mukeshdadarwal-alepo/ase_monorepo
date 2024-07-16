@@ -1,4 +1,3 @@
-
 package com.alepo.se.crm.inventory.service.impl;
 
 import com.alepo.se.crm.inventory.model.InventoryTypeConfig;
@@ -18,27 +17,29 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
-* The InventoryTypeConfigLocalServiceImpl class provides a concrete implementation of the InventoryTypeConfig service.
-* It extends the base service implementation to provide service methods for managing inventory type configurations.
-*
-* @AIGeneratedComment.
-*
-* @author [Your Name]
-*/
+ * The InventoryTypeConfigLocalServiceImpl class provides a concrete implementation of the
+ * InventoryTypeConfig service. It extends the base service implementation to provide
+ * service methods for managing inventory type configurations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.InventoryTypeConfig", service = AopService.class)
 public class InventoryTypeConfigLocalServiceImpl extends InventoryTypeConfigLocalServiceBaseImpl
 {
-/**
-* Retrieves the configuration settings for a specific inventory type index.
-*
-* @param inventoryTypeIndex The index of the inventory type whose configuration is being requested.
-* @return The InventoryTypeConfig object containing the configuration for the specified inventory type index.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Retrieves the configuration settings for a specific inventory type index.
+     *
+     * @param inventoryTypeIndex The index of the inventory type whose configuration is
+     *            being requested.
+     * @return The InventoryTypeConfig object containing the configuration for the
+     *         specified inventory type index.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryTypeConfig getConfigByInventoryTypeIndex(Long inventoryTypeIndex)
     {
         try
@@ -51,15 +52,17 @@ public class InventoryTypeConfigLocalServiceImpl extends InventoryTypeConfigLoca
         }
     }
 
-/**
-* Obtains the discount policy for a given inventory type index.
-*
-* @param inventoryTypeIndex The index of the inventory type whose discount policy is to be retrieved.
-* @return The DiscountPolicies object related to the specified inventory type index, or null if no policy is found.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Obtains the discount policy for a given inventory type index.
+     *
+     * @param inventoryTypeIndex The index of the inventory type whose discount policy is
+     *            to be retrieved.
+     * @return The DiscountPolicies object related to the specified inventory type index,
+     *         or null if no policy is found.
+     *
+     * @AIGeneratedComment.
+     */
     public DiscountPolicies getDiscountPolicyByInventoryTypeIndex(Long inventoryTypeIndex)
     {
         try
@@ -82,15 +85,17 @@ public class InventoryTypeConfigLocalServiceImpl extends InventoryTypeConfigLoca
         }
     }
 
-/**
-* Fetches the tax types associated with a specific inventory type index.
-*
-* @param inventoryTypeIndex The index of the inventory type for which tax types are to be retrieved.
-* @return The TaxTypes object associated with the specified inventory type index, or null if not found.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Fetches the tax types associated with a specific inventory type index.
+     *
+     * @param inventoryTypeIndex The index of the inventory type for which tax types are
+     *            to be retrieved.
+     * @return The TaxTypes object associated with the specified inventory type index, or
+     *         null if not found.
+     *
+     * @AIGeneratedComment.
+     */
     public TaxTypes getTaxTypesByInventoryTypeIndex(Long inventoryTypeIndex)
     {
         try
@@ -110,15 +115,16 @@ public class InventoryTypeConfigLocalServiceImpl extends InventoryTypeConfigLoca
     }
 
 
-/**
-* Retrieves a list of state tax types based on the provided inventory type index.
-*
-* @param inventoryTypeIndex The index of the inventory type used to filter state tax types.
-* @return A list of TaxTypes objects that correspond to the given inventory type index.
-*
-* @AIGeneratedComment.
-*/
-    
+    /**
+     * Retrieves a list of state tax types based on the provided inventory type index.
+     *
+     * @param inventoryTypeIndex The index of the inventory type used to filter state tax
+     *            types.
+     * @return A list of TaxTypes objects that correspond to the given inventory type
+     *         index.
+     *
+     * @AIGeneratedComment.
+     */
     public List<TaxTypes> getStateTaxTypesByInventoryTypeIndex(Long inventoryTypeIndex)
     {
         List<TaxTypes> taxTypesList = new ArrayList<TaxTypes>();
