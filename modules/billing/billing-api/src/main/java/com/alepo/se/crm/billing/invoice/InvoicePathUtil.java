@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.billing.invoice;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -18,23 +15,33 @@ import java.util.Map;
 
 
 /**
- * The class InvoicePathUtil provides information such as the invoice number, invoice path
- * and invoice create date for an user.
+ * Provides utility methods for generating standardized file paths for invoices. This
+ * class includes static methods that create paths for regular and proforma invoices,
+ * potentially incorporating additional identifiers like subscriber ID or custom folder
+ * names.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class InvoicePathUtil
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(InvoicePathUtil.class);
 
 
     /**
-     * Returns the invoice path based on invoice creation date and invoice number.
+     * Generates a custom path for storing an invoice, incorporating the provided folder
+     * name. This method allows for the specification of a custom folder within the
+     * directory structure, using the invoice creation date, invoice number, and a custom
+     * folder name to create the path.
      *
-     * @param createDate the create date
-     * @param invoiceNumber the invoice number
-     * @param temp the temp
-     * @return the invoice path
+     * @param createDate The date of invoice creation.
+     * @param invoiceNumber The unique number of the invoice.
+     * @param folderName The name of the custom folder to include in the path.
+     * @return The custom path for the invoice within the specified folder.
+     *
+     * @AIGeneratedComment.
      */
     public static String getInvoicePath(Date createDate, String invoiceNumber, String folderName)
     {
@@ -74,11 +81,15 @@ public final class InvoicePathUtil
 
 
     /**
-     * Returns the invoice path based on invoice creation date and invoice number.
+     * Constructs the path for an invoice using the creation date and invoice number. The
+     * path is formed by integrating the date and invoice number into a directory
+     * structure that facilitates organized storage and retrieval of invoices.
      *
-     * @param createDate the create date
-     * @param invoiceNumber the invoice number
-     * @return the invoice path
+     * @param createDate The date the invoice was created.
+     * @param invoiceNumber The invoice's unique identifier.
+     * @return The constructed path for the invoice.
+     *
+     * @AIGeneratedComment.
      */
     public static String getInvoicePath(Date createDate, String invoiceNumber)
     {
@@ -105,13 +116,17 @@ public final class InvoicePathUtil
 
 
     /**
-     * Returns the proforma invoice path based on invoice creation date , invoice number
-     * and subscriberId.
+     * Generates the path for a proforma invoice based on the creation date, invoice
+     * number, and subscriber ID. The path is constructed using a predefined directory
+     * structure that includes the creation date, invoice number, and subscriber ID to
+     * ensure unique identification of proforma invoices.
      *
-     * @param createDate the create date
-     * @param invoiceNumber the invoice number
-     * @param subscriberId the subscriberId
-     * @return the invoice path
+     * @param createDate The date when the invoice was created.
+     * @param invoiceNumber The unique number of the invoice.
+     * @param subscriberId The subscriber's unique identifier.
+     * @return The generated path for the proforma invoice.
+     *
+     * @AIGeneratedComment.
      */
     public static String getProformaInvoicePath(Date createDate, String invoiceNumber, String subscriberId)
     {

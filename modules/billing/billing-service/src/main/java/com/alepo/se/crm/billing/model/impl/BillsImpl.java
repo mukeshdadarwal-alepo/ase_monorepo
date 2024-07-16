@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.billing.model.impl;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -19,25 +8,36 @@ import java.util.Map;
 
 
 /**
- * The extended model implementation for the Bills service. Represents a row in the
- * &quot;bills&quot; database table, with each column mapped to a property of this class.
+ * BillsImpl provides the implementation of the BillsBaseImpl class. This class handles
+ * the creation and management of bill records, including formatting of bill totals and
+ * dates.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.billing.model.Bills</code> interface.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
+ * @author jitendra.jaware
  */
 public class BillsImpl extends BillsBaseImpl
 {
 
+    /**
+     * DecimalFormat instance for formatting currency values. It is initialized with the
+     * currency format retrieved from the system's constants map.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     private DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
     private String currencySymbol = constantsMap.get("CurrencySymbol");
 
 
+    /**
+     * Retrieves a string representation of the bill's creation date. The format for the
+     * date string is determined by the system's locale-specific date format settings.
+     *
+     * @return A formatted string representing the creation date of the bill.
+     *
+     * @AIGeneratedComment.
+     */
     public String getCreateDateString()
     {
         if (super.getCreateDate() != null)
@@ -48,6 +48,14 @@ public class BillsImpl extends BillsBaseImpl
     }
 
 
+    /**
+     * Retrieves a string representation of the total bill amount. The total amount is
+     * formatted according to the currency format specified in the system's constants map.
+     *
+     * @return A formatted string representing the total bill amount.
+     *
+     * @AIGeneratedComment.
+     */
     public String getTotalString()
     {
         return currencySymbol + " " + df.format(getTotal());
