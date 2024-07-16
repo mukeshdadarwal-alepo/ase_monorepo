@@ -36,9 +36,10 @@ jQuery(document).ready(function() {
 	addVisible="true" 
 	showUpdateLink="true" 
 	addUpdateWithPopup="false"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	hiddenColumnsIndex="1"
-	addMvcPath="/billtesttarget/billtesttargetcustomer_list.jsp"
-	updateMvcPath="/billtesttarget/billtesttarget_edit.jsp"
+	addMvcPath="/billtesttarget/billtesttargetcustomer_list.jsp?renderAjaxForm=false"
+	updateMvcPath="/billtesttarget/billtesttarget_edit.jsp?renderAjaxForm=false"
 	linkColumnIndex="2"
 	deleteKeyColumnIndex="1">  
 </alepo-datatable:datatable>

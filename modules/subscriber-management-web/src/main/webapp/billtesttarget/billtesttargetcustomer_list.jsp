@@ -90,6 +90,7 @@ function getBackUrl()
 	addVisible="false"
 	deleteVisible="false" 
 	pushVariables="<%=pushVariables%>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	searchColumnCount="2"
 	deleteKeyColumnIndex="1">
 	
