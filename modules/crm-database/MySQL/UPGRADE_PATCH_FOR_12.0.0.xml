@@ -1747,8 +1747,8 @@
     <changeSet author='ratnesh.sachan' id='15July2024_14:30:00_tag'>
         <tagDatabase tag='12.3.0_15July2024_14:30:00' />
     </changeSet>
-	<changeSet author='shubham.mahajan' id='16July2024_15:49:45'>
-        <comment>CRMUP-1608 : Applying order by clause for query executing in getProductList operation</comment>
+	<changeSet author='shubham.mahajan' id='16July2024_12:00:00'>
+        <comment>CRMUP-1608 : Applying order by clause for query executing in getProductList operation </comment>
         <sql>
             <![CDATA[
 				UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM plans join billingpolicies on plans.BILLINGPOLICYINDEX=billingpolicies.BILLINGPOLICYINDEX join locationplanmappings on plans.planIndex= locationplanmappings.planIndex join affiliatePlans on plans.planIndex=affiliatePlans.planIndex  WHERE 1=1 and plans.active=1  and (plans.startDate is null or plans.endDate is null or  now() between plans.startDate AND plans.endDate) [WHERE_CLAUSE] ORDER BY plans.PLANNAME [ORDERBY_CLAUSE]' WHERE (QUERYID = 'products.list');
@@ -1762,7 +1762,7 @@
             </sql>
         </rollback>
     </changeSet>
-    <changeSet author='shubham.mahajan' id='16July2024_15:49:45_tag'>
-        <tagDatabase tag='12.3.0_16July2024_15:49:45' />
+	<changeSet author='shubham.mahajan' id='16July2024_12:00:00_tag'>
+        <tagDatabase tag='12.0.0_16July2024_12:00:00' />
     </changeSet>
 </databaseChangeLog>
