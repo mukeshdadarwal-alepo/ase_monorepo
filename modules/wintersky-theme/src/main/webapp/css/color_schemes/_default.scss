@@ -3395,10 +3395,6 @@ span.cke_skin_kama {
     border-bottom: 0.2px solid var(--alepo-dark900) !important
 }
 
-.moon .entries > div:not(:last-child) {
-    border-bottom: 0.2px solid var(--alepo-dark900) !important
-}
-
 .prov-card-body .dataTables_empty{
     padding:10px;
 }
@@ -3878,4 +3874,17 @@ margin-right:9px !important;
 {
  color: var(--alepo-color1000) !important;
 }
+}
+.alepo-block1 .banks:not(:last-child) {
+    border-bottom: 0.2px solid var(--alepo-nav200);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+.moon & {
+         border-bottom: 0.2px solid var(--alepo-dark900);
+    }
+}
+
+.bdr-bottom-radius[aria-expanded="false"]{
+    border-bottom-left-radius: 15px !important;
+    border-bottom-right-radius: 15px !important;
 }
