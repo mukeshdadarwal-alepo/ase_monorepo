@@ -1,6 +1,7 @@
 package com.alepo.se.notification.processors.factory;
 
 import com.alepo.notification.processors.vo.SchedulerRequestNotification;
+import com.alepo.se.utils.constants.CronExpressionExt;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -14,6 +15,7 @@ import com.liferay.portal.kernel.scheduler.TriggerFactoryUtil;
 import com.liferay.portal.kernel.scheduler.TriggerState;
 import com.liferay.portal.kernel.scheduler.messaging.SchedulerResponse;
 
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -350,5 +352,14 @@ public final class NotificationSchedulerFactory
             log.error(e);
         }
         return "Failed to retrive";
+    }
+
+
+    public Date calculateNextExecutionDate(String cronPattern, Date baseDate) throws ParseException
+    {
+        CronExpressionExt cronExpression = new CronExpressionExt(cronPattern);
+        Date nextExecutionDate = cronExpression.getNextValidTimeAfter(baseDate);
+        log.debug("Calculated next execution date: " + nextExecutionDate + " for cron pattern: " + cronPattern);
+        return nextExecutionDate;
     }
 }

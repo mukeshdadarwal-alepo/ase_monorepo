@@ -10,7 +10,6 @@ import com.alepo.se.notification.hooks.beanshell.ScriptingExecutor;
 import com.alepo.se.notification.model.Event;
 import com.alepo.se.notification.model.EventType;
 import com.alepo.se.notification.model.EventVariables;
-import com.alepo.se.notification.processors.impl.EmailNotificationProcessor;
 import com.alepo.se.notification.service.EventVariablesLocalServiceUtil;
 import com.alepo.se.workflow.helper.DynamicQueryHelper;
 import com.alepo.se.workflow.helper.MDCHelper;
@@ -78,7 +77,8 @@ public abstract class Notification
      * @AIGeneratedComment.
      */
     private Map<String, Object> dataItemsMap = new TreeMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
-    protected static final Log logger = LogFactoryUtil.getLog(EmailNotificationProcessor.class);
+    /** The _log. */
+    protected static final Log logger = LogFactoryUtil.getLog(Notification.class);
 
 
     /**
