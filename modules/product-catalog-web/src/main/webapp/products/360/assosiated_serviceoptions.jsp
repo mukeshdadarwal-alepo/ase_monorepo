@@ -253,7 +253,7 @@
 			</alepo-core:div>
 		
 			<alepo-core:div class="card">
-				<alepo-core:div class="alepo-accordion-header card-header collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" id="disassociated_ServiceOptions">
+				<alepo-core:div class="alepo-accordion-header card-header bdr-bottom-radius collapsed " data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" id="disassociated_ServiceOptions">
 					<a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">
 						<liferay-ui:message key="ASSOSIATE_WITH_EXISTING_SERVICEOPTION"/>
 					</a>
@@ -266,7 +266,7 @@
 			</alepo-core:div>
 		
 			<alepo-core:div class="card">
-				<alepo-core:div class="alepo-accordion-header card-header collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" id="createAssociate_ServiceOptions">
+				<alepo-core:div class="alepo-accordion-header card-header bdr-bottom-radius collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" id="createAssociate_ServiceOptions">
 					<a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">
 						<liferay-ui:message key="ASSOSIATE_NEW_SERVICEOPTION"/>
 					</a>
