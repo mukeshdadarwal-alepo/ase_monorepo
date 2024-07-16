@@ -290,7 +290,6 @@ public class UserGroupAction extends GenericCRUDPortlet
                 {
                     UserGroupExtended userGroupExtended = UserGroupExtendedLocalServiceUtil.getUserGroupExtended(GetterUtil.getLong(pKeys[i]));
                     UserGroupExtendedLocalServiceUtil.deleteUserGroupExtended(GetterUtil.getLong(pKeys[i]));
-                    ActionLogLocalServiceUtil.addActionLog(userThreadObject.getUser().getScreenName(), 3, (Object) userGroupExtended);
                 }
                 catch (SystemException ex)
                 {
@@ -306,7 +305,6 @@ public class UserGroupAction extends GenericCRUDPortlet
                     {
                         UserGroupOwner owner = (UserGroupOwner) ownerObj;
                         UserGroupOwnerLocalServiceUtil.deleteUserGroupOwner(owner.getPrimaryKey());
-                        ActionLogLocalServiceUtil.addActionLog(userThreadObject.getUser().getScreenName(), 3, (Object) owner);
                     }
                 }
                 catch (SystemException ex)
