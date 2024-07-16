@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.notification.processors.factory;
 
 import com.alepo.notification.processors.vo.SchedulerRequestNotification;
@@ -29,34 +26,52 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class NotificationSchedulerFactory acts as a factory for creating notification
- * scheduler objects.
+ * Provides a factory for creating and managing singleton instances of
+ * NotificationSchedulerFactory. It ensures that only one instance of the factory is
+ * created per group and listener name combination.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(immediate = true, service = NotificationSchedulerFactory.class)
 public final class NotificationSchedulerFactory
 {
 
-    /** The groupname. */
     private String GROUPNAME;
-    /** The listenername. */
     private static final int EXCEPTIONS_MAX_SIZE = 10;
     private static final String DESTINATION_NAME = "NotificationMessageListener";
-    /** The log. */
     private static Log log = LogFactoryUtil.getLog(NotificationSchedulerFactory.class);
-    /** The factory instance map. */
+    /**
+     * A map to hold instances of NotificationSchedulerFactory, keyed by a combination of
+     * group and listener names. It is initialized to hold up to two instances to manage
+     * singleton instances for different configurations.
+     *
+     * @AIGeneratedComment.
+     */
     private static Map<String, NotificationSchedulerFactory> factoryInstanceMap = new HashMap<String, NotificationSchedulerFactory>(2);
 
 
+    /**
+     * Constructs a new default NotificationSchedulerFactory. This constructor is public
+     * to allow instantiation with default parameters.
+     *
+     * @AIGeneratedComment.
+     */
     public NotificationSchedulerFactory()
     {
     }
 
 
     /**
-     * Instantiates a new notification scheduler factory.
-     * 
-     * @param groupName the group name
-     * @param listenerName the listener name
+     * Constructs a new NotificationSchedulerFactory with the specified group and listener
+     * names. This constructor is private to enforce the singleton pattern through the
+     * getInstance methods.
+     *
+     * @param groupName The name of the group for which the factory is created.
+     * @param listenerName The name of the listener for the factory.
+     *
+     * @AIGeneratedComment.
      */
     private NotificationSchedulerFactory(String groupName, String listenerName)
     {
@@ -65,9 +80,13 @@ public final class NotificationSchedulerFactory
 
 
     /**
-     * Returns the single instance of notification scheduler factory.
-     * 
-     * @return single instance of NotificationSchedulerFactory
+     * Retrieves the default singleton instance of NotificationSchedulerFactory. If no
+     * instance has been created yet, this method will create a new one with default
+     * parameters.
+     *
+     * @return The default NotificationSchedulerFactory instance.
+     *
+     * @AIGeneratedComment.
      */
     public static NotificationSchedulerFactory getInstance()
     {
@@ -76,12 +95,16 @@ public final class NotificationSchedulerFactory
 
 
     /**
-     * Returns the single instance of notification scheduler factory based on group name
-     * and listener name.
-     * 
-     * @param groupName the group name
-     * @param listenerName the listener name
-     * @return single instance of NotificationSchedulerFactory
+     * Retrieves the singleton instance of NotificationSchedulerFactory for the specified
+     * group and listener names. If an instance does not already exist, a new one is
+     * created and returned.
+     *
+     * @param groupName The name of the group for which the factory is to be retrieved.
+     * @param listenerName The name of the listener for the factory.
+     * @return The NotificationSchedulerFactory instance corresponding to the given group
+     *         and listener names.
+     *
+     * @AIGeneratedComment.
      */
     public static NotificationSchedulerFactory getInstance(String groupName, String listenerName)
     {
@@ -100,15 +123,20 @@ public final class NotificationSchedulerFactory
 
 
     /**
-     * Schedules the event based on event identifier, cron text, start date, end date and
-     * event processing class.
-     * 
-     * @param eventIdentifier the event identifier
-     * @param cronText the cron text
-     * @param startDate the start date
-     * @param endDate the end date
-     * @param eventProcessingClass the event processing class
-     * @throws SchedulerException the scheduler exception
+     * Schedules a new event with an option to trigger immediately using the provided
+     * identifier, cron expression, start date, end date, event processing class, and an
+     * immediate trigger flag.
+     *
+     * @param eventIdentifier The unique identifier for the event to be scheduled.
+     * @param cronText The cron expression defining the event's schedule.
+     * @param startDate The date and time when the event becomes active.
+     * @param endDate The date and time when the event becomes inactive.
+     * @param eventProcessingClass The fully qualified name of the class that handles the
+     *            event processing.
+     * @param triggerNow A boolean flag indicating whether the event should be triggered
+     *            immediately upon scheduling.
+     *
+     * @AIGeneratedComment.
      */
     public void scheduleEvent(String eventIdentifier, String cronText, Date startDate, Date endDate, String eventProcessingClass, boolean triggerNow)
             throws SchedulerException
@@ -124,6 +152,19 @@ public final class NotificationSchedulerFactory
     }
 
 
+    /**
+     * Schedules a new event with a specific time frame using the provided identifier,
+     * cron expression, start date, end date, and event processing class.
+     *
+     * @param eventIdentifier The unique identifier for the event to be scheduled.
+     * @param cronText The cron expression defining the event's schedule.
+     * @param startDate The date and time when the event becomes active.
+     * @param endDate The date and time when the event becomes inactive.
+     * @param eventProcessingClass The fully qualified name of the class that handles the
+     *            event processing.
+     *
+     * @AIGeneratedComment.
+     */
     public void scheduleEvent(String eventIdentifier, String cronText, Date startDate, Date endDate, String eventProcessingClass)
             throws SchedulerException
     {
@@ -132,13 +173,16 @@ public final class NotificationSchedulerFactory
 
 
     /**
-     * Schedules the event based on event identifier, cron text and event processing
-     * class.
-     * 
-     * @param eventIdentifier the event identifier
-     * @param cronText the cron text
-     * @param eventProcessingClass the event processing class
-     * @throws SchedulerException the scheduler exception
+     * Schedules a new event using the provided identifier, cron expression, and event
+     * processing class. Throws a SchedulerException if the scheduling fails.
+     *
+     * @param eventIdentifier The unique identifier for the event to be scheduled.
+     * @param cronText The cron expression defining the event's schedule.
+     * @param eventProcessingClass The fully qualified name of the class that handles the
+     *            event processing.
+     * @throws SchedulerException if there is an error during the scheduling process.
+     *
+     * @AIGeneratedComment.
      */
     public void scheduleEvent(String eventIdentifier, String cronText, String eventProcessingClass) throws SchedulerException
     {
@@ -147,9 +191,13 @@ public final class NotificationSchedulerFactory
 
 
     /**
-     * Returns the scheduled events.
-     * 
-     * @return the scheduled events
+     * Fetches a list of all scheduled events in the form of SchedulerRequestNotification
+     * objects.
+     *
+     * @return A List of SchedulerRequestNotification objects representing all the
+     *         scheduled events.
+     *
+     * @AIGeneratedComment.
      */
     public List<SchedulerRequestNotification> getScheduledEvents()
     {
@@ -171,10 +219,13 @@ public final class NotificationSchedulerFactory
 
 
     /**
-     * Returns the column name.
-     * 
-     * @param column the column
-     * @return the column name
+     * Retrieves the column name from the database schema based on the provided column
+     * identifier.
+     *
+     * @param column The identifier of the column whose name is to be retrieved.
+     * @return The name of the column as a String.
+     *
+     * @AIGeneratedComment.
      */
     protected String getColumnName(String column)
     {
@@ -187,9 +238,11 @@ public final class NotificationSchedulerFactory
 
 
     /**
-     * Removes the scheduled job based on job name.
-     * 
-     * @param jobName the job name
+     * Removes a scheduled job from the system using its job name.
+     *
+     * @param jobName The name of the job to be removed.
+     *
+     * @AIGeneratedComment.
      */
     public void removeScheduledJob(String jobName)
     {
@@ -205,10 +258,14 @@ public final class NotificationSchedulerFactory
 
 
     /**
-     * Removes the scheduled job based on identifier and event processing class.
-     * 
-     * @param identifier the identifier
-     * @param eventProcessingClass the event processing class
+     * Removes a scheduled job from the system using its identifier and the associated
+     * event processing class.
+     *
+     * @param identifier The unique identifier of the job to be removed.
+     * @param eventProcessingClass The fully qualified name of the event processing class
+     *            associated with the job.
+     *
+     * @AIGeneratedComment.
      */
     public void removeScheduledJob(String identifier, String eventProcessingClass)
     {
@@ -234,9 +291,11 @@ public final class NotificationSchedulerFactory
 
 
     /**
-     * Pauses the job name.
-     * 
-     * @param jobName the job name
+     * Pauses the execution of the job identified by jobName.
+     *
+     * @param jobName The name of the job to be paused.
+     *
+     * @AIGeneratedComment.
      */
     public void pause(String jobName)
     {
@@ -252,9 +311,11 @@ public final class NotificationSchedulerFactory
 
 
     /**
-     * Resumes the job name.
-     * 
-     * @param jobName the job name
+     * Resumes the execution of a paused job identified by jobName.
+     *
+     * @param jobName The name of the job to be resumed.
+     *
+     * @AIGeneratedComment.
      */
     public void resume(String jobName)
     {
@@ -270,10 +331,12 @@ public final class NotificationSchedulerFactory
 
 
     /**
-     * Returns the state of job name.
-     * 
-     * @param jobName the job name
-     * @return the state
+     * Retrieves the current state of the job identified by jobName.
+     *
+     * @param jobName The name of the job whose state is to be retrieved.
+     * @return The state of the specified job as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getState(String jobName)
     {

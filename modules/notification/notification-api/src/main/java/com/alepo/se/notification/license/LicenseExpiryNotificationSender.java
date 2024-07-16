@@ -22,29 +22,39 @@ import java.util.Locale;
 
 
 /**
- * The class LicenseExpiryNotificationSender triggers different notification messages
- * about license expiry by calculating number of days between license expiration date and
- * current date
+ * Manages the sending of notifications related to license expirations.
  *
- * @author Hussain Rana
+ * This class is responsible for the logic that determines when and how notifications are
+ * sent to users regarding the impending expiration of their licenses. It implements
+ * Serializable to allow instances to be serialized for storage or transmission.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public final class LicenseExpiryNotificationSender implements Serializable
 {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = 1L;
-    /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(LicenseExpiryNotificationSender.class);
     private static LicenseExpiryNotificationSender instance_ = null;
-    /** The license expiration strings. */
     private static Locale locale = CommonUtils.getUserLocale();
     private static String beforeLicenseExpirationMessage = LanguageUtil.get(locale, "BEFORE_LICENSEEXPIRATION_MESSAGE");
     private static String graceLicenseExpirationMessage = LanguageUtil.get(locale, "GRACE_LICENSEEXPIRATION_MESSAGE");
     private static String afterLicenseExpirationMessage = LanguageUtil.get(locale, "AFTER_LICENSEEXPIRATION_MESSAGE");
 
 
+    /**
+     * Retrieves the singleton instance of LicenseExpiryNotificationSender.
+     *
+     * This method provides access to the single instance of the class, ensuring that only
+     * one instance is used throughout the application. It follows the singleton design
+     * pattern.
+     *
+     * @return The single instance of LicenseExpiryNotificationSender.
+     *
+     * @AIGeneratedComment.
+     */
     public static LicenseExpiryNotificationSender getInstance()
     {
         if (instance_ == null)
@@ -55,12 +65,16 @@ public final class LicenseExpiryNotificationSender implements Serializable
     }
 
 
-    /*
-     * @sendNotification sends Notification to all the Co-admins about license expiration
-     * 
-     * @param eventName the eventName
-     * 
-     * @param eventType the eventType
+    /**
+     * Sends a notification based on the event name and type.
+     *
+     * @param eventName The name of the event triggering the notification.
+     * @param eventType The type of event which can affect the notification content and
+     *            method of delivery. This method handles the logic for dispatching
+     *            notifications, which may include emails, SMS, or other forms of
+     *            communication.
+     *
+     * @AIGeneratedComment.
      */
     public void sendNotification(String eventName, String eventType)
     {
@@ -71,10 +85,15 @@ public final class LicenseExpiryNotificationSender implements Serializable
     }
 
 
-    /*
-     * @sendEmail sends email to all the Co-admins about license expiration
-     * 
-     * @param eventName the eventName
+    /**
+     * Sends an email notification for the specified event.
+     *
+     * @param eventName The name of the event triggering the email notification. This
+     *            method uses the event name to determine the content and recipients of
+     *            the email. It delegates to internal methods to construct the email and
+     *            handle the sending process.
+     *
+     * @AIGeneratedComment.
      */
     public void sendEmail(String eventName)
     {
@@ -115,9 +134,17 @@ public final class LicenseExpiryNotificationSender implements Serializable
     }
 
 
-    /*
-     * @isValidTime checks if it is the valid time to send license expiry notification
-     * 
+    /**
+     * Checks if the current time is within the valid time range for sending
+     * notifications.
+     *
+     * This method determines if the system is within the appropriate time window to
+     * execute notification sending operations. It is used to prevent sending
+     * notifications during off-peak hours or maintenance periods.
+     *
+     * @return True if it is a valid time to send notifications, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean isValidTime()
     {
@@ -138,11 +165,16 @@ public final class LicenseExpiryNotificationSender implements Serializable
     }
 
 
-    /*
-     * @getMessageToSend makes appropriate message by checking No of days difference
-     * between current date and license expiration date
-     * 
-     * @returns String the message
+    /**
+     * Constructs the message to be sent in the notification email.
+     *
+     * This method assembles the content of the notification message, incorporating
+     * relevant details such as expiration date and license details. It is used internally
+     * when sending notifications to users about license expiration.
+     *
+     * @return The fully constructed notification message as a String.
+     *
+     * @AIGeneratedComment.
      */
     @Deprecated
     public String getMessageToSend()
@@ -179,6 +211,16 @@ public final class LicenseExpiryNotificationSender implements Serializable
     }
 
 
+    /**
+     * Calculates the date when a notification should be sent based on the expiration
+     * date.
+     *
+     * @param expirationDate The date on which the license is set to expire.
+     * @return The calculated date for sending a notification prior to the expiration. The
+     *         method logic determines the appropriate lead time for notifications.
+     *
+     * @AIGeneratedComment.
+     */
     @Deprecated
     private Date calaculateDate(Date expirationDate)
     {
@@ -190,6 +232,15 @@ public final class LicenseExpiryNotificationSender implements Serializable
     }
 
 
+    /**
+     * Calculates the number of days until the expiration date.
+     *
+     * @param expirationDate The date on which the license is set to expire.
+     * @return The number of days remaining until the expiration date. If the expiration
+     *         date is in the past, a negative value is returned.
+     *
+     * @AIGeneratedComment.
+     */
     @Deprecated
     private Long calaculateExpirationDays(Date expirationDate)
     {
@@ -202,11 +253,15 @@ public final class LicenseExpiryNotificationSender implements Serializable
     }
 
 
-    /*
-     * @getEmailToString fetches email addresses of all the Co-admins present in the
-     * system
-     * 
-     * @returns String the emailaddresses String
+    /**
+     * Retrieves a string representation of the email address to be used in notifications.
+     *
+     * This method formats the email address for display or logging purposes. It is
+     * intended for internal use within the LicenseExpiryNotificationSender class.
+     *
+     * @return The formatted email address as a String.
+     *
+     * @AIGeneratedComment.
      */
     private String getEmailToString()
     {

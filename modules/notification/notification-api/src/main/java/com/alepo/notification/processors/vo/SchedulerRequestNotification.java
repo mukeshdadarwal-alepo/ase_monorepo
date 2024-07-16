@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.notification.processors.vo;
 
 import com.liferay.petra.string.StringPool;
@@ -13,47 +10,48 @@ import java.util.Map;
 
 
 /**
- * The class SchedulerRequestNotification extends a scheduler request class to manage the
- * notification requests for the subscriber.
+ * Represents a notification request for scheduler events.
+ *
+ * This class encapsulates details of a scheduler job, such as job name, command to
+ * execute, and firing times. It provides getters and setters to manipulate these
+ * properties.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class SchedulerRequestNotification
 {
 
-    /** The last fire date. */
     private Date lastFireDate;
-    /** The next fire date. */
     private Date nextFireDate;
-    /** The command. */
     private String command;
-    /** The job name. */
     private String jobName;
-    /** The group name. */
     private String groupName;
-    /** The cron text. */
     private String cronText;
-    /** The start date. */
     private Date startDate;
-    /** The end date. */
     private Date endDate;
-    /** The description. */
     private String description;
-    /** The destination. */
     private String destination;
-    /** The message body. */
     private String messageBody;
-    /** The state. */
     private String state;
-    /** The eventId. */
     private String eventId;
     private Map<String, Object> messageBodyMap;
 
 
     /**
-     * Creates the scheduler request.
+     * Creates a new SchedulerRequestNotification instance from a SchedulerResponse
+     * object.
      *
-     * @param schedulerResponse the super obj
-     * @param _schedulerEngineHelper
-     * @return the scheduler request notification
+     * This method is typically used to convert a response from the scheduler into a
+     * request notification that can be processed further.
+     *
+     * @param schedulerResponse The SchedulerResponse object from which to create the
+     *            notification.
+     * @return A new instance of SchedulerRequestNotification created from the provided
+     *         SchedulerResponse.
+     *
+     * @AIGeneratedComment.
      */
     public static SchedulerRequestNotification createSchedulerRequest(SchedulerResponse schedulerResponse)
     {
@@ -76,9 +74,11 @@ public class SchedulerRequestNotification
 
 
     /**
-     * Returns the last fire date.
-     * 
-     * @return the last fire date
+     * Retrieves the last fire date for the job.
+     *
+     * @return The Date object representing the last time the job ran.
+     *
+     * @AIGeneratedComment.
      */
     public Date getLastFireDate()
     {
@@ -87,9 +87,11 @@ public class SchedulerRequestNotification
 
 
     /**
-     * Sets the last fire date.
-     * 
-     * @param lastFireDate the new last fire date
+     * Sets the last fire date for the job.
+     *
+     * @param lastFireDate The Date object representing the last time the job ran.
+     *
+     * @AIGeneratedComment.
      */
     public void setLastFireDate(Date lastFireDate)
     {
@@ -98,9 +100,11 @@ public class SchedulerRequestNotification
 
 
     /**
-     * Returns the next fire date.
-     * 
-     * @return the next fire date
+     * Retrieves the next scheduled fire date for the job.
+     *
+     * @return The Date object representing the next time the job is scheduled to run.
+     *
+     * @AIGeneratedComment.
      */
     public Date getNextFireDate()
     {
@@ -109,9 +113,12 @@ public class SchedulerRequestNotification
 
 
     /**
-     * Sets the next fire date.
-     * 
-     * @param nextFireDate the new next fire date
+     * Sets the next scheduled fire date for the job.
+     *
+     * @param nextFireDate The Date object representing the next time the job is scheduled
+     *            to run.
+     *
+     * @AIGeneratedComment.
      */
     public void setNextFireDate(Date nextFireDate)
     {
@@ -119,10 +126,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Returns the command.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#getCommand()
+    /**
+     * Retrieves the command that the job will execute.
+     *
+     * @return The command string.
+     *
+     * @AIGeneratedComment.
      */
     public String getCommand()
     {
@@ -130,11 +139,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Sets the command.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#setCommand(
-     * java. lang.String)
+    /**
+     * Sets the command to be executed by the job.
+     *
+     * @param command The command string to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void setCommand(String command)
     {
@@ -142,10 +152,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Returns the job name.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#getJobName()
+    /**
+     * Retrieves the name of the job.
+     *
+     * @return The name of the job.
+     *
+     * @AIGeneratedComment.
      */
     public String getJobName()
     {
@@ -153,11 +165,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Sets the job name.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#setJobName(
-     * java. lang.String)
+    /**
+     * Sets the name of the job.
+     *
+     * @param jobName The name to be assigned to the job.
+     *
+     * @AIGeneratedComment.
      */
     public void setJobName(String jobName)
     {
@@ -165,10 +178,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Returns the group name.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#getGroupName()
+    /**
+     * Retrieves the group name associated with the object.
+     *
+     * @return The current group name of the object.
+     *
+     * @AIGeneratedComment.
      */
     public String getGroupName()
     {
@@ -176,11 +191,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Sets the group name.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#setGroupName(
-     * java .lang.String)
+    /**
+     * Sets the group name associated with the object.
+     *
+     * @param groupName The new group name to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setGroupName(String groupName)
     {
@@ -188,10 +204,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Returns the cron text.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#getCronText()
+    /**
+     * Retrieves the CRON expression text used for scheduling.
+     *
+     * @return The current CRON text of the object.
+     *
+     * @AIGeneratedComment.
      */
     public String getCronText()
     {
@@ -199,11 +217,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Sets the cron text.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#setCronText(
-     * java .lang.String)
+    /**
+     * Sets the CRON expression text for scheduling purposes.
+     *
+     * @param cronText The CRON expression text to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setCronText(String cronText)
     {
@@ -211,10 +230,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Returns the start date.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#getStartDate()
+    /**
+     * Retrieves the start date of the object's validity period.
+     *
+     * @return The start date of the object.
+     *
+     * @AIGeneratedComment.
      */
     public Date getStartDate()
     {
@@ -222,11 +243,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Sets the start date.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#setStartDate(
-     * java .util.Date)
+    /**
+     * Sets the start date of the object's validity period.
+     *
+     * @param startDate The start date to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setStartDate(Date startDate)
     {
@@ -234,10 +256,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Returns the end date.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#getEndDate()
+    /**
+     * Retrieves the end date of the object's validity period.
+     *
+     * @return The end date of the object.
+     *
+     * @AIGeneratedComment.
      */
     public Date getEndDate()
     {
@@ -245,11 +269,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Sets the end date.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#setEndDate(
-     * java. util.Date)
+    /**
+     * Sets the end date of the object's validity period.
+     *
+     * @param endDate The end date to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setEndDate(Date endDate)
     {
@@ -257,11 +282,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Returns the description.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#getDescription
-     * ()
+    /**
+     * Retrieves the description of the object.
+     *
+     * @return The current description of the object.
+     *
+     * @AIGeneratedComment.
      */
     public String getDescription()
     {
@@ -269,11 +295,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Sets the description.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#setDescription
-     * (java .lang.String)
+    /**
+     * Sets the description of the object.
+     *
+     * @param description The new description to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setDescription(String description)
     {
@@ -281,11 +308,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Returns the destination.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#getDestination
-     * ()
+    /**
+     * Retrieves the destination address where the message will be sent.
+     *
+     * @return The destination address as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getDestination()
     {
@@ -293,11 +321,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Sets the destination.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#setDestination
-     * (java .lang.String)
+    /**
+     * Sets the destination address for the message.
+     *
+     * @param destination The destination address where the message should be sent.
+     *
+     * @AIGeneratedComment.
      */
     public void setDestination(String destination)
     {
@@ -305,11 +334,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Returns the message body.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#getMessageBody
-     * ()
+    /**
+     * Retrieves the body content of the message.
+     *
+     * @return The message body content as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getMessageBody()
     {
@@ -317,11 +347,12 @@ public class SchedulerRequestNotification
     }
 
 
-    /*
-     * Sets the message body.
-     * 
-     * @see com.liferay.portal.kernel.scheduler.messaging.SchedulerRequest#setMessageBody
-     * (java .lang.String)
+    /**
+     * Sets the body content of the message.
+     *
+     * @param messageBody The string containing the message body content.
+     *
+     * @AIGeneratedComment.
      */
     public void setMessageBody(String messageBody)
     {
@@ -330,9 +361,11 @@ public class SchedulerRequestNotification
 
 
     /**
-     * Sets the state.
-     * 
-     * @param state the new state
+     * Sets the state of the event.
+     *
+     * @param state The new state to set for the event.
+     *
+     * @AIGeneratedComment.
      */
     public void setState(String state)
     {
@@ -341,9 +374,11 @@ public class SchedulerRequestNotification
 
 
     /**
-     * Returns the state.
-     * 
-     * @return the state
+     * Gets the current state of the event.
+     *
+     * @return The current state as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getState()
     {
@@ -351,24 +386,53 @@ public class SchedulerRequestNotification
     }
 
 
+    /**
+     * Retrieves the unique identifier of the event.
+     *
+     * @return The event's unique identifier.
+     *
+     * @AIGeneratedComment.
+     */
     public String getEventId()
     {
         return eventId;
     }
 
 
+    /**
+     * Assigns the unique identifier for the event.
+     *
+     * @param eventId The unique identifier to be set for the event.
+     *
+     * @AIGeneratedComment.
+     */
     public void setEventId(String eventId)
     {
         this.eventId = eventId;
     }
 
 
+    /**
+     * Retrieves the map that contains the message body content.
+     *
+     * @return A map with keys representing the content types and values as the message
+     *         body content.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, Object> getMessageBodyMap()
     {
         return messageBodyMap;
     }
 
 
+    /**
+     * Sets the mapping of message body content to their corresponding keys.
+     *
+     * @param messageBodyMap The map containing message body data as key-value pairs.
+     *
+     * @AIGeneratedComment.
+     */
     public void setMessageBodyMap(Map<String, Object> messageBodyMap)
     {
         this.messageBodyMap = messageBodyMap;

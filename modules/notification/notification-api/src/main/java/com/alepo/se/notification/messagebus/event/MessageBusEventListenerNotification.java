@@ -9,10 +9,29 @@ import com.liferay.portal.kernel.messaging.MessageBusEventListener;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The MessageBusEventListenerNotification class implements the MessageBusEventListener
+ * interface to handle notification events related to message bus destinations.
+ *
+ * This class is responsible for defining the actions to be taken when a destination is
+ * added or removed. It provides concrete implementation for the destinationAdded and
+ * destinationRemoved methods.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, property = {"destination.name=" + NotificationAPIKeys.DESTINATION_PARALLEL}, service = MessageBusEventListener.class)
 public class MessageBusEventListenerNotification implements MessageBusEventListener
 {
 
+    /**
+     * Handles the addition of a new destination to the message bus.
+     *
+     * @param destination The destination that was added.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void destinationAdded(Destination destination)
     {
@@ -20,6 +39,13 @@ public class MessageBusEventListenerNotification implements MessageBusEventListe
     }
 
 
+    /**
+     * Handles the removal of a destination from the message bus.
+     *
+     * @param destination The destination that was removed.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void destinationRemoved(Destination destination)
     {

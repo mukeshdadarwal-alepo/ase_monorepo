@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 // Home Page: http://members.fortunecity.com/neshkov/dj.html
 // http://www.neshkov.com/dj.html - Check often for new version!
 // Decompiler options: packimports(3)
@@ -43,40 +40,52 @@ import org.apache.commons.lang.StringUtils;
 
 // Referenced classes of package com.alepo.notification.processors.impl:
 /**
- * The class EventConsumer uses event dispatcher to send notifications to the third-party
- * system. The third party system communicates with event consumer which then send
- * notifications to the subscriber.
+ * The EventConsumer class extends the Thread class and implements the ExceptionListener
+ * interface.
+ *
+ * This class is designed to consume and process events in a separate thread of execution.
+ * It also handles exceptions that may occur during event consumption.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 // Dispatcher
 public class EventConsumer extends Thread implements ExceptionListener
 {
 
-    /** The consumers map. */
+    /**
+     * A map to keep track of message consumers based on their IDs. The TreeMap is
+     * case-insensitive, allowing for consistent access regardless of the case used in
+     * consumer IDs.
+     *
+     * @AIGeneratedComment.
+     */
     private final Map<String, List<MessageConsumer>> consumersMap = new TreeMap<String, List<MessageConsumer>>(String.CASE_INSENSITIVE_ORDER);
-    /** The sessions map. */
+    /**
+     * A map to hold the sessions associated with each consumer ID. The TreeMap is
+     * initialized with case-insensitive order to ensure correct handling of consumer IDs
+     * regardless of their case.
+     *
+     * @AIGeneratedComment.
+     */
     private final Map<String, List<Session>> sessionsMap = new TreeMap<String, List<Session>>(String.CASE_INSENSITIVE_ORDER);
-    /** The subject. */
     private final String subject;
-    /** The topic. */
     private final boolean topic;
-    /** The user. */
     private final String user;
-    /** The password. */
     private final String password;
-    /** The url. */
     private final String url;
-    /** The durable. */
     private final boolean durable;
-    /** The client id. */
     private String clientId;
-    /** The _log. */
     private static Log _log = LogFactoryUtil.getLog(EventConsumer.class);
-    /** The connection. */
     Connection connection;
 
 
     /**
-     * Instantiates a new event consumer.
+     * Constructor for EventConsumer. This constructor initializes the consumer with the
+     * necessary settings and resources.
+     *
+     * @AIGeneratedComment.
      */
     public EventConsumer()
     {
@@ -92,7 +101,10 @@ public class EventConsumer extends Thread implements ExceptionListener
 
 
     /**
-     * Shows the parameters.
+     * Displays the parameters currently set for the consumer. This method is used for
+     * debugging and logging purposes to show the configuration parameters.
+     *
+     * @AIGeneratedComment.
      */
     private void showParameters()
     {
@@ -102,10 +114,11 @@ public class EventConsumer extends Thread implements ExceptionListener
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Thread#run()
+    /**
+     * The entry point for the thread execution. This method contains the main processing
+     * logic that the thread will execute when started.
+     *
+     * @AIGeneratedComment.
      */
     public void run()
     {
@@ -136,9 +149,12 @@ public class EventConsumer extends Thread implements ExceptionListener
 
 
     /**
-     * Creates the consumer.
+     * Initializes the creation of consumers based on predefined configurations. This
+     * method iterates through the configuration and creates consumers accordingly.
      *
-     * @throws Exception the exception
+     * @throws Exception if there is an error in creating one or more consumers.
+     *
+     * @AIGeneratedComment.
      */
     private void createConsumers() throws Exception
     {
@@ -151,10 +167,14 @@ public class EventConsumer extends Thread implements ExceptionListener
 
 
     /**
-     * Creates the consumer based on consumer id.
-     * 
-     * @param consumerId the consumer id
-     * @throws Exception the exception
+     * Creates a consumer with the specified consumer ID. This method sets up message
+     * consumption from a queue or topic based on the provided consumer ID.
+     *
+     * @param consumerId The unique identifier for the consumer to create.
+     * @throws Exception if the consumer creation fails due to configuration errors or
+     *             other issues.
+     *
+     * @AIGeneratedComment.
      */
     private void createConsumer(String consumerId) throws Exception
     {
@@ -180,9 +200,12 @@ public class EventConsumer extends Thread implements ExceptionListener
 
 
     /**
-     * Returns the disabled queues.
-     * 
-     * @return the disabled queues
+     * Retrieves a list of queue names that are currently disabled. This method is used to
+     * prevent processing messages from queues that should not be active.
+     *
+     * @return A list of disabled queue names.
+     *
+     * @AIGeneratedComment.
      */
     private List<String> getDisabledQueues()
     {
@@ -204,7 +227,10 @@ public class EventConsumer extends Thread implements ExceptionListener
 
 
     /**
-     * Does the clean up.
+     * Performs cleanup operations such as freeing resources and finalizing processes.
+     * This method is typically called to clean up resources that are no longer needed.
+     *
+     * @AIGeneratedComment.
      */
     public void doCleanup()
     {
@@ -217,7 +243,10 @@ public class EventConsumer extends Thread implements ExceptionListener
 
 
     /**
-     * Closes the connection.
+     * Closes the active database or network connection. This method ensures that the
+     * connection is properly terminated to avoid resource leakage.
+     *
+     * @AIGeneratedComment.
      */
     private void closeConnection()
     {
@@ -237,7 +266,12 @@ public class EventConsumer extends Thread implements ExceptionListener
 
 
     /**
-     * Closes the consumer.
+     * Closes all active consumers.
+     *
+     * This method is used to close all consumers managed by this instance, ensuring that
+     * all resources are properly released.
+     *
+     * @AIGeneratedComment.
      */
     private void closeConsumers()
     {
@@ -250,9 +284,14 @@ public class EventConsumer extends Thread implements ExceptionListener
 
 
     /**
-     * Closes the consumer based on list of consumers.
+     * Closes all consumers in the provided list.
+     *
+     * This method iterates over the list of consumers and closes each one to ensure
+     * proper resource management.
      * 
-     * @param listOfConsumers the list of consumers
+     * @param listOfConsumers The list of consumers to be closed.
+     *
+     * @AIGeneratedComment.
      */
     private void closeConsumer(List<MessageConsumer> listOfConsumers)
     {
@@ -276,7 +315,12 @@ public class EventConsumer extends Thread implements ExceptionListener
 
 
     /**
-     * Closes the session.
+     * Closes the current session.
+     *
+     * This method is responsible for safely closing the session and releasing any
+     * associated resources.
+     *
+     * @AIGeneratedComment.
      */
     private void closeSession()
     {
@@ -289,10 +333,15 @@ public class EventConsumer extends Thread implements ExceptionListener
 
 
     /**
-     * Reinitializes the consumer.
+     * Re-initializes the consumer with the given ID.
+     *
+     * This method attempts to reset the consumer's state and reconnect it to the message
+     * source.
      * 
-     * @param consumerId the consumer id
-     * @return the int
+     * @param consumerId The identifier of the consumer to be re-initialized.
+     * @return The status code indicating the result of the re-initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public int reInitializeConsumer(String consumerId)
     {
@@ -337,9 +386,14 @@ public class EventConsumer extends Thread implements ExceptionListener
 
 
     /**
-     * Closes the session based on session list.
+     * Closes all sessions in the provided list.
+     *
+     * This method iterates over the list of sessions and closes each one to free up
+     * resources.
      * 
-     * @param sessionsList the sessions list
+     * @param sessionsList The list of sessions to be closed.
+     *
+     * @AIGeneratedComment.
      */
     private void closeSession(List<Session> sessionsList)
     {
@@ -362,10 +416,12 @@ public class EventConsumer extends Thread implements ExceptionListener
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see javax.jms.ExceptionListener#onException(javax.jms.JMSException)
+    /**
+     * Handles exceptions thrown in the context of JMS operations.
+     *
+     * @param ex The JMSException that was thrown.
+     *
+     * @AIGeneratedComment.
      */
     public void onException(JMSException ex)
     {
@@ -379,9 +435,14 @@ public class EventConsumer extends Thread implements ExceptionListener
 
 
     /**
-     * Creates the message de-queuer.
+     * Factory method to create a new instance of MessageDequeuer.
      *
-     * @return the message dequeuer
+     * This method initializes a new MessageDequeuer which will listen for and process
+     * incoming messages.
+     * 
+     * @return A new instance of MessageDequeuer.
+     *
+     * @AIGeneratedComment.
      */
     public MessageDequeuer createMessageDequeuer()
     {
@@ -389,15 +450,26 @@ public class EventConsumer extends Thread implements ExceptionListener
     }
 
     /**
-     * The Class MessageDequeuer.
+     * The MessageDequeuer class implements the MessageListener interface and defines the
+     * onMessage method.
+     *
+     * This class is responsible for handling the dequeuing of messages from the message
+     * queue and processing them as per the implemented business logic.
+     *
+     * @AIGeneratedComment.
+     *
+     * @author jitendra.jaware
      */
     private class MessageDequeuer implements MessageListener
     {
 
-        /*
-         * (non-Javadoc)
-         * 
-         * @see javax.jms.MessageListener#onMessage(javax.jms.Message)
+        /**
+         * Callback method that is called when a message is received. It processes the
+         * incoming message as per the business logic defined.
+         *
+         * @param message The message that was received and is to be processed.
+         *
+         * @AIGeneratedComment.
          */
         @Override
         public void onMessage(Message message)
@@ -428,10 +500,12 @@ public class EventConsumer extends Thread implements ExceptionListener
 
 
     /**
-     * Returns the consumer count.
-     * 
-     * @param typename the typename
-     * @return the consumer count
+     * Retrieves the number of active consumers for a given type.
+     *
+     * @param typename The type of the consumer.
+     * @return The count of active consumers associated with the specified type.
+     *
+     * @AIGeneratedComment.
      */
     public int getConsumerCount(String typename)
     {

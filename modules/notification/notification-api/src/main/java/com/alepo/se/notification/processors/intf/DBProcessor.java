@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 // Home Page: http://members.fortunecity.com/neshkov/dj.html
 // http://www.neshkov.com/dj.html - Check often for new version!
 // Decompiler options: packimports(3)
@@ -15,28 +12,22 @@ import java.util.List;
 
 
 /**
- * This is the DBProcessor interface.
+ * The DBProcessor interface defines the contract for classes that will handle database
+ * operations.
+ *
+ * Implementations of this interface are expected to provide methods for processing
+ * queries, updating records, and managing transactions. It serves as a core component in
+ * the data access layer.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public interface DBProcessor
 {
 
-    /**
-     * Returns the event.
-     * 
-     * @param triggernotificationrequest the triggernotificationrequest
-     * @return the event
-     * @throws DBServiceException the DB service exception
-     */
     Notification getEvent(TriggerNotificationRequest triggernotificationrequest) throws DBServiceException;
 
 
-    /**
-     * Returns the failed events.
-     * 
-     * @param start the start
-     * @param end the end
-     * @return the failed events
-     * @throws DBServiceException the DB service exception
-     */
     List getFailedEvents(int start, int end) throws DBServiceException;
 }

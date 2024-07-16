@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.notification.utils;
 
 import com.liferay.portal.kernel.log.Log;
@@ -18,7 +15,13 @@ import org.osgi.framework.ServiceReference;
 
 
 /**
- * The class ClassFinder is used to find the classes or sub classes.
+ * The ClassFinder class is designed to locate and provide the subclasses of a given class
+ * within a specified package. It is typically used for dynamically finding classes that
+ * extend a certain base class or implement a particular interface.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ClassFinder
 {
@@ -27,14 +30,25 @@ public class ClassFinder
 
 
     /**
-     * Finds the sub classes.
+     * The method findSubclasses searches for all subclasses of the provided class within
+     * the specified package. It returns a set of class names that are subclasses of the
+     * specified class.
      *
-     * @param packageName the package name
-     * @param className the class name
-     * @return the sets the
+     * @param packageName The name of the package to search within.
+     * @param claz The class object used as a reference to find its subclasses.
+     * @return A set of class names that are subclasses of the specified class within the
+     *         given package.
+     *
+     * @AIGeneratedComment.
      */
     public Set<String> findSubclasses(String packageName, Class claz)
     {
+        /**
+         * Initializes an empty set of class names that will be used to store the
+         * subclasses found.
+         *
+         * @AIGeneratedComment.
+         */
         Bundle bundle = FrameworkUtil.getBundle(claz);
         Set<String> classSet = new HashSet<String>();
         try

@@ -9,9 +9,28 @@ import javax.jms.JMSException;
 import javax.jms.ObjectMessage;
 
 
+/**
+ * The NotificationMDCHelper class provides static utility methods for transferring MDC
+ * (Mapped Diagnostic Context) between different messaging contexts and the current
+ * thread. It is primarily used for preserving logging context across asynchronous
+ * boundaries in a distributed system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class NotificationMDCHelper
 {
 
+    /**
+     * Captures the MDC (Mapped Diagnostic Context) from the current thread and attaches
+     * it to a generic MessageBus object. This is useful for propagating logging context
+     * information along with the message to other components in the system.
+     *
+     * @param message The MessageBus object to which the MDC context will be attached.
+     *
+     * @AIGeneratedComment.
+     */
     public static void fromMDCContextToMessageBusObject(Message message)
     {
         message.put("subscriberIndex", MDCHelper.get("subscriberIndex"));
@@ -20,6 +39,15 @@ public class NotificationMDCHelper
     }
 
 
+    /**
+     * Transfers the MDC (Mapped Diagnostic Context) from a generic MessageBus object to
+     * the current thread's MDC context. This method is used to maintain logging context
+     * information when processing messages received from a message bus.
+     *
+     * @param message The MessageBus object containing the MDC context data.
+     *
+     * @AIGeneratedComment.
+     */
     public static void toMDCContextFromMessageBusObject(Message message)
     {
         String subscriberIndex = GetterUtil.getString(message.get("subscriberIndex"), StringPool.BLANK);
@@ -31,6 +59,17 @@ public class NotificationMDCHelper
     }
 
 
+    /**
+     * Extracts the MDC (Mapped Diagnostic Context) from the current thread and sets it
+     * into an ActiveMQ ObjectMessage. This allows for the MDC context to be passed along
+     * with the message to other systems or threads for consistent logging.
+     *
+     * @param message The ActiveMQ ObjectMessage where the MDC context will be set.
+     * @throws JMSException If an error occurs during the setting of MDC context into the
+     *             message.
+     *
+     * @AIGeneratedComment.
+     */
     public static void fromMDCContextToActiveMQObject(ObjectMessage message) throws JMSException
     {
         message.setStringProperty("subscriberIndex", MDCHelper.get("subscriberIndex"));
@@ -39,6 +78,18 @@ public class NotificationMDCHelper
     }
 
 
+    /**
+     * Transfers the MDC (Mapped Diagnostic Context) from an ActiveMQ ObjectMessage to the
+     * current thread's MDC context. This is typically used to preserve logging context
+     * information across different threads or systems.
+     *
+     * @param message The ActiveMQ ObjectMessage containing the MDC context to be
+     *            transferred.
+     * @throws JMSException If an error occurs during the transfer of MDC context from the
+     *             message.
+     *
+     * @AIGeneratedComment.
+     */
     public static void toMDCContextFromActiveMQObject(ObjectMessage message) throws JMSException
     {
         String subscriberIndex = GetterUtil.getString(message.getStringProperty("subscriberIndex"), StringPool.BLANK);

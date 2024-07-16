@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.notification.hooks.startup;
 
 import com.alepo.se.notification.model.Event;
@@ -36,24 +33,42 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class NotificationDelayLoader is used to load the delayed notification messages.
+ * The NotificationStartupHelper class extends the Thread class to perform startup
+ * operations for the notification system in a separate execution thread.
+ *
+ * This class is responsible for the initialization and setup of notification-related
+ * components and ensures that the notification system is ready to process and deliver
+ * notifications as soon as the application is started.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class NotificationStartupHelper extends Thread
 {
 
-    /** The notinitialized. */
     private volatile static boolean initialized = false;
-    /** The logger. */
     protected static final Log _log = LogFactoryUtil.getLog(NotificationStartupHelper.class);
-    /** Script path **/
+    /**
+     * Represents the file path to the directory containing scripts for the application.
+     * It is constructed using the system property 'catalina.base' to locate the Tomcat
+     * installation directory and then appending the relative path to the scripts
+     * directory. This file object is used to perform file operations such as reading
+     * scripts during application startup.
+     *
+     * @AIGeneratedComment.
+     */
     private File file = new File(
             System.getProperties().getProperty("catalina.base") + File.separator + "conf" + File.separator + "ase" + File.separator + "scripts");
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Thread#run()
+    /**
+     * The entry point for the thread when it is started. This method contains the logic
+     * that is executed when the thread is run. It is responsible for orchestrating the
+     * startup sequence of the notification system, including initialization and script
+     * importation.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void run()
@@ -63,7 +78,12 @@ public class NotificationStartupHelper extends Thread
 
 
     /**
-     * Initializes the notification engine.
+     * Initializes the notification engine of the application. This method is responsible
+     * for setting up the necessary components to enable notification delivery, such as
+     * configuring message templates, establishing connections to notification services,
+     * or preparing the environment for notification dispatch.
+     *
+     * @AIGeneratedComment.
      */
     private void initializeNotificationEngine()
     {
@@ -76,6 +96,13 @@ public class NotificationStartupHelper extends Thread
     }
 
 
+    /**
+     * Imports scripts from a predefined file location into the system. This method is
+     * typically called during startup to load necessary scripts into the application. It
+     * reads scripts from a file and processes them as per the application's requirements.
+     *
+     * @AIGeneratedComment.
+     */
     public void importScripts()
     {
         _log.info("NotificationStartupHelper.importScripts()");
@@ -144,6 +171,15 @@ public class NotificationStartupHelper extends Thread
     }
 
 
+    /**
+     * Closes the provided InputStream and releases any system resources associated with
+     * it. This method is used to ensure that the input streams are properly closed after
+     * use to prevent resource leaks.
+     *
+     * @param inputStream The InputStream to be closed.
+     *
+     * @AIGeneratedComment.
+     */
     private void closeStream(InputStream inputStream)
     {
         try
@@ -158,18 +194,42 @@ public class NotificationStartupHelper extends Thread
     }
 
 
+    /**
+     * Reads the script to be executed after the event is processed.
+     *
+     * @param event The event for which the after script is to be read.
+     * @return The script as a String, or null if no script is associated with the event.
+     *
+     * @AIGeneratedComment.
+     */
     private String readAfterScript(Event event)
     {
         return readFile(event.getEventname().replace(StringPool.SPACE, StringPool.UNDERLINE) + "_aftersc.txt");
     }
 
 
+    /**
+     * Reads the script to be executed before the event is processed.
+     *
+     * @param event The event for which the before script is to be read.
+     * @return The script as a String, or null if no script is associated with the event.
+     *
+     * @AIGeneratedComment.
+     */
     private String readBeforeScript(Event event)
     {
         return readFile(event.getEventname().replace(StringPool.SPACE, StringPool.UNDERLINE) + "_beforesc.txt");
     }
 
 
+    /**
+     * Reads the content of a file and returns it as a string.
+     *
+     * @param filepath The path to the file to be read.
+     * @return The contents of the file as a String.
+     *
+     * @AIGeneratedComment.
+     */
     private String readFile(String filepath)
     {
         String content = StringPool.BLANK;
@@ -182,6 +242,7 @@ public class NotificationStartupHelper extends Thread
             InputStream resourceAsStream = loader.getResourceAsStream(filepath);
             if (resourceAsStream != null)
             {
+                // Initializes a new StringBuilder instance for building strings.
                 reader = new BufferedReader(new InputStreamReader(resourceAsStream, Charset.defaultCharset()));
                 StringBuilder builder = new StringBuilder();
                 String c = null;
@@ -204,6 +265,15 @@ public class NotificationStartupHelper extends Thread
     }
 
 
+    /**
+     * Reads the event type from an event using the provided properties.
+     *
+     * @param event The event whose type is to be read.
+     * @param props The properties used to interpret the event type.
+     * @return The event type as an integer.
+     *
+     * @AIGeneratedComment.
+     */
     private int readEventType(Event event, Properties props)
     {
         if (props.containsKey(event.getEventname()))
@@ -221,12 +291,28 @@ public class NotificationStartupHelper extends Thread
     }
 
 
+    /**
+     * Initializes the consumers for processing messages.
+     *
+     * This method sets up the necessary infrastructure for message consumption such as
+     * creating consumer threads or setting up connections to message queues.
+     *
+     * @AIGeneratedComment.
+     */
     private void initializeConsumers()
     {
         NotificationMain.getInstance().initializeActiveMQConsumers();
     }
 
 
+    /**
+     * Registers a listener for system events.
+     *
+     * This method is typically used to initialize event handling and should be called
+     * during system startup or when adding new listeners.
+     *
+     * @AIGeneratedComment.
+     */
     public void registerListener()
     {
         try
@@ -250,9 +336,9 @@ public class NotificationStartupHelper extends Thread
 
 
     /**
-     * Closes the reader.
+     * Closes the given BufferedReader.
      *
-     * @param reader the reader
+     * @param reader The BufferedReader to close. @AIGeneratedComment.
      */
     private static void closeReader(BufferedReader reader)
     {
@@ -270,12 +356,26 @@ public class NotificationStartupHelper extends Thread
     }
 
 
+    /**
+     * Checks whether the system is already initialized.
+     *
+     * @return True if the system is initialized, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public static boolean isInitialized()
     {
         return initialized;
     }
 
 
+    /**
+     * Sets the initialization state of the system.
+     *
+     * @param initialized A boolean value representing the new initialization state.
+     *
+     * @AIGeneratedComment.
+     */
     public static void setInitialized(boolean initialized)
     {
         NotificationStartupHelper.initialized = initialized;

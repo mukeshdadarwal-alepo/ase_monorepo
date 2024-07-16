@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.notification.utils;
 
 import static com.liferay.petra.string.StringPool.COMMA;
@@ -39,25 +36,50 @@ import org.json.JSONObject;
 
 
 /**
- * The class SchedulerAjaxProcessor allows Ajax scheduling using the generic Ajax
- * processor.
+ * Handles AJAX processing for scheduler-related requests.
+ *
+ * SchedulerAjaxProcessor extends the DataTableAjaxProcessor to provide additional
+ * functionality specific to scheduling operations. It is responsible for processing AJAX
+ * requests, managing scheduler data, and responding with appropriate JSON objects.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
 {
 
     protected Map<String, Method> methodMap_;
-    /** The request_. */
     protected HttpServletRequest request_;
     private String searchValue;
     private String searchCondition;
 
 
+    /**
+     * Constructor for SchedulerAjaxProcessor. This protected constructor is part of the
+     * singleton pattern implementation. It initializes the processor and should only be
+     * called by getInstance() method.
+     *
+     * @throws Exception If an error occurs during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     protected SchedulerAjaxProcessor() throws Exception
     {
         methodMap_ = getDeclaredMethodMap(SchedulerRequestNotification.class);
     }
 
 
+    /**
+     * Retrieves the singleton instance of SchedulerAjaxProcessor, creating it if
+     * necessary. This method ensures that only one instance of SchedulerAjaxProcessor is
+     * active at any time, following the singleton design pattern.
+     *
+     * @return The singleton instance of SchedulerAjaxProcessor.
+     * @throws Exception If an error occurs during the instance creation.
+     *
+     * @AIGeneratedComment.
+     */
     public static synchronized SchedulerAjaxProcessor getInstance() throws Exception
     {
         return new SchedulerAjaxProcessor();
@@ -65,11 +87,14 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
 
 
     /**
-     * Processes the request.
-     * 
-     * @param request the request
-     * @param queryId the query id
-     * @return the JSON object
+     * Processes an HTTP request and returns a JSON object with the response. This method
+     * handles the incoming request, performs the necessary processing, and formats the
+     * result as a JSON object to be sent back to the client.
+     *
+     * @param request The HttpServletRequest object representing the client's request.
+     * @return A JSONObject containing the response to the client's request.
+     *
+     * @AIGeneratedComment.
      */
     // TODO modify this method to get the query from map
     public JSONObject processRequest(HttpServletRequest request)
@@ -119,13 +144,17 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
 
 
     /**
-     * Returns the JSON array.
-     * 
-     * @param request the request
-     * @param sColumns the s columns
-     * @param items the items
-     * @return the JSONO array
-     * @throws Exception the exception
+     * Constructs a JSONArray containing JSON representations of items, formatted
+     * according to specified columns.
+     *
+     * @param request The HttpServletRequest providing context for the operation.
+     * @param sColumns A list of column names to be used in the JSON construction.
+     * @param items The list of items to be converted into JSON format.
+     * @param dataColumnName The list of column names corresponding to the data attributes
+     *            of the items.
+     * @return A JSONArray containing the JSON formatted items.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("rawtypes")
     protected JSONArray getJSONOArray(HttpServletRequest request, List<String> sColumns, List items, List<String> dataColumnName)
@@ -169,6 +198,15 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
     }
 
 
+    /**
+     * Retrieves a list of SchedulerRequestNotification items based on the criteria
+     * specified in the HttpServletRequest.
+     *
+     * @param request_ The HttpServletRequest containing the criteria for item retrieval.
+     * @return A list of SchedulerRequestNotification items that match the criteria.
+     *
+     * @AIGeneratedComment.
+     */
     private List<SchedulerRequestNotification> getItems(HttpServletRequest request_)
     {
         List<SchedulerRequestNotification> items = new ArrayList<>();
@@ -199,6 +237,13 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
     }
 
 
+    /**
+     * Creates and returns a predicate to filter strings based on specific criteria.
+     *
+     * @return A Predicate object encapsulating the filtering logic.
+     *
+     * @AIGeneratedComment.
+     */
     private Predicate<String> getFilterPredicate()
     {
         if (searchCondition.equals(StringPoolExt.EQ))
@@ -217,7 +262,22 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
     }
 
 
+    /**
+     * Retrieves a map of method names to Method objects for the provided class. The map
+     * is ordered in a case-insensitive manner.
+     *
+     * @param className The class for which to retrieve the method map.
+     * @return A map associating method names with their Method objects.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, Method> getDeclaredMethodMap(Class<SchedulerRequestNotification> className)
+    /**
+     * Initializes a TreeMap to store method names and their corresponding Method objects
+     * in a case-insensitive order.
+     *
+     * @AIGeneratedComment.
+     */
     {
         Map<String, Method> methods = new TreeMap<String, Method>(String.CASE_INSENSITIVE_ORDER);
         try
@@ -240,6 +300,17 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
     }
 
 
+    /**
+     * Converts the provided value into a display-friendly format based on the specified
+     * column.
+     *
+     * @param sColumn The name of the column that dictates the display format.
+     * @param item The item that contains the value.
+     * @param value The value to be formatted for display.
+     * @return The formatted value ready for display.
+     *
+     * @AIGeneratedComment.
+     */
     protected Object valueToDisplay(String sColumn, Object item, Object value)
     {
         String calculateValue = "";
@@ -255,6 +326,12 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
                 {
                     calculateValue = DateUtil.getDate((Date) value, ConfUtil.get("admin.date.format") + " " + ConfUtil.get("admin.time.format"),
                             Locale.getDefault());
+                    /**
+                     * Checks if the value is of type Float or float and processes it
+                     * accordingly.
+                     *
+                     * @AIGeneratedComment.
+                     */
                 }
                 else if (value.getClass().equals(Float.class) || value.getClass().equals(float.class))
                 {
@@ -274,11 +351,18 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
     }
 
 
-    /*
-     * Adds to the JSON array.
-     * 
-     * @see com.alepo.util.tools.ajax.AjaxProcessor#addToJasonArray(org.json.JSONArray,
-     * int, java.lang.String, java.lang.Object)
+    /**
+     * Adds a JSON object to the provided JSONArray with information from the given entity
+     * attribute and object.
+     *
+     * @param ja The JSONArray to which the JSON object will be added.
+     * @param i The index at which the JSON object should be inserted.
+     * @param entityAttr The attribute name of the entity to be used as a key in the JSON
+     *            object.
+     * @param obj The object whose value will be associated with the entity attribute in
+     *            the JSON object.
+     *
+     * @AIGeneratedComment.
      */
     protected void addToJasonArray(JSONArray ja, int i, String entityAttr, Object obj)
     {
@@ -294,6 +378,16 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
     }
 
 
+    /**
+     * Constructs a render URL with query parameters based on the provided object and
+     * value.
+     *
+     * @param obj The object used to generate the base URL.
+     * @param value The value to be appended as a query parameter.
+     * @return The complete render URL as a String.
+     *
+     * @AIGeneratedComment.
+     */
     protected String getRenderURL(Object obj, Object value)
             throws IllegalArgumentException, SecurityException, IllegalAccessException, InvocationTargetException, NoSuchMethodException
     {
@@ -308,6 +402,14 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
     }
 
 
+    /**
+     * Generates HTML code for a checkbox input element based on the provided object.
+     *
+     * @param obj The object to be represented as a checkbox.
+     * @return The HTML string for the checkbox element.
+     *
+     * @AIGeneratedComment.
+     */
     protected String getCheckBox(Object obj)
             throws IllegalArgumentException, SecurityException, IllegalAccessException, InvocationTargetException, NoSuchMethodException
     {

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.notification.utils;
 
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
@@ -19,26 +16,32 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class NotificationCSVGenerator is used to generate the CSV notifications.
+ * The NotificationCSVGenerator class is responsible for generating CSV reports from
+ * database query results. It allows for specifying the number of records to retrieve and
+ * optionally setting the headers for the CSV file.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class NotificationCSVGenerator
 {
 
-    /** The query. */
     private final String query;
-    /** The _log. */
     private final Log _log = LogFactoryUtil.getLog(NotificationCSVGenerator.class);
-    /** The count. */
     private final int count;
-    /** The headers. */
     private String[] headers;
 
 
     /**
-     * Instantiates a new notification csv generator.
-     * 
-     * @param query the query
-     * @param count the count
+     * Constructs a NotificationCSVGenerator with a specific query and count limit. This
+     * constructor is used when the headers are not provided and will be determined at
+     * runtime.
+     *
+     * @param query The SQL query used to fetch data for the report.
+     * @param count The maximum number of records to include in the report.
+     *
+     * @AIGeneratedComment.
      */
     public NotificationCSVGenerator(String query, int count)
     {
@@ -49,11 +52,15 @@ public class NotificationCSVGenerator
 
 
     /**
-     * Instantiates a new notification csv generator.
-     * 
-     * @param query the query
-     * @param count the count
-     * @param headers the headers
+     * Constructs a NotificationCSVGenerator with a specific query, count limit, and
+     * headers. This constructor is used when the headers for the CSV report are known and
+     * provided.
+     *
+     * @param query The SQL query used to fetch data for the report.
+     * @param count The maximum number of records to include in the report.
+     * @param headers The headers to be used for the CSV columns.
+     *
+     * @AIGeneratedComment.
      */
     public NotificationCSVGenerator(String query, int count, String[] headers)
     {
@@ -65,9 +72,12 @@ public class NotificationCSVGenerator
 
 
     /**
-     * Generates the report.
-     * 
-     * @return the string
+     * Generates a report based on a predefined query and count. This report is generated
+     * in CSV format with the headers specified during the object creation.
+     *
+     * @return A String representation of the CSV report.
+     *
+     * @AIGeneratedComment.
      */
     public String generateReport()
     {

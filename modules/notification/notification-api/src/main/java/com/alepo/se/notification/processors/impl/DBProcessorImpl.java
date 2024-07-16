@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 // Home Page: http://members.fortunecity.com/neshkov/dj.html
 // http://www.neshkov.com/dj.html - Check often for new version!
 // Decompiler options: packimports(3)
@@ -39,20 +36,33 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class DBProcessorImpl contains the utility methods to manage DB operations which
- * are used for interacting with notification events.
+ * Provides a final implementation of the DBProcessor interface. This class serves as a
+ * concrete class for database operations, ensuring that all methods defined in the
+ * DBProcessor interface are implemented with the specific logic required to interact with
+ * the database.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class DBProcessorImpl implements DBProcessor
 {
 
-    /** The obj. */
+    /**
+     * Static initializer for the singleton instance of DBProcessor. Instantiates a new
+     * DBProcessorImpl and assigns it to 'obj'.
+     *
+     * @AIGeneratedComment.
+     */
     private static DBProcessor obj = new DBProcessorImpl();
-    /** The _log. */
     private static final Log _log = LogFactoryUtil.getLog(DBProcessorImpl.class);
 
 
     /**
-     * Instantiates a new DB processor impl.
+     * Private constructor for DBProcessorImpl to prevent instantiation. Ensures that
+     * DBProcessorImpl is a singleton by controlling the instantiation process.
+     *
+     * @AIGeneratedComment.
      */
     private DBProcessorImpl()
     {
@@ -60,9 +70,11 @@ public final class DBProcessorImpl implements DBProcessor
 
 
     /**
-     * Returns the single instance of DB processor impl.
-     * 
-     * @return single instance of DBProcessorImpl
+     * Provides a global access point to the singleton instance of the DBProcessor.
+     *
+     * @return The single instance of DBProcessor.
+     *
+     * @AIGeneratedComment.
      */
     public static DBProcessor getInstance()
     {
@@ -70,11 +82,16 @@ public final class DBProcessorImpl implements DBProcessor
     }
 
 
-    /*
-     * Returns the event.
-     * 
-     * @see com.alepo.notification.processors.intf.DBProcessor#getEvent(
-     * TriggerNotificationRequest )
+    /**
+     * Fetches the notification event based on the provided trigger notification request.
+     *
+     * @param trigger The trigger notification request containing criteria for the event
+     *            retrieval.
+     * @return The Notification object of the retrieved event.
+     * @throws DBServiceException If there is an issue with database access or other
+     *             related errors.
+     *
+     * @AIGeneratedComment.
      */
     public Notification getEvent(TriggerNotificationRequest trigger) throws DBServiceException
     {
@@ -110,11 +127,14 @@ public final class DBProcessorImpl implements DBProcessor
 
 
     /**
-     * Returns the notification event.
-     * 
-     * @param request the request
-     * @return the notification event
-     * @throws Exception the exception
+     * Retrieves the event associated with a notification trigger request.
+     *
+     * @param request The trigger request containing the event's identifying information.
+     * @return The Event object corresponding to the request.
+     * @throws Exception If there is an error processing the request or retrieving the
+     *             event.
+     *
+     * @AIGeneratedComment.
      */
     private Event getNotificationEvent(TriggerRequest request) throws Exception
     {
@@ -145,10 +165,12 @@ public final class DBProcessorImpl implements DBProcessor
 
 
     /**
-     * Returns the preferred language based on request.
-     * 
-     * @param request the request
-     * @return the preferred language
+     * Extracts the preferred language from a trigger request.
+     *
+     * @param request The trigger request containing language preference information.
+     * @return The preferred language specified in the request.
+     *
+     * @AIGeneratedComment.
      */
     private String getPreferredLanguage(TriggerRequest request)
     {
@@ -187,12 +209,15 @@ public final class DBProcessorImpl implements DBProcessor
 
 
     /**
-     * Returns the preferred language based on preferred language request and preferred
-     * language user.
+     * Determines the preferred language by evaluating the requested language against the
+     * user's set language.
      *
-     * @param preferredLanguageRequest the preferred language request
-     * @param preferredLanguageUser the preferred language user
-     * @return the perferred language
+     * @param preferredLanguageRequest The language preference requested for a particular
+     *            operation or session.
+     * @param preferredLanguageUser The user's stored language preference.
+     * @return The determined preferred language to be used.
+     *
+     * @AIGeneratedComment.
      */
     private String getPerferredLanguage(String preferredLanguageRequest, String preferredLanguageUser)
     {
@@ -210,16 +235,16 @@ public final class DBProcessorImpl implements DBProcessor
 
 
     /**
-     * Returns the user preferred language.
+     * Gets the preferred language of a user based on the user's index.
      *
-     * @param userIndex the user index
-     * @return the user perferred language
-     * @throws IllegalArgumentException the illegal argument exception
-     * @throws SecurityException the security exception
-     * @throws ClassNotFoundException the class not found exception
-     * @throws IllegalAccessException the illegal access exception
-     * @throws InvocationTargetException the invocation target exception
-     * @throws NoSuchMethodException the no such method exception
+     * @param userIndex The index of the user for which to retrieve the preferred
+     *            language.
+     * @return The preferred language of the user.
+     * @throws IllegalArgumentException If the provided userIndex is not valid.
+     * @throws SecurityException If a security violation is detected.
+     * @throws ClassNotFoundException If the user class cannot be found.
+     *
+     * @AIGeneratedComment.
      */
     private String getUserPerferredLanguage(String userIndex) throws IllegalArgumentException, SecurityException, ClassNotFoundException,
             IllegalAccessException, InvocationTargetException, NoSuchMethodException
@@ -238,10 +263,15 @@ public final class DBProcessorImpl implements DBProcessor
     }
 
 
-    /*
-     * Returns the failed events.
-     * 
-     * @see com.alepo.notification.processors.intf.DBProcessor#getFailedEvents(int, int)
+    /**
+     * Retrieves a list of failed events from the database within the specified range.
+     *
+     * @param start The start index from where to begin retrieving failed events.
+     * @param end The end index up to which to retrieve failed events.
+     * @return A list of failed events within the specified range.
+     * @throws DBServiceException If there is a database access error or other errors.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"rawtypes", "unchecked"})
     public List getFailedEvents(int start, int end) throws DBServiceException
@@ -255,6 +285,12 @@ public final class DBProcessorImpl implements DBProcessor
                     .add(PropertyFactoryUtil.forName("responseCode").eq(100)).add(PropertyFactoryUtil.forName("sync").ne(true));
             query.setLimit(start, end);
             List eventList = NotificationObjLocalServiceUtil.dynamicQuery(query);
+            /**
+             * Initializes a StringBuilder with a predefined message format for logging
+             * requested objects.
+             *
+             * @AIGeneratedComment.
+             */
             TriggerRequest request = new TriggerRequest();
             StringBuilder log = new StringBuilder("requested object === ");
             TriggerNotificationRequest event;
