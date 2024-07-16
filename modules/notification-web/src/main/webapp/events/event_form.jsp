@@ -303,7 +303,7 @@
 		<div class="row pl-4">
 			<textarea name="<portlet:namespace/>contents" id="contents" class=""   cols="50" rows="5" ></textarea>
 		</div>
-		<fieldset class="fieldsetbox">
+		<fieldset>
 		<legend>
 			<label><liferay-ui:message key="ADDITIONAL_DETAILS"/></label>
 		</legend>
@@ -332,7 +332,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="col-md-12 pb-2" id="custom1Field"  >
+			<div class="col-md-6 pb-2" id="custom1Field"  >
 				<div class="row">
 					<label><span class="custom1Field"><liferay-ui:message key="CUSTOMFIELD1"/></span></label>
 				</div>
@@ -340,15 +340,15 @@
 					<input type="text" id="custom1" name="<portlet:namespace/>custom1" class="email" >
 				</div>
 			</div>
-			<div class="col-md-12 pb-2" id="custom2Field"  >
+			<div class="col-md-6 pb-2" id="custom2Field"  >
 				<div class="row">
 					<label><span class="custom2Field"><liferay-ui:message key="CUSTOMFIELD2"/></span></label>
 				</div>
-				<div class="row">
+				<div class="row w100">
 					<input type="text" id="custom2" name="<portlet:namespace/>custom2" >
 				</div>
 			</div>
-			<div class="col-md-12 pb-2" id="custom3Field"  >
+			<div class="col-md-6 pb-2" id="custom3Field"  >
 				<div class="row">
 					<label><span class="custom3Field"><liferay-ui:message key="CUSTOMFIELD3"/></span></label>
 				</div>
@@ -356,11 +356,11 @@
 					<input type="text" id="custom3" name="<portlet:namespace/>custom3">
 				</div>
 			</div>
-			<div class="col-md-12 pb-2" id="custom4Field"  >
+			<div class="col-md-6 pb-2" id="custom4Field"  >
 				<div class="row">
 					<label><span class="custom4Field"><liferay-ui:message key="CUSTOMFIELD4"/></span></label>
 				</div>
-				<div class="row">
+				<div class="row w100">
 					<input type="text" id="custom4" name="<portlet:namespace/>custom4">
 				</div>
 			</div>	
@@ -473,8 +473,6 @@ function updateData(id){
 	width: 96% !important;
 }
 .codemirrdialog{
-	border:#ddd 1px solid;
-	background:#FFF;
 	max-height: 300px;
 }
 .fieldsetbox{
