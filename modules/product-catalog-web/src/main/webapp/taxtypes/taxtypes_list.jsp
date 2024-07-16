@@ -51,7 +51,7 @@
 	deleteCMD="deleteTaxTypes"
 	addMvcPath="/taxtypes/taxtypes_form.jsp"
 	updateMvcPath="/taxtypes/taxtypes_form.jsp"
-	hiddenColumnsIndex="1,14,15,16,17,18,19,20,21,22,23" 
+	hiddenColumnsIndex="1,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23" 
 	deleteKeyColumnIndex="1"
 	linkColumnIndex="2"
 	addVisible="true"
