@@ -12,7 +12,7 @@
 %>
 
 
-<div style="min-width:700px;background:#FFF">
+<div style="min-width:700px;">
 		<div id="messageBox"></div>
 		<div id="alepo-tabs">
 		  <ul>
