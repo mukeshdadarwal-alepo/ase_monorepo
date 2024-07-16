@@ -115,4 +115,9 @@
 	<rowGroupingJS columnName="entityName">
 			return group +' ('+rows.count()+')';
 	</rowGroupingJS>
-</alepo-datatable:datatable>	
+</alepo-datatable:datatable>
+<style>
+    tr.dtrg-group.dtrg-start.dtrg-level-0 > td {
+        width: 100% !important;
+    }
+</style>	

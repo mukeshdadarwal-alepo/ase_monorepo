@@ -205,3 +205,8 @@
 			return group +' ('+rows.count()+')' + '<a href="javascript:;;" class="edit-icon" style="float: right;" onclick="return updateGroup('+"'"+group+"'"+')"><i class="fa-solid fa-pen gray-icon"></i></a>' ;
 	</rowGroupingJS>
 </alepo-datatable:datatable>	
+<style>
+    tr.dtrg-group.dtrg-start.dtrg-level-0 > td {
+        width: 100% !important;
+    }
+</style>
