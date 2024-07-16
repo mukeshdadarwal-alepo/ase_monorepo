@@ -19,6 +19,18 @@ import java.util.Map;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The ValidateTicketStatusProcessor class is responsible for processing requests related
+ * to ticket status validation.
+ *
+ * This class extends RequestProcessorAbstract to inherit the basic request processing
+ * capabilities and implements additional logic to validate ticket statuses as per
+ * business rules.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateTicketStatusProcessor extends RequestProcessorAbstract
 {
@@ -26,18 +38,50 @@ public class ValidateTicketStatusProcessor extends RequestProcessorAbstract
     private static Log logger = LogFactoryUtil.getLog(ValidateTicketStatusProcessor.class);
 
 
+    /**
+     * Constructs a new ValidateTicketStatusProcessor with default settings. This default
+     * constructor initializes the processor without any specific configuration, ready to
+     * validate ticket statuses.
+     *
+     * @throws AlepoCustomException if there is an issue initializing the processor.
+     *
+     * @AIGeneratedComment.
+     */
     public ValidateTicketStatusProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Constructs a new ValidateTicketStatusProcessor with the specified configuration
+     * parameter. This constructor allows the setting of a configuration parameter that
+     * can be used during the validation process.
+     *
+     * @param configurationParam A string parameter used for configuring the processor.
+     * @throws AlepoCustomException if there is an issue with the provided configuration
+     *             parameter.
+     *
+     * @AIGeneratedComment.
+     */
     public ValidateTicketStatusProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam, false);
     }
 
 
+    /**
+     * Processes the request to validate ticket status within the given context. This
+     * method orchestrates the validation process by invoking specific validation methods
+     * and returns a DelegateResponse object representing the outcome of the validation.
+     *
+     * @param ctx The delegate context carrying the request details and necessary data for
+     *            processing.
+     * @return A DelegateResponse object encapsulating the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -62,7 +106,26 @@ public class ValidateTicketStatusProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates if the provided ticket status is not allowed. This method checks the
+     * status of a ticket against a predefined set of disallowed statuses and updates the
+     * delegateResponse accordingly if the status is not permitted.
+     *
+     * @param ctx The context of the delegate containing environmental data and settings.
+     * @param delegateResponse The response object to record any validation issues.
+     * @param statusNotAllowed The status to validate against the set of not allowed
+     *            statuses.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateTicketStatusNotAllowed(DelegateContext ctx, DelegateResponse delegateResponse, String statusNotAllowed)
+    /**
+     * A map to hold ticket statuses with their corresponding string values. It is
+     * initialized as an empty HashMap and can be populated with status codes as keys and
+     * their descriptions as values.
+     *
+     * @AIGeneratedComment.
+     */
     {
         Map<String, String> ticketStatusMap = new HashMap<String, String>();
         try

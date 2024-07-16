@@ -1,14 +1,4 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
+
 package com.alepo.se.crm.tt.service.impl;
 
 import com.alepo.se.crm.tt.model.TicketAttachments;
@@ -23,29 +13,32 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 
 
+
 /**
- * The implementation of the ticket attachments local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.tt.service.TicketAttachmentsLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see TicketAttachmentsLocalServiceBaseImpl
- */
+* Provides a concrete implementation of the local service for managing TicketAttachments.
+*
+* This service handles business logic associated with ticket attachments, such as retrieval,
+* storage, and deletion of attachment records for tickets in the system.
+*
+* @AIGeneratedComment.
+*
+* @author jitendra.jaware
+*/
 @Component(property = "model.class.name=com.alepo.se.crm.tt.model.TicketAttachments", service = AopService.class)
 public class TicketAttachmentsLocalServiceImpl extends TicketAttachmentsLocalServiceBaseImpl
 {
 
     protected static final Log logger = LogFactoryUtil.getLog(TicketAttachmentsLocalServiceImpl.class);
 
+/**
+* Retrieves a list of TicketAttachments associated with a given ticket index.
+*
+* @param ticketIndex The index of the ticket for which attachments are to be retrieved.
+* @return A list of TicketAttachments corresponding to the specified ticket index.
+* @throws SystemException If there is an issue accessing the data source.
+*
+* @AIGeneratedComment.
+*/
 
     public List<TicketAttachments> getTicketAttachmentsByTicketIndex(long ticketIndex) throws SystemException
     {

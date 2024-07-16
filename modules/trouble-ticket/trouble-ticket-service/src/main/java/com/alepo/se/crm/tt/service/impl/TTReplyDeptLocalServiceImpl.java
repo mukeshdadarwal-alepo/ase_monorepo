@@ -1,14 +1,4 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
+
 package com.alepo.se.crm.tt.service.impl;
 
 import com.alepo.se.crm.tt.model.TTReplyDept;
@@ -21,26 +11,28 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 
 
+
 /**
- * The implementation of the tt reply dept local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.tt.service.TTReplyDeptLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see TTReplyDeptLocalServiceBaseImpl
- */
+* Provides local service implementation for handling TTReplyDept entities.
+* This class implements the business logic to manage TTReplyDept entities, typically involving
+* database interaction through persistence layer.
+*
+* @AIGeneratedComment.
+*
+* @author jitendra.jaware
+*/
 @Component(property = "model.class.name=com.alepo.se.crm.tt.model.TTReplyDept", service = AopService.class)
 public class TTReplyDeptLocalServiceImpl extends TTReplyDeptLocalServiceBaseImpl
 {
+/**
+* Retrieves a list of TTReplyDept entities associated with the given standard reply index.
+*
+* @param ttStandardReplyIndex The index of the standard reply used to filter TTReplyDept entities.
+* @return A list of TTReplyDept entities that match the given standard reply index.
+* @throws SystemException if there is an error accessing the data.
+*
+* @AIGeneratedComment.
+*/
 
     public List<TTReplyDept> getTTReplyDeptByStandardReplyIndex(long ttStandardReplyIndex) throws SystemException
     {

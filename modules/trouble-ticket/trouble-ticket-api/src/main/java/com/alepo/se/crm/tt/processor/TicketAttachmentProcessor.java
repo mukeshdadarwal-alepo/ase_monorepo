@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.tt.processor;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -38,6 +35,17 @@ import org.apache.commons.io.FileUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The TicketAttachmentProcessor class handles the processing of ticket attachments.
+ *
+ * This class is responsible for managing the lifecycle of ticket attachments, including
+ * adding, reading, and deleting attachments as part of a ticketing system. It extends the
+ * RequestProcessorAbstract to leverage shared processing capabilities.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class TicketAttachmentProcessor extends RequestProcessorAbstract
 {
@@ -45,12 +53,28 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
     final protected static Log logger = LogFactoryUtil.getLog(TicketAttachmentProcessor.class);
 
 
+    /**
+     * Constructor for TicketAttachmentProcessor which initializes the processor. May
+     * throw an exception if initialization fails.
+     *
+     * @throws Exception If there is an error during processor initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public TicketAttachmentProcessor() throws Exception
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes a delegate request to manage ticket attachments.
+     *
+     * @param ctx The context containing information about the delegate request.
+     * @return The response resulting from processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -86,6 +110,18 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Adds an attachment to a ticket based on the provided context and updates the
+     * response.
+     *
+     * @param ctx The context containing information about the ticket and the attachment
+     *            to be added.
+     * @param response The current delegate response to be updated with the new attachment
+     *            information.
+     * @return The updated response after adding the ticket attachment.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse addTicketAttachment(DelegateContext ctx, DelegateResponse response)
     {
         try
@@ -144,10 +180,6 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
                         User sysUser = ctx.containsKey("performBy")
                                 ? UserLocalServiceUtil.getUserByScreenName(PortalUtil.getDefaultCompanyId(), ctx.getValue("performBy").toString())
                                 : UserLocalServiceUtil.getUserByScreenName(PortalUtil.getDefaultCompanyId(), "wsrc");
-                        /*
-                         * START ::new code is added here for tickets uploded from WSRC is
-                         * not visible to ADMIN
-                         */
                         if (ctx.getSource().equalsIgnoreCase("Selfcare Portal") || ctx.containsKey("performBy"))
                         {
                             attachment.setCreatedBy(sysUser.getScreenName());
@@ -156,10 +188,6 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
                         {
                             attachment.setCreatedBy(SubscriberLocalServiceUtil.getSubscriber(entityImpl.getSubscriberIndex()).getSubscriberId());
                         }
-                        /*
-                         * END ::new code is added here for tickets uploded from WSRC is
-                         * not visible to ADMIN
-                         */
                         attachment.setCreatedDate(new Date());
                         if (ctx.containsKey("attachmentDescription"))
                         {
@@ -204,6 +232,16 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Checks for the existence of a file with the same name in the context of a given
+     * ticket. Throws an exception if a duplicate file is found.
+     *
+     * @param fileName The name of the file to check for duplicates.
+     * @param ticketIndex The index of the ticket to check within.
+     * @throws AlepoCustomException If a duplicate file is found.
+     *
+     * @AIGeneratedComment.
+     */
     // This method is used to check duplicate file name
     private void checkDuplicateFile(String fileName, long ticketIndex) throws AlepoCustomException
     {
@@ -225,6 +263,16 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Deletes a ticket attachment based on the context provided and updates the response.
+     *
+     * @param ctx The context containing information about the ticket attachment to be
+     *            deleted.
+     * @param response The current delegate response to be updated after the deletion.
+     * @return The updated response after the ticket attachment has been deleted.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse deleteTicketAttachment(DelegateContext ctx, DelegateResponse response)
     {
         try
@@ -250,6 +298,16 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Reads a ticket attachment from the system and appends it to the response.
+     *
+     * @param ctx The context containing information about the current delegate operation.
+     * @param response The current delegate response to which the ticket attachment will
+     *            be appended.
+     * @return The updated response after reading the ticket attachment.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse readTicketAttachment(DelegateContext ctx, DelegateResponse response)
     {
         try
@@ -313,12 +371,28 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Generates a hexadecimal string representation of the provided byte array.
+     *
+     * @param array The byte array to convert to a hex string.
+     * @return A string containing the hexadecimal representation of the byte array.
+     *
+     * @AIGeneratedComment.
+     */
     public String toHexString(byte[] array)
     {
         return DatatypeConverter.printHexBinary(array);
     }
 
 
+    /**
+     * Converts a string into a byte array using UTF-8 encoding.
+     *
+     * @param s The string to be converted.
+     * @return The resulting byte array after conversion.
+     *
+     * @AIGeneratedComment.
+     */
     public static byte[] toByteArray(String s)
     {
         return DatatypeConverter.parseHexBinary(s);

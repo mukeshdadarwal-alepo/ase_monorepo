@@ -37,6 +37,19 @@ import java.util.Map;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The InvokeTroubleTicktetProvisioningProcessor class is responsible for handling trouble
+ * ticket provisioning requests. It extends the RequestProcessorAbstract class to inherit
+ * common request processing functionalities.
+ *
+ * This class specifically deals with the logic required to process trouble ticket
+ * provisioning within the system, ensuring that all necessary parameters and
+ * configurations are applied correctly.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class InvokeTroubleTicktetProvisioningProcessor extends RequestProcessorAbstract
 {
@@ -45,6 +58,18 @@ public class InvokeTroubleTicktetProvisioningProcessor extends RequestProcessorA
     private static Log logger = LogFactoryUtil.getLog(InvokeTroubleTicktetProvisioningProcessor.class);
 
 
+    /**
+     * Constructor for InvokeTroubleTicktetProvisioningProcessor that initializes it with
+     * the given configuration. The configuration parameter is used to set up the
+     * processor according to the system's needs.
+     *
+     * @param configurationParam The configuration parameter required to initialize the
+     *            processor.
+     * @throws AlepoCustomException if there is an error during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public InvokeTroubleTicktetProvisioningProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam, false);
@@ -52,6 +77,18 @@ public class InvokeTroubleTicktetProvisioningProcessor extends RequestProcessorA
     }
 
 
+    /**
+     * Processes the incoming provisioning request and generates a response. This method
+     * uses the provided DelegateContext to access request details and to perform
+     * provisioning operations based on the implemented business logic.
+     *
+     * @param ctx The context of the delegate containing information about the current
+     *            request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -68,6 +105,13 @@ public class InvokeTroubleTicktetProvisioningProcessor extends RequestProcessorA
             String subCategoryName = TroubleTicketSubcategoryLocalServiceUtil
                     .getTroubleTicketSubcategory(GetterUtil.getLong(ctx.getStringValue("ttSubCategoryIndex"))).getTtSubcategoryName();
             if (listOfSubCategory.contains(subCategoryName))
+            /**
+             * Holds the parameters required for provisioning in a key-value pair format.
+             * The LinkedHashMap ensures that the insertion order of parameters is
+             * maintained.
+             *
+             * @AIGeneratedComment.
+             */
             {
                 Map<String, String> provisioningParameterMap = new LinkedHashMap<>();
                 TroubleTickets troubleTicketObj = TroubleTicketsLocalServiceUtil.getTroubleTickets(troubleTicketIndex);

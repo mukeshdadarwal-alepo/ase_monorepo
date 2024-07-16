@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.tt.processor;
 
 import com.alepo.notification.processors.vo.DataItem;
@@ -48,8 +45,15 @@ import com.alepo.se.crm.subscriber.model.Subscriber;
 
 
 /**
- * @author alepo
+ * The EscalateJobsProcessor class is responsible for handling the escalation of jobs
+ * within a system. It provides mechanisms to process jobs that need attention beyond
+ * their normal workflow, such as overdue tasks or tasks that have failed certain
+ * conditions. This class follows the singleton pattern to ensure that escalation logic is
+ * centralized and consistent across the application.
  *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public final class EscalateJobsProcessor
 {
@@ -57,17 +61,42 @@ public final class EscalateJobsProcessor
     private static Log logger = LogFactoryUtil.getLog(EscalateJobsProcessor.class);
 
 
+    /**
+     * Private constructor for EscalateJobsProcessor. This constructor is private to
+     * prevent instantiation from outside the class, enforcing the singleton pattern. It
+     * initializes any necessary resources or state needed by the processor.
+     *
+     * @AIGeneratedComment.
+     */
     private EscalateJobsProcessor()
     {
     }
 
 
+    /**
+     * Retrieves the singleton instance of EscalateJobsProcessor. If the instance does not
+     * exist, it is created and returned. This method ensures that only one instance of
+     * EscalateJobsProcessor is active at any given time, following the singleton design
+     * pattern.
+     *
+     * @return The singleton instance of EscalateJobsProcessor.
+     *
+     * @AIGeneratedComment.
+     */
     public static EscalateJobsProcessor getInstance()
     {
         return new EscalateJobsProcessor();
     }
 
 
+    /**
+     * Processes jobs that require escalation. This method identifies jobs that have met
+     * the criteria for escalation and performs the necessary actions to escalate them.
+     * This may include notifying supervisors, reassigning tasks, or other escalation
+     * procedures defined in the business logic.
+     *
+     * @AIGeneratedComment.
+     */
     public void processEscalationJobs()
     {
         List<Object> listOfEscalationJob = null;
@@ -107,12 +136,6 @@ public final class EscalateJobsProcessor
                     logger.info("Ticket auto-assign to user successfull." + ticket);
                     addAppliedEscalationRules(ticket.getTroubleTicketIndex(), escalationJob.getTroubleTicketEscalationRuleIndex());
                     logger.info("Add escalation rule in Applied TT Escalation schema.");
-                    /*
-                     * TroubleTicketsHistory history =
-                     * TroubleTicketsLocalServiceUtil.getHistory(oldticketObj);
-                     * TroubleTicketsHistoryLocalServiceUtil.addTroubleTicketsHistory(
-                     * history); logger.debug("Ticket history logged.");
-                     */
                     sendNotification(ticket, oldticketObj);
                     logger.debug("Escalation email process for ticket has been done.");
                     updateEscalationJobWithNextEscalationRule(escalationJob, ticket);
@@ -129,8 +152,12 @@ public final class EscalateJobsProcessor
 
 
     /**
-     * @param troubleTicketsDB
-     * @param rule
+     * Sets the owner of a trouble ticket according to the specified escalation rule.
+     *
+     * @param troubleTicketsDB The trouble ticket whose owner is to be set.
+     * @param rule The escalation rule that provides the criteria for setting the owner.
+     *
+     * @AIGeneratedComment.
      */
     private void setTicketOwner(TroubleTickets troubleTicketsDB, TroubleTicketEscalationRule rule)
     {
@@ -210,8 +237,13 @@ public final class EscalateJobsProcessor
 
 
     /**
-     * @param troubleTicketsDB
-     * @param rule
+     * Sets the owner of a trouble ticket to an entity in the upward hierarchy based on
+     * the escalation rule.
+     *
+     * @param troubleTicketsDB The trouble ticket to update.
+     * @param rule The escalation rule that dictates the new owner.
+     *
+     * @AIGeneratedComment.
      */
     private void setTicketOwnerInUpwardHierarchy(TroubleTickets troubleTicketsDB, TroubleTicketEscalationRule rule)
     {
@@ -226,8 +258,12 @@ public final class EscalateJobsProcessor
 
 
     /**
-     * @param affiliateIndex
-     * @return
+     * Retrieves the affiliate information necessary to update a trouble ticket.
+     *
+     * @param affiliateIndex The index of the affiliate to retrieve information for.
+     * @return The affiliate object with the relevant details.
+     *
+     * @AIGeneratedComment.
      */
     private Affiliates getAffiliateToUpdateTroubleTicket(long affiliateIndex)
     {
@@ -251,6 +287,18 @@ public final class EscalateJobsProcessor
     }
 
 
+    /**
+     * Records the application of an escalation rule to a trouble ticket by updating the
+     * relevant data structures.
+     *
+     * @param troubleTicketIndex The index of the trouble ticket to which the rule was
+     *            applied.
+     * @param troubleTicketEscalationRuleIndex The index of the escalation rule that was
+     *            applied.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     private void addAppliedEscalationRules(long troubleTicketIndex, long troubleTicketEscalationRuleIndex) throws SystemException
     {
         long entityIndex = CounterLocalServiceUtil.increment(AppliedEscalationRule.class.getName());
@@ -262,6 +310,15 @@ public final class EscalateJobsProcessor
     }
 
 
+    /**
+     * Updates an escalation job with the next applicable escalation rule based on the
+     * current state of the trouble ticket.
+     *
+     * @param escalationJob The escalation job to update.
+     * @param troubleTicketsDB The trouble ticket associated with the escalation job.
+     *
+     * @AIGeneratedComment.
+     */
     private void updateEscalationJobWithNextEscalationRule(EscalationJob escalationJob, TroubleTickets troubleTicketsDB)
             throws SystemException, PortalException
     {
@@ -303,6 +360,18 @@ public final class EscalateJobsProcessor
     }
 
 
+    /**
+     * Checks if the escalation time for a given escalation job is greater than the time
+     * defined in the escalation rule.
+     *
+     * @param escalationJob The escalation job to check.
+     * @param rule The escalation rule to compare against.
+     * @return True if the escalation time is greater, false otherwise.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean isGreaterEscalationTime(EscalationJob escalationJob, TroubleTicketEscalationRule rule) throws PortalException, SystemException
     {
         if (rule != null)
@@ -317,18 +386,20 @@ public final class EscalateJobsProcessor
     }
 
 
-    /*
-     * private List<String> getAppliedEscalationRuleArrayList(long troubleTicketIndex)
-     * throws SystemException { List<String> result = new ArrayList<String>(); int
-     * appliedEscalationRuleCount =
-     * AppliedEscalationRuleLocalServiceUtil.getAppliedEscalationRuleCount(
-     * troubleTicketIndex); if (appliedEscalationRuleCount > 0) {
-     * List<AppliedEscalationRule> findByTroubleTicketList =
-     * AppliedEscalationRuleLocalServiceUtil.findByTroubleTicket(troubleTicketIndex); for
-     * (AppliedEscalationRule applied : findByTroubleTicketList) {
-     * result.add(String.valueOf(applied.getEscalationRuleIndex())); } } return result; }
+    /**
+     * Sends a notification based on the changes detected between the current trouble
+     * ticket and the previous state of the trouble ticket.
+     *
+     * @param troubleTicketsDB The current state of the trouble ticket after updates.
+     * @param oldticketObj The previous state of the trouble ticket before updates.
+     *
+     * @AIGeneratedComment.
      */
     private void sendNotification(TroubleTickets troubleTicketsDB, TroubleTickets oldticketObj)
+    // Initializes an ArrayList to store event identifiers.
+    // This list is used to collect and manage events that occur during the execution of
+    // the program.
+    // @AIGeneratedComment.
     {
         List<String> eventList = new ArrayList<String>();
         try
@@ -342,6 +413,11 @@ public final class EscalateJobsProcessor
             else
             {
                 eventList.add("TROUBLE_TICKET_ESCALATION_MAIL_USER");
+                // Initializes a TreeMap with case-insensitive order for storing
+                // key-parameter pairs.
+                // This map is used to maintain an ordered collection of parameters where
+                // the key comparison is not case-sensitive.
+                // @AIGeneratedComment.
             }
             Map<String, String> keyparamMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
             Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(troubleTicketsDB.getSubscriberIndex());
@@ -419,6 +495,15 @@ public final class EscalateJobsProcessor
     }
 
 
+    /**
+     * Retrieves a list of pending escalation jobs that need to be processed. This method
+     * is intended to be used internally to manage and process jobs that have not yet been
+     * escalated.
+     *
+     * @return A list of pending escalation job objects.
+     *
+     * @AIGeneratedComment.
+     */
     private List<Object> getPendingEscalationJobsList()
     {
         List<Object> pendingEscalationJobsList = new ArrayList<Object>();

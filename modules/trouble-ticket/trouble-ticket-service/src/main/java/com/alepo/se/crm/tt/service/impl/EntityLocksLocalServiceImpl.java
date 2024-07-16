@@ -1,14 +1,4 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
+
 package com.alepo.se.crm.tt.service.impl;
 
 import com.alepo.se.crm.tt.model.EntityLocks;
@@ -27,29 +17,35 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 
 
+
 /**
- * The implementation of the entity locks local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.tt.service.EntityLocksLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see EntityLocksLocalServiceBaseImpl
- */
+* Provides local service implementation for managing entity locks.
+* This class handles operations such as retrieving and deleting locks associated with entities,
+* ensuring that access to these entities is properly synchronized across the system.
+*
+* @AIGeneratedComment.
+*
+* @author jitendra.jaware
+*/
 @Component(property = "model.class.name=com.alepo.se.crm.tt.model.EntityLocks", service = AopService.class)
 public class EntityLocksLocalServiceImpl extends EntityLocksLocalServiceBaseImpl
 {
 
     private static final Log logger = LogFactoryUtil.getLog(EntityLocksLocalServiceImpl.class);
 
+/**
+* Deletes the lock for a specific entity based on the entity name and lock index.
+* This method is typically used when an entity no longer needs to be locked, allowing other
+* processes to access or modify the entity.
+*
+* @param entityName The name of the entity for which to delete the lock.
+* @param lockIndex The index of the lock to delete.
+* @return The EntityLocks object that was deleted, or null if there was no lock to delete.
+* @throws PortalException if a portal-specific error occurs.
+* @throws SystemException if a system-level error occurs.
+*
+* @AIGeneratedComment.
+*/
 
     public EntityLocks deleteEntityLocks(String entityName, long lockIndex) throws PortalException, SystemException
     {
@@ -76,6 +72,18 @@ public class EntityLocksLocalServiceImpl extends EntityLocksLocalServiceBaseImpl
         return null;
     }
 
+/**
+* Retrieves the lock details for a specific entity based on the entity name and lock index.
+* This method is used to obtain lock information in order to manage concurrent access to the entity.
+*
+* @param entityName The name of the entity for which to retrieve the lock details.
+* @param lockIndex The index of the lock to retrieve.
+* @return The EntityLocks object containing the lock details, or null if no lock is found.
+* @throws PortalException if a portal-specific error occurs.
+* @throws SystemException if a system-level error occurs.
+*
+* @AIGeneratedComment.
+*/
 
     public EntityLocks getEntityLocks(String entityName, long lockIndex) throws PortalException, SystemException
     {

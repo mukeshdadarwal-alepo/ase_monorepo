@@ -36,6 +36,15 @@ import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
+/**
+ * Handles the updating of child TroubleTicket statuses in a hierarchical ticketing
+ * system. This class extends the RequestProcessorAbstract to provide specific logic for
+ * updating the status of child tickets based on various business rules and conditions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class ChildTicketStatusUpdateProcessor extends RequestProcessorAbstract
 {
@@ -43,12 +52,34 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessorAbstract
     private static Log logger = LogFactoryUtil.getLog(ChildTicketStatusUpdateProcessor.class);
 
 
+    /**
+     * Constructs a new ChildTicketStatusUpdateProcessor. This constructor initializes the
+     * processor which is responsible for updating the status of child tickets in the
+     * system. It may throw a custom exception if initialization fails.
+     *
+     * @throws AlepoCustomException If an error occurs during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public ChildTicketStatusUpdateProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes an incoming request based on the provided DelegateContext. This method
+     * serves as an entry point for processing requests and must be implemented by
+     * subclasses to define the specific behavior for different request types.
+     *
+     * @param ctx The DelegateContext containing all necessary data to process the
+     *            request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -79,6 +110,21 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the given context for bulk operations and updates the delegateResponse.
+     * This method handles the logic for bulk updating or creating TroubleTickets based on
+     * the information provided in the DelegateContext. It ensures that all tickets in the
+     * context are processed as a single batch operation.
+     *
+     * @param ctx The DelegateContext containing bulk operation data.
+     * @param delegateResponse The DelegateResponse to be updated with the result of the
+     *            bulk processing.
+     * @throws SystemException If a system-level error occurs during processing.
+     * @throws NumberFormatException If parsing of numerical values fails.
+     * @throws PortalException If a portal-specific error occurs during processing.
+     *
+     * @AIGeneratedComment.
+     */
     private void processForBulk(DelegateContext ctx, DelegateResponse delegateResponse) throws SystemException, NumberFormatException, PortalException
     {
         if (ctx.containsKey("mbrTickets"))
@@ -103,6 +149,18 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the given context for an update operation and updates the
+     * delegateResponse. This method is responsible for handling the business logic
+     * associated with updating TroubleTickets based on the data provided in the
+     * DelegateContext.
+     *
+     * @param ctx The DelegateContext containing information for processing the update.
+     * @param delegateResponse The DelegateResponse to be updated with the result of the
+     *            processing.
+     *
+     * @AIGeneratedComment.
+     */
     private void processForUpdate(DelegateContext ctx, DelegateResponse delegateResponse)
             throws SystemException, NumberFormatException, PortalException
     {
@@ -121,6 +179,13 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessorAbstract
             TroubleTickets childTicket = TroubleTicketsLocalServiceUtil.getTroubleTickets(ticket.getTroubleTicketIndex());
             childTicket.setStatus(status);
             DelegateContext Notificationctx = new DelegateContext();
+            /**
+             * A map to hold the status of each TroubleTicket. The map's key is the ticket
+             * identifier, and the value is the status of that ticket. This is used to
+             * track and manage the status of tickets within the system.
+             *
+             * @AIGeneratedComment.
+             */
             Notificationctx.setValue("ticketID", childTicket.getTroubleTicketIndex());
             Map<String, String> ticketStatusMap = new HashMap<String, String>();
             ticketStatusMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "TTStatus");
@@ -146,6 +211,16 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves all child TroubleTickets in the hierarchy for the given ticket
+     * identifier. This method fetches a flat list of all TroubleTickets that are
+     * descendants of the specified ticket, regardless of their depth in the hierarchy.
+     *
+     * @param ticket The identifier of the ticket whose child hierarchy is to be fetched.
+     * @return A list of TroubleTickets representing all children in the hierarchy.
+     *
+     * @AIGeneratedComment.
+     */
     public List<TroubleTickets> getAllChildrenInHierarchy(String ticket)
     {
         List<TroubleTickets> ticketList = new ArrayList<TroubleTickets>();
@@ -162,6 +237,18 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Adds the list of TroubleTicket children to the specified parent TroubleTicket. This
+     * method is used to build a hierarchy of trouble tickets by associating child tickets
+     * with their respective parent ticket.
+     *
+     * @param parent The parent TroubleTicket to which children are to be added.
+     * @param children The list of child TroubleTickets to be associated with the parent.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     private void addChildren(TroubleTickets parent, List<TroubleTickets> children) throws PortalException, SystemException
     {
         try

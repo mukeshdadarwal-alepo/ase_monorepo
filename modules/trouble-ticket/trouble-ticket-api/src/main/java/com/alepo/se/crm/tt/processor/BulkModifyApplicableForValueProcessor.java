@@ -25,6 +25,18 @@ import java.util.Map;
 import java.util.Set;
 
 
+/**
+ * The BulkModifyApplicableForValueProcessor class extends the RequestProcessorAbstract to
+ * handle bulk modifications of 'Applicable For Value' in tickets.
+ *
+ * This class is responsible for processing requests that modify the 'Applicable For
+ * Value' in a bulk operation, ensuring that all tickets are updated correctly according
+ * to the business rules.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class BulkModifyApplicableForValueProcessor extends RequestProcessorAbstract
 {
@@ -32,12 +44,34 @@ public class BulkModifyApplicableForValueProcessor extends RequestProcessorAbstr
     private static Log logger = LogFactoryUtil.getLog(BulkModifyApplicableForValueProcessor.class);
 
 
+    /**
+     * Constructor for BulkModifyApplicableForValueProcessor which initializes the
+     * processor. It may throw an AlepoCustomException if the initialization fails due to
+     * system constraints or configuration issues.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public BulkModifyApplicableForValueProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request based on the delegate context and returns a
+     * response. This method encapsulates the business logic for handling the request and
+     * generating the appropriate response.
+     *
+     * @param ctx The delegate context containing environmental data and processing state
+     *            for the current request.
+     * @return A DelegateResponse object that encapsulates the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -47,6 +81,16 @@ public class BulkModifyApplicableForValueProcessor extends RequestProcessorAbstr
     }
 
 
+    /**
+     * Fetches the ticket hierarchy for the given set of ticket IDs and the specified
+     * ticket hierarchy object.
+     *
+     * @param ticketSet A set of ticket IDs for which the hierarchy is to be fetched.
+     * @param ticketH The ticket hierarchy object used to determine the hierarchy.
+     * @return A set of Long values representing the ticket IDs in the hierarchy.
+     *
+     * @AIGeneratedComment.
+     */
     private Set<Long> fetchTicketHierarchy(Set<Long> ticketSet, TicketHierarchy ticketH)
     {
         try
@@ -76,7 +120,23 @@ public class BulkModifyApplicableForValueProcessor extends RequestProcessorAbstr
     }
 
 
+    /**
+     * Determines the applicable 'For Value' of a ticket raised within the given delegate
+     * context and updates the delegate response accordingly.
+     *
+     * @param ctx The delegate context containing environmental data and processing state.
+     * @param delegateResponse The initial delegate response to be updated with the
+     *            applicable 'For Value'.
+     * @return An updated DelegateResponse object containing the applicable 'For Value'.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse getApplicableForValueOfTicketRaisedFor(DelegateContext ctx, DelegateResponse delegateResponse)
+    /**
+     * Initializes a new HashMap to store the results of processing key-value pairs.
+     *
+     * @AIGeneratedComment.
+     */
     {
         Map<String, String> resultMap = new HashMap<>();
         resultMap.put("category", null);

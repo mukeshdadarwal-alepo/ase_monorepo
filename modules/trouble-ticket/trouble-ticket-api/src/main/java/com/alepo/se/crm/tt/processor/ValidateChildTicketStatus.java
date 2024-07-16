@@ -18,16 +18,47 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * Extends RequestProcessorAbstract to provide validation logic for child ticket statuses.
+ *
+ * This class is responsible for ensuring that child ticket statuses meet certain criteria
+ * before proceeding with a request. It may involve checking state, dependencies, and
+ * compliance with business rules.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateChildTicketStatus extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for ValidateChildTicketStatus. Initializes a new instance of the
+     * ValidateChildTicketStatus class, potentially throwing an AlepoCustomException if an
+     * initialization error occurs.
+     *
+     * @throws AlepoCustomException if there is an error during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public ValidateChildTicketStatus() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and returns a response. This method acts as a
+     * delegate that handles the specifics of the request based on the provided context.
+     * It is intended to be overridden by subclasses to implement custom request
+     * processing logic.
+     *
+     * @param ctx The context of the request containing necessary information.
+     * @return The response resulting from processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
