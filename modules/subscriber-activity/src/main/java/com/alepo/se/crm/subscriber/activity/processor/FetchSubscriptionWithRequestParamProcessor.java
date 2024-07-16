@@ -9,8 +9,13 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
-import java.lang.reflect.InvocationTargetException;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -31,6 +36,9 @@ import org.osgi.service.component.annotations.Component;
 @Component(service = RequestProcessorAbstract.class)
 public class FetchSubscriptionWithRequestParamProcessor extends RequestProcessorAbstract
 {
+
+    private static Log logger = LogFactoryUtil.getLog(FetchSubscriptionWithRequestParamProcessor.class);
+
 
     /**
      * Constructor for FetchSubscriptionWithRequestParamProcessor. Initializes a new
@@ -85,19 +93,71 @@ public class FetchSubscriptionWithRequestParamProcessor extends RequestProcessor
      *
      * @AIGeneratedComment.
      */
-    public static void setSubscriptionIndexWithParams(DelegateContext ctx) throws AlepoCustomException
+    public static void setSubscriptionIndexWithParams(DelegateContext context) throws AlepoCustomException
     {
+        logger.debug("Processing subscription index with params");
         try
         {
-            Subscriptions entityImplObj = (Subscriptions) UIHelper.getObjectByType(ctx.getKeyparamMap(),
+            Subscriptions currentSubscription = (Subscriptions) UIHelper.getObjectByType(context.getKeyparamMap(),
                     UIHelper.returnEntityIMPL(Subscriptions.class));
-            Subscriptions fetchFromDatabase = SubscriptionsLocalServiceUtil.fetchFromDatabase(entityImplObj);
-            ctx.setValue("subscriptionIndex", fetchFromDatabase.getSubscriptionIndex() + "");
-            ctx.setValue(Subscriptions.class.getName(), fetchFromDatabase);
+            Subscriptions fetchedSubscription = SubscriptionsLocalServiceUtil.fetchFromDatabase(currentSubscription);
+            if (fetchedSubscription == null)
+            {
+                logger.warn("Failed to fetch subscription from database");
+                return;
+            }
+            context.setValue("subscriptionIndex", String.valueOf(fetchedSubscription.getSubscriptionIndex()));
+            String updatedSubscriptionTokens = processOcsSubscriptionTokens(fetchedSubscription.getSubscriptionTokens(),
+                    context.getStringValue("OLD_SUBSCRIPTIONTOKENS"), context.getStringValue("SUBSCRIPTIONTOKENS"));
+            context.setValue("SUBSCRIPTIONTOKENS", updatedSubscriptionTokens);
+            context.setValue(Subscriptions.class.getName(), fetchedSubscription);
+            logger.info("######################################Updated Subscription Tokens: " + updatedSubscriptionTokens);
+            logger.info("Updated subscription tokens for index: " + fetchedSubscription.getSubscriptionIndex());
         }
         catch (SystemException | ClassNotFoundException e)
         {
-            throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_PRINTMESSAGE, e.getMessage());
+            logger.error("Error processing subscription index: " + e.getMessage());
+            throw new AlepoCustomException(context.getOperationCode(), BasicErrorCodes.KEY_PRINTMESSAGE, e.getMessage());
         }
+    }
+
+
+    /**
+     * Processes OCS subscription tokens by comparing current, old, and new tokens to
+     * determine the result. The specific logic of processing is encapsulated within this
+     * method.
+     *
+     * @param currentTokens The current set of tokens as a comma-separated string.
+     * @param oldTokens The old set of tokens as a comma-separated string.
+     * @param newTokens The new set of tokens as a comma-separated string.
+     * @return A string representing the processed tokens.
+     *
+     * @AIGeneratedComment.
+     */
+    private static String processOcsSubscriptionTokens(String currentTokens, String oldTokens, String newTokens)
+    {
+        logger.debug("Processing OCS subscription tokens - Current: [" + currentTokens + "], Old: [" + oldTokens + "], New: [" + newTokens + "]");
+        if (currentTokens == null || currentTokens.isEmpty())
+        {
+            logger.debug("Current tokens empty or null. Returning new tokens.");
+            return newTokens;
+        }
+        /**
+         * Initializes a set of active tokens by splitting the currentTokens string by
+         * commas. The tokens are stored in a LinkedHashSet to preserve the insertion
+         * order without duplicates.
+         *
+         * @AIGeneratedComment.
+         */
+        Set<String> activeTokens = new LinkedHashSet<>(Arrays.asList(currentTokens.split(",")));
+        if (oldTokens != null && !oldTokens.isEmpty())
+        {
+            activeTokens.removeAll(new HashSet<>(Arrays.asList(oldTokens.split(","))));
+        }
+        if (newTokens != null && !newTokens.isEmpty())
+        {
+            activeTokens.addAll(Arrays.asList(newTokens.split(",")));
+        }
+        return String.join(",", activeTokens);
     }
 }
