@@ -159,7 +159,8 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
                 queryContext.setStartCount(startIndex);
                 queryContext.setMaxCount(amount);
                 items = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
-                long totalRecords = getTotalMatchedRecordsCount(startIndex, amount, items.size(), queryId, query);
+                long totalRecords = getTotalMatchedRecordsCount(startIndex, amount, items.size(), queryId, query, request, sColumns,
+                        dataTableRequest);
                 logger.trace("items : " + items);
                 result.put("data", getJSONOArray(request, sColumns, items, dataColumnName));
                 result.put("recordsTotal", totalRecords);
@@ -199,7 +200,8 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
      *
      * @AIGeneratedComment.
      */
-    private long getTotalMatchedRecordsCount(int startIndex, int amount, int itemsSize, String queryId, String newQuery)
+    private long getTotalMatchedRecordsCount(int startIndex, int amount, int itemsSize, String queryId, String newQuery, HttpServletRequest request,
+            List<String> columns, DataTableRequest dataTableRequest)
     {
         long totalRecords = 0;
         boolean returnTotalRecordsCount = GetterUtil.getBoolean(ConfUtil.get("returnTotalRecordsCount"), true);
@@ -207,7 +209,7 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
         {
             try
             {
-                newQuery = validateCountQueryMapping(queryId, newQuery);
+                newQuery = validateCountQueryMapping(queryId, newQuery, request, columns, dataTableRequest);
                 totalRecords = DatatableUtil.getTotalRecordsCount(queryId, newQuery);
             }
             catch (Exception e)
@@ -252,10 +254,19 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
      * @return The original count query if the default count query ends with
      *         ".count.default", otherwise the default count query.
      */
-    private String validateCountQueryMapping(String queryId, String countQuery)
+    private String validateCountQueryMapping(String queryId, String countQuery, HttpServletRequest request, List<String> columns,
+            DataTableRequest dataTableRequest)
     {
         String defaultCountQuery = SqlQueriesUtil.getInstance().getQuery(queryId + ".count.default");
         if (defaultCountQuery.endsWith(".count.default"))
+        {
+            return countQuery;
+        }
+        try
+        {
+            defaultCountQuery = buildQuery(request, columns, defaultCountQuery, dataTableRequest);
+        }
+        catch (AlepoCustomException e)
         {
             return countQuery;
         }
