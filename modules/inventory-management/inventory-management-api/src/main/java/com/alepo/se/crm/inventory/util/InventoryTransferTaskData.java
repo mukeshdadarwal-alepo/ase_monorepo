@@ -32,6 +32,7 @@ public class InventoryTransferTaskData
 
     private long successCount = 0l, failedCount = 0l, noteIndex;
     private String transferTo;
+    private Map<String, String> statusMap;
     /**
      * A lock to synchronize access to a counter that keeps track of successful inventory
      * transfer tasks. This lock is used when incrementing the success count to ensure
@@ -39,7 +40,7 @@ public class InventoryTransferTaskData
      *
      * @AIGeneratedComment.
      */
-    private Map<String, String> statusMap;
+    private Lock successCountLock = new ReentrantLock();
     /**
      * A lock to synchronize access to a counter that keeps track of failed inventory
      * transfer tasks. This lock is used when incrementing the failure count to ensure
@@ -47,7 +48,7 @@ public class InventoryTransferTaskData
      *
      * @AIGeneratedComment.
      */
-    private Lock successCountLock = new ReentrantLock();
+    private Lock failedCountLock = new ReentrantLock();
     /**
      * A lock to control the concurrent access to the log writers. This lock is used to
      * ensure that log entries are written in a thread-safe manner, avoiding conflicts
@@ -55,7 +56,7 @@ public class InventoryTransferTaskData
      *
      * @AIGeneratedComment.
      */
-    private Lock failedCountLock = new ReentrantLock();
+    private Lock logWriterLock = new ReentrantLock();
     /**
      * A lock to control the concurrent access to the inventory repository list. This lock
      * ensures that only one thread can modify the list at a time, preventing race
@@ -63,7 +64,7 @@ public class InventoryTransferTaskData
      *
      * @AIGeneratedComment.
      */
-    private Lock logWriterLock = new ReentrantLock();
+    private Lock InventoryRepositoryListLock = new ReentrantLock();
     /**
      * Holds a list of LogWriterVO objects that represent the logging information for
      * inventory transfer tasks. This list is used to accumulate log entries that will be
@@ -71,7 +72,6 @@ public class InventoryTransferTaskData
      *
      * @AIGeneratedComment.
      */
-    private Lock InventoryRepositoryListLock = new ReentrantLock();
     private List<LogWriterVO> listLogWriterVO = new ArrayList<LogWriterVO>();
     private DelegateContext context;
     private final String InventoryitemInUse = "Inventory item is in use by the subscriber : ";
@@ -84,20 +84,20 @@ public class InventoryTransferTaskData
     private String[] discounts;
     private String[] discountType;
     private String[] taxTypeIndex;
+    private boolean throwCustomException = false;
     /**
      * A list of InventoryRepository objects representing the old state of the inventory
      * before any transfer tasks.
      *
      * @AIGeneratedComment.
      */
-    private boolean throwCustomException = false;
+    private List<InventoryRepository> Old_InventoryRepositoryList = new ArrayList<>();
     /**
      * A mapping from an identifier to an integer representing the automatic acceptance
      * status for inventory transfers.
      *
      * @AIGeneratedComment.
      */
-    private List<InventoryRepository> Old_InventoryRepositoryList = new ArrayList<>();
     private Map<String, Integer> autoAcceptMap = new HashMap<String, Integer>();
     private int status = 5;
     private String errorMessageKey = StringPool.BLANK;

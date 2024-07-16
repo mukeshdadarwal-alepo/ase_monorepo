@@ -33,7 +33,6 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.SuppressAjWarnings;
 
 
-@Aspect
 /**
  * Provides aspect-oriented advice for tracking changes and actions in the inventory
  * repository. This class is designed to log or audit operations performed on inventory
@@ -43,6 +42,7 @@ import org.aspectj.lang.annotation.SuppressAjWarnings;
  *
  * @author jitendra.jaware
  */
+@Aspect
 @SuppressAjWarnings("adviceDidNotMatch")
 public class InventoryRepoHistoryAdvice
 {
@@ -50,17 +50,17 @@ public class InventoryRepoHistoryAdvice
     private static Log logger = LogFactoryUtil.getLog(InventoryRepoHistoryAdvice.class);
 
 
+    /**
+     * Acts as an advice method for aspect-oriented programming around inventory
+     * repository methods. It is triggered before or after the execution of
+     * inventory-related methods, depending on the configuration.
+     * 
+     * @param jp The join point providing reflective access to both the method being
+     *            called and its arguments.
+     *
+     * @AIGeneratedComment.
+     */
     @AfterReturning(
-            /**
-             * Acts as an advice method for aspect-oriented programming around inventory
-             * repository methods. It is triggered before or after the execution of
-             * inventory-related methods, depending on the configuration.
-             * 
-             * @param jp The join point providing reflective access to both the method
-             *            being called and its arguments.
-             *
-             * @AIGeneratedComment.
-             */
             pointcut = "within(com.alepo.se.crm.inventory.service.base.*) && execution(* com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl.updateInventoryRepository(..))")
     public void inventoryRepoHistoryAdvice(JoinPoint jp)
     {
@@ -185,16 +185,15 @@ public class InventoryRepoHistoryAdvice
     }
 
 
+    /**
+     * Acts as an advice for aspect-oriented programming that is invoked to add a history
+     * record for inventory repository actions. It is triggered by a join point that
+     * matches certain pointcuts, such as inventory item updates or deletions.
+     *
+     * @param jp The join point providing the context where the advice is
+     *            executed. @AIGeneratedComment.
+     */
     @AfterReturning(
-            /**
-             * Acts as an advice for aspect-oriented programming that is invoked to add a
-             * history record for inventory repository actions. It is triggered by a join
-             * point that matches certain pointcuts, such as inventory item updates or
-             * deletions.
-             *
-             * @param jp The join point providing the context where the advice is
-             *            executed. @AIGeneratedComment.
-             */
             pointcut = "within(com.alepo.se.crm.inventory.service.base.*) && execution(* com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl.addInventoryRepository(..))")
     public void addInventoryRepoHistoryAdvice(JoinPoint jp)
     {
@@ -520,16 +519,15 @@ public class InventoryRepoHistoryAdvice
     }
 
 
+    /**
+     * Deletes historical records from the Inventory Repository based on the join point
+     * context. This method is likely to be used as an advice in aspect-oriented
+     * programming around the pointcut that matches the deletion of inventory items.
+     *
+     * @param jp The join point providing the context where the advice is
+     *            executed. @AIGeneratedComment.
+     */
     @AfterReturning(
-            /**
-             * Deletes historical records from the Inventory Repository based on the join
-             * point context. This method is likely to be used as an advice in
-             * aspect-oriented programming around the pointcut that matches the deletion
-             * of inventory items.
-             *
-             * @param jp The join point providing the context where the advice is
-             *            executed. @AIGeneratedComment.
-             */
             pointcut = "within(com.alepo.se.crm.inventory.service.base.*) && execution(* com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl.deleteInventoryRepository(..))")
     public void deleteInventoryRepoHistory(JoinPoint jp)
     {
