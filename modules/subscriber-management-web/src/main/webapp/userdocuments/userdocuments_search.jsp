@@ -169,9 +169,9 @@ jQuery(document).ready(function() {
                     </div>
                 </div>
                 <div class="actions alepo-card-footer p-3 mx-2">
-                    <button class="search-button" type="button" onclick="doSearch(oTableInventoryType, 'searchInventoryRepository');""oTableInventoryType.draw(true);"><i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key='SEARCH_BUTTON' />
+                    <button class="search-button" type="button" onclick="doSearch(oTableUserDocuments, 'searchInventoryRepository');""oTableUserDocuments.draw(true);"><i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key='SEARCH_BUTTON' />
                     </button>
-                    <button class="reset-button" type="button" onclick="resetForm('searchInventoryRepository');oTableInventoryType.draw(true);">
+                    <button class="reset-button" type="button" onclick="resetForm('searchInventoryRepository');oTableUserDocuments.draw(true);">
                         <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> 
                         <liferay-ui:message key='RESET' />
                     </button>
