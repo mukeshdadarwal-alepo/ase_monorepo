@@ -64,7 +64,7 @@
 <form id="alepo-accounttypes-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" >
 <h4 class="alepo-card-header generic-text-color"><alepo-core:message key="ACCOUNTING_LOG_ACCOUNT_TYPE"/></h4>
 <alepo-core:div class="alepo-card-body">
-	<alepo-core:div class="container">
+	<alepo-core:div class="container-fluid">
 		<alepo-core:div class="accordion" id="alepo-search-accordion">
 			<alepo-core:div class="card">
 				<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true">
