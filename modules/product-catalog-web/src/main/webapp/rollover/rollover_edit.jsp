@@ -304,10 +304,12 @@
 									<alepo-core:message key="rolloverpolicies_maxbanklimit" dependson="maxbanklimit" />
 								</label>
 							</alepo-core:div>
-							<alepo-core:div class="row">
-								<alepo-core:input id="maxbanklimit"   name="maxbanklimit" maxlength="255"  class="numberandcolon" value="00:00:00"/>
-								<div id="maxbanklimitunits" class="px-1">GB:MB:KB</div>
-							</alepo-core:div>
+							<alepo-core:div class="input-group row px-1">
+                              <alepo-core:div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><div class="px-1" id="maxbanklimitunits">GB:MB:KB</div></span>
+                              </alepo-core:div>
+                              <alepo-core:input id="maxbanklimit"   name="maxbanklimit" maxlength="255"  class="pl-1 mr-3 prepend-left numberandcolon" value="00:00:00"/>
+                        	</alepo-core:div>
 						</alepo-core:div>
 						
 						<alepo-core:div dependson="validfor" class="validfor col-md-6 pb-2">
@@ -317,10 +319,12 @@
 									<alepo-core:message key="rolloverpolicies_validfor" dependson="validfor" /><font color="red">*</font>
 								</label>
 							</alepo-core:div>
-							<alepo-core:div class="row">
-								<alepo-core:input id="validfor"   name="validfor" maxlength="255" class="required numberandcolon px-1" value="00:00:00"/>
-								DD:HH:MM
-							</alepo-core:div>
+							<alepo-core:div class="input-group row px-1">
+                              <alepo-core:div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><div class="px-1">DD:HH:MM</div></span>
+                              </alepo-core:div>
+                              <alepo-core:input id="validfor"   name="validfor" maxlength="255" class="pl-1 mr-3 prepend-left required numberandcolon" value="00:00:00"/>
+                        	</alepo-core:div>
 						</alepo-core:div>
 						
 						<alepo-core:div dependson="rolloveramountentire" class="col-md-6 pb-2">
@@ -337,9 +341,13 @@
 		                    <alepo-core:div class="row pt-2" dependson="rolloveramountcustom">
 								<input type="radio" name="<portlet:namespace/>rolloveramounttype" id="rolloveramountcustom" class="rolloveramountcustomRadio mr-2"  value="1" dependson=rolloveramountcustom/>										
 								<alepo-core:message key="rollover_custom_amount" dependson="rolloveramountcustom"/><font color="red">*</font>
-								<div class="rolloveramount col-md-10 px-0 ml-3" >
-									<alepo-core:input id="rolloveramount" name="rolloveramount" value="00:00:00" class="numberandcolon"/>
-									<div id="customamountunits" class="px-1"></div>
+								<div class="rolloveramount col-md-12 px-2" >
+									<div class="input-group row px-1 pr-3">
+				                              <div class="input-group-prepend">
+				                                <span class="input-group-text input-group-left"><div id="customamountunits" class="px-1">GB:MB:KB</div></span>
+				                              </div>
+				                             <alepo-core:input id="rolloveramount" name="rolloveramount" value="00:00:00" class="pl-1 mr-3 prepend-left numberandcolon"/>
+				                        </div>
 								</div>
 		                    </alepo-core:div>
 		                </alepo-core:div>
