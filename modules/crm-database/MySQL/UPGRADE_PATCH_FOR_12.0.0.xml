@@ -1728,7 +1728,7 @@
         <comment>CRMUP-1964:Optimize menu count queries where data listings are derived from multiple tables.</comment>
         <sql>
             <![CDATA[
-					INSERT INTO sqlquery (`QUERYID`,`SQLQUERY`,`DATABASETYPE`,`DESCRIPTION`) VALUES ('ALLINVENTORYREPOSITORY.LIST.COUNT.DEFAULT','select count(inventoryrepository.inventoryrepositoryindex) from inventoryrepository inventoryrepository\r JOIN\r inventorytype inventorytype ON inventoryrepository.InventoryTypeIndex = inventorytype.InventoryTypeIndex','ALL','This query is used to get count of all records.');
+					INSERT INTO sqlquery (`QUERYID`,`SQLQUERY`,`DATABASETYPE`,`DESCRIPTION`) VALUES ('ALLINVENTORYREPOSITORY.LIST.COUNT.DEFAULT','select count(inventoryrepository.inventoryrepositoryindex) from inventoryrepository inventoryrepository\r JOIN\r inventorytype inventorytype ON inventoryrepository.InventoryTypeIndex = inventorytype.InventoryTypeIndex WHERE WHERE_CLAUSE','ALL','This query is used to get count of all records.');
 
 			]]>
         </sql>
