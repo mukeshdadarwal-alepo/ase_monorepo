@@ -469,7 +469,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
     {
         // Execute the parameterized query with filters
         logger_.info("filterParameters: " + filterParameters.toString());
-        List<Object> items = CustomQueryLocalServiceUtil.queryResultSetFromSecondaryDB(resultQuery, filterParameters.toArray(new String[0]), null,
+        List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(resultQuery, filterParameters.toArray(new String[0]), null,
                 null, startIndex, maxCount);
         return items;
     }
