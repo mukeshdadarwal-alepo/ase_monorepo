@@ -52,7 +52,7 @@ jQuery(document).ready(function() {
 				</alepo-core:div>
 				
 				<alepo-core:div class="col-sm-6 pb-2" dependson="isActive">
-					<alepo-core:div class="row pt-2">
+					<alepo-core:div class="row pt-4 mt-1">
 						<alepo-core:check id="isActive" dependson="isActive" checked="${accountType.isActive eq true}" name="isActive" />
 						<label><alepo-core:message key="billingPolicies_isActive" /></label>
 					</alepo-core:div>
@@ -68,7 +68,7 @@ jQuery(document).ready(function() {
 				</alepo-core:div>
 				
 				<alepo-core:div class="col-sm-6 pb-2" dependson="startOnFirstConnect">
-					<alepo-core:div class="row">
+					<alepo-core:div class="row pt-4 mt-3">
 						<alepo-core:check id="startOnFirstConnect" dependson="startOnFirstConnect" checked="${accountType.startOnFirstConnect eq true}" name="startOnFirstConnect" />
 						<label><alepo-core:message key="START_ON_FIRST_CONNECT" /></label>
 					</alepo-core:div>
@@ -84,7 +84,7 @@ jQuery(document).ready(function() {
 				</alepo-core:div>
 				
 				<alepo-core:div class="col-sm-6 pb-2" dependson="isWithdrawn">
-					<alepo-core:div class="row">
+					<alepo-core:div class="row pt-4 mt-1">
 						<alepo-core:check id="isWithdrawn" dependson="isWithdrawn" checked="${accountType.isWithdrawn eq true}" name="isWithdrawn" />
 						<label><alepo-core:message key="ISWITHDRAWON" /></label>
 					</alepo-core:div>
