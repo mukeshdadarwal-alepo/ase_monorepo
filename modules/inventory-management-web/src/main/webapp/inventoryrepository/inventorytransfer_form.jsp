@@ -211,10 +211,14 @@
 .align-top{
 	vertical-align:top;
 }
+
+.form-padding-top {
+        padding-top: 50px;
+    }
 </style>
 
 
-	<form id="alepo-inventorytransfer-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
+	<form id="alepo-inventorytransfer-fm" class="form-padding-top" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 		<liferay-ui:error exception="<%= AlepoRollBackException.class %>" message="policynotdefined" />
 
 		<div class="alepo-card-body">
