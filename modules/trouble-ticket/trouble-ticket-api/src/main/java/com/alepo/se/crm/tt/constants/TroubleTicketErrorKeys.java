@@ -1,11 +1,18 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.tt.constants;
 
 import com.alepo.se.utils.constants.BasicErrorCodes;
 
 
+/**
+ * The TroubleTicketErrorKeys interface extends the BasicErrorCodes interface to provide
+ * error code definitions specific to trouble ticket operations. It serves as a
+ * centralized repository for managing error codes related to trouble ticket processing
+ * and allows for better consistency and maintainability of error codes.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public interface TroubleTicketErrorKeys extends BasicErrorCodes
 {
 

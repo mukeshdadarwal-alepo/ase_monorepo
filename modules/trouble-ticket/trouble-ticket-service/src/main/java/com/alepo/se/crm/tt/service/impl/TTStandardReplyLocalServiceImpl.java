@@ -1,14 +1,4 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
+
 package com.alepo.se.crm.tt.service.impl;
 
 import com.alepo.se.crm.tt.model.TTStandardReply;
@@ -19,26 +9,29 @@ import com.liferay.portal.kernel.exception.SystemException;
 import org.osgi.service.component.annotations.Component;
 
 
+
 /**
- * The implementation of the tt standard reply local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.tt.service.TTStandardReplyLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see TTStandardReplyLocalServiceBaseImpl
- */
+* Provides the concrete implementation of the local service for TTStandardReply entities.
+*
+* This class implements the business logic to manage TTStandardReply entities, typically interacting with the database.
+* It extends the TTStandardReplyLocalServiceBaseImpl to utilize common base functionality.
+*
+* @AIGeneratedComment.
+*
+* @author jitendra.jaware
+*/
 @Component(property = "model.class.name=com.alepo.se.crm.tt.model.TTStandardReply", service = AopService.class)
 public class TTStandardReplyLocalServiceImpl extends TTStandardReplyLocalServiceBaseImpl
 {
+/**
+* Retrieves the TTStandardReply object based on the provided title.
+*
+* @param title The title of the TTStandardReply to retrieve.
+* @return The TTStandardReply object corresponding to the given title, or null if not found.
+* @throws SystemException if a system-level error occurs during the retrieval process.
+*
+* @AIGeneratedComment.
+*/
 
     public TTStandardReply getTTStandardReplyByTitle(String title) throws SystemException
     {

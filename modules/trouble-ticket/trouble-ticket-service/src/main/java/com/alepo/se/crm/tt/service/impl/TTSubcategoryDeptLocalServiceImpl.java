@@ -1,14 +1,4 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
+
 package com.alepo.se.crm.tt.service.impl;
 
 import com.alepo.se.crm.tt.model.TTSubcategoryDept;
@@ -21,32 +11,42 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 
 
+
 /**
- * The implementation of the tt subcategory dept local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.tt.service.TTSubcategoryDeptLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see TTSubcategoryDeptLocalServiceBaseImpl
- */
+* Provides a local service implementation for managing TTSubcategoryDept entities.
+* This service handles business logic associated with TTSubcategoryDept entities and interacts with lower-level data access layers.
+*
+* @AIGeneratedComment.
+*
+* @author jitendra.jaware
+*/
 @Component(property = "model.class.name=com.alepo.se.crm.tt.model.TTSubcategoryDept", service = AopService.class)
 public class TTSubcategoryDeptLocalServiceImpl extends TTSubcategoryDeptLocalServiceBaseImpl
 {
+/**
+* Fetches a list of TTSubcategoryDept entities based on the subcategory index provided.
+*
+* @param subcategoryIndex The index of the subcategory for which departments are to be retrieved.
+* @return A list of TTSubcategoryDept entities related to the given subcategory index.
+* @throws SystemException if there is a problem with the data access layer.
+*
+* @AIGeneratedComment.
+*/
 
     public List<TTSubcategoryDept> getSubcategoryDept(long subcategoryIndex) throws SystemException
     {
         return this.ttSubcategoryDeptPersistence.findBySubCategoryDepartment(subcategoryIndex);
     }
 
+/**
+* Retrieves a list of TTSubcategoryDept entities associated with a specific category department.
+*
+* @param categoryIndex The index of the category department to search for.
+* @return A list of TTSubcategoryDept entities that belong to the specified category department.
+* @throws SystemException if there is an error accessing the data source.
+*
+* @AIGeneratedComment.
+*/
 
     public List<TTSubcategoryDept> findByCategoryDepartment(long categoryIndex) throws SystemException
     {

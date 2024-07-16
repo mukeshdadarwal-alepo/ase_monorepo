@@ -28,6 +28,18 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The ValidateTroubleTicketEscalationRuleProcessor class is responsible for validating
+ * trouble ticket escalation rules.
+ *
+ * This class extends RequestProcessorAbstract to process requests related to trouble
+ * ticket escalation rule validation. It ensures that the rules conform to the business
+ * logic before they are added, updated, or deleted.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateTroubleTicketEscalationRuleProcessor extends RequestProcessorAbstract
 {
@@ -35,12 +47,30 @@ public class ValidateTroubleTicketEscalationRuleProcessor extends RequestProcess
     private final Log logger = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Constructor for ValidateTroubleTicketEscalationRuleProcessor. Initializes the
+     * processor and potentially throws an AlepoCustomException if initialization fails.
+     *
+     * @throws AlepoCustomException if the processor cannot be initialized properly.
+     *
+     * @AIGeneratedComment.
+     */
     public ValidateTroubleTicketEscalationRuleProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and performs validation on
+     * TroubleTicketEscalationRule operations. This is the entry point for handling
+     * requests in the ValidateTroubleTicketEscalationRuleProcessor.
+     *
+     * @param ctx The DelegateContext containing the request to be processed.
+     * @return The DelegateResponse containing the outcome of the processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -59,6 +89,17 @@ public class ValidateTroubleTicketEscalationRuleProcessor extends RequestProcess
     }
 
 
+    /**
+     * Validates the request to add or update a TroubleTicketEscalationRule within the
+     * DelegateContext. This method ensures the rule data is complete and meets the
+     * business constraints.
+     *
+     * @param ctx The context containing the rule data to be validated.
+     * @param response The DelegateResponse to be updated based on the validation results.
+     * @return The updated DelegateResponse after the rule data is validated.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse validateAddUpdateTroubleTicketEscalationRule(DelegateContext ctx, DelegateResponse response)
     {
         if (!StringUtils.isEmpty(ctx.getStringValue("assignedTo")))
@@ -92,9 +133,15 @@ public class ValidateTroubleTicketEscalationRuleProcessor extends RequestProcess
 
 
     /**
-     * @param ctx
-     * @param response
-     * @return DelegateResponse
+     * Validates the request to delete a TroubleTicketEscalationRule within the
+     * DelegateContext. This method checks for the rule's existence and any associated
+     * constraints before deletion.
+     *
+     * @param ctx The context containing the rule deletion request to be validated.
+     * @param response The DelegateResponse to be updated based on validation outcome.
+     * @return The updated DelegateResponse after validation checks are performed.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"rawtypes", "unchecked"})
     private DelegateResponse validateDeleteTroubleTicketEscalationRule(DelegateContext ctx, DelegateResponse response)
@@ -135,9 +182,14 @@ public class ValidateTroubleTicketEscalationRuleProcessor extends RequestProcess
 
 
     /**
-     * @param ctx
-     * @param response
-     * @return DelegateResponse
+     * Validates the ticket category and subcategory present in the DelegateContext. This
+     * method updates the response based on the validation results.
+     *
+     * @param ctx The context containing the ticket information to be validated.
+     * @param response The DelegateResponse to be updated based on validation outcome.
+     * @return The updated DelegateResponse after performing the validation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse validateTicketCategoryAndSubCategory(DelegateContext ctx, DelegateResponse response)
     {
@@ -168,9 +220,17 @@ public class ValidateTroubleTicketEscalationRuleProcessor extends RequestProcess
 
 
     /**
-     * @param categoryIndex
-     * @param subCategoryIndex
-     * @return troubleTicketEscalationRuleList
+     * Retrieves a list of TroubleTicketEscalationRule objects based on the given category
+     * and subcategory indices. This method is intended for use with affiliate-specific
+     * rules.
+     *
+     * @param categoryIndex The index of the category to filter escalation rules.
+     * @param subCategoryIndex The index of the subcategory to further filter escalation
+     *            rules.
+     * @return A list of matching TroubleTicketEscalationRule objects, or an empty list if
+     *         no rules match.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"rawtypes", "unchecked"})
     private List<TroubleTicketEscalationRule> getEscalationRuleByCategoryAndSubCategoryForAffilate(Long categoryIndex, Long subCategoryIndex)

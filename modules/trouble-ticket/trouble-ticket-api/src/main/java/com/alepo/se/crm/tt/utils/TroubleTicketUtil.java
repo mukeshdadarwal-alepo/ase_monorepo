@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.tt.utils;
 
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
@@ -31,6 +28,15 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 
+/**
+ * The TroubleTicketUtil class provides utility functions for managing Trouble Tickets
+ * within the system. It includes methods for converting data, comparing JSON objects, and
+ * handling references when deleting entities.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class TroubleTicketUtil
 {
 
@@ -38,6 +44,15 @@ public class TroubleTicketUtil
     private static TroubleTicketUtil troubleTicketUtil;
 
 
+    /**
+     * Provides the singleton instance of the TroubleTicketUtil class. This method
+     * implements the Singleton design pattern to ensure that only one instance of
+     * TroubleTicketUtil exists.
+     *
+     * @return The singleton instance of TroubleTicketUtil.
+     *
+     * @AIGeneratedComment.
+     */
     public static TroubleTicketUtil getInstance()
     {
         if (troubleTicketUtil == null)
@@ -49,11 +64,14 @@ public class TroubleTicketUtil
 
 
     /**
-     * Deletes the reference record from ttstandardreply table if insert operation fails
-     * on ttreplydept.
-     * 
-     * @param long ttStandardReplyIndex
-     * @return void
+     * Removes all references to a standard reply in Trouble Tickets based on the provided
+     * index. This is typically done before deleting a standard reply to avoid orphaned
+     * references.
+     *
+     * @param ttStandardReplyIndex The index of the standard reply to delete references
+     *            for.
+     *
+     * @AIGeneratedComment.
      */
     public void deleteReplyReferences(long ttStandardReplyIndex)
     {
@@ -77,11 +95,16 @@ public class TroubleTicketUtil
 
 
     /**
-     * Deletes the record from troubleticketcategory and reference record from
-     * troubleticketsubcategory.
+     * Deletes references to a Trouble Ticket category or subcategory from the system
+     * based on the provided index and type. This method ensures that the references are
+     * removed to maintain data integrity when a category or subcategory is deleted.
      *
-     * @param long ttCategoryIndex
-     * @return void
+     * @param ttCategorySubcategoryIndex The index of the category or subcategory to
+     *            delete references for.
+     * @param type The type of reference to delete, which could be either 'category' or
+     *            'subcategory'.
+     *
+     * @AIGeneratedComment.
      */
     public void deleteCategoryReferences(long ttCategorySubcategoryIndex, String type)
     {
@@ -126,6 +149,16 @@ public class TroubleTicketUtil
     }
 
 
+    /**
+     * Converts a string representation of a JSON object into a JSONObject. This method is
+     * useful for parsing JSON data from a string source.
+     *
+     * @param inputString The string representation of the JSON object.
+     * @return A JSONObject parsed from the input string.
+     * @throws JSONException If the input string is not a valid JSON object.
+     *
+     * @AIGeneratedComment.
+     */
     // This function uses for the conversion of the strng in the json
     public JSONObject convertStringToJSON(String inputString) throws JSONException
     {
@@ -143,8 +176,25 @@ public class TroubleTicketUtil
     }
 
 
+    /**
+     * Compares two JSONObjects and returns a set of keys where the associated values are
+     * different. This method is useful for identifying changes between two versions of
+     * data.
+     *
+     * @param oldjson The original JSONObject.
+     * @param newjson The new JSONObject to compare against the original.
+     * @return A Set of keys that have differing values in the two JSONObjects.
+     *
+     * @AIGeneratedComment.
+     */
     // This function uses for the comparing two json object
     public Set<String> compareData(JSONObject oldjson, JSONObject newjson)
+    /**
+     * Instantiates a new HashSet to store the keys where the associated values differ
+     * between two JSONObjects.
+     *
+     * @AIGeneratedComment.
+     */
     {
         Set<String> differingKeys = new HashSet<>();
         try
@@ -176,6 +226,14 @@ public class TroubleTicketUtil
     }
 
 
+    /**
+     * Identifies the keys that have different values between two instances of
+     * TroubleTickets. The differences are used for further processing or logging.
+     *
+     * @param troubleTicket The TroubleTicket object to compare with another instance.
+     *
+     * @AIGeneratedComment.
+     */
     public void getkeyDifference(TroubleTickets troubleTicket)
     {
         DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
@@ -184,6 +242,12 @@ public class TroubleTicketUtil
         try
         {
             JSONObject oldjson = convertStringToJSON(oldTTObject.toString());
+            /**
+             * Initializes an empty HashSet to keep track of keys that should be ignored
+             * during processing.
+             *
+             * @AIGeneratedComment.
+             */
             JSONObject newjson = convertStringToJSON(newTTObject.toString());
             Set<String> ignorekeyset = new HashSet<>();
             String[] elements = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "SkipTroubleTicketNotification")
