@@ -97,6 +97,16 @@
 				</div>
 				<% } %>
 			</div>
+			
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="FIELDS_CONFIG"/></label>
+				</div>
+				<div class="row">
+					<textarea name="<portlet:namespace/>fieldconfig" class="description mulsel-ht-70"  ></textarea>
+				</div>
+			</div>
+			
 			<div class="col-md-6 pb-2 pt-4" >
 				<div class="row">
 					<label><liferay-ui:message key="ISHTML"/></label>
@@ -104,14 +114,7 @@
 					<input type="radio" name="<portlet:namespace/>htmlcontents" value="0" class="ml-3"/> No
 				</div>
 			</div>
-			<div class="col-md-6 pb-2" >
-				<div class="row">
-					<label><liferay-ui:message key="FIELDS_CONFIG"/></label>
-				</div>
-				<div class="row">
-					<textarea name="<portlet:namespace/>fieldconfig" class="description"  ></textarea>
-				</div>
-			</div>
+			
 		</div>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
