@@ -20,10 +20,10 @@
 <input id="renderServices" type="hidden" value="<%=renderServices%>"/>
 <alepo-core:div class="row px-0">
 	<alepo-core:div class="col-md-6 pb-2">	
-		<alepo-core:div class="row">
+		<alepo-core:div class="row ml-1">
 			<label for="transferPolicy"><alepo-core:message key="STOCK_TRANSFER_POLICY"/><font color="red">*</font></label>
 		</alepo-core:div>
-		<alepo-core:div class="row">
+		<alepo-core:div class="row ml-1">
 			<alepo-core:select id="transferPolicy" name="stockTransferPolicyName">
 				<option value="">--select policy--</option> 
 			<%for(StockTransferPolicy globalPolicy:globalStockTransferPolicy){%>
@@ -47,10 +47,10 @@
 	</alepo-core:div>
 	<%if (isAssociateAffiliateWithPlan) {%>
 	<alepo-core:div class="col-md-6 pb-2">	
-		<alepo-core:div class="row">
+		<alepo-core:div class="row ml-1">
 			<label for="productIndex"><alepo-core:message key="PRODUCT_TYPE"  dependson="productName"/><font color="red">*</font></label>
 		</alepo-core:div>
-		<alepo-core:div class="row">
+		<alepo-core:div class="row ml-1">
 			<alepo-core:select id="productName"  name="productName" class="" >
 				<option value="">--select plan--</option> 
 			</alepo-core:select>
