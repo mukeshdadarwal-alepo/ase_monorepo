@@ -20,6 +20,7 @@ var globalTimeFormat = "HH:mm:ss";
 var globalServerDateTime;
 var calendarDateFormat = "dd-M-yy";
 var toastTimeProperty;
+let currentTheme = 'sun'; // Default to light theme
 function getSearchDateFormat(){
 	var searchDateFormat ;
 	try {
@@ -31,52 +32,91 @@ function getSearchDateFormat(){
 	return searchDateFormat; 
 }
 
-function applyColor(colorTheme){
-    if(colorTheme==='moon')
-    {
-        $('body.default').addClass('moon').removeClass('sun');
-        $('#adminLogo').attr('src', '/o/wintersky-theme/images/logo/logo-dark.png');
-        $('.bg-whiteColor').css('background-color', 'var(--dark)');
-        $('.border-gray300Color').css('border-color', 'var(--gray-800)');
-        document.documentElement.style.setProperty('--alepo-color950', alepoColor50);
-        document.documentElement.style.setProperty('--alepo-color900', alepoColor100);
-        document.documentElement.style.setProperty('--alepo-color800', alepoColor200);
-        document.documentElement.style.setProperty('--alepo-color700', alepoColor300);
-        document.documentElement.style.setProperty('--alepo-color600', alepoColor400);
-        document.documentElement.style.setProperty('--alepo-color500', alepoColor500);
-        document.documentElement.style.setProperty('--alepo-color400', alepoColor600);
-        document.documentElement.style.setProperty('--alepo-color300', alepoColor700);
-        document.documentElement.style.setProperty('--alepo-color200', alepoColor800);
-        document.documentElement.style.setProperty('--alepo-color100', alepoColor900);
-        document.documentElement.style.setProperty('--alepo-color50', alepoColor950);
-        document.documentElement.style.setProperty('--nav-text-color', '#fff');
-        document.documentElement.style.setProperty('--alepo-color-black',alepoColorWhite);
-        document.documentElement.style.setProperty('--alepo-color-white',alepoColorBlack);
-        document.documentElement.style.setProperty('--alepo-color0',alepoColorBlack);
-        document.documentElement.style.setProperty('--alepo-color1000',alepoColorWhite);
-    }else {
-        $('body.default').addClass('sun').removeClass('moon');
-        $('.bg-whiteColor').css('background-color', 'var(--white)');
-        $('#adminLogo').attr('src', '/o/wintersky-theme/images/logo/logo-light.png');
-        $('.border-gray300Color').css('border-color', 'var(--gray-300)');
-        document.documentElement.style.setProperty('--alepo-color50', alepoColor50);
-        document.documentElement.style.setProperty('--alepo-color100', alepoColor100);
-        document.documentElement.style.setProperty('--alepo-color200', alepoColor200);
-        document.documentElement.style.setProperty('--alepo-color300', alepoColor300);
-        document.documentElement.style.setProperty('--alepo-color400', alepoColor400);
-        document.documentElement.style.setProperty('--alepo-color500', alepoColor500);
-        document.documentElement.style.setProperty('--alepo-color600', alepoColor600);
-        document.documentElement.style.setProperty('--alepo-color700', alepoColor700);
-        document.documentElement.style.setProperty('--alepo-color800', alepoColor800);
-        document.documentElement.style.setProperty('--alepo-color900', alepoColor900);
-        document.documentElement.style.setProperty('--alepo-color950', alepoColor950);
-        document.documentElement.style.setProperty('--alepo-color-black', alepoColorBlack);
-        document.documentElement.style.setProperty('--alepo-color-white',alepoColorWhite);
-        document.documentElement.style.setProperty('--alepo-background', alepoColor50);
-        document.documentElement.style.setProperty('--alepo-color0', alepoColorWhite);
-        document.documentElement.style.setProperty('--alepo-color1000',alepoColorBlack);
+function applyColor(colorTheme) {
+    currentTheme = colorTheme;
+    const isLight = colorTheme !== 'moon';
+
+    function applyStylesToDocument(doc) {
+        if (!doc.body) return; // Skip if body is not available
+
+        const docBody = doc.body;
+        const docRoot = doc.documentElement;
+
+        // Apply class to body
+        docBody.classList.toggle('sun', isLight);
+        docBody.classList.toggle('moon', !isLight);
+
+        // Apply styles to root element
+        const colorMappings = {
+            '--alepo-color50': [alepoColor50, alepoColor950],
+            '--alepo-color100': [alepoColor100, alepoColor900],
+            '--alepo-color200': [alepoColor200, alepoColor800],
+            '--alepo-color300': [alepoColor300, alepoColor700],
+            '--alepo-color400': [alepoColor400, alepoColor600],
+            '--alepo-color500': [alepoColor500, alepoColor500],
+            '--alepo-color600': [alepoColor600, alepoColor400],
+            '--alepo-color700': [alepoColor700, alepoColor300],
+            '--alepo-color800': [alepoColor800, alepoColor200],
+            '--alepo-color900': [alepoColor900, alepoColor100],
+            '--alepo-color950': [alepoColor950, alepoColor50],
+            '--alepo-color-black': [alepoColorBlack, alepoColorWhite],
+            '--alepo-color-white': [alepoColorWhite, alepoColorBlack],
+            '--alepo-color0': [alepoColorWhite, alepoColorBlack],
+            '--alepo-color1000': [alepoColorBlack, alepoColorWhite],
+            '--nav-text-color': ['initial', '#fff'],
+            '--alepo-background': [alepoColor50, 'var(--dark)']
+        };
+
+        Object.entries(colorMappings).forEach(([property, [lightValue, darkValue]]) => {
+            docRoot.style.setProperty(property, isLight ? lightValue : darkValue);
+        });
+
+        // Apply specific styles
+        doc.querySelector('.bg-whiteColor')?.style.setProperty('background-color', isLight ? 'var(--white)' : 'var(--dark)');
+        doc.querySelector('.border-gray300Color')?.style.setProperty('border-color', isLight ? 'var(--gray-300)' : 'var(--gray-800)');
+        doc.getElementById('adminLogo')?.setAttribute('src', `/o/wintersky-theme/images/logo/logo-${isLight ? 'light' : 'dark'}.png`);
     }
+
+    // Apply to main document
+    applyStylesToDocument(document);
+
+    // Function to apply styles to an iframe
+    function applyStylesToIframe(iframe) {
+        try {
+            if (iframe.contentDocument) {
+                applyStylesToDocument(iframe.contentDocument);
+            }
+        } catch (e) {
+            console.error('Error applying styles to iframe:', e);
+        }
+    }
+
+    // Apply to existing iframes
+    document.querySelectorAll('iframe').forEach(applyStylesToIframe);
+
+    // Set up a MutationObserver to watch for new iframes
+    const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+            if (mutation.type === 'childList') {
+                mutation.addedNodes.forEach((node) => {
+                    if (node.tagName === 'IFRAME') {
+                        applyStylesToIframe(node);
+                    }
+                });
+            }
+        });
+    });
+
+    // Start observing the document with the configured parameters
+    observer.observe(document.body, { childList: true, subtree: true });
 }
+
+// Function to apply theme on page load or refresh
+function applyThemeOnLoad() {
+    applyColor(currentTheme);
+}
+
+
 function getDisplayDateFormat(){
 	try {
 		displayDateFormat = new SimpleDateFormat(globalDateFormat);
