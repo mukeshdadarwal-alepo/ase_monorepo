@@ -44,6 +44,18 @@
 		displayPage('<%=renderURL3%>&fromimport=true&recId='+entityData.BatchImportLogIndex, 'importStatusDiv', 'viewStatusDummy','uploadContentsDiv');
    }
    function viewStatusDummy(data){}
+   
+   document.getElementById('fileInput').addEventListener('change', function(event) {
+       // Get the selected file
+       const file = event.target.files[0];
+       const fileNameDisplay = document.getElementById('fileName');
+       if (file) {
+    	   fileNameDisplay.textContent = file.name;
+       }
+       else{
+    	   fileNameDisplay.textContent = 'No file chosen';
+       }
+   });
 </script>
 
 <div class="card uploadContentsDiv">
@@ -74,7 +86,9 @@
               <label> <liferay-ui:message key="DATA_FILE"/><font color="red">*</font> (Only *.txt file)</label>
             </div>
             <div class="col-md-3">
-              <input type="file" name="<portlet:namespace/>dataFile" class="required" accept="text/plain">
+              <input style="display:none;" type="file" id="fileInput" name="<portlet:namespace/>dataFile" class="required" accept="text/plain">
+              <button type ="button" class="btn btn-primary required" onclick="document.getElementById('fileInput').click();" name="<portlet:namespace/>dataFile"><i class="fa-solid fa-file"></i> Choose File</button>
+              <span class="file-name" id="fileName">No file chosen</span>
             </div>
           </div>
           <div class="row px-4 pb-4">
