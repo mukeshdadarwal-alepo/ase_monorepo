@@ -1397,7 +1397,6 @@ function getQueryParameters() {
 function datepickerDestroyandRecreate(){
 	 $('input.datepicker').datepicker('destroy').datepicker();
     $('#ui-datepicker-div').remove();
-    $('.datepicker').datepicker(event,ui);
 }
 
 function checkUserLoggedStatus(){
