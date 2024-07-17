@@ -104,10 +104,12 @@
 						<input type="text" name="<portlet:namespace/>cronText" size="20"  class="required">
 					</div>
 					<div class="col-md-1 px-0">
-						<input type="button" class="edit-button" value="<liferay-ui:message key='BUILD'/>" onclick='viewBuildPopup();	return false;' /> 
+					<button class="edit-button" type="submit" onclick="viewBuildPopup();return false;"><i class="fa-sharp-duotone fa-solid fa-gear btn-icon"></i><liferay-ui:message key="BUILD" />
+						</button>
 					</div>
 					<div class="col-md-1 px-0">
-						<input type="button" class="edit-button" value="<liferay-ui:message key='PaymentGatewayConfig_HelpHeading'/>" onclick='viewHelpPopup();return false;' /> 
+						<button class="edit-button" type="submit" onclick="viewHelpPopup();return false;"><i class="fa-solid fa-circle-info btn-icon"></i><liferay-ui:message key="PaymentGatewayConfig_HelpHeading" />
+						</button>
 					</div>
 				</div>
 			</div>
