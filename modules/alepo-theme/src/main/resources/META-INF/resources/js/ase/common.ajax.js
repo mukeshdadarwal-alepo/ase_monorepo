@@ -116,10 +116,6 @@ function applyThemeOnLoad() {
     applyColor(currentTheme);
 }
 
-window.addEventListener('load', applyThemeOnLoad);
-
-// Initial call to set up the theme
-applyColor(currentTheme);
 
 function getDisplayDateFormat(){
 	try {
