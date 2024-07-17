@@ -434,8 +434,9 @@
 		</div>
 		<form id="cron-fm" onsuccess="onSuccessExecuteCron" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 		<input type="hidden" name="<portlet:namespace/>cronExpression" value="" />
-		<div class="actions px-3">
-			<input type="submit" class="save-button" value="Generate Cron Expression" onclick="return triggerGenerateExpression();" />
+		<div class="actions px-3 pt-3">
+			<button class="edit-button" type="submit" onclick="return triggerGenerateExpression();"><i class="fa-sharp-duotone fa-solid fa-gear btn-icon"></i><liferay-ui:message key="GENERATE_CRON_EXPRESSION" />
+			</button>
 		</div>
 		</form>
 <div class="resultDiv px-3" style="display:none">
@@ -480,9 +481,11 @@
 
 <% 	if(popupMode) { %>
 	<% 	if(!StringUtils.isEmpty(assignField)){ %>
-			<input type="button" value="Select and Close" class="add-button float-right" id="select_and_savebut" style="display:none;" onClick="assingValueToParentField();closePopup('cronDialog');">
+			<button class="add-button float-right" type="submit" id="select_and_savebut" style="display:none;" onclick="assingValueToParentField();closePopup('cronDialog');"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SELECT_AND_CLOSE" />
+		</button>
 	<% 	} %>
-	<input type="button" value="Close" class="float-right" id="cancel-button" onClick="closePopup('cronDialog');">
+	<button class="cancel-button float-right" type="button" id="cancel-button"  onclick="closePopup('cronDialog');"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE" />
+		</button>
 <%	} %>
 <script type="text/javascript">
 	$(document).ready(function(){

@@ -58,7 +58,7 @@
 		}
 	</fnrender>
 	<fnrender columnIndex="8">
-		var link ='<button id="save-button" type="button"  onclick="return viewContents(\''+row['notificationId']+'\')"><i class="fa-solid fa-eye btn-icon"></i><liferay-ui:message key="VIEW_CONTENTS" />
+		var link ='<button id="save-button" class="btn btn-primary" type="button"  onclick="return viewContents(\''+row['notificationId']+'\')"><i class="fa-solid fa-eye btn-icon"></i><liferay-ui:message key="VIEW_CONTENTS" />
 		</button>';
   	  return link;
     </fnrender>
