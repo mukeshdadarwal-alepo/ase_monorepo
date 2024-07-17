@@ -178,6 +178,38 @@ printf "${GREEN}Copying database folder${NC} \n"
 mkdir -p $PATCH_DB
 cp $WORKSPACE/modules/database/Oracle/* $PATCH_DB
 printf "********************************************************************************** \n"
+
+# Add or update git.properties file
+if [ -z "$WORKSPACE" ]; then
+    echo "WORKSPACE environment variable is not set. Skipping git.properties update."
+else
+    SOURCE_GIT_PROPERTIES="$WORKSPACE/build/dist/git.properties"
+    DEST_GIT_PROPERTIES="$WORKSPACE/build/patch/git.properties"
+
+    # Ensure the destination directory exists
+    mkdir -p "$(dirname "$DEST_GIT_PROPERTIES")"
+
+    if [ -f "$SOURCE_GIT_PROPERTIES" ]; then
+        # Copy the file
+        cp "$SOURCE_GIT_PROPERTIES" "$DEST_GIT_PROPERTIES"
+        echo "Copied git.properties from build/dist to build/patch"
+
+        # Check if version_tag already exists in the copied file
+        if grep -q "^version_tag=" "$DEST_GIT_PROPERTIES"; then
+            # If it exists, update it
+            sed -i "s/^version_tag=.*/version_tag=$VERSION_TAG/" "$DEST_GIT_PROPERTIES"
+        else
+            # If it doesn't exist, append it
+            echo "version_tag=$VERSION_TAG" >> "$DEST_GIT_PROPERTIES"
+        fi
+        echo "Updated $DEST_GIT_PROPERTIES with version_tag=$VERSION_TAG"
+    else
+        # If the source file doesn't exist, create a new one at the destination
+        echo "version_tag=$VERSION_TAG" > "$DEST_GIT_PROPERTIES"
+        echo "Created new $DEST_GIT_PROPERTIES with version_tag=$VERSION_TAG"
+    fi
+fi
+
 tar -cf $PATCH_FILE_NAME --exclude=metadata * 2>/dev/null
 gzip $PATCH_FILE_NAME 2>/dev/null
 echo "Patch created successfully"
