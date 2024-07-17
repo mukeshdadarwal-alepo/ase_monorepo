@@ -130,6 +130,17 @@
 		
 	}
  }
+
+ document.getElementById('uploadDocument').addEventListener('change', function(event) {
+     const file = event.target.files[0];
+     const fileNameDisplay = document.getElementById('fileName');
+     if (file) {
+  	   fileNameDisplay.textContent = file.name;
+     }
+     else{
+  	   fileNameDisplay.textContent = 'No file chosen';
+     }
+ });
 </script>
 <div class="card">
     <form id="alepo-userdocuments-fm" class="crudform" name="_<%= pName %>_fm" action="<%= actionURL %>" method="POST">
@@ -214,7 +225,9 @@
 									<label><alepo-core:message key="USERDOCUMENTS_FILE" dependson="dataFile"/> <font color="red">*</font></label>
 								</alepo-core:div>
 								<alepo-core:div class="row">
-									 <input type="file" name="_<%= pName %>_dataFile" id="uploadDocument" class="documentFile required"/>
+									 <input type="file" style="display:none;" name="_<%= pName %>_dataFile" id="uploadDocument" class="documentFile required"/>
+									 <button type ="button" class="btn btn-primary documentFile required" onclick="document.getElementById('uploadDocument').click();" name="_<%= pName %>_dataFile"><i class="fa-solid fa-file"></i> Choose File</button>
+              						 <span class="file-name pt-2" id="fileName">No file chosen</span>
 								</alepo-core:div>
 								<alepo-core:div class="row" colspan="2">
 									<%if(uploadPhoto != null){%>
