@@ -95,7 +95,6 @@ public class FetchSubscriptionWithRequestParamProcessor extends RequestProcessor
      */
     public static void setSubscriptionIndexWithParams(DelegateContext context) throws AlepoCustomException
     {
-        logger.debug("Processing subscription index with params");
         try
         {
             Subscriptions currentSubscription = (Subscriptions) UIHelper.getObjectByType(context.getKeyparamMap(),
@@ -111,8 +110,8 @@ public class FetchSubscriptionWithRequestParamProcessor extends RequestProcessor
                     context.getStringValue("OLD_SUBSCRIPTIONTOKENS"), context.getStringValue("SUBSCRIPTIONTOKENS"));
             context.setValue("SUBSCRIPTIONTOKENS", updatedSubscriptionTokens);
             context.setValue(Subscriptions.class.getName(), fetchedSubscription);
-            logger.info("######################################Updated Subscription Tokens: " + updatedSubscriptionTokens);
-            logger.info("Updated subscription tokens for index: " + fetchedSubscription.getSubscriptionIndex());
+            logger.info("Updated Subscription Tokens: " + updatedSubscriptionTokens + " for the Subscription Index: "
+                    + fetchedSubscription.getSubscriptionIndex());
         }
         catch (SystemException | ClassNotFoundException e)
         {
