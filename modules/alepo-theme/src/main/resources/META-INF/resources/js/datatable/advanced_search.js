@@ -113,7 +113,7 @@ function hideSearch(searchForm, listForm){
 	{
 	  $('.alepo-list-search').removeClass("collapsed");
 	}
-
+	$('[name="check"]').show();
 }
 
 function showSearch(searchForm, listForm){
@@ -127,6 +127,7 @@ function showSearch(searchForm, listForm){
     {
       $('.alepo-list-search').removeClass("collapsed");
     }
+	$('[name="check"]').hide();
 }
 
 function toggleSearch(searchForm, listForm){
