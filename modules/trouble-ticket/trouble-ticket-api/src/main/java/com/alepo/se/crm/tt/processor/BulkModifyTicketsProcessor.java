@@ -297,6 +297,7 @@ public class BulkModifyTicketsProcessor extends RequestProcessorAbstract
             SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(troubleTicket.getSubscriberIndex());
             ctx.setValue("subscriberId", subscriber.getSubscriberId());
             ctx.setValue("CUSTOMERMAIL", subscriberDetail.getEmail());
+            ctx.setValue("CUSTOMERMOBILE", subscriberDetail.getMobile());
             /**
              * A map to keep track of the ticket priorities. The key represents the ticket
              * identifier and the value represents the priority level. This map is used
@@ -304,7 +305,6 @@ public class BulkModifyTicketsProcessor extends RequestProcessorAbstract
              *
              * @AIGeneratedComment.
              */
-            ctx.setValue("CUSTOMERMOBILE", subscriberDetail.getMobile());
             Map<String, String> ticketPriorityMap = new HashMap<String, String>();
             ticketPriorityMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "TTpriority");
             ctx.setValue("PRIORITY", ticketPriorityMap.get(String.valueOf(troubleTicket.getPriority())));
@@ -313,6 +313,7 @@ public class BulkModifyTicketsProcessor extends RequestProcessorAbstract
             ctx.setValue("SUBCATEGORY", troubleTicket.getSubCategory());
             ctx.setValue("PROBLEMDESCRIPTION", troubleTicket.getProblemDescription());
             ctx.setValue("EXTERNALCOMMENTS", troubleTicket.getExternalComments());
+            ctx.setValue("SYNOPSIS", troubleTicket.getSynopsis());
             /**
              * A map to keep track of the ticket statuses. The key represents the ticket
              * identifier and the value represents the status. This map is typically used
@@ -321,7 +322,6 @@ public class BulkModifyTicketsProcessor extends RequestProcessorAbstract
              *
              * @AIGeneratedComment.
              */
-            ctx.setValue("SYNOPSIS", troubleTicket.getSynopsis());
             Map<String, String> ticketStatusMap = new HashMap<String, String>();
             ticketStatusMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "TTStatus");
             ctx.setValue("TROUBLETICKETSTATUS", ticketStatusMap.get(String.valueOf(troubleTicket.getStatus())));

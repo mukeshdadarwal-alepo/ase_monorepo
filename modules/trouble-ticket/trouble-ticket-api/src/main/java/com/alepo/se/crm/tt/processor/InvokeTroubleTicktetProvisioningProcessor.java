@@ -105,14 +105,14 @@ public class InvokeTroubleTicktetProvisioningProcessor extends RequestProcessorA
             String subCategoryName = TroubleTicketSubcategoryLocalServiceUtil
                     .getTroubleTicketSubcategory(GetterUtil.getLong(ctx.getStringValue("ttSubCategoryIndex"))).getTtSubcategoryName();
             if (listOfSubCategory.contains(subCategoryName))
-            /**
-             * Holds the parameters required for provisioning in a key-value pair format.
-             * The LinkedHashMap ensures that the insertion order of parameters is
-             * maintained.
-             *
-             * @AIGeneratedComment.
-             */
             {
+                /**
+                 * Holds the parameters required for provisioning in a key-value pair
+                 * format. The LinkedHashMap ensures that the insertion order of
+                 * parameters is maintained.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 Map<String, String> provisioningParameterMap = new LinkedHashMap<>();
                 TroubleTickets troubleTicketObj = TroubleTicketsLocalServiceUtil.getTroubleTickets(troubleTicketIndex);
                 Subscriber subscriber = null;

@@ -179,6 +179,7 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessorAbstract
             TroubleTickets childTicket = TroubleTicketsLocalServiceUtil.getTroubleTickets(ticket.getTroubleTicketIndex());
             childTicket.setStatus(status);
             DelegateContext Notificationctx = new DelegateContext();
+            Notificationctx.setValue("ticketID", childTicket.getTroubleTicketIndex());
             /**
              * A map to hold the status of each TroubleTicket. The map's key is the ticket
              * identifier, and the value is the status of that ticket. This is used to
@@ -186,7 +187,6 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessorAbstract
              *
              * @AIGeneratedComment.
              */
-            Notificationctx.setValue("ticketID", childTicket.getTroubleTicketIndex());
             Map<String, String> ticketStatusMap = new HashMap<String, String>();
             ticketStatusMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "TTStatus");
             Notificationctx.setValue("currentTicketStatus", ticketStatusMap.get(String.valueOf(childTicket.getStatus())));

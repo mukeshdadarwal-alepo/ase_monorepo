@@ -189,13 +189,13 @@ public class TroubleTicketUtil
      */
     // This function uses for the comparing two json object
     public Set<String> compareData(JSONObject oldjson, JSONObject newjson)
-    /**
-     * Instantiates a new HashSet to store the keys where the associated values differ
-     * between two JSONObjects.
-     *
-     * @AIGeneratedComment.
-     */
     {
+        /**
+         * Instantiates a new HashSet to store the keys where the associated values differ
+         * between two JSONObjects.
+         *
+         * @AIGeneratedComment.
+         */
         Set<String> differingKeys = new HashSet<>();
         try
         {
@@ -242,13 +242,13 @@ public class TroubleTicketUtil
         try
         {
             JSONObject oldjson = convertStringToJSON(oldTTObject.toString());
+            JSONObject newjson = convertStringToJSON(newTTObject.toString());
             /**
              * Initializes an empty HashSet to keep track of keys that should be ignored
              * during processing.
              *
              * @AIGeneratedComment.
              */
-            JSONObject newjson = convertStringToJSON(newTTObject.toString());
             Set<String> ignorekeyset = new HashSet<>();
             String[] elements = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "SkipTroubleTicketNotification")
                     .split(",");

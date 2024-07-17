@@ -114,27 +114,27 @@ public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbs
                     json.put("subCategoryPriorityString", priorityMap.get(troubleTicketSubcategory.getTtSubcategoryPriority()));
                     json.put("subCategorySeverity", troubleTicketSubcategory.getTtSubcategorySeverity());
                     subcategoryDeptList = TTSubcategoryDeptLocalServiceUtil.getSubcategoryDept(Long.parseLong(ttsubcategoryindex));
-                    /**
-                     * Initializes an empty list to store department names. This list will
-                     * be populated with department names retrieved from a data source.
-                     *
-                     * @AIGeneratedComment.
-                     */
                 }
+                /**
+                 * Initializes an empty list to store department names. This list will be
+                 * populated with department names retrieved from a data source.
+                 *
+                 * @AIGeneratedComment.
+                 */
+                List<String> departmentNamesList = new ArrayList<String>();
                 /**
                  * Initializes an empty list to store department indices. This list will
                  * be used to keep track of department indices for further processing.
                  *
                  * @AIGeneratedComment.
                  */
-                List<String> departmentNamesList = new ArrayList<String>();
+                List<String> departmentIndexList = new ArrayList<String>();
                 /**
                  * Initializes an empty list to store new department names. This list will
                  * be populated with department names after processing.
                  *
                  * @AIGeneratedComment.
                  */
-                List<String> departmentIndexList = new ArrayList<String>();
                 List<String> newDepartmentNamesList = new ArrayList<String>();
                 for (TTSubcategoryDept subcategoryDept : subcategoryDeptList)
                 {
@@ -188,13 +188,13 @@ public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbs
             while (keys.hasNext())
             {
                 String userIndex = keys.next();
+                List<Role> userRoles = RoleLocalServiceUtil.getUserRoles(Long.parseLong(userIndex));
                 /**
                  * Initializes an empty list to store roles. This list will be populated
                  * with roles associated with a user or entity.
                  *
                  * @AIGeneratedComment.
                  */
-                List<Role> userRoles = RoleLocalServiceUtil.getUserRoles(Long.parseLong(userIndex));
                 List<String> rolesList = new ArrayList<String>();
                 for (Role role : userRoles)
                 {
@@ -220,14 +220,14 @@ public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbs
      * @AIGeneratedComment.
      */
     private JSONObject getSelectedDepartmentMember(List<String> departmentIndexList)
-    /**
-     * Removes duplicate entries from departmentIndexList and creates a new list. The
-     * HashSet is used to eliminate duplicates and the ArrayList constructor is used to
-     * convert the set back to a list.
-     *
-     * @AIGeneratedComment.
-     */
     {
+        /**
+         * Removes duplicate entries from departmentIndexList and creates a new list. The
+         * HashSet is used to eliminate duplicates and the ArrayList constructor is used
+         * to convert the set back to a list.
+         *
+         * @AIGeneratedComment.
+         */
         List<String> newList = new ArrayList<String>(new HashSet<String>(departmentIndexList));
         String queryId = "GETTROUBLETICKETSUBCATEGORYDEPARTMENTMEMBER.LIST";
         String query = SqlQueriesUtil.getInstance().getQuery(queryId);

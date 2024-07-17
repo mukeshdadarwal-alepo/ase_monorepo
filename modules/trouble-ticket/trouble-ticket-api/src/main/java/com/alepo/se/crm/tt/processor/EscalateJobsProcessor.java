@@ -396,11 +396,12 @@ public final class EscalateJobsProcessor
      * @AIGeneratedComment.
      */
     private void sendNotification(TroubleTickets troubleTicketsDB, TroubleTickets oldticketObj)
-    // Initializes an ArrayList to store event identifiers.
-    // This list is used to collect and manage events that occur during the execution of
-    // the program.
-    // @AIGeneratedComment.
     {
+        // Initializes an ArrayList to store event identifiers.
+        // This list is used to collect and manage events that occur during the execution
+        // of
+        // the program.
+        // @AIGeneratedComment.
         List<String> eventList = new ArrayList<String>();
         try
         {
@@ -413,12 +414,12 @@ public final class EscalateJobsProcessor
             else
             {
                 eventList.add("TROUBLE_TICKET_ESCALATION_MAIL_USER");
-                // Initializes a TreeMap with case-insensitive order for storing
-                // key-parameter pairs.
-                // This map is used to maintain an ordered collection of parameters where
-                // the key comparison is not case-sensitive.
-                // @AIGeneratedComment.
             }
+            // Initializes a TreeMap with case-insensitive order for storing
+            // key-parameter pairs.
+            // This map is used to maintain an ordered collection of parameters where
+            // the key comparison is not case-sensitive.
+            // @AIGeneratedComment.
             Map<String, String> keyparamMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
             Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(troubleTicketsDB.getSubscriberIndex());
             if (null != subscriber)
