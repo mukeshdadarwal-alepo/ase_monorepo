@@ -314,7 +314,7 @@
                         </c:if>
                     </alepo-core:div>
                 </alepo-core:div>
-                <alepo-core:div class="col-md-3 pb-2 textWrap" id="block2_allowedOutstanding" dependson="maxDebt">
+                <alepo-core:div class="col-md-3 pb-2" id="block2_allowedOutstanding" dependson="maxDebt">
                     <alepo-core:div class="row pb-2 main-gray-text">
                         <liferay-ui:message key="MAX_DEBT" />
                     </alepo-core:div>
