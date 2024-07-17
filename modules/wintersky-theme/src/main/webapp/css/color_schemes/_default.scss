@@ -3899,3 +3899,11 @@ margin-right:9px !important;
     background: var(--alepo-gray-dark-icon) !important;
     border: 2px solid var(--alepo-dark950) !important;
 }
+
+.moon.cke_editable:focus {
+    background-color: var(--alepo-dark900);
+}
+
+.moon .cke_contents {
+  border: 1px solid var(--alepo-dark800);
+}
