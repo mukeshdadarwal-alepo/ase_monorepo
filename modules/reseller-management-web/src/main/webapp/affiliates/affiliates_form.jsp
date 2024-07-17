@@ -128,7 +128,10 @@
 <script type="text/javascript">
 	jQuery(document).ready(function(){
 		jQuery( "#alepo-tabs" ).tabs({
-			active: 0
+			active: 0,
+			activate: function(event, ui) {
+				datepickerDestroyandRecreate();
+            }
 		});
 		
 	   $("#tab-5").click(function(){
