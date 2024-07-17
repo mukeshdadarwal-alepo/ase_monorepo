@@ -114,6 +114,8 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.layout-content.portlet-layout').addClass('layout-bg');
 	jQuery('#content').addClass('alp-bg');
 
+    window.addEventListener('load', applyThemeOnLoad);
+
 	//Date
 	jQuery('.fromDate, .fromDate_sql, .fromDateClass').removeClass('fromDate_sql fromDateClass').addClass('dateTime fromDate');
 	jQuery('.toDate, .toDate_sql, .toDateClass').removeClass('toDate_sql toDateClass').addClass('dateTime toDate');
