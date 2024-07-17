@@ -119,14 +119,14 @@ public class ValidateTicketStatusProcessor extends RequestProcessorAbstract
      * @AIGeneratedComment.
      */
     private void validateTicketStatusNotAllowed(DelegateContext ctx, DelegateResponse delegateResponse, String statusNotAllowed)
-    /**
-     * A map to hold ticket statuses with their corresponding string values. It is
-     * initialized as an empty HashMap and can be populated with status codes as keys and
-     * their descriptions as values.
-     *
-     * @AIGeneratedComment.
-     */
     {
+        /**
+         * A map to hold ticket statuses with their corresponding string values. It is
+         * initialized as an empty HashMap and can be populated with status codes as keys
+         * and their descriptions as values.
+         *
+         * @AIGeneratedComment.
+         */
         Map<String, String> ticketStatusMap = new HashMap<String, String>();
         try
         {
