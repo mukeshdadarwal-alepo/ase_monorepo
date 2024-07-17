@@ -12,6 +12,8 @@ import com.liferay.mail.kernel.model.FileAttachment;
 import com.liferay.mail.kernel.model.MailMessage;
 import com.liferay.petra.mail.MailEngine;
 import com.liferay.petra.mail.MailEngineException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -52,6 +54,8 @@ public class EmailNotificationProcessor extends Notification
     String subject;
     /** The email from. */
     private InternetAddress emailFrom;
+    /** Email Notification Logger */
+    protected static final Log logger = LogFactoryUtil.getLog(EmailNotificationProcessor.class);
 
 
     /*
