@@ -1722,7 +1722,7 @@
         </rollback>
     </changeSet>
     <changeSet author='ruhi.sharma' id='06July2024_11:30:00_tag'>
-        <tagDatabase tag='12.0.0_06July2024_11:30:00' />
+        <tagDatabase tag='12.3.0_06July2024_11:30:00' />
     </changeSet>
 	<changeSet author='ratnesh.sachan' id='15July2024_14:30:00'>
         <comment>CRMUP-1964:Optimize menu count queries where data listings are derived from multiple tables.</comment>
@@ -1763,6 +1763,24 @@
         </rollback>
     </changeSet>
 	<changeSet author='shubham.mahajan' id='16July2024_12:00:00_tag'>
-        <tagDatabase tag='12.0.0_16July2024_12:00:00' />
+        <tagDatabase tag='12.3.0_16July2024_12:00:00' />
     </changeSet>
+    <changeSet author="mayur.jaware" id="17July2024:10:20:00">
+    	<comment>CRMUP-1825:Freeze Account - Operation history is not logged for ScheduledUnfreezeJob</comment>
+	    <sql>
+	        <![CDATA[
+	            UPDATE operationsevent SET rollbacksupported = 1 WHERE CommandName = 'ScheduledUnfreezeJob';
+	        ]]>
+	    </sql>
+	    <rollback>
+	        <sql>
+	            <![CDATA[
+	                UPDATE operationsevent SET rollbacksupported = 0 WHERE CommandName = 'ScheduledUnfreezeJob';
+	            ]]>
+	        </sql>
+	    </rollback>
+	</changeSet>
+	<changeSet author="mayur.jaware" id="17July2024:10:20:00_tag">
+	    <tagDatabase tag="12.3.0_17July2024:10:20:00" />
+	</changeSet>
 </databaseChangeLog>
