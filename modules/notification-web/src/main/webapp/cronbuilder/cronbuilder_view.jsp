@@ -481,11 +481,9 @@
 
 <% 	if(popupMode) { %>
 	<% 	if(!StringUtils.isEmpty(assignField)){ %>
-<!-- 			<input type="button" value="Select and Close" class="add-button float-right" id="select_and_savebut" style="display:none;" onClick="assingValueToParentField();closePopup('cronDialog');"> -->
 			<button class="add-button float-right" type="submit" id="select_and_savebut" style="display:none;" onclick="assingValueToParentField();closePopup('cronDialog');"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SELECT_AND_CLOSE" />
 		</button>
 	<% 	} %>
-<!-- 	<input type="button" value="Close" class="float-right" id="cancel-button" onClick="closePopup('cronDialog');"> -->
 	<button class="cancel-button float-right" type="button" id="cancel-button"  onclick="closePopup('cronDialog');"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE" />
 		</button>
 <%	} %>
