@@ -564,7 +564,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                <div class="row">
                <hr class="line-seperator"><a class="seperator"  href="javascript: return false;"><label><liferay-ui:message key="AFFILIATE_DETAILS_ACCOUNT_DETAILS"/></label></a>
                </div>
-			   <alepo-core:div class="row px-2">
+			   <alepo-core:div class="row">
                   <%  if (recordId != 0L){
                      if (isAssociateAffiliateWithPlan){%>
                   <alepo-core:div class="col-md-6 pb-2" >
