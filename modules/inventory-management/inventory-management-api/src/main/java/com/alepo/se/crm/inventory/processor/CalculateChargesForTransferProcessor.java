@@ -37,6 +37,7 @@ import org.osgi.service.component.annotations.Component;
 public class CalculateChargesForTransferProcessor extends RequestProcessor
 {
 
+    protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     /**
      * A protected DecimalFormat instance 'df' used for formatting currency values
      * according to the specified format. The format pattern is retrieved from a constants
@@ -44,7 +45,6 @@ public class CalculateChargesForTransferProcessor extends RequestProcessor
      *
      * @AIGeneratedComment.
      */
-    protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     protected DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
 
 
