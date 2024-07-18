@@ -20,7 +20,6 @@ var globalTimeFormat = "HH:mm:ss";
 var globalServerDateTime;
 var calendarDateFormat = "dd-M-yy";
 var toastTimeProperty;
-let currentTheme = 'sun'; // Default to light theme
 function getSearchDateFormat(){
 	var searchDateFormat ;
 	try {
@@ -32,9 +31,19 @@ function getSearchDateFormat(){
 	return searchDateFormat; 
 }
 
+// Function to get the current theme from localStorage
+function getCurrentTheme() {
+    return localStorage.getItem('darkTheme') === 'true' ? 'moon' : 'sun';
+}
+
+// Function to set the theme in localStorage
+function setTheme(isDark) {
+    localStorage.setItem('darkTheme', isDark);
+}
+
 function applyColor(colorTheme) {
-    currentTheme = colorTheme;
     const isLight = colorTheme !== 'moon';
+    setTheme(!isLight); // Update localStorage
 
     function applyStylesToDocument(doc) {
         if (!doc.body) return; // Skip if body is not available
@@ -113,6 +122,7 @@ function applyColor(colorTheme) {
 
 // Function to apply theme on page load or refresh
 function applyThemeOnLoad() {
+    const currentTheme = getCurrentTheme();
     applyColor(currentTheme);
 }
 
