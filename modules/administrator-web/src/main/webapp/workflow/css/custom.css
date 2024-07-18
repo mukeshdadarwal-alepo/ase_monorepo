@@ -268,3 +268,24 @@ table.ui-styled-table tr * + th, table.ui-styled-table tr * + td  { border-left-
 .jiten .fixed-controls span{
 	color: #838383;
 }
+.moon .contentDiv{
+	border: 2px solid var(--alepo-dark400) !important;
+}
+.moon .jiten .draggable-control{
+	border: 2px solid var(--alepo-dark400) !important;
+}
+.moon .jiten .operationsContainser  div.operation {
+    background: var(--alepo-dark700);
+    border: 2px solid var(--alepo-dark400);
+   
+}
+.moon .jiten .ui-widget-header {
+    background: var(--alepo-dark900) !important;
+    border: 2px solid var(--alepo-dark400);
+}
+.moon .import_export_container div {
+    border: 2px solid var(--alepo-dark400);
+}
+.sun .jiten .btn-outline-secondary.ui-button.ui-corner-all.ui-widget:hover, .sun .jiten .btn-outline-secondary.ui-button.ui-corner-all.ui-widget:focus{
+	color:var(--alepo-color500) !important;
+}
