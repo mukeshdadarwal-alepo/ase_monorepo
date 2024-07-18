@@ -256,12 +256,12 @@ $("input[name=searchCouponCodes]").show();
 				</alepo-core:div>
 
 				<alepo-core:div class="row"><label><alepo-core:message key="GRACE_PERIOD_DAYS_ACCOUNT" /></label></alepo-core:div>
-					<div class="input-group row  pr-3 mb-3">
+					<div class="input-group row  pr-3 mb-2">
                       <alepo-core:input maxlength="6" class="digits" name="gracePeriodDays" />
                  	</div>
 
 
-				<alepo-core:div class="row pb-2" id="mbrUserContainer">
+				<alepo-core:div class="pb-2" id="mbrUserContainer">
 				   <alepo-core:div class="row">
 	                       <label><alepo-core:message key="Select Parent" /></label>
 	               </alepo-core:div>
