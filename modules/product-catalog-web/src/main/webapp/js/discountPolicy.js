@@ -68,15 +68,28 @@ function onChangeDiscountType(obj)
     if (obj == 1) {
   
         $('#referralCount').addClass('required');
+        $('.ignoreInvoiceTotal').addClass('pt-3');
         $('.referralCount').show();
         $('.minReferralRevenue').show();
+        $(".dollarPercentDiscount").show();
 
-    } else {
-        $('#referralCount').removeClass('required');
+    }else if(obj == 0){
+    	$(".dollarPercentDiscount").hide();
+    	$('.ignoreInvoiceTotal').removeClass('pt-3');
+    	$('#referralCount').removeClass('required');
         $('.referralCount').hide();
         $('.minReferralRevenue').hide();
         $('#referralCount').val("");
         $("input[name=_Discountpolicies_WAR_productcatalog_minReferralRevenue]").val("");
+    }
+    else {
+        $('#referralCount').removeClass('required');
+        $('.ignoreInvoiceTotal').removeClass('pt-3');
+        $('.referralCount').hide();
+        $('.minReferralRevenue').hide();
+        $('#referralCount').val("");
+        $("input[name=_Discountpolicies_WAR_productcatalog_minReferralRevenue]").val("");
+        $(".dollarPercentDiscount").show();
     }
     
     if (obj == 1 || obj == 0) {
