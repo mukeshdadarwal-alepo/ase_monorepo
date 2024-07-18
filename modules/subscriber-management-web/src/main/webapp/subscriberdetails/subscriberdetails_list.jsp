@@ -310,7 +310,7 @@ $(document).ready(function() {
 	jQuery(document).ready(function() {
 
 		// Add event listener for opening and closing details
-		$('#oTableCustomerDetails-table tbody').on('click', 'td.dt-control', function() {
+		$('#oTableCustomerDetails-table tbody').on('click', 'div.dt-control', function() {
 			var tr = $(this).closest('tr');
 			var row = oTableCustomerDetails.row(tr);
              var icon = $(this).find('i');
@@ -683,7 +683,7 @@ $(document).ready(function() {
 				table.users.userIndex,
 				table.userhierarchy.isparent,
 				table.userDetails.company,
-				null" 
+				customer_child"
 		queryId="customer.query"
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		entityClass="<%=Subscriber.class.getName()%>"
@@ -731,7 +731,11 @@ $(document).ready(function() {
 		<fnrender columnIndex="7">
 		    return toDateTimeFormat(row['lastModify']);
 		</fnrender>
-
+       <fnrender columnIndex="11">
+           if(row['isparent'] == "1"){
+               return '<div class="dt-control dt-width"><i class="fa-solid fa-angle-down"></i></div>';
+           }
+       </fnrender>
     	
 
 		<actionHTML>
