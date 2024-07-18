@@ -367,7 +367,7 @@ var cashBackEle;
 }
 
 .h100{
-	height: 100px;
+	height: 100px !important;
 }
 
 </style>
