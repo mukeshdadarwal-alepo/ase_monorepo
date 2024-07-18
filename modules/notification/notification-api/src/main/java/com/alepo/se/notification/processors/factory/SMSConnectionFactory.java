@@ -129,6 +129,7 @@ public final class SMSConnectionFactory
             destTON = TypeOfNumber.valueOf(conf.getTypeofnumberdest());
             sourceTON = TypeOfNumber.valueOf(conf.getTypeofnumbersource());
             destNPI = NumberingPlanIndicator.valueOf(conf.getPlanindicatordest());
+            BindType bindType = BindType.valueOf(PropertiesUtil.getInstance().getString("smpp.bind.type"));
             /**
              * Initializes a new BindParameter object with the provided parameters. This
              * object is used to establish a new bind (connection) to the SMSC with the
@@ -144,7 +145,6 @@ public final class SMSConnectionFactory
              *
              * @AIGeneratedComment.
              */
-            BindType bindType = BindType.valueOf(PropertiesUtil.getInstance().getString("smpp.bind.type"));
             final BindParameter bindParam = new BindParameter(bindType, systemId, password, bindSystemType, bindSystemTON, bindSystemNPI, null);
             session = new SMPPSession(hostAddr, portNo, bindParam);
             session.setTransactionTimer(GetterUtil.getLong(PropertiesUtil.getInstance().getString("smpp.connection.timeout"), 1000));

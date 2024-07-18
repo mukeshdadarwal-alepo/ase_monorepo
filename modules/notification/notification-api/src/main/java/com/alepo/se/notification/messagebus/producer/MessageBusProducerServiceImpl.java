@@ -140,12 +140,12 @@ public class MessageBusProducerServiceImpl
     public List<String> getListeners(String destinationName)
     {
         Destination destination = _messageBus.getDestination(destinationName);
+        Set<MessageListener> listeners = destination.getMessageListeners();
         /**
          * Initializes a new ArrayList to hold the list of listeners.
          *
          * @AIGeneratedComment.
          */
-        Set<MessageListener> listeners = destination.getMessageListeners();
         List<String> listenersList = new ArrayList<String>();
         for (MessageListener curListener : listeners)
         {

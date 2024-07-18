@@ -355,6 +355,19 @@ public final class NotificationSchedulerFactory
     }
 
 
+    /**
+     * Calculates the next execution date for a job based on the given CRON pattern
+     * starting from a base date. This method uses the CRON pattern to determine the
+     * subsequent time the job should run.
+     *
+     * @param cronPattern The CRON pattern defining the frequency of job execution.
+     * @param baseDate The date from which to calculate the next execution time.
+     * @return The next execution date calculated from the base date using the CRON
+     *         pattern.
+     * @throws ParseException if the CRON pattern is invalid or cannot be parsed.
+     *
+     * @AIGeneratedComment.
+     */
     public Date calculateNextExecutionDate(String cronPattern, Date baseDate) throws ParseException
     {
         CronExpressionExt cronExpression = new CronExpressionExt(cronPattern);

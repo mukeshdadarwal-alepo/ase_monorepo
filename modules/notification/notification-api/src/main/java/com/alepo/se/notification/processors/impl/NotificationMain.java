@@ -150,13 +150,13 @@ public final class NotificationMain
      * @AIGeneratedComment.
      */
     public Map<String, Integer> getConsumersCount()
-    /**
-     * Maintains a map of consumers with case-insensitive ordering of keys. This map
-     * stores the consumer identifiers and their respective status codes.
-     *
-     * @AIGeneratedComment.
-     */
     {
+        /**
+         * Maintains a map of consumers with case-insensitive ordering of keys. This map
+         * stores the consumer identifiers and their respective status codes.
+         *
+         * @AIGeneratedComment.
+         */
         Map<String, Integer> consumersMap = new TreeMap<String, Integer>(String.CASE_INSENSITIVE_ORDER);
         try
         {

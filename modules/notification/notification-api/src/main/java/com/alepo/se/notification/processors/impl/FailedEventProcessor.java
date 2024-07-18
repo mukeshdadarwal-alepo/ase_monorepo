@@ -111,13 +111,13 @@ public final class FailedEventProcessor extends Thread
      */
     public static void processFailedEvents()
     {
+        EventProducerIntf producer = ConsumerObjectFactory.getEventProducer();
         /**
          * Initializes a new StringBuilder instance with default capacity. This instance
          * is used to construct strings through append operations.
          *
          * @AIGeneratedComment.
          */
-        EventProducerIntf producer = ConsumerObjectFactory.getEventProducer();
         StringBuilder builder = new StringBuilder();
         try
         {
@@ -179,13 +179,13 @@ public final class FailedEventProcessor extends Thread
      */
     private static void processFailEvent(EventProducerIntf producer)
     {
+        Date currentDate = new Date();
         /**
          * Initializes a new StringBuilder instance with default capacity. This instance
          * is used to construct strings through append operations.
          *
          * @AIGeneratedComment.
          */
-        Date currentDate = new Date();
         StringBuilder builder = new StringBuilder();
         Iterator i$ = failedEvents.iterator();
         do
