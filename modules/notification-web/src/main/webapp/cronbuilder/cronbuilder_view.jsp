@@ -251,7 +251,7 @@
 				      <div class="col-sm-1">
 				        <input id="id85" name="monthradio" value="1" checked="checked" class="wicket-id84" type="radio">
 				      </div>
-				      <div class="col">
+				      <div class="col mb-3">
 				        Day
 				        <input value="" name="monthofday" class="digits monthradio1 form-control" min="1" max="31" type="text">
 				        of every
@@ -263,15 +263,15 @@
 				      <div class="col-sm-1">
 				        <input id="id88" name="monthradio" value="2" type="radio">
 				      </div>
-				      <div class="col">
+				      <div class="col mb-3">
 				        The
-				        <select name="weekofmonth2" id="id89" class="form-select">
+				        <select name="weekofmonth2" id="id89" class="mb-3 form-select">
 				          <option selected="selected" value="1">First</option>
 				          <option value="2">Second</option>
 				          <option value="3">Third</option>
 				          <option value="4">Fourth</option>
 				        </select>
-				        <select name="dayofmonth2" id="id8a" class="form-select">
+				        <select name="dayofmonth2" id="id8a" class=" form-select">
 				          <option selected="selected" value="MON">Monday</option>
 				          <option value="TUE">Tuesday</option>
 				          <option value="WED">Wednesday</option>
