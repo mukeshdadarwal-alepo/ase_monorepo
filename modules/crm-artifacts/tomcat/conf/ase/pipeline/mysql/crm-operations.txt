@@ -2879,6 +2879,7 @@ try
 }
 catch (Exception e)
 {
+	logger.error(e.getMessage());
 }
 </beanshell>
 
