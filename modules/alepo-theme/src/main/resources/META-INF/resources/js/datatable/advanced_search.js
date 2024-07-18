@@ -97,11 +97,13 @@ function resetForm(formId){
 	}catch(e){
 		
 	}
+	excludeReset();
     /*setTimeout(function(){
 			$("select").each(function(){$(this).trigger("liszt:updated");});	
 	},100);*/
 }
-
+function excludeReset()
+{}
 function hideSearch(searchForm, listForm){
 	$('.search-button', listForm).show();
 	$(searchForm).parent().parent().removeClass('show');
