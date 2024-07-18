@@ -366,6 +366,10 @@ var cashBackEle;
     display: inline-block;
 }
 
+.h100{
+	height: 100px;
+}
+
 </style>
 
 <alepo-core:div class="card">
@@ -426,7 +430,7 @@ var cashBackEle;
                            		<label><alepo-core:message key="PROMOTION_DESCRIPTION" /></label>
                            	</alepo-core:div>
                            	<alepo-core:div class="row pb-2">
-                           		<alepo-core:textarea name="Description" style="height:100px;" maxlength="512" maxchars="512"  value='<%=paymentPromotionPolicy.getDescription() %>'><%=paymentPromotionPolicy.getDescription() %></alepo-core:textarea>
+                           		<alepo-core:textarea name="Description" class="h100" maxlength="512" maxchars="512"  value='<%=paymentPromotionPolicy.getDescription() %>'><%=paymentPromotionPolicy.getDescription() %></alepo-core:textarea>
                            	</alepo-core:div>
 							<alepo-core:div class="row pb-2" >
 						</alepo-core:div>
