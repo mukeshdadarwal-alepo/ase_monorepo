@@ -49,6 +49,7 @@ import org.osgi.service.component.annotations.Component;
 public class BulkInventoryTransferProcessor extends RequestProcessor
 {
 
+    private Map<String, String> StockTransferTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "StockTransferType");
     /**
      * A map to keep track of various status codes and their corresponding status
      * messages. This allows for a centralized management of status descriptions that can
@@ -56,10 +57,10 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
      *
      * @AIGeneratedComment.
      */
-    private Map<String, String> StockTransferTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "StockTransferType");
     private Map<String, String> statusMap = new HashMap<String, String>();
     @SuppressWarnings("unchecked")
     private List<String>[] dataItemArray = (List<String>[]) new List<?>[5];
+    private String[] columns = new String[5];
     /**
      * A map to hold the index of columns by their names for quick lookup. This is
      * particularly useful when dealing with database operations where columns are
@@ -67,7 +68,7 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
      *
      * @AIGeneratedComment.
      */
-    private String[] columns = new String[5];
+    private Map<String, Integer> columnNameIndex = new HashMap<String, Integer>();
     /**
      * A map to store and quickly access affiliate names associated with their respective
      * identifiers. This is utilized to maintain a reference between the affiliate's
@@ -75,7 +76,6 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
      *
      * @AIGeneratedComment.
      */
-    private Map<String, Integer> columnNameIndex = new HashMap<String, Integer>();
     private Map<String, String> affiliateNameMap = new HashMap<String, String>();
     List<Affiliates> affiliateList = AffiliatesLocalServiceUtil.getAffiliateses(0, AffiliatesLocalServiceUtil.getAffiliatesesCount());
 

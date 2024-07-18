@@ -20,6 +20,7 @@ import java.util.List;
 public class CanceledInventoriesLocal
 {
 
+    private static final Log logger = LogFactoryUtil.getLog(CanceledInventoriesLocal.class);
     /**
      * Holds the list of inventory items. It is initialized to an empty ArrayList of
      * InventoryRepository objects. This list is manipulated through add and remove
@@ -27,7 +28,6 @@ public class CanceledInventoriesLocal
      *
      * @AIGeneratedComment.
      */
-    private static final Log logger = LogFactoryUtil.getLog(CanceledInventoriesLocal.class);
     private List<InventoryRepository> _inventoryItems = new ArrayList<InventoryRepository>();
     private String _operationName = "";
 

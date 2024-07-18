@@ -20,6 +20,7 @@ import java.util.List;
 public class CanceledInventoriesThreadLocal
 {
 
+    private static Log logger = LogFactoryUtil.getLog(CanceledInventoriesThreadLocal.class);
     /**
      * ThreadLocal storage for holding the CanceledInventoriesLocal object. This allows
      * for storing canceled inventories and operation names on a per-thread basis,
@@ -27,7 +28,6 @@ public class CanceledInventoriesThreadLocal
      *
      * @AIGeneratedComment.
      */
-    private static Log logger = LogFactoryUtil.getLog(CanceledInventoriesThreadLocal.class);
     private static ThreadLocal<CanceledInventoriesLocal> threadLocal = new ThreadLocal<CanceledInventoriesLocal>();
 
 

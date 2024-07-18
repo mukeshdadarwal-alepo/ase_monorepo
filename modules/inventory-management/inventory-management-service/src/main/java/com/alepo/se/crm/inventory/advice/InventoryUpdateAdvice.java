@@ -25,7 +25,6 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.SuppressAjWarnings;
 
 
-@Aspect
 /**
  * The InventoryUpdateAdvice class is an aspect-oriented programming (AOP) aspect that
  * contains advice methods for cross-cutting concerns related to inventory updates, such
@@ -37,6 +36,7 @@ import org.aspectj.lang.annotation.SuppressAjWarnings;
  *
  * @author jitendra.jaware
  */
+@Aspect
 @SuppressAjWarnings("adviceDidNotMatch")
 public class InventoryUpdateAdvice
 {
@@ -44,19 +44,18 @@ public class InventoryUpdateAdvice
     private static Log logger = LogFactoryUtil.getLog(InventoryUpdateAdvice.class);
 
 
+    /**
+     * The method inventoryDepletionAdvice is invoked as an aspect advice after a method
+     * that affects inventory levels is executed. It uses AOP's JoinPoint to access the
+     * details of the method execution that triggered this advice. The purpose is to
+     * perform additional operations related to inventory depletion, such as logging,
+     * notification, or validation.
+     *
+     * @param jp The join point providing the context where the advice is executed.
+     *
+     * @AIGeneratedComment.
+     */
     @AfterReturning(
-            /**
-             * The method inventoryDepletionAdvice is invoked as an aspect advice after a
-             * method that affects inventory levels is executed. It uses AOP's JoinPoint
-             * to access the details of the method execution that triggered this advice.
-             * The purpose is to perform additional operations related to inventory
-             * depletion, such as logging, notification, or validation.
-             *
-             * @param jp The join point providing the context where the advice is
-             *            executed.
-             *
-             * @AIGeneratedComment.
-             */
             pointcut = "within(com.alepo.se.crm.inventory.service.base.*) && execution(* com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl.updateInventoryRepository(..))")
     public void inventoryDepletionAdvice(JoinPoint jp)
     {
