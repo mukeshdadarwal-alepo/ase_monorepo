@@ -455,10 +455,10 @@ public abstract class Notification
     {
         try
         {
+            logger.debug("result map contains [userIndex], trying to fetch entity data");
             // Initializes a TreeSet with case-insensitive order for storing unique entity
             // names.
             // @AIGeneratedComment.
-            logger.debug("result map contains [userIndex], trying to fetch entity data");
             Set<String> entities = new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
             for (String var : varList)
             {
@@ -610,13 +610,13 @@ public abstract class Notification
      * @AIGeneratedComment.
      */
     protected List<String> extractVariables(String contents)
-    /**
-     * Initializes a list to hold variable names. This list is used to store the names of
-     * variables that may be used later in the script.
-     *
-     * @AIGeneratedComment.
-     */
     {
+        /**
+         * Initializes a list to hold variable names. This list is used to store the names
+         * of variables that may be used later in the script.
+         *
+         * @AIGeneratedComment.
+         */
         List<String> variables = new ArrayList<String>();
         Pattern pattern = Pattern.compile("\\[(.*?)\\]");
         for (Matcher m = pattern.matcher(contents); m.find(); variables.add(m.group(1)));
@@ -695,8 +695,8 @@ public abstract class Notification
          *
          * @AIGeneratedComment.
          */
-        String returnContent = "";
         List<String> variables = new ArrayList<String>();
+        String returnContent = "";
         Pattern pattern = Pattern.compile("\\[(.*?)\\]");
         for (Matcher m = pattern.matcher(contents); m.find(); variables.add(m.group(1)));
         if (variables.size() == 1)
@@ -707,13 +707,14 @@ public abstract class Notification
                 return (String) resultMap.get(variable.toUpperCase());
             }
             else
-            /**
-             * Initializes a set to store entity names in a case-insensitive order. This
-             * ensures that entity names can be compared without considering their case.
-             *
-             * @AIGeneratedComment.
-             */
             {
+                /**
+                 * Initializes a set to store entity names in a case-insensitive order.
+                 * This ensures that entity names can be compared without considering
+                 * their case.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 Set<String> entities = new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
                 if (variable.contains("."))
                 {

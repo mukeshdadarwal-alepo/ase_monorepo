@@ -43,13 +43,13 @@ public class ClassFinder
      */
     public Set<String> findSubclasses(String packageName, Class claz)
     {
+        Bundle bundle = FrameworkUtil.getBundle(claz);
         /**
          * Initializes an empty set of class names that will be used to store the
          * subclasses found.
          *
          * @AIGeneratedComment.
          */
-        Bundle bundle = FrameworkUtil.getBundle(claz);
         Set<String> classSet = new HashSet<String>();
         try
         {

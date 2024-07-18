@@ -42,7 +42,6 @@ public class CustomEmailRuleScheduleEventProcessor implements ScheduledEventProc
     private static Log _log = LogFactoryUtil.getLog(CustomEmailRuleScheduleEventProcessor.class);
 
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
     /**
      * Processes a scheduled event based on the specified rule name and job name. This
      * method retrieves the relevant email rules and initiates the processing of each
@@ -53,6 +52,7 @@ public class CustomEmailRuleScheduleEventProcessor implements ScheduledEventProc
      *
      * @AIGeneratedComment.
      */
+    @SuppressWarnings({"unchecked", "rawtypes"})
     @Override
     public void processScheduledEvent(String ruleName, String jobName)
     {

@@ -312,12 +312,12 @@ public class TriggerRequest implements Serializable
      * @AIGeneratedComment.
      */
     public String toXmlString()
-    /**
-     * Initializes a new instance of StringBuilder with a default capacity.
-     *
-     * @AIGeneratedComment.
-     */
     {
+        /**
+         * Initializes a new instance of StringBuilder with a default capacity.
+         *
+         * @AIGeneratedComment.
+         */
         StringBuilder sb = new StringBuilder();
         sb.append("<trigger>");
         sb.append("<column><column-name>eventNo</column-name><column-value><![CDATA[");

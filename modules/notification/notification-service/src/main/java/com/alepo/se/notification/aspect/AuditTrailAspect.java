@@ -10,7 +10,7 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.SuppressAjWarnings;
 
 
-@Aspect
+
 /**
  * The AuditTrailAspect class provides aspect-oriented features to log audit trail
  * information.
@@ -23,6 +23,7 @@ import org.aspectj.lang.annotation.SuppressAjWarnings;
  *
  * @author jitendra.jaware
  */
+@Aspect
 @SuppressAjWarnings("adviceDidNotMatch")
 public class AuditTrailAspect
 {

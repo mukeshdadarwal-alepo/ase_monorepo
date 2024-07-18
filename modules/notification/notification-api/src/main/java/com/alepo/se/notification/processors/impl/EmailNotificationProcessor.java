@@ -198,28 +198,28 @@ public class EmailNotificationProcessor extends Notification
      * @AIGeneratedComment.
      */
     private MailMessage getMailattachemeht(List<String> varList, MailMessage mailMessage)
-    /**
-     * Initializes a StringBuilder for logging custom2 variables. This StringBuilder is
-     * used to accumulate log entries for custom2 variables for further processing or
-     * output.
-     *
-     * @AIGeneratedComment.
-     */
     {
+        /**
+         * Initializes a StringBuilder for logging custom2 variables. This StringBuilder
+         * is used to accumulate log entries for custom2 variables for further processing
+         * or output.
+         *
+         * @AIGeneratedComment.
+         */
+        StringBuilder logCustomVar = new StringBuilder("custom2 variables: ");
         /**
          * A StringBuilder instance for constructing log messages related to attachment
          * file paths.
          *
          * @AIGeneratedComment.
          */
-        StringBuilder logCustomVar = new StringBuilder("custom2 variables: ");
+        StringBuilder logAttachment = new StringBuilder("attachment file path is ");
         /**
          * A StringBuilder instance for constructing log messages related to the first
          * attachment's file path.
          *
          * @AIGeneratedComment.
          */
-        StringBuilder logAttachment = new StringBuilder("attachment file path is ");
         StringBuilder logAttachment1 = new StringBuilder("attachment file path is ");
         StringBuffer sysPath = new StringBuffer();
         MailMessage newMailMessage = mailMessage;
@@ -318,12 +318,12 @@ public class EmailNotificationProcessor extends Notification
      */
     private String getAttachedFilePaths(MailMessage mailMessage)
     {
+        List<FileAttachment> fileAttachments = mailMessage.getFileAttachments();
         /**
          * A list to store file paths of attachments that will be included in the email.
          *
          * @AIGeneratedComment.
          */
-        List<FileAttachment> fileAttachments = mailMessage.getFileAttachments();
         List<String> attachedFilePaths = new ArrayList<String>();
         for (FileAttachment fileAttachment : fileAttachments)
         {
