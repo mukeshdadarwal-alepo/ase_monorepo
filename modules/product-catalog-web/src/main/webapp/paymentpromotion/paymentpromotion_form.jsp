@@ -153,7 +153,7 @@ var cashBackEle;
 							+ "</tr></thead>"
 							+ "<tbody id='paymentPromotionTypeBody'><tr>"
 							+ "<td><label>"+"<%=lblFor%>"+"&nbsp"+"<%=currencySymbol%>"+"</label></td>"
-							+ "<td><input type='text' name='minAmount' class='form-control  dynamicInput' style='width:4.375rem;'></td>"
+							+ "<td><label>"+<%=currencySymbol%>+"<input type='text' name='minAmount' class='form-control  dynamicInput' style='width:4.375rem;'></td>"
 							+ "<td><label>"+"<%=lblTo%>"+"&nbsp"+"<%=currencySymbol%>"+"</label></td>"
 							+ "<td><input type='text' name='maxAmount' class='form-control dynamicInput' style='width:4.375rem;'></td>"
 							+ "<td><label> = </label></td>"
@@ -361,6 +361,11 @@ var cashBackEle;
 .moon table.dataTable tbody tr{
  background-color: var(--alepo-dark1000) !important;
 }
+
+.inline-container {
+    display: inline-block;
+}
+
 </style>
 
 <alepo-core:div class="card">
@@ -384,12 +389,24 @@ var cashBackEle;
 								</alepo-core:select> 
 								
 							</alepo-core:div>
-							<alepo-core:div class="row pb-2" >
-                              <label><alepo-core:message key="AVAILABLE_FROM" /></label>
-                            </alepo-core:div>
-                            <alepo-core:div class="row pb-2">
-                              <alepo-core:input type="text" name="availableFrom" readonly="readonly"  id="availableFrom"  class="datePicker " value='<%= sd %>'></alepo-core:input>
-                            </alepo-core:div>
+							<alepo-core:div class="container row px-0 inline-container">
+								<alepo-core:div class="row pb-2">
+									<alepo-core:div class="col-6">
+									<label><alepo-core:message key="AVAILABLE_FROM" /></label>
+									</alepo-core:div>
+									<alepo-core:div class="col-6">
+									<label><alepo-core:message key="AVAILABLE_UNTIL" /></label>
+									</alepo-core:div>
+								</alepo-core:div>
+								<alepo-core:div class="row pb-2">
+									<alepo-core:div class="col-6">
+									<alepo-core:input type="text" name="availableFrom" readonly="readonly" id="availableFrom" class="datePicker form-control" value='<%= sd %>'></alepo-core:input>
+									</alepo-core:div>
+									<alepo-core:div class="col-6">
+									<alepo-core:input type="text" name="availableUpto" readonly="readonly" id="availableUpto" class="datePicker form-control" value='<%= ed %>'></alepo-core:input>
+									</alepo-core:div>
+								</alepo-core:div>
+							</alepo-core:div>
 							<alepo-core:div class="row pb-2" >
 							<label><alepo-core:message key="PROMOTION_TYPE" /><font color="red">*</font></label>
 						</alepo-core:div>
@@ -409,13 +426,9 @@ var cashBackEle;
                            		<label><alepo-core:message key="PROMOTION_DESCRIPTION" /></label>
                            	</alepo-core:div>
                            	<alepo-core:div class="row pb-2">
-                           		<alepo-core:textarea name="Description" maxlength="512" maxchars="512"  value='<%=paymentPromotionPolicy.getDescription() %>'><%=paymentPromotionPolicy.getDescription() %></alepo-core:textarea>
+                           		<alepo-core:textarea name="Description" style="height:100px;" maxlength="512" maxchars="512"  value='<%=paymentPromotionPolicy.getDescription() %>'><%=paymentPromotionPolicy.getDescription() %></alepo-core:textarea>
                            	</alepo-core:div>
 							<alepo-core:div class="row pb-2" >
-							<label><alepo-core:message key="AVAILABLE_UNTIL" /></label>
-						</alepo-core:div>
-						<alepo-core:div class="row pb-2">
-							<alepo-core:input type="text" name="availableUpto" readonly="readonly" id="availableUpto"  class="datePicker " value='<%= ed %>'></alepo-core:input>
 						</alepo-core:div>
 						<alepo-core:div class="row pt-2">
 						
