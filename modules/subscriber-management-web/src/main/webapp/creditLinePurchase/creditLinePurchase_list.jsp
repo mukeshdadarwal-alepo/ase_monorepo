@@ -51,20 +51,21 @@ function pushfunction(searchFormId,aoData)
 	var userIndex="<%=userIndex%>";
 	if(userIndex != '')
 	{
+	    $("[for='table.users.userId']").parent().css("display", "none");
 		aoData['appFilter']= "table.users.userIndex:<%=userIndex%>";
 	}
 }
 function excludeReset()
 {
 	<%if(StringUtils.isNotEmpty(subscriberId)){%>
-		$('[name=table.users.userId]').val('<%=subscriberId%>');    
+		$('input[name="table.users.userId"]').val('<%=subscriberId%>');
 		oTableCreditLine.draw(true);
 	<%}%>
 }
 jQuery(document).ready(function() {
 	<%if(StringUtils.isNotEmpty(subscriberId)){%>
-		$('[name=table.users.userId]').val('<%=subscriberId%>'); 
-		$('[name=table.users.userId]').attr('readonly', 'readonly');	
+		$('input[name="table.users.userId"]').val('<%=subscriberId%>');
+		$('input[name="table.users.userId"]').attr('readonly', 'readonly');
 	<%}%>	
 });
 </script>
