@@ -30,7 +30,7 @@
 			importAction.setParameter("struts_action", "/ase/pipelineportlet_action");
 			importAction.setParameter("CMD", "importOperations");
 %>
-<div class="jiten">
+<div class="jiten aleposewrapper">
 	  
 	<div id="pipeline-content">
 
@@ -45,13 +45,13 @@
 						<div style="display: flex;"> 
 						    <label>Operation</label> 
 						    <input type="text" class="form-control" style="width: 60%" name="operationName" placeholder="Enter Operation Name"> 
-						    <button class="descriptionButton ui-button ui-corner-all ui-widget ui-button-icon-only" title="Button with icon only"><span class="ui-button-icon ui-icon ui-icon-minusthick"></span><span class="ui-button-icon-space"> </span>Button with icon only</button> 
+						    <button class="px-4 mt-1 btn btn-outline-secondary descriptionButton ui-button ui-corner-all ui-widget ui-button-icon-only" title="Button with icon only"><span class="ui-button-icon ui-icon ui-icon-minusthick"></span><span class="ui-button-icon-space"> </span>Button with icon only</button> 
 						    <input type="hidden" name="operationCommand" value="add"> 
 						    <input type="hidden" name="operationIndex" value="0"> 
 						    <div style="padding:5px;display: flex;">
-						    	<button type="button" class="testOperation btn btn-secondary"><span class="ui-icon ui-icon-flag"></span> Test</button>
-						    	<button type="button" class="saveOperation btn btn-secondary"><span class="ui-icon ui-icon-circle-plus"></span>Save</button>
-						    	<button type="button" class="cancelOperation btn btn-secondary"><span class="ui-icon ui-icon-closethick"></span>Cancel</button>
+						    	<button type="button" class="mx-1 testOperation  btn-outline-secondary"><i class="ui-icon ui-icon-flag btn-icon"></i> Test</button>
+						    	<button type="button" class="mx-1 saveOperation btn-outline-secondary"><i class="ui-icon ui-icon-circle-plus btn-icon"></i>Save</button>
+						    	<button type="button" class="mx-1 cancelOperation btn-outline-secondary"><i class="ui-icon ui-icon-closethick btn-icon"></i>Cancel</button>
 						    </div>
 						   </div>
 						<div class="descriptionPanel">
