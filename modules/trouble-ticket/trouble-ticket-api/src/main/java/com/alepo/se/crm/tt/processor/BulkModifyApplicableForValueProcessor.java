@@ -132,12 +132,12 @@ public class BulkModifyApplicableForValueProcessor extends RequestProcessorAbstr
      * @AIGeneratedComment.
      */
     private DelegateResponse getApplicableForValueOfTicketRaisedFor(DelegateContext ctx, DelegateResponse delegateResponse)
-    /**
-     * Initializes a new HashMap to store the results of processing key-value pairs.
-     *
-     * @AIGeneratedComment.
-     */
     {
+        /**
+         * Initializes a new HashMap to store the results of processing key-value pairs.
+         *
+         * @AIGeneratedComment.
+         */
         Map<String, String> resultMap = new HashMap<>();
         resultMap.put("category", null);
         resultMap.put("subCategory", null);
