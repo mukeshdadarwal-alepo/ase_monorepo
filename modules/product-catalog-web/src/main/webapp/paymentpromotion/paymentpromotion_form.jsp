@@ -153,7 +153,7 @@ var cashBackEle;
 							+ "</tr></thead>"
 							+ "<tbody id='paymentPromotionTypeBody'><tr>"
 							+ "<td><label>"+"<%=lblFor%>"+"&nbsp"+"<%=currencySymbol%>"+"</label></td>"
-							+ "<td><label>"+<%=currencySymbol%>+"<input type='text' name='minAmount' class='form-control  dynamicInput' style='width:4.375rem;'></td>"
+							+ "<td><input type='text' name='minAmount' class='form-control  dynamicInput' style='width:4.375rem;'></td>"
 							+ "<td><label>"+"<%=lblTo%>"+"&nbsp"+"<%=currencySymbol%>"+"</label></td>"
 							+ "<td><input type='text' name='maxAmount' class='form-control dynamicInput' style='width:4.375rem;'></td>"
 							+ "<td><label> = </label></td>"
