@@ -20,13 +20,13 @@
 			data['appFilter']="table.USERS.USERID:"+ userId;
 		}
 	}
-	function excludeReset()
-	{
-		<%if(StringUtils.isNotEmpty(userId)){%>
-			$('[name=table.USERS.USERID]').val('<%=userId%>');    
-			oTableBL.draw(true);
-		<%}%>
-	}
+    function excludeReset()
+    {
+        <%if(StringUtils.isNotEmpty(userId)){%>
+           $('input[name="table.USERS.USERID"]').val('<%=userId%>');
+           oTableBL.draw(true);
+        <%}%>
+    }
 	jQuery(document).ready(function() {
 		<%if(StringUtils.isNotEmpty(userId)){%>
 			<!--TODO:Can only be tested once Customer View is implemented-->
