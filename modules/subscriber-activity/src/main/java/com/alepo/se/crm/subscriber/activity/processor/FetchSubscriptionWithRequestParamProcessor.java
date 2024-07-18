@@ -37,7 +37,7 @@ import org.osgi.service.component.annotations.Component;
 public class FetchSubscriptionWithRequestParamProcessor extends RequestProcessorAbstract
 {
 
-    private static Log logger = LogFactoryUtil.getLog(FetchSubscriptionWithRequestParamProcessor.class);
+    private static final Log logger = LogFactoryUtil.getLog(FetchSubscriptionWithRequestParamProcessor.class);
 
 
     /**
