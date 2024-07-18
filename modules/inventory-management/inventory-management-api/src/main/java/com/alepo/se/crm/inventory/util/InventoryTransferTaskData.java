@@ -92,10 +92,7 @@ public class InventoryTransferTaskData
      * @AIGeneratedComment.
      */
     private List<InventoryRepository> Old_InventoryRepositoryList = new ArrayList<>();
-<<<<<<< HEAD
     private boolean throwCustomException = false;
-=======
->>>>>>> 4680f71c81e2bed66df0cb8eaf2038197553ee64
     /**
      * A mapping from an identifier to an integer representing the automatic acceptance
      * status for inventory transfers.
