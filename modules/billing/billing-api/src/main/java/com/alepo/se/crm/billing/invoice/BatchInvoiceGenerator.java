@@ -77,12 +77,12 @@ public class BatchInvoiceGenerator
         {
             long minCount = getMinCountFromStats(invoiceGenerationStats);
             long maxCount = getMaxCountFromStats(invoiceGenerationStats);
+            int perThreadInvoices = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "NumberOfInvoicePerThreads", ""), 500);
             /**
              * Initializes a StringBuilder instance for constructing strings efficiently.
              *
              * @AIGeneratedComment.
              */
-            int perThreadInvoices = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "NumberOfInvoicePerThreads", ""), 500);
             StringBuilder builder = new StringBuilder();
             builder.append(StringPool.NEW_LINE + "Min Count :" + minCount + StringPool.NEW_LINE);
             builder.append("Max Count :" + maxCount + StringPool.NEW_LINE);
