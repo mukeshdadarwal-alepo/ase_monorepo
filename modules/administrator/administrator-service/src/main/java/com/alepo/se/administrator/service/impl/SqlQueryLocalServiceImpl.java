@@ -61,9 +61,14 @@ public class SqlQueryLocalServiceImpl extends SqlQueryLocalServiceBaseImpl
     public List<SqlQuery> findByDatabaseType(String databaseType) throws SystemException
     {
         List<SqlQuery> allSqlQueries = new ArrayList<SqlQuery>();
-        List<SqlQuery> queriesList = SqlQueryUtil.findByDatabaseType("all");
+
+        // Case-insensitive search for 'all'
+        List<SqlQuery> queriesListAll = new ArrayList<SqlQuery>();
+        queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("all"));
+        queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("ALL"));
+
         List<SqlQuery> queriesListDatabaseSpecific = SqlQueryUtil.findByDatabaseType(databaseType);
-        allSqlQueries.addAll(queriesList);
+        allSqlQueries.addAll(queriesListAll);
         allSqlQueries.addAll(queriesListDatabaseSpecific);
         return allSqlQueries;
     }
