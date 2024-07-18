@@ -271,7 +271,7 @@
 				          <option value="3">Third</option>
 				          <option value="4">Fourth</option>
 				        </select>
-				        <select name="dayofmonth2" id="id8a" class=" form-select">
+				        <select name="dayofmonth2" id="id8a" class="form-select">
 				          <option selected="selected" value="MON">Monday</option>
 				          <option value="TUE">Tuesday</option>
 				          <option value="WED">Wednesday</option>
