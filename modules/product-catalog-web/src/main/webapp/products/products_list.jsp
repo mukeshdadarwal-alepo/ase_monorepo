@@ -287,7 +287,7 @@ getSearchCriteria = planSearchCriteria;
     </fnrender>	
     
     <fnrender columnIndex="12"> 
-    	return '<a href="javascript:;" onclick=\'returnCloneURL("' + row['planIndex'] + '")\'><i class="fa-regular fa-clone"></i></a>';
+    	return '<a href="javascript:;" onclick=\'returnCloneURL("' + row['planIndex'] + '")\'><i class="fa-regular fa-clone gray-icon"></i></a>';
     </fnrender>	
     <actionHTML>
     	<button type="button" id="add-button" class="float-right" onclick="location.href='<%=addURL.toString()%>'">
