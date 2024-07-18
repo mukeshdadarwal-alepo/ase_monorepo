@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.inventory.service.impl;
 
 import com.alepo.se.crm.inventory.model.StockTransferNotes;
@@ -22,33 +11,29 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the stock transfer notes local service.
+ * Implements the local service layer to manage stock transfer notes.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.inventory.service.StockTransferNotesLocalService</code>
- * interface.
+ * This class provides functionality to add, retrieve, and manage stock transfer notes
+ * within the system. It extends StockTransferNotesLocalServiceBaseImpl to inherit base
+ * service implementations.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see StockTransferNotesLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.StockTransferNotes", service = AopService.class)
 public class StockTransferNotesLocalServiceImpl extends StockTransferNotesLocalServiceBaseImpl
 {
 
     /**
-     * Returns the list of stock-transfer note for affiliates.
+     * Retrieves a list of stock transfer notes for a given affiliate.
      *
-     * @param affiliateName the affiliate name
-     * @return the affiliate stocks
-     * @throws SystemException the system exception
+     * @param affiliateName The name of the affiliate whose stock transfer notes are to be
+     *            retrieved.
+     * @return A list of StockTransferNotes associated with the specified affiliate name.
+     * @throws SystemException if there is an issue accessing the data.
+     *
+     * @AIGeneratedComment.
      */
     public List<StockTransferNotes> getAffiliateStocks(String affiliateName) throws SystemException
     {
