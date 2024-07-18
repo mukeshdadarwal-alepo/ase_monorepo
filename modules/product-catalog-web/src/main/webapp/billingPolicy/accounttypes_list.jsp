@@ -151,6 +151,6 @@
 		}
 	</fnrender>
 	<fnrender columnIndex="9">
-	  return '<a href="javascript:;" onclick=\'cloneRecord("' + row['billingPolicyIndex'] + '")\'><i class="fa-regular fa-clone"></i></a>';
+	  return '<a href="javascript:;" onclick=\'cloneRecord("' + row['billingPolicyIndex'] + '")\'><i class="fa-regular fa-clone gray-icon"></i></a>';
 	</fnrender>
 </alepo-datatable:datatable>
