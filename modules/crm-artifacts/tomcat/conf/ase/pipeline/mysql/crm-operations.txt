@@ -1884,7 +1884,19 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.RenewServ
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bank.RollOverProcessor@|@
 
 [TriggerRenewalEvent]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|SERVICERENEWAL|false|false
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.crm.subscriber.activity.service.facade.GenerateRenewServiceRecords;
+try
+{        
+  GenerateRenewServiceRecords generatAndInvoke =GenerateRenewServiceRecords.getInstance("FFM",1000,"SERVICERENEWAL");
+  generatAndInvoke.extract("BATCHBILLINGSUBSCRIBER",99999999,"RENEWSUBSCRIBERSERVICE",1);  
+}
+catch (Exception e)
+{
+  logger.error(e.getMessage());
+}
+</beanshell>
 
 [generateAndSendOTP]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@email,otpLength
@@ -1923,14 +1935,39 @@ catch (Exception e)
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.SwitchProductEndOfPeriodProcessor@|@
 
 [TriggerSwitchEOPEvent]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|SWITCHPLANEOP|false|false
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.crm.subscriber.activity.service.facade.PostSwitchPlanRequests;
+try
+{
+  PostSwitchPlanRequests switchPlanInstance =PostSwitchPlanRequests.getInstance("FFM");
+  switchPlanInstance.postRequests("GETUSERSFORSWITCHPLAN.LIST",50,"switchPlanEOP");
+}
+catch (Exception e)
+{
+  logger.error(e.getMessage());
+}
+</beanshell>
 
 [getServiceOptionAllowances]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@serviceOptionName
 JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"serviceOptionName:sp.SERVICEOPTIONNAME:eq;","response":"sp.SERVICEOPTIONNAME:serviceOptionName;sl.serviceAllowanceIndex:serviceAllowanceIndex;sp.serviceOptionIndex:serviceOptionIndex;bt.bankName:bankName;sl.isUnlimited:isUnlimited;sl.creditValue:creditValue;sl.creditLimit:creditLimit;sl.validity:validity;sl.rollOverRule:rollOverRule;sp.VALIDITYDAYS:validityDays;sp.VALIDITYHOURS:validityHours;sp.STARTDATE[d]:startDate;sp.ENDDATE[d]:endDate;","query":"SELECT [SELECT_CLAUSE] FROM serviceallowances sl join serviceoptions sp on sp.SERVICEOPTIONINDEX = sl.serviceOptionIndex join banktypes bt on bt.BANKTYPEINDEX = sl.bankTypeIndex WHERE 1=1 [WHERE_CLAUSE]","maxresultset":"","orderby":"ASC"}
 
 [TriggerFinalizedSubscriberEvent]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|FINALIZESUBSCRIBEREOP|false|false
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.crm.subscriber.activity.service.facade.GenerateRenewServiceRecords;
+try
+{
+  GenerateRenewServiceRecords generatAndInvoke =GenerateRenewServiceRecords.getInstance("FFM",10,"FINALIZESUBSCRIBEREOP");
+  generatAndInvoke.extract("FINALIZESUBSCRIBEREOP_LIST",999999999,"FINALIZESUBSCRIBEREOP",0);
+}
+catch (Exception e)
+{
+  logger.error(e.getMessage());
+}
+</beanshell>
+
 [TriggerExipreServiceEvent]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|EXPIRESERVICES|false|false
 
@@ -1994,7 +2031,19 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.airtimetransfer.A
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.affiliate.DepleteBalanceForSTNProcessor@|@
 
 [TriggerExpirePrepaidSubscriberServiceEvent]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|EXPIRE_PREPAID_SUBSCRIBER_SERVICE|false|false
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.crm.subscriber.activity.service.facade.ExpiredPrepaidSubscriberService;
+ try
+ {
+   ExpiredPrepaidSubscriberService getAndInvoke =ExpiredPrepaidSubscriberService.getInstance(500);
+   getAndInvoke.extract("FETCH_SUBSCRIBER_SERVICE_TO_EXPIRE","FETCH_SUBSCRIBER_SERVICE_TO_EXPIRE_COUNT");
+ }
+ catch (Exception e)
+ {
+   logger.error(e.getMessage());
+ }
+</beanshell>
 
 [getbilldetailsList]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@billIndex
@@ -2036,22 +2085,165 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.PurchaseC
 JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberIndex:servicestransactions.userindex:eq;planIndex:plancontractmapping.planIndex:eq;","response":"contract.contractIndex:contractIndex;contract.NAME:contractname;contract.description:description;contract.tenure:tenure;","query":"purchaseplancontract.list","maxresultset":"","orderby":"ASC"}
 
 [TriggerPrepaidSubscriberFullSuspensionEvent][This Operation is used to fully suspended the prepaid subscribers which are already partially suspended on the basis of subscriptionTypesForPartialSuspension after prepaidAccountFullSuspensionAfterDays days]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|PREPAID_SUBSCRIBER_FULL_SUSPENSION|false|false
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import java.util.List;
+import com.alepo.se.crm.pc.model.Services;
+import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions; 
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil; 
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import org.apache.commons.lang.StringUtils;
+import com.liferay.petra.string.StringPool;
+import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.administrator.conf.ConfUtil;
+
+
+logger.info("---------------PREPAID_SUBSCRIBER_FULL_SUSPENSION IN------------");
+
+try
+{
+	Integer prepaidAccountFullSuspensionAfterDays=Integer.parseInt(ConfUtil.getInstance().getKeyValue("Misc", "prepaidAccountFullSuspensionAfterDays", "admin.conf"));
+	
+	String subscriptionTypesForPartialSuspension = ConfUtil.getInstance().getKeyValue("Misc", "subscriptionTypesForPartialSuspension", "admin.conf");
+	
+	logger.info("Partially Suspended prepaid subscribers services will be FULLY suspended."); 
+	
+	String query = "select DISTINCT ServicesTransactions.ServiceTransactionIndex,ServicesTransactions.UserIndex from servicesTransactions join users on servicesTransactions.userindex=users.userindex and users.StartDate is not NULL and ServicesTransactions.StartDate IS NOT NULL and servicesTransactions.RENEWALOPTIONS=4 and  ServicesTransactions.State = 3 join billingPolicies on billingPolicies.BillingPolicyIndex = Users.BillingPolicyIndex WHERE servicesTransactions.ENDDATE <= NOW()- interval " +prepaidAccountFullSuspensionAfterDays+" day";
+	
+	logger.info("Query to fetch partially suspended prepaid subscribers after "+prepaidAccountFullSuspensionAfterDays+" days: " + query); 
+	
+	List<List<String>> serviceUserList = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
+  	
+	Long userIndex;
+	Long serviceTransactionIndex;
+	boolean isServiceEligibleForPartialSuspensionFlag = false;
+	String subscriptionTagToPartialSuspend;
+	
+	logger.info("No. of users:" +serviceUserList.size());
+	
+	if ((serviceUserList != null) && !serviceUserList.isEmpty())
+	{ 
+		for(List<String> serviceUserObj : serviceUserList)
+		{
+			serviceTransactionIndex = GetterUtil.getLong(serviceUserObj.get(0).toString());
+			userIndex = GetterUtil.getLong(serviceUserObj.get(1).toString());
+    	
+			ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+			Services service = ServicesLocalServiceUtil.getServices((long) serviceTransaction.getServiceIndex());
+			
+			if(!StringUtils.isEmpty(subscriptionTypesForPartialSuspension) && !StringUtils.isEmpty(service.getSubscriptionType())){
+				for(String partialSuspensionSubscriptionType : subscriptionTypesForPartialSuspension.split(StringPool.COMMA)) {
+					if(service.getSubscriptionType().equalsIgnoreCase(partialSuspensionSubscriptionType)) {
+						subscriptionTagToPartialSuspend = service.getSubscriptionType();
+						isServiceEligibleForPartialSuspensionFlag = true;
+						break;
+					}
+				}
+			}else{
+				isServiceEligibleForPartialSuspensionFlag = false;
+			}	
+			
+			if(isServiceEligibleForPartialSuspensionFlag){
+				
+				//Fully Suspend the prepaid subscriber service.
+				logger.info("Fully Suspension of services of partially suspended prepaid subscriber having userindex: " +userIndex+" and serviceTransactionIndex: "+serviceTransactionIndex);
+				
+				try{
+
+					DelegateContext context = new DelegateContext();
+					context.setOperationCode(PipelineOperationsConstants.SUSPENDSUBSCRIPTIONS);
+					context.setValue("subscriberIndex",userIndex);
+					context.setValue("subscriptionTag",subscriptionTagToPartialSuspend);
+					context.setValue("action","Service Suspension");
+					DelegateResponse delResponse = DelegateHandler.getInstance().process(context);
+					logger.info("PREPAID_FULLY_SUSPEND_SCHEDULER :: suspendSubscriptions response : responseCode:responseMessage: " + delResponse.getStatusCode() + " : " + delResponse.getStatusMessage());
+					
+					
+				}catch (Exception e){
+					logger.info("Catch Block: Exception Occurred."+ e);
+				}	
+			}else{
+				logger.info("Prepaid subscriber is not eligible for Full Suspension having userIndex: " +userIndex+" and serviceTransactionIndex: "+serviceTransactionIndex);	
+			}
+		}
+	}
+  else{
+    logger.info("No user with matching criteria found.");
+  }
+}
+catch (Exception ex){
+	logger.error(ex);
+}
+logger.info("---------------PREPAID_SUBSCRIBER_FULL_SUSPENSION OUT------------");
+</beanshell>
 
 [TriggerAutoTerminateContractEvent]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@autoTerminateContractParams|AUTOTERMINATECONTRACT|false|false
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.crm.subscriber.activity.service.facade.AutoTerminateContractFacade;
+try
+{
+  AutoTerminateContractFacade autoTerminateContractFacade =AutoTerminateContractFacade.getInstance();
+    autoTerminateContractFacade.performTerminateContract();
+}
+catch (Exception e)
+{
+  logger.error(e.getMessage());
+}
+</beanshell>
 
 [TriggerExpirePostpaidSubscriberServiceEvent][This operation is to get Trouble ticket History.]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|EXPIRE_POSTPAID_SUBSCRIBER_SERVICE|false|false
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.crm.subscriber.activity.service.facade.ExpiredPrepaidSubscriberService;
+try
+{
+	ExpiredPrepaidSubscriberService getAndInvoke =ExpiredPrepaidSubscriberService.getInstance(500);
+	getAndInvoke.extract("FETCH_POSTPAID_SUBSCRIBER_SERVICE_TO_EXPIRE","FETCH_POSTPAID_SUBSCRIBER_SERVICE_TO_EXPIRE_COUNT");
+}
+catch (Exception e)
+{
+	logger.error(e.getMessage());
+}
+</beanshell>
 
 [TriggerUpdatePostpaidSubscriberServiceEvent]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|UPDATEPOSTPAIDSERVICES|false|false
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.crm.subscriber.activity.service.facade.UpdatePostpaidSubscriberServices;
+try
+{
+	UpdatePostpaidSubscriberServices updateServices = UpdatePostpaidSubscriberServices.getInstance(false, 999);
+	updateServices.processSubscriberRecords("ACTIVEPOSTPAIDSUBSCRIBERS.LIST");
+}
+catch (Exception e)
+{
+	logger.debug(e);
+}
+</beanshell>
 
 [finalizeCMSubscriber][This operation is used to perform finalize on CM for the requested subscriber.]
 JavaProcessor@|@com.alepo.se.crm.provisioning.processor.ExternalSystemCallProcessor@|@CM
 
 [TriggerFinalizeCMSubscriberEvent]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@autoTerminateContractParams|FINALIZECMSUBSCRIBER|false|false
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.crm.subscriber.activity.service.facade.DunningSubscriberActionFacade;
+try
+{
+  DunningSubscriberActionFacade dunningSubscriberActionFacade =DunningSubscriberActionFacade.getInstance();
+    dunningSubscriberActionFacade.performFinalize(1);
+}
+catch (Exception e)
+{
+  logger.error(e.getMessage());
+}
+</beanshell>
 
 [setChildDunningStatus]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
@@ -2067,7 +2259,32 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@s
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.administrator.model.ServerNode","generatePrimaryKey":"false","command":"update"}
 
 [TriggerResetCreditline][This operation is to Trigger CREDITLINE_RESET scheduler]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|RESET_CREDITLINE|false|false
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import java.text.SimpleDateFormat;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+
+String query="SELECT STATEMENTINDEX FROM CREDITLINESTATEMENTS WHERE "+ 
+  " EXPIRYDATE>=@APPLICATION_DATE@ AND RESET=0"
+Date date = new Date();
+SimpleDateFormat dateFormat = new SimpleDateFormat(AjaxHelper.getAlepoDateTimeFormat());
+DelegateContext context = new DelegateContext();
+context.setOperationCode("restCreditLine");
+context.setValue("resetBy", "script");
+String dbDate = AjaxHelper.getDbDateFormat(dateFormat.format(date));
+query = query.replace("@APPLICATION_DATE@", dbDate);
+List<Object> listOfActiveCreditLine = CustomQueryLocalServiceUtil.queryResultSet(query, 100000);
+for(Object obj in listOfActiveCreditLine)
+{
+     String statementIndex= obj;
+     context.setValue("primaryKey", statementIndex);
+     DelegateHandler.getInstance().process(context);
+}
+</beanshell>
 
 [generateAnonymousOTP][This operation is used Authenticate PIN linked to deviceToken]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.otp.GenerateOTPProcessor@|@
@@ -2106,7 +2323,19 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberPr
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ApprovePaymentPendingProcessor@|@
 
 [TriggerUpdateSubscriberInMautic][This operation is to Trigger update subscriber in mautic scheduler]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|UpdateSubscriberInMautic|false|false
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.crm.subscriber.activity.service.facade.MauticSubscriberUpdateFacade;
+try
+{
+  MauticSubscriberUpdateFacade mauticSubscriberUpdateFacade =MauticSubscriberUpdateFacade.getInstance(500);
+    mauticSubscriberUpdateFacade.updateSubscribers();
+}
+catch (Exception e)
+{
+  logger.error(e.getMessage());
+}
+</beanshell>
 
 [updateSubscriberTags]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
@@ -2160,7 +2389,19 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"true","request":"","response":"policyindex:policyindex;pattern:pattern;uniquepasswordcount:uniquepasswordcount;validity:validity;validityunit:validityunit;lockout:lockout;retryattempts:retryattempts;lockoutduration:lockoutduration;lockoutdurationunit:lockoutdurationunit;notificationenabled:notificationenabled;notificationperiod:notificationperiod;notificationperiodunit:notificationperiodunit","query":"CUSTOMER.PASSWORD.POLICY.LIST","maxresultset":"5000","orderby":"ASC"}
 
 [TriggerNotificationPasswordExpiry][This operation is to Trigger Password Expiry Notification]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|PASSWORD_EXPIRY_NOTIFICATION|false|false
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.crm.subscriber.activity.processor.password.PasswordExpiryNotificationService;
+try
+{
+  PasswordExpiryNotificationService service = PasswordExpiryNotificationService.getInstance(500);
+  service.process();
+}
+catch (Exception e)
+{
+  logger.error(e.getMessage());
+}
+</beanshell>
 
 [sendPinExpiryNotification]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@passwordExpiryNotificationParam|PIN_EXPIRY_NOTIFICATION_EMAIL|false|false
@@ -2238,7 +2479,19 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.reseller.model.AirTimeReversalPolicy","generatePrimaryKey":"true","command":"add"}
 
 [TriggerRecurringGiftTransfer][This operation is to trigger Recurring gift transfer.]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|RECURRING_GIFT_TRANSFER_SCHEDULE|false|false
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.crm.subscriber.activity.processor.credittransfer.RecurringGiftTransferScheduler;
+try
+{
+  RecurringGiftTransferScheduler recurringGiftTransferScheduler = RecurringGiftTransferScheduler.getInstance(500);
+  recurringGiftTransferScheduler.executeRecurringGiftTransfer(1);
+}
+catch (Exception e)
+{
+  logger.error(e.getMessage());
+}
+</beanshell>
 
 [reverseAirtime]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@dispatchItemIndex
@@ -2256,10 +2509,35 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@s
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.RefillHistoryLogProcessor@|@
 
 [TriggerExecuteCMPolicy][This operation is to Trigger CM policies.]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|ExecuteCMPolicy|true|true
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.crm.provisioning.facade.ExternalAPIMethodCallFacade;
+try
+{
+  ExternalAPIMethodCallFacade methodCall = new ExternalAPIMethodCallFacade("CM");
+  methodCall.executeCMPolicy();
+}
+catch (Exception e)
+{
+  logger.error(e.getMessage());
+}
+</beanshell>
 
 [TriggerCMSubscriberImport][This operation is to Trigger CM Subscriber Import.]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|CM_SubscriberImport|true|true
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.crm.subscriber.activity.service.facade.GenerateDunningRecords;
+try
+{
+  GenerateDunningRecords generateDunningRecords =GenerateDunningRecords.getInstance();
+    generateDunningRecords.perFormExtraction("subscriberID|subscriberName|emailID|mobile|address|subscriberTags|invoiceID|overdueSince|invoiceDate|invoiceTotal|unpaidAmount|comments|subscriptionTags");
+  generateDunningRecords.setDunningStatus();
+}
+catch (Exception e)
+{
+  logger.error(e.getMessage());
+}
+</beanshell>
 
 [bulkModifyTickets]
 JavaProcessor@|@com.alepo.se.crm.tt.processor.BulkModifyTicketsProcessor@|@
@@ -2592,7 +2870,18 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.post.ListAllServicesOfSubscriberPostProcessor@|@
 
 [TriggerFreezeBatchScheduler]
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|FREEZE_BATCH|false|false
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.crm.subscriber.activity.processor.freeze.FreezeBatchProcessor;
+try
+{
+	FreezeBatchProcessor.getInstance().startFreezeBatch();
+}
+catch (Exception e)
+{
+	logger.error(e.getMessage());
+}
+</beanshell>
 
 [reindexEntity]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.SubscriberReIndexProcessor@|@
