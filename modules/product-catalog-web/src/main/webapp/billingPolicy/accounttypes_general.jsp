@@ -119,7 +119,7 @@ jQuery(document).ready(function() {
 						<label><alepo-core:message key="BILLING_THRESHOLD" /></label>
 					</alepo-core:div>
 					<alepo-core:div class="row">
-						<alepo-core:input type="text" name="billingThreshold" style="width: 90% !important;" maxlength="6" value="${accountType.billingThreshold}"></alepo-core:input>
+						<alepo-core:input type="text" name="billingThreshold" maxlength="6" value="${accountType.billingThreshold}"></alepo-core:input>
 					</alepo-core:div>
 				</alepo-core:div>
 				
@@ -143,7 +143,7 @@ jQuery(document).ready(function() {
 						<label><alepo-core:message key="DISCOUNT_POLICY" /></label>
 					</alepo-core:div>
 					<alepo-core:div class="row">
-					<alepo-core:div class="roleIdWrapper input-group" style="max-width: 90%;">
+					<alepo-core:div class="roleIdWrapper input-group mr-4 pr-4">
 							<select name="discountPolicyIndexes" multiple="multiple" id="discountPolicy" class="">
 								<%
 									String discountIndex = accountType.getDiscountPolicyIndexes();
