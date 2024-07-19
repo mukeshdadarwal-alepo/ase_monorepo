@@ -1783,4 +1783,22 @@
 	<changeSet author="mayur.jaware" id="17July2024:10:20:00_tag">
 	    <tagDatabase tag="12.3.0_17July2024:10:20:00" />
 	</changeSet>
+	<changeSet author='shubham.mahajan' id='19July2024_16:00:00'>
+        <comment>CRMUP-1993 : Inserted new query AFFILIATES_POPUP.LIST </comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('AFFILIATES_POPUP.LIST', 'SELECT AFFILIATES.AFFILIATEINDEX, AFFILIATES.AFFILIATENAME FROM AFFILIATES JOIN AFFILIATEHIERARCHY ON  AFFILIATES.AFFILIATEINDEX=AFFILIATEHIERARCHY.AFFILIATEINDEX WHERE 1=1', 'ALL', 'Query to retrieve affiliates');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM sqlquery WHERE QUERYID = 'AFFILIATES_POPUP.LIST';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='19July2024_16:00:00_tag'>
+        <tagDatabase tag='12.3.0_19July2024_16:00:00' />
+    </changeSet>
 </databaseChangeLog>
