@@ -30,6 +30,19 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The AutoTopUpProcessor class is responsible for managing the automatic top-up of
+ * subscribers' accounts.
+ *
+ * This class includes methods to update the next auto top-up date, send notifications
+ * upon top-up success or failure, and perform the auto top-up action based on certain
+ * conditions. It ensures that subscribers' accounts are automatically recharged according
+ * to their preferences and settings.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class AutoTopUpProcessor
 {
 
@@ -38,6 +51,16 @@ public class AutoTopUpProcessor
     private final String AUTOTOPUSER = "autotopupusers.list";
 
 
+    /**
+     * Retrieves the singleton instance of the AutoTopUpProcessor class. This method
+     * ensures that only one instance of the AutoTopUpProcessor is created and used
+     * throughout the application.
+     *
+     * @return The singleton instance of the AutoTopUpProcessor.
+     * @throws Exception if there is an error creating the instance.
+     *
+     * @AIGeneratedComment.
+     */
     public static AutoTopUpProcessor getInstance() throws Exception
     {
         if (autoTopUpProcessor == null)
@@ -47,19 +70,19 @@ public class AutoTopUpProcessor
 
 
     /**
-     * @param noOfDaysBeforeAutoTopUpDate
+     * Initiates the auto top-up process for subscribers who are due for top-up within the
+     * specified number of days. This method scans through all subscribers and triggers
+     * the top-up for those whose next top-up date falls within the given time frame.
+     *
+     * @param noOfDaysBeforeAutoTopUpDate The number of days before the actual auto top-up
+     *            date to start processing.
+     *
+     * @AIGeneratedComment.
      */
     public void autoTopUp(int noOfDaysBeforeAutoTopUpDate)
     {
         Long daysBeforeAutoTopUpDate = Long.valueOf(noOfDaysBeforeAutoTopUpDate);
         Date toDayDate = new Date();
-        /*
-         * LocalDateTime localDateTime = LocalDateTime.ofInstant(toDayDate.toInstant(),
-         * ZoneId.systemDefault()).minusDays(daysBeforeAutoTopUpDate); SimpleDateFormat
-         * sdf = new SimpleDateFormat("YYYY-MM-dd"); String
-         * autotopupDate=sdf.format(Date.from(localDateTime.atZone(ZoneId.systemDefault())
-         * .toInstant()));
-         */
         Calendar calender = Calendar.getInstance();
         calender.setTime(toDayDate);
         String calenderdate = calender.get(Calendar.YEAR) + "-" + (calender.get(Calendar.MONTH) + 1) + "-" + calender.get(Calendar.DAY_OF_MONTH);
@@ -91,19 +114,19 @@ public class AutoTopUpProcessor
         catch (Exception e)
         {
             logger_.info("Error : " + e.getStackTrace());
-            e.printStackTrace();
+            logger_.error("Error occurred: " + e.getMessage());
         }
     }
 
 
     /**
-     * Update The subscriber Information
-     * 
-     * @param subscriber
-     * @throws NumberFormatException
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * Updates the subscriber's next auto top-up date in the system. This method
+     * calculates the next auto top-up date based on the subscriber's current settings and
+     * updates the subscriber record.
+     *
+     * @param subscriber The subscriber whose next auto top-up date is to be updated.
+     *
+     * @AIGeneratedComment.
      */
     private void updateSubscriberNextAutoTopUpDate(Subscriber subscriber)
             throws NumberFormatException, PortalException, SystemException, AlepoRollBackException
@@ -125,11 +148,19 @@ public class AutoTopUpProcessor
 
 
     /**
-     * @param subscriber
-     * @return purchase a service and return DelegateResponse
-     * @throws NoSuchServiceOptionsException
-     * @throws PortalException
-     * @throws SystemException
+     * Processes the purchase of a service for a given subscriber. This method involves
+     * updating subscriber records and performing necessary actions to activate the
+     * service.
+     *
+     * @param subscriber The subscriber for whom the service is to be purchased.
+     * @throws NoSuchServiceOptionsException if the service options are not available or
+     *             invalid.
+     * @throws PortalException if there is a portal-specific exception during the purchase
+     *             process.
+     * @throws SystemException if there is a system-level exception during the purchase
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     private void purchaseService(Subscriber subscriber) throws NoSuchServiceOptionsException, PortalException, SystemException
     {
@@ -154,9 +185,18 @@ public class AutoTopUpProcessor
 
 
     /**
-     * @param subscriberIndex
-     * @throws PortalException
-     * @throws SystemException
+     * Sends a notification to the subscriber indicating the failure of an auto top-up
+     * operation. This method identifies the subscriber based on the subscriberIndex and
+     * sends a failure notification message.
+     *
+     * @param subscriberIndex The index of the subscriber to whom the failure notification
+     *            will be sent.
+     * @throws PortalException if there is a portal-specific exception during notification
+     *             sending.
+     * @throws SystemException if there is a system-level exception during notification
+     *             sending.
+     *
+     * @AIGeneratedComment.
      */
     private void sendAutoTopUpFailureNotification(Long subscriberIndex) throws PortalException, SystemException
     {
@@ -181,9 +221,17 @@ public class AutoTopUpProcessor
 
 
     /**
-     * @param subscriber
-     * @throws PortalException
-     * @throws SystemException
+     * Sends a notification to the subscriber indicating the success of an auto top-up
+     * operation. This method constructs and sends a notification message to the provided
+     * subscriber's contact details.
+     *
+     * @param subscriber The subscriber to whom the success notification will be sent.
+     * @throws PortalException if there is a portal-specific exception during notification
+     *             sending.
+     * @throws SystemException if there is a system-level exception during notification
+     *             sending.
+     *
+     * @AIGeneratedComment.
      */
     private void sendAutoTopUpSuccessNotification(Subscriber subscriber) throws PortalException, SystemException
     {
@@ -203,10 +251,19 @@ public class AutoTopUpProcessor
 
 
     /**
-     * @param date NextUpcomingTopupDate
-     * @param frequencyValue ex. Weekly = 1, Monthly = 2, Bi_Monthly = 3, Quarterly = 4;
-     * @param dayOfMonthFreq day of month
-     * @return
+     * Updates the next auto top-up date based on the provided date, frequency value, and
+     * day of the month frequency. This method calculates the next date for auto top-up to
+     * occur by adding the frequency value to the current date or setting it to a specific
+     * day of the month based on the dayOfMonthFreq parameter.
+     *
+     * @param date The current date from which to calculate the next auto top-up date.
+     * @param frequencyValue The number of days to add to the current date for the next
+     *            auto top-up.
+     * @param dayOfMonthFreq The day of the month to set as the next auto top-up date if
+     *            applicable.
+     * @return The calculated next auto top-up date.
+     *
+     * @AIGeneratedComment.
      */
     private static Date updateTheNextAutoTopUpDate(Date date, int frequencyValue, int dayOfMonthFreq)
     {

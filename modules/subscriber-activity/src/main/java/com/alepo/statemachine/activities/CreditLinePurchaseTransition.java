@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.statemachine.activities;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -18,22 +15,34 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class CreditLinePurchaseTransition is used to perform the purchase creditLine a subscriber.
+ * The CreditLinePurchaseTransition class implements the logic for handling the transition
+ * actions related to credit line purchases by subscribers. It encapsulates the state
+ * transition logic specific to credit line purchase events and states.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class CreditLinePurchaseTransition implements TransitionAction<Subscriber, SubscriberState, SubscriberEvents>
 {
 
-    /** The logger_. */
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.stateful.TransitionAction#process(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object,
-     * com.alepo.stateful.context.StateFullContext)
+    /**
+     * Processes the state transition for a subscriber's credit line purchase. This method
+     * handles the logic required to transition a subscriber from one state to another in
+     * response to a given event within the provided context.
+     *
+     * @param sourceSubscriber The subscriber undergoing the transition.
+     * @param sourceState The current state of the subscriber.
+     * @param targetState The intended target state after the transition.
+     * @param event The event triggering the transition.
+     * @param context The context in which the transition occurs.
+     * @throws Exception if any error occurs during the processing of the transition.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void process(Subscriber sourceSubscriber, SubscriberState sourceState, SubscriberState targetState, SubscriberEvents event,
@@ -58,9 +67,11 @@ public class CreditLinePurchaseTransition implements TransitionAction<Subscriber
 
 
     /**
-     * Returns the single instance of CreditLine Purchase subscriber transition.
+     * Retrieves the singleton instance of the CreditLinePurchaseTransition class.
      *
-     * @return single instance of CreditLinePurchaseTransition
+     * @return The singleton instance of the CreditLinePurchaseTransition.
+     *
+     * @AIGeneratedComment.
      */
     public static TransitionAction<Subscriber, SubscriberState, SubscriberEvents> getInstance()
     {

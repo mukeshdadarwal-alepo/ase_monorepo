@@ -16,16 +16,51 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
+/**
+ * Handles processing of subscriber bank refill requests.
+ *
+ * This class extends RequestProcessorAbstract to implement the specific logic required
+ * for processing refill operations on a subscriber's bank. It is responsible for
+ * validating the request, updating the subscriber's balance, and ensuring that all
+ * business rules and constraints are respected during the refill process.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class RefillSubscriberBankProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructs a new RefillSubscriberBankProcessor instance.
+     *
+     * This constructor initializes the processor for handling refill operations for
+     * subscriber's bank. It may throw a custom exception if an error occurs during the
+     * initialization process.
+     *
+     * @throws AlepoCustomException If there is an error during processor initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public RefillSubscriberBankProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and returns a response.
+     *
+     * This method is intended to handle the business logic associated with a delegate
+     * request. It takes a context object that holds request-specific information and
+     * utilizes it to perform operations and generate a response.
+     *
+     * @param ctx The context of the delegate request containing necessary data.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -36,7 +71,7 @@ public class RefillSubscriberBankProcessor extends RequestProcessorAbstract
             RefillFacade refillFacade = new RefillFacade();
             RefillBank refillBank = new RefillBank();
             refillBank = refillFacade.validateBankRefill(ctx, refillBank);
-            long bankInstanceIndex = ServiceBankFacade.getInstance().refillSubsciberBank(refillBank,ctx);
+            long bankInstanceIndex = ServiceBankFacade.getInstance().refillSubsciberBank(refillBank, ctx);
             response.setValue("BankInstanceIndex", bankInstanceIndex);
         }
         catch (NoSuchBankTypesException nex)
@@ -64,7 +99,7 @@ public class RefillSubscriberBankProcessor extends RequestProcessorAbstract
         {
             logger_.error(e);
             response.setStatus(e);
-        }       
+        }
         return response;
     }
 }

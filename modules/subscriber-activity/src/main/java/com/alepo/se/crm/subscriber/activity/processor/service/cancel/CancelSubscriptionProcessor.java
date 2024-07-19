@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service.cancel;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -14,30 +11,37 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.List;
 
+import org.osgi.service.component.annotations.Component;
 
-// TODO: Auto-generated Javadoc
+
 /**
- * The class CancelSubscriptionProcessor is used to cancel the services associated with a
- * subscription of the subscriber. If the Subscription Type is not configured in the
- * ConfigKey SubscriptionTagsForActivationWorkFlow then it will cancel the service real
- * time on SE , otherwise the request will be forwarded to external system like OMS
- * through provisioning.
+ * The CancelSubscriptionProcessor class is responsible for handling the cancellation of
+ * subscriptions. It extends RequestProcessorAbstract to inherit the processing framework
+ * and implements the necessary logic to cancel a subscription within the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class CancelSubscriptionProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new cancel service processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for CancelSubscriptionProcessor. It initializes the processor and
+     * throws an exception if the initialization fails due to system-specific constraints
+     * or configurations.
+     *
+     * @throws AlepoCustomException If there is an error during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
      */
     public CancelSubscriptionProcessor() throws AlepoCustomException
     {
@@ -45,12 +49,15 @@ public class CancelSubscriptionProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response. This method is intended to
+     * be overridden by subclasses to implement custom business logic specific to the
+     * request.
+     *
+     * @param ctx The context of the delegate request, containing necessary data.
+     * @return The response resulting from processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -61,7 +68,7 @@ public class CancelSubscriptionProcessor extends RequestProcessorAbstract
         {
             String subscriptionType = ctx.getStringValue("subscriptionType");
             long subscriptionIdentifierIndex = GetterUtil.getLong(ctx.getStringValue("subscriptionIdentifierIndex"));
-            if (servicefacade.isExternalActivationRequired(subscriptionType) && ctx.isInternal())
+            if (servicefacade.isExternalCancellationRequired(subscriptionType) && ctx.isInternal())
             {
                 List<ServicesTransactions> servicesTransactionList = ServicesTransactionsLocalServiceUtil
                         .getServiceTransactionsBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, ServiceState.ACTIVE.getIntValue());

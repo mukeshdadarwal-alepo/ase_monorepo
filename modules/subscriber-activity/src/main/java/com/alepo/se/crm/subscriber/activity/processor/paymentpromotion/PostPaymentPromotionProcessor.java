@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.paymentpromotion;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -42,8 +39,15 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * @author alepo
+ * Handles the processing of post-payment promotions.
  *
+ * This class extends RequestProcessorAbstract to implement the specific logic for
+ * applying promotions after a payment has been made. It deals with various types of
+ * promotions such as cashback and reward points.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
@@ -54,9 +58,13 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * Constructor for PostPaymentPromotionProcessor. Initializes the processor for
+     * handling post-payment promotions. It may perform necessary setup and checks
+     * required before processing promotions.
+     *
+     * @throws AlepoCustomException If there is an error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public PostPaymentPromotionProcessor() throws AlepoCustomException
     {
@@ -64,12 +72,16 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a promotion request for post-payment transactions. This method
+     * orchestrates the overall promotion application process, which may include cashback,
+     * reward points, or other incentives.
+     *
+     * @param ctx The delegate context containing all necessary data to process the
+     *            promotion.
+     * @return A DelegateResponse indicating the outcome of the promotion processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -136,13 +148,16 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param ctx
-     * @param json
-     * @return
-     * @throws NumberFormatException
-     * @throws SystemException
-     * @throws NoSuchOperationsEventException
-     * @throws AlepoRollBackException
+     * Processes reward points for the user based on the promotion details in the
+     * JSONObject. This method calculates the reward points to be granted and updates the
+     * user's points balance accordingly.
+     *
+     * @param ctx The delegate context with user and transaction context.
+     * @param json The JSONObject detailing the promotion rules for reward points.
+     * @return A DelegateResponse indicating the success or failure of the reward points
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse processRewardPoints(DelegateContext ctx, JSONObject json)
             throws NumberFormatException, NoSuchOperationsEventException, SystemException, AlepoRollBackException
@@ -179,13 +194,14 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param ctx
-     * @param json
-     * @throws AlepoCustomException
-     * @throws NumberFormatException
-     * @throws AlepoRollBackException
-     * @throws PortalException
-     * @throws SystemException
+     * Processes cashback based on the promotion details provided in the JSONObject. This
+     * method calculates the cashback amount and applies it to the user's account as
+     * specified in the promotion rules.
+     *
+     * @param ctx The delegate context containing user and transaction information.
+     * @param json The JSONObject containing the promotion details for cashback.
+     *
+     * @AIGeneratedComment.
      */
     private void processCashback(DelegateContext ctx, JSONObject json)
             throws AlepoCustomException, NumberFormatException, AlepoRollBackException, PortalException, SystemException
@@ -234,14 +250,14 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param ctx
-     * @param ppHelper
-     * @param paymentMethod
-     * @return
-     * @throws NoSuchPaymentPromotionPolicyException
-     * @throws SystemException
-     * @throws PortalException
-     * @throws AlepoRollBackException
+     * Retrieves the promotion details as a JSONObject from the provided DelegateContext.
+     * The method extracts promotion information relevant to the current context for
+     * further processing.
+     *
+     * @param ctx The delegate context containing the promotion and other related data.
+     * @return A JSONObject representing the promotion details extracted from the context.
+     *
+     * @AIGeneratedComment.
      */
     private JSONObject getPromotionJSON(DelegateContext ctx)
             throws NoSuchPaymentPromotionPolicyException, SystemException, PortalException, AlepoRollBackException

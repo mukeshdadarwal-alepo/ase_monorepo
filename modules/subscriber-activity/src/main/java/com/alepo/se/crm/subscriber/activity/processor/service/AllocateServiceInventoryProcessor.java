@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -16,33 +13,46 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class UpdateServiceProcessor is used to update the single or multiple services of a
- * subscriber.
+ * Handles the allocation of service inventory as part of request processing.
+ *
+ * This class extends RequestProcessorAbstract to provide specific implementations for
+ * allocating resources in service inventory. It is responsible for managing the workflow
+ * of service allocation requests and ensuring that inventory is allocated as per the
+ * business rules defined.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AllocateServiceInventoryProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new updated service processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructs an AllocateServiceInventoryProcessor instance. It initializes the
+     * processor with necessary configurations and handles any custom exceptions that may
+     * arise during initialization.
+     *
+     * @throws AlepoCustomException if an error occurs during processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public AllocateServiceInventoryProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming service request using the provided context. It is
+     * responsible for handling the request logic and returning the appropriate delegate
+     * response.
+     *
+     * @param ctx The context of the request containing necessary information.
+     * @return The response resulting from processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

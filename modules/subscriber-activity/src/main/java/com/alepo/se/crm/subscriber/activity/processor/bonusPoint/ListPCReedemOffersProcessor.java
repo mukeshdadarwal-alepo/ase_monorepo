@@ -12,6 +12,7 @@ import com.alepo.se.crm.subscriber.activity.processor.voucher.ListPCOfferProcess
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
@@ -20,24 +21,54 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONObject;
+
+import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class ListPCReedemOffersProcessor lists redemption offers of product catalogue and converts the offer cost to equivalent reward points.
- *   
+ * Represents a processor for handling the redemption of offers in a PC (Personal
+ * Computer) environment.
+ *
+ * This class extends the functionality of the ListPCOfferProcessor to specifically cater
+ * to offer redemption scenarios.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
+@Component(service = RequestProcessorAbstract.class)
 public class ListPCReedemOffersProcessor extends ListPCOfferProcessor
 {
 
+    /**
+     * Constructs a new ListPCReedemOffersProcessor with the specified configuration
+     * parameter.
+     *
+     * @param configurationParam The configuration parameter used to initialize the
+     *            processor.
+     * @throws AlepoCustomException If there is an error during the construction of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public ListPCReedemOffersProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam);
     }
 
 
+    /**
+     * Processes a delegate request using the provided context.
+     *
+     * @param ctx The context containing information and parameters needed to process the
+     *            request.
+     * @return A DelegateResponse object containing the result of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -75,18 +106,18 @@ public class ListPCReedemOffersProcessor extends ListPCOfferProcessor
 
 
     /**
-     * Fetches the offer, validates and converts the price in point as per the reward policy.
-     * 
-     * @param subscriber
-     * @param operation
-     * @return
-     * @throws AlepoCustomException
-     * @throws SystemException
-     * @throws AlepoRollBackException
-     * @throws JSONException
+     * Validates the offer price and converts it into points for the given subscriber and
+     * operation.
+     *
+     * @param subscriber The subscriber object containing the subscriber details.
+     * @param operation The operation to be performed that requires price validation and
+     *            conversion.
+     * @return A JSON array with the validated and converted offer prices.
+     *
+     * @AIGeneratedComment.
      */
-    public JSONArray validateAndConvertOfferPriceInPoint(Subscriber subscriber, String operation) throws AlepoCustomException, SystemException,
-            AlepoRollBackException, JSONException
+    public JSONArray validateAndConvertOfferPriceInPoint(Subscriber subscriber, String operation)
+            throws AlepoCustomException, SystemException, AlepoRollBackException, JSONException
     {
         ListOfferFacade facade = new ListOfferFacade(operation);
         JSONArray jsonArray = facade.listDataPassOffer(getConfigurationParamName());
@@ -103,12 +134,17 @@ public class ListPCReedemOffersProcessor extends ListPCOfferProcessor
 
 
     /**
-     * Converts JSON array into row map.
-     * 
-     * @param jsonArray
-     * @return
-     * @throws JSONException
-     * @throws SystemException 
+     * Creates a list of maps, each representing a row of data, from a JSON array.
+     *
+     * @param jsonArray The JSON array containing the data to be mapped.
+     * @param planIndex The index of the plan used to filter the data.
+     * @param tagsKeys A string containing keys used for tagging the data.
+     * @return A list of maps where each map represents a row of data.
+     * @throws JSONException If there is an error parsing the JSON array.
+     * @throws SystemException If there is a system-level error during the mapping
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     private List<Map<String, String>> createRowMap(JSONArray jsonArray, long planIndex, String tagsKeys) throws JSONException, SystemException
     {
@@ -155,9 +191,23 @@ public class ListPCReedemOffersProcessor extends ListPCOfferProcessor
         logger_.debug(mapObj.size() + " Redeem offers found!");
         return mapObj;
     }
-    
-    private List<Map<String, String>> addOfferToParameterMap(List<Map<String, String>> mapObj, Map<String, String> parameterMap, JSONObject jsonObject)
-            throws JSONException
+
+
+    /**
+     * Adds offer details from a JSON object to a parameter map and appends it to a list
+     * of maps.
+     *
+     * @param mapObj The list of maps to which the offer details will be added.
+     * @param parameterMap The map containing the parameters to be updated with offer
+     *            details.
+     * @param jsonObject The JSON object containing offer details.
+     * @return The updated list of maps with the offer details added.
+     * @throws JSONException If there is an error parsing the JSON object.
+     *
+     * @AIGeneratedComment.
+     */
+    private List<Map<String, String>> addOfferToParameterMap(List<Map<String, String>> mapObj, Map<String, String> parameterMap,
+            JSONObject jsonObject) throws JSONException
     {
         parameterMap.put("offerId", jsonObject.getString("id"));
         parameterMap.put("name", jsonObject.getString("name"));
@@ -167,40 +217,49 @@ public class ListPCReedemOffersProcessor extends ListPCOfferProcessor
         mapObj.add(parameterMap);
         return mapObj;
     }
-    
+
+
+    /**
+     * Retrieves a tokenized string representing the subscriber's plans based on the
+     * provided index.
+     *
+     * @param planIndex The index of the plan for which tokens are to be retrieved.
+     * @return A string containing the tokens related to the subscriber's plans.
+     *
+     * @AIGeneratedComment.
+     */
     private String getSubscriberPlansTokens(long planIndex)
     {
         String planTag = "";
         try
         {
             List<TagsAndTokens> tagsList = TagsAndTokensLocalServiceUtil.getTagsAndTokensListByPlan(planIndex);
-            
-            if(tagsList.size() > 0){
+            if (tagsList.size() > 0)
+            {
                 planTag = tagsList.toString();
             }
         }
         catch (NoSuchTagsAndTokensException e)
         {
-            e.printStackTrace();
+            logger_.warn("No such tags and tokens exist with given info: " + e.getMessage());
         }
         catch (SystemException e)
         {
-            e.printStackTrace();
+            logger_.error("Error occurred: " + e.getMessage());
         }
         return planTag;
     }
 
 
     /**
-     * Creates the parameter map.
-     * 
-     * @return the map
+     * Creates a map of parameters for further processing.
+     *
+     * @return A new instance of a map with string keys and values.
+     *
+     * @AIGeneratedComment.
      */
     private Map<String, String> createParameterMap()
     {
         return new HashMap<String, String>();
     }
-
-
-    
 }

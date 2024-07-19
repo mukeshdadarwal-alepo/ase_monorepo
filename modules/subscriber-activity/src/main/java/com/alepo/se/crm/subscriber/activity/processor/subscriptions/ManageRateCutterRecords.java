@@ -11,9 +11,14 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
- * @author hussain.rana
+ * The ManageRateCutterRecords class extends the functionality of RequestProcessorAbstract
+ * to provide specific implementations for managing rate cutter records. It contains
+ * methods to process requests, handle business logic, and interact with other components
+ * related to rate cutter management.
  *
- *         This processor is responsible to add/delete rateCutter records if addsubscription/deletesubscription/cancelservice is invoked
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ManageRateCutterRecords extends RequestProcessorAbstract
@@ -22,16 +27,31 @@ public class ManageRateCutterRecords extends RequestProcessorAbstract
     ManageRateCutterRecordsUtil rateCutterUtil;
 
 
+    /**
+     * Constructor for ManageRateCutterRecords. It initializes the instance and might
+     * throw an AlepoCustomException if an error occurs during the initialization process.
+     *
+     * @throws AlepoCustomException if initialization fails due to custom business logic
+     *             conditions.
+     *
+     * @AIGeneratedComment.
+     */
     public ManageRateCutterRecords() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request based on the provided DelegateContext. It
+     * encapsulates the business logic specific to the request handling and is intended to
+     * be overridden by subclasses that implement the actual processing logic.
+     *
+     * @param ctx The context of the delegate request containing necessary data for
+     *            processing.
+     * @return The response resulting from the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

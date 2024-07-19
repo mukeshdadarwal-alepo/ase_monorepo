@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -17,31 +14,46 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
- * The class AllocateSingleServiceInventoryProcessor is used to update the single services of a
- * subscriber.
+ * Represents a processor specifically designed for allocating inventory for a single
+ * service. This class extends RequestProcessorAbstract to inherit the processing
+ * capabilities and provides additional logic to handle single service inventory
+ * allocation requests.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AllocateSingleServiceInventoryProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new updated service processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructs a new AllocateSingleServiceInventoryProcessor. Initializes the
+     * processor, setting up any necessary state or resources required. This may involve
+     * establishing connections with other systems or preparing the processor to handle
+     * requests.
+     *
+     * @throws AlepoCustomException if there is an issue during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public AllocateSingleServiceInventoryProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a delegate request within a given context and returns a response. This
+     * method is responsible for the core business logic associated with processing the
+     * request. It is designed to be overridden by subclasses to provide specific
+     * implementation details.
+     *
+     * @param ctx The context of the delegate request.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

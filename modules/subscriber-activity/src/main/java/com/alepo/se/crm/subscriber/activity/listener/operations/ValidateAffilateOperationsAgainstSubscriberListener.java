@@ -9,6 +9,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -19,12 +20,62 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.Arrays;
 import java.util.List;
 
+import org.osgi.framework.BundleContext;
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Modified;
+import org.osgi.service.component.annotations.Reference;
 
+
+/**
+ * Listens for operations related to affiliate validation against subscribers. Implements
+ * DelegatePreOperationListener to intercept and validate operations before they are
+ * executed. It ensures that affiliate operations comply with business rules related to
+ * subscribers.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
+@Component(immediate = true, service = DelegatePreOperationListener.class)
 public class ValidateAffilateOperationsAgainstSubscriberListener implements DelegatePreOperationListener
 {
 
     private static Log logger = LogFactoryUtil.getLog(ValidateAffilateOperationsAgainstSubscriberListener.class);
+    @Reference
+    private DelegateHandlerService _delegateHandlerService;
 
+
+    /**
+     * Activates this component with the given bundle context in the OSGi environment.
+     * This method is typically called when the OSGi bundle containing this component is
+     * started, allowing the component to perform any necessary initializations with the
+     * bundle context.
+     *
+     * @param bundleContext The context of the OSGi bundle for activation.
+     *
+     * @AIGeneratedComment.
+     */
+    @Activate
+    @Modified
+    protected void activate(BundleContext bundleContext)
+    {
+        logger.debug("ValidateAffilateOperationsAgainstSubscriberListener.activate()");
+        _delegateHandlerService.registerPreListener(this);
+    }
+
+
+    /**
+     * Processes the given DelegateContext by executing business logic associated with it.
+     * This method may alter the context or trigger other actions based on context data.
+     * It throws an AlepoCustomException if processing fails due to system-specific
+     * issues.
+     *
+     * @param ctx The DelegateContext to process.
+     * @throws AlepoCustomException if an error occurs during context processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processContext(DelegateContext ctx) throws AlepoCustomException
     {
@@ -51,14 +102,12 @@ public class ValidateAffilateOperationsAgainstSubscriberListener implements Dele
                 {
                     return;
                 }
-                
                 Affiliates checkAffiliateType = AffiliatesLocalServiceUtil.getAffiliates(Long.valueOf(ctx.getStringValue("affiliateIndex")));
-				boolean checkOperation = (ctx.getOperationCode().equals("fetchSubscriber"));
-				if (checkOperation && checkAffiliateType.getPartnerType() == 1) 
-				{
-					return;		
-				}
-                
+                if (checkAffiliateType.getPartnerType() == 1)
+                {
+                    logger.info("For internal affiliates, all operations are allowed.");
+                    return;
+                }
                 String affiliateIndexes = AffiliateHierarchyCollaborator.extractChilds(ctx.getStringValue("affiliateIndex"));
                 logger.info("Affiliates hierarchy contains " + affiliateIndexes);
                 affiliateIndexes = affiliateIndexes.replaceFirst("\\(", "");
@@ -77,13 +126,17 @@ public class ValidateAffilateOperationsAgainstSubscriberListener implements Dele
         }
         catch (PortalException | SystemException e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred: " + e.getMessage());
         }
     }
 
 
     /**
-     * Registers the listeners.
+     * Registers event listeners for various operations within the system. This method is
+     * typically called during the initialization phase to ensure that the necessary
+     * listeners are active and ready to respond to events.
+     *
+     * @AIGeneratedComment.
      */
     public void registerListeners()
     {

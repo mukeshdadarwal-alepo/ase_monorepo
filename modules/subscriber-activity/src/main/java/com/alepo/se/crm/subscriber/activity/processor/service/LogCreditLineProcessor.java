@@ -14,6 +14,8 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -22,43 +24,84 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
+import org.osgi.service.component.annotations.Component;
 
+
+/**
+ * The LogCreditLineProcessor class extends the GenericEntityProcessor to provide specific
+ * processing logic for credit line entities.
+ *
+ * It is designed to handle the business logic associated with credit line transactions
+ * such as logging, validation, and applying business rules. This class may be used in
+ * financial systems where credit line management is required.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
+@Component(service = RequestProcessorAbstract.class)
 public class LogCreditLineProcessor extends GenericEntityProcessor
 {
 
+    /**
+     * Constructs a new LogCreditLineProcessor with the specified configuration parameter.
+     * This constructor initializes the processor with a configuration parameter that
+     * dictates its behavior or setup. It may throw an AlepoCustomException if the
+     * initialization fails due to an invalid configuration or other issues.
+     *
+     * @param configurationParam The configuration parameter used to initialize the
+     *            processor.
+     * @throws AlepoCustomException If the initialization fails due to an invalid
+     *             configuration or other issues.
+     *
+     * @AIGeneratedComment.
+     */
     public LogCreditLineProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam);
     }
 
 
+    /**
+     * Processes the creation of a new entity within a given delegate context. This method
+     * is responsible for handling the business logic associated with the creation of a
+     * new entity. It takes in the delegate context and the class of the entity to be
+     * created, and it returns a response object encapsulating the result.
+     *
+     * @param ctx The delegate context in which the entity creation is processed.
+     * @param entity The class of the entity to be created.
+     * @return A response object containing the outcome of the entity creation process.
+     * @throws AlepoCustomException If any exception occurs during the processing of the
+     *             entity creation.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
     {
-        String bankName = "";
         boolean isPrepaid = false;
-        boolean IsAllowUpfrontRecoveryFlag = false;
+        boolean isAllowUpfrontRecoveryFlag = false;
         boolean isMainWalletBalance = false;
         double balance = 0;
         if (ctx.containsKey("bankName"))
         {
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-            bankName = GetterUtil.getString(String.valueOf(ctx.getValue("bankName")));
+            String bankName = GetterUtil.getString(String.valueOf(ctx.getValue("bankName")));
             try
             {
                 isPrepaid = subscriber.isPrepaid();
                 BankInstances bankInstance = BankInstancesLocalServiceUtil.getBankInstancesByBankTypeName(bankName, subscriber.getSubscriberIndex());
                 ctx.setValue("bankInstanceIndex", bankInstance.getBankInstanceIndex());
-                String allowUpfrontRecoveryFlag = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "RecoverCreditLine",
-                        "AllowUpfrontRecovery");
-                IsAllowUpfrontRecoveryFlag = GetterUtil.getBoolean(allowUpfrontRecoveryFlag, false);
-                
+                isAllowUpfrontRecoveryFlag = GetterUtil.getBoolean(
+                        SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "RecoverCreditLine", "AllowUpfrontRecovery"),
+                        false);
                 BankTypes banktype = BankTypesLocalServiceUtil.getBankTypes(bankInstance.getBankTypeIndex());
-           	 	if (bankInstance.getValidityDate().after(ContextHelperUtil.getContextDate())
-                        || (banktype.isWalletBank() && "UBP".equalsIgnoreCase(banktype.getCreditLimitTokenLabel())))
+                final String CREDIT_LIMIT_TOKEN_LABEL = "UBP";
+                if (bankInstance.getValidityDate().after(ContextHelperUtil.getContextDate())
+                        || (banktype.isWalletBank() && banktype.getCreditLimitTokenLabel().equalsIgnoreCase(CREDIT_LIMIT_TOKEN_LABEL)))
                 {
-                	isMainWalletBalance = true;
-                	balance = bankInstance.getBalance();
+                    isMainWalletBalance = true;
+                    balance = bankInstance.getBalance();
                 }
             }
             catch (SystemException | AlepoRollBackException e)
@@ -70,38 +113,34 @@ public class LogCreditLineProcessor extends GenericEntityProcessor
                 throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_PRINTMESSAGE, exception, exception.getMessage());
             }
         }
-        int isRecovery = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("RecoverCreditLine", "Recovery", "Message.properties"));
+        int isRecovery = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("RecoverCreditLine", "Recovery", "Message.properties"), 0);
         if (isRecovery == 0)
         {
             ctx.setValue("reset", true);
         }
-        if(!IsAllowUpfrontRecoveryFlag && isPrepaid)
+        if (!isAllowUpfrontRecoveryFlag && isPrepaid)
         {
-             logger_.info("feeRecovered will happen in next recharge : ");
-        	 ctx.setValue("feeRecovered", false);
-        	 ctx.setValue("chargeToRecover", ctx.getValue("charge"));
+            logger_.info("fee recovery will happen in next recharge");
+            ctx.setValue("feeRecovered", false);
+            ctx.setValue("chargeToRecover", ctx.getValue("charge"));
         }
-        else 
+        else
         {
-            logger_.info("feeRecovered already from subscriber : ");
-        	ctx.setValue("feeRecovered", true);
-        	ctx.setValue("chargeToRecover", 0);
+            logger_.info("fee is already recovered from subscriber");
+            ctx.setValue("feeRecovered", true);
+            ctx.setValue("chargeToRecover", 0);
         }
-		int seconds = GetterUtil.getInteger(ctx.getValue("validity").toString(), 0);
-		int diffDays = seconds / (24 * 3600); 
-		ctx.setValue("validity", diffDays + " Day(s)");
-		
-		if(isMainWalletBalance) 
-		{
-			if(ctx.containsKey("oldMainWalletBalance") && ctx.getValue("oldMainWalletBalance") != null) {
-				SortedMap<String, Object> originalAttributes = new TreeMap<String, Object>();
-           	 	originalAttributes.put("MAINWALLETBALANCE", ctx.getValue("oldMainWalletBalance"));
-           	 	ctx.setValue("originalAttributes", originalAttributes);
-		        ctx.setValue("MAINWALLETBALANCE", balance);
-			}
-			//double newBalance =  balance + GetterUtil.getDouble(ctx.getValue("creditLine").toString(), 0); 
-		}
-		
+        int seconds = GetterUtil.getInteger(ctx.getValue("validity", "0").toString(), 0);
+        int diffDays = seconds / (24 * 3600);
+        ctx.setValue("validity", diffDays + " Day(s)");
+        if (isMainWalletBalance && ctx.containsKey("oldMainWalletBalance") && ctx.getValue("oldMainWalletBalance") != null)
+        {
+            SortedMap<String, Object> originalAttributes = new TreeMap<String, Object>();
+            originalAttributes.put("MAINWALLETBALANCE", ctx.getValue("oldMainWalletBalance"));
+            ctx.setValue("originalAttributes", originalAttributes);
+            ctx.setValue("MAINWALLETBALANCE", balance);
+        }
+        ctx.setValue("transactionId", MDCHelper.get("RequestId"));
         return super.processCreate(ctx, entity);
     }
 }

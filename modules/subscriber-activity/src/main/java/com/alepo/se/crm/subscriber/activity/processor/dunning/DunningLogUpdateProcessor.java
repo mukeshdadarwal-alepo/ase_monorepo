@@ -20,6 +20,16 @@ import java.util.Date;
 import java.util.List;
 
 
+/**
+ * The DunningLogUpdateProcessor class is responsible for updating dunning logs.
+ *
+ * It extends the RequestProcessorAbstract class to process requests related to dunning
+ * log updates, providing specific business logic to handle these operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class DunningLogUpdateProcessor extends RequestProcessorAbstract
 {
@@ -27,6 +37,13 @@ public class DunningLogUpdateProcessor extends RequestProcessorAbstract
     private static Log _log = LogFactoryUtil.getLog(DunningLogUpdateProcessor.class);
 
 
+    /**
+     * Constructs a new DunningLogUpdateProcessor instance.
+     *
+     * @throws Exception if an error occurs during the initialization of the processor.
+     *
+     * @AIGeneratedComment.
+     */
     public DunningLogUpdateProcessor() throws Exception
     {
         super("", true);
@@ -34,6 +51,15 @@ public class DunningLogUpdateProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes a request using the provided delegate context and returns a response.
+     *
+     * @param ctx The delegate context containing request data and necessary context for
+     *            processing.
+     * @return A DelegateResponse object containing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -58,8 +84,8 @@ public class DunningLogUpdateProcessor extends RequestProcessorAbstract
         }
         try
         {
-            DynamicQuery query = DunningNotificationLogsLocalServiceUtil.dynamicQuery().add(
-                    PropertyFactoryUtil.forName("userIndex").eq(Integer.parseInt(userIndex)));
+            DynamicQuery query = DunningNotificationLogsLocalServiceUtil.dynamicQuery()
+                    .add(PropertyFactoryUtil.forName("userIndex").eq(Integer.parseInt(userIndex)));
             query.addOrder(PropertyFactoryUtil.forName("timeStamp").desc());
             List<Object> recordToUpdate = DunningNotificationLogsLocalServiceUtil.dynamicQuery(query);
             DunningNotificationLogs dunningLogObj = null;

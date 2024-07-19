@@ -17,12 +17,37 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The CopyParameterToTxnClone class is responsible for cloning parameters from one
+ * transaction to another. It provides functionality to copy parameters and set them in a
+ * new transaction object based on various conditions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class CopyParameterToTxnClone
 {
 
     private static final Log logger = LogFactoryUtil.getLog(CopyParameterToTxnClone.class);
 
 
+    /**
+     * Maps service parameters from the input data to the services transaction. It updates
+     * the transaction with values from the input map, considering service options, and
+     * subscriber details.
+     *
+     * @param servicesTransaction The services transaction to be updated with parameters.
+     * @param inputDataParam A map containing input data parameters.
+     * @param serviceOption The service options that may affect the mapping.
+     * @param subscriber The subscriber associated with the transaction.
+     * @param subscriberDetail Additional details about the subscriber.
+     * @throws SystemException If a system error occurs during the mapping process.
+     * @throws AlepoRollBackException If an error occurs that requires a transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
+     */
     public static void mapServiceParameter(ServicesTransactions servicesTransaction, Map<String, String> inputDataParam, ServiceOptions serviceOption,
             Subscriber subscriber, SubscriberDetail subscriberDetail) throws SystemException, AlepoRollBackException
     {
@@ -32,7 +57,7 @@ public class CopyParameterToTxnClone
         {
             if (inputDataParams == null)
             {
-            	inputDataParams = java.util.Collections.emptyMap();
+                inputDataParams = java.util.Collections.emptyMap();
             }
             for (Map.Entry<String, ServiceParameters> entry : serviceParamMap.entrySet())
             {
@@ -52,6 +77,16 @@ public class CopyParameterToTxnClone
     }
 
 
+    /**
+     * Sets the parameter value in a specific column of the ServicesTransactions object.
+     *
+     * @param inputData The data to be set as the parameter value.
+     * @param storeValueIn The name of the column where the value will be stored.
+     * @param servicesTransaction The ServicesTransactions object where the data is to be
+     *            set.
+     *
+     * @AIGeneratedComment.
+     */
     private static void setParameterValueInColumn(String inputData, String storeValueIn, ServicesTransactions servicesTransaction)
             throws AlepoRollBackException
     {

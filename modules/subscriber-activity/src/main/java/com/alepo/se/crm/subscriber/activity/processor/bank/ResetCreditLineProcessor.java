@@ -13,16 +13,44 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
+/**
+ * The ResetCreditLineProcessor class is responsible for resetting credit lines. It
+ * extends RequestProcessorAbstract to inherit common request processing capabilities.
+ * This class may include methods specific to the reset operation of credit lines within
+ * the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class ResetCreditLineProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for ResetCreditLineProcessor which initializes the processor. It may
+     * throw an AlepoCustomException if an error occurs during initialization.
+     *
+     * @throws AlepoCustomException if initialization fails.
+     *
+     * @AIGeneratedComment.
+     */
     public ResetCreditLineProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request within the given delegate context. This method is
+     * responsible for handling the business logic associated with the request and
+     * generating an appropriate response.
+     *
+     * @param ctx The delegate context containing request data and resources.
+     * @return The response resulting from the processing of the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -38,11 +66,10 @@ public class ResetCreditLineProcessor extends RequestProcessorAbstract
             }
             else
             {
-            	boolean skipResetCreditLine = GetterUtil.getBoolean((String) ctx.getValue("skipResetCreditLine"), false);
-            	logger_.info("request  skipResetCreditLine " + skipResetCreditLine);
-                ServiceBankFacade.getInstance().resetSubscriberBankCreditLine(Long.parseLong(statement), resetBy,skipResetCreditLine);
+                boolean skipResetCreditLine = GetterUtil.getBoolean((String) ctx.getValue("skipResetCreditLine"), false);
+                logger_.info("request  skipResetCreditLine " + skipResetCreditLine);
+                ServiceBankFacade.getInstance().resetSubscriberBankCreditLine(Long.parseLong(statement), resetBy, skipResetCreditLine);
             }
- 
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         }
         catch (PortalException e)

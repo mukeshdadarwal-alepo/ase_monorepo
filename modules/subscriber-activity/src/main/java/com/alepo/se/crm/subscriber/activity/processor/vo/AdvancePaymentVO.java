@@ -1,11 +1,13 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.vo;
 
 /**
- * @author alepo
+ * Represents an advanced payment value object that holds detailed information about a
+ * payment. It includes properties such as record number, billing cycle, prorate
+ * coefficient, period fee, discount, tax, and other relevant payment details.
  *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class AdvancePaymentVO
 {
@@ -20,6 +22,20 @@ public class AdvancePaymentVO
     private String paymentCurrency;
 
 
+    /**
+     * Constructs an AdvancePaymentVO object with detailed payment information.
+     *
+     * @param recordNo The record number of the payment.
+     * @param cycle The billing cycle number.
+     * @param prorateCoeff The prorate coefficient for partial payments.
+     * @param periodFee The fee for the specified period.
+     * @param discount The discount amount applied.
+     * @param tax The tax amount associated.
+     * @param discountPolicyIndex The index of the discount policy used.
+     * @param paymentCurrency The currency of the payment.
+     *
+     * @AIGeneratedComment.
+     */
     public AdvancePaymentVO(int recordNo, int cycle, double prorateCoeff, double periodFee, double discount, double tax, long discountPolicyIndex,
             String paymentCurrency)
     {
@@ -36,7 +52,11 @@ public class AdvancePaymentVO
 
 
     /**
-     * @return the recordNo
+     * Retrieves the record number of the payment.
+     *
+     * @return The record number as an integer.
+     *
+     * @AIGeneratedComment.
      */
     public int getRecordNo()
     {
@@ -45,7 +65,11 @@ public class AdvancePaymentVO
 
 
     /**
-     * @param recordNo the recordNo to set
+     * Sets the record number for the payment.
+     *
+     * @param recordNo The record number to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void setRecordNo(int recordNo)
     {
@@ -54,7 +78,11 @@ public class AdvancePaymentVO
 
 
     /**
-     * @return the cycle
+     * Retrieves the billing cycle number associated with the payment.
+     *
+     * @return The billing cycle number as an integer.
+     *
+     * @AIGeneratedComment.
      */
     public int getCycle()
     {
@@ -63,7 +91,11 @@ public class AdvancePaymentVO
 
 
     /**
-     * @return the prorateCoeff
+     * Retrieves the prorate coefficient used to calculate partial payment amounts.
+     *
+     * @return The prorate coefficient as a double value.
+     *
+     * @AIGeneratedComment.
      */
     public double getProrateCoeff()
     {
@@ -72,7 +104,11 @@ public class AdvancePaymentVO
 
 
     /**
-     * @return the periodFee
+     * Retrieves the fee for the specified period associated with the payment.
+     *
+     * @return The period fee as a double value.
+     *
+     * @AIGeneratedComment.
      */
     public double getPeriodFee()
     {
@@ -81,7 +117,11 @@ public class AdvancePaymentVO
 
 
     /**
-     * @return the discount
+     * Retrieves the discount amount applied to the payment.
+     *
+     * @return The discount amount as a double value.
+     *
+     * @AIGeneratedComment.
      */
     public double getDiscount()
     {
@@ -90,7 +130,11 @@ public class AdvancePaymentVO
 
 
     /**
-     * @return the tax
+     * Retrieves the tax amount associated with the payment.
+     *
+     * @return The tax amount as a double value.
+     *
+     * @AIGeneratedComment.
      */
     public double getTax()
     {
@@ -99,7 +143,12 @@ public class AdvancePaymentVO
 
 
     /**
-     * @param cycle the cycle to set
+     * Sets the billing cycle for the entity. This is used to determine the billing period
+     * and frequency.
+     *
+     * @param cycle The billing cycle number.
+     *
+     * @AIGeneratedComment.
      */
     public void setCycle(int cycle)
     {
@@ -108,7 +157,12 @@ public class AdvancePaymentVO
 
 
     /**
-     * @param prorateCoeff the prorateCoeff to set
+     * Sets the coefficient used for prorating charges for the entity. This coefficient
+     * determines how charges are adjusted based on the billing period.
+     *
+     * @param prorateCoeff The prorate coefficient as a double value.
+     *
+     * @AIGeneratedComment.
      */
     public void setProrateCoeff(double prorateCoeff)
     {
@@ -117,7 +171,11 @@ public class AdvancePaymentVO
 
 
     /**
-     * @param periodFee the periodFee to set
+     * Sets the fee for a specific period for the entity.
+     *
+     * @param periodFee The period fee as a double value.
+     *
+     * @AIGeneratedComment.
      */
     public void setPeriodFee(double periodFee)
     {
@@ -126,7 +184,11 @@ public class AdvancePaymentVO
 
 
     /**
-     * @param discount the discount to set
+     * Sets the discount amount to be applied to the entity.
+     *
+     * @param discount The discount amount as a double value.
+     *
+     * @AIGeneratedComment.
      */
     public void setDiscount(double discount)
     {
@@ -135,7 +197,11 @@ public class AdvancePaymentVO
 
 
     /**
-     * @param tax the tax to set
+     * Sets the tax rate to be applied to the entity.
+     *
+     * @param tax The tax rate as a double value.
+     *
+     * @AIGeneratedComment.
      */
     public void setTax(double tax)
     {
@@ -144,7 +210,11 @@ public class AdvancePaymentVO
 
 
     /**
-     * @return the discountPolicyIndex
+     * Retrieves the index of the discount policy currently applied to the entity.
+     *
+     * @return The index of the current discount policy.
+     *
+     * @AIGeneratedComment.
      */
     public long getDiscountPolicyIndex()
     {
@@ -153,7 +223,11 @@ public class AdvancePaymentVO
 
 
     /**
-     * @param discountPolicyIndex the discountPolicyIndex to set
+     * Sets the index of the discount policy applicable to the entity.
+     *
+     * @param discountPolicyIndex The discount policy index to be applied.
+     *
+     * @AIGeneratedComment.
      */
     public void setDiscountPolicyIndex(long discountPolicyIndex)
     {
@@ -162,7 +236,11 @@ public class AdvancePaymentVO
 
 
     /**
-     * @return the paymentCurrency
+     * Retrieves the currency code used for payment transactions.
+     *
+     * @return The currency code representing the payment currency.
+     *
+     * @AIGeneratedComment.
      */
     public String getPaymentCurrency()
     {
@@ -171,7 +249,11 @@ public class AdvancePaymentVO
 
 
     /**
-     * @param paymentCurrency the paymentCurrency to set
+     * Sets the currency used for payment transactions.
+     *
+     * @param paymentCurrency The currency code to be set for payment transactions.
+     *
+     * @AIGeneratedComment.
      */
     public void setPaymentCurrency(String paymentCurrency)
     {
@@ -179,8 +261,13 @@ public class AdvancePaymentVO
     }
 
 
-    /* (non-Javadoc)
-     * @see java.lang.Object#toString()
+    /**
+     * Generates a string representation of the object. This typically includes the
+     * object's state and attributes, formatted for easy reading and debugging.
+     *
+     * @return A string representation of the object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String toString()

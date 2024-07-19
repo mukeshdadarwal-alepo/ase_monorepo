@@ -13,6 +13,18 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
+/**
+ * The ValidateExistingGiftingPolicyProcessor class is responsible for validating the
+ * existing gifting policies.
+ *
+ * It extends RequestProcessorAbstract and provides functionality to ensure that gifting
+ * policies meet certain criteria before proceeding with credit transfers. This class is
+ * typically used in scenarios where policy validation is critical to the business logic.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateExistingGiftingPolicyProcessor extends RequestProcessorAbstract
 {
@@ -23,6 +35,17 @@ public class ValidateExistingGiftingPolicyProcessor extends RequestProcessorAbst
     private String operationCode = "";
 
 
+    /**
+     * Constructor for ValidateExistingGiftingPolicyProcessor that initializes with a
+     * configuration parameter. The configuration parameter is used to set up the
+     * processor with necessary settings.
+     *
+     * @param configurationParam The configuration parameter used to initialize the
+     *            processor.
+     * @throws Exception If there is an error during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public ValidateExistingGiftingPolicyProcessor(String configurationParam) throws Exception
     {
         // Initialize the RequestProcessor with a configuration parameter
@@ -31,10 +54,16 @@ public class ValidateExistingGiftingPolicyProcessor extends RequestProcessorAbst
 
 
     /**
-     * Process a request based on the provided DelegateContext.
+     * Processes the incoming request using the provided delegate context. This method
+     * serves as the core business logic handler for processing requests related to
+     * gifting policies.
      *
-     * @param delegateContext The context of the delegate request.
-     * @return The DelegateResponse object containing the result of the operation.
+     * @param delegateContext The delegate context containing request-specific
+     *            information.
+     * @return A DelegateResponse object encapsulating the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     protected DelegateResponse processRequest(DelegateContext delegateContext)
     {
@@ -70,11 +99,17 @@ public class ValidateExistingGiftingPolicyProcessor extends RequestProcessorAbst
 
 
     /**
-     * Retrieve an existing Gifting Policy based on gifter and giftee plans.
+     * Retrieves the existing gifting policy from the provided delegate context. This
+     * method looks up the policy by using context-specific information and is intended to
+     * be used internally.
      *
-     * @param delegateContext The context of the delegate request.
-     * @return The existing CreditTransferPolicy.
-     * @throws SystemException If a system error occurs.
+     * @param delegateContext The context of the delegate providing necessary information
+     *            for the lookup.
+     * @return The retrieved CreditTransferPolicy object representing the gifting policy.
+     * @throws SystemException If there is an issue retrieving the policy from the
+     *             context.
+     *
+     * @AIGeneratedComment.
      */
     private CreditTransferPolicy getExistingGiftingPolicy(DelegateContext delegateContext) throws SystemException
     {

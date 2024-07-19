@@ -12,6 +12,7 @@ import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -27,17 +28,28 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * This class is DMS Service facade which performs DMS action.
+ * The DunningFacade class provides an interface for managing dunning processes. It
+ * encapsulates the logic required to execute dunning actions on subscribers and ensures
+ * that all dunning operations are performed consistently and reliably.
+ *
+ * @AIGeneratedComment.
  * 
- * @author alepo
+ * @author jitendra.jaware
  */
 public class DunningFacade
 {
 
-    /** The logger. */
     private final Log logger = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Retrieves the singleton instance of the DunningFacade class. This method provides a
+     * global point of access to the DunningFacade object.
+     *
+     * @return The singleton instance of the DunningFacade.
+     *
+     * @AIGeneratedComment.
+     */
     public static DunningFacade getInstance()
     {
         return new DunningFacade();
@@ -45,12 +57,16 @@ public class DunningFacade
 
 
     /**
-     * Processes request coming from dms server.
-     * 
-     * @param ctx the ctx
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Processes the dunning actions for a given subscriber within a delegate context.
+     * This method is responsible for determining which actions to take based on the
+     * subscriber's status and the specified type.
+     *
+     * @param ctx The delegate context in which the dunning actions are processed.
+     * @param type The type of dunning action to be processed.
+     * @param subscriber The subscriber object representing the individual undergoing
+     *            dunning.
+     *
+     * @AIGeneratedComment.
      */
     public void processDunningActions(DelegateContext ctx, String type, Subscriber subscriber)
             throws SystemException, PortalException, AlepoRollBackException
@@ -66,12 +82,12 @@ public class DunningFacade
             logger.debug("type = " + type);
             return;
         }
-        if (ctx.getOperationCode().equalsIgnoreCase("suspendDunning"))
+        if (PipelineOperationsConstants.SUSPENDDUNNING.equalsIgnoreCase(ctx.getOperationCode()))
         {
             subscriber.setDunningActionStatus(DunningActionStatus.SUSPENDDUNNING.getIntValue());
             return;
         }
-        if (ctx.getOperationCode().equalsIgnoreCase("resumeDunning"))
+        if (PipelineOperationsConstants.RESUMEDUNNING.equalsIgnoreCase(ctx.getOperationCode()))
         {
             subscriber.setDunningActionStatus(DunningActionStatus.RESUMEDUNNING.getIntValue());
             return;
@@ -86,40 +102,41 @@ public class DunningFacade
                         GetterUtil.getString(String.valueOf(ctx.getValue("action"))));
                 if (type.equalsIgnoreCase("RemoveDunning"))
                 {
-                	// SER-4867:On performing post amount credit operation of the
-                    // entire due amount on a customer, the customer is moved out of
-                    // Dunning but account status remains 'DUNNING' on customer 360
-                    // page 
-                	// so don't activate subscriber when revokeSuspention pipeline operation
-                	// and for other operation like revokeAllSuspention and removeDunning activate subscriber 
-                    if (!ctx.getOperationCode().equalsIgnoreCase("revokeSuspention"))
+                    // SER-4867: On performing post amount credit operation of the entire
+                    // due amount for a customer, the customer is moved out of Dunning but
+                    // account status remains 'DUNNING' on customer 360 page, so don't
+                    // activate subscriber when revokeSuspention operation is invoked and
+                    // for other operation like revokeAllSuspention and removeDunning
+                    // activate the subscriber
+                    if (!PipelineOperationsConstants.REVOKESUSPENTION.equalsIgnoreCase(ctx.getOperationCode()))
                     {
-                    	subscriber.unsuspendSubscriber();
-                    }        
+                        subscriber.unsuspendSubscriber();
+                        SubscriberLocalServiceUtil.updateSubscriber(subscriber);
+                    }
                 }
-                if (ctx.getOperationCode().equalsIgnoreCase("removeDunning"))
+                if (PipelineOperationsConstants.REMOVEDUNNING.equalsIgnoreCase(ctx.getOperationCode()))
                 {
                     subscriber.setDunningActionStatus(DunningActionStatus.REMOVEDUNNING.getIntValue());
                 }
-                else if (ctx.getOperationCode().equalsIgnoreCase("revokeSuspendDunning"))
+                else if (PipelineOperationsConstants.REVOKESUSPENDDUNNING.equalsIgnoreCase(ctx.getOperationCode()))
                 {
                     subscriber.setDunningActionStatus(DunningActionStatus.REVOKESUSNPENDDUNNING.getIntValue());
                 }
-                else if (ctx.getOperationCode().equalsIgnoreCase("revokeDunning"))
+                else if (PipelineOperationsConstants.REVOKEDUNNING.equalsIgnoreCase(ctx.getOperationCode()))
                 {
                     subscriber.setDunningActionStatus(DunningActionStatus.REVOKEDUNNING.getIntValue());
                 }
             }
             else if (type.equalsIgnoreCase("serviceDeactivation"))
             {
-            	StringJoiner serviceName = new StringJoiner(",");
+                StringJoiner serviceName = new StringJoiner(",");
                 StringJoiner serviceOptionName = new StringJoiner(",");
-                long serviceTransactionIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("serviceTransactionIndex")),0);
-            	if(serviceTransactionIndex != 0) 
-            	{
-        			ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
-            		String dunningAction= GetterUtil.getString(String.valueOf(ctx.getValue("action")));
-        			if (dunningAction.equalsIgnoreCase("Incoming Barred"))
+                long serviceTransactionIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("serviceTransactionIndex")), 0);
+                if (serviceTransactionIndex != 0)
+                {
+                    ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+                    String dunningAction = GetterUtil.getString(String.valueOf(ctx.getValue("action")));
+                    if (dunningAction.equalsIgnoreCase("Incoming Barred"))
                     {
                         serviceTransaction.setInputData20("IncomingBarred");
                         logger.debug("serviceTransactionIndex: " + serviceTransaction.getServiceTransactionIndex());
@@ -135,26 +152,26 @@ public class DunningFacade
                     }
                     else
                     {
-                    	ServicesTransactionsLocalServiceUtil.suspendService(serviceTransaction, ctx.getDateStamp());
+                        ServicesTransactionsLocalServiceUtil.suspendService(serviceTransaction, ctx.getDateStamp());
                     }
-        			long ServiceIndex = serviceTransaction.getServiceIndex();
-                    Services services = null; // TODO : Create method " Services.getServices(ServiceIndex);
+                    long ServiceIndex = serviceTransaction.getServiceIndex();
+                    Services services = ServicesLocalServiceUtil.getServices(ServiceIndex);
                     serviceName.add(String.valueOf(services.getServiceName()));
                     long ServiceOptionIndex = serviceTransaction.getServiceOptionIndex();
                     ServiceOptions ServiceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(ServiceOptionIndex);
                     serviceOptionName.add(String.valueOf(ServiceOptions.getServiceOptionName()));
-            	}
-            	else 
-            	{
-            		ServicesTransactionsLocalServiceUtil.suspendSubscriberActionServices(subscriber,
-                            GetterUtil.getString(String.valueOf(ctx.getValue("action"))), ctx.getDateStamp(),serviceName,serviceOptionName);
-            	}
-            	ctx.setValue("serviceName", String.valueOf(serviceName));
+                }
+                else
+                {
+                    ServicesTransactionsLocalServiceUtil.suspendSubscriberActionServices(subscriber,
+                            GetterUtil.getString(String.valueOf(ctx.getValue("action"))), ctx.getDateStamp(), serviceName, serviceOptionName);
+                }
+                ctx.setValue("serviceName", String.valueOf(serviceName));
                 ctx.setValue("serviceOptionName", String.valueOf(serviceOptionName));
             }
             else
             {
-                dunningActions(subscriber, null, type, null, ctx.getDateStamp(),0,ctx);
+                dunningActions(subscriber, null, type, null, ctx.getDateStamp(), 0, ctx);
             }
         }
         else
@@ -166,7 +183,7 @@ public class DunningFacade
                 {
                     String action = GetterUtil.getString(String.valueOf(ctx.getValue("action")));
                     String subscriptionTag = GetterUtil.getString(String.valueOf(ctx.getValue("subscriptionTag")));
-                    dunningActions(subscriber, subscriptionTag, type, action, ctx.getDateStamp(),0,ctx);
+                    dunningActions(subscriber, subscriptionTag, type, action, ctx.getDateStamp(), 0, ctx);
                 }
                 else
                 {
@@ -179,8 +196,8 @@ public class DunningFacade
                 {
                     String action = GetterUtil.getString(String.valueOf(ctx.getValue("action")));
                     String subscriptionTag = GetterUtil.getString(String.valueOf(ctx.getValue("subscriptionTag")));
-                    long serviceTransactionIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("serviceTransactionIndex")),0);
-                    dunningActions(subscriber, subscriptionTag, type, action, ctx.getDateStamp(),serviceTransactionIndex,ctx);
+                    long serviceTransactionIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("serviceTransactionIndex")), 0);
+                    dunningActions(subscriber, subscriptionTag, type, action, ctx.getDateStamp(), serviceTransactionIndex, ctx);
                 }
                 else
                 {
@@ -192,14 +209,28 @@ public class DunningFacade
 
 
     /**
-     * Perform DMS actions on individual services.
-     * 
-     * @param subscriber
-     * @throws SystemException
-     * @throws PortalException
+     * Executes dunning actions on a subscriber based on the subscription type, action
+     * type, and current date. It processes dunning actions such as sending reminders,
+     * suspending services, or terminating accounts. The method uses the service
+     * transaction index to track the transaction and operates within a given delegate
+     * context.
+     *
+     * @param subscriber The subscriber on whom the dunning actions are to be performed.
+     * @param SubscriptionType The type of subscription the subscriber holds.
+     * @param type The type of dunning action to be executed.
+     * @param dunningAction The specific dunning action to take.
+     * @param currentDate The current date for timestamping the action.
+     * @param serviceTransactionIndex An index for tracking the service transaction.
+     * @param ctx The delegate context in which the method operates.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws AlepoRollBackException If an error occurs that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
-    public void dunningActions(Subscriber subscriber, String SubscriptionType, String type, String dunningAction, Date currentDate,long serviceTransactionIndex,DelegateContext ctx)
-            throws SystemException, PortalException, AlepoRollBackException
+    public void dunningActions(Subscriber subscriber, String SubscriptionType, String type, String dunningAction, Date currentDate,
+            long serviceTransactionIndex, DelegateContext ctx) throws SystemException, PortalException, AlepoRollBackException
     {
         if (type.equalsIgnoreCase("dunning") && subscriber.getAccountStatus() != SubscriberState.BLOCKED.getIntValue()
                 && subscriber.getAccountStatus() != SubscriberState.FREEZE.getIntValue())
@@ -209,13 +240,13 @@ public class DunningFacade
         }
         else
         {
-        	StringJoiner serviceName = new StringJoiner(",");
+            StringJoiner serviceName = new StringJoiner(",");
             StringJoiner serviceOptionName = new StringJoiner(",");
-        	if(serviceTransactionIndex != 0) 
-        	{
-        		if (type.equalsIgnoreCase("serviceDeactivation"))
+            if (serviceTransactionIndex != 0)
+            {
+                if (type.equalsIgnoreCase("serviceDeactivation"))
                 {
-        			ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+                    ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
                     if (serviceTransaction.getState() != ServiceState.SUSPENDED.getIntValue())
                     {
                         if (dunningAction.equalsIgnoreCase("Incoming Barred"))
@@ -248,10 +279,10 @@ public class DunningFacade
                         logger.debug("service is already suspended :" + serviceTransaction.getServiceTransactionIndex());
                     }
                 }
-        	}
-        	else 
-        	{
-        		List<ServicesTransactions> serviceTransactions = ServicesTransactionsLocalServiceUtil
+            }
+            else
+            {
+                List<ServicesTransactions> serviceTransactions = ServicesTransactionsLocalServiceUtil
                         .getSubscriberNonCancelServices(subscriber.getSubscriberIndex(), subscriber.getProductIndex());
                 for (ServicesTransactions serviceTransaction : serviceTransactions)
                 {
@@ -279,7 +310,7 @@ public class DunningFacade
                             else if (dunningAction.equalsIgnoreCase("Service Suspension"))
                             {
                                 serviceTransaction.setInputData20("");
-                                serviceTransaction.setInputData21("");                            
+                                serviceTransaction.setInputData21("");
                                 ServicesTransactionsLocalServiceUtil.unSuspendService(serviceTransaction);
                             }
                         }
@@ -319,9 +350,9 @@ public class DunningFacade
                         }
                     }
                 }
-        	}
-             ctx.setValue("serviceName", String.valueOf(serviceName));
-             ctx.setValue("serviceOptionName", String.valueOf(serviceOptionName));
+            }
+            ctx.setValue("serviceName", String.valueOf(serviceName));
+            ctx.setValue("serviceOptionName", String.valueOf(serviceOptionName));
         }
     }
 }

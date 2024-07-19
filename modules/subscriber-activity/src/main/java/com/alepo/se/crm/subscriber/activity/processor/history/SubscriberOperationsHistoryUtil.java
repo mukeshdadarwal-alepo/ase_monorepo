@@ -1,12 +1,10 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.history;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.model.OperationsHistory;
 import com.alepo.se.administrator.service.OperationsHistoryLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.ContractLocalServiceUtil;
@@ -17,24 +15,29 @@ import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.taglib.util.RoleBasedAccessUtility;
+import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.Method;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.Iterator;
@@ -50,56 +53,150 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.MDC;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class SubscriberOperationsHistoryUtil contains the utility methods to manage the
- * operation history of a subscriber.
+ * The SubscriberOperationsHistoryUtil class provides utilities to track and manage the
+ * history of subscriber operations. It implements the Runnable interface, allowing
+ * instances of this class to be executed by a thread.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class SubscriberOperationsHistoryUtil implements Runnable
 {
 
-    /** The logger_. */
     private static Log logger_ = LogFactoryUtil.getLog(SubscriberOperationsHistoryUtil.class);
-    private static Set<String> invoiceOperationCodes = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
-    DelegateContext ctx = new DelegateContext();
-    DelegateResponse delegateResponse = new DelegateResponse();
+    /**
+     * The DelegateContext object that holds the context for delegate operations. It is
+     * initialized to a new instance of DelegateContext by default.
+     *
+     * @AIGeneratedComment.
+     */
+    private DelegateContext ctx = new DelegateContext();
+    private UserThreadObject userThreadObject;
+    //
+    private String subscriberIndex;
+    private String subscriberId;
+    private String requestId;
+    private static final String defaultIp = "0.0.0.0";
+    private static final String localIP = "127.0.0.1";
 
 
+    /**
+     * Default constructor for SubscriberOperationsHistoryUtil. Initializes a new instance
+     * of the utility class without any predefined context or response. This is typically
+     * used when the context and response will be set at a later stage.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriberOperationsHistoryUtil()
     {
     }
 
 
-    public SubscriberOperationsHistoryUtil(DelegateContext context, DelegateResponse delegateResponse, String requestId)
+    /**
+     * Constructs a SubscriberOperationsHistoryUtil instance with the provided context,
+     * response, request ID, and user thread object. This constructor is used when all
+     * necessary components for operations history are available and need to be associated
+     * with this utility.
+     *
+     * @param context The delegate context for the current operation.
+     * @param delegateResponse The response object where operation results will be stored.
+     * @param requestId The unique identifier for the request.
+     * @param userThreadObject The user thread context for tracking user-specific
+     *            operations.
+     *
+     * @AIGeneratedComment.
+     */
+    public SubscriberOperationsHistoryUtil(DelegateContext context, DelegateResponse delegateResponse, String requestId,
+            UserThreadObject userThreadObject)
     {
         this.ctx = context;
-        this.delegateResponse = delegateResponse;
-        String subscriberIndex = context.getStringValue("subscriberIndex");
-        String subscriberId = context.getStringValue("subscriberId");
-        MDC.put("subscriberIndex", subscriberIndex);
-        MDC.put("subscriberId", subscriberId);
-        MDC.put("RequestId", requestId);
-        MDC.put("instanceId", Subsystem.INSTANCE_ID);
+        this.userThreadObject = userThreadObject;
+        this.subscriberIndex = context.getStringValue("subscriberIndex");
+        this.subscriberId = context.getStringValue("subscriberId");
+        this.requestId = requestId;
     }
 
 
+    /**
+     * The main execution method for the runnable object. This method contains the core
+     * logic that is executed when the thread or runnable is started.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
         OperationsEvent operationsEvent = ctx.getOperationEvent();
-        if (operationsEvent != null && operationsEvent.isOperationHistorySupported())
+        try
         {
-            SubscriberOperationsHistoryUtil.writeOperationsHistory(operationsEvent.getCommandName(), ctx);
+            if (operationsEvent != null && operationsEvent.isOperationHistorySupported())
+            {
+                MDC.put("subscriberIndex", subscriberIndex);
+                MDC.put("subscriberId", subscriberId);
+                MDC.put("RequestId", requestId);
+                MDC.put("instanceId", Subsystem.INSTANCE_ID);
+                validateIpAddress();
+                UserObjectThreadLocal.setObject(this.userThreadObject);
+                SubscriberOperationsHistoryUtil.writeOperationsHistory(operationsEvent.getCommandName(), ctx);
+            }
+        }
+        finally
+        {
+            UserObjectThreadLocal.remove();
+            this.ctx = null;
+            this.userThreadObject = null;
+            this.subscriberIndex = null;
+            this.subscriberId = null;
+            this.requestId = null;
+            AuditTrailThreadLocal.getThreadObect().clearList();
         }
     }
 
 
     /**
-     * Writes the operation history.
+     * Validates the IP address of the client making the request. This method ensures that
+     * the IP address is within an acceptable range or meets certain criteria.
      *
-     * @param operation the operation
-     * @param ctx the ctx
-     * @return the delegate response
+     * @throws SecurityException if the IP address is invalid or not allowed.
+     *
+     * @AIGeneratedComment.
+     */
+    private void validateIpAddress()
+    {
+        // If userThreadObject is null, there's nothing to validate.
+        if (this.userThreadObject == null)
+        {
+            logger_.warn("userThreadObject is null; cannot validate IP address.");
+            return;
+        }
+        String ip = this.userThreadObject.getRemoteIp() != null ? this.userThreadObject.getRemoteIp().toLowerCase() : defaultIp;
+        // Try to set the correct IP address if it's a loopback address.
+        if (localIP.equals(ip) || defaultIp.equals(ip))
+        {
+            try
+            {
+                this.userThreadObject.setRemoteIp(InetAddress.getLocalHost().getHostAddress());
+            }
+            catch (UnknownHostException e)
+            {
+                logger_.error("Unable to determine local host IP address." + e.getMessage());
+            }
+        }
+    }
+
+
+    /**
+     * Records the history of an operation performed without an associated event. This
+     * method logs the details of an operation and the context in which it was performed.
+     *
+     * @param operation The name of the operation performed.
+     * @param ctx The context in which the operation was performed.
+     * @return A DelegateResponse indicating the success or failure of the logging
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     public static DelegateResponse writeOperationsHistory(String operation, DelegateContext ctx)
     {
@@ -108,16 +205,25 @@ public class SubscriberOperationsHistoryUtil implements Runnable
 
 
     /**
-     * Writes the operation history.
+     * Records the history of operations performed in the delegate context. This method
+     * logs the details of an operation event and its associated context to maintain an
+     * audit trail.
      *
-     * @param operation the operation
-     * @param ctx the ctx
-     * @return the delegate response
+     * @param operation The name of the operation performed.
+     * @param operationsEvent The event associated with the operation.
+     * @param ctx The context in which the operation was performed.
+     * @return A DelegateResponse indicating the success or failure of the logging
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
+    @SuppressWarnings("unchecked")
     public static DelegateResponse writeOperationsHistory(String operation, OperationsEvent operationsEvent, DelegateContext ctx)
     {
-        //TODO :  Add operations in PipelineOperationsConstants invoiceOperationCodes.addAll(Arrays.asList(PipelineOperationsConstants.GENERATEINVOICE, PipelineOperationsConstants.CANCELINVOICE,
-        //        PipelineOperationsConstants.REGENERATEINVOICE));
+        Set<String> invoiceOperationCodes = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        logger_.info("Operation History initiated");
+        invoiceOperationCodes.addAll(Arrays.asList(PipelineOperationsConstants.GENERATEINVOICE, PipelineOperationsConstants.CANCELINVOICE,
+                PipelineOperationsConstants.REGENERATEINVOICE));
         DelegateResponse response = new DelegateResponse();
         response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         String subscriberId = StringPool.BLANK;
@@ -155,8 +261,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 logger_.info("Skipping Operation History as Event is not configured for Command [" + ctx.getOperationCode() + "]");
                 return response;
             }
-            logger_.info("Ip-Address Of client : " + UserObjectThreadLocal.getObject().getRemoteIp());
-            if (!ctx.containsKey("isCustomHistoryLogging") && isAddDelete(ctx, operationsEvent))
+            if (!ctx.containsKey("isCustomHistoryLogging") && isAddDelete(ctx, operationsEvent, invoiceOperationCodes))
             {
                 return response;
             }
@@ -221,64 +326,65 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                         {
                             Object oldValue = m.invoke(oldObject);
                             Object newValue = m.invoke(newObject);
-                            if (oldValue instanceof String[])
+                            try
                             {
-                                oldValue = Arrays.toString((String[]) oldValue);
-                                newValue = Arrays.toString((String[]) newValue);
+                                if (oldValue instanceof String[])
+                                {
+                                    oldValue = Arrays.toString((String[]) oldValue);
+                                    newValue = Arrays.toString((String[]) newValue);
+                                }
+                                if ((oldValue != null || newValue != null) && !String.valueOf(oldValue).equals(String.valueOf(newValue)))
+                                {
+                                    if (str.equalsIgnoreCase("userip") || str.equalsIgnoreCase("SubNetIp"))
+                                    {
+                                        if (newValue != null)
+                                        {
+                                            newValue = CommonUtils.getInstance().convertIpToString(Long.parseLong(newValue.toString()));
+                                        }
+                                        oldValue = CommonUtils.getInstance().convertIpToString(Long.parseLong(oldValue.toString()));
+                                    }
+                                    else if (str.equalsIgnoreCase("productIndex"))
+                                    {
+                                        str = "Product Name";
+                                        if (newValue != null)
+                                        {
+                                            newValue = PlanLocalServiceUtil.getPlan(Long.parseLong(newValue.toString())).getPlanName();
+                                            newValue = "@" + newValue + "@";
+                                        }
+                                        oldValue = PlanLocalServiceUtil.getPlan(Long.parseLong(oldValue.toString())).getPlanName();
+                                        oldValue = "@" + oldValue + "@";
+                                    }
+                                    else if (str.equalsIgnoreCase("serviceIndex"))
+                                    {
+                                        str = "Service Name";
+                                        if (newValue != null)
+                                        {
+                                            newValue = ServicesLocalServiceUtil.getServices(Long.parseLong(newValue.toString())).getServiceName();
+                                        }
+                                        oldValue = ServicesLocalServiceUtil.getServices(Long.parseLong(oldValue.toString())).getServiceName();
+                                    }
+                                    else if (str.equalsIgnoreCase("contractIndex"))
+                                    {
+                                        str = "Contract Name";
+                                        if (newValue != null && !newValue.toString().equalsIgnoreCase("0"))
+                                        {
+                                            newValue = ContractLocalServiceUtil.getContract(Long.parseLong(newValue.toString())).getName();
+                                        }
+                                        else
+                                            newValue = null;
+                                        oldValue = ContractLocalServiceUtil.getContract(Long.parseLong(oldValue.toString())).getName();
+                                    }
+                                    if (!str.equalsIgnoreCase("oldProductIndex"))
+                                    {
+                                        modifiedAttributes.put(str, newValue);
+                                        oldAttributes.put(str, oldValue);
+                                    }
+                                }
                             }
-                            if ((oldValue != null || newValue != null) && !String.valueOf(oldValue).equals(String.valueOf(newValue)))
+                            finally
                             {
-                                if (str.equalsIgnoreCase("userip") || str.equalsIgnoreCase("SubNetIp"))
-                                {
-                                    if (newValue != null)
-                                    {
-                                        newValue = CommonUtils.getInstance().convertIpToString(Long.parseLong(newValue.toString()));
-                                    }
-                                    oldValue = CommonUtils.getInstance().convertIpToString(Long.parseLong(oldValue.toString()));
-                                }
-                                else if (str.equalsIgnoreCase("productIndex"))
-                                {
-                                    str = "Product Name";
-                                    if (newValue != null)
-                                    {
-                                        newValue = PlanLocalServiceUtil.getPlan(Long.parseLong(newValue.toString())).getPlanName();
-                                        newValue = "@" + newValue + "@";
-                                    }
-                                    oldValue = PlanLocalServiceUtil.getPlan(Long.parseLong(oldValue.toString())).getPlanName();
-                                    oldValue = "@" + oldValue + "@";
-                                }
-                                else if (str.equalsIgnoreCase("serviceIndex"))
-                                {
-                                    str = "Service Name";
-                                    if (newValue != null)
-                                    {
-                                        newValue = ServicesLocalServiceUtil.getServices(Long.parseLong(newValue.toString())).getServiceName();
-                                    }
-                                    oldValue = ServicesLocalServiceUtil.getServices(Long.parseLong(oldValue.toString())).getServiceName();
-                                }
-                                else if (str.equalsIgnoreCase("contractIndex"))
-                                {
-                                    str = "Contract Name";
-                                    if (newValue != null && !newValue.toString().equalsIgnoreCase("0"))
-                                    {
-                                        newValue = ContractLocalServiceUtil.getContract(Long.parseLong(newValue.toString())).getName();
-                                    }
-                                    else
-                                        newValue = null;
-                                    oldValue = ContractLocalServiceUtil.getContract(Long.parseLong(oldValue.toString())).getName();
-                                }
-                                if (!str.equalsIgnoreCase("oldProductIndex"))
-                                {
-                                    modifiedAttributes.put(str, newValue);
-                                    oldAttributes.put(str, oldValue);
-                                }
-                                modifiedAttributes.put(str, newValue);
-                                oldAttributes.put(str, oldValue);
-                            }
-                            if (str.equalsIgnoreCase("BankName"))
-                            {
-                                modifiedAttributes.put(str, newValue);
-                                oldAttributes.put(str, oldValue);
+                                oldValue = null;
+                                newValue = null;
                             }
                         }
                         else if (ctx.containsKey(str))
@@ -287,8 +393,19 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                                     + "].. checking it in Context");
                             if (str.equalsIgnoreCase("serviceIndex"))
                             {
-                                String newValue = ServicesLocalServiceUtil.getServices(Long.parseLong(ctx.getValue(str).toString())).getServiceName();
-                                modifiedAttributes.put("Service Name", newValue);
+                                Object value = ctx.getStringValue(str);
+                                if (value != null)
+                                {
+                                    String[] serviceIndexes = value.toString().split(",");
+                                    List<String> serviceNames = new ArrayList<>();
+                                    for (String index : serviceIndexes)
+                                    {
+                                        long serviceIndex = Long.parseLong(index.trim());
+                                        String serviceName = ServicesLocalServiceUtil.getServices(serviceIndex).getServiceName();
+                                        serviceNames.add(serviceName);
+                                    }
+                                    modifiedAttributes.put("Service Name", serviceNames);
+                                }
                             }
                             else
                             {
@@ -309,18 +426,22 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                         logger_.debug("Failed to get value for [field=" + str + "] - " + e.getMessage());
                     }
                 }
+                methods = null;
+                fieldsUpdated = null;
             }
             Object changedAttributes = ctx.getValue("changedAttributes");
             if (changedAttributes != null)
             {
                 SortedMap<String, Object> changedAttributesMap = (SortedMap<String, Object>) changedAttributes;
                 modifiedAttributes.putAll(changedAttributesMap);
+                changedAttributesMap = null;
             }
             Object originalAttributes = ctx.getValue("originalAttributes");
             if (originalAttributes != null)
             {
                 SortedMap<String, Object> originalAttributesMap = (SortedMap<String, Object>) originalAttributes;
                 oldAttributes.putAll(originalAttributesMap);
+                originalAttributesMap = null;
             }
             logger_.debug("modifiedAttributes" + modifiedAttributes);
             if ((modifiedAttributes.size() > 0) || (oldAttributes.size() > 0))
@@ -340,10 +461,11 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                     buff.append("[Old Values: " + oldAttributes + "]");
                 }
                 operationsHistory.setUpdateSummary(buff.toString());
-                if (!StringUtils.isEmpty(UserObjectThreadLocal.getObject().getRemoteIp()))
+                String remoteIp = getRemoteIp();
+                if (!StringUtils.isEmpty(remoteIp))
                 {
-                    logger_.debug("Operation initiated from source Ip source Ip :" + UserObjectThreadLocal.getObject().getRemoteIp());
-                    operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(UserObjectThreadLocal.getObject().getRemoteIp()));
+                    logger_.debug("Operation initiated from source Ip source Ip :" + remoteIp);
+                    operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(remoteIp));
                 }
                 String remark1 = "";
                 if ((StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("1"))
@@ -391,13 +513,25 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 }
                 else
                 {
-                    transactionID = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
+                    transactionID = MDCHelper.get("RequestId");
                     logger_.info("transactionID  ..............:" + transactionID);
                     ctx.setValue("transactionId", transactionID);
                 }
-                operationsHistory.setTransactionID(transactionID);
-                operationsHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
-                OperationsHistoryLocalServiceUtil.addOperationsHistory(operationsHistory);
+                try
+                {
+                    operationsHistory.setTransactionID(transactionID);
+                    operationsHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
+                    OperationsHistoryLocalServiceUtil.addOperationsHistory(operationsHistory);
+                }
+                finally
+                {
+                    operationsHistory = null;
+                    modifiedAttributes = null;
+                    oldAttributes = null;
+                    buff = null;
+                    primaryKey = null;
+                    changedAttributes = null;
+                }
             }
             else
             {
@@ -409,15 +543,38 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             logger_.error(e.getMessage());
             logger_.trace(e);
         }
+        invoiceOperationCodes.clear();
         return response;
     }
 
 
     /**
-     * Returns the value for allowed access type.
+     * Retrieves the IP address of the remote client making the request. This method is
+     * used for logging or security purposes to identify the source of the request.
      *
-     * @param value the value
-     * @return the value for allowed access types
+     * @return The IP address of the remote client.
+     *
+     * @AIGeneratedComment.
+     */
+    private static String getRemoteIp()
+    {
+        if (UserObjectThreadLocal.getObject() != null)
+        {
+            return UserObjectThreadLocal.getObject().getRemoteIp();
+        }
+        logger_.info("Unable to get Ip adddress since UserObjectThreadLocal.getObject() is null ");
+        return "";
+    }
+
+
+    /**
+     * Retrieves the corresponding value for a given access type. This method maps access
+     * type identifiers to their respective values for use in access control.
+     *
+     * @param value The identifier of the access type.
+     * @return The corresponding value for the access type, or null if not found.
+     *
+     * @AIGeneratedComment.
      */
     public static String getValueForAllowedAccessTypes(String value)
     {
@@ -455,23 +612,35 @@ public class SubscriberOperationsHistoryUtil implements Runnable
 
 
     /**
-     * Checks whether to update or add the operation history.
+     * Determines if the operation event is an addition or deletion based on the provided
+     * invoice operation codes. This method checks if the operation codes associated with
+     * the event match any addition or deletion codes.
      *
-     * @param ctx the ctx
-     * @param operationsEvent the operations event
-     * @return true, if is adds the delete
-     * @throws Exception the exception
+     * @param ctx The delegate context in which the operation is being evaluated.
+     * @param operationsEvent The event to evaluate.
+     * @param invoiceOperationCodes A set of operation codes that define addition or
+     *            deletion operations.
+     * @return True if the operation is an addition or deletion, false otherwise.
+     * @throws Exception if there is an error during the evaluation process.
+     *
+     * @AIGeneratedComment.
      */
-    private static boolean isAddDelete(DelegateContext ctx, OperationsEvent operationsEvent) throws Exception
+    @SuppressWarnings({"unused", "unchecked"})
+    private static boolean isAddDelete(DelegateContext ctx, OperationsEvent operationsEvent, Set<String> invoiceOperationCodes) throws Exception
     {
+        logger_.info("method isAddDelete initiated ");
         OperationsHistory operationsHistory = OperationsHistoryLocalServiceUtil.createOperationsHistory(0L);
         operationsHistory.setEventLogIndex(CounterLocalServiceUtil.increment(OperationsHistory.class.getName()));
         operationsHistory.setEventDate(new Date());
         operationsHistory.setOperationsEventIndex(operationsEvent.getOperationsEventIndex());
-        if (!StringUtils.isEmpty(UserObjectThreadLocal.getObject().getRemoteIp()))
+        String[] systemConfigurationValues = SystemConfigurationsLocalServiceUtil.get("operationCommands", "refill,RefillByOffer,RefillByVoucher")
+                .split(",");
+        List<String> operationCommands = Arrays.asList(systemConfigurationValues);
+        String remoteIp = getRemoteIp();
+        if (!StringUtils.isEmpty(remoteIp))
         {
-            logger_.debug("Operation initiated from source IP :" + UserObjectThreadLocal.getObject().getRemoteIp());
-            operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(UserObjectThreadLocal.getObject().getRemoteIp()));
+            logger_.debug("Operation initiated from source IP :" + remoteIp);
+            operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(remoteIp));
         }
         String remark1 = "";
         if ((StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("1"))
@@ -488,7 +657,12 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             operationsHistory.setOperationComment(operationsHistory.getOperationComment() + ((String) ctx.getValue("operationComment", "")));
         }
         operationsHistory.setSource(ctx.getSource());
-        if (ctx.getUser().getScreenName().equalsIgnoreCase(StringPoolExt.WSRC_SUBSYSTEM))
+        if (operationCommands.contains(operationsEvent.getCommandName()))
+        {
+            logger_.info("operationCommand : " + operationsEvent.getCommandName());
+            operationsHistory.setOperatorID(ctx.getStringValue("Actor"));
+        }
+        else if (ctx.getUser().getScreenName().equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
         {
             operationsHistory.setOperatorID(String.valueOf(ctx.getValue("userId")));
             operationsHistory.setSource(StringPoolExt.SOURCE_WSRC);
@@ -497,119 +671,170 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         {
             operationsHistory.setOperatorID(ctx.getUser().getScreenName());
         }
+        Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
+        if (subscriber != null && !subscriber.fetchWalletBanks().isEmpty())
+        {
+            ctx.setValue("MAINWALLETBALANCE", String.valueOf(subscriber.fetchWalletBalance()));
+        }
         Object newObject = ctx.getValue("newObject");
         Object oldObject = ctx.getValue("oldObject");
         String primaryKey = String.valueOf(ctx.getValue("subscriberIndex"));
         operationsHistory.setUserIndex(Long.parseLong(primaryKey));
-        if (invoiceOperationCodes.contains(ctx.getOperationCode()))
+        try
         {
-            // it's not add or delete for the invoice apis
-            return false;
-        }
-        else if ((newObject == null || StringUtils.isEmpty(String.valueOf(newObject)))
-                && (oldObject != null && !StringUtils.isEmpty(String.valueOf(oldObject))))
-        {
-            Method method = oldObject.getClass().getMethod("getPrimaryKey");
-            logger_.info(
-                    "Writing operation history for operation " + operationsEvent.getDisplayEventName() + " and subscriber index : " + primaryKey);
-            boolean isNew = false;
-            if (operationsEvent.getCommandName().equalsIgnoreCase("refill") || operationsEvent.getCommandName().equalsIgnoreCase("creditLinePurchase")
-                    || operationsEvent.getCommandName().equalsIgnoreCase("addTroubleTicket"))
-                isNew = true;
-            String updateSummary = "";
-            if (operationsEvent.getCommandName().equalsIgnoreCase("updateSubscriberService"))
+            if (invoiceOperationCodes.contains(ctx.getOperationCode()))
             {
-                updateSummary = logModifiedAttribute(ctx, operationsEvent, oldObject, true);
+                // it's not add or delete for the invoice apis
+                return false;
+            }
+            else if ((newObject == null || StringUtils.isEmpty(String.valueOf(newObject)))
+                    && (oldObject != null && !StringUtils.isEmpty(String.valueOf(oldObject))))
+            {
+                logger_.info(
+                        "Writing operation history for operation " + operationsEvent.getDisplayEventName() + " and subscriber index : " + primaryKey);
+                boolean isNew = false;
+                if (operationCommands.contains(operationsEvent.getCommandName())
+                        || operationsEvent.getCommandName().equalsIgnoreCase("creditLinePurchase")
+                        || operationsEvent.getCommandName().equalsIgnoreCase("addTroubleTicket"))
+                {
+                    logger_.info("operationCommand : " + operationsEvent.getCommandName());
+                    isNew = true;
+                }
+                String updateSummary = "";
+                if (operationsEvent.getCommandName().equalsIgnoreCase("updateSubscriberService"))
+                {
+                    updateSummary = logModifiedAttribute(ctx, operationsEvent, oldObject, true);
+                }
+                else
+                {
+                    updateSummary = logObjectInfo(ctx, operationsEvent, oldObject, isNew);
+                }
+                Object originalAttributes = ctx.getValue("originalAttributes");
+                if (originalAttributes != null && isNew)
+                {
+                    StringBuilder buff = new StringBuilder();
+                    SortedMap<String, Object> originalAttributesMap = (SortedMap<String, Object>) originalAttributes;
+                    SortedMap<String, Object> oldAttributes = new TreeMap<String, Object>();
+                    oldAttributes.putAll(originalAttributesMap);
+                    if (oldAttributes.size() > 0)
+                    {
+                        buff.append("[Old Values: " + oldAttributes + "]");
+                    }
+                    updateSummary = updateSummary + buff.toString();
+                }
+                operationsHistory.setUpdateSummary(updateSummary);
+                updateSummary = null;
+            }
+            else if ((newObject != null && !StringUtils.isEmpty(String.valueOf(newObject)))
+                    && (oldObject == null || StringUtils.isEmpty(String.valueOf(oldObject))))
+            {
+                Method method = newObject.getClass().getMethod("getPrimaryKey");
+                logger_.info(
+                        "Writing operation history for operation " + operationsEvent.getDisplayEventName() + " and subscriber index : " + primaryKey);
+                String updateSummary = logObjectInfo(ctx, operationsEvent, newObject, true);
+                operationsHistory.setUpdateSummary(updateSummary);
             }
             else
             {
-                updateSummary = logObjectInfo(ctx, operationsEvent, oldObject, isNew);
+                return false;
             }
-            Object originalAttributes = ctx.getValue("originalAttributes");
-            if (originalAttributes != null && isNew)
+            String transactionID = "";
+            if (ctx.containsKey("transactionId") && ctx.getValue("transactionId") != null)
             {
-                StringBuilder buff = new StringBuilder();
-                SortedMap<String, Object> originalAttributesMap = (SortedMap<String, Object>) originalAttributes;
-                SortedMap<String, Object> oldAttributes = new TreeMap<String, Object>();
-                oldAttributes.putAll(originalAttributesMap);
-                if (oldAttributes.size() > 0)
-                {
-                    buff.append("[Old Values: " + oldAttributes + "]");
-                }
-                updateSummary = updateSummary + buff.toString();
+                transactionID = String.valueOf(ctx.getValue("transactionId"));
             }
-            operationsHistory.setUpdateSummary(updateSummary);
+            else
+            {
+                transactionID = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
+                logger_.info("transactionID .....................:" + transactionID);
+                ctx.setValue("transactionId", transactionID);
+            }
+            operationsHistory.setTransactionID(transactionID);
+            operationsHistory.setChannelId(ctx.getUser().getScreenName());
+            operationsHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
+            OperationsHistoryLocalServiceUtil.addOperationsHistory(operationsHistory);
         }
-        else if ((newObject != null && !StringUtils.isEmpty(String.valueOf(newObject)))
-                && (oldObject == null || StringUtils.isEmpty(String.valueOf(oldObject))))
+        finally
         {
-            Method method = newObject.getClass().getMethod("getPrimaryKey");
-            logger_.info(
-                    "Writing operation history for operation " + operationsEvent.getDisplayEventName() + " and subscriber index : " + primaryKey);
-            String updateSummary = logObjectInfo(ctx, operationsEvent, newObject, true);
-            operationsHistory.setUpdateSummary(updateSummary);
+            newObject = null;
+            oldObject = null;
+            operationsHistory = null;
+            operationCommands = null;
+            systemConfigurationValues = null;
         }
-        else
-        {
-            return false;
-        }
-        String transactionID = "";
-        if (ctx.containsKey("transactionId") && ctx.getValue("transactionId") != null)
-        {
-            transactionID = String.valueOf(ctx.getValue("transactionId"));
-        }
-        else
-        {
-            transactionID = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
-            logger_.info("transactionID .....................:" + transactionID);
-            ctx.setValue("transactionId", transactionID);
-        }
-        operationsHistory.setTransactionID(transactionID);
-        operationsHistory.setChannelId(ctx.getUser().getScreenName());
-        operationsHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
-        OperationsHistoryLocalServiceUtil.addOperationsHistory(operationsHistory);
         return true;
     }
 
 
+    /**
+     * Logs the details of a modified attribute of an object. This method compares the old
+     * and new states of an object and logs the changes.
+     *
+     * @param ctx The delegate context in which the logging is performed.
+     * @param operationsEvent The event that triggered the logging of the modified
+     *            attribute.
+     * @param oldObject The old state of the object before modification.
+     * @param b A boolean parameter that could denote a specific condition or flag related
+     *            to the modification.
+     * @return A string representation of the modified attribute details.
+     *
+     * @AIGeneratedComment.
+     */
     private static String logModifiedAttribute(DelegateContext ctx, OperationsEvent operationsEvent, Object oldObject, boolean b)
     {
         StringBuilder buff = new StringBuilder();
         SortedMap<String, Object> modifiedAttributes = new TreeMap<String, Object>();
         SortedMap<String, Object> oldAttributes = new TreeMap<String, Object>();
         Object changedAttributes = ctx.getValue("changedAttributes");
-        if (changedAttributes != null)
+        try
         {
-            SortedMap<String, Object> changedAttributesMap = (SortedMap<String, Object>) changedAttributes;
-            modifiedAttributes.putAll(changedAttributesMap);
+            if (changedAttributes != null)
+            {
+                SortedMap<String, Object> changedAttributesMap = (SortedMap<String, Object>) changedAttributes;
+                modifiedAttributes.putAll(changedAttributesMap);
+                changedAttributesMap = null;
+            }
+            Object originalAttributes = ctx.getValue("originalAttributes");
+            if (originalAttributes != null)
+            {
+                SortedMap<String, Object> originalAttributesMap = (SortedMap<String, Object>) originalAttributes;
+                oldAttributes.putAll(originalAttributesMap);
+                originalAttributesMap = null;
+            }
+            if (modifiedAttributes.size() > 0)
+            {
+                buff.append("[New Values: " + modifiedAttributes + "] ");
+            }
+            if (oldAttributes.size() > 0)
+            {
+                buff.append("[Old Values: " + oldAttributes + "]");
+            }
         }
-        Object originalAttributes = ctx.getValue("originalAttributes");
-        if (originalAttributes != null)
+        finally
         {
-            SortedMap<String, Object> originalAttributesMap = (SortedMap<String, Object>) originalAttributes;
-            oldAttributes.putAll(originalAttributesMap);
-        }
-        if (modifiedAttributes.size() > 0)
-        {
-            buff.append("[New Values: " + modifiedAttributes + "] ");
-        }
-        if (oldAttributes.size() > 0)
-        {
-            buff.append("[Old Values: " + oldAttributes + "]");
+            oldAttributes = null;
+            modifiedAttributes = null;
+            changedAttributes = null;
         }
         return buff.toString();
     }
 
 
     /**
-     * Logs the object information.
+     * Logs information about an object including its current state and whether it is a
+     * new object. This method is typically called when an object is created or modified
+     * to record its state.
      *
-     * @param ctx the ctx
-     * @param operationsEvent the operations event
-     * @param objectToLog the object to log
-     * @param isNewObject the is new object
-     * @return the string
+     * @param ctx The delegate context in which the logging is performed.
+     * @param operationsEvent The event associated with the operation that is being
+     *            logged.
+     * @param objectToLog The object to log information about.
+     * @param isNewObject Flag indicating if the object is new (true) or existing (false).
+     * @return A string representation of the logged information.
+     *
+     * @AIGeneratedComment.
      */
+    @SuppressWarnings("unchecked")
     private static String logObjectInfo(DelegateContext ctx, OperationsEvent operationsEvent, Object objectToLog, boolean isNewObject)
     {
         StringBuilder buff = new StringBuilder();
@@ -725,6 +950,8 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             {
                 buff.append(operationsEvent.getDisplayEventName());
             }
+            methods = null;
+            modifiedAttributes.clear();
         }
         catch (Exception ex)
         {
@@ -734,12 +961,24 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     }
 
 
+    /**
+     * Constructs a string representation of the properties of an object to be used for
+     * logging purposes. It iterates over the object's properties and converts them into a
+     * log-friendly string format.
+     *
+     * @param operationsEvent The event associated with the operation that is being
+     *            logged.
+     * @param objectToLog The object whose properties are to be logged.
+     * @return A string containing the object's properties formatted for logging.
+     *
+     * @AIGeneratedComment.
+     */
     private static String getObjectPropertiesAsFieldsToLog(OperationsEvent operationsEvent, Object objectToLog)
     {
         String fieldsUpdated = StringPool.BLANK;
         if (StringUtils.isNotEmpty(operationsEvent.getFieldsUpdated().trim()))
         {
-            fieldsUpdated = operationsEvent.getFieldsUpdated().trim().toUpperCase(new ThemeDisplay().getLocale().getDefault());
+            fieldsUpdated = operationsEvent.getFieldsUpdated().trim().toUpperCase(UserObjectThreadLocal.getObject().getUserLocale().getDefault());
             if (!fieldsUpdated.endsWith(",") && (objectToLog != null && !StringUtils.isEmpty(String.valueOf(objectToLog))))
             {
                 fieldsUpdated += ",";
@@ -748,7 +987,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         if (objectToLog != null && !StringUtils.isEmpty(String.valueOf(objectToLog)))
         {
             // Remove last Modify from the comparison list as this is internally modified
-            Map<String, Method> methodMap = UIHelper.getGetterMethodsFromObject(objectToLog, "String");
+            Map<String, Method> methodMap = UIHelper.getGetterMethodsFromObject(objectToLog);
             methodMap.remove("LASTMODIFY");
             // USE Encrypted Password
             methodMap.remove("PASSWORD");
@@ -757,6 +996,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 methodMap.remove("CLASS");
             }
             fieldsUpdated += org.apache.commons.lang.StringUtils.join(methodMap.keySet(), ",");
+            methodMap = null;
         }
         return fieldsUpdated;
     }

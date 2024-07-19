@@ -11,22 +11,47 @@ import com.liferay.portal.kernel.exception.SystemException;
 import org.json.JSONException;
 import org.json.simple.parser.ParseException;
 
+
+/**
+ * Represents the log for gift credit history operations and extends functionality from
+ * RequestProcessorAbstract. This class is responsible for handling operations related to
+ * logging the credit history of gift transactions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class GiftCreditHistoryLog extends RequestProcessorAbstract
 {
-  
+
+    /**
+     * Constructs a new GiftCreditHistoryLog instance with the specified configuration
+     * parameter. This constructor initializes the object and might perform operations
+     * like parsing the configuration parameter to set up the object state.
+     *
+     * @param configurationParam The configuration parameter used to initialize the
+     *            object.
+     * @throws AlepoCustomException If there is an error during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     public GiftCreditHistoryLog(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam, false);
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request based on the provided DelegateContext. It handles
+     * the business logic associated with the delegate request and returns an appropriate
+     * response.
+     *
+     * @param ctx The context of the delegate request containing necessary data.
+     * @return The response object encapsulating the result of request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.wsrc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -20,19 +17,27 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class RequestPasswordProcessor extends a request processor class to request
- * password operation.
+ * The RequestPasswordProcessor class handles password requests and extends the
+ * functionality of RequestProcessorAbstract. It provides specific logic required to
+ * process password-related requests.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class RequestPasswordProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new WSC login processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for RequestPasswordProcessor which initializes the processor. It may
+     * throw an AlepoCustomException if an error occurs during initialization.
+     *
+     * @throws AlepoCustomException if initialization fails due to custom business
+     *             constraints.
+     *
+     * @AIGeneratedComment.
      */
     public RequestPasswordProcessor() throws AlepoCustomException
     {
@@ -40,12 +45,16 @@ public class RequestPasswordProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a request using the provided delegate context and returns the response.
+     * The method is protected and meant to be called within the class hierarchy. It
+     * encapsulates the core business logic for handling a specific type of request.
+     *
+     * @param ctx The delegate context containing request data and necessary context for
+     *            processing.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

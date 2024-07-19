@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -14,18 +11,34 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import org.osgi.service.component.annotations.Component;
 
-// TODO: Auto-generated Javadoc
+
 /**
- * The class BankMappingProcessor is used to manage and map the subscriber's bank details.
+ * Handles the processing of bank mapping requests.
+ *
+ * The BankMappingProcessor class extends the functionality of RequestProcessorAbstract to
+ * provide specific implementations for handling bank mapping logic. It deals with the
+ * intricacies of mapping bank instances to subscriptions and service transactions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
+@Component(service = RequestProcessorAbstract.class)
 public class BankMappingProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new bank mapping processor.
+     * Constructor for BankMappingProcessor. Initializes a new instance of the
+     * BankMappingProcessor class, setting up necessary configurations and resources. It
+     * may throw an AlepoCustomException if the initialization process encounters any
+     * issues that prevent the processor from being ready to use.
      *
-     * @throws AlepoCustomException the alepo custom exception
+     * @throws AlepoCustomException If there is an error during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
      */
     public BankMappingProcessor() throws AlepoCustomException
     {
@@ -33,12 +46,18 @@ public class BankMappingProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response. This method is the core of
+     * the request handling logic, where the context of the request is analyzed and
+     * processed to generate an appropriate response. It operates within the scope of
+     * protected access, meaning it can be accessed by subclasses and within the same
+     * package.
+     *
+     * @param ctx The context of the delegate request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -66,11 +85,17 @@ public class BankMappingProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Maps the bank instance indexes.
+     * Maps the bank instance indexes for a given subscription and service transaction.
+     * This method is used internally to associate the correct bank instance with the
+     * provided subscription index and service transaction index. It throws an
+     * AlepoCustomException if the mapping process fails.
      *
-     * @param serviceTransactionIndex the service transaction index
-     * @param subscriptionIndex the subscription index
-     * @throws AlepoCustomException the alepo custom exception
+     * @param subscriptionIndex The index of the subscription to map.
+     * @param serviceTransactionIndex The index of the service transaction to map.
+     * @throws AlepoCustomException If the mapping cannot be completed due to a custom
+     *             business logic constraint.
+     *
+     * @AIGeneratedComment.
      */
     private void mapBankInstanceIndexes(long subscriptionIndex, long serviceTransactionIndex) throws AlepoCustomException
     {

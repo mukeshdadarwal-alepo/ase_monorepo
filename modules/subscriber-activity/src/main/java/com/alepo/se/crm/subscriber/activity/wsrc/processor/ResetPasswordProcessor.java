@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.wsrc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -35,19 +32,29 @@ import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ResetPasswordProcessor extends a request processor class to perform the Reset
- * password operation.
+ * The ResetPasswordProcessor class handles the processing of password reset requests.
+ *
+ * This class extends RequestProcessorAbstract to inherit common request processing
+ * capabilities, and it implements additional logic specific to password reset
+ * functionality.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ResetPasswordProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new WSC login processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for ResetPasswordProcessor which initializes the processor with
+     * necessary configurations.
+     *
+     * @throws AlepoCustomException If there is an error during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public ResetPasswordProcessor() throws AlepoCustomException
     {
@@ -55,12 +62,14 @@ public class ResetPasswordProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a password reset request based on the provided DelegateContext.
+     *
+     * @param ctx The context containing information necessary to process the request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -87,43 +96,52 @@ public class ResetPasswordProcessor extends RequestProcessorAbstract
             Subscriber subscribers = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
             if (null != subscribers)
             {
-				List<PasswordHistory> userPasswordHistoryList = PasswordHistoryLocalServiceUtil.findBySubscriberIndex(subscriberIndex).stream().sorted(Comparator.comparing(PasswordHistory::getUpdatedTimeStamp).reversed()).collect(Collectors.toList());
-				int allowedPasswordSize = 0;
-				String regex = null;
-				List<CustomerPasswordPolicy> customerPasswordPolicyList = CustomerPasswordPolicyLocalServiceUtil
-						.getCustomerPasswordPolicies(0, 1);
-				if (!CollectionUtils.isEmpty(customerPasswordPolicyList)) {
-					CustomerPasswordPolicy customerPasswordPolicy = customerPasswordPolicyList.get(0);
-					allowedPasswordSize = customerPasswordPolicy.getUniquePasswordCount();
-					regex = customerPasswordPolicy.getPattern();
-				}
-				ctx.setValue("subscriberIndex", subscriberIndex);
-				Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
-				boolean presentInPasswordHistory = false;
-				for (int i = 0; i < allowedPasswordSize && i<userPasswordHistoryList.size(); i++) {
-					PasswordHistory passwordHistory = (PasswordHistory) userPasswordHistoryList.get(i);
-					PasswordHistory passwordHistoryiml = PasswordHistoryLocalServiceUtil.createPasswordHistory(0L);
-					String decryptedPassword = passwordHistoryiml.decryptPassword(passwordHistory.getPassword());
-					if (decryptedPassword.equals(password)) {
-						presentInPasswordHistory = true;	
-						break;
-					}
-				}
-				if(validatePasswordRegex(password,regex)) {
-					response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVALID_PASSWORD, password);
-					}
-				else if (subscriber.getPassword().equals(password)) {
-					response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PASSWORD_SAME_AS_CURRENT_ERROR);
-				} else if (presentInPasswordHistory) {
-					response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVALID_UPDATE_PASSWORD,
-							Integer.toString(allowedPasswordSize));
-				} else {
-					PasswordHistoryValidateUtil.validateUpdatePassword(ctx, response);
-					subscribers.setPassword(password);
-					SubscriberLocalServiceUtil.updateSubscriber(subscribers);
-					response.setStatusKey("requestPassword", SubscriberActivityErrorKeys.KEY_SUCCESS);
-				}
-			}
+                List<PasswordHistory> userPasswordHistoryList = PasswordHistoryLocalServiceUtil.findBySubscriberIndex(subscriberIndex).stream()
+                        .sorted(Comparator.comparing(PasswordHistory::getUpdatedTimeStamp).reversed()).collect(Collectors.toList());
+                int allowedPasswordSize = 0;
+                String regex = null;
+                List<CustomerPasswordPolicy> customerPasswordPolicyList = CustomerPasswordPolicyLocalServiceUtil.getCustomerPasswordPolicies(0, 1);
+                if (!CollectionUtils.isEmpty(customerPasswordPolicyList))
+                {
+                    CustomerPasswordPolicy customerPasswordPolicy = customerPasswordPolicyList.get(0);
+                    allowedPasswordSize = customerPasswordPolicy.getUniquePasswordCount();
+                    regex = customerPasswordPolicy.getPattern();
+                }
+                ctx.setValue("subscriberIndex", subscriberIndex);
+                Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
+                boolean presentInPasswordHistory = false;
+                for (int i = 0; i < allowedPasswordSize && i < userPasswordHistoryList.size(); i++)
+                {
+                    PasswordHistory passwordHistory = (PasswordHistory) userPasswordHistoryList.get(i);
+                    PasswordHistory passwordHistoryiml = PasswordHistoryLocalServiceUtil.createPasswordHistory(0L);
+                    String decryptedPassword = passwordHistoryiml.decryptPassword(passwordHistory.getPassword());
+                    if (decryptedPassword.equals(password))
+                    {
+                        presentInPasswordHistory = true;
+                        break;
+                    }
+                }
+                if (validatePasswordRegex(password, regex))
+                {
+                    response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVALID_PASSWORD, password);
+                }
+                else if (subscriber.getPassword().equals(password))
+                {
+                    response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PASSWORD_SAME_AS_CURRENT_ERROR);
+                }
+                else if (presentInPasswordHistory)
+                {
+                    response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVALID_UPDATE_PASSWORD,
+                            Integer.toString(allowedPasswordSize));
+                }
+                else
+                {
+                    PasswordHistoryValidateUtil.validateUpdatePassword(ctx, response);
+                    subscribers.setPassword(password);
+                    SubscriberLocalServiceUtil.updateSubscriber(subscribers);
+                    response.setStatusKey("requestPassword", SubscriberActivityErrorKeys.KEY_SUCCESS);
+                }
+            }
         }
         catch (SystemException | PortalException | NumberFormatException | AlepoRollBackException e)
         {
@@ -133,6 +151,16 @@ public class ResetPasswordProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the given token and returns its expiration time if valid.
+     *
+     * @param token The token to validate.
+     * @return The expiration time of the token in milliseconds since the epoch. If the
+     *         token is invalid, the method should either return a negative value or throw
+     *         an exception.
+     *
+     * @AIGeneratedComment.
+     */
     private long validateToken(String token)
     {
         EncoderAlgo decoder = EncoderFactory.createAlgoFactory(this.getClass().getName());
@@ -159,24 +187,38 @@ public class ResetPasswordProcessor extends RequestProcessorAbstract
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            logger_.error("Error occurred in validating token: " + e.getMessage());
         }
         return 0L;
     }
 
-	private boolean validatePasswordRegex(String password, String regex) {
-		try {
-			logger_.info("Password : " + password);
-			logger_.info("Regex : " + regex);
-			Pattern pattern = Pattern.compile(regex);
-			Matcher matcher = pattern.matcher(password);
-			logger_.info("Is Password Valid ::" + matcher.matches());
-			if (!matcher.matches())
-				return true;
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		return false;
 
-	}
+    /**
+     * Validates if the given password matches the provided regular expression pattern.
+     *
+     * @param password The password to validate.
+     * @param regex The regular expression pattern against which the password is
+     *            validated.
+     * @return True if the password matches the regex pattern, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
+    private boolean validatePasswordRegex(String password, String regex)
+    {
+        try
+        {
+            logger_.info("Password : " + password);
+            logger_.info("Regex : " + regex);
+            Pattern pattern = Pattern.compile(regex);
+            Matcher matcher = pattern.matcher(password);
+            logger_.info("Is Password Valid ::" + matcher.matches());
+            if (!matcher.matches())
+                return true;
+        }
+        catch (Exception e)
+        {
+            logger_.error("Error occurred in validating password regex: " + e.getMessage());
+        }
+        return false;
+    }
 }

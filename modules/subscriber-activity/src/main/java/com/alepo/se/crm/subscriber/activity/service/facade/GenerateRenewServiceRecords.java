@@ -4,16 +4,19 @@ import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.utils.billing.BillingHelper;
-import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
 
+import java.net.InetAddress;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -27,10 +30,19 @@ import org.apache.log4j.MDC;
 import org.springframework.util.CollectionUtils;
 
 
+/**
+ * Provides functionality for generating and renewing service records. This final class
+ * encapsulates the logic for service record generation and renewal operations. It is
+ * designed to be used in a system where service records need to be managed and
+ * periodically renewed.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public final class GenerateRenewServiceRecords
 {
 
-    /** The _log. */
     private Log logger = LogFactoryUtil.getLog(this.getClass());
     static String ASE_HOME = System.getProperty("catalina.base");
     ProvisioningTargets provisioningTarget;
@@ -38,18 +50,29 @@ public final class GenerateRenewServiceRecords
     ExecutorService executor;
     private static long renewBanksOperationsEventIndex = 0l;
     private static String channelId = StringPool.BLANK;
-    /** The Constant COUNT_QUERY */
     private static String COUNT_QUERY = "FINALIZESUBSCRIBEREOP_COUNT";
 
 
+    /**
+     * Constructor for the GenerateRenewServiceRecords class. Initializes an instance with
+     * the specified external system, number of threads, and scheduler name. This
+     * constructor is private to enforce the singleton pattern.
+     *
+     * @param externalSystem The name of the external system for which the instance is
+     *            created.
+     * @param numberOfThrads The number of threads to be used for processing.
+     * @param SchedulerName The name of the scheduler associated with the instance.
+     *
+     * @AIGeneratedComment.
+     */
     private GenerateRenewServiceRecords(String externalSystem, int numberOfThrads, String SchedulerName)
     {
         try
         {
             provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(externalSystem);
-            alepoRest = null; // TODO : Check and create/add missing method ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
+            alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
             executor = Executors.newFixedThreadPool(numberOfThrads);
-            channelId = UserObjectThreadLocal.getObject().getUser().getScreenName();
+            channelId = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId()).getScreenName();
             renewBanksOperationsEventIndex = OperationsEventLocalServiceUtil.getOperationsEvent("RenewServiceBank").getOperationsEventIndex();
             MDC.put("RequestId", UUID.randomUUID().toString());
             MDC.put("subscriberId", SchedulerName);
@@ -61,12 +84,35 @@ public final class GenerateRenewServiceRecords
     }
 
 
+    /**
+     * Provides a singleton instance of GenerateRenewServiceRecords for the specified
+     * system and scheduler. This method ensures that there is only one instance of this
+     * class for the given parameters, following the singleton pattern.
+     *
+     * @param externalSystem The name of the external system for which the instance is
+     *            created.
+     * @param extratNumber The number used to identify the instance.
+     * @param SchedulerName The name of the scheduler associated with the instance.
+     * @return The singleton instance of GenerateRenewServiceRecords.
+     *
+     * @AIGeneratedComment.
+     */
     public static GenerateRenewServiceRecords getInstance(String externalSystem, int extratNumber, String SchedulerName)
     {
         return new GenerateRenewServiceRecords(externalSystem, extratNumber, SchedulerName);
     }
 
 
+    /**
+     * Calculates the billing date based on the number of days in advance. This method is
+     * used internally to determine the billing date for scheduling operations.
+     *
+     * @param numberOFDayInAdvance The number of days ahead of the current date to
+     *            calculate the billing date.
+     * @return The calculated billing date as a string.
+     *
+     * @AIGeneratedComment.
+     */
     private String getBillingDate(int numberOFDayInAdvance)
     {
         Date billingDate = BillingHelper.getStartOfDay(new Date(), numberOFDayInAdvance);
@@ -75,6 +121,20 @@ public final class GenerateRenewServiceRecords
     }
 
 
+    /**
+     * Retrieves data based on a specified query, job definition, limit, and billing date.
+     * This method is used internally to fetch a list of data records for processing. It
+     * may throw a SystemException if an error occurs during data retrieval.
+     *
+     * @param queryId The identifier of the query to retrieve data.
+     * @param ffmJobDefiniation The job definition context for the data retrieval.
+     * @param limit The maximum number of records to retrieve.
+     * @param billingDate The billing date associated with the data retrieval.
+     * @return A list of data records matching the query criteria.
+     * @throws SystemException If a system error occurs during data retrieval.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"rawtypes"})
     private List getData(String queryId, String ffmJobDefiniation, int limit, String billingDate) throws SystemException
     {
@@ -88,6 +148,19 @@ public final class GenerateRenewServiceRecords
     }
 
 
+    /**
+     * Extracts data based on the provided query identifier and limit, scheduled a certain
+     * number of days in advance. This method is publicly accessible and is used to
+     * initiate the extraction of data for future operations.
+     *
+     * @param queryId The identifier of the query to extract data from.
+     * @param limit The maximum number of records to extract.
+     * @param ffmJobDefiniation The job definition context for the extraction.
+     * @param numberOFDayInAdvance The number of days ahead of the current date to
+     *            schedule the extraction.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked"})
     public void extract(String queryId, Integer limit, String ffmJobDefiniation, int numberOFDayInAdvance)
     {
@@ -99,7 +172,7 @@ public final class GenerateRenewServiceRecords
             }
             else
             {
-                Long sourceIP = CommonUtils.getInstance().convertStringIntoInt(UserObjectThreadLocal.getObject().getRemoteIp());
+                Long sourceIP = CommonUtils.getInstance().convertStringIntoInt(InetAddress.getLocalHost().getHostAddress());
                 String billigEndDate = getBillingDate(numberOFDayInAdvance);
                 List<Object[]> extractedList = getData(queryId, ffmJobDefiniation, limit, billigEndDate);
                 logger.debug("Total records " + extractedList.size());
@@ -156,12 +229,15 @@ public final class GenerateRenewServiceRecords
 
 
     /**
-     * Method to process Finalize Subscriber Operation.
+     * Finalizes subscriber operations based on a given query and limit. This method is
+     * used to complete the processing of subscriber related tasks within the specified
+     * job definition.
      *
-     * @param queryId the query.
-     * @param limit the limit.
-     * @param ffmJobDefiniation the String ffmJobDefiniation.
-     * @throws SystemException the system exception.
+     * @param queryId The identifier of the query to process subscriber operations.
+     * @param limit The maximum number of subscriber operations to finalize.
+     * @param ffmJobDefiniation The job definition that specifies the operation context.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private void processFinalizeSubscriberOperation(String queryId, Integer limit, String ffmJobDefiniation)
@@ -182,6 +258,18 @@ public final class GenerateRenewServiceRecords
             {
                 for (int i = 0; i < maxCount; i += limit)
                 {
+                    /**
+                     * Initializes the offset for a query operation. This is the starting
+                     * index from which records will be fetched.
+                     *
+                     * @AIGeneratedComment.
+                     */
+                    /**
+                     * Initializes the maximum number of results for a query operation.
+                     * This is the limit on the number of records the query will return.
+                     *
+                     * @AIGeneratedComment.
+                     */
                     final Integer offset = new Integer(i);
                     final Integer maxResults = new Integer(limit);
                     processOperation(queryId, offset, maxResults, ffmJobDefiniation);
@@ -196,12 +284,17 @@ public final class GenerateRenewServiceRecords
 
 
     /**
-     * Method to process operation.
+     * Processes an operation by executing a query with pagination parameters. This method
+     * is intended for internal use to handle specific operations within a job definition.
+     * It performs operations based on the query identified by queryId, with pagination
+     * controlled by offset and maxResults.
      *
-     * @param queryId the query id.
-     * @param offset the offset.
-     * @param maxResults the max result.
-     * @param ffmJobDefiniation the FFM job definition.
+     * @param queryId The identifier of the query to be executed.
+     * @param offset The starting point for query results.
+     * @param maxResults The maximum number of results to return.
+     * @param ffmJobDefiniation The job definition that specifies the operation context.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private void processOperation(String queryId, Integer offset, Integer maxResults, String ffmJobDefiniation)

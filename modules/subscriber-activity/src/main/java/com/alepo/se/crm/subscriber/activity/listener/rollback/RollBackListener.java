@@ -1,44 +1,82 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.listener.rollback;
 
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import org.osgi.framework.BundleContext;
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Modified;
+import org.osgi.service.component.annotations.Reference;
+
 
 /**
- * The class RollBackListener receives roll back events. The class that is interested in
- * processing a roll back event implements this interface and the object created with that
- * class is registered with a component using the component's
- * <code>addRollBackListener<code> method. When the roll back event occurs, that object's
- * appropriate method is invoked.
- * 
- * @see RollBackEvent
+ * The RollBackListener class listens for post-operation events and handles rollback
+ * operations when certain conditions are met.
+ *
+ * This class implements the DelegatePostOperationListener interface and is designed to
+ * react to specific events that may require a rollback action to maintain data integrity
+ * and consistency.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
+@Component(immediate = true, service = DelegatePostOperationListener.class)
 public class RollBackListener implements DelegatePostOperationListener
 {
 
-    /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(RollBackListener.class);
+    @Reference
+    private DelegateHandlerService _delegateHandlerService;
 
 
     /**
-     * Processes the response.
-     * 
-     * @param ctx the ctx
-     * @param response the response
+     * Activates the component within the OSGi BundleContext. This method is typically
+     * called when the OSGi framework starts the bundle containing this component. It can
+     * be used to set up necessary state or register services.
+     *
+     * @param bundleContext The execution context of the OSGi runtime.
+     *
+     * @AIGeneratedComment.
+     */
+    @Activate
+    @Modified
+    protected void activate(BundleContext bundleContext)
+    {
+        logger.debug("RollBackListener.activate()");
+        try
+        {
+            _delegateHandlerService.registerPostListener(this);
+        }
+        catch (Exception ex)
+        {
+            logger.error("Error in executing post response: " + ex.getMessage());
+        }
+    }
+
+
+    /**
+     * Processes the response from a delegate operation. It evaluates the response content
+     * and performs necessary actions, such as triggering rollbacks or logging, based on
+     * the response status.
+     *
+     * @param ctx The context of the delegate operation.
+     * @param response The response from the delegate operation to be processed.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void processResponse(DelegateContext ctx, DelegateResponse response)
     {
-        if (response != null && response.getStatusCode() != null && response.getStatusCode() != 0)
+        if (!response.isSucceeded())
         {
             try
             {
@@ -70,7 +108,11 @@ public class RollBackListener implements DelegatePostOperationListener
 
 
     /**
-     * Registers the listeners.
+     * Registers event listeners that handle various post-operation events. This method
+     * should be called to ensure that the RollBackListener is actively listening to
+     * relevant events and can perform rollbacks when necessary.
+     *
+     * @AIGeneratedComment.
      */
     public void registerListeners()
     {

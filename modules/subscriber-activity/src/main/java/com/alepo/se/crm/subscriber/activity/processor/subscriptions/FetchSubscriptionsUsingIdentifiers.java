@@ -13,19 +13,51 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
- * The class FetchSubscriptionsUsingIdentifiers is used to fetch subscriptions using identifiers. 
- *   
+ * The FetchSubscriptionsUsingIdentifiers class extends the RequestProcessorAbstract to
+ * provide functionality for fetching subscriptions using specific identifiers.
+ *
+ * This class is designed to handle the retrieval of subscription information from a
+ * database or other data source based on given identifiers. It encapsulates the logic
+ * necessary to perform this operation and extends RequestProcessorAbstract to utilize
+ * common processing features.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class FetchSubscriptionsUsingIdentifiers extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for FetchSubscriptionsUsingIdentifiers.
+     *
+     * Initializes a new instance of the FetchSubscriptionsUsingIdentifiers class, which
+     * is responsible for fetching subscriptions based on identifiers. It may throw an
+     * AlepoCustomException if an error occurs during initialization.
+     *
+     * @throws AlepoCustomException if initialization fails due to custom conditions.
+     *
+     * @AIGeneratedComment.
+     */
     public FetchSubscriptionsUsingIdentifiers() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes a delegate request using the provided context.
+     *
+     * This method is responsible for handling the business logic associated with a
+     * delegate request. It operates on the context which contains request data and
+     * metadata necessary for processing.
+     *
+     * @param ctx The delegate context containing request information.
+     * @return The response resulting from processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

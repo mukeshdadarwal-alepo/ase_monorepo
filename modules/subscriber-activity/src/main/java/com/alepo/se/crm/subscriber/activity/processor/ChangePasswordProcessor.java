@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -16,18 +13,31 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class UpdateSubscriberProcessor is used to update the subscriber information.
+ * The ChangePasswordProcessor class handles the processing of change password requests.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for implementing the
+ * logic to process requests related to changing a user's password. It handles validation,
+ * updating the password in the database, and any associated notifications.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ChangePasswordProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new updated subscriber processor.
+     * Constructs a new ChangePasswordProcessor instance.
      *
-     * @throws Exception the exception
+     * This constructor initializes the ChangePasswordProcessor. It may throw an exception
+     * if an error occurs during the initialization process such as failure to establish
+     * required connections or read necessary configurations.
+     *
+     * @throws Exception if there is an error during the initialization of the processor.
+     *
+     * @AIGeneratedComment.
      */
     public ChangePasswordProcessor() throws Exception
     {
@@ -35,12 +45,17 @@ public class ChangePasswordProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response.
+     *
+     * This method takes a DelegateContext object containing request data and performs the
+     * necessary processing to handle a change password request. The method returns a
+     * DelegateResponse object encapsulating the result.
+     *
+     * @param ctx The context of the delegate request containing necessary data.
+     * @return The response object representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

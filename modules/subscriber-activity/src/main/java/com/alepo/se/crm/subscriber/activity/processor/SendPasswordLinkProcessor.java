@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -15,18 +12,33 @@ import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ApproveSubscriberProcessor is used to approve a new subscriber.
+ * The SendPasswordLinkProcessor class handles the processing of sending password reset
+ * links to users.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for the specific
+ * business logic related to generating and sending password reset instructions to the
+ * user's email. It may interact with user management and email services to accomplish its
+ * tasks.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SendPasswordLinkProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new approved subscriber processor.
+     * Constructor for SendPasswordLinkProcessor. Initializes a new instance of the
+     * SendPasswordLinkProcessor class, setting up necessary components for processing. It
+     * may throw an AlepoCustomException if initialization fails due to system-specific
+     * errors.
      *
-     * @throws AlepoCustomException the alepo custom exception
+     * @throws AlepoCustomException If there are errors during the processor
+     *             initialization.
+     *
+     * @AIGeneratedComment.
      */
     public SendPasswordLinkProcessor() throws AlepoCustomException
     {
@@ -34,12 +46,16 @@ public class SendPasswordLinkProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and generates a response. This method is intended to
+     * be overridden by subclasses to implement specific request processing logic. It uses
+     * the provided DelegateContext to access request details and to construct the
+     * appropriate response.
+     *
+     * @param ctx The context of the delegate request containing necessary information.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

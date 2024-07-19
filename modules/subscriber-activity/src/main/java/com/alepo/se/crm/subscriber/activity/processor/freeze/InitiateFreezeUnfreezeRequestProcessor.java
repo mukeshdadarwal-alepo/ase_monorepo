@@ -1,14 +1,7 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.freeze;
-
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.model.FreezeRequests;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.FreezeRequestsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
@@ -17,25 +10,36 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.Date;
 import java.util.List;
 
 import org.apache.commons.lang.time.DateUtils;
+import org.osgi.service.component.annotations.Component;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.FreezeRequests;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
 /**
- * This process initiate the Freeze and Unfreeze subscriber request. Based on operation command.
+ * Handles the initiation of freeze and unfreeze requests for subscribers.
+ *
+ * This class extends RequestProcessorAbstract and provides the functionality to process
+ * freeze and unfreeze requests. It includes methods to check for same-day requests,
+ * create freeze requests, update freeze status on expiration, and initialize the request
+ * processing.
+ *
+ * @AIGeneratedComment.
  * 
- * @author KailasChougule
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbstract
@@ -47,9 +51,13 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
 
 
     /**
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * Constructs an InitiateFreezeUnfreezeRequestProcessor. This constructor initializes
+     * the processor with any necessary configuration or resources.
+     *
+     * @throws AlepoCustomException if an error specific to Alepo systems occurs during
+     *             initialization.
+     *
+     * @AIGeneratedComment.
      */
     public InitiateFreezeUnfreezeRequestProcessor() throws AlepoCustomException
     {
@@ -57,10 +65,14 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /**
+     * Processes a delegate request for freezing or unfreezing a subscriber. This method
+     * orchestrates the steps involved in processing the freeze/unfreeze request.
+     *
+     * @param ctx The delegate context containing the request details.
+     * @return A DelegateResponse object with the results of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -70,10 +82,15 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
 
 
     /**
-     * Initialize the Freeze/Unfreeze request for subscriber.
-     * 
-     * @param ctx
-     * @return
+     * Initializes the freeze or unfreeze request process. This method prepares the
+     * necessary response for a freeze or unfreeze action based on the context.
+     *
+     * @param ctx The delegate context containing information for the request
+     *            initialization.
+     * @return A DelegateResponse object containing the outcome of the request
+     *         initialization.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse initFreezeUnfreezeRequest(DelegateContext ctx)
     {
@@ -89,7 +106,7 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
                 FreezeRequests freezeRequest = createFreezeRequest(ctx);
                 if (freezeRequest != null)
                 {
-                    if(!subscriber.isPrepaid())
+                    if (!subscriber.isPrepaid())
                     {
                         updateFreezeOnExpitationDate(subscriber);
                     }
@@ -169,11 +186,15 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
 
 
     /**
-     * For postpaid subscriber we will update onExpireAction value as 5 (FREEZE) for FrezeEPO request.   
-     * 
-     * @param subscriber
-     * @throws PortalException
-     * @throws SystemException
+     * Updates the freeze status of a subscriber on their expiration date. This method is
+     * responsible for ensuring that the subscriber's freeze status is updated when the
+     * expiration date is reached.
+     *
+     * @param subscriber The subscriber whose freeze status needs to be updated.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     private void updateFreezeOnExpitationDate(Subscriber subscriber) throws PortalException, SystemException
     {
@@ -184,11 +205,15 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
 
 
     /**
-     * Create the freeze request. Default freeze request status will be Pending = 0.
-     * 
-     * @param ctx
-     * @return
-     * @throws AlepoCustomException
+     * Creates a new freeze request based on the provided delegate context. This method
+     * encapsulates the logic for initializing a freeze request object.
+     *
+     * @param ctx The delegate context with details necessary for creating the freeze
+     *            request.
+     * @return A new FreezeRequests object representing the freeze request.
+     * @throws AlepoCustomException if an error specific to Alepo systems occurs.
+     *
+     * @AIGeneratedComment.
      */
     private FreezeRequests createFreezeRequest(DelegateContext ctx) throws AlepoCustomException
     {
@@ -196,14 +221,14 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
         FreezeRequests requestImplObj = null;
         try
         {
-            entityImplObj = (FreezeRequests) UIHelper.getObjectByType(ctx.getKeyparamMap(), FreezeRequests.class);
+            entityImplObj = (FreezeRequests) UIHelper.getObjectByType(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(FreezeRequests.class));
             entityImplObj.setFreezeRequestIndex(CounterLocalServiceUtil.increment(FreezeRequests.class.getName()));
             entityImplObj.setFreezeRequestDate(new Date());
             entityImplObj.setStatus(PENDING);
             requestImplObj = FreezeRequestsLocalServiceUtil.addFreezeRequests(entityImplObj);
             logger.info("Freeze request created done.");
         }
-        catch (IllegalArgumentException | IllegalAccessException | InvocationTargetException | SystemException e)
+        catch (IllegalArgumentException | SystemException | ClassNotFoundException e)
         {
             logger.error(e.getCause());
             throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PRINTMESSAGE, e.getMessage());
@@ -213,13 +238,16 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
 
 
     /**
-     * This function check FreezeNow request. i.e. Same day freeze request.
-     * 
-     * @param ctx
-     * @param subscriber
-     * @return
-     * @throws PortalException
-     * @throws SystemException
+     * Checks if a request for the same subscriber has already been made on the same day.
+     * This method is used to prevent duplicate requests within a single day.
+     *
+     * @param ctx The delegate context containing environmental data.
+     * @param subscriber The subscriber for whom the request is being checked.
+     * @return True if a same-day request exists, false otherwise.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("deprecation")
     private boolean checkSameDayRequest(DelegateContext ctx, Subscriber subscriber) throws PortalException, SystemException

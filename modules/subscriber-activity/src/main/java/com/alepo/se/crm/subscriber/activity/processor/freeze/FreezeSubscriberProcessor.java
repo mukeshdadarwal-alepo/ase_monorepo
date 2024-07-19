@@ -1,12 +1,7 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.freeze;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
-import com.alepo.se.crm.provisioning.facade.ExternalAPIMethodCallFacade;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.FreezeRequests;
 import com.alepo.se.crm.subscriber.model.Subscriber;
@@ -16,32 +11,26 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.json.JSONArray;
-import com.liferay.portal.kernel.json.JSONException;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
-import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
-import java.util.concurrent.TimeUnit;
-
-import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
- * CRM will freeze the subscriber. For freeze request we set status as FREEZE which is 1.
- * 
- * <pre>
- *  Freeze subscriber : Barring Status = 1
- *                      AccountStatus = 8
- * </pre>
- * 
- * @author KailasChougule
+ * The FreezeSubscriberProcessor class is responsible for processing subscriber freeze
+ * requests.
  *
+ * This class extends RequestProcessorAbstract to handle the specific business logic
+ * associated with freezing subscribers in the system. It provides methods to process
+ * requests, update freeze statuses, and manage the overall freeze operation workflow.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class FreezeSubscriberProcessor extends RequestProcessorAbstract
@@ -52,7 +41,14 @@ public class FreezeSubscriberProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @throws AlepoCustomException
+     * Constructor for FreezeSubscriberProcessor. Initializes a new instance of the
+     * processor used for handling subscriber freeze requests. It sets up necessary state
+     * and configurations.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public FreezeSubscriberProcessor() throws AlepoCustomException
     {
@@ -60,10 +56,16 @@ public class FreezeSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /**
+     * Processes a delegate request to handle subscriber freezing logic. This method
+     * serves as an entry point for processing freeze requests and delegates to specific
+     * methods based on the request context.
+     *
+     * @param ctx The DelegateContext containing the request details.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -73,8 +75,14 @@ public class FreezeSubscriberProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param ctx
-     * @return
+     * Freezes the subscriber associated with the given delegate context. This method
+     * performs the necessary business logic to freeze the subscriber's services and
+     * updates the system state accordingly.
+     *
+     * @param ctx The DelegateContext containing the subscriber information.
+     * @return A DelegateResponse indicating the result of the freeze operation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse freezeSubscriber(DelegateContext ctx)
     {
@@ -93,7 +101,8 @@ public class FreezeSubscriberProcessor extends RequestProcessorAbstract
                 try
                 {
                     ctx.setValue("subscriberId", subscriberId);
-                    adjustDataPassValidity(ctx, "add-validity", freezePeriod);
+                    FreezeSubscriberFacade freezeSubscriberFacade = FreezeSubscriberFacade.getInstance(operation);
+                    freezeSubscriberFacade.adjustDataPassValidity(ctx, "add-validity", freezePeriod);
                 }
                 catch (AlepoCustomException e)
                 {
@@ -126,10 +135,18 @@ public class FreezeSubscriberProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param freezeRequestString
-     * @return
-     * @throws PortalException
-     * @throws SystemException
+     * Updates the status of a freeze request based on the provided freeze request string.
+     * The method parses the string to determine the new status and applies the update.
+     *
+     * @param freezeRequestString The string representation of the freeze request to
+     *            update.
+     * @return The updated FreezeRequests object reflecting the new status.
+     * @throws PortalException if there is an issue with the portal's integrity during the
+     *             update.
+     * @throws SystemException if there is a system-level error during the update
+     *             operation.
+     *
+     * @AIGeneratedComment.
      */
     private FreezeRequests updateFreezeStatus(String freezeRequestString) throws PortalException, SystemException
     {
@@ -137,91 +154,5 @@ public class FreezeSubscriberProcessor extends RequestProcessorAbstract
         freezeRequests.setStatus(FREEZE);
         FreezeRequestsLocalServiceUtil.updateFreezeRequests(freezeRequests);
         return freezeRequests;
-    }
-
-
-    /**
-     * @param ctx
-     * @param freezeRequests
-     * @throws NoSuchProvisioningTargetsException
-     * @throws SystemException
-     * @throws JSONException
-     * @throws AlepoRollBackException
-     * @throws AlepoCustomException
-     */
-    private void adjustDataPassValidity(DelegateContext ctx, String validityType, long intervalPeriodDays)
-            throws SystemException, JSONException, AlepoRollBackException, AlepoCustomException
-    {
-        ExternalAPIMethodCallFacade methodCall;
-        try
-        {
-            methodCall = new ExternalAPIMethodCallFacade("PCRF");
-        }
-        catch (NoSuchProvisioningTargetsException e)
-        {
-            return;
-        }
-        if (intervalPeriodDays != 0 && methodCall.getProvisioningTargets().isActive())
-        {
-            JSONObject datapassJSON = methodCall.getAllDatapass(ctx);
-            JSONArray passesArray = getDataPassArray(datapassJSON);
-            if (passesArray != null && passesArray.length() > 0)
-            {
-                for (int i = 0; i < passesArray.length(); i++)
-                {
-                    String status = passesArray.getJSONObject(i).getString("status");
-                    logger_.debug("Status of Datapass : " + status);
-                    if (("1").equals(status))
-                    {
-                        String id = passesArray.getJSONObject(i).getString("id");
-                        logger_.debug("Datapass id to adjust validity : " + id + " and its status : " + status);
-                        ctx.setValue("datapassid", id);
-                        ctx.setValue(validityType, TimeUnit.SECONDS.convert(intervalPeriodDays, TimeUnit.DAYS));
-                        try
-                        {
-                            JSONObject validityJSON = methodCall.adjustValidityDataPass(ctx);
-                            String statusCode = validityJSON.getString("statusCode");
-                            if (statusCode.equals("0"))
-                            {
-                                logger_.info("Datapass adjusted : " + id);
-                            }
-                            else
-                            {
-                                throw new AlepoRollBackException(operation, SubscriberActivityErrorKeys.KEY_UNABLE_TO_ADJUST_DATAPASS_VALIDITY);
-                            }
-                        }
-                        catch (AlepoCustomException e)
-                        {
-                            logger_.error(e);
-                            throw new AlepoRollBackException(operation, SubscriberActivityErrorKeys.KEY_UNABLE_TO_ADJUST_DATAPASS_VALIDITY);
-                        }
-                    }
-                }
-            }
-        }
-        else
-        {
-            logger_.info("No need to adjust datapass because adjust period is ZERO./ Provisioning target is not active");
-        }
-    }
-
-
-    /**
-     * @param datapassJSON
-     * @return
-     * @throws JSONException
-     */
-    private JSONArray getDataPassArray(JSONObject datapassJSON) throws JSONException
-    {
-        logger_.info(datapassJSON.getString("datapass"));
-        JSONArray passesArray = null;
-        String json = datapassJSON.getString("datapass");
-        if (StringUtils.isNotBlank(json))
-        {
-            JSONObject obj = JSONFactoryUtil.createJSONObject(json);
-            if (!obj.isNull("data"))
-                passesArray = obj.getJSONObject("data").getJSONArray("passes");
-        }
-        return passesArray;
     }
 }

@@ -1,8 +1,4 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.add;
-
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.BillingPolicy;
@@ -21,20 +17,28 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.util.Date;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * Processor perform add subscriber and subscriber details.
- * 
- * @author alepo
+ * The SetExpiryDateProcessor class extends RequestProcessorAbstract to provide specific
+ * implementations for setting the expiry date on requests.
+ *
+ * This class is responsible for handling the logic associated with calculating and
+ * applying expiry dates to various types of requests within a system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SetExpiryDateProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new adds the subscriber processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for SetExpiryDateProcessor which initializes the processor. It may
+     * throw an exception if an error occurs during initialization.
+     *
+     * @throws Exception if there is an error during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public SetExpiryDateProcessor() throws Exception
     {
@@ -43,11 +47,14 @@ public class SetExpiryDateProcessor extends RequestProcessorAbstract
 
 
     /**
-     * 
-     * The processRequest method create the subscriber record and persist it to database.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
+     * Processes a delegate request using the provided context. This method takes a
+     * DelegateContext object, performs the necessary processing logic, and returns a
+     * DelegateResponse containing the outcome.
+     *
+     * @param ctx The context of the delegate request to be processed.
+     * @return The response resulting from the processing of the delegate request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

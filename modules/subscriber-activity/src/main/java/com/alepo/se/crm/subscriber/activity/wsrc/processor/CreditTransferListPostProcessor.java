@@ -7,18 +7,31 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class CreditTransferListPostProcessor extends a request processor class to process and list the credit transfer for a subscriber.
+ * Handles the post-processing of credit transfer lists.
+ *
+ * This class extends RequestProcessorAbstract to provide specific functionalities for
+ * processing credit transfer lists after the main processing has occurred. It is
+ * responsible for tasks such as updating records, notifying relevant parties, and
+ * handling any cleanup operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class CreditTransferListPostProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new credit transfer list post processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructs a new CreditTransferListPostProcessor instance. This constructor
+     * initializes the post-processor which is responsible for performing operations after
+     * a credit transfer list has been processed. It may throw an AlepoCustomException if
+     * an error occurs during initialization.
+     *
+     * @throws AlepoCustomException if initialization fails.
+     *
+     * @AIGeneratedComment.
      */
     public CreditTransferListPostProcessor() throws AlepoCustomException
     {
@@ -26,12 +39,16 @@ public class CreditTransferListPostProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and generates a response. This method is responsible
+     * for handling the logic associated with the delegate context provided and producing
+     * the appropriate response based on that context.
+     *
+     * @param ctx The delegate context containing the request and other contextual
+     *            information.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

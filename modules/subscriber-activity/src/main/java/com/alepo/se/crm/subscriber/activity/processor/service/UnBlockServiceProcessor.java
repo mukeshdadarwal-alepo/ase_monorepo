@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -16,33 +13,47 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class UpdateServiceProcessor is used to update the single or multiple services of a
- * subscriber.
+ * The UnBlockServiceProcessor class handles the unblocking of services.
+ *
+ * This class extends RequestProcessorAbstract to provide specific implementations for
+ * processing unblock service requests. It encapsulates the logic required to unblock
+ * services for a user and ensures that all necessary steps are taken in a consistent and
+ * reliable manner.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class UnBlockServiceProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new updated service processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for UnBlockServiceProcessor. Initializes a new instance of the service
+     * processor which is capable of handling unblock service requests. It may perform any
+     * necessary setup and checks required before processing requests.
+     *
+     * @throws AlepoCustomException If an initialization error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public UnBlockServiceProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming service request based on the provided DelegateContext. This
+     * method is responsible for handling the business logic associated with the service
+     * request. The implementation will typically involve interacting with other services
+     * or components to fulfill the request and construct a DelegateResponse.
+     *
+     * @param ctx The context of the delegate containing data related to the request.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

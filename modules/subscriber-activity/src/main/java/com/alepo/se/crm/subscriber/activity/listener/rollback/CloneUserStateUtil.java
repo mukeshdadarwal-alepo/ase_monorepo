@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.listener.rollback;
 
 import com.alepo.se.crm.inventory.model.InventoryRepository;
@@ -30,21 +27,33 @@ import java.util.List;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The Class CloneUserStateUtil creates a copy of different user states i.e subscriber, subscriber detail, transaction, bank instance, bank mapping service transaction instance, inventory list and subscriber bank log list.
+ * Utility class for cloning the state of a user.
+ *
+ * This class provides methods to replicate user-related data and states, such as bank
+ * information, service transactions, and inventory lists, typically used in operations
+ * that require maintaining a consistent state across different system components or
+ * rollback mechanisms.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
-public class CloneUserStateUtil 
+public class CloneUserStateUtil
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(CloneUserStateUtil.class);
 
 
     /**
-     * Closes the user state.
-     * 
-     * @param ctx the ctx
+     * Closes the user state within the given delegate context. This method is typically
+     * invoked at the end of a series of operations to ensure that any temporary state or
+     * resources associated with the user are properly cleaned up.
+     *
+     * @param ctx The delegate context associated with the current operation or
+     *            transaction.
+     *
+     * @AIGeneratedComment.
      */
     public void closeUserState(DelegateContext ctx)
     {
@@ -63,18 +72,25 @@ public class CloneUserStateUtil
         }
         catch (Exception e)
         {
-            logger.trace("Error in cloning the ctx For rollover ::" +e);
+            logger.trace("Error in cloning the ctx For rollover ::" + e);
         }
         logger.debug("CloneUserStateUtil.closeUserState() ------------------------------------------------------------- ends");
     }
 
 
     /**
-     * Returns the bank mapping service transaction instance.
+     * Retrieves a mapping between service transactions and bank instances for a
+     * subscriber. This method is crucial for maintaining the integrity of financial
+     * transactions, ensuring that each service transaction is correctly associated with a
+     * bank instance.
      *
-     * @param subscriber the subscriber
-     * @return the bank mapping service txn instance
-     * @throws SystemException the system exception
+     * @param subscriber The subscriber whose transaction-to-bank mapping is to be
+     *            retrieved.
+     * @return A map where each key is a service transaction ID and the value is the
+     *         corresponding ServiceTransactionsBankMapping.
+     * @throws SystemException if there is an error in retrieving the mapping data.
+     *
+     * @AIGeneratedComment.
      */
     private Map<Long, ServiceTransactionsBankMapping> getBankMappingServiceTxnInstance(Subscriber subscriber) throws SystemException
     {
@@ -83,8 +99,8 @@ public class CloneUserStateUtil
                 .add(RestrictionsFactoryUtil.eq("crmSystemId", String.valueOf(subscriber.getSubscriberIndex())))
                 .add(RestrictionsFactoryUtil.isNotNull("associatedServices")).add(RestrictionsFactoryUtil.ne("associatedServices", ""))
                 .setProjection(ProjectionFactoryUtil.property("bankInstanceIndex"));
-        DynamicQuery serviceTransactionsBankMappingQuery = ServiceTransactionsBankMappingLocalServiceUtil.dynamicQuery().add(
-                PropertyFactoryUtil.forName("bankInstanceIndex").in(queyTogetCurrentBank));
+        DynamicQuery serviceTransactionsBankMappingQuery = ServiceTransactionsBankMappingLocalServiceUtil.dynamicQuery()
+                .add(PropertyFactoryUtil.forName("bankInstanceIndex").in(queyTogetCurrentBank));
         List<ServiceTransactionsBankMapping> serviceTransactionsBankMappingList = (List) ServiceTransactionsBankMappingLocalServiceUtil
                 .dynamicQuery(serviceTransactionsBankMappingQuery);
         for (ServiceTransactionsBankMapping serviceTransactionsBankMapping : serviceTransactionsBankMappingList)
@@ -98,10 +114,15 @@ public class CloneUserStateUtil
 
 
     /**
-     * Returns the map of old user bank log.
-     * 
-     * @param subscriber the subscriber
-     * @return the map of old user bank log
+     * Retrieves the historical bank log entries for a subscriber. This method is used to
+     * obtain a record of all bank-related activities for a subscriber, which can be used
+     * for reconciliation or rollback in case of errors.
+     *
+     * @param subscriber The subscriber whose historical bank logs are to be retrieved.
+     * @return A map with log entry IDs as keys and the corresponding UserBankLog entries
+     *         as values.
+     *
+     * @AIGeneratedComment.
      */
     private Map<Long, UserBankLog> getMapOfOldSubsciberBankLog(Subscriber subscriber)
     {
@@ -117,11 +138,16 @@ public class CloneUserStateUtil
 
 
     /**
-     * Returns the map of rollback inventory list.
-     * 
-     * @param subscriber the subscriber
-     * @return the map of rollback inventory list
-     * @throws SystemException the system exception
+     * Retrieves a collection of inventory items associated with the given subscriber. The
+     * method is designed to fetch the inventory details, such as equipment or services,
+     * that are allocated to the subscriber in the system.
+     *
+     * @param subscriber The subscriber whose inventory list is to be retrieved.
+     * @return An object representing the collection of inventory items for the
+     *         subscriber.
+     * @throws SystemException if there is an error fetching the inventory data.
+     *
+     * @AIGeneratedComment.
      */
     private Object getMapOfInventoryList(Subscriber subscriber) throws SystemException
     {
@@ -139,17 +165,22 @@ public class CloneUserStateUtil
 
 
     /**
-     * Returns the map of rollback service transaction.
-     * 
-     * @param subscriber the subscriber
-     * @return the map of rollback transaction
-     * @throws SystemException the system exception
+     * Retrieves a map of service transactions for the specified subscriber. This method
+     * is used to get a snapshot of all the transactions associated with a subscriber,
+     * which might be required for auditing or rollback purposes.
+     *
+     * @param subscriber The subscriber whose service transactions are to be retrieved.
+     * @return A map with transaction IDs as keys and the corresponding
+     *         ServicesTransactions as values.
+     * @throws SystemException if there is an issue retrieving the service transactions.
+     *
+     * @AIGeneratedComment.
      */
     private Map<Long, ServicesTransactions> getMapOfServiceTransaction(Subscriber subscriber) throws SystemException
     {
         Map<Long, ServicesTransactions> rollbackTransaction = new HashMap<Long, ServicesTransactions>();
-        DynamicQuery queryToFecthTansactionsbeforeSwitchProduct = ServicesTransactionsLocalServiceUtil.dynamicQuery().add(
-                PropertyFactoryUtil.forName("userIndex").eq(subscriber.getSubscriberIndex()));
+        DynamicQuery queryToFecthTansactionsbeforeSwitchProduct = ServicesTransactionsLocalServiceUtil.dynamicQuery()
+                .add(PropertyFactoryUtil.forName("userIndex").eq(subscriber.getSubscriberIndex()));
         List<ServicesTransactions> listOfAssoctiatedServiceTansactions = (List) ServicesTransactionsLocalServiceUtil
                 .dynamicQuery(queryToFecthTansactionsbeforeSwitchProduct);
         for (ServicesTransactions associatedTansactions : listOfAssoctiatedServiceTansactions)
@@ -162,11 +193,17 @@ public class CloneUserStateUtil
 
 
     /**
-     * Returns the roll back bank instance.
-     * 
-     * @param subscriber the subscriber
-     * @return the roll back bank instance
-     * @throws SystemException the system exception
+     * Retrieves a map of bank instances that need to be rolled back for the given
+     * subscriber. This method is typically called in the event of a transaction failure
+     * to ensure that the subscriber's banking information is reverted to its previous
+     * state.
+     *
+     * @param subscriber The subscriber whose bank instances are to be retrieved.
+     * @return A map with the bank instance IDs as keys and the corresponding
+     *         BankInstances as values.
+     * @throws SystemException if there is an error accessing the bank data.
+     *
+     * @AIGeneratedComment.
      */
     private Map<Long, BankInstances> getRollBackBankInstance(Subscriber subscriber) throws SystemException
     {

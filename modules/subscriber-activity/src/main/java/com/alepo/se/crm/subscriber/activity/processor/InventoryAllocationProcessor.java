@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -14,18 +11,28 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class InventoryAllocationProcessor is used to allocate new Inventory to subscriber.
+ * The InventoryAllocationProcessor class is responsible for processing inventory
+ * allocation requests. It extends RequestProcessorAbstract to inherit the request
+ * processing framework and provides implementation for inventory-specific allocation
+ * logic.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class InventoryAllocationProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new processor.
+     * Constructor for InventoryAllocationProcessor which initializes the processor. It
+     * may throw an AlepoCustomException if an initialization error occurs.
      *
-     * @throws AlepoCustomException the alepo custom exception
+     * @throws AlepoCustomException If there is an error during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
      */
     public InventoryAllocationProcessor() throws AlepoCustomException
     {
@@ -33,10 +40,15 @@ public class InventoryAllocationProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and generates a response based on the current
+     * delegate context. This method is protected and intended to be overridden by
+     * subclasses to provide specific processing logic.
+     *
+     * @param ctx The delegate context containing request information.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

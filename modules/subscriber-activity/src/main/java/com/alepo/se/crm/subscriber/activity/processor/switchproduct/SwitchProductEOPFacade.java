@@ -26,17 +26,46 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 
 
+/**
+ * The SwitchProductEOPFacade class provides a facade for handling the end of provisioning
+ * (EOP) related to product switching. It encapsulates the complex logic of service
+ * transitions, bank rollovers, and renewals, providing a simplified interface to clients.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class SwitchProductEOPFacade
 {
 
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
+
+    /**
+     * Provides access to the singleton instance of the SwitchProductEOPFacade class. This
+     * method ensures that only one instance of the facade is used throughout the
+     * application.
+     *
+     * @return The singleton instance of SwitchProductEOPFacade.
+     *
+     * @AIGeneratedComment.
+     */
     public static SwitchProductEOPFacade getInstance()
     {
         return new SwitchProductEOPFacade();
     }
 
 
+    /**
+     * Manages the renewal of a service for a user. This method processes the renewal and
+     * generates a response indicating the success or failure of the operation.
+     *
+     * @param ctx The delegate context with details required for the service renewal.
+     * @return A DelegateResponse object that represents the outcome of the renewal
+     *         process.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse renewService(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
@@ -55,6 +84,18 @@ public class SwitchProductEOPFacade
     }
 
 
+    /**
+     * Resets the bank balances to zero. This method is typically called during certain
+     * service plan changes or terminations where it is necessary to clear the existing
+     * balances.
+     *
+     * @param ctx The delegate context with information on the user and service for
+     *            balance reset.
+     * @throws AlepoCustomException If an error specific to the Alepo system occurs during
+     *             balance reset.
+     *
+     * @AIGeneratedComment.
+     */
     private void setBankBalanceToZero(DelegateContext ctx) throws AlepoCustomException
     {
         long servicesTransactionIndex = GetterUtil.getLong(ctx.getStringValue("serviceTransactionIndex"));
@@ -74,6 +115,17 @@ public class SwitchProductEOPFacade
     }
 
 
+    /**
+     * Handles the renewal of service banks for a user. This method is involved in
+     * updating the service usage counters and ensuring the correct service state
+     * post-renewal.
+     *
+     * @param ctx The delegate context with data necessary for renewing service banks.
+     * @throws AlepoCustomException If an Alepo-specific issue arises during service bank
+     *             renewal.
+     *
+     * @AIGeneratedComment.
+     */
     private void renewServiceBanks(DelegateContext ctx) throws AlepoCustomException
     {
         ServiceFacade serviceFacade = ServiceFacade.getInstance(ctx.getOperationCode());
@@ -89,6 +141,16 @@ public class SwitchProductEOPFacade
     }
 
 
+    /**
+     * Performs the rollover of bank balances for a user's account. This private method is
+     * used to transfer or reset balances as part of service renewal or plan changes.
+     *
+     * @param ctx The delegate context with user and service information for the rollover.
+     * @throws AlepoCustomException If an Alepo-specific exception occurs during the
+     *             rollover.
+     *
+     * @AIGeneratedComment.
+     */
     private void rollOverBanks(DelegateContext ctx) throws AlepoCustomException
     {
         long serviceOptionIndex = GetterUtil.getLong(ctx.getStringValue("serviceOptionIndexForRollover"));
@@ -114,6 +176,17 @@ public class SwitchProductEOPFacade
     }
 
 
+    /**
+     * Manages the cancellation of a service at the end of provisioning (EOP). It
+     * generates a response object that reflects the result of the cancellation process.
+     *
+     * @param ctx The delegate context containing information needed for service
+     *            cancellation.
+     * @return A DelegateResponse object that indicates the result of the cancellation
+     *         operation.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse cancelServiceEOP(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
@@ -134,6 +207,16 @@ public class SwitchProductEOPFacade
     }
 
 
+    /**
+     * Handles the purchase of a service at the end of provisioning (EOP). It creates a
+     * response object that indicates the success or failure of the service purchase.
+     *
+     * @param ctx The delegate context with details necessary for the service purchase.
+     * @return A DelegateResponse object representing the outcome of the purchase
+     *         operation.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse purchaseServiceEOP(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
@@ -150,6 +233,16 @@ public class SwitchProductEOPFacade
     }
 
 
+    /**
+     * Initiates the purchase of a service for a user. This private method is called
+     * internally to handle the business logic associated with purchasing a service.
+     *
+     * @param ctx The delegate context with information required for the service purchase.
+     * @throws AlepoCustomException If an exception specific to the Alepo system occurs
+     *             during purchase.
+     *
+     * @AIGeneratedComment.
+     */
     private void pucrhaseService(DelegateContext ctx) throws AlepoCustomException
     {
         try
@@ -168,6 +261,19 @@ public class SwitchProductEOPFacade
     }
 
 
+    /**
+     * Executes the rollover process for a plan switch. This method is responsible for
+     * handling the transition of services and balances when a user switches to a new
+     * plan.
+     *
+     * @param ctx The delegate context containing necessary data for the rollover process.
+     * @throws AlepoCustomException If a custom exception occurs during the plan switch
+     *             rollover.
+     * @throws AlepoRollBackException If an error occurs that requires rolling back the
+     *             transaction.
+     *
+     * @AIGeneratedComment.
+     */
     public void planSwitchRollOver(DelegateContext ctx) throws AlepoCustomException, AlepoRollBackException
     {
         try

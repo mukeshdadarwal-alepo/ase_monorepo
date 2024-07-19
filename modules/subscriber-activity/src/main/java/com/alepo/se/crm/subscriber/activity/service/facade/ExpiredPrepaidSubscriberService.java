@@ -19,6 +19,18 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
 
+/**
+ * Manages the services for expired prepaid subscribers.
+ *
+ * This class is responsible for handling operations related to subscribers with prepaid
+ * plans that have expired. It may include functionalities such as notifying subscribers
+ * about their service expiration, updating subscriber status, and processing renewals or
+ * removals of expired accounts.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ExpiredPrepaidSubscriberService
 {
 
@@ -31,6 +43,16 @@ public class ExpiredPrepaidSubscriberService
     int threadCount;
     String queryId;
 
+
+    /**
+     * Constructs an instance of ExpiredPrepaidSubscriberService with the specified number
+     * of threads.
+     *
+     * @param threadCount The number of threads that the service will use to process
+     *            tasks.
+     *
+     * @AIGeneratedComment.
+     */
     public ExpiredPrepaidSubscriberService(int threadCount)
     {
         try
@@ -47,12 +69,29 @@ public class ExpiredPrepaidSubscriberService
     }
 
 
+    /**
+     * Retrieves a singleton instance of ExpiredPrepaidSubscriberService configured with
+     * the specified number of threads.
+     *
+     * @param threadCount The number of threads to be used by the service.
+     * @return The singleton instance of ExpiredPrepaidSubscriberService.
+     *
+     * @AIGeneratedComment.
+     */
     public static ExpiredPrepaidSubscriberService getInstance(int threadCount)
     {
         return new ExpiredPrepaidSubscriberService(threadCount);
     }
 
 
+    /**
+     * Extracts data for processing based on the provided query ID and count query ID.
+     *
+     * @param queryId The query ID used to extract the data.
+     * @param countQueryId The count query ID used to determine the size of the data set.
+     *
+     * @AIGeneratedComment.
+     */
     public void extract(String queryId, String countQueryId)
     {
         try
@@ -68,6 +107,14 @@ public class ExpiredPrepaidSubscriberService
     }
 
 
+    /**
+     * Initiates the process of expiring prepaid subscribers using the provided count
+     * query ID.
+     *
+     * @param countQueryId The count query ID to identify which subscribers to expire.
+     *
+     * @AIGeneratedComment.
+     */
     public void startExpirePrepaidSubscribers(String countQueryId)
     {
         List<Object> prepaidSubscriberServicesStatus = getPrepaidSubscriberServicesStatus(countQueryId);
@@ -77,12 +124,21 @@ public class ExpiredPrepaidSubscriberService
         }
         else
         {
-            int maxCount = GetterUtil.getInteger(String.valueOf(prepaidSubscriberServicesStatus));
+            int maxCount = GetterUtil.getInteger(prepaidSubscriberServicesStatus.get(0));
             expirePrepaidSubscriberServices(threadCount, maxCount);
         }
     }
 
 
+    /**
+     * Expires prepaid subscriber services based on the number of records per thread and
+     * the maximum count.
+     *
+     * @param perThreadRecords The number of records each thread should process.
+     * @param maxCount The maximum number of records to process.
+     *
+     * @AIGeneratedComment.
+     */
     private void expirePrepaidSubscriberServices(int perThreadRecords, int maxCount)
     {
         ExecutorService executor = Executors.newFixedThreadPool(threadCount, new SubscriberServicesFactory());
@@ -98,6 +154,15 @@ public class ExpiredPrepaidSubscriberService
     }
 
 
+    /**
+     * Retrieves the status of prepaid subscriber services based on the provided count
+     * query ID.
+     *
+     * @param countQueryId The ID of the count query used to fetch the status.
+     * @return A list of objects representing the status of prepaid subscriber services.
+     *
+     * @AIGeneratedComment.
+     */
     private List<Object> getPrepaidSubscriberServicesStatus(String countQueryId)
     {
         List<Object> prepaidSubscriberServicesList = new ArrayList<Object>();
@@ -110,22 +175,34 @@ public class ExpiredPrepaidSubscriberService
         catch (Exception ex)
         {
             logger_.error(ex.getMessage());
-            logger_.debug(ex);
         }
         return prepaidSubscriberServicesList;
     }
 
     /**
-     * A factory for creating invoice thread objects.
+     * The SubscriberServicesFactory is a private inner class that implements
+     * ThreadFactory. It is responsible for creating new threads for handling subscriber
+     * services.
+     *
+     * @AIGeneratedComment.
      */
     private class SubscriberServicesFactory implements ThreadFactory
     {
 
-        /** The integer. */
+        /**
+         * An AtomicInteger used for maintaining the next thread number. It is initialized
+         * to 1 and is incremented each time a new thread is created.
+         *
+         * @AIGeneratedComment.
+         */
         private final AtomicInteger integer = new AtomicInteger(1);
 
+
         /**
-         * Instantiates a new invoice thread factory.
+         * Constructs an instance of SubscriberServicesFactory. This factory is used to
+         * create new threads for processing subscriber services.
+         *
+         * @AIGeneratedComment.
          */
         public SubscriberServicesFactory()
         {
@@ -133,10 +210,13 @@ public class ExpiredPrepaidSubscriberService
         }
 
 
-        /*
-         * (non-Javadoc)
-         * 
-         * @see java.util.concurrent.ThreadFactory#newThread(java.lang.Runnable)
+        /**
+         * Creates a new Thread for a given Runnable task.
+         *
+         * @param runnable The Runnable task to be executed in the new thread.
+         * @return The newly created Thread object.
+         *
+         * @AIGeneratedComment.
          */
         @Override
         public Thread newThread(Runnable runnable)

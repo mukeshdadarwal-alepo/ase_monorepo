@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_TO_FAILED_ADD_SERVICE;
@@ -16,19 +13,32 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class AddSubscriberService extends the request processor class to add services to
- * the subscriber's account.
+ * The PurchaseServiceMigrationProcessor class is responsible for processing purchase
+ * service migration requests.
+ *
+ * This class extends RequestProcessorAbstract and is specifically designed to handle
+ * requests related to the migration of purchase services. It encapsulates the logic
+ * necessary to process such requests and provides the appropriate responses.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class PurchaseServiceMigrationProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates the object
-     * 
-     * @throws Exception the exception
+     * Constructs a new PurchaseServiceMigrationProcessor instance.
+     *
+     * This constructor initializes the PurchaseServiceMigrationProcessor. It may throw an
+     * exception if initialization fails due to issues such as configuration errors or
+     * inability to establish necessary connections.
+     *
+     * @throws Exception if the processor cannot be initialized properly.
+     *
+     * @AIGeneratedComment.
      */
     public PurchaseServiceMigrationProcessor() throws Exception
     {
@@ -37,10 +47,17 @@ public class PurchaseServiceMigrationProcessor extends RequestProcessorAbstract
 
 
     /**
-     * The processRequest method is used to purchase the service.
+     * Processes the incoming request and returns a delegate response.
      *
-     * @param ctx the ctx
-     * @return the delegate response
+     * This method is responsible for handling the request contained within the
+     * DelegateContext. It processes the request and returns the appropriate response
+     * encapsulating the result.
+     *
+     * @param ctx The context of the delegate request containing necessary information for
+     *            processing.
+     * @return The processed response as a DelegateResponse object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

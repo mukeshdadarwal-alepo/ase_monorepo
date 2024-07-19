@@ -47,6 +47,15 @@ import java.util.TreeMap;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The SwitchProductFacade class is responsible for handling product switch operations. It
+ * provides a high-level interface for initiating product switch requests and managing the
+ * underlying processes required to complete such operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class SwitchProductFacade
 {
 
@@ -55,6 +64,15 @@ public class SwitchProductFacade
     private ServiceFacade serviceFacade;
 
 
+    /**
+     * Constructs a new SwitchProductFacade with the specified operation code. The
+     * operation code is used to identify the type of product switching operation this
+     * facade instance will handle.
+     *
+     * @param operationCode The code representing the operation this facade will perform.
+     *
+     * @AIGeneratedComment.
+     */
     public SwitchProductFacade(String operationCode)
     {
         operation = operationCode;
@@ -62,36 +80,31 @@ public class SwitchProductFacade
     }
 
 
+    /**
+     * Creates a DelegateResponse context for retrieving services that can be canceled.
+     * This method prepares the necessary context for subsequent operations that determine
+     * which services are eligible for cancellation.
+     *
+     * @param ctx The DelegateContext containing the initial context for the operation.
+     * @return A DelegateResponse containing the updated context for cancellable services.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse createContextToGetCancellableService(DelegateContext ctx)
     {
         DelegateResponse response = DelegateResponse.createResponse();
         try
         {
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-            /**
-             * Converting request to service options
-             */
             List<ServiceRequest> actualServiceRequestList = getActualServiceRequestList(ctx);
             ctx.setValue("actualServiceRequestList", actualServiceRequestList);
-            /**
-             * Get current Active ServicesTransactions of the subscriber
-             */
             List<ServicesTransactions> serviceTransactionsList = ServicesTransactionsLocalServiceUtil
                     .getActiveServiceTransactionsOfSubscriber(subscriber.getSubscriberIndex(), subscriber.getProductIndex());
             List<ServicesTransactions> serviceTransactionsNotCancelledList = ServicesTransactionsLocalServiceUtil
                     .getSubscriberNonCancelServices(subscriber.getSubscriberIndex(), subscriber.getProductIndex());
-            /**
-             * Get services to be called
-             */
             ctx.setValue("serviceTransactionsToCancel",
                     getServiceTransactionsToCancel(serviceTransactionsNotCancelledList, actualServiceRequestList));
-            /**
-             * Get carried forward transaction
-             */
             ctx.setValue("carryForwardServicesTransactions", getServiceTransactionsToCarryForward(serviceTransactionsList, actualServiceRequestList));
-            /**
-             * Get Services to be purchased for subscriber
-             */
             ctx.setValue("serviceRequestToPurchaseList", getServiceRequestToPurchaseList(serviceTransactionsList, actualServiceRequestList));
             ctx.setValue("sourceProductIndex", subscriber.getProductIndex());
             // Setting operation success
@@ -124,6 +137,23 @@ public class SwitchProductFacade
     }
 
 
+    /**
+     * Identifies which service requests from a list of transactions need to be purchased,
+     * based on the actual service requests currently in place.
+     *
+     * @param serviceTransactionsList The list of transactions containing potential
+     *            purchases.
+     * @param actualServiceRequestList The current list of service requests to compare
+     *            against for new purchases.
+     * @return A list of ServiceRequest objects that represent new purchases.
+     * @throws NoSuchServiceOptionsException If a service option in the transaction cannot
+     *             be found.
+     * @throws SystemException If a system-level exception occurs during the process.
+     * @throws AlepoRollBackException If an exception occurs that requires a rollback of
+     *             the transaction.
+     *
+     * @AIGeneratedComment.
+     */
     private List<ServiceRequest> getServiceRequestToPurchaseList(List<ServicesTransactions> serviceTransactionsList,
             List<ServiceRequest> actualServiceRequestList) throws NoSuchServiceOptionsException, SystemException, AlepoRollBackException
     {
@@ -140,6 +170,16 @@ public class SwitchProductFacade
     }
 
 
+    /**
+     * Checks if the requested service option is present in any of the given transactions.
+     *
+     * @param serviceRequest The service request containing the option to check for.
+     * @param serviceTransactionsList The list of transactions to search within.
+     * @return True if the requested option is found in the transaction list, false
+     *         otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean isRequestedOptionPresentInTransaction(ServiceRequest serviceRequest, List<ServicesTransactions> serviceTransactionsList)
             throws NoSuchServiceOptionsException, SystemException, AlepoRollBackException
     {
@@ -159,8 +199,21 @@ public class SwitchProductFacade
 
 
     /**
-     * Compares the requested service options with existing service transactions and
-     * returns transactions which needs to be cancelled.
+     * Filters and retrieves a list of ServiceRequest objects that should be canceled
+     * based on a list of ServicesTransactions and the actual service requests currently
+     * in effect.
+     *
+     * @param serviceTransactionsList The list of transactions to evaluate for
+     *            cancellation.
+     * @param actualServiceRequestList The current list of service requests to compare
+     *            against.
+     * @return A list of ServiceRequest objects that need to be canceled.
+     * @throws PortalException If a portal-level exception occurs during processing.
+     * @throws SystemException If a system-level exception occurs during processing.
+     * @throws AlepoRollBackException If an exception occurs that requires a rollback of
+     *             the transaction.
+     *
+     * @AIGeneratedComment.
      */
     private List<ServiceRequest> getServiceTransactionsToCancel(List<ServicesTransactions> serviceTransactionsList,
             List<ServiceRequest> actualServiceRequestList) throws PortalException, SystemException, AlepoRollBackException
@@ -181,6 +234,21 @@ public class SwitchProductFacade
     }
 
 
+    /**
+     * Creates a ServiceRequest object from a given ServicesTransactions instance. This
+     * method encapsulates the logic to translate a transaction into a service request
+     * that can be processed by the system.
+     *
+     * @param serviceTransactions The transaction information used to create the service
+     *            request.
+     * @return A new ServiceRequest object based on the provided transaction details.
+     * @throws PortalException If there is a portal-level exception during the creation
+     *             process.
+     * @throws SystemException If there is a system-level exception during the creation
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     private ServiceRequest creatServiceRequest(ServicesTransactions serviceTransactions) throws PortalException, SystemException
     {
         ServiceRequest serviceRequest = new ServiceRequest();
@@ -192,6 +260,17 @@ public class SwitchProductFacade
     }
 
 
+    /**
+     * Sets the execution order of service requests based on predefined criteria. This
+     * method organizes service requests in a sequence that dictates the order in which
+     * they should be processed.
+     *
+     * @param serviceRequests The list of service requests to be ordered.
+     * @throws NoSuchServiceOptionsException If a requested service option does not exist.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public void setExceQutionOrder(List<ServiceRequest> serviceRequests) throws NoSuchServiceOptionsException, SystemException
     {
         for (ServiceRequest serviceRequest : serviceRequests)
@@ -202,6 +281,21 @@ public class SwitchProductFacade
     }
 
 
+    /**
+     * Determines which service transactions should be carried forward to the next billing
+     * cycle. This method assesses the service transactions list against actual service
+     * requests and identifies eligible transactions for carry-forward.
+     *
+     * @param serviceTransactionsList The list of service transactions to evaluate.
+     * @param actualServiceRequestList The list of actual service requests to compare
+     *            against.
+     * @return A List of ServicesTransactions that are eligible for carry-forward.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If a rollback is required due to a failed operation.
+     *
+     * @AIGeneratedComment.
+     */
     private List<ServicesTransactions> getServiceTransactionsToCarryForward(List<ServicesTransactions> serviceTransactionsList,
             List<ServiceRequest> actualServiceRequestList) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -217,6 +311,18 @@ public class SwitchProductFacade
     }
 
 
+    /**
+     * Checks if an existing service option is present in the service request list. This
+     * method is used to determine whether a service transaction already exists within the
+     * list of actual service requests.
+     *
+     * @param serviceTransactions The service transactions to check against the request
+     *            list.
+     * @param actualServiceRequestList The list of actual service requests.
+     * @return True if the service option is present, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean isExistingServiceOptionPresentInRequest(ServicesTransactions serviceTransactions, List<ServiceRequest> actualServiceRequestList)
             throws NoSuchServiceOptionsException, SystemException, AlepoRollBackException
     {
@@ -235,6 +341,16 @@ public class SwitchProductFacade
     }
 
 
+    /**
+     * Retrieves the actual list of service requests from the delegate context. This
+     * method filters and compiles the list of service requests that need to be processed
+     * based on the current context.
+     *
+     * @param ctx The delegate context containing necessary data for processing.
+     * @return An ArrayList of ServiceRequest objects that are to be processed.
+     *
+     * @AIGeneratedComment.
+     */
     private ArrayList<ServiceRequest> getActualServiceRequestList(DelegateContext ctx)
             throws AlepoRollBackException, NoSuchServiceOptionsException, SystemException
     {
@@ -252,6 +368,18 @@ public class SwitchProductFacade
     }
 
 
+    /**
+     * Processes the purchase of requested services for a subscriber within the provided
+     * context. This method handles the logic related to service selection, validation,
+     * and finalization of service purchase transactions.
+     *
+     * @param ctx The delegate context containing necessary data for processing.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws AlepoRollBackException If a rollback is required due to a failed operation.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     public void purchaseRequestedServices(DelegateContext ctx) throws SystemException, PortalException, AlepoRollBackException
     {
@@ -278,13 +406,17 @@ public class SwitchProductFacade
                 serviceOption.validate();
                 ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.addServicesTransactions(subscriber, subscriberDetail,
                         serviceOption, serviceRequest.getInputDataParameters(), null);
-                float waiverDepositeAmount = serviceFacade.getWaiverDepositAmount(serviceRequest, ctx);
+                String waiverDepositAmount = serviceFacade.getWaiverDepositAmount(serviceTransaction, serviceRequest, ctx);
+                String setupFeeWaiverAmount = serviceFacade.getSetupFeeWaiverAmount(serviceTransaction, serviceRequest, ctx);
                 long contractIndex = 0;
                 if (ctx.containsKey("contractIndex"))
                 {
                     contractIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("contractIndex")));
                 }
-                ServicesTransactionsLocalServiceUtil.processServiceDepositAmount(serviceTransaction, serviceOption, waiverDepositeAmount,
+                // HERE WE PROCESS SERVICE FEE WAIVER AMOUNT
+                ServicesTransactionsLocalServiceUtil.processServiceDepositAmount(serviceTransaction, serviceOption, waiverDepositAmount,
+                        contractIndex);
+                ServicesTransactionsLocalServiceUtil.processServiceSetupFeeAmount(serviceTransaction, serviceOption, setupFeeWaiverAmount,
                         contractIndex);
                 ctx.setValue("serviceIndex", String.valueOf(serviceTransaction.getServiceIndex()));
                 ctx.setValue("servicesTransactionIndex", String.valueOf(serviceTransaction.getServiceTransactionIndex()));
@@ -294,6 +426,7 @@ public class SwitchProductFacade
                 }
                 updatedChangedAttributes.putAll(serviceRequest.getInputDataParameters());
                 ServiceBankFacade.getInstance().allocatedServiceBank(serviceTransaction, serviceOption);
+                ServicesTransactionsLocalServiceUtil.updateServicesTransactions(serviceTransaction);
             }
             ctx.setValue("changedAttributes", updatedChangedAttributes);
             long bonusPoints = RewardPointUtils.getRewardPoint(ctx);
@@ -306,6 +439,18 @@ public class SwitchProductFacade
     }
 
 
+    /**
+     * Updates subscriber information based on the data provided in the delegate context.
+     * This method is responsible for persisting changes to a subscriber's profile, such
+     * as plan updates or personal information modifications.
+     *
+     * @param ctx The delegate context containing necessary data for processing.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If a rollback is required due to a failed operation.
+     *
+     * @AIGeneratedComment.
+     */
     public void updateSubscriber(DelegateContext ctx) throws PortalException, SystemException, AlepoRollBackException
     {
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
@@ -333,20 +478,24 @@ public class SwitchProductFacade
         SubscriberLocalServiceUtil.updateSubscriber(subscriber);
         // Setting new plan index for reading in billing
         SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
-        subscriberDetail.setNewPlanIndex((int)destPlan.getPlanIndex());
+        subscriberDetail.setNewPlanIndex((int) destPlan.getPlanIndex());
         logger_.debug("subscriberDetail updated " + subscriberDetail);
         SubscriberDetailLocalServiceUtil.updateSubscriberDetail(subscriberDetail);
     }
 
 
     /**
-     * In case of switch plan set subscriber in active state
-     * 
-     * @param plan
-     * @param subscriber
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * Activates a subscriber's account and sets the relevant dates according to the
+     * provided plan. This method is typically called during the onboarding process or
+     * when a plan change necessitates account activation.
+     *
+     * @param plan The plan to associate with the subscriber's account.
+     * @param subscriber The subscriber whose account is to be activated.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If a rollback is required due to a failed operation.
+     *
+     * @AIGeneratedComment.
      */
     private void activateAccountAndSetDates(Plan plan, Subscriber subscriber) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -363,6 +512,18 @@ public class SwitchProductFacade
     }
 
 
+    /**
+     * Updates service transactions that are eligible to be carried forward to the next
+     * billing cycle. This method processes the carry-forward logic for services
+     * transactions within the given context.
+     *
+     * @param ctx The delegate context containing necessary data for processing.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws AlepoRollBackException If a rollback is required due to a failed operation.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     public void updateCarryForwardServiceTransaction(DelegateContext ctx) throws SystemException, PortalException, AlepoRollBackException
     {
@@ -391,6 +552,10 @@ public class SwitchProductFacade
                     // Re-allocating banks with
                     ServiceBankFacade.getInstance().allocatedServiceBank(servicesTransactions, serviceOptions);
                 }
+                else if (servicesTransactions.fetchServiceOption().isPerpetual())
+                {
+                    ServicesTransactionsLocalServiceUtil.updateServicesTransactions(servicesTransactions);
+                }
                 logger_.debug("ServicesTransactions updated after carried forward : " + servicesTransactions);
             }
             // called to update tokens for perpetual services SER-1708
@@ -403,6 +568,17 @@ public class SwitchProductFacade
     }
 
 
+    /**
+     * Cancels eligible services for a subscriber based on the context provided. It
+     * identifies services that a subscriber is no longer eligible for and initiates the
+     * cancellation process.
+     *
+     * @param ctx The delegate context containing necessary data for processing.
+     * @throws AlepoCustomException If a custom exception specific to the Alepo system
+     *             occurs.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     public void cancelEligibleService(DelegateContext ctx) throws AlepoCustomException
     {
@@ -430,15 +606,9 @@ public class SwitchProductFacade
                     //
                     CanceledServiceOptionThreadLocal.addServiceOptionIndex(fetchServiceOption.getServiceOptionIndex(),
                             (long) servicesTransactions.getUserIndex());
-                    /**
-                     * Cancelling services
-                     */
                     ServicesTransactionsLocalServiceUtil.cancelServiceTransactionSwitchNow(servicesTransactions,
                             (Subscriber) ctx.getValue(Subscriber.class.getName()), (ServiceOptions) ctx.getValue(ServiceOptions.class.getName()),
                             ctx.getDateStamp());
-                    /**
-                     * Cancelling and resetting the BankInstance record
-                     */
                     ServiceBankFacade serviceBankFacade = ServiceBankFacade.getInstance();
                     serviceBankFacade.cancelBank(servicesTransactions);
                 }
@@ -467,6 +637,18 @@ public class SwitchProductFacade
     }
 
 
+    /**
+     * Sets the subscriber's product index to the source product as part of the product
+     * change process. It updates the subscriber's product index in the context to the
+     * source product index prior to initiating a product switch.
+     *
+     * @param ctx The delegate context containing necessary data for processing.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If a rollback is required due to a failed operation.
+     *
+     * @AIGeneratedComment.
+     */
     public void setSubscriberProductIndexToSrcProduct(DelegateContext ctx) throws PortalException, SystemException, AlepoRollBackException
     {
         String enableBilling = "1";

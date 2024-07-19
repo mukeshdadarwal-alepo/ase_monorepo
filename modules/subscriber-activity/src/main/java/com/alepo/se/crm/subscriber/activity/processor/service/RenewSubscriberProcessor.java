@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_NO_SERVICE_TO_RENEW;
@@ -19,10 +16,17 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class RenewSubscriberProcessor extends a request processor class to renew the services associated with the subscriber. 
- * 
+ * The RenewSubscriberProcessor class handles the renewal of subscriber services.
+ *
+ * This class extends RequestProcessorAbstract to inherit common request processing
+ * capabilities. It specializes in the business logic required to renew subscriber
+ * services within the system. Typical operations might include updating subscription
+ * status, billing, and notification of renewal events.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class RenewSubscriberProcessor extends RequestProcessorAbstract
@@ -30,23 +34,30 @@ public class RenewSubscriberProcessor extends RequestProcessorAbstract
 
     // Class name AutoRenewSubscriberService
     /**
-     * Instantiates a new renew subscriber processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for RenewSubscriberProcessor. It initializes the processor with
+     * necessary configurations for renewing subscribers. This may include setting up
+     * connections, reading configurations, or preparing resources.
+     *
+     * @throws AlepoCustomException if initialization fails due to configuration errors or
+     *             resource issues.
+     *
+     * @AIGeneratedComment.
      */
     public RenewSubscriberProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a delegate request with the provided context. This method is the core
+     * business logic handler for delegate requests in the system. It is intended to be
+     * overridden by subclasses to implement specific request processing behavior.
+     *
+     * @param ctx The context of the delegate request containing necessary information.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

@@ -2,6 +2,8 @@ package com.alepo.se.crm.subscriber.activity.processor.dunning;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -16,13 +18,16 @@ import org.apache.log4j.MDC;
 
 
 /**
- * The class DunningProcessor is used to handle DMS actions.
- * 
- * Actions are : setDunningStatus, removeDunning, resumeDunning, revokeDunning,
- * revokeSuspendDunning, activateSubscriptions, deactivateSubscriptions.
- * 
- * @author aditya.malpani
+ * Handles the dunning process for child accounts or entities.
  *
+ * This class extends the functionality of RequestProcessorAbstract to implement the
+ * specific logic required for processing dunning on child entities. It provides methods
+ * to initiate processing, handle individual requests, and manage the overall dunning
+ * workflow.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ChildDunningProcessor extends RequestProcessorAbstract
@@ -31,12 +36,31 @@ public class ChildDunningProcessor extends RequestProcessorAbstract
     private static Log logger = LogFactoryUtil.getLog(ChildDunningProcessor.class);
 
 
+    /**
+     * Constructor for ChildDunningProcessor. Initializes a new instance of the processor
+     * which is capable of handling dunning operations for child entities. It ensures that
+     * all necessary prerequisites are met before instantiation.
+     *
+     * @throws AlepoCustomException if the initialization fails due to custom constraints.
+     *
+     * @AIGeneratedComment.
+     */
     public ChildDunningProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request based on the provided delegate context. This method
+     * is the core of the request processing logic, handling the delegation of tasks and
+     * aggregation of results.
+     *
+     * @param ctx The delegate context containing request data and processing directives.
+     * @return The response resulting from the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -47,6 +71,16 @@ public class ChildDunningProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Initiates the processing of child entities in the given context. This method is
+     * responsible for iterating over child entities and applying the necessary processing
+     * logic defined within the DelegateContext.
+     *
+     * @param ctx The context containing child entities and relevant processing
+     *            information.
+     *
+     * @AIGeneratedComment.
+     */
     private void startProcessingChilds(DelegateContext ctx)
     {
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
@@ -55,7 +89,7 @@ public class ChildDunningProcessor extends RequestProcessorAbstract
         {
             if (subscriber.isParentSubscriber())
             {
-                Thread thread = new ChildDunningThread(subscriber, ctx, transactionId);
+                Thread thread = new ChildDunningThread(subscriber, ctx, transactionId, UserObjectThreadLocal.getObject());
                 thread.start();
                 logger.info("Child dunning processing started!");
             }

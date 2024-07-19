@@ -16,8 +16,16 @@ import org.apache.log4j.MDC;
 
 
 /**
- * @author hussain.rana
+ * Provides utility methods and operations to be performed after subscriber-related
+ * actions.
  *
+ * This class implements the Runnable interface, allowing it to be executed on a separate
+ * thread. It is responsible for performing post-processing tasks such as updating
+ * subscriber tags and validating referral limits.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class SubscriberPostOperationsUtil implements Runnable
 {
@@ -26,6 +34,16 @@ public class SubscriberPostOperationsUtil implements Runnable
     private static Log logger_ = LogFactoryUtil.getLog(SubscriberPostOperationsUtil.class);
 
 
+    /**
+     * Constructs a new SubscriberPostOperationsUtil with the given context and request
+     * ID. The context provides necessary information for executing post-operations, while
+     * the request ID uniquely identifies the current operation.
+     *
+     * @param context The delegate context for the operations.
+     * @param requestId The unique identifier for the current request.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriberPostOperationsUtil(DelegateContext context, String requestId)
     {
         this.ctx = context;
@@ -38,6 +56,13 @@ public class SubscriberPostOperationsUtil implements Runnable
     }
 
 
+    /**
+     * The entry point for the thread when this class is used as a Runnable. This method
+     * encapsulates the operations to be performed by the thread, including updating
+     * global tags and validating referral counts.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -55,6 +80,13 @@ public class SubscriberPostOperationsUtil implements Runnable
     }
 
 
+    /**
+     * Updates the global tags associated with a subscriber. This method retrieves the
+     * latest tags from the database or external services and applies them to the
+     * subscriber's profile.
+     *
+     * @AIGeneratedComment.
+     */
     public void updateSubscriberGlobalTags()
     {
         try
@@ -72,7 +104,11 @@ public class SubscriberPostOperationsUtil implements Runnable
 
 
     /**
-     * validateReferralCount
+     * Validates the referral count for a subscriber within the system. This method checks
+     * if the number of referrals made by a subscriber exceeds the allowed limit and takes
+     * appropriate action if necessary.
+     *
+     * @AIGeneratedComment.
      */
     private void validateReferralCount()
     {

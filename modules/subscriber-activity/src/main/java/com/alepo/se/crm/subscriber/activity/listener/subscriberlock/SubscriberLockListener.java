@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.listener.subscriberlock;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -17,6 +14,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
@@ -33,8 +31,26 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.framework.BundleContext;
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Modified;
+import org.osgi.service.component.annotations.Reference;
 
 
+/**
+ * The SubscriberLockListener class listens for post-operation events and handles
+ * subscriber lock logic accordingly.
+ *
+ * It implements the DelegatePostOperationListener interface to ensure that all
+ * subscriber-related operations trigger the necessary lock checks and actions upon
+ * operation completion.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
+@Component(immediate = true, service = DelegatePostOperationListener.class)
 public class SubscriberLockListener implements DelegatePostOperationListener
 {
 
@@ -43,8 +59,42 @@ public class SubscriberLockListener implements DelegatePostOperationListener
     int operationRetryCount = 0;
     String postLockOutOperation;
     private Map<String, String> objMap;
+    @Reference
+    private DelegateHandlerService _delegateHandlerService;
 
 
+    /**
+     * Activates the component within a given bundle context. This method is called when
+     * the OSGi framework starts the component, allowing it to perform any necessary
+     * initializations within the provided bundle context.
+     *
+     * @param bundleContext The context of the bundle containing this component.
+     *
+     * @AIGeneratedComment.
+     */
+    @Activate
+    @Modified
+    protected void activate(BundleContext bundleContext)
+    {
+        logger.debug("SubscriberLockListener.activate()");
+        try
+        {
+            _delegateHandlerService.registerPostListener(this);
+        }
+        catch (Exception ex)
+        {
+            logger.error("Error in executing post response: " + ex.getMessage());
+        }
+    }
+
+
+    /**
+     * Initializes the listener for subscriber lock events. This method sets up the
+     * necessary infrastructure to monitor and react to subscriber lock events, ensuring
+     * that the system responds appropriately when such events occur.
+     *
+     * @AIGeneratedComment.
+     */
     private void initializeSubscriberLockListener()
     {
         logger.debug("SubscriberLockListener initializeSubscriberLockListener...");
@@ -77,6 +127,16 @@ public class SubscriberLockListener implements DelegatePostOperationListener
     }
 
 
+    /**
+     * Processes the response from a delegate operation within a given context. This
+     * method handles the logic of interpreting the delegate response and taking
+     * appropriate actions based on the outcome of the delegate operation.
+     *
+     * @param ctx The context in which the delegate operation was executed.
+     * @param response The response returned from the delegate operation.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processResponse(DelegateContext ctx, DelegateResponse response)
     {
@@ -84,7 +144,7 @@ public class SubscriberLockListener implements DelegatePostOperationListener
         {
             logger.debug("SubscriberLockListener called");
             Subscriber subscriber;
-            if (response != null && response.getStatusCode() != null && response.getStatusCode() != 0)
+            if (response.isSucceeded())
             {
                 logger.debug("Response : " + response.getStatusMessage() + " StatusCode " + response.getStatusCode());
                 initializeSubscriberLockListener();
@@ -159,6 +219,16 @@ public class SubscriberLockListener implements DelegatePostOperationListener
     }
 
 
+    /**
+     * Performs post-operation tasks for a given subscriber. This method is invoked after
+     * the main operation on a subscriber has been completed, to perform clean-up,
+     * notifications, or other follow-up actions.
+     *
+     * @param subscriber The subscriber for whom the post-operation tasks are to be
+     *            performed.
+     *
+     * @AIGeneratedComment.
+     */
     private void executePostOperation(Subscriber subscriber)
     {
         if (StringUtils.isNotEmpty(postLockOutOperation))
@@ -179,7 +249,11 @@ public class SubscriberLockListener implements DelegatePostOperationListener
 
 
     /**
-     * TODO: Not sure why this is called , need to check
+     * Executes provisioning logic when a failed attempt occurs. This method is called
+     * after a predefined number of unsuccessful operations to perform necessary
+     * provisioning tasks, such as lockout or alerting mechanisms.
+     *
+     * @AIGeneratedComment.
      */
     private void executeProvisioningOnFailedAttempt()
     {
@@ -189,6 +263,19 @@ public class SubscriberLockListener implements DelegatePostOperationListener
     }
 
 
+    /**
+     * Retrieves the Subscriber object from the given DelegateContext. This method is
+     * responsible for extracting subscriber information from the context, which is often
+     * used in subsequent operations.
+     *
+     * @param ctx The context containing subscriber information.
+     * @return The retrieved Subscriber object.
+     * @throws NoSuchSubscriberException If the subscriber cannot be found in the context.
+     * @throws SystemException If there is a system-level failure while retrieving the
+     *             subscriber.
+     *
+     * @AIGeneratedComment.
+     */
     private Subscriber getSubscriber(DelegateContext ctx) throws NoSuchSubscriberException, SystemException
     {
         String subscriberId = String.valueOf(ctx.getValue("subscriberId"));
@@ -196,6 +283,15 @@ public class SubscriberLockListener implements DelegatePostOperationListener
     }
 
 
+    /**
+     * Retrieves the duration for which a subscriber is locked out of the system. The
+     * lockout duration is typically configured in system settings and this method
+     * provides access to that configuration.
+     *
+     * @return The lockout duration in minutes.
+     *
+     * @AIGeneratedComment.
+     */
     public int getLockOutDuration()
     {
         int lockoutDurationMin = 0;
@@ -209,7 +305,11 @@ public class SubscriberLockListener implements DelegatePostOperationListener
 
 
     /**
-     * Registers the listeners.
+     * Registers event listeners related to subscriber lock handling. This method is
+     * typically called during system initialization to ensure that subscriber lock events
+     * are properly managed throughout the application lifecycle.
+     *
+     * @AIGeneratedComment.
      */
     public void registerListeners()
     {

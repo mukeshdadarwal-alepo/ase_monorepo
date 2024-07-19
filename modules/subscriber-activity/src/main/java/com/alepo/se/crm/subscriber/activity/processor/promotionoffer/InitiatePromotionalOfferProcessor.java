@@ -10,6 +10,7 @@ import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.pc.model.ServiceOptions;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -23,6 +24,7 @@ import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -42,37 +44,83 @@ import java.util.Map.Entry;
 import java.util.UUID;
 
 import org.apache.commons.collections.CollectionUtils;
+import org.apache.log4j.MDC;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 
 
 /**
- * This class is used to trigger an operation and log the same in operation history table.
- * 
- * @author vijesh.kirodian
+ * The InitiatePromotionalOfferProcessor class is responsible for processing the
+ * initiation of promotional offers. It implements the Runnable interface, allowing it to
+ * be executed on a separate thread.
  *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class InitiatePromotionalOfferProcessor implements Runnable
 {
 
     private final static Log logger = LogFactoryUtil.getLog(InitiatePromotionalOfferProcessor.class);
-    private DelegateContext context = new DelegateContext();
+    /**
+     * An instance of DelegateContext used throughout the processor for carrying
+     * context-specific information.
+     *
+     * @AIGeneratedComment.
+     */
+    private DelegateContext ctx = new DelegateContext();
+    private UserThreadObject userThreadObject;
+    private String requestId;
 
 
-    public InitiatePromotionalOfferProcessor(DelegateContext context)
+    /**
+     * Constructs an InitiatePromotionalOfferProcessor with the given context, response,
+     * request ID, and user thread object.
+     *
+     * @param context The delegate context to be used in the processing.
+     * @param delegateResponse The initial delegate response object.
+     * @param requestId The unique identifier for the request.
+     * @param userThreadObject The user thread object containing user-specific data for
+     *            processing.
+     *
+     * @AIGeneratedComment.
+     */
+    public InitiatePromotionalOfferProcessor(DelegateContext context, DelegateResponse delegateResponse, String requestId,
+            UserThreadObject userThreadObject)
     {
-        this.context = context;
+        this.ctx = context;
+        this.requestId = requestId;
+        this.userThreadObject = userThreadObject;
     }
 
 
+    /**
+     * The entry point for the thread when an object implementing interface Runnable is
+     * used to create a thread. This method contains the core logic that the thread will
+     * execute.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
-        InitiatePromotionalOfferProcessor.initiatePromotionalOffer(this.context);
+        MDC.put("RequestId", requestId);
+        UserObjectThreadLocal.setObject(this.userThreadObject);
+        InitiatePromotionalOfferProcessor.initiatePromotionalOffer(ctx);
     }
 
 
+    /**
+     * Initiates a promotional offer based on the provided delegate context.
+     *
+     * @param context The delegate context containing information required to initiate the
+     *            offer.
+     * @return A DelegateResponse object representing the outcome of the initiation
+     *         process.
+     *
+     * @AIGeneratedComment.
+     */
     public static DelegateResponse initiatePromotionalOffer(DelegateContext context)
     {
         logger.info("Called Initiate Promotional Offer");
@@ -80,7 +128,9 @@ public class InitiatePromotionalOfferProcessor implements Runnable
         ctx.getKeyparamMap().putAll(context.getKeyparamMap());
         DelegateResponse response = new DelegateResponse();
         response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
-        if (ctx.containsKey("offerId") && (ctx.containsKey("promotionalCode") || ctx.containsKey("promotioncode")))
+        if (ctx.containsKey("offerId") && !ctx.getValue("offerId").equals(StringPoolExt.BLANK)
+                && ((ctx.containsKey("promotionalCode") && !ctx.getValue("promotionalCode").equals(StringPoolExt.BLANK))
+                        || (ctx.containsKey("promotioncode") && !ctx.getValue("promotioncode").equals(StringPoolExt.BLANK))))
         {
             ctx.setValue("promotionType", "Promo Code");
             ctx.setValue("purchasedPlanOrService", ctx.getStringValue("ProductName"));
@@ -123,6 +173,17 @@ public class InitiatePromotionalOfferProcessor implements Runnable
     }
 
 
+    /**
+     * Calls the Refill By Offer API using the provided contexts and updates the response
+     * accordingly.
+     *
+     * @param ctx The delegate context to use for the API call.
+     * @param context Another delegate context to use for additional information.
+     * @param _response The response object to be updated based on the API call result.
+     * @return The updated delegate response after the API call.
+     *
+     * @AIGeneratedComment.
+     */
     private static DelegateResponse callRefillByOfferAPI(DelegateContext ctx, DelegateContext context, DelegateResponse _response)
     {
         DelegateResponse response = _response;
@@ -150,8 +211,7 @@ public class InitiatePromotionalOfferProcessor implements Runnable
         }
         catch (PortalException | SystemException | AlepoRollBackException e)
         {
-            logger.info("Error in getting subscriber indentifier:", e);
-            e.printStackTrace();
+            logger.info("Error in getting subscriber indentifier: " + e.getMessage());
         }
         try
         {
@@ -171,6 +231,18 @@ public class InitiatePromotionalOfferProcessor implements Runnable
     }
 
 
+    /**
+     * Retrieves the subscriber identifier based on the provided ID.
+     *
+     * @param id The unique identifier for the subscriber.
+     * @return A map containing the subscriber identifier details.
+     * @throws PortalException If a portal-related exception occurs.
+     * @throws SystemException If a system-level exception occurs.
+     * @throws AlepoRollBackException If an exception related to Alepo's rollback
+     *             mechanism occurs.
+     *
+     * @AIGeneratedComment.
+     */
     private static Map<String, String> getSubscriberIdentifier(String id) throws PortalException, SystemException, AlepoRollBackException
     {
         Map<String, String> subscriberIdentifier = new HashMap<>();
@@ -188,12 +260,22 @@ public class InitiatePromotionalOfferProcessor implements Runnable
     }
 
 
+    /**
+     * Calls the Promotional Manager API with the provided delegate context and returns
+     * the response.
+     *
+     * @param context The delegate context containing necessary information for the API
+     *            call.
+     * @return A list of object arrays representing the API response data.
+     *
+     * @AIGeneratedComment.
+     */
     private static List<Object[]> callPromotionalManagerAPI(DelegateContext context)
     {
         try
         {
             ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PromotionalManager");
-            AlepoRESTClient restClient = null;// TODO : Check and create/add missing method ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            AlepoRESTClient restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(context.getStringValue("subscriberId"));
             SubscriberDetail subscriberDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetails(context.getStringValue("subscriberId"));
             ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(context.getStringValue("serviceOptionName"));
@@ -221,6 +303,14 @@ public class InitiatePromotionalOfferProcessor implements Runnable
     }
 
 
+    /**
+     * Parses the promotional manager response data into a list of object arrays.
+     *
+     * @param data The string data received from the promotional manager response.
+     * @return A list of object arrays representing the parsed data.
+     *
+     * @AIGeneratedComment.
+     */
     private static List<Object[]> parsePMResponse(String data)
     {
         List<Object[]> offers = new ArrayList<>();

@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.channel;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -19,18 +16,29 @@ import java.util.Map;
 
 
 /**
- * @author PratikUpare
+ * Handles the processing of PC channel list requests.
  *
+ * This class extends RequestProcessorAbstract to provide a concrete implementation for
+ * processing PC channel list requests. It includes methods to validate and process the
+ * requests specific to PC channels.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ListPCChannelListProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new list of PC channel list processor.
-     * 
-     * @param tagsKey the tags key
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructs a new ListPCChannelListProcessor instance.
+     *
+     * This constructor initializes the processor for handling PC channel list requests.
+     * It may throw an AlepoCustomException if an error occurs during initialization.
+     *
+     * @throws AlepoCustomException If initialization fails.
+     *
+     * @AIGeneratedComment.
      */
     public ListPCChannelListProcessor() throws AlepoCustomException
     {
@@ -38,12 +46,17 @@ public class ListPCChannelListProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the delegate request using the provided context.
+     *
+     * This method handles the request processing logic specific to the delegate's
+     * functionality. It utilizes the context information to perform its operations and
+     * returns a response.
+     *
+     * @param ctx The context of the delegate request.
+     * @return The response of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -80,7 +93,7 @@ public class ListPCChannelListProcessor extends RequestProcessorAbstract
         }
         catch (SystemException e)
         {
-            e.printStackTrace();
+            logger_.error("Error occurred: " + e.getMessage());
         }
         return response;
     }

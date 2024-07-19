@@ -24,18 +24,45 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The PurchaseContractProcessor class is responsible for processing purchase contract
+ * requests.
+ *
+ * It extends RequestProcessorAbstract to inherit the capabilities for handling requests
+ * and providing a framework for request processing specific to purchase contracts.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class PurchaseContractProcessor extends RequestProcessorAbstract
 {
 
     protected final static Log logger = LogFactoryUtil.getLog(PurchaseContractProcessor.class.getName());
 
+
+    /**
+     * Constructs a new PurchaseContractProcessor.
+     *
+     * @throws Exception if an error occurs during the initialization of the processor.
+     *
+     * @AIGeneratedComment.
+     */
     public PurchaseContractProcessor() throws Exception
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes an incoming request within the given delegate context.
+     *
+     * @param ctx The delegate context containing the request and other relevant data.
+     * @return The response resulting from processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -66,21 +93,18 @@ public class PurchaseContractProcessor extends RequestProcessorAbstract
                 }
             }
             Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("subscriberId"));
-            
             if (ctx.containsKey("remark") && ctx.getValue("remark") != null)
-                remark = ctx.getValue("remark").toString(); 
-              int tfFeeGLCode = (ctx.getValue("tfFeeGLCode-1-1") != null) ? GetterUtil.getInteger(ctx.getValue("tfFeeGLCode-1-1").toString()) : 0;
-              logger.info("ExecuteBilling ADHOCBILL method with 32 billingFunctionCode");
-              ctx.setValue("billingFunctionCode", "32");
-              ctx.setValue("GLCode", Integer.valueOf(tfFeeGLCode));
-              ctx.setValue("ChargeAmount", "0");
-              ctx.setValue("Remark", remark);
-              ctx.setValue("eventId", "CONTRACT_PURCHASE");
-              ctx.setValue("ADHOCBILL", "true");
-              ctx.setValue("contractIndex", ctx.getValue("contractIndex"));
-              response = BillingExecuteProcessor.executeBilling(BillingExecutionFactory.ADHOCBILL, ctx);
-            
-            
+                remark = ctx.getValue("remark").toString();
+            int tfFeeGLCode = (ctx.getValue("tfFeeGLCode-1-1") != null) ? GetterUtil.getInteger(ctx.getValue("tfFeeGLCode-1-1").toString()) : 0;
+            logger.info("ExecuteBilling ADHOCBILL method with 32 billingFunctionCode");
+            ctx.setValue("billingFunctionCode", "32");
+            ctx.setValue("GLCode", Integer.valueOf(tfFeeGLCode));
+            ctx.setValue("ChargeAmount", "0");
+            ctx.setValue("Remark", remark);
+            ctx.setValue("eventId", "CONTRACT_PURCHASE");
+            ctx.setValue("ADHOCBILL", "true");
+            ctx.setValue("contractIndex", ctx.getValue("contractIndex"));
+            response = BillingExecuteProcessor.executeBilling(BillingExecutionFactory.ADHOCBILL, ctx);
             if (subscriber.getContractIndex() == 0)
             {
                 subscriber.setContractIndex(GetterUtil.getLong(ctx.getStringValue("contractIndex")));
@@ -95,7 +119,7 @@ public class PurchaseContractProcessor extends RequestProcessorAbstract
         }
         catch (SystemException | NumberFormatException | PortalException | AlepoRollBackException e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred: " + e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_ADD_CONTRACT);
         }
         return response;

@@ -16,15 +16,47 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.List;
 
 
+/**
+ * The RollOverProcessor class is responsible for handling rollover requests. It extends
+ * RequestProcessorAbstract to inherit common request processing behaviors and implements
+ * additional logic specific to rollover operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class RollOverProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Initializes a new instance of the RollOverProcessor. This constructor may throw an
+     * AlepoCustomException if initialization fails due to system-specific errors such as
+     * configuration issues.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public RollOverProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
+
+    /**
+     * Processes the incoming request and returns a response. This method takes a
+     * DelegateContext object containing request data and performs the necessary
+     * processing to generate a DelegateResponse. The actual business logic is implemented
+     * in this method.
+     *
+     * @param ctx The context of the delegate request containing data required for
+     *            processing.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -43,11 +75,10 @@ public class RollOverProcessor extends RequestProcessorAbstract
                 BankInstances newBankInstances = BankInstancesLocalServiceUtil.getBankInstances(bankInstance.getBankInstanceIndex());
                 logger_.debug("Balance before rollover  -- " + newBankInstances.getBalance());
                 newBankInstances.setBalance(newBankInstances.getBalance() + rolledoverBalance);
-                UserBankLogLocalServiceUtil.addUserBankLog(newBankInstances.getCrmSystemId(), rolledoverBalance,
-                        newBankInstances.getBankTypeIndex(), "credit", "On Renewal rollover value");
+                UserBankLogLocalServiceUtil.addUserBankLog(newBankInstances.getCrmSystemId(), rolledoverBalance, newBankInstances.getBankTypeIndex(),
+                        "credit", "On Renewal rollover value");
                 BankInstancesLocalServiceUtil.updateBankInstances(newBankInstances);
-                //adding userBankLog
-               
+                // adding userBankLog
             }
         }
         catch (PortalException e)

@@ -20,18 +20,49 @@ import java.time.ZoneId;
 import java.util.Date;
 
 
+/**
+ * The ResendOTPlimitProcessor class extends RequestProcessorAbstract to provide specific
+ * implementation for processing resend OTP limit requests.
+ *
+ * This class is responsible for managing the OTP resend functionality, ensuring users do
+ * not exceed the allowed number of OTP resends.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class ResendOTPlimitProcessor extends RequestProcessorAbstract
 {
 
     static Log logger = LogFactoryUtil.getLog(ResendOTPlimitProcessor.class);
 
+
+    /**
+     * Constructor for ResendOTPlimitProcessor. Initializes the processor with necessary
+     * configurations. It may throw an exception if the initialization fails due to
+     * configuration issues or other reasons.
+     *
+     * @throws Exception if there is a failure during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public ResendOTPlimitProcessor() throws Exception
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request related to OTP management. It acts as an entry point
+     * for handling OTP resend limits and may invoke other methods as necessary to
+     * complete the request processing.
+     *
+     * @param ctx The delegate context containing request data and state.
+     * @return A DelegateResponse indicating the result of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -39,6 +70,16 @@ public class ResendOTPlimitProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Handles the OTP (One Time Password) resend count request. It retrieves the user's
+     * current OTP resend count from the provided context, increments it, and updates the
+     * context with the new count.
+     *
+     * @param ctx The delegate context containing the user's OTP resend count.
+     * @return A DelegateResponse with the updated OTP resend count.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse resendOTPCount(DelegateContext ctx)
     {
         DelegateResponse delegateResponse = DelegateResponse.createResponse();

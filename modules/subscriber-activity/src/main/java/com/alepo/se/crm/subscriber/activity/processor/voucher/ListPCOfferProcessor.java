@@ -15,23 +15,37 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import org.json.JSONArray;
-import org.json.JSONException;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONException;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ListPCOfferProcessor lists the PC offers of a subscriber.
+ * The ListPCOfferProcessor class extends RequestProcessorAbstract to provide specific
+ * functionality for processing offers related to PC (Personal Computer) products.
+ *
+ * This class handles the business logic associated with listing, validating, and managing
+ * PC offers within the system. It is designed to integrate with other system components
+ * for offer management.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ListPCOfferProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new list of PC offer processor.
-     * 
-     * @param tagsKey the tags key
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructs a new ListPCOfferProcessor with the specified tags key. The constructor
+     * initializes the processor with the necessary configuration, using the tags key to
+     * retrieve relevant settings.
+     *
+     * @param tagsKey The key used to identify and retrieve processing tags from
+     *            configuration.
+     * @throws AlepoCustomException if there is an error initializing the processor with
+     *             the provided tags key.
+     *
+     * @AIGeneratedComment.
      */
     public ListPCOfferProcessor(String tagsKey) throws AlepoCustomException
     {
@@ -39,10 +53,16 @@ public class ListPCOfferProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and generates a response. This method is the core of
+     * the ListPCOfferProcessor and is responsible for handling the request logic,
+     * including validation, processing, and response creation.
+     *
+     * @param ctx The DelegateContext containing all the necessary information to process
+     *            the request.
+     * @return The DelegateResponse resulting from processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -81,6 +101,19 @@ public class ListPCOfferProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves a Subscriber object based on the provided DelegateContext. This method
+     * encapsulates the logic to extract subscriber details from the context. It is used
+     * internally within the ListPCOfferProcessor class.
+     *
+     * @param ctx The DelegateContext containing necessary information to retrieve the
+     *            subscriber.
+     * @return The Subscriber object retrieved from the context.
+     * @throws AlepoCustomException if the subscriber cannot be retrieved due to a custom
+     *             exception condition.
+     *
+     * @AIGeneratedComment.
+     */
     private Subscriber getSubscriberObject(DelegateContext ctx) throws AlepoCustomException
     {
         Subscriber subscriber = null;

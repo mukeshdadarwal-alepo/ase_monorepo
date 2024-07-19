@@ -4,6 +4,7 @@ import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -21,6 +22,15 @@ import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 
 
+/**
+ * The ListPCPackageItemFacade class provides functionality to list package items within
+ * the Alepo system. It serves as a facade to abstract the complexities involved in
+ * retrieving and formatting package-related data.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ListPCPackageItemFacade
 {
 
@@ -30,15 +40,24 @@ public class ListPCPackageItemFacade
     private Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Constructs a new ListPCPackageItemFacade with the specified operation code. This
+     * constructor initializes the facade object for handling package item listing
+     * operations, throwing an AlepoCustomException if initialization fails.
+     *
+     * @param operationCode The operation code to initialize the facade with.
+     * @throws AlepoCustomException If a custom exception related to Alepo systems occurs
+     *             during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public ListPCPackageItemFacade(String operationCode) throws AlepoCustomException
     {
         this.operation = operationCode;
         try
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PCGateWay");
-            // TODO: resolve compilaiton issues
-            restClient = null;
-            // ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             logger_.debug("Detected the configured rest server." + provisioningTargets.getWebServiceEndPoint());
         }
         catch (SystemException e)
@@ -54,6 +73,19 @@ public class ListPCPackageItemFacade
     }
 
 
+    /**
+     * Lists channels associated with a given offer by package name. This method queries
+     * the system for channels related to the specified offer package and returns them as
+     * a JSONArray.
+     *
+     * @param packagename The name of the package whose associated channels are to be
+     *            listed.
+     * @return A JSONArray containing the channels associated with the specified offer
+     *         package.
+     * @throws AlepoCustomException If a custom exception related to Alepo systems occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONArray listChannelByOffer(String packagename) throws AlepoCustomException
     {
         try
@@ -68,6 +100,19 @@ public class ListPCPackageItemFacade
     }
 
 
+    /**
+     * Retrieves JSON data for a given package name. This method fetches and formats the
+     * JSON data associated with the specified package, throwing relevant exceptions if
+     * issues occur.
+     *
+     * @param packagename The name of the package for which JSON data is requested.
+     * @return A JSONArray containing the JSON data for the specified package.
+     * @throws AlepoCustomException If a custom exception related to Alepo systems occurs.
+     * @throws UnsupportedEncodingException If the character encoding is not supported.
+     * @throws JSONException If there is an error processing the JSON data.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONArray getJSONData(String packagename) throws AlepoCustomException, UnsupportedEncodingException, JSONException
     {
         String url = provisioningTargets.getWebServiceEndPoint() + "/offer?name=" + URLEncoder.encode(packagename, StandardCharsets.UTF_8.toString());
@@ -104,6 +149,16 @@ public class ListPCPackageItemFacade
     }
 
 
+    /**
+     * Converts a JSON array of offer data into a JSON object formatted for channel data.
+     * This method processes the input JSON array and structures it into a JSON object
+     * that is compatible with the expected channel data format.
+     *
+     * @param jsonArray The JSON array containing offer data to be converted.
+     * @return The JSON object representing channel data after conversion.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject convertJSONOfferInChannelData(JSONArray jsonArray)
     {
         logger_.debug("JSONArray size : " + jsonArray.length());
@@ -150,6 +205,16 @@ public class ListPCPackageItemFacade
     }
 
 
+    /**
+     * Adds key-value pairs to the provided JSON object representing a channel. This
+     * method is typically used to enrich the channel object with additional data before
+     * it is processed or sent to another system component.
+     *
+     * @param channelObj The JSON object to which key-value pairs will be added.
+     * @return The enriched JSON object with the added key-value pairs.
+     *
+     * @AIGeneratedComment.
+     */
     private JSONObject addKeyValues(JSONObject channelObj)
     {
         JSONObject channelObjRes = JSONFactoryUtil.createJSONObject();

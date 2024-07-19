@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -14,19 +11,28 @@ import com.liferay.portal.kernel.json.JSONObject;
 import java.io.File;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class GenerateAirTimeTransferInvoicePostProcessor is used to generate the airtime
- * reverse invoice when an wallet is transferred from one place to another.
+ * The GenerateAirTimeReverseInvoicePostProcessor class extends RequestProcessorAbstract
+ * to handle the post-processing of airtime reversal invoice generation. This includes
+ * tasks such as generating transfer notes and updating transaction records.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateAirTimeReverseInvoicePostProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new generate transfer note from the post processor.
+     * Constructor for GenerateAirTimeReverseInvoicePostProcessor. It initializes the
+     * post-processor which is responsible for handling the business logic after an
+     * airtime reversal operation. The constructor may throw an exception if
+     * initialization fails.
      *
-     * @throws Exception the exception
+     * @throws Exception if there is an error during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public GenerateAirTimeReverseInvoicePostProcessor() throws Exception
     {
@@ -34,12 +40,16 @@ public class GenerateAirTimeReverseInvoicePostProcessor extends RequestProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and performs the necessary business logic. As a
+     * protected method, it can be called within the class itself or by subclasses of
+     * RequestProcessorAbstract. It typically involves steps like validation,
+     * authorization, and triggering the generation of a transfer note.
+     *
+     * @param ctx The context providing details about the request to be processed.
+     * @return DelegateResponse object with the outcome of processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -49,10 +59,16 @@ public class GenerateAirTimeReverseInvoicePostProcessor extends RequestProcessor
 
 
     /**
-     * Generates the transfer note.
+     * Generates a transfer note based on the context provided. This private method is
+     * used internally within the GenerateAirTimeReverseInvoicePostProcessor class to
+     * create a document detailing the transfer of goods or services.
      *
-     * @param ctx the ctx
-     * @return the delegate response
+     * @param ctx The context containing information required to generate the transfer
+     *            note.
+     * @return DelegateResponse object containing the result of the transfer note
+     *         generation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse generateTransferNote(DelegateContext ctx)
     {

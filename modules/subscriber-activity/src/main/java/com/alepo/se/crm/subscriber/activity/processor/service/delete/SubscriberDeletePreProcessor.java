@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service.delete;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -18,18 +15,31 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.util.List;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class SubscriberDeletePreProcessor extends an request processor class to validate and cancel the services of a subscriber.
+ * Handles the preprocessing of subscriber deletion requests.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for implementing the
+ * logic specific to the preprocessing of subscriber deletion operations. It ensures that
+ * the requests are valid and ready to be processed by the downstream systems or handlers.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SubscriberDeletePreProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new subscriber delete pre processor.
+     * Constructor for SubscriberDeletePreProcessor.
      *
-     * @throws AlepoCustomException the alepo custom exception
+     * Initializes a new instance of the SubscriberDeletePreProcessor class, setting up
+     * any necessary state or dependencies required for processing subscriber deletion
+     * requests.
+     *
+     * @throws AlepoCustomException if an initialization error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public SubscriberDeletePreProcessor() throws AlepoCustomException
     {
@@ -37,8 +47,20 @@ public class SubscriberDeletePreProcessor extends RequestProcessorAbstract
     }
 
 
-    /* (non-Javadoc)
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request for subscriber deletion.
+     *
+     * This method overrides the abstract processRequest method from the superclass to
+     * provide the specific logic for processing subscriber deletion requests. It may
+     * involve validating the request, authorizing the operation, and invoking the
+     * createDeleteSubscriberContext method.
+     *
+     * @param ctx The DelegateContext containing information about the request to be
+     *            processed.
+     * @return DelegateResponse object resulting from the request processing.
+     * @throws ProcessingException if the request processing fails.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -48,10 +70,16 @@ public class SubscriberDeletePreProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Creates the delete subscriber context.
+     * Creates a context for deleting a subscriber.
      *
-     * @param ctx the ctx
-     * @return the delegate response
+     * This method is responsible for constructing a DelegateResponse object that
+     * encapsulates the necessary context for a delete operation on a subscriber entity.
+     *
+     * @param ctx The DelegateContext containing information required to process the
+     *            deletion.
+     * @return DelegateResponse object containing the context for deletion.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse createDeleteSubscriberContext(DelegateContext ctx)
     {

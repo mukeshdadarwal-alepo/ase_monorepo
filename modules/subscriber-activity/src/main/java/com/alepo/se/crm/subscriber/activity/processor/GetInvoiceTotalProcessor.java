@@ -17,17 +17,51 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.List;
 
 
+/**
+ * Handles the processing of requests to retrieve the total amount of an invoice.
+ *
+ * This class extends RequestProcessorAbstract and is specifically designed to calculate
+ * and return the total amount of an invoice. It overrides necessary methods to implement
+ * the business logic for invoice total calculation.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class GetInvoiceTotalProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for GetInvoiceTotalProcessor that may throw an AlepoCustomException.
+     *
+     * This constructor initializes the GetInvoiceTotalProcessor instance and might throw
+     * an exception if there are any issues during the initialization process that prevent
+     * the processor from being used correctly.
+     *
+     * @throws AlepoCustomException if initialization fails due to custom conditions.
+     *
+     * @AIGeneratedComment.
+     */
     public GetInvoiceTotalProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 
+    /**
+     * Processes the incoming request and generates a response.
+     *
+     * This method is responsible for handling the request encapsulated within the
+     * DelegateContext and producing a DelegateResponse based on the business logic
+     * defined for the request processing.
+     *
+     * @param ctx The context of the delegate request containing all necessary
+     *            information.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

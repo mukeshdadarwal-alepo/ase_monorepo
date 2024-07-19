@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.add;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -18,6 +15,7 @@ import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.model.impl.SubscriberDetailImpl;
 import com.alepo.se.crm.subscriber.model.impl.SubscriberImpl;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
@@ -29,27 +27,37 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * Processor perform add subscriber and subscriber details.
- * 
- * @author alepo
+ * The AddSubscriberProcessor class handles the addition of new subscriber requests.
+ *
+ * This class extends RequestProcessorAbstract to provide specific implementations for
+ * processing subscriber addition requests. It manages the validation, creation, and
+ * finalization of subscriber data within the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AddSubscriberProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new adds the subscriber processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for AddSubscriberProcessor. It initializes the processor with necessary
+     * configurations.
+     *
+     * @throws Exception if there is an error during the initialization.
+     *
+     * @AIGeneratedComment.
      */
     public AddSubscriberProcessor() throws Exception
     {
@@ -58,11 +66,13 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
 
 
     /**
-     * 
-     * The processRequest method create the subscriber record and persist it to database.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
+     * Processes a delegate request and returns a response. It encapsulates the business
+     * logic to handle the request based on the delegate context.
+     *
+     * @param ctx The delegate context containing request details.
+     * @return The processed delegate response.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -99,9 +109,10 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             // In Subscriber on-boarding journey, register subscriber in payment pending
             // state if required parameters are received
             checkPaymentPendingForOnboarding(ctx, subscriber);
-            //Validate if same tag is set multiple times
-            if(ctx.containsKey("tags")) {
-            	validateTags(ctx.getStringValue("tags"), response);
+            // Validate if same tag is set multiple times
+            if (ctx.containsKey("tags"))
+            {
+                validateTags(ctx.getStringValue("tags"), response);
             }
             // subscriber = SubscriberLocalServiceUtil.addSubscriber(subscriber);
             SubscriberDetail subscriberDetail = (SubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(), SubscriberDetailImpl.class);
@@ -110,9 +121,13 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
                     : true;
             subscriberDetail.setPaymentResponsible(paymentResponsible);
             subscriberDetail.setUserIndex(subscriber.getSubscriberIndex());
-            if(subscriber.getAccountStatus() == SubscriberAccountState.UNAPPROVED.getIntValue())
+            if (subscriber.getAccountStatus() == SubscriberAccountState.UNAPPROVED.getIntValue())
             {
                 subscriberDetail.setNewUser(1);
+            }
+            if (ctx.containsKey("gender") && !StringPoolExt.SOURCE_ADMIN.equalsIgnoreCase(ctx.getSource()))
+            {
+                validateGender(ctx.getStringValue("gender"), subscriberDetail);
             }
             // SubscriberDetailLocalServiceUtil.addSubscriberDetail(subscriberDetail);
             logger_.info("Subscriber added with subscriber ID  " + subscriber.getSubscriberId() + " and subscriber index "
@@ -123,8 +138,8 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             response.setValue(SubscriberDetail.class.getName(), subscriberDetail);
             response.setValue("subscriberIndex", subscriber.getSubscriberIndex());
             response.setValue("newObject", subscriber);
-			PasswordHistoryManagementUtil.addSubscriberPasswordHistory(subscriber.getSubscriberIndex(),
-					ctx.getStringValue("password"));
+            ctx.setValue("gender", subscriberDetail.getGender());
+            PasswordHistoryManagementUtil.addSubscriberPasswordHistory(subscriber.getSubscriberIndex(), ctx.getStringValue("password"));
         }
         catch (LicenseValidationException le)
         {
@@ -168,6 +183,40 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the key associated with a given value in a map. It performs a search
+     * within the map to find the key for the specified value.
+     *
+     * @param map The map to search for the value.
+     * @param value The value for which to find the corresponding key.
+     * @return The key associated with the specified value, or null if not found.
+     *
+     * @AIGeneratedComment.
+     */
+    private String getKeyByValue(Map<String, String> map, String value)
+    {
+        // TODO Auto-generated method stub
+        for (Map.Entry<String, String> entry : map.entrySet())
+        {
+            if (value.equalsIgnoreCase(entry.getValue().toLowerCase()))
+            {
+                return entry.getKey();
+            }
+        }
+        return null;
+    }
+
+
+    /**
+     * Checks if there is a pending payment for a subscriber during the onboarding
+     * process. It ensures that all payments are completed before finalizing the
+     * onboarding.
+     *
+     * @param ctx The delegate context that contains the onboarding information.
+     * @param subscriber The subscriber being onboarded.
+     *
+     * @AIGeneratedComment.
+     */
     private void checkPaymentPendingForOnboarding(DelegateContext ctx, Subscriber subscriber)
     {
         if (ctx.containsKey("accountStatus") && ctx.containsKey("userActive"))
@@ -180,6 +229,15 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Sets the index of the referred subscriber within the delegate context. It updates
+     * the context with the index of the subscriber who made the referral.
+     *
+     * @param ctx The delegate context to update with the referred subscriber's index.
+     * @param subscriber The subscriber who made the referral.
+     *
+     * @AIGeneratedComment.
+     */
     private void setRefrredSubscriberIndex(DelegateContext ctx, Subscriber subscriber)
     {
         if (!ctx.getKeyparamMap().containsKey("referredByUserIndex") && ctx.getKeyparamMap().containsKey("referredByUserId"))
@@ -187,7 +245,7 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             try
             {
                 Subscriber referredSubscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("referredByUserId"));
-                subscriber.setReferredByUserIndex((int)referredSubscriber.getSubscriberIndex());
+                subscriber.setReferredByUserIndex((int) referredSubscriber.getSubscriberIndex());
                 ctx.setValue("referredByUserIndex", referredSubscriber.getSubscriberIndex());
             }
             catch (PortalException | SystemException e)
@@ -199,9 +257,12 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
 
 
     /**
-     * auto generates subscriberid and password if not passed in the context
-     * 
-     * @param ctx
+     * Processes the authentication details from the delegate context. It handles the
+     * logic for verifying the credentials and setting the authentication state.
+     *
+     * @param ctx The delegate context containing authentication details to process.
+     *
+     * @AIGeneratedComment.
      */
     private void processAuthenticationDetails(DelegateContext ctx)
     {
@@ -220,14 +281,56 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             ctx.setValue("password", generateAutoSubscriberId);
         }
     }
-    
-    private void validateTags(String tags, DelegateResponse response) throws AlepoRollBackException {
-		logger_.info("Validating tags:" + tags);
-		Stream<String> stream = Stream.of(tags.split(","));
-		Set<String> items = new HashSet<>();
-		if (stream.filter(n -> !items.add(n)).collect(Collectors.toSet()).size() > 0) {
-			logger_.error("Same tag is set multiple times to the subscriber.");
-			throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_DUPLICATE_SUBSCRIBER_TAGS);
-		}
-	}
+
+
+    /**
+     * Validates the tags associated with a delegate response. It ensures that the tags
+     * are in the correct format and throws an exception if they are not.
+     *
+     * @param tags The string containing the tags to validate.
+     * @param response The DelegateResponse object to which the tags belong.
+     * @throws AlepoRollBackException if the tag validation fails.
+     *
+     * @AIGeneratedComment.
+     */
+    private void validateTags(String tags, DelegateResponse response) throws AlepoRollBackException
+    {
+        logger_.info("Validating tags:" + tags);
+        Stream<String> stream = Stream.of(tags.split(","));
+        Set<String> items = new HashSet<>();
+        if (stream.filter(n -> !items.add(n)).collect(Collectors.toSet()).size() > 0)
+        {
+            logger_.error("Same tag is set multiple times to the subscriber.");
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_DUPLICATE_SUBSCRIBER_TAGS);
+        }
+    }
+
+
+    /**
+     * Validates the gender information provided for a subscriber. It ensures that the
+     * gender value is acceptable and throws an exception if not.
+     *
+     * @param gender The gender value to validate.
+     * @param userDetail The details of the subscriber for which gender is being
+     *            validated.
+     * @throws AlepoRollBackException if the gender value is not valid.
+     *
+     * @AIGeneratedComment.
+     */
+    private void validateGender(String gender, SubscriberDetail userDetail) throws AlepoRollBackException
+    {
+        Map<String, String> userGenderMap = ConfUtil.getInstance().getConfiguration("admin", "", "UserGender");
+        String key = getKeyByValue(userGenderMap, gender);
+        if (!StringUtils.isEmpty(gender) && gender != null && key == null)
+        {
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_GENDER_PROVIDED);
+        }
+        else
+        {
+            if (key != null)
+            {
+                userDetail.setGender(Integer.valueOf(key));
+            }
+        }
+    }
 }

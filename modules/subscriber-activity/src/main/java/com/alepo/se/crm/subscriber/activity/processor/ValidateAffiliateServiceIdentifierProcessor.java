@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -26,26 +23,52 @@ import java.util.List;
 
 
 /**
- * This class validates the affiliate by using the Identifier also checks the affiliate state is equal to configured allowed state.
- * 
- * @author kailas.chougule
+ * The ValidateAffiliateServiceIdentifierProcessor class is responsible for processing
+ * requests related to affiliate service identifier validation.
  *
+ * This class extends RequestProcessorAbstract and provides specific implementations for
+ * handling validation of affiliate service identifiers as part of the request processing
+ * workflow.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateAffiliateServiceIdentifierProcessor extends RequestProcessorAbstract
 {
+
     private final Log logger = LogFactoryUtil.getLog(ValidateAffiliateServiceIdentifierProcessor.class);
 
+
+    /**
+     * Constructs a new ValidateAffiliateServiceIdentifierProcessor with the specified
+     * configuration parameter. This constructor initializes the processor with necessary
+     * configuration to handle affiliate service identifier validation.
+     *
+     * @param configurationParam The configuration parameter necessary for initializing
+     *            the processor.
+     * @throws AlepoCustomException If there is an issue with the provided configuration
+     *             parameter.
+     *
+     * @AIGeneratedComment.
+     */
     public ValidateAffiliateServiceIdentifierProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam, false);
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and determines the appropriate response. This method
+     * orchestrates the validation flow, invoking necessary validation steps and
+     * constructing the response.
+     *
+     * @param ctx The context of the delegate request containing necessary information to
+     *            process.
+     * @return The DelegateResponse representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -71,29 +94,31 @@ public class ValidateAffiliateServiceIdentifierProcessor extends RequestProcesso
         }
         if (transferFrom != null && transferTo != null)
         {
-        	if (!StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()))
+            if (!StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()))
             {
-            	Integer fromPartnerType = transferFrom.getPartnerType();
-            	Integer toPartnerType = transferTo.getPartnerType();
-            	fromPartnerType = fromPartnerType != null ? fromPartnerType : 0;
-            	toPartnerType = toPartnerType != null ? toPartnerType : 0;
-            	if(fromPartnerType.intValue() == 3 && toPartnerType.intValue() == 1) {
+                Integer fromPartnerType = transferFrom.getPartnerType();
+                Integer toPartnerType = transferTo.getPartnerType();
+                fromPartnerType = fromPartnerType != null ? fromPartnerType : 0;
+                toPartnerType = toPartnerType != null ? toPartnerType : 0;
+                if (fromPartnerType.intValue() == 3 && toPartnerType.intValue() == 1)
+                {
                     response.setStatusKey(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_EXTERNAL_TO_INTERNAL);
                     return response;
-            	}
+                }
             }
-        	if (!StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex()))
+            if (!StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex()))
             {
-            	List<Affiliates> upwardAffiliateList = new ArrayList<>();
-           	 	upwardAffiliateList.addAll(AffiliateHierarchyLocalServiceUtil.getUpwardsAffiliateHierarchy(transferFrom.getAffiliateIndex()));
-           	 	for(Affiliates aff : upwardAffiliateList)
-           	 	{
-           	 		logger_.info(aff.getAffiliateIndex() + " aff upward list");
-                    if (aff.getAffiliateName().equals(transferTo.getAffiliateName())) {
+                List<Affiliates> upwardAffiliateList = new ArrayList<>();
+                upwardAffiliateList.addAll(AffiliateHierarchyLocalServiceUtil.getUpwardsAffiliateHierarchy(transferFrom.getAffiliateIndex()));
+                for (Affiliates aff : upwardAffiliateList)
+                {
+                    logger_.info(aff.getAffiliateIndex() + " aff upward list");
+                    if (aff.getAffiliateName().equals(transferTo.getAffiliateName()))
+                    {
                         response.setStatusKey(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_UPWARDS_IN_HIERARCHY);
                         return response;
                     }
-           	 	}
+                }
             }
             if (transferFrom.getAffiliateName().equals(transferTo.getAffiliateName()))
             {
@@ -103,7 +128,11 @@ public class ValidateAffiliateServiceIdentifierProcessor extends RequestProcesso
             {
                 try
                 {
-                    if (!AffiliatesLocalServiceUtil.getAllAffiliateMapByPartnerCategory(transferFrom.getAffiliateIndex(),StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()),transferFrom.getAffiliateIndex(),StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex()))
+                    if (!AffiliatesLocalServiceUtil
+                            .getAllAffiliateMapByPartnerCategory(transferFrom.getAffiliateIndex(),
+                                    StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()),
+                                    transferFrom.getAffiliateIndex(),
+                                    StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex()))
                             .containsKey((transferTo.getAffiliateName())))
                     {
                         response.setStatusKey(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_OUTSIDE_HIERARCHY);
@@ -127,9 +156,15 @@ public class ValidateAffiliateServiceIdentifierProcessor extends RequestProcesso
 
 
     /**
-     * @param ctx
-     * @param response
-     * @return
+     * Validates the affiliate status based on the provided DelegateContext and updates
+     * the response accordingly. This method checks for the affiliate's eligibility and
+     * accordingly sets the status in the DelegateResponse.
+     *
+     * @param ctx The context containing affiliate and request information.
+     * @param response The initial response prior to status validation.
+     * @return The updated DelegateResponse after validating the affiliate's status.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse validateAffiliateStatus(DelegateContext ctx, DelegateResponse response)
     {

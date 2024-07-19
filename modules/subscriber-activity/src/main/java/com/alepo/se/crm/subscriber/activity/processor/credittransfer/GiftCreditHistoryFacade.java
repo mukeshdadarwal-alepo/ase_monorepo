@@ -35,26 +35,46 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.simple.parser.ParseException;
 
+
 /**
- * The class GiftCreditHistoryFacade used to log subscriber's operation history and as well as 
- * log in CreditTransferHistory table
+ * The GiftCreditHistoryFacade class provides a facade for managing the credit history
+ * related to gifting operations.
+ *
+ * This class encapsulates the logic for recording and retrieving credit transaction
+ * history, with a focus on operations involving gifts. It serves as an intermediary
+ * between the underlying data storage and the application's business logic.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class GiftCreditHistoryFacade
 {
 
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
     protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
+    /**
+     * A protected DecimalFormat instance initialized with a currency format pattern from
+     * a constants map. This formatter is used to ensure consistent currency formatting
+     * throughout the class.
+     *
+     * @AIGeneratedComment.
+     */
     protected DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
     protected String currencySymbol = constantsMap.get("CurrencySymbol");
 
 
     /**
-     * @param ctx
-     * @return
-     * @throws NoSuchOperationsEventException
-     * @throws SystemException
-     * @throws ParseException
-     * @throws JSONException
+     * Logs the history of credit transfers and returns a response object with the
+     * details. This method is used to record and retrieve the history of all credit
+     * transfer operations within a given context.
+     *
+     * @param ctx The delegate context which contains information necessary for the
+     *            logging operation.
+     * @return A DelegateResponse containing the details of the logged credit transfer
+     *         history.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse logCreditTransferHistory(DelegateContext ctx)
             throws NoSuchOperationsEventException, SystemException, ParseException, JSONException
@@ -79,41 +99,52 @@ public class GiftCreditHistoryFacade
 
 
     /**
-     * @param ctx
-     * @throws ParseException
-     * @throws JSONException
-     * @throws SystemException
+     * Logs the history of gift credits within the given delegate context. This method
+     * captures the details of credit transactions related to gifting and records them for
+     * historical purposes.
+     *
+     * @param ctx The delegate context which provides the environment for the logging
+     *            operation.
+     * @throws ParseException If there is an error in parsing date or number formats
+     *             during the logging process.
+     * @throws JSONException If there is an error in handling JSON data associated with
+     *             the credit history.
+     * @throws SystemException If there is a system-level error preventing the logging
+     *             operation.
+     *
+     * @AIGeneratedComment.
      */
     private void loggiftCreditHistory(DelegateContext ctx) throws ParseException, JSONException, SystemException
     {
-    	String giftAllowance = null;
-    	JSONArray arrayObj = null;
-    	
-    	if(ctx.containsKey("giftAllowance"))
-    	{
-    		giftAllowance = (String) ctx.getValue("giftAllowance");
+        String giftAllowance = null;
+        JSONArray arrayObj = null;
+        if (ctx.containsKey("giftAllowance"))
+        {
+            giftAllowance = (String) ctx.getValue("giftAllowance");
             arrayObj = new JSONArray(giftAllowance);
-    	}else if(ctx.containsKey("gifterdataPasses"))
-    	{
-    		giftAllowance = (String) ctx.getValue("gifterdataPasses");
+        }
+        else if (ctx.containsKey("gifterdataPasses"))
+        {
+            giftAllowance = (String) ctx.getValue("gifterdataPasses");
             arrayObj = new JSONArray(giftAllowance);
-    	}
-        
-    	logger_.info("Allowance : " + giftAllowance + "arrayObj : " + arrayObj);
-    	
+        }
+        logger_.info("Allowance : " + giftAllowance + "arrayObj : " + arrayObj);
         for (int i = 0; i < arrayObj.length(); i++)
         {
             JSONObject oj = arrayObj.getJSONObject(i);
-            Float value = 0F ;
-            if(ctx.containsKey("giftAllowance") && oj.has("transactionValue"))	// for bank gifting
+            Float value = 0F;
+            if (ctx.containsKey("giftAllowance") && oj.has("transactionValue"))	// for
+                                                                               	// bank
+                                                                               	// gifting
             {
-            	value = Float.parseFloat(oj.get("transactionValue").toString());
-            	
-            }else if(ctx.containsKey("gifterdataPasses") && oj.has("TransferedBalance")) // for datapass gifting
-            {
-            	value = Float.parseFloat(oj.get("TransferedBalance").toString());
+                value = Float.parseFloat(oj.get("transactionValue").toString());
             }
-            
+            else if (ctx.containsKey("gifterdataPasses") && oj.has("TransferedBalance")) // for
+                                                                                         // datapass
+                                                                                         // gifting
+            {
+                value = Float.parseFloat(oj.get("TransferedBalance").toString());
+            }
             String BankName = oj.get("bankName").toString();
             try
             {
@@ -137,11 +168,16 @@ public class GiftCreditHistoryFacade
 
 
     /**
-     * This method adds required key in the context to log operation history for gifter.
-     * 
-     * @param ctx
-     * @return
-     * @throws JSONException
+     * Retrieves the operation history for a gifter within the given delegate context.
+     * This method compiles a history of all operations related to giving gifts and
+     * returns it as a response.
+     *
+     * @param ctx The delegate context which contains information about the gifter and the
+     *            environment.
+     * @return A DelegateResponse containing the gifter's operation history.
+     * @throws JSONException If there is an issue with JSON parsing during the operation.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse gifterOperationHistory(DelegateContext ctx) throws JSONException
     {
@@ -157,17 +193,14 @@ public class GiftCreditHistoryFacade
                 ctx.setValue("subscriberId", ctx.getValue("subscriberId"));
                 ctx.setValue("SubscriberIndex",
                         String.valueOf(SubscriberLocalServiceUtil.getSubscriber(ctx.getValue("subscriberId").toString()).getSubscriberIndex()));
-                
-                if(ctx.containsKey("giftAllowance"))
-            	{
-                	 ctx.setValue("GiftAllowance", convertBalance(String.valueOf(ctx.getValue("giftAllowance")), dataCommission,ctx));
-                	 
-            	}else if(ctx.containsKey("gifterdataPasses"))
-            	{
-            		 ctx.setValue("GiftAllowance", convertBalance(String.valueOf(ctx.getValue("gifterdataPasses")), dataCommission,ctx));
-            	}
-                
-               
+                if (ctx.containsKey("giftAllowance"))
+                {
+                    ctx.setValue("GiftAllowance", convertBalance(String.valueOf(ctx.getValue("giftAllowance")), dataCommission, ctx));
+                }
+                else if (ctx.containsKey("gifterdataPasses"))
+                {
+                    ctx.setValue("GiftAllowance", convertBalance(String.valueOf(ctx.getValue("gifterdataPasses")), dataCommission, ctx));
+                }
                 ctx.setValue("GiftOperationType", "Debit");
             }
             catch (NoSuchSubscriberException | SystemException e)
@@ -184,11 +217,16 @@ public class GiftCreditHistoryFacade
 
 
     /**
-     * This method adds required key in the context to log operation history for giftee.
-     * 
-     * @param ctx
-     * @return
-     * @throws JSONException
+     * Retrieves the operation history for a giftee within the given delegate context.
+     * This method compiles a history of all operations related to receiving gifts and
+     * returns it as a response.
+     *
+     * @param ctx The delegate context which contains information about the giftee and the
+     *            environment.
+     * @return A DelegateResponse containing the giftee's operation history.
+     * @throws JSONException If there is an issue with JSON parsing during the operation.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse gifteeOperationHistory(DelegateContext ctx) throws JSONException
     {
@@ -214,10 +252,19 @@ public class GiftCreditHistoryFacade
 
 
     /**
-     * @param ctx
-     * @param value
-     * @param bankTypeIndex
-     * @throws SystemException
+     * Logs the credit transaction history with the given context, value, and bank type
+     * index. This method is responsible for recording the details of credit transactions
+     * such as deposits or withdrawals.
+     *
+     * @param ctx The delegate context which provides the environment for the logging
+     *            operation.
+     * @param value The amount of credit to be logged.
+     * @param bankTypeIndex The index representing the bank type associated with the
+     *            credit.
+     * @throws SystemException If there is a system-level error preventing the logging
+     *             operation.
+     *
+     * @AIGeneratedComment.
      */
     private void logCreditHistory(DelegateContext ctx, Float value, Long bankTypeIndex) throws SystemException
     {
@@ -241,63 +288,53 @@ public class GiftCreditHistoryFacade
             double transferFee = GetterUtil.getDouble(String.valueOf(ctx.getValue("transferFee")));
             double dataCommission = GetterUtil.getDouble(String.valueOf(ctx.getValue("dataCommission")));
             String comments = String.valueOf(ctx.getValue("comments"));
-            
             long sourceSubscriberIndex = SubscriberLocalServiceUtil.getSubscriber(sourceSubscriberId).getSubscriberIndex();
             long destinationSubscriberIndex = SubscriberLocalServiceUtil.getSubscriber(destinationSubscriberId).getSubscriberIndex();
-            if(StringUtils.isBlank(ctx.getStringValue("gifterServiceIdentifierValue")))
+            if (StringUtils.isBlank(ctx.getStringValue("gifterServiceIdentifierValue")))
             {
-            	List<SubscriptionIdentifier> gifterIdentifierList = SubscriptionIdentifierLocalServiceUtil
+                List<SubscriptionIdentifier> gifterIdentifierList = SubscriptionIdentifierLocalServiceUtil
                         .getBySubscriberIndex(sourceSubscriberIndex);
-            	if (!gifterIdentifierList.isEmpty())
+                if (!gifterIdentifierList.isEmpty())
                 {
-            		gifterSubscriptionIdentifier = gifterIdentifierList.get(0).getIdentifierValue();
-            		 ctx.setValue("gifterServiceIdentifierValue", gifterSubscriptionIdentifier);
+                    gifterSubscriptionIdentifier = gifterIdentifierList.get(0).getIdentifierValue();
+                    ctx.setValue("gifterServiceIdentifierValue", gifterSubscriptionIdentifier);
                 }
-            	
             }
             else
             {
-            	gifterSubscriptionIdentifier = ctx.getStringValue("gifterServiceIdentifierValue");
+                gifterSubscriptionIdentifier = ctx.getStringValue("gifterServiceIdentifierValue");
             }
-           
-            if(StringUtils.isBlank(ctx.getStringValue("gifteeServiceIdentifierValue")))
+            if (StringUtils.isBlank(ctx.getStringValue("gifteeServiceIdentifierValue")))
             {
-            	List<SubscriptionIdentifier> gifterIdentifierList = SubscriptionIdentifierLocalServiceUtil
+                List<SubscriptionIdentifier> gifterIdentifierList = SubscriptionIdentifierLocalServiceUtil
                         .getBySubscriberIndex(destinationSubscriberIndex);
-            	if (!gifterIdentifierList.isEmpty())
+                if (!gifterIdentifierList.isEmpty())
                 {
-            		gifteeSubscriptionIdentifier = gifterIdentifierList.get(0).getIdentifierValue();
-            		 ctx.setValue("gifteeSubscriptionIdentifier", gifteeSubscriptionIdentifier);
+                    gifteeSubscriptionIdentifier = gifterIdentifierList.get(0).getIdentifierValue();
+                    ctx.setValue("gifteeSubscriptionIdentifier", gifteeSubscriptionIdentifier);
                 }
-            	
             }
             else
             {
-            	gifteeSubscriptionIdentifier = ctx.getStringValue("gifteeServiceIdentifierValue");;
+                gifteeSubscriptionIdentifier = ctx.getStringValue("gifteeServiceIdentifierValue");;
             }
-            
-            
-            logger_.info("gifteeSubscriptionIdentifier : "+gifteeSubscriptionIdentifier+"And gifterSubscriptionIdentifier : "+gifterSubscriptionIdentifier);
-           
+            logger_.info("gifteeSubscriptionIdentifier : " + gifteeSubscriptionIdentifier + "And gifterSubscriptionIdentifier : "
+                    + gifterSubscriptionIdentifier);
             StringBuilder remark = new StringBuilder();
             remark.append(bankType + " transferred from [");
             remark.append(sourceSubscriberId);
             remark.append("] to [");
             remark.append(destinationSubscriberId);
-            remark.append("]");            
-
+            remark.append("]");
             String remark1 = "";
-            if(StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("1"))
-            	remark1 = "Recurring";
-            else if(StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("0"))
-            	remark1 = "One Time";
-            
-            if(StringUtils.isNotEmpty(ctx.getStringValue("isParent")) && ctx.getStringValue("isParent").equals("1"))
-            	remark1 += " MBR";
-            
-            if(remark1 != "")         
-               	remark.append("["+remark1+"]");
-           
+            if (StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("1"))
+                remark1 = "Recurring";
+            else if (StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("0"))
+                remark1 = "One Time";
+            if (StringUtils.isNotEmpty(ctx.getStringValue("isParent")) && ctx.getStringValue("isParent").equals("1"))
+                remark1 += " MBR";
+            if (remark1 != "")
+                remark.append("[" + remark1 + "]");
             CreditTransferHistoryLocalServiceUtil.createTransferHistory(sourceSubscriberIndex, destinationSubscriberIndex, bankTypeIndex, value,
                     remark.toString(), comments, transferFee, dataCommission, gifterSubscriptionIdentifier, gifteeSubscriptionIdentifier);
             logger_.info("Credit transfer history logged for PCRF data gift credit");
@@ -316,11 +353,17 @@ public class GiftCreditHistoryFacade
 
 
     /**
-     * @param jsonString
-     * @param commission
-     * @param ctx 
-     * @return
-     * @throws JSONException
+     * Converts the balance specified in the JSON string to a different value by applying
+     * a commission rate. The method parses the JSON string to extract the balance,
+     * applies the commission, and returns the modified balance as a string.
+     *
+     * @param jsonString The JSON string containing the balance to be converted.
+     * @param commission The commission rate to be applied to the balance.
+     * @param ctx The delegate context for additional information required during
+     *            conversion.
+     * @throws JSONException If there is an issue with JSON parsing.
+     *
+     * @AIGeneratedComment.
      */
     public String convertBalance(String jsonString, double commission, DelegateContext ctx) throws JSONException
     {
@@ -329,17 +372,19 @@ public class GiftCreditHistoryFacade
         for (int i = 0; i < arrayObj.length(); i++)
         {
             JSONObject oj = arrayObj.getJSONObject(i);
-            
-            Float value = 0F ;
-            if(ctx.containsKey("giftAllowance") && oj.has("transactionValue"))	// for bank gifting
+            Float value = 0F;
+            if (ctx.containsKey("giftAllowance") && oj.has("transactionValue"))	// for
+                                                                               	// bank
+                                                                               	// gifting
             {
-            	value = Float.parseFloat(oj.get("transactionValue").toString());
-            	
-            }else if(ctx.containsKey("gifterdataPasses") && oj.has("TransferedBalance")) // for datapass gifting
-            {
-            	value = Float.parseFloat(oj.get("TransferedBalance").toString());
+                value = Float.parseFloat(oj.get("transactionValue").toString());
             }
-
+            else if (ctx.containsKey("gifterdataPasses") && oj.has("TransferedBalance")) // for
+                                                                                         // datapass
+                                                                                         // gifting
+            {
+                value = Float.parseFloat(oj.get("TransferedBalance").toString());
+            }
             String BankName = oj.get("bankName").toString();
             try
             {
@@ -363,9 +408,16 @@ public class GiftCreditHistoryFacade
 
 
     /**
-     * @param balance
-     * @param banktypeindex
-     * @return
+     * Formats the given balance amount with the appropriate currency unit based on the
+     * bank type index. The currency unit is determined by mapping the bank type index to
+     * a specific currency.
+     *
+     * @param balance The balance amount to be formatted.
+     * @param banktypeindex The index representing the bank type which determines the
+     *            currency unit.
+     * @return A string representing the formatted balance with the currency unit.
+     *
+     * @AIGeneratedComment.
      */
     public String getBalanceWithUnit(double balance, long banktypeindex)
     {

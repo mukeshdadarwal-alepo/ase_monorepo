@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -16,17 +13,30 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * @author alepo
+ * The SubscriberReIndexProcessor class extends RequestProcessorAbstract to provide
+ * re-indexing functionality for subscriber-related data.
  *
+ * This class is designed to handle the re-indexing process which may involve updating,
+ * deleting, or creating index entries for subscribers in the system. It provides a
+ * specialized implementation of the processRequest method tailored for subscriber
+ * re-indexing.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SubscriberReIndexProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * Initializes a new instance of the SubscriberReIndexProcessor. This constructor may
+     * throw an AlepoCustomException if an error occurs during initialization.
+     *
+     * @throws AlepoCustomException if initialization fails due to system or configuration
+     *             issues.
+     *
+     * @AIGeneratedComment.
      */
     public SubscriberReIndexProcessor() throws AlepoCustomException
     {
@@ -34,10 +44,17 @@ public class SubscriberReIndexProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /**
+     * Processes the request using the provided delegate context and returns a response.
+     * This method forms the core business logic for handling requests in the subclass of
+     * RequestProcessorAbstract. It should be implemented with the specific logic
+     * necessary to process the incoming request and produce an appropriate response.
+     *
+     * @param ctx The delegate context containing the request details and any required
+     *            state.
+     * @return The response resulting from processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -53,7 +70,7 @@ public class SubscriberReIndexProcessor extends RequestProcessorAbstract
         try
         {
             String[] recIds = primaryKeyIndexes.split(",");
-            //SubscriberLocalServiceUtil.reIndex(recIds);
+            // SubscriberLocalServiceUtil.reIndex(recIds);
         }
         catch (SystemException e)
         {

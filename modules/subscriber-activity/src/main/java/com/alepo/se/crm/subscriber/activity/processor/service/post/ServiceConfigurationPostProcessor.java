@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service.post;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -8,16 +5,14 @@ import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.model.InventoryType;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
-import com.alepo.se.crm.pc.constants.FeesTypeGLCodeConstant;
+import com.alepo.se.crm.pc.constants.FeeCategoryConstants;
 import com.alepo.se.crm.pc.model.FeesType;
 import com.alepo.se.crm.pc.model.ServiceOptionContractFees;
 import com.alepo.se.crm.pc.model.ServiceOptions;
-import com.alepo.se.crm.pc.model.ServiceOptionsFees;
 import com.alepo.se.crm.pc.model.ServiceParameters;
 import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.FeesTypeLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalServiceUtil;
-import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
@@ -30,11 +25,10 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-
+import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -52,22 +46,33 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ServiceConfigurationPostProcessor extends an request processor to process the
- * service configurations for a subscriber.
- * 
+ * The ServiceConfigurationPostProcessor class handles the post-processing of service
+ * configuration requests.
+ *
+ * This class extends the RequestProcessorAbstract to provide specific functionalities for
+ * post-processing service configurations, such as applying additional parameters or
+ * modifying existing ones.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new service configuration post processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for ServiceConfigurationPostProcessor. Initializes a new instance of
+     * the post processor for service configurations. It may perform any necessary setup
+     * or initialization.
+     *
+     * @throws Exception if an error occurs during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public ServiceConfigurationPostProcessor() throws Exception
     {
@@ -76,13 +81,17 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Adds the current parameter of user.
-     * 
-     * @param map the map
-     * @param serviceOptionName the service option name
-     * @param subscriber the subscriber
-     * @return the map
-     * @throws Exception the exception
+     * Adds the current parameters of a user to the given map. This method updates the map
+     * with user-specific service parameters based on the service option name.
+     *
+     * @param map The map to be updated with user parameters.
+     * @param serviceOptionName The name of the service option to use for parameter
+     *            addition.
+     * @param subscriber The subscriber whose parameters are to be added.
+     * @return The map updated with the current parameters of the user.
+     * @throws Exception if there is an error during the update process.
+     *
+     * @AIGeneratedComment.
      */
     private Map<String, String> addCurrentParametersOfUser(Map<String, String> map, String serviceOptionName, Subscriber subscriber) throws Exception
     {
@@ -129,9 +138,11 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
             }
             if (serviceOptions.getPurchaseOption() == 0)
             {
-                String serviceName_AlreadyPurchased = serviceName + StringPool.UNDERLINE + "AlreadyPurchased";
-                if (servicesTransactions.getDepositWaiverAmount() > 0)
-                    map.put(serviceName_AlreadyPurchased, String.valueOf(servicesTransactions.getDepositWaiverAmount()));
+                String serviceName_AlreadyPurchased_ = serviceName + StringPool.UNDERLINE + "AlreadyPurchased_";
+                if (!servicesTransactions.getDepositWaiverAmount().isEmpty())
+                    map.put(serviceName_AlreadyPurchased_ + "DepositWaiver", String.valueOf(servicesTransactions.getDepositWaiverAmount()));
+                if (!servicesTransactions.getSetupFeeWaiverAmount().isEmpty())
+                    map.put(serviceName_AlreadyPurchased_ + "SetupWaiver", String.valueOf(servicesTransactions.getSetupFeeWaiverAmount()));
             }
         }
         String alreadyPurchasedParameters = "";
@@ -164,14 +175,16 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
-     */
     @SuppressWarnings("unchecked")
+    /**
+     * Processes the incoming delegate request within the given context. This method
+     * handles the request by performing necessary actions and generating a response.
+     *
+     * @param ctx The context of the delegate request.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -225,63 +238,11 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                         String serviceToken = GetterUtil.get(tempMap.get("serviceToken"), "");
                         String optionDeposit = "0";
                         String subscriptionToken = GetterUtil.get(tempMap.get("subscriptionToken"), "");
-                        DynamicQuery feesQuery = ServiceOptionsFeesLocalServiceUtil.dynamicQuery()
-                                .add(PropertyFactoryUtil.forName("serviceOptionIndex").eq(Long.valueOf(serviceOptionIndex)));
-                        List<ServiceOptionsFees> allFees = (List) ServiceOptionsFeesLocalServiceUtil.dynamicQuery(feesQuery);
-                        if (allFees.size() > 0)
-                        {
-                            for (ServiceOptionsFees fees : allFees)
-                            {
-                                if (fees != null)
-                                {
-                                    List<Integer> existingFees = Arrays.asList(10, 11, 18);
-                                    Integer feeTypeIndex = (int) fees.getFeeTypeIndex();
-                                    if (!existingFees.contains(feeTypeIndex))
-                                    {
-                                        String[] nameAndCode = getFeesNameFromFeeIndex(Long.valueOf(feeTypeIndex));
-                                        ServiceOptionContractFees contractNewFee = null;
-                                        if (contractIndex != 0)
-                                        {
-                                            contractNewFee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(
-                                                    Long.parseLong(serviceOptionIndex), Integer.valueOf(nameAndCode[1]), contractIndex);
-                                        }
-                                        String feeAmount = "";
-                                        if (contractNewFee != null)
-                                        {
-                                            feeAmount = GetterUtil.get(String.valueOf(contractNewFee.getFeeAmount()), "0");
-                                        }
-                                        else
-                                        {
-                                            feeAmount = GetterUtil.get(String.valueOf(fees.getFeeAmount()), "0");
-                                        }
-                                        parameterMap.put(nameAndCode[0], String.format("%.2f", Float.parseFloat(feeAmount)));
-                                    }
-                                }
-                            }
-                        }
-                        ServiceOptionContractFees contractDepositFee = null, contractSetupfee = null, contractPeriodfee = null;
-                        ServiceOptionsFees depositFee = ServiceOptionsFeesLocalServiceUtil
-                                .findByServiceOptionAndFeeTypeGLCode(Long.parseLong(serviceOptionIndex), FeesTypeGLCodeConstant.DEPOSIT_FEE);
-                        if (contractIndex != 0)
-                        {
-                            contractDepositFee = ServiceOptionContractFeesLocalServiceUtil
-                                    .findByContractSpecificFee(Long.parseLong(serviceOptionIndex), FeesTypeGLCodeConstant.DEPOSIT_FEE, contractIndex);
-                            contractSetupfee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(Long.parseLong(serviceOptionIndex),
-                                    FeesTypeGLCodeConstant.SERVICE_SETUP_FEE, contractIndex);
-                            contractPeriodfee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(
-                                    Long.parseLong(serviceOptionIndex), FeesTypeGLCodeConstant.SERVICE_PERIOD_FEE, contractIndex);
-                            logger_.debug("Contract deposit fee:" + contractDepositFee);
-                            logger_.debug("Contract setup fee:" + contractSetupfee);
-                            logger_.debug("Contract period fee:" + contractPeriodfee);
-                        }
-                        if (contractDepositFee != null)
-                        {
-                            optionDeposit = GetterUtil.get(String.valueOf(contractDepositFee.getFeeAmount()), "0");
-                        }
-                        else if (depositFee != null)
-                        {
-                            optionDeposit = GetterUtil.get(String.valueOf(depositFee.getFeeAmount()), "0");
-                        }
+                        // This method retrieves all service options fees within allowed
+                        // fee categories. If a contract-specific fee exists for the same
+                        // fee type index, it will override existing default fees.
+                        ServiceConfigurationsFacade.getInstance().fetchCompleteServiceOptionFees(Long.valueOf(serviceOptionIndex), contractIndex,
+                                parameterMap);
                         serviceOptionSet.add(optionName);
                         ServiceOptions serviceOptionObj = ServiceOptionsLocalServiceUtil.getServiceOptions(Long.valueOf(serviceOptionIndex));
                         logger_.info(serviceOptionObj);
@@ -290,8 +251,7 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                         for (Object paramKey : serviceParamMap.keySet().toArray())
                         {
                             ServiceParameters objServiceParameters = serviceParamMap.get(paramKey);
-                            // code added to remove the service parameter of type DO not
-                            // Display.
+                            // Ignoring the service parameter of type do not display
                             if (objServiceParameters.getValueInputControl() != 7)
                             {
                                 if (isFirst)
@@ -343,7 +303,7 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                         // If enableWebCancel parameter is present in the input map it
                         // means that this service option is allowed to cancel from
                         // self-care. If MAP doesn't contains this parameter then this
-                        // service option cant be cancelled from self-care.
+                        // service option can't be cancelled from self-care.
                         if (tempMap.containsKey("enableWebCancel"))
                         {
                             parameterMap.put("enableWebCancel", tempMap.get("enableWebCancel"));
@@ -363,32 +323,6 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                             parameterMap.put("serviceParameters", template.toString());
                         else
                             parameterMap.put("serviceParameters", "");
-                        parameterMap.put("setupFees", String.format("%.2f", Float.parseFloat("0")));
-                        parameterMap.put("periodFees", String.format("%.2f", Float.parseFloat("0")));
-                        ServiceOptionsFees setupfee = ServiceOptionsFeesLocalServiceUtil
-                                .findByServiceOptionAndFeeTypeGLCode(Long.parseLong(serviceOptionIndex), FeesTypeGLCodeConstant.SERVICE_SETUP_FEE);
-                        if (contractSetupfee != null)
-                        {
-                            String setupfeeStr = GetterUtil.get(String.valueOf(contractSetupfee.getFeeAmount()), "0");
-                            parameterMap.put("setupFees", String.format("%.2f", Float.parseFloat(setupfeeStr)));
-                        }
-                        else if (setupfee != null)
-                        {
-                            String setupfeeStr = GetterUtil.get(String.valueOf(setupfee.getFeeAmount()), "0");
-                            parameterMap.put("setupFees", String.format("%.2f", Float.parseFloat(setupfeeStr)));
-                        }
-                        ServiceOptionsFees periodfee = ServiceOptionsFeesLocalServiceUtil
-                                .findByServiceOptionAndFeeTypeGLCode(Long.parseLong(serviceOptionIndex), FeesTypeGLCodeConstant.SERVICE_PERIOD_FEE);
-                        if (contractPeriodfee != null)
-                        {
-                            String periodfeeStr = GetterUtil.get(String.valueOf(contractPeriodfee.getFeeAmount()), "0");
-                            parameterMap.put("periodFees", String.format("%.2f", Float.parseFloat(periodfeeStr)));
-                        }
-                        else if (periodfee != null)
-                        {
-                            String periodfeeStr = GetterUtil.get(String.valueOf(periodfee.getFeeAmount()), "0");
-                            parameterMap.put("periodFees", String.format("%.2f", Float.parseFloat(periodfeeStr)));
-                        }
                         if (bundledInventory != null)
                         {
                             parameterMap.put("bundledInventory", bundledInventory.toString());
@@ -416,35 +350,32 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                         }
                         parameterMap.put("setupFeeInstalmentPeriod", setupFeeInstalmentPeriod);
                         parameterMap.put("serviceToken", serviceToken);
-                        if (ctx.getOperationCode().equalsIgnoreCase("getSubscribersAvailableServices") && !(subscriberId.isEmpty()))
+                        // it will add only those fees that are available only for the
+                        // contract specific not for the service options
+                        if (contractIndex > 0 && !(subscriberId.isEmpty()))
                         {
                             Subscriber contractedSubscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
-                            DynamicQuery contractFeesQuery = ServiceOptionContractFeesLocalServiceUtil.dynamicQuery()
+                            DynamicQuery contractFeesQuery = DynamicQueryFactoryUtil.forClass(ServiceOptionContractFees.class)
                                     .add(PropertyFactoryUtil.forName("serviceOptionIndex").eq(Long.valueOf(serviceOptionIndex)))
                                     .add(PropertyFactoryUtil.forName("contractIndex").eq(contractedSubscriber.getContractIndex()));
                             List<ServiceOptionContractFees> contractFees = (List) ServiceOptionContractFeesLocalServiceUtil
                                     .dynamicQuery(contractFeesQuery);
                             if (contractFees.size() > 0)
                             {
+                                // Contract specific service option fees are fetched from
+                                // the ServiceOptionsContractFees system parameter
+                                List<Long> defaultFeeTypeIndexes = Arrays.asList(
+                                        FeeCategoryConstants.FeeCategory.SERVICE_PERIOD_FEE.getDefaultTypeIndex(),
+                                        FeeCategoryConstants.FeeCategory.SERVICE_SETUP_FEE.getDefaultTypeIndex(),
+                                        FeeCategoryConstants.FeeCategory.DEPOSIT_FEE.getDefaultTypeIndex());
                                 for (ServiceOptionContractFees fees : contractFees)
                                 {
-                                    String feeName = getFeesNameFromFeeIndex(fees.getFeeTypeIndex())[0];
-                                    String feeAmount = GetterUtil.get(String.valueOf(fees.getFeeAmount()), "0");
-                                    if (feeName.equals("depositFee"))
+                                    // Check if the fee is not a default fee
+                                    if (!defaultFeeTypeIndexes.contains(fees.getFeeTypeIndex()))
                                     {
-                                        parameterMap.put("serviceOptionDeposit", String.format("%.2f", Float.parseFloat(feeAmount)));
-                                    }
-                                    else if (feeName.equals("servicePeriodFee"))
-                                    {
-                                        parameterMap.put("periodFees", String.format("%.2f", Float.parseFloat(feeAmount)));
-                                    }
-                                    else if (feeName.equals("serviceSetupFee"))
-                                    {
-                                        parameterMap.put("setupFees", String.format("%.2f", Float.parseFloat(feeAmount)));
-                                    }
-                                    else
-                                    {
-                                        parameterMap.put(feeName, String.format("%.2f", Float.parseFloat(feeAmount)));
+                                        String feeName = FeesTypeLocalServiceUtil.getFeesType(fees.getFeeTypeIndex()).getName();
+                                        parameterMap.put(feeName,
+                                                String.format("%.2f", Float.parseFloat(GetterUtil.get(String.valueOf(fees.getFeeAmount()), "0"))));
                                     }
                                 }
                             }
@@ -466,16 +397,20 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Adds the parameters.
-     * 
-     * @param serviceParameters the service parameters
-     * @param users the users
-     * @param optionName the option name
-     * @param userTransaction the user transaction
-     * @param bundledInventory the bundled inventory
-     * @param serviceIdentifiersMap
-     * @return the string builder
-     * @throws Exception the exception
+     * Adds parameters to the service based on the provided inputs. This method constructs
+     * a parameter string for service configuration by incorporating user transactions and
+     * service identifiers.
+     *
+     * @param serviceParameters The service parameters to be updated.
+     * @param users The subscriber to whom the service parameters belong.
+     * @param optionName The name of the service option.
+     * @param userTransaction The list of user transactions.
+     * @param bundledInventory The bundled inventory string to be appended.
+     * @param serviceIdentifiersMap The map of service identifiers.
+     * @return The updated StringBuilder with added parameters.
+     * @throws Exception if there is an error during the parameter addition process.
+     *
+     * @AIGeneratedComment.
      */
     private StringBuilder addParam(ServiceParameters serviceParameters, Subscriber users, String optionName,
             List<ServicesTransactions> userTransaction, StringBuilder bundledInventory, Map<String, String> serviceIdentifiersMap) throws Exception
@@ -595,6 +530,8 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                     servicePatmerterColumn = serviceParameters.getServiceTransactionColumn();
                 }
             }
+            // Initializes a new StringBuilder instance for building string templates.
+            // @AIGeneratedComment.
         }
         final StringBuilder template = new StringBuilder();
         template.append("parameterName=");
@@ -639,6 +576,16 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the value of a specific column from the bundled inventory. This method
+     * queries the inventory repository to obtain the value for the given column name.
+     *
+     * @param invr The inventory repository to query.
+     * @param _columnName The name of the column whose value needs to be retrieved.
+     * @return The value of the specified column as a string.
+     *
+     * @AIGeneratedComment.
+     */
     private String getBundledInventoryValue(InventoryRepository invr, String _columnName)
             throws IllegalArgumentException, SecurityException, IllegalAccessException, NoSuchFieldException
     {
@@ -658,6 +605,18 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves an array of fee names associated with the given fee index. This method
+     * parses the fee index to identify corresponding fee names in the system.
+     *
+     * @param index The fee index used to lookup fee names.
+     * @return An array of fee names associated with the index.
+     * @throws NumberFormatException if the index cannot be parsed as a number.
+     * @throws PortalException if there is a portal-related exception during the lookup.
+     * @throws SystemException if a system-level error occurs during the lookup.
+     *
+     * @AIGeneratedComment.
+     */
     private String[] getFeesNameFromFeeIndex(long index) throws NumberFormatException, PortalException, SystemException
     {
         String[] returnStr = new String[2];

@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.paymentpromotion;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -26,8 +23,14 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 
 /**
- * @author alepo
+ * The CashRegisterTransactionProcessor class is responsible for processing transactions
+ * related to a cash register. It extends the RequestProcessorAbstract to inherit the
+ * processing capabilities and implements additional logic specific to cash register
+ * transactions.
  *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class CashRegisterTransactionProcessor extends RequestProcessorAbstract
@@ -37,9 +40,13 @@ public class CashRegisterTransactionProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * Constructor for CashRegisterTransactionProcessor. Initializes a new instance of the
+     * processor and may throw an AlepoCustomException if an initialization error occurs.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
      */
     public CashRegisterTransactionProcessor() throws AlepoCustomException
     {
@@ -47,10 +54,16 @@ public class CashRegisterTransactionProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and generates a response based on the delegate
+     * context. This method is responsible for handling the business logic associated with
+     * the request and returning an appropriate response.
+     *
+     * @param ctx The delegate context containing request data and necessary context for
+     *            processing.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -82,7 +95,7 @@ public class CashRegisterTransactionProcessor extends RequestProcessorAbstract
                 cashRegister.setCurrentBalance(cashRegister.getCurrentBalance() + amount);
                 CashRegisterLocalServiceUtil.updateCashRegister(cashRegister);
                 CashRegisterLedgerLocalServiceUtil.logCashRegisterLedger(cashRegister.getPrimaryKey(), amount, transactionType, remarks,
-                        adjustmentType, user.getScreenName(), ctx.getOperationCode(), 0, 0, "",0d);
+                        adjustmentType, user.getScreenName(), ctx.getOperationCode(), 0, 0, "", 0d);
             }
             else
             {

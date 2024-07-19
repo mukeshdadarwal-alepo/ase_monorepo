@@ -16,6 +16,17 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 
+/**
+ * Manages the full suspension of services for prepaid subscribers.
+ *
+ * This class is responsible for coordinating the suspension process, including counting
+ * affected subscribers, extracting their details, and executing the suspension in a
+ * multi-threaded environment.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class PrepaidSubscriberFullSuspensionService
 {
 
@@ -28,6 +39,16 @@ public class PrepaidSubscriberFullSuspensionService
     int threadCount;
     String queryId;
 
+
+    /**
+     * Constructs a new PrepaidSubscriberFullSuspensionService with the given thread count
+     * to process suspensions.
+     *
+     * @param threadCount The number of threads that will be used for processing
+     *            suspensions.
+     *
+     * @AIGeneratedComment.
+     */
     public PrepaidSubscriberFullSuspensionService(int threadCount)
     {
         try
@@ -44,12 +65,30 @@ public class PrepaidSubscriberFullSuspensionService
     }
 
 
+    /**
+     * Provides a singleton instance of PrepaidSubscriberFullSuspensionService with the
+     * specified number of threads.
+     *
+     * @param threadCount The number of threads to be used by the service.
+     * @return An instance of PrepaidSubscriberFullSuspensionService.
+     *
+     * @AIGeneratedComment.
+     */
     public static PrepaidSubscriberFullSuspensionService getInstance(int threadCount)
     {
         return new PrepaidSubscriberFullSuspensionService(threadCount);
     }
 
 
+    /**
+     * Extracts the necessary data for suspending prepaid subscribers using the specified
+     * query IDs.
+     *
+     * @param queryId The query ID used to extract the subscriber data.
+     * @param countQueryId The query ID used to count the number of affected subscribers.
+     *
+     * @AIGeneratedComment.
+     */
     public void extract(String queryId, String countQueryId)
     {
         try
@@ -65,6 +104,15 @@ public class PrepaidSubscriberFullSuspensionService
     }
 
 
+    /**
+     * Initiates the suspension process for prepaid subscribers by identifying the
+     * services based on the provided count query ID.
+     *
+     * @param countQueryId The query ID used to count the subscribers whose services need
+     *            to be suspended.
+     *
+     * @AIGeneratedComment.
+     */
     public void startSuspendPrepaidSubscribers(String countQueryId)
     {
         List<Object> suspendPrepaidSubscriberServicesStatus = getSuspendPrepaidSubscribersServicesStatus(countQueryId);
@@ -80,6 +128,17 @@ public class PrepaidSubscriberFullSuspensionService
     }
 
 
+    /**
+     * Suspends services for prepaid subscribers in batches based on the specified records
+     * per thread and maximum count.
+     *
+     * @param perThreadRecords The number of records each thread should handle during
+     *            suspension.
+     * @param maxCount The maximum number of subscriber services to suspend.
+     * @throws SuspensionException if suspension process fails.
+     *
+     * @AIGeneratedComment.
+     */
     private void suspendPrepaidSubscriberServices(int perThreadRecords, int maxCount)
     {
         ExecutorService executor = Executors.newFixedThreadPool(threadCount, new SubscriberServicesFactory(threadCount));
@@ -88,13 +147,24 @@ public class PrepaidSubscriberFullSuspensionService
         {
             for (int i = 0; i < maxCount; i += perThreadRecords)
             {
-                executor.execute(new SuspendPrepaidSubscriberServiceExecuter(i, perThreadRecords, schedulerRunOn, queryId,prepaidAccountFullSuspensionAfterDays));
+                executor.execute(new SuspendPrepaidSubscriberServiceExecuter(i, perThreadRecords, schedulerRunOn, queryId,
+                        prepaidAccountFullSuspensionAfterDays));
             }
         }
         executor.shutdown();
     }
 
 
+    /**
+     * Retrieves a list of prepaid subscriber services to be suspended based on the count
+     * query ID.
+     *
+     * @param countQueryId The query ID used to count the number of services to be
+     *            suspended.
+     * @return A list of services that match the criteria for suspension.
+     *
+     * @AIGeneratedComment.
+     */
     private List<Object> getSuspendPrepaidSubscribersServicesStatus(String countQueryId)
     {
         List<Object> prepaidSubscriberServicesList = new ArrayList<Object>();
@@ -108,7 +178,6 @@ public class PrepaidSubscriberFullSuspensionService
         catch (Exception ex)
         {
             logger_.error(ex.getMessage());
-            logger_.debug(ex);
         }
         return prepaidSubscriberServicesList;
     }

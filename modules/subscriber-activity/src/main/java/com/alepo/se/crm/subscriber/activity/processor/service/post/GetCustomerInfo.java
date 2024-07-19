@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service.post;
 
 import com.alepo.se.crm.subscriber.model.Subscriber;
@@ -15,20 +12,28 @@ import java.util.Arrays;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class GetCustomerInfo extends an request processor to process the gets state of
- * subscriber in string format.
- * 
+ * The GetCustomerInfo class extends RequestProcessorAbstract to provide a specific
+ * implementation for retrieving customer information based on incoming requests. It
+ * defines the necessary methods and logic to extract and process customer data from the
+ * system it interacts with.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class GetCustomerInfo extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new service configuration post processor.
-     * 
-     * @throws Exception the exception
+     * Constructs a new instance of GetCustomerInfo, initializing any necessary resources.
+     * It may throw an exception if the initialization fails due to issues such as
+     * configuration errors or inability to establish necessary connections.
+     *
+     * @throws Exception if there is an error during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public GetCustomerInfo() throws Exception
     {
@@ -36,14 +41,18 @@ public class GetCustomerInfo extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
-     */
     @SuppressWarnings("unchecked")
+    /**
+     * Processes a request using the provided delegate context and returns the response.
+     * This method serves as a central point of execution for handling requests and is
+     * responsible for orchestrating the various steps involved in processing.
+     *
+     * @param ctx The delegate context containing all necessary information for the
+     *            request processing.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {

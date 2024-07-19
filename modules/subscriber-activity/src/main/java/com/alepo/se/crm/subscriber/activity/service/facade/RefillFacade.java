@@ -28,12 +28,38 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The RefillFacade class provides an interface for managing refill operations in a
+ * telecommunications system.
+ *
+ * It serves as a front-facing class that handles requests for account refills, delegating
+ * the actual refill logic to underlying services or components. Its primary role is to
+ * orchestrate the refill process, ensuring that all necessary steps are completed in the
+ * correct order and that the system's state remains consistent.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class RefillFacade
 {
 
     private static final Log logger = LogFactoryUtil.getLog(RefillSubscriberMultipleBankUtil.class.getName());
 
 
+    /**
+     * Validates a refill bank within the delegate context and returns the validated bank.
+     * Performs checks to ensure the refill bank is eligible for processing.
+     *
+     * @param ctx The delegate context in which the refill bank is to be validated.
+     * @param refillBank The refill bank to be validated.
+     * @return The validated refill bank.
+     * @throws SystemException if there is a system-level error.
+     * @throws AlepoRollBackException if the refill bank fails validation.
+     * @throws PortalException if there is a portal-related exception.
+     *
+     * @AIGeneratedComment.
+     */
     public RefillBank validateBankRefill(DelegateContext ctx, RefillBank refillBank) throws SystemException, AlepoRollBackException, PortalException
     {
         String bankName = GetterUtil.getString(ctx.getValue("bankName").toString());
@@ -50,6 +76,19 @@ public class RefillFacade
     }
 
 
+    /**
+     * Validates a refill bank against a subscriber's account to ensure compatibility.
+     * Checks include validation of the refill bank's properties and subscriber's
+     * eligibility.
+     *
+     * @param refillBank The refill bank to be validated.
+     * @param subscriber The subscriber whose account is to be checked against the refill
+     *            bank.
+     * @throws AlepoRollBackException if the refill bank is not valid for the subscriber.
+     * @throws SystemException if there is a system-level error.
+     *
+     * @AIGeneratedComment.
+     */
     public void validatedRefillBank(RefillBank refillBank, Subscriber subscriber) throws AlepoRollBackException, SystemException
     {
         validateBalance(refillBank.getBalance());
@@ -60,12 +99,34 @@ public class RefillFacade
     }
 
 
+    /**
+     * Sets and validates subscriptions associated with a refill bank for a given
+     * subscriber. Ensures that the subscriptions are valid and applicable to the
+     * subscriber.
+     *
+     * @param refillBank The refill bank associated with the subscriptions to be
+     *            validated.
+     * @param subscriber The subscriber for whom the subscriptions are to be set and
+     *            validated.
+     * @throws SystemException if there is a system-level error.
+     * @throws AlepoRollBackException if the subscriptions are invalid.
+     *
+     * @AIGeneratedComment.
+     */
     public void setAndValidateSubscriptions(RefillBank refillBank, Subscriber subscriber) throws SystemException, AlepoRollBackException
     {
         refillBank.setCrmSystemId(subscriber.getSubscriberIndex() + "");
     }
 
 
+    /**
+     * Checks if the provided refill bank is classified as 'unlimited'. The check is based
+     * on specific properties of the refill bank.
+     *
+     * @param refillBank The refill bank to be checked.
+     *
+     * @AIGeneratedComment.
+     */
     private void checkForUnlimitedBank(RefillBank refillBank)
     {
         if (refillBank.getIsUnlimited() == 1)
@@ -75,6 +136,15 @@ public class RefillFacade
     }
 
 
+    /**
+     * Sets and validates the service identifier for a refill bank within a given context.
+     * The validation ensures that the service identifier is recognized and valid.
+     *
+     * @param ctx The context in which the service identifier is to be set and validated.
+     * @param refillBank The refill bank containing the service identifier to validate.
+     *
+     * @AIGeneratedComment.
+     */
     public void setAndValidateServiceIdentifier(Map<String, Object> ctx, RefillBank refillBank)
             throws SystemException, AlepoRollBackException, PortalException
     {
@@ -102,6 +172,17 @@ public class RefillFacade
         }
     }
 
+
+    /**
+     * Sets default values in the delegate context for a given refill bank. Ensures that
+     * any missing or null values are replaced with defaults.
+     *
+     * @param ctx The delegate context in which to set the default values.
+     * @param refillBank The refill bank for which to set default values.
+     * @throws AlepoRollBackException if there is an error setting the default values.
+     *
+     * @AIGeneratedComment.
+     */
     private void setDefaultValueInContex(DelegateContext ctx, RefillBank refillBank) throws AlepoRollBackException
     {
         refillBank.setBalance(GetterUtil.getDouble(ctx.getValue("balance", "0").toString()));
@@ -151,6 +232,15 @@ public class RefillFacade
     }
 
 
+    /**
+     * Validates the duration option against a set of predefined rules. Throws an
+     * exception if the duration option is not recognized or not permissible.
+     *
+     * @param durationOption The duration option to be validated.
+     * @throws AlepoRollBackException if the duration option is invalid.
+     *
+     * @AIGeneratedComment.
+     */
     public void validateDurationOption(String durationOption) throws AlepoRollBackException
     {
         if (durationOption.equalsIgnoreCase("Days") || durationOption.equalsIgnoreCase("Months") || durationOption.equalsIgnoreCase("Minutes")
@@ -165,6 +255,15 @@ public class RefillFacade
     }
 
 
+    /**
+     * Validates the duration to ensure it meets business rules. Throws an exception if
+     * the duration is invalid.
+     *
+     * @param duration The duration in milliseconds to be validated.
+     * @throws AlepoRollBackException if the duration does not meet the business rules.
+     *
+     * @AIGeneratedComment.
+     */
     public void validateDuration(long duration) throws AlepoRollBackException
     {
         if (duration < 0l)
@@ -174,6 +273,15 @@ public class RefillFacade
     }
 
 
+    /**
+     * Validates whether the provided balance is within acceptable parameters. Throws an
+     * exception if the balance is not acceptable.
+     *
+     * @param balance The balance value to be validated.
+     * @throws AlepoRollBackException if the balance is outside the acceptable range.
+     *
+     * @AIGeneratedComment.
+     */
     public void validateBalance(double balance) throws AlepoRollBackException
     {
         if (balance < 0)
@@ -183,6 +291,16 @@ public class RefillFacade
     }
 
 
+    /**
+     * Sets the maximum validity period for a given refill bank within the delegate
+     * context. The validity is determined based on the refill bank's properties.
+     *
+     * @param ctx The delegate context in which the refill bank's maximum validity is to
+     *            be set.
+     * @param refillBank The refill bank whose maximum validity is to be set.
+     *
+     * @AIGeneratedComment.
+     */
     public void setMaxValidity(DelegateContext ctx, RefillBank refillBank)
     {
         String maxValidity = (String) ctx.getValue("maxValidity");

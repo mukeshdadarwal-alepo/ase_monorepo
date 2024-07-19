@@ -4,7 +4,7 @@ import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
+import com.alepo.se.crm.provisioning.helper.RestClientCache;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -14,6 +14,7 @@ import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -28,81 +29,116 @@ import org.apache.log4j.MDC;
 import org.json.JSONException;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class RefillAccountFacade allows to perform refill operations using physical
- * voucher and offer id on a subscriber's account.
+ * The RefillAccountFacade class provides a facade pattern for various refill operations.
+ * It encapsulates the complexity of refill processes and offers a simplified interface.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class RefillAccountFacade
 {
 
-    /** The operation. */
     final private String operation;
-    /** The rest client. */
-    final private AlepoRESTClient restClient;
-    /** The provisioning targets. */
-    final private ProvisioningTargets provisioningTargets;
-    /** The logger_. */
+    private AlepoRESTClient restClient;
+    private ProvisioningTargets provisioningTargets;
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
-    /** The recharge with offer url. */
-    final private String rechargeWithOfferURL;
-    /** The recharge with voucher url. */
-    final private String rechargeWithVoucherURL;
+    private String rechargeWithOfferURL;
+    private String rechargeWithVoucherURL;
+    private static final String targetConstant = "ApplicationGateWay";
+    private static final String restClientConstant = "httpRestClient";
+    private static final String rechargeWithVoucherURLConstant = "/subscriber/";
+    private static final String rechargeWithOfferURLConstant = "/recharge/offer/";
+    private static final String refillAccountByVoucher = "refillAccountByVoucher";
 
 
     /**
-     * Instantiates a new refill account facade.
-     * 
-     * @param operationCode the operation code
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructs a new instance of RefillAccountFacade with the specified operation code.
+     *
+     * @param operationCode The operation code that defines the type of refill operation.
+     * @throws AlepoCustomException if there is an error setting up the facade with the
+     *             given operation code.
+     *
+     * @AIGeneratedComment.
      */
     public RefillAccountFacade(String operationCode) throws AlepoCustomException
     {
         this.operation = operationCode;
+    }
+
+
+    /**
+     * Initializes the current instance, setting up any necessary state before operations
+     * can be executed.
+     *
+     * @throws AlepoCustomException if there is an error during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
+    private void initialize() throws AlepoCustomException
+    {
         try
         {
-            provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("ApplicationGateWay");
-            restClient = null;// TODO : Check and create/add missing method ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
-            rechargeWithVoucherURL = provisioningTargets.getWebServiceEndPoint() + "/subscriber/";
-            rechargeWithOfferURL = provisioningTargets.getWebServiceEndPoint() + "/recharge/offer/";
-            // logger_.debug("Detected the configured rest server." +
-            // provisioningTargets.getWebServiceEndPoint());
+            if (provisioningTargets == null)
+            {
+                provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(targetConstant);
+                logger_.info("provisioningTargets : " + provisioningTargets);
+            }
+            if (restClient == null)
+            {
+                restClient = RestClientCache.getInstance().getCachedRestClient(restClientConstant);
+                logger_.info("restClient : " + restClient);
+            }
+            if (rechargeWithVoucherURL == null || rechargeWithOfferURL == null)
+            {
+                String webServiceEndPoint = provisioningTargets.getWebServiceEndPoint();
+                rechargeWithVoucherURL = webServiceEndPoint + rechargeWithVoucherURLConstant;
+                rechargeWithOfferURL = webServiceEndPoint + rechargeWithOfferURLConstant;
+            }
         }
-        catch (SystemException e)
+        catch (Exception e)
         {
-            logger_.error("Error occurred while instantiating restclient " + e);
-            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_INITIATE_RECHARGE_CLIENT, e);
-        }
-        catch (NoSuchProvisioningTargetsException e)
-        {
-            logger_.error("End point URL is not configured in the provisioning target for restclient is " + e);
+            logger_.error("Error occurred while initializing RefillAccountFacade: " + e);
             throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_INITIATE_RECHARGE_CLIENT, e);
         }
     }
 
 
     /**
-     * Refills the account using physical voucher.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
-     * @throws AlepoCustomException the alepo custom exception
+     * Public method to initiate a refill operation with a physical voucher using the
+     * provided DelegateContext.
+     *
+     * @param ctx The context containing necessary information to perform the refill with
+     *            a physical voucher.
+     * @return A DelegateResponse indicating the outcome of the operation.
+     * @throws AlepoCustomException if there is an error performing the refill operation.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse refillWithPhysicalVoucher(DelegateContext ctx) throws AlepoCustomException
     {
+        initialize();
         addParametersToRestClient(ctx);
         logger_.info("Data recieved for refill with physical voucher : ");
         return executeRefillByPhysicalVocuher();
     }
 
 
+    /**
+     * Adds an empty voucher ID to the current context, typically used when a physical
+     * voucher is not required.
+     *
+     * @AIGeneratedComment.
+     */
     private void addEmptyVoucherId()
     {
         try
         {
             Map<String, String> configuration = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "cardRecharge");
             boolean isScratchCardEnabled = Boolean.parseBoolean(configuration.get("scratchCardEnabled"));
-            if (isScratchCardEnabled && "refillAccountByVoucher".equalsIgnoreCase(operation))
+            if (isScratchCardEnabled && refillAccountByVoucher.equalsIgnoreCase(operation))
             {
                 restClient.addParameter("voucherId", StringPool.BLANK);
             }
@@ -115,10 +151,12 @@ public class RefillAccountFacade
 
 
     /**
-     * Executes the refill using physical voucher.
-     * 
-     * @return the delegate response
-     * @throws AlepoCustomException the alepo custom exception
+     * Executes the refill operation for an account using a physical voucher.
+     *
+     * @return DelegateResponse indicating the result of the refill operation.
+     * @throws AlepoCustomException if there is an error during the refill execution.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse executeRefillByPhysicalVocuher() throws AlepoCustomException
     {
@@ -131,8 +169,7 @@ public class RefillAccountFacade
         {
             if (!(statusCode == 200 || statusCode == 0))
             {
-                statusMessage = GetterUtil.getString(restResponse.getResponseObject().getJSONObject("details").getString("errorMessage"),
-                        StringPool.BLANK);
+                statusMessage = GetterUtil.getString(restResponse.getStatusMessage(), StringPool.BLANK);
             }
         }
         catch (JSONException e)
@@ -161,7 +198,7 @@ public class RefillAccountFacade
         }
         else if (statusCode == 500)
         {
-            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_TARGET_SYSTEM_ERROR, statusMessage);
+            throw new AlepoCustomException(operation, statusMessage);
         }
         else
         {
@@ -173,14 +210,18 @@ public class RefillAccountFacade
 
 
     /**
-     * Refills the account using offer id.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
-     * @throws AlepoCustomException the alepo custom exception
+     * Public method to initiate a refill operation by offer ID using the provided
+     * DelegateContext.
+     *
+     * @param ctx The context containing necessary information to perform the refill.
+     * @return A DelegateResponse indicating the outcome of the operation.
+     * @throws AlepoCustomException if there is an error performing the refill operation.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse refillByOfferID(DelegateContext ctx) throws AlepoCustomException
     {
+        initialize();
         addParametersToRestClient(ctx);
         logger_.info("Data recieved for refill with offer : ");
         return executeRefillByOfferID();
@@ -188,10 +229,12 @@ public class RefillAccountFacade
 
 
     /**
-     * Executes the refill using offer id.
-     * 
-     * @return the delegate response
-     * @throws AlepoCustomException the alepo custom exception
+     * Executes the refill operation for an account based on a specific offer ID.
+     *
+     * @return DelegateResponse indicating the result of the refill operation.
+     * @throws AlepoCustomException if there is an error during the refill execution.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse executeRefillByOfferID() throws AlepoCustomException
     {
@@ -248,10 +291,14 @@ public class RefillAccountFacade
 
 
     /**
-     * Adds the parameters to rest client.
-     * 
-     * @param ctx the ctx
-     * @throws AlepoCustomException the alepo custom exception
+     * Adds the parameters from the provided DelegateContext to the REST client for the
+     * current operation.
+     *
+     * @param ctx The context containing parameters to be added to the REST client.
+     * @throws AlepoCustomException if there is an issue adding the parameters to the REST
+     *             client.
+     *
+     * @AIGeneratedComment.
      */
     private void addParametersToRestClient(DelegateContext ctx) throws AlepoCustomException
     {
@@ -281,6 +328,15 @@ public class RefillAccountFacade
     }
 
 
+    /**
+     * Determines whether a given key-entry pair should be skipped during the process of
+     * adding parameters.
+     *
+     * @param entry The key-entry pair to evaluate.
+     * @return True if the key should be skipped, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean skipAddingKey(Entry<String, Object> entry)
     {
         return entry.getValue().getClass().getName().equalsIgnoreCase(String.class.getName()) && StringUtils.isNotEmpty((String) entry.getValue())

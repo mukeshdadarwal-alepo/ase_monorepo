@@ -38,23 +38,53 @@ import java.util.Map.Entry;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The PurchaseServiceEOPProcessor class is responsible for processing end-of-purchase
+ * (EOP) service requests.
+ *
+ * It extends RequestProcessorAbstract to inherit the standard request processing
+ * capabilities and provides additional logic specific to purchase service operations.
+ *
+ * @author jitendra.jaware
+ *
+ * @AIGeneratedComment.
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class PurchaseServiceEOPProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for PurchaseServiceEOPProcessor that initializes the processor for
+     * handling purchase service requests.
+     *
+     * @throws AlepoCustomException If an error occurs during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
+     */
     public PurchaseServiceEOPProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming service request using the provided delegate context.
+     *
+     * @param ctx The delegate context with all necessary information to process the
+     *            request.
+     * @return A DelegateResponse object encapsulating the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
         response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         try
-        {       
+        {
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
             createServiceRequest(ctx, subscriber);
             ServiceFacade serviceFacade = ServiceFacade.getInstance(ctx.getOperationCode());
@@ -79,6 +109,19 @@ public class PurchaseServiceEOPProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Creates a service request for a given subscriber within the provided delegate
+     * context.
+     *
+     * @param ctx The delegate context containing the environment and state for this
+     *            request.
+     * @param subscriber The subscriber for whom the service request is being created.
+     * @throws PortalException If an error related to the portal operations occurs.
+     * @throws SystemException If a system-level error is encountered during the creation
+     *             of the request.
+     *
+     * @AIGeneratedComment.
+     */
     public void createServiceRequest(DelegateContext ctx, Subscriber subscriber) throws PortalException, SystemException
     {
         String serviceIndex = (String) ctx.getValue("serviceIndex");
@@ -102,8 +145,19 @@ public class PurchaseServiceEOPProcessor extends RequestProcessorAbstract
     }
 
 
-    private String getParameterValue(ServiceParameters objServiceParameters, Subscriber subscriber) throws SystemException,
-            PortalException
+    /**
+     * Extracts the parameter value from service parameters based on the subscriber's
+     * information.
+     *
+     * @param objServiceParameters The service parameters containing various settings.
+     * @param subscriber The subscriber whose parameter value is to be retrieved.
+     * @return The extracted parameter value as a String.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-level error occurs.
+     *
+     * @AIGeneratedComment.
+     */
+    private String getParameterValue(ServiceParameters objServiceParameters, Subscriber subscriber) throws SystemException, PortalException
     {
         String parameterValue = "";
         if (!StringUtils.isEmpty(objServiceParameters.getStoreValueIn()))
@@ -165,6 +219,15 @@ public class PurchaseServiceEOPProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the carry-forwarded inventory repository for a specific inventory type.
+     *
+     * @param inventoryTypeIndex The index representing the inventory type.
+     * @return The InventoryRepository instance associated with the given inventory type
+     *         index.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryRepository getCarryForwardedInvetory(int inventoryTypeIndex)
     {
         List<InventoryRepository> inventoryRepositories = CanceledInventoriesThreadLocal.getCanceledInventories();

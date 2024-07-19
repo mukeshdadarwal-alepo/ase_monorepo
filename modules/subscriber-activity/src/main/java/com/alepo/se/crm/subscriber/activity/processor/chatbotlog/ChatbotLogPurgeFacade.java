@@ -14,6 +14,15 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 
+/**
+ * The ChatbotLogPurgeFacade class manages the purging of chatbot logs. It provides the
+ * functionality to delete old logs from the system using a configurable number of
+ * threads.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ChatbotLogPurgeFacade
 {
 
@@ -24,6 +33,17 @@ public class ChatbotLogPurgeFacade
     private int threadCount;
 
 
+    /**
+     * Constructs a new ChatbotLogPurgeFacade with the specified number of threads for log
+     * purging. This constructor initializes the necessary resources and prepares the
+     * instance for log purging operations.
+     * 
+     * @param threadCount The number of threads to be used for log purging operations.
+     * @throws AlepoCustomException If the thread count is invalid or if there is a
+     *             failure during initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public ChatbotLogPurgeFacade(int threadCount) throws AlepoCustomException
     {
         try
@@ -39,6 +59,18 @@ public class ChatbotLogPurgeFacade
     }
 
 
+    /**
+     * Retrieves a singleton instance of ChatbotLogPurgeFacade with the specified number
+     * of threads. If an instance does not already exist, it creates one with the given
+     * thread count.
+     * 
+     * @param threadCount The number of threads to be used for log purging operations.
+     * @return The singleton instance of ChatbotLogPurgeFacade.
+     * @throws AlepoCustomException If the instance creation fails due to invalid thread
+     *             count or other initialization issues.
+     *
+     * @AIGeneratedComment.
+     */
     public static ChatbotLogPurgeFacade getInstance(int threadCount) throws AlepoCustomException
     {
         if (chatbotLogPurgeFacade == null)
@@ -47,6 +79,12 @@ public class ChatbotLogPurgeFacade
     }
 
 
+    /**
+     * Initiates the process of purging chatbot logs from the system. This method will
+     * remove logs that are no longer needed according to the configured retention policy.
+     *
+     * @AIGeneratedComment.
+     */
     public void purgeChatbotLogs()
     {
         try

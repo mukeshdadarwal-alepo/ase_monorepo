@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.statemachine.activities;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -46,32 +43,51 @@ import org.apache.commons.collections.MapUtils;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class PostAmountTransition implements transition action to post the transition
- * state details for suspended, active and inactive subscribers.
+ * The PostAmountTransition class implements the TransitionAction interface to handle
+ * state transitions for Subscriber objects.
+ * 
+ * This class is responsible for defining the actions to be taken when a Subscriber's
+ * state changes. It is used within the context of a state machine that manages
+ * SubscriberStates and SubscriberEvents, ensuring that the correct business logic is
+ * executed during state transitions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class PostAmountTransition implements TransitionAction<Subscriber, SubscriberState, SubscriberEvents>
 {
 
     private static Log logger = LogFactoryUtil.getLog(PostAmountTransition.class);
-    protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
-    protected DecimalFormat decimalFormat = new DecimalFormat(constantsMap.get("currencyFormat"));
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.stateful.TransitionAction#process(java.lang.Object,
-     * java.lang.Object, java.lang.Object, java.lang.Object,
-     * com.alepo.stateful.context.StateFullContext)
+    /**
+     * Processes the state transition for a subscriber. This method handles the logic for
+     * moving a subscriber from one state to another in response to an event. It may
+     * involve various checks, actions, and updates to the subscriber's status within the
+     * system.
+     *
+     * @param subscriber The subscriber whose state is being processed.
+     * @param sourceState The current state of the subscriber.
+     * @param finalState The state to which the subscriber is transitioning.
+     * @param e The event that has occurred, triggering the state transition.
+     * @param ctx The context providing additional information required for processing the
+     *            transition.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void process(Subscriber subscriber, SubscriberState sourceState, SubscriberState finalState, SubscriberEvents e, StateFullContext ctx)
             throws Exception
     {
+        Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
+        DecimalFormat decimalFormat = new DecimalFormat(constantsMap.get("currencyFormat"));
         boolean isPrepaidUser = false;
-        Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), Payments.class);
+        String paymentReceiver = (ctx.containsKey("paymentReceiver") && StringUtils.isNotEmpty(ctx.getStringValue("paymentReceiver")))
+                ? ctx.getStringValue("paymentReceiver")
+                : ctx.getUser().getScreenName();
+        Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(Payments.class));
         payment.setUserIndex(subscriber.getSubscriberIndex());
         if (subscriber.isIsAffiliate())
         {
@@ -83,8 +99,7 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
         }
         long pKey = CounterLocalServiceUtil.increment(Payments.class.getName());
         payment.setPrimaryKey(pKey);
-        String defaultCurrency = ConfUtil.getInstance().getKeyValue("Constants", "CurrencyName", StringPool.BLANK);
-        String paymentCurrency = (String) ctx.getValue("paymentCurrency", defaultCurrency);
+        String paymentCurrency = (String) ctx.getValue("paymentCurrency", constantsMap.get("CurrencyName"));
         JSONObject convertCurrency = CurrencyExchangeRatesLocalServiceUtil.convertCurrency(payment.getAmount(), paymentCurrency);
         double amount = 0d;
         String transactionType = ctx.getValue("transactionType").toString();
@@ -98,7 +113,7 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
                 partialInvoicePayment = true;
                 partialInvoiceAmount = Double.parseDouble(ctx.getStringValue("partialInvoiceAmount"));
             }
-            payment = PaymentsLocalServiceUtil.postPaymentByInvoice(payment, invoiceNumber, ctx.getUser().getScreenName(),
+            payment = PaymentsLocalServiceUtil.postPaymentByInvoice(payment, invoiceNumber, paymentReceiver,
                     GetterUtil.getString((String) ctx.getValue("description")), transactionType, paymentCurrency, partialInvoicePayment,
                     partialInvoiceAmount);
             Bills bill = BillsLocalServiceUtil.getBills(invoiceNumber, payment.getUserIndex());
@@ -137,15 +152,15 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
             if (!isPrepaidUser && isAgingFeatureEnabled && MapUtils.isNotEmpty(allocateedInvoiceAmountMap))
             {
                 logger.info("Cyclic user found. Aging is TRUE and Start automatic payment allocation against unpaid invoice");
-                payment = PaymentsLocalServiceUtil.agingPostPayment(payment, allocateedInvoiceAmountMap, ctx.getUser().getScreenName(),
+                payment = PaymentsLocalServiceUtil.agingPostPayment(payment, allocateedInvoiceAmountMap, paymentReceiver,
                         GetterUtil.getString((String) ctx.getValue("description")), transactionType);
                 // amount = payment.getAmount();
             }
             else
             {
                 logger.debug("Regular Payment.");
-                payment = PaymentsLocalServiceUtil.postPayment(payment, ctx.getUser().getScreenName(),
-                        GetterUtil.getString((String) ctx.getValue("description")), null, transactionType);
+                payment = PaymentsLocalServiceUtil.postPayment(payment, paymentReceiver, GetterUtil.getString((String) ctx.getValue("description")),
+                        null, transactionType);
                 if (transactionType.equalsIgnoreCase("Debit"))
                 {
                     double modifiedAmount = PaymentsLocalServiceUtil.settlePostiveUnallocatedPayment(subscriber.getSubscriberIndex(),
@@ -179,30 +194,27 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
         if (isPrepaidUser && transactionType.equalsIgnoreCase("Credit"))
         {
             CreditLineStatement creditLineStatement = fetchCreditLine(subscriber);
-            if (creditLineStatement != null)
+            if (creditLineStatement != null && !creditLineStatement.getFeeRecovered() && creditLineStatement.getChargeToRecover() >= 0)
             {
-                if (!creditLineStatement.getFeeRecovered() && creditLineStatement.getChargeToRecover() >= 0)
+                double chargeToRecover = creditLineStatement.getChargeToRecover();
+                logger.info("Charge to recover: " + chargeToRecover);
+                logger.info("Amount post for recovery: " + amount);
+                if (amount < chargeToRecover)
                 {
-                    double amountToRecover = creditLineStatement.getChargeToRecover();
-                    logger.info(amountToRecover + " : amountToRecover");
-                    logger.info(amount + " : amount post for recovery");
-                    if (amount < amountToRecover)
-                    {
-                        throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MINIMUM_RECHARGE_FOR_CREDITLINE,
-                                String.valueOf(amountToRecover));
-                    }
-                    else
-                    {
-                        BankInstancesLocalServiceUtil.resetCreditLine(creditLineStatement.getBankInstanceIndex(),
-                                creditLineStatement.getCreditLine());
-                        creditLineStatement.setChargeToRecover(0);
-                        creditLineStatement.setCreditLine(0);
-                        creditLineStatement.setFeeRecovered(true);
-                        creditLineStatement.setReset(true);
-                        CreditLineStatementLocalServiceUtil.updateCreditLineStatement(creditLineStatement);
-                        ctx.setValue("recoveryAmount", amountToRecover);
-                        amount = amount - amountToRecover;
-                    }
+                    throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MINIMUM_RECHARGE_FOR_CREDITLINE,
+                            String.valueOf(chargeToRecover));
+                }
+                else
+                {
+                    logger.debug("Resetting credit line");
+                    BankInstancesLocalServiceUtil.resetCreditLine(creditLineStatement.getBankInstanceIndex(), creditLineStatement.getCreditLine());
+                    creditLineStatement.setChargeToRecover(0);
+                    creditLineStatement.setCreditLine(0);
+                    creditLineStatement.setFeeRecovered(true);
+                    creditLineStatement.setReset(true);
+                    CreditLineStatementLocalServiceUtil.updateCreditLineStatement(creditLineStatement);
+                    ctx.setValue("recoveryAmount", chargeToRecover);
+                    amount -= chargeToRecover;
                 }
             }
         }
@@ -244,6 +256,18 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
     }
 
 
+    /**
+     * Fetches the credit line statement for a given subscriber. This private method is
+     * used internally to retrieve financial information related to the subscriber's
+     * credit line.
+     *
+     * @param subscriber The subscriber for whom the credit line statement is to be
+     *            fetched.
+     * @return The credit line statement of the subscriber.
+     * @throws DatabaseException if there is an error accessing the database.
+     *
+     * @AIGeneratedComment.
+     */
     private CreditLineStatement fetchCreditLine(Subscriber subscriber)
     {
         CreditLineStatement creditLineStatement = null;
@@ -268,16 +292,20 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
         }
         catch (SystemException | AlepoRollBackException | PortalException | AlepoCustomException e)
         {
-            e.printStackTrace();
-        } 
+            logger.error("Error occurred in fetching credit line: " + e.getMessage());
+        }
         return creditLineStatement;
     }
 
 
     /**
-     * Returns the single instance of post amount transition.
-     * 
-     * @return single instance of PostAmountTransition
+     * Retrieves a singleton instance of the TransitionAction class. This method ensures
+     * that only one instance of the TransitionAction is used throughout the application,
+     * following the singleton design pattern.
+     *
+     * @return The singleton instance of the TransitionAction class.
+     *
+     * @AIGeneratedComment.
      */
     public static TransitionAction<Subscriber, SubscriberState, SubscriberEvents> getInstance()
     {
@@ -286,9 +314,15 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
 
 
     /**
-     * Returns the suspended subscriber post amount details.
-     * 
-     * @return the suspended to suspended subscriber guard
+     * Provides a guard for maintaining a subscriber in a suspended state. This method is
+     * used when certain conditions must be checked before keeping a subscriber in the
+     * suspended state, possibly involving a different type of suspension or additional
+     * conditions.
+     *
+     * @return An instance of Guard that can be used to ensure the subscriber remains in
+     *         the suspended state.
+     *
+     * @AIGeneratedComment.
      */
     public static Guard<Subscriber, SubscriberState, SubscriberEvents> getSuspendedToSuspendedSubscriberGuard()
     {
@@ -297,9 +331,13 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
 
 
     /**
-     * Returns the active subscriber post amount details.
-     * 
-     * @return the suspended to active subscriber guard
+     * Provides a guard for transitioning a suspended subscriber to an active state. This
+     * static method creates a guard that checks if the conditions are met for a
+     * subscriber to move from a suspended state to an active one.
+     *
+     * @return An instance of Guard that can be used to control the state transition.
+     *
+     * @AIGeneratedComment.
      */
     public static Guard<Subscriber, SubscriberState, SubscriberEvents> getSuspendedToActiveSubscriberGuard()
     {
@@ -308,9 +346,13 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
 
 
     /**
-     * Returns the inactive subscriber post amount details.
-     * 
-     * @return the suspended to active subscriber guard
+     * Provides a guard for transitioning a suspended subscriber to an inactive state. The
+     * guard encapsulates the logic to determine if this transition should be allowed
+     * based on the current state of the subscriber and other conditions.
+     *
+     * @return An instance of Guard that can be used to control the state transition.
+     *
+     * @AIGeneratedComment.
      */
     public static Guard<Subscriber, SubscriberState, SubscriberEvents> getSuspendedToInActiveSubscriberGuard()
     {
@@ -318,22 +360,31 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
     }
 
     /**
-     * The class SuspendedSubscriberPostAmount.
+     * A static nested class that implements the Guard interface to define conditions for
+     * transitioning a subscriber from one state to another, specifically when dealing
+     * with suspended subscribers and postpaid amounts.
+     *
+     * @AIGeneratedComment.
+     *
+     * @author jitendra.jaware
      */
     private static class SuspendedSubscriberPostAmount implements Guard<Subscriber, SubscriberState, SubscriberEvents>
     {
 
-        /** The allowed from state. */
         private SubscriberState allowedFromState;
-        /** The allowed to state. */
         private SubscriberState allowedToState;
 
 
         /**
-         * Instantiates a new suspended subscriber post amount.
-         * 
-         * @param fromState the from state
-         * @param toState the to state
+         * Constructs a new SuspendedSubscriberPostAmount instance with specified from and
+         * to states. This constructor is typically used for creating a guard that will
+         * check conditions for a subscriber transitioning from a suspended state with a
+         * postpaid amount.
+         *
+         * @param fromState The initial state of the subscriber before the transition.
+         * @param toState The final state of the subscriber after the transition.
+         *
+         * @AIGeneratedComment.
          */
         public SuspendedSubscriberPostAmount(SubscriberState fromState, SubscriberState toState)
         {
@@ -342,10 +393,13 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
         }
 
 
-        /*
-         * (non-Javadoc)
-         * 
-         * @see com.alepo.stateful.Guard#getDescription()
+        /**
+         * Retrieves the description of the current state or event. This method may be
+         * used to provide human-readable details about the state or event.
+         *
+         * @return A string representing the description.
+         *
+         * @AIGeneratedComment.
          */
         @Override
         public String getDescription()
@@ -354,12 +408,20 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
         }
 
 
-        /*
-         * (non-Javadoc)
-         * 
-         * @see com.alepo.stateful.Guard#isStatisfied(java.lang.Object, java.lang.Object,
-         * java.lang.Object, java.lang.Object,
-         * com.alepo.stateful.context.StateFullContext)
+        /**
+         * Determines if the state transition for a subscriber is satisfied based on the
+         * given parameters. It checks if the subscriber can move from one state to
+         * another when a specific event occurs.
+         *
+         * @param subscriber The subscriber whose state transition is to be evaluated.
+         * @param fromState The current state of the subscriber.
+         * @param toState The state to which the subscriber is attempting to transition.
+         * @param event The event that triggers the state transition.
+         * @param context Additional context that may be required for evaluating the
+         *            transition.
+         * @return True if the transition is satisfied, false otherwise.
+         *
+         * @AIGeneratedComment.
          */
         @Override
         public boolean isStatisfied(Subscriber subscriber, SubscriberState fromState, SubscriberState toState, SubscriberEvents event,

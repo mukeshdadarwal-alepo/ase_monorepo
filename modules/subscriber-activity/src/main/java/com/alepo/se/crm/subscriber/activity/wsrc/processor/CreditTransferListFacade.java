@@ -13,24 +13,34 @@ import java.util.List;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class CreditTransferListFacade is used to process credit transfer and list the
- * credit transfer history.
+ * The CreditTransferListFacade class provides a facade pattern for simplifying the
+ * interface when accessing credit transfer list functionalities.
+ *
+ * This class acts as an intermediary between the client code and the underlying systems
+ * managing credit transfers, providing a simplified and unified interface.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class CreditTransferListFacade
 {
 
-    /** The logger_. */
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
-    /** The Constant ROWMAP. */
     private final static String ROWMAP = "rowMap";
 
+
     /**
-     * Returns the list of transfer history.
-     * 
-     * @param ctx the ctx
-     * @return the transfer history list
+     * Retrieves a list of credit transfer histories from the delegate context. This
+     * method uses the context information to fetch and return the transfer history list
+     * encapsulated in a DelegateResponse object.
+     *
+     * @param ctx The delegate context containing necessary information to retrieve the
+     *            transfer history.
+     * @return A DelegateResponse object containing the list of credit transfer histories.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse getTransferHistoryList(DelegateContext ctx)
     {

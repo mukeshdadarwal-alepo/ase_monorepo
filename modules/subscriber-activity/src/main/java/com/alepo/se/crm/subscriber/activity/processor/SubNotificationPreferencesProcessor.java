@@ -7,6 +7,7 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.NoRecordFoundException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
@@ -39,38 +40,63 @@ import java.util.TreeMap;
 import java.util.UUID;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
- * @author hussain.rana
- * 
- *         Add / Deletes /Fetches subscriber notification preferences from
- *         subscriberNotificationPreferences Table
- * 
+ * The SubNotificationPreferencesProcessor class extends RequestProcessorAbstract to
+ * process subscription notification preferences.
  *
+ * This class is responsible for handling the business logic associated with subscription
+ * notification preferences, such as updating preferences, sending notifications, and
+ * interacting with other related systems.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
+@Component(service = RequestProcessorAbstract.class)
 public class SubNotificationPreferencesProcessor extends RequestProcessorAbstract
 {
 
-    /** The logger_. */
     private static final Log logger_ = LogFactoryUtil.getLog(SubNotificationPreferencesProcessor.class);
-    private static Map<String, String> eventCategories;
-    private static AlepoRESTClient alepoRest = null;
-    private static AlepoRESTClient ffmClient = null;
-    private static ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
-    private static ProvisioningTargets ffmProvisioningTarget = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
-    private static String promotionalNotificationCategory;
-    private static String mauticUrl;
-    private static String promotionalNotChannels;
-    private static boolean isInitialized = false;
+    private Map<String, String> eventCategories;
+    private AlepoRESTClient alepoRest = null;
+    private AlepoRESTClient ffmClient = null;
+    private ProvisioningTargets ffmProvisioningTarget;
+    private String promotionalNotificationCategory;
+    private String mauticUrl;
+    private String promotionalNotChannels;
+    private boolean isInitialized = false;
 
 
+    /**
+     * Constructs a SubNotificationPreferencesProcessor with the given configuration
+     * parameter. The constructor initializes the processor with the necessary
+     * configuration to handle subscription notifications.
+     *
+     * @param configurationParam The configuration parameter used to set up the processor.
+     * @throws AlepoCustomException if the initialization fails due to configuration
+     *             issues.
+     *
+     * @AIGeneratedComment.
+     */
     public SubNotificationPreferencesProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam, false);
     }
 
 
+    /**
+     * Processes the request using the provided DelegateContext. This protected method is
+     * intended to be called within the class or subclasses. It handles the business logic
+     * specific to the request and returns a DelegateResponse.
+     *
+     * @param ctx The DelegateContext containing request-specific information.
+     * @return The DelegateResponse resulting from processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -83,6 +109,12 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
     }
 
 
+    /**
+     * Initializes the component. This method is responsible for setting up the necessary
+     * state or resources required for the component to function properly.
+     *
+     * @AIGeneratedComment.
+     */
     private void initialize()
     {
         if (!isInitialized)
@@ -92,15 +124,11 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
                         null);
                 promotionalNotChannels = ConfUtil.getInstance().getKeyValue("NotificationPreferences", "promotionalNotificationChannels", null);
                 eventCategories = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "NotificationCategories");
-                provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("CampaignApp");
-                // TODO: resolve compilation issues
-                // alepoRest =
-                // ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+                ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("CampaignApp");
+                alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
                 mauticUrl = provisioningTargets.getWebServiceEndPoint() + "contacts/";
                 ffmProvisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("Mautic");
-                // TODO: resolve compilation issues
-                // ffmClient =
-                // ProvisioningHelper.getProvisioningRestClient(ffmProvisioningTarget);
+                ffmClient = ProvisioningHelper.getProvisioningRestClient(ffmProvisioningTarget);
                 isInitialized = true;
             }
             catch (SystemException | NoSuchProvisioningTargetsException e)
@@ -111,10 +139,15 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
 
 
     /**
-     * fetches list of channel preferences from mautic
-     * 
-     * @param ctx
-     * @return
+     * Fetches notification preferences from Mautic using the delegate context. This
+     * method retrieves user-specific preferences for notifications from the Mautic
+     * marketing automation system.
+     *
+     * @param ctx The delegate context that provides the necessary information for
+     *            fetching preferences.
+     * @return A DelegateResponse object containing the fetched notification preferences.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse fetchNotPreferencesFromMautic(DelegateContext ctx)
     {
@@ -172,6 +205,16 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
     }
 
 
+    /**
+     * Fetches the Mautic preferences for a given Mautic ID. This method communicates with
+     * Mautic to retrieve the preferences associated with the specified ID.
+     *
+     * @param mauticId The Mautic ID for which preferences are to be fetched.
+     * @return A RestResponse object containing the fetched preferences.
+     * @throws NoRecordFoundException If no preferences are found for the given Mautic ID.
+     *
+     * @AIGeneratedComment.
+     */
     private RestResponse fetchMauticPreferences(String mauticId) throws NoRecordFoundException
     {
         RestResponse res = null;
@@ -188,8 +231,13 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
 
 
     /**
-     * @param ctx
-     * @return
+     * Updates the preferences stored in the delegate context. This method returns a
+     * response that includes the result of the update operation.
+     *
+     * @param ctx The delegate context containing the preferences to be updated.
+     * @return A DelegateResponse object containing the outcome of the update operation.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse updatePreferences(DelegateContext ctx)
     {
@@ -221,10 +269,15 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
 
 
     /**
-     * @param ctx
-     * @throws SystemException
-     * @throws PortalException
-     * @throws JSONException
+     * Processes the preferences defined within the delegate context. This method is a
+     * high-level operation that handles the application of user preferences.
+     *
+     * @param ctx The delegate context that contains the user preferences to be processed.
+     * @throws SystemException If there is a system-level exception during the operation.
+     * @throws PortalException If there is a portal-level exception during the operation.
+     * @throws JSONException If there is an error in processing the JSON data.
+     *
+     * @AIGeneratedComment.
      */
     private void processPreferences(DelegateContext ctx) throws SystemException, PortalException, JSONException
     {
@@ -258,10 +311,15 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
 
 
     /**
-     * @param ctx
-     * @throws JSONException
-     * @throws SystemException
-     * @throws PortalException
+     * Parses and processes the preferences data within the delegate context. This method
+     * is responsible for extracting preference information and applying it accordingly.
+     *
+     * @param ctx The delegate context containing the preferences data to be processed.
+     * @throws JSONException If there is an error in parsing the preferences data.
+     * @throws SystemException If there is a system-level exception during the operation.
+     * @throws PortalException If there is a portal-level exception during the processing.
+     *
+     * @AIGeneratedComment.
      */
     private void parseAndprocessPreferences(DelegateContext ctx) throws JSONException, SystemException, PortalException
     {
@@ -291,13 +349,18 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
 
 
     /**
-     * invoke update subscriber mautic preferences call to FFM
-     * 
-     * @param jArr
-     * @param sub
-     * @throws JSONException
-     * @throws NoSuchProvisioningTargetsException
-     * @throws SystemException
+     * Processes the Mautic preferences for a subscriber based on the provided JSON array.
+     * This method interprets the JSON data and applies the preferences to the
+     * subscriber's profile.
+     *
+     * @param jArr The JSON array containing preference data from Mautic.
+     * @param sub The subscriber object to which the preferences will be applied.
+     * @throws JSONException If there is an error in parsing the JSON data.
+     * @throws NoSuchProvisioningTargetsException If the provisioning target does not
+     *             exist.
+     * @throws SystemException If there is a system-level exception during the operation.
+     *
+     * @AIGeneratedComment.
      */
     private void processMauticPreferences(JSONArray jArr, Subscriber sub) throws JSONException, NoSuchProvisioningTargetsException, SystemException
     {
@@ -311,6 +374,21 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
     }
 
 
+    /**
+     * Processes the addition of a subscription notification for a given event and
+     * subscriber. This method ensures that the subscriber is notified for the specified
+     * event.
+     *
+     * @param eventName The event name that triggers the addition of the notification.
+     * @param subscriberIndex The subscriber's index to whom the notification should be
+     *            added.
+     * @param ctx The delegate context with necessary information for processing the
+     *            notification.
+     * @throws SystemException If there is a system-level exception during the operation.
+     * @throws PortalException If there is a portal-level exception during the operation.
+     *
+     * @AIGeneratedComment.
+     */
     private void processSubNotificationAdd(String eventName, long subscriberIndex, DelegateContext ctx) throws SystemException, PortalException
     {
         SubscriberNotificationPreferencesLocalServiceUtil.addSubNotificationPreferences(eventName, subscriberIndex);
@@ -318,6 +396,19 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
     }
 
 
+    /**
+     * Processes the deletion of a subscription notification based on the event name and
+     * subscriber index. It handles the necessary backend operations to remove
+     * notifications for a subscriber.
+     *
+     * @param eventName The name of the event triggering the notification deletion.
+     * @param subscriberIndex The index identifying the subscriber within the system.
+     * @param ctx The delegate context containing relevant data for the operation.
+     * @throws SystemException If there is a system-level exception during the operation.
+     * @throws PortalException If there is a portal-level exception during the operation.
+     *
+     * @AIGeneratedComment.
+     */
     private void processSubNotificationDelete(String eventName, long subscriberIndex, DelegateContext ctx) throws SystemException, PortalException
     {
         SubscriberNotificationPreferencesLocalServiceUtil.deleteSubNotificationPreferences(eventName, subscriberIndex);
@@ -326,13 +417,18 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
 
 
     /**
-     * custom operation history logging
-     * 
-     * @param ctx
-     * @param isAdd
-     * @param eventName
-     * @throws PortalException
-     * @throws SystemException
+     * Updates the operations history data with the given event. This method is used to
+     * record the history of operations performed in the system, such as adding or
+     * removing an event.
+     *
+     * @param ctx The delegate context containing relevant data for the operation.
+     * @param isAdd A flag indicating whether the operation is an addition (true) or
+     *            deletion (false).
+     * @param eventName The name of the event to be recorded in the operations history.
+     * @throws PortalException If there is a portal-level exception during the operation.
+     * @throws SystemException If there is a system-level exception during the operation.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private void updateOperationsHistoryData(DelegateContext ctx, boolean isAdd, String eventName) throws PortalException, SystemException

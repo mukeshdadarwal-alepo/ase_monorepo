@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -24,21 +21,30 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Map;
 
+import org.osgi.service.component.annotations.Component;
+
 
 /**
- * The class GetSubscriberColumnValueProcessor is used to fetch the subscriber column
- * information.
- * 
+ * Represents a processor that retrieves column values for a subscriber. This class
+ * extends RequestProcessorAbstract and provides the functionality to handle requests
+ * related to subscriber column value retrieval.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
+@Component(service = RequestProcessorAbstract.class)
 public class GetSubscriberColumnValueProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new subscriber column value processor.
+     * Constructor for GetSubscriberColumnValueProcessor. Initializes a new instance of
+     * the processor and can throw an AlepoCustomException if an error occurs during the
+     * initialization process.
      *
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * @throws AlepoCustomException if initialization fails.
+     *
+     * @AIGeneratedComment.
      */
     public GetSubscriberColumnValueProcessor() throws AlepoCustomException
     {
@@ -46,12 +52,15 @@ public class GetSubscriberColumnValueProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming delegate request and returns an appropriate response. This
+     * method serves as the main processing logic for DelegateContext requests by
+     * performing necessary actions and producing a DelegateResponse object.
+     *
+     * @param ctx The DelegateContext containing the request details.
+     * @return The processed DelegateResponse object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

@@ -27,17 +27,33 @@ import java.time.LocalDateTime;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
 
+
 @Deprecated
+/**
+ * The GenerateAndValidateOTP class extends the RequestProcessorAbstract to provide OTP
+ * generation and validation.
+ *
+ * This class is responsible for the lifecycle of OTP-related requests, including their
+ * creation, validation, and any necessary communication with other system components.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateAndValidateOTP extends RequestProcessorAbstract
 {
 
     private static Log logger_ = LogFactoryUtil.getLog(GenerateAndValidateOTP.class);
 
+
     /**
-     * Instantiates a GenerateAndValidateOTP processor.
+     * Default constructor for GenerateAndValidateOTP. It initializes the instance with
+     * default settings for OTP generation and validation.
      * 
-     * @throws Exception the exception
+     * @throws Exception if there is a general error during the instantiation process.
+     *
+     * @AIGeneratedComment.
      */
     public GenerateAndValidateOTP() throws Exception
     {
@@ -46,10 +62,14 @@ public class GenerateAndValidateOTP extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a new default value processor.
+     * Constructs a new GenerateAndValidateOTP instance with a specific configuration
+     * parameter. This constructor allows for custom configuration of the OTP generation
+     * and validation process.
      *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * @param configurationParam A configuration parameter used to customize the process.
+     * @throws AlepoCustomException if there is an error in setting up the configuration.
+     *
+     * @AIGeneratedComment.
      */
     public GenerateAndValidateOTP(String configurationParam) throws AlepoCustomException
     {
@@ -57,6 +77,15 @@ public class GenerateAndValidateOTP extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the incoming request encapsulated within the DelegateContext. This is the
+     * main entry point for handling OTP generation and validation requests.
+     *
+     * @param ctx The context containing the request data.
+     * @return A DelegateResponse indicating the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -74,6 +103,16 @@ public class GenerateAndValidateOTP extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the incoming request and generates an OTP if the request is valid. This
+     * method first checks the request integrity and then proceeds to OTP generation.
+     *
+     * @param ctx The context containing the request to validate and generate an OTP for.
+     * @return A DelegateResponse containing the generated OTP, or error details if
+     *         validation fails.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse validateRequestAndGenerateOTP(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
@@ -104,6 +143,16 @@ public class GenerateAndValidateOTP extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Generates a One Time Password (OTP) for the current session represented by the
+     * DelegateContext. This method creates a unique OTP and associates it with the
+     * session data.
+     *
+     * @param ctx The context for which the OTP is to be generated.
+     * @return The generated OTP as a String.
+     *
+     * @AIGeneratedComment.
+     */
     public String generateOTP(DelegateContext ctx)
     {
         String MaxNumber = "999999999";
@@ -140,6 +189,15 @@ public class GenerateAndValidateOTP extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves subscriber information based on the data provided in the DelegateContext.
+     * This method is responsible for fetching subscriber details from the system.
+     *
+     * @param ctx The context containing the necessary data to identify the subscriber.
+     * @return A DelegateResponse with the subscriber information.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse getSubscriber(DelegateContext ctx)
     {
         Subscriber subscriber = null;
@@ -182,7 +240,7 @@ public class GenerateAndValidateOTP extends RequestProcessorAbstract
                 catch (NumberFormatException | AlepoRollBackException e)
                 {
                     logger_.error("unable to update push notification on subscriber table");
-                    e.printStackTrace();
+                    logger_.error("Error occurred: " + e.getMessage());
                 }
             }
             ctx.setOperationCode("fetchSubscriber");
@@ -192,12 +250,21 @@ public class GenerateAndValidateOTP extends RequestProcessorAbstract
         {
             logger_.info("Unable fetch Subscriber Details for given subscriberId");
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND, "Subscriber Not Found");
-            e.printStackTrace();
+            logger_.error("Error occurred: " + e.getMessage());
         }
         return response;
     }
 
 
+    /**
+     * Validates the OTP (One Time Password) provided in the DelegateContext. This method
+     * checks if the OTP is correct and within its validity period.
+     *
+     * @param ctx The context containing the OTP and other necessary data.
+     * @return A DelegateResponse indicating the result of the validation process.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse validateOTP(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
@@ -236,7 +303,7 @@ public class GenerateAndValidateOTP extends RequestProcessorAbstract
         catch (Exception e)
         {
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_VALIDATE_OTP, e.getMessage());
-            e.printStackTrace();
+            logger_.error("Error occurred: " + e.getMessage());
         }
         return response;
     }

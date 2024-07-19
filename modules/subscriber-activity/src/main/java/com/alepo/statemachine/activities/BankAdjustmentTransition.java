@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.statemachine.activities;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -28,22 +25,39 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class BankAdjustmentTransition performs the bank adjustments i.e bank credit or
- * debit operations.
+ * The BankAdjustmentTransition class implements the TransitionAction interface to handle
+ * state transitions for Subscriber objects in the context of bank adjustments.
+ *
+ * This class encapsulates the logic required to perform actions when a Subscriber's state
+ * changes, particularly in relation to banking transactions, such as crediting or
+ * debiting an account based on the Subscriber's events and state transitions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class BankAdjustmentTransition implements TransitionAction<Subscriber, SubscriberState, SubscriberEvents>
 {
 
-	private static final Log logger = LogFactoryUtil.getLog(BankAdjustmentTransition.class.getName());
-	
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.stateful.TransitionAction#process(java.lang.Object,
-     * java.lang.Object, java.lang.Object, java.lang.Object,
-     * com.alepo.stateful.context.StateFullContext)
+    private static final Log logger = LogFactoryUtil.getLog(BankAdjustmentTransition.class.getName());
+
+
+    /**
+     * Processes the transition of a Subscriber from one state to another.
+     *
+     * This method applies the necessary business logic to handle the state transition for
+     * a Subscriber object, which may involve adjusting bank account balances or other
+     * state-dependent actions. It uses the provided context to maintain state throughout
+     * the transition.
+     *
+     * @param subscriber The Subscriber object undergoing the state transition.
+     * @param fromState The initial state of the Subscriber.
+     * @param toState The final state of the Subscriber after the transition.
+     * @param event The event that triggered the state transition.
+     * @param ctx The context object that holds stateful information for the transition.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void process(Subscriber subscriber, SubscriberState fromState, SubscriberState toState, SubscriberEvents event, StateFullContext ctx)
@@ -60,7 +74,7 @@ public class BankAdjustmentTransition implements TransitionAction<Subscriber, Su
             RefillFacade refillFacade = new RefillFacade();
             refillFacade.setAndValidateServiceIdentifier(ctx.getKeyparamMap(), refillBank);
             Map<String, String> serviceIdentifiers = ServicesTransactionsLocalServiceUtil.getServiceIdentifiers(subscriber);
-            logger.info("Service Identifiers of the Subscriber"+serviceIdentifiers);
+            logger.info("Service Identifiers of the Subscriber" + serviceIdentifiers);
             List<String> identifierList = Arrays.asList(serviceIdentifiers.get(refillBank.getServiceIdentifierName()).split(","));
             if (!(identifierList.contains(refillBank.getServiceIdentifierValue())))
             {
@@ -89,9 +103,14 @@ public class BankAdjustmentTransition implements TransitionAction<Subscriber, Su
 
 
     /**
-     * Gets the single instance of bank adjustment transition.
+     * Provides a singleton instance of the BankAdjustmentTransition class.
      *
-     * @return single instance of BankAdjustmentTransition
+     * This method ensures that only one instance of the BankAdjustmentTransition is used
+     * throughout the application, following the singleton design pattern.
+     *
+     * @return A singleton instance of the BankAdjustmentTransition.
+     *
+     * @AIGeneratedComment.
      */
     public static TransitionAction<Subscriber, SubscriberState, SubscriberEvents> getInstance()
     {

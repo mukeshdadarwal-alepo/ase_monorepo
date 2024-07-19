@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -15,23 +12,37 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class GenerateSubscriberIDProcessor is used to generate the subscriber id.
+ * The GenerateSubscriberIDProcessor class handles the generation of unique subscriber
+ * IDs.
+ *
+ * This class extends RequestProcessorAbstract and provides the functionality to process
+ * requests that require the creation of new subscriber IDs. It includes methods for
+ * validating the uniqueness of IDs and encapsulates the business logic associated with
+ * subscriber ID generation.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateSubscriberIDProcessor extends RequestProcessorAbstract
 {
 
-    /** The check for duplicate. */
     private boolean checkForDuplicate;
 
 
     /**
-     * Instantiates and generates a new subscriber id processor.
+     * Constructs a new GenerateSubscriberIDProcessor with the specified duplication check
+     * parameter. This constructor initializes the processor and sets up any necessary
+     * checks for duplicate subscriber IDs. It throws an exception if the initialization
+     * fails due to invalid parameters or other issues.
      *
-     * @param checkForDuplicate the check for duplicate
-     * @throws Exception the exception
+     * @param checkForDuplicate The parameter indicating whether to check for duplicate
+     *            subscriber IDs.
+     * @throws Exception if there is an error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public GenerateSubscriberIDProcessor(String checkForDuplicate) throws Exception
     {
@@ -40,12 +51,16 @@ public class GenerateSubscriberIDProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request to generate a new subscriber ID. This method serves
+     * as the primary entry point for handling requests within the
+     * GenerateSubscriberIDProcessor. It delegates the task of subscriber ID generation to
+     * the private generateSubscriberId method.
+     *
+     * @param ctx The context of the delegate containing the request details.
+     * @return A DelegateResponse with the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -55,10 +70,15 @@ public class GenerateSubscriberIDProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Generates the subscriber id.
+     * Generates a unique subscriber ID based on the given DelegateContext. This method
+     * uses the context information to create a subscriber ID that is unique within the
+     * system. It is a private helper method used within the class to encapsulate the ID
+     * generation logic.
      *
-     * @param ctx the ctx
-     * @return the delegate response
+     * @param ctx The context of the delegate containing necessary information.
+     * @return A DelegateResponse containing the generated subscriber ID.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse generateSubscriberId(DelegateContext ctx)
     {

@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.service.facade;
 
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
@@ -8,6 +5,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.service.schedulers.MauticUpdateSubscriberExecutor;
@@ -23,14 +21,19 @@ import java.util.concurrent.Executors;
 
 
 /**
- * @author PratikUpare
+ * Manages the update operations for subscribers in the Mautic system.
  *
- *         The class MauticSubscriberUpdateFacade is used update subscriber on mautic.
+ * This final class encapsulates the logic required to update subscriber information. It
+ * provides methods to handle updates individually or in batch, and ensures thread-safe
+ * operations when dealing with concurrent data modifications.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public final class MauticSubscriberUpdateFacade
 {
 
-    /** The _log. */
     private Log logger = LogFactoryUtil.getLog(this.getClass());
     private final String MAUTIC_SUB_COUNT_QUERY_ID = "MAUTIC_SUBSCRIBERS.COUNT";
     private AlepoRESTClient ffmClient = null;
@@ -40,13 +43,24 @@ public final class MauticSubscriberUpdateFacade
     private int threadCount;
 
 
+    /**
+     * Constructs a new MauticSubscriberUpdateFacade with the specified number of threads.
+     * This private constructor is used internally to create a singleton instance of the
+     * facade that handles subscriber updates with the provided concurrency level.
+     *
+     * @param threadCount The number of threads to be used for processing updates.
+     * @throws AlepoCustomException If the specified thread count is invalid or cannot be
+     *             set.
+     *
+     * @AIGeneratedComment.
+     */
     private MauticSubscriberUpdateFacade(int threadCount) throws AlepoCustomException
     {
         try
         {
             this.threadCount = threadCount;
             provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("Mautic");
-            ffmClient = null; // TODO : Check and create/add missing method ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
+            ffmClient = ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
             mauticParam = ConfUtil.getInstance().getKeyValue("Misc", "MauticParameters", "admin.conf");
         }
         catch (NoSuchProvisioningTargetsException | SystemException ex)
@@ -58,9 +72,17 @@ public final class MauticSubscriberUpdateFacade
 
 
     /**
-     * provide instance of the this class.
-     * 
-     * @return
+     * Retrieves the singleton instance of MauticSubscriberUpdateFacade with the specified
+     * number of threads. This method ensures that the facade is instantiated with the
+     * given thread count for parallel processing. If the instance is already created with
+     * a different thread count, an exception is thrown.
+     *
+     * @param threadCount The number of threads to be used for processing updates.
+     * @return The singleton instance of MauticSubscriberUpdateFacade.
+     * @throws AlepoCustomException If there is an issue during the instantiation related
+     *             to thread configuration.
+     *
+     * @AIGeneratedComment.
      */
     public static MauticSubscriberUpdateFacade getInstance(int threadCount) throws AlepoCustomException
     {
@@ -70,6 +92,14 @@ public final class MauticSubscriberUpdateFacade
     }
 
 
+    /**
+     * Updates the subscriber information in the system. This method iterates through a
+     * list of subscribers and applies updates to their records based on the latest
+     * information available. It is typically called to synchronize subscriber data with
+     * external data sources or after batch changes to subscriber profiles.
+     *
+     * @AIGeneratedComment.
+     */
     public void updateSubscribers()
     {
         try

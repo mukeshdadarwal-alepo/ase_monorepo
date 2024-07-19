@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.billing.impl;
 
 import com.alepo.billing.client.BillingWebService;
@@ -16,16 +13,25 @@ import java.util.Collections;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class BillingSoapExecutorImpl contains the utility methods which communicates with
- * web services and extends billing executor to perform billing operations.
+ * Implements the billing process via SOAP calls. This class extends
+ * AbstractBillingExecutor and provides a concrete implementation for executing billing
+ * operations using SOAP web services. It manages the construction and sending of SOAP
+ * requests, as well as the handling of responses.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class BillingSoapExecutorImpl extends AbstractBillingExecutor
 {
 
     /**
-     * Instantiates a new billing soap executor impl.
+     * Constructor for BillingSoapExecutorImpl. Initializes a new instance of the
+     * BillingSoapExecutorImpl class, setting up any necessary resources or configurations
+     * for SOAP execution.
+     *
+     * @AIGeneratedComment.
      */
     public BillingSoapExecutorImpl()
     {
@@ -34,10 +40,14 @@ public class BillingSoapExecutorImpl extends AbstractBillingExecutor
 
 
     /**
-     * Invokes the billing via Soap call.
+     * Performs a SOAP call to initiate the billing process with the given parameters.
+     * This method constructs the necessary SOAP request, sends it to the billing service,
+     * and captures the response.
      *
-     * @param runParams the run params
-     * @return the billing response
+     * @param runParams Parameters required to execute the SOAP call for billing.
+     * @return A BillingResponse object encapsulating the result of the SOAP call.
+     *
+     * @AIGeneratedComment.
      */
     private BillingResponse soapCallForBilling(String[] runParams)
     {
@@ -72,10 +82,16 @@ public class BillingSoapExecutorImpl extends AbstractBillingExecutor
 
 
     /**
-     * Parses the response.
+     * Parses the response received from the billing web service. This method extracts key
+     * information from the BillingWebServiceResponse object and maps it into a more
+     * accessible format.
      *
-     * @param billing_response the billing_response
-     * @return the map
+     * @param billing_response The response object received from the billing web service
+     *            after a SOAP call.
+     * @return A map containing the parsed data with keys and values extracted from the
+     *         response.
+     *
+     * @AIGeneratedComment.
      */
     private Map<String, String> parseResponse(BillingWebServiceResponse billing_response)
     {
@@ -84,10 +100,16 @@ public class BillingSoapExecutorImpl extends AbstractBillingExecutor
 
 
     /**
-     * Returns the data items which is used in Soap call for billing.
+     * Retrieves an array of DataItem objects for making a SOAP call based on the provided
+     * parameters. This method formats the run parameters into a suitable structure for
+     * the SOAP request.
      *
-     * @param runParams the run params
-     * @return the data items for soap call
+     * @param runParams Parameters to be used for constructing DataItems for the SOAP
+     *            call.
+     * @return An array of DataItem objects representing the data to be sent in the SOAP
+     *         request.
+     *
+     * @AIGeneratedComment.
      */
     private DataItem[] getDataItemsForSoapCall(String[] runParams)
     {
@@ -119,12 +141,16 @@ public class BillingSoapExecutorImpl extends AbstractBillingExecutor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.billing.AbstractBillingExecutor#executeBillingWithoutRefresh(java.lang.
-     * String, java.lang.String[])
+    /**
+     * Executes the billing process for a subscriber without triggering a data refresh.
+     * This method is useful when the subscriber's data is already up-to-date and only the
+     * billing operation needs to be performed.
+     *
+     * @param subscriberId The unique identifier of the subscriber to be billed.
+     * @param runParams Parameters required to execute the billing process.
+     * @return A BillingResponse object containing the outcome of the billing operation.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected BillingResponse executeBillingWithoutRefresh(String subscriberId, String[] runParams)

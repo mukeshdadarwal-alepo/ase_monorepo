@@ -1,8 +1,4 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.service;
-
 
 import com.alepo.se.crm.inventory.model.InventoryType;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
@@ -19,7 +15,6 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -36,20 +31,30 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class FetchUserServicesProcessor extends a request processor class to fetch the services associated with a subscriber.
+ * The FetchUserServicesProcessor class is responsible for processing requests to fetch
+ * user services. It extends RequestProcessorAbstract to utilize common request processing
+ * functionality and provides specific implementations for handling user service requests.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class FetchUserServicesProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates and fetches a new user service processor.
+     * Constructor for FetchUserServicesProcessor which initializes the processor. It may
+     * throw an exception if the initialization fails due to configuration errors or other
+     * issues.
      *
-     * @throws Exception the exception
+     * @throws Exception if there is a problem initializing the processor.
+     *
+     * @AIGeneratedComment.
      */
     public FetchUserServicesProcessor() throws Exception
     {
@@ -57,13 +62,19 @@ public class FetchUserServicesProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request using the provided delegate context. It analyzes the
+     * context information and performs the necessary logic to generate a response.
+     *
+     * @param ctx The delegate context containing request data and environment
+     *            information.
+     * @return A DelegateResponse object encapsulating the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
-    @Override
     @SuppressWarnings("unchecked")
+    @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
@@ -101,7 +112,7 @@ public class FetchUserServicesProcessor extends RequestProcessorAbstract
                         String serviceDisplayName = GetterUtil.getString(tempMap.get("serviceDisplayName"), "");
                         String serviceIndex = GetterUtil.getString(tempMap.get("serviceIndex"), "0");
                         String serviceTransactionIndex = GetterUtil.getString(tempMap.get("ServiceTransactionIndex"), "0");
-                        String purchaseOption = GetterUtil.getString(tempMap.get("purchaseOption"),"");
+                        String purchaseOption = GetterUtil.getString(tempMap.get("purchaseOption"), "");
                         serviceTransactionIndexSet.add(serviceTransactionIndex);
                         ServiceOptions serviceOptionObj;
                         serviceOptionObj = ServiceOptionsLocalServiceUtil.getServiceOptions(Long.valueOf(serviceOptionIndex));
@@ -117,15 +128,14 @@ public class FetchUserServicesProcessor extends RequestProcessorAbstract
                                 {
                                     if (isFirst)
                                     {
-                                        template = addParam(objServiceParameters, users, serviceTransactionIndex, bundledInventory,
-                                                parameterMap);
+                                        template = addParam(objServiceParameters, users, serviceTransactionIndex, bundledInventory, parameterMap);
                                         isFirst = false;
                                     }
                                     else
                                     {
                                         template.append("@@");
-                                        template.append(addParam(objServiceParameters, users, serviceTransactionIndex,
-                                                bundledInventory, parameterMap));
+                                        template.append(
+                                                addParam(objServiceParameters, users, serviceTransactionIndex, bundledInventory, parameterMap));
                                     }
                                     logger_.trace(" Service Parameters : " + template);
                                 }
@@ -152,10 +162,10 @@ public class FetchUserServicesProcessor extends RequestProcessorAbstract
                         {
                             parameterMap.put("bundledInventory", bundledInventory.toString());
                         }
-                        if(tempMap.containsKey("endDate") && !tempMap.get("endDate").isEmpty()) 
+                        if (tempMap.containsKey("endDate") && !tempMap.get("endDate").isEmpty())
                         {
                             endDate = String.valueOf(tempMap.get("endDate"));
-                            endDate = simpleDateFormat.format(simpleDateFormatdb.parse(endDate));   
+                            endDate = simpleDateFormat.format(simpleDateFormatdb.parse(endDate));
                         }
                         parameterMap.put("endDate", endDate);
                         mapObj.add(parameterMap);
@@ -185,16 +195,20 @@ public class FetchUserServicesProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Adds the parameters.
+     * Appends parameters to the given StringBuilder for a bundled inventory operation.
+     * This method processes service parameters, subscriber information, and transaction
+     * index to build a parameter string for inventory bundling.
      *
-     * @param serviceParameters the service parameters
-     * @param users the users
-     * @param transactionsIndex the transactions index
-     * @param bundledInventory the bundled inventory
-     * @param parameterMap the parameter map
-     * @return the string builder
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param serviceParameters The service parameters to be processed.
+     * @param users The subscriber information.
+     * @param transactionsIndex The index of the transaction.
+     * @param bundledInventory The StringBuilder to which parameters will be appended.
+     * @param parameterMap A map of additional parameters to include.
+     * @return The updated StringBuilder with appended parameters.
+     * @throws PortalException if a portal-related error occurs.
+     * @throws SystemException if a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     StringBuilder addParam(ServiceParameters serviceParameters, Subscriber users, String transactionsIndex, StringBuilder bundledInventory,
             Map<String, String> parameterMap) throws PortalException, SystemException
@@ -213,7 +227,7 @@ public class FetchUserServicesProcessor extends RequestProcessorAbstract
         template.append(";storeValueIn=" + serviceParameters.getStoreValueIn());
         template.append(";isIdentifierForAddon=" + serviceParameters.isIdentifierForAddon());
         template.append(";packageName=" + serviceParameters.getPackageName());
-
+        template.append(";defaultValue=" + serviceParameters.getDefaultValue());
         if (transactionsIndex != null)
         {
             Long serviceTransactionIndex = Long.parseLong(transactionsIndex);

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.billing.impl;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -19,18 +16,29 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class BillingCommandLineExecutorImpl contains the utility methods to perform the basic billing functions and execute them.
+ * Implements billing command line execution functionality.
+ *
+ * This class extends AbstractBillingExecutor and provides specific implementations for
+ * executing billing commands via command line interfaces. It is responsible for handling
+ * all the steps involved in executing billing commands, from parameter preparation to
+ * process invocation and response handling.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class BillingCommandLineExecutorImpl extends AbstractBillingExecutor
 {
 
-    /** The bill location. */
     private static String billLocation = System.getenv("RBS_HOME") + "/rbsbill";
 
+
     /**
-     * Instantiates a new billing command line executor impl.
+     * Constructor for BillingCommandLineExecutorImpl. This constructor initializes a new
+     * instance of the BillingCommandLineExecutorImpl class.
+     *
+     * @AIGeneratedComment.
      */
     public BillingCommandLineExecutorImpl()
     {
@@ -39,10 +47,15 @@ public class BillingCommandLineExecutorImpl extends AbstractBillingExecutor
 
 
     /**
-     * Spawns the isp bill.
+     * Initiates the billing process with the given run parameters. This method is used to
+     * start a new billing process, typically by invoking an external billing system or
+     * script.
      *
-     * @param runParams the run params
-     * @return the billing response
+     * @param runParams Parameters required to initiate the billing process.
+     * @return A BillingResponse object containing the outcome of the initiated billing
+     *         process.
+     *
+     * @AIGeneratedComment.
      */
     private BillingResponse spawnISPBill(String[] runParams)
     {
@@ -87,10 +100,14 @@ public class BillingCommandLineExecutorImpl extends AbstractBillingExecutor
 
 
     /**
-     * Parses the response.
+     * Parses the billing response status into a map of key-value pairs. This method takes
+     * a response string, typically in the format of 'key=value' pairs, and parses it into
+     * a map.
      *
-     * @param statusString the status string
-     * @return the map
+     * @param statusString The response status string to parse.
+     * @return A Map containing the parsed key-value pairs from the status string.
+     *
+     * @AIGeneratedComment.
      */
     private Map<String, String> parseResponse(String statusString)
     {
@@ -99,10 +116,13 @@ public class BillingCommandLineExecutorImpl extends AbstractBillingExecutor
 
 
     /**
-     * Returns the billing response.
+     * Retrieves the billing response from an InputStream. This method is responsible for
+     * reading the billing response data from the stream and returning it as a string.
      *
-     * @param inputStream the input stream
-     * @return the billing response
+     * @param inputStream The InputStream containing the billing response data.
+     * @return A String representation of the billing response.
+     *
+     * @AIGeneratedComment.
      */
     private String getBillingResponse(InputStream inputStream)
     {
@@ -125,9 +145,12 @@ public class BillingCommandLineExecutorImpl extends AbstractBillingExecutor
 
 
     /**
-     * Closes the stream.
+     * Closes the provided InputStream. This method ensures that the InputStream is closed
+     * to free up system resources.
      *
-     * @param inputStream the input stream
+     * @param inputStream The InputStream to be closed.
+     *
+     * @AIGeneratedComment.
      */
     private void closeStream(InputStream inputStream)
     {
@@ -146,11 +169,14 @@ public class BillingCommandLineExecutorImpl extends AbstractBillingExecutor
 
 
     /**
-     * Reads the input stream as string.
+     * Converts the contents of an InputStream into a String. This method reads all the
+     * data from the input stream and converts it into a string representation.
      *
-     * @param in the in
-     * @return the string
-     * @throws IOException Signals that an I/O exception has occurred.
+     * @param in The InputStream to be read and converted.
+     * @return A String containing the data from the InputStream.
+     * @throws IOException If an I/O error occurs while reading from the InputStream.
+     *
+     * @AIGeneratedComment.
      */
     public String readInputStreamAsString(InputStream in) throws IOException
     {
@@ -167,8 +193,16 @@ public class BillingCommandLineExecutorImpl extends AbstractBillingExecutor
     }
 
 
-    /* (non-Javadoc)
-     * @see com.alepo.billing.AbstractBillingExecutor#executeBillingWithoutRefresh(java.lang.String, java.lang.String[])
+    /**
+     * Executes the billing process for a given subscriber without refreshing the
+     * subscriber's session. This method is typically used when the subscriber's session
+     * state does not need to be updated during billing.
+     *
+     * @param subscriberId The unique identifier of the subscriber to be billed.
+     * @param runParams Parameters required for the billing execution.
+     * @return A BillingResponse object containing the outcome of the billing process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected BillingResponse executeBillingWithoutRefresh(String subscriberId, String[] runParams)

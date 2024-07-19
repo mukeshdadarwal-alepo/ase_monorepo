@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.subscriber.activity.processor.freeze;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -22,11 +19,15 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 /**
- * CRM will only process one time freeze fee only in case of prepaid user or real time freeze request for postpaid user. For EOP freeze all charge
- * will be handled by billing only.
- * 
- * @author KailasChougule
+ * Handles the processing of freeze fees on subscriber accounts.
  *
+ * This class extends RequestProcessorAbstract to implement the logic for applying
+ * processing fees associated with freezing services for subscribers. It includes methods
+ * to process requests, apply fees, and handle exceptions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ApplyFreezeProcessingFeeProcessor extends RequestProcessorAbstract
@@ -35,9 +36,16 @@ public class ApplyFreezeProcessingFeeProcessor extends RequestProcessorAbstract
     private Log logger = LogFactoryUtil.getLog(ApplyFreezeProcessingFeeProcessor.class);
 
 
-    
     /**
-     * @throws AlepoCustomException
+     * Constructor for ApplyFreezeProcessingFeeProcessor.
+     *
+     * Initializes the processor for applying freeze processing fees. It may throw an
+     * exception if there is an issue during initialization.
+     *
+     * @throws AlepoCustomException If initialization fails due to custom conditions
+     *             defined by Alepo.
+     *
+     * @AIGeneratedComment.
      */
     public ApplyFreezeProcessingFeeProcessor() throws AlepoCustomException
     {
@@ -45,10 +53,14 @@ public class ApplyFreezeProcessingFeeProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /**
+     * Processes a request to apply a freeze processing fee.
+     *
+     * @param ctx The context containing the request details.
+     * @return A DelegateResponse object encapsulating the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -58,8 +70,14 @@ public class ApplyFreezeProcessingFeeProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param ctx
-     * @return
+     * Applies a freeze processing fee based on the context provided.
+     *
+     * @param ctx The context containing necessary information to process the fee
+     *            application.
+     * @return A DelegateResponse object containing the result of the fee application
+     *         process.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse applyFreezeProcessingFee(DelegateContext ctx)
     {
@@ -76,27 +94,6 @@ public class ApplyFreezeProcessingFeeProcessor extends RequestProcessorAbstract
                 logger.debug("Fixed one time freeze fee : " + oneTimeFreezeCharge);
                 applyProcessingFee(subscriber, oneTimeFreezeCharge);
             }
-            /*
-             * This code is for Postpaid Freeze Now request.
-            else
-            {
-                logger.info("Apply Fixed one time fee for postpaid user.");
-                logger.debug("Fixed one time fee : " + oneTimeFreezeCharge);
-                DelegateContext chargeCtx = new DelegateContext();
-                int oneTimeFreezeGLCode = freezeAccountPolicy.getGlCodeForFixedFreezeFee();
-                chargeCtx.setValue("subscriberId", subscriber.getSubscriberId());
-                chargeCtx.setValue("GLCode", oneTimeFreezeGLCode);
-                chargeCtx.setValue("Charge", oneTimeFreezeCharge);
-                chargeCtx.setValue("Remarks", "One time freeze charge.");
-                chargeCtx.setOperationCode("postCharge");
-                response = DelegateHandler.getInstance().process(chargeCtx);
-                if (response.getStatusCode() != 0)
-                {
-                    logger.error("postCharge response code : " + response.getStatusCode());
-                    response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAIL_TO_APPLY_FREEZE_CHARGE, subscriber.getSubscriberId());
-                }
-                logger.info("Post charge for postpaid user done.");
-            }*/
         }
         catch (AlepoRollBackException e)
         {
@@ -113,13 +110,18 @@ public class ApplyFreezeProcessingFeeProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Debit the one time freeze charge from prepaid subscriber.
-     * 
-     * @param subscriber
-     * @param oneTimeFreezeCharge
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * Applies a one-time processing fee to the given subscriber's account.
+     *
+     * @param subscriber The subscriber to whom the processing fee will be applied.
+     * @param oneTimeFreezeCharge The amount of the one-time processing fee.
+     * @throws PortalException If there is an issue with the portal's operation while
+     *             applying the fee.
+     * @throws SystemException If there is a system-level error during the fee application
+     *             process.
+     * @throws AlepoRollBackException If there is a need to rollback the transaction due
+     *             to an error.
+     *
+     * @AIGeneratedComment.
      */
     private void applyProcessingFee(Subscriber subscriber, double oneTimeFreezeCharge) throws PortalException, SystemException, AlepoRollBackException
     {

@@ -3,6 +3,9 @@ package com.alepo.se.crm.subscriber.activity.processor.switchproduct;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.inventory.threadlocal.CanceledInventoriesThreadLocal;
+import com.alepo.se.crm.pc.exception.NoSuchPlanException;
+import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.utils.SwitchProductOnExpiryUtil;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
@@ -24,30 +27,58 @@ import java.util.Map;
 
 
 /**
- * This processor will perform switchPlan of the requested user
- * 
- * @author hussain.rana
+ * The SwitchProductEndOfPeriodProcessor class is responsible for handling product switch
+ * requests that occur at the end of a billing period.
  *
+ * It extends the RequestProcessorAbstract class, inheriting its methods for processing
+ * requests while implementing additional logic specific to end-of-period product
+ * switching.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SwitchProductEndOfPeriodProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructs a new SwitchProductEndOfPeriodProcessor which handles the logic for
+     * switching products at the end of a billing period. This constructor may throw an
+     * AlepoCustomException if an error occurs during initialization.
+     *
+     * @throws AlepoCustomException If there is an error during processor initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public SwitchProductEndOfPeriodProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and returns an appropriate delegate response.
+     *
+     * @param ctx The context of the delegate request containing all necessary
+     *            information.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
-        DelegateResponse delegateResponse = new DelegateResponse();
+        DelegateResponse delegateResponse = DelegateResponse.createResponse();
         try
         {
             SubscriberUtil.addSubscriberInContext(ctx);
             long newProductIndex = GetterUtil.getLong(ctx.getStringValue("newProductIndex"));
             long subscriberIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("subscriberIndex")));
+            // Check if new plan exists
+            PlanLocalServiceUtil.getPlan(newProductIndex);
+            //
             CanceledInventoriesThreadLocal.setOperationName(PipelineOperationsConstants.SWITCHPRODUCTEOP);
             //
             CanceledBankInstancesThreadLocal.setOperationName(PipelineOperationsConstants.SWITCHPRODUCTEOP);
@@ -85,17 +116,20 @@ public class SwitchProductEndOfPeriodProcessor extends RequestProcessorAbstract
             // CanceledBankInstancesThreadLocal.removeBankInstances(subscriberIndex);
             // CanceledServiceOptionThreadLocal.removeServiceOption(subscriberIndex);
         }
+        catch (NoSuchPlanException e)
+        {
+            logger_.error("Error occurred while setting the plan : " + e.getMessage());
+            delegateResponse.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_NO_SUCH_PLAN_EXIST);
+        }
         catch (PortalException | SystemException | AlepoRollBackException | NumberFormatException e)
         {
-            logger_.debug(e.getCause());
-            delegateResponse = getNewResponseObject();
+            logger_.error("Error occurred while setting the plan : " + e.getMessage());
             delegateResponse.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION);
         }
         catch (AlepoCustomException e)
         {
-            logger_.debug(e.getCause());
-            delegateResponse = getNewResponseObject();
-            delegateResponse.setStatus(e);
+            logger_.error("Error occurred while setting the plan : " + e.getMessage());
+            delegateResponse.setStatus(ctx.getOperationCode(), e);
         }
         return delegateResponse;
     }

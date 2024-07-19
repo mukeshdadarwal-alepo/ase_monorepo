@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor.subscriber.tags;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -20,19 +17,30 @@ import com.liferay.portal.kernel.exception.SystemException;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class DeleteGlobalSubscriberTagsProcessor is used to delete global subscriber tags
- * and update the subscriber tag information.
+ * The DeleteGlobalSubscriberTagsProcessor class handles the deletion of global subscriber
+ * tags.
+ *
+ * This class extends RequestProcessorAbstract to inherit the processing capabilities. It
+ * is responsible for managing and executing the logic to remove tags associated with
+ * subscribers on a global level.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class DeleteGlobalSubscriberTagsProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new updated subscriber processor.
+     * Constructor for DeleteGlobalSubscriberTagsProcessor. Initializes the processor and
+     * ensures proper setup before processing requests. It may throw an exception if the
+     * initialization fails.
      *
-     * @throws Exception the exception
+     * @throws Exception If there is an error during the processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public DeleteGlobalSubscriberTagsProcessor() throws Exception
     {
@@ -40,12 +48,15 @@ public class DeleteGlobalSubscriberTagsProcessor extends RequestProcessorAbstrac
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a delegate request using the provided DelegateContext. It encapsulates
+     * the business logic required for the request processing and returns a
+     * DelegateResponse object representing the outcome.
+     *
+     * @param context The context of the delegate request containing necessary data.
+     * @return A DelegateResponse object containing the result of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext context)
@@ -62,14 +73,12 @@ public class DeleteGlobalSubscriberTagsProcessor extends RequestProcessorAbstrac
             {
                 throw new AlepoCustomException(configKey, SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_MISSING, "[tag/configKey/primaryKey]");
             }
-            
-			if (!context.getStringValue("tag").equalsIgnoreCase(StringPool.BLANK)
-					&& context.getStringValue("tag").split(",").length > 1) {
-				logger_.error("Multi tags not supported");
-				throw new AlepoCustomException(configKey, SubscriberActivityErrorKeys.KEY_INVALID_PARAMETER_VALUE,
-						"Only single tag allowed, comma seperated tags not supported", "tag");
-			}
-            
+            if (!context.getStringValue("tag").equalsIgnoreCase(StringPool.BLANK) && context.getStringValue("tag").split(",").length > 1)
+            {
+                logger_.error("Multi tags not supported");
+                throw new AlepoCustomException(configKey, SubscriberActivityErrorKeys.KEY_INVALID_PARAMETER_VALUE,
+                        "Only single tag allowed, comma seperated tags not supported", "tag");
+            }
             try
             {
                 SystemConfigurationsPK key = new SystemConfigurationsPK(1, "SubscriberTags", configKey);

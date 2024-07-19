@@ -9,17 +9,35 @@ import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+
 @Deprecated
+/**
+ * The GenerateOTP class is responsible for generating one-time passwords (OTPs).
+ *
+ * It extends RequestProcessorAbstract to inherit the processing capabilities and provides
+ * specific implementations for OTP generation. This class may be used in scenarios where
+ * authentication or verification processes require a temporary password that is valid for
+ * a single session or transaction.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateOTP extends RequestProcessorAbstract
 {
 
     private static Log logger_ = LogFactoryUtil.getLog(GenerateOTP.class);
 
+
     /**
-     * Instantiates a GenerateAndValidateOTP processor.
-     * 
-     * @throws Exception the exception
+     * Default constructor for the GenerateOTP class. This constructor initializes the OTP
+     * generation process with default settings. It may throw an exception if there is an
+     * issue during the initialization phase.
+     *
+     * @throws Exception if the default initialization fails.
+     *
+     * @AIGeneratedComment.
      */
     public GenerateOTP() throws Exception
     {
@@ -28,10 +46,16 @@ public class GenerateOTP extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a new default value processor.
+     * Constructs a GenerateOTP instance with the specified configuration parameter. This
+     * constructor uses the provided configuration parameter to set up the OTP generation
+     * process accordingly, potentially involving the configuration of internal states or
+     * services.
      *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * @param configurationParam The configuration parameter used to initialize the OTP
+     *            generation.
+     * @throws AlepoCustomException if there is an issue with the configuration parameter.
+     *
+     * @AIGeneratedComment.
      */
     public GenerateOTP(String configurationParam) throws AlepoCustomException
     {
@@ -39,6 +63,17 @@ public class GenerateOTP extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Processes the incoming request and generates a delegate response. This method is
+     * responsible for handling the business logic associated with the request contained
+     * within the DelegateContext. It performs necessary actions and returns a
+     * DelegateResponse object representing the outcome of the processing.
+     *
+     * @param ctx The context of the delegate request containing necessary information.
+     * @return A DelegateResponse object with the result of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

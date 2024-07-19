@@ -10,7 +10,6 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -22,99 +21,142 @@ import java.util.Map;
 
 import org.apache.commons.collections.MapUtils;
 import org.json.JSONException;
-import org.json.JSONObject;
+import org.osgi.service.component.annotations.Component;
 
+
+/**
+ * The FetchSubscriberHierarchyProcessor class is responsible for processing requests
+ * related to subscriber hierarchy data retrieval.
+ *
+ * This class extends the RequestProcessorAbstract to leverage common request processing
+ * functionalities and implements logic specific to subscriber hierarchy processing.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
-public class FetchSubscriberHierarchyProcessor extends RequestProcessorAbstract {
+public class FetchSubscriberHierarchyProcessor extends RequestProcessorAbstract
+{
 
-	private final static Log logger = LogFactoryUtil.getLog(FetchSubscriberHierarchyProcessor.class);
+    private final static Log LOGGER = LogFactoryUtil.getLog(FetchSubscriberHierarchyProcessor.class);
+    private static final String SUBSCRIBER_INDEX_KEY = "subscriberIndex";
 
-	public FetchSubscriberHierarchyProcessor() throws AlepoCustomException {
-		super(null, false);
-	}
 
-	@Override
-	protected DelegateResponse processRequest(DelegateContext ctx) {
-		DelegateResponse delegateResponse = new DelegateResponse();
-		delegateResponse.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_SUCCESS);
-		try {
-			getUserHierarchy(ctx, delegateResponse);
-		} catch (SystemException | JSONException e) {
-			logger.error("Error occured while getting User Hierarchy", e);
-		}
-		return delegateResponse;
-	}
+    /**
+     * Constructor for FetchSubscriberHierarchyProcessor. Initializes a new instance of
+     * the processor which is responsible for handling requests related to fetching
+     * subscriber hierarchies. It may throw a custom exception if initialization fails.
+     *
+     * @throws AlepoCustomException If an error occurs during processor initialization.
+     *
+     * @AIGeneratedComment.
+     */
+    public FetchSubscriberHierarchyProcessor() throws AlepoCustomException
+    {
+        super(null, false);
+    }
 
-	private void getUserHierarchy(DelegateContext ctx, DelegateResponse delegateResponse)
-			throws SystemException, JSONException {
-		if (!ctx.containsKey("subscriberIndex")) {
-			delegateResponse.setStatusKey(ctx.getOperationCode(),
-					BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,"subscriberIndex");
-		}
-		long subscriberIndex = Long.parseLong(ctx.getStringValue("subscriberIndex"));
 
-		try {
-			SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriberIndex);
+    /**
+     * Processes the incoming request to fetch subscriber hierarchy information. This
+     * method acts as a controller that orchestrates the retrieval of user hierarchy data
+     * based on the context provided and returns the processed DelegateResponse.
+     *
+     * @param ctx The DelegateContext containing the request details and necessary
+     *            context.
+     * @return The processed DelegateResponse containing the subscriber hierarchy data.
+     *
+     * @AIGeneratedComment.
+     */
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse delegateResponse = new DelegateResponse();
+        delegateResponse.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_SUCCESS);
+        try
+        {
+            getUserHierarchy(ctx, delegateResponse);
+        }
+        catch (SystemException | JSONException e)
+        {
+            LOGGER.error("Error occured while getting User Hierarchy", e);
+        }
+        return delegateResponse;
+    }
 
-			Map<Integer, SubscriberHierarchy> hierarchyMap = SubscriberHierarchyLocalServiceUtil
-					.getHierarchyForSubscriber(subscriberIndex);
-			if (MapUtils.isEmpty(hierarchyMap)) {
-				logger.info("Subscriber entry not found in hierarchy");
-				return;
-			}
-			
-			List<SubscriberHierarchy> hierarchies = new ArrayList<>();
 
-			for (Map.Entry<Integer, SubscriberHierarchy> entry : hierarchyMap.entrySet()) {
-				SubscriberHierarchy value = entry.getValue();
-				if(value.getIsRoot()==1 || value.getSubscriberIndex()==subscriberIndex || value.getSubscriberIndex()==subscriberDetail.getMbrUserIndex())
-					hierarchies.add(value);
-				else
-					continue;
-			}
-			
-			List<SubscriberHierarchy> children = SubscriberHierarchyLocalServiceUtil
-					.findByParentSubscriberIndex(subscriberIndex);
+    /**
+     * Retrieves the user hierarchy based on the context provided and sets it to the
+     * delegate response. This method queries the system for the hierarchy information and
+     * processes it to fit the response structure. It may throw exceptions if issues occur
+     * during the retrieval or processing of the data.
+     *
+     * @param ctx The DelegateContext containing necessary information to fetch the user
+     *            hierarchy.
+     * @param delegateResponse The DelegateResponse object to populate with the hierarchy
+     *            data.
+     * @throws SystemException If a system-level error occurs.
+     * @throws JSONException If an error occurs during JSON processing.
+     *
+     * @AIGeneratedComment.
+     */
+    private void getUserHierarchy(DelegateContext ctx, DelegateResponse delegateResponse) throws SystemException, JSONException
+    {
+        if (!ctx.containsKey(SUBSCRIBER_INDEX_KEY))
+        {
+            delegateResponse.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, SUBSCRIBER_INDEX_KEY);
+        }
+        long subscriberIndex = Long.parseLong(ctx.getStringValue(SUBSCRIBER_INDEX_KEY));
+        try
+        {
+            SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriberIndex);
+            Map<Integer, SubscriberHierarchy> hierarchyMap = SubscriberHierarchyLocalServiceUtil.getHierarchyForSubscriber(subscriberIndex);
+            if (MapUtils.isEmpty(hierarchyMap))
+            {
+                LOGGER.info("Subscriber entry not found in hierarchy");
+                return;
+            }
+            List<SubscriberHierarchy> hierarchies = new ArrayList<>();
+            for (Map.Entry<Integer, SubscriberHierarchy> entry : hierarchyMap.entrySet())
+            {
+                SubscriberHierarchy value = entry.getValue();
+                if (value.getIsRoot() == 1 || value.getSubscriberIndex() == subscriberIndex
+                        || value.getSubscriberIndex() == subscriberDetail.getMbrUserIndex())
+                    hierarchies.add(value);
+                else
+                    continue;
+            }
+            if (!hierarchies.isEmpty())
+            {
+                List<SubscriberHierarchy> children = SubscriberHierarchyLocalServiceUtil.findByParentSubscriberIndex(subscriberIndex);
+                hierarchies.addAll(children);
+                LOGGER.info("hierarchies:" + hierarchies);
+                createJsonResponse(hierarchies, delegateResponse);
+            }
+        }
+        catch (PortalException e)
+        {
+            delegateResponse.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUBSCRIBER_NOT_EXIST);
+        }
+    }
 
-			hierarchies.addAll(children);
-			logger.info("hierarchies:"+ hierarchies);
-			createJsonResponse(hierarchies, delegateResponse, subscriberIndex);
-		} catch (PortalException e) {
-			delegateResponse.setStatusKey(ctx.getOperationCode(),
-					BasicErrorCodes.KEY_SUBSCRIBER_NOT_EXIST);
-		}
-	}
 
-	private void createJsonResponse(List<SubscriberHierarchy> hierarchies, DelegateResponse delegateResponse,
-			Long subscriberIndex) throws JSONException, PortalException, SystemException {
-
-		List<JSONObject> array = new ArrayList<>();
-		for (SubscriberHierarchy hierarchy : hierarchies) {
-			
-			SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(hierarchy.getSubscriberIndex());
-			JSONObject json = new JSONObject();
-			
-			boolean isRoot = hierarchy.getIsRoot() == 1 ? true : false;
-			String id = hierarchy.getSubscriberId();
-			Long userIndex = hierarchy.getSubscriberIndex();
-			boolean isParent = hierarchy.getIsParent() == 1 ? true : false;
-			int level = hierarchy.getLevel();
-			String firstName = subscriberDetail.getFirstName();
-			String middleName = subscriberDetail.getMiddleName();
-			String lastname = subscriberDetail.getLastName();
-			logger.info("hierarchy:"+hierarchy);
-			
-			json.put("firstName", firstName);
-			json.put("middleName", middleName);
-			json.put("lastname",lastname );
-			json.put("subscriberId", id);
-			json.put("isParent", isParent);
-			json.put("isRoot", isRoot);
-			json.put("level", level);
-			json.put("userIndex", userIndex);
-			array.add(json);
-			
-		}
-		delegateResponse.setValue("SubscriberHierarchy", array);
-	}
+    /**
+     * Constructs a JSON response from the list of SubscriberHierarchy objects. This
+     * method takes the hierarchies and converts them into a JSON format, setting the
+     * result into the provided DelegateResponse object.
+     *
+     * @param hierarchies The list of SubscriberHierarchy objects to be included in the
+     *            response.
+     * @param delegateResponse The DelegateResponse object where the JSON response will be
+     *            set.
+     *
+     * @AIGeneratedComment.
+     */
+    private void createJsonResponse(List<SubscriberHierarchy> hierarchies, DelegateResponse delegateResponse)
+            throws JSONException, PortalException, SystemException
+    {
+        delegateResponse.setValue("SubscriberHierarchy", SubscriberHierarchyFacade.convertHierarchiesToJsonList(hierarchies));
+    }
 }

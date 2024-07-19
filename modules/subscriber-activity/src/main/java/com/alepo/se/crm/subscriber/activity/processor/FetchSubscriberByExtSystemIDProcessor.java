@@ -19,16 +19,48 @@ import java.util.List;
 import java.util.Map;
 
 
+/**
+ * The FetchSubscriberByExtSystemIDProcessor class extends RequestProcessorAbstract to
+ * provide functionality for fetching subscriber details based on an external system ID.
+ * It encapsulates the logic to interact with the underlying systems or databases to
+ * retrieve subscriber information and process it as per business requirements.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class FetchSubscriberByExtSystemIDProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructs a new FetchSubscriberByExtSystemIDProcessor. This constructor
+     * initializes the processor to fetch subscribers using an external system ID. It may
+     * throw an exception if an error occurs during initialization.
+     *
+     * @throws Exception if initialization fails due to an error.
+     *
+     * @AIGeneratedComment.
+     */
     public FetchSubscriberByExtSystemIDProcessor() throws Exception
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request and returns a response based on the delegate context
+     * provided. This method uses the context information to perform the necessary
+     * business logic and produce a DelegateResponse that encapsulates the result of the
+     * request processing.
+     *
+     * @param ctx The delegate context containing request data and environment
+     *            information.
+     * @return The response resulting from processing the request within the given
+     *         context.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {

@@ -4,6 +4,7 @@ import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -31,28 +32,35 @@ import java.util.Set;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ListChannelFacade list the channels
+ * The ListChannelFacade class provides a facade pattern implementation for managing
+ * channel lists based on operation codes. It encapsulates the complexities of channel
+ * list operations and provides a simplified interface to the clients.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ListChannelFacade
 {
 
-    /** The operation. */
     final private String operation;
-    /** The rest client. */
     final private AlepoRESTClient restClient;
-    /** The provisioning targets. */
     final private ProvisioningTargets provisioningTargets;
-    /** The logger_. */
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
 
     /**
-     * Instantiates a new list of channels facade.
-     * 
-     * @param operationCode the operation code
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for ListChannelFacade that initializes the facade with a specific
+     * operation code. The operation code is used to determine the appropriate channel
+     * list operations to perform.
+     *
+     * @param operationCode The operation code that defines the behavior of the channel
+     *            list.
+     * @throws AlepoCustomException if the operation code leads to an invalid
+     *             configuration or operation.
+     *
+     * @AIGeneratedComment.
      */
     public ListChannelFacade(String operationCode) throws AlepoCustomException
     {
@@ -60,9 +68,7 @@ public class ListChannelFacade
         try
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PCGateWay");
-            // TODO: resolve compialtion issues
-            restClient = null;
-            // ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             logger_.debug("Detected the configured rest server." + provisioningTargets.getWebServiceEndPoint());
         }
         catch (SystemException e)
@@ -79,10 +85,13 @@ public class ListChannelFacade
 
 
     /**
-     * Lists the data pass channels.
-     * 
-     * @return the delegate response
-     * @throws AlepoCustomException the alepo custom exception
+     * Lists all available channels without any specific filtering criteria. This method
+     * is used to retrieve a complete list of channels from the data source.
+     *
+     * @return A JSONArray containing all available channels.
+     * @throws AlepoCustomException If an error occurs during channel retrieval.
+     *
+     * @AIGeneratedComment.
      */
     public JSONArray listChannel() throws AlepoCustomException
     {
@@ -99,10 +108,16 @@ public class ListChannelFacade
 
 
     /**
-     * Lists the data pass channels by offer.
-     * 
-     * @return the delegate response
-     * @throws AlepoCustomException the alepo custom exception
+     * Lists channel information for a specific offer within the given context. This
+     * method processes the context to extract relevant offer details and retrieves
+     * associated channel information.
+     *
+     * @param ctx The context containing the offer details.
+     * @return A JSONArray of channels associated with the offer in the context.
+     * @throws AlepoCustomException If an error occurs while retrieving channel
+     *             information.
+     *
+     * @AIGeneratedComment.
      */
     public JSONArray listChannelByOffer(DelegateContext ctx) throws AlepoCustomException
     {
@@ -124,12 +139,14 @@ public class ListChannelFacade
 
 
     /**
-     * Fetches the channels and returns a JSON Array.
-     * 
-     * @return JSONArray
-     * @throws JSONException the JSON exception
-     * @throws SystemException the system exception
-     * @throws AlepoCustomException the alepo custom exception
+     * Retrieves a JSON array using predefined criteria or context. This method abstracts
+     * the details of the data source and retrieval process.
+     *
+     * @return A JSONArray containing the data fetched based on predefined criteria.
+     * @throws SystemException If a system-level error occurs during data retrieval.
+     * @throws AlepoCustomException If a custom error occurs during processing.
+     *
+     * @AIGeneratedComment.
      */
     public JSONArray getJSONArray() throws SystemException, AlepoCustomException
     {
@@ -171,13 +188,19 @@ public class ListChannelFacade
 
 
     /**
-     * Fetches the channels and returns a JSON Array.
-     * 
-     * @return JSONArray
-     * @throws JSONException the JSON exception
-     * @throws SystemException the system exception
-     * @throws AlepoCustomException the alepo custom exception
-     * @throws UnsupportedEncodingException
+     * Retrieves JSON data from a specific context, handling encoding and potential
+     * exceptions. This method is responsible for fetching and processing JSON data based
+     * on the provided context.
+     *
+     * @param ctx The context from which to retrieve JSON data.
+     * @return A JSONArray containing the retrieved JSON data.
+     * @throws JSONException If there is an error in processing the JSON data.
+     * @throws SystemException If a system-level error occurs during data retrieval.
+     * @throws AlepoCustomException If a custom exception occurs during processing.
+     * @throws UnsupportedEncodingException If an unsupported encoding is encountered
+     *             during data processing.
+     *
+     * @AIGeneratedComment.
      */
     public JSONArray getJSONData(DelegateContext ctx) throws JSONException, SystemException, AlepoCustomException, UnsupportedEncodingException
     {
@@ -222,6 +245,20 @@ public class ListChannelFacade
     }
 
 
+    /**
+     * Converts a JSON array into a list of maps, with each map representing a row of
+     * data. This method is typically used to convert JSON data into a format suitable for
+     * tabular display or further processing.
+     *
+     * @param jsonArray The JSON array to be converted.
+     * @return A list of maps, each representing a row of data derived from the JSON
+     *         array.
+     * @throws JSONException If there is an error in processing the JSON array.
+     * @throws SystemException If a system-level error occurs during the conversion
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     public List<Map<String, String>> convertJSONArrayInRowMap(JSONArray jsonArray) throws JSONException, SystemException
     {
         List<Map<String, String>> mapObj = new ArrayList<Map<String, String>>();
@@ -242,6 +279,18 @@ public class ListChannelFacade
     }
 
 
+    /**
+     * Converts a JSON array of offers into a list of channel data maps. Each offer in the
+     * array is transformed into a map of strings representing channel data.
+     *
+     * @param jsonArray The JSON array containing offer information.
+     * @return A list of maps, where each map represents channel data for an offer.
+     * @throws JSONException If there is an error in processing the JSON array.
+     * @throws SystemException If a system-level error occurs during the conversion
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     public List<Map<String, String>> convertJSONOfferInChannelData(JSONArray jsonArray) throws JSONException, SystemException
     {
         List<Map<String, String>> mapObj = new ArrayList<Map<String, String>>();
@@ -275,6 +324,20 @@ public class ListChannelFacade
     }
 
 
+    /**
+     * Adds channel information extracted from a JSON object into a list of parameter
+     * maps. Each channel is represented by a map and this method enriches the list with
+     * additional channel data.
+     *
+     * @param mapObj The list of parameter maps to which channel information will be
+     *            added.
+     * @param parameterMap The map representing the current channel's parameters.
+     * @param jsonObject The JSON object containing channel data.
+     * @return The updated list of parameter maps with added channel information.
+     * @throws JSONException If there is an error in processing the JSON object.
+     *
+     * @AIGeneratedComment.
+     */
     private List<Map<String, String>> addChannelToParameterMap(List<Map<String, String>> mapObj, Map<String, String> parameterMap,
             JSONObject jsonObject) throws JSONException
     {
@@ -332,9 +395,12 @@ public class ListChannelFacade
 
 
     /**
-     * Creates the parameter map.
-     * 
-     * @return the map
+     * Creates a map of query parameters to be used in a REST client request. This map is
+     * constructed based on specific rules and may include default values.
+     *
+     * @return A map containing query parameters as key-value pairs.
+     *
+     * @AIGeneratedComment.
      */
     private Map<String, String> createParameterMap()
     {
@@ -343,10 +409,15 @@ public class ListChannelFacade
 
 
     /**
-     * Adds the parameters to rest client.
-     * 
-     * @param ctx the ctx
-     * @throws AlepoCustomException the alepo custom exception
+     * Appends query parameters to the given URL for the REST client request. The method
+     * constructs the final URL by encoding and attaching the parameters.
+     *
+     * @param url The base URL to which query parameters will be appended.
+     * @return The final URL with query parameters.
+     * @throws AlepoCustomException If there is an error during parameter encoding or URL
+     *             construction.
+     *
+     * @AIGeneratedComment.
      */
     private String addParametersToRestClient(String url) throws AlepoCustomException
     {
@@ -380,6 +451,16 @@ public class ListChannelFacade
     }
 
 
+    /**
+     * Determines if a key-value pair should be added to a collection based on custom
+     * logic.
+     *
+     * @param entry The key-value pair to be evaluated for addition.
+     * @return True if the entry satisfies the criteria and should be added, false
+     *         otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean addingKey(Entry<String, Object> entry)
     {
         return entry.getValue().getClass().getName().equalsIgnoreCase(String.class.getName()) && StringUtils.isNotEmpty((String) entry.getValue())

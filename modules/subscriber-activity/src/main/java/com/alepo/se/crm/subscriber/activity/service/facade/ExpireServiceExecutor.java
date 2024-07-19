@@ -7,6 +7,7 @@ import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -15,9 +16,18 @@ import java.util.List;
 import java.util.UUID;
 
 import org.json.JSONException;
-import org.json.JSONObject;
 
 
+/**
+ * The ExpireServiceExecutor class is responsible for handling the expiration of services.
+ * It implements Runnable to allow it to be executed on a separate thread. The class
+ * manages the logic for determining which services to expire and when to expire them,
+ * based on the service cycle count and other configuration parameters.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class ExpireServiceExecutor implements Runnable
 {
 
@@ -31,6 +41,21 @@ public class ExpireServiceExecutor implements Runnable
     private Log logger = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Constructs an ExpireServiceExecutor with necessary parameters to process service
+     * expirations. This includes user and billing indexes, REST client for API calls,
+     * provisioning targets, job definition, billing date, and the query to execute.
+     *
+     * @param userIndex The index of the user whose services are to be expired.
+     * @param billingIndex The billing index associated with the services.
+     * @param alepoRest The REST client for making API calls.
+     * @param provisioningTarget The provisioning targets for service expiration.
+     * @param ffmJobDefiniation The job definition for the FFM module.
+     * @param billingDate The billing date relevant to the service expiration.
+     * @param query The query to retrieve services for expiration.
+     *
+     * @AIGeneratedComment.
+     */
     public ExpireServiceExecutor(Object userIndex, Object billingIndex, AlepoRESTClient alepoRest, ProvisioningTargets provisioningTarget,
             String ffmJobDefiniation, String billingDate, String query)
     {
@@ -45,6 +70,13 @@ public class ExpireServiceExecutor implements Runnable
     }
 
 
+    /**
+     * The entry point for the thread when the executor is run. This method orchestrates
+     * the process of expiring services by retrieving transactions, updating cycle counts,
+     * and determining which services to expire.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -65,6 +97,19 @@ public class ExpireServiceExecutor implements Runnable
     }
 
 
+    /**
+     * Determines whether a subscriber's service should be expired based on the cycle
+     * count. It checks if the service cycle count has reached the threshold specified by
+     * expiresAfterCycles.
+     *
+     * @param expiresAfterCycles The number of cycles after which the service should
+     *            expire.
+     * @param serviceCycleCount The current service cycle count.
+     * @param transactionIndex An identifier for the transaction.
+     * @return True if the service should be expired, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean isExpireSubscriberService(Integer expiresAfterCycles, Integer serviceCycleCount, String transactionIndex)
     {
         int cycleCount = updateServiceCycleCount(serviceCycleCount);
@@ -81,6 +126,15 @@ public class ExpireServiceExecutor implements Runnable
     }
 
 
+    /**
+     * Updates the service cycle count for a subscriber's service. It increments the
+     * current service cycle count by one.
+     *
+     * @param serviceCycleCount The current service cycle count.
+     * @return The updated service cycle count after incrementing.
+     *
+     * @AIGeneratedComment.
+     */
     private Integer updateServiceCycleCount(Integer serviceCycleCount)
     {
         try
@@ -99,11 +153,20 @@ public class ExpireServiceExecutor implements Runnable
     }
 
 
+    /**
+     * Invokes an external API with the provided string array as the input. The string
+     * array typically contains parameters required by the API. This method abstracts the
+     * API invocation process and handles any necessary data conversion.
+     *
+     * @param stringArray The array of strings to be sent to the external API.
+     *
+     * @AIGeneratedComment.
+     */
     private void invokeAPI(Object[] stringArray)
     {
         try
         {
-            com.liferay.portal.kernel.json.JSONObject jsonObject = (com.liferay.portal.kernel.json.JSONObject) new JSONObject();
+            com.liferay.portal.kernel.json.JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
             jsonObject.put("SERVICETRANSACTIONINDEX", stringArray[0]);
             jsonObject.put("SERVICEOPTIONINDEX", stringArray[1]);
             jsonObject.put("SERVICEINDEX", stringArray[2]);
@@ -122,6 +185,15 @@ public class ExpireServiceExecutor implements Runnable
     }
 
 
+    /**
+     * Retrieves a list of transactions to be processed. Each transaction is represented
+     * as an Object array, with array elements containing transaction details. The method
+     * queries the database and formats the result into a list of Object arrays.
+     *
+     * @return A list of Object[] where each array represents a transaction.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private List<Object[]> getTransactions()
     {

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -16,19 +13,30 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class SubscriberActivityProcessor is used to perform activities on the subscriber's
- * account.
+ * Handles the processing of subscriber activities.
+ *
+ * This class extends RequestProcessorAbstract to provide specific implementations for
+ * subscriber-related actions, such as subscription management and activity tracking. It
+ * encapsulates the business logic for processing requests that pertain to subscriber
+ * activities within the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SubscriberActivityProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new subscriber activity processor.
+     * Initializes a new instance of the SubscriberActivityProcessor. The constructor may
+     * set up necessary state or perform initialization tasks required for the processor
+     * to function correctly.
      *
-     * @throws Exception the exception
+     * @throws Exception if an initialization failure occurs.
+     *
+     * @AIGeneratedComment.
      */
     public SubscriberActivityProcessor() throws Exception
     {
@@ -36,12 +44,17 @@ public class SubscriberActivityProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request encapsulated in the DelegateContext and produces a
+     * response. This method acts as an orchestrator, invoking the appropriate actions and
+     * handling the request lifecycle, ultimately returning the result of the request
+     * processing.
+     *
+     * @param ctx The DelegateContext containing all the information related to the
+     *            request to be processed.
+     * @return The DelegateResponse resulting from the processing of the request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -71,10 +84,15 @@ public class SubscriberActivityProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Performs the action.
+     * Executes the action defined within the DelegateContext. This method is responsible
+     * for the core business logic execution associated with a delegate's action. It may
+     * interact with various services and components to fulfill the action's requirements.
      *
-     * @param ctx the ctx
-     * @throws AlepoCustomException the alepo custom exception
+     * @param ctx The DelegateContext containing necessary information to perform the
+     *            action.
+     * @throws AlepoCustomException if an error occurs during the action execution.
+     *
+     * @AIGeneratedComment.
      */
     public void performAction(DelegateContext ctx) throws AlepoCustomException
     {
@@ -97,6 +115,10 @@ public class SubscriberActivityProcessor extends RequestProcessorAbstract
             }
             catch (RuntimeException ex)
             {
+                if (ex instanceof AlepoRollBackException)
+                {
+                    throw ex;
+                }
                 throw ex.getCause();
             }
             if (!operation.equalsIgnoreCase("adjustBank"))

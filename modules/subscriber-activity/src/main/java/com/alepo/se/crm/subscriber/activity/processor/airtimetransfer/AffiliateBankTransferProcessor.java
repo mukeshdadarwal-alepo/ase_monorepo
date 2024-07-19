@@ -24,16 +24,32 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class AffiliateBankTransferProcessor is used to transfer the Airtime wallet.
+ * The AffiliateBankTransferProcessor class handles the processing of bank transfer
+ * requests between affiliate banks.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for implementing the
+ * logic required to process bank transfer requests. It ensures that all transfers adhere
+ * to the defined business rules and validations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AffiliateBankTransferProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new offer refill account processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for AffiliateBankTransferProcessor.
+     *
+     * Initializes a new instance of the AffiliateBankTransferProcessor which is
+     * responsible for handling bank transfer requests. It may throw an exception if the
+     * initialization fails due to system-specific issues.
+     *
+     * @throws AlepoCustomException If there is an error during the initialization of the
+     *             processor.
+     *
+     * @AIGeneratedComment.
      */
     public AffiliateBankTransferProcessor() throws AlepoCustomException
     {
@@ -41,12 +57,17 @@ public class AffiliateBankTransferProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming bank transfer request.
+     *
+     * This method handles the business logic for processing a bank transfer request using
+     * the provided context. It is responsible for validating the request and initiating
+     * the transfer if the validation succeeds.
+     *
+     * @param ctx The context containing information about the bank transfer request.
+     * @return A DelegateResponse object containing the result of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -145,6 +166,16 @@ public class AffiliateBankTransferProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates if the source and destination bank instances are eligible for transfer.
+     *
+     * @param sourceWalletBank The bank instance associated with the source wallet.
+     * @param destinationWalletBank The bank instance associated with the destination
+     *            wallet.
+     * @return True if both bank instances are eligible for transfer, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean validateBanks(BankInstances sourceWalletBank, BankInstances destinationWalletBank)
     {
         try

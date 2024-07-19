@@ -15,16 +15,49 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
+/**
+ * Handles the processing of subscriber point redemption requests.
+ *
+ * This class extends RequestProcessorAbstract to tailor the request processing for
+ * redeeming points specific to subscribers. It is responsible for validating the request,
+ * ensuring business rules are adhered to, and updating the subscriber's points balance
+ * accordingly.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class RedeemSubscriberPointProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for RedeemSubscriberPointProcessor. Initializes a new instance of the
+     * processor for handling point redemption requests. It ensures that the necessary
+     * prerequisites are met before the processor can be used.
+     *
+     * @throws AlepoCustomException If initialization fails due to custom business logic
+     *             constraints.
+     *
+     * @AIGeneratedComment.
+     */
     public RedeemSubscriberPointProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the redeem points request for a subscriber. This method orchestrates the
+     * validation and application of point redemption based on the information provided in
+     * the delegate context.
+     *
+     * @param ctx The delegate context containing the request details.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -61,6 +94,17 @@ public class RedeemSubscriberPointProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the redeem points within the given delegate context. This method checks
+     * if the points to be redeemed are available and comply with the business rules
+     * defined for point redemption.
+     *
+     * @param ctx The delegate context containing information required for validation.
+     * @throws AlepoRollBackException If validation fails or if there's an issue with the
+     *             redemption process.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateReedemPoints(DelegateContext ctx) throws AlepoRollBackException
     {
         if (GetterUtil.getLong((String) ctx.getValue("pointCost")) == 0)
