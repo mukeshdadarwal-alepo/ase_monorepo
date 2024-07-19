@@ -1,7 +1,7 @@
-
-
-
-
+<%@page import="com.alepo.se.crm.rc.model.BankTypes"%>
+<%@page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
+<%@page import="java.util.*"%>
 <%
 	Map<String, String> bankCategoryMap = ConfUtil.getInstance().getKeyValues("[BankCategory]", "admin.conf");
 	

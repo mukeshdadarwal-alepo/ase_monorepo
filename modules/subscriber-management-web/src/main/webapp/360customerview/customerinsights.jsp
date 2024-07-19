@@ -12,8 +12,8 @@
 
 <%if(subscriber.isPrepaid()){%>
 	<script type="text/javascript">
-		jQuery.get('/group/admin/noncycliccustomerinsight',function(data){
-			var mystyle="<style>#banner,#navbar,#lfr-tools,#footer,.portlet-borderless-bar ,.header-info {display:none}</style>";
+		jQuery.get('/group/admin/noncycliccustomerinsight?p_p_state=pop_up',function(data){
+			var mystyle="<style>#banner,#navbar,#lfr-tools,#footer,.portlet-borderless-bar{display:none}.moon .layout-bg{background-color: var(--alepo-dark700) !important;}</style>";
 			var doc = document.getElementById('tablue-iframe').contentWindow.document;
 			doc.open();
 			doc.write(mystyle+data);
@@ -22,8 +22,8 @@
 	</script>
 <%}else{%>
 	<script type="text/javascript">	
-		jQuery.get('/group/admin/cycliccustomerinsight',function(data){
-			var mystyle="<style>#banner,#navbar,#lfr-tools,#footer,.portlet-borderless-bar,.header-info{display:none}</style>";
+		jQuery.get('/group/admin/cycliccustomerinsight?p_p_state=pop_up',function(data){
+			var mystyle="<style>#banner,#navbar,#lfr-tools,#footer,.portlet-borderless-bar{display:none}.moon .layout-bg{background-color: var(--alepo-dark700) !important;}</style>";
 			var doc = document.getElementById('tablue-iframe').contentWindow.document;
 			doc.open();
 			doc.write(mystyle+data);
@@ -36,9 +36,8 @@
 <br/>
 <br/>
 <table width="100%">
-	<td width="5%"> </td>
-	<td width="95%"><iframe id="tablue-iframe" style="width:95%;height:1000px;border:none;" ></iframe> </td>
+	<td width="5%"></td>
+	<td width="95%"><iframe id="tablue-iframe" style="width:95%;height:600px;border:none;" ></iframe> </td>
 </table>
-
 
 

@@ -9,16 +9,17 @@ if(request.getParameter("userId")!=null)
 %>
 
 <script>
-	function pushfunction(searchFormId,aoData)
+	function pushfunction(searchFormId,data)
 	{
 		var userId="<%=userId%>";
 	     if(userId != '')
 		{
-			aoData.push({ 'name':'appFilter','value':'table.USERS.USERID:'+userId});
+			data['appFilter']= "table.USERS.USERID:<%=userId%>";
 		}
 	}
 </script>
 
+<div class="container-fluid">
 <alepo-datatable:datatable tableIdentifier="oTableRwardStatement"	
 	datatableColumns="
 	table.USERS.userId, 
@@ -32,14 +33,11 @@ if(request.getParameter("userId")!=null)
 	queryId="REWARDSTATEMENT"	
 	languageKeyPrefix="<%=RewardPointsStatement.class.getCanonicalName()%>"
     addVisible="false"
+    sortedColumnIndex="2"
 	entityClass="<%=RewardPointsStatement.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""	
-    hidddenColumnsIndex=""
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
     beforecallbackfunction="pushfunction"
-	defaultDate="1" 
-	dataColumnToAddDefaultDateSerach="table.REWARDPOINTSSTATEMENT.TRANSACTIONDATE"
 	aaSorting="[[ 2, 'desc' ]]">
-	
  </alepo-datatable:datatable>
+ </div>

@@ -2,7 +2,7 @@
     <portlet>
         <portlet-name>addcustomerwizard</portlet-name>
         <display-name>addcustomerwizard</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.subscriber.web.SubscriberRenderAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
@@ -119,14 +119,14 @@
     <portlet>
         <portlet-name>customerview</portlet-name>
         <display-name>customerview</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.subscriber.web.ServiceListAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/360customerview/view.jsp</value>
+            <value>/360customerview/customer_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -158,7 +158,7 @@
     <portlet>
         <portlet-name>autoapprove</portlet-name>
         <display-name>Approve Accounts</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.subscriber.web.SubscriberAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
@@ -197,7 +197,7 @@
     <portlet>
         <portlet-name>userdocuments</portlet-name>
         <display-name>User Documents</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.subscriber.web.UserDocumentsAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
@@ -548,7 +548,7 @@
     <portlet>
         <portlet-name>manageSharing</portlet-name>
         <display-name>manageSharing</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.subscriber.web.ManageSharingAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
@@ -587,7 +587,7 @@
     <portlet>
         <portlet-name>bankaccountdetails</portlet-name>
         <display-name>bankaccountdetails</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.subscriber.web.SubscriberAccountExportAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
@@ -633,7 +633,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/billtesttarget/billtesttarget_view.jsp</value>
+            <value>/billtesttarget/billtesttarget_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -672,7 +672,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/testbillrun/testbillrun_view.jsp</value>
+            <value>/testbillrun/testbillrun_form.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -704,14 +704,14 @@
     <portlet>
         <portlet-name>viewtestinvoices</portlet-name>
         <display-name>viewtestinvoices</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.subscriber.invoice.ViewInvoiceAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/viewtestinvoices/viewtestinvoices_view.jsp</value>
+            <value>/viewtestinvoices/viewtestinvoices_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -726,6 +726,318 @@
             <title>View Test Invoices</title>
             <short-title>View Test Invoices</short-title>
             <keywords>View Test Invoices</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>customerpasswordpolicy</portlet-name>
+        <display-name>customerpasswordpolicy</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/customerpasswordpolicy/customerpasswordpolicy_form.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Customer Password Policy</title>
+            <short-title>Customer Password Policy</short-title>
+            <keywords>Customer Password Policy</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>subscribertags</portlet-name>
+        <display-name>subscribertags</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/subscribertags/subscribertags_list.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Customer Tags</title>
+            <short-title>Customer Tags</short-title>
+            <keywords>Customer Tags</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>smsportlet</portlet-name>
+        <display-name>smsportlet</display-name>
+        <portlet-class>com.alepo.se.crm.subscriber.web.ProcessSmsAction</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/subscriberdetails/sendSmsToSubscribers.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>SMS Portlet</title>
+            <short-title>SMS Portlet</short-title>
+            <keywords>SMS Portlet</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>emailportlet</portlet-name>
+        <display-name>emailportlet</display-name>
+        <portlet-class>com.alepo.se.crm.subscriber.web.ProcessEmailAction</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/subscriberdetails/sendEmailToSubscribers.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Email Portlet</title>
+            <short-title>Email Portlet</short-title>
+            <keywords>Email Portlet</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>changeproductnow</portlet-name>
+        <display-name>Change Product Now</display-name>
+        <portlet-class>com.alepo.se.crm.subscriber.web.SubscriberAction</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/changeproductnow/changeproductnow_form.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Change Product Now</title>
+            <short-title>Change Product Now</short-title>
+            <keywords>Change Product Now</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>addonservices</portlet-name>
+        <display-name>addonservices</display-name>
+        <portlet-class>com.alepo.se.crm.subscriber.web.ServiceListAction</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/addonservices/addonservices_list.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Addon Services</title>
+            <short-title>Addon Services</short-title>
+            <keywords>Addon Services</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+		<portlet-name>tableauportlet</portlet-name>
+		<display-name>tableauportlet</display-name>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/tabLeauPages/tableauportletReport_view.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>Tableau Portlet</title>
+			<short-title>Tableau Portlet</short-title>
+			<keywords>Tableau Portlet</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+    <portlet>
+        <portlet-name>dashboardsearch</portlet-name>
+        <display-name>dashboardsearch</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/customersearch/dashboard_search.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Dashboard Search</title>
+            <short-title>Dashboard Search</short-title>
+            <keywords>Dashboard Search</keywords>
         </portlet-info>
         <security-role-ref>
             <role-name>administrator</role-name>

@@ -1,16 +1,5 @@
 <%@ include file="../init.jsp" %>
 
-
-
-
-
-
-
-
-
-
-
-
 <%
 	String eventType=ParamUtil.getString(request, "eventType");
 	String pushVariables="appFilter=table.eventtype.TYPENAME:" +eventType;	
@@ -22,7 +11,6 @@
 	map.remove("All");
 	
 	PortletURL updatePreferencesURL =  PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE); 
-    updatePreferencesURL.setParameter("mvcPath","/ase/openPageOn360Action");
     updatePreferencesURL.setParameter("CMD","updateNotificationPreferences");   	
 %>
 
@@ -118,23 +106,21 @@ var subscriberIndex = '';
 
 </script>
 
-<alepo-datatable:datatable tableIdentifier="<%=tableIdentifier%>"
+         <alepo-datatable:datatable tableIdentifier="<%=tableIdentifier%>"
 	datatableColumns="
+	checkbox,
 	table.event.eventName,
 	table.event.displayName,
 	table.event.eventCategory,
-	table.UserNotificationPreferences.USERINDEX,
-	checkbox"
+	table.UserNotificationPreferences.USERINDEX"
 	searchColumns="table.event.displayName,
 	table.event.eventCategory"
 	entityClass="<%=SubscriberNotificationPreferences.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
 	queryId="<%=queryToProcess%>"
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="UserNotificationPreferences"
-	hidddenColumnsIndex="0,2,3" addVisible="false"  deleteVisible="false" >
+	hiddenColumnsIndex="1,3,4" addVisible="false"  deleteVisible="false" >
 	<searchColumnCriterias columnName="table.event.displayName">
 	 eq=Is,like=Contains
 	</searchColumnCriterias>
@@ -143,17 +129,17 @@ var subscriberIndex = '';
 	<searchColumnValues columnName="table.event.eventCategory">
 			   <%=SearchCriteriasHelper.getCriteriaByMap(map, true) %>			
 	</searchColumnValues>
-	<fnrender columnIndex="4">        
-		if(row[3] === '') 
+	<fnrender columnIndex="5">        
+		if(row['eventCategory'] === '') 
 		{
 			return '<label class="switch">		
-				<input type="checkbox" name="<%=eventType%>_deleteItem"  onclick="checkAllRev(this,\'<%=eventType%>\');" isNotificationEnabled="true" checked value='+row[0]+' >
+				<input type="checkbox" name="<%=eventType%>_deleteItem"  onclick="checkAllRev(this,\'<%=eventType%>\');" isNotificationEnabled="true" checked value='+row['eventName']+' >
 			  <div class="slider round"></div></label>';
 						
 			
 		}else{
 			return '<label class="switch">		
-				<input type="checkbox" name="<%=eventType%>_deleteItem" onclick="checkAllRev(this,\'<%=eventType%>\');" isNotificationEnabled="false" value='+row[0]+' >
+				<input type="checkbox" name="<%=eventType%>_deleteItem" onclick="checkAllRev(this,\'<%=eventType%>\');" isNotificationEnabled="false" value='+row['eventName']+' >
 			  <div class="slider round"></div></label>';
 		}			
 	</fnrender>	
@@ -163,6 +149,8 @@ var subscriberIndex = '';
 <span id="processing_<%=eventType%>">&nbsp;</span>
 <hr>
 <br>
-<input class="update-button" type="submit" style="float:right;" value="Update" onClick="UpdateNotificationPreferences('<%=eventType%>');" />
-<input type="button" class="cancel-button" style="float:right;" value="Cancel" onclick="Liferay.Popup.close(this);" name="popup-close">
+<button type="submit" class="update-button" style="float:right;" onClick="UpdateNotificationPreferences('<%=eventType%>');"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE"/>
+</button>
+<button type="button" class="cancel-button" style="float:right;" onclick="Liferay.Popup.close(this);" name="popup-close"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+</button>
 </div>

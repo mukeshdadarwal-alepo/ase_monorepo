@@ -3,19 +3,20 @@
 
 <%
 	String strutsPath = "/ase/customerdetails_action";
-	actionURL.setParameter("mvcPath", strutsPath);
+	
 	actionURL.setParameter("CMD", "deleteSubscriber");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	String recId = (String) request.getParameter("recId");
+	String selectedUsers = (String) request.getParameter("selectedUsers");
 	int noOfChilds = ParamUtil.getInteger(request, "NOOFCHILDS");
 	
 %>
 <script>
 
 	function submitForm(){
-			var postData = {operationIdentifer:'processMultiple',processParamName:'deleteItem'};
-			var url = '<%=actionURL%>' + '&' + '<portlet:namespace/>operationComment=' + $('[name=<portlet:namespace/>operationComment]').val()+ '&' + '<portlet:namespace/>deleteItem=' + '<%=recId%>';
-			var actionHTML ="";
+		var postData = {operationIdentifer:'processMultiple',processParamName:'deleteItem',overridePrimaryKeyWith:'subscriberIndex'};
+		var url = '<%=actionURL%>' + '&' + '<portlet:namespace/>operationComment=' + $('[name=<portlet:namespace/>operationComment]').val()+ '&' + '<portlet:namespace/>deleteItem=' + '<%=recId%>';	
+		var actionHTML ="";
 			$.ajax({
 				url:  url,
 				type: 'POST',
@@ -25,71 +26,73 @@
 					$('.response').remove();
 					if($('#deleteusers-fm').valid()){
 						actionHTML = $('.actions').html();
-						$('.actions').html('<span class="processing">&nbsp;</span>');
+						showProgressAlert('#deleteusers-fm');
 						return true;
 					}
 					return false;
 				},
 				success:    function(data) {
 					if(data.statusCode == 0)
-					{
-					   $('.customtabs').html('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+					{	
 						$('.actions').html(actionHTML);
-						$(".ui-dialog-titlebar-close").click();
-						
-							 
-						
-						
+						if(<%=recId%> == null){
+							parent.showSuccessAlert('#oTableCustomerDetails-list',data.statusText);
+							parent.callSearch();
+						}else{
+							parent.showSuccessAlert('#alepo-tabs',data.statusText);
+						}	
+						$('.cancel-button').click();				
 					}
 					else
-					{
-						$('#deleteusers-fm').before('<span class="response portlet-msg-error"> '+ data.statusText +' </span>');
+					{	
 						$('.actions').html(actionHTML);
+						showErrorAlert('#deleteusers-fm',data.statusText);
 					}
-					
+					showProgressAlert('#deleteusers-fm');
 				},
 				error: function(data)
 				{
-					$('#deleteusers-fm').before('<span class="response portlet-msg-error"> Unkown Error </span>');
 					$('.actions').html(actionHTML);
+					showErrorAlert('#deleteusers-fm',"Unkown Error");
+					showProgressAlert('#deleteusers-fm');
 				}
 				
 			});
 		}
 </script>
-
+<alepo-core:div class="container-fluid">
 <form id="deleteusers-fm" action="<%= actionURL %>" method="POST">
-	<fieldset>
-	<table>
-		<%	
-			if(noOfChilds>0){ %>
-		<alepo-core:tr> 
-			<alepo-core:td> 
-			 <label>
-			    <alepo-core:message key="SUBSCRIBER_HAS_CHILD" /> 
-			 </label>
-			</alepo-core:td>
-		 </alepo-core:tr>
-		<%}else{ %>
-		<alepo-core:tr><alepo-core:td> &nbsp; </alepo-core:td><br></alepo-core:tr>
-		<alepo-core:tr>
-			<alepo-core:td>
-			 <label>
-					<alepo-core:message key="COMMENTS" />
-					<font color="red">*</font>
-			</label>
-			<br/>
-		    <alepo-core:textarea name="operationComment" maxlength="750" cols="100" rows="5" class="required"></alepo-core:textarea>
-		   </alepo-core:td>
-	  </alepo-core:tr>
-	</table>
-	<br>
-		<hr/>
-		<br>
-		<div class="actions">
-		<alepo-core:button id="delete-button"  class="delete-button" languageKey="CUSTOMER_DETAILS_DELETECUSTOMER"  onClick="javascript:submitForm();" />
-		<alepo-core:button class="cancel-button" languageKey="Cancel" onclick="Liferay.Popup.close(this);"/>
-		</div>
+		<% String mbrString = request.getParameter("MBRUSER");
+		boolean isParent = mbrString.equals("isMBR");
+		boolean from360 = GetterUtil.getBoolean((request.getParameter("from360")));
+		if ((isParent && !from360) || (from360 && noOfChilds>0)) { %>
+			<alepo-core:div class="row px-4">
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="row">
+						<label><alepo-core:message key="SUBSCRIBER_HAS_CHILD" /></label>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+		<% }if(!((isParent && from360) || (from360 && noOfChilds>0)) ) { %>
+			<alepo-core:div class="row px-4">
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="row">&nbsp;</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div class="row px-4">
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="row">
+						<label><alepo-core:message key="COMMENTS" /><font color="red">*</font></label>
+						<br/>
+						<alepo-core:textarea name="operationComment" maxlength="750" cols="100" rows="5" class="required"></alepo-core:textarea>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+			<alepo-core:button id="delete-button"  class="delete-button" iconClass="fa-solid fa-trash-can btn-icon" languageKey="CUSTOMER_DETAILS_DELETECUSTOMER"  onClick="javascript:submitForm();" />
+			<alepo-core:button class="cancel-button" languageKey="Cancel"  iconClass="fa-solid fa-xmark btn-outline-icon" onclick="closePopup();"/>
+		</alepo-core:div>
 		<%} %>
-</fieldset>
+
 </form>	
+</alepo-core:div>

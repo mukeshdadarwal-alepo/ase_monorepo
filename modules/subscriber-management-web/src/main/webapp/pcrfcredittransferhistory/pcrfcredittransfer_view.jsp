@@ -2,7 +2,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 <%@include file="banktypes.js.jsp" %>
 
 
@@ -29,26 +29,26 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
 	updateMvcPath=""
-	hidddenColumnsIndex="0" 
+	hiddenColumnsIndex="0" 
 	addVisible="false" 
 	aaSorting="[[ 6, \"desc\" ]]"
 	defaultDate="1"
-	dataColumnToAddDefaultDateSerach="table.CreditTransferHistory.transactionDate"
+	dataColumnToAddDefaultDateSearch="table.CreditTransferHistory.transactionDate"
 	deleteVisible="false" showUpdateLink="false">
-    
+
     <fnrender columnIndex="3">	   
 			return '<%=pcrfDataBank %>';		
 	</fnrender>
 	<fnrender columnIndex="4"> 
-	if((row[4] != null) || (row[4] != "")) 
+	if((row['CreditTransferHistory.balanceTransferred'] != null) || (row['CreditTransferHistory.balanceTransferred'] != "")) 
 		{
 			var transactionValue = 0;
-			if(parseFloat(row[4]) < 0) 
+			if(parseFloat(row['CreditTransferHistory.balanceTransferred']) < 0) 
 			{
-				transactionValue = parseFloat(row[4]) * (-1);
+				transactionValue = parseFloat(row['CreditTransferHistory.balanceTransferred']) * (-1);
 			} else 
 			{				
-				transactionValue = parseFloat(row[4]);
+				transactionValue = parseFloat(row['CreditTransferHistory.balanceTransferred']);
 			}
 			var convertedValue = convertSmallUnitToBigUnit('DataVolume', transactionValue);
 			var unitValue = getBankTypeUnitAndValue('DataVolume')[0];

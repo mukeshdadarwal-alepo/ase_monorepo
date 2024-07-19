@@ -1,15 +1,10 @@
-
-
-
-
 <%@include file="../../../init.jsp"%>
 <%@include file="banktypes.js.jsp" %>
+<%@page import="com.alepo.se.crm.reseller.model.*"%>
+<%@page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.billing.model.UserAccumulateDays"%>
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
 
-<style>
-.alepo-block table{
-	font: 11px "Open Sans",sans-serif
-}
-</style>
 <%
 	String identifierName=(String)request.getParameter("identifierName");
 	String identifierVal=(String)request.getParameter("identifierVal");
@@ -39,23 +34,23 @@
 	request.setAttribute("subscriber",subscriber);
 %>
 
-<liferay-portlet:renderURL windowState="exclusive" varImpl="bankAdjustURL">
-	<portlet:param name="mvcPath" value="/ase/bankcrdb_action" />
+<liferay-portlet:renderURL windowState="pop_up" varImpl="bankAdjustURL">
+	<portlet:param name="mvcPath" value="/bankcrdb/bankcrdb_form.jsp" />
 	<portlet:param name="CMD" value="form" />
 	<portlet:param name="from360" value="from360" />
 	<portlet:param name="userIndex" value="${subscriber.subscriberIndex}" />
 </liferay-portlet:renderURL>
-<liferay-portlet:renderURL var="bankValidityAdjustURL" windowState="pop_up" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"useraccumulatedays_WAR_billing5231")%>'  
-	portletName="useraccumulatedays_WAR_billing5231">
-	<liferay-portlet:param name="mvcPath" value="/ase/useraccumulatedays_action" />
+<liferay-portlet:renderURL var="bankValidityAdjustURL" windowState="pop_up" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"useraccumulatedays_WAR_billing")%>'  
+	portletName="useraccumulatedays_WAR_billing">
+	<liferay-portlet:param name="mvcPath" value="/useraccumulatedays/useraccumulatedays_form.jsp" />
 	<liferay-portlet:param name="userId" value="${subscriber.subscriberId}"/>
 	<liferay-portlet:param name="ENTITY" value="<%=UserAccumulateDays.class.getName()%>"/>
 	<liferay-portlet:param name="from360" value="from360"/>
 	<liferay-portlet:param name="CMD" value="form"/>
 </liferay-portlet:renderURL >
 
-<liferay-portlet:renderURL windowState="exclusive" varImpl="bankAdjustForAffiliateURL">
-	<portlet:param name="mvcPath" value="/ase/bankcrdb_action" />
+<liferay-portlet:renderURL windowState="pop_up" varImpl="bankAdjustForAffiliateURL">
+	<portlet:param name="mvcPath" value="/bankcrdb/bankcrdb_form.jsp" />
 	<portlet:param name="CMD" value="form" />
 	<portlet:param name="from360" value="from360" />
 	<portlet:param name="userIndex" value="${subscriber.subscriberIndex}" />
@@ -63,65 +58,63 @@
 
 <%if (isAssociateAffiliateWithPlan) {%>
 
-<alepo-datatable:datatable tableIdentifier="oTableServices"
+ <alepo-datatable:datatable tableIdentifier="oTableServices"
 	datatableColumns="
-	          table.bi.bankInstanceIndex,
+			  table.bi.bankInstanceIndex,
 			  table.bt.isSharedBank,
 			  table.bt.bankName,
 			  table.bt.bankCategory,
 			  table.bi.balance,
 			  table.bi.creditLimit,
-			  table.bi.accumulatedusage,
+			  table.bi.accumulatedUsage,
 			  [d]table.bi.validityDate,
 			  table.bi.isUnlimitedBank,
 			  table.bt.isExternalBank,
 			  Adjust"
 	pushVariables = "appFilter=table.bi.crmSystemId:${subscriber.subscriberIndex}"
 	queryId="VANILLABANKINSTANCES.LIST"
-    languageKeyPrefix=""
+    languageKeyPrefix="AFFILIATEALLOWANCES"
     entityClass="<%=BankInstances.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-    hidddenColumnsIndex="0,1,3,8,9"
+    hiddenColumnsIndex="0,1,3,8,9"
 	addVisible="false"
 	deleteVisible="false">
 	<fnrender columnIndex="2"> 
-		if(row[1] == 1) {
-			return row[2] + '<img src="<%=ctxPath%>/images/group.png" /> ' ;
+		if(row['isSharedBank'] == 1) {
+			return row['bankName'] + '<img src="<%=ctxPath%>/images/group.png" /> ' ;
 		} else {
-			return row[2];
+			return row['bankName'];
 		}
 	</fnrender>
 	<fnrender columnIndex="4"> 
-		if(row[8] == 1) {
+		if(row['isUnlimitedBank'] == 1) {
 			return 'Unlimited';
 		}else{
-			return getValueWithUnit(row[4],row[3]);
+			return getValueWithUnit(row['balance'],row['bankCategory']);
 		}
 	</fnrender>
 	<fnrender columnIndex="5"> 
-		if(row[8] == 1) {
+		if(row['isUnlimitedBank'] == 1) {
 			return 'Unlimited';
 		} else {
-			return getValueWithUnit(row[5],row[3]);
+			return getValueWithUnit(row['creditLimit'],row['bankCategory']);
 		}
 	</fnrender>
 	<fnrender columnIndex="6"> 
-		if(row[8] == 1) {
+		if(row['isUnlimitedBank'] == 1) {
 			return 'Unlimited';
 		} else {
-			return getValueWithUnit(row[6],row[3]);
+			return getValueWithUnit(row['accumulatedusage'],row['bankCategory']);
 		}
 	</fnrender>
 	<fnrender columnIndex="10"> 
-		if(row[8] == 1) {
+		if(row['isUnlimitedBank'] == 1) {
 			return  '';
 		}else{
-			if(row[3]=='1' && row[9]=='1'){
+			if(row['bankCategory']=='1' && row['isExternalBank']=='1'){
 				return '';
 			}else{
-				return getAdjustmentvalidityURL(row[0],row[2]);
+				return getAdjustmentvalidityURL(row['bankInstanceIndex'],row['bankName']);
 			}
 		}
 	</fnrender>
@@ -144,27 +137,26 @@
  queryId="GETAFFILIATEALLOWANCES.LIST"
  languageKeyPrefix="AFFILIATEALLOWANCES"
  entityClass="<%=AffiliateAllowances.class.getName() %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
- hidddenColumnsIndex="0,2,5,6,7"
+ processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+ hiddenColumnsIndex="0,2,5,6,7"
  addVisible="false"
+ aaSorting="[[ 1, 'asc' ]]"
  deleteVisible="false">
  <fnrender columnIndex="3"> 
-	if(row[6] == 1) {
+	if(row['isUnlimitedBank'] == 1) {
 		return 'Unlimited';
 	}else{
-		return getValueWithUnit(row[3],row[2]);
+		return getValueWithUnit(row['balance'],row['bankCategory']);
 	}
 </fnrender>
 <fnrender columnIndex="8"> 
-	if(row[6] == 1) {
+	if(row['isUnlimitedBank'] == 1) {
 		return  '';
 	}else{
-		if(row[2]=='1' && row[7]=='1'){
+		if(row['bankCategory']=='1' && row['isExternalBank']=='1'){
 			return '';
 		}else{
-			return getAdjustmentForAffiliateURL(row[0],row[1]);
+			return getAdjustmentForAffiliateURL(row['bankInstanceIndex'],row['bankName']);
 		}
 	}
 </fnrender>
@@ -180,14 +172,14 @@
 		var identifierName = '<%=identifierName%>';
 		var identifierValue = '<%=identifierVal%>';
 	<%if(isShowable("bankadjust") ) { %>
-		adjustmentValidityURL +='<a href="javascript: void(0);"  style="color:#0080C0"  class="bank_adjust" '
-		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL }&disableDebit=true&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+bankInstanceIndex + '" );\'>Allowance</a>';
+		adjustmentValidityURL +='<a href="javascript: void(0);" class="bank_adjust" '
+		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL}&disableDebit=true&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+bankInstanceIndex + '", "450", "470");\'>Allowance</a>';
 	<% } %>
 	<% if(isShowable("bankadjust") && isShowable("validityadjust")) { %>
 		adjustmentValidityURL+=' | ';
 	<% } %>
 	<%if(isShowable("validityadjust")) { %>
-		adjustmentValidityURL+='<a href="javascript: void(0);"  style="color:#0080C0"  class="bank_validity_adjust" '+'onclick=\'modalPopup("<liferay-ui:message key="ADJUST_VALIDITY" />", "${bankValidityAdjustURL }&disableDebit=true&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankName=' +bankName+ '&bankInstanceIndex='+bankInstanceIndex + '" );\'>Validity</a> ';
+		adjustmentValidityURL+='<a href="javascript: void(0);" class="bank_validity_adjust" '+'onclick=\'modalPopup("<liferay-ui:message key="ADJUST_VALIDITY" />", "${bankValidityAdjustURL }&disableDebit=true&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankName=' +bankName+ '&bankInstanceIndex='+bankInstanceIndex + '", "450", "490");\'>Validity</a> ';
 	<% } %>
 	}
 	else
@@ -202,8 +194,8 @@
 	if('<%=enableBankOperations%>' === 'true')
 	{
 		<%if(isShowable("bankadjust") ) { %>
-		adjustmentForAffiliateURL +='<a href="javascript: void(0);"  style="color:#0080C0"  class="bank_adjust_for_affiliate" '
-		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB_AFF" />", "${bankAdjustForAffiliateURL }&disableDebit=true&bankInstanceIndex='+bankInstanceIndex + '" );\'>Allowance</a>';
+		adjustmentForAffiliateURL +='<a href="javascript: void(0);" class="bank_adjust_for_affiliate" '
+		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB_AFF" />", "${bankAdjustForAffiliateURL }&disableDebit=true&bankInstanceIndex='+bankInstanceIndex + '", "450", "410");\'>Allowance</a>';
 		<% } %>
 	}
 	else
@@ -212,10 +204,4 @@
 	}
 	return adjustmentForAffiliateURL;	 
  }
- 
- jQuery(document).ready(function(){
- 	$('#block4 legend').remove();
- 	$('#block4 #oTableServices-table_length').remove();
- 	$('#block4 .ColVis').remove();
- });
  </script>

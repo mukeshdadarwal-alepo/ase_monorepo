@@ -1,17 +1,10 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.web;
 
 import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.administrator.portlet.GenericPortlet;
-import com.alepo.se.crm.pc.constants.FeesTypeGLCodeConstant;
-import com.alepo.se.crm.pc.model.ServiceOptionContractFees;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.crm.pc.constants.FeeCategoryConstants;
 import com.alepo.se.crm.pc.model.ServiceOptions;
-import com.alepo.se.crm.pc.model.ServiceOptionsFees;
 import com.alepo.se.crm.pc.model.ServiceParameters;
-import com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalServiceUtil;
-import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.subscriber.enums.ServiceState;
@@ -27,7 +20,6 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
-import com.liferay.portal.struts.model.ActionForward;
 
 import java.io.IOException;
 import java.text.DecimalFormat;
@@ -37,25 +29,45 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import javax.portlet.ActionRequest;
 import javax.portlet.PortletException;
+import javax.portlet.PortletURL;
 import javax.portlet.RenderRequest;
 import javax.portlet.RenderResponse;
 
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class SubscriberAction will be used to retrieve the list of subscriber and render
- * it on JSPs. It also converts the request parameters to API compatible parameters.
+ * Handles the rendering actions for subscriber-related operations.
+ *
+ * This class extends SubscriberAction to provide specific rendering functionality for
+ * subscriber views. It is responsible for preparing the data and managing the display
+ * logic for subscriber interfaces.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
-public class SubscriberRenderAction extends GenericPortlet
+public class SubscriberRenderAction extends SubscriberAction
 {
 
     Map<String, String> currencyOptionList = ConfUtil.getInstance().getKeyValues("[Supported_Currencies]", "admin.conf");
     DecimalFormat decimalFormat = new DecimalFormat("0.00");
 
 
+    /**
+     * Renders a specific view or component based on the render request.
+     *
+     * @param renderRequest The render request object containing the client's request
+     *            information.
+     * @param renderResponse The render response object for sending data back to the
+     *            client.
+     * @throws IOException if an input or output exception occurs.
+     * @throws PortletException if a portlet processing error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws IOException, PortletException
     {
@@ -68,16 +80,41 @@ public class SubscriberRenderAction extends GenericPortlet
         {
             renderServiceParameterPage(renderRequest, renderResponse);
         }
-        else
-        {
-            super.renderSpecific(renderRequest, renderResponse);
-        }
+        super.renderSpecific(renderRequest, renderResponse);
     }
 
 
+    /**
+     * Processes a specific action request and returns the corresponding action response.
+     *
+     * @param actionRequest The action request object with details about the client's
+     *            request.
+     * @param url The portlet URL to which the response should be directed.
+     * @param entity The class of the entity related to the action.
+     * @return An instance of ActionResponseClass representing the result of the action
+     *         processing.
+     * @throws Exception if an error occurs during the processing of the action request.
+     *
+     * @AIGeneratedComment.
+     */
+    public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception
+    {
+        return super.processSpecific(actionRequest, url, entity);
+    }
+
+
+    /**
+     * Renders the page for service parameter configuration.
+     *
+     * @param renderRequest The render request object containing the client's request
+     *            information.
+     * @param renderResponse The render response object for sending data back to the
+     *            client.
+     *
+     * @AIGeneratedComment.
+     */
     private void renderServiceParameterPage(RenderRequest renderRequest, RenderResponse renderResponse)
     {
-        // TODO Auto-generated method stub
         int serviceIndex = ParamUtil.getInteger(renderRequest, "serviceIndex");
         int serviceOptionIndex = ParamUtil.getInteger(renderRequest, "serviceOptionIndex");
         String serviceOptionElementName = ParamUtil.getString(renderRequest, "serviceOptionElementName", "");
@@ -88,6 +125,9 @@ public class SubscriberRenderAction extends GenericPortlet
             // Already purchased services
             List<ServicesTransactions> list = ServicesTransactionsLocalServiceUtil.getServicesTransactions(subscriberIndex, serviceOptionIndex,
                     ServiceState.CANCELLED.getIntValue());
+            // Stores parameter values in a thread-safe manner, allowing
+            // concurrent access and modifications.
+            // @AIGeneratedComment.
             Map<String, String> parameterValueMap = new ConcurrentHashMap<String, String>();
             boolean serviceAlreadyPurchased = false;
             // serviceOptionIndex
@@ -121,8 +161,9 @@ public class SubscriberRenderAction extends GenericPortlet
                     }
                 }
             }
-            //
             allParametersList = ServiceParametersLocalServiceUtil.getAllParameters(serviceIndex, serviceOptionIndex);
+            // Used for building a string representation of the bundled inventory items.
+            // @AIGeneratedComment.
             StringBuilder bundledInventory = new StringBuilder();
             for (ServiceParameters serviceParameter : allParametersList)
             {
@@ -157,6 +198,16 @@ public class SubscriberRenderAction extends GenericPortlet
     }
 
 
+    /**
+     * Renders the list of service options to the user interface.
+     *
+     * @param renderRequest The render request object containing the client's request
+     *            information.
+     * @param renderResponse The render response object for sending data back to the
+     *            client.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     private void renderServiceOptionsList(RenderRequest renderRequest, RenderResponse renderResponse)
     {
@@ -174,7 +225,10 @@ public class SubscriberRenderAction extends GenericPortlet
             delegateResponse = DelegateHandler.getInstance().process(context);
             if (delegateResponse.getStatusCode() == 0)
             {
-                //
+                // Holds a mapping of service option identifiers to their corresponding
+                // configurations.
+                // The LinkedHashMap ensures that the insertion order is maintained.
+                // @AIGeneratedComment.
                 Map<String, List<ServiceOptionConf>> serviceOptionListMap = new LinkedHashMap<>();
                 List<ServiceOptionConf> serviceOptionList = new ArrayList<ServiceOptionConf>();
                 Map<String, Object> responseMap = delegateResponse.getKeyparamMap();
@@ -226,6 +280,18 @@ public class SubscriberRenderAction extends GenericPortlet
     }
 
 
+    /**
+     * Creates a new service instance based on the provided configuration map and indices.
+     *
+     * @param tempMap A map containing service configuration parameters.
+     * @param subscriberIndex The index of the subscriber to whom the service will be
+     *            associated.
+     * @param contractIndex The index of the contract under which the service is created.
+     * @return A new instance of ServiceOptionConf configured with the provided
+     *         parameters.
+     *
+     * @AIGeneratedComment.
+     */
     private ServiceOptionConf createServiceInstance(Map<String, String> tempMap, long subscriberIndex, long contractIndex)
     {
         long serviceOptionIndex = GetterUtil.getLong(tempMap.get("serviceOptionIndex"), 0);
@@ -249,42 +315,24 @@ public class SubscriberRenderAction extends GenericPortlet
         serviceOptionConf.setValidity("");
         serviceOptionConf.setEnableWebCancel("");
         // Setting fees
-        serviceOptionConf.setServiceOptionDeposit(getServiceOptionFeeByType(serviceOptionIndex, contractIndex, FeesTypeGLCodeConstant.DEPOSIT_FEE));
-        serviceOptionConf.setSetupFees(getServiceOptionFeeByType(serviceOptionIndex, contractIndex, FeesTypeGLCodeConstant.SERVICE_SETUP_FEE));
-        serviceOptionConf.setPeriodFees(getServiceOptionFeeByType(serviceOptionIndex, contractIndex, FeesTypeGLCodeConstant.SERVICE_PERIOD_FEE));
+        serviceOptionConf.setServiceOptionDeposit(tempMap.getOrDefault(FeeCategoryConstants.getNameForFeeCategory(3), ""));
+        serviceOptionConf.setSetupFees(tempMap.getOrDefault(FeeCategoryConstants.getNameForFeeCategory(2), ""));
+        serviceOptionConf.setPeriodFees(tempMap.getOrDefault(FeeCategoryConstants.getNameForFeeCategory(1), ""));
         return serviceOptionConf;
     }
 
 
-    private float getServiceOptionFeeByType(long serviceOptionIndex, long contractIndex, int feeType)
-    {
-        float optionDeposit = 0;
-        try
-        {
-            ServiceOptionContractFees contractSpecificFee = null;
-            ServiceOptionsFees depositFee = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeTypeGLCode(new Long(serviceOptionIndex),
-                    feeType);
-            if (contractIndex != 0)
-            {
-                contractSpecificFee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(serviceOptionIndex, feeType, contractIndex);
-            }
-            if (contractSpecificFee != null)
-            {
-                optionDeposit = (float) contractSpecificFee.getFeeAmount();
-            }
-            else if (depositFee != null)
-            {
-                optionDeposit = (float) depositFee.getFeeAmount();
-            }
-        }
-        catch (SystemException e)
-        {
-            optionDeposit = 0;
-        }
-        return optionDeposit;
-    }
-
-
+    /**
+     * Calculates the available count for a service option by subtracting the
+     * purchaseCount from the total count.
+     *
+     * @param purchaseCount The number of items already purchased.
+     * @param subscriberIndex The index of the subscriber in the system.
+     * @param serviceOptionIndex The index of the service option.
+     * @return The available count after accounting for purchases.
+     *
+     * @AIGeneratedComment.
+     */
     private int getAvailableCount(int purchaseCount, long subscriberIndex, long serviceOptionIndex)
     {
         int availableCount = purchaseCount;

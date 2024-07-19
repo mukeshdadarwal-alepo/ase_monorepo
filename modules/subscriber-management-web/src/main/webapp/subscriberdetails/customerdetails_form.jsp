@@ -37,12 +37,12 @@
 	
 	Affiliates record2=null;
 	PortletURL actionURLajx = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	actionURLajx.setWindowState(LiferayWindowState.EXCLUSIVE);
-	actionURLajx.setParameter("mvcPath", "/ase/customerdetails_action");
+	actionURLajx.setWindowState(LiferayWindowState.POP_UP);
+	actionURLajx.setParameter("mvcPath", "/subscriberdetails/customerdetails_form.jsp");
 	actionURLajx.setParameter("CMD", "ajaxAction");
 	actionURLajx.setParameter("CMDActual", "form");
 	
-	actionURL.setParameter("mvcPath", "/ase/customerdetails_action");
+	
 	actionURL.setParameter("CMD", "process");
 		
 	String message = "";
@@ -64,12 +64,12 @@
 	cancelURL.setParameter("mvcPath", "/ase/customerdetails_view");
 	
 	
-	String pName = "customerview_WAR_ase5231";
+	String pName = "customerview_WAR_ase";
 	
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_ase5231");
+	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_ase");
 	PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 	pUsersURL.setWindowState(WindowState.NORMAL);
-	pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
+	setParameter("mvcPath", "/360customerview/view.jsp");
 	pUsersURL.setParameter("CMD", "view");
 	
 	String currentTime=String.valueOf(System.currentTimeMillis());
@@ -262,9 +262,9 @@
 
 <div id="accordion">
 	<form id="alepo-customerdetails-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
-	<%	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) {	%>
-			<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
+		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)%>"/>
+	<%	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) {	%>
+			<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
 	<%	} %>
 	<!--[if IE]>
 	<span ><a href="#" style="float:right"  onclick="window.history.back()"/><b>Back</b></a></span>
@@ -296,37 +296,21 @@
 	<!-- <![endif]-->
 		<div class="actions">
 		<%	if(isShowable("saveButton")) { %>
-				<input id="save-button" type="submit" value="<liferay-ui:message key="SAVE" />" onClick="return chkvalidations('alepo-customerdetails-fm');"> 
+			<button id="save-button" type="submit" onclick="return chkvalidations('alepo-customerdetails-fm');">
+				<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="SAVE" />
+			</button>			
 		<%	} %>
-			<input id="reset-button" type="reset" value="<liferay-ui:message key="RESET" />">
-			<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />"	onClick="location.href='<%=cancelURL.toString()%>'">
+		<button id="reset-button" type="reset">
+			<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+		</button>
+		
+		<button id="cancel-button" type="button" onclick="location.href='<%=cancelURL.toString()%>'">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+		</button>
+		
 		</div>
 		<br/>
 		<br/>
 	</form>
 </div>
 
-<style type="text/css">
-	select {
-	    min-width: 130px;
-	    max-width: 200px;
-	}
-	
-	#ServiceViewer table th,#ServiceViewer table td{
-		padding:4px;	
-	}
-	
-	#ServiceViewer table tr.header{
-		font-weight:bold;
-		background:#eee;
-		border:#999 1px solid; 
-	}
-	
-	#ServiceViewer table tr.header td,#ServiceViewer table tr.header th{
-		padding:6px;
-	}
-	
-	#ServiceViewer table{
-		border:#999 1px solid;
-	}
-</style>

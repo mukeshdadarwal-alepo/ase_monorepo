@@ -64,15 +64,6 @@
 }
 
  
-/* customer_view.jsp */
-.profile-pic{
-	width:65px;
-	height:65px; 
-	border-radius: 100px;
-	background-image: url('/wintersky-theme/images/ase/Upload-photo-1.png');
-	background-size: cover;
-}	
-
 .align-right {
 		text-align:right;
 	}
@@ -110,6 +101,10 @@
 	margin-bottom:20px;
 }
 #block4{
+	margin-top:30px;
+}
+
+#block3{
 	margin-top:30px;
 }
 .service-block {	
@@ -173,10 +168,6 @@
 	
 	 #block1 .alepo-block tr td:last-child ,#block2 .alepo-block tr td:last-child{
 		padding-left:15px;
-	}
-	
-	#block2{
-		margin-top:30px;
 	}
 	
 	#block1 .collapsable a{
@@ -260,7 +251,7 @@
 }
 
 input:checked + .slider {
-  background-color: #616378;
+  background-color: var(--alepo-color500);
 }
 
 input:focus + .slider {
@@ -425,38 +416,58 @@ font-weight: normal;
 }
 
 #block4 .progressbarsone1{
-	position: relative;  
-	text-align: right;
-	height: 25px;    
+    position: relative;
+    text-align: right;
+    height: 25px;
+    border: 2px;
     border-style: solid;
-    border-color: #ebebe0;
-    color:#000;
-	font-weight: bold;
-	background-color: #1f77b4;
-	padding-right: 20px;
-	line-height: 22px;
+    border-color: var(--alepo-nav300);
+    color: var(--alepo-color1000);
+    font-weight: bold;
+    background-color: var(--alepo-nav200);
+    padding-right: 20px;
+    line-height: 18px;
+    margin-top: 1px;
 }
 
-#block4 .progressbarsone2{
-	position: relative;  
-	text-align: right;
-	height: 25px;    
+.moon #block4 .progressbarsone1 {
+    border-color: var(--alepo-dark600);
+    color: var(--alepo-color1000);
+    background-color: var(--alepo-dark800);
+}
+
+#block4 .progressbarsone2 {
+    position: relative;
+    text-align: right;
+    height: 25px;
+    border: 2px;
     border-style: solid;
-    border-color: #ebebe0;
-    color:#000;
-	font-weight: bold;
-	background-color: #aec7e8;
-	padding-right: 20px;
-	line-height: 22px;
+    border-color: var(--alepo-nav300);
+    color: var(--alepo-color1000);
+    font-weight: bold;
+    background-color: var(--alepo-nav200);
+    padding-right: 20px;
+    line-height: 18px;
+    margin-top: 1px;
+}
+.moon #block4 .progressbarsone2 {
+    border-color: var(--alepo-dark600);
+    color: var(--alepo-color1000);
+    background-color: var(--alepo-dark800);
 }
 
 #block4 .mybar{
 	position: absolute;    
     height: 100%;
 	text-align: right;
-    background-color: #aec7e8;
+    background-color: var(--alepo-gray-dark-text);
 	padding-right: 20px;
-	line-height: 22px;
+	line-height: 18px;
+	padding-top: 1px;
+}
+
+.moon #block4 .mybar {
+    background-color: var(--alepo-dark900);
 }
 
 #block4 .accordian1{
@@ -464,11 +475,11 @@ font-weight: normal;
     width: 100%;
     padding-top: 3px;
     padding-bottom: 3px;
-    color: #ffffff;
+    color: var(--alepo-text-white);
     border-radius: 20px;
     -moz-border-radius: 9px;
     border: 2px solid;
-	background-color: #616378;
+	background-color: var(--alepo-color400);
 }
 
 #block4 .bank-block{
@@ -503,4 +514,31 @@ display:none;
 	height: 350px;
     width: 600px;
 	overflow:scroll;
+}
+
+.showCenter{
+	text-align: center !important;
+}
+
+/*common for 360 tabs*/
+.ui-tabs-nav {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    -ms-overflow-style: none;  
+    scrollbar-width: none; 
+}
+
+.ui-tabs-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.ui-tabs-nav li {
+    display: inline-block;
+    padding: 0 10px; 
+}
+
+.ui-tabs-nav li {
+    display: inline-block;
+    padding: 0 10px; 
 }

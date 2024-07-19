@@ -32,11 +32,11 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 <%
     PortletURL renderServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderServices.setParameter("CMD","serviceoptionslist");
-	renderServices.setParameter("mvcPath","/ase/addcustomerwizard_action");
+	renderServices.setParameter("mvcPath", "/addcustomerwizard/serviceoptionslist.jsp");
 	renderServices.setWindowState(LiferayWindowState.EXCLUSIVE);
 	//Newly added
 	renderServices.setParameter("fromAddSubscriber","true");
@@ -51,100 +51,101 @@
 %>
 <input id="purchaseOptionsKeys" type="hidden" value="<%=purchaseOptionsKeys%>"/>
 <input id="renderServices" type="hidden" value="<%=renderServices%>"/>
-<table class="taglib-search-iterator" style="width:95%">
-	     <alepo-core:tr>
-	       <alepo-core:td>
-	         <label><alepo-core:message key="PRODUCT_LOCATION"/></label>
-	       </alepo-core:td>
-	       <alepo-core:td>
-	           <alepo-core:select id="location"  name="location" onchange="loadProducts();">
-					 <option selected value="All"> All</option>
-	              <% Map<String ,String> allowedLocations =ConfUtil.getInstance().getKeyValues("allowedplanlocations",""); 
-						allowedLocations.remove("All", "All");
-				  for(Map.Entry<String,String> entry : allowedLocations.entrySet()){
-				 %>
-				  <option value="<%=entry.getValue()%>"> <%=entry.getKey() %> </option>
-			<% } %>
-	           </alepo-core:select>
-	       </alepo-core:td>
-	       <alepo-core:td>
-	         <label><alepo-core:message key="PLAN_TYPE"/></label>
-	       </alepo-core:td>
-	       <alepo-core:td>
-	           <alepo-core:select id="contractType"  name="contractType" onchange="loadProducts();">
-	              <option value="">Both</option>
-	              <option value="1"><alepo-core:message key="PREPAID"/></option>
-	               <option value="0"><alepo-core:message key="POSTPAID"/></option>
-	           </alepo-core:select>
-	       </alepo-core:td>
-	     </alepo-core:tr>
-	    <alepo-core:tr>
-			<alepo-core:td width="18%">
-				<label for="productIndex"><alepo-core:message key="PRODUCT_TYPE"  dependson="productName"/></label>
-			</alepo-core:td>
-			<alepo-core:td>
-				<alepo-core:select id="productName"  name="productName" class="" >
-					<option value="">--select plan--</option> 
-				</alepo-core:select>
-				<br/>
-				<font color="red"><alepo-core:span id="msg_product"></alepo-core:span></font>
-			</alepo-core:td>
-			<alepo-core:td style="padding-left:110px;">
-				<label><alepo-core:message key="DESCRIPTION" /></label>
-			</alepo-core:td>
-			<alepo-core:td>
-				<textarea name="textarea"  class="productDescription" readonly></textarea> 
-			</alepo-core:td>
-		</alepo-core:tr>
-		<alepo-core:tr>
-			<alepo-core:td colspan="4">
-			<hr>
-			</alepo-core:td>
-		</alepo-core:tr>
-		<alepo-core:tr>
-			<alepo-core:td>
-	         	<label><alepo-core:message key="SUBSCRIPTION_TYPE"/></label>
-	       	</alepo-core:td>
-	       	<alepo-core:td>
-					<select class="form-control" name="subscriptionTypeSelect" id="subscriptionTypeSelect" placeholder="Select Tag"
-						multiple>
-						<%
-							List<String> tokenList = new ArrayList<String>();
-							String sqlRoleQuery = SqlQueriesUtil.getInstance().getQuery("PLANS.SERVICETOKENS");
-							tokenList = (List) CustomQueryLocalServiceUtil.queryResultSet(sqlRoleQuery, null, null, null);
-							for(String token:tokenList){%>
-								<option value="<%=token%>"><%=token%></option>
-						<%	}
-						%>
-					</select>
-			  </alepo-core:td>
-		      <alepo-core:td>
-		       		<label><liferay-ui:message key="CONTRACT"/></label>
-		      </alepo-core:td>
-		      <alepo-core:td>
-		       			<select class="form-control" name="contractIndex" id="contractIndex">
-								<option value="">None</option>
-					</select>
-		      </alepo-core:td>
-		</alepo-core:tr>
-	</table>
+<div class="taglib-search-iterator row px-4">
+    <alepo-core:div class="col-md-6 pb-2">
+            <alepo-core:div class="row">
+                  <label><alepo-core:message key="SUBSCRIPTION_TYPE"/></label>
+               </alepo-core:div>
+               <alepo-core:div class="row pb-2">
+                    <select class="form-control" name="subscriptionTypeSelect" id="subscriptionTypeSelect" placeholder="Select Tag"
+                        multiple>
+                        <%
+                            List<String> tokenList = new ArrayList<String>();
+                            String sqlRoleQuery = SqlQueriesUtil.getInstance().getQuery("PLANS.SERVICETOKENS");
+                            tokenList = (List) CustomQueryLocalServiceUtil.queryResultSet(sqlRoleQuery, null, null, null);
+                            for(String token:tokenList){%>
+                                <option value="<%=token%>"><%=token%></option>
+                        <%  }
+                        %>
+                    </select>
+              </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="col-md-6 pb-2">
+              <alepo-core:div class="row">
+                    <label><liferay-ui:message key="CONTRACT"/></label>
+              </alepo-core:div>
+              <alepo-core:div class="row pb-2">
+                        <select class="form-control" name="contractIndex" id="contractIndex">
+                            <option value="">None</option>
+                </select>
+              </alepo-core:div>
+        </alepo-core:div>
+     <alepo-core:div class="col-md-6 pb-2">
+       <alepo-core:div class="row">
+         <label><alepo-core:message key="PRODUCT_LOCATION"/></label>
+       </alepo-core:div>
+       <alepo-core:div class="row pb-2">
+           <alepo-core:select id="location"  name="location" onchange="loadProducts();">
+                 <option selected value="All"> All</option>
+              <% Map<String ,String> allowedLocations =ConfUtil.getInstance().getKeyValues("allowedplanlocations",""); 
+                    allowedLocations.remove("All", "All");
+              for(Map.Entry<String,String> entry : allowedLocations.entrySet()){
+             %>
+              <option value="<%=entry.getValue()%>"> <%=entry.getKey() %> </option>
+        <% } %>
+           </alepo-core:select>
+       </alepo-core:div>
+       <alepo-core:div class="row">
+           <label for="productIndex"><alepo-core:message key="PRODUCT_TYPE"  dependson="productName"/></label>
+       </alepo-core:div>
+       <alepo-core:div class="row pb-2">
+           <alepo-core:select id="productName"  name="productName" class="" >
+               <option value="">--select plan--</option>
+           </alepo-core:select>
+           <br/>
+           <font color="red"><alepo-core:span id="msg_product"></alepo-core:span></font>
+       </alepo-core:div>
+
+     </alepo-core:div>
+    <alepo-core:div class="col-md-6 pb-2">
+        <alepo-core:div class="row">
+             <label><alepo-core:message key="PLAN_TYPE"/></label>
+           </alepo-core:div>
+           <alepo-core:div class="row pb-2">
+               <alepo-core:select id="contractType"  name="contractType" onchange="loadProducts();">
+                  <option value="">Both</option>
+                  <option value="1"><alepo-core:message key="PREPAID"/></option>
+                   <option value="0"><alepo-core:message key="POSTPAID"/></option>
+               </alepo-core:select>
+           </alepo-core:div>
+        <alepo-core:div class="row description-div d-none pb-2 ">
+            <label><alepo-core:message key="DESCRIPTION" /></label>
+        </alepo-core:div>
+        <alepo-core:div class="row pb-2">
+            <div class="description-container">
+                <p name="textarea" class="productDescription gray-text" readonly></p>
+                <div class="description-popover"></div>
+            </div>
+        </alepo-core:div>
+    </alepo-core:div>
+</div>
 	<br/>
 	<div>
-		<div style="text-align:right">
-			<div class="status statusvalue">
-				<div class="toggle-btn">
-				  <input type="checkbox" class="cb-value" />
-				  <span class="toggle-text"></span>
-				  <span class="round-btn"></span>
-				</div>
-			</div>
+		<div class="row d-flex flex-row-reverse pr-7 mb-3">
+           <label class="switch">
+                <input type="checkbox" class="cb-value" >
+                <div class="slider round"></div>
+            </label>
+            <label class="pt-2">
+              <liferay-ui:message key="HIDE_OPTIONAL_SERVICES" />
+           </label>
 		</div>
 		<div id="ServiceViewer"></div>
 	</div>	 
 
 <div id="loadingdivcontent" style="display:none;">
 	<div class="loadingdiv" style="text-align:center">
-		<img src="${pageContext.request.contextPath}/images/loading.gif" />
+		<img src="<%=ctxPath%>/images/loading.gif" />
 	</div>
 </div>
 <script type="text/javascript">
@@ -166,16 +167,16 @@
 					$('#subscriberId').val(MSISDN);
 					
 					//Restrict customerId as read-only
-					$('#subscriberId').attr('readonly',true);
+					$('#subscriberId').prop('readonly',true);
 					
 					//Disable auto-generate customerId flag
-					$("input[name='userGenerateModeAdmin']").attr("disabled", true);
+					$("input[name='userGenerateModeAdmin']").prop("disabled", true);
 				}
 			}
 		});
 		
 		$('#productName').change(function (){
-			if(msisdnAsCustomerId.toLowerCase() == "true"){	
+			if(msisdnAsCustomerId.toLowerCase() == "true"){
 				MSISDN = undefined;
 				$('#subscriberId').val("");
 				$('#subscriberId').attr('readonly',false);

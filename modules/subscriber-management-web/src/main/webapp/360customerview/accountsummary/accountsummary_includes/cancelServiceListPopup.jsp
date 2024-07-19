@@ -11,108 +11,52 @@
 	String userIndex = (String) request.getParameter("recId");
 %>
 <script type="text/javascript">
-	var oTableCanceledServices;
-	var toExport = false;
-	jQuery(document).ready(function() {
-		TableToolsInit.sSwfPath = swfPath;
-		TableToolsInit.oFeatures.bCopy = false;
-  		TableToolsInit.oFeatures.bXls =  false;
-		TableToolsInit.oFeatures.bPrint = false;
-		oTableCanceledServices = jQuery('#alepo-canceledservices-table').dataTable({
-			"bProcessing": true,
-			"bServerSide": true,
-			"sAjaxSource": serverProcessingPath,
-			"fnServerData": function ( sSource, aoData, fnCallback ) {
-				aoData.push( 
-						{ "name": "actionURL", "value": '<%=actionURL%>' },
-						{ "name": "plns", "value": '<%=plns%>' },
-						{ "name" : "appFilter", "value": 'table.servicestransactions.userIndex:'  + '<%=userIndex%>' },
-						{ "name": "processorType", "value": '<%=SQLTableAjaxProcessor.class.getName()%>' },
-						{ "name": "queryId",			"value": "cancelServices.list"}
-						);
-					jQuery.getJSON( sSource, aoData, function (json) { 
-						fnCallback(json);
-					} );
-				}
-			,
-			"sPaginationType": "full_numbers",
-			"sDom": 'lCTrRtip',
-			"bAutoWidth": false,
-			"aaSorting": [[9, "dsc" ]],
-			"aoColumnDefs": [
-			
-								{"sName" : "table.services.ServiceName", "bVisible": true, "bSortable": true , "aTargets": [0]},
-								{"sName" : "table.services.ServiceDisplayName", "bSortable": false , "bVisible": false, "aTargets": [1]},
-								{"sName" : "table.serviceoptions.serviceOptionName", "bVisible": true, "bSortable": true , "aTargets": [2]},
-								{"sName" : "table.serviceoptions.serviceOptionDisplayName", "bSortable": false , "bVisible": false, "aTargets": [3]},
-								{"sName" : "table.plans.planname" ,"bSortable": true,  "bVisible": true,"aTargets": [4]},
-								{"sName" : "table.servicestransactions.inputData1" , "bSortable": true,"aTargets": [5]},
-								{"sName" : "table.servicestransactions.inputData2" , "bSortable": true,"aTargets": [6]},
-								{"sName" : "table.servicesTransactions.Item" , "bSortable": false,"aTargets": [7]},
-								{"sName" : "table.[d]servicestransactions.startdate" ,"bSortable": true,  "bVisible": true,"aTargets": [8],
-									"fnRender": function ( oObj ) {									
-		                				return toDateTimeFormat(row[8]);
-									}
-								},
-								{"sName" : "table.[d]servicestransactions.enddate" ,"bSortable": true,  "bVisible": true,"aTargets": [9],
-									"fnRender": function ( oObj ) {									
-		                				return toDateTimeFormat(row[9]);
-										}
-								}
-															
-				     		]
-		});
-	});
 	
+	function getAppFilter(formId, data)
+	{
+		data['appFilter']= "table.servicestransactions.userIndex:" + '<%=userIndex%>';
+	}
 
 </script>
-<form  id="alepo-canceledservices-list" name="<portlet:namespace/>fm" action=""
-	method="post">
-	<fieldset>
-	<table id="alepo-canceledservices-table" class="display">
-		<thead>
-			<tr class="portlet-section-header results-header">
-				<th>
-					<liferay-ui:message key="SERVICES_SERVICE_NAME" />
-				</th>
-				<th>
-					<liferay-ui:message key="services_ServiceDisplayName" />
-				</th>
-				<th>
-					<liferay-ui:message key="SERVICECOST_SERVICEOPTIONNAME" />
-				</th>
-				<th>
-					<liferay-ui:message key="serviceoptions_serviceOptionDisplayName" />
-				</th>
-				<th>
-					<liferay-ui:message key="DATAPASS_NAME" />
-				</th>
-				<th>
-					<liferay-ui:message key="INPUTDATA1" /> / <br/> <liferay-ui:message key="IMSI" />
-				</th>
-				<th>
-					<liferay-ui:message key="INPUTDATA2" /> / <br/> <liferay-ui:message key="MSISDN" />
-				</th>
-				<th>
-					<liferay-ui:message key="ITEM" />
-				</th>
-				<th>
-					<liferay-ui:message key="STARTDATETIME" />
-				</th>
-				<th>
-					<liferay-ui:message key="SUBSCRIPTIONS_EXPIRYDATE" />
-				</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td colspan="4" class="dataTables_empty">
-					Loading data from server
-				</td>
-			</tr>
-		</tbody>
-	</table>
-	</fieldset>
-	<hr/>
-	<input  type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
-</form>
+
+<alepo-datatable:datatable tableIdentifier="oTableCanceledServices"
+		datatableColumns="
+				table.services.ServiceName,
+				table.services.ServiceDisplayName,
+				table.serviceoptions.serviceOptionName,
+				table.serviceoptions.serviceOptionDisplayName,
+				table.plans.planname,
+				table.servicestransactions.inputData1,
+				table.servicestransactions.inputData2,
+				table.servicesTransactions.Item,
+				table.[d]servicestransactions.startdate,
+				table.[d]servicestransactions.enddate" 
+		queryId="cancelServices.list"
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+		sAjaxSource="<%=cleanResourceURL.toString() %>"
+		languageKeyPrefix="CANCEL_SERVICES"
+		entityClass="<%=ServicesTransactions.class.getName()%>"
+		sortedColumnIndex="0,2,4,5,6,8,9" 
+		hiddenColumnsIndex="1,3,7" 
+		deleteVisible="false"
+		addVisible="false" 
+		showUpdateLink="false" 
+		addUpdateWithPopup="false"
+		usePostMethod="true"
+		beforecallbackfunction="getAppFilter"
+		aaSorting="[[ 9, 'dsc' ]]">
+
+		<fnrender columnIndex="8">
+        	return toDateTimeFormat(row["startdate"]);
+    	</fnrender>
+		<fnrender columnIndex="9">
+			return toDateTimeFormat(row["enddate"]);
+    	</fnrender>
+		<actionHTML>	
+			<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);">
+				<i class="fa-solid fa-xmark btn-outline-icon"></i> 
+				<liferay-ui:message key="CANCEL"/>
+			</button>			
+		</actionHTML>
+
+</alepo-datatable:datatable>

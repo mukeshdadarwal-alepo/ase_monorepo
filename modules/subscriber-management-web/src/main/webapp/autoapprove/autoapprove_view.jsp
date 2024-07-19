@@ -1,28 +1,13 @@
-
-
-
-
-
-
 <%@include file="../init.jsp" %>
 
-
 <%
-	String strutsPath = "/ase/user_autoapprove_action";
-	actionURL.setParameter("mvcPath", strutsPath);
 	actionURL.setParameter("CMD", "CMDVAL");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	actionURL.setParameter("overridePrimaryKeyWith", "subscriberIndex");
 	
-	
-	String checkBox = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
-	int countColumn = 0;
-	
-	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);		
-	renderURL3.setParameter("mvcPath", "/ase/customerview_action");			
-	renderURL3.setParameter("CMD","view");
-	String pName = "customerview_WAR_subscribermanagement5231";
-    long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true ,"customerview_WAR_subscribermanagement5231");
+    String pName = "customerview_WAR_subscribermanagement"; 
+    long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
+    
 	long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
 	int loggedInAffiliateType = 1;
 	String loggedInAffiliateName = "";
@@ -37,32 +22,23 @@
 			isExternalAffiliate = true;
 		}
 	}
+	String queryStr = SqlQueriesUtil.getInstance().getQuery("TROUBLETICKET_AFFILIATES.LIST");
+    List<Object> affiliatesList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, 9999);
 %>
 
 <% if(request.getParameter("fromHome") != null && !request.getParameter("fromHome").equals("")) { %>
-	
-<input id="cancel-button" type="button" value="Cancel" onClick="Liferay.Popup.close(this)">
+	<input id="cancel-button" type="button" value="Cancel" onClick="Liferay.Popup.close(this)">
 <%} %>
+
 <script type="text/javascript">
 $(document).ready(function() {
-	var isExternalAffiliate="<%=isExternalAffiliate%>";
-	var loggedInAffiliateName ="<%=loggedInAffiliateName%>";
-	var loggedInAffiliateIndex ="<%=loggedInAffiliateIndex%>";
-	if(isExternalAffiliate == "true")
-	{
-		console.log("in if" + loggedInAffiliateName);
-		$("#affiliate-assign-search").hide();
-		$("#affiliateNames").empty();
-		$("#affiliateNames").append("<option selected value="+loggedInAffiliateIndex+"> " +loggedInAffiliateName + "</option>");
-		$("input[name=table.affiliates.affiliateIndex]").val(loggedInAffiliateIndex);
-	}
-	
+	$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 });
 function renderURL(userId, userIndex){
 		<%
-		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
+		PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(WindowState.NORMAL);
-		pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
+		pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime=String.valueOf(System.currentTimeMillis());
 		%>
@@ -75,17 +51,6 @@ function renderURL(userId, userIndex){
 		return '<a href="' + url + '">' + userId + '</a>'
 	}
 	
-	function OpenCustomerDetails(id){
-		<%
-			PortletURL customerDetailsUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
-			customerDetailsUrl.setParameter("mvcPath", "/ase/customerdetails_action"); 
-		 	customerDetailsUrl.setParameter("CMD", "viewpage"); 
-			customerDetailsUrl.setWindowState(LiferayWindowState.NORMAL);
-		%>
-		var url = '<%= customerDetailsUrl %>' + '&' + '<%=plns%>' + 'recId=' + id;
-		return url;
-		//submitForm(document.hrefFm, url);
-	}
 	function getActionURL(actionType){
 		var url = '<%=actionURL%>';
 		if(actionType == 2){
@@ -95,50 +60,12 @@ function renderURL(userId, userIndex){
 		}		
 		return url;
 	}
-	function setAffiliateSearchFor(affiliateNames) {
-		$("input[name=table.affiliates.affiliateIndex]").val(affiliateNames);
-		$("#affiliateNames").empty();
-		let $row = '<option value="">All</option>';
-		$row += '<option value="">None</option>';
-		var res = affiliateNames.split(",");
-		let i;
-		for (i = 0; i < res.length; i++) 
-		{
-			var affiliateDetails = res[i].split("=");
-			$row += ' <option selected value="\'' + affiliateDetails[0] + '\'">' + affiliateDetails[1] + '</option>';
-		}
-		$("input[name=table.userDetails.affiliateIndex]").val("");
-		$("#affiliateNames").append($row);
-	}
-	function changeAffiliate(current) {
-		var text = current.options[current.selectedIndex].text;
-		if(current.value === "")
-		{
-			if(text === "All")
-			{
-				$("#affiliateNames").empty();
-				let $row = '<option value="" selected>All</option>';
-				$row += '<option value="">None</option>';
-				$("#affiliateNames").append($row);
-				$("input[name=table.userDetails.affiliateIndex]").val("");
-			}
-			else if(text === "None")
-			{
-				$("#affiliateNames").empty();
-				let $row = '<option value="">All</option>';
-				$row += '<option value="" selected>None</option>';
-				$("#affiliateNames").append($row);
-				$("input[name=table.userDetails.affiliateIndex]").val("0");
-			}
-		}
-		else 
-			$("input[name=table.userDetails.affiliateIndex]").val("");
-		
-	}
+	
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableAutoApprove"
     datatableColumns="
+              checkbox,
 	          table.users.userIndex,
 			  table.users.userId,
 		      table.userdetails.firstName,
@@ -147,10 +74,9 @@ function renderURL(userId, userIndex){
 	          table.plans.planName,
 			  table.billingPolicies.billingPolicyName,
 			  table.affiliates.affiliateName,
-			  table.users.accountStatus,
-			  checkbox"
+			  table.users.accountStatus"
      searchColumns="
-	        table.users.userId=userId,
+	        table.users.userId,
 	        table.userdetails.firstName,
 	        table.plans.planName,
 	        table.billingPolicies.billingPolicyName,
@@ -163,10 +89,9 @@ function renderURL(userId, userIndex){
     languageKeyPrefix="ApproveAccounts"
     entityClass="<%=Subscriber.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-    hidddenColumnsIndex="0,3"
-	addVisible="false" >
+    hiddenColumnsIndex="1,4"
+	addVisible="false"
+	deleteKeyColumnIndex="1">
 
 	<searchColumnCriterias columnName="table.affiliates.affiliateIndex">
 			in=IN
@@ -186,59 +111,36 @@ function renderURL(userId, userIndex){
           =All,7=Payment Pending,10=Un-Approved
 	 </searchColumnValues>
 	
-	<searchFieldHTML columnName="table.affiliates.affiliateIndex@affiliates_affiliateName">
-		<input type="hidden" id="userIndex" value="eq"/>
-		<input type="hidden" class="search" name="table.userDetails.affiliateIndex" searchCondition="affiliateIndex" />
-		<select id="transferFromCheck"  style="display:none;">
-					 <option value="in">In</option>
-				</select>
-		<select class="search" multiple="multiple" name="table.affiliates.affiliateIndex" searchcondition="transferFromCheck" style="max-width:256px;width:150px;" id="affiliateNames" onchange="changeAffiliate(this);">
-		 <option value="" >All</option>
-		 <option value="" >None</option>
-		</select>			
-			<input id="affiliate-assign-search" class="search-button demo" type="button" value="<liferay-ui:message key="SELECT_AFFILIATE_APPROVE"/>"
-				 onclick="modalPopup('Select Affiliate','<portlet:renderURL	windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>">
-				 <portlet:param name="mvcPath" value="/ase/user_autoapprove_action" />
-				 <portlet:param name="CMD" value="affiliates" />
-				 <portlet:param name="openfrom" value= "serachFilter" />
-				</portlet:renderURL>');">	
-    </searchFieldHTML>	
-
-	<searchColumnCriterias columnName="table.users.userIndex">
-            eq=Is,ge=Greater Than Equals,le=Less Than Equals
-	</searchColumnCriterias>	
-		
-	<fnrender columnIndex="1"> 
-        return renderURL(row[1], row[0]);
-    </fnrender>
+	<searchColumnCriterias columnName="table.affiliates.affiliateIndex">
+	</searchColumnCriterias>
+	<searchColumnValues columnName="table.affiliates.affiliateIndex">
+		<%if(!isExternalAffiliate){%>
+		[multiselect]=All,<% for (Object obj : affiliatesList) 
+		{%><%=((Object[])obj)[0]%>=<%=((Object[])obj)[1]%>,<%}}
+		else{%><%=loggedInAffiliateIndex%>=<%=loggedInAffiliateName%><%}%>
+	</searchColumnValues>
 	
 	<fnrender columnIndex="2"> 
-        return (row[2]  + " " +  row[3]);
+        return renderURL(row['userId'], row['userIndex']);
+    </fnrender>
+	
+	<fnrender columnIndex="3"> 
+        return (row['firstName']  + " " +  row['lastName']);
     </fnrender>
     
-    <fnrender columnIndex="8"> 
-        return row[8]==7?"Payment Pending":"Un-Approved";
+    <fnrender columnIndex="9"> 
+        return row['accountStatus']==7?"Payment Pending":"Un-Approved";
     </fnrender>
     
-		<dataTableAdditionalJs>
-			"oColVis": {
-		       "aiExclude" : [3]
-			},
-	</dataTableAdditionalJs>
 	<actionHTML>
 	<alepo-core:span dependson="approveSubscriberLink">
-	<input type="Button" id="approve-button" class="delete-button"  value="<liferay-ui:message key="USERS_APPROVE"/>"
-		onClick="javascript:confirmDelRecords('delmultiple',getActionURL(1),oTableAutoApprove,'#oTableAutoApprove-table','Are you sure you want to approve selected subscribers?','json');"  />
+		<button type="button" id="approve-button" class="delete-button oTableAutoApprove_delete-button float-right" style="display:none;" onclick="javascript:confirmDelRecords('delmultiple',getActionURL(1),oTableAutoApprove,'#oTableAutoApprove-table','Are you sure you want to approve selected subscribers?','json');"><i class="fa-solid fa-circle-check btn-icon"></i><liferay-ui:message key="USERS_APPROVE"/>
+		</button>
 	</alepo-core:span>
     <alepo-core:span dependson="deleteSubscriber">
-    <input class="delete-button" type="Button" value="<liferay-ui:message key="DELETE"/>" 
-    		   onClick="javascript:confirmDelRecords('delmultiple',getActionURL(2),oTableAutoApprove,'#oTableAutoApprove-table','','json');"  />
-	</actionHTML>
+	<button class="delete-button oTableAutoApprove_delete-button float-right" type="button" style="display:none;" onClick="javascript:confirmDelRecords('delmultiple',getActionURL(2),oTableAutoApprove,'#oTableAutoApprove-table','','json');"><i class="fa-regular fa-trash-can btn-icon"></i><liferay-ui:message key="DELETE"/>
+	</button>
 	</alepo-core:span>
+	</actionHTML>
 	
 </alepo-datatable:datatable>
-<style>
-	#approve-button{
-		background:#BF0000 url("/wintersky-theme/images/ase/Good mark.png") no-repeat scroll 5px 50% !important
-	}
-</style>

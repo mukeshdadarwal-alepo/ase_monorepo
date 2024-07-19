@@ -5,148 +5,57 @@
 	String subscriberId = subscriber.getSubscriberId();
 
 	PortletURL accumulatedUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	accumulatedUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	accumulatedUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	accumulatedUsageURL.setParameter("CMD", "getAccumulatedUsage");
 	accumulatedUsageURL.setParameter("callMethod", "getLimits");
 	
 	PortletURL sharedLimitUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	sharedLimitUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	sharedLimitUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	sharedLimitUsageURL.setParameter("CMD", "getSharedUsage");
 	sharedLimitUsageURL.setParameter("callMethod", "getSharedLimits");
 	
 	PortletURL dataPassUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	dataPassUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	dataPassUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	dataPassUsageURL.setParameter("CMD", "getDatapasses");
 	dataPassUsageURL.setParameter("callMethod", "getDatapass");
 	
 	PortletURL applicationDataPassUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	applicationDataPassUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	applicationDataPassUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	applicationDataPassUsageURL.setParameter("CMD", "getDatapasses");
 	applicationDataPassUsageURL.setParameter("callMethod", "getApplicationDatapass");
 	
 	PortletURL roamingDataPassUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	roamingDataPassUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	roamingDataPassUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	roamingDataPassUsageURL.setParameter("CMD", "getDatapasses");
 	roamingDataPassUsageURL.setParameter("callMethod", "getRoamingDatapass");
 	
 	PortletURL creditLineUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	creditLineUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	creditLineUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	creditLineUsageURL.setParameter("CMD", "getDatapasses");
 	creditLineUsageURL.setParameter("callMethod", "getCreditLineData");
 	
 	PortletURL dataAdjustmentURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    	dataAdjustmentURL.setParameter("mvcPath", "/ase/bankcrdb_action");
+		dataAdjustmentURL.setParameter("mvcPath", "/bankcrdb/dataadjustform.jsp");
     	dataAdjustmentURL.setParameter("CMD", "dataadjustform");
     	dataAdjustmentURL.setParameter("subscriberId", subscriberId);
     	dataAdjustmentURL.setParameter("accumulatorType", "accumulatorTypeValue");
     	dataAdjustmentURL.setParameter("passId", "passIdValue");
     	dataAdjustmentURL.setParameter("passName", "passNameValue");
     	dataAdjustmentURL.setParameter("remainder", "remainderValue");
+    	dataAdjustmentURL.setWindowState(LiferayWindowState.POP_UP);
     
    	String dataByteConversion = SystemConfigurationsLocalServiceUtil.get("dataByteConversion", "1024");
 %>	
 	
-<link href="<%=ctxPath%>/js/nvd3/build/nv.d3.css" rel="stylesheet" type="text/css">
-<script src="<%=ctxPath%>/js/nvd3/build/nv.d3.js"></script>
+<link href="<%=ctxPath%>/js/nvd3/nv.d3.css" rel="stylesheet" type="text/css">
+<script src="<%=ctxPath%>/js/nvd3/d3.v3.min.js"></script>
+<script src="<%=ctxPath%>/js/nvd3/nv.d3.js"></script>
 <script src="<%=ctxPath%>/js/commonFunctions.js?date=<%=new Date() %>"></script>
 <script src="<%=ctxPath%>/js/jsonLimitDataParsing.js?date=<%=new Date() %>"></script>
 <script src="<%=ctxPath%>/js/jsonSharedDataParsing.js?date=<%=new Date() %>"></script>	
 <script src="<%=ctxPath%>/js/jsonDatapassDataParsing.js?date=<%=new Date() %>"></script>
-<style type="text/css">
-.switch {
-  position: relative;
-  display: inline-block;
-  width: 50px;
-  height: 24px;
-  margin-top: 20px;
-}
+<link href="<%=ctxPath %>/360customerview/css/toggle-switch.css?t=<%=System.currentTimeMillis() %>" rel="stylesheet">
 
-.switch input {display:none;}
-
-.slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #ccc;
-  -webkit-transition: .4s;
-  transition: .4s;
-}
-
-.slider:before {
-  position: absolute;
-  content: "";
-  height: 16px;
-  width: 16px;
-  left: 4px;
-  bottom: 4px;
-  background-color: white;
-  -webkit-transition: .4s;
-  transition: .4s;
-}
-
-input:checked + .slider {
-  background-color: #2196F3;
-}
-
-input:focus + .slider {
-  box-shadow: 0 0 1px #2196F3;
-}
-
-input:checked + .slider:before {
-  -webkit-transform: translateX(26px);
-  -ms-transform: translateX(26px);
-  transform: translateX(26px);
-}
-
-/* Rounded sliders */
-.slider.round {
-  border-radius: 34px;
-}
-
-.slider.round:before {
-  border-radius: 50%;
-}
-	svg {
-		display: block;
-	}
-			
-	body {
-	   font-family: Arial;
-	}
-	.accordion-content { padding-left: 10px;}
-	.ActiveTableView .InActiveTableView {cursor: pointer;}
-	#accordion h4 {
-	    background-color: #637380;
-	    margin: 2px;
-	    padding: 5px 0 5px 10px;
-	    color: #FFF;
-		border-radius: 5px;
-		height : 30px;
-	}
-	
-	h2{
-		font-size: 14px;
-		font-weight: bold;
-		padding: 0px 13px;
-		background:#65859E;
-		color:#FFF;
-	}
-	.shoHideGraphTable{
-		    font-size: 12px;
-			font-weight: bold;
-			padding: 4px 8px;
-			color: #2b7171;
-			background: #65859E;
-			color: #FFF;
-	}
-	#passSVGTableDiv{
-		margin: 0% 15%; width: 80%;
-		margin-top: 30px;
-	}
-</style>
 <script type="text/javascript">
 	function createDataAdjustLink(accumulatorName,dataPassId,passName,remainder)
 	{
@@ -155,7 +64,7 @@ input:checked + .slider:before {
 		url=url.replace('passIdValue',dataPassId);
 		url=url.replace('passNameValue',passName);
 		url=url.replace('remainderValue',remainder);
-		modalPopup('<liferay-ui:message key="POST_BANK_CR_DB" />', url);
+		modalPopup('<liferay-ui:message key="POST_BANK_CR_DB" />', url,'350','450');
 		return url;
 	}
 	var monthChart;
@@ -439,7 +348,7 @@ input:checked + .slider:before {
 		var  FUPCapGB = document.getElementById('DataType').checked?"":"none";
               var  FUPCapMB = document.getElementById('DataType').checked?"none":""; 	
 		if (img.indexOf('plus.png')!=-1) {
-            		imgObject.src  = '/wintersky-theme/images/ase/minus.png';
+            		imgObject.src  = '/o/wintersky-theme/images/ase/minus.png';
 			var innerRows=""
 			for(var i = 0; i < jsonArray.length; i++) {
     			    var obj = jsonArray[i];
@@ -469,7 +378,7 @@ input:checked + .slider:before {
 			$('<tr><td class="details" colspan="10">'+innerTable+'</td></tr>').insertAfter(parentNode);
 			
         	}else {
-           		imgObject.src = '/wintersky-theme/images/ase/plus.png';
+           		imgObject.src = '/o/wintersky-theme/images/ase/plus.png';
 			$(parentNode).next().remove();        	
 		}
 	}
@@ -528,7 +437,7 @@ input:checked + .slider:before {
 			var link = createAdjustLink(passIdMap,label,isActive,availableByteMap[i],title);
 			var cycleUsages = cyclicFairUsage[label];
 			if(cycleUsages && cycleUsages!='' && divtype!='InActivepassSVGTableDiv'){
-				var extenableLink = '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,this.parentNode.parentNode,\''+ label+'\');">';
+				var extenableLink = '<img class="expand" src="/o/wintersky-theme/images/ase/plus.png" onclick="details(this,this.parentNode.parentNode,\''+ label+'\');">';
 				$( "<tr class='" + trClass + "'><td class='button'>"+extenableLink +"</td><td>" + title + "</td><td>"+ label+ "</td><td>"+ toDateTimeFormat(activitedOnMap[label])+ "</td><td class=\"DataGB\" style=\"display:"+usedGB+"\" >" + UsedInGB + "</td><td class=\"DataMB\" style=\"display:"+usedMB+"\">"  + usedInMB + "</td><td class=\"DataGB\" style=\"display:"+RemainingGB+"\">" +  tableMap[label]["Remaining"] + "</td><td class=\"DataMB\" style=\"display:"+RemainingMB+"\">" +  getByteToMB(availableByteMap[i]) + "</td><td>" + toDateTimeFormat(expiryMap[i]) + "</td><td>"+link+"</td></tr>" )
 					.appendTo( "#"+divtype+" tbody" );
 
@@ -752,46 +661,56 @@ input:checked + .slider:before {
 </script>
 
 
-<fieldset>
     <!-- Monthly Accumulator -->
     <input type="hidden" value="<%=dataByteConversion%>" id="dataByteConversionMultiplier"/>
-    <div id="accordion" style="border: 1px solid #B3C6C4;">
-			<h4 >
-				<liferay-ui:message key="ACTIVE_AVAILABLE_DATAPASS"/>
-			</h4>
-		</div>
-			<%-- <div id="shoHideTable" class="shoHideGraphTable">
+    <alepo-core:div class="accordion" id="alepo-search-accordion">
+		<alepo-core:div class="card">
+			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse"  aria-expanded="true">
+					<a class="accordion-toggle generic-text-color" data-toggle="collapse" href="#collapseOne">
+						<liferay-ui:message key="ACTIVE_AVAILABLE_DATAPASS"/>
+					</a>
+			</alepo-core:div>	
+			<alepo-core:div id="collapseOne" class="collapse show" data-parent="#alepo-search-accordion">
+					<alepo-core:div class="card-body">
+									<%-- <div id="shoHideTable" class="shoHideGraphTable">
 					<liferay-ui:message key="Tabular View"/>
 			</div> --%>
-					<p style="font-weight: bold;"><!--<input type="checkbox" id="DataMB" name="DataMB"  > Used (MB)
+					<!--<input type="checkbox" id="DataMB" name="DataMB"  > Used (MB)
 						<input type="checkbox"  id="DataMB" name="DataMB" > Remaining (MB) 
 						<input type="checkbox"  id="DataGB" name="DataGB" checked="checked" > Used (GB)
 						<input type="checkbox" id="DataGB" name="DataGB" checked="checked" > Remaining (GB)-->
-						MB<label class="switch">
-						<input type="checkbox" id="DataType" name="DataType">
-							<span class="slider round"></span>
-						</label>GB
-						</p>
-
-					<div id="ActivepassSVGTableDiv">
-						<table class="display" id="activemonthlyTable">
-							<thead>
-								<tr class="portlet-section-header results-header">
-									<th></th>
-									<th >Type</th>
-									<th >Pass Name</th>
-									<th >Purchase On</th>
-									<th class="DataGB">Used (GB)</th>
-									<th class="DataMB">Used (MB)</th>
-									<th class="DataGB">Remaining (GB)</th>
-									<th class="DataMB">Remaining (MB)</th>
-									<th >Valid Till</th>
-									<th></th>
-								</tr>
-							</thead>
-							<tbody></tbody>
-						</table>
-					</div>
+					
+					<div>MB<label class="mr-1 ml-1 switch">
+						<input type="checkbox" name="DataType" id="DataType">
+						<div class="slider round"></div>
+					</label>GB</div>
+				
+						<div class="alepo-card-body card-body card-border-color">
+				            <div id="activemonthlyTable_wrapper" class="dataTables_wrapper no-footer">
+				                <div class="alptablewrapper" id="ActivepassSVGTableDiv">
+				                    <table id="activemonthlyTable" class="display dataTable no-footer" aria-describedby="activemonthlyTable_info">
+				                        <thead>
+				                            <tr class="portlet-section-header results-header">
+				                               <th></th>
+												<th >Type</th>
+												<th >Pass Name</th>
+												<th >Purchase On</th>
+												<th class="DataGB">Used (GB)</th>
+												<th class="DataMB">Used (MB)</th>
+												<th class="DataGB">Remaining (GB)</th>
+												<th class="DataMB">Remaining (MB)</th>
+												<th >Valid Till</th>
+												<th></th>                
+				                            </tr>
+				                        </thead>
+				                        <tbody></tbody>
+				                    </table>
+				                </div>
+				            </div>
+				         </div>
+		
+					
+					
 					<hr>
 				<!-- <div id="shoHideGraph" class="shoHideGraphTable ActiveTableView"><liferay-ui:message key="Graphical View"/></div>
 				<div class="ActiveMain">
@@ -846,33 +765,52 @@ input:checked + .slider:before {
 							</div>
 					</div>
 				</div> -->
-	<div id="accordion" style="border: 1px solid #B3C6C4;">
-        <h4>
-            <liferay-ui:message key="INACTIVE_EXPIRED_DATAPASSES"/>
-        </h4>
-		<div>
-		</div>
-		<%-- <div id="shoHideTable" class="shoHideGraphTable">
-				<liferay-ui:message key="Tabular View"/></div> --%>
-		<div id="InActivepassSVGTableDiv">
-					<table class="display" id="expiremonthlyTable">
-						<thead>
-							<tr class="portlet-section-header results-header">
-									<th></th>
-									<th >Type</th>
-									<th >Pass Name</th>
-									<th >Purchase On</th>	
-									<th class="DataGB">Used (GB)</th>
-									<th class="DataMB">Used (MB)</th>
-									<th class="DataGB">Remaining (GB)</th>
-									<th class="DataMB">Remaining (MB)</th>
-									<th >Valid Till</th>
-							</tr>
-						</thead>
-						<tbody></tbody>
-					</table>
-        </div>
-		<hr>
+					</alepo-core:div>
+				</alepo-core:div>		
+		</alepo-core:div>	
+	</alepo-core:div>
+
+
+
+   <alepo-core:div class="accordion" id="alepo-search-accordion">
+		<alepo-core:div class="card">
+			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse"  aria-expanded="true">
+					<a class="accordion-toggle generic-text-color" data-toggle="collapse" href="#collapseTwo">
+						<liferay-ui:message key="INACTIVE_EXPIRED_DATAPASSES"/>
+					</a>
+			</alepo-core:div>	
+			<alepo-core:div id="collapseTwo" class="collapse show" data-parent="#alepo-search-accordion">
+					<alepo-core:div class="card-body">
+						<div class="alepo-card-body card-body card-border-color">
+							<%-- <div id="shoHideTable" class="shoHideGraphTable">
+							<liferay-ui:message key="Tabular View"/></div> --%>
+				            <div id="activemonthlyTable_wrapper" class="dataTables_wrapper no-footer">
+				                <div class="alptablewrapper" id="InActivepassSVGTableDiv">
+				                    <table id="expiremonthlyTable" class="display dataTable no-footer" aria-describedby="activemonthlyTable_info">
+				                        <thead>
+				                            <tr class="portlet-section-header results-header">
+				                               <th></th>
+												<th >Type</th>
+												<th >Pass Name</th>
+												<th >Purchase On</th>	
+												<th class="DataGB">Used (GB)</th>
+												<th class="DataMB">Used (MB)</th>
+												<th class="DataGB">Remaining (GB)</th>
+												<th class="DataMB">Remaining (MB)</th>
+												<th >Valid Till</th>            
+				                            </tr>
+				                        </thead>
+				                        <tbody></tbody>
+				                    </table>
+				                </div>
+				            </div>
+				         </div>
+					
+					</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+	</alepo-core:div>
+
 		<!--<div id="shoHideGraph" class="shoHideGraphTable InActiveTableView"><liferay-ui:message key="Graphical View"/></div>-->
 		<!-- <div class="InActiveMain">
 			<div  id="deactivepassSVGDataDiv" class="graph">
@@ -909,4 +847,3 @@ input:checked + .slider:before {
 			</div>
 		</div>
     </div>-->
-</fieldset>

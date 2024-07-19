@@ -1,28 +1,10 @@
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp" %>
+<%@page import="com.alepo.product.ase.util.Operations"%>
 <%
     Log logger = LogFactoryUtil.getLog("managedaddonservices_form_jsp");
     PortletURL updateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     updateURL.setParameter("CMD", "updateSubscriberService");
-    updateURL.setParameter("mvcPath", "/ase/customerdetails_action");
     String serviceName = request.getParameter("Name");
     String serviceOptionName = request.getParameter("OptionName");
     String userIndex = (String) request.getParameter("userIndex");
@@ -45,7 +27,7 @@
 	}
 	else
 	{
-		context.setOperationCode(Operations.GET_USERS_SERVICES);
+    context.setOperationCode(Operations.GET_USERS_SERVICES);
 	}
     context.setValue("subscriberId", userIdd);
     DelegateResponse delegateResponse = DelegateHandler.getInstance().process(context);
@@ -62,14 +44,14 @@
         }
     }
     
-    String inv="inventoryrepository_WAR_inventorymanagement5231";
+    String inv="inventoryrepository_WAR_inventorymanagement";
 	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, inv);
 	
-	PortletURL url = new PortletURLImpl(request, inv, plidVal, PortletRequest.RENDER_PHASE);
-	url.setParameter("mvcPath", "/ase/inventoryrepository_action");
+	PortletURL url = PortletURLFactoryUtil.create(request, inv, plidVal, PortletRequest.RENDER_PHASE);
+	url.setParameter("mvcPath", "/inventoryrepository/inventory_popup.jsp");
 	url.setParameter("CMD", "popup");
-	url.setParameter("subscriberIndex", ""+userIndex);
-	url.setWindowState(LiferayWindowState.EXCLUSIVE);
+    url.setParameter("subscriberIndex", ""+userIndex);
+	url.setWindowState(LiferayWindowState.POP_UP);
 	url.setParameter("counter", "");
 	int counter = 0;
 	
@@ -89,22 +71,20 @@ function onSuccessExecute(data){
 		$('.response').remove();
 		$('#alepo-manageservice-fm').parent('<fieldset>').before('<span class="response portlet-msg-success"> <liferay-ui:message key="EXTERNAL_ORDER_MESSAGE"/></span>');    
 	<%}%> 
-	$('#savebutton').hide();	
-	$('#reload-account-summary').click();
-	oTableManageAddonServices.draw(true);
-	oTableAddonServices.draw(true);	
-	
+	$('#savebutton').hide();
+    $('#reload-account-summary').click();
+	parent.oTableManageAddonServices.draw(true);
+	parent.oTableAddonServices.draw(true);
 }
 
 </script>
-
-<fieldset>
 <form id="alepo-manageservice-fm" name="<portlet:namespace/>mangeservice-fm" action="<%=updateURL%>" method="POST">
 	
 	<%@ include file="addonservices_content.jsp"%>
-	<div class="actions">
-		<input type="submit" id="savebutton" class="save-button" value="<liferay-ui:message key="UPDATE"/>" />
-		<input type="button" class="cancel-button" 	value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);"/>
+	<div class="actions alepo-card-footer pt-2 mr-0 pr-0">
+		<button type="submit" id="savebutton" class="save-button"><i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/>
+        </button>
+        <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+        </button
 	</div>
 </form>
-</fieldset>

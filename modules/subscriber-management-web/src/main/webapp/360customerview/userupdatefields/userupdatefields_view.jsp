@@ -10,7 +10,7 @@
     List<String> currentValue = Arrays.asList(GetterUtil.getString(detailsObj.getUserFieldsUpdateFor()).split(",")) ;
     
     String struts_path = "/ase/userupdatefields_action";
-	actionURL.setParameter("mvcPath", struts_path);
+	
 	actionURL.setParameter("CMD","edit");
 	actionURL.setParameter("userIndex",""+userIndex);
 	actionURL.setParameter("ENTITY",UserDetails.class.getName());
@@ -40,18 +40,20 @@
 		});
 	});
 </script>
+
+         <div class="card">
 <form id="alepo-fields-form" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-<fieldset>
-	<legend>
+<h4 class="alepo-card-header generic-text-color">
 		<liferay-ui:message key="PROFILE_FIELDS_FOR_UPDATE" />
-	</legend>
+</h4>
+<div class="alepo-card-body">
 	<%if(fieldInfo.size()>0){ %>
-		<table class="display" width="90%" id="alepo-fields-form-table">
+		<div class="display row px-4" id="alepo-fields-form-table">
 		<thead>
-			<tr align="left" class="portlet-section-header results-header">
+			<div align="left" class="portlet-section-header results-header col-md-6 pb-2">
 					<th><label><liferay-ui:message key="PROFILE_FIELDS_FOR_UPDATE_FIELDNAME"/></label></th>
 					<th><center><label><liferay-ui:message key="PROFILE_FIELDS_FOR_UPDATE_FORCEUPDATE"/></label></center></th>
-			</tr>	
+			</div>	
 		</thead>
 		<tbody>	
 			<%			
@@ -61,15 +63,15 @@
 			        String[] iteratorValues = fieldInfo.get(iteratorKey).split(":");
 			        String languageKey = iteratorValues[0];
 			%>
-				<tr>
-						<td><%=LanguageUtil.get(pageContext,languageKey) %></td>
-						<td><center><input type="checkbox" class="checkFields" value="<%=iteratorKey %>" <%=currentValue.contains(iteratorKey)?"checked=checked":"" %> name="<portlet:namespace/>userFieldsUpdateForChk" /></center></td>
-				</tr>
+				<div class="col-md-6 pb-2">
+						<div class="row"><%=LanguageUtil.get(pageContext,languageKey) %></div>
+						<div class="row"><center><input type="checkbox" class="checkFields" value="<%=iteratorKey %>" <%=currentValue.contains(iteratorKey)?"checked=checked":"" %> name="<portlet:namespace/>userFieldsUpdateForChk" /></center></div>
+				</div>
 			<%		   
 			    }
 			%>
 		</tbody>		
-		</table>
+		</div>
 	<%}else{%>
 		<span class='response portlet-msg-error'><liferay-ui:message key="PROFILE_FIELDS_FOR_UPDATE_NO_FIELD" /></span>
 	<%
@@ -78,10 +80,14 @@
 	<br/>
 	<hr/>
 	<br/>
-	<div class="actions">
-		<input type="submit" class="save-button" value="<liferay-ui:message key="SAVE"/>" >
+	<div class="actions alepo-card-footer p-3 mx-2">
+		<button type="submit" class="save-button">
+			<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="SAVE"/>
+		</button>		
 		<input type="hidden" name="<portlet:namespace/>userFieldsUpdateFor" value="<%=GetterUtil.getString(detailsObj.getUserFieldsUpdateFor()) %>" >
-		<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" >
+		<button type="reset" class="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
+		</button>
 	</div>
-</fieldset>
+</div>
 </form>
+</div>

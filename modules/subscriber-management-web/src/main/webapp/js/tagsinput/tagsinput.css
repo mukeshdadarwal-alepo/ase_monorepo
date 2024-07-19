@@ -1,5 +1,5 @@
 .scrollContainer{
-	width: 400px;
+	width: 92%;
 }
 /*.tagContainer{
 	height: 150px;
@@ -44,13 +44,14 @@
 
 /***************************/
 .simple-tags {
-	border: 1px solid #1e87f0;
+	border: 2px solid var(--alepo-nav200) !important;
 	box-sizing: border-box;
 	display: -webkit-box;
 	display: flex;
+	width: 92%;
 	flex-wrap: wrap;
 	font-size: inherit;
-	border-radius: 5px
+	border-radius: 8px
 }
 
 .simple-tags>ul {
@@ -63,22 +64,26 @@
 }
 
 .simple-tags ul li {
-	margin: .5em .2em;
-	padding: .5em;
-	color: #fff;
-	background-color: #1e87f0;
+	margin: .2em .2em .2em .2em;
+	padding: 1px;
+	color: var(--alepo-dark100) !important;
+	background-color: var(--alepo-gray-dark-text) !important;
 	border-radius: 5px
 }
 
+.moon .simple-tags ul li {
+	color: var(--alepo-color1000) !important;
+	 background-color: var(--alepo-dark800) !important;
+}
 .simple-tags ul li a {
-	margin: .5em .2em;
+	margin: .3em .1em;
 	text-decoration: none;
-	color: inherit;
+	color: var(--alepo-color900) !important;
 	cursor: pointer;
 }
 
 .simple-tags input {
-	padding: .9em .5em;
+	padding: .5em .5em;
 	box-sizing: border-box;
 	-webkit-box-flex: 1;
 	flex-grow: 1;

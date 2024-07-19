@@ -1,27 +1,22 @@
 
 
-
-
-
-
-
-
-
 <%	
 	//subscribers = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong((String) request.getParameter("recId")));
 	PortletURL accountInforUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	accountInforUpdateURL.setParameter("userIndex",(String) request.getParameter("recId"));
-	accountInforUpdateURL.setParameter("mvcPath", "/ase/customerview_action");
 	accountInforUpdateURL.setParameter("CMD", "updateSubscriberAdditionalInformation");
 	accountInforUpdateURL.setParameter("ENTITY", Subscriber.class.getName());
 	
 	PortletURL openUpdatePp = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	openUpdatePp.setParameter("mvcPath", "/ase/customerdetailsdelete_action");
+	openUpdatePp.setParameter("mvcPath", "/360customerview/contactinfo/updateUsers.jsp");
 	openUpdatePp.setParameter("CMD", "OpenUpdatePopup"); 
 	openUpdatePp.setParameter("formId", "customFieldsUsers-fm");
+	openUpdatePp.setParameter("functionId", "customFieldsUsers");
 	openUpdatePp.setParameter("operationComment", "contactCustomUsersComments");
+	openUpdatePp.setWindowState(LiferayWindowState.POP_UP);
 	String recId2 = (String) request.getParameter("recId");
-	Subscriber	subscriberObject = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId2));	
+	Subscriber	subscriberObject = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId2));
+	SubscriberState currentState = subscriberOj.getState();
 %>
 
 
@@ -32,29 +27,32 @@
 			$(this).removeAttr("width");
 		});
 		$('#customFieldsUsers-fm label').each(function () { 
-			$(this).parents("td:first").attr("width","32%");
+			$(this).parents("td:first").attr("width","24%");
 		});
-	});
+		function customFieldsUsersUpdateOperationComment(newValue) {
+  	        $('#contactCustomUsersComments').val(newValue);
+  	      }
+  	
+  	      // Expose the function globally so it can be called from the iframe
+  	      window.customFieldsUsersUpdateOperationComment = customFieldsUsersUpdateOperationComment;
+  		
+  		
+  	});
+  	function customFieldsUsersSubmitClick(){
+  		$('#customFieldsUsers-fm').submit();
+  	}
 </script>
-<style type="text/css">
-#customFieldsUsers-fm input[type=text]{
-	width: 200px;
-}
-#customFieldsUsers-fm select{
-	width: 210px;
-}
-</style>
-<fieldset>
-	<legend><liferay-ui:message key="ADDITIONAL_USERS_INFORMATION" /></legend>
 	<form id="customFieldsUsers-fm" name="<portlet:namespace/>fm" action="<%= accountInforUpdateURL %>" method="POST">
 	<input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=subscriberOj.getSubscriberIndex()%>" />
 		<customfields:customfields entity="Subscriber" recordId="<%=String.valueOf(subscriberObject.getSubscriberIndex())%>" />
-		<br/>
-		<hr/>
-		<br/>
-		<%if(currentState != SubscriberState.FINALIZED){%>
-			<input class="update-button" type="Button" onClick="validateAndPopup('customFieldsUsers-fm','Update Custom Users Details', '<%=openUpdatePp.toString() %>');"  value="<liferay-ui:message key='UPDATE'/>">
-		<%}%>
+		
+ 		<%if(currentState != SubscriberState.FINALIZED){ 
+		if(isShowable("updateCustomDetails")){%>
+			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+				<button class="update-button float-right" type="button" onclick="validateAndPopup('customFieldsUsers-fm', 'Update Custom Users Details', '<%=openUpdatePp.toString() %>', 450, 400);">
+					<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/>
+				</button>				
+			</alepo-core:div>
+		<%}}%>
 		<input type="hidden" name="<portlet:namespace/>operationComment" id="contactCustomUsersComments" />
 	</form>
-</fieldset>

@@ -1,14 +1,4 @@
-
 <jsp:directive.include file="../../../init.jsp" />
-
-
-
-
-
-
-
-<script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js?t=' + <%=request.getSession().getCreationTime()%> + '">
-</script>
 
 <%
 	final Log logger = LogFactoryUtil.getLog("bankAccountDetails.jsp");
@@ -25,39 +15,34 @@
 	}
 %>
 
-<fieldset>
-	<table class="taglib-search-iterator" width="100%">
-		<alepo-core:tr>
-			<alepo-core:td>
-				<label>Data Offer</label>
-			</alepo-core:td>
-			<alepo-core:td>
-				<%=autoTopupDataOffer%>
-			</alepo-core:td>
-		</alepo-core:tr>
-		<alepo-core:tr>
-			<alepo-core:td>
-				<label>Auto Data Top-Up On</label>
-			</alepo-core:td>
-			<alepo-core:td>
-				<%=autoTopupOn%>
-			</alepo-core:td>
-		</alepo-core:tr>
-		<% if(autoTopupInterval != null && autoTopupInterval.length() != 0) { %>
-		<alepo-core:tr>
-			<alepo-core:td>
-				<label>Interval</label>
-			</alepo-core:td>
-			<alepo-core:td>
-				<%=autoTopupInterval%>
-			</alepo-core:td>
-		</alepo-core:tr>
-		<%}%>
-	</table>
-	<br/>
-	<hr/>
-	<br/>
-	<div class="actions"> 
-		<alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/> 
-	</div>
-</fieldset>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col">
+      <label><liferay-ui:message key="DATA_OFFER"/></label>
+    </div>
+    <div class="col">
+      <%=autoTopupDataOffer%>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <label><liferay-ui:message key="AUTO_DATA_TOP-UP_ON"/></label>
+    </div>
+    <div class="col">
+      <%=autoTopupOn%>
+    </div>
+  </div>
+  <% if(autoTopupInterval != null && autoTopupInterval.length() != 0) { %>
+  <div class="row">
+    <div class="col">
+      <label><liferay-ui:message key="INTERVAL"/></label>
+    </div>
+    <div class="col">
+      <%=autoTopupInterval%>
+    </div>
+  </div>
+  <%}%>
+  <div class="actions alepo-card-footer p-3 mx-2"> 
+  	<alepo-core:button class="cancel-button"  languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onClick="Liferay.Popup.close(this);"/> 
+  </div>
+</div>

@@ -2,14 +2,16 @@
 
 
 
-
-<jsp:directive.include file="../init.jsp"/>
+<%@ include file="../init.jsp"%>
 
 <%
-	actionURL.setParameter("mvcPath", "/ase/userdocuments_action");
-	actionURL.setParameter("CMD","process");	
+	
+	String pName = "userdocuments_WAR_subscribermanagement";
+	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
+	actionURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.ACTION_PHASE);
+	actionURL.setParameter("CMD","process");
 	actionURL.setParameter("ENTITY", UserDocuments.class.getName());
-	actionURL.setParameter("generatePrimaryKey", String.valueOf(true));	
+	actionURL.setParameter("generatePrimaryKey", String.valueOf(true));
 	
 	
 	Map<String,String> userDocumentsConfig = ConfUtil.getConfiguration("admin","","UserDocuments");
@@ -27,6 +29,12 @@
 	}
 	if(userDocumentsConfig.containsKey("allowedImageExtensions")){
 		allowedImageExtensions = GetterUtil.getString(userDocumentsConfig.get("allowedImageExtensions"));
+	}
+	
+	String extensionsToValidate = allowedFileExtensions;
+	if(uploadPhoto != null)
+	{
+	    extensionsToValidate = allowedImageExtensions;
 	}
 	
 	Subscriber mainUser = SubscriberLocalServiceUtil.getSubscriber(GetterUtil.getLong(request.getParameter("recId")));
@@ -47,62 +55,59 @@
 	    }
 	}
 	boolean isUser360 = false;
-	String user360=request.getParameter("from360");
+	String user360=request.getParameter("isFromCust360");
 	if(StringUtils.isNotEmpty(user360)){
 		isUser360 = true;
 		actionURL.setParameter("subscriberIndex", mainUser.getSubscriberIndex()+"");	
-	}
+	}	
    
 %>
-<style>
-#subscriberIndexlabel{
-    display: block;
-    font-variant: normal;
-    font-weight: bold;
-    padding-right: 0;
-    text-align: left;
-    white-space: nowrap;
-}
-</style>
+
 <script type="text/javascript">
  jQuery(document).ready(function() {
 	 	$(".imagefiles").hide();
-	 	makeAjaxSubmit("alepo-userdocuments-fm",true,true);
-		$.validator.addMethod("documentFile", function(value, element) {					
-			var param1 = '<%=allowedFileExtensions%>'.replace(/,/g, '|');
+	 	makeAjaxSubmit("alepo-userdocuments-fm",false,true);
+		$.validator.addMethod("documentFile", function(value, element) {
+			var param1 = '<%=extensionsToValidate%>'.replace(/,/g, '|');
 			return this.optional(element) || value.match(new RegExp("(.(" + param1 + "))$", "i"));				
-	 }, "<br />Incorect file type");
+	 },'<liferay-ui:message key="INCORRECT_FILE_TYPE"/>');
 	jQuery.validator.addClassRules("documentFile", {
 		documentFile: true
 	});
-	
-	$("#document").change(function(){
-		//alert("called");
+	$("#user_document").change(function(){
 			if($(this).val()=="Subscriber photograph"){
 				$(".imagefiles").show();
 				$(".allfiles").hide();
 			}else{
 				$(".imagefiles").hide();
 				$(".allfiles").show();
-			}
-		
-		
+			}	
 	});
+	$("#alepo-userdocuments-fm").submit(function(event) {
+		event.preventDefault(); 
+		resetDocument();
+    });	
  }); 
  
- function onSuccessExecute(data){		
-		$('#reload-account-summary').click();
+ function onSuccessExecute(data){
+	 	oTableUserDocuments.draw(true);
 		$('.save-button').hide();
-	}
+ }
   
+ function resetDocument(){
+	        $('#documentType').val('');
+	        $('#user_document').val('');
+	        $('#uploadDocument').val('');
+	        $('#description').val('');
+ }
  
  function populateDocument(field){
 	var val = $(field).val();
-	var attrVal = $("option[value="+val+"]",$(field)).attr("systemKey");
-	$("[name=<portlet:namespace/>document] option",$("#alepo-userdocuments-fm")).each(function() {
+	var attrVal = $("option[value='"+val+"']",$(field)).attr("systemKey");
+	$("#user_document option").each(function() {
 	    $(this).remove();
 	});
-	$("[name=<portlet:namespace/>document]",$("#alepo-userdocuments-fm")).append('<option value=""><liferay-ui:message key="SELECT"/></option>');
+	$("#user_document").append('<option value=""><liferay-ui:message key="SELECT"/></option>');
 	if(val!=""){
 		<%
 		if(userDocumentsDocNames!=null){
@@ -110,11 +115,11 @@
 			while(iter.hasNext()){
 			    String key = iter.next();
 			      if(userDocumentsDocNames.containsKey(key)){
-			  		String values[] =userDocumentsDocNames.get(key).split(","); 
+			  		String values[] =userDocumentsDocNames.get(key).split(",");
 					for(String value :values){
-						%>	
+						%>
 						if(attrVal == '<%=key%>'){
-							$("[name=<portlet:namespace/>document]",$("#alepo-userdocuments-fm")).append('<option value="<%=value%>"><%=value%></option>');
+							$("#user_document").append('<option value="<%=value%>"><%=value%></option>');
 						}
 						<%
 					}
@@ -125,25 +130,36 @@
 		
 	}
  }
+
+ document.getElementById('uploadDocument').addEventListener('change', function(event) {
+     const file = event.target.files[0];
+     const fileNameDisplay = document.getElementById('fileName');
+     if (file) {
+  	   fileNameDisplay.textContent = file.name;
+     }
+     else{
+  	   fileNameDisplay.textContent = 'No file chosen';
+     }
+ });
 </script>
-<fieldset> 
-<legend><liferay-ui:message key="USERDOCUMENTS_UPLOAD"/></legend>
-<form id="alepo-userdocuments-fm" class="crudform" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-		<table class="taglib-search-iterator">
-			<alepo-core:tr>
-				<alepo-core:td>
-						<table class="taglib-search-iterator">
-							<alepo-core:tr dependson="documentType">			
-									<alepo-core:td>
+<div class="card">
+    <form id="alepo-userdocuments-fm" class="crudform" name="_<%= pName %>_fm" action="<%= actionURL %>" method="POST">
+		<div class='alepo-card-body'>
+			<div class="taglib-search-iterator row px-4">
+				<alepo-core:div class="col pb-2">
+					<alepo-core:div class="row">
+						<div class="taglib-search-iterator row px-4">
+							<alepo-core:div class="col-md-6 pb-2" dependson="documentType">
+									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENTTYPE" dependson="documentType"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
+									</alepo-core:div>
+									<alepo-core:div class="row">
 									<%if(uploadPhoto != null ){%>
-										<alepo-core:select class="alepo-customtag-element" name="documentType"  id="documentType" onchange="populateDocument(this)">
+										<select class="alepo-customtag-element required" name="_<%= pName %>_documentType"  id="documentType" onchange="populateDocument(this)">
 											<option value="Identity Proof">Identity Proof</option>											
-										</alepo-core:select>
+										</select>
 									<%}else{ %>
-										<alepo-core:select class="alepo-customtag-element" name="documentType"  id="documentType" onchange="populateDocument(this)">
+										<select class="alepo-customtag-element required" name="_<%= pName %>_documentType"  id="documentType" onchange="populateDocument(this)">
 											<option value=""><liferay-ui:message key="SELECT"/></option>
 											<%
 											if(userDocumentsDocTypes!=null){
@@ -155,60 +171,65 @@
 											<%	}
 											}
 											%>
-										</alepo-core:select>
+										</select>
 									<%} %>
-									</alepo-core:td>
-							</alepo-core:tr>						
-							<alepo-core:tr dependson="document">		
-									<alepo-core:td>
+									</alepo-core:div>
+							</alepo-core:div>						
+							<alepo-core:div class="col-md-6 pb-2" dependson="document">		
+									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENT" dependson="document"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
+									</alepo-core:div>
+									<alepo-core:div class="row">
 										<%if(uploadPhoto != null){%>
-											<alepo-core:select class="alepo-customtag-element" name="document"  id="document" onchange="populateDocument(this)">
+											<select class="alepo-customtag-element required" name="_<%= pName %>_document"  id="user_document" onchange="populateDocument(this)">
 												<option value="Subscriber photograph">Subscriber photograph</option>											
-											</alepo-core:select>
+											</select>
 										<%}else{ %>
-											<alepo-core:select class="alepo-customtag-element" name="document"  id="document">
+											<select class="alepo-customtag-element required" name="_<%= pName %>_document"  id="user_document">
 												<option value=""><liferay-ui:message key="SELECT"/></option>
-											</alepo-core:select>
+											</select>
 										<%} %>										
-									</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="subscriberIndex">		
-									<alepo-core:td>
-										<label><alepo-core:message key="USERDOCUMENTS_USERID" dependson="subscriberIndex"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
-									  <%if(!isUser360){%>
-										<alepo-core:select class="alepo-customtag-element" name="subscriberIndex"  id="subscriberIndex">										
-											<option value="<%=mainUser.getSubscriberIndex()%>"><%=mainUser.getSubscriberId()%></option>
-											<%
-											if(mbrUserMap!=null){
-												Iterator<String> iter = mbrUserMap.keySet().iterator();
-												while(iter.hasNext()){
-												    String key = iter.next();
-											%>
-												<option value="<%= key%>"><%= mbrUserMap.get(key)%></option>
-											<%	}
-											}
-											%>
-										</alepo-core:select>
-									  <%}else{%>
-										<label id="subscriberIndexlabel" ><%=mainUser.getSubscriberId()%></label>
-									   <%}%>
-									</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="dataFile">		
-								<alepo-core:td>
+									</alepo-core:div>
+							</alepo-core:div>
+							<%if(!isUser360){%>
+							<alepo-core:div class="col-md-6 pb-2" dependson="subscriberIndex">
+								<alepo-core:div class="row">
+							      <label><alepo-core:message key="USERDOCUMENTS_USERID" dependson="subscriberIndex"/></label>
+							   </alepo-core:div>
+							   <alepo-core:div class="row">
+							      <select class="alepo-customtag-element" name="subscriberIndex"  id="subscriberIndex">
+							         <option value="<%=mainUser.getSubscriberIndex()%>"><%=mainUser.getSubscriberId()%></option>
+							         <%
+							            if(mbrUserMap!=null){
+							            	Iterator<String> iter = mbrUserMap.keySet().iterator();
+							            	while(iter.hasNext()){
+							            		String key = iter.next();
+							            %>
+							         <option value="<%= key%>"><%= mbrUserMap.get(key)%></option>
+							         <%	}
+							            }
+							            %>
+							      </select>
+							   </alepo-core:div>
+							</alepo-core:div>
+							<%}else{%>
+							<alepo-core:div class="col-md-6 pt-4" dependson="subscriberIndex">
+							   <alepo-core:div class="row">
+							      <label class="mr-3"><alepo-core:message key="USERDOCUMENTS_USERID" dependson="subscriberIndex"/></label>
+							      <label id="subscriberIndexlabel" ><%=mainUser.getSubscriberId()%></label>
+							   </alepo-core:div>
+							</alepo-core:div>
+							<%}%>
+							<alepo-core:div class="col-md-6 pb-2" dependson="dataFile">		
+								<alepo-core:div class="row">
 									<label><alepo-core:message key="USERDOCUMENTS_FILE" dependson="dataFile"/> <font color="red">*</font></label>
-								</alepo-core:td>
-								<alepo-core:td>
-									 <input type="file" style="width: 200px;" name="<portlet:namespace/>dataFile" class="documentFile required"/>	
-								</alepo-core:td>				
-							</alepo-core:tr> 
-							<alepo-core:tr>			
-								<alepo-core:td colspan="2">
+								</alepo-core:div>
+								<alepo-core:div class="row">
+									 <input type="file" style="display:none;" name="_<%= pName %>_dataFile" id="uploadDocument" class="documentFile required"/>
+									 <button type ="button" class="btn btn-primary documentFile required" onclick="document.getElementById('uploadDocument').click();" name="_<%= pName %>_dataFile"><i class="fa-solid fa-file"></i> Choose File</button>
+              						 <span class="file-name pt-2" id="fileName">No file chosen</span>
+								</alepo-core:div>
+								<alepo-core:div class="row" colspan="2">
 									<%if(uploadPhoto != null){%>
 										<span class="imagefiless"> (Only <%=allowedImageExtensions%> file extensions allowed to upload)</span>
 									<%}else{ %>
@@ -217,18 +238,19 @@
 									<%} %>
 									
 									
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>
-					</alepo-core:td>
-					<alepo-core:td valign="top">
-						<table class="taglib-search-iterator">
-							<alepo-core:tr dependson="verificationStatus">
-									<alepo-core:td>
+								</alepo-core:div>				
+							</alepo-core:div> 
+							
+						</div>
+					</alepo-core:div>
+					<alepo-core:div class="row" valign="top">
+						<div class="taglib-search-iterator row px-4">
+							<alepo-core:div class="col-md-6 pb-2" dependson="verificationStatus">
+									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_VERIFICATIONSTATUS" dependson="verificationStatus"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
-										<alepo-core:select class="alepo-customtag-element" name="verificationStatus"  id="verificationStatus">										
+									</alepo-core:div>
+									<alepo-core:div class="row">
+										<select class="alepo-customtag-element" name="_<%= pName %>_verificationStatus"  id="verificationStatus">
 											<%
 											if(userDocumentsVerificationStatus!=null){
 												Iterator<String> iter = userDocumentsVerificationStatus.keySet().iterator();
@@ -240,29 +262,33 @@
 											<%	} }
 											}
 											%>
-										</alepo-core:select>
-									</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="description">
-								<alepo-core:td>
+										</select>
+									</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="col-md-6 pb-2" dependson="description">
+								<alepo-core:div class="row">
 									<label><alepo-core:message key="USERDOCUMENTS_DESCRIPTION" dependson="description"/></label>
-								</alepo-core:td>
-								<alepo-core:td>	
-									<alepo-core:textarea name="description" id="description" maxchars="250"	class=""></alepo-core:textarea>	
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>					
-					</alepo-core:td>
-			</alepo-core:tr>
-		</table>					
-		<hr/>
-		<br/>
-		<div class="actions">
-			
-			<input class="save-button" type="submit"  value="<liferay-ui:message key="SAVE" />" />		
-			<input class="reset-button" type="reset" onclick="removeLabels()" value="<liferay-ui:message key="RESET" />">			
-			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">
+								</alepo-core:div>
+								<alepo-core:div class="row">	
+									<textarea name="_<%= pName %>_description" id="description" maxchars="250"	class=""></textarea>
+								</alepo-core:div>
+							</alepo-core:div>
+						</div>					
+					</alepo-core:div>
+				</alepo-core:div>
+			</div>
+		</div>
+		<div class='actions alepo-card-footer p-3 mx-2'>
+			<button class="save-button" type="submit">
+				<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="SAVE" />
+			</button>	
+			<button class="reset-button" type="reset" onclick="removeLabels()">
+				<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+			</button>
+			<button class="cancel-button" type="button" onclick="Liferay.Popup.close(this);">
+				<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+			</button>
 			
 		</div>
-</form>
-</fieldset>
+	</form>
+</div>

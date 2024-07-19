@@ -1,20 +1,17 @@
 <%@ include file="../init.jsp"%>
 
-
-
-
-
 <script type="text/javascript">
 
-
-
-	
-	
 	var billTestTargetMap = new Map();
 	<%
 	
-	actionURL.setParameter("mvcPath", "/ase/billtesttarget_import");
-	actionURL.setParameter("CMD", "importUserList");
+	Log logger = LogFactoryUtil.getLog("importtargetlist_form_jsp");
+	
+	String pNameImportTarget = "importutility_WAR_importexport"; 
+    long plidValImportTarget=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pNameImportTarget);
+	PortletURL importTargetURL = PortletURLFactoryUtil.create(request, pNameImportTarget, plidValImportTarget, PortletRequest.ACTION_PHASE);
+	importTargetURL.setParameter("CMD", "importUserList");
+	
 	List<BillTestTarget> billTestTargetList = null;
 	
 	try {
@@ -24,132 +21,106 @@
 		
 			billTestTargetMap.set("<%=billTestTarget.getBillTestTargetName()%>",
 			"<%=billTestTarget.getBillTestTargetDescription()%>");
-			//alert("qwerty");
 			
 		<%}
 		
 	} catch (SystemException e) {
-		// TODO Auto-generated catch block
-		e.printStackTrace();
-	}
+		logger.error("Error occurred: "+e.getMessage());
+	}	
  %>
-	//alert(billTestTargetMap.keys);
-	var dataList = document.getElementById("testTargetNameList");
-	var keys = new String(billTestTargetMap.keys);
-	var names = keys.split(",");
-	names.forEach(function(item){
-		//alert(item);
-		var option = document.createElement('option');
-		option.value = item;
-		dataList.appendChild(option);
-	});
+	
 
 
+jQuery(document).ready(function() {
+	makeAjaxSubmit('alepo-usersimport-form', true,true);
+	
+	for (var key of billTestTargetMap.keys()) {
+	    var option = $("<option>");
+		option.val(key);
+		$("#testTargetNameList").append(option);
+	}
+});
 
 function submitForm(){
-	
-	var actionURL = '${actionURL}';
-	var append = 'true';
-	if(document.getElementById("append").checked){
-		append = 'false';
-	}
-	//alert(append);
-	document.getElementById("append").value = append;
-	jQuery(document).ready(function() {
-   	makeAjaxSubmit('alepo-usersimport-form', true,true);
-   });
+	if ($('#appendCheck').prop('checked')) {
+		$('#append').val('false');
+    } 
 }
 
-
-
-
 function showImportOptions(){
-	console.log(billTestTargetMap);
-	var key = document.getElementById("testTargetName").value;
-	if(billTestTargetMap.contains(key)){
-		document.getElementById("description").value = billTestTargetMap.get(key);
-		document.getElementById("importOptions").style.display = 'table-row';
-	}
-	else{
-		document.getElementById("description").value = '';
-		document.getElementById("importOptions").style.display = 'none';
+	var key = $("#testTargetName").val();
+	if (billTestTargetMap.has(key)) {
+		$("#description").val(billTestTargetMap.get(key));
+		$('#importOptions').css('display', '');
+	} else {
+		$("#description").val('');
+		$('#importOptions').css('display', 'none');
 	}
 }
 function onSuccessExecute(data){
-		$('#alepo-usersimport-form').find('#cancel-button').click();	
 		<%session.setAttribute("success", "true");%>
-		$(location).attr('href', '/group/admin/test-bill-view')
-		
-		
-	}
-
+		parent.window.$('#backUrl').click();
+}
 </script>
+
 <div class="uploadContentsDiv">
-	<form id="alepo-usersimport-form" class="crudform"
-		enctype="multipart/form-data" action="<%=actionURL %>" method="POST"
-		onLoad="onLoad()">
-		<fieldset>
-
-			<div class="flipbox">
-				<table class="taglib-search-iterator" width="90%">
-					<col width="80">
-					<col width="80">
-					<tr>
-						<td><label><alepo-core:message key="TEST_TARGET" /><font
-								color="red">*</font> </label></td>
-						<td><input type="text" list="testTargetNameList"
-							id="testTargetName" name="testTargetName"
-							onchange="showImportOptions()" class="required"> <datalist
-								id="testTargetNameList">
-
-							</datalist> </input></td>
-					</tr>
-					<tr>
-						<td><label> <liferay-ui:message key="DATA_FILE" /> <font
-								color="red">*</font> (Only *.txt file)
-						</label></td>
-						<td><input type="file" name="<portlet:namespace/>dataFile"
-							class="required" accept="txt" style="width: 200px"></td>
-					</tr>
-					<tr>
-						<td><label><liferay-ui:message key="Description" /><font
-								color="red">*</font></label></td>
-						<td><textarea name="<portlet:namespace/>description"
-								id="description" class="required" maxchars="750"></textarea></td>
-					</tr>
-					<tr id="importOptions" style="display: none">
-						<td><label><input type="checkbox" id="append"
-								name="append"></label></td>
-						<td><label style="text-align: left"><alepo-core:message
-									key="OVERWRITE" /><label>
-									<td>
-					</tr>
-
-					<tr class="uploadProgressDiv" style="display: none">
-						<td><label> <liferay-ui:message
-									key="FILE_UPLOAD_STATUS" /></label></td>
-						<td>
-							<div class="progress">
-								<div class="bar"></div>
-								<div class="percent">0%</div>
-							</div>
-							<div id="status"></div>
-							<div style="clear: both"></div>
-						</td>
-					</tr>
-				</table>
-				<br />
-				<hr />
-				<br />
-				<div class="actions">
-					<alepo-core:submit id="save-button" class="save-button"
-						value="Save" languageKey="SAVE" onClick="submitForm();" />
-					<input type="reset" class="reset-button" id="reset-button"
-						value="<liferay-ui:message key="RESET"/>" />
-					<alepo-core:button id="cancel-button" languageKey="Cancel"
-						dependson="cancel" onclick="Liferay.Popup.close(this);" />
-				</div>
-			</div>
-		</fieldset>
-	</form>
+	<div class="container-fluid">
+   		<form id="alepo-usersimport-form" class="crudform card" enctype="multipart/form-data" action="<%=importTargetURL %>" method="POST" onLoad="onLoad()">
+      		<alepo-core:div class="row px-4 pt-2">
+         		<alepo-core:div class="col-md-6 pb-2" >
+            		<alepo-core:div class="row">
+               			<label><alepo-core:message key="TEST_TARGET" /><font color="red">*</font> </label>
+            		</alepo-core:div>
+            		<alepo-core:div class="row">
+               			<input type="text" list="testTargetNameList" id="testTargetName" name="testTargetName" 
+               			onchange="showImportOptions()" class="required"></input> <datalist id="testTargetNameList"></datalist> 
+            		</alepo-core:div>
+         		</alepo-core:div>
+         		<alepo-core:div class="col-md-6 pb-2" >
+           			 <alepo-core:div class="row">
+           			 	<div class="col-3 pl-0">
+           			 		<label> <liferay-ui:message key="DATA_FILE" /> <font color="red">*</font> <br> (Only *.txt file)</label>
+           			 	</div>
+              		 	<div class="col-9 pt-2">
+              		 		<input type="file" name="dataFile" class="required" accept="text/plain">
+              		 	</div>
+            		</alepo-core:div>
+         		</alepo-core:div>
+         		<alepo-core:div class="col-md-6 pb-2" >
+            		<alepo-core:div class="row">
+              			<label><liferay-ui:message key="Description" /><font color="red">*</font></label>
+            		</alepo-core:div>
+           			 <alepo-core:div class="row">
+               			<textarea name="description" id="description" class="required" maxchars="750"></textarea>
+            		</alepo-core:div>
+         		</alepo-core:div>
+         		<alepo-core:div class="col-md-6 pb-2" id="importOptions" style="display: none">
+            		<alepo-core:div class="row">
+              			<alepo-core:check id="appendCheck" name="appendCheck" checked="false" />
+              			<input type="hidden" id="append" name="append" value="true">
+              			<label><alepo-core:message key="OVERWRITE" /></label>
+            		</alepo-core:div>
+         		</alepo-core:div>
+         		<alepo-core:div class="col-md-6 pb-2 uploadProgressDiv" style="display: none">
+            		<alepo-core:div class="row">
+              			<label> <liferay-ui:message key="FILE_UPLOAD_STATUS" /></label>
+            		</alepo-core:div>
+           			 <alepo-core:div class="row">
+               			<div class="progress">
+							<div class="bar"></div>
+							<div class="percent">0%</div>
+						</div>
+						<div id="status"></div>
+						<div style="clear: both"></div>
+            		</alepo-core:div>
+         		</alepo-core:div>
+      		</alepo-core:div>
+      		<div class="actions alepo-card-footer p-3 mx-2"> 
+				<alepo-core:submit id="save-button" class="save-button" value="Save" iconClass="fa-solid fa-floppy-disk btn-icon" languageKey="SAVE" onClick="submitForm();" />
+				<button type="reset" class="reset-button" id="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+				</button>
+				<alepo-core:button id="cancel-button" languageKey="Cancel" iconClass="fa-solid fa-xmark btn-outline-icon"  dependson="cancel" onclick="Liferay.Popup.close(this);" />
+      		</div>
+   		</form>
+	</div>
 </div>

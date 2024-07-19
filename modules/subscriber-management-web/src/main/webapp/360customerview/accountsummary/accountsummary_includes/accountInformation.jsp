@@ -33,33 +33,33 @@
 	String planIndex = SubscriberLocalServiceUtil.getSubscriber(new Long(recId)).getProductIndex();
 	
 	PortletURL openPageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	openPageURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+	openPageURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	openPageURL.setParameter("recId", recId);	
 	openPageURL.setParameter("userId", strUserId);
-	openPageURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	openPageURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL refillByPhysicalVoucherURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	refillByPhysicalVoucherURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+	refillByPhysicalVoucherURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	refillByPhysicalVoucherURL.setParameter("subscriberIndex", recId);	
 	refillByPhysicalVoucherURL.setParameter("subscriberId", strUserId);
 	refillByPhysicalVoucherURL.setParameter("CMD", "physicalVoucherRefill");
-	refillByPhysicalVoucherURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	refillByPhysicalVoucherURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL vocuherRefillByOfferURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	vocuherRefillByOfferURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+	vocuherRefillByOfferURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	vocuherRefillByOfferURL.setParameter("subscriberIndex", recId);
 	vocuherRefillByOfferURL.setParameter("planIndex", Long.parseLong(planIndex));	
 	vocuherRefillByOfferURL.setParameter("subscriberId", strUserId);
 	vocuherRefillByOfferURL.setParameter("CMD", "voucherRefillByOffer");
-	vocuherRefillByOfferURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	vocuherRefillByOfferURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL refillByDynamicBalanceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	refillByDynamicBalanceURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+	refillByDynamicBalanceURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	refillByDynamicBalanceURL.setParameter("subscriberIndex", recId);
 	refillByDynamicBalanceURL.setParameter("planIndex", Long.parseLong(planIndex));	
 	refillByDynamicBalanceURL.setParameter("subscriberId", strUserId);
 	refillByDynamicBalanceURL.setParameter("CMD", "refillByDynamicBalance");
-	refillByDynamicBalanceURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	refillByDynamicBalanceURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	long accountIndex = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId)).getBillingPolicyIndex(); 
 	boolean prePaySuspension = BillingPolicyLocalServiceUtil.getBillingPolicy(accountIndex).getIsPrepaid();			 
@@ -71,20 +71,20 @@
 	isActive = quickSubscriberObj.hasFreezePolicy();	
 
 	PortletURL blockUnBlockSubscriber = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	blockUnBlockSubscriber.setParameter("mvcPath","/ase/openPageOn360Action");
+	blockUnBlockSubscriber.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	blockUnBlockSubscriber.setParameter("CMD","blockUnBlockUserForm"); 
 	blockUnBlockSubscriber.setParameter("recId",strUserId);
 	blockUnBlockSubscriber.setParameter("userIndex",recId);
 	blockUnBlockSubscriber.setParameter("mode","replace");
-	blockUnBlockSubscriber.setWindowState(LiferayWindowState.EXCLUSIVE);
+	blockUnBlockSubscriber.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL freezeUnFreezeSubscriber = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	freezeUnFreezeSubscriber.setParameter("mvcPath", "/ase/openPageOn360Action");
+	freezeUnFreezeSubscriber.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	freezeUnFreezeSubscriber.setParameter("CMD", "freezeUnFreezeURLForm"); 
 	freezeUnFreezeSubscriber.setParameter("recId", strUserId);
 	freezeUnFreezeSubscriber.setParameter("userIndex", recId);
 	freezeUnFreezeSubscriber.setParameter("mode", "replace");
-	freezeUnFreezeSubscriber.setWindowState(LiferayWindowState.EXCLUSIVE);
+	freezeUnFreezeSubscriber.setWindowState(LiferayWindowState.POP_UP);
 
 	String parentSubscriberId = "";
 	long parentSubscriberIndex = 0;
@@ -146,10 +146,10 @@
 	
 	function getURL(userId, userIndex){
 		<%
-			String pName = "customerview_WAR_subscribermanagement5231";
+			String pName = "customerview_WAR_subscribermanagement";
 			PortletURL pURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 			pURL.setWindowState(WindowState.NORMAL);
-			pURL.setParameter("mvcPath", "/ase/customerview_action");
+			pURL.setParameter("mvcPath", "/360customerview/view.jsp");
 			pURL.setParameter("CMD", "view");
 			%>
 			var url = '<%=pURL%>'+ '&userIndex=' +  userIndex + '&_' + '<%=pName%>' + '_recId=' + userIndex + '&userId=' + userId ;
@@ -192,13 +192,13 @@
 		<alepo-core:tr>
 			<alepo-core:td><label><liferay-ui:message key="PASSWORD"/></label>	</alepo-core:td>
 			<alepo-core:td>
-				<a href="javascript: void(0);" class="password" onClick="modalPopup('<liferay-ui:message key="PASSWORD" />','<%=openPageURL + "&CMD=viewPassword"%>');"><liferay-ui:message key="VIEW" /></a>
+				<a href="javascript: void(0);" class="password" onClick="modalPopup('<liferay-ui:message key="PASSWORD" />', '<%=openPageURL + "&CMD=viewPassword"%>');"><liferay-ui:message key="VIEW" /></a>
 				<%if(currentState != SubscriberState.FINALIZED){%>/
-						<a href="javascript: void(0);" class="changePassword" onClick="modalPopup('<liferay-ui:message key="CHANGE" />','<%=openPageURL + "&CMD=changePassword"%>' );"><liferay-ui:message key="CHANGE_PASSWORD" /></a>/
+						<a href="javascript: void(0);" class="changePassword" onClick="modalPopup('<liferay-ui:message key="CHANGE" />', '<%=openPageURL + "&CMD=changePassword"%>');"><liferay-ui:message key="CHANGE_PASSWORD" /></a>/
 					<%if(GetterUtil.getInteger(EncoderAlgoIntf.MD5_ALGO)==subscriber.getPasswordEncryptionMethod()){%>
-						<a href="javascript: void(0);" class="resetPassword" onClick="modalPopup('<liferay-ui:message key="RESET_PASSWORD" />','<%=openPageURL + "&CMD=smspassword"%>');"><liferay-ui:message key="RESET" /></a>/
+						<a href="javascript: void(0);" class="resetPassword" onClick="modalPopup('<liferay-ui:message key="RESET_PASSWORD" />', '<%=openPageURL + "&CMD=smspassword"%>');"><liferay-ui:message key="RESET" /></a>/
 					<%}else{ %>
-						<a href="javascript: void(0);" class="sendSms" onClick="modalPopup('<liferay-ui:message key="SEND_SMS" />','<%=openPageURL + "&CMD=smspassword"%>');"><liferay-ui:message key="SEND_SMS_PASSWORD" /></a>
+						<a href="javascript: void(0);" class="sendSms" onClick="modalPopup('<liferay-ui:message key="SEND_SMS" />', '<%=openPageURL + "&CMD=smspassword"%>');"><liferay-ui:message key="SEND_SMS_PASSWORD" /></a>
 					<%} %>
 				<%} %>
 			</alepo-core:td>
@@ -247,9 +247,9 @@
 		<alepo-core:tr>
 			 <alepo-core:td><label><liferay-ui:message key="REFILL_ACCOUNT" /></label></alepo-core:td>
 			  <alepo-core:td class="link">
-				  <a href="javascript: void(0);" onClick="modalPopup('<liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" />','<%=refillByPhysicalVoucherURL%>');"><liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" /></a>/
-				  <a href="javascript: void(0);" onClick="modalPopup('<liferay-ui:message key="REFILL_BY_OFFER" />','<%=vocuherRefillByOfferURL%>');"><liferay-ui:message key="REFILL_BY_OFFER" /></a>
-				<!--  <a href="javascript: void(0);" onClick="modalPopup('<liferay-ui:message key="REFILL_DYNAMIC_BALANCE" />','<%=refillByDynamicBalanceURL%>');"><liferay-ui:message key="REFILL_DYNAMIC_BALANCE" /></a> -->
+				  <a href="javascript: void(0);" onClick="modalPopup('<liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" />', '<%=refillByPhysicalVoucherURL%>');"><liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" /></a>/
+				  <a href="javascript: void(0);" onClick="modalPopup('<liferay-ui:message key="REFILL_BY_OFFER" />', '<%=vocuherRefillByOfferURL%>');"><liferay-ui:message key="REFILL_BY_OFFER" /></a>
+				<!--  <a href="javascript: void(0);" onClick="modalPopup('<liferay-ui:message key="REFILL_DYNAMIC_BALANCE" />', '<%=refillByDynamicBalanceURL%>');"><liferay-ui:message key="REFILL_DYNAMIC_BALANCE" /></a> -->
 			  </alepo-core:td>			  
 		</alepo-core:tr>
 		<%} %>
@@ -267,8 +267,8 @@
 		      <label><liferay-ui:message key="ADJUST_VALIDITY" /></label>
 		   </alepo-core:td>
 		    <alepo-core:td>
-		        <a href="javascript: void(0);"  id="extendValidity" onClick="modalPopup('<liferay-ui:message key="ADJUST_VALIDITY" />','<%=openPageURL + "&CMD=extendValidity"%>');"  ><liferay-ui:message key="ADJUST_VALIDITY" /></a>/
-		        <a href="javascript: void(0);"  id="statement" onClick="modalPopup('<liferay-ui:message key="VIEWMANUALEXPIRATION" />','<%=openPageURL + "&CMD=satement"%>');"  ><liferay-ui:message key="VIEWMANUALEXPIRATION" /></a>
+		        <a href="javascript: void(0);"  id="extendValidity" onClick="modalPopup('<liferay-ui:message key="ADJUST_VALIDITY" />', '<%=openPageURL + "&CMD=extendValidity"%>');"  ><liferay-ui:message key="ADJUST_VALIDITY" /></a>/
+		        <a href="javascript: void(0);"  id="statement" onClick="modalPopup('<liferay-ui:message key="VIEWMANUALEXPIRATION" />', '<%=openPageURL + "&CMD=satement"%>');"  ><liferay-ui:message key="VIEWMANUALEXPIRATION" /></a>
 		    </alepo-core:td>
 		</alepo-core:tr>
 	  <%}%>
@@ -277,16 +277,16 @@
 			<td></td>
 			<alepo-core:td class="link">		 
 		 	<%	if(subscriber.getSuspendDate() == null && (!prePaySuspension)) { %>
-					<a href="javascript: void(0);" onClick="modalPopup('<liferay-ui:message key="MANUAL_RENEW" />','<%=openPageURL + "&CMD=manualrenew&autoRenew=1"%>');"><liferay-ui:message key="MANUAL_RENEW" /></a>/
+					<a href="javascript: void(0);" onClick="modalPopup('<liferay-ui:message key="MANUAL_RENEW" />', '<%=openPageURL + "&CMD=manualrenew&autoRenew=1"%>');"><liferay-ui:message key="MANUAL_RENEW" /></a>/
 			<% 	} %>	
 			<%  if(!prePaySuspension){ %>
 			
 				<liferay-ui:message key="FINALISE_USER" />
 				(
-					<a href="javascript: void(0);"  id="finalizeUser" class="finalize" onClick="modalPopup('<liferay-ui:message key="FINALISE_USER" />','<%=openPageURL + "&CMD=finalizeUser"%>');"><liferay-ui:message key="NOW" /></a>
+					<a href="javascript: void(0);"  id="finalizeUser" class="finalize" onClick="modalPopup('<liferay-ui:message key="FINALISE_USER" />', '<%=openPageURL + "&CMD=finalizeUser"%>');"><liferay-ui:message key="NOW" /></a>
 				<%if(currentState !=SubscriberState.EXPIRED  && currentState != SubscriberState.BLOCKED && currentState != SubscriberState.UNAPPROVED && currentState != SubscriberState.INACTIVE){%>
 					/
-		  	 	<a href="javascript: void(0);"  id="finalizeUserEndOfPeriod" onClick="modalPopup('<liferay-ui:message key="FINALISE_USER" />','<%=openPageURL + "&CMD=finalizeUser&endPeriod=true"%>');"  ><liferay-ui:message key="END_OF_PERIOD" /></a>
+		  	 	<a href="javascript: void(0);"  id="finalizeUserEndOfPeriod" onClick="modalPopup('<liferay-ui:message key="FINALISE_USER" />', '<%=openPageURL + "&CMD=finalizeUser&endPeriod=true"%>');"  ><liferay-ui:message key="END_OF_PERIOD" /></a>
 				 <%} %>	
 				 )
 		<%}%>
@@ -421,7 +421,7 @@
 			<alepo-core:tr>
 				<alepo-core:td >&nbsp;</alepo-core:td>
 				<alepo-core:td>
-					 <a href="javascript: void(0);" class="editAccountType" onClick="modalPopup('<liferay-ui:message key="UPDATE_USER_ACCOUNT_TYPE" />','<%=openPageURL + "&CMD=accountTypeEdit"%>');" ><liferay-ui:message key="UPDATE_USER_ACCOUNT_TYPE"/></a> 
+					 <a href="javascript: void(0);" class="editAccountType" onClick="modalPopup('<liferay-ui:message key="UPDATE_USER_ACCOUNT_TYPE" />', '<%=openPageURL + "&CMD=accountTypeEdit"%>');" ><liferay-ui:message key="UPDATE_USER_ACCOUNT_TYPE"/></a> 
 				</alepo-core:td>
 			</alepo-core:tr>
 			<alepo-core:tr>

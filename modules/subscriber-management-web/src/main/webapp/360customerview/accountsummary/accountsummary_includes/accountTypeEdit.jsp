@@ -1,13 +1,6 @@
-
 <%@ include file="../../../init.jsp"%>
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
 
-
-
-
-
-
-
-<script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js?t=' + <%=request.getSession().getCreationTime()%> + '">
 </script>
 <%
     String recId = (String) request.getParameter("recId");
@@ -15,11 +8,10 @@
     Subscriber users = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
     PortletURL accountInforUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     accountInforUpdateURL.setParameter("subscriberIndex", recId);
-    accountInforUpdateURL.setParameter("mvcPath", "/ase/customerview_action");
+    accountInforUpdateURL.setParameter("mvcPath", "/360customerview/view.jsp");
     accountInforUpdateURL.setParameter("CMD", "updateAccountType");
     accountInforUpdateURL.setParameter("ENTITY", SubscriberDetail.class.getName());
-%>
-<%
+
     boolean userActive = false;
 	String customerHierarchyControlValue = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc","CustomerHierarchyControl");
 	SubscriberDetail userDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(new Long(recId));
@@ -35,18 +27,14 @@
 	    	oldAccountType="individual";
 	    }else{
 	    	oldAccountType="child";
-	    	parentSubscriber = SubscriberLocalServiceUtil.getSubscriber(new Long(userDetails.getMbrUserIndex()));
+			parentSubscriber = SubscriberLocalServiceUtil.getSubscriber(new Long(userDetails.getMbrUserIndex()));
 			SubscriberDetail parentSubscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(new Long(userDetails.getMbrUserIndex()));
 			parentSubscriberPaymentResponsible = String.valueOf(parentSubscriberDetail.getPaymentResponsible());
 			logger.info("parentSubscriberIndex ="+ parentSubscriber.getSubscriberIndex() +" parentSubscriberId ="+ parentSubscriber.getSubscriberId());
 	    }
 	}
-    DynamicQuery query = DynamicQueryFactoryUtil
-    .forClass(SubscriberDetail.class)
-    .add(PropertyFactoryUtil.forName("mbrUserIndex").eq(userDetails.getUserIndex().intValue()));
+    DynamicQuery query = SubscriberDetailLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("mbrUserIndex").eq((int)userDetails.getUserIndex()));
 	List<Object> childUserList=SubscriberDetailLocalServiceUtil.dynamicQuery(query);
-	logger.info(""+userDetails.getMbrUserIndex());
-	logger.info(""+childUserList.size());
 	if(userDetails.isIsMbr() && childUserList.size()>0){
 	    parentHasChild=true;
 	}
@@ -63,16 +51,27 @@
 
 <script type="text/javascript">
 jQuery(document).ready(function() {
+	<%if(parentHasChild){%>
+    	$('#updateAccountTypeTable').remove();
+    	$('.update-button').remove();
+		$("#accountTypeEdit-fm").find('legend').after('<span style="color:red;"><liferay-ui:message key="CANNOT_CHANGE_ACCOUNT_TYPE"/></span><br><br>');
+    <%}%>
+	
+	<%if(isParent){%>
+		$("#accountTypeEdit-fm").find('legend').after('<span style="color:red;"><liferay-ui:message key="REMOVE_CHILD_UNDER_ACCOUNT"/></span><br><br>');
+		$("#is_ind").attr('disabled', 'disabled');
+    <%}%>
+    
 	if ($('#paymentResponsible').val() == "true") {
-		$("#payRes").attr('checked', 'checked');
+		$("#payRes").prop('checked', 'checked');
 		if(<%=customerHierarchyControlValue%> == "1" && <%=parentSubscriberPaymentResponsible%> == "0") {
-			$("#payRes").attr('disabled', true);
+			$("#payRes").prop('disabled', true);
 		}
 	}
 	hideMbrUserContainer();
 	makeAjaxSubmit('accountTypeEdit-fm', false, true);
 	$('#payRes').change(function(){
-     if($("#payRes").attr('checked')){
+     if($("#payRes").prop('checked')){
           $('[name="paymentResponsible"]').val('true');
      }else{
           $('[name="paymentResponsible"]').val('false');
@@ -80,12 +79,16 @@ jQuery(document).ready(function() {
 	});
 });
 function onSuccessExecute(data){
-	 $('#reload-account-summary').click();
+	 parent.$('#reload-account-summary').click();
 	 $('.update-button').remove();
 }
-function hideMbrUserContainer()
-	{
-		hideView();		
+function setNameAndIndexValue(index,name){
+	jQuery('#index').val(index);
+	jQuery('#name').val(name);
+}
+function hideMbrUserContainer(){
+	//$('#mbrUserContainer').hide();
+	hideView();		
 		if ($('#is_ind').is(':checked'))
 		{
 			$('#index').val('');
@@ -100,152 +103,127 @@ function hideMbrUserContainer()
 			$('#index').val('<%=parentSubscriber.getSubscriberIndex()%>');
 			$('#name').val('<%=parentSubscriber.getSubscriberId()%>');
 			<%}%>
-			$("#name").attr("required", "true");
+			$("#name").prop("required", "true");
 		}
-	}
-	function hideOnlyMbrUserContainer() {
-		$('#mbrUserContainer').show();
-		$('#index').val('');
-		$('#name').val('');
-		$('#parentBlock').hide();
-		$('#paymentResponsibleBlock').show();
-		$("#payRes").attr('disabled', 'disabled');
-		$("#payRes").attr('readonly', 'readonly');
-		$("#payRes").attr('checked', 'checked');
-		$('[name="paymentResponsible"]').val('true');
-		$('#name').prop('required', false);
-	}
-	function showMbrUserContainer() {
-		$('#mbrUserContainer').show();
-		$('#parentBlock').show();
-		$("#payRes").attr('disabled', '');
-		$("#payRes").attr('readonly', '');
-		$("#payRes").attr('checked', '');
-		$('[name="paymentResponsible"]').val('false');
-		$("#name").attr("required", "true");
-		<%if(parentSubscriber != null)
-		{%>
-		$('#index').val('<%=parentSubscriber.getSubscriberIndex()%>');
-		$('#name').val('<%=parentSubscriber.getSubscriberId()%>');
-		<% if(userDetails.getPaymentResponsible()){%>
+}
+function hideOnlyMbrUserContainer() {
+	$('#mbrUserContainer').show();
+	$('#index').val('');
+	$('#name').val('');
+	$('#parentBlock').hide();
+	$('#paymentResponsibleBlock').show();
+	$("#payRes").prop('disabled', 'disabled');
+	$("#payRes").prop('readonly', 'readonly');
+	$("#payRes").prop('checked', 'checked');
+	$('[name="paymentResponsible"]').val('true');
+	$("#name").removeAttr('required');
+}
+function showMbrUserContainer(){
+	$('#mbrUserContainer').show();
+	$('#parentBlock').show();
+	$("#payRes").prop('disabled', '');
+	$("#payRes").prop('readonly', '');
+	$("#payRes").prop('checked', '');
+	$('[name="paymentResponsible"]').val('false');
+	$("#name").prop("required", "true");
+	<%if(parentSubscriber != null)
+	{%>
+	$('#index').val('<%=parentSubscriber.getSubscriberIndex()%>');
+	$('#name').val('<%=parentSubscriber.getSubscriberId()%>');
+	<% if(userDetails.getPaymentResponsible()){%>
 			$('[name="paymentResponsible"]').val('true');
-			$("#payRes").attr('checked', 'checked');
+			$("#payRes").prop('checked', 'checked');
 		<%}else{%>
 			$('[name="paymentResponsible"]').val('false');
-			$("#payRes").attr('checked', '');
+			$("#payRes").prop('checked', '');
 		<%}%>
-		<%}%>
-	}
-	function hideView() {
-		if ($('#is_not_mbr').is(':checked')) {
-			$('#mbrUserContainer').show();
-		} else {
-			$('#mbrUserContainer').hide();
-		}
-		$('#paymentResponsibleBlock').show();
-	}
-	<%if(parentHasChild){
-    %>
-    $('#updateAccountTypeTable').remove();
-    $('.update-button').remove();
-    $("#accountTypeEdit-fm").find('legend').after('<span style="color:red;">Parent account has active child hence can not change account type!</span><br><br>');
-    <%}%>
-	
-	<%if(isParent){
-    %>
-    $("#accountTypeEdit-fm").find('legend').after('<span style="color:red;">Please remove child under this account to switch to individual account</span><br><br>');
-	$("#is_ind").attr('disabled', 'disabled');
-    <%}%>
+	<%}%>
+}
+function hideView() { 
+	if ($('#is_not_mbr').is(':checked')) {
+        $('#mbrUserContainer').show();
+    } else {
+        $('#mbrUserContainer').hide();
+    }
+	$('#paymentResponsibleBlock').show();
+}
 	
 function formValidation(){
   var idxchild=<%=userDetails.getUserIndex()%>
   var idxparent=$('#index').val();
   if(idxchild==idxparent){
-      document. getElementById("errorMsg").innerHTML = "<p style='color: red; font-size: 0.500em;'>A Child can not be parent of itself please select another parent !</p>";
-	  document. getElementById("BUTTON_ID"). disabled = true;
-	  $('#BUTTON_ID').hide();
+      showErrorAlert('', '<liferay-ui:message key="CHILD_CANNOT_BE_PARENT_OF_ITSELF"/>');
+	  document.getElementById("updateAccountType").disabled = true;
+	  $('#updateAccountType').hide();
   } 
 }
 	
 function activateSubmitButton(){
-     document. getElementById("errorMsg").innerHTML="";
-	 document. getElementById("BUTTON_ID"). disabled = false;
-	 $('#BUTTON_ID').show();
+	 document.getElementById("updateAccountType").disabled = false;
+	 $('#updateAccountType').show();
 }	
 </script>
-<form id="accountTypeEdit-fm" action="<%=accountInforUpdateURL%>" method="POST">
-	<fieldset>
-		<legend id="errorMsg"></legend>
-			<table id="updateAccountTypeTable">
-					<alepo-core:tr>
-						<alepo-core:td colspan="2">
-							<%
-							    if (request.getAttribute("mbrParentIndex") == null)
-							    {
-							%>
-								<input type="radio" id="is_ind" name="<portlet:namespace/>isMBR" value="false"  
-									onclick="hideMbrUserContainer();" <% if(!userDetails.isIsMbr() && (userDetails.getMbrUserIndex()==0)){%>checked="checked"<%}%>/>
-								<liferay-ui:message key="INDIVIDUAL_ACCOUNT"/>
-								<input type="radio" id="is_mbr" name="<portlet:namespace/>isMBR" value="true" 
-									onclick="hideOnlyMbrUserContainer();" <%if(userDetails.isIsMbr()){%>checked="checked"<%} %> <%if(childToParentFlag){%>disabled="disabled"<%} %>/>
-								<liferay-ui:message key="ROOT_ACCOUNT"/>
-								<input type="radio" id="is_not_mbr" <%if(userDetails.isIsMbr()){%>disabled="disabled"<%}%>
-									name="<portlet:namespace/>isMBR" value="false"																		
-									onclick="showMbrUserContainer();" <% if(!userDetails.isIsMbr() && (userDetails.getMbrUserIndex()!=0)){%>checked="checked"<%}%>/>
-								<liferay-ui:message key="CHILD_ACCOUNT" />
-							<%
-							    }
-							%>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr>
-						<alepo-core:td colspan="2" id="mbrUserContainer">
-								<div id="parentBlock">
-									<b for="mbrUserIndex">
-											<liferay-ui:message key="PARENT_ACCOUNT" /></b>
-										<input type="hidden" name="mbrUserIndex" id="index"
-											value="<%=""%>">
-										<input type="text" name="mbrUserName" readonly="readonly" id="name" value="<%=""%>">
-										<%
-											if (request.getAttribute("mbrParentIndex") == null)
-											{
-										%>
-										<portlet:renderURL var="mbrSearchUrl"
-											windowState="<%= LiferayWindowState.POP_UP.toString() %>">
-											<portlet:param name="mvcPath"
-												value="/ase/openPageOn360Action" />
-											<portlet:param name="CMD" value="user_popup" />
-										</portlet:renderURL>
 
-										<input  type="button" name="search" id="search-button" 
-											onclick="activateSubmitButton(); var acWindow = modalPopup('Parent User','<%=mbrSearchUrl%>'); acWindow.focus();">
-								</div>
-								<div id="paymentResponsibleBlock" style="display:none">
-									<br>
-									<input type="checkbox" id="payRes"/>&nbsp;
-									<b><liferay-ui:message key="PAYMENT_RESPONSIBLE" /></b>
-									<input type="hidden" id="paymentResponsible"  name="paymentResponsible" <% if(userDetails.getPaymentResponsible()){%>value="true"<%}else{%>value="false"<%}%>/> 
-								</div>	
-								<%
-								    }
-								%>
-						
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr>
-						<alepo-core:td>
-							<b><liferay-ui:message key="Comments" /></b><font color="red">*</font>
-						<br>
-							<textarea name="<portlet:namespace/>operationComment" style="width: 281px;" class="required" maxlength="750"></textarea>
-						</alepo-core:td>
-					</alepo-core:tr>
-				</table>
-		<br/>
-		<hr/>
-		<br/>
-		<div class="actions">
-		<input type="submit" class="update-button" id="BUTTON_ID" value="<liferay-ui:message key="UPDATE"/>" onclick="formValidation()">
-			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
-		</div>
-	</fieldset>
-</form>
+<alepo-core:div class="container-fluid">
+   <form id="accountTypeEdit-fm" action="<%=accountInforUpdateURL%>" method="POST">
+   <legend id="errorMsg"></legend>
+      <alepo-core:div class="row px-4" id="updateAccountTypeTable">
+         <alepo-core:div class="col-md-12 pb-4 pt-2 px-0">
+            <div class="row">
+            <%if (request.getAttribute("mbrParentIndex") == null){%>
+            <div class="col-4 d-flex">
+               <input type="radio" class="mr-2" id="is_ind" name="<portlet:namespace/>isMBR" value="false"  
+                  onclick="hideMbrUserContainer();" <% if(!userDetails.isIsMbr() && (userDetails.getMbrUserIndex()==0)){%>checked="checked"<%}%>/><liferay-ui:message key="INDIVIDUAL_ACCOUNT"/>
+            </div>
+            <div class="col-4 d-flex">
+               <input type="radio" class="mr-2" id="is_mbr" name="<portlet:namespace/>isMBR" value="true" 
+                  onclick="hideOnlyMbrUserContainer();" <%if(userDetails.isIsMbr()){%>checked="checked"<%} %> <%if(childToParentFlag){%>disabled="disabled"<%} %>/><liferay-ui:message key="ROOT_ACCOUNT"/>
+            </div>
+            <div class="col-4 d-flex">
+               <input type="radio" class="mr-2" id="is_not_mbr" <%if(userDetails.isIsMbr()){%>disabled="disabled"<%}%>
+                  name="<portlet:namespace/>isMBR" value="false"																		
+                  onclick="showMbrUserContainer();" <% if(!userDetails.isIsMbr() && (userDetails.getMbrUserIndex()!=0)){%>checked="checked"<%}%>/><liferay-ui:message key="CHILD_ACCOUNT" />
+            </div>
+               <%}%>
+            </div>
+         </alepo-core:div>
+         <alepo-core:div class="col-md-12 pb-4" id="mbrUserContainer">
+            <div class="row" id="parentBlock">
+               <b class="pt-2" for="mbrUserIndex"><liferay-ui:message key="PARENT_ACCOUNT" /></b>
+               <input type="hidden" name="mbrUserIndex" id="index" value="<%=""%>">
+               <%
+                  if (request.getAttribute("mbrParentIndex") == null)
+                  {
+                  %>
+               <portlet:renderURL var="mbrSearchUrl"
+                  windowState="pop_up">
+                  <portlet:param name="mvcPath" value="/360customerview/accountsummary/userpopup.jsp" />
+                  <portlet:param name="CMD" value="user_popup" />
+               </portlet:renderURL>
+               <alepo-core:buttonsearch id="name" readOnly="readonly" preJs="activateSubmitButton();" buttonName="search" buttonClass="" iconClass="" name="mbrUserName" popuptitle="PARENT_USER" modalurl="<%=mbrSearchUrl.toString()%>" popupwidth="700" popupheight="600" popupId="listsPopup" />
+            </div>
+            <div class="row" id="paymentResponsibleBlock" style="display:none">
+               <input type="checkbox" id="payRes"/>&nbsp;
+               <b><liferay-ui:message key="PAYMENT_RESPONSIBLE" /></b>
+               <input type="hidden" id="paymentResponsible"  name="paymentResponsible" <% if(userDetails.getPaymentResponsible()){%>value="true"<%}else{%>value="false"<%}%>/> 
+            </div>
+            <%}%>
+         </alepo-core:div>
+         <alepo-core:div class="col-md-12 pb-2">
+            <div class="row">
+               <b><liferay-ui:message key="COMMENTS" /></b>
+               <font color="red">*</font>
+            </div>
+            <div class="row">
+               <textarea name="<portlet:namespace/>operationComment" class="required" maxlength="750"></textarea>
+            </div>
+         </alepo-core:div>
+      </alepo-core:div>
+      <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+		 <button type="submit" id="updateAccountType" class="update-button" onclick="formValidation()"><i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/>
+		</button>
+		<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+		</button>
+      </alepo-core:div>
+   </form>
+</alepo-core:div>

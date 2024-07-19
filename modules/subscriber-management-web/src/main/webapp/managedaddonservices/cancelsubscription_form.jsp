@@ -19,7 +19,7 @@
     String subscriptionType = ParamUtil.getString(request,"subscriptionType","");
     SubscriptionIdentifier subscriptionIdentifier=SubscriptionIdentifierLocalServiceUtil.getSubscriptionIdentifier(subscriptionIdentifierIndex);
     List<ServicesTransactions> serviceList=ServicesTransactionsLocalServiceUtil.getServiceTransactionsBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex,0);
-    boolean omsFlag = subscriptionIdentifier.isExternalActivationRequired();
+    boolean omsFlag = subscriptionIdentifier.isExternalCancellationRequired();
     PortletURL cancelSubscriptionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	if(omsFlag)
 	{
@@ -29,7 +29,7 @@
 	{
 		cancelSubscriptionURL.setParameter("CMD", "cancelService");
 	}
-    cancelSubscriptionURL.setParameter("mvcPath", "/ase/managedaddonservices_action");
+    cancelSubscriptionURL.setParameter("mvcPath", "/managedaddonservices/managedaddonservices_form.jsp");
     cancelSubscriptionURL.setParameter("subscriptionIdentifierIndex",String.valueOf(subscriptionIdentifierIndex));
     cancelSubscriptionURL.setParameter("subscriptionType",subscriptionType);
     cancelSubscriptionURL.setParameter("subscriberId",subscriberId);
@@ -165,10 +165,12 @@ function onSuccessExecute(data){
 			</table>
 	<%} %>
 	<div class="actions">
-			<%if(!serviceList.isEmpty() && ((!requestAlreadyRaised && omsFlag) ||  !omsFlag ) ){%>
-			<input type="submit" class="save-button" value="<liferay-ui:message key="CANCEL_SUBSCRIPTION" />"/>    
+			<%if(!serviceList.isEmpty() && ((!requestAlreadyRaised && omsFlag) ||  !omsFlag ) ){%> 
+			<button type="submit" class="save-button"><i class="fa-solid fa-ban btn-icon"></i><liferay-ui:message key="CANCEL_SUBSCRIPTION"/>
+			</button>      
 		    <%} %>	
-			<input type="button" class="cancel-button" 	value="<liferay-ui:message key="CLOSE"/>" onclick="Liferay.Popup.close(this);"/>
+			<button class="cancel-button" type="button"  onClick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CLOSE"/>
+			</button>
 		</div>
 	</form>
 </fieldset>

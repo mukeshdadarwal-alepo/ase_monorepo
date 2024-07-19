@@ -52,12 +52,13 @@
 <liferay-ui:tabs names="List" backURL="<%= redirect %>"/>
 
 <%
+	private static Log logger = LogFactoryUtil.getLog("search.jsp");
 	PortletURL portletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement5231");
+	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement");
 	List<String> fileds = SubscriberIndexerHelper.getInstance().getConfiguredFields();
 	String[] searchColumns = SubscriberIndexerHelper.getSearchColumns();
 	
-	portletURL.setParameter("mvcPath", "/ase/subscriberdetails_action");
+	portletURL.setParameter("mvcPath", "/subscriberdetails/view.jsp");
 	portletURL.setParameter("CMD", "searchGlobal");
 	portletURL.setParameter("redirect", redirect);
 	portletURL.setParameter("keywords", keywords);
@@ -139,10 +140,10 @@
 				continue;
 			}
 	
-			String pName = "customerview_WAR_subscribermanagement5231";
-			PortletURL rowURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
+			String pName = "customerview_WAR_subscribermanagement";
+			PortletURL rowURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 			rowURL.setWindowState(WindowState.NORMAL);
-			rowURL.setParameter("mvcPath", "/ase/customerview_action");
+			rowURL.setParameter("mvcPath", "/360customerview/view.jsp");
 			rowURL.setParameter("redirect", currentURL);
 			rowURL.setParameter("CMD", "view");
 			rowURL.setParameter("userIndex", String.valueOf(entry.getSubscriberIndex()));
@@ -176,8 +177,12 @@
 		}
 %>
 		<div class="portlet-toolbar search-form" align="left">
-			<input id="internalCustomerSearchKeywords" name="<portlet:namespace />keywords" size="45" placeholder="Customer Search" type="text" class="globalSearchInput"  value="<%= HtmlUtil.escape(keywords) %>"/>
 			<input type="submit" value="" id="internalAlepoCustomerSearch" class="alepoGlobalSearch" border="0" style="vertical-align:top;"/>
+			<input id="internalCustomerSearchKeywords" name="<portlet:namespace />keywords" size="45" placeholder="Customer Search" type="text" class="globalSearchInput" value="<%= HtmlUtil.escape(keywords) %>">
+            <button type="submit" id="internalAlepoCustomerSearch" class="alepoGlobalSearch">
+            <i class="fa-solid fa-magnifying-glass btn-icon"></i>
+            </button>
+
 		</div>
 		<br />
 		<liferay-ui:search-iterator searchContainer="<%= searchContainer %>" />
@@ -188,7 +193,3 @@
 %>
 
 </form>
-
-<%!
-	private static Log logger = LogFactoryUtil.getLog("search.jsp");
-%>

@@ -10,12 +10,12 @@
 	
 	List<Subscriber> childList = subscriber.fetchChlidSubscribers();
 	
-	actionURL.setParameter("mvcPath", "/ase/manageSharing_action");
+	
 	actionURL.setParameter("subscriberId", subscriberID);
 	actionURL.setParameter("subscriberIndex", subscriberIndex);
 	actionURL.setParameter("CMD", "childSharedLimitsList");
 	
-	actionURL2.setParameter("mvcPath", "/ase/manageSharing_action");
+	actionURL2.setParameter("mvcPath", "/manageSharing/childSharedLimits_list.jsp");
 	actionURL2.setParameter("subscriberId", subscriberID);
 	actionURL2.setParameter("subscriberIndex", subscriberIndex);
 	actionURL2.setParameter("CMD", "setSharedDataLimit");
@@ -41,36 +41,30 @@
 		setDefaultValues();
 	});
 	
-	function loadChildSharedAllocatedData()
-	{
+	function loadChildSharedAllocatedData(){
 		$.ajax({
 			type: "POST",
 			dataType: "json",
 			url: '<%=actionURL%>',
 			data: {},
 			success: function(json)
-			{
-				if(json.statusCode == "0")
+			{	
+				if(json && json.statusCode == "0" && json.additional && json.additional.childListJSON)
 				{
-					if(typeof json.additional.childListJSON !== 'undefined')
-					{
 						loadChildSharedAllocation(json.additional.childListJSON);
-					}
 				}
 				else
 				{
 					console.log("No data found");
 				}
 			},
-			error: function(data)
-			{
-				//$.unblockUI();
+			error: function(xhr, status, error) {
+			    console.error("AJAX Error:", status, error);
 			}
 		});
 	}
 	
-	function loadChildSharedAllocation(json)
-	{
+	function loadChildSharedAllocation(json){
 		var dataJSON = $.parseJSON(json);
 		var checkData = false;
 		$.each(dataJSON.data, function(key, jsonObj)
@@ -106,7 +100,7 @@
 		}
 	}
 	
-	function checkAllRev(obj) {
+	function checkAllRev(obj){
 		var parentObj = $(obj).parents("form:first");
 		var items = $("[name=deleteItem]",$(parentObj));
 		size = items.length;
@@ -118,7 +112,7 @@
 		checkDeleteAll(obj);
 	}
 	
-	function getCheckedCount(obj) {
+	function getCheckedCount(obj){
 		var parentObj = $(obj).parents("form:first");
 		var items = $("[name=deleteItem]",$(parentObj)) ;
 		checkedCount=0;
@@ -132,16 +126,17 @@
 		return checkedCount;
 	}
 	
-	function checkAll(obj) {
+	function checkAll(obj){
 		var parentObj = $(obj).parents("form:first");
 		var items = $("[name=deleteItem]",$(parentObj)) ;
-		for (var i=0; i<items.length && !items[i].disabled; i++) {
+		for (var i=0; i<items.length && !items[i].disabled; i++) 
+		{
 			items[i].checked = obj.checked;
 		}
 		checkDeleteAll(obj);
 	}	
 
-	function checkDeleteAll(obj) {
+	function checkDeleteAll(obj){
 		selectedObject = [];
 		var parentObj = $(obj).parents("form:first");
 		var items = $("[name=deleteItem]", $(parentObj));
@@ -157,14 +152,10 @@
 		return false;
 	}
 	
-	function setDefaultValues()
-	{
+	function setDefaultValues(){
 		var defaultLimitValue = "0";
 		$("#sharingLimit").val(convertByteToGbMbKb('0'));
 		$("#comments").val("");
-		//$('#alepo-managesharing-fm').find('[name=deleteItem]').each(function(){
-		//	setLimitValueOfObject($(this), defaultLimitValue);
-		//});
 		$("#oTableChildUserTBody").empty();
 		loadChildSharedAllocatedData();
 		sharedLimitJSONObj = {};
@@ -176,8 +167,7 @@
 		});
 	}
 	
-	function setLimitValueOfObject(element, value)
-	{
+	function setLimitValueOfObject(element, value){
 		var obj = element;
 		var currentChildren = $($(obj).parents()[1]).children();
 		var limitObj = currentChildren[5];
@@ -190,8 +180,7 @@
 		$(limitObj).html(value);
 	}
 	
-	function checkJSONEmpty(sharedLimitJSONObj)
-	{
+	function checkJSONEmpty(sharedLimitJSONObj){
 		if(Object.keys(sharedLimitJSONObj).length > 0)
 		{
 			return false;
@@ -199,14 +188,12 @@
 		return true;
 	}
 	
-	function applySharingLimit()
-	{
+	function applySharingLimit(){
 		var limitValue = $("#sharingLimit").val();
 		var limitComments = $("#comments").val();
 		
 		if(checkLimitValue(limitValue))
 		{
-			
 			if(selectedObject.length>0)
 			{
 				$.each(selectedObject, function(i, val) {
@@ -231,8 +218,7 @@
 		return true;
 	}
 	
-	function checkLimitValue(limitValue)
-	{
+	function checkLimitValue(limitValue){
 		if(limitValue.length > 0)
 		{
 			if (limitValue.indexOf(':') == -1) 
@@ -265,19 +251,8 @@
 							alert("Provide numeric value for GB:MB:KB");
 							return false;
 						}
-						/* else
-						{
-							if((zeroFlag) && limitArray[i] > 0)
-							{
-								zeroFlag = false;
-							}
-						} */
+						
 					}
-					/* if(zeroFlag)
-					{
-						alert("ZERO Shared limit value is not allowed.");
-						return false;
-					} */
 				}
 			}
 		}
@@ -289,8 +264,7 @@
 		return true;
 	}
 	
-	function submitChildSharedLimit()
-	{
+	function submitChildSharedLimit(){
 		if(applySharingLimit())
 		{
 			if(!checkJSONEmpty(sharedLimitJSONObj))
@@ -303,28 +277,56 @@
 		return false;
 	}
 	
-	function onSuccessExecute(data)
-	{
+	function onSuccessExecute(data){
 		setDefaultValues();
 	}
 	
-	function onfailureExecute(data)
-	{
+	function onfailureExecute(data){
 		$('.response').remove();
 		$("#alepo-managesharing-fm").before('<span class="response portlet-msg-error"> ' + data.statusText + ' [Error code '+ data.statusCode +' ]</span>');
 		setDefaultValues();
 	}
+	
+	function convertByteToGbMbKb(byteData){
+		var byte_data   = byteData;
+		var gbData = Math.floor(byte_data / 1073741824);
+		var mbData = Math.floor((byte_data - (gbData * 1073741824)) / 1048576);
+		var kbData = Math.floor((byte_data - (gbData * 1073741824) - (mbData * 1048576)) / 1024);
+
+		if(isNaN(gbData)) { gbData = 0;}
+		if(isNaN(mbData)) { mbData = 0;}
+		if(isNaN(kbData)) { kbData = 0;}
+			
+		var data = gbData+':'+mbData +':'+kbData ;
+		return data+"(GB:MB:KB)";
+	}
+	
+	function convertGbMbKbToByte(inputVolume){
+		var gbData  = 0;
+		var mbData  = 0;
+		var kbData  = 0;
+		var pieces = [];
+		
+		pieces = inputVolume.split(':');
+		gbData = parseInt(pieces[0]) * 1024 * 1024 * 1024;
+		mbData = parseInt(pieces[1]) * 1024 * 1024;
+		kbData = parseInt(pieces[2]) * 1024;
+		
+		if(isNaN(gbData)) { gbData = 0;}
+		if(isNaN(mbData)) { mbData = 0;}
+		if(isNaN(kbData)) { kbData = 0;}
+		
+		var byteData = kbData + mbData + gbData;
+		return byteData;
+	}
+	
 </script>
 
-<fieldset>
 	<form id="alepo-managesharing-fm" name="<portlet:namespace/>fm" action="<%=actionURL2%>" method="POST">
-		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
+		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)%>"/>
 		<input type="hidden" id="childSubscribers" name="childSubscribers" />
-		<table class="taglib-search-iterator">
-			<alepo-core:tr valign="top">
-				<alepo-core:td>
-					<table class="taglib-search-iterator">
-						<%-- <alepo-core:tr style="display:none;">
+		<alepo-core:div class="taglib-search-iterator row px-4">
+						<%-- <alepo-core:div class="col-md-6 pb-2" style="display:none;">
 							<alepo-core:td>
 								<label><alepo-core:message key="SHARING_BANKS"/></label>
 							</alepo-core:td>
@@ -334,58 +336,84 @@
 									<option value=""> PCRF Shared Bank </option>
 								</alepo-core:select>
 							</alepo-core:td>
-						</alepo-core:tr> --%>
-						<alepo-core:tr dependson="sharingLimit">
-							<alepo-core:td>
+						</alepo-core:div class="col-md-6 pb-2"> --%>
+						<alepo-core:div class="col-md-12 pb-2" dependson="sharingLimit">
+							<alepo-core:div class="row">
 								<label><alepo-core:message key="SHARING_LIMIT" dependson="sharingLimit"/></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<div style="float:left;">
-									<alepo-core:input name="sharingLimit" id="sharingLimit" maxchars="32" size="18" dependson="sharingLimit" />
-									<label style="float:right;" for="bankUnit">(GB:MB:KB)</label>
+							</alepo-core:div>
+							<alepo-core:div class="row">
+								<alepo-core:input name="sharingLimit" id="sharingLimit" class="w80" maxchars="32" size="18" dependson="sharingLimit" />
+								<div>
+									<label for="bankUnit">(GB:MB:KB)</label>
 								</div>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="manageSharingComments">
-							<alepo-core:td>
+							</alepo-core:div>
+						</alepo-core:div>
+						<alepo-core:div class="col-md-12 pb-2" dependson="manageSharingComments">
+							<alepo-core:div class="row">
 								<label><alepo-core:message key="MANAGESHARING_COMMENTS" dependson="manageSharingComments"/></label>
-							</alepo-core:td>
-							<alepo-core:td>
+							</alepo-core:div>
+							<alepo-core:div class="row">
 								<alepo-core:textarea name="comments" id="comments" class="comments required" maxchars="50" cols="5" rows="1" dependson="manageSharingComments"></alepo-core:textarea>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr>
-							<alepo-core:td>
-								&nbsp;
-							</alepo-core:td>
-							<alepo-core:td>
-								<div class="actions">
-									<alepo-core:submit id="save-button" onClick="return submitChildSharedLimit();" class="save-button" languageKey='APPLY' dependson="apply"/>
-								</div>
-							</alepo-core:td>
-						</alepo-core:tr>
-					</table>
-				</alepo-core:td>
-			</alepo-core:tr>
-		</table>
-		<table class="display">
-			<thead>
-				<tr class="portlet-section-header results-header">
-					<th class="sorting_disabled"><liferay-ui:message key="SUBSCRIBERID" /></th>
-					<th class="sorting_disabled"><liferay-ui:message key="PRODUCTS_PRODUCT_NAME" /></th>
-					<th class="sorting_disabled"><liferay-ui:message key="MSISDN" /></th>
-					<th class="sorting_disabled"><liferay-ui:message key="IMSI" /></th>
-					<th class="sorting_disabled"><liferay-ui:message key="MANAGESHARING_EXPIRYDATE" /></th>
-					<th class="sorting_disabled"><liferay-ui:message key="LIMIT"/>&nbsp; (GB:MB:KB)</th>
-					<th class="sorting_disabled"><input type='checkbox' name='check' onClick='checkAll(this);'/></th>
-				</tr>
-			</thead>
-			<tbody id="oTableChildUserTBody">
-			</tbody>
-		</table>
+							</alepo-core:div>
+						</alepo-core:div>
+
+						<div class="actions alepo-card-footer p-3 mx-2">
+									<alepo-core:submit id="save-button" onClick="return submitChildSharedLimit();" class="save-button float-right" iconClass="fa-solid fa-circle-check btn-icon" languageKey='MANAGESHARING_APPLY' dependson="apply"/>
+						</div>
+		</alepo-core:div>
+<!-- 		<table class="display"> -->
+<!-- 			<thead> -->
+<!-- 				<tr class="portlet-section-header results-header"> -->
+<%-- 					<th width="15%" class="sorting_disabled"><liferay-ui:message key="SUBSCRIBERID" /></th> --%>
+<%-- 					<th width="15%" class="sorting_disabled"><liferay-ui:message key="PRODUCTS_PRODUCT_NAME" /></th> --%>
+<%-- 					<th width="15%" class="sorting_disabled"><liferay-ui:message key="MSISDN" /></th> --%>
+<%-- 					<th width="15%" class="sorting_disabled"><liferay-ui:message key="IMSI" /></th> --%>
+<%-- 					<th width="15%" class="sorting_disabled"><liferay-ui:message key="MANAGESHARING_EXPIRYDATE" /></th> --%>
+<%-- 					<th width="15%" class="sorting_disabled"><liferay-ui:message key="LIMIT"/>&nbsp; (GB:MB:KB)</th> --%>
+<!-- 					<th width="15%" class="sorting_disabled"><input type='checkbox' name='check' onClick='checkAll(this);'/></th> -->
+<!-- 				</tr> -->
+<!-- 			</thead> -->
+<!-- 			<tbody id="oTableChildUserTBody"> -->
+<!-- 			</tbody> -->
+<!-- 		</table> -->
+		
+		
+
+<div class="card">
+    <form id="oTableChildUserTBody-list">
+       <div class="alepo-list-header card-header list-header-padding bg-white border-bottom card-border-color">
+          <div class="row">
+             <div class="col-4 generic-text-color list-header-align">
+                <liferay-ui:message key="USER_HIERARCHY_LIST" />
+             </div>
+          </div>
+       </div>
+       <div class="alepo-card-body card-body card-border-color">
+            <div id="oTableChildUserTBody_wrapper" class="dataTables_wrapper no-footer">
+                <div class="alptablewrapper">
+                    <table id="oTableChildUserTBody_List" class="display dataTable no-footer" aria-describedby="oTableChildUserTBody_info">
+                        <thead>
+                            <tr class="portlet-section-header results-header">
+                                <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="SUBSCRIBERID" /></th>
+                                <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="PRODUCTS_PRODUCT_NAME" /></th>
+                                <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="MSISDN" /></th>
+                                <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="IMSI" /></th>
+                                <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="MANAGESHARING_EXPIRYDATE" /></th>
+                                <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="MANAGESHARING_LIMIT" />&nbsp; (GB:MB:KB)</th>
+                            	<th class="sorting_disabled" rowspan="1" colspan="1"><input type='checkbox' name='check' onClick='checkAll(this);'/></th>                      
+                            </tr>
+                        </thead>
+                        <tbody id="oTableChildUserTBody">
+				 		</tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+		
 		<br/>
 		<%-- <div class="actions">
-			<alepo-core:button class="cancel-button" languageKey="CANCEL" onclick="Liferay.Popup.close(this);"/>
+			<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="Liferay.Popup.close(this);"/>
 		</div> --%>
 	</form>
-</fieldset>

@@ -127,7 +127,7 @@
 			<rtexprvalue>true</rtexprvalue>
 		</attribute>
 		<attribute>
-			<name>hidddenColumnsIndex</name>
+			<name>hiddenColumnsIndex</name>
 			<required>false</required>
 			<rtexprvalue>true</rtexprvalue>
 		</attribute>
@@ -162,7 +162,7 @@
 			<rtexprvalue>true</rtexprvalue>
 		</attribute>
 		<attribute>
-			<name>dataColumnToAddDefaultDateSerach</name>
+			<name>dataColumnToAddDefaultDateSearch</name>
 			<required>false</required>
 			<rtexprvalue>true</rtexprvalue>
 		</attribute>
@@ -203,6 +203,16 @@
 		</attribute>
 		<attribute>
 			<name>deleteKeyColumnIndex</name>
+			<required>false</required>
+			<rtexprvalue>true</rtexprvalue>
+		</attribute>
+		<attribute>
+			<name>popupWidthHeight</name>
+			<required>false</required>
+			<rtexprvalue>true</rtexprvalue>
+		</attribute>
+		<attribute>
+			<name>showListCard</name>
 			<required>false</required>
 			<rtexprvalue>true</rtexprvalue>
 		</attribute>

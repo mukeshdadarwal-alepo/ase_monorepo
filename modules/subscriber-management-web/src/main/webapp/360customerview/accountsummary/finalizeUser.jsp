@@ -1,9 +1,4 @@
-
-
 <%@include file="../../init.jsp"%>
-
-
-
 <%
 	final Log logger = LogFactoryUtil.getLog("finalizeUser.jsp");
 	
@@ -16,28 +11,29 @@
 	Subscriber subscriber  = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
 	SubscriberDetail subscriberDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(recId));		
 	String endPeriod = request.getParameter("endPeriod");
-	long plidValInv=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewinvoice_WAR_billing5231");
-	String pName = "viewinvoice_WAR_billing5231";
+	String pName = "viewinvoice_WAR_billing";
+	long plidValInv=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,pName );
+	
 	
 
 	PortletURL finalizeUser = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	actionURL.setParameter("mvcPath", "/ase/customerdetails_action");
+	//
 	actionURL.setParameter("CMD", "finalizeSubscriber");
 	actionURL.setParameter("subscriberId", subscriber.getSubscriberId());
 	
 	PortletURL URLForEndFoPeriodFinalized = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	URLForEndFoPeriodFinalized.setParameter("mvcPath", "/ase/customerview_action");
+	//URLForEndFoPeriodFinalized.setParameter("mvcPath", "/360customerview/view.jsp");
 	URLForEndFoPeriodFinalized.setParameter("CMD", "setForfinalizeSubscriberEOP"); 
 	URLForEndFoPeriodFinalized.setParameter("subscriberId", subscriber.getSubscriberId());
 	URLForEndFoPeriodFinalized.setParameter("onExpireAction", "2");
 	URLForEndFoPeriodFinalized.setParameter("ENTITY", SubscriberDetail.class.getName());
 
-	PortletURL viewInvoiceURL = new PortletURLImpl(request, pName, plidValInv, PortletRequest.RENDER_PHASE);
+	PortletURL viewInvoiceURL = PortletURLFactoryUtil.create(request, pName, plidValInv, PortletRequest.RENDER_PHASE);
 	viewInvoiceURL.setWindowState(LiferayWindowState.POP_UP);
-	viewInvoiceURL.setParameter("mvcPath", "/ase/viewinvoice_view");
+	viewInvoiceURL.setParameter("mvcPath", "/viewinvoice/view.jsp");
 	viewInvoiceURL.setParameter("userId", subscriber.getSubscriberId());
 	viewInvoiceURL.setParameter("userType", "1");
-	viewInvoiceURL.setParameter("from360", "from360");
+	viewInvoiceURL.setParameter("isFromCust360", "true");
 	viewInvoiceURL.setParameter("userIndex", recId);
 %>
 
@@ -94,48 +90,45 @@
 			$('.response').html("Finalization is succeeded, <a href='#' onclick='showInvoices();'>click here</a> to see invoices!");
 	<%	} %>
 		
-		$('#reload-account-summary').click();
+		//$('#reload-account-summary').click();
 		$('#update-button').css('display','none');
 	}
 	
 	function showInvoices()
 	{
 		$('.cancel-button').click();
-		modalPopup('View Invoices', '<%=viewInvoiceURL%>');
+		modalPopup('<liferay-ui:message key="VIEW_INVOICES"/>', '<%=viewInvoiceURL%>');
 	}
 </script>
 
-<fieldset>	
+<alepo-core:div class="container-fluid">	
 	<form id="alepo-finalizeUser-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 		<input type="hidden" class="isMBR" value="<%=subscriberDetails.getIsMbr()%>" />
 		<input type="hidden" class="subscriberIndex" name="<portlet:namespace/>subscriberIndex" value="<%=recId%>" />
-		<table class="taglib-search-iterator" width="100%" id="nonembruser">
+		<alepo-core:div class="row taglib-search-iterator" id="nonembruser">
 		<%-- <%if(userDetails.getIsMbr()){ %>
 			<alepo-core:tr> <alepo-core:td> <label><liferay-ui:message key="finalize.user.parent" /> </label></td> </tr>
 		<%} %> --%>
-			<alepo-core:tr>
-				<alepo-core:td colspan="2">
+			<alepo-core:div class="col-md-12 pb-2 px-4">
+				<alepo-core:div class="row">
 					<label><liferay-ui:message key="finalize.user" /></label>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr>
-				<alepo-core:td>
+				</alepo-core:div>
+				<alepo-core:div class="row">
 					<label>	<liferay-ui:message key="Comments" /><font color="red">*</font> </label>
-				</alepo-core:td>
-				<alepo-core:td>
+				</alepo-core:div>
+				<alepo-core:div class="row">
 					<textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
-				</alepo-core:td>
-			</alepo-core:tr>
-		</table>
-		<div id="mbruser" style="display:none;">
+				</alepo-core:div>
+			</alepo-core:div>
+			
+		</alepo-core:div>
+		<alepo-core:div id="mbruser" style="display:none;">
 			<label><font color="red"><liferay-ui:message key="FINALIZING_SUBSCRIBER_HAS_CHILD" /></font></label>
-		</div>
-		<br/>
-		<hr/>
-		<br/>
-		<div class="actions"> 
-			<alepo-core:submit id="update-button" class="submitbutton" languageKey='FINALISE_USER'/>
-			<alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/> 
-		</div>
+		</alepo-core:div>
+		
+		<alepo-core:div class="actions alepo-card-footer p-2 mx-2">
+			<alepo-core:submit id="update-button" class="submitbutton" iconClass="fa-solid fa-circle-check btn-icon" languageKey='FINALISE_USER'/>
+			<alepo-core:button class="cancel-button"  languageKey="CANCEL" iconClass="fa-solid  fa-xmark btn-outline-icon" onClick="Liferay.Popup.close(this);"/> 
+		</alepo-core:div>
 	</form>
-</fieldset>
+</alepo-core:div>

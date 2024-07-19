@@ -1,7 +1,7 @@
 
 <%
 	String subscriberIndex = request.getParameter("recId");
-	actionURL2.setParameter("mvcPath","/ase/customerview_action");
+	actionURL2.setParameter("mvcPath", "/360customerview/view.jsp");
 	actionURL2.setParameter("CMD","getBanksBySubscriberIdentiferAndCategory");	
 	actionURL2.setParameter("subscriberIndex",subscriberIndex);	
 	
@@ -29,7 +29,7 @@
 				"data": {},
 				beforeSend: function(){										
 					actionHTML = $('#banksfrm').find('.actions').html();
-					$('#banksfrm').find('.actions').html('<span class="processing">&nbsp;</span>');
+					$('#banksfrm').find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 					return true;
 					
 					
@@ -235,24 +235,32 @@
 	}
 
 </script>
-<form id="banksfrm"  name="<portlet:namespace/>fm" action="<%=actionURL2 %>" method="POST">
+ 
+<div class="card">
+<form id="banksfrm" name="<portlet:namespace/>fm" action="<%=actionURL2 %>" method="POST">
 <filedset width="100%">
+    <h4 class="alepo-card-header generic-text-color"> 
+    <div class="alepo-card-body">
 	<div style="background-color:#EFEFEF"> 
 	<a href="javascript:void(0)"> <div class="accordian1" id="accor1" onClick="getBanksByCategory('Wallet');" style="background-color:#616378"> <b><liferay-ui:message key="WALLET_BANK_ACCORDIAN"/> </b> </div> </a>		
-		<table class="alepo-block1" id="walletbankssection" width="90%" style="background-color:#EFEFEF"> </table> 
+		<div class="alepo-block1 row px-4" id="walletbankssection"> </div> 
 	<a href="javascript:void(0)"> <div class="accordian1" id="accor2" onClick="getBanksByCategory('Time');" style="background-color:#616378 "> <b> <liferay-ui:message key="TIME_BANK_ACCORDIAN"/>	</b></div> </a>	
-		<table class="alepo-block1" id="timebankssection" width="90%"> </table>
+		<div class="alepo-block1 row px-4" id="timebankssection"> </div>
 	<a href="javascript:void(0)"> <div class="accordian1" id="accor3" onClick="getBanksByCategory('Data Volume');" style="background-color:#616378 "><b>  <liferay-ui:message key="DATA_BANK_ACCORDIAN"/>  </b>	</div> </a>	
-		<table class="alepo-block1" id="datavolumebankssection" width="90%"> </table>
+		<div class="alepo-block1 row px-4" id="datavolumebankssection"> </div>
 	<a href="javascript:void(0)"><div class="accordian1" id="accor4" onClick="getBanksByCategory('SMS');" style="background-color:#616378 "> <b> <liferay-ui:message key="SMS_BANK_ACCORDIAN"/> </b> </div> </a>	
-		<table class="alepo-block1" id="smsbankssection" width="90%"> </table>		
-	 <table>
-		<tr> 
-			<td > <input type="hidden" name="subscriptionIdentifierForBanks" class="subscriptionIdentifierForBanks" /> </td>
-			<td > <input type="hidden" name="bankCategory" class="bankCategory"/> </td>
-		</tr>		
-	</table>
-	<input type="submit" style="display: none;" class="save1-button"/>		
-</div>
+		<div class="alepo-block1 row px-4" id="smsbankssection"> </div>		
+	 <div class="row px-4">
+		<div class="col-md-6 pb-2"> 
+			<div class="row"> <input type="hidden" name="subscriptionIdentifierForBanks" class="subscriptionIdentifierForBanks" /> </div>
+			<div class="row"> <input type="hidden" name="bankCategory" class="bankCategory"/> </div>
+		</div>
+	</div>
+	<button type="submit" class="save1-button" style="display: none;"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE"/>
+	  </button>
+    </div>
+    </div>
+    </h4>
 </filedset>
 </form>
+</div>

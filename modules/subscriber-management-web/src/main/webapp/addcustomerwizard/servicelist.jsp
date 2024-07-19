@@ -1,26 +1,10 @@
 <html>
 	
-	
-	
-	
-	
-	
-	
-	
-		
-	
-	
-	
-	
-	
-	
-	
-    
-    
-	 
-	
-	
 	<%@include file="../init.jsp"%>
+	<%@page import="java.text.DecimalFormat"%>
+	<%@page import="com.liferay.portal.kernel.json.*"%>
+	
+	
 
 <%! Log logger=LogFactoryUtil.getLog("com.alepo.serviceslist_jsp"); %>
 
@@ -111,19 +95,40 @@
 			    inputType = "<input size='25' style='display:"+(displayMode.equals("4")?"none":"")+"' id='"+paramterName+"_"+serviceOptionIndex+"' type='"+(validation.contains("mask")?"password":"text")+"' name='parameterValue_"+parameterVal+"' value='"+defaultValue+"' "+(displayMode.equals("3")?"readonly":"")+" maxlength='"+maxLength+"' class='"+validation+"' optionval='"+serviceName+"-"+paramterName+"'/>";
 			}
 		}catch(Exception e){
-		    e.printStackTrace();
-		    logger.error(e);
+		    logger.error(e.getMessage());
 		}
 		return inputType;
 	}
+	
+	public double findWaiverFeeAmount(String jsonArrayString, String feeName) {
+        try 
+        {
+            JSONArray jsonArray = JSONFactoryUtil.createJSONArray(jsonArrayString);
+            for (int i = 0; i < jsonArray.length(); i++) 
+            {
+                JSONObject fee = jsonArray.getJSONObject(i);
+                String currentFeeName = fee.getString("feeName");
+
+                if (feeName.equals(currentFeeName)) 
+                {
+                    return fee.getDouble("feeAmount");
+                }
+            }
+        } catch (Exception e) 
+        {
+            e.printStackTrace();
+		    logger.error(e);
+        }
+        return 0.0;
+    }
 
 %>
 <%
 	String fromAddSubscriber = ParamUtil.getString(request, "fromAddSubscriber","false");
 	PortletURL renderServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderServices.setParameter("CMD","servicelist");
-	renderServices.setParameter("mvcPath","/ase/addcustomerwizard_action");
-	renderServices.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderServices.setParameter("mvcPath", "/addcustomerwizard/addcustomerwizard_list.jsp");
+	renderServices.setWindowState(LiferayWindowState.POP_UP);
 	Map<String, String> currencyOptionList = ConfUtil.getInstance().getKeyValues("[Supported_Currencies]", "admin.conf"); 
 	DecimalFormat decimalFormat = new DecimalFormat("0.00");
 	String fromChangeProduct = request.getParameter("fromChangeProduct");
@@ -145,7 +150,7 @@
 	String subscriberId = ParamUtil.getString(request, "subscriberId", null);
 	long subscriberIndex = ParamUtil.getLong(request, "subscriberIndex", 0);
 	String subscriptionType = ParamUtil.getString(request, "subscriptionType", "");
-    long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement5231");
+    long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement");
     Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     String currencySymbol = constantsMap.get("CurrencySymbol");
     
@@ -172,42 +177,42 @@
 
 	}
 	
-	String pName = "services_WAR_productcatalog5231";
-	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
-	PortletURL externalSystemList = new PortletURLImpl(request, pName, plidServiceVal, PortletRequest.RENDER_PHASE);
-	externalSystemList.setWindowState(LiferayWindowState.EXCLUSIVE);
-	externalSystemList.setParameter("mvcPath","/ase/servicesparameters_action");
+	String pName = "services_WAR_productcatalogweb";
+	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalogweb");
+	PortletURL externalSystemList = PortletURLFactoryUtil.create(request, pName, plidServiceVal, PortletRequest.RENDER_PHASE);
+	externalSystemList.setWindowState(LiferayWindowState.POP_UP);
+	externalSystemList.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
 	externalSystemList.setParameter("CMD","externalSystemList");
 	
-	String pCUGName = "cug_WAR_ratingcharging5231";
-	long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingcharging5231");
-	PortletURL cugListURL = new PortletURLImpl(request, pCUGName, plidCUGVal, PortletRequest.RENDER_PHASE);
-	cugListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	cugListURL.setParameter("mvcPath","/ase/cug_action");
+	String pCUGName = "cug_WAR_ratingchargingweb";
+	long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingchargingweb");
+	PortletURL cugListURL = PortletURLFactoryUtil.create(request, pCUGName, plidCUGVal, PortletRequest.RENDER_PHASE);
+	cugListURL.setWindowState(LiferayWindowState.POP_UP);
+	cugListURL.setParameter("mvcPath","/cug/cug_form.jsp");
 	cugListURL.setParameter("showAddButton","false");
 	
-	String pChannelName = "services_WAR_productcatalog5231";
-	long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
-	PortletURL channelListURL = new PortletURLImpl(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
-	channelListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	channelListURL.setParameter("mvcPath","/ase/servicesparameters_action");
+	String pChannelName = "services_WAR_productcatalogweb";
+	long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalogweb");
+	PortletURL channelListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
+	channelListURL.setWindowState(LiferayWindowState.POP_UP);
+	channelListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
 	channelListURL.setParameter("CMD","selectchannellist");
 	
-	PortletURL packageListURL = new PortletURLImpl(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
-	packageListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	packageListURL.setParameter("mvcPath","/ase/servicesparameters_action");
+	PortletURL packageListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
+	packageListURL.setWindowState(LiferayWindowState.POP_UP);
+	packageListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
 	packageListURL.setParameter("CMD","channellist");
 	
 %>
 
 	<script type="text/javascript">
 		function renderURLInv(parameter, serviceOptionIndex, appendCounterId, inventoryTypeIndex)
-		{
-		<%	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement5231");
-			String pNameInv = "inventoryrepository_WAR_inventorymanagement5231";
-			PortletURL pUsersURL = new PortletURLImpl(request, pNameInv, plidValInv, PortletRequest.RENDER_PHASE);
-			pUsersURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-			pUsersURL.setParameter("mvcPath", "/ase/inventoryrepository_action");
+		{	
+		<%	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement");
+			String pNameInv = "inventoryrepository_WAR_inventorymanagement";
+			PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pNameInv, plidValInv, PortletRequest.RENDER_PHASE);
+			pUsersURL.setWindowState(LiferayWindowState.POP_UP);
+			pUsersURL.setParameter("mvcPath", "/inventoryrepository/inventory_popup.jsp");
 			pUsersURL.setParameter("CMD", "popup");
 			pUsersURL.setParameter("fromAddSubscriber", fromAddSubscriber);
 			pUsersURL.setParameter("subscriberIndex", ""+subscriberIndex);
@@ -220,9 +225,9 @@
 						'&serviceOptionIndex=' + serviceOptionIndex + 
 						'&counter=' + appendCounterId ;
 			if(affName != "") {
-				modalPopup("Inventory", url+"&fromAddUserAffiliateName="+affName);
+				modalPopup('<liferay-ui:message key="INVENTORY"/>', url+"&fromAddUserAffiliateName="+affName, '600', '600');
 			} else {
-				modalPopup("<liferay-ui:message key="INVENTORY"/>", url);
+				modalPopup('<liferay-ui:message key="INVENTORY"/>', url, '600', '600');
 			}
 		}
 	
@@ -379,7 +384,8 @@
 		}
 		
 	</script>
-<div id="service-renderer">
+<div id="service-renderer" class="portal-add-content alpservicetablewrapper">
+<liferay-ui:panel-container id="panel-manage-container">
 <% 	if (delegateResponse.getStatusCode() == 0) { %>
 	<table width='100%' class='taglib-search-iterator'>
 		<tr class='header'>
@@ -399,8 +405,9 @@
 				String serviceName = objMap.get("serviceName");
 				String serviceDisplayName = objMap.get("serviceDisplayName");
 				String serviceIndex = objMap.get("serviceIndex");
-				String serviceName_AlreadyPurchased = "";
-				float alreadyPurchasedDeposit = 0;
+				String serviceName_AlreadyPurchased_ = "";
+				String alreadyPurchasedDepositWaiver= "";
+				String alreadyPurchasedSetupWaiver= "";
 				serviceSet.add(serviceName);
 				int purchaseOption = Integer.parseInt(objMap.get("purchaseOption"));
 				//logger.info("2 purchaseOption===================================================="+purchaseOption);
@@ -440,9 +447,11 @@
 	                            aServiceOptionIsAlreadySelected = true;
 	                            //
 								isServicePurchased = true;
-								serviceName_AlreadyPurchased = serviceName + "_" + "AlreadyPurchased";
-								if(paramMap.containsKey(serviceName_AlreadyPurchased))
-									alreadyPurchasedDeposit = GetterUtil.getFloat(paramMap.get(serviceName_AlreadyPurchased), 0f); 
+								serviceName_AlreadyPurchased_ = serviceName + "_" + "AlreadyPurchased_";
+								if(paramMap.containsKey(serviceName_AlreadyPurchased_+"DepositWaiver"))
+								    alreadyPurchasedDepositWaiver = paramMap.get(serviceName_AlreadyPurchased_+"DepositWaiver");
+								if(paramMap.containsKey(serviceName_AlreadyPurchased_+"SetupWaiver"))
+								    alreadyPurchasedSetupWaiver = paramMap.get(serviceName_AlreadyPurchased_+"SetupWaiver"); 
 								check = true;
 							}
 							
@@ -453,14 +462,9 @@
 								double setupFee = 0d;
 								int setupFeeInstalmentPeriod = 1;
 								double setupFeeInEachInstalmet =0d;
-								if(paramMap.get("setupFees") != null && paramMap.get("setupFeeInstalmentPeriod") != null)
+								if(paramMap.get("setUpFees") != null && paramMap.get("setupFeeInstalmentPeriod") != null)
 								{
-		                        	setupFee = GetterUtil.getDouble(paramMap.get("setupFees"));
 		                            setupFeeInstalmentPeriod = GetterUtil.getInteger(paramMap.get("setupFeeInstalmentPeriod"));
-		                            if(setupFeeInstalmentPeriod > 1 && setupFee > 0d)
-									{
-		                            	setupFeeInEachInstalmet = setupFee / setupFeeInstalmentPeriod;
-									}
 								}           
 		                        
 		                        float serviceOptionDepositParent = GetterUtil.getFloat(paramMap.get("serviceOptionDeposit"), 0f);
@@ -492,17 +496,14 @@
 											&nbsp;&nbsp;&nbsp;&nbsp;
 									<%	}	%>
 									</td>
-									<td width='50%'><%=paramMap.get("serviceOptionDisplayName")%> &nbsp;&nbsp;<%=paramMap.get("optionDescription")%></td>	
-										
-									<td width='15%'><%= currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%>   <%=paramMap.get("periodFees")%></td>
-									<td width='15%'><%= currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%>
-										<%=paramMap.get("setupFees")%> 
-										<br>
-									<%	if(setupFeeInEachInstalmet != 0) { %>
-											<font color="#545454">*<%=setupFeeInstalmentPeriod%> installments of <%= currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><%=decimalFormat.format(setupFeeInEachInstalmet)%> each will be charged</font>
-									<% 	}	%>
+									<td width='50%'><%=paramMap.get("serviceOptionDisplayName")%> &nbsp;&nbsp;<%=paramMap.get("optionDescription")%>
+									</td>	
+									<td width='15%'>
 									</td>
-									<td width='15%'><%=currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%>   <%=paramMap.get("serviceOptionDeposit")%></td>
+									<td width='15%'>
+									</td>
+									<td width='15%'>
+									</td>
 								</tr>
 							<% 	if(paramMap.get("serviceParameters") != null) 
 								{
@@ -567,22 +568,6 @@
 				   							<%	}  %>
 				   								</table>
 				   							</td>
-				   						<% 	if(isShowable("DepositWaiverAmount") && serviceOptionDepositParent > 0) {
-				   								if(isServicePurchased) {
-				   								    if(alreadyPurchasedDeposit > 0) {
-				   						%>
-					   									<td valign="top">
-					   										<label><%=currencySymbol %><%=alreadyPurchasedDeposit%>&nbsp;<liferay-ui:message key="WAIVER_IS_ALREADY_OFFERED"/></label>
-					   									</td>
-				   						<%			}
-				   								} else { %>
-				   									<td valign="top">
-					   									<input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=serviceName%>_DepositWaiverAmount" 
-														name="<%=serviceName%>_DepositWaiverAmount" class="waiverDepositAmount number" size="12px" />
-														<input type="hidden" class="actualDepositAmount" value="<%=paramMap.get("serviceOptionDeposit")%>">
-				   									</td>
-				   						<%		}
-				   							}	%>
 				   						</tr>
 								<%	}	%>
 									<tr <%=(Boolean.parseBoolean(fromChangeProduct) && paramMap.containsKey("alreadyPurchasedParameters"))? "style='display:none'" : "" %>>
@@ -678,12 +663,13 @@
 															:
 														</td>
 														<td width="50%">
+														    <div class="search-input-container">
 															<input size="25" maxlength="<%= Integer.parseInt(keyValueMap.get("maxLength"))%>" id='outputDataId<%=appendCounterId%>' type='text' 
 															name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" <%=keyValueMap.get("displayType").equals("3")?"readonly":"" %> class="<%=keyValueMap.get("validation")%>" />
-														</td>
-														<td>
-															<input <%=(!StringUtils.isBlank(defaultValue)?"style='display:none'":"" ) %> class="search-button" type="button" id="inventoryid<%=serviceOptionIndex%>"  
-																	onClick="renderURLInv('<%=parameter %>', '<%=serviceOptionIndex %>', '<%=appendCounterId%>', '<%=keyValueMap.get("inventoryType")%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'/> 
+															<button <%=(!StringUtils.isBlank(defaultValue)?"style='display:none'":"" ) %> id="inventoryid<%=serviceOptionIndex%>" name="search" type="button" 
+															onClick="renderURLInv('<%=parameter %>', '<%=serviceOptionIndex %>', '<%=appendCounterId%>', '<%=keyValueMap.get("inventoryType")%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>' 
+															class="search-icon-button"><i class="fa-solid fa-magnifying-glass"></i></button>
+															</div>
 														</td>
 													</tr>
 											<%	} 
@@ -879,40 +865,143 @@
 											}	%>
 											</table>
 										</td>
-									<% 	if(isShowable("DepositWaiverAmount") && serviceOptionDepositParent > 0) { %>
-											<td></td>
-											<td></td>
-										<% 	if(isServicePurchased) {
-										    	if(alreadyPurchasedDeposit > 0) {
-										%>
-				   									<td valign="top">
-				   										<label><%=currencySymbol %><%= alreadyPurchasedDeposit%>&nbsp;<liferay-ui:message key="WAIVER_IS_ALREADY_OFFERED"/></label>
-				   									</td>
-				   						<%		}
-				   							} else { %>
-			   									<td valign="top">
-				   									<input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=serviceName%>_DepositWaiverAmount" 
-													name="<%=serviceName%>_DepositWaiverAmount" class="waiverDepositAmount number" size="12px" />
-													<input type="hidden" class="actualDepositAmount" value="<%=paramMap.get("serviceOptionDeposit")%>">
-			   									</td>
-				   					<%		}	
-										} %>
+										
+										<td style="vertical-align:top;">
+											<table id="periodfeesData" style="border:none;width:100%">
+												<%
+													JSONArray periodFeesArray = JSONFactoryUtil.createJSONArray(paramMap.get("periodFees"));				
+													if (periodFeesArray != null && periodFeesArray.length() > 0) {
+														for (int i = 0; i < periodFeesArray.length(); i++) {
+															JSONObject fee = periodFeesArray.getJSONObject(i);
+															String feeName = fee.getString("feeName");
+															double feeAmount = fee.getDouble("feeAmount");
+													%>
+													<tr>
+														<td>
+															<alepo-core:span id='<%="PeriodFee_"+serviceOptionIndex+"_"+feeName%>'><%=feeName%></alepo-core:span>
+															<input type="hidden" class='<%= "PeriodFee_" + serviceOptionIndex%>' id= '<%= "PeriodFee_" + serviceOptionIndex + "_"+feeName %>' value="<%= feeName %>">
+														</td>
+														<td class="textWrap"  style="width:50%;vertical-align: top">
+															<%=currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><alepo-core:span currencyFormat="true" id='<%="PeriodFee_"+serviceOptionIndex+"_"+feeName%>' class='<%="PeriodFees_"+serviceOptionIndex%>'><%=feeAmount%></alepo-core:span>
+															<input type="hidden" class='<%="Actual_PeriodFee_"+serviceOptionIndex %>' id='<%="Actual_PeriodFee_"+serviceOptionIndex+"_"+feeName%>' value="<%=feeAmount%>">
+														</td>
+													</tr>
+													<tr>
+														<% 	if(feeAmount>0) { %>
+															<td></td>
+															<td></td>
+														<%}%>
+													</tr>
+												<%}}%>
+											</table>
+											
+										</td>
+										<td style="vertical-align:top;">
+											<table id="setupfeesData" style="border:none;width:100%">
+												<%
+													JSONArray setupFeesArray = JSONFactoryUtil.createJSONArray(paramMap.get("setUpFees"));				
+													if (setupFeesArray != null && setupFeesArray.length() > 0) {
+														for (int i = 0; i < setupFeesArray.length(); i++) {
+															JSONObject fee = setupFeesArray.getJSONObject(i);
+															String feeName = fee.getString("feeName");
+															double feeAmount = fee.getDouble("feeAmount");
+														
+															if(setupFeeInstalmentPeriod >1){
+																if(feeAmount > 0d){
+																	setupFeeInEachInstalmet = feeAmount/setupFeeInstalmentPeriod;
+																}
+															}
+												%>
+												<tr>
+													<td>
+														<alepo-core:span id='<%="SetupFee_"+serviceOptionIndex+"_"+feeName%>'><%=feeName%></alepo-core:span>
+														<input type="hidden" class='<%= "SetupFee_"+serviceOptionIndex%>' id= '<%= "SetupFee_"+serviceOptionIndex+"_"+feeName%>' value="<%= feeName %>">
+													</td>
+													<td class="textWrap" style="width:50%;vertical-align: top">
+														<%=currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><alepo-core:span currencyFormat="true" id='<%="SetupFee_"+serviceOptionIndex+"_"+feeName%>'class='<%="SetupFees_"+serviceOptionIndex%>'><%=feeAmount%></alepo-core:span>
+														<input type="hidden" class='<%="Actual_SetupFee_"+serviceOptionIndex%>' id='<%="Actual_SetupFee_"+serviceOptionIndex+"_"+feeName%>' value="<%=feeAmount%>">
+													</td>
+												</tr>
+												
+												<%	if(setupFeeInEachInstalmet != 0) { %>
+													<br>
+														<font color="#545454">*<%=setupFeeInstalmentPeriod%> installments of <%= currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><%=decimalFormat.format(setupFeeInEachInstalmet)%> each will be charged</font>
+												<% 	}	%>
+												<tr>
+													<% 	if(isShowable("SetupFeeWaiverAmount") && feeAmount > 0) { %>
+														
+														
+														<% 	if(isServicePurchased) {
+																if(StringUtils.isNotEmpty(alreadyPurchasedSetupWaiver) &&  alreadyPurchasedSetupWaiver!=null) {
+														%>
+																	   <td valign="top">																		   
+																		   <label><%=currencySymbol %><%= findWaiverFeeAmount(alreadyPurchasedSetupWaiver,feeName)%>&nbsp;<liferay-ui:message key="WAIVER_IS_ALREADY_OFFERED"/></label>
+																	   </td>
+														   <%		}
+															   } else { %>
+																   <td valign="top">
+																	   <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=paramMap.get("serviceOptionName")%>_SetupFeeWaiverAmount_<%=feeName%>" 
+																	name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="SetupFeeWaiverAmount number" size="12px" oninput="validateDecimalInput(event)"
+																	<% if (getReadonly("SetupFeeWaiverAmount") != "") { %>
+																		readonly="readonly"
+																	<% } %>/>
+																	<input type="hidden" class="actualSetupAmount" value="<%=feeAmount%>">
+																   </td>
+													   <%		}
+														
+														
+													}%>
+												</tr>
+												<%}}%>
+											</table>
+										</td>
+										<td style="vertical-align:top;">
+											<table id="depositfeesData" style="border:none;width:100%">
+												<%
+													JSONArray depositFeesArray = JSONFactoryUtil.createJSONArray(paramMap.get("depositFees"));				
+													if (depositFeesArray != null && depositFeesArray.length() > 0) {
+														for (int i = 0; i < depositFeesArray.length(); i++) {
+															JSONObject fee = depositFeesArray.getJSONObject(i);
+															String feeName = fee.getString("feeName");
+															double feeAmount = fee.getDouble("feeAmount");
+												%>
+													<tr>
+														<td>
+															<alepo-core:span id='<%="DepositFee_"+serviceOptionIndex+feeName%>'><%=feeName%></alepo-core:span>
+															<input type="hidden" class='<%= "DepositFee_"+serviceOptionIndex%>' id= '<%= "DepositFee_"+serviceOptionIndex+"_"+feeName%>' value="<%= feeName %>">
+														</td>
+														<td class="textWrap" style="width:50%;vertical-align: top">
+															<%=currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><alepo-core:span currencyFormat="true" id='<%="DepositFee_"+serviceOptionIndex+"_"+feeName%>' class='<%="DepositFees_"+serviceOptionIndex%>'><%=feeAmount%></alepo-core:span>
+															<input type="hidden" class='<%="Actual_DepositFee_"+serviceOptionIndex%>' id='<%="Actual_DepositFee_"+serviceOptionIndex+"_"+feeName%>' value="<%=feeAmount%>">
+														</td>
+													</tr>
+													<tr>
+														<% 	if(isShowable("DepositWaiverAmount") && feeAmount > 0) { %>
+														<% 	if(isServicePurchased) {
+																if(StringUtils.isNotEmpty(alreadyPurchasedDepositWaiver) && alreadyPurchasedDepositWaiver!=null) {
+														%>
+																	   <td valign="top">
+																		   <label><%=currencySymbol %><%= findWaiverFeeAmount(alreadyPurchasedDepositWaiver,feeName)%>&nbsp;<liferay-ui:message key="WAIVER_IS_ALREADY_OFFERED"/></label>
+																	   </td>
+														   <%		}
+															   } else { %>
+																   <td valign="top">
+																	   <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" 
+																	name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)" 
+																	<% if (getReadonly("DepositWaiverAmount") != "") { %>
+																		readonly="readonly"
+																	<% } %>/>
+																	<input type="hidden" class="actualDepositAmount" value="<%=feeAmount%>">
+																   </td>
+													   <%		}	
+														} %>
+													</tr>
+													<%}}%>
+												</table>
+											</td>
 									</tr>
 						<%		}
-								else
-								{
-								    if(isShowable("DepositWaiverAmount") && serviceOptionDepositParent > 0) {	%>
-								        <tr>
-								        	<td></td><td></td>
-											<td></td><td></td>
-											<td valign="top">
-												<input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=serviceName%>_DepositWaiverAmount" 
-												name="<%=serviceName%>_DepositWaiverAmount" class="waiverDepositAmount number" size="12px" />
-												<input type="hidden" class="actualDepositAmount" value="<%=paramMap.get("serviceOptionDeposit")%>">
-											</td>
-								        </tr>
-						<%		    }
-								}
+								
 							}
 						}
 				} 
@@ -959,9 +1048,11 @@
 								{
 									isServicePurchased = true;
 									isServiceOptionAlreadyPurchased = true;
-									serviceName_AlreadyPurchased = serviceName + "_" + "AlreadyPurchased";
-									if(paramMap.containsKey(serviceName_AlreadyPurchased))
-										alreadyPurchasedDeposit = GetterUtil.getFloat(paramMap.get(serviceName_AlreadyPurchased), 0f); 
+									serviceName_AlreadyPurchased_ = serviceName + "_" + "AlreadyPurchased_";
+									if(paramMap.containsKey(serviceName_AlreadyPurchased_+"DepositWaiver"))
+									    alreadyPurchasedDepositWaiver = paramMap.get(serviceName_AlreadyPurchased_+"DepositWaiver");
+									if(paramMap.containsKey(serviceName_AlreadyPurchased_+"SetupWaiver"))
+									    alreadyPurchasedSetupWaiver = paramMap.get(serviceName_AlreadyPurchased_+"SetupWaiver"); 
 									check = true;
 								}
 								
@@ -971,14 +1062,9 @@
 									double setupFee = 0d;
 									int setupFeeInstalmentPeriod = 1;
 									double setupFeeInEachInstalmet =0d;
-									if(paramMap.get("setupFees") != null && paramMap.get("setupFeeInstalmentPeriod") != null)
+									if(paramMap.get("setUpFees") != null && paramMap.get("setupFeeInstalmentPeriod") != null)
 									{
-			                        	setupFee = GetterUtil.getDouble(paramMap.get("setupFees"));
 			                            setupFeeInstalmentPeriod = GetterUtil.getInteger(paramMap.get("setupFeeInstalmentPeriod"));
-			                            if(setupFeeInstalmentPeriod > 1 && setupFee > 0d)
-										{
-			                            	setupFeeInEachInstalmet = setupFee / setupFeeInstalmentPeriod;
-										}
 									} 
 									
 									float serviceOptionDeposit = GetterUtil.getFloat(paramMap.get("serviceOptionDeposit"), 0f);
@@ -994,21 +1080,10 @@
 										</td>
 										<td width='50%'><%=paramMap.get("serviceOptionName")%>&nbsp;&nbsp;<%=paramMap.get("optionDescription")%></td>
 										<td width='15%'>
-											<%=currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><alepo-core:span currencyFormat="true" id='<%="PeriodFee_"+serviceOptionIndex%>'><%=paramMap.get("periodFees")%></alepo-core:span>
-											<input type="hidden" id="Actual_PeriodFee_<%=serviceOptionIndex%>" value="<%=paramMap.get("periodFees")%>">
 										</td>
 										<td width='15%'>
-											<%=currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%>
-											<alepo-core:span currencyFormat="true" id='<%="SetupFee_"+serviceOptionIndex%>'><%=paramMap.get("setupFees")%> </alepo-core:span>
-											<input type="hidden" id="Actual_SetupFee_<%=serviceOptionIndex%>" value="<%=paramMap.get("setupFees")%>">
-										<br>
-										<%	if(setupFeeInEachInstalmet != 0) { %>
-												<font color="#545454">*<%=setupFeeInstalmentPeriod%> installments of <%= currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><%=decimalFormat.format(setupFeeInEachInstalmet)%> each will be charged</font>
-										<% 	}	%>
 										</td>
 										<td width='15%'>
-											<%= currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%> <alepo-core:span currencyFormat="true" id='<%="DepositFee_"+serviceOptionIndex%>' ><%=paramMap.get("serviceOptionDeposit")%></alepo-core:span>
-											<input type="hidden" id="Actual_DepositFee_<%=serviceOptionIndex%>" value="<%=paramMap.get("serviceOptionDeposit")%>">
 										</td>
 									</tr>
 								<%	if(paramMap.get("serviceParameters") != null) 
@@ -1166,11 +1241,12 @@
 															:
 														</td>
 														<td width="50%">
+														<div class="search-input-container">
 																<input size="25" maxlength="<%= Integer.parseInt(keyValueMap.get("maxLength"))%>" id='outputDataId<%=appendCounterId%>' <%=keyValueMap.get("displayType").equals("3")?"readonly":"" %> type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
-														</td>
-														<td>
-															<input <%=(!StringUtils.isBlank(defaultValue)?"style='display:none'":"" ) %> class="search-button" type="button" id="inventoryid<%=serviceOptionIndex%>"  
-																	onClick="renderURLInv('<%=parameter %>', '<%=serviceOptionIndex %>', '<%=appendCounterId%>', '<%=keyValueMap.get("inventoryType")%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'/>
+															<button <%=(!StringUtils.isBlank(defaultValue)?"style='display:none'":"" ) %> id="inventoryid<%=serviceOptionIndex%>" name="search" type="button" 
+															onClick="renderURLInv('<%=parameter %>', '<%=serviceOptionIndex %>', '<%=appendCounterId%>', '<%=keyValueMap.get("inventoryType")%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>' 
+															class="search-icon-button"><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
+														</div>
 														</td>
 													</tr>
 										<%		} 
@@ -1345,35 +1421,140 @@
 											}	%>
 											</table>
 										</td>
-										<%	if(isShowable("DepositWaiverAmount")) { 
-												if(serviceOptionDeposit > 0) { %>
-													<td></td>
-													<td></td>
-													<td valign="top">
-														<input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=serviceName%>_DepositWaiverAmount" 
-														name="<%=serviceName%>_DepositWaiverAmount" class="waiverDepositAmount number" size="12px" />
-														<input type="hidden" class="actualDepositAmount" value="<%=paramMap.get("serviceOptionDeposit")%>">
+										
+										<td style="vertical-align:top;">
+											<table id="periodfeesData" style="border:none;width:100%">
+												<%
+												JSONArray periodFeesArray = JSONFactoryUtil.createJSONArray(paramMap.get("periodFees"));				
+												if (periodFeesArray != null && periodFeesArray.length() > 0) {
+													for (int i = 0; i < periodFeesArray.length(); i++) {
+														JSONObject fee = periodFeesArray.getJSONObject(i);
+														String feeName = fee.getString("feeName");
+														double feeAmount = fee.getDouble("feeAmount");
+												%>
+												<tr>
+													<td>
+														<alepo-core:span id='<%="PeriodFee_"+serviceOptionIndex+"_"+feeName%>'><%=feeName%></alepo-core:span>
+														<input type="hidden" class='<%= "PeriodFee_" + serviceOptionIndex%>' id= '<%= "PeriodFee_"+serviceOptionIndex+"_"+feeName%>' value="<%= feeName %>">
 													</td>
-										<% 		}
-											} %>
+													<td class="textWrap" style="width:50%;vertical-align: top">
+														<%=currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><alepo-core:span currencyFormat="true" id='<%="PeriodFee_"+serviceOptionIndex+"_"+feeName%>' class='<%="PeriodFee_"+serviceOptionIndex%>'><%=feeAmount%></alepo-core:span>
+														<input type="hidden" class='<%="Actual_PeriodFee_"+serviceOptionIndex %>' id='<%="Actual_PeriodFee_"+serviceOptionIndex+"_"+feeName%>' value="<%=feeAmount%>">
+													</td>
+												</tr>
+												<tr>
+													 <%      if(feeAmount>0) { %>
+														<td></td>
+														<td></td>
+													<%}%>
+												</tr>
+												<%}}%>
+											</table>
+										</td>
+										<td style="vertical-align:top;">
+											<table id="setupfeesData" style="border:none;width:100%">
+												<%
+												JSONArray setupFeesArray = JSONFactoryUtil.createJSONArray(paramMap.get("setUpFees"));				
+												if (setupFeesArray != null && setupFeesArray.length() > 0) {
+													for (int i = 0; i < setupFeesArray.length(); i++) {
+														JSONObject fee = setupFeesArray.getJSONObject(i);
+														String feeName = fee.getString("feeName");
+														double feeAmount = fee.getDouble("feeAmount");
+													
+														if(setupFeeInstalmentPeriod >1){
+															if(feeAmount > 0d){
+																setupFeeInEachInstalmet = feeAmount/setupFeeInstalmentPeriod;
+															}
+														}
+												%>
+												<tr>
+													<td>
+														<alepo-core:span id='<%="SetupFee_"+serviceOptionIndex+feeName%>'><%=feeName%></alepo-core:span>
+													</td>
+													<td class="textWrap" style="width:50%;vertical-align: top">
+														<%=currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><alepo-core:span currencyFormat="true" id='<%="SetupFee_"+serviceOptionIndex+"_"+feeName%>' class='<%="SetupFee_"+serviceOptionIndex%>'><%=feeAmount%></alepo-core:span>
+														<input type="hidden" class='<%="Actual_SetupFee_"+serviceOptionIndex%>' id='<%="Actual_SetupFee_"+serviceOptionIndex+"_"+feeName%>' value="<%=feeAmount%>">
+													</td>
+												</tr>
+												<%	if(setupFeeInEachInstalmet != 0) { %>
+														<font color="#545454">*<%=setupFeeInstalmentPeriod%> installments of <%= currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><%=decimalFormat.format(setupFeeInEachInstalmet)%> each will be charged</font>
+												<% 	}	%>
+												<tr>
+													<% 	if(isShowable("SetupFeeWaiverAmount") && feeAmount > 0) { %>
+														
+														
+																<td></td>
+														<% 	if(isServicePurchased) {
+																if(StringUtils.isNotEmpty(alreadyPurchasedSetupWaiver) &&  alreadyPurchasedSetupWaiver!=null) {
+														%>
+																	   <td valign="top">																		   
+																		   <label><%=currencySymbol %><%= findWaiverFeeAmount(alreadyPurchasedSetupWaiver,feeName)%>&nbsp;<liferay-ui:message key="WAIVER_IS_ALREADY_OFFERED"/></label>
+																	   </td>
+														   <%		}
+															   } else { %>
+																   <td valign="top">
+																	   <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=paramMap.get("serviceOptionName")%>_SetupFeeWaiverAmount_<%=feeName%>" 
+																	name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="SetupFeeWaiverAmount number" size="12px" oninput="validateDecimalInput(event)" 
+																	<% if (getReadonly("SetupFeeWaiverAmount") != "") { %>
+																		readonly="readonly"
+																	<% } %>/>
+																	<input type="hidden" class="actualSetupAmount" value="<%=feeAmount%>">
+																   </td>
+													   <%		}
+														
+														
+													}%>
+												</tr>
+												<%}}%>
+											</table>
+										</td>
+										<td style="vertical-align:top;">
+											<table id="depositfeesData" style="border:none;width:100%">
+												<%
+													JSONArray depositFeesArray = JSONFactoryUtil.createJSONArray(paramMap.get("depositFees"));				
+													if (depositFeesArray != null && depositFeesArray.length() > 0) {
+														for (int i = 0; i < depositFeesArray.length(); i++) {
+															JSONObject fee = depositFeesArray.getJSONObject(i);
+															String feeName = fee.getString("feeName");
+															double feeAmount = fee.getDouble("feeAmount");
+													%>
+												<tr>
+													<td>
+														<alepo-core:span id='<%="DepositFee_"+serviceOptionIndex+"_"+feeName%>'><%=feeName%></alepo-core:span>
+													</td>
+													<td class="textWrap" style="width:50%;vertical-align: top">
+														<%=currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><alepo-core:span currencyFormat="true" id='<%="DepositFee_"+serviceOptionIndex+"_"+feeName%>' class='<%="DepositFee_"+serviceOptionIndex%>'><%=feeAmount%></alepo-core:span>
+														<input type="hidden" class='<%="Actual_DepositFee_"+serviceOptionIndex%>' id='<%="Actual_DepositFee_"+serviceOptionIndex+"_"+feeName%>' value="<%=feeAmount%>">
+													</td>
+												</tr>
+												<tr>
+														<% 	if(isShowable("DepositWaiverAmount") && feeAmount > 0) { %>
+															<td></td>
+														<% 	if(isServicePurchased) {
+																if(StringUtils.isNotEmpty(alreadyPurchasedDepositWaiver) && alreadyPurchasedDepositWaiver!=null) {
+														%>
+																	   <td valign="top">
+																		   <label><%=currencySymbol %><%= findWaiverFeeAmount(alreadyPurchasedDepositWaiver,feeName)%>&nbsp;<liferay-ui:message key="WAIVER_IS_ALREADY_OFFERED"/></label>
+																	   </td>
+														   <%		}
+															   } else { %>
+																   <td valign="top">
+																	   <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" 
+																	name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)" 
+																	<% if (getReadonly("DepositWaiverAmount") != "") { %>
+																		readonly="readonly"
+																	<% } %>/>
+																	<input type="hidden" class="actualDepositAmount" value="<%=feeAmount%>">
+																   </td>
+													   <%		}	
+														} %>
+													</tr>
+												<%}}%>
+											</table>
+										</td>
+										
 									</tr>
 		<%							}
-									else
-									{
-									    if(isShowable("DepositWaiverAmount") && serviceOptionDeposit > 0) {	%>
-									    	<tr>
-										    	<td></td>
-										    	<td></td>
-										        <td></td>
-												<td></td>
-												<td valign="top">
-													<input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=serviceName%>_DepositWaiverAmount" 
-													name="<%=serviceName%>_DepositWaiverAmount" class="waiverDepositAmount number" size="12px" />
-													<input type="hidden" class="actualDepositAmount" value="<%=paramMap.get("serviceOptionDeposit")%>">
-												</td>
-											</tr>
-		<%								}
-									}
 								}
 							}	%>
 						</table>
@@ -1391,6 +1572,7 @@
 			</tr>
 		</table>
 <% 	} %>
+</liferay-ui:panel-container>
 </div>
 </html>
 <script type="text/javascript">

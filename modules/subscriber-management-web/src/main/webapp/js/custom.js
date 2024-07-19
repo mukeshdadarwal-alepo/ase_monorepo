@@ -11,7 +11,7 @@ jQuery(document).ready(function() {
 		}, 
 	    success:    function(data) {  
 	    	$('[type=submit]').removeAttr("disabled");
-	    	if(data.statusCode == 0){
+	    	if(data && data.statusCode == 0){
 				$("#event-fm").before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
 	    	}
 	    	else{

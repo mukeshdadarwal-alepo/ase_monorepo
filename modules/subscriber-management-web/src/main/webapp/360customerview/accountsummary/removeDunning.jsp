@@ -2,7 +2,7 @@
 
 <%
 
-actionURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+
 	actionURL.setParameter("CMD", "removeDunning");
 	actionURL.setParameter("callMethod", "removeDunning");
 	actionURL.setParameter("source", "CM");
@@ -35,35 +35,33 @@ actionURL.setParameter("mvcPath", "/ase/openPageOn360Action");
 		return (val === undefined || val == null || val.length <= 0) ? true : false;
 	}
 </script>
-<fieldset>
-<form id="alepo-removeDunning-fm" name="<portlet:namespace/>fm"
-	action="<%=actionURL%>" method="POST">
-	<label style="padding-bottom: 3px;display: inline;" id="displayError" generated="true" class="error manualCheck" />
-	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
-	<table class="taglib-search-iterator" width="90%">
-		<tr valign="top">
-			<td>
-				<table class="taglib-search-iterator">			
-					<tr>
-						<td>
-							<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
-						</td>
-						<td>
-							<textarea name="operationComment" id="comment" maxchars="750"></textarea>
-						</td>
-					</tr>
-				</table>
-			</td>
-		</tr>
-	</table>
-	<br>
-	<hr>
-	<br>
-	<div class="actions"> 
-			
-			<input id="update-button" type="submit" value="<liferay-ui:message key="SUBMIT"/>" onclick="return validateForm()">		
-			
-			<input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
-	</div>
+ 
+
+<alepo-core:div class="container-fluid">
+<form id="alepo-removeDunning-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
+	<label id="displayError" generated="true" class="error manualCheck" />
+	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)%>"/>
+	<alepo-core:div class="taglib-search-iterator row px-4">
+		<alepo-core:div class="col-md-6 pb-2">
+			<alepo-core:div class="row">
+				<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
+			</alepo-core:div>
+			<alepo-core:div class="row">
+				<textarea name="operationComment" id="comment" maxchars="750"></textarea>
+			</alepo-core:div>
+		</alepo-core:div>
+	</alepo-core:div>
+
+	<alepo-core:div class="alepo-card-body">
+		<h4 class="alepo-card-header generic-text-color"></h4>
+		<alepo-core:div class="actions alepo-card-footer p-3 mx-2"> 
+			<button id="update-button" type="submit"  onclick="return validateForm();">
+				<i class="fa-solid fa-circle-check btn-icon"></i> <liferay-ui:message key="SUBMIT"/>
+			</button>
+			<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);">
+				<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+			</button>			
+	</alepo-core:div>
+	</alepo-core:div>
 </form>
-</fieldset>
+</alepo-core:div>

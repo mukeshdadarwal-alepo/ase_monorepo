@@ -10,9 +10,9 @@
 		renewMessage = (String) session.getAttribute("renewMessage");
 		session.setAttribute("renewMessage", null);
 	}
-	renderURL.setParameter("mvcPath","/ase/customerdetails_action");
+	renderURL.setParameter("mvcPath", "/subscriberdetails/customerdetails_form.jsp");
 	
-	actionURL.setParameter("mvcPath", "/ase/customerview_action");
+	
 	actionURL.setParameter("CMD", "manualRenew");
 	
 	if (userId != null) 
@@ -28,48 +28,50 @@
 
 	function onSuccessExecute(data)
 	{
-		$('#reload-account-summary').click();
+		parent.$('#reload-account-summary').click();
 		$('#update-button').css('display','none');
 		$('#comment').hide();
 	}	
 </script>
-<fieldset>
+<alepo-core:div class="container-fluid">
 	<form id="alepo-manualrenew-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
-	<%	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
-	    	<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
+		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)%>"/>
+	<%	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
+	    	<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
 	<%	} %>
-		<table class="taglib-search-iterator" width="90%">
-			<tr valign="top">
-				<td>
-					<table class="taglib-search-iterator">
-						<tr id="comment">
+		<alepo-core:div class="taglib-search-iterator">
+			<alepo-core:div class="row px-4">
+				<alepo-core:div class="col-md-12 pb-2">
+					<alepo-core:div class="taglib-search-iterator">
+						<alepo-core:div class="row" id="comment">
 						<%	if (mode.equals("manualrenew") || mode.equals("warn")) { %>
-								<td colspan="4"><%=renewMessage%></td>
+								<alepo-core:div class="col-md-12 pb-2"><%=renewMessage%></alepo-core:div>
 						<%	} %>
-						</tr>
-						<tr>
-							<td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
+							<alepo-core:div class="col-md-12 pb-2">
 								<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
-							</td>
-							<td>
+							</alepo-core:div>
+							<alepo-core:div class="col-md-12 pb-2">
 								<textarea name="<portlet:namespace/>operationComment" class="required" maxchars="750"></textarea>
-							</td>
-						</tr>
-					</table>
-				</td>
-			</tr>
-		</table>
-		<br>
-		<hr>
-		<br>
-		<div class="actions"> 
+							</alepo-core:div>
+						</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+		
+		<alepo-core:div class="actions alepo-card-footer p-3 mx-2"> 
 		<%	if (mode.equals("manualrenew")) { %>
-				<input id="update-button" type="submit" value="<liferay-ui:message key="RENEW" />">
+			<button id="update-button" type="submit">
+				<liferay-ui:message key="RENEW" />
+			</button>
 		<%	} else if (mode.equals("warn")) { %>
-				<input id="update-button" type="submit" value="Renew Anyway">
+			<button id="update-button" type="submit" value="Renew Anyway">
+			</button>
 		<%	} %>
-			<input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
-		</div>
+		<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+		</button>
+		</alepo-core:div>
 	</form>
-</fieldset>
+</alepo-core:div>

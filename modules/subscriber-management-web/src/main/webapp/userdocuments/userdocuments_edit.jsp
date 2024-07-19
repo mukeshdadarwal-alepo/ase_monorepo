@@ -2,12 +2,12 @@
 
 
 
-<jsp:directive.include file="../init.jsp"/>
+<%@ include file="../init.jsp"%>
 
 <%
 	UserDocuments document = UserDocumentsLocalServiceUtil.getUserDocuments(GetterUtil.getLong(request.getParameter("documentIndex")));
 	request.setAttribute("document",document);
-	actionURL.setParameter("mvcPath", "/ase/userdocuments_action");
+	
 	actionURL.setParameter("CMD","updateSubscriberDocument");	
 	actionURL.setParameter("ENTITY", UserDocuments.class.getName());
 	actionURL.setParameter("documentIndex", String.valueOf(request.getParameter("documentIndex")));	
@@ -42,26 +42,26 @@
 	});
 	
 	populateDocumentEdit($("[name=<portlet:namespace/>documentType]",$("#alepo-userdocuments-editfm")));
-	$("[name=<portlet:namespace/>document]",$("#alepo-userdocuments-editfm")).val('<%=document.getDocument()%>');
+	$("#user_document").val('<%=document.getDocument()%>');
  }); 
  
  function onSuccessExecute(data){		
-		$('#reload-account-summary').click();
+	 	parent.oTableUserDocuments.draw(true);
 		$('.save-button').hide();
 	}
   
  function resetEditForm(){
 	$("#alepo-userdocuments-editfm").resetForm();
 	populateDocumentEdit($("[name=<portlet:namespace/>documentType]",$("#alepo-userdocuments-editfm")));
-	$("[name=<portlet:namespace/>document]",$("#alepo-userdocuments-editfm")).val('<%=document.getDocument()%>');
+	$("#user_document option").val('<%=document.getDocument()%>');
  }
  function populateDocumentEdit(field){
 	var val = $(field).val();
-	var attrVal = $("option[value="+val+"]",$(field)).attr("systemKey");
-	$("[name=<portlet:namespace/>document] option",$("#alepo-userdocuments-editfm")).each(function() {
+	var attrVal = $("option[value='"+val+"']",$(field)).attr("systemKey");
+	$("#user_document option").each(function() {
 	    $(this).remove();
 	});
-	$("[name=<portlet:namespace/>document]",$("#alepo-userdocuments-editfm")).append('<option value=""><liferay-ui:message key="SELECT"/></option>');
+	$("#user_document").append('<option value=""><liferay-ui:message key="SELECT"/></option>');
 	if(val!=""){
 		<%
 		if(userDocumentsDocNames!=null){
@@ -73,7 +73,7 @@
 					for(String value :values){
 						%>	
 						if(attrVal == '<%=key%>'){
-							$("[name=<portlet:namespace/>document]",$("#alepo-userdocuments-editfm")).append('<option value="<%=value%>"><%=value%></option>');
+							$("#user_document").append('<option value="<%=value%>"><%=value%></option>');
 						}
 						<%
 					}
@@ -94,18 +94,14 @@ $('#verifiedBy1').show();
 }
 
 </script>
-<fieldset>
-<legend><alepo-core:message key="USERDOCUMENTS_UPLOAD"/></legend>
+<div class="container-fluid">
 <form id="alepo-userdocuments-editfm" class="crudform" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-		<table class="taglib-search-iterator">
-			<alepo-core:tr>	
-				<alepo-core:td valign="top">
-						<table class="taglib-search-iterator">
-							<alepo-core:tr dependson="documentType">			
-									<alepo-core:td>
+		<div class="taglib-search-iterator row px-4">
+							<alepo-core:div class="col-md-6 pb-2" dependson="documentType">
+									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENTTYPE" dependson="documentType"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
+									</alepo-core:div>
+									<alepo-core:div class="row">
 										<alepo-core:select name="documentType"  id="documentType" onchange="populateDocumentEdit(this)">
 											<option value=""><liferay-ui:message key="SELECT"/></option>
 											<%
@@ -114,47 +110,41 @@ $('#verifiedBy1').show();
 												Iterator<String> iter = userDocumentsDocTypes.keySet().iterator();
 												while(iter.hasNext()){
 												    String key = iter.next();
-												    
+
 											%>
 												<option systemKey="<%=key %>" value="<%=userDocumentsDocTypes.get(key)%>" <%=documentType.equals(userDocumentsDocTypes.get(key))?"selected=selected":"" %>><%= userDocumentsDocTypes.get(key)%></option>
 											<%	}
 											}
 											%>
 										</alepo-core:select>
-									</alepo-core:td>
-							</alepo-core:tr>					
-							<alepo-core:tr>	
-									<alepo-core:td>
 										<input type="hidden" class="userIndex" name="<portlet:namespace/>subscriberIndex" value="<%=document.getSubscriberIndex()%>" />
-									</alepo-core:td>
-								</alepo-core:tr>	
-							<alepo-core:tr dependson="document">					
-									<alepo-core:td>
+									</alepo-core:div>
+							</alepo-core:div>
+
+							<alepo-core:div class="col-md-6 pb-2" dependson="document">
+									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENT" dependson="document"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
-										<alepo-core:select name="document"  id="document">
-											<option value=""><liferay-ui:message key="SELECT"/></option>										
+									</alepo-core:div>
+									<alepo-core:div class="row">
+										<alepo-core:select name="document"  id="user_document">
+											<option value=""><liferay-ui:message key="SELECT"/></option>
 										</alepo-core:select>
-									</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr>					
-								<alepo-core:td>
+									</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="col-md-6 pb-2">
+								<alepo-core:div class="row">
 									<label><alepo-core:message key="USERDOCUMENTS_FILE"/></label>
-								</alepo-core:td>
-								<alepo-core:td>
-									<b> <%=document.getFilename()%>  </b>								
-								</alepo-core:td>	
-							</alepo-core:tr>
-						</table>
-					</alepo-core:td>
-					<alepo-core:td>
-						<table class="taglib-search-iterator">
-							<alepo-core:tr dependson="verificationStatus">		
-									<alepo-core:td>
+								</alepo-core:div>
+								<alepo-core:div class="row">
+									<b> <%=document.getFilename()%>  </b>
+								</alepo-core:div>
+							</alepo-core:div>
+
+							<alepo-core:div class="col-md-6 pb-2" dependson="verificationStatus">
+									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_VERIFICATIONSTATUS" dependson="verificationStatus"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
+									</alepo-core:div>
+									<alepo-core:div class="row">
 										<alepo-core:select name="verificationStatus"  id="verificationStatus1" onchange="verificationStatus(this.value)">
 											<%
 											String varificationStatus = GetterUtil.getString(document.getVerificationStatus());
@@ -168,35 +158,37 @@ $('#verifiedBy1').show();
 											}
 											%>
 										</alepo-core:select>
-									</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="" id="verifiedBy1">	
-									<alepo-core:td>
-										<label><alepo-core:message key="USERDOCUMENTS_VERIFIEDBY"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
-										<input type="text" size="30"  name="<portlet:namespace/>verifiedBy" readonly="readonly"	value="<%=user.getScreenName() %>" />
-									</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="" valign="top">	 
-								<alepo-core:td>
+									</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="col-md-6 pb-2" dependson="verifiedBy1">
+								<alepo-core:div class="row">
+									<label><alepo-core:message key="USERDOCUMENTS_VERIFIEDBY"/></label>
+								</alepo-core:div>
+								<alepo-core:div class="row">
+									<input type="text" size="30"  name="<portlet:namespace/>verifiedBy" readonly="readonly"	value="<%=user.getScreenName() %>" />
+								</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="col-md-6 pb-2" dependson="" valign="top">
+								<alepo-core:div class="row">
 									<label><alepo-core:message key="USERDOCUMENTS_DESCRIPTION"/></label>
-								</alepo-core:td>
-								<alepo-core:td>			
+								</alepo-core:div>
+								<alepo-core:div class="row">
 									<textarea  name="<portlet:namespace/>description" maxlengh="250"  maxlength="50" ><%=document.getDescription() %></textarea>
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>					
-					</alepo-core:td>
-			</alepo-core:tr>
-		</table>					
-		<hr/>
-		<br/>
-		<div class="actions">
-			<input class="save-button" type="submit" value="<liferay-ui:message key="SAVE" />" />
-			<input class="reset-button" type="button" onclick="resetEditForm()" value="<liferay-ui:message key="RESET" />">			
-			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">
+								</alepo-core:div>
+							</alepo-core:div>
+		</div>
+
+		<div class="actions alepo-card-footer p-3 mx-2">
+			<button class="save-button" type="submit">
+				<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="SAVE" />
+			</button>		
+			<button class="reset-button" type="button" onclick="resetEditForm()">
+				<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+			</button>
+			<button class="cancel-button" type="button" onclick="Liferay.Popup.close(this);">
+				<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+			</button>
 			
 		</div>
 </form>
-</fieldset>
+</div>

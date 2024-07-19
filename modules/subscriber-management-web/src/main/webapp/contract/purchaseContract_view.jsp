@@ -1,12 +1,5 @@
-
-<jsp:directive.include file="../init.jsp" />
-
-
-
-
-
-
-
+<%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.crm.billing.service.InstalmentChargeLocalServiceUtil"%>
 
 
 	
@@ -18,13 +11,13 @@ String productIndex=String.valueOf(subscriberTC.getProductIndex());
 
 PortletURL renderServices=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 renderServices.setParameter("CMD","contractServicelist");
-renderServices.setParameter("mvcPath","/ase/openPageOn360Action");
+renderServices.setParameter("mvcPath", "/contract/contractServicelist.jsp");
 renderServices.setParameter("planIndex",productIndex);
 renderServices.setParameter("subscriberIndex",subscriberIndexdTC);
-renderServices.setWindowState(LiferayWindowState.EXCLUSIVE);
+renderServices.setWindowState(LiferayWindowState.POP_UP);
 
 PortletURL purchaseContractURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-purchaseContractURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+purchaseContractURL.setParameter("mvcPath", "/contract/purchaseContract_view.jsp");
 purchaseContractURL.setParameter("subscriberId", subscriberTC.getSubscriberId());
 purchaseContractURL.setParameter("CMD", "purchaseContract");
 
@@ -71,13 +64,14 @@ $(document).ready(function()
             
             $("#contractDescription").html($("#"+contractIndex).val());
             $("#contractViewer").css("display","block"); 
-            $.blockUI({ message: "<h2><img src='/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>" });
+            $.blockUI({ message: "<h2><img src='/o/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>" });
             $("#avptreepane").html($("#loadingdivcontent").html());                
             
             
 			var previousrequest=$.get('<%=renderServices%>&contractIndex='+contractIndex+'',function(data){	
 				$("#ServiceViewer").html(data);				
-				$.unblockUI();	
+				$.unblockUI();
+				$("#ServiceViewer").css("height","115px");
 			});
                  
         }
@@ -110,6 +104,9 @@ $(document).ready(function()
 #ServiceViewer table th, #ServiceViewer table td {
 	padding: 4px;
 }
+#service-renderer{
+    margin-right: 2em !important;
+}
 
 #ServiceViewer table tr.header {
 	font-weight: bold;
@@ -120,6 +117,8 @@ $(document).ready(function()
 #ServiceViewer table tr.header td, #ServiceViewer table tr.header th {
 	padding: 6px;
 }
+
+
 
 #ServiceViewer table {
 	border: #999 1px solid;
@@ -133,60 +132,59 @@ $(document).ready(function()
 	color: #000000;
 }
 </style>
-<fieldset>
+
+<alepo-core:div class="container-fluid">
 <form id="alepo-purchasecontract-fm" name="<portlet:namespace/>fm" action="<%=purchaseContractURL%>" method="POST">
-    <table style="width:100%" class="taglib-search-iterator">
-        <tr>
-        <td>
-            <label><liferay-ui:message key="USER_ID" /></label>
-        </td>
-        <td>
-           <span id="subscriberId"><b><%=subscriberTC.getSubscriberId()%></b></span>
-        </td>
-    </tr>
-        <tr>
-        <td>
-            <label><liferay-ui:message key="ContractName" /><font color="red">*</font></label>
-        </td>
-        <td>
-            <select name="<portlet:namespace/>contractIndex"  class="alepo-customtag-element" id="contractIndex"  class="required sort" >
-                <option value=""> --- Select --- </option>
-                    <%
-                    for (int index = 0; (rowMap!=null && index < rowMap.length); index++)
-                    {
-                        Map<String, String> objMap = rowMap[index];
-                    %>          
-                        <option value="<%=objMap.get("contractIndex")%>"><%=objMap.get("contractname")%></option>
-                        <option value="<%=objMap.get("description")%>" hidden="true" id="<%=objMap.get("contractIndex")%>" ></option>
-                    <%}%>
-                </select>
-            </td>
-    </tr>
-	 <tr>
-        <td>
-            <label><liferay-ui:message key="Contract Description" /></label>
-        </td>
-        <td>
-             <span id="contractDescription"> </span>
-        </td>
-    </tr> 
-    <tr><td colspan=2>
-    	<div id="ServiceViewer"></div>
-    </td>
-</tr>
-<tr>
-<td>
-    <label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
-</td>
-<td>    
+<alepo-core:div class="row px-4 taglib-search-iterator">
+    <alepo-core:div class="col-md-6 pb-2">
+    <alepo-core:div class="row">
+        <label><liferay-ui:message key="USER_ID" /></label>
+        <alepo-core:div class="ml-6"> <span id="subscriberId"><b><%=subscriberTC.getSubscriberId()%></b></span> </alepo-core:div>
+    </alepo-core:div>
+</alepo-core:div>
+    <alepo-core:div class="col-md-6 pb-2">
+    <alepo-core:div class="row">
+        <label><liferay-ui:message key="CONTRACT_NAME" /><font color="red">*</font></label>
+    </alepo-core:div>
+    <alepo-core:div class="row">
+        <select name="<portlet:namespace/>contractIndex"  class="alepo-customtag-element" id="contractIndex"  class="required sort" >
+            <option value=""> --- Select --- </option>
+            <%
+                for (int index = 0; (rowMap!=null && index < rowMap.length); index++)
+                {
+                    Map<String, String> objMap = rowMap[index];
+                %>          
+                    <option value="<%=objMap.get("contractIndex")%>"><%=objMap.get("contractname")%></option>
+                    <option value="<%=objMap.get("description")%>" hidden="true" id="<%=objMap.get("contractIndex")%>" ></option>
+                <%}%>
+        </select>
+    </alepo-core:div>
+</alepo-core:div>
+<alepo-core:div class="col-md-6 pb-2">
+    <alepo-core:div class="row">
+        <label><liferay-ui:message key="CONTRACT_DESCRIPTION" /></label>
+        </alepo-core:div>
+        <alepo-core:div class="row"> <span id="contractDescription"> </span></alepo-core:div>
+</alepo-core:div>
+<alepo-core:div class="col-md-6 pb-2 mr-3 ml-1 pt-2">
+<alepo-core:div class="row">
+    <div id="ServiceViewer"></div>
+</alepo-core:div>
+</alepo-core:div>
+<alepo-core:div class="col-md-6 pb-2">
+<alepo-core:div class="row">
+    <label><liferay-ui:message key="COMMENTS" /><font color="red">*</font></label>
+</alepo-core:div>
+<alepo-core:div class="row">   
     <textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
-</td>
-</tr>
-     </table>
-     <div class="actions">
-     <hr>
-     <input type="submit" class="save-button" id="purchaseContractSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" /> 
-     <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);" />
- </div>
+</alepo-core:div>
+</alepo-core:div>
+ </alepo-core:div>
+ <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+    <button type="submit" class="save-button" id="purchaseContractSubmitBTN"><i class="fa-solid fa-circle-check btn-icon"></i><liferay-ui:message key="SUBMIT"/>
+    </button>
+    <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+    </button>
+ </alepo-core:div>
 </form>
-</fieldset>
+</alepo-core:div>

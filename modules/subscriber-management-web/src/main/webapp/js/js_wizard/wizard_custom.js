@@ -8,15 +8,15 @@ $().ready(function() {
 
 	$(".datePicker").datepicker({
 		showButtonPanel : true,
-		showOn : "both",
 		changeMonth : true,
 		changeYear : true,
-		buttonImage : "/wintersky-theme/images/ase/calendar.png",
 		dateFormat : "MM dd, yy",
-		buttonImageOnly : true,
+		buttonImageOnly: false,
+        yearRange: "1900:2100",
+		maxDate: new Date(),
 		onSelect : function(selectedDate) {
-		$(this).val(displayDateFormat.format(new Date(selectedDate+ " 00:00:00")));
-					$('[name=dateOfBirth]').val(searchDateFormat.format(new Date(selectedDate+ " 00:00:00")));
+		$(this).val(getDisplayDateFormat().format(new Date(selectedDate+ " 00:00:00")));
+					$('[name=dateOfBirth]').val(getSearchDateFormat().format(new Date(selectedDate+ " 00:00:00")));
 				}
 	});
 
@@ -40,14 +40,14 @@ jQuery(function() {
 	new Liferay.DynamicSelect([ {
 		select : "country",
 		selectId : "countryId",
-		selectDesc : "name",
-		selectVal : "",
+		selectDesc : "nameCurrentValue",
+		selectVal : "0",
 		selectData : Liferay.Address.getCountries
 	}, {
 		select : "state",
 		selectId : "regionId",
 		selectDesc : "name",
-		selectVal : "",
+		selectVal : "0",
 		selectData : Liferay.Address.getRegions
 	} ]);
 });
@@ -57,7 +57,7 @@ function chkPWD() {
 	if (isStrongPassword()) {
 		var pass = document.getElementById("passwordId").value;
 		if (pass.indexOf(' ') >= 0) {
-			$('#passwordAlert').html('<div class="response portlet-msg-error">Password should not contain white space.</div>');
+			showErrorAlert('releaseId', 'Password should not contain white space.');
 			$("#passwordId").val("");
 			$("#confirmPasswordId").val("");
 			return false;
@@ -65,7 +65,7 @@ function chkPWD() {
 
 		if (document.getElementById("passwordId").value != document
 				.getElementById("confirmPasswordId").value) {
-			$('#passwordAlert').html('<div class="response portlet-msg-error">Please ensure that your password & confirm password are the same.</div>');
+			showErrorAlert('releaseId', 'Please ensure that your password & confirm password are the same.');
 			//$("#passwordId").val("");
 			//$("#confirmPasswordId").val("");
 			return false;
@@ -123,43 +123,17 @@ function hideView(obj) {
 
 function getUser360User(userIndex, userId) {
 
-	var urledit = Liferay.PortletURL.createRenderURL();
-	urledit.setWindowState("NORMAL");
-	urledit.setPlid(plidVal);
-	urledit.setPortletId('customerview_WAR_subscribermanagement5231');
-	urledit.setParameter("CMD", "view");
-	urledit.setPortletMode("view");
-	urledit.setParameter("struts_action", "/ase/customerview_action");
-	urledit.setParameter("recId", userIndex);
-	urledit.setParameter("userId", userId);
-	return urledit;
-}
+	var customerViewBasePortletURL = "/group/admin/360view?p_p_id=customerview_WAR_subscribermanagement";
+	var customerViewURL = Liferay.Util.PortletURL.createRenderURL(customerViewBasePortletURL,{
+		  portletId: 'customerview_WAR_subscribermanagement',
+		  p_p_state: 'normal',
+		  recId: userIndex,
+		  userId: userId,
+		  userIndex: userIndex
+		});
 
-function onSuccessExecute(data) {
-	try {
-        var successText=data.statusText;
-        $(".portlet-msg-success").html(successText + '<a id="userIdLink"></a> Password : <span id="userPassword"></span> <span id="error-message"></span>');
-		$(".processingdiv", $('#releaseId').find('.actionBar')).remove();
-		$("a", $('#releaseId').find('.actionBar')).show();
-		$(".buttonCancel").click();
-		var url = getUser360User(data.additional.subscriberIndex,data.additional.subscriberId);
-		url = url +"&userId="+data.additional.subscriberId+"&userIndex="+data.additional.subscriberIndex;
-		$('#userIdLink').attr('href', url);
-		$('#userIdLink').html(data.additional.subscriberId);
-		$('#userPassword').html(data.additional.password);
-		if(data.additional.Message){	
-			$("#error-message").html(","+data.additional.Message)
-		}
-		$("select[name=<portlet:namespace/>productName]").val("");
-		$('#ServiceViewer').html("Please select a product!!!");
-		$('#forcePassword').attr("checked", "checked");
-		$("#subscriptionTypeSelect").val("").trigger("liszt:updated");
-	} catch (err) {
-		$(".processingdiv", $('#releaseId').find('.actionBar')).remove();
-		$("a", $('#releaseId').find('.actionBar')).show();
-	}
+	return customerViewURL.toString();
 }
-
 
 function loadProducts(){
 	$('#productName').find('option').not(':first').remove();

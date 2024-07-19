@@ -1,15 +1,6 @@
-
 <jsp:directive.include file="../../../init.jsp"/>
 
-
-
-
-
-
-
 <script type="text/javascript">
-	var userId = $("#invoicePreference-fm #subscriberId").val();
-	
 	jQuery(document).ready(function() {
 		
 		makeAjaxSubmit('invoicePreference-fm', false, true);
@@ -17,10 +8,7 @@
 	
 	function onSuccessExecute(data)
 	{
-		var newUserId = $("#accountInfoEdit-fm #subscriberId").val();
 		$('#reload-account-summary').click();
-	
-		// url = url.replace("MyId","<%= request.getParameter("recId")%>");
 	}
 </script>
 
@@ -33,48 +21,45 @@
     
     PortletURL invoicePreferenceUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     invoicePreferenceUpdateURL.setParameter("subscriberIndex", recId);
-    invoicePreferenceUpdateURL.setParameter("mvcPath", "/ase/customerview_action");
     invoicePreferenceUpdateURL.setParameter("CMD", "updateAccountInformation");
     invoicePreferenceUpdateURL.setParameter("ENTITY", SubscriberDetail.class.getName());
     
-    //invoicePreferenceIndex=String.valueOf(Subscriber.);
-    
     SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(new Long(recId));
     invoicePreferenceIndex = String.valueOf(subscriberDetail.getInvoicePreference());
-    invoicePreferenceMap.get(invoicePreferenceIndex);
     request.setAttribute("subscriber", subscriber);
     request.setAttribute("invoicePreferenceMap", invoicePreferenceMap);
     request.setAttribute("invoicePreferenceIndex", invoicePreferenceIndex);
     
 %>
-<form id="invoicePreference-fm" action="<%=invoicePreferenceUpdateURL%>" method="POST">
-	<fieldset>
-		<table class="taglib-search-iterator" width="100%">
-			<alepo-core:td><input type="hidden" value="<%=subscriber.getSubscriberId()%>" name="subscriberId"></alepo-core:td>
-			 <alepo-core:tr>
-                <alepo-core:td>
-                    <label>
-                        <liferay-ui:message key="SEND_INVOICE_VIA" />
-                    </label>
-                </alepo-core:td>
-                <alepo-core:td>
-                	<alepo-core:select style="width: 200px;" name="invoicePreference" id="invoicePreference" >
-	                   <c:forEach items="${invoicePreferenceMap}" var="invoicePreferenceEntry">
-							<option value="${invoicePreferenceEntry.key}" <c:out value="${invoicePreferenceIndex == invoicePreferenceEntry.key? 'selected' : ''}" />>${invoicePreferenceEntry.value}</option>
-					   </c:forEach>
-				   </alepo-core:select>
-                </alepo-core:td>
-            </alepo-core:tr>
-			<alepo-core:tr dependson="operationcomment" >
-				<alepo-core:td><label><alepo-core:message key="Comments"/> <font color="red">*</font></label> </alepo-core:td>
-				<alepo-core:td>
-				<textarea name="operationcomment"  	class="required operationcomment" maxchars="750"></textarea>
-				</alepo-core:td>
-			</alepo-core:tr>	
-		</table>
-		<div class="actions">
-			<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE'/>
-			<alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/> 
-		</div>
-	</fieldset>
-</form>
+        
+<div class="container-fluid">
+   <form id="invoicePreference-fm" action="<%=invoicePreferenceUpdateURL%>" method="POST">
+   	  <input type="hidden" value="<%=subscriber.getSubscriberId()%>" name="subscriberId">
+      <alepo-core:div class="row px-4">
+         <alepo-core:div class="col-md-6 pb-2" >
+            <alepo-core:div class="row">
+               <label><liferay-ui:message key="SEND_INVOICE_VIA" /></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+               <alepo-core:select name="invoicePreference" id="invoicePreference">
+                    <c:forEach items="${invoicePreferenceMap}" var="invoicePreferenceEntry">
+                        <option value="${invoicePreferenceEntry.key}" <c:out value="${invoicePreferenceIndex == invoicePreferenceEntry.key ? 'selected' : ''}" />>${invoicePreferenceEntry.value}</option>
+                    </c:forEach>
+                </alepo-core:select>
+            </alepo-core:div>
+         </alepo-core:div>
+         <alepo-core:div class="col-md-6 pb-2" dependson="operationcomment">
+            <alepo-core:div class="row">
+               <label><alepo-core:message key="COMMENTS"/> <font color="red">*</font></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+               <textarea name="operationcomment" class="required operationcomment" maxchars="750"></textarea>
+            </alepo-core:div>
+         </alepo-core:div>
+      </alepo-core:div>
+      <div class="actions alepo-card-footer p-3 mx-2"> 
+         <alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' iconClass="fa-solid fa-floppy-disk btn-icon"/>
+         <alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onClick="Liferay.Popup.close(this);"/>
+      </div>
+   </form>
+</div>

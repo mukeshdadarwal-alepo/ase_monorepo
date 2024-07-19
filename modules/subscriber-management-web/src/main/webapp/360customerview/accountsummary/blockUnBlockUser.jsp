@@ -5,7 +5,7 @@
 	String suspendUserId=request.getParameter("recId");
 	String suspendUserIndex=request.getParameter("userIndex");
 	String blcokUnBlockMessage = "";
-	actionURL.setParameter("mvcPath", "/ase/customerview_action");
+	
 	if(mode.equals("Block")){
 		blcokUnBlockMessage="Are you sure you want to Block customer account?";
 		actionURL.setParameter("CMD","BlockSubscriber");
@@ -21,44 +21,39 @@
 		 makeAjaxSubmit('alepo-suspendandunsuspend-fm', true, true);
 	 });
 	function onSuccessExecute(data){
-		$('#reload-account-summary').click();
+		parent.$('#reload-account-summary').click();
 		$('#update-button').css('display','none');
 		$('#comment').hide();
 	}	
 </script>
-<fieldset>
+<alepo-core:div class="container-fluid">
 <form id="alepo-suspendandunsuspend-fm" name="<portlet:namespace/>fm"
 	action="<%=actionURL%>" method="POST">
-	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
-	<table class="taglib-search-iterator" width="90%">
-		<tr valign="top">
-			<td>
-				<table class="taglib-search-iterator">
-					<tr id="comment">
+	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)%>"/>
+	<alepo-core:div class="taglib-search-iterator row px-4">
+					<alepo-core:div class="col-md-12 pb-2" id="comment">
 						
-						<td colspan="2"><%=blcokUnBlockMessage%></td>
-						
-					</tr>					
-					<tr>
-						<td>
+						<alepo-core:div class="row">
+							<%=blcokUnBlockMessage%>
+						</alepo-core:div>
+					</alepo-core:div>					
+					<alepo-core:div class="col-md-12 pb-2">
+						<alepo-core:div class="row">
 							<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
-						</td>
-						<td>
-							<textarea name="<portlet:namespace/>operationComment" class="required" maxchars="750"></textarea>
-						</td>
-					</tr>
-				</table>
-			</td>
-		</tr>
-	</table>
-	<br>
-	<hr>
-	<br>
-	<div class="actions"> 
+						</alepo-core:div>
+						<alepo-core:div class="row">
+							<textarea name="<portlet:namespace/>operationComment" class=" w-100 required" maxchars="750"></textarea>
+						</alepo-core:div>
+					</alepo-core:div>
+	</alepo-core:div>
+
+	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">	
 			
-			<input id="update-button" type="submit" value="<%=mode%>">
-			
-			<input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
-	</div>
+	<button id="update-button" type="submit"><i class="fa-solid fa-ban btn-icon"></i> 
+		<%=mode%>
+	</button>
+	<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+	</button>
+	</alepo-core:div>
 </form>
-</fieldset>
+</alepo-core:div>

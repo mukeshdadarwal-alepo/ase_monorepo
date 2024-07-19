@@ -13,14 +13,40 @@ import java.io.File;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * Represents an invoice template that implements the InvoiceTemplateInf interface. This
+ * class provides the structure and functionality to manage invoice templates, including
+ * the creation and retrieval of design files for bills.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class InvoiceTemplate implements InvoiceTemplateInf
 {
 
+    /**
+     * Constructor for InvoiceTemplate. Initializes a new instance of the InvoiceTemplate
+     * class.
+     *
+     * @AIGeneratedComment.
+     */
     public InvoiceTemplate()
     {
     }
 
 
+    /**
+     * Retrieves the design file associated with the provided Bills object. This method is
+     * responsible for fetching the file that defines the visual layout of the bill.
+     * 
+     * @param bills The Bills object for which the design file is to be retrieved.
+     * @return The path to the design file as a String.
+     * @throws PortalException If there is an issue within the portal's framework.
+     * @throws SystemException If there is a system-level error.
+     *
+     * @AIGeneratedComment.
+     */
     public String getDesignFile(Bills bills) throws PortalException, SystemException
     {
         String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");

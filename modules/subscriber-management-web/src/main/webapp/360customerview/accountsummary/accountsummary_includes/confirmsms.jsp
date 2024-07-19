@@ -1,3 +1,4 @@
+<%@page import="com.alepo.se.administrator.security.EncoderAlgoIntf"%>
 <%@ include file="../../../init.jsp"%>
 
 
@@ -11,7 +12,7 @@
 		if(recId==null){
 			recId = (String) request.getAttribute("recId");
 		}
-	actionURL.setParameter("mvcPath", "/ase/customerview_action");
+	
 	actionURL.setParameter("CMD", "sendPassword");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	Subscriber users = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
@@ -38,38 +39,44 @@ jQuery(document).ready(function() {
 });
 </script>
 	
-	
-<fieldset>
-	<legend><liferay-ui:message key="CUSTOMER_DETAILS_SMS_COMPOSER" /></legend>
+<alepo-core:div class="container-fluid">
 	<form id="alepo-sendsms-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 		<input type="hidden" name="<portlet:namespace/>userIndex" value="<%=recId%>" />
-		<table class="taglib-search-iterator" width="90%">
+		<alepo-core:div class="row px-4 taglib-search-iterator">
 		<%if(mobileNo.isEmpty() && email.isEmpty()) { 
 			send = false;
 		%>
-			<tr >
-				<td ><span class='response portlet-msg-error'><liferay-ui:message key="CUSTOMER_DETAILS_NOCONTACT" /></span></td>
-			</tr>
+			<alepo-core:div class="row"> 
+				<alepo-core:div class="col-md-12 pb-2">
+					<span class='response portlet-msg-error'><liferay-ui:message key="CUSTOMER_DETAILS_NOCONTACT" /></span>
+				</alepo-core:div>
+			</alepo-core:div>
 		<%} else {
 			if(GetterUtil.getInteger(EncoderAlgoIntf.MD5_ALGO)==users.getPasswordEncryptionMethod()){
 			%>
-			<tr >
-				<td ><liferay-ui:message key="CUSTOMER_DETAILS_CONFIRM_RESETPASSWORD"/></td>
-			</tr>
+			<alepo-core:div class="row">
+				<alepo-core:div class="col-md-12 pb-2">
+					<liferay-ui:message key="CUSTOMER_DETAILS_CONFIRM_RESETPASSWORD"/>
+				</alepo-core:div>
+			</alepo-core:div>
 		<%}else{%>
-			<tr >
-				<td ><liferay-ui:message key="CUSTOMER_DETAILS_CONFIRM_PASSWORD"/></td>
-			</tr>
+			<alepo-core:div class="row">
+				<alepo-core:div class="col-md-12 pb-2">
+					<liferay-ui:message key="CUSTOMER_DETAILS_CONFIRM_PASSWORD"/>
+				</alepo-core:div>
+			</alepo-core:div>
 		<%}}%>
-		</table>
-		<br/>
-		<hr/>
-		<br/>
-		<div class="actions">
+		</alepo-core:div>
+
+		<alepo-core:div class="actions alepo-card-footer p-2 mx-2">
 			<%if(send) {%>
-			<input type="submit" class="update-button" value="<liferay-ui:message key="SEND"/>" />
+				<button type="submit" class="update-button">
+					<i class="fa-solid fa-comment-sms btn-icon"></i> 
+					<liferay-ui:message key="SEND"/>
+				</button>
 			<%}%>
-			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);"/>
-		</div>
+			<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+			</button>
+		</alepo-core:div>
 	</form>
-</fieldset>
+</alepo-core:div>

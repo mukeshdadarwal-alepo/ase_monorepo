@@ -19,5 +19,15 @@
         <portlet id="billtesttarget"/>
         <portlet id="testbillrun"/>
         <portlet id="viewtestinvoices"/>
+        <portlet id="subscribertags"/>
+        <portlet id="customerpasswordpolicy"/>
+        <portlet id="smsportlet"/>
+        <portlet id="emailportlet"/>
+        <portlet id="changeproductnow"/>
+        <portlet id="addonservices"/>
+        <portlet id="dashboardsearch"/>
     </category>
+    <category name="TABLEAU">
+		<portlet id="tableauportlet" />
+	</category>
 </display>

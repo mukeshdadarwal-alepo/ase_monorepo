@@ -1,13 +1,9 @@
-
-
-
-
 <%@ include file="../init.jsp"%>
 <%
 	String userId=request.getParameter("userId");
     Subscriber subscriber=SubscriberLocalServiceUtil.getSubscriber(userId);
     String userRewardPoint=String.valueOf(SubscriberRewardPointLocalServiceUtil.getRewardPoint(subscriber.getSubscriberIndex()));
-    actionURL.setParameter("mvcPath","/ase/openPageOn360Action");
+    
     actionURL.setParameter("CMD","redeemRewardPoints");
     actionURL.setParameter("subscriberId",userId);
     
@@ -24,14 +20,9 @@
 	 
 %>
 <script type="text/javascript">
-
-jQuery('#voucherOfferTable').dataTable({
-	"sPaginationType": "full_numbers",
-	"bAutoWidth": false,
-	"aoColumns": [{ "bSortable": false },{ "bSortable": false }]
-	});
 	
 $(document).ready(function() {	
+	$('#voucherOfferTable').DataTable();	
 $('#alepo-pointsredemption-fm #subscriptionIdentifier').change(function(){
 	 if($(this).val() && $(this).val()!=''){
 		var identifier=$(this).val().split("-");
@@ -109,63 +100,62 @@ function onSuccessExecute(data){
 }
 </script>
 
-<form id="alepo-pointsredemption-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>"	method="POST">
-	<input type="hidden" id="identifier" name="" value=""/>
-		<table class="taglib-search-iterator">
-		 	  <alepo-core:tr>
-				<alepo-core:td>
-						<label><liferay-ui:message key="SELECT_SUBSCRIPTION" /><font color="red">*</font></label>
-				</alepo-core:td>
-				<alepo-core:td>
-						<alepo-core:select style="width: 150px;" name="subscriptionIdentifier" class="required">
-								<option value="">--Select Subscription--</option>
-								<c:forEach items="${idMap}" var="identifier">
-									<option value="${identifier.key}">${identifier.value}</option>
-					          </c:forEach>
-					    </alepo-core:select>		
-				</alepo-core:td>
-			</alepo-core:tr>
-		<alepo-core:tr>
-			<alepo-core:td width="50%">
-				<label><liferay-ui:message key="BONUSPOINTSBALANCES"/></label>	
-			</alepo-core:td>
-			<alepo-core:td width="50%">
-				<span >${userRewardPoint}</span>
-			</alepo-core:td>
-        </alepo-core:tr>
-        <alepo-core:tr style="display:none">
-           <alepo-core:td width="50%">
-				<label><liferay-ui:message key="REMAININGBONUSPOINTSBALANCES"/></label>	
-			</alepo-core:td>
-			<alepo-core:td width="50%">
-				 	<input type="hidden" class="userBonusPoints" name="userBonusPoints" value="${userRewardPoint}">
-					<input type="hidden" class="userId" name="userId" value="<%=userId %>"> 
-					<span class="bonusPoints">${userRewardPoint}</span>
-			</alepo-core:td>
-			<input type="hidden" class="selectedOfferId" name="offerId" />
-			<input type="hidden" class="selectedOfferPointCost" name="pointCost" >
-		</alepo-core:tr>
-		<alepo-core:tr>
-			<alepo-core:td colspan="2"></alepo-core:td>
-		</alepo-core:tr>
-		<alepo-core:tr>
-			<alepo-core:td colspan="2">
-				<table class="taglib-search-iterator display" width="100%"  id="voucherOfferTable">
-					<thead>
-						<alepo-core:tr>
-							<th>
-							<liferay-ui:message key="VOUCHERS"/>
-							</th>
-							<th>
-							<liferay-ui:message key="OFFER_DESCRIPTION"/>
-							</th>
-						
-							<th>	<liferay-ui:message key="POINTSCOSTS"/></th>
-						
-							<th>	<liferay-ui:message key="CHOOSE"/></th>
-						</alepo-core:tr>
-					</thead>
-			        <c:forEach items="${offerList}" var="offerObject">
+
+     
+<div class="container-fluid">
+   <form id="alepo-pointsredemption-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>"	method="POST">
+      <input type="hidden" id="identifier" name="" value=""/>
+      <div class="row px-4">
+         <alepo-core:div class="col-md-12 pb-2">
+            <alepo-core:div class="row">
+               <label class="pt-2">
+                  <liferay-ui:message key="SELECT_SUBSCRIPTION" />
+                  <font color="red">*</font>
+               </label>
+               <alepo-core:select name="subscriptionIdentifier" class="required" style="width:30%">
+                  <option value="">--Select Subscription--</option>
+                  <c:forEach items="${idMap}" var="identifier">
+                     <option value="${identifier.key}">${identifier.value}</option>
+                  </c:forEach>
+               </alepo-core:select>
+            </alepo-core:div>
+         </alepo-core:div>
+         <alepo-core:div class="col-md-12 pb-4">
+            <alepo-core:div class="row">
+               <label>
+                  <liferay-ui:message key="BONUSPOINTSBALANCES"/>
+               </label>
+               <span >${userRewardPoint}</span>
+            </alepo-core:div>
+         </alepo-core:div>
+         <alepo-core:div class="col-md-12 pb-2" style="display:none">
+            <alepo-core:div class="row">
+               <label>
+                  <liferay-ui:message key="REMAININGBONUSPOINTSBALANCES"/>
+               </label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+               <input type="hidden" class="userBonusPoints" name="userBonusPoints" value="${userRewardPoint}">
+               <input type="hidden" class="userId" name="userId" value="<%=userId %>"> 
+               <span class="bonusPoints">${userRewardPoint}</span>
+            </alepo-core:div>
+            <input type="hidden" class="selectedOfferId" name="offerId" />
+            <input type="hidden" class="selectedOfferPointCost" name="pointCost" >
+         </alepo-core:div>
+         <alepo-core:div class="col-md-12 pb-2">
+           <alepo-core:div class="row" colspan="2">
+            <div class="alptablewrapper">
+               <table class="taglib-search-iterator display" width="100%"  id="voucherOfferTable">
+                  <thead>
+                     <alepo-core:tr>
+                        <th><liferay-ui:message key="VOUCHERS"/></th>
+                        <th><liferay-ui:message key="OFFER_DESCRIPTION"/></th>
+                        <th><liferay-ui:message key="POINTSCOSTS"/></th>
+                        <th><liferay-ui:message key="CHOOSE"/></th>
+                     </alepo-core:tr>
+                  </thead>
+                  <tbody>
+                     <c:forEach items="${offerList}" var="offerObject">
 					<alepo-core:tr>
 						<alepo-core:td>  
 						 	<input type="hidden" id="templates${offerObject.offerId}" value="${offerObject.name}">${offerObject.name}
@@ -181,16 +171,16 @@ function onSuccessExecute(data){
 							<input type="radio" name="pointsCost" class="offerSelection" value="${offerObject.pointCost}" onchange='javscript: deductePoint(this,"${offerObject.offerId}");'/>
 						</alepo-core:td>
 					</alepo-core:tr>
-			      </c:forEach>
-				</table>
-			</alepo-core:td>
-		</alepo-core:tr>
-		</table>
-		<br>
-		<hr>
-		<br>
-		<alepo-core:div class="actions">
-			<alepo-core:submit  id="save-button"  languageKey="REWARD_POINT_REDEEM" onclick="return validateTransferSubmit();" />
-			<alepo-core:button id="cancel-button" languageKey="CANCEL" onClick="Liferay.Popup.close(this)"/>
-		</alepo-core:div>
-</form>
+			        </c:forEach>
+                  </tbody>
+               </table>
+            </div>
+           </alepo-core:div>
+         </alepo-core:div>
+      </div>
+      <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+         <alepo-core:submit  id="save-button"  languageKey="REWARD_POINT_REDEEM" onclick="return validateTransferSubmit();"  iconClass="fa-solid fa-gift btn-icon"/>
+         <alepo-core:button id="cancel-button" languageKey="CANCEL" onClick="Liferay.Popup.close(this)" iconClass="fa-solid fa-xmark btn-outline-icon"/>
+      </alepo-core:div>
+   </form>
+</div>

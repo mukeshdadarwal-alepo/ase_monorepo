@@ -1,16 +1,15 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
+<%@page import="com.alepo.se.workflow.handler.*"%>
+<%@page import="java.io.File"%>
+<%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
+<%@page import="com.liferay.portal.kernel.json.JSONObject"%>
+<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
+<%@page import="com.liferay.portal.kernel.log.Log"%>
+<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
+<%@page import="com.alepo.se.administrator.utils.CommonUtils" %>
+<%@page import="com.alepo.se.crm.subscriber.model.SubscriberDetail"%>
+<%@page import="com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil" %>
+<%@page import="org.apache.commons.lang.StringUtils"%>
 <%
 		Log logger = LogFactoryUtil.getLog("view payment jsp");
 		logger.info("................................."+request.getParameter("paymentIndex"));
@@ -20,7 +19,7 @@
         "Message.properties");
 		logger.info("outputfilePath................................."+outputfilePath);
         String templateFile=outputfilePath+File.separator+"paymentreceipt.rptdesign";
-        String outputfileName = "paymentReceipt"+paymentIndex+".pdf";
+        String outputfileName = "paymentReceipt"+paymentIndex+"."+CommonUtils.getRPTFileExtension();
         outputfilePath = outputfilePath +File.separator+"payment_receipt"+File.separator;
         String downloadFilePath = outputfilePath + outputfileName;
         File file=new File(downloadFilePath);

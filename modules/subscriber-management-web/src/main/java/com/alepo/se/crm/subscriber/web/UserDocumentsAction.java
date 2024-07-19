@@ -35,9 +35,30 @@ import javax.portlet.ResourceResponse;
 import javax.xml.bind.DatatypeConverter;
 
 
+/**
+ * Handles the actions related to user documents in a CRUD (Create, Read, Update, Delete)
+ * portlet. This class extends GenericCRUDPortlet to provide specific functionalities for
+ * managing user documents.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class UserDocumentsAction extends GenericCRUDPortlet
 {
 
+    /**
+     * Processes a create action for a given entity. This method is responsible for
+     * handling the creation logic and may throw a custom exception if the operation
+     * fails.
+     *
+     * @param req The action request containing the data needed for the creation of the
+     *            entity.
+     * @param entity The class of the entity to be created.
+     * @throws AlepoCustomException If there is an issue with the creation operation.
+     *
+     * @AIGeneratedComment.
+     */
     public ActionResponseClass processCreate(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
         DelegateContext ctx = new DelegateContext();
@@ -50,7 +71,7 @@ public class UserDocumentsAction extends GenericCRUDPortlet
                 return new ActionResponseClass(9999, "Missing Parameter [subscriberIndex]", null);
             }
             ctx.setOperationCode("documentUpload");
-            ctx.getKeyparamMap().putAll(CommonUtils.convertStringArrayTOString(req.getParameterMap()));
+            ctx.getKeyparamMap().putAll(CommonUtils.convertMapForFileUpload(req.getParameterMap()));
             UploadPortletRequest uploadRequest = PortalUtil.getUploadPortletRequest(req);
             File source = uploadRequest.getFile("dataFile");
             if (source != null)
@@ -85,17 +106,39 @@ public class UserDocumentsAction extends GenericCRUDPortlet
     }
 
 
+    /**
+     * Processes a delete action for a given entity. This method handles the deletion
+     * logic and may throw a custom exception if the operation fails.
+     *
+     * @param req The action request containing necessary information for the delete
+     *            operation.
+     * @param entity The class of the entity to be deleted.
+     * @throws AlepoCustomException If there is an issue with the delete operation.
+     *
+     * @AIGeneratedComment.
+     */
     public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();
         try
         {
             String[] pKeys = UIHelper.getStringValues(req, StringPoolExt.DELETEITEM);
+            /**
+             * Initializes a map to hold request parameters, where each key maps to an
+             * array of String values.
+             *
+             * @AIGeneratedComment.
+             */
             Map<String, String[]> parameterMap = new HashMap<String, String[]>();
             parameterMap.put("pKeys", pKeys);
             int deletedRecords = 0;
             int notDeletedRecords = 0;
             String operation = "deleteSubscriberDocument";
+            /**
+             * Initializes a map to hold error messages with corresponding error codes.
+             *
+             * @AIGeneratedComment.
+             */
             Map<Long, String> errorMap = new HashMap<Long, String>();
             String entityName = GetterUtil.getString(entity.getSimpleName(), StringPool.BLANK);
             for (int i = 0; i < pKeys.length; i++)
@@ -151,6 +194,19 @@ public class UserDocumentsAction extends GenericCRUDPortlet
     }
 
 
+    /**
+     * Handles the serving of resource requests in a portlet environment. This method
+     * processes resource actions and provides appropriate responses.
+     *
+     * @param actionRequest The resource request object containing request data.
+     * @param actionResponse The resource response object for sending back data to the
+     *            client.
+     * @throws IOException If an I/O error occurs during request processing.
+     * @throws PortletException If a portlet-specific error occurs during request
+     *             processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException, PortletException
     {
@@ -179,12 +235,28 @@ public class UserDocumentsAction extends GenericCRUDPortlet
     }
 
 
+    /**
+     * Converts a byte array to a hexadecimal String representation.
+     *
+     * @param array The byte array to be converted to a hexadecimal string.
+     * @return The hexadecimal string representation of the byte array.
+     *
+     * @AIGeneratedComment.
+     */
     public static String toHexString(byte[] array)
     {
         return DatatypeConverter.printHexBinary(array);
     }
 
 
+    /**
+     * Converts a String to its corresponding byte array representation.
+     *
+     * @param s The string to be converted to a byte array.
+     * @return The byte array representing the input string.
+     *
+     * @AIGeneratedComment.
+     */
     public static byte[] toByteArray(String s)
     {
         return DatatypeConverter.parseHexBinary(s);

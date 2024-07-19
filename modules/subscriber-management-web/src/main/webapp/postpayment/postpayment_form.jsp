@@ -1,36 +1,19 @@
 <%@ include file="../init.jsp"%>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<%@page import="com.alepo.se.crm.pc.service.*"%>
+<%@page import="com.alepo.se.crm.subscriber.service.*"%>
+<%@page import="com.alepo.se.crm.reseller.service.*"%>
+<%@page import="com.alepo.se.crm.reseller.model.*"%>
+<%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState"%>
+<%@page import="com.alepo.se.crm.billing.service.*"%>
+<%@page import="com.alepo.se.taglib.util.*"%>
+<%@page import="com.alepo.se.utils.user.UserObjectThreadLocal"%>
+<%@page import="com.alepo.se.extension.constants.RoleBasedAccessConstants"%>
 
 
 <%
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_ase5231");
 	boolean isAffiliate = GetterUtil.getBoolean(ParamUtil.get(request, "isAffiliate", "false"), false);
 	boolean associateAffiliateWithPlan = GetterUtil.getBoolean(ParamUtil.get(request, "associateAffiliateWithPlan", "false"), false);
-
-	String userIndex = (String) request.getParameter("recId");
+	String userIndex =(String) request.getParameter("recId");
 	Subscriber users = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userIndex));
 	SubscriberDetail userDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(userIndex));
 	long productIndex = users.getProductIndex();
@@ -67,7 +50,7 @@
 	boolean isBackDatedUserExpiry = false;
 	boolean isPrepaidUser = false;
     ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-  	downloadResource.setParameter("mvcPath", "/ase/postpayment_action");
+  	downloadResource.setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
   	downloadResource.setParameter("CMD", "generateReport");
   	downloadResource.setParameter("dir", "payment_receipt");
   	downloadResource.setParameter("group", "Misc");
@@ -89,6 +72,7 @@
 	}
 	else
 	{
+	    
 	    userPaymentBalance = users.getUserPaymentBalance();
 	    actionURL.setParameter("CMD", "postAmount");
 	    downloadResource.setParameter("language", userDetails.getLanguage());
@@ -120,28 +104,28 @@
 	if(!isPrepaidUser)
 		isAgingFeatureEnabled = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("Constants", "isAgingFeatureEnabled", ""));
 	
-	actionURL.setParameter("mvcPath", "/ase/postpayment_action");
-	actionURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	
+	actionURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL currencyExchangeRateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	currencyExchangeRateURL.setParameter("mvcPath", "/ase/postpayment_action");
+	currencyExchangeRateURL.setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
 	currencyExchangeRateURL.setParameter("CMD", "convertCurrency");
 		
 	PortletURL newManualRenewURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	newManualRenewURL.setParameter("mvcPath", "/ase/customerview_action");
+	newManualRenewURL.setParameter("mvcPath", "/360customerview/view.jsp");
 	newManualRenewURL.setParameter("subscriberId", userId);
 	newManualRenewURL.setParameter("CMD", "manualRenew");
 	newManualRenewURL.setParameter("operationComment", "Auto renew after post payment.");
 	
 	PortletURL newChangePlanURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	newChangePlanURL.setParameter("mvcPath", "/ase/changeproductnow_action");
+	newChangePlanURL.setParameter("mvcPath", "/changeproductnow/changeproductnow_form.jsp");
 	newChangePlanURL.setParameter("subscriberIndex", userIndex);	
 	newChangePlanURL.setParameter("productIndex", String.valueOf(users.getProductIndex()));
 	newChangePlanURL.setParameter("CMD", "changeproductnow");
-	newChangePlanURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	newChangePlanURL.setWindowState(LiferayWindowState.POP_UP);
 
 	PortletURL paymentPromotionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	paymentPromotionURL.setParameter("mvcPath", "/ase/postpayment_action");
+	paymentPromotionURL.setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
 	paymentPromotionURL.setParameter("CMD", "getPaymentPromotion");
 	paymentPromotionURL.setParameter("paymentMethod", "PAYMENTMETHOD");
 	paymentPromotionURL.setParameter("transactionType", "TRANSACTIONTYPE");
@@ -153,11 +137,7 @@
 	request.setAttribute("preferredCurrencyMap", preferredCurrencyMap);
 %>
 <script src="<%=ctxPath%>/js/commonFunctions.js"></script>
-<style type="text/css">
-	.paymentPromotionLabel {
-		color:#00bb00;
-	}
-</style>
+
 <script type="text/javascript">
 	var convertedAmount = 0;
 	
@@ -187,7 +167,7 @@
 				$('.response').remove();
 			<%	if (isAgingFeatureEnabled) { %>
 					var allocatedAmount = 0.0;
-					$("#alepo-paymentallocation-table").find('tbody').children("tr").each(function() {
+					$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() {
 						allocatedAmount+=parseFloat($(this).find(':input.allocatedAmount').val());
 					});
 					if((allocatedAmount < parseFloat($('#amount').val())) && $('.manual-allocation').css('display')!='none') {
@@ -206,7 +186,7 @@
 				
 				if($('#alepo-postpayments-fm').valid() && checkCurrency(true)) {
 					actionHTML = $('#alepo-postpayments-fm').find('.actions').html();
-					$('#alepo-postpayments-fm').find('.actions').html('<span class="processing">&nbsp;</span>');
+					$('#alepo-postpayments-fm').find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 					return true;
 				}
 				$('#changePlanTbl').css('display','none');
@@ -227,8 +207,10 @@
 						amount = $('#amount').val();
 					}
 					var bal = $('#affbalance').text();
-					var tbalance = $('#afftotalBalance').text();
-					var transactionType = $('[name=_customerview_WAR_subscribermanagement5231_transactionType]').val();
+					var affiliateBalance=parent.$('#afftotalBalance').text();
+					var formatAffiliateBalance = affiliateBalance.replace(/[^\d.-]/g, '');
+					var tbalance = parseFloat(formatAffiliateBalance);
+					var transactionType = $('[name=_customerview_WAR_subscribermanagement_transactionType]').val();
 					var balance;
 					var totalBalance;
 					if(transactionType == "Credit")
@@ -247,7 +229,7 @@
 						totalBalance = parseFloat(tbalance) - parseFloat(amount) ;
 					}
 					$('#affbalance').html(balance);
-					$('#afftotalBalance').html(totalBalance);
+					parent.$('#afftotalBalance').html(totalBalance);
 					//end of code
 					$('#alepo-postpayments-fm').find('.actions').html(actionHTML);
 					$('#reload-account-summary').click();
@@ -258,19 +240,21 @@
 					$("#paymentCurrency").removeAttr('disabled');
 					var message = data.statusText + '<a href="#" onclick="getPaymentReciept('+ data.additional.paymentNumber +',this)">'+data.additional.paymentNumber +'</a>';
 					var sendEmail = '<a href="#" style="float:right;" onclick="send_Email('+ data.additional.paymentNumber +',this)"><liferay-ui:message key="SEND_EMAIL" /></a>';
+					parent.$('#reload-account-summary').click();
+									
 					transactionTypeChange();
 					clearAndHidePromotionDiv();
-					$('#alepo-postpayments-fm').parent('<filedset>').before('<span class="response portlet-msg-success"> '+ message + sendEmail+ '</span>');
+					showSuccessAlertMessageDisappear('alepo-postpayments-fm', message + sendEmail,10000,true);
 					if(typeof data.additional.paymentPromotionType !== 'undefined')
 					{
 						var paymentPromotionType = data.additional.paymentPromotionType;
 						if(paymentPromotionType === "Cashback")
 						{
-							$('#alepo-postpayments-fm').parent('<filedset>').before('<span class="response portlet-msg-success"> '+ data.additional.valueString + '&nbsp;<liferay-ui:message key="CASHBACK_SUCCESSFULLY_CREDITED" /></span>');
+							showSuccessAlert("#alepo-postpayments-fm",data.additional.valueString + '&nbsp;<liferay-ui:message key="CASHBACK_SUCCESSFULLY_CREDITED" />');
 						}
 						else
 						{
-							$('#alepo-postpayments-fm').parent('<filedset>').before('<span class="response portlet-msg-success"> '+ data.additional.valueString + '&nbsp;<liferay-ui:message key="REWARDPOINT_SUCCESSFULLY_CREDITED" /> </span>');
+							showSuccessAlert("#alepo-postpayments-fm",data.additional.valueString + '&nbsp;<liferay-ui:message key="REWARDPOINT_SUCCESSFULLY_CREDITED" />');
 						}	
 					}
 				<%	if((isBackDatedUserExpiry) && (isPrepaid == false)) { %>
@@ -293,9 +277,12 @@
 				else
 				{
 					$('#alepo-postpayments-fm').find('.actions').html(actionHTML);
-					$('#alepo-postpayments-fm').parent('<filedset>').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
+					showErrorAlert('#alepo-postpayments-fm',getResponseMessageWithCovertedCode(data));
 				}
 			}
+		});
+		$("#postPaymentResetBTN").click(function(){
+			resetForm('oTablePaymetAllocation-list');
 		});
 	});
 	
@@ -308,8 +295,8 @@
 		}
 		else
 		{
-			$("#alepo-unpaidinvoice-list").hide();
-			$("#alepo-paymentallocation-table").find('tbody').children("tr").each(function() 
+			$("#oTablePaymetAllocation-list").hide();
+			$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() 
 			{
 				var invoiceAmount = parseFloat('0');
 				$(this).find(':input.allocatedAmount').val(invoiceAmount.toFixed(2));
@@ -324,7 +311,7 @@
 		var inputInvoiceNumber = $.trim($("#invoiceNumber").val());
 		if((inputAmount > 0) && (inputInvoiceNumber !== ""))
 		{
-			alert("Please enter either 'Valid Amount'");
+			alert("Please enter 'Valid Amount'");
 			return false;
 		}
 		var paymentCurrency = $("#paymentCurrency option:selected").val();
@@ -366,19 +353,18 @@
 					}
 					else
 					{
-						$('#alepo-postpayments-fm').parent('<filedset>').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
+						showErrorAlert('#alepo-postpayments-fm',getResponseMessageWithCovertedCode(data));
 					}
 				});	
 			}
 		}
 		else if(validate)
 		{
-			alert("Please enter either 'Valid Amount'.");
+			alert("Please enter 'Valid Amount'.");
 			return false;
 		}
 		return true;
 	}
-	
 	function addBanks(Op,Src,Dst,Cdt) 
 	{
 		if(document.getElementById("paymentMethod").value=="4")
@@ -515,7 +501,7 @@
 				    return true;
 				},
 				complete: function(data) {
-				 var response =data.response;
+				var response =data.responseText;
 				 var res = response.split("}{");
 				 var codepair = res[1].split(",");
 				 var code =  codepair[0].split(":");
@@ -536,7 +522,7 @@
 	
 	function getPaymentReciept(pKey,ele)
 	{
-		var fileName = "paymentReceipt"+pKey+".pdf"
+		var fileName = "paymentReceipt"+pKey+"."+"<%=CommonUtils.getRPTFileExtension()%>";
 		window.open('<%=downloadResource%>&fileName='+fileName+'&paymentnumber='+pKey);
 	}
 	
@@ -564,7 +550,7 @@
 				if(json.statusCode == "0")
 				{
 					$(".autoRenewClose").trigger("click");
-					$('#alepo-acountSummary-fm').parent('<filedset>').before('<span class="response portlet-msg-success"> '+ json.statusText +' </span>');
+					showSuccessAlert('alepo-postpayments-fm',json.statusText);
 					setTimeout(function() {
 						$('#reload-account-summary').click();
 					}, 1000);
@@ -572,7 +558,7 @@
 				else
 				{
 					$(".autoRenewClose").trigger("click");
-					$('#alepo-acountSummary-fm').parent('<filedset>').before('<span class="response portlet-msg-error"> '+ json.statusText +' </span>');
+					showSuccessAlert('alepo-postpayments-fm',json.statusText);
 					setTimeout(function() {
 						$('#reload-account-summary').click();
 					}, 1000);
@@ -582,7 +568,7 @@
 			error: function(data)
 			{
 				$(".autoRenewClose").trigger("click");
-				$('#alepo-acountSummary-fm').parent('<filedset>').before('<span class="response portlet-msg-error"> '+ json.statusText +' </span>');
+				showErrorAlert('alepo-postpayments-fm',data.statusText);
 				setTimeout(function() {
 					$('#reload-account-summary').click();
 				}, 1000);
@@ -613,9 +599,9 @@
 	
 	function allocateAmount()
 	{
-		$("#alepo-unpaidinvoice-list").show();
+		$("#oTablePaymetAllocation-list").show();
 		var totalOutstanding = 0.0;
-			$("#alepo-paymentallocation-table").find('tbody').children("tr").each(function() {
+			$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() {
 				var unpaidAmount = parseFloat($(this).find("td:nth-child(3)").html().replace('<%=defaultCurrencySymbol%>','').trim());
 				totalOutstanding += unpaidAmount;
 			});
@@ -638,7 +624,7 @@
 					paymentAmount = parseFloat($(".convertedCurrencyAmount").val());
 				}
 				
-				$("#alepo-paymentallocation-table").find('tbody').children("tr").each(function() 
+				$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() 
 				{
 					var invoiceAmount = parseFloat($(this).find("td:nth-child(3)").html().replace('<%=defaultCurrencySymbol%>','').trim());
 					if(paymentAmount >= invoiceAmount)
@@ -664,230 +650,207 @@
 				$('#amount').val(0);
 				$(".allocatedAmount").val(0);
 				$('#paymentAmtSpan').remove();
-				$('#amount').after('<br><span id="paymentAmtSpan" style="color:red">Only digits allowed !<span>');
 			}
 		
 	}
 </script>
 <br/>
 
-<div class="changeProductLink" dependson="changeProduct" style="display:none;">
-	<div class="col-lg-12">
+<alepo-core:div class="changeProductLink" dependson="changeProduct" style="display:none;">
+	<alepo-core:div class="col-lg-12">
 		<a href="javascript:;;" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<%=newChangePlanURL%>');  return false;	">
-		<liferay-ui:message key="NOW" /> 
+			<liferay-ui:message key="NOW" /> 
 		</a>
-	</div>
-</div>
+	</alepo-core:div>
+</alepo-core:div>
 
-<fieldset>
-	<form id="alepo-postpayments-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-		<table class="taglib-search-iterator" width="100%">
-		<%	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
-				<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
-		<%	}	%>
-			<tr>
-				<td>
-					<table class="taglib-search-iterator" width="100%">
-						<tr align="left" >
-							<td>
-								<label><liferay-ui:message key="USER_ID" /></label>
-								<br/>
-								<label><%=userId%></label>
-								<input type="hidden" name="<portlet:namespace/>subscriberId" value="<%=userId%>" />
-								<input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=userIndex%>" />
-								<input type="hidden" name="<portlet:namespace/>postType" value="Total" />
-								<input type="hidden" name="<portlet:namespace/>userType" value="<%=userType%>" />
-								<input type="hidden" name="<portlet:namespace/>isAffiliateLogged" value="<%=RoleBasedAccessUtility.getInstance().hasRole("POS Admin", user.getUserId())%>" />
-								<input type="hidden" name="<portlet:namespace/>payableAmount" id="payableAmount"/>
-								<input type="hidden" name="<portlet:namespace/>paymentCurrency" class="paymentCurrency"/>
-								<input type="hidden" class="convertedCurrencyAmount"/>
-							</td>
-						</tr>
-						<tr>
-							<td>
-								<label><liferay-ui:message key="TRANSACTION_TYPE" /><font color="red">*</font></label>
-								<br/>
-								<select id="transactionType" name="<portlet:namespace/>transactionType" onchange="checkTransactionType(); transactionTypeChange();" style="width: 160px;" class="required">
-									<option value="">---Select---</option>
-									<option value="Credit">Credit</option>
-								<%	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) == null)  { %>
-										<option value="Debit">Debit</option>
-								<%	}	%>
-								</select>
-							</td>
-						</tr>
-					</table>
-				</td>
-				<td>
-					<table class="taglib-search-iterator" width="100%">
-						<tr align="left">
-							<td>
-								<label><liferay-ui:message key="AMOUNT" /></label>
-								<br/>
-								<input type="text" name="<portlet:namespace/>amount" value="0" id="amount" maxlength="11" size="25" class="number"/>
-							</td>
-						</tr>
-						<tr>
-							<td>
-								<label><liferay-ui:message key="PREFERRED_CURRENCY" /></label>
-								<br/>
-								<alepo-core:select name="currency" id="paymentCurrency" onchange="checkCurrency()" configGroup="PreferredCurrency" style="width: 176px;">
-									<%
-									    if (PostPaymentWithPreferredCurrency.equalsIgnoreCase("true"))
-									        {
-									%>
-									<option value="<%=userPreferredCurrency%>"><%=userPreferredCurrency%></option>
-									<%
-									    }
-									        else
-									        {
-									%>
-									<option value="<%=defaultCurrency%>"><%=defaultCurrency%></option>
-									<%
-									    }
-									%>
-
-									<%
-									    Set<String> preferredCurrencyKeySet = preferredCurrencyMap.keySet();
-									        Iterator<String> setPaidAmountIterator = preferredCurrencyKeySet.iterator();
-									        while (setPaidAmountIterator.hasNext())
-									        {
-									            String key = setPaidAmountIterator.next();
-									            String value = preferredCurrencyMap.get(key);
-									%>
-									<%
-									    if (PostPaymentWithPreferredCurrency.equalsIgnoreCase("true") && !userPreferredCurrency.equalsIgnoreCase(key))
-									            {
-									%>
-									<option value="<%=key%>"><%=key%></option>
-									<%
-									    }
-									            else if (PostPaymentWithPreferredCurrency.equalsIgnoreCase("false") && !defaultCurrency.equalsIgnoreCase(key))
-									            {
-									%>
-									<option value="<%=key%>"><%=key%></option>
-									<%
-									    }
-									        }
-									%>
-								</alepo-core:select>
-							</td>
-						</tr>
-					</table>
-				</td>
-				<td>
-					<table class="taglib-search-iterator" width="100%">
-						<tr align="left">
-							<td>
-								<label> <liferay-ui:message key="PAYMENT_MODE" /></label>
-								<br/>
-								<alepo-core:select name="paymentMethod" id="paymentMethod" style="width: 176px;" class="required" onchange="showpayment()">
-									<c:forEach items="${paymentMethodMap}" var="paymentMethodEntry">
-										<option value="${paymentMethodEntry.key}" <c:out value="${paymentMethodsIndex == paymentMethodEntry.key? 'selected' : ''}" /> >${paymentMethodEntry.value}</option>
-							   		</c:forEach>
-								</alepo-core:select>
-								<div id="paymentPromotionDiv" style="display:none;">
-									<span>
-										<label for="paymentPromotionString" class="paymentPromotionLabel"></label>
-									</span>
-								</div>
-							</td>
-						</tr>
-						<tr>
-							<td>
-								<label> <liferay-ui:message key="RECEIVER" /></label>
-								<br/>
-								<input type="text" name="<portlet:namespace/>paymentReceiver" size="25" value="<%=UserObjectThreadLocal.getObject().getUser().getScreenName()%>" readonly="readonly" class="" />
-							</td>
-						</tr>
-					</table>
-				</td>
-			</tr>
-		</table>
-		<hr/>
-	  	<div id="exchangeRateDiv" style="display:none;">
-			<table class="taglib-search-iterator" width="90%">
-				<tr>
-					<td colspan="2">
-						<label><liferay-ui:message key="DEFAULT_CURRENCY_NAME" /></label>
-						<label for="defaultCurrencyName"></label>
-					</td>
-				</tr>
-				<tr>	
-					<td>
-						<label><liferay-ui:message key="CURRENCY_EXCHANGE_RATE" /></label>
-						<label for="currencyExchangeRate"></label>
-					</td>
-					<td>
-						<label><liferay-ui:message key="TOTAL_AMOUNT_TO_ADJUST" /></label>
-						<label for="totalAmountToPost"></label>                         
-					</td>
-				</tr>
-			</table>
-		</div>
-		<br/>
-		<div>
-		<%	if (isAgingFeatureEnabled) { %>
-				<jsp:include page="postpayment_content.jsp"></jsp:include>
-		<%	}	%>
-		</div>
-		<table class="taglib-search-iterator" width="100%">
-			<tr>
-				<td colspan="5">
-					<label> <liferay-ui:message key="DESCRIPTION"/><font color="red">*</font></label>
-					<br/>
-					<textarea id="descchq" maxchars="500"></textarea>
-					<textarea name="<portlet:namespace/>description" class="required" maxchars="500" id="desc"></textarea>
-				</td>
-			</tr>
-		</table>
-		<div id="chequeDetails" style="display: none;">
-			<fieldset>
-				<legend>
-					<liferay-ui:message key="CHEQUE_DETAILS" />
-				</legend>
-				<table class="taglib-search-iterator" width="100%">
-					<tr>
-						<td>
-							<label> <liferay-ui:message key="REAL_BANK_NAME" /> <font color="red">*</font></label>
-						</td>
-						<td>
-							<input type="text" name="<portlet:namespace/>bankName" size="25" id="bankName">
-						</td>
-						<td>
-							<label> <liferay-ui:message key="CHEQUE_NUMBER" /> <font color="red">*</font></label>
-						</td>
-						<td>
-							<input type="text" name="<portlet:namespace/>chequeNumber" size="25" id="chequeNumber">
-						</td>
-					</tr>
-					<tr>
-						<td>
-							<label> <liferay-ui:message key="CHEQUE_DATE" /> <font color="red">*</font></label>
-						</td>
-						<td>
-							<input type="text" name="<portlet:namespace/>chequeDate" size="25" id="chequeDate" readonly="readonly" class="dateTime">
-						</td>
-					</tr>
-				</table>
-			</fieldset>
-		</div>
-		<table class="taglib-search-iterator" width="100%">
-			<tr>
-				<td colspan="5">
-					<label><liferay-ui:message key="Comments" /> <font color="red">*</font></label>
-					<br/>
-					<textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
-				</td>
-			</tr>
-		</table>
-		<br>
-		<hr>
-		<br>
-		<div class="actions">
-			<input type="submit" class="save-button" id="postPaymentSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" onclick="addBanks(0,'bankName','chequeNumber','chequeDate');" /> 
-			<input type="reset" class="reset-button" id="postPaymentResetBTN" value="<liferay-ui:message key="RESET"/>" /> 
-			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);" />
-		</div>
-	</form>
-</fieldset>
+<alepo-core:div class="container-fluid">
+   <form id="alepo-postpayments-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
+   <%if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
+		<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
+	<%}%>
+      <alepo-core:div class="row px-2 taglib-search-iterator">
+      
+         <alepo-core:div class="col-sm-12 pb-2 px-4">
+            <alepo-core:div class="row">
+            	<label><liferay-ui:message key="USER_ID" /></label>
+            	<alepo-core:div class="ml-6"><label><%=userId%></label></alepo-core:div>
+				<input type="hidden" name="<portlet:namespace/>subscriberId" value="<%=userId%>" />
+				<input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=userIndex%>" />
+				<input type="hidden" name="<portlet:namespace/>postType" value="Total" />
+				<input type="hidden" name="<portlet:namespace/>userType" value="<%=userType%>" />
+				<input type="hidden" name="<portlet:namespace/>isAffiliateLogged" value="<%=RoleBasedAccessUtility.getInstance().hasRole("POS Admin", user.getUserId())%>" />
+				<input type="hidden" name="<portlet:namespace/>payableAmount" id="payableAmount"/>
+				<input type="hidden" class="convertedCurrencyAmount"/>
+            </alepo-core:div>
+         </alepo-core:div>
+         
+         <alepo-core:div class="col-sm-3 pb-2 px-4">
+            <alepo-core:div class="row">
+            	<label><liferay-ui:message key="TRANSACTION_TYPE" /><font color="red">*</font></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+            	<select id="transactionType" name="<portlet:namespace/>transactionType" onchange="checkTransactionType(); transactionTypeChange();" class="required">
+					<option value="">---Select---</option>
+					<option value="Credit">Credit</option>
+					<%	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) == null)  { %>
+					<option value="Debit">Debit</option>
+					<%}%>
+				</select>
+            </alepo-core:div>
+         </alepo-core:div>
+         
+         <alepo-core:div class="col-sm-3 pb-2 px-4">
+            <alepo-core:div class="row">
+            	<label><liferay-ui:message key="AMOUNT" /></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+            	<input type="text" name="<portlet:namespace/>amount" value="0" id="amount" maxlength="11" size="25" class="number"/>
+            </alepo-core:div>
+         </alepo-core:div>
+         
+         <alepo-core:div class="col-sm-3 pb-2 px-4">
+            <alepo-core:div class="row">
+            	<label><liferay-ui:message key="PREFERRED_CURRENCY" /></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+            	<alepo-core:select name="currency" id="paymentCurrency" onchange="checkCurrency()" configGroup="PreferredCurrency">
+			   <%if (PostPaymentWithPreferredCurrency.equalsIgnoreCase("true"))
+				{%>
+					<option value="<%=userPreferredCurrency%>"><%=userPreferredCurrency%></option>
+				<%
+				}
+				else
+			    {%>
+					<option value="<%=defaultCurrency%>"><%=defaultCurrency%></option>
+				<%}
+				Set<String> preferredCurrencyKeySet = preferredCurrencyMap.keySet();
+				Iterator<String> setPaidAmountIterator = preferredCurrencyKeySet.iterator();
+				while (setPaidAmountIterator.hasNext())
+				{
+					String key = setPaidAmountIterator.next();
+					String value = preferredCurrencyMap.get(key);
+					if (PostPaymentWithPreferredCurrency.equalsIgnoreCase("true") && !userPreferredCurrency.equalsIgnoreCase(key))
+					{%>
+						<option value="<%=key%>"><%=key%></option>
+					<%}
+					else if (PostPaymentWithPreferredCurrency.equalsIgnoreCase("false") && !defaultCurrency.equalsIgnoreCase(key))
+					{%>
+						<option value="<%=key%>"><%=key%></option><%
+					}
+				}
+				%>
+				</alepo-core:select>
+            </alepo-core:div>
+         </alepo-core:div>
+         
+         <alepo-core:div class="col-sm-3 pb-2 px-4">
+            <alepo-core:div class="row">
+            	<label> <liferay-ui:message key="PAYMENT_MODE" /></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+            	<alepo-core:select name="paymentMethod" id="paymentMethod" class="required" onchange="showpayment()">
+				<c:forEach items="${paymentMethodMap}" var="paymentMethodEntry">
+					<option value="${paymentMethodEntry.key}" <c:out value="${paymentMethodsIndex == paymentMethodEntry.key? 'selected' : ''}" /> >${paymentMethodEntry.value}</option>
+				</c:forEach>
+				</alepo-core:select>
+				<alepo-core:div id="paymentPromotionDiv" style="display:none;">
+					<span><label for="paymentPromotionString" class="paymentPromotionLabel"></label></span>
+				</alepo-core:div>
+				
+			   </alepo-core:div>
+         </alepo-core:div>
+         
+         <alepo-core:div class="col-sm-3 pb-2 px-4">
+            <alepo-core:div class="row">
+            	<label> <liferay-ui:message key="RECEIVER" /></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+            	<input type="text" name="<portlet:namespace/>paymentReceiver" size="25" value="<%=UserObjectThreadLocal.getObject().getUser().getScreenName()%>" readonly="readonly" class="" />
+            </alepo-core:div>
+         </alepo-core:div>
+         
+         <alepo-core:div class="col-sm-3 pb-2 px-4">
+            <alepo-core:div class="row">
+            	<label> <liferay-ui:message key="DESCRIPTION"/><font color="red">*</font></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+				<textarea id="descchq" maxchars="500" style="height: 45px;"></textarea>
+				<textarea name="<portlet:namespace/>description" class="required" maxchars="500" style="height: 45px;" id="desc"></textarea>
+            </alepo-core:div>
+         </alepo-core:div>
+         
+         <alepo-core:div class="col-sm-3 pb-2 px-4">
+            <alepo-core:div class="row">
+            	<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+				<textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" style="height: 45px;" class="required"></textarea>
+            </alepo-core:div>
+         </alepo-core:div>
+         
+         <alepo-core:div class="col-sm-3 pb-2 px-4" id="exchangeRateDiv" style="display:none;">
+            <alepo-core:div class="row">
+            	<label><liferay-ui:message key="DEFAULT_CURRENCY_NAME" /></label>
+				<label for="defaultCurrencyName"></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+            	<label><liferay-ui:message key="CURRENCY_EXCHANGE_RATE" /></label>
+				<label for="currencyExchangeRate"></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+            	<label><liferay-ui:message key="TOTAL_AMOUNT_TO_ADJUST" /></label>
+				<label for="totalAmountToPost"></label>
+            </alepo-core:div>
+         </alepo-core:div>
+         
+         <alepo-core:div class="col-sm-12 pb-2" id="chequeDetails"style="display: none;">
+         <fieldset><legend><label><alepo-core:message key="CHEQUE_DETAILS"/></label></legend>
+            <alepo-core:div class="taglib-search-iterator row px-4">
+				 <alepo-core:div class="col-sm-4 pb-2 px-4">
+				 	<alepo-core:div class="row">
+				 		 <label><liferay-ui:message key="REAL_BANK_NAME" /><font color="red">*</font></label>
+				 	</alepo-core:div>
+				 	<alepo-core:div class="row">
+				 		 <input type="text" name="<portlet:namespace/>bankName" size="25" id="bankName">
+				 	</alepo-core:div>
+				 </alepo-core:div>
+				 
+				 <alepo-core:div class="col-sm-4 pb-2 px-4">
+				 	<alepo-core:div class="row">
+				 		 <label><liferay-ui:message key="CHEQUE_NUMBER" /><font color="red">*</font></label>
+				 	</alepo-core:div>
+				 	<alepo-core:div class="row">
+				 		 <input type="text" name="<portlet:namespace/>chequeNumber" size="25" id="chequeNumber">
+				 	</alepo-core:div>
+				 </alepo-core:div>
+				 
+				 <alepo-core:div class="col-sm-4 pb-2 px-4">
+				 	<alepo-core:div class="row">
+				 		 <label><liferay-ui:message key="CHEQUE_DATE" /><font color="red">*</font></label>
+				 	</alepo-core:div>
+				 	<alepo-core:div class="row">
+				 		 <input type="text" name="<portlet:namespace/>chequeDate" size="25" id="chequeDate" readonly="readonly" class="dateTime">
+				 	</alepo-core:div>
+				 </alepo-core:div>           
+            </alepo-core:div>
+        </fieldset>
+     </alepo-core:div>
+         
+      </alepo-core:div>
+      
+      <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+		<button type="submit" class="save-button" id="postPaymentSubmitBTN" onclick="addBanks(0,'bankName','chequeNumber','chequeDate');"><i class="fa-solid fa-circle-check btn-icon"></i> <liferay-ui:message key='SUBMIT'/>
+		</button>		
+		<button type="reset" class="reset-button" id="postPaymentResetBTN">
+			<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key='RESET'/>
+		</button>		
+		<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key='CANCEL'/>
+		</button>		
+      </alepo-core:div>
+   </form>
+    <%if (isAgingFeatureEnabled) { %>
+		<jsp:include page="postpayment_content.jsp"></jsp:include>
+	<%}%>
+</alepo-core:div>

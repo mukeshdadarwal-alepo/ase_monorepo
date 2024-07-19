@@ -1,11 +1,4 @@
-
-
-
-
 <jsp:directive.include file="../../init.jsp"/>
-
-<script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js?t=<%=request.getSession().getCreationTime()%>"></script>
-
 <%	
 	String recId = (String) request.getParameter("recId");
 	Subscriber	subscriberOj = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
@@ -65,9 +58,87 @@
 	}
 });
 </script>
-
-	<%@ include file="contactInfo_includes/contact_personnel.jsp" %>
-	<%@ include file="contactInfo_includes/contact_address.jsp" %>
-	<%@ include file="contactInfo_includes/contact_details.jsp" %>
-	<%@ include file="contactInfo_includes/contact_custom_users.jsp" %>
-	<%@ include file="contactInfo_includes/contact_customFields.jsp" %>
+<alepo-core:div class="container-fluid">
+	<alepo-core:div class="accordion" id="alepo-users-accordion">
+		<alepo-core:div class="card" >
+			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" id="personnel_details">     
+					<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">
+						<liferay-ui:message key="PERSONNEL_DETAILS" />
+					</a>
+			</alepo-core:div>
+			<alepo-core:div id="collapseOne" class="collapse show" data-parent="#alepo-users-accordion">
+				<alepo-core:div class="card-body">
+					<alepo-core:div class="row">
+						<alepo-core:div class="col-md-12 pb-2 taglib-search-iterator" >
+							<%@ include file="contactInfo_includes/contact_personnel.jsp" %>
+						</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="card" >
+			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" id="contact_address">     
+					<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">
+						<liferay-ui:message key="ADDRESS_DETAILS" />
+					</a>
+			</alepo-core:div>
+			<alepo-core:div id="collapseTwo" class="collapse show" data-parent="#alepo-users-accordion">
+				<alepo-core:div class="card-body">
+					<alepo-core:div class="row">
+						<alepo-core:div class="col-md-12 pb-2 taglib-search-iterator">
+ 							<%@ include file="contactInfo_includes/contact_address.jsp" %> 
+						</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="card" >
+			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" id="contact_details">     
+					<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">
+						<liferay-ui:message key="CONTACT_DETAILS" />
+					</a>
+			</alepo-core:div>
+			<alepo-core:div id="collapseThree" class="collapse show" data-parent="#alepo-users-accordion">
+				<alepo-core:div class="card-body">
+					<alepo-core:div class="row">
+						<alepo-core:div class="col-md-12 pb-2 taglib-search-iterator">
+ 							<%@ include file="contactInfo_includes/contact_details.jsp" %> 
+						</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="card" >
+			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseFour" aria-expanded="true" id="additional_user_detail">     
+					<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseFour">
+						<liferay-ui:message key="ADDITIONAL_USERS_INFORMATION" />
+					</a>
+			</alepo-core:div>
+			<alepo-core:div id="collapseFour" class="collapse show" data-parent="#alepo-users-accordion">
+				<alepo-core:div class="card-body">
+					<alepo-core:div class="row">
+						<alepo-core:div class="col-md-12 pb-2 taglib-search-iterator">
+ 							<%@ include file="contactInfo_includes/contact_custom_users.jsp" %> 
+						</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="card" >
+			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseFive" aria-expanded="true" id="additional_detail">     
+					<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseFive">
+						<liferay-ui:message key="ADDITIONAL_INFORMATION" />
+					</a>
+			</alepo-core:div>
+			<alepo-core:div id="collapseFive" class="collapse show" data-parent="#alepo-users-accordion">
+				<alepo-core:div class="card-body">
+					<alepo-core:div class="row">
+						<alepo-core:div class="col-md-12 pb-2 taglib-search-iterator" >
+ 							<%@ include file="contactInfo_includes/contact_customFields.jsp" %> 
+						</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+	</alepo-core:div>
+</alepo-core:div>

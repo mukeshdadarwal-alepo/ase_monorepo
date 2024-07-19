@@ -7,7 +7,6 @@
 
 <%
 	PortletURL resetUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	resetUrl.setParameter("mvcPath", "/ase/creditLineStatement");
 	resetUrl.setParameter("CMD","ResetCreditLine");
 	resetUrl.setParameter("ENTITY",CreditLineStatement.class.getName());
 	String userIndex="" ;
@@ -33,7 +32,7 @@ function convertByteToGbMbKb(byteData)
 		var gbData = Math.floor(byte_data / 1073741824);
 		var mbData = Math.floor((byte_data - (gbData * 1073741824)) / 1048576);
 		var kbData = Math.floor((byte_data - (gbData * 1073741824) - (mbData * 1048576)) / 1024);
-		
+
 	    if(isNaN(gbData)) { gbData = 0;}
 	    if(isNaN(mbData)) { mbData = 0;}
 	    if(isNaN(kbData)) { kbData = 0;}
@@ -42,39 +41,46 @@ function convertByteToGbMbKb(byteData)
 	    return data+"(GB:MB:KB)";
 }
 
-function checkExpiryDate(expiry)
-{
-		var crFormat = new SimpleDateFormat('yyyy-MM-dd');
-		let expiryDate = crFormat.format(Date.parse(expiry));
-		let todayDate = crFormat.format(new Date());
-	    return expiryDate > todayDate;
+function checkExpiryDate(expiry) {
+    let expiryDate = new Date(expiry);
+    let todayDate = new Date();
+    return expiryDate > todayDate;
 }
 function pushfunction(searchFormId,aoData)
 {
 	var userIndex="<%=userIndex%>";
 	if(userIndex != '')
 	{
-		aoData.push({ 'name':'appFilter','value':'table.users.userIndex:'+userIndex});
+	    $("[for='table.users.userId']").parent().css("display", "none");
+		aoData['appFilter']= "table.users.userIndex:<%=userIndex%>";
 	}
 }
 function excludeReset()
 {
 	<%if(StringUtils.isNotEmpty(subscriberId)){%>
-		$('[name=table.users.userId]').val('<%=subscriberId%>');    
+		$('input[name="table.users.userId"]').val('<%=subscriberId%>');
 		oTableCreditLine.draw(true);
 	<%}%>
 }
 jQuery(document).ready(function() {
 	<%if(StringUtils.isNotEmpty(subscriberId)){%>
-		$('[name=table.users.userId]').val('<%=subscriberId%>'); 
-		$('[name=table.users.userId]').attr('readonly', 'readonly');	
+		$('input[name="table.users.userId"]').val('<%=subscriberId%>');
+		$('input[name="table.users.userId"]').attr('readonly', 'readonly');
 	<%}%>	
 });
 </script>
-
-<alepo-datatable:datatable tableIdentifier="oTableCreditLine"
+<style>
+.portlet-body{
+    overflow: scroll;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+</style>
+     
+         <alepo-datatable:datatable tableIdentifier="oTableCreditLine"
 	datatableColumns="
-	           table.creditlinestatements.STATEMENTINDEX,
+			  checkBox,
+			  table.creditlinestatements.STATEMENTINDEX,
 	          table.users.userId,
 	          table.creditlinestatements.SUBSCRIBERINDEX,
 			  table.creditlinestatements.TRANSACTIONID,
@@ -85,65 +91,64 @@ jQuery(document).ready(function() {
 			  table.bankInstances.BALANCE,
 			  [cf]table.creditlinestatements.CHARGE,
 			  table.creditlinestatements.FEERECOVERED,
-			  table.creditlinestatements.PERFORMEDBY,		
+			  table.creditlinestatements.PERFORMEDBY,
 			  [d]table.creditlinestatements.EXPIRYDATE,
-			  table.creditlinestatements.RESET
-			  "
+			  table.creditlinestatements.RESET"
 	
-searchColumns="
+	searchColumns="
 	 		 table.users.userId,
-			  [d]table.creditlinestatements.TRANSACTIONDATE,
-			"
+	        [d]table.creditlinestatements.TRANSACTIONDATE"
 	beforecallbackfunction="pushfunction"        
 	queryId="creditLineStatement.list"
     languageKeyPrefix="creditlineStatement"
+    usePostMethod="true"
+	aaSorting="[[ 5, 'desc' ]]"
     entityClass="<%=CreditLineStatement.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-	aaSorting = "[[ 4, \"desc\" ]]"
-    hidddenColumnsIndex="0,6,2,11"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
+    hiddenColumnsIndex="0,1,7,3,12"
 	addVisible="false" deleteVisible="false">	
 	
 	<actionHTML>
-		<input class="delete-button" type="Button" value="<liferay-ui:message key='creditlineStatement_DELETE'/>"  onClick='ResetCreditLine()' style='display: none;' />
+		<button type="button" class="delete-button" onClick='ResetCreditLine()' style='display: none;'><i class="fa-regular fa-trash-can btn-icon"></i><liferay-ui:message key='creditlineStatement_DELETE'/>
+		</button>
 	</actionHTML>
-	<fnrender columnIndex="5">
-	   if(row[5] == '' && row[6] == '0' ) {
-			return 'PCRF Credit Line';
-		}
-		return row[5];
-	</fnrender>
-	<fnrender columnIndex="7">
-	   if(row[6] == '0' ) {
-			return convertByteToGbMbKb(row[7]);
-		}
-		return row[7];
-	</fnrender>
-	<fnrender columnIndex="8">
-		if(parseInt(row[8])>= 0) {
-			return  parseInt(row[7]);
-		}
-		 if(row[6] == '0' ) {
-			return convertByteToGbMbKb(parseInt(row[7])+parseInt(row[8]));
-		}
-		return parseInt(row[7])+parseInt(row[8]);
-	</fnrender>
-	<fnrender columnIndex="10">
-	  var isFeeRecovered = row[10];
-	  if(isFeeRecovered=='true' || isFeeRecovered=='1'){
-	    return 'Yes';
-	  }else{
-	    return 'No';
-	  }
+	<fnrender columnIndex="6">
+		if(row['bankName'] == '' && row['BANKINSTANCEINDEX'] == '0' ) {
+			 return 'PCRF Credit Line';
+		 }
+		 return row['bankName'];
 	 </fnrender>
-	 <fnrender columnIndex="13">
-	  var isActive = row[13];
-	  if(checkExpiryDate(row[12]) && isActive=='0'){
-	    return 'Yes';
-	  }else{
-	    return 'No';
-	  }
+	 <fnrender columnIndex="8">
+		if(row['BANKINSTANCEINDEX'] == '0' ) {
+			 return convertByteToGbMbKb(row['CREDITLINE']);
+		 }
+		 return row['CREDITLINE'];
 	 </fnrender>
+	 <fnrender columnIndex="9">
+		 if(parseInt(row['BALANCE'])>= 0) {
+			 return  parseInt(row['CREDITLINE']);
+		 }
+		  if(row['BANKINSTANCEINDEX'] == '0' ) {
+			 return convertByteToGbMbKb(parseInt(row['CREDITLINE'])+parseInt(row['BALANCE']));
+		 }
+		 return parseInt(row['CREDITLINE'])+parseInt(row['BALANCE']);
+	 </fnrender>
+	 <fnrender columnIndex="11">
+	   var isFeeRecovered = row['FEERECOVERED'];
+	   if(isFeeRecovered=='true' || isFeeRecovered=='1'){
+		 return 'Yes';
+	   }else{
+		 return 'No';
+	   }
+	  </fnrender>
+	  <fnrender columnIndex="14">
+	   var isActive = row['RESET'];
+	   if(checkExpiryDate(row['EXPIRYDATE']) && isActive=='0'){
+		 return 'Yes';
+	   }else{
+		 return 'No';
+	   }
+	  </fnrender>
    
 </alepo-datatable:datatable>	

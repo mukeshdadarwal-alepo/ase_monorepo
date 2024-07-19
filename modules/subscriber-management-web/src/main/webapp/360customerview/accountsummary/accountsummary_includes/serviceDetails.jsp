@@ -38,24 +38,24 @@
 
 
 <%
-	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231");
+	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
 	PortletURL showxpiredServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	showxpiredServices.setParameter("mvcPath", "/ase/customerview_action");
+	showxpiredServices.setParameter("mvcPath", "/360customerview/view.jsp");
 	showxpiredServices.setParameter("CMD", "ShowExpiredServices"); 
-	showxpiredServices.setWindowState(LiferayWindowState.EXCLUSIVE);
+	showxpiredServices.setWindowState(LiferayWindowState.POP_UP);
 	showxpiredServices.setParameter("recId", recId);
 	
 	// url for cancle service
 	
 	PortletURL cancelServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	cancelServices.setParameter("mvcPath", "/ase/customerview_action");
+	cancelServices.setParameter("mvcPath", "/360customerview/view.jsp");
 	cancelServices.setParameter("CMD", "ShowCancleServices"); 
-	cancelServices.setWindowState(LiferayWindowState.EXCLUSIVE);
+	cancelServices.setWindowState(LiferayWindowState.POP_UP);
 	cancelServices.setParameter("recId", recId);
 	
 	
 	PortletURL radiusTestUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	radiusTestUrl.setParameter("mvcPath", "/ase/extendexpirydateaction");
+	radiusTestUrl.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
 	radiusTestUrl.setParameter("CMD", "radiustest");
 	radiusTestUrl.setParameter("recId", recId);
 	radiusTestUrl.setWindowState(LiferayWindowState.POP_UP);
@@ -93,7 +93,7 @@
     String sTransIndex = "0";
     
     PortletURL renderURL11 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    renderURL11.setParameter("mvcPath", "/ase/extendexpirydateaction");
+    renderURL11.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
     renderURL11.setParameter("CMD", "extendsms");
     renderURL11.setWindowState(LiferayWindowState.POP_UP);
     renderURL11.setParameter("recId", recId);
@@ -101,7 +101,7 @@
     renderURL11.setParameter("serviceTransactionIndex", sTransIndex);
     
     PortletURL updateVolumeQuota = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    updateVolumeQuota.setParameter("mvcPath", "/ase/extendexpirydateaction");
+    updateVolumeQuota.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
     updateVolumeQuota.setParameter("CMD", "updateVolumeQuota");
     updateVolumeQuota.setWindowState(LiferayWindowState.POP_UP);
     updateVolumeQuota.setParameter("recId", recId);
@@ -110,7 +110,7 @@
     
     String userId11 = subscriber.getSubscriberId();
     PortletURL renderURL10 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    renderURL10.setParameter("mvcPath", "/ase/extendexpirydateaction");
+    renderURL10.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
     renderURL10.setParameter("CMD", "changeplan");
     renderURL10.setWindowState(LiferayWindowState.POP_UP);
     if(userSpeed != null){
@@ -121,21 +121,21 @@
     renderURL10.setParameter("SpeedChangeRestrictedTime", restrictedTimeForSpeedChange);
     
     PortletURL renderURLPrepayCardRefillHistory = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    renderURLPrepayCardRefillHistory.setParameter("mvcPath", "/ase/extendexpirydateaction");
+    renderURLPrepayCardRefillHistory.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
     renderURLPrepayCardRefillHistory.setParameter("CMD", "prepayCardRefillHistory");
     renderURLPrepayCardRefillHistory.setWindowState(LiferayWindowState.POP_UP);
     renderURLPrepayCardRefillHistory.setParameter("UserIndex", recId);
 	
 	PortletURL viewPromotionalOffersUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	viewPromotionalOffersUrl.setParameter("userIndex",recId);
-	viewPromotionalOffersUrl.setParameter("mvcPath","/ase/promotions_view");
+	viewPromotionalOffersUrl.setParameter("mvcPath", "/promotionshistory/promotionshistory_view.jsp");
 	viewPromotionalOffersUrl.setParameter("CMD","view");
 	viewPromotionalOffersUrl.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL contactInformationChange = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	contactInformationChange.setParameter("mvcPath", "/ase/customerview_action");
+	contactInformationChange.setParameter("mvcPath", "/360customerview/view.jsp");
 	contactInformationChange.setParameter("CMD", "ContactInformationEdit"); 
-	contactInformationChange.setWindowState(LiferayWindowState.EXCLUSIVE);
+	contactInformationChange.setWindowState(LiferayWindowState.POP_UP);
 	contactInformationChange.setParameter("recId", recId);
     
 %>
@@ -195,8 +195,8 @@
 			<td colspan="3" width="70%" class="link">
 			   
 			    <liferay-ui:message key="CHANGE_PRODUCT" /> 
-				<a href="javascript: void(0);"	class="changeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal1 %>" 
-					portletName="customerview_WAR_subscribermanagement5231">
+				<a href="javascript:;;"	class="changeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal1 %>" 
+					portletName="customerview_WAR_subscribermanagement">
      					<liferay-portlet:param name="mvcPath" value="/ase/changeproductnow_action" />
 						<liferay-portlet:param name="subscriberIndex" value="<%=recId%>"/> 
 						<liferay-portlet:param name="productIndex" value="<%=String.valueOf(productIndex) %>"/>
@@ -207,8 +207,8 @@
 				
 		 <%if(subscriber.getState()==SubscriberState.ACTIVE && subscriber.getType()==SubscriberType.CYCLIC){%> 
 				/
-				<a href="javascript: void(0);" class="endOfPeriod" onClick="modalPopup('<liferay-ui:message key="END_OF_PERIOD" />', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal1 %>" 
-					portletName="customerview_WAR_subscribermanagement5231">
+				<a href="javascript:;;" class="endOfPeriod" onClick="modalPopup('<liferay-ui:message key="END_OF_PERIOD" />', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal1 %>" 
+					portletName="customerview_WAR_subscribermanagement">
 	     				<liferay-portlet:param name="mvcPath" value="/ase/changeproductendofperiod_action" />
 						<liferay-portlet:param name="userIndex" value="<%=recId%>"/>
 						<liferay-portlet:param name="productIndex" value="<%=String.valueOf(productIndex)%>"/>
@@ -223,7 +223,7 @@
 		<!-- 
 		<tr>
 			<td ><label><liferay-ui:message key="PROMOTIONAL_OFFER"/></label></td>
-			<td  ><a href="javascript: void(0);" class="promotionalOffer" onClick="modalPopup('View Promotional Offer','<%=viewPromotionalOffersUrl.toString()%>');" >View Offers</a></td>
+			<td  ><a href="javascript:;;" class="promotionalOffer" onClick="modalPopup('<liferay-ui:message key="VIEW_PROMOTIONAL_OFFER"/>', '<%=viewPromotionalOffersUrl.toString()%>');" >View Offers</a></td>
 		</tr>
 		
 		 -->
@@ -232,17 +232,17 @@
 			<%
 				HttpServletRequest httpRequestt = PortalUtil.getHttpServletRequest(renderRequest); 
 				httpRequestt = PortalUtil.getOriginalServletRequest(httpRequestt);
-				String ratePlanPortlet= "cug_WAR_ocsbusinessconfig5231";
+				String ratePlanPortlet= "cug_WAR_ocsbusinessconfig";
 				boolean cugDisplayFlag = false;
 				long ratePlanPLID = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), ratePlanPortlet);
 				PortletURL cugURL = PortletURLFactoryUtil.create(httpRequestt ,ratePlanPortlet, ratePlanPLID ,PortletRequest.RENDER_PHASE);
 				cugURL.setParameter("mvcPath","/ase/cug_action");
 				cugURL.setParameter("CMD", "edit");
-				cugURL.setParameter("from360", "from360");
-				cugURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+				cugURL.setParameter("isFromCust360", "true");
+				cugURL.setWindowState(LiferayWindowState.POP_UP);
     
 				PortletURL plpURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-			    plpURL.setParameter("mvcPath", "/ase/extendexpirydateaction");
+			    plpURL.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
 			    plpURL.setParameter("CMD", "plplist");
 			    plpURL.setParameter("recId", recId);
 			    plpURL.setWindowState(LiferayWindowState.POP_UP);
@@ -275,22 +275,22 @@
 				{
 			 %>
 			 <td><label>Subscribed to</label></td> 
-			 <td> <a href="javascript: void(0);" class="cuglink" onClick="modalPopup('<liferay-ui:message key="CUG" />', '<%=cugURL.toString()%>');  return false;"><liferay-ui:message key="CUG" /></a> / 
-				<a href="javascript: void(0);" class="plplink" onClick="modalPopup('<liferay-ui:message key="PLP" />', '<%=plpURL.toString()%>');  return false;"><liferay-ui:message key="PLP" /></a> Services
+			 <td> <a href="javascript:;;" class="cuglink" onClick="modalPopup('<liferay-ui:message key="CUG" />', '<%=cugURL.toString()%>');  return false;"><liferay-ui:message key="CUG" /></a> / 
+				<a href="javascript:;;" class="plplink" onClick="modalPopup('<liferay-ui:message key="PLP" />', '<%=plpURL.toString()%>');  return false;"><liferay-ui:message key="PLP" /></a> Services
 			 </td>
 			<%	}
 				else if(!StringUtils.isEmpty(ratingTokens) && (cugDisplayFlag == true) )
 				{
 			%>
 				<td><label>Subscribed to</label></td>
-				<td> <a href="javascript: void(0);" class="cuglink" onClick="modalPopup('<liferay-ui:message key="CUG" />', '<%=cugURL.toString()%>');  return false;"><liferay-ui:message key="CUG" /></a> Services</td>
+				<td> <a href="javascript:;;" class="cuglink" onClick="modalPopup('<liferay-ui:message key="CUG" />', '<%=cugURL.toString()%>');  return false;"><liferay-ui:message key="CUG" /></a> Services</td>
 				
 			<%	}
 				else if(!StringUtils.isEmpty(ratingTokens) && ratingTokens.contains("PLP"))
 				{
 			%>
 				<td><label>Subscribed to</label></td>
-				<td> <a href="javascript: void(0);" class="plplink" onClick="modalPopup('<liferay-ui:message key="PLP" />', '<%=plpURL.toString()%>');  return false;"><liferay-ui:message key="PLP" /></a> Services</td>
+				<td> <a href="javascript:;;" class="plplink" onClick="modalPopup('<liferay-ui:message key="PLP" />', '<%=plpURL.toString()%>');  return false;"><liferay-ui:message key="PLP" /></a> Services</td>
 			<%}%>
 		</tr>
 		<tr>
@@ -320,17 +320,17 @@
 			<tr>			
 				<td colspan="4" nowrap="nowrap" align="right">
 					<div>
-					<label style="text-decoration: underline"><a href="javascript: void(0);" class="expiredServices" onclick="modalPopup('<liferay-ui:message key="EXPIRED_SERVICES"/>', '<%=showxpiredServices.toString() %>');"><liferay-ui:message key="SHOW_EXPIRED_SERVICES"/></a>
+					<label style="text-decoration: underline"><a href="javascript:;;" class="expiredServices" onclick="modalPopup('<liferay-ui:message key="EXPIRED_SERVICES"/>', '<%=showxpiredServices.toString() %>');"><liferay-ui:message key="SHOW_EXPIRED_SERVICES"/></a>
 					 /</label>
 					 </div>
 					 <div>
-					<label style="text-decoration: underline"><a href="javascript: void(0);" class="cancelServices" onclick="modalPopup('<liferay-ui:message key="CANCEL_SERVICES"/>', '<%=cancelServices.toString() %>');"><liferay-ui:message key="SHOW_CANCEL_SERVICES"/></a></label>
+					<label style="text-decoration: underline"><a href="javascript:;;" class="cancelServices" onclick="modalPopup('<liferay-ui:message key="CANCEL_SERVICES"/>', '<%=cancelServices.toString() %>');"><liferay-ui:message key="SHOW_CANCEL_SERVICES"/></a></label>
 					</div>	
 				</td>
 			</tr>
 			<tr>	
 			 <td colspan="4" nowrap="nowrap" align="right">
-					<label style="text-decoration: underline"><a href="javascript: void(0);" class="services" onclick="return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);"><liferay-ui:message key="MANAGE_SERVICES" /></a>
+					<label style="text-decoration: underline"><a href="javascript:;;" class="services" onclick="return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);"><liferay-ui:message key="MANAGE_SERVICES" /></a>
 				       </label>
 				</td>
 			</tr>

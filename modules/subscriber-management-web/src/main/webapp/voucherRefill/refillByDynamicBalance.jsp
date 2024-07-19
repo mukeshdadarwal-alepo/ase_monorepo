@@ -9,7 +9,7 @@
 	String subscriberID=ParamUtil.getString(request, "subscriberId");
 	String subscriberIndex=ParamUtil.getString(request, "subscriberIndex");
 	String planIndex=ParamUtil.getString(request, "planIndex");
-	actionURL.setParameter("mvcPath", "/ase/customerview_action");
+	
 	actionURL.setParameter("subscriberId",subscriberID);
 	actionURL.setParameter("subscriberIndex",subscriberIndex);
 	
@@ -19,7 +19,7 @@
 	}
 	actionURL.setParameter("CMD", "refillAccountByOffer");
 	PortletURL fetchOnlinevoucher = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	fetchOnlinevoucher.setParameter("mvcPath", "/ase/customerview_action");
+	fetchOnlinevoucher.setParameter("mvcPath", "/360customerview/view.jsp");
 	fetchOnlinevoucher.setParameter("subscriberId", subscriberID);
 	fetchOnlinevoucher.setParameter("features", "money");
 	fetchOnlinevoucher.setParameter("CMD", "getPCOfferList");
@@ -110,80 +110,80 @@
 	}	
 </script>
 <fieldset>
-<form id="alepo-physicalvoucherrefill-fm" name="<portlet:namespace/>fm"
-	action="<%=actionURL%>" method="POST">
+
+     <div class="card"><form id="alepo-physicalvoucherrefill-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 	
-		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
+		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)%>"/>
 		<input type="hidden" id="identifier" name="" value=""/>
-		<table class="taglib-search-iterator" width="90%">
-			<alepo-core:tr valign="top">
-				<alepo-core:td>
-					<table class="taglib-search-iterator" >
-							<alepo-core:tr dependson="subscriptionIdentifier">
-								<alepo-core:td>
+		<div class="row px-4 taglib-search-iterator" >
+			<alepo-core:div valign="top" class="col-md-6 pb-2">
+				<alepo-core:div class="row">
+					<div class="row px-4 taglib-search-iterator" >
+							<alepo-core:div dependson="subscriptionIdentifier" class="col-md-6 pb-2">
+								<alepo-core:div class="row">
 										<label><alepo-core:message key="SELECT_SUBSCRIPTION" dependson="subscriptionIdentifier"/><font color="red">*</font></label>
-								</alepo-core:td>
-								<alepo-core:td>
-									<alepo-core:select style="width: 140px;" name="subscriptionIdentifier" class="required">
+								</alepo-core:div>
+								<alepo-core:div class="row">
+									<alepo-core:select name="subscriptionIdentifier" class="required">
 											<option value="">--Select Subscription--</option>
 											<c:forEach items="${idMap}" var="identifier">
 												<option value="${identifier.key}">${identifier.value}</option>
 											</c:forEach>
 									</alepo-core:select>		
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="BALANCE">
-								<alepo-core:td>
+								</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div dependson="BALANCE" class="col-md-6 pb-2">
+								<alepo-core:div class="row">
 										<label><alepo-core:message key="BALANCE" dependson="BALANCE"/><font color="red">*</font></label>
-								</alepo-core:td>
-								<alepo-core:td>
-									<alepo-core:input  class="alepo-customtag-element" name="offerPriceUsedForRecharge"  id="balance"   />	
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr class="dynamicoffers">
-								<alepo-core:td colspan="2"><hr></alepo-core:td>
-							</alepo-core:tr >
-							<alepo-core:tr class="dynamicoffers">
-								<alepo-core:td colspan="2">
-									<table class="taglib-search-iterator" class="display" id="pcOfferTable" >
+								</alepo-core:div>
+								<alepo-core:div class="row">
+									<alepo-core:input  class="alepo-customtag-element" name="offerPriceUsedForRecharge"  id="balance"/>	
+								</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="dynamicoffers col-md-6 pb-2">
+								<alepo-core:div colspan="2" class="row"><hr></alepo-core:div>
+							</alepo-core:div >
+							<alepo-core:div class="dynamicoffers col-md-6 pb-2">
+								<alepo-core:div colspan="2" class="row">
+									<div class="row px-4 taglib-search-iterator display" id="pcOfferTable" >
 										<thead>
-											<alepo-core:tr>		
+											<alepo-core:div class="col-md-6 pb-2">		
 												<th><liferay-ui:message key="OFFER_NAME" /><br></th>
 												<th><liferay-ui:message key="OFFER_DESCRIPTION" /><br></th>
 												<th><liferay-ui:message key="OFFER_PRICE" /><br></th>
 												<th><liferay-ui:message key="SELECT_OFFER" /><br></th>
-											</alepo-core:tr>
+											</alepo-core:div>
 										</thead>
 										<tbody>
 										</tbody>
-									</table>
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr class="dynamicoffers">
-								<alepo-core:td colspan="2"><hr></alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr class="dynamicoffers">
-								<alepo-core:td >
+									</div>
+								</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="dynamicoffers col-md-6 pb-2">
+								<alepo-core:div colspan="2" class="row"><hr></alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="dynamicoffers col-md-6 pb-2">
+								<alepo-core:div class="row">
 									<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
-									</alepo-core:td>
-								<alepo-core:td >
+									</alepo-core:div>
+								<alepo-core:div class="row">
 									<textarea name="<portlet:namespace/>operationComment" class="required" maxchars="750"></textarea>
-								</alepo-core:td>
-							</alepo-core:tr>
-					</table>
-				</alepo-core:td>
-			</alepo-core:tr>
-		</table>
+								</alepo-core:div>
+							</alepo-core:div>
+					</div>
+				</alepo-core:div>
+			</alepo-core:div>
+		</div>
 		<br>
 		<hr>
 		<br>
 		<div class ="alert alert-danger fade in alert-dismissable error">
 				No offer found.
 		</div>
-		<div class="actions" > 
-				<alepo-core:submit id="save-button" type="submit" languageKey="RECHRGE" />
-				<alepo-core:button class="cancel-button" onclick="Liferay.Popup.close(this);" languageKey="CANCEL" />
+		<div class="actions alepo-card-footer p-3 mx-2"> 
+				<alepo-core:submit id="save-button" type="submit" languageKey="RECHRGE" iconClass="fa-solid fa-bolt btn-icon"  />
+				<alepo-core:button class="cancel-button" onclick="Liferay.Popup.close(this);" iconClass="fa-solid fa-xmark btn-outline-icon" languageKey="CANCEL" />
 		</div>
-
-</form>
+     <div class="alepo-card-body"></div>
+</form></div>
 </fieldset>

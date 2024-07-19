@@ -1,18 +1,5 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
+<%@page import="java.util.Map.Entry"%> 
 <% long timeStamp=new Date().getTime();%>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/360customerview/js/jquery.treeview.js?<%=timeStamp %>"></script>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/360customerview/js/jquery.cookie.js?<%=timeStamp %>"></script>
@@ -35,57 +22,51 @@
 			logger.info("subscriberId : "+ subscriberId);
 	}
 	
-	
-	//added ajax specific code
-	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest); 
-	httpRequest = PortalUtil.getOriginalServletRequest(httpRequest);
-	PortletDisplay portletDislay = themeDisplay.getPortletDisplay();
-	String portletId = portletDislay.getId();
-	
-	
 	String strutsPath = "/ase/managedaddonservices_action";
 	PortletURL treepaneURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	treepaneURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	treepaneURL.setParameter("mvcPath", strutsPath);
+	treepaneURL.setWindowState(LiferayWindowState.POP_UP);
+	treepaneURL.setParameter("mvcPath", "/managedaddonservices/subscriptiontreepane.jsp");
 	treepaneURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	treepaneURL.setParameter("CMD", "subscriptiontreepane");
 	
 	PortletURL serviceListURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	serviceListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	serviceListURL.setParameter("mvcPath", strutsPath);
+	serviceListURL.setWindowState(LiferayWindowState.POP_UP);
+	serviceListURL.setParameter("mvcPath", "/managedaddonservices/managedaddonservices_list.jsp");
 	serviceListURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
-	serviceListURL.setParameter("CMD", "list");
+	serviceListURL.setParameter("CMD", "list");   
 
 	PortletURL allowanceURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	allowanceURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	allowanceURL.setParameter("mvcPath", strutsPath);
+	allowanceURL.setWindowState(LiferayWindowState.POP_UP);
+	allowanceURL.setParameter("mvcPath", "/360customerview/subscriptions/subscriberallowances.jsp");
 	allowanceURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	allowanceURL.setParameter("subscriberId",subscriberId);
 	allowanceURL.setParameter("CMD", "subscriberallowances");
 	
 	PortletURL allowanceChartURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	allowanceChartURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	allowanceChartURL.setParameter("mvcPath", strutsPath);
+	allowanceChartURL.setWindowState(LiferayWindowState.POP_UP);
+	allowanceChartURL.setParameter("mvcPath", "/360customerview/subscriptions/subscriberallowanceschart.jsp");
 	allowanceChartURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	allowanceChartURL.setParameter("subscriberId",subscriberId);
 	allowanceChartURL.setParameter("CMD", "subscriberallowanceschart");
 	
 	Map<String, List<SubscriptionIdentifier>> identifierMap = SubscriptionIdentifierLocalServiceUtil.getOrderedSubscriptionTypeIdentifierMap(subscriberIndex);
+    String IsServiceOrderShowableworkflow = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems","IsServiceOrderShowable");
+    Boolean IsServiceOrderShowable = GetterUtil.getBoolean(IsServiceOrderShowableworkflow, true);
 %>
-<table class="taglib-search-iterator" style="width:100%">
-	<tr id="customerservices">
+<div class="container-fluid">
+	<div id="customerservices" class="row px-0">
 		<%if(identifierMap.size()>0){ %>	
-		<td width="15%" style="border-right:2px solid #eeee;vertical-align: top;" >
+		<div class="col-md-2 px-0">
 			<div id="scroll-pane">
 			<div id="sidetreecontrol"></div>
 				<ul class="filetree" id="tree">
-					<li><span class="cmshome"><a href="javascript: void(0);" style="margin-left:14px;" onclick="return loadAllServices();return loadLeftTreePane();">Subscriptions</a></span>
+					<li><span class="fa-solid fa-house white-icon"></span><a href="javascript:;;" class="px-1" onclick="return loadAllServices();return loadLeftTreePane();">Subscriptions</a>
 					<ul>
 					<%
 						for(Entry<String, List<SubscriptionIdentifier>> entry:identifierMap.entrySet()){%>
 				               <li>
 				               <%if(StringUtils.isNotEmpty(entry.getKey())){ %>
-				               	<span class="nodetype"><a href="javascript: void(0);" onclick="return loadContentsBySubscriptionType('<%=entry.getKey()%>')"><%=entry.getKey() %></a></span>
+				               	<span class="fa-solid fa-sitemap white-icon"></span><a href="javascript:;;" onclick="return loadContentsBySubscriptionType('<%=entry.getKey()%>')"><%=entry.getKey() %></a>
 				               	<%}%>
 				               	<ul>
 				               		<%
@@ -93,7 +74,7 @@
 				              			for(SubscriptionIdentifier subscriptionIdentifier:subscriptionList){
 				              			if(StringUtils.isNotEmpty(subscriptionIdentifier.getIdentifierValue())){
 					              			%>
-					               			<li><span class="node"><a href="javascript: void(0);"  onclick="return loadContentsByIndex('<%=subscriptionIdentifier.getSubscriptionIdentifierIndex() %>','<%=entry.getKey() %>')"><%=subscriptionIdentifier.getIdentifierKey()+"-"+subscriptionIdentifier.getIdentifierValue() %></a></span>	    
+					               			<li><span class="fa-solid fa-computer white-icon"></span><a href="javascript:;;" class="px-1" onclick="return loadContentsByIndex('<%=subscriptionIdentifier.getSubscriptionIdentifierIndex() %>','<%=entry.getKey() %>')"><%=subscriptionIdentifier.getIdentifierKey()+"-"+subscriptionIdentifier.getIdentifierValue() %></a>   
 					               			<%}
 				              			}
 				               		%>
@@ -105,28 +86,88 @@
 					</li>	
 				</ul>
 				</div>
-		</td>
+		</div>
 		<%} %>
-		
-		<td width="85%" style="vertical-align: top;" >
-			<table class="taglib-search-iterator" style="width:100%">
-				<tr>
-					<td colspan="2" ><div id="subscriberdservice"></div></td>
-				</tr>
-				<tr>
-					<td colspan="2"><hr></td>
-				</tr>
-			</table>	
-			<div id="accordion">
-			<h5 class="portlet-msg-accordian"  style="height: 27px;"><a href="javascript: void(0);"><liferay-ui:message key="AVAILABLE_SERVICES"/>	</a></h5>
-			<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="/addonservices/addonservices_list.jsp"></jsp:include></div>
-			<h5 class="portlet-msg-accordian" style="height: 27px;"><a href="javascript: void(0);"><liferay-ui:message key="EXPIRED_SERVICES"/>	</a></h5>
-			<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="/360customerview/accountsummary/accountsummary_includes/expiredServicesList.jsp"></jsp:include></div>
-			<h5 class="portlet-msg-accordian" style="height: 27px;"><a href="javascript: void(0);"><liferay-ui:message key="SUBSCRIBER_CANCELED_SERVICES"/></a></h5>
-			<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="/360customerview/accountsummary/accountsummary_includes/cancelServiceListPopup.jsp"></jsp:include></div>
-		</td>
-	</tr>
-</table>
+        <%if(identifierMap.size()>0){ %>
+		<div class="col-md-10" >
+		<%} else {%>
+		<div class="col-md-12" >
+		<%} %>
+			<alepo-core:div class="container-fluid">
+			    <alepo-core:div id="subscriberdservice" class="col-md-12 pb-2" >
+                </alepo-core:div>
+				<alepo-core:div class="accordion" id="alepo-users-accordion">
+					<alepo-core:div class="card" >
+						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" id="AVAILABLE_SERVICES">     
+								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">
+									<liferay-ui:message key="AVAILABLE_SERVICES"/>
+								</a>
+						</alepo-core:div>
+						<alepo-core:div id="collapseOne" class="collapse show" data-parent="#alepo-users-accordion">
+							<alepo-core:div class="card-body">
+								<alepo-core:div class="row">
+									<alepo-core:div class="col-md-12 pb-2" >
+										<jsp:include page="/addonservices/addonservices_list.jsp"></jsp:include>
+									</alepo-core:div>
+								</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>
+					</alepo-core:div>
+                    <%if(IsServiceOrderShowable){%>
+					<alepo-core:div class="card" >
+                        <alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" id="SERVICE_ORDER">
+                                <a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">
+                                    <liferay-ui:message key="SERVICE_ORDER"/>
+                                </a>
+                        </alepo-core:div>
+                        <alepo-core:div id="collapseTwo" class="collapse" data-parent="#alepo-users-accordion">
+                            <alepo-core:div class="card-body">
+                                <alepo-core:div class="row">
+                                    <alepo-core:div class="col-md-12 pb-2" >
+                                        <jsp:include page="/360customerview/serviceorders.jsp"></jsp:include>
+                                    </alepo-core:div>
+                                </alepo-core:div>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                    </alepo-core:div>
+                      <%}%>
+					<alepo-core:div class="card" >
+						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" id="EXPIRED_SERVICES">
+								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">
+									<liferay-ui:message key="EXPIRED_SERVICES"/>
+								</a>
+						</alepo-core:div>
+						<alepo-core:div id="collapseThree" class="collapse" data-parent="#alepo-users-accordion">
+							<alepo-core:div class="card-body">
+								<alepo-core:div class="row">
+									<alepo-core:div class="col-md-12 pb-2">
+										<jsp:include page="/360customerview/accountsummary/accountsummary_includes/expiredServicesList.jsp"></jsp:include>
+									</alepo-core:div>
+								</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="card" >
+						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseFour" aria-expanded="true" id="SUBSCRIBER_CANCELED_SERVICES">
+								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseFour">
+									<liferay-ui:message key="SUBSCRIBER_CANCELED_SERVICES" />
+								</a>
+						</alepo-core:div>
+						<alepo-core:div id="collapseFour" class="collapse" data-parent="#alepo-users-accordion">
+							<alepo-core:div class="card-body">
+								<alepo-core:div class="row">
+									<alepo-core:div class="col-md-12 pb-2">
+										<jsp:include page="/360customerview/accountsummary/accountsummary_includes/cancelServiceListPopup.jsp"></jsp:include>
+									</alepo-core:div>
+								</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div> 
+		</div>
+	</div>
+</div>
 <div style="display:none" id="loadingDiv">
 	<div style="padding-top:150px;text-align:center;color:#666"><img src="<%=ctxPath %>/images/loading.gif" /> <br /><br /><br />Loading Contents, Please Wait....</div>
 </div>
@@ -170,7 +211,6 @@
 			   url: '<%=serviceListURL%>',
 			   success: function(data){
 				   $('#subscriberdservice').html(data);
-				   $('#search-list-panel').find("legend").remove();
 			   },
 			   error: function(data){
 				   $('#subscriberdservice').html('<span class="response portlet-msg-error"> Something went wrong please contact Administrator ! </span>'); 
@@ -187,7 +227,6 @@
 			   url: '<%=treepaneURL%>',
 			   success: function(data){
 				   $('#scroll-pane').html(data);
-				   $('#search-list-panel').find("legend").remove();
 			   },
 			   error: function(data){
 				   $('#scroll-pane').html('<span class="response portlet-msg-error"> Something went wrong please contact Administrator ! </span>'); 
@@ -214,7 +253,6 @@
 			   url: allowanceURL,
 			   success: function(data){
 				   $('#subscriberallowances').html(data);
-				   $('#search-list-panel').find("legend").remove();
 			   },
 			   error: function(data){
 				   $('#subscriberallowances').html('<span class="response portlet-msg-error"> Something went wrong please contact Administrator ! </span>'); 
@@ -256,11 +294,9 @@
 			}
 		});
 		$('.toggle-text').html('Show Tabular View');
-		$('#search-list-panel').find("legend").remove();
 	});
 
-	jQuery(document).ready(function() {
-		
+	jQuery(document).ready(function() {	
 		jQuery("#accordion").accordion( {
 		header : 'h5',
 		autoHeight : false

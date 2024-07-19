@@ -6,7 +6,7 @@
 	//Log logger_ = LogFactoryUtil.getLog(this.getClass());
 	String subscriberID=ParamUtil.getString(request, "subscriberId");
 	String subscriberIndex=ParamUtil.getString(request, "subscriberIndex");
-	actionURL.setParameter("mvcPath", "/ase/customerview_action");
+	
 	actionURL.setParameter("subscriberId",subscriberID);
 	actionURL.setParameter("subscriberIndex",subscriberIndex);
 	actionURL.setParameter("CMD", "refillAccountByVoucher");
@@ -16,6 +16,8 @@
 	request.setAttribute("scratchCardEnabled",configuration.get("scratchCardEnabled"));
 	//logger_.info("fetching subscription identifier for , subscriberID: "+subscriberID+" , subscriberIndex :"+subscriberIndex);
 	Subscriber subscriber=SubscriberLocalServiceUtil.getSubscriber(subscriberID);
+// 	Map<String, String> subscriptionIdentifierMap = ServicesTransactionsLocalServiceUtil.fetchUnqiueServiceIdentifierMap(
+//             subscriber.getSubscriberIndex(), subscriber.getProductIndex());
 	Map<String, String> subscriptionIdentifierMap = SubscriptionIdentifierLocalServiceUtil.fetchUnqiueSubscriptionIdentifierKeyValueMap(
             subscriber.getSubscriberIndex());
    // logger_.info("fetching subscription identifier for , subscriberID: "+subscriptionIdentifierMap.size());
@@ -26,7 +28,6 @@
 		 makeAjaxSubmit('alepo-physicalvoucherrefill-fm', true, true);
 	 	 $('#subscriptionIdentifier').change(function(){
 	 		 if($(this).val() && $(this).val()!=''){
-	 			console.log('selected value : '+$(this).val());		
 	 			var identifier=$(this).val().split("-");
 		 		$('#identifier').attr("name",identifier[1]);
 		 		$('#identifier').val(identifier[0]);
@@ -52,80 +53,71 @@
 		}
 	}
 </script>
-<fieldset>
+<alepo-core:div class="container-fluid">
 <form id="alepo-physicalvoucherrefill-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
+	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)%>"/>
 	<input type="hidden" id="identifier" name="" value=""/>
-	<table class="taglib-search-iterator" width="90%">
-		<alepo-core:tr valign="top">
-			<alepo-core:td>
-				<table class="taglib-search-iterator">
-						<alepo-core:tr>
-							<alepo-core:td>
+	<alepo-core:div class="taglib-search-iterator row px-4">
+						<alepo-core:div class="col-sm-12 pb-2">
+							<alepo-core:div class="row">
 								<label><alepo-core:message key="SELECT_SUBSCRIPTION" /> <font color="red">*</font></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<alepo-core:select name="subscriptionIdentifier" class="required alepo-customtag-element">
+							</alepo-core:div>
+							<alepo-core:div class="row">
+								<alepo-core:select name="subscriptionIdentifier" class=" w-100 required">
 										<option value="">--Select Subscription--</option>
 										<c:forEach items="${idMap}" var="identifier">
 											<option value="${identifier.key}">${identifier.value}</option>
 										</c:forEach>
 								</alepo-core:select>		
-							</alepo-core:td>
-						</alepo-core:tr>
+							</alepo-core:div>
+						</alepo-core:div>
 				<!-- this below block is visible depend on  scratchCardEnabled system configuration -->
 					<c:choose>
 					<c:when test="${scratchCardEnabled}">
-						<alepo-core:tr>
-							<alepo-core:td>
+						<alepo-core:div class="col-sm-12 pb-2">
+							<alepo-core:div class="row">
 								<label>
 									<alepo-core:message key="SCRATCH_CARD"  /></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<alepo-core:input  class="alepo-customtag-element" name="pin"  id="pin"   />
-								 <input type="hidden"  class="alepo-customtag-element"  name="<portlet:namespace/>voucherId"  id="voucherId"   />
-							</alepo-core:td>
-						</alepo-core:tr>
+							</alepo-core:div>
+							<alepo-core:div class="row">
+								<alepo-core:input name="pin"  id="pin"  class="w-100" />
+								 <input type="hidden" name="<portlet:namespace/>voucherId"  id="voucherId"   />
+							</alepo-core:div>
+						</alepo-core:div>
 					 </c:when>
 					 <c:when test="${ not scratchCardEnabled}">
-					    <alepo-core:tr>
-							<alepo-core:td>
+					    <alepo-core:div class="col-sm-12 pb-2">
+							<alepo-core:div class="row">
 								<label>
 									<alepo-core:message key="PREPAID_CARD_ID"  /><font color="red">*</font></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<alepo-core:input   name="voucherId"  id="voucherId"   class="required alepo-customtag-element" />
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr>
-							<alepo-core:td>
+							</alepo-core:div>
+							<alepo-core:div class="row">
+								<alepo-core:input name="voucherId"  id="voucherId"  class="required w-100" />
+							</alepo-core:div>
+						</alepo-core:div>
+						<alepo-core:div class="col-sm-12 pb-2">
+							<alepo-core:div class="row">
 								<label>
 									<alepo-core:message key="CARD_PASSWORD" /></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<alepo-core:input class="alepo-customtag-element" name="pin" id="pin" />
-							</alepo-core:td>
-						</alepo-core:tr>
+							</alepo-core:div>
+							<alepo-core:div class="row">
+								<alepo-core:input name="pin" id="pin" class="w-100" />
+							</alepo-core:div>
+						</alepo-core:div>
 					 </c:when>
 					 </c:choose>
-						<alepo-core:tr>
-							<alepo-core:td>
-								<label><alepo-core:message key="Comments" /><font color="red">*</font></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<alepo-core:textarea name="operationComment" class="required alepo-customtag-element" maxchars="750"></alepo-core:textarea>
-							</alepo-core:td>
-						</alepo-core:tr>
-				</table>
-			</alepo-core:td>
-		</alepo-core:tr>
-	</table>
-	<br>
-	<hr>
-	<br>
-	<div class="actions"> 
-			<alepo-core:submit class="save-button" id="save-button" languageKey="Recharge"/>
-			<input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
-	</div>
+						<alepo-core:div class="col-sm-12 pb-2">
+							<alepo-core:div class="row">
+								<label><alepo-core:message key="COMMENTS" /><font color="red">*</font></label>
+							</alepo-core:div>
+							<alepo-core:div class="row">
+								<alepo-core:textarea name="operationComment" class=" w-100 required" maxchars="750"></alepo-core:textarea>
+							</alepo-core:div>
+						</alepo-core:div>
+	</alepo-core:div>
+	
+	<alepo-core:div class="actions alepo-card-footer p-3 mx-2"> 
+			<alepo-core:submit class="save-button" id="save-button" languageKey="RECHARGE"/>
+	</alepo-core:div>
 </form>
-</fieldset>
+</alepo-core:div>

@@ -16,7 +16,7 @@
     String userIndex = request.getParameter("userIndex");
     String bankName = request.getParameter("bankName");
 
-long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231");
+long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
 
 Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
 	String opearionsList = configMap.get("HideOpearionEvents");
@@ -45,10 +45,10 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 
 	function renderURL(userId,userIndex){
 		<%
-		String pName = "customerview_WAR_subscribermanagement5231";
-		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
-		pUsersURL.setWindowState(WindowState.NORMAL);
-		pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
+		String pName = "customerview_WAR_subscribermanagement";
+		PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
+		pUsersURL.setWindowState(LiferayWindowState.NORMAL);
+		pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime=String.valueOf(System.currentTimeMillis());
 		%>
@@ -62,7 +62,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	}
 
 	jQuery(document).ready(function() {
-	$('[name=table.BANKCATEGORY.CONFIGVALUE]').attr('style','width:245px;');
+		$('[name="table.BANKCATEGORY.CONFIGVALUE"]').attr('style','width:245px;');
 		var userId="<%=userId%>";
 		if(userId!=""){
 			$("[name='table.USERS.USERID']").val(userId);
@@ -83,12 +83,11 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	{
 		var userId="<%=userId%>";
 		var bankName = $('select[name="table.BANKTYPES.BANKNAME"]').val();
-		aoData.push({ 'name':'appFilter','value':'table.USERS.USERID:'+userId + ',table.BANKTYPES.BANKNAME:'+bankName});
-		
+		aoData['appFilter']="table.USERS.USERID:"+ userId+",table.BANKTYPES.BANKNAME:"+bankName;
 	}
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableBL"	
+     <alepo-datatable:datatable tableIdentifier="oTableBL"	
 	datatableColumns="
 	        table.USERS.USERID,
 			table.BANKTYPES.BANKNAME,
@@ -114,11 +113,11 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
     addVisible="false"
 	entityClass="<%=UserBankLog.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""	
-    hidddenColumnsIndex="6,7,8"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
+    hiddenColumnsIndex="6,7,8"
     beforecallbackfunction="pushfunction"
-	aaSorting="[[ 3, 'asc' ]]" defaultDate="1" dataColumnToAddDefaultDateSerach="table.USERBANKLOG.CREATEDATE">
+    sortedColumnIndex="3"
+	aaSorting="[[ 3, 'asc' ]]" defaultDate="1" dataColumnToAddDefaultDateSearch="table.USERBANKLOG.CREATEDATE">
 	
 	<searchColumnCriterias columnName="table.USERBANKLOG.TRANSACTIONVALUE">
             eq=Is,ge=Greater Than Equals,le=Less Than Equals
@@ -126,6 +125,8 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 		
 	<searchColumnCriterias columnName="table.BANKTYPES.BANKNAME">
             eq=Is
+	</searchColumnCriterias>
+	<searchColumnCriterias columnName="table.BANKCATEGORY.CONFIGVALUE">
 	</searchColumnCriterias>
 	
 	<searchColumnValues columnName="table.BANKTYPES.BANKNAME">
@@ -135,7 +136,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 		for (Object obj : banktypeList) 
 		{
 			BankTypes banktypeObj = (BankTypes) obj;
-			String key=banktypeObj.getBankTypeIndex().toString();
+			String key=Long.toString(banktypeObj.getBankTypeIndex());
 			String value=banktypeObj.getBankName();
 			Integer isExternalBank=banktypeObj.getIsExternalBank();
 			
@@ -210,10 +211,10 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	
 	  
 	<fnrender columnIndex="0"> 
-		return renderURL(row[0],row[7]) ;
+		return renderURL(row['USERID'],row['USERINDEX']) ;
 	</fnrender>
     <fnrender columnIndex="4"> 
-      if(parseFloat(row[4]) == "1")
+      if(row['type']== "1")
 	    {
 	        return "Credit";
 	    } 
@@ -223,18 +224,18 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	    }
    </fnrender>
  	<fnrender columnIndex="5"> 
-	if((row[5] != null) || (row[5] != "")) 
+	if((row['TRANSACTIONVALUE'] != null) || (row['TRANSACTIONVALUE'] != "")) 
 		{
 			var transactionValue = 0;
-			if(parseFloat(row[5]) < 0) 
+			if(parseFloat(row['TRANSACTIONVALUE']) < 0) 
 			{
-				transactionValue = parseFloat(row[5]) * (-1);
+				transactionValue = parseFloat(row['TRANSACTIONVALUE']) * (-1);
 			} else 
 			{				
-				transactionValue = parseFloat(row[5]);
+				transactionValue = parseFloat(row['TRANSACTIONVALUE']);
 			}
-			var convertedValue = convertSmallUnitToBigUnit(row[2], transactionValue);
-			var unitValue = getBankTypeUnitAndValue(row[2])[0];
+			var convertedValue = convertSmallUnitToBigUnit(row['CONFIGVALUE'], transactionValue);
+			var unitValue = getBankTypeUnitAndValue(row['CONFIGVALUE'])[0];
 
 			return convertedValue + " " +unitValue;
 		} else 
@@ -244,5 +245,3 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 									
   </fnrender>   
  </alepo-datatable:datatable>
-
-

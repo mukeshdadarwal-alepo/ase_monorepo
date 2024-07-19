@@ -8,7 +8,7 @@
 
 <%
 	String strutsPath = "/ase/subscriberdetails_action";
-	actionURL.setParameter("mvcPath", strutsPath);
+	
 	actionURL.setParameter("CMD", "WhatsappBroadcastMessage");
 	
 	String mobileNoString="";
@@ -51,35 +51,35 @@
 	padding-top:10px;
 }
 </style>	
-<fieldset>
-	<form id="event-whatsapp-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" width="80%"  method="POST">
 
-		<table  class="taglib-search-iterator">
-		
-		<tr><td><br/></td></tr>
-		<tr>
-			<td colspan=2><label><liferay-ui:message
-					key="CUSTOMER_DETAILS_SMS_BODY" /> <font color="red">*</font></label></td>
-		</tr>
-		<tr>
-			<td colspan=2><textarea rows="20" cols="100"
-					name="WhatsappMessagebody" class="required"></textarea>
-			</td>
-		</tr>	 
-		</table>
-			<br/>
-			<hr/>
-			<br/>
-            		
-			<div class="actions">
-				 <%if(mobileNOExist){%>	
-				 <input type="SUBMIT" class="sms-button" value="<liferay-ui:message key="SEND"/>" /> 
-				 <%}else{%>
-				   <span class="response portlet-msg-error"><liferay-ui:message key="WHATSAPP_NO_NOT_FOUND" /></span>
-				 <%}%>
-			</div>
+	
+         
+        <div class="container-fluid">
+        <form id="event-whatsapp-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
+
+		<div class="alepo-card-body p-0">
+            <div class="row px-4 taglib-search-iterator">
+		        <div class="col-md-6 pb-2">
+			        <div class="row"><label><liferay-ui:message
+					        key="CUSTOMER_DETAILS_SMS_BODY" /> <font color="red">*</font></label></div>
+		        </div>
+		        <div class="col-md-6 pb-2">
+			        <div class="row"><textarea rows="20" cols="100"
+					        name="WhatsappMessagebody" class="required"></textarea>
+			        </div>
+		        </div>	 
+	        </div>
+		</div>
+        <%if(mobileNOExist){%>
+		<div class="actions alepo-card-footer p-3 mx-2">
+			<button type="submit" class="sms-button btn btn-outline-primary">
+				<i class="fa-brands fa-whatsapp btn-outline-icon"></i> <liferay-ui:message key="SEND"/>
+			</button>			
+		</div>
+		<%}else{%>
+        	   <span class="response portlet-msg-error ml-3 w-87"><liferay-ui:message key="WHATSAPP_NO_NOT_FOUND" /></span>
+        <%}%>
 			 
 		<input type="hidden" name="RECEPIENTS" value="<%=mobileNoString%>" /> 
 	</form>
-	
-</fieldset>
+    </div>

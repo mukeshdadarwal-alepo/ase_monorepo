@@ -1,57 +1,57 @@
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
 <%
     int affIndex = 0;
-	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null){
-		affIndex = (Integer) session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);}
+	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null){
+		affIndex = (Integer) sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);}
 %>
 
 <script type="text/javascript">
 	function setUser( userIndex, userName )
 	{
-		
-		jQuery("#userIndex").val(userIndex);
-		jQuery("#referredByUserId").val(userName);
-		$('.cancel-button-userpopu').click();	
+		parent.document.getElementById('userIndex').value =userIndex;
+		parent.document.getElementById('referredByUserId').value =userName;
+		$('.cancel-button-userpopup').click();	
 	}
-	function pushAffiliateIndex(searchFormId,aoData)
+	function pushAffiliateIndex(searchFormId,data)
 	{
-       
-		  aoData.push({ "name": "appFilter", "value": 'table.userdetails.affiliateIndex:'+'<%=affIndex%>'});
-		 
-   }
+		 data['appFilter']= "table.userdetails.affiliateIndex:<%=affIndex%>";
+    }
 
 </script>
-<alepo-datatable:datatable tableIdentifier="oTableReferredByUsers"
+<div class="container-fluid">
+         <alepo-datatable:datatable tableIdentifier="oTableReferredByUsers"
  datatableColumns="table.users.userIndex,
   table.users.userId,
   table.userDetails.firstName,
   table.userDetails.lastName,
   completeName"
-  searchColumns=" 
+  searchColumns="
   table.users.userId,
   table.userDetails.firstName,
   table.userDetails.lastName"
   
-   queryId="CUSTOMERREFERREDBYUSER.QUERY"
+    queryId="CUSTOMERREFERREDBYUSER.QUERY"
     deleteVisible="false"
     languageKeyPrefix="users"
     entityClass="<%=Subscriber.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
 	updateMvcPath=""
-    hidddenColumnsIndex="0,2,3"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+    hiddenColumnsIndex="0,2,3"
 	addVisible="false"
 	beforecallbackfunction="pushAffiliateIndex"
->
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]">
 	<fnrender columnIndex="1"> 
-       return "<a href=\"javascript:;;\" onclick=\"setUser(\'"+ row[0] + "\',\'" + row[1] +"\');\">" + row[1] + "</a>"; 
+       return "<a href=\"javascript:;;\" onclick=\"setUser(\'"+ row['userIndex'] + "\',\'" + row['userId'] +"\');\">" + row['userId'] + "</a>"; 
     </fnrender>	
     <fnrender columnIndex="4">
-     return  row[2] + " " + row[3];
+     return  row['firstName'] + " " + row['lastName'];
     </fnrender>
 </alepo-datatable:datatable>	
-<input type="button" id='cancel-button' class="cancel-button-userpopu" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
-	
+<button type="button" id='cancel-button' class="float-right cancel-button-userpopup" onclick="Liferay.Popup.close(this);">
+    <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+</button>

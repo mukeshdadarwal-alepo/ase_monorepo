@@ -3,26 +3,24 @@
 
 
 
-
-
-
-
-
 <%	
 	String recId1 = (String) request.getParameter("recId");
 	SubscriberDetail subscriberDetailObject =SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(recId1));
 	
 	
-	actionURL.setParameter("mvcPath", "/ase/customerview_action");
+	
 	actionURL.setParameter("userIndex",(String) request.getParameter("recId"));
 	actionURL.setParameter("CMD", "updateSubscriberDetailAdditionalInformation");
 	actionURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 	
 	PortletURL openUpdatePopup1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	openUpdatePopup1.setParameter("mvcPath", "/ase/customerdetailsdelete_action");
+	openUpdatePopup1.setParameter("mvcPath", "/360customerview/contactinfo/updateUsers.jsp");
 	openUpdatePopup1.setParameter("CMD", "OpenUpdatePopup"); 
 	openUpdatePopup1.setParameter("formId", "customFields-fm");
+	openUpdatePopup1.setParameter("functionId", "customFields");
 	openUpdatePopup1.setParameter("operationComment", "operationComment4");
+	openUpdatePopup1.setWindowState(LiferayWindowState.POP_UP);
+	SubscriberState currentState = subscriberOj.getState();
 %>
 
 <script type="text/javascript">	
@@ -31,37 +29,37 @@
 		$('#customFields-fm td').each(function(){
 			$(this).removeAttr("width");
 		});
-		$('#customFields-fm td').each(function () { 
-			$(this).parents("td:first").attr("width","32%");
-		});
 		$('#customFields-fm label').each(function () { 
-			$(this).parents("td:first").attr("width","32%");
+			$(this).parents("td:first").attr("width","24%");
 		});
-	});
+		
+		function customFieldsUpdateOperationComment(newValue) {
+  	        $('#operationComment4').val(newValue);
+  	      }
+  	
+  	      // Expose the function globally so it can be called from the iframe
+  	      window.customFieldsUpdateOperationComment = customFieldsUpdateOperationComment;
+  		
+  		
+  	});
+  	function customFieldsSubmitClick(){
+  		$('#customFields-fm').submit();
+  	}
 </script>
-<style type="text/css">
-#customFields-fm input[type=text]{
-	width: 200px;
-}
-#customFields-fm select{
-	width: 210px;
-}
-</style>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/custom.js"></script>
-<link href="<%=ctxPath%>/css/custom.css?14" rel="stylesheet" type="text/css" />	
-<fieldset>
-	<legend><liferay-ui:message key="ADDITIONAL_INFORMATION" /></legend>
+
 	<form id="customFields-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 		<input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=subscriberOj.getSubscriberIndex()%>" />
 		<customfields:customfields entity="SubscriberDetail" recordId="<%=String.valueOf(subscriberDetailObject.getUserIndex())%>" />
-		<br/>
-		<hr/>
-		<br/>
+		
 		<div>
-		<%if(currentState != SubscriberState.FINALIZED){%>
-			<input class="update-button" type="Button" onClick="validateAndPopup('customFields-fm','Update Custom Details', '<%=openUpdatePopup1.toString() %>');"  value="<liferay-ui:message key='UPDATE'/>">
-		<%} %>
+ 		<%if(currentState != SubscriberState.FINALIZED){ 
+		if(isShowable("updateOtherDetails")){%>
+			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+				<button class="update-button float-right" type="button" onclick="validateAndPopup('customFields-fm', 'Update Custom Details', '<%=openUpdatePopup1.toString() %>', 450, 400);">
+					<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/>
+				</button>				
+			</alepo-core:div>
+		<%}}%>
 		</div>	
 		<input type="hidden" name="<portlet:namespace/>operationComment" id="operationComment4" />
 	</form>
-</fieldset>

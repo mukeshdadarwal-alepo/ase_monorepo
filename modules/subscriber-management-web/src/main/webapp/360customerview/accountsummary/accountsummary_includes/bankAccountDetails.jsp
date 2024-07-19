@@ -1,14 +1,5 @@
-
 <jsp:directive.include file="../../../init.jsp" />
 
-
-
-
-
-
-
-<script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js?t=' + <%=request.getSession().getCreationTime()%> + '">
-</script>
 <%
     final Log logger = LogFactoryUtil.getLog("bankAccountDetails.jsp");
     String subscriberIndex = (String) request.getParameter("recId");
@@ -24,7 +15,7 @@
     accountType=subscriberAccount.getAccountType();
     
     actionURL.setParameter("CMD", "updateSubscriberAccount");
-    actionURL.setParameter("mvcPath", "/ase/customerview_action"); 
+     
     actionURL.setParameter("ENTITY", SubscriberAccount.class.getName());
     
     String[] statusList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "Status").split(",");
@@ -97,13 +88,14 @@
 		});
 		
 	 });
-	 
+
 	 
 	function updateDirecDebitStatus(FieldName) 
 	{
 		if ($('#status').val() != "0") 
 		{
 			alert("If "+FieldName+" is updated then Direct Debit Status will reset/change to Approval Pending");
+			$('#status').val("0");
 		}
 	}
 	
@@ -114,111 +106,106 @@
 	function onSuccessExecute() {
 		$('#reload-account-summary').click()
 	}
+	 function resetDirectDebitDays() {
+	   $('#directDebitDays').val('0');
+	 }
 	
 </script>
-<style type="text/css">
-.bankAccountFormPadding
-{
-	padding:10px; 
-}	
-</style>	 
-<fieldset>
-	<form id="alepo-bankAccountDetails-fm" name="fm" action="${actionURL}" method="POST" class="bankAccountFormPadding">
+	 
+<div class="container-fluid">
+    <form id="alepo-bankAccountDetails-fm" name="fm" action="${actionURL}" method="POST" class="bankAccountFormPadding">
 		<input type="hidden" name="subscriberIndex" value="${subscriberIndex}" />
 		<input type="hidden" name="status" value="0" />
 		<input type="hidden" name="paymentType" value="1" />
-		<table class="taglib-search-iterator" width="100%">
-			<alepo-core:tr dependson="accountHoldersName">
-				<alepo-core:td>
+		<div class="taglib-search-iterator row px-4">
+			<alepo-core:div dependson="accountHoldersName" class="col-md-6 pb-2">
+				<alepo-core:div class="row">
 					<label><alepo-core:message key="ACCOUNT_HOLDERS_NAME" dependson="accountHoldersName"/></label>
-				</alepo-core:td>
-				<alepo-core:td>
-					<alepo-core:input name="accountHoldersName" id="accountHoldersName" maxchars="255" size="39" value="<%=subscriberAccount.getAccountHoldersName()%>" class="required"/>
+				</alepo-core:div>
+				<alepo-core:div class="row">
+					<alepo-core:input name="accountHoldersName" id="accountHoldersName" maxchars="255" size="39" value="<%=subscriberAccount.getAccountHoldersName()%>" class=" w-100 required"/>
 					<input type="hidden" name="accountIndex" id="accountIndex" maxchars="255" size="39" value="<%= subscriberAccount.getAccountIndex()%>" class="" />
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr dependson="status">
-				<alepo-core:td>
+				</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div dependson="status" class="col-md-6 pb-2">
+				<alepo-core:div class="row">
 					<label><alepo-core:message key="DIRECT_DEBIT_STATUS" dependson="status"/></label>
-				</alepo-core:td>
-				<alepo-core:td>
-					<alepo-core:select style="width: 200px;" name="status" id="status" onchange="onChangeStatus();">
+				</alepo-core:div>
+				<alepo-core:div class="row">
+					<alepo-core:select name="status" id="status" onchange="onChangeStatus();" class="w-100">
 						<c:forEach items='<%=statusMap %>' var="statusEntry">
 							<option value="${statusEntry.key}" <c:out value="${statusIndex == statusEntry.key? 'selected':''}"   />>${statusEntry.value}</option>				
 						</c:forEach>
 					</alepo-core:select>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr dependson="accountNumber">
-				<alepo-core:td>
+				</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div dependson="accountNumber" class="col-md-6 pb-2">
+				<alepo-core:div class="row">
 					<label><alepo-core:message key="ACCOUNT_NUMBER" dependson="accountNumber"/></label>
-				</alepo-core:td>
-				<alepo-core:td>
-					<alepo-core:input name="accountNumber" id="accountNumber" maxchars="255" size="39" value="<%=subscriberAccount.getAccountNumber()%>" class="required" />
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr dependson="accountType">
-				<alepo-core:td>
+				</alepo-core:div>
+				<alepo-core:div class="row">
+					<alepo-core:input name="accountNumber" id="accountNumber" maxchars="255" size="39" value="<%=subscriberAccount.getAccountNumber()%>" class=" w-100 required" />
+				</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div dependson="accountType" class="col-md-6 pb-2">
+				<alepo-core:div class="row">
 					<label><alepo-core:message key="BANK_ACCOUNT_TYPE" dependson="accountType"/></label>
-				</alepo-core:td>
-				<alepo-core:td>				
-					<alepo-core:select style="width: 200px;" name="accountType" id="accountType" onchange="">
+				</alepo-core:div>
+				<alepo-core:div class="row">				
+					<alepo-core:select name="accountType" id="accountType" onchange="" class="w-100">
 						<option value="">--Select--</option>
 						<c:forEach items='<%= accountTypeMap%>' var="accountTypeEntry">
 							<option value="${accountTypeEntry.key}" <c:out value="${accountType == accountTypeEntry.key? 'selected':''}"   />>${accountTypeEntry.value}</option>				
 						</c:forEach>
 					</alepo-core:select>			
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr dependson="bankName">
-				<alepo-core:td>
+				</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div dependson="bankName" class="col-md-6 pb-2">
+				<alepo-core:div class="row">
 					<label><alepo-core:message key="BANKNAME" dependson="bankName"/></label>
-				</alepo-core:td>
-				<alepo-core:td>				
-					<alepo-core:select style="width: 200px;" name="bankName" id="bankName" onchange="">
+				</alepo-core:div>
+				<alepo-core:div class="row">				
+					<alepo-core:select name="bankName" id="bankName" onchange="" class="w-100">
 						<option value="">--Select--</option>
 						<c:forEach items='<%=bankMap %>' var="banksEntry">		
 							<option value="${banksEntry.key}" <c:out value="${bank == banksEntry.key? 'selected':''}"   />>${banksEntry.value}</option>				
 						</c:forEach>
 					</alepo-core:select>			
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr dependson="branchCode">
-				<alepo-core:td>
+				</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div dependson="branchCode" class="col-md-6 pb-2">
+				<alepo-core:div class="row">
 					<label><alepo-core:message key="BRANCH_CODE" dependson="branchCode"/></label>
-				</alepo-core:td>
-				<alepo-core:td>
-					<alepo-core:input name="branchCode" id="branchCode" maxchars="255" size="39" value="<%= subscriberAccount.getBranchCode()%>" class="required" />
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr dependson="branchAddress">
-				<alepo-core:td>
+				</alepo-core:div>
+				<alepo-core:div class="row">
+					<alepo-core:input name="branchCode" id="branchCode" maxchars="255" size="39" value="<%= subscriberAccount.getBranchCode()%>" class=" w-100 required" />
+				</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div dependson="branchAddress" class="col-md-6 pb-2">
+				<alepo-core:div class="row">
 					<label><alepo-core:message key="BRANCH_ADDRESS" dependson="branchAddress"/></label>
-				</alepo-core:td>
-				<alepo-core:td>
-					<alepo-core:textarea name="branchAddress" class="" maxlength="512" dependson="branchAddress" maxchars="512" cols="10" rows="1"><%=subscriberAccount.getBranchAddress()%></alepo-core:textarea>	
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr dependson="directDebitAfterDays">
-				<alepo-core:td>
+				</alepo-core:div>
+				<alepo-core:div class="row">
+					<alepo-core:textarea name="branchAddress" class="w-100" maxlength="512" dependson="branchAddress" maxchars="512" cols="15" rows="1" ><%=subscriberAccount.getBranchAddress()%></alepo-core:textarea>
+				</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div dependson="directDebitAfterDays" class="col-md-6 pb-2">
+				<alepo-core:div class="row">
 					<label><alepo-core:message key="DIRECT_DEBIT_AFTER_DAYS" dependson="directDebitAfterDays"/></label>
-				</alepo-core:td>
-				<alepo-core:td>				
-					<alepo-core:input name="directDebitDays" id="directDebitDays" maxchars="255" size="39" value="<%=subscriberAccount.getDirectDebitDays()%>" class="required" />
+				</alepo-core:div>
+				<alepo-core:div class="row">				
+					<alepo-core:input name="directDebitDays" id="directDebitDays" maxchars="255" size="39" value="<%=subscriberAccount.getDirectDebitDays()%>" class=" w-100 required" />
 					<alepo-core:span dependson="directDebitAfterDays">
 					 <alepo-core:message key="DAYS_OF_INVOICE_GENERATION" />
 					</alepo-core:span>
-				</alepo-core:td>
-			</alepo-core:tr>
-		</table>
-		<br/>
-		<hr/>
-		<br/>
-		<div class="actions"> 
-			
-			<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' onclick=""/>
-			<input id="reset-button" type="button" onclick="resetForm('alepo-bankAccountDetails-fm');" value="<liferay-ui:message key="RESET" />"/>
-			<alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/> 
+				</alepo-core:div>
+			</alepo-core:div>
+		</div>
+		<div class="actions alepo-card-footer p-3 mx-2"> 
+			<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' onclick="" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+			<button id="reset-button" type="button" onclick="resetForm('alepo-bankAccountDetails-fm');resetDirectDebitDays();" class="btn-outline-icon"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+			</button>
+			<alepo-core:button class="cancel-button"  languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onClick="Liferay.Popup.close(this);"/> 
 		</div>
 	</form>
-</fieldset>
+</div>

@@ -7,13 +7,12 @@
 	String strutsPath = "/ase/customerdetails_action";
 	PortletURL viewUserURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	viewUserURL.setWindowState(LiferayWindowState.NORMAL);
-	viewUserURL.setParameter("mvcPath", "/ase/customerview_action");
+	viewUserURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
 	viewUserURL.setParameter("CMD", "view");
 
 	
 	PortletURL getUserHierarchy = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	getUserHierarchy.setWindowState(LiferayWindowState.NORMAL);
-	getUserHierarchy.setParameter("mvcPath", strutsPath);
 	getUserHierarchy.setParameter("CMD", "getUserHierarchy");
 	String recId = (String) request.getParameter("recId");
 	
@@ -22,7 +21,6 @@
 	
 	PortletURL loadChildren = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	loadChildren.setWindowState(LiferayWindowState.NORMAL);
-	loadChildren.setParameter("mvcPath", strutsPath);
 	loadChildren.setParameter("CMD", "loadChildSubscribers");
 	
 %>
@@ -84,13 +82,13 @@
 		}
 		
 		function showUser(event, treeId, treeNode) {
-		    var url = '<%=viewUserURL%>' + 
-					'&userIndex=' +  treeId.userIndex + 
-					'&_' + "customerview_WAR_subscribermanagement5231" + 
-					'_recId=' + treeId.userIndex + 
-					'&userId=' + treeId.id + 
+			var url = '<%=viewUserURL%>' + 
+					'&userIndex=' +  treeNode.userIndex + 
+					'&_' + "customerview_WAR_subscribermanagement" + 
+					'_recId=' + treeNode.userIndex + 
+					'&userId=' + treeNode.id + 
 					'&refreshTime=<%=millis%>';
-			window.location = url;
+			parent.location.href = url;
 		}
 		
 		function loadChilds(event, treeId, treeNode)
@@ -133,8 +131,9 @@
 	<div class="zTreeDemoBackground left">
 	<ul id="treeDemo" class="ztree popup-pane"></ul>
 	</div>
-	<div class="actions" style="margin-top:20px">
-			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
+	<div class="alepo-card-footer p-3 mx-2">
+		<button type="button" class="cancel-button float-right" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+		</button>
 	</div>
 
 </div>

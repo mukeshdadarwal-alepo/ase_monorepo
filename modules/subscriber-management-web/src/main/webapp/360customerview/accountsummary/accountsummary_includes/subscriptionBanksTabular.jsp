@@ -1,11 +1,3 @@
-
-
-
-<style>
-.alepo-block table{
-	font: 11px "Open Sans",sans-serif
-}
-</style>
 <%
 	String identifierName=(String)request.getParameter("identifierName");
 	String identifierVal=(String)request.getParameter("identifierVal");
@@ -13,6 +5,28 @@
 		
 %>
 
+<script type="text/javascript">
+ function getAdjustmentvalidityURL(bankInstanceIndex,bankName){
+	 var identifier = $("#block3_identifier option:selected").val();
+	 var identifierName = identifier.split("-")[1];
+	 var identifierValue = identifier.split("-")[0];
+	 var adjustmentValidityURL = '';
+	<%if(isShowable("bankadjust")) { %>
+	adjustmentValidityURL +='<a href="javascript: void(0);" class="bank_adjust" '
+	+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "<%=bankAdjustURL%>&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+bankInstanceIndex + '", 450, 490);\'>Allowance</a>';
+	<% } %>
+	//SER-8470 Validity adjustment link is not visible in CRM 360 view for any bank
+	<% if(isShowable("bankadjust") && isShowable("validityadjust")) { %>
+	adjustmentValidityURL+=' | ';
+	<% } %>
+	<%if(isShowable("validityadjust")) { %>
+	adjustmentValidityURL+='<a href="javascript: void(0);" class="bank_validity_adjust" '
+	+' onclick=\'modalPopup("<liferay-ui:message key="ADJUST_VALIDITY" />", "<%=bankValidityAdjustURL%>&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankName=' +bankName+ '&bankInstanceIndex='+bankInstanceIndex + '", 450, 490);\'>Validity</a> '
+	<% } %>
+	return adjustmentValidityURL;	 
+ }
+ </script>
+ 
 <alepo-datatable:datatable tableIdentifier="oTableServices"
 	datatableColumns="
 	          table.bi.bankInstanceIndex,
@@ -26,76 +40,54 @@
 			  table.bi.isUnlimitedBank,
 			  table.bt.isExternalBank,
 			  Adjust"
-	pushVariables = "appFilter=table.bi.crmSystemId:${cusPojo.subscriber.subscriberIndex},table.bi.<%=identifierName%>:<%=identifierVal%>"
+	pushVariables = "appFilter=table.bi.crmSystemId:${cusPojo.subscriber.subscriberIndex},table.bi.<%=identifierName%>:<%=identifierVal%>"		  
 	queryId="VANILLABANKINSTANCES.LIST"
     languageKeyPrefix=""
     entityClass="<%=BankInstances.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-    hidddenColumnsIndex="0,1,3,8,9"
+    hiddenColumnsIndex="0,1,3,8,9"
 	addVisible="false"
-	deleteVisible="false">
+	deleteVisible="false"
+	sortedColumnIndex="1"
+	aaSorting="[[3,'asc']]"
+	sAjaxSource="<%=cleanResourceURL.toString() %>">
 	<fnrender columnIndex="2"> 
-		if(row[1] == 1) {
-			return row[2] + '<img src="<%=ctxPath%>/images/group.png" /> ' ;
+		if(row['isSharedBank'] == 1) {
+			return row['bankName'] + '<img src="<%=ctxPath%>/images/group.png" /> ' ;
 		} else {
-			return row[2];
+			return row['bankName'];
 		}
 	</fnrender>
 	<fnrender columnIndex="4"> 
-		if(row[8] == 1) {
+		if(row['isUnlimitedBank'] == 1) {
 			return 'Unlimited';
 		}else{
-			return getValueWithUnit(row[4],row[3]);
+			return getValueWithUnit(row['balance'],row['bankCategory']);
 		}
 	</fnrender>
 	<fnrender columnIndex="5"> 
-		if(row[8] == 1) {
+		if(row['isUnlimitedBank'] == 1) {
 			return 'Unlimited';
 		} else {
-			return getValueWithUnit(row[5],row[3]);
+			return getValueWithUnit(row['creditLimit'],row['bankCategory']);
 		}
 	</fnrender>
 	<fnrender columnIndex="6"> 
-		if(row[8] == 1) {
+		if(row['isUnlimitedBank'] == 1) {
 			return 'Unlimited';
 		} else {
-			return getValueWithUnit(row[6],row[3]);
+			return getValueWithUnit(row['accumulatedusage'],row['bankCategory']);
 		}
 	</fnrender>
 	<fnrender columnIndex="10"> 
-		if(row[8] == 1) {
+		if(row['isUnlimitedBank'] == 1) {
 			return  '';
 		}else{
-			if(row[3]=='1' && row[9]=='1'){
+			if(row['bankCategory']=='1' && row['isExternalBank']=='1'){
 				return '';
 			}else{
-				return getAdjustmentvalidityURL(row[0],row[1]);
+				return getAdjustmentvalidityURL(row['bankInstanceIndex'],row['bankName']);
 			}
 		}
 	</fnrender>
 </alepo-datatable:datatable>
- <script>
- function getAdjustmentvalidityURL(bankInstanceIndex,bankName){
-	var adjustmentValidityURL = '';
-	<%if(isShowable("bankadjust")) { %>
-	adjustmentValidityURL +='<a href="javascript: void(0);"  style="color:#0080C0"  class="bank_adjust" '
-	+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL }&bankInstanceIndex='+bankInstanceIndex + '" );\'>Allowance</a>';
-	<% } %>
-	//SER-8470 Validity adjustment link is not visible in CRM 360 view for any bank
-	<% if(isShowable("bankadjust") && isShowable("validityadjust")) { %>
-		adjustmentValidityURL+=' | ';
-	<% } %>
-	<%if(isShowable("validityadjust")) { %>
-	adjustmentValidityURL+='<a href="javascript: void(0);"  style="color:#0080C0"  class="bank_validity_adjust" '
-	+' onclick=\'modalPopup("<liferay-ui:message key="ADJUST_VALIDITY" />", "${bankValidityAdjustURL }&bankName=' +bankName+ '&bankInstanceIndex='+bankInstanceIndex + '" );\'>Validity</a> '
-	<% } %>
-	return adjustmentValidityURL;	 
- }
- jQuery(document).ready(function(){
- 	$('#block4 legend').remove();
- 	$('#block4 #oTableServices-table_length').remove();
- 	$('#block4 .ColVis').remove();
- });
- </script>
