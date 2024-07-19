@@ -343,6 +343,11 @@
         }
     });
 </script>
+<style>
+	.h100{
+		height: 100px !important;
+	}
+</style>
 
 <div class="card">	
        <form id="alepo-rateplan-fm" name="fm" action="${actionURL}" method="POST" >
@@ -351,38 +356,54 @@
 		<input type="hidden" id="ratespecifiedasValue" name="<portlet:namespace/>ratespecifiedas" value="" />
             <div class="alepo-card-body border-bottom card-border-color">
                 <div class="row px-4 taglib-search-iterator">
-                   <alepo-core:div class="col-md-6 pb-2" dependson="name">
-                        <div class="row">
-                            <label><alepo-core:message key="RATEPLAN_NAME" dependson="name"/></label>
-                        </div>
-                        <div class="row">
-                            <alepo-core:input type="text" name="name" value="" size="39" maxchars="56" dependson="name"/>
-							<input type="hidden" name="ratePlanIndex" value =""/>
-                        </div>
+                   <alepo-core:div class="col-md-6 pb-2">
+                   		<alepo-core:div class="pb-2" dependson="name">
+	                        <div class="row">
+	                            <label><alepo-core:message key="RATEPLAN_NAME" dependson="name"/></label>
+	                        </div>
+	                        <div class="row">
+	                            <alepo-core:input type="text" name="name" value="" size="39" maxchars="56" dependson="name"/>
+								<input type="hidden" name="ratePlanIndex" value =""/>
+	                        </div>
+                        </alepo-core:div>
+                        <alepo-core:div dependson="ratingGroupIdentifier" class="pb-2">
+	                        <div class="row">
+	                    		<label><alepo-core:message key="RATEPLAN_RATINGIDENTIFIER"/></label>
+							</div>
+	                        <div class="row">
+	                            <input type="text" name="ratingGroupIdentifier" size="39" value =""   class="number"  maxchars="11"/>
+	                        </div>
+	                    </alepo-core:div>
+	                     <alepo-core:div dependson="serviceIdentifier" class="pb-2">
+	                        <div class="row">
+	                            <label><alepo-core:message key="RATEPLAN_SERVICEIDENTIFIER"/></label>
+	                        </div>
+	                        <div class="row">
+	                            <input type="text" name="serviceIdentifier"  size="39"  value ="" class="number"  maxchars="11"/>
+	                        </div>
+	                    </alepo-core:div>
                     </alepo-core:div>
-                    <alepo-core:div dependson="description" class="col-md-6 pb-2">
-                        <div class="row">
-								<label><alepo-core:message key="RATEGROUP_DESCRIPTION"/></label>
-                        </div>
-                        <div class="row">
-  								<textarea name="description" value ="" maxchars="255" ></textarea>
-                        </div>
-                    </alepo-core:div>
-                    <alepo-core:div dependson="ratingGroupIdentifier" class="col-md-6 pb-2">
-                        <div class="row">
-                    		<label><alepo-core:message key="RATEPLAN_RATINGIDENTIFIER"/></label>
-						</div>
-                        <div class="row">
-                            <input type="text" name="ratingGroupIdentifier" size="39" value =""   class="number"  maxchars="11"/>
-                        </div>
-                    </alepo-core:div>
-                     <alepo-core:div dependson="serviceIdentifier" class="col-md-6 pb-2">
-                        <div class="row">
-                            <label><alepo-core:message key="RATEPLAN_SERVICEIDENTIFIER"/></label>
-                        </div>
-                        <div class="row">
-                            <input type="text" name="serviceIdentifier"  size="39"  value ="" class="number"  maxchars="11"/>
-                        </div>
+                    <alepo-core:div class="col-md-6 pb-2">
+	                    <alepo-core:div dependson="description" class="pb-2">
+	                        <div class="row">
+									<label><alepo-core:message key="RATEGROUP_DESCRIPTION"/></label>
+	                        </div>
+	                        <div class="row">
+	  								<textarea name="description" value ="" maxchars="255" class="h100"></textarea>
+	                        </div>
+	                    </alepo-core:div>
+	                     <alepo-core:div dependson="serviceUnitType" class="pb-2">
+	                        <div class="row">
+	                            <label><alepo-core:message key="RATEPLAN_SERVICEUNITTYPE" /> </label>
+	                        </div>
+	                        <div class="row">
+	                            <alepo-core:select name="serviceUnitType"  id="" onchange="chkOptions('serviceunittypeAdd', 'quotaUnitForm', 'banksTodeduct', 'banksTodeduct1')" class="serviceunittypeAdd">
+										<c:forEach items="${serviceUnitTypeMap}" var="entryserviceUnitType">
+											<option value="${entryserviceUnitType.key}">${entryserviceUnitType.value}</option>
+										</c:forEach>
+								</alepo-core:select>	
+	                        </div>
+	                    </alepo-core:div>
                     </alepo-core:div>
                      <alepo-core:div class="col-md-6 pb-2">
                         <div class="row">
@@ -390,7 +411,7 @@
                         </div>
                         <div class="row">
                             <alepo-core:select name="ratingMethod" class="ratingMethod" onchange="showRating('ratingMethod', 'banksToDeduct');">
-										<option value="0">None.No usage rating </option>
+										<option value="0">None. No usage rating </option>
 										<option value="1">Timeband based rate </option>
 										<option value="2">Non Timeband based rate </option>
 							</alepo-core:select>
@@ -402,19 +423,7 @@
                             <label><alepo-core:message key="RATEPLAN_ACTIVE" /></label>
                         </div>
                     </alepo-core:div>
-                     <alepo-core:div dependson="serviceUnitType" class="col-md-6 pb-2">
-                        <div class="row">
-                            <label><alepo-core:message key="RATEPLAN_SERVICEUNITTYPE" /> </label>
-                        </div>
-                        <div class="row">
-                            <alepo-core:select name="serviceUnitType"  id="" onchange="chkOptions('serviceunittypeAdd', 'quotaUnitForm', 'banksTodeduct', 'banksTodeduct1')" class="serviceunittypeAdd">
-									<c:forEach items="${serviceUnitTypeMap}" var="entryserviceUnitType">
-										<option value="${entryserviceUnitType.key}">${entryserviceUnitType.value}</option>
-									</c:forEach>
-							</alepo-core:select>	
-                        </div>
-                    </alepo-core:div>
-					<fieldset style="width:98%">
+					<fieldset style="width:96%">
 						<legend>
 							<h4><alepo-core:message key="RATEPLAN_RESERVATIONQUOTAS"/></h4>
 						</legend>
@@ -425,8 +434,8 @@
 								</div>
 								<div class="row input-group">
 									<alepo-core:input type="text" name="quota" value ="0" id="quotaValue"  maxchars="20" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" dependson="quota"/>
-									<div class="input-group-postpend wunit mr-2">
-										<alepo-core:select name="quotaUnit" id="quotaUnitId"  class="quotaUnitForm w-100"> 
+									<div class="input-group-postpend mr-2">
+										<alepo-core:select name="quotaUnit" id="quotaUnitId"  class="quotaUnitForm w-75"> 
 										</alepo-core:select>
 									</div>
 								</div>
@@ -437,8 +446,8 @@
 								</div>
 								<div class="row input-group">
 									<alepo-core:input type="text" name="quotaThreshold" value ="0" id="quotaThresholdValue"  maxchars="20" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" dependson="quotaThreshold" />
-									<div class="input-group-postpend wunit">
-										<alepo-core:select name="quotaThresholdUnit" id="quotaThresholdUnitId"  class="quotaUnitForm w-100"> 
+									<div class="input-group-postpend">
+										<alepo-core:select name="quotaThresholdUnit" id="quotaThresholdUnitId"  class="quotaUnitForm w-75"> 
 										</alepo-core:select>
 									</div>
 								</div>
@@ -447,7 +456,7 @@
 					</fieldset>
                 </div>
                 <alepo-core:div class="row px-4 taglib-search-iterator nontimebandbasedsection">
-                    <fieldset style="width:98%">
+                    <fieldset style="width:96%">
 						<legend>
 							<h4><alepo-core:message key="RATEPLAN_NONTIMEBASED"/></h4>
 						</legend>
@@ -471,17 +480,17 @@
                             <alepo-core:span class="serviceUnitType"><label><alepo-core:message key="RATEPLAN_BANKSTODEDUCT" dependson="serviceUnitType"/></label></alepo-core:span>
                         </div>
                         <div class="row">
-                            <select id="fieldList" name="<portlet:namespace/>fieldList" size="8"  multiple="multiple" class="banksTodeduct mulsel-ht">
+                            <select id="fieldList" name="<portlet:namespace/>fieldList" size="8"  multiple="multiple" class="banksTodeduct mulsel-ht h100">
                             </select>
                         </div>
                     </alepo-core:div>
                      <alepo-core:div  class="col-md-2 pb-2">
                         <div class="row pt-4">
                             <input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/>
-							<input id="add-button" type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add w-50" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
+							<input id="add-button" type="button" class="btn-add w-75" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;"  to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
                         </div>
                         <div class="row pt-4">
-                            <input  type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove delete-button" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
+                            <input  type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove delete-button w-75" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
                         </div>
                     </alepo-core:div>
                     <alepo-core:div dependson="banksToDeduct" class="col-md-4 pb-2">
@@ -489,7 +498,7 @@
                             <label><liferay-ui:message key="SELECTED_BANK"/></label>
                         </div>
                         <div class="row">
-                            <select id="banksToDeduct" name="<portlet:namespace/>banksToDeduct" class="banksTodeduct1 mulsel-ht" size="8" multiple="multiple">
+                            <select id="banksToDeduct" name="<portlet:namespace/>banksToDeduct" class="banksTodeduct1 mulsel-ht h100" size="8" multiple="multiple">
 							</select>
                         </div>
                     </alepo-core:div>

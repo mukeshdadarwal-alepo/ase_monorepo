@@ -61,6 +61,11 @@
 	}
 
 </script>
+<style>
+    .h100{
+        height:100px !important;
+    }
+</style>
 <div class="card">	
        <form id="alepo-zonerate-fm" name="<portlet:namespace/>fm" action="<%=createURL%>" method="POST">
         <h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="ZONERATE_ZONE_RATES" /></h4>
@@ -194,7 +199,7 @@
 						    </label>
                         </div>
                         <div class="row">
-                            <alepo-core:select id="fieldList" name="fieldList" size="8"  multiple="multiple" class="mulsel-ht">
+                            <alepo-core:select id="fieldList" name="fieldList" size="8"  multiple="multiple" class="mulsel-ht h100">
                             <c:forEach items="${activeBankList}" var="bankType">
                             <c:if test="${bankType.serviceUnitType=='Time'|| bankType.serviceUnitType =='Money' }">
                                 <option value="${bankType.bankTypeIndex}">${bankType.bankName}</option>
@@ -221,11 +226,11 @@
 					        </label>
                         </div>
                         <div class="row">
-                            <alepo-core:select id="destinationBanks" name="destinationBanks" class="banksToDeductAdd mulsel-ht" size="8"  multiple="multiple">
+                            <alepo-core:select id="destinationBanks" name="destinationBanks" class="banksToDeductAdd mulsel-ht h100" size="8"  multiple="multiple">
                             </alepo-core:select>
                         </div>
                     </alepo-core:div>
-                    <alepo-core:div class="col-md-2 pb-2">
+                    <alepo-core:div class="col-md-2 pb-2 pt-4">
                         <div class="row pt-3">
                             <img src="<%=ctxPath%>/images/Up.png" class="btn-up" to="<portlet:namespace/>destinationBanks"/>
                         </div>
