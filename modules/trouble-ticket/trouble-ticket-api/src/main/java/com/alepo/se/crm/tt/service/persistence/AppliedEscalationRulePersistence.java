@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.tt.service.persistence;
 
 import com.alepo.se.crm.tt.exception.NoSuchAppliedEscalationRuleException;
@@ -20,6 +17,7 @@ import com.alepo.se.crm.tt.model.AppliedEscalationRule;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;
+
 
 /**
  * The persistence interface for the applied escalation rule service.
@@ -33,284 +31,354 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface AppliedEscalationRulePersistence
-	extends BasePersistence<AppliedEscalationRule> {
+public interface AppliedEscalationRulePersistence extends BasePersistence<AppliedEscalationRule>
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this interface directly. Always use {@link AppliedEscalationRuleUtil} to access the applied escalation rule persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this interface directly. Always use {@link
+     * AppliedEscalationRuleUtil} to access the applied escalation rule persistence.
+     * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this
+     * interface.
+     */
+    /**
+     * Returns all the applied escalation rules where troubleTicketIndex = &#63;.
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @return the matching applied escalation rules
+     */
+    public java.util.List<AppliedEscalationRule> findByEscalationByTroubleTicket(long troubleTicketIndex);
 
-	/**
-	 * Returns all the applied escalation rules where troubleTicketIndex = &#63;.
-	 *
-	 * @param troubleTicketIndex the trouble ticket index
-	 * @return the matching applied escalation rules
-	 */
-	public java.util.List<AppliedEscalationRule>
-		findByEscalationByTroubleTicket(long troubleTicketIndex);
 
-	/**
-	 * Returns a range of all the applied escalation rules where troubleTicketIndex = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AppliedEscalationRuleModelImpl</code>.
-	 * </p>
-	 *
-	 * @param troubleTicketIndex the trouble ticket index
-	 * @param start the lower bound of the range of applied escalation rules
-	 * @param end the upper bound of the range of applied escalation rules (not inclusive)
-	 * @return the range of matching applied escalation rules
-	 */
-	public java.util.List<AppliedEscalationRule>
-		findByEscalationByTroubleTicket(
-			long troubleTicketIndex, int start, int end);
+    /**
+     * Returns a range of all the applied escalation rules where troubleTicketIndex =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AppliedEscalationRuleModelImpl</code>.
+     * </p>
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param start the lower bound of the range of applied escalation rules
+     * @param end the upper bound of the range of applied escalation rules (not inclusive)
+     * @return the range of matching applied escalation rules
+     */
+    public java.util.List<AppliedEscalationRule> findByEscalationByTroubleTicket(long troubleTicketIndex, int start, int end);
 
-	/**
-	 * Returns an ordered range of all the applied escalation rules where troubleTicketIndex = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AppliedEscalationRuleModelImpl</code>.
-	 * </p>
-	 *
-	 * @param troubleTicketIndex the trouble ticket index
-	 * @param start the lower bound of the range of applied escalation rules
-	 * @param end the upper bound of the range of applied escalation rules (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching applied escalation rules
-	 */
-	public java.util.List<AppliedEscalationRule>
-		findByEscalationByTroubleTicket(
-			long troubleTicketIndex, int start, int end,
-			com.liferay.portal.kernel.util.OrderByComparator
-				<AppliedEscalationRule> orderByComparator);
 
-	/**
-	 * Returns an ordered range of all the applied escalation rules where troubleTicketIndex = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AppliedEscalationRuleModelImpl</code>.
-	 * </p>
-	 *
-	 * @param troubleTicketIndex the trouble ticket index
-	 * @param start the lower bound of the range of applied escalation rules
-	 * @param end the upper bound of the range of applied escalation rules (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of matching applied escalation rules
-	 */
-	public java.util.List<AppliedEscalationRule>
-		findByEscalationByTroubleTicket(
-			long troubleTicketIndex, int start, int end,
-			com.liferay.portal.kernel.util.OrderByComparator
-				<AppliedEscalationRule> orderByComparator,
-			boolean useFinderCache);
+    /**
+     * Returns an ordered range of all the applied escalation rules where
+     * troubleTicketIndex = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AppliedEscalationRuleModelImpl</code>.
+     * </p>
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param start the lower bound of the range of applied escalation rules
+     * @param end the upper bound of the range of applied escalation rules (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching applied escalation rules
+     */
+    public java.util.List<AppliedEscalationRule> findByEscalationByTroubleTicket(long troubleTicketIndex, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator);
 
-	/**
-	 * Returns the first applied escalation rule in the ordered set where troubleTicketIndex = &#63;.
-	 *
-	 * @param troubleTicketIndex the trouble ticket index
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the first matching applied escalation rule
-	 * @throws NoSuchAppliedEscalationRuleException if a matching applied escalation rule could not be found
-	 */
-	public AppliedEscalationRule findByEscalationByTroubleTicket_First(
-			long troubleTicketIndex,
-			com.liferay.portal.kernel.util.OrderByComparator
-				<AppliedEscalationRule> orderByComparator)
-		throws NoSuchAppliedEscalationRuleException;
 
-	/**
-	 * Returns the first applied escalation rule in the ordered set where troubleTicketIndex = &#63;.
-	 *
-	 * @param troubleTicketIndex the trouble ticket index
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the first matching applied escalation rule, or <code>null</code> if a matching applied escalation rule could not be found
-	 */
-	public AppliedEscalationRule fetchByEscalationByTroubleTicket_First(
-		long troubleTicketIndex,
-		com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule>
-			orderByComparator);
+    /**
+     * Returns an ordered range of all the applied escalation rules where
+     * troubleTicketIndex = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AppliedEscalationRuleModelImpl</code>.
+     * </p>
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param start the lower bound of the range of applied escalation rules
+     * @param end the upper bound of the range of applied escalation rules (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching applied escalation rules
+     */
+    public java.util.List<AppliedEscalationRule> findByEscalationByTroubleTicket(long troubleTicketIndex, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator, boolean useFinderCache);
 
-	/**
-	 * Returns the last applied escalation rule in the ordered set where troubleTicketIndex = &#63;.
-	 *
-	 * @param troubleTicketIndex the trouble ticket index
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the last matching applied escalation rule
-	 * @throws NoSuchAppliedEscalationRuleException if a matching applied escalation rule could not be found
-	 */
-	public AppliedEscalationRule findByEscalationByTroubleTicket_Last(
-			long troubleTicketIndex,
-			com.liferay.portal.kernel.util.OrderByComparator
-				<AppliedEscalationRule> orderByComparator)
-		throws NoSuchAppliedEscalationRuleException;
 
-	/**
-	 * Returns the last applied escalation rule in the ordered set where troubleTicketIndex = &#63;.
-	 *
-	 * @param troubleTicketIndex the trouble ticket index
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the last matching applied escalation rule, or <code>null</code> if a matching applied escalation rule could not be found
-	 */
-	public AppliedEscalationRule fetchByEscalationByTroubleTicket_Last(
-		long troubleTicketIndex,
-		com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule>
-			orderByComparator);
+    /**
+     * Returns the first applied escalation rule in the ordered set where
+     * troubleTicketIndex = &#63;.
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching applied escalation rule
+     * @throws NoSuchAppliedEscalationRuleException if a matching applied escalation rule
+     *             could not be found
+     */
+    public AppliedEscalationRule findByEscalationByTroubleTicket_First(long troubleTicketIndex,
+            com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator) throws NoSuchAppliedEscalationRuleException;
 
-	/**
-	 * Returns the applied escalation rules before and after the current applied escalation rule in the ordered set where troubleTicketIndex = &#63;.
-	 *
-	 * @param appliedEscalationRuleIndex the primary key of the current applied escalation rule
-	 * @param troubleTicketIndex the trouble ticket index
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the previous, current, and next applied escalation rule
-	 * @throws NoSuchAppliedEscalationRuleException if a applied escalation rule with the primary key could not be found
-	 */
-	public AppliedEscalationRule[] findByEscalationByTroubleTicket_PrevAndNext(
-			long appliedEscalationRuleIndex, long troubleTicketIndex,
-			com.liferay.portal.kernel.util.OrderByComparator
-				<AppliedEscalationRule> orderByComparator)
-		throws NoSuchAppliedEscalationRuleException;
 
-	/**
-	 * Removes all the applied escalation rules where troubleTicketIndex = &#63; from the database.
-	 *
-	 * @param troubleTicketIndex the trouble ticket index
-	 */
-	public void removeByEscalationByTroubleTicket(long troubleTicketIndex);
+    /**
+     * Returns the first applied escalation rule in the ordered set where
+     * troubleTicketIndex = &#63;.
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching applied escalation rule, or <code>null</code> if a
+     *         matching applied escalation rule could not be found
+     */
+    public AppliedEscalationRule fetchByEscalationByTroubleTicket_First(long troubleTicketIndex,
+            com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator);
 
-	/**
-	 * Returns the number of applied escalation rules where troubleTicketIndex = &#63;.
-	 *
-	 * @param troubleTicketIndex the trouble ticket index
-	 * @return the number of matching applied escalation rules
-	 */
-	public int countByEscalationByTroubleTicket(long troubleTicketIndex);
 
-	/**
-	 * Caches the applied escalation rule in the entity cache if it is enabled.
-	 *
-	 * @param appliedEscalationRule the applied escalation rule
-	 */
-	public void cacheResult(AppliedEscalationRule appliedEscalationRule);
+    /**
+     * Returns the last applied escalation rule in the ordered set where
+     * troubleTicketIndex = &#63;.
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching applied escalation rule
+     * @throws NoSuchAppliedEscalationRuleException if a matching applied escalation rule
+     *             could not be found
+     */
+    public AppliedEscalationRule findByEscalationByTroubleTicket_Last(long troubleTicketIndex,
+            com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator) throws NoSuchAppliedEscalationRuleException;
 
-	/**
-	 * Caches the applied escalation rules in the entity cache if it is enabled.
-	 *
-	 * @param appliedEscalationRules the applied escalation rules
-	 */
-	public void cacheResult(
-		java.util.List<AppliedEscalationRule> appliedEscalationRules);
 
-	/**
-	 * Creates a new applied escalation rule with the primary key. Does not add the applied escalation rule to the database.
-	 *
-	 * @param appliedEscalationRuleIndex the primary key for the new applied escalation rule
-	 * @return the new applied escalation rule
-	 */
-	public AppliedEscalationRule create(long appliedEscalationRuleIndex);
+    /**
+     * Returns the last applied escalation rule in the ordered set where
+     * troubleTicketIndex = &#63;.
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching applied escalation rule, or <code>null</code> if a
+     *         matching applied escalation rule could not be found
+     */
+    public AppliedEscalationRule fetchByEscalationByTroubleTicket_Last(long troubleTicketIndex,
+            com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator);
 
-	/**
-	 * Removes the applied escalation rule with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param appliedEscalationRuleIndex the primary key of the applied escalation rule
-	 * @return the applied escalation rule that was removed
-	 * @throws NoSuchAppliedEscalationRuleException if a applied escalation rule with the primary key could not be found
-	 */
-	public AppliedEscalationRule remove(long appliedEscalationRuleIndex)
-		throws NoSuchAppliedEscalationRuleException;
 
-	public AppliedEscalationRule updateImpl(
-		AppliedEscalationRule appliedEscalationRule);
+    /**
+     * Returns the applied escalation rules before and after the current applied
+     * escalation rule in the ordered set where troubleTicketIndex = &#63;.
+     *
+     * @param appliedEscalationRuleIndex the primary key of the current applied escalation
+     *            rule
+     * @param troubleTicketIndex the trouble ticket index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next applied escalation rule
+     * @throws NoSuchAppliedEscalationRuleException if a applied escalation rule with the
+     *             primary key could not be found
+     */
+    public AppliedEscalationRule[] findByEscalationByTroubleTicket_PrevAndNext(long appliedEscalationRuleIndex, long troubleTicketIndex,
+            com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator) throws NoSuchAppliedEscalationRuleException;
 
-	/**
-	 * Returns the applied escalation rule with the primary key or throws a <code>NoSuchAppliedEscalationRuleException</code> if it could not be found.
-	 *
-	 * @param appliedEscalationRuleIndex the primary key of the applied escalation rule
-	 * @return the applied escalation rule
-	 * @throws NoSuchAppliedEscalationRuleException if a applied escalation rule with the primary key could not be found
-	 */
-	public AppliedEscalationRule findByPrimaryKey(
-			long appliedEscalationRuleIndex)
-		throws NoSuchAppliedEscalationRuleException;
 
-	/**
-	 * Returns the applied escalation rule with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param appliedEscalationRuleIndex the primary key of the applied escalation rule
-	 * @return the applied escalation rule, or <code>null</code> if a applied escalation rule with the primary key could not be found
-	 */
-	public AppliedEscalationRule fetchByPrimaryKey(
-		long appliedEscalationRuleIndex);
+    /**
+     * Removes all the applied escalation rules where troubleTicketIndex = &#63; from the
+     * database.
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     */
+    public void removeByEscalationByTroubleTicket(long troubleTicketIndex);
 
-	/**
-	 * Returns all the applied escalation rules.
-	 *
-	 * @return the applied escalation rules
-	 */
-	public java.util.List<AppliedEscalationRule> findAll();
 
-	/**
-	 * Returns a range of all the applied escalation rules.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AppliedEscalationRuleModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of applied escalation rules
-	 * @param end the upper bound of the range of applied escalation rules (not inclusive)
-	 * @return the range of applied escalation rules
-	 */
-	public java.util.List<AppliedEscalationRule> findAll(int start, int end);
+    /**
+     * Returns the number of applied escalation rules where troubleTicketIndex = &#63;.
+     *
+     * @param troubleTicketIndex the trouble ticket index
+     * @return the number of matching applied escalation rules
+     */
+    public int countByEscalationByTroubleTicket(long troubleTicketIndex);
 
-	/**
-	 * Returns an ordered range of all the applied escalation rules.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AppliedEscalationRuleModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of applied escalation rules
-	 * @param end the upper bound of the range of applied escalation rules (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of applied escalation rules
-	 */
-	public java.util.List<AppliedEscalationRule> findAll(
-		int start, int end,
-		com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule>
-			orderByComparator);
 
-	/**
-	 * Returns an ordered range of all the applied escalation rules.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AppliedEscalationRuleModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of applied escalation rules
-	 * @param end the upper bound of the range of applied escalation rules (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of applied escalation rules
-	 */
-	public java.util.List<AppliedEscalationRule> findAll(
-		int start, int end,
-		com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule>
-			orderByComparator,
-		boolean useFinderCache);
+    /**
+     * Caches the applied escalation rule in the entity cache if it is enabled.
+     *
+     * @param appliedEscalationRule the applied escalation rule
+     */
+    public void cacheResult(AppliedEscalationRule appliedEscalationRule);
 
-	/**
-	 * Removes all the applied escalation rules from the database.
-	 */
-	public void removeAll();
 
-	/**
-	 * Returns the number of applied escalation rules.
-	 *
-	 * @return the number of applied escalation rules
-	 */
-	public int countAll();
+    /**
+     * Caches the applied escalation rules in the entity cache if it is enabled.
+     *
+     * @param appliedEscalationRules the applied escalation rules
+     */
+    public void cacheResult(java.util.List<AppliedEscalationRule> appliedEscalationRules);
 
+
+    /**
+     * Creates a new applied escalation rule with the primary key. Does not add the
+     * applied escalation rule to the database.
+     *
+     * @param appliedEscalationRuleIndex the primary key for the new applied escalation
+     *            rule
+     * @return the new applied escalation rule
+     */
+    public AppliedEscalationRule create(long appliedEscalationRuleIndex);
+
+
+    /**
+     * Removes the applied escalation rule with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param appliedEscalationRuleIndex the primary key of the applied escalation rule
+     * @return the applied escalation rule that was removed
+     * @throws NoSuchAppliedEscalationRuleException if a applied escalation rule with the
+     *             primary key could not be found
+     */
+    public AppliedEscalationRule remove(long appliedEscalationRuleIndex) throws NoSuchAppliedEscalationRuleException;
+
+
+    public AppliedEscalationRule updateImpl(AppliedEscalationRule appliedEscalationRule);
+
+
+    /**
+     * Returns the applied escalation rule with the primary key or throws a
+     * <code>NoSuchAppliedEscalationRuleException</code> if it could not be found.
+     *
+     * @param appliedEscalationRuleIndex the primary key of the applied escalation rule
+     * @return the applied escalation rule
+     * @throws NoSuchAppliedEscalationRuleException if a applied escalation rule with the
+     *             primary key could not be found
+     */
+    public AppliedEscalationRule findByPrimaryKey(long appliedEscalationRuleIndex) throws NoSuchAppliedEscalationRuleException;
+
+
+    /**
+     * Returns the applied escalation rule with the primary key or returns
+     * <code>null</code> if it could not be found.
+     *
+     * @param appliedEscalationRuleIndex the primary key of the applied escalation rule
+     * @return the applied escalation rule, or <code>null</code> if a applied escalation
+     *         rule with the primary key could not be found
+     */
+    public AppliedEscalationRule fetchByPrimaryKey(long appliedEscalationRuleIndex);
+
+
+    /**
+     * Returns all the applied escalation rules.
+     *
+     * @return the applied escalation rules
+     */
+    public java.util.List<AppliedEscalationRule> findAll();
+
+
+    /**
+     * Returns a range of all the applied escalation rules.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AppliedEscalationRuleModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of applied escalation rules
+     * @param end the upper bound of the range of applied escalation rules (not inclusive)
+     * @return the range of applied escalation rules
+     */
+    public java.util.List<AppliedEscalationRule> findAll(int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the applied escalation rules.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AppliedEscalationRuleModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of applied escalation rules
+     * @param end the upper bound of the range of applied escalation rules (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of applied escalation rules
+     */
+    public java.util.List<AppliedEscalationRule> findAll(int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the applied escalation rules.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AppliedEscalationRuleModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of applied escalation rules
+     * @param end the upper bound of the range of applied escalation rules (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of applied escalation rules
+     */
+    public java.util.List<AppliedEscalationRule> findAll(int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AppliedEscalationRule> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Removes all the applied escalation rules from the database.
+     */
+    public void removeAll();
+
+
+    /**
+     * Returns the number of applied escalation rules.
+     *
+     * @return the number of applied escalation rules
+     */
+    public int countAll();
 }

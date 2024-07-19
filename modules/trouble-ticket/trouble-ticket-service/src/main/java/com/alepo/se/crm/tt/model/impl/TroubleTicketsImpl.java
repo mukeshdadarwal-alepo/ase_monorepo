@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.tt.model.impl;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -16,18 +5,15 @@ import com.alepo.se.crm.tt.service.TroubleTicketCategoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserGroupLocalServiceUtil;
 
+
 /**
- * The extended model implementation for the TroubleTickets service. Represents a row in
- * the &quot;troubletickets&quot; database table, with each column mapped to a property of
- * this class.
+ * Implementation of the TroubleTickets class that extends TroubleTicketsBaseImpl. This
+ * class provides specific functionalities to manage trouble tickets, including operations
+ * like retrieving and updating ticket details.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.tt.model.TroubleTickets</code> interface.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
+ * @author jitendra.jaware
  */
 public class TroubleTicketsImpl extends TroubleTicketsBaseImpl
 {
@@ -35,23 +21,51 @@ public class TroubleTicketsImpl extends TroubleTicketsBaseImpl
     private int oldStatus;
 
 
+    /**
+     * Constructor for creating an instance of TroubleTicketsImpl. Initializes a new
+     * trouble ticket with default values.
+     *
+     * @AIGeneratedComment.
+     */
     public TroubleTicketsImpl()
     {
     }
 
 
+    /**
+     * Updates the previous status of the trouble ticket with the provided value.
+     *
+     * @param oldStatus The integer value representing the previous status to set.
+     *
+     * @AIGeneratedComment.
+     */
     public void setOldStatus(int oldStatus)
     {
         this.oldStatus = oldStatus;
     }
 
 
+    /**
+     * Retrieves the numerical representation of the previous status of the trouble
+     * ticket.
+     *
+     * @return The integer value representing the old status of the trouble ticket.
+     *
+     * @AIGeneratedComment.
+     */
     public int getOldStatus()
     {
         return oldStatus;
     }
 
 
+    /**
+     * Retrieves the name of the department associated with the trouble ticket.
+     *
+     * @return The department name string linked to the trouble ticket.
+     *
+     * @AIGeneratedComment.
+     */
     public String getDepartmentName()
     {
         try
@@ -65,24 +79,52 @@ public class TroubleTicketsImpl extends TroubleTicketsBaseImpl
     }
 
 
+    /**
+     * Retrieves the priority level of the trouble ticket.
+     *
+     * @return The priority string indicating the urgency of the trouble ticket.
+     *
+     * @AIGeneratedComment.
+     */
     public String getTicketPriority()
     {
         return ConfUtil.getInstance().getKeyValue("[TTpriority]", String.valueOf(getPriority()), "");
     }
 
 
+    /**
+     * Retrieves the current status of the trouble ticket.
+     *
+     * @return The current status string of the trouble ticket.
+     *
+     * @AIGeneratedComment.
+     */
     public String getTicketStatus()
     {
         return ConfUtil.getInstance().getKeyValue("[TTStatus]", String.valueOf(getStatus()), "");
     }
 
 
+    /**
+     * Retrieves the previous status of the trouble ticket.
+     *
+     * @return The old status string of the trouble ticket before the last update.
+     *
+     * @AIGeneratedComment.
+     */
     public String getTicketOldStatus()
     {
         return ConfUtil.getInstance().getKeyValue("[TTStatus]", String.valueOf(getOldStatus()), "");
     }
 
 
+    /**
+     * Retrieves the category of the trouble ticket.
+     *
+     * @return The category string of the current trouble ticket instance.
+     *
+     * @AIGeneratedComment.
+     */
     public String getCategory()
     {
         try
@@ -96,6 +138,13 @@ public class TroubleTicketsImpl extends TroubleTicketsBaseImpl
     }
 
 
+    /**
+     * Retrieves the subcategory of the trouble ticket.
+     *
+     * @return The subcategory string of the current trouble ticket instance.
+     *
+     * @AIGeneratedComment.
+     */
     public String getSubCategory()
     {
         try

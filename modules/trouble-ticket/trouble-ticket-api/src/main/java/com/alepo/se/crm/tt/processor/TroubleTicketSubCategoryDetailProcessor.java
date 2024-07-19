@@ -1,7 +1,5 @@
-/**
- * 
- */
 package com.alepo.se.crm.tt.processor;
+
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
@@ -34,25 +32,51 @@ import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
+
+
 /**
- * @author alepo
+ * The TroubleTicketSubCategoryDetailProcessor class processes trouble ticket subcategory
+ * details.
  *
+ * This class extends RequestProcessorAbstract to leverage common request processing
+ * functionality. It is specifically designed to handle operations related to trouble
+ * ticket subcategories within a ticketing system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbstract
 {
+
     private static Log logger = LogFactoryUtil.getLog(TroubleTicketSubCategoryDetailProcessor.class);
+
+
     /**
-     * @throws AlepoCustomException
+     * Constructor for TroubleTicketSubCategoryDetailProcessor. Initializes the processor
+     * and may throw an AlepoCustomException if initialization fails.
+     *
+     * @throws AlepoCustomException if there is an error during the processor
+     *             initialization.
+     *
+     * @AIGeneratedComment.
      */
     public TroubleTicketSubCategoryDetailProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo.se.workflow.handler.DelegateContext)
+
+
+    /**
+     * Processes the incoming request and returns a response. It uses the provided
+     * DelegateContext to perform operations and construct the DelegateResponse.
+     *
+     * @param ctx The context of the delegate request containing necessary information.
+     * @return The response of the processed request encapsulated in a DelegateResponse
+     *         object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -91,8 +115,26 @@ public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbs
                     json.put("subCategorySeverity", troubleTicketSubcategory.getTtSubcategorySeverity());
                     subcategoryDeptList = TTSubcategoryDeptLocalServiceUtil.getSubcategoryDept(Long.parseLong(ttsubcategoryindex));
                 }
+                /**
+                 * Initializes an empty list to store department names. This list will be
+                 * populated with department names retrieved from a data source.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 List<String> departmentNamesList = new ArrayList<String>();
+                /**
+                 * Initializes an empty list to store department indices. This list will
+                 * be used to keep track of department indices for further processing.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 List<String> departmentIndexList = new ArrayList<String>();
+                /**
+                 * Initializes an empty list to store new department names. This list will
+                 * be populated with department names after processing.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 List<String> newDepartmentNamesList = new ArrayList<String>();
                 for (TTSubcategoryDept subcategoryDept : subcategoryDeptList)
                 {
@@ -122,6 +164,20 @@ public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbs
         }
         return response;
     }
+
+
+    /**
+     * Extracts and returns the roles associated with a user from the provided JSON
+     * object. This method parses the jsonObject to identify user roles and may throw
+     * exceptions if parsing fails.
+     *
+     * @param jsonObject The JSON object containing user information.
+     * @return A JSONObject with user role information.
+     * @throws NumberFormatException if the jsonObject contains invalid number formats.
+     * @throws SystemException if there is a system error during role extraction.
+     *
+     * @AIGeneratedComment.
+     */
     private JSONObject getUserRoles(Object jsonObject) throws NumberFormatException, SystemException
     {
         JSONObject json = JSONFactoryUtil.createJSONObject();
@@ -133,6 +189,12 @@ public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbs
             {
                 String userIndex = keys.next();
                 List<Role> userRoles = RoleLocalServiceUtil.getUserRoles(Long.parseLong(userIndex));
+                /**
+                 * Initializes an empty list to store roles. This list will be populated
+                 * with roles associated with a user or entity.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 List<String> rolesList = new ArrayList<String>();
                 for (Role role : userRoles)
                 {
@@ -144,8 +206,28 @@ public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbs
         }
         return json;
     }
+
+
+    /**
+     * Retrieves the selected department members based on the provided department index
+     * list. The method queries the database or another data source to fetch the
+     * department members.
+     *
+     * @param departmentIndexList A list of department indices used to identify the
+     *            members.
+     * @return A JSONObject containing the selected department members.
+     *
+     * @AIGeneratedComment.
+     */
     private JSONObject getSelectedDepartmentMember(List<String> departmentIndexList)
     {
+        /**
+         * Removes duplicate entries from departmentIndexList and creates a new list. The
+         * HashSet is used to eliminate duplicates and the ArrayList constructor is used
+         * to convert the set back to a list.
+         *
+         * @AIGeneratedComment.
+         */
         List<String> newList = new ArrayList<String>(new HashSet<String>(departmentIndexList));
         String queryId = "GETTROUBLETICKETSUBCATEGORYDEPARTMENTMEMBER.LIST";
         String query = SqlQueriesUtil.getInstance().getQuery(queryId);

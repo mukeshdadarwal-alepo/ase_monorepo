@@ -18,7 +18,8 @@ import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -37,18 +38,49 @@ import java.util.Set;
 import org.apache.commons.lang.StringUtils;
 
 
-public class BulkModifyTicketsProcessor extends RequestProcessor
+/**
+ * Handles the processing of bulk ticket modification requests. This class extends
+ * RequestProcessorAbstract to inherit common processing capabilities and provides
+ * specific logic for updating multiple tickets in a single operation.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
+@Component(service = RequestProcessorAbstract.class)
+public class BulkModifyTicketsProcessor extends RequestProcessorAbstract
 {
 
     private static Log logger = LogFactoryUtil.getLog(BulkModifyTicketsProcessor.class);
 
 
+    /**
+     * Constructor for BulkModifyTicketsProcessor which initializes the processor for
+     * handling bulk ticket modifications. It may throw an AlepoCustomException if an
+     * error occurs during initialization.
+     *
+     * @throws AlepoCustomException if initialization fails.
+     *
+     * @AIGeneratedComment.
+     */
     public BulkModifyTicketsProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes a request to modify multiple tickets within a delegate context. This
+     * method is the entry point for handling bulk ticket modification requests and
+     * orchestrates the various steps involved.
+     *
+     * @param ctx The delegate context containing the information for processing the
+     *            request.
+     * @return A delegate response object encapsulating the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -60,6 +92,17 @@ public class BulkModifyTicketsProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Validates the data within the delegate context before processing the ticket
+     * updates. This method ensures that all necessary information is present and correct
+     * prior to making any changes to tickets.
+     *
+     * @param ctx The delegate context containing the data to be validated.
+     * @param delegateResponse The response object to record any validation errors or
+     *            issues.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateData(DelegateContext ctx, DelegateResponse delegateResponse)
     {
         if (!StringUtils.isEmpty(ctx.getStringValue("troubleTicketType")))
@@ -97,6 +140,17 @@ public class BulkModifyTicketsProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Updates the tickets based on the provided delegate context and captures the
+     * response. This method is part of the ticket modification process, where changes are
+     * applied to tickets and the outcomes are recorded.
+     *
+     * @param ctx The delegate context providing the necessary data for ticket updates.
+     * @param delegateResponse The response object to capture the results of the ticket
+     *            updates.
+     *
+     * @AIGeneratedComment.
+     */
     private void updateTickets(DelegateContext ctx, DelegateResponse delegateResponse)
     {
         try
@@ -221,6 +275,16 @@ public class BulkModifyTicketsProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Sends out notifications in bulk for the updates made to trouble tickets. This
+     * method is used when multiple tickets have been updated and a batch notification is
+     * more efficient.
+     *
+     * @param troubleTicket The trouble ticket object containing the details of the ticket
+     *            updates.
+     *
+     * @AIGeneratedComment.
+     */
     private void sendBulkTicketUpdateNotification(TroubleTickets troubleTicket)
     {
         try
@@ -234,6 +298,13 @@ public class BulkModifyTicketsProcessor extends RequestProcessor
             ctx.setValue("subscriberId", subscriber.getSubscriberId());
             ctx.setValue("CUSTOMERMAIL", subscriberDetail.getEmail());
             ctx.setValue("CUSTOMERMOBILE", subscriberDetail.getMobile());
+            /**
+             * A map to keep track of the ticket priorities. The key represents the ticket
+             * identifier and the value represents the priority level. This map is used
+             * for managing and sorting tickets based on their priority during processing.
+             *
+             * @AIGeneratedComment.
+             */
             Map<String, String> ticketPriorityMap = new HashMap<String, String>();
             ticketPriorityMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "TTpriority");
             ctx.setValue("PRIORITY", ticketPriorityMap.get(String.valueOf(troubleTicket.getPriority())));
@@ -243,6 +314,14 @@ public class BulkModifyTicketsProcessor extends RequestProcessor
             ctx.setValue("PROBLEMDESCRIPTION", troubleTicket.getProblemDescription());
             ctx.setValue("EXTERNALCOMMENTS", troubleTicket.getExternalComments());
             ctx.setValue("SYNOPSIS", troubleTicket.getSynopsis());
+            /**
+             * A map to keep track of the ticket statuses. The key represents the ticket
+             * identifier and the value represents the status. This map is typically used
+             * for quick lookups and updates of ticket statuses within the processing
+             * logic.
+             *
+             * @AIGeneratedComment.
+             */
             Map<String, String> ticketStatusMap = new HashMap<String, String>();
             ticketStatusMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "TTStatus");
             ctx.setValue("TROUBLETICKETSTATUS", ticketStatusMap.get(String.valueOf(troubleTicket.getStatus())));
@@ -264,12 +343,23 @@ public class BulkModifyTicketsProcessor extends RequestProcessor
         }
         catch (PortalException | SystemException e)
         {
-            logger.debug("Error sending the bulk notification !");
-            e.printStackTrace();
+            logger.debug("Error sending the bulk notification ! " + e.getMessage());
         }
     }
 
 
+    /**
+     * Updates the hierarchy type of tickets based on the Trouble Ticket index. This
+     * method is typically called to handle changes in ticket hierarchy when a ticket is
+     * updated.
+     *
+     * @param TTIndex The index of the Trouble Ticket whose hierarchy type needs to be
+     *            updated.
+     * @param ctx The delegate context containing additional information required for
+     *            processing.
+     *
+     * @AIGeneratedComment.
+     */
     private void UpdateHierarchyType(String TTIndex, DelegateContext ctx)
     {
         logger.info("Updating the Hierarchy Type for Trouble Ticket index " + TTIndex);
@@ -333,12 +423,22 @@ public class BulkModifyTicketsProcessor extends RequestProcessor
         }
         catch (NumberFormatException | PortalException | SystemException e)
         {
-            logger.debug("Error while updating the Hierarchy Type !");
-            e.printStackTrace();
+            logger.debug("Error while updating the Hierarchy Type ! " + e.getMessage());
         }
     }
 
 
+    /**
+     * Recursively fetches the entire hierarchy of tickets based on the provided ticket
+     * set and hierarchy rules. This method is used to determine all related tickets that
+     * might be affected by a change in one ticket.
+     *
+     * @param ticketSet The initial set of ticket IDs to start the hierarchy fetch from.
+     * @param ticketH The ticket hierarchy rules to apply when fetching related tickets.
+     * @return A set containing all ticket IDs in the hierarchy.
+     *
+     * @AIGeneratedComment.
+     */
     private Set<Long> fetchTicketHierarchy(Set<Long> ticketSet, TicketHierarchy ticketH)
     {
         try

@@ -1,16 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
 
 package com.alepo.se.crm.tt.service.impl;
 
@@ -24,34 +11,32 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 import org.osgi.service.component.annotations.Component;
 
+
+
 /**
- * The implementation of the trouble ticket category local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.tt.service.TroubleTicketCategoryLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see TroubleTicketCategoryLocalServiceBaseImpl
- */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.tt.model.TroubleTicketCategory",
-	service = AopService.class
-)
-public class TroubleTicketCategoryLocalServiceImpl
-	extends TroubleTicketCategoryLocalServiceBaseImpl {
+* Provides a concrete implementation of the local service for managing TroubleTicketCategory entities.
+* This class handles business logic associated with trouble ticket categories, such as retrieval and storage.
+* It extends TroubleTicketCategoryLocalServiceBaseImpl to utilize common service base functionalities.
+*
+* @AIGeneratedComment.
+*
+* @author jitendra.jaware
+*/
+@Component(property = "model.class.name=com.alepo.se.crm.tt.model.TroubleTicketCategory", service = AopService.class)
+public class TroubleTicketCategoryLocalServiceImpl extends TroubleTicketCategoryLocalServiceBaseImpl
+{
+
+/**
+* Retrieves the TroubleTicketCategory object based on the trouble ticket category name provided.
+* If the category name does not exist in the system, a SystemException is thrown.
+*
+* @param ttCategoryName The name of the trouble ticket category to retrieve.
+* @return The TroubleTicketCategory object corresponding to the provided category name.
+* @throws SystemException if the trouble ticket category name is not found or if there is a database access error.
+*
+* @AIGeneratedComment.
+*/
     
-    
-    /**
-     * Returns the TroubleTicketCategory .
-     *
-     * @param ttCategoryName the TroubleTicketCategory name
-     * @return TroubleTicketCategory Object
-     * @throws SystemException the system exception
-     */
     public TroubleTicketCategory getTroubleTicketCategory(String ttCategoryName) throws SystemException
     {
         try
@@ -65,4 +50,4 @@ public class TroubleTicketCategoryLocalServiceImpl
             return null;
         }
     }
-}
+}

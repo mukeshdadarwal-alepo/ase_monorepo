@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.tt.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link TicketHierarchyLocalService}.
@@ -23,318 +21,356 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see TicketHierarchyLocalService
  * @generated
  */
-public class TicketHierarchyLocalServiceWrapper
-	implements ServiceWrapper<TicketHierarchyLocalService>,
-			   TicketHierarchyLocalService {
+public class TicketHierarchyLocalServiceWrapper implements ServiceWrapper<TicketHierarchyLocalService>, TicketHierarchyLocalService
+{
 
-	public TicketHierarchyLocalServiceWrapper(
-		TicketHierarchyLocalService ticketHierarchyLocalService) {
+    public TicketHierarchyLocalServiceWrapper(TicketHierarchyLocalService ticketHierarchyLocalService)
+    {
+        _ticketHierarchyLocalService = ticketHierarchyLocalService;
+    }
 
-		_ticketHierarchyLocalService = ticketHierarchyLocalService;
-	}
 
-	/**
-	 * Adds the ticket hierarchy to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TicketHierarchyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param ticketHierarchy the ticket hierarchy
-	 * @return the ticket hierarchy that was added
-	 */
-	@Override
-	public com.alepo.se.crm.tt.model.TicketHierarchy addTicketHierarchy(
-		com.alepo.se.crm.tt.model.TicketHierarchy ticketHierarchy) {
+    /**
+     * Adds the ticket hierarchy to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TicketHierarchyLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param ticketHierarchy the ticket hierarchy
+     * @return the ticket hierarchy that was added
+     */
+    @Override
+    public com.alepo.se.crm.tt.model.TicketHierarchy addTicketHierarchy(com.alepo.se.crm.tt.model.TicketHierarchy ticketHierarchy)
+    {
+        return _ticketHierarchyLocalService.addTicketHierarchy(ticketHierarchy);
+    }
 
-		return _ticketHierarchyLocalService.addTicketHierarchy(ticketHierarchy);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _ticketHierarchyLocalService.createPersistedModel(primaryKeyObj);
+    }
 
-		return _ticketHierarchyLocalService.createPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Creates a new ticket hierarchy with the primary key. Does not add the ticket hierarchy to the database.
-	 *
-	 * @param ticketIndex the primary key for the new ticket hierarchy
-	 * @return the new ticket hierarchy
-	 */
-	@Override
-	public com.alepo.se.crm.tt.model.TicketHierarchy createTicketHierarchy(
-		long ticketIndex) {
+    /**
+     * Creates a new ticket hierarchy with the primary key. Does not add the ticket
+     * hierarchy to the database.
+     *
+     * @param ticketIndex the primary key for the new ticket hierarchy
+     * @return the new ticket hierarchy
+     */
+    @Override
+    public com.alepo.se.crm.tt.model.TicketHierarchy createTicketHierarchy(long ticketIndex)
+    {
+        return _ticketHierarchyLocalService.createTicketHierarchy(ticketIndex);
+    }
 
-		return _ticketHierarchyLocalService.createTicketHierarchy(ticketIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(
-			com.liferay.portal.kernel.model.PersistedModel persistedModel)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(com.liferay.portal.kernel.model.PersistedModel persistedModel)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _ticketHierarchyLocalService.deletePersistedModel(persistedModel);
+    }
 
-		return _ticketHierarchyLocalService.deletePersistedModel(
-			persistedModel);
-	}
 
-	/**
-	 * Deletes the ticket hierarchy with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TicketHierarchyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param ticketIndex the primary key of the ticket hierarchy
-	 * @return the ticket hierarchy that was removed
-	 * @throws PortalException if a ticket hierarchy with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.tt.model.TicketHierarchy deleteTicketHierarchy(
-			long ticketIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * Deletes the ticket hierarchy with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TicketHierarchyLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param ticketIndex the primary key of the ticket hierarchy
+     * @return the ticket hierarchy that was removed
+     * @throws PortalException if a ticket hierarchy with the primary key could not be
+     *             found
+     */
+    @Override
+    public com.alepo.se.crm.tt.model.TicketHierarchy deleteTicketHierarchy(long ticketIndex)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _ticketHierarchyLocalService.deleteTicketHierarchy(ticketIndex);
+    }
 
-		return _ticketHierarchyLocalService.deleteTicketHierarchy(ticketIndex);
-	}
 
-	/**
-	 * Deletes the ticket hierarchy from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TicketHierarchyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param ticketHierarchy the ticket hierarchy
-	 * @return the ticket hierarchy that was removed
-	 */
-	@Override
-	public com.alepo.se.crm.tt.model.TicketHierarchy deleteTicketHierarchy(
-		com.alepo.se.crm.tt.model.TicketHierarchy ticketHierarchy) {
+    /**
+     * Deletes the ticket hierarchy from the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TicketHierarchyLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param ticketHierarchy the ticket hierarchy
+     * @return the ticket hierarchy that was removed
+     */
+    @Override
+    public com.alepo.se.crm.tt.model.TicketHierarchy deleteTicketHierarchy(com.alepo.se.crm.tt.model.TicketHierarchy ticketHierarchy)
+    {
+        return _ticketHierarchyLocalService.deleteTicketHierarchy(ticketHierarchy);
+    }
 
-		return _ticketHierarchyLocalService.deleteTicketHierarchy(
-			ticketHierarchy);
-	}
 
-	@Override
-	public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery) {
-		return _ticketHierarchyLocalService.dslQuery(dslQuery);
-	}
+    @Override
+    public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery)
+    {
+        return _ticketHierarchyLocalService.dslQuery(dslQuery);
+    }
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery() {
-		return _ticketHierarchyLocalService.dynamicQuery();
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery()
+    {
+        return _ticketHierarchyLocalService.dynamicQuery();
+    }
 
-		return _ticketHierarchyLocalService.dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.tt.model.impl.TicketHierarchyModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end) {
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _ticketHierarchyLocalService.dynamicQuery(dynamicQuery);
+    }
 
-		return _ticketHierarchyLocalService.dynamicQuery(
-			dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.tt.model.impl.TicketHierarchyModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end,
-		com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.tt.model.impl.TicketHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end)
+    {
+        return _ticketHierarchyLocalService.dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return _ticketHierarchyLocalService.dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.tt.model.impl.TicketHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator)
+    {
+        return _ticketHierarchyLocalService.dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return _ticketHierarchyLocalService.dynamicQueryCount(dynamicQuery);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _ticketHierarchyLocalService.dynamicQueryCount(dynamicQuery);
+    }
 
-		return _ticketHierarchyLocalService.dynamicQueryCount(
-			dynamicQuery, projection);
-	}
 
-	@Override
-	public com.alepo.se.crm.tt.model.TicketHierarchy fetchTicketHierarchy(
-		long ticketIndex) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
+            com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return _ticketHierarchyLocalService.dynamicQueryCount(dynamicQuery, projection);
+    }
 
-		return _ticketHierarchyLocalService.fetchTicketHierarchy(ticketIndex);
-	}
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
+    @Override
+    public com.alepo.se.crm.tt.model.TicketHierarchy fetchTicketHierarchy(long ticketIndex)
+    {
+        return _ticketHierarchyLocalService.fetchTicketHierarchy(ticketIndex);
+    }
 
-		return _ticketHierarchyLocalService.getActionableDynamicQuery();
-	}
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-		getIndexableActionableDynamicQuery() {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return _ticketHierarchyLocalService.getActionableDynamicQuery();
+    }
 
-		return _ticketHierarchyLocalService.
-			getIndexableActionableDynamicQuery();
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _ticketHierarchyLocalService.getOSGiServiceIdentifier();
-	}
+    @Override
+    public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return _ticketHierarchyLocalService.getIndexableActionableDynamicQuery();
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
 
-		return _ticketHierarchyLocalService.getPersistedModel(primaryKeyObj);
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _ticketHierarchyLocalService.getOSGiServiceIdentifier();
+    }
 
-	/**
-	 * Returns a range of all the ticket hierarchies.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.tt.model.impl.TicketHierarchyModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of ticket hierarchies
-	 * @param end the upper bound of the range of ticket hierarchies (not inclusive)
-	 * @return the range of ticket hierarchies
-	 */
-	@Override
-	public java.util.List<com.alepo.se.crm.tt.model.TicketHierarchy>
-		getTicketHierarchies(int start, int end) {
 
-		return _ticketHierarchyLocalService.getTicketHierarchies(start, end);
-	}
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _ticketHierarchyLocalService.getPersistedModel(primaryKeyObj);
+    }
 
-	/**
-	 * Returns the number of ticket hierarchies.
-	 *
-	 * @return the number of ticket hierarchies
-	 */
-	@Override
-	public int getTicketHierarchiesCount() {
-		return _ticketHierarchyLocalService.getTicketHierarchiesCount();
-	}
 
-	/**
-	 * Returns the ticket hierarchy with the primary key.
-	 *
-	 * @param ticketIndex the primary key of the ticket hierarchy
-	 * @return the ticket hierarchy
-	 * @throws PortalException if a ticket hierarchy with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.tt.model.TicketHierarchy getTicketHierarchy(
-			long ticketIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * Returns a range of all the ticket hierarchies.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.tt.model.impl.TicketHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of ticket hierarchies
+     * @param end the upper bound of the range of ticket hierarchies (not inclusive)
+     * @return the range of ticket hierarchies
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.tt.model.TicketHierarchy> getTicketHierarchies(int start, int end)
+    {
+        return _ticketHierarchyLocalService.getTicketHierarchies(start, end);
+    }
 
-		return _ticketHierarchyLocalService.getTicketHierarchy(ticketIndex);
-	}
 
-	/**
-	 * Updates the ticket hierarchy in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TicketHierarchyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param ticketHierarchy the ticket hierarchy
-	 * @return the ticket hierarchy that was updated
-	 */
-	@Override
-	public com.alepo.se.crm.tt.model.TicketHierarchy updateTicketHierarchy(
-		com.alepo.se.crm.tt.model.TicketHierarchy ticketHierarchy) {
+    /**
+     * Returns the number of ticket hierarchies.
+     *
+     * @return the number of ticket hierarchies
+     */
+    @Override
+    public int getTicketHierarchiesCount()
+    {
+        return _ticketHierarchyLocalService.getTicketHierarchiesCount();
+    }
 
-		return _ticketHierarchyLocalService.updateTicketHierarchy(
-			ticketHierarchy);
-	}
 
-	@Override
-	public TicketHierarchyLocalService getWrappedService() {
-		return _ticketHierarchyLocalService;
-	}
+    /**
+     * Returns the ticket hierarchy with the primary key.
+     *
+     * @param ticketIndex the primary key of the ticket hierarchy
+     * @return the ticket hierarchy
+     * @throws PortalException if a ticket hierarchy with the primary key could not be
+     *             found
+     */
+    @Override
+    public com.alepo.se.crm.tt.model.TicketHierarchy getTicketHierarchy(long ticketIndex) throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _ticketHierarchyLocalService.getTicketHierarchy(ticketIndex);
+    }
 
-	@Override
-	public void setWrappedService(
-		TicketHierarchyLocalService ticketHierarchyLocalService) {
 
-		_ticketHierarchyLocalService = ticketHierarchyLocalService;
-	}
+    /**
+     * Updates the ticket hierarchy in the database or adds it if it does not yet exist.
+     * Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TicketHierarchyLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param ticketHierarchy the ticket hierarchy
+     * @return the ticket hierarchy that was updated
+     */
+    @Override
+    public com.alepo.se.crm.tt.model.TicketHierarchy updateTicketHierarchy(com.alepo.se.crm.tt.model.TicketHierarchy ticketHierarchy)
+    {
+        return _ticketHierarchyLocalService.updateTicketHierarchy(ticketHierarchy);
+    }
 
-	private TicketHierarchyLocalService _ticketHierarchyLocalService;
 
+    @Override
+    public TicketHierarchyLocalService getWrappedService()
+    {
+        return _ticketHierarchyLocalService;
+    }
+
+
+    @Override
+    public void setWrappedService(TicketHierarchyLocalService ticketHierarchyLocalService)
+    {
+        _ticketHierarchyLocalService = ticketHierarchyLocalService;
+    }
+
+    private TicketHierarchyLocalService _ticketHierarchyLocalService;
 }

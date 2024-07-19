@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.tt.model;
 
 import com.liferay.portal.kernel.model.ModelWrapper;
@@ -20,6 +17,7 @@ import com.liferay.portal.kernel.model.wrapper.BaseModelWrapper;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+
 
 /**
  * <p>
@@ -30,249 +28,274 @@ import java.util.Map;
  * @see EscalationJob
  * @generated
  */
-public class EscalationJobWrapper
-	extends BaseModelWrapper<EscalationJob>
-	implements EscalationJob, ModelWrapper<EscalationJob> {
+public class EscalationJobWrapper extends BaseModelWrapper<EscalationJob> implements EscalationJob, ModelWrapper<EscalationJob>
+{
 
-	public EscalationJobWrapper(EscalationJob escalationJob) {
-		super(escalationJob);
-	}
+    public EscalationJobWrapper(EscalationJob escalationJob)
+    {
+        super(escalationJob);
+    }
 
-	@Override
-	public Map<String, Object> getModelAttributes() {
-		Map<String, Object> attributes = new HashMap<String, Object>();
 
-		attributes.put("escalationJobIndex", getEscalationJobIndex());
-		attributes.put("troubleTicketIndex", getTroubleTicketIndex());
-		attributes.put("createDate", getCreateDate());
-		attributes.put("createdBy", getCreatedBy());
-		attributes.put("updateDate", getUpdateDate());
-		attributes.put("escalationDate", getEscalationDate());
-		attributes.put(
-			"troubleTicketEscalationRuleIndex",
-			getTroubleTicketEscalationRuleIndex());
+    @Override
+    public Map<String, Object> getModelAttributes()
+    {
+        Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("escalationJobIndex", getEscalationJobIndex());
+        attributes.put("troubleTicketIndex", getTroubleTicketIndex());
+        attributes.put("createDate", getCreateDate());
+        attributes.put("createdBy", getCreatedBy());
+        attributes.put("updateDate", getUpdateDate());
+        attributes.put("escalationDate", getEscalationDate());
+        attributes.put("troubleTicketEscalationRuleIndex", getTroubleTicketEscalationRuleIndex());
+        return attributes;
+    }
 
-		return attributes;
-	}
 
-	@Override
-	public void setModelAttributes(Map<String, Object> attributes) {
-		Long escalationJobIndex = (Long)attributes.get("escalationJobIndex");
+    @Override
+    public void setModelAttributes(Map<String, Object> attributes)
+    {
+        Long escalationJobIndex = (Long) attributes.get("escalationJobIndex");
+        if (escalationJobIndex != null)
+        {
+            setEscalationJobIndex(escalationJobIndex);
+        }
+        Long troubleTicketIndex = (Long) attributes.get("troubleTicketIndex");
+        if (troubleTicketIndex != null)
+        {
+            setTroubleTicketIndex(troubleTicketIndex);
+        }
+        Date createDate = (Date) attributes.get("createDate");
+        if (createDate != null)
+        {
+            setCreateDate(createDate);
+        }
+        String createdBy = (String) attributes.get("createdBy");
+        if (createdBy != null)
+        {
+            setCreatedBy(createdBy);
+        }
+        Date updateDate = (Date) attributes.get("updateDate");
+        if (updateDate != null)
+        {
+            setUpdateDate(updateDate);
+        }
+        Date escalationDate = (Date) attributes.get("escalationDate");
+        if (escalationDate != null)
+        {
+            setEscalationDate(escalationDate);
+        }
+        Long troubleTicketEscalationRuleIndex = (Long) attributes.get("troubleTicketEscalationRuleIndex");
+        if (troubleTicketEscalationRuleIndex != null)
+        {
+            setTroubleTicketEscalationRuleIndex(troubleTicketEscalationRuleIndex);
+        }
+    }
 
-		if (escalationJobIndex != null) {
-			setEscalationJobIndex(escalationJobIndex);
-		}
 
-		Long troubleTicketIndex = (Long)attributes.get("troubleTicketIndex");
+    /**
+     * Returns the create date of this escalation job.
+     *
+     * @return the create date of this escalation job
+     */
+    @Override
+    public Date getCreateDate()
+    {
+        return model.getCreateDate();
+    }
 
-		if (troubleTicketIndex != null) {
-			setTroubleTicketIndex(troubleTicketIndex);
-		}
 
-		Date createDate = (Date)attributes.get("createDate");
+    /**
+     * Returns the created by of this escalation job.
+     *
+     * @return the created by of this escalation job
+     */
+    @Override
+    public String getCreatedBy()
+    {
+        return model.getCreatedBy();
+    }
 
-		if (createDate != null) {
-			setCreateDate(createDate);
-		}
 
-		String createdBy = (String)attributes.get("createdBy");
+    /**
+     * Returns the escalation date of this escalation job.
+     *
+     * @return the escalation date of this escalation job
+     */
+    @Override
+    public Date getEscalationDate()
+    {
+        return model.getEscalationDate();
+    }
 
-		if (createdBy != null) {
-			setCreatedBy(createdBy);
-		}
 
-		Date updateDate = (Date)attributes.get("updateDate");
+    /**
+     * Returns the escalation job index of this escalation job.
+     *
+     * @return the escalation job index of this escalation job
+     */
+    @Override
+    public long getEscalationJobIndex()
+    {
+        return model.getEscalationJobIndex();
+    }
 
-		if (updateDate != null) {
-			setUpdateDate(updateDate);
-		}
 
-		Date escalationDate = (Date)attributes.get("escalationDate");
+    /**
+     * Returns the primary key of this escalation job.
+     *
+     * @return the primary key of this escalation job
+     */
+    @Override
+    public long getPrimaryKey()
+    {
+        return model.getPrimaryKey();
+    }
 
-		if (escalationDate != null) {
-			setEscalationDate(escalationDate);
-		}
 
-		Long troubleTicketEscalationRuleIndex = (Long)attributes.get(
-			"troubleTicketEscalationRuleIndex");
+    /**
+     * Returns the trouble ticket escalation rule index of this escalation job.
+     *
+     * @return the trouble ticket escalation rule index of this escalation job
+     */
+    @Override
+    public long getTroubleTicketEscalationRuleIndex()
+    {
+        return model.getTroubleTicketEscalationRuleIndex();
+    }
 
-		if (troubleTicketEscalationRuleIndex != null) {
-			setTroubleTicketEscalationRuleIndex(
-				troubleTicketEscalationRuleIndex);
-		}
-	}
 
-	/**
-	 * Returns the create date of this escalation job.
-	 *
-	 * @return the create date of this escalation job
-	 */
-	@Override
-	public Date getCreateDate() {
-		return model.getCreateDate();
-	}
+    /**
+     * Returns the trouble ticket index of this escalation job.
+     *
+     * @return the trouble ticket index of this escalation job
+     */
+    @Override
+    public long getTroubleTicketIndex()
+    {
+        return model.getTroubleTicketIndex();
+    }
 
-	/**
-	 * Returns the created by of this escalation job.
-	 *
-	 * @return the created by of this escalation job
-	 */
-	@Override
-	public String getCreatedBy() {
-		return model.getCreatedBy();
-	}
 
-	/**
-	 * Returns the escalation date of this escalation job.
-	 *
-	 * @return the escalation date of this escalation job
-	 */
-	@Override
-	public Date getEscalationDate() {
-		return model.getEscalationDate();
-	}
+    /**
+     * Returns the update date of this escalation job.
+     *
+     * @return the update date of this escalation job
+     */
+    @Override
+    public Date getUpdateDate()
+    {
+        return model.getUpdateDate();
+    }
 
-	/**
-	 * Returns the escalation job index of this escalation job.
-	 *
-	 * @return the escalation job index of this escalation job
-	 */
-	@Override
-	public long getEscalationJobIndex() {
-		return model.getEscalationJobIndex();
-	}
 
-	/**
-	 * Returns the primary key of this escalation job.
-	 *
-	 * @return the primary key of this escalation job
-	 */
-	@Override
-	public long getPrimaryKey() {
-		return model.getPrimaryKey();
-	}
+    @Override
+    public void persist()
+    {
+        model.persist();
+    }
 
-	/**
-	 * Returns the trouble ticket escalation rule index of this escalation job.
-	 *
-	 * @return the trouble ticket escalation rule index of this escalation job
-	 */
-	@Override
-	public long getTroubleTicketEscalationRuleIndex() {
-		return model.getTroubleTicketEscalationRuleIndex();
-	}
 
-	/**
-	 * Returns the trouble ticket index of this escalation job.
-	 *
-	 * @return the trouble ticket index of this escalation job
-	 */
-	@Override
-	public long getTroubleTicketIndex() {
-		return model.getTroubleTicketIndex();
-	}
+    /**
+     * Sets the create date of this escalation job.
+     *
+     * @param createDate the create date of this escalation job
+     */
+    @Override
+    public void setCreateDate(Date createDate)
+    {
+        model.setCreateDate(createDate);
+    }
 
-	/**
-	 * Returns the update date of this escalation job.
-	 *
-	 * @return the update date of this escalation job
-	 */
-	@Override
-	public Date getUpdateDate() {
-		return model.getUpdateDate();
-	}
 
-	@Override
-	public void persist() {
-		model.persist();
-	}
+    /**
+     * Sets the created by of this escalation job.
+     *
+     * @param createdBy the created by of this escalation job
+     */
+    @Override
+    public void setCreatedBy(String createdBy)
+    {
+        model.setCreatedBy(createdBy);
+    }
 
-	/**
-	 * Sets the create date of this escalation job.
-	 *
-	 * @param createDate the create date of this escalation job
-	 */
-	@Override
-	public void setCreateDate(Date createDate) {
-		model.setCreateDate(createDate);
-	}
 
-	/**
-	 * Sets the created by of this escalation job.
-	 *
-	 * @param createdBy the created by of this escalation job
-	 */
-	@Override
-	public void setCreatedBy(String createdBy) {
-		model.setCreatedBy(createdBy);
-	}
+    /**
+     * Sets the escalation date of this escalation job.
+     *
+     * @param escalationDate the escalation date of this escalation job
+     */
+    @Override
+    public void setEscalationDate(Date escalationDate)
+    {
+        model.setEscalationDate(escalationDate);
+    }
 
-	/**
-	 * Sets the escalation date of this escalation job.
-	 *
-	 * @param escalationDate the escalation date of this escalation job
-	 */
-	@Override
-	public void setEscalationDate(Date escalationDate) {
-		model.setEscalationDate(escalationDate);
-	}
 
-	/**
-	 * Sets the escalation job index of this escalation job.
-	 *
-	 * @param escalationJobIndex the escalation job index of this escalation job
-	 */
-	@Override
-	public void setEscalationJobIndex(long escalationJobIndex) {
-		model.setEscalationJobIndex(escalationJobIndex);
-	}
+    /**
+     * Sets the escalation job index of this escalation job.
+     *
+     * @param escalationJobIndex the escalation job index of this escalation job
+     */
+    @Override
+    public void setEscalationJobIndex(long escalationJobIndex)
+    {
+        model.setEscalationJobIndex(escalationJobIndex);
+    }
 
-	/**
-	 * Sets the primary key of this escalation job.
-	 *
-	 * @param primaryKey the primary key of this escalation job
-	 */
-	@Override
-	public void setPrimaryKey(long primaryKey) {
-		model.setPrimaryKey(primaryKey);
-	}
 
-	/**
-	 * Sets the trouble ticket escalation rule index of this escalation job.
-	 *
-	 * @param troubleTicketEscalationRuleIndex the trouble ticket escalation rule index of this escalation job
-	 */
-	@Override
-	public void setTroubleTicketEscalationRuleIndex(
-		long troubleTicketEscalationRuleIndex) {
+    /**
+     * Sets the primary key of this escalation job.
+     *
+     * @param primaryKey the primary key of this escalation job
+     */
+    @Override
+    public void setPrimaryKey(long primaryKey)
+    {
+        model.setPrimaryKey(primaryKey);
+    }
 
-		model.setTroubleTicketEscalationRuleIndex(
-			troubleTicketEscalationRuleIndex);
-	}
 
-	/**
-	 * Sets the trouble ticket index of this escalation job.
-	 *
-	 * @param troubleTicketIndex the trouble ticket index of this escalation job
-	 */
-	@Override
-	public void setTroubleTicketIndex(long troubleTicketIndex) {
-		model.setTroubleTicketIndex(troubleTicketIndex);
-	}
+    /**
+     * Sets the trouble ticket escalation rule index of this escalation job.
+     *
+     * @param troubleTicketEscalationRuleIndex the trouble ticket escalation rule index of
+     *            this escalation job
+     */
+    @Override
+    public void setTroubleTicketEscalationRuleIndex(long troubleTicketEscalationRuleIndex)
+    {
+        model.setTroubleTicketEscalationRuleIndex(troubleTicketEscalationRuleIndex);
+    }
 
-	/**
-	 * Sets the update date of this escalation job.
-	 *
-	 * @param updateDate the update date of this escalation job
-	 */
-	@Override
-	public void setUpdateDate(Date updateDate) {
-		model.setUpdateDate(updateDate);
-	}
 
-	@Override
-	protected EscalationJobWrapper wrap(EscalationJob escalationJob) {
-		return new EscalationJobWrapper(escalationJob);
-	}
+    /**
+     * Sets the trouble ticket index of this escalation job.
+     *
+     * @param troubleTicketIndex the trouble ticket index of this escalation job
+     */
+    @Override
+    public void setTroubleTicketIndex(long troubleTicketIndex)
+    {
+        model.setTroubleTicketIndex(troubleTicketIndex);
+    }
 
+
+    /**
+     * Sets the update date of this escalation job.
+     *
+     * @param updateDate the update date of this escalation job
+     */
+    @Override
+    public void setUpdateDate(Date updateDate)
+    {
+        model.setUpdateDate(updateDate);
+    }
+
+
+    @Override
+    protected EscalationJobWrapper wrap(EscalationJob escalationJob)
+    {
+        return new EscalationJobWrapper(escalationJob);
+    }
 }

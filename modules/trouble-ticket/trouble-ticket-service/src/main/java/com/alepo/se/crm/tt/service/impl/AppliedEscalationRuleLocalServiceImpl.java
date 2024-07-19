@@ -1,16 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
 
 package com.alepo.se.crm.tt.service.impl;
 
@@ -23,31 +10,43 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
+
 /**
- * The implementation of the applied escalation rule local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.tt.service.AppliedEscalationRuleLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see AppliedEscalationRuleLocalServiceBaseImpl
- */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.tt.model.AppliedEscalationRule",
-	service = AopService.class
-)
-public class AppliedEscalationRuleLocalServiceImpl
-	extends AppliedEscalationRuleLocalServiceBaseImpl {
+* Provides a local service implementation for managing applied escalation rules.
+*
+* This service handles the business logic for operations related to applied escalation rules, such as retrieving and counting rules associated with trouble tickets.
+*
+* @AIGeneratedComment.
+*
+* @author jitendra.jaware
+*/
+@Component(property = "model.class.name=com.alepo.se.crm.tt.model.AppliedEscalationRule", service = AopService.class)
+public class AppliedEscalationRuleLocalServiceImpl extends AppliedEscalationRuleLocalServiceBaseImpl
+{
+/**
+* Finds all applied escalation rules associated with a specific trouble ticket.
+*
+* @param troubleTicketIndex The index of the trouble ticket whose escalation rules are to be retrieved.
+* @return A list of AppliedEscalationRule objects associated with the trouble ticket.
+* @throws SystemException If there is a system-level error during the retrieval process.
+*
+* @AIGeneratedComment.
+*/
 
     public List<AppliedEscalationRule> findByTroubleTicket(long troubleTicketIndex) throws SystemException
     {
         return this.appliedEscalationRulePersistence.findByEscalationByTroubleTicket(troubleTicketIndex);
     }
 
+/**
+* Retrieves the count of applied escalation rules for a given trouble ticket.
+*
+* @param troubleTicketIndex The index of the trouble ticket for which to count the applied escalation rules.
+* @return The number of applied escalation rules associated with the trouble ticket.
+*
+* @AIGeneratedComment.
+*/
 
     public int getAppliedEscalationRuleCount(long troubleTicketIndex)
     {
@@ -67,4 +66,4 @@ public class AppliedEscalationRuleLocalServiceImpl
         }
         return count;
     }
-}
+}

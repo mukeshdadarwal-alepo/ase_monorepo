@@ -79,6 +79,7 @@ dependencies {
 buildService {
 	apiDir = "../trouble-ticket-api/src/main/java"
 	databaseNameMaxLength=35
+	buildNumberIncrement=false
 }
 
 group = "com.alepo.se.crm.tt"
