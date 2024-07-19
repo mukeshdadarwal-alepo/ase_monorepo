@@ -22,14 +22,8 @@
 			isExternalAffiliate = true;
 		}
 	}
-	
-	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	affListURL.setParameter("mvcPath", "/subscriberdetails/affiliates_popup.jsp");
-	affListURL.setParameter("CMD", "affiliateList");	
-	affListURL.setWindowState(LiferayWindowState.POP_UP);
-	affListURL.setParameter("affiliateELE", "#checkAffiliateIndexValue");
-	affListURL.setParameter("affiliateELEdisplay", "#checkAffiliateIndexName");
-	
+	String queryStr = SqlQueriesUtil.getInstance().getQuery("TROUBLETICKET_AFFILIATES.LIST");
+    List<Object> affiliatesList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, 9999);
 %>
 
 <% if(request.getParameter("fromHome") != null && !request.getParameter("fromHome").equals("")) { %>
@@ -38,17 +32,7 @@
 
 <script type="text/javascript">
 $(document).ready(function() {
-	var isExternalAffiliate="<%=isExternalAffiliate%>";
-	var loggedInAffiliateName ="<%=loggedInAffiliateName%>";
-	var loggedInAffiliateIndex ="<%=loggedInAffiliateIndex%>";
-	if(isExternalAffiliate == "true")
-	{
-		$("#affiliate-assign-search").hide();
-		$("#affiliateNames").empty();
-		$("#affiliateNames").append("<option selected value="+loggedInAffiliateIndex+"> " +loggedInAffiliateName + "</option>");
-		$("input[name='table.affiliates.affiliateIndex']").val(loggedInAffiliateIndex);
-	}
-	
+	$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 });
 function renderURL(userId, userIndex){
 		<%
@@ -75,45 +59,6 @@ function renderURL(userId, userIndex){
 			url = url.replace('CMDVAL','approveSubscriber');
 		}		
 		return url;
-	}
-function setAffiliateSearchFor(affiliateNames) {
-		$("input[name='table.affiliates.affiliateIndex']").val(affiliateNames);
-		$("#affiliateNames").empty();
-		let $row = '<option value="">All</option>';
-		$row += '<option value="">None</option>';
-		var res = affiliateNames.split(",");
-		let i;
-		for (i = 0; i < res.length; i++) 
-		{
-			var affiliateDetails = res[i].split("=");
-			$row += ' <option selected value="\'' + affiliateDetails[0] + '\'">' + affiliateDetails[1] + '</option>';
-		}
-		$("input[name='table.userDetails.affiliateIndex']").val("");
-		$("#affiliateNames").append($row);
-	}
-	function changeAffiliate(current) {
-		var text = current.options[current.selectedIndex].text;
-		if(current.value === "")
-		{
-			if(text === "All")
-			{
-				$("#affiliateNames").empty();
-				let $row = '<option value="" selected>All</option>';
-				$row += '<option value="">None</option>';
-				$("#affiliateNames").append($row);
-				$("input[name='table.userDetails.affiliateIndex']").val("");
-			}
-			else if(text === "None")
-			{
-				$("#affiliateNames").empty();
-				let $row = '<option value="">All</option>';
-				$row += '<option value="" selected>None</option>';
-				$("#affiliateNames").append($row);
-				$("input[name='table.userDetails.affiliateIndex']").val("0");
-			}
-		}
-		else 
-			$("input[name='table.userDetails.affiliateIndex']").val("");
 	}
 	
 </script>
@@ -166,28 +111,15 @@ function setAffiliateSearchFor(affiliateNames) {
           =All,7=Payment Pending,10=Un-Approved
 	 </searchColumnValues>
 	
-	<searchFieldHTML columnName="table.affiliates.affiliateIndex@affiliates_affiliateName">
-		<div class="row">
-			<!-- <div class="col-8">
-				<input type="hidden" id="userIndex" value="eq"/>
-				<input type="hidden" class="search" name="table.userDetails.affiliateIndex" searchCondition="affiliateIndex" />
-				<select id="transferFromCheck"  style="display:none;"><option value="in">In</option></select>
-				<select class="search" multiple="multiple" name="table.affiliates.affiliateIndex" searchcondition="transferFromCheck" id="affiliateNames" onchange="changeAffiliate(this);">
-		 			<option value="" >All</option>
-		 			<option value="" >None</option>
-				</select>
-			</div>-->
-			<div class="col-12 pl-2">
-                <div class="search-input-container w-100">
-                   <input id="checkAffiliateIndexValue" type="text" class="search" name="table.userDetails.affiliateIndex" searchCondition="checkAffiliateIndex" style="display: none;"/>
-                   <input id="checkAffiliateIndexName" class="search bdr-pill" type="text"/>
-                   <button  id="affiliate-assign-search" type="button" name="search" class="search-icon-button"
-                      onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=affListURL%>',800,600,'affiliatesPopup');"><i class="fa-solid fa-magnifying-glass  gray-icon"></i></button>
-               </div>
-			</div>
-		</div>	
-    </searchFieldHTML>	
-
+	<searchColumnCriterias columnName="table.affiliates.affiliateIndex">
+	</searchColumnCriterias>
+	<searchColumnValues columnName="table.affiliates.affiliateIndex">
+		<%if(!isExternalAffiliate){%>
+		[multiselect]=All,<% for (Object obj : affiliatesList) 
+		{%><%=((Object[])obj)[0]%>=<%=((Object[])obj)[1]%>,<%}}
+		else{%><%=loggedInAffiliateIndex%>=<%=loggedInAffiliateName%><%}%>
+	</searchColumnValues>
+	
 	<fnrender columnIndex="2"> 
         return renderURL(row['userId'], row['userIndex']);
     </fnrender>
