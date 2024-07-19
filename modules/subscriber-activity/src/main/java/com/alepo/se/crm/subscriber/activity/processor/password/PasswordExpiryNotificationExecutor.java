@@ -1,7 +1,9 @@
 package com.alepo.se.crm.subscriber.activity.processor.password;
 
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -131,6 +133,7 @@ public class PasswordExpiryNotificationExecutor implements Runnable
             String expiryDate = LocalDate.parse(formatter.format(expiry)).plusDays(validity).toString();
             LOGGER.debug("Sending Notification for " + userIndex + " with expiry date " + expiryDate);
             SubscriberDetail subscriberDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(userIndex);
+            Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(userIndex);
             DelegateContext ctx = new DelegateContext();
             ctx.setOperationCode("sendPasswordExpiryNotification");
             ctx.setValue("firstname", subscriberDetails.getFirstName());
@@ -138,6 +141,8 @@ public class PasswordExpiryNotificationExecutor implements Runnable
             ctx.setValue("expirydate", expiryDate);
             ctx.setValue("email", subscriberDetails.getEmail());
             ctx.setValue("mobile", subscriberDetails.getMobile());
+            ctx.setValue("subscriberIndex", userIndex);
+            ctx.setValue("subscriberId", subscriber.getSubscriberId());
             DelegateResponse response = DelegateHandler.getInstance().process(ctx);
             LOGGER.debug("Response:" + response);
         }
