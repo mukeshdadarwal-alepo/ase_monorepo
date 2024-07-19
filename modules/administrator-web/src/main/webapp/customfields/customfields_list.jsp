@@ -37,7 +37,7 @@
 	{
 		var url='<%=editURL%>';
 		url = url.replace("recIdValue", recordId);
-		modalPopup('Update Custom Field',url,'850','580');
+		modalPopup('Update Custom Field',url,'850','530');
 	}
 
 
