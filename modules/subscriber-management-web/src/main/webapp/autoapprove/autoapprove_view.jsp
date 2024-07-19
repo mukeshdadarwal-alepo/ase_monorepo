@@ -22,7 +22,7 @@
 			isExternalAffiliate = true;
 		}
 	}
-	String queryStr = SqlQueriesUtil.getInstance().getQuery("TROUBLETICKET_AFFILIATES.LIST");
+	String queryStr = SqlQueriesUtil.getInstance().getQuery("AFFILIATES_POPUP.LIST");
     List<Object> affiliatesList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, 9999);
 %>
 
