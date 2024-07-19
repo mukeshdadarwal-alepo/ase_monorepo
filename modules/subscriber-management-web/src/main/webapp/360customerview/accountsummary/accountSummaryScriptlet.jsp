@@ -602,7 +602,7 @@
 	function redeemPopup()
 	{
 	  var rewardPointRedeemURL ="<%=rewardPointRedeemURL%>";
-	  modalPopup('<liferay-ui:message key="REWARD_POINT_REDEEM" />',rewardPointRedeemURL,730,500);
+	  modalPopup('<liferay-ui:message key="REWARD_POINT_REDEEM" />',rewardPointRedeemURL,800,500);
 	}
 	
 	function getURL(userId, userIndex){
