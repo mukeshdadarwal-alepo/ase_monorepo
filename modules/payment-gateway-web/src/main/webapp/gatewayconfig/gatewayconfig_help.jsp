@@ -1,4 +1,5 @@
 <%@ include file="../init.jsp" %>
+<%@page import="com.liferay.petra.string.StringPool"%>
 <%
 	String category = ParamUtil.getString(request,"category",StringPool.BLANK);
 	String helptype = ParamUtil.getString(request,"helptype",StringPool.BLANK);

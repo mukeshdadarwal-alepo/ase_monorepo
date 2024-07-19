@@ -19,27 +19,25 @@
 	paymentStatusCodes.append("5=Pending,");
 	paymentStatusCodes.append("6=Post Processing Failed,");
 	paymentStatusCodes.append("7=Manually Processed");
-   ResourceURL sysconfigURL = renderResponse.createResourceURL(); 
-   sysconfigURL.setParameter("BLOCK_MODE","true");
-   sysconfigURL.setParameter("sColumns","table.a.parameterName,table.a.parameterValue");
-   sysconfigURL.setParameter("searchColumns","table.a.paymentLogIndex,");
-   sysconfigURL.setParameter("searchConditions","eq,");
-   sysconfigURL.setParameter("iDisplayStart","0");
-   sysconfigURL.setParameter("iDisplayLength","1000");
-   sysconfigURL.setParameter("iSortingCols","0");
-   String strutsPath = "/ase/paymentgateway_action"; 
-   actionURL.setParameter("struts_action",strutsPath);
-   actionURL.setParameter("ENTITY",PaymentGatewayConfig.class.getName());		   
-   actionURL.setParameter("CMD", "postAmount");
-   actionURL2.setParameter("struts_action",strutsPath);
-   actionURL2.setParameter("ENTITY",PaymentGatewayConfig.class.getName());		   
-   actionURL2.setParameter("CMD", "retryProcess");
+	PortletURL sysconfigURL = PortletURLFactoryUtil.create(request ,themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid() ,PortletRequest.RESOURCE_PHASE);
+	sysconfigURL.setParameter("BLOCK_MODE","true");
+	sysconfigURL.setParameter("sColumns","table.a.parameterName,table.a.parameterValue");
+	sysconfigURL.setParameter("searchColumns","table.a.paymentLogIndex,");
+	sysconfigURL.setParameter("searchConditions","eq,");
+	sysconfigURL.setParameter("iDisplayStart","0");
+	sysconfigURL.setParameter("iDisplayLength","1000");
+	sysconfigURL.setParameter("iSortingCols","0");
+	actionURL.setParameter("ENTITY",PaymentGatewayConfig.class.getName());		   
+	actionURL.setParameter("CMD", "postAmount");
+	actionURL2.setParameter("ENTITY",PaymentGatewayConfig.class.getName());		   
+	actionURL2.setParameter("CMD", "retryProcess");
 %>
 <div id="content-panel">
 <alepo-datatable:datatable tableIdentifier="obatchpaymentlogs"
-	datatableColumns="		
+	datatableColumns="	
+		checkbox,	
 		table.WebPaymentLogs.paymentLogIndex,
-		,		
 		table.PaymentGatewayConfig.gatewayName,
 		table.Users.userId,
 		table.WebPaymentLogs.txn_ref,
@@ -55,9 +53,8 @@
 		table.WebPaymentLogs.postAmountMessage,
 		table.WebPaymentLogs.failureReason,
 		table.PaymentGatewayConfig.retryProcessingEnabled,
-		actions,	
-		checkbox
-	"	
+		actions,
+		details"	
 	searchColumns="
 		table.PaymentGatewayConfig.gatewayIndex,
 		table.Users.userId,
@@ -66,16 +63,18 @@
 		table.WebPaymentLogs.postAmountStatusCode,
 		[d]table.WebPaymentLogs.paymentDate
 		"
-	dataColumnToAddDefaultDateSerach="table.WebPaymentLogs.paymentDate"	
+	dataColumnToAddDefaultDateSearch="table.WebPaymentLogs.paymentDate"	
 	languageKeyPrefix="PAYMENT_GATEWAY"
 	addUpdateWithPopup="false"
 	aaSorting="[[ 8, 'desc' ]]"	
-	hidddenColumnsIndex="0,6,9,10,12,14,16"
+	hiddenColumnsIndex="1,6,9,10,12,14,16"
 	entityClass="<%=WebPaymentLogs.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	queryId="webpaymentlogs.list"
-	showUpdateLink = "false"		
-	addVisible="false"
-	>	
+	showUpdateLink = "false"
+	usePostMethod="true"				
+	addVisible="false">	
 	<searchColumnValues columnName="table.PaymentGatewayConfig.gatewayIndex">
 		[multiselect]<%=gatewayNames %>
 	</searchColumnValues>	
@@ -83,58 +82,71 @@
 		[multiselect]<%=paymentStatusCodes %>
 	</searchColumnValues>
 	<searchColumnValues columnName="table.WebPaymentLogs.postAmountStatusCode">
-		=All,0=Success,0=Failed
+		=All,0=Success,1=Failed
 	</searchColumnValues>
 	<searchColumnCriterias columnName="table.WebPaymentLogs.postAmountStatusCode">
 		[hidden]eq=Equals,ne=Equals
 	</searchColumnCriterias>
 	<fnrender columnIndex="7">
-		if((oObj.aData[7] == 0)) {
+		if(row['paymentStatus'] == 0) {
 			return "Success";	
-		}else if((oObj.aData[7] == 1)) {
+		}else if(row['paymentStatus'] == 1) {
 			return "Declined";	
-		}else if((oObj.aData[7] == 2)) {
+		}else if(row['paymentStatus'] == 2) {
 			return "Failed";	
-		}else if((oObj.aData[7] == 3)) {
+		}else if(row['paymentStatus'] == 3) {
 			return "Cancelled";	
-		}else if((oObj.aData[7] == 4)) {
+		}else if(row['paymentStatus'] == 4) {
 			return "Processing";	
-		}else if((oObj.aData[7] == 5)) {
+		}else if(row['paymentStatus'] == 5) {
 			return "Pending";	
-		}else if((oObj.aData[7] == 6)) {
+		}else if(row['paymentStatus'] == 6) {
 			return "Post Processing Failed";	
-		}else if((oObj.aData[7] == 7)) {
+		}else if(row['paymentStatus'] == 7) {
 			return "Manually Processed";	
 		}
 		return "Initiated";
 	</fnrender>
 	<fnrender columnIndex="13">
-		if((oObj.aData[13] == "0")) {
+		if(row['postAmountStatusCode'] == "0") {
 			return "Success";	
 		}
-		return oObj.aData[13];
+		return row['postAmountStatusCode'];
 	</fnrender>
 	<fnrender columnIndex="17">
-		var urlData = "";
-		if((oObj.aData[16] == "1" && (oObj.aData[7] =='Pending' || oObj.aData[7] =='Initiated'))) {
-			urlData +=  "<span><a href='#' onclick='retryPaymentQuery(this,"+oObj.aData[0]+");return false;'>Retry Now</a></span>";	
-		}
-		if(urlData !=""){
-			urlData += " / ";
-		}
-		if(((oObj.aData[7] =='Initiated' || oObj.aData[7] =='Post Processing Failed' || oObj.aData[7] =='Pending'))) {
-			urlData +=  "<span><a href='#' onclick='postAmountManually(this,"+oObj.aData[0]+");return false;'>Process Manually</a></span>";	
-		}
-		return urlData;
+	    var urlData = '';
+	    if(row['retryProcessingEnabled'] == '1' && (row['paymentStatus'] =='Pending' || row['paymentStatus'] =='Initiated')) {
+	        urlData +=  '<span><a href="#" onclick="retryPaymentQuery(this,'+row['paymentLogIndex']+');return false;">Retry Now</a></span>';    
+	    }
+	    if(urlData !== ''){
+	        urlData += ' / ';
+	    }
+	    if(row['paymentStatus'] =='Initiated' || row['paymentStatus'] =='Post Processing Failed' || row['paymentStatus'] =='Pending') {
+	        urlData +=  '<span><a href="#" onclick="postAmountManually(this,'+row['paymentLogIndex']+');return false;">Process Manually</a></span>';    
+	    }
+	    return urlData;
 	</fnrender>
-	<fnrender columnIndex="1">		
-		 return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,\''+oObj.aData[0]+'\')">';;
-	</fnrender>
+	
 </alepo-datatable:datatable>
 </div>
 <script>
-	$(document).ready(function(){		
-		$("[name=table.WebPaymentLogs.postAmountStatusCode]").change(function(){
+$(document).ready(function() {
+		// Add event listener for opening and closing details
+		$('#obatchpaymentlogs-table tbody').on('click', 'td.dt-control', function() {
+			var tr = $(this).closest('tr');
+			var row = obatchpaymentlogs.row(tr);
+			if (row.child.isShown()) {
+				// This row is already open - close it
+				row.child.hide();
+				tr.removeClass('shown');
+			} else {
+				// Open this row
+				row.child(getTable(row.data())).show();
+				tr.addClass('shown');
+			}
+		});
+		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+		$("[name='table.WebPaymentLogs.postAmountStatusCode']").change(function(){
 			if($("option:selected",this).text() == 'Success'){
 				$("#WEBPAYMENTLOGS_POSTAMOUNTSTATUSCODE").val("eq");	
 			}else{
@@ -142,26 +154,8 @@
 			}			
 		});
 	});
-	function details(id) 
-	{
-		var nTr = id.parentNode.parentNode;
-		if ( id.src.match('minus') )
-		{
-		    /* This row is already open - close it */
-		    id.src = "/wintersky-theme/images/ase/plus.png";
-		    obatchpaymentlogs.fnClose( nTr );
-		}
-		else
-		{
-           /* Open this row */
-           id.src = "/wintersky-theme/images/ase/minus.png";
-           var aData = obatchpaymentlogs.fnGetData( nTr );
-           obatchpaymentlogs.fnOpen( nTr, fnFormatPaymentDetails(aData), 'details');
-		}
-	}
-	function fnFormatPaymentDetails ( aData )
-	{
-		var paymentLogIndex = aData[0];
+function getTable(row){	
+		var paymentLogIndex = row['paymentLogIndex'];
 		// fetch payment parameteres...
 		var data = {'queryId':'requestParameters.list','searchValues':paymentLogIndex};
 		var requestParams =[];
@@ -228,7 +222,7 @@
 		sOut += "</tr>";		
 		sOut += "</table>";
 		return sOut;
-	}	
+	}
 	function retryPaymentQuery(obj, paymentLogIndex){
 		var url = '<%=actionURL2%>&paymentLogIndex='+paymentLogIndex;
 		submitAjaxActionGateway(obj,url,'obatchpaymentlogs-list');
@@ -252,7 +246,7 @@
 		    		$('#' + formId).parent('<filedset>').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
 		    		$(obj).show();
 					$(".processing",$(obj).parent()).remove();
-					obatchpaymentlogs.fnDraw(false);
+					obatchpaymentlogs.draw(false);
 				}
 				else
 				{
@@ -269,10 +263,5 @@
 			}
 		});
 	}
-</script>
-<script type="text/javascript">
-	$(document).ready(function() {
-		$('select[name="table.WebPaymentLogs.postAmountStatusCode"]').css("max-width","256px");
-		$('select[name="table.WebPaymentLogs.postAmountStatusCode"]').css("width","160px");
-	});
+	
 </script>

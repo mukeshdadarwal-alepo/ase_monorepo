@@ -2,7 +2,7 @@
     <portlet>
         <portlet-name>paymentgateways</portlet-name>
         <display-name>Payment Gateway</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.pg.web.portlet.PaymentGatewayAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
@@ -80,7 +80,7 @@
     <portlet>
         <portlet-name>directdebitlogs</portlet-name>
         <display-name>Direct Debit Logs</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericCRUDPortlet</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
