@@ -1,20 +1,15 @@
-
-
-
-
-<jsp:include page="../js/banktypes.js.jsp"></jsp:include>
 <%@include file="../init.jsp"%>
 
 <%
-	Map<String, String> bankCategoryMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "BankCategory");
+	bankCategoryMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "BankCategory");
 	request.setAttribute("bankCategoryMap", bankCategoryMap);
 	
 	String queryString = SqlQueriesUtil.getInstance().getQuery("BANKTYPES.LIST");
 	queryString=queryString.replace("SELECT_CLAUSE", "BANKTYPEINDEX,BANKNAME,BANKCATEGORY");
 	queryString=queryString.replace("WHERE_CLAUSE", "ISACTIVE=1");
-	List<Object> bankTypeList = CustomQueryLocalServiceUtil.queryResultSet(queryString, 100);
+	List<Object> bankTypeLists = CustomQueryLocalServiceUtil.queryResultSet(queryString, 100);
 	Map<String, Map<String, String>> categoryBankTypeMap = new HashMap<String, Map<String, String>>();
-	for(Object bankType : bankTypeList){
+	for(Object bankType : bankTypeLists){
         Object[] bt = (Object[])bankType;
         String index = String.valueOf(bt[0]);
 		String name = String.valueOf(bt[1]);
@@ -33,9 +28,9 @@
     }
     request.setAttribute("categoryBankTypeMap", categoryBankTypeMap);
 	
-	actionURL.setParameter("ENTITY", "com.alepo.se.crm.pc.model.RolloverPolicies");
+	actionURL.setParameter("mvcPath", "/rollover/rollover_edit.jsp");
 	actionURL.setParameter("CMD", "updateRolloverPolicy");
-	actionURL.setParameter("mvcPath", "/ase/rollover_action");
+	actionURL.setParameter("ENTITY", "com.alepo.se.crm.pc.model.RolloverPolicies");
 	actionURL.setParameter("generatePrimaryKey", "true");
 	actionURL.setParameter("rolloverPolicyIndex", request.getParameter("recId"));
 	
@@ -50,7 +45,7 @@
 	request.setAttribute("rolloverPolicies",rolloverPolicies);
 	
 	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	backURL.setParameter("mvcPath", "/ase/rollover_action");
+	backURL.setParameter("mvcPath", "/rollover/rollover_view.jsp");
 	
 %>
 <script type="text/javascript">
@@ -163,8 +158,10 @@
 		for(i = L; i >= 0; i--) {
 			select.remove(i);
 		}	
-		bankTypeArrays.forEach(populateRolloverBank);
-	}
+		if(bankTypeArrays !== undefined)
+		{
+			bankTypeArrays.forEach(populateRolloverBank);
+		}	}
 	
 	function populateRolloverBank(value, index, array) {
 		var select = document.getElementById("rolloverbank");
@@ -244,152 +241,142 @@
 	}
 	
 	function onSuccessExecute(data){
-		location.reload();
+		oTableRolloverPolicy.draw(true);
 	}
 	
 </script>
 
-<form id="alepo-rollover-fm" name="updatefm"   class="crudform" method="POST" onSubmit="transformData()" action="<%=actionURL%>">
-    <fieldset>
-        <legend>
-            <alepo-core:message key="ROLLOVER_POLICY_TITLE" />
-        </legend>
-        <table class="taglib-search-iterator" width="100%">
-        	<tr valign="top">
-				<alepo-core:td width="50%">
-					<table class="taglib-search-iterator">
-		                <alepo-core:tr dependson="oneTimeChargeName">
-		                    <alepo-core:td>
+<alepo-core:div class="card">
+   <form id="alepo-rollover-fm" name="updatefm"   class="crudform" method="POST" onSubmit="transformData()" action="<%=actionURL%>">
+   <h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="ROLLOVER_POLICY_TITLE"/></h4> 
+      <alepo-core:div class="alepo-card-body border-bottom card-border-color">  
+				<alepo-core:div class="taglib-search-iterator row px-4">
+		                <alepo-core:div dependson="oneTimeChargeName" class="col-md-6 pb-2">
+		                    <alepo-core:div class="row">
 		                        <label for="rolloverpolicyname">
 		                            <alepo-core:message key="rolloverpolicies_rolloverpolicyname" dependson="rolloverpolicyname" /><font color="red">*</font></label>
 		                        </label>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
+		                    </alepo-core:div>
+		                    <alepo-core:div class="row">
 		                        <alepo-core:input id="rolloverpolicyname"   name="rolloverpolicyname" maxlength="255" value="${rolloverPolicies.rolloverPolicyName}" class="required"/>
-		                    </alepo-core:td>
-		                </alepo-core:tr>
+		                    </alepo-core:div>
+		                </alepo-core:div>
 						
-		                 <alepo-core:tr dependson="description" >
-		                    <alepo-core:td>
+		                 <alepo-core:div dependson="description" class="col-md-6 pb-2">
+		                    <alepo-core:div class="row">
 		                        <label>
 		                            <alepo-core:message key="rolloverpolicies_description" dependson="description" /></label>
 		                        </label>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
-		                        <alepo-core:textarea id="description" name="description" style="height: 48px;" >${rolloverPolicies.description}</alepo-core:textarea>
-		                    </alepo-core:td>
-		                </alepo-core:tr>
+		                    </alepo-core:div>
+		                    <alepo-core:div class="row">
+		                        <alepo-core:textarea id="description" name="description">${rolloverPolicies.description}</alepo-core:textarea>
+		                    </alepo-core:div>
+		                </alepo-core:div>
 						
-						<alepo-core:tr dependson="bankcategory">
-		                    <alepo-core:td>
+						<alepo-core:div dependson="bankcategory" class="col-md-6 pb-2">
+		                    <alepo-core:div class="row">
 		                        <label for="bankcategory">
 									<alepo-core:message key="rolloverpolicies_bankcategory" dependson="bankcategory" />
 								</label>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
+		                    </alepo-core:div>
+		                    <alepo-core:div class="row">
 								<alepo-core:select id="bankcategory" name="bankcategory" onchange="updateUnitsAndPopulateRolloverBank()">
 		                        </alepo-core:select>
-		                    </alepo-core:td>
-		                </alepo-core:tr>
+		                    </alepo-core:div>
+		                </alepo-core:div>
 						
-						<alepo-core:tr dependson="rolloveramountentire">
-		                    <alepo-core:td>
-		                        <label for="rolloveramountentire">
-									<liferay-ui:icon-help message="Selecting 100 Percent option will rollover all remaining balance of the customer. On selecting custom, enter numeric values for Wallet, SMS and Events Types of Banks and colon separated values such as (GB:MB:KB) or (DD:HH:MM)  for Data and Voice Banks respectively." />
-		                            <alepo-core:message key="rolloverpolicies_rolloveramounttype" dependson="rolloveramountentire" />
-								</label>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
-								<input type="radio" name="<portlet:namespace/>rolloveramounttype" id="rolloveramountentire" class="rolloveramountentireRadio" dependson="rolloveramountentire" value="0" />
-								<alepo-core:message key="rollover_amounttype_entire" dependson="rolloveramountentire"/>
-		                    </alepo-core:td>
-		                </alepo-core:tr>
-						
-						<alepo-core:tr dependson="rolloveramountcustom">
-		                    <alepo-core:td>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
-								<input type="radio" name="<portlet:namespace/>rolloveramounttype" id="rolloveramountcustom" class="rolloveramountcustomRadio"  value="1" dependson=rolloveramountcustom/>										
-								<alepo-core:message key="rollover_custom_amount" dependson="rolloveramountcustom"/><font color="red">*</font>
-								<div class="rolloveramount" style="display: inline">
-									<alepo-core:input id="rolloveramount" name="rolloveramount" value="00:00:00" style="width:100px;" class="numberandcolon"/>
-									<div style="display:inline" id="customamountunits"></div>
-								</div>
-		                    </alepo-core:td>
-		                </alepo-core:tr>
-						
-						<alepo-core:tr dependson="samebankinstance">
-		                    <alepo-core:td>
-		                        <label for="samebankinstance">
-									<liferay-ui:icon-help message="Select 'same bank instance' option to merge the leftover balance into same bank. Select 'other bank account' option to transfer leftover balance to some other bank" />
-		                            <alepo-core:message key="rolloverpolicies_carryforwardrolloveramountinto" dependson="samebankinstance" />
-								</label>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
-		                        <input type="radio" name="<portlet:namespace/>carryforwardrolloveramountinto" id="samebankinstance" class="samebankinstanceRadio" dependson="samebankinstance" value="0" />
-								<alepo-core:message key="rollover_samebankinstance" dependson="samebankinstance"/>
-		                    </alepo-core:td>
-		                </alepo-core:tr>
-						
-						<alepo-core:tr dependson="otherbankinstance">
-							<alepo-core:td>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
-		                        <input type="radio" name="<portlet:namespace/>carryforwardrolloveramountinto" id="otherbankinstance" class="otherbankinstanceRadio"  dependson="otherbankinstance" value="1" />
-								<alepo-core:message key="rollover_otherbankinstance" dependson="otherbankinstance"/>
-		                    </alepo-core:td>
-		                </alepo-core:tr>
-						
-						<alepo-core:tr dependson="rolloverbank" class="rolloverbank">
-							<alepo-core:td>
+						<alepo-core:div dependson="rolloverbank" class="rolloverbank col-md-6 pb-2">
+							<alepo-core:div class="row">
 								<label for="rolloverbank">
 									<alepo-core:message key="rolloverpolicies_rolloverbank" dependson="rolloverbank" /><font color="red">*</font>
 								</label>
-							</alepo-core:td>
-							<alepo-core:td>
+							</alepo-core:div>
+							<alepo-core:div class="row">
 								<alepo-core:select id="rolloverbank" name="rolloverbank">
 								</alepo-core:select>
-							</alepo-core:td>
-						</alepo-core:tr>
+							</alepo-core:div>
+						</alepo-core:div>
 						
-						<alepo-core:tr dependson="maxbanklimit" class="maxbanklimit">
-							<alepo-core:td>
+						<alepo-core:div dependson="maxbanklimit" class="maxbanklimit col-md-6 pb-2">
+							<alepo-core:div class="row">
 								<label for="maxbanklimit">
 									<liferay-ui:icon-help message="Enter maximum cumulative amount allowed in rollover bank. 0 value would mean no limit has been set" />
 									<alepo-core:message key="rolloverpolicies_maxbanklimit" dependson="maxbanklimit" />
 								</label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<alepo-core:input id="maxbanklimit"   name="maxbanklimit" maxlength="255"  class="numberandcolon" value="00:00:00"/>
-								<div style="display:inline" id="maxbanklimitunits">GB:MB:KB</div>
-							</alepo-core:td>
-						</alepo-core:tr>
+							</alepo-core:div>
+							<alepo-core:div class="input-group row px-1">
+                              <alepo-core:div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><div class="px-1" id="maxbanklimitunits">GB:MB:KB</div></span>
+                              </alepo-core:div>
+                              <alepo-core:input id="maxbanklimit"   name="maxbanklimit" maxlength="255"  class="pl-1 mr-3 prepend-left numberandcolon" value="00:00:00"/>
+                        	</alepo-core:div>
+						</alepo-core:div>
 						
-						<alepo-core:tr dependson="validfor" class="validfor">
-							<alepo-core:td>
+						<alepo-core:div dependson="validfor" class="validfor col-md-6 pb-2">
+							<alepo-core:div class="row">
 								<label for="validfor">
 									<liferay-ui:icon-help message="In case rollover bank validity is greater than service validity, then the service validity is considered, else bank validity set here is considered" />
 									<alepo-core:message key="rolloverpolicies_validfor" dependson="validfor" /><font color="red">*</font>
 								</label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<alepo-core:input id="validfor"   name="validfor" maxlength="255" class="required numberandcolon" value="00:00:00"/>
-								DD:HH:MM
-							</alepo-core:td>
-						</alepo-core:tr>
-            		</table>
-				</alepo-core:td>
-				<td width="50%">
-					<table>
-					</table>
-				<td>
-			</tr>
-        </table>
-		<br><hr><br>		 
-		<div class="actions">
-            <alepo-core:submit id="update-button" languageKey="UPDATE" dependson="save" />
-            <input id="reset-button"	type="reset" value="<liferay-ui:message key="RESET" />"> 
-			<alepo-core:button  id="cancel-button" class="cancel"  languageKey="CANCEL"  onClick="back()" /> 
+							</alepo-core:div>
+							<alepo-core:div class="input-group row px-1">
+                              <alepo-core:div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><div class="px-1">DD:HH:MM</div></span>
+                              </alepo-core:div>
+                              <alepo-core:input id="validfor"   name="validfor" maxlength="255" class="pl-1 mr-3 prepend-left required numberandcolon" value="00:00:00"/>
+                        	</alepo-core:div>
+						</alepo-core:div>
+						
+						<alepo-core:div dependson="rolloveramountentire" class="col-md-6 pb-2">
+		                    <alepo-core:div class="row pt-2">
+		                        <label for="rolloveramountentire">
+									<liferay-ui:icon-help message="Selecting 100 Percent option will rollover all remaining balance of the customer. On selecting custom, enter numeric values for Wallet, SMS and Events Types of Banks and colon separated values such as (GB:MB:KB) or (DD:HH:MM)  for Data and Voice Banks respectively." />
+		                            <alepo-core:message key="rolloverpolicies_rolloveramounttype" dependson="rolloveramountentire" />
+								</label>
+		                    </alepo-core:div>
+		                    <alepo-core:div class="row pt-1">
+								<input type="radio" name="<portlet:namespace/>rolloveramounttype" id="rolloveramountentire" class="rolloveramountentireRadio mr-2" dependson="rolloveramountentire" value="0" />
+								<alepo-core:message key="rollover_amounttype_entire" dependson="rolloveramountentire"/>
+		                    </alepo-core:div>
+		                    <alepo-core:div class="row pt-2" dependson="rolloveramountcustom">
+								<input type="radio" name="<portlet:namespace/>rolloveramounttype" id="rolloveramountcustom" class="rolloveramountcustomRadio mr-2"  value="1" dependson=rolloveramountcustom/>										
+								<alepo-core:message key="rollover_custom_amount" dependson="rolloveramountcustom"/><font color="red">*</font>
+								<div class="rolloveramount col-md-12 px-2" >
+									<div class="input-group row px-1 pr-3">
+				                              <div class="input-group-prepend">
+				                                <span class="input-group-text input-group-left"><div id="customamountunits" class="px-1">GB:MB:KB</div></span>
+				                              </div>
+				                             <alepo-core:input id="rolloveramount" name="rolloveramount" value="00:00:00" class="pl-1 mr-3 prepend-left numberandcolon"/>
+				                        </div>
+								</div>
+		                    </alepo-core:div>
+		                </alepo-core:div>
+						
+						<alepo-core:div dependson="samebankinstance" class="col-md-6 pb-2">
+		                    <alepo-core:div class="row pt-2">
+		                        <label for="samebankinstance">
+									<liferay-ui:icon-help message="Select 'same bank instance' option to merge the leftover balance into same bank. Select 'other bank account' option to transfer leftover balance to some other bank" />
+		                            <alepo-core:message key="rolloverpolicies_carryforwardrolloveramountinto" dependson="samebankinstance" />
+								</label>
+		                    </alepo-core:div>
+		                    <alepo-core:div class="row pt-1">
+		                        <input type="radio" name="<portlet:namespace/>carryforwardrolloveramountinto" id="samebankinstance" class="samebankinstanceRadio mr-2" dependson="samebankinstance" value="0" />
+								<alepo-core:message key="rollover_samebankinstance" dependson="samebankinstance"/>
+		                    </alepo-core:div>
+		                    <alepo-core:div class="row pt-2" dependson="otherbankinstance" >
+		                        <input type="radio" name="<portlet:namespace/>carryforwardrolloveramountinto" id="otherbankinstance" class="otherbankinstanceRadio mr-2"  dependson="otherbankinstance" value="1" />
+								<alepo-core:message key="rollover_otherbankinstance" dependson="otherbankinstance"/>
+		                    </alepo-core:div>
+		                </alepo-core:div>
+            		</alepo-core:div>
+				
+		</alepo-core:div>	 
+		<div class="actions alepo-card-footer p-3 mx-2">
+			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon" />
+            <button type="reset" id="reset-button">
+                <i class="fa fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+            </button>
+			<alepo-core:button  id="cancel-button" class="cancel"  languageKey="CANCEL"  onClick="back()" iconClass="fa-solid fa-xmark btn-outline-icon" /> 
         </div>
-    </fieldset>
 </form>
+</alepo-core:div>

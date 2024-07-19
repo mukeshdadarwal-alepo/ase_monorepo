@@ -57,8 +57,8 @@ function ShowNewAccountType()
 function disableProrateFirstPeriod()
 {
 	$("#prorateFirstPeriod").attr('disabled','disabled');
-	$('#prorateFirstPeriod').removeAttr('checked');
-	$('[name=_accounttypes_WAR_ocsbusinessconfig5231_billRelativeFirstPeriod]').val("false");
+	$("#prorateFirstPeriod").prop("checked", false);
+	$('[name=_accounttypes_WAR_ocsbusinessconfig_billRelativeFirstPeriod]').val("false");
 }
 	
 function resetBillDateOptions(selectedOption) 
@@ -83,8 +83,8 @@ function resetNoCycleRelatedData(cycleDuration)
   	}
   	document.getElementById("cyclicandbonuses").style.visibility = 'visible'; 
   	$('#cyclicandbonuses').removeAttr('style');
-  	$("#isPrepaid").removeAttr("checked");
-  	$('[name=_BillingPolicy_WAR_productcatalog5231_isPrepaid]').val(0);
+  	$('#isPrepaid').prop('checked', false);
+  	$("[name='<portlet:namespace/>isPrepaid']").val(0);
   	$("[name=isPrepaid]").val("false");
 }
  
@@ -130,14 +130,14 @@ function ShowBillingDate(i)
 		resetBillDateOptions("billDateNoneId");
             
 		//No Cycle implies Prepaid is mandatory
-		$("#isPrepaid").attr("checked","checked");
-		$('[name=_BillingPolicy_WAR_productcatalog5231_isPrepaid]').val(1);
+		$("#isPrepaid").prop('checked', true);
+		$("[name='<portlet:namespace/>isPrepaid']").val(1);
 		$("[name=isPrepaid]").val('true');
       
 		//No Cycle implies Bill in advance is mandatory
-		$("#isBillInAdvance").attr("checked","checked");
+		$("#isBillInAdvance").prop('checked', true);
 		$("#isBillInAdvance").attr("disabled","disabled");
-		$("[name=_BillingPolicy_WAR_productcatalog5231_isBillInAdvance]").val(true);
+		$("[name='<portlet:namespace/>isBillInAdvance']").val(true);
       
 		//No Cycle implies No Prorate first period applicable
 		disableProrateFirstPeriod();
@@ -225,7 +225,7 @@ function populateBillingDate(selectElementId, selectedValue)
 
 $('#reset-button').click(function() 
 {
-	  var billingPolicyIndex = <%= accountType.getBillingPolicyIndex().intValue() %>;
+	  var billingPolicyIndex = parseInt(<%= accountType.getBillingPolicyIndex()%>);
 	  var cycleDate = '<%= accountType.getCycleDate() %>';
 	  var cycleDuration = '<%= accountType.getCycleDuration() %>';
 
@@ -280,29 +280,25 @@ jQuery(document).ready(function()
 	$("#isPrepaid").change(function() {
  		updateCycleDateAndAnniversaryData(-1);
 		if($(this).is(":checked")){
-			$("#billNoCycleId").attr("checked","checked");
-			
+			$('#billNoCycleId').prop('checked', true);
 			resetBillDateOptions("billDateNoneId");
 			showBillingCycleLabel(0,"billDateNoneId");
-      
-			//$('[name=isBillInAdvance]').val(false);
-			// $('[name=prorateFirstPeriod]').val(false);
-                      $('#prorateFirstPeriod').removeAttr('checked'); 
-                       $('#prorateFirstPeriod').attr('disabled','disabled');
-			$('[name=_accounttypes_WAR_ocsbusinessconfig5231_billRelativeFirstPeriod]').val("false");		
+            $('#prorateFirstPeriod').prop('checked', false);
+            $('#prorateFirstPeriod').attr('disabled','disabled');
+			$('[name=_accounttypes_WAR_ocsbusinessconfig_billRelativeFirstPeriod]').val("false");		
 			//$('#cyclicandbonuses').hide();
 			$('[name=isPrepaid]').val(true);
-			$("#isBillInAdvance").attr("checked","checked");
+			$('#isBillInAdvance').prop('checked', true);
 			$("#isBillInAdvance").attr("disabled","disabled");
-			$("[name=_BillingPolicy_WAR_productcatalog5231_isBillInAdvance]").val(true);
+			$("[name='<portlet:namespace/>isBillInAdvance']").val(true);
 			
 		}
 		else{
-			$("#isBillInAdvance").removeAttr("checked");
+			$('#isBillInAdvance').prop('checked', false);
 			$("#isBillInAdvance").removeAttr("disabled");
-			$("[name=_BillingPolicy_WAR_productcatalog5231_isBillInAdvance]").val(false);
-			$("#billNoCycleId").removeAttr("checked");
-			$('#accountPeriodDaily').attr('checked','checked');
+			$("[name='<portlet:namespace/>isBillInAdvance']").val(false);
+			$('#billNoCycleId').prop('checked', false);
+			$('#accountPeriodDaily').prop('checked', true);
 			$('[name=isPrepaid]').val(false);
 			//$('#cyclicandbonuses').removeAttr('style');
 			//$('#isBillInAdvance').removeAttr("checked");
@@ -310,7 +306,7 @@ jQuery(document).ready(function()
 	});
 	$("#billNoCycleId").change(function() {
 		if($(this).is(":checked"))
-			$("#isPrepaid").attr("checked","checked");
+			$('#isPrepaid').prop('checked', true);
 	});
 	
 	ShowBillingDate($("[name=cycleDuration]:checked"));	
@@ -319,7 +315,7 @@ jQuery(document).ready(function()
  			$("#isPrepaid").attr("disabled",true);
  			$('[name=isPrepaid]').attr("readonly",true);
 		   // $('#checkForCyclesBeforeInvoicing').attr("readonly",true);
-		    $('#_accounttypes_WAR_ocsbusinessconfig5231_billRelativeFirstPeriod').attr("disabled",true);
+		    $('#_accounttypes_WAR_ocsbusinessconfig_billRelativeFirstPeriod').attr("disabled",true);
 		
 			$('[name=cycleDuration]').each(function() {
 					 if($(this).is(':checked')){
@@ -368,64 +364,53 @@ jQuery(document).ready(function()
 });
 
 </script>
-<fieldset>
-	<div class="taglib-search-iterator row px-4" >
+	<alepo-core:div class="taglib-search-iterator row px-4" >
 	<alepo-core:div class="col-md-6 pb-2">
-		<alepo-core:div valign="top" width="36%" class="row">
-		<div>
+		<alepo-core:div class="row">
 			<input type="hidden" id="checkForCyclesBeforeInvoicing"  name="cyclesBeforeInvoicing" value="1"></input>
-	     	<alepo-core:div dependson="isPrepaid" class="col-md-6 pb-2">
-				<alepo-core:div class="row">
-				<label><alepo-core:message key="ISPREPAID"/></label>
-				</alepo-core:div>
-				<alepo-core:div class="row">
+	     	<alepo-core:div dependson="isPrepaid" class="col-md-12 pb-2 px-0">
 				<alepo-core:check  id="isPrepaid" dependson="isPrepaid"  checked="${accountType.isPrepaid eq true}" name="isPrepaid" />
-				</alepo-core:div>
+				<label><alepo-core:message key="ISPREPAID"/></label>
 			</alepo-core:div>	
-			<alepo-core:div class="col-md-6 pb-2"> 
+			<alepo-core:div class="col-md-12 pb-2"> 
 				<span  id="cyclicandbonuses">
-					<alepo-core:div dependson="isBillInAdvance" class="col-md-6 pb-2">
-						<alepo-core:div class="row">
-						<label><alepo-core:message key="billingPolicies_isBillInAdvance"/></label>
-						</alepo-core:div>
-						<alepo-core:div class="row">
+					<alepo-core:div dependson="isBillInAdvance" class="row pb-2">
 						<alepo-core:check  id="isBillInAdvance" dependson="isBillInAdvance"  checked="${accountType.isBillInAdvance eq true}" name="isBillInAdvance" />
-						</alepo-core:div>
+						<label><alepo-core:message key="billingPolicies_isBillInAdvance"/></label>
 					</alepo-core:div>
-					<alepo-core:div dependson="prorateFirstPeriod" class="col-md-6 pb-2">
-						<alepo-core:div class="row">
-						<label><alepo-core:message key="PRORATE_FIRST_PERIOD"/></label>
-						</alepo-core:div>
-						<alepo-core:div class="row">
+					<alepo-core:div dependson="prorateFirstPeriod" class="row pb-2">		
 						<alepo-core:check  id="prorateFirstPeriod" dependson="prorateFirstPeriod"  checked="${accountType.prorateFirstPeriod eq true}" name="prorateFirstPeriod" />
-						</alepo-core:div>
+						<label><alepo-core:message key="PRORATE_FIRST_PERIOD"/></label>						
 					</alepo-core:div>
 				</span>
 			</alepo-core:div>
-</div>
-</alepo-core:div>
-		<alepo-core:div valign="top" width="64%" class="row">		
-			<div class="check row px-4">
-				<alepo-core:div class="col-md-6 pb-2"><alepo-core:div colspan="2" class="row"><label><u><alepo-core:message key="billingPolicies_cycleDuration" /></u></label> </alepo-core:div></alepo-core:div>	
-				<alepo-core:div dependson="billNoCycleId" class="col-md-6 pb-2">
-					<alepo-core:div align="left" class="row">
-					<label><alepo-core:message key="NO_CYCLE"/></label>
-					</alepo-core:div>
-					<alepo-core:div class="row">
-					<input type="radio" id="billNoCycleId" name="cycleDuration" class=""  value="0"  onClick="javascript:ShowBillingDate(this)" <%=(0==accountType.getCycleDuration())? "checked" : "" %>/>
+</alepo-core:div>	
+		</alepo-core:div>
+		<alepo-core:div class="col-md-6 pb-2">
+			<alepo-core:div  class="row">				
+				<alepo-core:div class="col-md-12 pb-2">
+					<alepo-core:div colspan="2" class="row"><label><u><alepo-core:message key="billingPolicies_cycleDuration" /></u></label> 
 					</alepo-core:div>
 				</alepo-core:div>	
-				<alepo-core:div dependson="accountPeriodDaily" class="col-md-6 pb-2">
-					<alepo-core:div align="left" class="row">
-						<label><alepo-core:message key="DAILY"/></label>	
+				<alepo-core:div dependson="billNoCycleId" class="col-md-12 pb-2">
+					<alepo-core:div  class="row">
+						<input type="radio" id="billNoCycleId" name="cycleDuration" class=""  value="0"  onClick="javascript:ShowBillingDate(this)" <%=(0==accountType.getCycleDuration())? "checked" : "" %>/>
+						<label class="px-2"><alepo-core:message key="NO_CYCLE"/></label>	
 					</alepo-core:div>
-					<alepo-core:div class="row">
+				</alepo-core:div>	
+				<alepo-core:div dependson="accountPeriodDaily" class="col-md-12 pb-2">
+					<alepo-core:div  class="row">
 						<input type="radio" id="accountPeriodDaily" name="cycleDuration" class=""  value="1" onClick="javascript:ShowBillingDate(this)" <%=(1==accountType.getCycleDuration())? "checked" : "" %>/>
+						<label class="px-2"><alepo-core:message key="DAILY"/></label>					
 					</alepo-core:div>
 				</alepo-core:div>	
-				<alepo-core:div dependson="billDateWeeklyId" class="col-md-6 pb-2">
+				<alepo-core:div dependson="billDateWeeklyId" class="col-md-12 pb-2">
 					<alepo-core:div class="row">
-					<label><alepo-core:message key="WEEKLY_ON"/>
+						<input type="radio" name="cycleDuration" value="2" onClick="javascript:ShowBillingDate(this)" <%=(2==accountType.getCycleDuration())? "checked" : "" %>/>	
+					<label class="px-2"><alepo-core:message key="WEEKLY_ON"/>
+					</label>
+				</alepo-core:div>
+				<alepo-core:div class="row">
 						<select name="billingDateWeekly" id="billDateWeeklyId" onChange="javascript:onChangeCycleDate(this)" disabled="disabled">
 						<option <%= billingDateWeekly==0?"selected":"" %> value="0">Anniversary</option>
 						<option <%= billingDateWeekly==2?"selected":"" %> value="2">Monday</option>
@@ -436,75 +421,71 @@ jQuery(document).ready(function()
 						<option <%= billingDateWeekly==7?"selected":"" %> value="7">Saturday</option>
 						<option <%= billingDateWeekly==1?"selected":"" %> value="1">Sunday</option>
 						</select>
-					</label>
-					</alepo-core:div>
-					<alepo-core:div class="row">
-					<input type="radio" name="cycleDuration" value="2" onClick="javascript:ShowBillingDate(this)" <%=(2==accountType.getCycleDuration())? "checked" : "" %>/>	
 					</alepo-core:div>
 				</alepo-core:div>	
-				<alepo-core:div dependson="billDateMonthlyId" class="col-md-6 pb-2">
+				<alepo-core:div dependson="billDateMonthlyId" class="col-md-12 pb-2">
 					<alepo-core:div class="row">
-						<label>
+							<input type="radio" name="cycleDuration" onClick="javascript:ShowBillingDate(this)" value="3" <%=(3==accountType.getCycleDuration())? "checked" : "" %>/>
+						<label class="px-2">
 							<alepo-core:message key="MONTHLY_ON"/>
-							<select name="billDateMonthly" id="billDateMonthlyId" onChange="javascript:onChangeCycleDate(this)" disabled="disabled"></select>
 						</label>
 					</alepo-core:div>
 					<alepo-core:div class="row">
-						<input type="radio" name="cycleDuration" onClick="javascript:ShowBillingDate(this)" value="3" <%=(3==accountType.getCycleDuration())? "checked" : "" %>/>
+						<select name="billDateMonthly" id="billDateMonthlyId" onChange="javascript:onChangeCycleDate(this)" disabled="disabled"></select>
 					</alepo-core:div>				
 				</alepo-core:div>	
-				<alepo-core:div dependson="billDateQuarterlyId" class="col-md-6 pb-2">
+				<alepo-core:div dependson="billDateQuarterlyId" class="col-md-12 pb-2">
 					<alepo-core:div class="row">
-						<label>
+						<input type="radio" name="cycleDuration" onClick="javascript:ShowBillingDate(this)" value="6" <%=(6==accountType.getCycleDuration())? "checked" : "" %>/>
+						<label class="px-2">
 							<alepo-core:message key="QUARTERLY_ON"/>
-							<select name="billDateQuarterly" id="billDateQuarterlyId" onChange="javascript:onChangeCycleDate(this)" disabled="disabled"></select>
 						</label>					
 					</alepo-core:div>
 					<alepo-core:div class="row">
-						<input type="radio" name="cycleDuration" onClick="javascript:ShowBillingDate(this)" value="6" <%=(6==accountType.getCycleDuration())? "checked" : "" %>/>
+						<select name="billDateQuarterly" id="billDateQuarterlyId" onChange="javascript:onChangeCycleDate(this)" disabled="disabled"></select>
 					</alepo-core:div>
 					<alepo-core:div class="row">
 						<span style="display: none;" id="billDateQuarterlyIdLabel"><i>Renewal month fixed as first month of the quarter: <b>Jan, Apr, Jul and Oct.</b></i></span>
                     </alepo-core:div>
 				</alepo-core:div>				
-				<alepo-core:div dependson="billDateSemiAnnuallyId" class="col-md-6 pb-2">
+				<alepo-core:div dependson="billDateSemiAnnuallyId" class="col-md-12 pb-2">
 					<alepo-core:div class="row">
-						<label>
+						<input type="radio" name="cycleDuration" onClick="javascript:ShowBillingDate(this)" value="4" <%=(4==accountType.getCycleDuration())? "checked" : "" %>/>
+						<label class="px-2">
 							<alepo-core:message key="SEMI_ANNUALLY_ON"/>
-							<select name="billDateSemiAnnually" id="billDateSemiAnnuallyId" onChange="javascript:onChangeCycleDate(this)" disabled="disabled"></select>
 						</label>
 					</alepo-core:div>
 					<alepo-core:div class="row">
-						<input type="radio" name="cycleDuration" onClick="javascript:ShowBillingDate(this)" value="4" <%=(4==accountType.getCycleDuration())? "checked" : "" %>/>
+						<select name="billDateSemiAnnually" id="billDateSemiAnnuallyId" onChange="javascript:onChangeCycleDate(this)" disabled="disabled"></select>
 					</alepo-core:div>
 					<alepo-core:div class="row">
 						<span style="display: none;" id="billDateSemiAnnuallyIdLabel"><i>Renewal month fixed as <b>Jan and Jul.</b></i></span>
                     </alepo-core:div>
 				</alepo-core:div>
-				<alepo-core:div dependson="billDateAnnuallyId" class="col-md-6 pb-2">
+				<alepo-core:div dependson="billDateAnnuallyId" class="col-md-12 pb-2">
 					<alepo-core:div class="row">		
-						<label>
+						<input type="radio" name="cycleDuration" onClick="javascript:ShowBillingDate(this)" value="5" <%=(5==accountType.getCycleDuration())? "checked" : "" %>/>
+						<label class="px-2">
 							<alepo-core:message key="ANNUALLY_ON"/>
-							<select name="billDateAnnually" id="billDateAnnuallyId" onChange="javascript:onChangeCycleDate(this)" disabled="disabled"></select>
 						</label>
 					</alepo-core:div>
 					<alepo-core:div class="row">
-						<input type="radio" name="cycleDuration" onClick="javascript:ShowBillingDate(this)" value="5" <%=(5==accountType.getCycleDuration())? "checked" : "" %>/>
+						
+						<select name="billDateAnnually" id="billDateAnnuallyId" onChange="javascript:onChangeCycleDate(this)" disabled="disabled"></select>
 					</alepo-core:div>
+					
+					
 					<alepo-core:div class="row">
 						<span style="display: none;" id="billDateAnnuallyIdLabel"><i>Renewal month fixed as <b>Jan.</b></i></span>
                     </alepo-core:div>
 				</alepo-core:div>
 
-				<alepo-core:div class="col-md-6 pb-2">
+				<alepo-core:div class="col-md-12 pb-2">
 					<input type="hidden" id="cycleDate" name="cycleDate" value="<%=accountType.getCycleDate()%>" >
 					<input type="hidden" id="billOnAnniversary" name="billOnAnniversary" value="<%=accountType.getBillOnAnniversary()%>">
 					<input type="hidden" id="billingDateId" value="-1">
 				</alepo-core:div>
-				
-			</div>
 		</alepo-core:div>
 		</alepo-core:div>
 				
-		</div>
-</fieldset>
+		</alepo-core:div>

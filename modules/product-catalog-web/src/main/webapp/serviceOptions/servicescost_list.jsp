@@ -1,20 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 
 <%
@@ -71,8 +54,6 @@
  		actionURLAjax.setParameter("CMD","getTokens");
  		actionURLAjax.setParameter("serviceOptionIndex","test");
     
- 		 boolean isMysql = (DBUtil.getInstance().getType() == DBUtil.TYPE_MYSQL);
-		 
 	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
 	resourceURL.setParameter("appFilter", "table.serviceOptions.serviceIndex:"+request.getParameter("recId"));
@@ -169,15 +150,16 @@
     languageKeyPrefix="serviceOptions"
     entityClass="<%=ServiceOptions.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-    hidddenColumnsIndex="1,6,10,11,12,13,14,15,16,17,18"
+    hiddenColumnsIndex="1,2,6,10,11,12,13,14,15,16,17,18"
 	sAjaxSource="<%=cleanResourceURL.toString()%>"
 	addVisible="false">
 	<actionHTML>
 		
-		<alepo-core:button id="add-button" class="float-right" languageKey="SERVICECOST_ADD_SERVICESCOST" onClick="javascript:addNameToUrl();" dependson="addServiceOptions"/>
-		<input id="delete-button2" type="Button" class="delete-button"
-			value="<liferay-ui:message key="SERVICECOST_DELETE_SERVICESCOST"/>"
-			onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableServicesCost,'oTableServicesCost-list','','json');"  style="display: none;"/>
+		<alepo-core:button id="add-button" class="float-right" iconClass="fa-solid fa-plus btn-icon" languageKey="SERVICECOST_ADD_SERVICESCOST" onClick="javascript:addNameToUrl();" dependson="addServiceOptions"/>
+		<button id="delete-button2" type="button" class="delete-button" 
+        onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableServicesCost,'oTableServicesCost-list','','json');" 
+        style="display: none;"><i class="fa-regular fa-trash-can btn-icon"></i> <liferay-ui:message key="SERVICECOST_DELETE_SERVICESCOST"/>
+        </button>
 		
 	</actionHTML>
 	
@@ -188,13 +170,6 @@
 				eq=Is,ge=Greater Than Equals,le=Less Than Equals
 	</searchColumnCriterias>
 
-	<searchColumnCriterias columnName="table.serviceOptions.setupFee">
-				eq=Is,ge=Greater Than Equals,le=Less Than Equals
-	</searchColumnCriterias>	
-	<searchColumnCriterias columnName="table.serviceOptions.perPeriodFee">
-				eq=Is,ge=Greater Than Equals,le=Less Than Equals
-	</searchColumnCriterias>
-	
 	<searchColumnCriterias columnName="table.serviceOptions.autoRenew">
 				eq=Is
 	</searchColumnCriterias>
@@ -350,7 +325,7 @@
     </fnrender>	
 	
 	<fnrender columnIndex="20"> 
-        return '<a href="javascript: ;;" onclick=returnCloneURL("'+row['serviceOptionIndex']+'") >Clone</a>';
+   	  return '<a href="javascript:;" onclick=\'returnCloneURL("' + row['serviceOptionIndex'] + '")\'><i class="fa-regular fa-clone gray-icon"></i></a>';
     </fnrender>	
 	
 </alepo-datatable:datatable>		

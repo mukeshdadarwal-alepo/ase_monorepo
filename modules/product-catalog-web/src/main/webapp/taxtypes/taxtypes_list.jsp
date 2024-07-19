@@ -1,17 +1,11 @@
-
-
-
-
-<jsp:directive.include file="../init.jsp" />
-
-
+<%@ include file="../init.jsp" %>
 
 <%
-    List<Region> regions = RegionServiceUtil.getRegions();
-			Map<Long, String> regionsMap = new HashMap<Long, String>();
-			for (Region r : regions) {
-			    regionsMap.put(r.getRegionId(), r.getName());
-			}
+	List<Region> regions = RegionServiceUtil.getRegions();
+	Map<Long, String> regionsMap = new HashMap<Long, String>();
+	for (Region r : regions) {
+	    regionsMap.put(r.getRegionId(), r.getName());
+	}
 %>
 <script>
 	var regionIdNameMap = new Map();
@@ -45,42 +39,32 @@
 		table.taxtypesextended.Tax7GLCode,
 		table.taxtypesextended.Tax8GLCode,
 		table.taxtypesextended.Tax9GLCode,
-		table.taxtypesextended.Tax10GLCode,
-		checkbox"
+		table.taxtypesextended.Tax10GLCode"
 	searchColumns="
 		table.taxtypes.name,	
 		table.region.regionId"
-	queryId="taxtypes.list" 	
-	languageKeyPrefix="TAXTYPES"
-	deleteCMD="deleteTaxTypes"
+	queryId="TAXTYPES.LIST" 	
 	entityClass="<%=TaxTypes.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
+	languageKeyPrefix="TAXTYPES"
+	deleteCMD="deleteTaxTypes"
 	addMvcPath="/taxtypes/taxtypes_form.jsp"
 	updateMvcPath="/taxtypes/taxtypes_form.jsp"
-	hidddenColumnsIndex="0,14,15,16,17,18,19,20,21,22,23" 
+	hiddenColumnsIndex="1,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23" 
 	deleteKeyColumnIndex="1"
 	linkColumnIndex="2"
-	addVisible="true" 
+	addVisible="true"
+	usePostMethod="true" 
 	deleteVisible="true" 
 	showUpdateLink="true"
 	addUpdateWithPopup="false">
-	
 	<searchColumnCriterias columnName="table.region.regionId">
-     
 	</searchColumnCriterias>
-	
 	<searchColumnValues columnName="table.region.regionId">
          <%=SearchCriteriasHelper.getCriteriaByList(RegionServiceUtil.getRegions(), "RegionId", "Name") %>
   	 </searchColumnValues>
-	
-	<fnrender columnIndex="2">
-			return regionIdNameMap.get(row[2]); 
+  	 <fnrender columnIndex="3">
+			return regionIdNameMap.get(row['regionId@stateName']); 
 	</fnrender>
 </alepo-datatable:datatable>
-<script>
-function onfailureExecute()
-{
-	oTableTaxPolicy.draw(true);
-	
-}
-</script>

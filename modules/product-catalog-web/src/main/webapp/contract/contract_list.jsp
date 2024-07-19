@@ -3,6 +3,7 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableContract"	
 	datatableColumns="
+		checkbox,
 		table.contract.contractIndex,
 		table.contract.name,
 		table.contract.tenure,
@@ -28,19 +29,22 @@
 		[d]table.contract.customDate2,
 		[d]table.contract.customDate3,
 		[d]table.contract.customDate4,
-		[d]table.contract.customDate5,
-		checkbox"
+		[d]table.contract.customDate5"
 	searchColumns=""
 	queryId="Contract.list"
 	deleteVisible="true" 
 	deleteCMD="deleteContract" 	
 	languageKeyPrefix="Contract"
 	addVisible="true" 
+	usePostMethod="true"
+	deleteKeyColumnIndex="1"
+	linkColumnIndex="2"
+	sAjaxSource="<%=cleanResourceURL.toString()%>"
 	entityClass="<%= Contract.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
+	addMvcPath="/contract/contract_form.jsp"
+	updateMvcPath="/contract/contract_form.jsp"
 	showUpdateLink="true"
-	hidddenColumnsIndex="0,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25"
+	hiddenColumnsIndex="1,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26"
 	addUpdateWithPopup="false">
 </alepo-datatable:datatable>

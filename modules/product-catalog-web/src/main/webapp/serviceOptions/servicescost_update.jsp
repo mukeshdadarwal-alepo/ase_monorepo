@@ -1,23 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 
 <%
@@ -62,7 +42,9 @@ Log logger=LogFactoryUtil.getLog(ServiceOptions.class.getName());
 	backURL.setParameter("mvcPath","/services/services_update360.jsp");
 	backURL.setParameter("CMD", "update360");
 	backURL.setParameter("recId", serviceOptions.getServiceIndex()+"");
-	backURL.setParameter("commingFromServiceOption", "back");
+	if(mode.equals("clone")){
+	    backURL.setParameter("cloneSuccessful", "true"); 
+	}
 	
 	PortletURL serviceOptionFormURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	serviceOptionFormURL.setParameter("mvcPath","/serviceOptions/servicecost_include_form.jsp");
@@ -95,9 +77,9 @@ Log logger=LogFactoryUtil.getLog(ServiceOptions.class.getName());
 	feeAndChargesURL.setParameter("mode",mode);	
 	
 	PortletURL contractSpecificChargesURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	contractSpecificChargesURL.setParameter("mvcPath", "/ase/servicescost_action");
+	contractSpecificChargesURL.setParameter("mvcPath", "/serviceOptions/servicecost_contract_specific.jsp");
 	contractSpecificChargesURL.setParameter("CMD", "contractSpecificCharges"); 
-	contractSpecificChargesURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	contractSpecificChargesURL.setWindowState(LiferayWindowState.POP_UP);
 	contractSpecificChargesURL.setParameter("serviceIndex", serviceIndex);
 	contractSpecificChargesURL.setParameter("serviceOptionIndex", recId);
 	contractSpecificChargesURL.setParameter("serviceOptionName", serviceOptions.getServiceOptionName());
@@ -121,23 +103,27 @@ Log logger=LogFactoryUtil.getLog(ServiceOptions.class.getName());
 
 jQuery(document).ready(function() 
 {	
-	   makeAjaxSubmit('alepo-servicecost-fm', false, true);
-	   
+	<%if(mode.equals("clone")){%>
+		makeAjaxSubmit('alepo-servicecost-fm', false, true, false, false, true);
+	<%}
+	else{%>
+	    makeAjaxSubmit('alepo-servicecost-fm', false, true);
+	<%}
+	%>
 });
+
 function getBackUrl(serviceIndex)
 {
-	   
-		var url="<%= backURL %>";
-		
-		window.location=url;
-		return url;
+	var url="<%= backURL %>";
+	window.location=url;
+	return url;
 }
 
 function onSuccessExecute(data)	{
 	<%if(mode.equals("clone")){%>
 		location.href='<%=backURL.toString()%>'
 	<%}%>
-	}	
+}	
 
 
 </script>
@@ -145,27 +131,36 @@ function onSuccessExecute(data)	{
 
 <a href="javascript: ;;" style="float:right;" onclick=getBackUrl(); ><liferay-ui:message key="BACK" /></a>
 
-<script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
 <script>
-    jQuery(document).ready(function(){
-  		$('#tab-1').attr( "href", "<%=serviceOptionFormURL%>" );
- 		$('#tab-3').attr( "href", "<%=overrideviewURL%>" );
- 		$('#tab-2').attr( "href","<%=planIncludeFormURL%>" );
- 		$('#tab-4').attr( "href", "<%=feeAndChargesURL%>"  );
-		$('#tab-5').attr("href", "<%=contractSpecificChargesURL%>");
- 		loadTabs("alepo-tabs");
-	});
+AUI().use('liferay-loader', function(A) {
+    Liferay.Loader.require('frontend-js-tabs-support-web@2.0.0', function(TabsSupport) {
+        console.log('TabsSupport module loaded successfully');
+    	jQuery("#alepo-tabs").tabs();
+
+        
+        if (TabsSupport && TabsSupport.default) {
+            var tabsSupport = new TabsSupport.default();
+            tabsSupport.init('#alepo-tabs');
+        }
+    }, function(error) {
+        console.error('Failed to load the TabsSupport module:', error);
+        Liferay.fire('initFailure', {
+            error: error,
+            module: 'frontend-js-tabs-support-web@2.0.0'
+        });
+    });
+});
 </script>
 
 <form id="alepo-servicecost-fm" name="<portlet:namespace/>fm" action="<%=updateURL%>" method="POST">
 <div class="customtabs">
 	<div id="alepo-tabs">
 		<ul>
-			<li><a id='tab-1' ><alepo-core:message key='GENERAL'/></a></li>
-			<li ><a id='tab-4'  ><alepo-core:message key='FEES_AND_CHARGES'/></a></li>
-			<li><a id='tab-5'><alepo-core:message key='Contract Specific Charges'/></a></li>
-			<li ><a id='tab-3'  ><alepo-core:message key='OPTION_PARAMETERS'/></a></li>
-			<li ><a id='tab-2'  ><alepo-core:message key='AVAILABLE_WITH_PLAN'/></a></li>
+			<li><a id='tab-1' href="<%=serviceOptionFormURL%>" ><alepo-core:message key='GENERAL'/></a></li>
+			<li><a id='tab-4' href="<%=feeAndChargesURL%>" ><alepo-core:message key='FEES_AND_CHARGES'/></a></li>
+			<li><a id='tab-5' href="<%=contractSpecificChargesURL%>"><alepo-core:message key='CONTRACT_SPECIFIC_CHARGES'/></a></li>
+			<li ><a id='tab-3' href="<%=overrideviewURL%>" ><alepo-core:message key='OPTION_PARAMETERS'/></a></li>
+			<li ><a id='tab-2' href="<%=planIncludeFormURL%>" ><alepo-core:message key='AVAILABLE_WITH_PLAN'/></a></li>
 		</ul>
 	</div>
 </div>

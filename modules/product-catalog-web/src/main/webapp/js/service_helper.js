@@ -80,7 +80,8 @@ function OptionvalidateFields() {
 		}
 	}
 	
-	for(var i = 1; i <= 100; i++) {
+	count = $("#tableBankOperations tr.bankRow").length;
+	for(var i = 1; i <= count; i++) {
 
 		selectedValue = "";
 		categoryKey = "";
@@ -95,7 +96,7 @@ function OptionvalidateFields() {
 		rollOverRuleValue = 0;
 		rolloverpolicyindex = 0;
 		bankValidityValue = "";
-		selectedValue = parseFloat($("#bankType"+i).val());
+		selectedValue = ($("#bankType"+i).val());
 		creditBank = $("#creditBank"+i).val();
 		if(creditBank.length == 0){
 			creditBank = 0;
@@ -179,7 +180,7 @@ function checkDriveAccountVisibility(){
 		}
 		else
 		{
-       $("input[name=_services_WAR_productcatalog5231_DriveAccountValidity]").val("false");
+       $("input[name=_services_WAR_productcatalog_DriveAccountValidity]").val("false");
        $("#DriveAccountValidity").attr("checked","");
 			$("#isDriveAccountValidityRow").attr("style","display:none");
       
@@ -202,7 +203,7 @@ function enableExpiryDays(skipeValueSet) {
 		$(".validityDays").val('1');
 		}
 		$(".perpetual").removeAttr("checked");
-		$('[name=_services_WAR_productcatalog5231_perpetual]').val("false");
+		$('[name=_services_WAR_productcatalog_perpetual]').val("false");
 		$(".perpetual").attr("disabled","disabled");
 		$(".expiresafterRadio").val("false");
 		$(".autorenewRadio").val("false");
@@ -220,7 +221,7 @@ function enableExpiryDays(skipeValueSet) {
 		$(".recurringFeeCycle").val('1');
 		}
 		$(".perpetual").removeAttr("checked");
-		$('[name=_services_WAR_productcatalog5231_perpetual]').val("false");
+		$('[name=_services_WAR_productcatalog_perpetual]').val("false");
 		$(".perpetual").attr("disabled","disabled");
 		$(".expiresafterRadio").val("false");
 		$(".autorenewRadio").val("true");
@@ -230,7 +231,7 @@ function enableExpiryDays(skipeValueSet) {
 	{
 		$(".perpetual").removeAttr("disabled");
 		$(".perpetual").attr("checked","checked");
-		$('[name=_services_WAR_productcatalog5231_perpetual]').val("true");
+		$('[name=_services_WAR_productcatalog_perpetual]').val("true");
 		$(".recurringFeeCycle").val('0');
 		$(".recurringFeeCycle").attr("readonly","readonly");
 		
@@ -497,8 +498,13 @@ function setRatingTokens(isRatecutter)
 		{
 			var ratingTokenArray=ratingTokens[rateplan].split("=");
 			rateplan++;
-			$("#eventChargeLabel-"+rateplan+" option[text=" + ratingTokenArray[0] +"]").attr("selected","selected") ;
-			$("#ratePlanId-"+rateplan+" option[text=" + ratingTokenArray[1] +"]").attr("selected","selected") ;
+			$("#eventChargeLabel-" + rateplan + " option").filter(function() {
+				return $(this).text() == ratingTokenArray[0];
+			}).prop("selected", true);
+
+			$("#ratePlanId-" + rateplan + " option").filter(function() {
+				return $(this).text() == ratingTokenArray[1];
+			}).prop("selected", true);
 		}
 	}
 }
@@ -510,9 +516,15 @@ function setRateCutterTokens() {
       var servicesObj = ratingTokenJsonArray[chargeLabel];
       for (var service in servicesObj) {
          var RatePlanObj = servicesObj[service].RatePlan;
-         for (var i in RatePlanObj) {            
-            $("#eventChargeLabel-" + rateplan + " option[text=" + chargeLabel + "]").attr("selected", "selected");
-            $("#ratePlanId-" + rateplan + " option[text=" + RatePlanObj[i].Name + "]").attr("selected", "selected");
+         for (var i in RatePlanObj) {
+			$("#eventChargeLabel-" + rateplan + " option").filter(function() {
+				return $(this).text() == chargeLabel;
+			}).prop("selected", true);
+
+			$("#ratePlanId-" + rateplan + " option").filter(function() {
+				return $(this).text() == RatePlanObj[i].Name;
+			}).prop("selected", true);
+
             $("#priority-" + rateplan).val(RatePlanObj[i].Priority);
             rateplan++;
          }
@@ -526,7 +538,6 @@ function cloneServiceOptions(title,url)
 {
    if(OptionvalidateFields())
    {
-	  
-	   	modalPopup(title,url);
+		modalPopup(title,url,'400','400');
    }	
 }

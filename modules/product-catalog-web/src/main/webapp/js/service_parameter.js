@@ -82,6 +82,7 @@ function valueInputControlChange(thisVal){
 		$('#validationRadioGroup').css('display','none');
 		$('input[type="radio"][name="validation"]').removeAttr('checked');
 		$('#maskValidation').css('display','');
+		$('input[type="checkbox"][value="mask"]').attr('checked','true');
 		$('#displayTypeFieldSet').css('display','');
 		$('#validationFieldset').css('display','');
 		$('#defaultValueTD').css('display','');
@@ -114,7 +115,13 @@ function valueInputControlChange(thisVal){
 		$('#validationFieldset').css('display','');
 		$('#defaultValueTD').css('display','');
 	}else if(thisVal==10){
-		hideAndResetEveryThing();
+		$('#validationRadioGroup').css('display','none');
+		$('#maskValidation').css('display','none');
+		$('#maskValidationCheckbox').removeAttr('checked');
+		$('input[type=radio][name=validation]').removeAttr('checked');			
+		$('#validationFieldset').css('display','');
+		$('#displayTypeFieldSet').css('display','');
+		$('input[name=displayType][value=3]').attr('checked','checked');
 	}else{
 		hidePopupList();
 		$('#validationRadioGroup').css('display','none');
@@ -200,7 +207,7 @@ function showHideContentOnDataSourceEntityChange(){
 	if($('#dataSourceEntity').val().toLowerCase()=='ServicesTransactions'.toLowerCase()){
 		showFewThing();
 		hideServiceParameterList();
-		$('#valueInputControlDisplayType1').attr('checked', 'checked'); 
+		//$('#valueInputControlDisplayType1').attr('checked', 'checked'); 
 	}else{
 		// when ever other then servicesTransaction is selected setting value to hidden in dispaly type befpre hidding it 
 		$('#valueInputControlDisplayType4').attr('checked', 'checked');  		
@@ -226,13 +233,13 @@ function hideAndResetEveryThing()
 function hideDefaultValueAndPopupButton(){
 	$('#defaultValueTD').css('display','none');
 	$('#defaultValue').val('');
-	$('#externalSystemListPopupButtonDiv').css('display','none');
+	hideDefaultValueSearchButton();
 }
 
 function showDefaultValueAndPopupButton(){
 	$('#defaultValueTD').css('display','');
 	$('#defaultValue').val('');
-	$('#externalSystemListPopupButtonDiv').css('display','');
+	showDefaultValueSearchButton();
 }
 
 
@@ -264,45 +271,46 @@ function hideServiceParameterList(){
 	$('#serviceParameterList').val('');
 }
 function hideInventoryType(){
-	$('#inventoryTypeIndexTD').css('display','none');
-	$('#inventoryTypeIndexTD1').css('display','none');
+	$('#inventoryTypeIndexTR').css('display','none');
 }
 function showInventoryType(){
-	$('#inventoryTypeIndexTD').css('display','');
-	$('#inventoryTypeIndexTD1').css('display','');
+	$('#inventoryTypeIndexTR').css('display','');
 }
 function showPackageList(){
 	$('#packageListTD').css('display','');
-	$('#defaultListTR').css('display','none');
+	$("#externalProcessor").css("width", "71%");
+	//$('#defaultListTR').css('display','none');
+	hideDefaultValueSearchButton();
 }
 function hidePackageList(){
 	$('#packageListTD').css('display','none');
-	$('#defaultListTR').css('display','');
+	$("#externalProcessor").css("width", "");
+	//$('#defaultListTR').css('display','');
+	showDefaultValueSearchButton();
 	hidechannelList();
 }
 function showchannelList(){
-	$('#packageListTR').css('display','');
+	$('#packageListTR').removeClass('d-none').addClass('d-block');
 }
 function hidechannelList(){
-	$('#packageListTR').css('display','none');
+	$('#packageListTR').removeClass('d-block').addClass('d-none')
 }
 
 function hidePopupList(){
 	$("#inventoryTypeIndexVal").val(0);
 	$('#externalProcessor').val('');
-	$('#externalProcessor').css('display','none');
-	$('#externalSystemListPopupButtonDiv').css('display','none');
-	$("#inventoryTypeIndexTD").css('display','none');
-	$("#inventoryTypeIndexTD1").css('display','none');
+	$('#externalProcessorContainer').css('display','none');
+	$("#inventoryTypeIndexTR").css('display','none');
 	$("#inventoryTypeIndexVal").val('');
 	hidePackageList();
 
+	hideDefaultValueSearchButton();
 }
 function showPopupList(){
-	$('#externalProcessor').css('display','');
-	$('#externalSystemListPopupButtonDiv').css('display','');
+	$('#externalProcessorContainer').css('display','');
+	showDefaultValueSearchButton();
 }
-function dataSourceEntityChange(){
+function dataSourceEntityChange(){	
 	$('#serviceTransactionColumn').val('');
 	$('#storeValueIn').val('');
 	if($('#dataSourceEntity').val()!=''){
@@ -325,15 +333,13 @@ function dataSourceColumnChange(){
 				if($('#dataSourceColumn').val().indexOf('INPUTDATA')!=-1 || $('#dataSourceColumn').val().indexOf('ITEM')!=-1){
 					showFewThing();
 					if($('#externalProcessor').val()=='inventorylist'){
-						$('#inventoryTypeIndexTD').css('display','');
-						$('#inventoryTypeIndexTD1').css('display','');
+						$('#inventoryTypeIndexTR').css('display','');
 					}
 				}else{
 					hideAndResetEveryThing();
 					//set it hidden
 					$('input[name=displayType][value=4]').attr('checked','checked');
-					$('#inventoryTypeIndexTD').css('display','none');
-					$('#inventoryTypeIndexTD1').css('display','none');
+					$('#inventoryTypeIndexTR').css('display','none');
 					$('#inventoryTypeIndexVal').val('');
 				}
 			}
@@ -351,10 +357,10 @@ function setValuesInUpdate(serviceParametersEntity){
 	
 	if(serviceParametersEntity && serviceParametersEntity!='null'){
 		if('OVERRIDE'==mode){
-			$('input[name=_services_WAR_productcatalog5231_serviceParameterIndex]').val(0);
+			$('input[name=_services_WAR_productcatalog_serviceParameterIndex]').val(0);
 		}
-		$('input[name=_services_WAR_productcatalog5231_serviceIndex]').val($('#serviceIndex').val());
-		$('input[name=_services_WAR_productcatalog5231_serviceOptionIndex]').val($('#serviceOptionIndex').val());
+		$('input[name=_services_WAR_productcatalog_serviceIndex]').val($('#serviceIndex').val());
+		$('input[name=_services_WAR_productcatalog_serviceOptionIndex]').val($('#serviceOptionIndex').val());
 		
 		var jsonObject=$.parseJSON(serviceParametersEntity);
 		var storeValueIn=jsonObject.StoreValueIn.split('.');
@@ -447,17 +453,16 @@ function dataSourceColumnChangeWhileLoadingUPdate(){
 				if($('#dataSourceColumn').val().indexOf('INPUTDATA')!=-1 || $('#dataSourceColumn').val().indexOf('ITEM')!=-1){
 					showFewThing();
 					if($('#externalProcessor').val()=='inventorylist'){
-						$('#inventoryTypeIndexTD').css('display','');
-						$('#inventoryTypeIndexTD1').css('display','');
+						$('#inventoryTypeIndexTR').css('display','');
 					}
 					else if($('#externalProcessor').val()=='PackageList'){
 						$('#packageListTD').css('display','');
-						$('#packageListTR').css('display','');
+						$("#externalProcessor").css("width", "71%");
+						$('#packageListTR').removeClass('d-none').addClass('d-block');
 					}
 				}else{
 					hideAndResetEveryThing();
-					$('#inventoryTypeIndexTD').css('display','none');
-					$('#inventoryTypeIndexTD1').css('display','none');
+					$('#inventoryTypeIndexTR').css('display','none');
 					$('#inventoryTypeIndexVal').val('');
 					$('#packageName').val('');
 				}
@@ -470,4 +475,16 @@ function dataSourceColumnChangeWhileLoadingUPdate(){
 		$('#storeValueIn').val('');
 	}
 	selectDefaultDisplayTypeAndValidation();
+}
+
+function showDefaultValueSearchButton()
+{
+	$("#defaultValue").css("width", "80%");
+	$('#externalSystemListPopupButtonDiv').css('display','');
+}
+
+function hideDefaultValueSearchButton()
+{
+	$("#defaultValue").css("width", "");
+	$('#externalSystemListPopupButtonDiv').css('display','none');
 }

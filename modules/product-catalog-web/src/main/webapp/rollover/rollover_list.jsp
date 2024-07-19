@@ -1,26 +1,14 @@
-
-
 <jsp:directive.include file="../init.jsp" />
-
-
-
-
-
-
-
-
-<jsp:include page="../js/banktypes.js.jsp"></jsp:include>
-
 <%
-	actionURL.setParameter("mvcPath", "/ase/rollover_action");
-	renderURL.setParameter("mvcPath", "/ase/rollover_action");
+	actionURL.setParameter("mvcPath", "/rollover/rollover_form.jsp");
+	renderURL.setParameter("mvcPath", "/rollover/rollover_edit.jsp");
 	renderURL.setParameter("recId", "replaceRecId");
 	renderURL.setParameter("CMD", "edit");
 	
 	Map<String, String> bankMap = ConfUtil.getInstance().getKeyValues("[BankCategory]", "admin.conf");
-	Map<String, String> bankCategoryMap = new HashMap<String, String>();
-	Set<String> bankCategoryKeySet = bankMap.keySet();
-	Iterator<String> setIterator = bankCategoryKeySet.iterator();
+	bankCategoryMap = new HashMap<String, String>();
+	bankCategoryKeySet = bankMap.keySet();
+	setIterator = bankCategoryKeySet.iterator();
 	while(setIterator.hasNext()) 
 	{
 	    String key = setIterator.next();
@@ -61,27 +49,28 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableRolloverPolicy" 
 		datatableColumns="
+				checkbox,
 				table.rolloverpolicies.rolloverpolicyindex,
 				table.rolloverpolicies.rolloverpolicyname,
 				table.rolloverpolicies.description,
-				table.rolloverpolicies.bankcategory,
-				checkbox" 
+				table.rolloverpolicies.bankcategory" 
 		searchColumns="
 				table.rolloverpolicies.rolloverpolicyname,
 				table.rolloverpolicies.bankcategory"
 		queryId="rolloverpolicies.list" 
 		entityClass="<%=RolloverPolicies.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-		hidddenColumnsIndex="0"
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+		sAjaxSource="<%=cleanResourceURL.toString() %>"
+		addMvcPath="/rollover/rollover_form.jsp"
+		hiddenColumnsIndex="1"
+		deleteKeyColumnIndex="1"
 		deleteVisible="true" 
 		addVisible="true"
 		languageKeyPrefix="ROLLOVERPOLICIES"
-		showUpdateLink="true" 
+		showUpdateLink="false" 
 		addUpdateWithPopup="false"
 		deleteCMD="deleteRolloverPolicies"
-		aaSorting="[[ 1, 'asc' ]]" 		>  
+		aaSorting="[[ 2, 'asc' ]]">  
 		
 		<searchColumnCriterias columnName="table.rolloverpolicies.bankcategory">        
 		</searchColumnCriterias>
@@ -90,13 +79,13 @@
 			<%=SearchCriteriasHelper.getCriteriaByMap(bankCategoryMap, true) %>
 		</searchColumnValues>
 		
-		<fnrender columnIndex="1"> 
-		    var url = returnRenderURL(row[0]);
-			return '<a href="'+ url +'">' + row[1] +'<a>';
+		<fnrender columnIndex="2"> 
+		    var url = returnRenderURL(row['rolloverpolicyindex']);
+			return '<a href="'+ url +'">' + row['rolloverpolicyname'] +'<a>';
  		</fnrender>
 		
-		<fnrender columnIndex="3"> 
-		   return getBankCatWithDataType(row[3]);
+		<fnrender columnIndex="4"> 
+		   return getBankCatWithDataType(row['bankcategory']);
 		</fnrender>
 		
 </alepo-datatable:datatable> 

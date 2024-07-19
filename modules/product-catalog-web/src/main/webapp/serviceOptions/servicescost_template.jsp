@@ -8,20 +8,19 @@
 	
 %>
 
-	<div style="background-color:#EFEFEF">
+	<div>
 		</br>
 		<% if(columns!=null){ %>
-			<b style="text-align:center"> Table MetaData </b></br>
-				
-			<table class="display" id="referenceTable alepo-table" >
+			<b style="text-align:center"> <%= referencetable %></b>
+			<table class="display w-100" id="referenceTable alepo-table" >
 				<thead>
-					<tr class="portlet-section-header results-header">		
-						<th><liferay-ui:message key="ContentLabel" /><br></th>
-						<th><liferay-ui:message key="Category" /><br></th>
-						<th><liferay-ui:message key="PCITEM_DESCRIPTION" /><br></th>
-						<th><liferay-ui:message key="Rate" /><br></th>
-						<th><liferay-ui:message key="Rate2" /><br></th>
-						<th><liferay-ui:message key="Rate3" /><br></th>
+					<tr class="portlet-section-header results-header">
+						<th class="pr-2"><liferay-ui:message key="ContentLabel" /></th>
+						<th><liferay-ui:message key="Category" /></th>
+						<th class="pr-2"><liferay-ui:message key="PCITEM_DESCRIPTION" /></th>
+						<th><liferay-ui:message key="Rate1" /></th>
+						<th><liferay-ui:message key="Rate2" /></th>
+						<th><liferay-ui:message key="Rate3" /></th>
 					<tr>
 				</thead>
 				<tbody>				
@@ -43,7 +42,7 @@
 				</tbody>
 			</table>
 			</br>
-			<div style="background-color:yellow">
+			<div class="spanMessage mt-6">
 				
 				<b>	Note </b> : 
 				<span>Use any of above column name as reference column.</span> </br>
@@ -59,4 +58,16 @@
 			<span class="response portlet-msg-error"> Data Not Present </span>
 		<% } %>	
 	
-	<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this)" />
+		<button type="button" class="cancel-button float-right" onclick="Liferay.Popup.close(this)">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+		</button>
+	<style>
+	.odd td
+	{
+	 padding-left:5px !important;
+	}
+	.spanMessage
+	{
+	 background-color:yellow;
+	}
+	</style>

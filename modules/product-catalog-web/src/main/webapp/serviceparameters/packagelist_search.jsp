@@ -1,15 +1,16 @@
-
+	
 
 <%@ include file="../init.jsp" %>
 
 <style type="text/css">
 select {
  max-width: 100px;
+ min-width: 90px !important;
+ border-bottom-right-radius: 0px !important;
 }
 input[type=text] {
      width: 90px;
 }
-
 </style>
 
 <%
@@ -38,55 +39,81 @@ input[type=text] {
 	}
 </script>
 
-
-        <form id="searchPCPackage">
-	<div class="taglib-search-iterator row px-4">
-		<div class="col-md-6 pb-2">
-			<div class="row">
-				<div>
-					<label><liferay-ui:message key="Name" /></label><br/>
-							<select  style="width:80px;" id="packageNameCheck">
-									<option value="eq">Is</option>
-							</select>
-					<input class="search" type="text" size="20" name="name" searchCondition="packageNameCheck">
-				</div>
-			</div>
-			<div class="row">
-				<div>
-					<label><liferay-ui:message key="ITEM_TAGS" /></label><br/>
-					<select name="packageTagsCheck" id="packageTagsCheck" multiple="multiple" class="">
-						<option value = "">None</option>
-						<%
-							for(String elem : configuredTags){
-						%>
-						<option value = "<%=elem%>"><%=elem%></option>
-						<%
-							}
-						%>
-					</select>
-					<input class="search" type="hidden" size="20" name="tags" id="tags" searchCondition="packageTagsCheck">
-				</div>
-			</div>
-		</div>
-		<div class="col-md-6 pb-2">
-			<div class="row">
-				<div>
-					<label><liferay-ui:message key="OFFER_CATEGORY" /></label><br/>
-							<select  style="width:80px;" id="packageCategoryCheck">
-									<option value="eq">Is</option>
-							</select>
-					<input class="search" type="text" size="20" name="category" searchCondition="packageCategoryCheck">
-				</div>
-			</div>
-		</div>
-		<div class="col-md-6 pb-2">
-			<div class="row">
-				<input class="search-button" TYPE="button"	value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="addTags(); doSearch();"/>
-				<input class="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('searchPCPackage');listAllPackages();resetClicked();"/>
-			</div>
-		</div>
-	</div>
-	<br/>
-	<hr>
-	<br/>
+<form id="searchPCPackage" class="searchForm">
+   <div class="accordion" id="alepo-search-accordion-PCPackage-Acc-searchtab">
+      <div class="card">
+         <div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color collapsed" data-toggle="collapse"
+            data-target="#collapse-PCPackage-Acc-searchtab" aria-expanded="false">
+            <a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse-PCPackage-Acc-searchtab"
+               aria-expanded="false">
+               <liferay-ui:message key="SEARCH" />
+            </a>
+         </div>
+         <div id="collapse-PCPackage-Acc-searchtab" class="collapse" data-parent="#alepo-search-accordion-PCPackage-Acc-searchtab"
+            style="">
+            <div class="card-body">
+               <alepo-core:div class="taglib-search-iterator">
+                  <alepo-core:div class="row px-4">
+                     <alepo-core:div class="col-md-4 pb-2">
+                        <label>
+                           <liferay-ui:message key="Name" />
+                        </label>
+                        <br />
+                        <div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
+                           <div class="input-group-prepend">
+                              <select id="packageNameCheck" style="border-top-right-radius:0px">
+                                 <option value="eq">Is</option>
+                              </select>
+                           </div>
+                           <input class="search" type="text" size="20" name="name" searchCondition="packageNameCheck">
+                        </div>
+                     </alepo-core:div>
+                     <alepo-core:div class="col-md-4 pb-2">
+                        <label>
+                           <liferay-ui:message key="ITEM_TAGS" />
+                        </label>
+                        <br />
+                        <div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
+                           <select name="packageTagsCheck" id="packageTagsCheck" multiple="multiple" class="">
+                              <option value = "">None</option>
+                              <%
+                                 for(String elem : configuredTags){
+                                 %>
+                              <option value = "<%=elem%>"><%=elem%></option>
+                              <%
+                                 }
+                                 %>
+                           </select>
+                           <input class="search" type="hidden" size="20" name="tags" id="tags" searchCondition="packageTagsCheck">
+                        </div>
+                     </alepo-core:div>
+                     <alepo-core:div class="col-md-4 pb-2">
+                        <label>
+                           <liferay-ui:message key="OFFER_CATEGORY" />
+                        </label>
+                        <br />
+                        <div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
+                           <div class="input-group-prepend">
+                              <select id="packageCategoryCheck" style="border-top-right-radius: 0px">
+                                 <option value="eq">Is</option>
+                              </select>
+                           </div>
+                           <input class="search" type="text" size="20" name="category" searchCondition="packageCategoryCheck">
+                        </div>
+                     </alepo-core:div>
+                  </alepo-core:div>
+               </alepo-core:div>
+               <alepo-core:div class="alepo-card-footer">
+                  <br />
+                  <button class="search-button" type="button" onclick="addTags(); doSearch();">
+                     <i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/>
+                 </button>
+                 <button class="reset-button" type="button" onclick="resetForm('searchPCPackage');listAllPackages();resetClicked();oPcPackageTable.fnClearTable();">
+                     <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key='RESET'/>
+                 </button>
+               </alepo-core:div>
+            </div>
+         </div>
+      </div>
+   </div>
 </form>

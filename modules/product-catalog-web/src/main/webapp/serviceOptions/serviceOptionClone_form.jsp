@@ -35,6 +35,7 @@ function onSuccessExecute(data)
 	<input type="hidden" name="<portlet:namespace/>serviceOptionIndex" id="serviceOptionIndex" value="<%=request.getParameter("serviceOptionIndex") %>" />
 		<div class="taglib-search-iterator row px-4" >
 			<alepo-core:div valign="top" dependson="serviceName" class="col-md-6 pb-2">
+					<br>
 					    <alepo-core:div class="text row">
 							<label><alepo-core:message key="SERVICES_SERVICEOPTIONNAME" dependson="serviceOptionName"/></label>
 						</alepo-core:div>
@@ -44,12 +45,9 @@ function onSuccessExecute(data)
 			</alepo-core:div>
 		</div>
 	<br/>
-	<br/>
-	<br/>
-	<br/>
     <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-		<alepo-core:submit class="save-button" languageKey="SAVE"  dependson="save" />
-		<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Liferay.Popup.close(this);"/>
+		<alepo-core:submit class="save-button" languageKey="SAVE"  dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"  />
+		<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Liferay.Popup.close(this);"/>
 	</alepo-core:div>
 	 </form>
 </fieldset>

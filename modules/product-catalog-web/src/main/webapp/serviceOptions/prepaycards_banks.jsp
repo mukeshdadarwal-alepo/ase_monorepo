@@ -10,12 +10,10 @@
 
 
 <%@include file="../init.jsp"%>
-<jsp:include page="../js/banktypes.js.jsp"></jsp:include>
 
 
 
 <%
-	List<Object> bankTypeList = null;
 	List<ServiceAllowance> serviceOptionBanks=null;
 	int rowcountvalue=0;
 	List<String> serviceOpionBank=new ArrayList<String>();
@@ -80,11 +78,17 @@
 	request.setAttribute("categoryRolloverPolicyMap", categoryRolloverPolicyMap);
  
 %>
+
+<style>
+		.crudform input[type=checkbox] {
+		margin-left: 20px !important;
+		}
+</style>
+
 <script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
 
 <script type="text/javascript">
 
-	const bankTypeForCategory = [];
 	
 	function onChangeBankType(selectedClass, creditBank, creditLimitBank, bankValidity, rollOverRule, rolloverPolicy) 
 	{
@@ -432,17 +436,18 @@
 	
 	function addNewRow(){
 		if(<%=querysList.size()%> == 0){
-		var currentRow=$("#tableBankOperations tr").length;		
-		var rowTemplate = "<tr>"
-							+"<td><select id='bankType"+currentRow+"' onchange=onChangeBankType('bankType"+currentRow+"','creditBank"+currentRow+"','creditLimitBank"+currentRow+"','bankValidity"+currentRow+"','rollOverRule"+currentRow+"','rolloverpoliciesindex"+currentRow+"'); class='bankType"+currentRow+" noRepeatValue' style='width: 150px;'><option value='0' selected='selected'></option>"+"<% BankTypes bankTypesObj1 = null;for(Object obj : bankTypeList) { String bankName = "";bankTypesObj1 = (BankTypes)obj;if(bankTypesObj1.getIsExternalBank() == 1) {bankName = bankTypesObj1.getBankName() + " (External)";} else {bankName = bankTypesObj1.getBankName();}%><option value='"+"<%=bankTypesObj1.getBankTypeIndex() %>'><%=bankName %></option>"+"<% 	} %></select></td>"
+		var currentRow=$("#tableBankOperations tr.bankRow").length;
+		currentRow=currentRow+1;		
+		var rowTemplate = "<tr class='bankRow'>"
+							+"<td><select id='bankType"+currentRow+"' onchange=onChangeBankType('bankType"+currentRow+"','creditBank"+currentRow+"','creditLimitBank"+currentRow+"','bankValidity"+currentRow+"','rollOverRule"+currentRow+"','rolloverpoliciesindex"+currentRow+"'); class='form-control bankType"+currentRow+" noRepeatValue' style='width: 150px;'><option value='0' selected='selected'></option>"+"<% BankTypes bankTypesObj1 = null;for(Object obj : bankTypeList) { String bankName = "";bankTypesObj1 = (BankTypes)obj;if(bankTypesObj1.getIsExternalBank() == 1) {bankName = bankTypesObj1.getBankName() + " (External)";} else {bankName = bankTypesObj1.getBankName();}%><option value='"+"<%=bankTypesObj1.getBankTypeIndex() %>'><%=bankName %></option>"+"<% 	} %></select></td>"
 							+"<td align='center'><input type='checkbox' name='creditBank"+currentRow+"' onclick=chkUnlimited('creditBank"+currentRow+"','creditLimitBank"+currentRow+"','rollOverRule"+currentRow+"'); class='creditBank"+currentRow+"' /></td>"
-							+"<td><input type='text' size='5' style='width: 100px;' class='numberandcolon'  id='creditBank"+currentRow+"' name='creditBank"+currentRow+"'/></td>"
-							+"<td id='creditLimitBankTd"+currentRow+"'><input type='text' size='5'  style='width: 100px;'class='numberandcolon' maxchars='15' id='creditLimitBank"+currentRow+"' name='creditLimitBank"+currentRow+"'/></td>"
-							+"<td><input type='text' size='5' style='width: 100px;' class='numberandcolon' maxchars='10' id='bankValidity"+currentRow+"' name='bankValidity"+currentRow+"'/></td>"
-							+"<td><input type='hidden' style='width: 100px;' size='10' class='numberStringandcolon' maxchars='250'  id='rollOverRule"+currentRow+"' name='rollOverRule"+currentRow+"' value='0'/><select style='width: 107px;' id='rolloverpoliciesindex"+currentRow+"' name='rolloverpoliciesindex"+currentRow+"'><option value='0'>--NONE--</option></select> </td>"
-							+"<td><input type='hidden' name='bank"+currentRow+"' class='bank"+currentRow+"'id='bank"+currentRow+"'/></td>"
-							+"<td><img src='/wintersky-theme/images/ase/plus.png' onclick='addNewRow()'></td>"
-							+"<td><img src='/wintersky-theme/images/ase/minus.png' onclick='deleteNewRow(this)'></td>"
+							+"<td><input type='text' size='5' style='width: 80px;' class='numberandcolon form-control'  id='creditBank"+currentRow+"' name='creditBank"+currentRow+"'/></td>"
+							+"<td id='creditLimitBankTd"+currentRow+"'><input type='text' size='5'  style='width: 80px;'class='form-control numberandcolon' maxchars='15' id='creditLimitBank"+currentRow+"' name='creditLimitBank"+currentRow+"'/></td>"
+							+"<td><input type='text' size='5' style='width: 94px;' class='form-control numberandcolon' maxchars='10' id='bankValidity"+currentRow+"' name='bankValidity"+currentRow+"'/></td>"
+							+"<td><input type='hidden' style='width: 80px;' size='10' class='numberStringandcolon' maxchars='250'  id='rollOverRule"+currentRow+"' name='rollOverRule"+currentRow+"' value='0'/><select class='form-control' style='width: 120px;' id='rolloverpoliciesindex"+currentRow+"' name='rolloverpoliciesindex"+currentRow+"'><option value='0'>--NONE--</option></select> </td>"
+							+"<td><input type='hidden' name='bank"+currentRow+"' class='bank"+currentRow+"'id='bank"+currentRow+"'/></td></tr>"
+							+"<tr><td colspan='6' style='text-align: right;'><i class='fa-solid fa-circle-plus' onclick='addNewRow()'>"
+							+"</i>&nbsp<i class='fa-solid fa-circle-minus' onclick='deleteNewRow(this);'></i></td>"
 							+"</tr>";
 							
 							
@@ -457,11 +462,12 @@
 		currentRow++;			
 		}
 			
-	function deleteNewRow(row){
-			var currentRows=$("#tableBankOperations tr").length;			
-			if((currentRows-1 > <%=rowcountvalue%>) || <%=querysList.size()%>==0){
+		function deleteNewRow(row){
+			var currentRows=$("#tableBankOperations tr.bankRow").length;			
+			if((currentRows > <%=rowcountvalue%>) || <%=querysList.size()%>==0){
 			var d = row.parentNode.parentNode.rowIndex;
 			document.getElementById('tableBankOperations').deleteRow(d);
+			document.getElementById('tableBankOperations').deleteRow(d-1);
 		
 		}
 	}
@@ -473,8 +479,7 @@
   
 </script>
 <fieldset class="ui-accordion-header" style="padding-bottom: 5px">
-	<legend>
-		<liferay-ui:message key="SERVICE_ALLOWANCES" /></legend>
+	<legend><label><liferay-ui:message key="SERVICE_ALLOWANCES" /></label></legend>
 	<table id="tableBankOperations" width="80%">
 		<tr>
 			<td style="font-weight: bold">
@@ -491,14 +496,14 @@
 			<td id="creditLimitBankColumn" style="font-weight: bold; white-space: normal">
 				<liferay-ui:message key="BANK_CREDIT_LIMIT" />
 			</td>
-			<td style="font-weight: bold; width: 100px; white-space: normal">
+			<td style="font-weight: bold; width: 80px; white-space: normal">
 				<liferay-ui:message key="BANK_VALIDITY" />
 			</td >
-			<td style="font-weight: bold; width: 100px; white-space: normal">
+			<td style="font-weight: bold; width: 80px; white-space: normal">
 				<liferay-ui:message key="ROLLOVER_POLICY" />
 			</td >
 		</tr>
-		<tr>
+		<tr class="bankRow">
 			<td>
 				<select id="bankType1"	onchange="onChangeBankType('bankType1', 'creditBank1', 'creditLimitBank1', 'bankValidity1', 'rollOverRule1', 'rolloverpoliciesindex1');"
 					class="bankType1 noRepeatValue" style="width: 150px;">
@@ -522,17 +527,17 @@
 				<input type="checkbox" name="creditBank1" onclick="chkUnlimited('creditBank1','creditLimitBank1','rollOverRule1');" class="creditBank1"/>
 			</td>
 			<td>
-				<input type="text" style="width: 100px;" class="numberandcolon"   size="5" id="creditBank1" name="creditBank1"/>
+				<input type="text" style="width: 80px;" class="numberandcolon"   size="5" id="creditBank1" name="creditBank1"/>
 			</td>
 			<td id="creditLimitBankTd1">
-				<input type="text" style="width: 100px;" size="5" class="numberandcolon" maxchars="15" id="creditLimitBank1" name="creditLimitBank1"/>
+				<input type="text" style="width: 80px;" size="5" class="numberandcolon" maxchars="15" id="creditLimitBank1" name="creditLimitBank1"/>
 			</td>
 			<td>
-				<input type="text" style="width: 100px;" size="5" class="numberandcolon" maxchars="10" id="bankValidity1" name="bankValidity1"/>
+				<input type="text" style="width: 94px;" size="5" class="numberandcolon" maxchars="10" id="bankValidity1" name="bankValidity1"/>
 			</td>
 			<td>
-				<input type="hidden" style="width: 100px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule1" name="rollOverRule1" value="0"/>
-				<select style="width: 107px;" id="rolloverpoliciesindex1" name="rolloverpoliciesindex1">
+				<input type="hidden" style="width: 80px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule1" name="rollOverRule1" value="0"/>
+				<select style="width: 120px;" id="rolloverpoliciesindex1" name="rolloverpoliciesindex1">
 					<option value="0">--NONE--</option>
 				</select> 
 			</td>
@@ -541,7 +546,7 @@
 					id="bank1" value="<%=serviceOpionBank.size() >=1 ? serviceOpionBank.get(0) :""%>" />
 			</td>
 		</tr>
-		<tr>
+		<tr class="bankRow">
 			<td>
 				<select id="bankType2" onchange="onChangeBankType('bankType2', 'creditBank2', 'creditLimitBank2', 'bankValidity2', 'rollOverRule2', 'rolloverpoliciesindex2');"
 					class="bankType2 noRepeatValue" style="width: 150px;">
@@ -565,17 +570,17 @@
 					onclick="chkUnlimited('creditBank2','creditLimitBank2','rollOverRule2')"  class="creditBank2" />
 			</td>
 			<td>
-				<input type="text" style="width: 100px;" size="5" class="numberandcolon"  id="creditBank2"  name="creditBank2"/>
+				<input type="text" style="width: 80px;" size="5" class="numberandcolon"  id="creditBank2"  name="creditBank2"/>
 			</td>
 			<td id="creditLimitBankTd2">
-				<input type="text" style="width: 100px;" size="5" class="numberandcolon" maxchars="15" id="creditLimitBank2" name="creditBank2"/>
+				<input type="text" style="width: 80px;" size="5" class="numberandcolon" maxchars="15" id="creditLimitBank2" name="creditBank2"/>
 			</td>
 			<td>
-				<input type="text" style="width: 100px;" size="5" class="numberandcolon" maxchars="10" id="bankValidity2" name="bankValidity2"/>
+				<input type="text" style="width: 94px;" size="5" class="numberandcolon" maxchars="10" id="bankValidity2" name="bankValidity2"/>
 			</td>
 			<td>
-				<input type="hidden" style="width: 100px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule2" name="rollOverRule2" value="0"/>
-				<select style="width: 107px;" id="rolloverpoliciesindex2" name="rolloverpoliciesindex2">
+				<input type="hidden" style="width: 80px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule2" name="rollOverRule2" value="0"/>
+				<select style="width: 120px;" id="rolloverpoliciesindex2" name="rolloverpoliciesindex2">
 					<option value="0">--NONE--</option>
 				</select> 
 			</td>
@@ -584,7 +589,7 @@
 					id="bank2" value="<%=serviceOpionBank.size() >=2 ? serviceOpionBank.get(1) :""%>" /> 
 			</td>
 		</tr>
-		<tr>
+		<tr class="bankRow">
 			<td>
 				<select id="bankType3" onchange="onChangeBankType('bankType3', 'creditBank3', 'creditLimitBank3', 'bankValidity3', 'rollOverRule3','rolloverpoliciesindex3');"
 					class="bankType3 noRepeatValue" style="width: 150px;">
@@ -608,17 +613,17 @@
 					onclick="chkUnlimited('creditBank3','creditLimitBank3','rollOverRule3')"  class="creditBank3"  />
 			</td>
 			<td>
-				<input type="text" style="width: 100px;" size="5" class="numberandcolon"  id="creditBank3" name="creditBank3" />
+				<input type="text" style="width: 80px;" size="5" class="numberandcolon"  id="creditBank3" name="creditBank3" />
 			</td>
 			<td id="creditLimitBankTd3">
-				<input type="text" style="width: 100px;" size="5" class="numberandcolon" maxchars="15" id="creditLimitBank3" name="creditLimitBank3" />
+				<input type="text" style="width: 80px;" size="5" class="numberandcolon" maxchars="15" id="creditLimitBank3" name="creditLimitBank3" />
 			</td>
 			<td>
-				<input type="text" style="width: 100px;" size="5" class="numberandcolon" maxchars="10" id="bankValidity3" name="bankValidity3"/>
+				<input type="text" style="width: 94px;" size="5" class="numberandcolon" maxchars="10" id="bankValidity3" name="bankValidity3"/>
 			</td>
 			<td>
-				<input type="hidden" style="width: 100px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule3" name="rollOverRule3" value="0"/>
-				<select style="width: 107px;" id="rolloverpoliciesindex3" name="rolloverpoliciesindex3">
+				<input type="hidden" style="width: 80px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule3" name="rollOverRule3" value="0"/>
+				<select style="width: 120px;" id="rolloverpoliciesindex3" name="rolloverpoliciesindex3">
 					<option value="0">--NONE--</option>
 				</select> 
 			</td>
@@ -627,7 +632,7 @@
 					id="bank3" value="<%=serviceOpionBank.size()>=3 ? serviceOpionBank.get(2) :""%>" /> 
 			</td>
 		</tr>
-		<tr>
+		<tr class="bankRow">
 			<td>
 				<select id="bankType4" onchange="onChangeBankType('bankType4', 'creditBank4', 'creditLimitBank4', 'bankValidity4', 'rollOverRule4','rolloverpoliciesindex4');"
 					class="bankType4 noRepeatValue" style="width: 150px;">
@@ -651,17 +656,17 @@
 					onclick="chkUnlimited('creditBank4','creditLimitBank4','rollOverRule4')" class="creditBank4" />
 			</td>
 			<td>
-				<input type="text" style="width: 100px;" size="5" class="numberandcolon"  id="creditBank4"  name="creditBank4"/>
+				<input type="text" style="width: 80px;" size="5" class="numberandcolon"  id="creditBank4"  name="creditBank4"/>
 			</td>
 			<td id="creditLimitBankTd4">
-				<input type="text" style="width: 100px;" size="5" class="numberandcolon" maxchars="15" id="creditLimitBank4" name="creditLimitBank4" />
+				<input type="text" style="width: 80px;" size="5" class="numberandcolon" maxchars="15" id="creditLimitBank4" name="creditLimitBank4" />
 			</td>
 			<td>
-				<input type="text" style="width: 100px;" size="5" class="numberandcolon" maxchars="10" id="bankValidity4" name="bankValidity4"/>
+				<input type="text" style="width: 94px;" size="5" class="numberandcolon" maxchars="10" id="bankValidity4" name="bankValidity4"/>
 			</td>
 			<td>
-				<input type="hidden" style="width: 100px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule4" name="rollOverRule4" value="0"/>
-				<select style="width: 107px;" id="rolloverpoliciesindex4" name="rolloverpoliciesindex4">
+				<input type="hidden" style="width: 80px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule4" name="rollOverRule4" value="0"/>
+				<select style="width: 120px;" id="rolloverpoliciesindex4" name="rolloverpoliciesindex4">
 					<option value="0">--NONE--</option>
 				</select> 
 			</td>
@@ -670,7 +675,7 @@
 					id="bank4" value="<%=serviceOpionBank.size() >= 4 ? serviceOpionBank.get(3) :""%>" />
 			</td>
 		</tr>
-	 <tr>
+	 <tr class="bankRow">
 			<td>
 				<select id="bankType5" onchange="onChangeBankType('bankType5', 'creditBank5', 'creditLimitBank5', 'bankValidity5', 'rollOverRule5','rolloverpoliciesindex5');"
 					class="bankType5 noRepeatValue" style="width: 150px;">
@@ -693,17 +698,17 @@
 				<input type="checkbox" name="creditBank5" onclick="chkUnlimited('creditBank5','creditLimitBank5','rollOverRule5')" class="creditBank5" />
 			</td>
 			<td>
-				<input type="text" size="5" style="width: 100px;" class="numberandcolon"  id="creditBank5" name="creditBank5" />
+				<input type="text" size="5" style="width: 80px;" class="numberandcolon"  id="creditBank5" name="creditBank5" />
 			</td>
 			<td id="creditLimitBankTd5">
-				<input type="text" size="5" style="width: 100px;" class="numberandcolon" maxchars="15" id="creditLimitBank5"  name="creditLimitBank5"/>
+				<input type="text" size="5" style="width: 80px;" class="numberandcolon" maxchars="15" id="creditLimitBank5"  name="creditLimitBank5"/>
 			</td>
 			<td>
-				<input type="text" size="5" style="width: 100px;" class="numberandcolon" maxchars="10" id="bankValidity5" name="bankValidity5"/>
+				<input type="text" size="5" style="width: 94px;" class="numberandcolon" maxchars="10" id="bankValidity5" name="bankValidity5"/>
 			</td>	
 			<td>
-				<input type="hidden" style="width: 100px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule5" name="rollOverRule5" value="0"/>
-				<select style="width: 107px;" id="rolloverpoliciesindex5" name="rolloverpoliciesindex5">
+				<input type="hidden" style="width: 80px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule5" name="rollOverRule5" value="0"/>
+				<select style="width: 120px;" id="rolloverpoliciesindex5" name="rolloverpoliciesindex5">
 					<option value="0">--NONE--</option>
 				</select> 
 			</td>
@@ -712,7 +717,7 @@
 					id="bank5" value="<%=serviceOpionBank.size() >= 5 ? serviceOpionBank.get(4) :""%>" />
 			</td>	
 		</tr>
-		 <tr>
+		 <tr class="bankRow">
 			<td>
 				<select id="bankType6" onchange="onChangeBankType('bankType6', 'creditBank6', 'creditLimitBank6', 'bankValidity6','rollOverRule6','rolloverpoliciesindex6');"
 					class="bankType6 noRepeatValue" style="width: 150px;">
@@ -735,17 +740,17 @@
 				<input type="checkbox" name="creditBank6" onclick="chkUnlimited('creditBank6','creditLimitBank6', 'rollOverRule6')" class="creditBank6" />
 			</td>
 			<td>
-				<input type="text" size="5" style="width: 100px;" class="numberandcolon"  id="creditBank6" name="creditBank6"/>
+				<input type="text" size="5" style="width: 80px;" class="numberandcolon"  id="creditBank6" name="creditBank6"/>
 			</td>
 			<td id="creditLimitBankTd6">
-				<input type="text" size="5"  style="width: 100px;"class="numberandcolon" maxchars="15" id="creditLimitBank6" name="creditLimitBank6"/>
+				<input type="text" size="5"  style="width: 80px;"class="numberandcolon" maxchars="15" id="creditLimitBank6" name="creditLimitBank6"/>
 			</td>
 			<td>
-				<input type="text" size="5" style="width: 100px;" class="numberandcolon" maxchars="10" id="bankValidity6" name="bankValidity6"/>
+				<input type="text" size="5" style="width: 94px;" class="numberandcolon" maxchars="10" id="bankValidity6" name="bankValidity6"/>
 			</td>
 			<td>
-				<input type="hidden" style="width: 100px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule6" name="rollOverRule6" value="0"/>
-				<select style="width: 107px;" id="rolloverpoliciesindex6" name="rolloverpoliciesindex6">
+				<input type="hidden" style="width: 80px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule6" name="rollOverRule6" value="0"/>
+				<select style="width: 120px;" id="rolloverpoliciesindex6" name="rolloverpoliciesindex6">
 					<option value="0">--NONE--</option>
 				</select> 
 			</td>
@@ -753,14 +758,15 @@
 				 <input type="hidden" name="bank6" class="bank6"
 					id="bank6" value="<%=serviceOpionBank.size() >= 6 ? serviceOpionBank.get(5) :""%>" />
 			</td>
-			<td>
-			<img src="/wintersky-theme/images/ase/plus.png" onclick="addNewRow()"></td>
-			<td>
-			<img src="/wintersky-theme/images/ase/minus.png" onclick="can_not_deleteNewRow();">
-			</td>
+		</tr>
+		<tr>	
+				<td colspan="6" style="text-align: right;">
+					<i class="fa-solid fa-circle-plus" onclick="addNewRow()"></i>
+					<i class="fa-solid fa-circle-minus" onclick="can_not_deleteNewRow(this);"></i>
+				</td>
 		</tr>	
 <% for(int i=7;i<=rowcountvalue;i++){
-	%>	 <tr>
+	%>	 <tr class="bankRow">
 			<td>
 				<select id="bankType<%=i%>" onchange="onChangeBankType('bankType<%=i%>', 'creditBank<%=i%>', 'creditLimitBank<%=i%>', 'bankValidity<%=i%>','rollOverRule<%=i%>','rolloverpoliciesindex<%=i%>');"
 					class="bankType<%=i%> noRepeatValue" style="width: 150px;">
@@ -783,17 +789,17 @@
 				<input type="checkbox" name="creditBank<%=i%>" onclick="chkUnlimited('creditBank<%=i%>','creditLimitBank<%=i%>', 'rollOverRule<%=i%>')" class="creditBank<%=i%>" />
 			</td>
 			<td>
-				<input type="text" size="5" style="width: 100px;" class="numberandcolon"  id="creditBank<%=i%>" name="creditBank<%=i%>"/>
+				<input type="text" size="5" style="width: 80px;" class="numberandcolon"  id="creditBank<%=i%>" name="creditBank<%=i%>"/>
 			</td>
 			<td id="creditLimitBankTd<%=i%>">
-				<input type="text" size="5"  style="width: 100px;"class="numberandcolon" maxchars="15" id="creditLimitBank<%=i%>" name="creditLimitBank<%=i%>"/>
+				<input type="text" size="5"  style="width: 80px;"class="numberandcolon" maxchars="15" id="creditLimitBank<%=i%>" name="creditLimitBank<%=i%>"/>
 			</td>
 			<td>
-				<input type="text" size="5" style="width: 100px;" class="numberandcolon" maxchars="10" id="bankValidity<%=i%>" name="bankValidity<%=i%>"/>
+				<input type="text" size="5" style="width: 94px;" class="numberandcolon" maxchars="10" id="bankValidity<%=i%>" name="bankValidity<%=i%>"/>
 			</td>
 			<td>
-				<input type="hidden" style="width: 100px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule<%=i%>" name="rollOverRule<%=i%>" value="0"/>
-				<select style="width: 107px;" id="rolloverpoliciesindex<%=i%>" name="rolloverpoliciesindex<%=i%>">
+				<input type="hidden" style="width: 80px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule<%=i%>" name="rollOverRule<%=i%>" value="0"/>
+				<select style="width: 120px;" id="rolloverpoliciesindex<%=i%>" name="rolloverpoliciesindex<%=i%>">
 					<option value="0">--NONE--</option>
 				</select> 
 			</td>
@@ -801,10 +807,11 @@
 				 <input type="hidden" name="bank<%=i%>" class="bank<%=i%>"
 					id="bank<%=i%>" value="<%=serviceOpionBank.size() >= i ? serviceOpionBank.get(i-1) :""%>" />
 			</td>
-			<td>
-			<img src="/wintersky-theme/images/ase/plus.png" onclick="addNewRow()"></td>
-			<td>
-			<img src="/wintersky-theme/images/ase/minus.png" onclick="deleteNewRow(this);">
+		</tr>
+		<tr>	
+			<td colspan="6" style="text-align: right;">
+				<i class="fa-solid fa-circle-plus" onclick="addNewRow()"></i>
+				<i class="fa-solid fa-circle-minus" onclick="deleteNewRow(this);"></i>
 			</td>
 		</tr>	
 <% };%>		

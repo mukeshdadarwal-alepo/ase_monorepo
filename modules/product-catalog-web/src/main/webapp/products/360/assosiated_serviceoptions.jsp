@@ -84,8 +84,8 @@
 	function backurl(){
 		var url = Liferay.PortletURL.createRenderURL();
 		url.setWindowState("exclusive");
-		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "products_WAR_ocsbusinessconfig5231")%>');
-		url.setPortletId('products_WAR_ocsbusinessconfig5231');
+		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "products_WAR_ocsbusinessconfig")%>');
+		url.setPortletId('products_WAR_ocsbusinessconfig');
 		url.setParameter("CMD","assasoisiatedServiceOptions");
 		url.setPortletMode("view");
 		url.setParameter('recId',"<%=request.getParameter("planrecId")%>");
@@ -212,15 +212,21 @@
 								entityClass="<%=ServiceOptions.class.getName() %>"
 								processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 								sAjaxSource="<%=cleanResourceURL.toString() %>"
-								hidddenColumnsIndex="1,2,3,4,6,8"
+								hiddenColumnsIndex="1,2,3,4,6,8"
 								beforecallbackfunction="pushfunction"
 								addVisible="false">
 								
 								<actionHTML>
 									   <label  id="resultMessage" style="display:none" > Association done successfully </label>
-										<input id="load-serviceOptioncreatePage" class="add-button float-right" type="Button" value='<liferay-ui:message key="ASSOSIATE_NEW_SERVICEOPTION"/>'/>
-										<input id="openfirst" type="Button" class="add-button float-right" value='<liferay-ui:message key="ASSOSIATE_WITH_EXISTING_SERVICEOPTION"/>'/>					   
-										<input  class="delete-button float-right" id="oTablePlanServicesCost_delete-button" type="Button" style="display: none;"  value='<liferay-ui:message key="DELETE_PLAN_ASSOSIATION"/>' onclick="dissacisateServiceOptions();"/>
+									   <button id="load-serviceOptioncreatePage" class="add-button float-right" type="button">
+										<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOSIATE_NEW_SERVICEOPTION"/>
+									</button>
+									<button id="openfirst" class="add-button float-right" type="button">
+										<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOSIATE_WITH_EXISTING_SERVICEOPTION"/>
+									</button>
+									<button id="oTablePlanServicesCost_delete-button" class="delete-button float-right" type="button" style="display: none;" onclick="dissacisateServiceOptions();">
+										<i class="fa-solid fa-minus btn-icon"></i> <liferay-ui:message key="DELETE_PLAN_ASSOSIATION"/>
+									</button>
 								</actionHTML>
 								
 								<fnrender columnIndex="2"> 
@@ -232,7 +238,7 @@
 									return '<a href="javascript:;;" onclick=getEditUrl("'+row['serviceIndex']+'") >'+row['serviceName']+'</a>';
 								</fnrender>	
 						
-								<fnrender columnIndex="6"> 
+								<fnrender columnIndex="7"> 
 									return '<div id="'+row['planserviceoptionindex']+'" class="idHolder" >'+'<a href="javascript:;;" onclick=getEditUrl1("'+row['serviceOptionIndex']+'","'+row['serviceIndex']+'")>'+(row['serviceoptionname'])+'</a></div>';
 								</fnrender>	
 						
@@ -247,7 +253,7 @@
 			</alepo-core:div>
 		
 			<alepo-core:div class="card">
-				<alepo-core:div class="alepo-accordion-header card-header collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" id="disassociated_ServiceOptions">
+				<alepo-core:div class="alepo-accordion-header card-header bdr-bottom-radius collapsed " data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" id="disassociated_ServiceOptions">
 					<a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">
 						<liferay-ui:message key="ASSOSIATE_WITH_EXISTING_SERVICEOPTION"/>
 					</a>
@@ -260,7 +266,7 @@
 			</alepo-core:div>
 		
 			<alepo-core:div class="card">
-				<alepo-core:div class="alepo-accordion-header card-header collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" id="createAssociate_ServiceOptions">
+				<alepo-core:div class="alepo-accordion-header card-header bdr-bottom-radius collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" id="createAssociate_ServiceOptions">
 					<a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">
 						<liferay-ui:message key="ASSOSIATE_NEW_SERVICEOPTION"/>
 					</a>

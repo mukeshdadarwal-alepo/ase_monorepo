@@ -14,7 +14,7 @@
 	}
 	
 	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	backURL.setParameter("mvcPath","/ase/services_action");
+	backURL.setParameter("mvcPath","/services/services_update360.jsp");
 	backURL.setParameter("CMD", "update360");
 	backURL.setWindowState(LiferayWindowState.NORMAL);
 	backURL.setParameter("recId", String.valueOf(serviceIndex));
@@ -54,25 +54,22 @@
 	}
 </style>
 <script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
-
-<input type="hidden" name="serviceOptionIndex" value="<%=serviceOptionIndex %>" />
 <input type="hidden" name="serviceOptionContractFeeJSON" id="serviceOptionContractFeeJSON" value="" />
-<table class="taglib-search-iterator">
-	<alepo-core:tr>
-		<alepo-core:td width="50%" style="background:#EFEFEF;padding:10px" valign="top">
-			<fieldset class="ui-accordion-header" style="padding-bottom: 5px">
-				<legend><alepo-core:message key="FEES" /></legend>
+<fieldset>
+	<legend><label><alepo-core:message key="FEES"/></label></legend>
+			<alepo-core:div class="taglib-search-iterator row px-4">
+	
 				<table class="taglib-search-iterator" style="width:70%">
 					<tr>
 						<th style="width:25px">&nbsp;</th>
 						<th style="width:35px">&nbsp;</th>
-						<th style="font-weight: bold;white-space:normal;width:220px;">
+						<th style="white-space:normal;width:320px;">
 							<liferay-ui:message key="CONTRACT"/>
 						</th>
-						<th style="font-weight: bold;white-space:normal;width:220px;">
+						<th style="white-space:normal;width:320px;">
 							<liferay-ui:message key="FEE_TYPE"/>
 						</th>
-						<th style="font-weight: bold; white-space:normal;">
+						<th style="white-space:normal;">
 							<liferay-ui:message key="AMOUNT"/>
 						</th>
 					</tr>
@@ -86,19 +83,15 @@
 					</tr>
 				</table>
 				<br/>
-			</fieldset>
-		</alepo-core:td>
-	</alepo-core:tr>
-</table>
-<hr/>
-<br/>
-<alepo-core:div class="actions">
+			</alepo-core:div>
+</fieldset>			
+<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 <%	if(request.getParameter("mode") == null) { %>
-		<alepo-core:submit id="contractfee-add" class="save-button" languageKey="SAVE" onclick="return validateOptionContractFee();" />
+		<alepo-core:submit id="contractfee-add" class="save-button" languageKey="SAVE"  iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return validateOptionContractFee();" />
 <%	} else {  %>		
-		<alepo-core:submit id="contractfee-add" class="save-button" languageKey="UPDATE" onclick="return validateOptionContractFee();" /> 
+		<alepo-core:submit id="contractfee-add" class="save-button" languageKey="UPDATE" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return validateOptionContractFee();" /> 
 <%	}	%>	 
-	<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Close()"/>
+	<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Close()"/>
 </alepo-core:div>
 <script type="text/javascript">
 	function Close()
@@ -171,13 +164,13 @@
 		$("#contractConfiguration").
 		append("<tr style='padding: 5px;' id='contractTR-" + children + "' class='serviceOptionContractFee'>" +
 				"	<td valign='top'>" +
-				"		<img src='/wintersky-theme/images/portlet/maximize.png' id='buttonAddContract-" + children + "' name='addNewRow' onclick='addNewContract(this)'>" +
+				"		<i class='fa-solid fa-circle-plus' id='buttonAddContract-" + children + "' name='addNewRow' onclick='addNewContract(this)'></i>"+
 				"	</td>" +
 				"	<td valign='top'>" +
-				"		<img src='/wintersky-theme/images/portlet/minimize.png' id='buttonRemoveContract-" + children + "' name='removerow' onclick='removeContractRow(this)'>" +
+				"       <i class='fa-solid fa-circle-minus' id='buttonRemoveContract-" + children + "' name='removerow' onclick='removeContractRow(this)'></i>"+
 				"	</td>" +
 				"	<td valign='top'>" +
-				"		<select id='contract-" + children + "' class='contractType noRepeatContract' style='width: 200px;'>" +
+				"		<select id='contract-" + children + "' class='contractType noRepeatContract form-control' style='width: 300px;'>" +
 				"		</select>" +
 				"	</td>" +
 				"	<td valign='top' style='padding-top:0px;'>" +
@@ -185,18 +178,22 @@
 				"			<tbody id='feesAmountTable-" + children + "-1'>" +
 				"				<tr id='feeAmountTR-" + children + "-1' class='feesAmountTRData'>" +
 				"					<td>" +
-				"						<select id='feeType-" + children + "-1' class='feeType' style='width: 200px;' >" +
+				"						<select id='feeType-" + children + "-1' class='feeType form-control' style='width: 300px;' >" +
 				"						</select>" +
 				"					</td>" +
+                "                    <td>" +
+                "                       <div class='input-group'>" +
+                "                           <div class='input-group-prepend'>" +
+                "                           <span class='input-group-text input-group-left'><span class='currencyName'></span></span>" +
+                "                           </div>" +
+                "                           <input type='text' value='0' id='feeAmount-" + children + "-1' class='feeAmount mx-0 prepend-left number form-control' style='width: 300px;'/>" +
+                "                       </div>" +
+                "                   </td>" +
 				"					<td>" +
-				"						<input type='text' value='0' id='feeAmount-" + children + "-1' class='feeAmount number' style='width: 130px;'/>" +
-				"						&nbsp;<span class='currencyName'></span>" +
+				"                       <i class='fa-solid fa-square-plus' id='buttonAddNewFee-" + children + "-1' name='addFeesRow' onclick='addNewFeesRow(this)'></i>"+
 				"					</td>" +
 				"					<td>" +
-				"						<img src='/wintersky-theme/images/ase/plus.png' id='buttonAddNewFee-" + children + "-1' name='addFeesRow' onclick='addNewFeesRow(this)' />" +
-				"					</td>" +
-				"					<td>" +
-				"						<img src='/wintersky-theme/images/ase/minus.png' id='buttonRemoveFee-" + children + "-1' name='removeFeesRow' onclick='removeNewFeesRow(this)' />" +
+				"                       <i class='fa-solid fa-square-minus' id='buttonRemoveFee-" + children + "-1' name='removeFeesRow' onclick='removeNewFeesRow(this)'></i>"+
 				"					</td>" +
 				"				</tr>" +
 				"			</tbody>" +
@@ -241,18 +238,22 @@
 		$("#feesAmountTable-"+amountTable+"-1").
 		append("<tr id='feeAmountTR-" + amountTable + "-" + feeAmountChildren + "' class='feesAmountTRData'>" +
 				"	<td>" +
-				"		<select id='feeType-" + amountTable + "-" + feeAmountChildren + "' class='feeType' style='width: 200px;' >" +
+				"		<select id='feeType-" + amountTable + "-" + feeAmountChildren + "' class='feeType form-control' style='width: 300px;' >" +
 				"		</select>" +
 				"	</td>" +
+                "   <td>" +
+                "     <div class='input-group'>" +
+                "       <div class='input-group-prepend'>" +
+                "         <span class='input-group-text input-group-left'><span class='currencyName'></span></span>" +
+                "       </div>" +
+                "       <input type='text' value='0' id='feeAmount-" + amountTable + "-" + feeAmountChildren + "' class='feeAmount mx-0 prepend-left number form-control' style='width: 300px;'/>" +
+                "     </div>" +
+                "   </td>" +
 				"	<td>" +
-				"		<input type='text' value='0' id='feeAmount-" + amountTable + "-" + feeAmountChildren + "' class='feeAmount number' style='width: 130px;'/>" +
-				"		&nbsp;<span class='currencyName'></span>" +
+				"       <i class='fa-solid fa-square-plus' id='buttonAddNewFee-" + amountTable + "-" + feeAmountChildren + "' name='addFeesRow' onclick='addNewFeesRow(this)'></i>"+
 				"	</td>" +
 				"	<td>" +
-				"		<img src='/wintersky-theme/images/ase/plus.png' id='buttonAddNewFee-" + amountTable + "-" + feeAmountChildren + "' name='addFeesRow' onclick='addNewFeesRow(this)' />" +
-				"	</td>" +
-				"	<td>" +
-				"		<img src='/wintersky-theme/images/ase/minus.png' id='buttonRemoveFee-" + amountTable + "-" + feeAmountChildren + "' name='removeFeesRow' onclick='removeNewFeesRow(this)' />" +
+				"       <i class='fa-solid fa-square-minus' id='buttonRemoveFee-" + amountTable + "-" + feeAmountChildren + "' name='removeFeesRow' onclick='removeNewFeesRow(this)'></i>"+
 				"	</td>" +
 				"</tr>");
 		var elementId = "#feeType-" + amountTable + "-" + feeAmountChildren;

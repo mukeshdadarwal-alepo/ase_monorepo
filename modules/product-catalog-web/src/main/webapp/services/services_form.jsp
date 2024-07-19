@@ -173,18 +173,13 @@
 					                    <alepo-core:input name="serviceName" id="serviceName" maxchars="240" class="serviceName" />
 					            </alepo-core:div>
 					        </alepo-core:div>
-
-							<!--TODO:REPLACE-START-->
-							<alepo-core:tr >
-									<alepo-core:td >
-										<label><alepo-core:message key="SERVICES_DISPLAY_NAME"  dependson="serviceDisplayName" /></label></alepo-core:td>
-									<alepo-core:td>
-										<alepo-core:input name="serviceDisplayName" id="serviceDisplayName" maxchars="240" class="serviceDisplayName " style="width:138px"/>
-									</alepo-core:td>
-								</alepo-core:tr>
-							<!--TODO:REPLACE-END-->
-
-					        
+							<alepo-core:div class="col-md-6 pb-2" >
+									<alepo-core:div class="row">
+										<label><alepo-core:message key="SERVICES_DISPLAY_NAME"  dependson="serviceDisplayName" /></label></alepo-core:div>
+									<alepo-core:div class="row">
+										<alepo-core:input name="serviceDisplayName" id="serviceDisplayName" maxchars="240" class="serviceDisplayName " />
+									</alepo-core:div>
+								</alepo-core:div>
 					        <alepo-core:div class="col-md-6 pb-2" dependson="description">
 					            <alepo-core:div class="row">
 					                    <label><alepo-core:message key="SERVICES_DESCRITPION" dependson="description" /></label>
@@ -208,12 +203,11 @@
 					                    </alepo-core:select>
 					            </alepo-core:div>
 					        </alepo-core:div>
-					        <!--TODO:REPLACE-START-->
-							<alepo-core:tr dependson="subscriptionType">
-									<alepo-core:td >
-										<label><alepo-core:message key="SERVICES_SUBSCRIPTION_TYPE"  dependson="subscriptionType" /></label></alepo-core:td>
-									<alepo-core:td>
-										<alepo-core:select name="subscriptionType" style="width:145px">
+							<alepo-core:div class="col-md-6 pb-2" dependson="subscriptionType">
+									<alepo-core:div class="row">
+										<label><alepo-core:message key="SERVICES_SUBSCRIPTION_TYPE"  dependson="subscriptionType" /></label></alepo-core:div>
+									<alepo-core:div class="row">
+										<alepo-core:select name="subscriptionType">
 										     <option value=" " >None</option>	
 										   <% for (Map.Entry<String, String> entry : subscriptionType.entrySet()) {%>
 
@@ -221,16 +215,14 @@
                                                    
                                             <%} %>
                                         </alepo-core:select>
-									</alepo-core:td>
-								</alepo-core:tr>
-							<!--TODO:REPLACE-END-->
-
+									</alepo-core:div>
+								</alepo-core:div>
 					        <alepo-core:div class="col-md-6 pb-2" dependson="serviceTag">
 					            <alepo-core:div class="row">
 					                    <label><alepo-core:message key="SERVICES_TAGS" dependson="serviceTag" /></label>
 					            </alepo-core:div>
 					            <alepo-core:div class="row">
-									<input name="serviceTag" id="serviceTag" type="text" placeholder="Enter tags" maxchars="720" class="serviceTag " style=" width: 283px; height: 17px;">
+									<input name="serviceTag" id="serviceTag" type="text" placeholder="Enter tags" maxchars="720" class="serviceTag ">
 					            </alepo-core:div>
 					        </alepo-core:div>
 					</alepo-core:div>
@@ -315,9 +307,10 @@
 					   </div>
 					   </fieldset>
 				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-					<alepo-core:submit class="save-button" languageKey="SAVE" onclick="return convertCommand();" dependson="save"/>
-					<input class="reset-button" type="reset" value='<alepo-core:message key="RESET" />'>
-					<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Close()"/>
+					<alepo-core:submit class="save-button" languageKey="SAVE" onclick="return convertCommand();" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="save"/>
+					<button type="reset" class="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET"/>
+					</button>
+					<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Close()"/>
 				 </alepo-core:div>	
 			</div>
 			</alepo-core:div>

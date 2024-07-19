@@ -38,6 +38,9 @@
 
 <script type="text/javascript">
 	
+$(document).ready(function(){
+	datepickerDestroyandRecreate();
+});
 
 	function getEditUrl(pKey)
 	{
@@ -77,17 +80,13 @@ function getAccountName(accountIndex)
 			  }
 	}
 	
-	var onSuccessCallBack = function(data){
-		showSuccessAlert('', '<liferay-ui:message key="assoicateService_GenericAction_RECORD_DELETED_SUCCESSFULLY"/>');
-		backButton();
-	}
-
 	function associatePlan()
 	{
 		confirmDelRecords('delmultiple', actionUrl, oTablePlanNotAssosiated,'#oTablePlanNotAssosiated-list','Are you sure to associate this plan to Service name:'+serviceName+ 
-				' and  Service Option Name:'+serviceOptionName+' ?','json','productIndex','check',false,onSuccessCallBack);
+				' and  Service Option Name:'+serviceOptionName+' ?','json','productIndex','check');
 		//$('#oTablePlanServicesCost-list').find('.delete-button').css('display','none');
 		oTablePlanNotAssosiated.draw(true);
+		backButton();
 	}
 	
 	function backButton(){
@@ -127,15 +126,15 @@ function getAccountName(accountIndex)
 			entityClass="<%=Plan.class.getName() %>"
 			processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 			beforecallbackfunction="pushnew"
-			hidddenColumnsIndex="1,3,4"
+			hiddenColumnsIndex="1,3,4"
 			addVisible="false"
 			sortedColumnIndex="2"
 			aaSorting="[[2,'asc']]"
 			sAjaxSource="<%=cleanResourceURL.toString() %>">
 			<actionHTML>
-				<input id="oTablePlanNotAssosiated_delete-button" class="delete-button float-right" type="Button"
-						value="<liferay-ui:message key="ASSOSIATE_WITH_SERVICEOPTION"/>"
-						onClick="associatePlan();" style="display: none;" />
+				<button id="oTablePlanNotAssosiated_delete-button" class="delete-button float-right" type="button" onClick="associatePlan();" style="display: none;">
+                    <i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOSIATE_WITH_SERVICEOPTION"/>
+                </button>
 			</actionHTML>
 			<searchColumnCriterias columnName="table.Plans.planIndex">
 				eq=Is,ge=Greater Than Equals,le=Less Than Equals
@@ -212,17 +211,9 @@ function getAccountName(accountIndex)
 				return "False";
 				}
 			</fnrender>			
+			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+				<button id="cancel-button" type="button" class="backButton" onclick="backButton();">
+					<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+				</button>
+			</alepo-core:div>
 		</alepo-datatable:datatable>		
-<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" class="backButton" onclick="backButton();"/>
-</alepo-core:div>
-<style>
-.crudform label{
-	color: #272833 !important; 
-    font-size: 0.875rem !important;
-    margin-bottom: 0.25rem !important;
-    max-width: 100% !important;
-    word-wrap: break-word !important;
-	display: inline-block !important;
-}
-</style>

@@ -2,25 +2,21 @@
 <%
 	session.setAttribute("selectedTab","SERVICE_PARAMETER_LIST");
 	
-	String mode=request.getParameter("CMD");
-	
-    String strutsPath = "/ase/services_action";
-	actionURL.setParameter("mvcPath", strutsPath);
-	actionURL.setParameter("CMD","deleteServiceDefination");
-	actionURL.setParameter("ENTITY",Services.class.getName());
-	
-	PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+			themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	editURL.setParameter("mvcPath","/services/services_update360.jsp");
 	editURL.setParameter("CMD","update360");
 	editURL.setParameter("recId","recId_value");
 	editURL.setParameter("ENTITY",Services.class.getName());
 	
-	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+			themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	addURL.setParameter("mvcPath", "/services/service_form360.jsp");
 	addURL.setParameter("CMD", "form360");
 	addURL.setParameter("ENTITY",Services.class.getName());
 	
-	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+			themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     cloneURL.setParameter("mvcPath", "/services/services_update360.jsp");
     cloneURL.setParameter("CMD", "update360");
     cloneURL.setParameter("recId", "recId_value");
@@ -64,15 +60,14 @@
 	searchColumns="
 	        table.services.serviceName,
 			table.services.subscriptionType"
-
 	queryId="services.list"
     languageKeyPrefix="services"
     entityClass="<%=Services.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-    hidddenColumnsIndex="1,3"
-    deleteKeyColumnIndex="1"
+    hiddenColumnsIndex="1,3"
 	addVisible="false"
-	sortedColumnIndex="0,1"
+	deleteKeyColumnIndex="1"
+	sortedColumnIndex="1,2"
 	deleteVisible="true" deleteCMD="deleteServiceDefination">
 	
 	<searchColumnCriterias columnName="table.services.serviceIndex">
@@ -85,16 +80,16 @@
 			  <%=SearchCriteriasHelper.getCriteriaByMap(subscriptionType,true) %>			
 	</searchColumnValues>
 	
-	<fnrender columnIndex="1"> 
-        return '<a href="javascript:;;"  onclick=getUrl("'+row[0]+'","update") >'+row[1]+'</a>';
+	<fnrender columnIndex="2"> 
+        return '<a href="javascript:;;"  onclick=getUrl("'+row['serviceIndex']+'","update") >'+row['serviceName']+'</a>';
     </fnrender>	
 	
-	<fnrender columnIndex="4"> 
-	    return '<a href="javascript:;;"  onclick=getUrl("'+row['serviceIndex']+'","clone") >Clone</a>';
+	<fnrender columnIndex="5"> 
+    	return '<a href="javascript:;" onclick=\'getUrl("' + row['serviceIndex'] + '")\'><i class="fa-regular fa-clone gray-icon"></i></a>';
     </fnrender>	
 	
 	<actionHTML>
-		<alepo-core:button  id="add-button" class="float-right" languageKey="SERVICES_ADD_SERVICES" onClick="openAddServicePage()" dependson="add"/> 
+		<alepo-core:button  id="add-button" class="float-right" languageKey="SERVICES_ADD_SERVICES" iconClass="fa-solid fa-plus btn-icon" onClick="openAddServicePage()" dependson="add"/> 
 	</actionHTML>
 	
 </alepo-datatable:datatable>	

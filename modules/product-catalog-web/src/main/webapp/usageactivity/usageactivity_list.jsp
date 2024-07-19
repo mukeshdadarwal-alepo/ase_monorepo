@@ -51,7 +51,7 @@
 	addMvcPath=""
 	updateMvcPath=""
 	deleteCMD="deleteInternetUsageActivity"	
-	hidddenColumnsIndex="0,2,5,7,8" 
+	hiddenColumnsIndex="0,2,5,7,8" 
 	addVisible="true" 
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
 	<fnServerDataAdditionalJS>

@@ -136,19 +136,13 @@ function convertCommand(){
 				           			 <alepo-core:input name="serviceName" maxchars="240" id="servicename" class="serviceName" value="<%=entityImpl.getServiceName() %>"/>
 				        		</alepo-core:div>
 				        </alepo-core:div>
-
-						<!--TODO:REPLACE-START-->
-						<alepo-core:tr >
-									<alepo-core:td >
-										<label><alepo-core:message key="SERVICES_DISPLAY_NAME"  dependson="serviceDisplayName" /></label></alepo-core:td>
-									<alepo-core:td>
-										<alepo-core:input name="serviceDisplayName" id="serviceDisplayName" maxchars="240" class="serviceDisplayName "value="<%=entityImpl.getServiceDisplayName() %>" style="width:138px"/>
-									</alepo-core:td>
-								</alepo-core:tr>
-						
-						<!--TODO:REPLACE-END-->
-
-						
+						<alepo-core:div class="col-md-6 pb-2">
+									<alepo-core:div class="row">
+										<label><alepo-core:message key="SERVICES_DISPLAY_NAME"  dependson="serviceDisplayName" /></label></alepo-core:div>
+									<alepo-core:div class="row">
+										<alepo-core:input name="serviceDisplayName" id="serviceDisplayName" maxchars="240" class="serviceDisplayName "value="<%=entityImpl.getServiceDisplayName() %>" />
+									</alepo-core:div>
+						</alepo-core:div>
 						<alepo-core:div class="col-md-6 pb-2" dependson="description">
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="SERVICES_DESCRITPION" dependson="description"/></label>
@@ -172,13 +166,11 @@ function convertCommand(){
 							            </alepo-core:select>
 				       			</alepo-core:div>
 				        </alepo-core:div>
-						
-						<!--TODO:REPLACE-START-->
-						<alepo-core:tr dependson="subscriptionType">
-									<alepo-core:td >
-										<label><alepo-core:message key="SERVICES_SUBSCRIPTION_TYPE"  dependson="subscriptionType" /></label></alepo-core:td>
-									<alepo-core:td>
-										<alepo-core:select name="subscriptionType" style="width:145px">
+						<alepo-core:div class="col-md-6 pb-2" dependson="subscriptionType">
+									<alepo-core:div class="row">
+										<label><alepo-core:message key="SERVICES_SUBSCRIPTION_TYPE"  dependson="subscriptionType" /></label></alepo-core:div>
+									<alepo-core:div class="row">
+										<alepo-core:select name="subscriptionType">
 										     <option value=" " >None</option>	
 										   <% for (Map.Entry<String, String> entry : subscriptionType.entrySet()) {%>
 
@@ -186,16 +178,14 @@ function convertCommand(){
                                                    
                                             <%} %>
                                         </alepo-core:select>
-									</alepo-core:td>
-							</alepo-core:tr>
-						<!--TODO:REPLACE-END-->
-
+									</alepo-core:div>
+							</alepo-core:div>
 						<alepo-core:div class="col-md-6 pb-2" dependson="serviceTag">
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="SERVICES_TAGS" dependson="serviceTag" /></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<input name="serviceTag" id="serviceTag" type="text" placeholder="Enter tags" maxchars="720" class="serviceTag " style=" width: 283px; height: 17px;" value="${tags}">
+								<input name="serviceTag" id="serviceTag" type="text" placeholder="Enter tags" maxchars="720" class="serviceTag " value="${tags}">
 							</alepo-core:div>
 						</alepo-core:div>
 						
@@ -282,12 +272,13 @@ function convertCommand(){
 				</fieldset>
 				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 				 <%if(request.getParameter("clone")!=null){%>
-				  <alepo-core:submit  class="save-button"  languageKey="CLONE" onclick="return cloneTheService()"/>
-				  <input class="reset-button" type="reset" value="<alepo-core:message key="RESET" />" />
+				  <alepo-core:submit  class="save-button" iconClass="fa-solid fa-clone btn-icon"  languageKey="CLONE" onclick="return cloneTheService()"/>
+				  <button type="reset" class="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><alepo-core:message key="RESET"/>
+				  </button>
 				 <%}else{%>
-				<alepo-core:submit  class="update-button"  languageKey="UPDATE"  onclick="return convertCommand();return validateServicesForm();" dependson="update"/>
+				<alepo-core:submit  class="update-button"  languageKey="UPDATE"  iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return convertCommand();return validateServicesForm();" dependson="update"/>
 					<%} %>
-				<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="closeService()"/>
+				<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="closeService()"/>
 				</alepo-core:div>
 			</div>
 			</alepo-core:div>

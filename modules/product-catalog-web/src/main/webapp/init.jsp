@@ -25,29 +25,39 @@
 <%@page import="com.liferay.portal.kernel.json.*"%>
 <%@page import="com.liferay.portal.kernel.model.*" %>
 <%@page import="com.liferay.portal.service.*" %>
+<%@page import="com.liferay.portal.kernel.language.*"%>
 <%@page import="javax.portlet.PortletRequest"%>
+<%@page import="com.liferay.portal.kernel.exception.*"%>
 <!-- Java Dependancies -->
 <%@page import="java.util.*"%>
 <%@page import="java.util.concurrent.ConcurrentHashMap"%>
 <!-- 3rd Party Dependancies -->
 <%@page import="org.apache.commons.lang.*"%>
 <!-- Applicatin Dependancies -->
-<%@page import="com.alepo.se.administrator.conf.*"%>
 <%@page import="com.alepo.se.workflow.utils.*"%>
+<%@page import="com.alepo.stateful.context.StateFullContext"%>
+<%@page import="com.alepo.se.workflow.handler.*"%>
+<%@page import="com.alepo.se.administrator.conf.*"%>
+<%@page import="com.alepo.se.administrator.model.*"%>
 <%@page import="com.alepo.se.administrator.processor.list.*"%>
 <%@page import="com.alepo.se.administrator.datatable.list.*"%>
+<%@page import="com.alepo.se.administrator.service.*"%>
+<%@page import="com.alepo.se.administrator.utils.*"%>
 <%@page import="com.alepo.se.taglib.util.*"%>
-<%@page import="com.alepo.se.administrator.model.*"%>
-<%@page import="com.alepo.se.crm.pc.model.*"%>
 <%@page import="com.alepo.se.crm.rc.model.*"%>
 <%@page import="com.alepo.se.crm.rc.service.*"%>
+<%@page import="com.alepo.se.crm.pc.model.*"%>
 <%@page import="com.alepo.se.crm.pc.service.persistence.*"%>
 <%@page import="com.alepo.se.crm.pc.service.*"%>
 <%@page import="com.alepo.se.taglib.datatable.*"%>
 <%@page import="com.alepo.se.extension.service.*"%>
 <%@page import="com.alepo.se.extension.model.*"%>
+<%@page import="com.alepo.se.extension.constants.*"%>
+<%@page import="com.alepo.se.crm.reseller.service.*"%>
+<%@page import="com.alepo.se.crm.reseller.model.*"%>
 <%@ include file="js/banktypes.js.jsp"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
+<%@page import="com.alepo.se.administrator.service.*"%>
 
 <%
 	String ctxPath = request.getContextPath();
@@ -74,5 +84,11 @@
 	String plns = "";
 	if (renderRequest != null) {
 		plns = renderResponse.getNamespace();
+	}
+	
+	CustomSession sessionInstance = SessionManager.getInstance().getSession();
+	if(sessionInstance == null)
+	{
+	    sessionInstance = LiferayExtensionHelper.restoreSession();  
 	}
 %>

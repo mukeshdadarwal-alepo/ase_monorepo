@@ -33,7 +33,6 @@
 	    avaibilityOnDays.append(LanguageUtil.get(CommonUtils.getUserLocale(), "PRODUCT_DAY_"+i));
 	}
 	
-	actionURL.setParameter("mvcPath", strutsPath);
 	actionURL.setParameter("CMD", "deletePlan");
 	actionURL.setParameter("ENTITY", Plan.class.getName());
 %>
@@ -191,7 +190,7 @@ getSearchCriteria = planSearchCriteria;
 			  table.plans.AVAILABLEONDAYS,
 			  table.group_concat(TAGSANDTOKENS.TAG_TOKEN)@tokensValue,
 			  table.plans.active,
-			  clone"
+			  Clone"
 	searchColumns="
 	        table.plans.planName,
 			table.billingPolicies.billingPolicyIndex,
@@ -210,9 +209,9 @@ getSearchCriteria = planSearchCriteria;
     entityClass="<%=Plan.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	updateMvcPath="/products/products_form.jsp"
-    hidddenColumnsIndex="1,7,10"
+    hiddenColumnsIndex="1,7,10"
 	sortedColumnIndex="1,2,4,11"
-	addVisible="true" addUpdateWithPopup="false">	
+	addVisible="false" addUpdateWithPopup="false">	
 		
 	<searchColumnCriterias columnName="table.billingPolicies.isPrepaid">            
 	</searchColumnCriterias>
@@ -288,10 +287,12 @@ getSearchCriteria = planSearchCriteria;
     </fnrender>	
     
     <fnrender columnIndex="12"> 
-        return '<a href="javascript: ;;" onclick=returnCloneURL("'+row['planIndex']+'") >Clone</a>';
+    	return '<a href="javascript:;" onclick=\'returnCloneURL("' + row['planIndex'] + '")\'><i class="fa-regular fa-clone gray-icon"></i></a>';
     </fnrender>	
     <actionHTML>
-    	<input id="add-button" type="button" class="float-right" value="<liferay-ui:message key="PLAN_ADD"/>" onClick="checkUserLoggedStatus();location.href='<%=addURL.toString()%>'" />
+    	<button type="button" id="add-button" class="float-right" onclick="location.href='<%=addURL.toString()%>'">
+            <i class="fa fa-plus btn-icon"></i> <liferay-ui:message key="PLAN_ADD"/>
+        </button>
     </actionHTML>
 	
 </alepo-datatable:datatable>

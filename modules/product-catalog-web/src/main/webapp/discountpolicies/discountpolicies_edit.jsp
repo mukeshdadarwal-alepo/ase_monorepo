@@ -4,7 +4,8 @@
 PortletURL postRequest = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 //postRequest.setParameter("mvcPath","/ase/discountpolicies_action");
 postRequest.setWindowState(LiferayWindowState.NORMAL);
- 
+	String sd = ""; 
+	String ed = ""; 
 	String recId = request.getParameter("recId");
 	DiscountPolicies discountPolicies = DiscountPoliciesLocalServiceUtil.getDiscountPolicies(Long.parseLong(recId));
 	request.setAttribute("discountPolicies",discountPolicies);
@@ -36,6 +37,7 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 		loadBankLabelsWithUnit();
 		getPromotionOffers(selectedOfferID);
 		showHideProrateCheckBox();
+		datepickerDestroyandRecreate();
 	});
 	
 	function onSuccessExecute(data)
@@ -88,34 +90,33 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 					</alepo-core:div>
 				</alepo-core:div>
 				
-				<!--TODO:REPLACE-START-->
+				
 				<%	if(discountPolicies.getStartDate() != null) {
 					sd = AjaxHelper.formatDate(discountPolicies.getStartDate());
 				}
 				if(discountPolicies.getEndDate() != null) {
 					ed = AjaxHelper.formatDate(discountPolicies.getEndDate());
 				}	%>
-				<alepo-core:tr class="availableFrom" dependson="availableFrom">
-						<alepo-core:td>
+				<alepo-core:div class="col-md-6 pb-2 availableFrom" dependson="availableFrom">
+						<alepo-core:div class="row">
 							<label>
 								<alepo-core:message key="AVAILABLE_FROM" />
 							</label>
-						</alepo-core:td>
-						<alepo-core:td align="left" dependson="availableFrom">
+						</alepo-core:div>
+						<alepo-core:div class="row" dependson="availableFrom">
 							<alepo-core:input type="text" name="startDate" readonly="readonly" id="startDate"  class="dateTime" value="<%=sd%>"></alepo-core:input>
-						</alepo-core:td>
-				</alepo-core:tr>	
-				<alepo-core:tr class="availableTo" dependson="availableTo">
-						<alepo-core:td>
+						</alepo-core:div>
+				</alepo-core:div>	
+				<alepo-core:div class="col-md-6 pb-2 availableTo" dependson="availableTo">
+						<alepo-core:div class="row">
 							<label>
 								<alepo-core:message key="AVAILABLE_UNTIL" />
 							</label>
-						</alepo-core:td>
-						<alepo-core:td align="left" dependson="availableTo">
+						</alepo-core:div>
+						<alepo-core:div class="row" dependson="availableTo">
 							<alepo-core:input type="text" name="endDate" readonly="readonly" id="endDate"  class="dateTime" value="<%=ed%>"></alepo-core:input>
-						</alepo-core:td>
-				</alepo-core:tr>
-				<!--TODO:REPLACE-END-->
+						</alepo-core:div>
+				</alepo-core:div>
 
 				<alepo-core:div class="col-md-6 pb-2" dependson="description">
 						<alepo-core:div class="row">
@@ -134,19 +135,11 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 							<alepo-core:select id="promotionOfferId" name="promotionOfferId" onchange="loadDescription()">
 								<option value="">--select offer--</option>
 							</alepo-core:select>
-							<span class="offerDescription"></span>
+							<i id="offerDescription" class="fa-solid fa-circle-question pt-2" title="This shows the description of promotional offer." style="color: black;"></i>
+							<alepo-core:textarea name="offerdetails" id="offerdetails" class="" style="display:none;">${discountPolicies.offerDetails}</alepo-core:textarea>
 						</alepo-core:div>
 				</alepo-core:div>
-
-				<!--TODO:REPLACE-START-->
-				<alepo-core:tr>
-					<alepo-core:td style="display:none;">
-						<alepo-core:textarea name="offerdetails" id="offerdetails" class="" >${discountPolicies.offerDetails}</alepo-core:textarea>
-					</alepo-core:td>
-				</alepo-core:tr>
-				<!--TODO:REPLACE-START-->
-
-				
+		
 				<alepo-core:div class="col-md-6 pb-2" dependson="type">
 						<alepo-core:div class="row">
 							<label><alepo-core:message key="DISCOUNT_TYPE"/></label>
@@ -182,9 +175,12 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 						<alepo-core:div class="row">
 							<label><alepo-core:message key="MIN_REFERRAL_REVENUE"/></label>
 						</alepo-core:div>
-						<alepo-core:div class="row">
-							<alepo-core:input type="text" id="minReferralRevenue" name="minReferralRevenue" class="digits" value="${discountPolicies.minReferralRevenue}" /><%=currencySymbol%>
-						</alepo-core:div>
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                  <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                              </div>
+                              <alepo-core:input type="text" id="minReferralRevenue" name="minReferralRevenue" class="digits mx-0 prepend-left" value="${discountPolicies.minReferralRevenue}" />
+                        </div>
 				</alepo-core:div>
 				
 				<alepo-core:div class="col-md-6 pb-2 ignoreInvoiceTotaledit" dependson="ignoreInvoiceTotal">
@@ -198,18 +194,24 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 						<alepo-core:div class="row">
 							<label><alepo-core:message key="DOLLAR_PERCENT_DISCOUNT"/></label>
 						</alepo-core:div>
-						<alepo-core:div class="row">
-							<alepo-core:input type="text" id="percentDiscount" name="percentDiscount" class="number" min="0" max="100" value="${discountPolicies.percentDiscount}" />(%)
-						</alepo-core:div>
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left">(%)</span>
+                              </div>
+                              <alepo-core:input type="text" id="percentDiscount" name="percentDiscount" class="number mx-0 prepend-left" min="0" max="100" value="${discountPolicies.percentDiscount}" />
+                        </div>
 				</alepo-core:div>
 				
 				<alepo-core:div class="col-md-6 pb-2" dependson="fixedDiscount">
 						<alepo-core:div class="row">
 							<label><alepo-core:message key="DOLLAR_FIXED_DISCOUNT"/></label>
 						</alepo-core:div>
-						<alepo-core:div class="row">
-							<alepo-core:input type="text" id="dollarFixedDiscount" name="fixedDiscount" class="number" value="${discountPolicies.fixedDiscount}" /><%=currencySymbol%>
-						</alepo-core:div>
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                              </div>
+                              <alepo-core:input type="text" id="dollarFixedDiscount" name="fixedDiscount" class="number mx-0 prepend-left" value="${discountPolicies.fixedDiscount}" />
+                        </div>
 				</alepo-core:div>
 				
 				<alepo-core:div class="col-md-6 pb-2" dependson="creditGlCode">
@@ -224,52 +226,48 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 							</alepo-core:select>
 						</alepo-core:div>
 				</alepo-core:div>
-				<!--TODO:REPLACE-START-->
-				<alepo-core:tr class="PRORATEFLATDISCOUNT" dependson="PRORATEFLATDISCOUNT" id="PRORATEFLATDISCOUNT" >
-		                    <alepo-core:td>
+
+				<alepo-core:div class="col-md-6 pb-2 PRORATEFLATDISCOUNT" dependson="PRORATEFLATDISCOUNT" id="PRORATEFLATDISCOUNT" >
+		                <alepo-core:div class="row">
 		                        <label>
+             			            <alepo-core:check id="PRORATEFLATDISCOUNT" name="PRORATEFLATDISCOUNT" value="${discountPolicies.prorateFlatDiscount==true}" checked="${discountPolicies.prorateFlatDiscount==true}" onchange="checkProrateFlatDiscount()"/>
 		                            <alepo-core:message key="PRORATE_FLAT_DISCOUNT" />
 		                        </label>
-		                    </alepo-core:td>
-		                    <alepo-core:td align="left">
-
-		                    <alepo-core:check id="PRORATEFLATDISCOUNT" name="PRORATEFLATDISCOUNT" value="${discountPolicies.prorateFlatDiscount==true}" checked="${discountPolicies.prorateFlatDiscount==true}" onchange="checkProrateFlatDiscount()"/>
-
-		                    </alepo-core:td>
-		                </alepo-core:tr>
+		                 </alepo-core:div>
+		         </alepo-core:div>
 		                
-		            <alepo-core:tr dependson="priority">
-						<alepo-core:td>
+		          <alepo-core:div class="col-md-6 pb-2"  dependson="priority">
+						<alepo-core:div class="row">
 							<label>
 								<liferay-ui:icon-help message="Enter the priority order in which multiple policies associated to the user will get applied; lowest the number, highest the priority; Limit: 0-999"/>
 		                        <alepo-core:message key="PRIORITY_DISCOUNT_POLICIES" />
 							</label>
-						</alepo-core:td>
-						<alepo-core:td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<alepo-core:input id="priority" name="priority" class="number" type="text" value="${discountPolicies.priority}" min="0" max="999" oninput="this.value=(parseInt(this.value)||0)" />
-						</alepo-core:td>
-				  	</alepo-core:tr> 
-					<alepo-core:tr dependson="cap">
-						<alepo-core:td>
+						</alepo-core:div>
+				  </alepo-core:div> 
+				  
+				  <alepo-core:div class="col-md-6 pb-2" dependson="cap">
+						<alepo-core:div class="row">
 							<label>
 								<liferay-ui:icon-help message="Define maximum discount amount given by this policy beyond which this policy will not be applied to the customer"/>
 		                        <alepo-core:message key="CAPPING_AMOUNT_DISCOUNT_POLICIES" />
 							</label>
-						</alepo-core:td>
-              			<alepo-core:td>
+						</alepo-core:div>
+              			<alepo-core:div class="row">
 							<%double capAmount_ = discountPolicies.getCap(); %>
 							<%=capAmount_%><%=" "+currencySymbol%>
-						</alepo-core:td>
-				  	</alepo-core:tr> 
-				<!--TODO:REPLACE-START-->
-
-
-			</alepo-core:div>
+						</alepo-core:div>
+				  </alepo-core:div>
+				</alepo-core:div>
 			</alepo-core:div>
         </div>
         <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-			<alepo-core:submit id="update-button"  languageKey="UPDATE" onclick="return validateDiscountPolicy(this);" dependson="update"/>
-			<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="renderStringUrl();" >
+			<alepo-core:submit id="update-button"  languageKey="UPDATE" onclick="return validateDiscountPolicy(this);" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="update"/>
+			<button type="button" class="cancel-button" onclick="renderStringUrl();">
+                <i class="fa fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+            </button>
 		</alepo-core:div>
 </form>
 </alepo-core:div>

@@ -68,15 +68,28 @@ function onChangeDiscountType(obj)
     if (obj == 1) {
   
         $('#referralCount').addClass('required');
+        $('.ignoreInvoiceTotal').addClass('pt-3');
         $('.referralCount').show();
         $('.minReferralRevenue').show();
+        $(".dollarPercentDiscount").show();
 
-    } else {
-        $('#referralCount').removeClass('required');
+    }else if(obj == 0){
+    	$(".dollarPercentDiscount").hide();
+    	$('.ignoreInvoiceTotal').removeClass('pt-3');
+    	$('#referralCount').removeClass('required');
         $('.referralCount').hide();
         $('.minReferralRevenue').hide();
         $('#referralCount').val("");
-        $("input[name=_Discountpolicies_WAR_productcatalog5231_minReferralRevenue]").val("");
+        $("input[name=_Discountpolicies_WAR_productcatalog_minReferralRevenue]").val("");
+    }
+    else {
+        $('#referralCount').removeClass('required');
+        $('.ignoreInvoiceTotal').removeClass('pt-3');
+        $('.referralCount').hide();
+        $('.minReferralRevenue').hide();
+        $('#referralCount').val("");
+        $("input[name=_Discountpolicies_WAR_productcatalog_minReferralRevenue]").val("");
+        $(".dollarPercentDiscount").show();
     }
     
     if (obj == 1 || obj == 0) {
@@ -202,12 +215,11 @@ function validateTheDates()
         return true;
 	}
 
-
-var offerDec = {};
-var offerDetails = {};
+var offerDescription = new Map();
+var offerDetails = new Map();
 function getPromotionOffers(selectedOfferId)
 {   
-	if(typeof selectedOfferId=="undefine"){
+	if(typeof selectedOfferId=="undefined"){
 		selectedOfferId="";
 	}
 	var postData = {"CMD": "getPCPromotionOffers"};
@@ -224,10 +236,9 @@ function getPromotionOffers(selectedOfferId)
 			$.each(offerMap, function(index, value){
 				var offerName=value.name;
 				var offerId=value.id;
-				offerDec[offerId] = value.description;
-				offerDetails[offerId] = JSON.stringify(value);
-			    var option = $('<option />');
-			    option.attr('value',offerId).text(offerName);
+				offerDescription.set(offerId, value.description);
+				offerDetails.set(offerId, JSON.stringify(value));
+				var option = $('<option></option>').val(offerId).text(offerName);
 			    if(selectedOfferId != '' && selectedOfferId == offerId)
 			    {
 			    	option.attr("selected", "selected");
@@ -245,11 +256,15 @@ function loadDescription()
 	var offerId=$("#promotionOfferId").val();
 	if(offerId != "")
 	{
-		$('.offerDescription').html(offerDec[offerId]);
-		document.getElementById("offerdetails").value = offerDetails[offerId];
+		var message = offerDescription.get(offerId);
+		if(message == '')
+		{
+			message = 'No description for selected promotional offer.'
+		}
+		$('#offerDescription').attr('title', message);
+        $('#offerdetails').val(offerDetails.get(offerId));
 	} else {
-		$('.offerDescription').html(' ');
-		document.getElementById("offerdetails").value = ' ';
-		
+		$('#offerDescription').attr('title', 'This shows the description of promotional offer.');
+		$('#offerdetails').val(' ');
    }
 }

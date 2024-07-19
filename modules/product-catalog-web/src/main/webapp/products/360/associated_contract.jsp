@@ -3,47 +3,54 @@
 <%
 	String checkbox = "<input type='checkbox' name='check' onClick=" + 
     	"checkAll(this,'deleteItem','openContractFirst');></input>";
-
+	
+    long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, "contract_WAR_productcatalog");	
 	PortletURL deleteContractProductAssociationUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	String strutsPath = "/ase/services_plan_action";
-	deleteContractProductAssociationUrl.setParameter("mvcPath", strutsPath);
 	deleteContractProductAssociationUrl.setParameter("CMD", "disassociateContractFromProduct");
 	deleteContractProductAssociationUrl.setParameter("ENTITY", PlanContractMapping.class.getName());
+	PortletURL url = PortletURLFactoryUtil.create(request, "contract_WAR_productcatalog", plidVal, PortletRequest.RENDER_PHASE);
+	url.setParameter("mvcPath", "/contract/contract_form.jsp");
+	url.setParameter("CMD", "form");
+	url.setParameter("pIndex", "pIndexValue");
+	url.setParameter("requestFrom", "planAssociation");
+	url.setParameter("ENTITY", Contract.class.getName());
+	url.setWindowState(LiferayWindowState.POP_UP);
 	
 %>
 
 <script type="text/javascript">
 	jQuery(document).ready(function() 
-	{
-		jQuery("#accordionDiv").accordion({
-			header : 'h5',
-			autoHeight : false,
-			collapsible: true,
-		});
-		
+	{	
 		$('#openContractFirst').click( function ()
 		{
-	        $('#accordionDiv').accordion('activate',1);
+			$('#collapseContractTwo').collapse('show');
 	    });
 		
 		$('#load-contractcreatePage').click( function ()
 	    {
-	        $('#accordionDiv').accordion('activate',2);
+
+			$('#collapseContractThree').collapse('show');
+			$('#openCreateContract').click();
 			getContractCreatePageUrl();
+			datepickerDestroyandRecreate();
+			
 	    });
 		
-		$("#load-createContract").click(function(){
+		$("#openCreateContract").click(function()
+		{		
 			getContractCreatePageUrl();
+			datepickerDestroyandRecreate();
 		});
 		
 	});
 	
-	function associatedContract(searchFormId,aoData)
+	function associatedContract(searchFormId,data)
 	{
 		var planindex=$('#planIndex').val();
+		console.log("PlanIndex :",planindex);
 		if(planindex != '')
 		{
-			aoData.push({ 'name':'appFilter','value':'table.P.planIndex:'+planindex});
+			data['appFilter']="table.P.planIndex:"+ planindex;
 		}
 	}
 	
@@ -78,16 +85,8 @@
 	
 	
 	function getContractCreatePageUrl(){
-		var url = Liferay.PortletURL.createRenderURL();
-		url.setWindowState("exclusive");
-		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "contract_WAR_productcatalog5231")%>');
-		url.setPortletId('contract_WAR_productcatalog5231');
-		url.setPortletMode("view");
-		url.setParameter("mvcPath", "/ase/contract_action");
-		url.setParameter("CMD", "form");
-		url.setParameter("ENTITY", '<%=Contract.class.getName()%>');
-		url.setParameter("pIndex", $('#planIndex').val());
-		url.setParameter("requestFrom", "planAssociation");
+		var url='<%=url%>';
+		url = url.replace("pIndexValue",$('#planIndex').val());
 		displayPage(url.toString(), 'contractCreatePageHolder', 'onContractCreatePageUrlSuccess');
 	}
 	
@@ -97,52 +96,81 @@
 	
 	function afferContractAdded(data)
 	{
-		$("#contractCreatePageHolder").html("");
+		//$("#contractCreatePageHolder").html("");
 		oTablePlanContract.draw(true);	   
 	}
 </script>
 
-<div id="accordionDiv">
-	<div id="content-panel">
-		<h5 class="portlet-msg-accordian"><a href="#"><liferay-ui:message key="ASSOCIATED_CONTRACT"/></a></h5>
-		<div class="ui-accordion ui-accordion-content ui-widget-content">   	
-			<div id="contractServicesHolder">
-				<alepo-datatable:datatable tableIdentifier="oTablePlanContract" 
-					datatableColumns="table.PM.plancontractmappingindex,
-					table.contract.name,
-					table.contract.tenure,
-					[d]table.contract.availableFrom,
-					[d]table.contract.withdrawOn,
-					table.contract.description,
-					checkbox"
-					queryId="planContractMapping.list"
-					deleteVisible="false"
-					languageKeyPrefix="PlanContractMapping"
-					entityClass="<%=PlanContractMapping.class.getName() %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-					hidddenColumnsIndex="0"
-					beforecallbackfunction="associatedContract"
-					addVisible="false">
-					<actionHTML>
-						<input id="openContractFirst" type="Button" value='<liferay-ui:message key="ASSOCIATE_WITH_EXISTING_CONTRACT"/>'/>
-						<input id="load-contractcreatePage" class="add-button" type="Button" value='<liferay-ui:message key="ASSOSIATE_NEW_CONTRACT"/>'/>
-						<input class="delete-button" id="deleteContractAssociation" type="Button" style="display: none;" value='<liferay-ui:message key="DELETE_PLAN_ASSOCIATION"/>' onclick="disassociteContract();"/>
-					</actionHTML>
-					<fnrender columnIndex="6"> 
-						return "<input type='checkbox' name='deleteItem' value='"+ row[0] + "' onClick='checkAllRev()' />";
-					</fnrender>
-				</alepo-datatable:datatable>
-			</div>
-		</div>
-		<h5 class="portlet-msg-accordian"><a href="#" id="load-contract-listPage"><liferay-ui:message key="ASSOCIATE_WITH_EXISTING_CONTRACT"/></a></h5>
-		<div class="ui-accordion ui-accordion-content ui-widget-content">
-			<jsp:include page="disassociated_contract.jsp"/>
-		</div>
-		<h5 class="portlet-msg-accordian"><a href="#" id="load-createContract"><liferay-ui:message key="ASSOSIATE_NEW_CONTRACT"/></a></h5>
-		<div class="ui-accordion ui-accordion-content ui-widget-content" id="openCreateContract" style="display:none;">
-			<div id="contractCreatePageHolder"> </div>
-		</div>
-	</div>
-</div>
+<alepo-core:div class="card">
+    <alepo-core:div class="alepo-card-body">
+        <alepo-core:div class="accordion" id="alepo-contracts-accordion">
+     
+            <alepo-core:div class="card">
+                <alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseContractOne" aria-expanded="true" id="associated_contracts">
+                    <a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseContractOne"><liferay-ui:message key="ASSOCIATED_CONTRACT"/></a>
+                </alepo-core:div>
+                <alepo-core:div id="collapseContractOne" class="collapse show" data-parent="#alepo-contracts-accordion">
+                    <alepo-core:div class="card-body">
+                        <div id="contractServicesHolder">
+                            <alepo-datatable:datatable tableIdentifier="oTablePlanContract" 
+                                    datatableColumns="checkbox,
+                                    table.PM.plancontractmappingindex,
+                                    table.contract.name,
+                                    table.contract.tenure,
+                                    [d]table.contract.availableFrom,
+                                    [d]table.contract.withdrawOn,
+                                    table.contract.description"
+                                    queryId="planContractMapping.list"
+                                    deleteVisible="false"
+                                    languageKeyPrefix="PlanContractMapping"
+                                    entityClass="<%=PlanContractMapping.class.getName() %>"
+                                    processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+                                    sAjaxSource="<%=cleanResourceURL.toString() %>"
+                                    hiddenColumnsIndex="1"
+                                    beforecallbackfunction="associatedContract"
+                                    addVisible="false">
+                                    <actionHTML>
+                                        <button id="openContractFirst" class="add-button float-right" type="button">
+											<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOCIATE_WITH_EXISTING_CONTRACT"/>
+										</button>
+										<button id="load-contractcreatePage" class="add-button float-right" type="button">
+											<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOSIATE_NEW_CONTRACT"/>
+										</button>
+										<button id="deleteContractAssociation" class="delete-button float-right" type="button" style="display: none;" onclick="disassociteContract();">
+											<i class="fa-solid fa-minus btn-icon"></i> <liferay-ui:message key="DELETE_PLAN_ASSOCIATION"/>
+										</button>
+                                    </actionHTML>
+                                    <fnrender columnIndex="0"> 
+                                        return "<input type='checkbox' name='deleteItem' value='"+ row['plancontractmappingindex'] + "' onClick='checkAllRev()' />";
+                                    </fnrender>
+                            </alepo-datatable:datatable>
+                        </div> 
+                    </alepo-core:div>
+                </alepo-core:div>
+            </alepo-core:div>
+        
+		  	<alepo-core:div class="card">
+                <alepo-core:div class="alepo-accordion-header card-header collapsed" data-toggle="collapse" data-target="#collapseContractThree" aria-expanded="false" id="openCreateContract">
+                   <a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseContractThree"><liferay-ui:message key="ASSOSIATE_NEW_CONTRACT"/></a>
+                </alepo-core:div>
+                <alepo-core:div id="collapseContractThree" class="collapse" data-parent="#alepo-contracts-accordion">
+                    <alepo-core:div class="card-body">
+                        <div id="contractCreatePageHolder"> </div>
+                    </alepo-core:div>
+                </alepo-core:div>
+            </alepo-core:div>
+
+            <alepo-core:div class="card">
+                <alepo-core:div class="alepo-accordion-header card-header collapsed" data-toggle="collapse" data-target="#collapseContractTwo" aria-expanded="false" id="disassociated_contracts">
+                    <a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseContractTwo"><liferay-ui:message key="ASSOCIATE_WITH_EXISTING_CONTRACT"/></a>
+                </alepo-core:div>
+                <alepo-core:div id="collapseContractTwo" class="collapse" data-parent="#alepo-contracts-accordion">
+                    <alepo-core:div class="card-body">
+                        <jsp:include page="disassociated_contract.jsp"/>
+                    </alepo-core:div>
+                </alepo-core:div>
+            </alepo-core:div>
+        
+		</alepo-core:div>
+    </alepo-core:div>
+</alepo-core:div>

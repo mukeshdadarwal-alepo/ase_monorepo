@@ -41,13 +41,12 @@
 	<h4 class="alepo-card-header generic-text-color"><alepo-core:message key="ACCOUNTS_SWITCH_FEES_INFORMATION" /> </h4>
 	<div class="alepo-card-body border-bottom card-border-color">
 	<div class="colapse-section">
-		<alepo-core:div class="taglib-search-iterator">
-			<alepo-core:div class="row px-4 taglib-search-iterator">
+			<alepo-core:div class="row px-2 ml-1 taglib-search-iterator">
 						<alepo-core:div class="col-md-6 pb-2" dependson="origAccountIndex">
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="ORIG_ACCOUNT_INDEX" dependson="origAccountIndex"/></label>
 							</alepo-core:div>
-							<alepo-core:div class="row">
+							<alepo-core:div class="row pr-1">
 								<alepo-core:select name="origAccountIndex">
 									<option value="0"> All </option>
 									<c:forEach items="${planList}" var="plan">
@@ -58,11 +57,11 @@
 								</alepo-core:select>
 							</alepo-core:div>
 						</alepo-core:div>
-						<alepo-core:div class="col-md-6 pb-2" dependson="destAccountIndex">
+						<alepo-core:div class="col-md-6 pb-2 px-0" dependson="destAccountIndex">
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="DEST_ACCOUNT_INDEX" dependson="destAccountIndex"/></label>
 							</alepo-core:div>
-							<alepo-core:div class="row">
+							<alepo-core:div class="row mr-5">
 								<alepo-core:select name="destAccountIndex">
 									<option value="0"> All </option>
 									<c:forEach items="${planList}" var="plan">
@@ -74,24 +73,25 @@
 							</alepo-core:div>
 						</alepo-core:div>
 			</alepo-core:div>
-		</alepo-core:div>
-		<fieldset style="width:96%">
+		<fieldset class="px-1 ml-2" style="width:96%">
 			<legend><label><alepo-core:message key="ACCOUNTSSWITCHFEES_CHARGE_SECTION" /></label></legend>
-			<alepo-core:div class="taglib-search-iterator">
-				<alepo-core:div class="row px-4 taglib-search-iterator">
+				<alepo-core:div class="row px-1 ml-1 taglib-search-iterator">
 							<alepo-core:div class="col-md-6 pb-2" dependson="charge">
 								<alepo-core:div class="row">
 									<label><alepo-core:message key="SWITCH_CHARGE" dependson="charge"/></label>
 								</alepo-core:div>
-								<alepo-core:div class="row">
-									<alepo-core:input type="text" class="number" maxlength="9"  name="charge" value="${accountSwitchfees.charge}"/><b><%=currencySymbol%>&nbsp;</b>
-								</alepo-core:div>
+								<div class="input-group row mb-3 pr-1">
+                                      <div class="input-group-prepend">
+                                        <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                                      </div>
+                                       <alepo-core:input type="text" class="number mx-0 prepend-left" maxlength="9"  name="charge" value="${accountSwitchfees.charge}"/>
+                                </div>
 							</alepo-core:div>
 							<alepo-core:div class="col-md-6 pb-2" dependson="switchGlCode">
-								<alepo-core:div class="row">
+								<alepo-core:div class="row pl-1">
 									<label><alepo-core:message key="SWITCH_GL_CODE" dependson="switchGlCode"/></label>
 								</alepo-core:div>
-								<alepo-core:div class="row">
+								<alepo-core:div class="row pr-2 pl-1">
 									<c:set var="glCode" scope="request" value="520"/>
 									<c:if test="${switchGlCode != 0}">
 										<c:set var="glCode" scope="request" value="${switchGlCode}"/>
@@ -125,15 +125,14 @@
 								</alepo-core:div>
 							</alepo-core:div>
 				</alepo-core:div>
-			</alepo-core:div>
 		</fieldset>	
 
-		<fieldset style="width:96%" >
+		<fieldset class="px-1 ml-2" style="width:96%" >
 		<legend><label><alepo-core:message key="ACCOUNTSSWITCHFEES_APPLICABLE_FOR_SECTION" /></label> </legend>
-			<alepo-core:div class="row px-4 taglib-search-iterator">
+			<alepo-core:div class="row px-1 ml-1 taglib-search-iterator">
 				 <alepo-core:div class="col-md-6 pb-2">
 			            <alepo-core:div class="row">
-			                <label>Immediate</label>
+			                <label><alepo-core:message key="IMMEDIATE"/></label>
 			            </alepo-core:div>
 			            <alepo-core:div class="row" dependson="adminImmediate">
 							<%if(accountSwitchFeesIndex == 0L) { %>
@@ -152,7 +151,7 @@
 				
 				<alepo-core:div class="col-md-6 pb-2">
 			            <alepo-core:div class="row">
-			                <label>End of period</label>
+			                <label><alepo-core:message key="END_OF_PERIOD"/></label>
 			            </alepo-core:div>
 			            <alepo-core:div class="row" dependson="adminPeriodEnd">
 							<%if(accountSwitchFeesIndex == 0L) { %>
@@ -172,12 +171,16 @@
 
 		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 		<%if(accountSwitchFeesIndex == 0L){%>
-			<alepo-core:submit id="save-button"  languageKey='SAVE' class="save-button" dependson="save"/>
-			<input id="reset-button" type="button" onclick="resetForm('alepo-accountswitchfees-fm');setDefaultValues()" value="<liferay-ui:message key="RESET" />">
+			<alepo-core:submit id="save-button"  languageKey='SAVE' class="save-button" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+			<button type="button" id="reset-button" onclick="resetForm('alepo-accountswitchfees-fm');setDefaultValues()">
+              <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+            </button>
 		<%}else{%>
-			<alepo-core:submit id="save-button"  languageKey='UPDATE' class="update-button" dependson="update"/>
+			<alepo-core:submit id="save-button"  languageKey='UPDATE' class="update-button" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 		<%}%>
-			<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'"> 
+			<button type="button" class="cancel-button" onclick="location.href='<%=renderURL.toString()%>'">
+              <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+            </button>
 		</alepo-core:div>
 	</div>
 	</div>

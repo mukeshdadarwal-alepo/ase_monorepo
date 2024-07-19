@@ -111,15 +111,6 @@ function bindBackButton(){
 	
 }
 
-function backResultTest(data){
-  	if($(".portlet-msg-success",$(".response ")).length>0){
-			$('#resultMessage').show();
-			$('#resultMessage').attr('class','portlet-msg-success');
-		}else{
-		   $('#resultMessage').hide();
-   }
-}
-
 function loadAddPlanPage(){
 	 var URL='<%=getPlanCreatePageUrl%>';
 	 
@@ -155,7 +146,6 @@ $(document).ready(function(){
 });
 
 function dissociatePlanFromServiceOption(){
-		   $("#resultMessage").hide()
 			var count=getCheckedcount();
 			confirmDelRecords('delmultiple', '<%=deleteUrl.toString()%>',oTableDisPlanServicesCost,'oTableDisPlanServicesCost-list',count +' Record(s) selected. Are you sure to disassociate?','json');
 }
@@ -207,17 +197,22 @@ function testpushnew(formId, data){
 			processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 			sAjaxSource="<%=cleanResourceURL.toString() %>"
 			beforecallbackfunction="testpushnew"
-			hidddenColumnsIndex="1,2"
+			hiddenColumnsIndex="1,2"
 			sortedColumnIndex="2"
 			aaSorting="[[2,'asc']]"
 			addVisible="false">
            
 					
 			<actionHTML>
-				<input id="load-plan-listPage" class="add-button float-right" type="Button" value="<liferay-ui:message key="ASSOSIATE_WITH_EXISTING_PLAN"/>" onclick="associatewithexistingplan()"/>
-				<input id="load-plan-addPage" class="add-button float-right" type="Button" value="<liferay-ui:message key="ASSOSIATE_NEW_PLAN"/>"  onclick="loadAddPlanPage()"/>
-				<input id="delete-button" class="oTableDisPlanServicesCost_delete-button float-right" type="Button"  value="<liferay-ui:message key="DELETE_PLAN_ASSOSIATION"/>" style="display: none;" onclick="dissociatePlanFromServiceOption()" />
-				<label  id="resultMessage" style="display:none" > Association done successfully </label>
+				<button id="load-plan-listPage" class="add-button float-right" type="button" onclick="associatewithexistingplan()">
+					<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOSIATE_WITH_EXISTING_PLAN"/>
+				</button>
+				<button id="load-plan-addPage" class="add-button float-right" type="button" onclick="loadAddPlanPage()">
+					<i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ASSOSIATE_NEW_PLAN"/>
+				</button>
+				<button id="delete-button" class="oTableDisPlanServicesCost_delete-button float-right" type="button" style="display: none;" onclick="dissociatePlanFromServiceOption()">
+					<i class="fa-regular fa-trash-can btn-icon"></i> <liferay-ui:message key="DELETE_PLAN_ASSOSIATION"/>
+				</button>
 			</actionHTML>
 			
 			
@@ -228,7 +223,8 @@ function testpushnew(formId, data){
 		</alepo-datatable:datatable>
 		</div>
 		</br>
-		<input class="cancel-button float-right" type="button" class="cancel" value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=backURL.toString()%>'"/>
+		<button class="cancel-button float-right cancel" type="button" onClick="location.href='<%=backURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+		</button>
 			
 	
 <div id="planCreatePageHolder"> </div>

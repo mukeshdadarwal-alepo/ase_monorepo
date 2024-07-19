@@ -4,12 +4,14 @@
 
 
 <%
+	final String EDIT_MODE = "edit";
     String mode = request.getParameter("CMD");
     TaxTypes resultSet = null;
 	TaxTypesExtended extended = null;
-    if (mode.equals("edit"))
+	String recId = "";
+    if (mode.equals(EDIT_MODE))
     {
-        String recId = (String) request.getParameter("recId");
+        recId = (String) request.getParameter("recId");
         resultSet = TaxTypesLocalServiceUtil.getTaxTypes(Long.parseLong(recId));
 		extended = TaxTypesExtendedLocalServiceUtil.findByTaxTypeIndex(Long.parseLong(recId));
     }
@@ -36,6 +38,14 @@
 
 	$(document).ready(function(){
 		diplayTaxSlabs();
+	    var taxIndex = "<%= recId %>";
+	    if(taxIndex > 0){
+			$('.tax').each(function() {
+		        if(parseFloat($(this).val()) <= 0.0) {
+		            $(this).val('');
+		        }
+		    });
+	    }
 	});
 
 	function diplayTaxSlabs() {
@@ -100,11 +110,11 @@
 		}
 	}
 
-	function validate() {
+	function validateTitles() {		
 		var title1 = $('#taxOneDesc').val();
 		var title2 = $('#taxTwoDesc').val();
 		var title3 = $('#taxThreeDesc').val();
-
+		
 		var result1 = isEquals(title1, title2);
 		var result2 = isEquals(title2, title3);
 		var result3 = isEquals(title1, title3);
@@ -240,22 +250,13 @@ function renderStringUrl(){
 				            </c:choose>
 				        </alepo-core:div>
 
-						<!--TODO:REPLACE-START-->
-						<alepo-core:td>
-							<table class="taglib-search-iterator" width="width10px">
-							<alepo-core:tr dependson="inclusive" >
-								<alepo-core:td width="23%">
-									<label>
-										<alepo-core:message key="TAX_INCLUSIVE" dependson="inclusive" />
-									</label>             
-								</alepo-core:td>  
-								<alepo-core:td>
+						<alepo-core:div class="col-md-6 pb" dependson="inclusive">
+								<alepo-core:div class="row">
+									<label><alepo-core:message key="TAX_INCLUSIVE" dependson="inclusive" /></label>    
 									<alepo-core:check name="inclusive" dependson="inclusive" checked="${taxTypes.inclusive}" id="inclusive"/>
-								</alepo-core:td> 
-							</alepo-core:tr>
-							</table>
-						</alepo-core:td>
-						<!--TODO:REPLACE-START-->
+								</alepo-core:div>         
+						</alepo-core:div>
+						
 				</alepo-core:div>
 				<br/>
 			 <alepo-core:div class="row px-4">
@@ -274,9 +275,12 @@ function renderStringUrl(){
 								              <alepo-core:message key="TAX_RATE" dependson="taxOneRate" />
 								            </label>
 								          </alepo-core:div>
-								          <alepo-core:div class="col-md-6 pb-2">
-								            <alepo-core:input type="text" name="taxOneRate" min="0" max="100" class="number" /><b>(%)</b>
-								          </alepo-core:div>
+								          <div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                                <div class="input-group-prepend">
+                                                  <span class="input-group-text input-group-left">(%)</span>
+                                                </div>
+                                                 <alepo-core:input type="text" name="taxOneRate" min="0" max="100" class="number mx-0 prepend-left greaterThanZero" />
+                                          </div>
 								        </c:when>
 								        <c:when test="${param.CMD == 'edit'}">
 								          <alepo-core:div class="col-md-6 pb-2">
@@ -284,9 +288,12 @@ function renderStringUrl(){
 								              <alepo-core:message key="TAX_RATE" dependson="taxOneRate" />
 								            </label>
 								          </alepo-core:div>
-								          <alepo-core:div class="col-md-6 pb-2">
-								            <alepo-core:input type="text" name="taxOneRate" min="0" max="100" value="${taxTypes.taxOneRate}" class="number" /><b>(%)</b>
-								          </alepo-core:div>
+								          <div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                              <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                              </div>
+                                              <alepo-core:input type="text" name="taxOneRate" min="0" max="100" value="${taxTypes.taxOneRate}" class="number greaterThanZero mx-0 prepend-left tax" />
+                                           </div>
 								        </c:when>
 								      </c:choose>
 							</alepo-core:div>
@@ -376,9 +383,12 @@ function renderStringUrl(){
 													<alepo-core:message key="TAX_RATE" dependson="taxTwoRate" />
 												</label>
 											</alepo-core:div>
-											<alepo-core:div class="col-md-6 pb-2" >
-												<alepo-core:input type="text" name="taxTwoRate" class="number" min="0" max="100" /><b>(%)</b>
-											</alepo-core:div>
+											<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                              <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                              </div>
+                                              <alepo-core:input type="text" name="taxTwoRate" class="number mx-0 prepend-left greaterThanZero" min="0" max="100" />
+                                           </div>
 										</c:when>
 										<c:when test="${param.CMD == 'edit'}">
 											<alepo-core:div class="col-md-6 pb-2" >
@@ -386,9 +396,12 @@ function renderStringUrl(){
 													<alepo-core:message key="TAX_RATE" dependson="taxTwoRate" />
 												</label>
 											</alepo-core:div>
-											<alepo-core:div class="col-md-6 pb-2">
-												<alepo-core:input type="text" name="taxTwoRate" min="0" max="100" value="${taxTypes.taxTwoRate}" class="number" /><b>(%)</b>
-											</alepo-core:div>
+											<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                              <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                              </div>
+                                              <alepo-core:input type="text" name="taxTwoRate" min="0" max="100" value="${taxTypes.taxTwoRate}" class="number  mx-0 prepend-left greaterThanZero tax" />
+                                           </div>
 										</c:when>
 									</c:choose>
 								</alepo-core:div>
@@ -478,9 +491,12 @@ function renderStringUrl(){
 							                        <alepo-core:message key="TAX_RATE" dependson="taxThreeRate" />
 							                    </label>
 							                </alepo-core:div>
-							                <alepo-core:div class="col-md-6 pb-2">
-							                    <alepo-core:input type="text" name="taxThreeRate" min="0" max="100" class="number" /><b>(%)</b>
-							                </alepo-core:div>
+							                <div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                              <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                              </div>
+                                              <alepo-core:input type="text" name="taxThreeRate" min="0" max="100" class="number mx-0 prepend-left greaterThanZero greaterThanZero" />
+                                           </div>
 							            </c:when>
 							            <c:when test="${param.CMD == 'edit'}">
 							                <alepo-core:div class="col-md-6 pb-2">
@@ -488,9 +504,12 @@ function renderStringUrl(){
 							                        <alepo-core:message key="TAX_RATE" dependson="taxThreeRate" />
 							                    </label>
 							                </alepo-core:div>
-							                <alepo-core:div class="col-md-6 pb-2">
-							                    <alepo-core:input name="taxThreeRate" min="0" max="100" value="${taxTypes.taxThreeRate}" class="number" /><b>(%)</b>
-							                </alepo-core:div>
+							                <div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                              <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                              </div>
+                                              <alepo-core:input name="taxThreeRate" min="0" max="100" value="${taxTypes.taxThreeRate}" class="number mx-0 prepend-left greaterThanZero tax" />
+                                           </div>
 							            </c:when>
 							        </c:choose>
 							    </alepo-core:div>
@@ -566,60 +585,65 @@ function renderStringUrl(){
                 </alepo-core:div>
 
 				<alepo-core:div class="col-md-4 pb-2 alepo-block" id="taxfourdiv">
-				<!--TODO:REPLACE-START-->
 					<fieldset>
 					<legend>
-						<alepo-core:message key="TAX_FOUR" />
+						<h4><alepo-core:message key="TAX_FOUR" /></h4>
 					</legend>
-					<table class="taglib-search-iterator" width="width30px">
-							<alepo-core:tr dependson="taxFourRate">
+					<alepo-core:div class="taglib-search-iterator">
+							<alepo-core:div class="row px-4" dependson="taxFourRate">
 								<c:choose>
 									<c:when test="${param.CMD == 'form'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_RATE" dependson="taxFourRate" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
-											<alepo-core:input type="text" name="taxFourRate" min="0" max="100" class="number" /><b>(%)
-										</alepo-core:td>
+										</alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                          <div class="input-group-prepend">
+                                            <span class="input-group-text input-group-left">(%)</span>
+                                          </div>
+                                          <alepo-core:input type="text" name="taxFourRate" min="0" max="100" class="number mx-0 prepend-left greaterThanZero" />
+                                       </div>
+
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_RATE" dependson="taxFourRate" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
-											<br/>
-											<alepo-core:input type="text" name="taxFourRate" min="0" max="100" value="${extended.taxFourRate}" class="number" /><b>(%)
-										</alepo-core:td>
+										</alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                            </div>
+                                            <alepo-core:input type="text" name="taxFourRate" min="0" max="100" value="${extended.taxFourRate}" class="number mx-0 prepend-left greaterThanZero tax" />
+                                        </div>
 									</c:when>
 								</c:choose>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="taxFourGlCode">
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="taxFourGlCode">
 								<c:choose>
 									<c:when test="${param.CMD == 'form'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_GL_CODE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:select name="taxFourGlCode">
 												<c:forEach var="glCode" items="${GLCodes}">
 													<option value="${glCode.key}" ${glCode.key==522 ? 'selected' : ' '}>${glCode.value}</option>
 												</c:forEach>
 											</alepo-core:select>
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_GL_CODE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:select name="taxFourGlCode">
 												<c:set var="glcode" scope="request" value="${extended.taxFourGlCode}" />
 												<c:forEach var="glCode" items="${GLCodes}">
@@ -627,104 +651,108 @@ function renderStringUrl(){
 													</option>
 												</c:forEach>
 											</alepo-core:select>
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 								</c:choose>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="taxFourDesc">
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="taxFourDesc">
 								<c:choose>
 									<c:when test="${param.CMD == 'form'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_TITLE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:input type="text" id="taxFourDesc" name="taxFourDesc" maxlength="512" />
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_TITLE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:input type="text" id="taxFourDesc" name="taxFourDesc" maxlength="512" value="${extended.taxFourDesc}"/>
-										</alepo-core:td>
+										</alepo-core:div>
 										
 									</c:when>
 								</c:choose>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="taxFourApplyState">
-								<alepo-core:td width="20%">
-									<label style="float: left">
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="taxFourApplyState">
+								<alepo-core:div class="col-md-6 pb-2">
+									<label>
 										<alepo-core:message key="TAX_APPLY_STATE" />
 									</label>
-								</alepo-core:td>
-								<alepo-core:td width="80%">
+								</alepo-core:div>
+								<alepo-core:div class="col-md-6 pb-2">
 									<alepo-core:check name="taxFourApplyState" dependson="taxFourApplyState" checked="${extended.taxFourApplyState}" id="taxFourApplyState"/>
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>
-					</fieldset>
-				<!--TODO:REPLACE-END-->
+								</alepo-core:div>
+							</alepo-core:div>
+					</alepo-core:div>
 				</alepo-core:div>
+				
 				<alepo-core:div class="col-md-4 pb-2 alepo-block" id="taxfivediv">
-					<!--TODO:REPLACE-START-->
 					<fieldset>
 						<legend>
-							<alepo-core:message key="TAX_FIVE" />
+							<h4><alepo-core:message key="TAX_FIVE" /></h4>
 						</legend>
-						<table class="taglib-search-iterator" width="width30px">
-							<alepo-core:tr dependson="taxFiveRate">
+						<alepo-core:div class="taglib-search-iterator">
+							<alepo-core:div class="row px-4" dependson="taxFiveRate">
 								<c:choose>
 									<c:when test="${param.CMD == 'form'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_RATE" dependson="taxFiveRate" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
-											<alepo-core:input type="text" name="taxFiveRate" class="number" min="0" max="100" /><b>(%)	
-										</alepo-core:td>
+										</alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                           <div class="input-group-prepend">
+                                               <span class="input-group-text input-group-left">(%)</span>
+                                           </div>
+                                           <alepo-core:input type="text" name="taxFiveRate" class="number mx-0 prepend-left greaterThanZero" min="0" max="100" />
+                                        </div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_RATE" dependson="taxFiveRate" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
-											<alepo-core:input type="text" name="taxFiveRate" min="0" max="100" value="${extended.taxFiveRate}" class="number" /><b>(%)
-										</alepo-core:td>
+										</alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                            </div>
+                                            <alepo-core:input type="text" name="taxFiveRate" min="0" max="100" value="${extended.taxFiveRate}" class="number mx-0 prepend-left greaterThanZero tax" />
+                                        </div>
 									</c:when>
 								</c:choose>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="taxFiveGlCode">
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="taxFiveGlCode">
 								<c:choose>
 									<c:when test="${param.CMD == 'form'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_GL_CODE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:select name="taxFiveGlCode">
 												<c:forEach var="GLCode" items="${GLCodes}">
 													<option value="${GLCode.key}" ${GLCode.key==523 ? 'selected' : ' '}>${GLCode.value}
 													</option>
 												</c:forEach>
 											</alepo-core:select>
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_GL_CODE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:select name="taxFiveGlCode">
 												<c:set var="glcode" scope="request" value="${extended.taxFiveGlCode}" />
 												<c:forEach var="glCode" items="${GLCodes}">
@@ -732,103 +760,107 @@ function renderStringUrl(){
 													</option>
 												</c:forEach>
 											</alepo-core:select>
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 								</c:choose>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="taxFiveDesc">
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="taxFiveDesc">
 								<c:choose>
 									<c:when test="${param.CMD == 'form'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_TITLE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:input type="text" id="taxFiveDesc" name="taxFiveDesc" maxlength="512" />
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_TITLE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:input type="text" id="taxFiveDesc" name="taxFiveDesc" maxlength="512" value="${extended.taxFiveDesc}"/>
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 								</c:choose>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="taxFiveApplyState">
-								<alepo-core:td width="20%">
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="taxFiveApplyState">
+								<alepo-core:div class="col-md-6 pb-2">
 									<label style="float: left">
 										<alepo-core:message key="TAX_APPLY_STATE" />
 									</label>
-								</alepo-core:td>
-								<alepo-core:td width="80%">
+								</alepo-core:div>
+								<alepo-core:div class="col-md-6 pb-2">
 									<alepo-core:check name="taxFiveApplyState" dependson="taxFiveApplyState" checked="${extended.taxFiveApplyState}" id="taxFiveApplyState"/>
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>
+								</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>
 					</fieldset>
-					<!--TODO:REPLACE-END-->
 				</alepo-core:div>
 
 				<alepo-core:div class="col-md-4 pb-2 alepo-block" id="taxsixdiv">
-					<!--TODO:REPLACE-START-->
 					<fieldset>
 						<legend>
-							<alepo-core:message key="TAX_SIX" />
+							<h4><alepo-core:message key="TAX_SIX" /></h4>
 						</legend>
-						<table class="taglib-search-iterator" width="width30px">
-							<alepo-core:tr dependson="taxSixRate">
+						<alepo-core:div class="taglib-search-iterator">
+							<alepo-core:div class="row px-4" dependson="taxSixRate">
 								<c:choose>
 									<c:when test="${param.CMD == 'form'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_RATE" dependson="taxSixRate" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
-											<alepo-core:input type="text" name="taxSixRate" min="0" max="100" class="number" /><b>(%)
-										</alepo-core:td>
+										</alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                            </div>
+                                            <alepo-core:input type="text" name="taxSixRate" min="0" max="100" class="number mx-0 prepend-left greaterThanZero" />
+                                        </div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_RATE" dependson="taxSixRate" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
-											<alepo-core:input name="taxSixRate" min="0" max="100" value="${extended.taxSixRate}" class="number" /><b>(%)
-										</alepo-core:td>
+										</alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                           <div class="input-group-prepend">
+                                               <span class="input-group-text input-group-left">(%)</span>
+                                           </div>
+                                           <alepo-core:input name="taxSixRate" min="0" max="100" value="${extended.taxSixRate}" class="number mx-0 prepend-left greaterThanZero tax" />
+                                        </div>
 									</c:when>
 								</c:choose>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="taxSixGlCode">
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="taxSixGlCode">
 								<c:choose>
 									<c:when test="${param.CMD == 'form'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_GL_CODE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:select name="taxSixGlCode">
 												<c:forEach var="GLCode" items="${GLCodes}">
 													<option value="${GLCode.key }" ${(524==GLCode.key)? "selected" : " " }>${GLCode.value }</option>
 												</c:forEach>
 											</alepo-core:select>
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_GL_CODE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:select name="taxSixGlCode">
 												<c:set var="glcode" scope="request" value="${extended.taxSixGlCode}" />
 												<c:forEach var="glCode" items="${GLCodes}">
@@ -836,104 +868,109 @@ function renderStringUrl(){
 													</option>
 												</c:forEach>
 											</alepo-core:select>
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 								</c:choose>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="taxSixDesc">
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="taxSixDesc">
 								<c:choose>
 									<c:when test="${param.CMD == 'form'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_TITLE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:input type="text" id="taxSixDesc" name="taxSixDesc" maxlength="512" />
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_TITLE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:input type="text" id="taxSixDesc" name="taxSixDesc" maxlength="512" value="${extended.taxSixDesc}"/>
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 								</c:choose>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="taxSixApplyState">
-								<alepo-core:td width="20%">
-									<label style="float: left">
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="taxSixApplyState">
+								<alepo-core:div class="col-md-6 pb-2">
+									<label>
 										<alepo-core:message key="TAX_APPLY_STATE" />
 									</label>
-								</alepo-core:td>
-								<alepo-core:td width="80%">
+								</alepo-core:div>
+								<alepo-core:div class="col-md-6 pb-2">
 									<alepo-core:check name="taxSixApplyState" dependson="taxSixApplyState" checked="${extended.taxSixApplyState}" id="taxSixApplyState"/>
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>
+								</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>
 					</fieldset>
-					<!--TODO:REPLACE-END-->
+					
 				</alepo-core:div>
 
 				<alepo-core:div class="col-md-4 pb-2 alepo-block" id="taxsevendiv">
-					<!--TODO:REPLACE-START-->
+					
 					<fieldset>
 						<legend>
-							<alepo-core:message key="TAX_SEVEN" />
+							<h4><alepo-core:message key="TAX_SEVEN" /></h4>
 						</legend>
-						<table class="taglib-search-iterator" width="width30px">
-							<alepo-core:tr dependson="taxSevenRate">
+						<alepo-core:div class="taglib-search-iterator">
+							<alepo-core:div class="row px-4" dependson="taxSevenRate">
 								<c:choose>
 									<c:when test="${param.CMD == 'form'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_RATE" dependson="taxSevenRate" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
-											<alepo-core:input type="text" name="taxSevenRate" min="0" max="100" class="number" /><b>(%)
-										</alepo-core:td>
+										</alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3">
+                                          <div class="input-group-prepend">
+                                            <span class="input-group-text input-group-left">(%)</span>
+                                          </div>
+                                          <alepo-core:input type="text" name="taxSevenRate" min="0" max="100" class="number mx-0 prepend-left greaterThanZero" />
+                                        </div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_RATE" dependson="taxSevenRate" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
-											<br/>
-											<alepo-core:input type="text" name="taxSevenRate" min="0" max="100" value="${extended.taxSevenRate}" class="number" /><b>(%)
-										</alepo-core:td>
+										</alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3">
+                                            <div class="input-group-prepend">
+                                              <span class="input-group-text input-group-left">(%)</span>
+                                            </div>
+                                            <alepo-core:input type="text" name="taxSevenRate" min="0" max="100" value="${extended.taxSevenRate}" class="number mx-0 prepend-left greaterThanZero tax" />
+                                        </div>
 									</c:when>
 								</c:choose>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="taxSevenGlCode">
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="taxSevenGlCode">
 								<c:choose>
 									<c:when test="${param.CMD == 'form'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_GL_CODE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:select name="taxSevenGlCode">
 												<c:forEach var="glCode" items="${GLCodes}">
 													<option value="${glCode.key}" ${glCode.key==522 ? 'selected' : ' '}>${glCode.value}</option>
 												</c:forEach>
 											</alepo-core:select>
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_GL_CODE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:select name="taxSevenGlCode">
 												<c:set var="glcode" scope="request" value="${extended.taxSevenGlCode}" />
 												<c:forEach var="glCode" items="${GLCodes}">
@@ -941,106 +978,108 @@ function renderStringUrl(){
 													</option>
 												</c:forEach>
 											</alepo-core:select>
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 								</c:choose>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="taxSevenDesc">
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="taxSevenDesc">
 								<c:choose>
 									<c:when test="${param.CMD == 'form'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_TITLE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:input type="text" id="taxSevenDesc" name="taxSevenDesc" maxlength="512" />
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_TITLE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:input type="text" id="taxSevenDesc" name="taxSevenDesc" maxlength="512" value="${extended.taxSevenDesc}"/>
-										</alepo-core:td>
+										</alepo-core:div>
 										
 									</c:when>
 								</c:choose>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="taxSevenApplyState">
-								<alepo-core:td width="20%">
-									<label style="float: left">
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="taxSevenApplyState">
+								<alepo-core:div class="col-md-6 pb-2">
+									<label>
 										<alepo-core:message key="TAX_APPLY_STATE" />
 									</label>
-								</alepo-core:td>
-								<alepo-core:td width="80%">
+								</alepo-core:div>
+								<alepo-core:div class="col-md-6 pb-2">
 									<alepo-core:check name="taxSevenApplyState" dependson="taxSevenApplyState" checked="${extended.taxSevenApplyState}" id="taxSevenApplyState"/>
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>
+								</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>
 					</fieldset>
-			
-					<!--TODO:REPLACE-END-->
-
 				</alepo-core:div>
+				
 				<alepo-core:div class="col-md-4 pb-2 alepo-block" id="taxeightdiv">
-					<!--TODO:REPLACE-START-->
 					<fieldset>
 						<legend>
-							<alepo-core:message key="TAX_EIGHT" />
+							<h4><alepo-core:message key="TAX_EIGHT" /></h4>
 						</legend>
-						<table class="taglib-search-iterator" width="width30px">
-							<alepo-core:tr dependson="taxEightRate">
+						<alepo-core:div class="taglib-search-iterator">
+							<alepo-core:div class="row px-4" dependson="taxEightRate">
 								<c:choose>
 									<c:when test="${param.CMD == 'form'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_RATE" dependson="taxEightRate" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
-											<alepo-core:input type="text" name="taxEightRate" class="number" min="0" max="100" /><b>(%)	
-										</alepo-core:td>
+										</alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                          <div class="input-group-prepend">
+                                            <span class="input-group-text input-group-left">(%)</span>
+                                          </div>
+                                          <alepo-core:input type="text" name="taxEightRate" class="number greaterThanZero mx-0 prepend-left" min="0" max="100" />
+                                        </div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_RATE" dependson="taxEightRate" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
-											<alepo-core:input type="text" name="taxEightRate" min="0" max="100" value="${extended.taxEightRate}" class="number" /><b>(%)
-										</alepo-core:td>
-									</c:when>
+										</alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                          <div class="input-group-prepend">
+                                            <span class="input-group-text input-group-left">(%)</span>
+                                          </div>
+                                          <alepo-core:input type="text" name="taxEightRate" min="0" max="100" value="${extended.taxEightRate}" class="number greaterThanZero tax mx-0 prepend-left" />
+                                        </div>
+									</c:when>	
 								</c:choose>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="taxEightGlCode">
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="taxEightGlCode">
 								<c:choose>
 									<c:when test="${param.CMD == 'form'}">
-										<alepo-core:td width="20%">
-											<label>
+										<alepo-core:div class="col-md-6 pb-2">
 												<alepo-core:message key="TAX_GL_CODE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:select name="taxEightGlCode">
 												<c:forEach var="GLCode" items="${GLCodes}">
 													<option value="${GLCode.key}" ${GLCode.key==523 ? 'selected' : ' '}>${GLCode.value}
 													</option>
 												</c:forEach>
 											</alepo-core:select>
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_GL_CODE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:select name="taxEightGlCode">
 												<c:set var="glcode" scope="request" value="${extended.taxEightGlCode}" />
 												<c:forEach var="glCode" items="${GLCodes}">
@@ -1048,103 +1087,106 @@ function renderStringUrl(){
 													</option>
 												</c:forEach>
 											</alepo-core:select>
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 								</c:choose>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="taxEightDesc">
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="taxEightDesc">
 								<c:choose>
 									<c:when test="${param.CMD == 'form'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_TITLE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:input type="text" id="taxEightDesc" name="taxEightDesc" maxlength="512" />
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
-										<alepo-core:td width="20%">
+										<alepo-core:div class="col-md-6 pb-2">
 											<label>
 												<alepo-core:message key="TAX_TITLE" />
 											</label>
-										</alepo-core:td>
-										<alepo-core:td width="80%">
+										</alepo-core:div>
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:input type="text" id="taxEightDesc" name="taxEightDesc" maxlength="512" value="${extended.taxEightDesc}"/>
-										</alepo-core:td>
+										</alepo-core:div>
 									</c:when>
 								</c:choose>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="taxEightApplyState">
-								<alepo-core:td width="20%">
-									<label style="float: left">
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="taxEightApplyState">
+								<alepo-core:div class="col-md-6 pb-2">
+									<label>
 										<alepo-core:message key="TAX_APPLY_STATE" />
 									</label>
-								</alepo-core:td>
-								<alepo-core:td width="80%">
+								</alepo-core:div>
+								<alepo-core:div class="col-md-6 pb-2">
 									<alepo-core:check name="taxEightApplyState" dependson="taxEightApplyState" checked="${extended.taxEightApplyState}" id="taxEightApplyState"/>
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>
+								</alepo-core:div>
+						</alepo-core:div></alepo-core:div>
 					</fieldset>
-					<!--TODO:REPLACE-END-->
 				</alepo-core:div>	
 
 				<alepo-core:div class="col-md-4 pb-2 alepo-block" id="taxninediv">
-				<!--TODO:REPLACE-START-->
 				<fieldset>
 					<legend>
-						<alepo-core:message key="TAX_NINE" />
+						<h4><alepo-core:message key="TAX_NINE" /></h4>
 					</legend>
-					<table class="taglib-search-iterator" width="width30px">
-						<alepo-core:tr dependson="taxNineRate">
+					<alepo-core:div class="taglib-search-iterator">
+						<alepo-core:div class="row px-4" dependson="taxNineRate">
 							<c:choose>
 								<c:when test="${param.CMD == 'form'}">
-									<alepo-core:td width="20%">
+									<alepo-core:div class="col-md-6 pb-2">
 										<label>
 											<alepo-core:message key="TAX_RATE" dependson="taxNineRate" />
 										</label>
-									</alepo-core:td>
-									<alepo-core:td width="80%">
-										<alepo-core:input type="text" name="taxNineRate" min="0" max="100" class="number" /><b>(%)
-									</alepo-core:td>
+									</alepo-core:div>
+									<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                      <div class="input-group-prepend">
+                                        <span class="input-group-text input-group-left">(%)</span>
+                                      </div>
+                                      <alepo-core:input type="text" name="taxNineRate" min="0" max="100" class="number greaterThanZero mx-0 prepend-left" />
+                                    </div>
 								</c:when>
 								<c:when test="${param.CMD == 'edit'}">
-									<alepo-core:td width="20%">
+									<alepo-core:div class="col-md-6 pb-2">
 										<label>
 											<alepo-core:message key="TAX_RATE" dependson="taxNineRate" />
 										</label>
-									</alepo-core:td>
-									<alepo-core:td width="80%">
-										<alepo-core:input name="taxNineRate" min="0" max="100" value="${extended.taxNineRate}" class="number" /><b>(%)
-									</alepo-core:td>
+									</alepo-core:div>
+									<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                      <div class="input-group-prepend">
+                                        <span class="input-group-text input-group-left">(%)</span>
+                                      </div>
+                                      <alepo-core:input name="taxNineRate" min="0" max="100" value="${extended.taxNineRate}" class="number greaterThanZero tax mx-0 prepend-left" />
+                                    </div>
 								</c:when>
 							</c:choose>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="taxNineGlCode">
+						</alepo-core:div>
+						<alepo-core:div class="row px-4" dependson="taxNineGlCode">
 							<c:choose>
 								<c:when test="${param.CMD == 'form'}">
-									<alepo-core:td width="20%">
+									<alepo-core:div class="col-md-6 pb-2">
 										<label>
 											<alepo-core:message key="TAX_GL_CODE" />
 										</label>
-									</alepo-core:td>
-									<alepo-core:td width="80%">
+									</alepo-core:div>
+									<alepo-core:div class="col-md-6 pb-2">
 										<alepo-core:select name="taxNineGlCode">
 											<c:forEach var="GLCode" items="${GLCodes}">
 												<option value="${GLCode.key }" ${(524==GLCode.key)? "selected" : " " }>${GLCode.value }</option>
 											</c:forEach>
 										</alepo-core:select>
-									</alepo-core:td>
+									</alepo-core:div>
 								</c:when>
 								<c:when test="${param.CMD == 'edit'}">
-									<alepo-core:td width="20%">
+									<alepo-core:div class="col-md-6 pb-2">
 										<label>
 											<alepo-core:message key="TAX_GL_CODE" />
 										</label>
-									</alepo-core:td>
-									<alepo-core:td width="80%">
+									</alepo-core:div>
+									<alepo-core:div class="col-md-6 pb-2">
 										<alepo-core:select name="taxNineGlCode">
 											<c:set var="glcode" scope="request" value="${extended.taxNineGlCode}" />
 											<c:forEach var="glCode" items="${GLCodes}">
@@ -1152,105 +1194,108 @@ function renderStringUrl(){
 												</option>
 											</c:forEach>
 										</alepo-core:select>
-									</alepo-core:td>
+									</alepo-core:div>
 								</c:when>
 							</c:choose>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="taxNineDesc">
+						</alepo-core:div>
+						<alepo-core:div class="row px-4" dependson="taxNineDesc">
 							<c:choose>
 								<c:when test="${param.CMD == 'form'}">
-									<alepo-core:td width="20%">
+									<alepo-core:div class="col-md-6 pb-2">
 										<label>
 											<alepo-core:message key="TAX_TITLE" />
 										</label>
-									</alepo-core:td>
-									<alepo-core:td width="80%">
+									</alepo-core:div>
+									<alepo-core:div class="col-md-6 pb-2">
 										<alepo-core:input type="text" id="taxNineDesc" name="taxNineDesc" maxlength="512" />
-									</alepo-core:td>
+									</alepo-core:div>
 								</c:when>
 								<c:when test="${param.CMD == 'edit'}">
-									<alepo-core:td width="20%">
+									<alepo-core:div class="col-md-6 pb-2">
 										<label>
 											<alepo-core:message key="TAX_TITLE" />
 										</label>
-									</alepo-core:td>
-									<alepo-core:td width="80%">
+									</alepo-core:div>
+									<alepo-core:div class="col-md-6 pb-2">
 										<alepo-core:input type="text" id="taxNineDesc" name="taxNineDesc" maxlength="512" value="${extended.taxNineDesc}"/>
-									</alepo-core:td>
+									</alepo-core:div>
 								</c:when>
 							</c:choose>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="taxNineApplyState">
-							<alepo-core:td width="20%">
-								<label style="float: left">
+						</alepo-core:div>
+						<alepo-core:div class="row px-4" dependson="taxNineApplyState">
+							<alepo-core:div class="col-md-6 pb-2">
+								<label>
 									<alepo-core:message key="TAX_APPLY_STATE" />
 								</label>
-							</alepo-core:td>
-							<alepo-core:td width="80%">
+							</alepo-core:div>
+							<alepo-core:div class="col-md-6 pb-2">
 								<alepo-core:check name="taxNineApplyState" dependson="taxNineApplyState" checked="${extended.taxNineApplyState}" id="taxNineApplyState"/>
-							</alepo-core:td>
-						</alepo-core:tr>
-					</table>
+							</alepo-core:div>
+						</alepo-core:div>
+					</alepo-core:div>
 				</fieldset>
-		
-				<!--TODO:REPLACE-END-->
+
 				</alepo-core:div>
 
 				<alepo-core:div class="col-md-4 pb-2 alepo-block" id="taxtendiv">
-				<!--TODO:REPLACE-START-->
 				<fieldset>
 					<legend>
-						<alepo-core:message key="TAX_TEN" />
+						<h4><alepo-core:message key="TAX_TEN" /></h4>
 					</legend>
-					<table class="taglib-search-iterator" width="width30px">
-						<alepo-core:tr dependson="taxTenRate">
+					<alepo-core:div class="taglib-search-iterator">
+						<alepo-core:div class="row px-4" dependson="taxTenRate">
 							<c:choose>
 								<c:when test="${param.CMD == 'form'}">
-									<alepo-core:td width="20%">
+									<alepo-core:div class="col-md-6 pb-2">
 										<label>
 											<alepo-core:message key="TAX_RATE" dependson="taxTenRate" />
 										</label>
-									</alepo-core:td>
-									<alepo-core:td width="80%">
-										<alepo-core:input type="text" name="taxTenRate" min="0" max="100" class="number" /><b>(%)
-									</alepo-core:td>
+									</alepo-core:div>
+									<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                      <div class="input-group-prepend">
+                                        <span class="input-group-text input-group-left">(%)</span>
+                                      </div>
+                                      <alepo-core:input type="text" name="taxTenRate" min="0" max="100" class="number greaterThanZero mx-0 prepend-left" />
+                                    </div>
 								</c:when>
 								<c:when test="${param.CMD == 'edit'}">
-									<alepo-core:td width="20%">
+									<alepo-core:div class="col-md-6 pb-2">
 										<label>
 											<alepo-core:message key="TAX_RATE" dependson="taxTenRate" />
 										</label>
-									</alepo-core:td>
-									<alepo-core:td width="80%">
-										<br/>
-										<alepo-core:input type="text" name="taxTenRate" min="0" max="100" value="${extended.taxTenRate}" class="number" /><b>(%)
-									</alepo-core:td>
+									</alepo-core:div>
+									<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                      <div class="input-group-prepend">
+                                        <span class="input-group-text input-group-left">(%)</span>
+                                      </div>
+                                      <alepo-core:input type="text" name="taxTenRate" min="0" max="100" value="${extended.taxTenRate}" class="number greaterThanZero tax mx-0 prepend-left" />
+                                    </div>
 								</c:when>
 							</c:choose>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="taxTenGlCode">
+						</alepo-core:div>
+						<alepo-core:div class="row px-4" dependson="taxTenGlCode">
 							<c:choose>
 								<c:when test="${param.CMD == 'form'}">
-									<alepo-core:td width="20%">
+									<alepo-core:div class="col-md-6 pb-2">
 										<label>
 											<alepo-core:message key="TAX_GL_CODE" />
 										</label>
-									</alepo-core:td>
-									<alepo-core:td width="80%">
+									</alepo-core:div>
+									<alepo-core:div class="col-md-6 pb-2">
 										<alepo-core:select name="taxTenGlCode">
 											<c:forEach var="glCode" items="${GLCodes}">
 												<option value="${glCode.key}" ${glCode.key==522 ? 'selected' : ' '}>${glCode.value}</option>
 											</c:forEach>
 										</alepo-core:select>
-									</alepo-core:td>
+									</alepo-core:div>
 								</c:when>
 								<c:when test="${param.CMD == 'edit'}">
-									<alepo-core:td width="20%">
+									<alepo-core:div class="col-md-6 pb-2">
 										<label>
 											<alepo-core:message key="TAX_GL_CODE" />
 										</label>
-									</alepo-core:td>
-									<alepo-core:td width="80%">
+									</alepo-core:div>
+									<alepo-core:div class="col-md-6 pb-2">
 										<alepo-core:select name="taxTenGlCode">
 											<c:set var="glcode" scope="request" value="${extended.taxTenGlCode}" />
 											<c:forEach var="glCode" items="${GLCodes}">
@@ -1258,69 +1303,70 @@ function renderStringUrl(){
 												</option>
 											</c:forEach>
 										</alepo-core:select>
-									</alepo-core:td>
+									</alepo-core:div>
 								</c:when>
 							</c:choose>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="taxTenDesc">
+						</alepo-core:div>
+						<alepo-core:div class="row px-4" dependson="taxTenDesc">
 							<c:choose>
 								<c:when test="${param.CMD == 'form'}">
-									<alepo-core:td width="20%">
+									<alepo-core:div class="col-md-6 pb-2">
 										<label>
 											<alepo-core:message key="TAX_TITLE" />
 										</label>
-									</alepo-core:td>
-									<alepo-core:td width="80%">
+									</alepo-core:div>
+									<alepo-core:div class="col-md-6 pb-2">
 										<alepo-core:input type="text" id="taxTenDesc" name="taxTenDesc" maxlength="512" />
-									</alepo-core:td>
+									</alepo-core:div>
 								</c:when>
 								<c:when test="${param.CMD == 'edit'}">
-									<alepo-core:td width="20%">
+									<alepo-core:div class="col-md-6 pb-2">
 										<label>
 											<alepo-core:message key="TAX_TITLE" />
 										</label>
-									</alepo-core:td>
-									<alepo-core:td width="80%">
+									</alepo-core:div>
+									<alepo-core:div class="col-md-6 pb-2">
 										<alepo-core:input type="text" id="taxTenDesc" name="taxTenDesc" maxlength="512" value="${extended.taxTenDesc}"/>
-									</alepo-core:td>
+									</alepo-core:div>
 									
 								</c:when>
 							</c:choose>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="taxTenApplyState">
-							<alepo-core:td width="20%">
+						</alepo-core:div>
+						<alepo-core:div class="row px-4" dependson="taxTenApplyState">
+							<alepo-core:div class="col-md-6 pb-2">
 								<label style="float: left">
 									<alepo-core:message key="TAX_APPLY_STATE" />
 								</label>
-							</alepo-core:td>
-							<alepo-core:td width="80%">
+							</alepo-core:div>
+							<alepo-core:div class="col-md-6 pb-2">
 								<alepo-core:check name="taxTenApplyState" dependson="taxTenApplyState" checked="${extended.taxTenApplyState}" id="taxTenApplyState"/>
-							</alepo-core:td>
-						</alepo-core:tr>
-					</table>
+							</alepo-core:div>
+						</alepo-core:div>
+					</alepo-core:div>
 				</fieldset>
-	   
-				<!--TODO:REPLACE-END-->
 				</alepo-core:div>
 
 			</alepo-core:div>
         <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
             <c:choose>
                 <c:when test="${param.CMD == 'form'}">
-                    <alepo-core:submit id="save-button" languageKey="Save" onClick="return validate()" dependson="save" />
-                    <input name="reset-button" id="reset-button" type="reset" />
-                    <alepo-core:button id="cancel-button" onclick="renderStringUrl();" languageKey="Cancel" dependson="cancel" />
+					<alepo-core:submit id="save-button" languageKey="Save" onClick="return validateTitles()" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon" />
+                   <button type="reset" name="reset-button" id="reset-button">
+                     <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
+                   </button>
+                   <alepo-core:button id="cancel-button" onclick="renderStringUrl();" languageKey="Cancel" dependson="cancel" iconClass="fa-solid fa-xmark btn-outline-icon" />
                 </c:when>
                 <c:when test="${param.CMD == 'edit'}">
-                    <alepo-core:submit id="update-button" onClick="return validate()" languageKey="UPDATE" dependson="update" />
-                    <input name="reset-button" id="reset-button" type="reset" />
-                    <alepo-core:button id="cancel-button" onclick="renderStringUrl();" languageKey="Cancel" dependson="cancel" />
+                    <alepo-core:submit id="update-button" onClick="return validateTitles()" languageKey="UPDATE" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon" />
+                    <button type="reset" name="reset-button" id="reset-button">
+                      <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
+                    </button>
                     <c:choose>
 						<c:when test="${fromInventorySales == 'true'}">
-							<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="goInventoryConfigListPage()" />
+							<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="goInventoryConfigListPage()" iconClass="fa-solid fa-xmark btn-outline-icon" />
 						</c:when>
 						<c:otherwise>
-							<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="oTableTaxPolicy_cancelPage()" />
+							<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="renderStringUrl();" iconClass="fa-solid fa-xmark btn-outline-icon" />
 						</c:otherwise>
 					 </c:choose>
                 </c:when>

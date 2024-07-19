@@ -6,8 +6,6 @@
 
 
 
-
-
 <%
 	Log logger = LogFactoryUtil.getLog("servicecost_fee.jsp");
 	Map<String, String> GLCodes = ConfUtil.getInstance().getKeyValues( "GLCode","Message.properties");
@@ -76,17 +74,18 @@
 	List<FeesType> feeTypeList = FeesTypeLocalServiceUtil.getFeesTypes(0, FeesTypeLocalServiceUtil.getFeesTypesCount());	
 	
 	List<String> serviceOptionAllowedFeeCategoryList = Arrays.asList(feesConfigurationMap.get("ServiceOptionsAllowedFeeCategory").split(","));
-
-	Iterator<FeesType> feeTypeIterator = feeTypeList.iterator();
-	while (feeTypeIterator.hasNext()) 
-	{
-	    FeesType feesType = feeTypeIterator.next();
-	    if (!serviceOptionAllowedFeeCategoryList.contains(String.valueOf(feesType.getFeeCategory()))) 
-	    {
-	        feeTypeIterator.remove();
-	    }
-	}	
 	
+			List<FeesType> copyFeeTypeList = new ArrayList<>(feeTypeList);
+				Iterator<FeesType> iterator_ = copyFeeTypeList.iterator();
+				
+				while (iterator_.hasNext()) {
+					FeesType feesType = iterator_.next();
+					
+					if (!serviceOptionAllowedFeeCategoryList.contains(String.valueOf(feesType.getFeeCategory()))) {
+						iterator_.remove();
+					}
+				}
+				feeTypeList = copyFeeTypeList;
 	/*
 	List<FeesType> feeTypeListObj = null;
 	for(FeesType obj : feeTypeListObj)
@@ -129,13 +128,13 @@
 	request.setAttribute("itemTable", itemTable);
 
 	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	backURL.setParameter("mvcPath","/ase/services_action");
+	backURL.setParameter("mvcPath","/services/services_update360.jsp");
 	backURL.setParameter("CMD", "update360");
 	backURL.setWindowState(LiferayWindowState.NORMAL);
 	backURL.setParameter("recId", String.valueOf(serviceOption.getServiceIndex()));
 	
 	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	renderURL2.setParameter("mvcPath","/ase/servicescost_action");
+	renderURL2.setParameter("mvcPath","/serviceOptions/servicescost_template.jsp");
 	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	renderURL2.setParameter("CMD", "viewtemplate");
 	
@@ -152,12 +151,17 @@
 		border: 1px solid;
 		border-color: #BFBFBF #DEDEDE #DEDEDE #BFBFBF;
 		font: 1em Arial,Helvetica,Verdana,sans-serif;
+		height:35px;
 		padding: 3px 3px;
-		height: 11px;
 		width: 70px;
+	}
+	.col-width
+	{
+	 width : 30%;
 	}
 </style>
 <script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
+
 <script type="text/javascript">
 	function Close()
 	{
@@ -170,23 +174,23 @@
 		var usageRatingRowCount = parseInt($("#serviceUsageRatingConfigurationBase").children().length) + 1;
 		
 		$('#serviceUsageRatingConfigurationBase').
-		append("<tr id='UsageRatingRow-"+usageRatingRowCount+"'>"+
-			"<td colspan='3'>"+
-			"<select index="+usageRatingRowCount+" name='<portlet:namespace/>eventChargeLabel' id='eventChargeLabel-"+usageRatingRowCount+"' class='eventChargeName' style='width:210px;' >"+
+			append("<tr id='UsageRatingRow-"+usageRatingRowCount+"'>"+
+			"<td>"+
+			"<select index="+usageRatingRowCount+" name='<portlet:namespace/>eventChargeLabel' id='eventChargeLabel-"+usageRatingRowCount+"' class='eventChargeName form-control' style='width:210px;' >"+
 			"</select>"+
 			"</td>"+
-			"<td colspan='3'>"+
-			"<select index="+usageRatingRowCount+" name='<portlet:namespace/>ratePlan' id='ratePlanId-"+usageRatingRowCount+"' style='width:210px;'>"+
+			"<td>"+
+			"<select index="+usageRatingRowCount+" name='<portlet:namespace/>ratePlan' class='form-control' id='ratePlanId-"+usageRatingRowCount+"' style='width:210px;'>"+
 			"</select>"+
 			"</td>"+
-			"<td colspan='3' id='priorityColumn-"+usageRatingRowCount+"'>"+
-			"<input id='priority-"+usageRatingRowCount+"'  type='Number' class='ratePlanPriority' min='1' />"+
+			"<td id='priorityColumn-"+usageRatingRowCount+"'>"+
+			"<input id='priority-"+usageRatingRowCount+"'  type='Number' class='ratePlanPriority form-control' min='1' />"+
 			"</td>"+
 			"<td>"+
-				"<img src='/wintersky-theme/images/ase/plus.png' id='buttonUsageRatingRow-"+usageRatingRowCount+"' name='addUsageRatingRow-"+usageRatingRowCount+"' onclick='addUsageRatingRow(this)' />"+
+			"<i class='fa-solid fa-circle-plus' id='buttonUsageRatingRow-"+usageRatingRowCount+"' name='addUsageRatingRow-"+usageRatingRowCount+"' onclick='addUsageRatingRow(this)'></i>"+
 			"</td>"+
 			"<td>"+
-				"<img src='/wintersky-theme/images/ase/minus.png' id='buttonRemoveUsageRatingRow-"+usageRatingRowCount+"' name='removeUsageRatingRow-"+usageRatingRowCount+"' onclick='removeUsageRatingRow(this)' />"+
+			"<i class='fa-solid fa-circle-minus' id='buttonRemoveUsageRatingRow-"+usageRatingRowCount+"' name='removeUsageRatingRow-"+usageRatingRowCount+"' onclick='removeUsageRatingRow(this)'></i>"+
 			"</td>"+
 		"</tr>"
 		);
@@ -265,10 +269,6 @@
 		setRatingTokens('<%=isRatecutter%>');
 		var CurrencyVal = document.getElementById("CurrencyIndex").value;
 		$('.currencyName').text(CurrencyVal);
-		
-		$('.eventChargeName').each(function(){
-           $(this).find('option').sort(alphabeticSort).appendTo( $(this));
-       });
 
 	   $("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 		
@@ -383,7 +383,7 @@
 	
 	function showTemplate(){
 	   	var referencetable = $('#itemList').val();
-	   	modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=renderURL2%>&referencetable='+referencetable);
+	   	modalPopup('<liferay-ui:message key="REFERENCE_TEMPLATE"/>','<%=renderURL2%>&referencetable='+referencetable,400,400);
 	   	return false;
 	}
 		function alphabeticSort(a, b) {    
@@ -401,10 +401,10 @@
 		<input type="hidden" name=serviceOptionName value="<%=serviceOptionName %>">
 <%	}	%>
 
-<input type="hidden" name=serviceOptionIndex value="<%=serviceOptionIndex %>">
+<div class="table-responsive">
 <table class="taglib-search-iterator">
 	<alepo-core:tr>
-   		<alepo-core:td width="49%" style="background:#EFEFEF;padding:10px" valign="top">
+   		<alepo-core:td width="49%" valign="top">
 			<table class="taglib-search-iterator" width="50%">
 			<alepo-core:tr style="display:none"> 
 	  			<c:choose>
@@ -423,9 +423,8 @@
 	  			</c:choose>				
 		 		</alepo-core:tr>
 			</table>
-			<br/>
 			<fieldset class="ui-accordion-header" style="padding-bottom: 5px">
-				<legend><alepo-core:message key="FEES" /></legend>
+				<legend><label><alepo-core:message key="FEES" /></label></legend>
 				<table class="taglib" style="margin-left:60px;width:85%;">
 					<tr style="margin-top:-35px;">
 						<th style="white-space:normal;width:120px;">
@@ -462,9 +461,17 @@
 					</tr>
 				</table>
 				<br>
-				<label id="feeListTh1" style="font-weight: bold;white-space:normal;margin-right: 200px">
+				<table>
+					<tr>
+						<td>
+				
+				<label id="feeListTh1" style="font-weight: bold;white-space:normal;margin-left:200px; text-align: center;">
 					<liferay-ui:message key="AMOUNT"/>
 				</label>
+				</td>
+						<tr>
+				</table>
+				
 				<br>
 				<table class="taglib-search-iterator" style="margin-left:20px;width:95%;">
 					<tr>
@@ -492,23 +499,20 @@
 				</table>
 	 		</fieldset>
 			<fieldset> 
-				<legend><alepo-core:message key="DISCOUNT_SETTINGS" /></legend>
-				<table class="taglib" style="margin-left:30px;width:85%;">
-					<alepo-core:tr dependson="applyPlanLevelDiscount">
-		                    <alepo-core:td>
+				<legend><label><alepo-core:message key="DISCOUNT_SETTINGS" /></label></legend>
+				<alepo-core:div class="taglib">
+					<alepo-core:div class="row px-4 pb-3"  dependson="applyPlanLevelDiscount">
 		                        <label>
+		                        	<alepo-core:check id="isPlanLevelDiscountApplied" name="isPlanLevelDiscountApplied" checked='<%=serviceOption.isIsPlanLevelDiscountApplied() ? "true" : "false"%>'  />
 		                            <alepo-core:message key="APPLY_PLAN_LEVEL_DISCOUNT" />
 		                        </label>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
-							<alepo-core:check id="isPlanLevelDiscountApplied" name="isPlanLevelDiscountApplied" checked='<%=serviceOption.isIsPlanLevelDiscountApplied() ? "true" : "false"%>'  />
-		                    </alepo-core:td>
-		            </alepo-core:tr>
+		            </alepo-core:div>
 		            
-		            <alepo-core:tr>
-						<alepo-core:td dependson="discountPolicy" ><label><alepo-core:message key="SERVICE_LEVEL_DISCOUNT" /></label>
-						</alepo-core:td>
-						<alepo-core:td>
+		            <aalepo-core:div class="row px-4 pt-2" >
+						<alepo-core:div class="col-md-6 pb-2 px-0" dependson="discountPolicy" >
+								<label><alepo-core:message key="SERVICE_LEVEL_DISCOUNT" /></label>
+						</alepo-core:div>
+						<alepo-core:div class="col-md-6 pb-2">
 							<select name="discountPolicyIndexes" multiple="multiple" id="discountPolicy" class=""  >
 								<%	
 									String discountIndex=serviceOption.getDiscountPolicyIndexes();
@@ -529,29 +533,25 @@
 										<option value="<%=index.intValue()%>"><%=name%></option>
 									<%}} %>
 								</select>	
-						</alepo-core:td>		
-					</alepo-core:tr>
-				</table>
+						</alepo-core:div>		
+					</aalepo-core:div>
+				</alepo-core:div>
 	 		</fieldset>  
 	 		<fieldset> 
-				<legend><alepo-core:message key="TAX_SETTING" /></legend>
-				<table class="taglib" style="margin-left:60px;width:85%;">
-					<alepo-core:tr dependson="applyPlanLevelTax">
-		                    <alepo-core:td>
+				<legend><label><alepo-core:message key="TAX_SETTING" /></label></legend>
+				<alepo-core:div class="taglib">
+					<alepo-core:div class="row px-4 pb-3" dependson="applyPlanLevelTax">
 		                        <label>
+		                        	<alepo-core:check id="isPlanLevelTaxApplied" name="isPlanLevelTaxApplied" checked='<%=serviceOption.isIsPlanLevelTaxApplied() ? "true" : "false"%>' />
 		                            <alepo-core:message key="APPLY_PLAN_LEVEL_TAX" />
-		                        </label>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
-							<alepo-core:check id="isPlanLevelTaxApplied" name="isPlanLevelTaxApplied" checked='<%=serviceOption.isIsPlanLevelTaxApplied() ? "true" : "false"%>' />
-		                    </alepo-core:td>
-		            </alepo-core:tr>
+		                        </label>		                    
+		            </alepo-core:div>
 		            
-		            <alepo-core:tr dependson="taxPolicyIndex">
-						<alepo-core:td dependson="taxType">
+		            <alepo-core:div class="row px-4 pt-2" dependson="taxPolicyIndex">
+						<alepo-core:div class="col-md-6 pb-2 px-0" dependson="taxType">
 			 				<label><alepo-core:message key="SERVICE_LEVEL_TAX" /></label>
-						</alepo-core:td>
-						<alepo-core:td>
+						</alepo-core:div>
+						<alepo-core:div class="col-md-6 pb-2">
 							<alepo-core:select name="taxPolicyIndex" id="taxType" >
 								<option value="0" <%= 0 == serviceOption.getTaxPolicyIndex()? "selected" : "" %> > <alepo-core:message key="NONE" /></option>
 			  					<c:set var="taxType" scope="request" value="${serviceOption.taxPolicyIndex}"/> 
@@ -561,22 +561,22 @@
 						 				</option>
 							 	</c:forEach>
 							</alepo-core:select>
-						</alepo-core:td>		
-					</alepo-core:tr>
-				</table>
+						</alepo-core:div>		
+					</alepo-core:div>
+				</alepo-core:div>
 	 		</fieldset>
    		</alepo-core:td>
    		
    		<td></td>
-   		<alepo-core:td width="49%" style="background:#EFEFEF;padding:10px" valign="top">
+   		<alepo-core:td width="49%" valign="top">
 	 		<fieldset class="ui-accordion-header" style="padding-bottom: 5px">
-				<legend><alepo-core:message key="USEAGE_RATING" /></legend>
+				<legend><label><alepo-core:message key="USEAGE_RATING" /></label></legend>
 				<table class="taglib-search-iterator" > 
 			 		<alepo-core:tr>
-						<th colspan="3" style="text-align:center;">
+						<th>
 							<b><alepo-core:message key="EVENT_CHARGE_LABEL" /></b>
 						</th>
-				 		<th colspan="3" style="text-align:center;" >
+				 		<th>
 							<b><alepo-core:message key="RATE_PLAN"/></b>
 			    		</th>
 						<%if(isRatecutter){%>
@@ -594,7 +594,7 @@
 			  		<tbody id="serviceUsageRatingConfigurationBase">
 			<%	for(int index = 1; index <= 8; index++) { %>
 					<alepo-core:tr dependson="eventChargeLabel">
-						<alepo-core:td colspan="3" >
+						<alepo-core:td>
 							<select index="<%=index %>" name="<portlet:namespace/>eventChargeLabel" id="eventChargeLabel-<%=index %>" class="eventChargeName" style="width:210px;" >
 								<option value="">--Select--</option>
 								<c:forEach var="chargeableEvent" items="${chargeableEventMap}">
@@ -602,7 +602,7 @@
 								</c:forEach>
 							</select>
 						</alepo-core:td>
-						<alepo-core:td colspan="3" style="">
+						<alepo-core:td>
 							<select name="<portlet:namespace/>ratePlan" id="ratePlanId-<%=index %>" style="width:210px;" index="<%=index %>" class=""  >
 								<option  value="">--Select--</option>
 								<option style="font-weight: bold; color: red" disabled="disabled" value="--Rate Plan--"> --Rate Plan-- </option>
@@ -616,15 +616,15 @@
 							</select>
 						</alepo-core:td>
 						<%if(isRatecutter){%>
-						<alepo-core:td colspan="3" style="">
-						 <input id="priority-<%=index %>"  type="Number" class="ratePlanPriority" min="1" /> 
+						<alepo-core:td>
+						 <input id="priority-<%=index %>"  type="Number" class="ratePlanPriority form-control" min="1" /> 
 						</alepo-core:td>						
 				<%}	if(index == 8) { %>
-						<alepo-core:td>
-							<img src='/wintersky-theme/images/ase/plus.png' id='buttonUsageRatingRow-<%=index %>' name='addUsageRatingRow-<%=index %>' onclick='addUsageRatingRow(this)' />
+					<alepo-core:td>
+							<i class="fa-solid fa-circle-plus" id='buttonUsageRatingRow-<%=index %>' name='addUsageRatingRow-<%=index %>' onclick='addUsageRatingRow(this)'></i>
 						</alepo-core:td>
 						<alepo-core:td>
-							<img src='/wintersky-theme/images/ase/minus.png' name='buttonRemoveUsageRatingRow-<%=index %>' name='removeUsageRatingRow-<%=index %>' style="display: none;"/>
+							<i class="fa-solid fa-circle-minus" name='buttonRemoveUsageRatingRow-<%=index %>' name='removeUsageRatingRow-<%=index %>' style="display: none;"></i>
 						</alepo-core:td>
 				<%	} %> 
 					</alepo-core:tr>  
@@ -642,16 +642,19 @@
    		</alepo-core:td>
  	</alepo-core:tr>
 </table>
-<hr/>
-<alepo-core:div class="actions">
-<%	if(request.getParameter("mode") == null) { %>
-		<input id="fee-add" type="submit" class="save-button"  languageKey="SAVE"  onclick="validateCheckbox(); return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');" />
-<% 	} else if(request.getParameter("mode").equals("clone")) { %>
-		<input type="submit" id="fee-add" class="save-button"  languageKey="CLONE"  onclick="return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');" />
-<%	} else { %>		
-		<input id="fee-update" class="update-button" type="submit" value="<alepo-core:message key="UPDATE" />" onclick="return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');" /> 
-<% 	} %>	
-	<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Close()"/>
+</div>
+<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+	<%  if(request.getParameter("mode") == null) { %>
+        <button id="fee-add" type="submit" class="save-button" languageKey="SAVE" onclick="validateCheckbox(); return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');"><i class="fa-solid fa-floppy-disk btn-icon"></i> <alepo-core:message key="SAVE" />
+        </button>
+   <%  } else if(request.getParameter("mode").equals("clone")) { %>
+        <button type="submit" id="fee-add" class="save-button" languageKey="CLONE" onclick="return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');"><i class="fa-solid  fa-clone btn-icon"></i> <alepo-core:message key="CLONE" />
+        </button>
+    <%  } else { %>    
+        <button id="fee-update" class="update-button" type="submit" onclick="return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');"><i class="fa-solid  fa-floppy-disk btn-outline-icon"></i> <alepo-core:message key="UPDATE" />
+        </button>
+    <%  } %>
+	<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="Close()"/>
 </alepo-core:div>
 <script type="text/javascript">
 	var defaultFeesConfiguredArray = [];
@@ -727,26 +730,34 @@
 		$("#serviceOptionFeesConfiguration").
 		append("<tr id='serviceOptionFee-" + feesChildren + "' class='serviceOptionFeeTRData'>" +
 				"	<td>" +
-				"		<select id='optionFeeType-" + feesChildren + "' name='optionFeeType-" + feesChildren + "' class='optionFeeType' style='width: 200px;' >" +
+				"		<select id='optionFeeType-" + feesChildren + "' name='optionFeeType-" + feesChildren + "' class='optionFeeType form-control'>" +
 				"		</select>" +
 				"	</td>" +
-				"	<td>" +
-				"		<input type='text' placeholder='$column name' value='' id='optionFeePriceColumn-" + feesChildren + "' name='optionFeePriceColumn-" + feesChildren + "' class='optionFeePriceColumn' style='width: 115px;'/>" +
-				"		&nbsp;<span>X</span>" +
+				"	<td class='col-width'>" +
+				"    <div class='d-flex'>"+
+				"		<input type='text' placeholder='$column name' value='' id='optionFeePriceColumn-" + feesChildren + "' name='optionFeePriceColumn-" + feesChildren + "' class='optionFeePriceColumn form-control'/>" +
+				"		&nbsp;<span class='mt-2 pl-1'>X</span>" +
+				"    </div>"+
 				"	</td>" +
 				"	<td>" +
-				"		<input type='text' value='0.0' id='optionFeeMultiplier-" + feesChildren + "' name='optionFeeMultiplier-" + feesChildren + "' class='optionFeeMultiplier' style='width: 115px;'/>" +
+				"    <div class='d-flex'>"+
+				"		<input type='text' value='0.0' id='optionFeeMultiplier-" + feesChildren + "' name='optionFeeMultiplier-" + feesChildren + "' class='optionFeeMultiplier form-control' oninput='validateDecimalInput(event)'/>" +
 				"		&nbsp;" +
+				"    </div>"+
 				"	</td>" +
 				"	<td>" +
-				"		<input type='text' value='0' id='optionFeeAmount-" + feesChildren + "' name='optionFeeAmount-" + feesChildren + "' class='optionFeeAmount number' style='width: 115px;'/>" +
-				"		&nbsp;<span id='currencyName' class='currencyName'></span>" +
+                "    <div class='input-group'>"+
+                "      <div class='input-group-prepend'>"+
+                "        <span class='input-group-text input-group-left'><span id='currencyName' class='currencyName'></span></span>"+
+                "      </div>"+
+                "      <input type='text' value='0' id='optionFeeAmount-" + feesChildren + "' name='optionFeeAmount-" + feesChildren + "' class='optionFeeAmount mx-0 prepend-left form-control number' oninput='validateDecimalInput(event)'/>"+
+                "    </div>"+
 				"	</td>" +
 				"	<td>" +
-				"		<img src='/wintersky-theme/images/ase/plus.png' id='buttonAddNewOptionFee-" + feesChildren + "' name='addFeesOptionRow' onclick='addNewOptionFeesRow(this)' />" +
+				"	<i class='fa-solid fa-circle-plus' id='buttonAddNewOptionFee-" + feesChildren + "' name='addFeesOptionRow' onclick='addNewOptionFeesRow(this)'></i>"+
 				"	</td>" +
 				"	<td>" +
-				"		<img src='/wintersky-theme/images/ase/minus.png' id='buttonRemoveOptionFee-" + feesChildren + "' name='removeFeesOptionRow' onclick='removeNewOptionFeesRow(this)' />" +
+			    " 	<i class='fa-solid fa-circle-minus' id='buttonRemoveOptionFee-" + feesChildren + "' name='removeFeesOptionRow' onclick='removeNewOptionFeesRow(this)'></i>"+
 				"	</td>" +
 				"</tr>");
 		var elementId = "#optionFeeType-" + feesChildren;

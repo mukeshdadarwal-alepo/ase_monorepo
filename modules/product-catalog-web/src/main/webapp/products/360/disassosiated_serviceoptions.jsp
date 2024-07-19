@@ -54,7 +54,7 @@
 	{
 		bindBackButton(data);
 	}
-	var onSuccessCallBackAssociated = function(data){
+	var onSuccessCallBackAssociatedSO = function(data){
 		showSuccessAlert('#oTableDisPlanServicesCost','<liferay-ui:message key="associateProducts_AssociatePlans_ASSOCIATION_SUCCESS"/>');
 	}
 	
@@ -63,7 +63,7 @@
 		var planIndex = $("#planIndex").val();
 		var actionUrl = "<%=assosiateServiceOptionURL%>";
 		actionUrl = actionUrl.replace("PLAN_INDEX", planIndex);
-		confirmDelRecords('delmultiple', actionUrl, oTableDisPlanServicesCost,'', 'Are you sure you want to associate this service option to plan '+ planName +' ?','json','soIndex','check',false,onSuccessCallBackAssociated); 
+		confirmDelRecords('delmultiple', actionUrl, oTableDisPlanServicesCost,'', 'Are you sure you want to associate this service option to plan '+ planName +' ?','json','soIndex','check',false,onSuccessCallBackAssociatedSO); 
 		oTablePlanServicesCost.draw(true);
 	}
 
@@ -96,14 +96,14 @@
 	entityClass="<%=ServiceOptions.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	hidddenColumnsIndex="1,2"
+	hiddenColumnsIndex="1,2"
 	sortedColumnIndex="2"
 	aaSorting="[[2,'asc']]"
 	addVisible="false" >
 	<actionHTML>
-		<input id="assosiateServiceOption-button" class="add-button" type="Button" value="<liferay-ui:message key='ASSOSIATE_WITH_SERVICEOPTION'/>"
-		<input id="oTableDisPlanServicesCost_delete-button" class="delete-button float-right" type="Button" value="<liferay-ui:message key='ASSOSIATE_WITH_SERVICEOPTION'/>" 
-		onClick="associateServiceOption();" style='display:none';/>
+		<button id="oTableDisPlanServicesCost_delete-button" class="delete-button float-right" type="button" 
+        onClick="associateServiceOption();" style="display:none;"><i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key='ASSOSIATE_WITH_SERVICEOPTION'/>
+       </button>
 	</actionHTML>
 	
 	<fnrender columnIndex="2">

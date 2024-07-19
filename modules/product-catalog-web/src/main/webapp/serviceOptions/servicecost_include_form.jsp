@@ -1,27 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="content-tab">
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 <%  
 
@@ -42,13 +18,13 @@ String serviceIndex=serviceOptions.getServiceIndex()+"";
 	
 	
 	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	backURL.setParameter("mvcPath","/ase/services_action");
+	backURL.setParameter("mvcPath","/services/services_update360.jsp");
 	backURL.setParameter("CMD", "update360");
 	backURL.setWindowState(LiferayWindowState.NORMAL);
 	backURL.setParameter("recId", serviceIndex);
 	
 	PortletURL cloneServiceOption = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	cloneServiceOption.setParameter("mvcPath","/ase/servicescost_action");
+	cloneServiceOption.setParameter("mvcPath","/serviceOptions/serviceOptionClone_form.jsp");
 	cloneServiceOption.setParameter("CMD", "cloneServiceOption");
 	cloneServiceOption.setWindowState(LiferayWindowState.POP_UP);
 	cloneServiceOption.setParameter("recId", serviceIndex);
@@ -117,297 +93,429 @@ function renewalPointOnExpiresAfterCycles(){
 };
 
 </script>
-<style>
- .text{
- 	 text-align:left;
- }
-.crudform input[type="text"] {
-    width: 270px;
-}
 
-.crudform textarea {
-    height: 45px;
-    width: 270px;
-}
-.crudform select {
-    width: 275px;
-}
-</style>
- <input type="hidden" name="<portlet:namespace/>serviceOptionIndex" id="serviceOptionIndex" value="<%=serviceOptions.getServiceOptionIndex() %>" />
- <input type="hidden"   name="currency"  id="currencySelected" value="USD"/>
-					<table class="taglib-search-iterator">
-						<alepo-core:tr valign="top" >
-							<alepo-core:td width="49%" style="background:#EFEFEF;padding:10px" valign="top">
-							  <fieldset class="ui-accordion-header" style="padding-bottom: 5px">
-								<legend><alepo-core:message key="GENERAL_INFORMATION" /></legend>
-								<table class="taglib-search-iterator">
-									<alepo-core:tr dependson="serviceName">
-										<alepo-core:td class="text">
-											<label><alepo-core:message key="SERVICES_SERVICE_NAME" dependson="serviceName"/></label></alepo-core:td>
-										<alepo-core:td>
-												<input id="serviceIndex" type="hidden" name="<portlet:namespace/>serviceIndex" value="<%=serviceIndex %>" />
-											     <label id="serviceNameId" class="" style="float: left"><%=serviceName %></label>
-										</alepo-core:td>
-									</alepo-core:tr>
-									<alepo-core:tr dependson="serviceOptionName">
-										<alepo-core:td class="text">
-											<label style="padding-right:1px;"><alepo-core:message key="SERVICES_SERVICEOPTIONNAME" dependson="serviceOptionName"/></label>
-										</alepo-core:td>
-										<alepo-core:td>
-											<alepo-core:input  class="" id="serviceOptionName" name="serviceOptionName" maxlength="50"  value="<%=serviceOptions.getServiceOptionName() %>"/>
-										</alepo-core:td>
-									</alepo-core:tr>
-									<alepo-core:tr dependson="serviceOptionDisplayName">
-										<alepo-core:td class="text">
-											<label style="padding-right:1px;"><alepo-core:message key="SERVICES_SERVICEOPTIONDISPLAYNAME" dependson="serviceOptionDisplayName"/></label>
-										</alepo-core:td>
-										<alepo-core:td>
-											<alepo-core:input class="" id="serviceOptionDisplayName" name="serviceOptionDisplayName" maxchars="240" value="<%=serviceOptions.getServiceOptionDisplayName() %>"/>
-										</alepo-core:td>
-									</alepo-core:tr>
-									<alepo-core:tr dependson="description">
-										<alepo-core:td class="text">
-											<label><alepo-core:message key="DESCRIPTION" dependson="description"/></label></alepo-core:td>
-										<alepo-core:td>
-											<alepo-core:textarea name="description" class="" id="description"><%=serviceOptions.getDescription()%></alepo-core:textarea>
-										</alepo-core:td>
-									</alepo-core:tr>
-									<alepo-core:tr dependson="active">
-									 <%String active =(serviceOptions.isActive()) ? "true":"false"; %>
-							 		 	 <alepo-core:td class="text">
-							   				<label><alepo-core:message key="ACTIVE" dependson="active"/></label>
-							   			 </alepo-core:td>
-							  			 <alepo-core:td>
-							    			<alepo-core:check name="active" checked="<%=active %>"/>
-							   			</alepo-core:td>
-									</alepo-core:tr>
-									
-									
-									<alepo-core:tr dependson="selectCurrency"> 
-							 		 	 <alepo-core:td class="text">
-							   				<label><alepo-core:message key="Currency" /></label>
-							   			 </alepo-core:td>
-							  			 <alepo-core:td>
-														<alepo-core:select id="CurrencyIndex" name="CurrencyIndex" onchange="selectCurrency()" >	
-														    <%
-																Map<String, String> currencyOptionList = ConfUtil.getInstance()
-																		.getKeyValues("[Supported_Currencies]", "admin.conf");
-																		String ServiceCurrency = serviceOptions.getCurrency();
-																for (Object key : currencyOptionList.keySet().toArray()) {
-																		if(key.toString().equals(ServiceCurrency)){
-															%>
-														<option  value="<%=currencyOptionList.get((String) key)%>"  selected="selected"><%=key.toString()%></option>
-														    	<%
-															}else{%>
-         									              <option  value="<%=currencyOptionList.get((String) key)%>"><%=key.toString()%></option>
-															<%
-																}}
-															%>	
-													</alepo-core:select>
-							   			</alepo-core:td>
-									</alepo-core:tr>
-									
-									
-									
-									<alepo-core:tr dependson="serviceAvailable">
-										<alepo-core:td class="text">
-											<label ><alepo-core:message key="SERVICES_AVILABLE_TO_PURCHASE" /></label>
-									    </alepo-core:td>
-										<alepo-core:td>
-											<alepo-core:input  name="startDate" size="20" readonly="readonly" id="optionStartDate" value="<%=sd %>"  class="dateTime notPastDate" style="width: 110px;" dependson="startDate"/>
-											<b><alepo-core:message key="SERVICE_END_DATE" dependson="endDate"/>
-											<alepo-core:input name="endDate" size="20" readonly="readonly" id="optionEndDate"   value="<%=ed %>" class="dateTime notPastDate" style="width: 110px;" dependson="endDate"/>
-										</alepo-core:td>
-									</alepo-core:tr>
-								   	<alepo-core:tr dependson="purchaseOption">
-										<alepo-core:td class="text">
-											<label><alepo-core:message key="serviceOptions_purchaseOption" dependson="purchaseOption"/></label></alepo-core:td>
-										<alepo-core:td>
-							                	<%
-											int optionId7 = serviceOptions.getPurchaseOption();
-										      %>
-											<select name="<portlet:namespace/>purchaseOption" class="">
-										     <%
-												Map<String, String> purchaseOptionList = ConfUtil.getInstance()
-														.getKeyValues("[PurchaseOption]", "admin.conf");
-												for (Object key : purchaseOptionList.keySet().toArray()) {										
-											%>
-								            	<option <%=(optionId7) == (Integer.parseInt(key.toString()))? "selected": ""%> value="<%=key.toString()%>"><%=purchaseOptionList.get((String) key)%></option>
-         									
-											<%
-											}
-											%>	
-											</select>
-										</alepo-core:td>
-									</alepo-core:tr>   
-								<alepo-core:tr dependson="providesTokens">
-									<alepo-core:td class="text">
-										<label>
-											<alepo-core:message key="SERVICECOST_PROVIDES_TOKEN" dependson="providesTokens"/>
-										</label>
-										<alepo-core:td>
-										   <alepo-core:textarea name="providesTokens"  id="providesTokens"><%=serviceOptions.getProvidesTokens()%></alepo-core:textarea>
-										</alepo-core:td>
-									</alepo-core:td>
-									<alepo-core:tr dependson="purchaseCount">
-										<alepo-core:td class="text">	
-											<label style="float: right">
-													<liferay-ui:icon-help message="Maximum number of times the service can be purchased by the customer" />
-											 		<alepo-core:message key="serviceOptions_purchaseCount" dependson="purchaseCount"/>
-											</label>
-										 </alepo-core:td>
-										<alepo-core:td >
-											<alepo-core:input name="purchaseCount" maxlength="8" id="purchaseCount" class="digits purchaseCount" value="<%=serviceOptions.getPurchaseCount()%>" />
-										</alepo-core:td>
-									</alepo-core:tr>
-									<alepo-core:tr dependson="requiredTokens">
-										<alepo-core:td class="text">
-											<label style="float: right">
-												<liferay-ui:icon-help message="Tokens required to purchase this service" />
-												<alepo-core:message key="serviceOptions_requiredTokens" dependson="requiredTokens"/>
-											</label>
-										</alepo-core:td>
-										<alepo-core:td>
-											<alepo-core:input  id="requiredTokens" name="requiredTokens" maxlength="50" value="<%=serviceOptions.getRequiredTokens()%>" />
-										</alepo-core:td>
-									</alepo-core:tr>
-									<alepo-core:tr dependson="disallowedTokens">
-										<alepo-core:td class="text">		
-											<label style="float: right">
-												<liferay-ui:icon-help message="Tokens that don't work with this service" />
-												<alepo-core:message key="serviceOptions_disallowedTokens" dependson="disallowedTokens"/>
-											</label>
-										</alepo-core:td>
-										<alepo-core:td>
-											<alepo-core:input   name="disallowedTokens" id="disallowedTokens "maxlength="50" value="<%=serviceOptions.getDisallowedTokens()%>" />
-										</alepo-core:td>
-									</alepo-core:tr>
-									<alepo-core:tr dependson="rewardPont">
-									   <alepo-core:td class="text">
-									     <label style="white-space: nowrap;"><alepo-core:message key="REWARD_POINT" dependson="rewardPont"/></label>
-									   </alepo-core:td>
-									   <alepo-core:td>
-									     <alepo-core:input name="rewardPoint" value="<%=serviceOptions.getRewardPoint() %>"  size="10" min="0" class="number" />
-									   </alepo-core:td>
-									</alepo-core:tr>
-									
-									<alepo-core:tr dependson="rewardPointsOnRenewal">
-									   <alepo-core:td class="text"  id="rewardPointsOnRenewalTD1">
-									     <label style="white-space: nowrap;">
-										 <liferay-ui:icon-help message="To disable enter '0', if a non-zero value is entered then points equivalent to that value with be credited on service renewal" />
-										 <alepo-core:message key="REWARD_POINT_ON_RENEWAL" dependson="rewardPointsOnRenewal"/></label>
-									   </alepo-core:td>
-									   <alepo-core:td  id="rewardPointsOnRenewalTD2">
-									     <alepo-core:input id="rewardPointsOnRenewal" name="rewardPointsOnRenewal" value="<%=serviceOptions.getRewardPointsOnRenewal() %>"  size="10" min="0" class="number" />
-									   </alepo-core:td>
-									</alepo-core:tr>
-									
-									<% if ("true".equalsIgnoreCase(enableAutoDataTopup)) { %>
-										<alepo-core:tr id="autoTopUpId" dependson="autoTopUp">
-										<% String autoTopUp =(serviceOptions.getAutoTopUp()) ? "true":"false"; %>
-											 <alepo-core:td class="text">
-												<label><alepo-core:message key="AUTO_TOP_UP" dependson="autoTopUp"/></label>
-											 </alepo-core:td>
-											 <alepo-core:td>
-												<alepo-core:check name="autoTopUp" id="autoTopUp" checked="<%=autoTopUp %>"/>
-											</alepo-core:td>
-										</alepo-core:tr>
-									<% } %>
-									
-								</alepo-core:tr>
-								</table>
-							</fieldset>
-							</alepo-core:td>
-							<td></td>
-							<alepo-core:td width="49%" style="background:#EFEFEF;padding:10px" valign="top">
-							  <fieldset class="ui-accordion-header" style="padding-bottom: 5px">
-								  <legend><alepo-core:message key="SERVICECOST_SERVICE_VALIDITY" /></legend>
-									<table class="taglib-search-iterator">
-									<alepo-core:tr dependson="autoRenew">
-										<alepo-core:td>
-											<input type="radio" name="<portlet:namespace/>autoRenew" id="autoRenew" class=" autorenewRadio"  checked="checked" dependson="autoRenew"
-												value="<%=serviceOptions.getAutoRenew() %>" <%=(Boolean.valueOf(serviceOptions.getAutoRenew()) == true) ? "checked": ""%> onchange="javascript:enableExpiryDays(); renewalPointOnAutoRenew();"/><b style="padding-right:8px;"><alepo-core:message key="PREPAY_CARD_AUTO_RENEW" dependson="autoRenew"/></b>
-											<alepo-core:input id="recurringFeeCycle" size="10" name="recurringFeeCycle" style="margin-left:20px;"  class="recurringFeeCycle digits" value="<%=serviceOptions.getRecurringFeeCycle() %>" />
-											<b><alepo-core:message key="SERVICECOST_RECURRING_FEE_CYCLE" /></b>
-										</alepo-core:td>										
-									</alepo-core:tr>
-									<alepo-core:tr dependson="expiresAfterCycles">
-										<alepo-core:td>
-											<input type="radio" name="<portlet:namespace/>autoRenew" id="autoRenew" class="expiresafterRadio"  value="<%=serviceOptions.getAutoRenew() %>" <%=(Boolean.valueOf(serviceOptions.getAutoRenew()) == false) ? "checked": ""%> onchange="javascript:enableExpiryDays(); renewalPointOnExpiresAfterCycles();" dependson=expiresAfterCycles/>			<b><alepo-core:message key="SERVICECOST_EXPIRES_AFTER" dependson="expiresAfterCycles"/></b>
-											<alepo-core:input id="validityDays" size="10" style="margin-left:20px;" name="validityDays" class="validityDays digits" value="<%=serviceOptions.getValidityDays() %>"  />
-											<b><alepo-core:message key="DAYS" /></b>
-										</alepo-core:td>
-									</alepo-core:tr>
-									<alepo-core:tr dependson="validityHours">
-										<alepo-core:td>
-											<b style="padding-left:80px;"><alepo-core:message key="OR" /></b>
-											<alepo-core:input id="validityHours" size="10" style="margin-left:15px;" name="validityHours" class="validityHours digits" value="<%=serviceOptions.getValidityHours() %>" />
-											<b><alepo-core:message key="HOURS" /></b>									
-										</alepo-core:td>									
-									</alepo-core:tr>
-									<alepo-core:tr dependson="expiresAfterCycles">
-										<alepo-core:td>
-											<b style="padding-left:80px;"><alepo-core:message key="OR" /></b>
-											<alepo-core:input id="expiresAfterCycles" size="10"  style="margin-left:15px;" name="expiresAfterCycles" class="expiresAfterCycles digits" value="<%=serviceOptions.getExpiresAfterCycles() %>"  />
-											<b><alepo-core:message key="SERVICECOST_RECURRING_FEE_CYCLE" /></b>									
-										</alepo-core:td>									
-									</alepo-core:tr>
-									<alepo-core:tr dependson="perpetual">
-										<alepo-core:td>
-											<input type="radio" name="<portlet:namespace/>autoRenew" id="autoRenew" class="perpetualRadio"  value="<%=serviceOptions.getAutoRenew() %>" <%=(serviceOptions.isPerpetual())?"checked":"" %> onchange="javascript:enableExpiryDays(); renewalPointOnExpiresAfterCycles();" dependson="perpetual" />
-											<%String perpetual =(serviceOptions.isPerpetual()) ? "true":"false"; %>										
-											<b style="padding-right:1px;"><alepo-core:message key="SERVICECOST_PERPETUAL" /></b>
-											<alepo-core:check  size="10" style="margin-left:20px;display:none" name="perpetual" class="perpetual" dependson="perpetual"   checked="<%=perpetual%>"/>
-										</alepo-core:td>
-									</alepo-core:tr>
-									<%String isDriveAccountValidity =(serviceOptions.isDriveAccountValidity()) ? "true":"false";
-									  String displayRow = isDriveAccountValidity.equals("true") ? "block":"none";
-									%>
-									<alepo-core:tr dependson="isDriveAccountValidity" id="isDriveAccountValidityRow" style="display: <%=displayRow%>;">
-										<alepo-core:td>										     		
-											 <alepo-core:check name="DriveAccountValidity" checked="<%=isDriveAccountValidity %>"/>
-												 <b><alepo-core:message key="IS_DRIVE_ACCOUNT_VALIDITY"/></b>											  		
-										</alepo-core:td>
-									</alepo-core:tr>
-									<alepo-core:tr dependson="cancelAllowedAfterDays">
-										<alepo-core:td>
-										     <%String cancelAllowed =(serviceOptions.isCancelAllowed()) ? "true":"false"; %>		
-											 <alepo-core:check name="cancelAllowed" checked="<%=cancelAllowed %>"/><b><alepo-core:message key="ALLOWED_CANCEL"/></b>
-											  <b style="padding-left:-13px;"><alepo-core:message key="AFTER"/></b><alepo-core:input name="cancelAllowedAfterDays" style="margin-left:3px;width:27px" 
-											  class="digits" value="<%=serviceOptions.getCancelAllowedAfterDays() %>"/>
-											  <b><alepo-core:message key="DAYS" dependson="cancelAllowedAfterDays"/></b>		
-										</alepo-core:td>
-									</alepo-core:tr>
-									
-									<alepo-core:tr dependson="allowBlockingOfService">
-										<alepo-core:td>
-											 <alepo-core:check name="blockAllowed" checked='<%=serviceOptions.getBlockAllowed()?"true":"false"%>'/>
-											 <b><alepo-core:message key="ALLOW_BLOCKING_OF_SERVICE"/></b>
-										</alepo-core:td>
-									</alepo-core:tr> 
-                                               
-								</table>
-								</fieldset>
-								<table>
-									<alepo-core:tr>
-										<alepo-core:td nowrap="nowrap">
-											<jsp:include page="prepaycards_banks.jsp"></jsp:include>
-										</alepo-core:td>
-									</alepo-core:tr>
-								</table>
-							</alepo-core:td>
-						</alepo-core:tr>	
-					</table>
-              <hr/>
-                <div class="actions">
-					<%if (mode.equals("clone")){%>
-					<input id="general-update" class="save-button" type="submit" value='<alepo-core:message key="CLONE" />' onclick="return OptionvalidateFields();"/>					
-					<input id="cancel-button" type="button" class="cancel" dependson="cancel" value="<alepo-core:message key="Cancel" />" onClick="location.href='<%=backURL.toString()%>'"/>
-					<%}else{ %>
-				     <alepo-core:submit class="update-button" languageKey="UPDATE" onclick="return OptionvalidateFields();" dependson="updateServiceOptions"/> 
-					 <input id="clone-button" class="save-button" type="button" value='<alepo-core:message key="CLONE" />' onclick="return cloneServiceOptions('<liferay-ui:message key="SERVICE_OPTION_CLONE" />','<%=cloneServiceOption%>');"/>	
-					 <input id="cancel-button" type="button" class="cancel" dependson="cancel" value="<alepo-core:message key="Cancel" />" onClick="location.href='<%=backURL.toString()%>'"/>
-				<%} %>
-				</div>
-
-	
+<input type="hidden" name="<portlet:namespace/>serviceOptionIndex" id="serviceOptionIndex" value="<%=serviceOptions.getServiceOptionIndex() %>" />
+<input type="hidden"   name="currency"  id="currencySelected" value="USD"/>
+<alepo-core:div  class="taglib-search-iterator">
+   <alepo-core:div class="row" >
+      <alepo-core:div class="col-md-5 pb-2">
+         <fieldset>
+            <legend>
+               <label>
+                  <alepo-core:message key="GENERAL_INFORMATION" />
+               </label>
+            </legend>
+            <alepo-core:div class="row px-3" dependson="serviceName">
+               <alepo-core:div class="col-sm-6 pb-2 text">
+                  <label>
+                     <alepo-core:message key="SERVICES_SERVICE_NAME" dependson="serviceName"/>
+                  </label>
+               </alepo-core:div>
+               <alepo-core:div class="col-sm-6 pb-2">
+                  <input id="serviceIndex" type="hidden" name="<portlet:namespace/>serviceIndex" value="<%=serviceIndex %>" />
+                  <label id="serviceNameId" class="" style="float: left"><%=serviceName %></label>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="serviceOptionName">
+               <alepo-core:div class="col-sm-12 pb-2 text">
+                  <alepo-core:div class="row">
+                     <label>
+                        <alepo-core:message key="SERVICES_SERVICEOPTIONNAME" dependson="serviceOptionName"/>
+                     </label>
+                  </alepo-core:div>
+                  <alepo-core:div class="row">
+                     <alepo-core:input  class="" id="serviceOptionName" name="serviceOptionName" maxlength="50"  value="<%=serviceOptions.getServiceOptionName() %>"/>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="serviceOptionDisplayName">
+               <alepo-core:div class="col-sm-12 pb-2 text">
+                  <alepo-core:div class="row">
+                     <label>
+                        <alepo-core:message key="SERVICES_SERVICEOPTIONDISPLAYNAME" dependson="serviceOptionDisplayName"/>
+                     </label>
+                  </alepo-core:div>
+                  <alepo-core:div class="row">
+                     <alepo-core:input class="" id="serviceOptionDisplayName" name="serviceOptionDisplayName" maxchars="240" value="<%=serviceOptions.getServiceOptionDisplayName() %>"/>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="description">
+               <alepo-core:div class="col-sm-12 pb-2 text">
+                  <alepo-core:div class="row">
+                     <label>
+                        <alepo-core:message key="DESCRIPTION" dependson="description"/>
+                     </label>
+                  </alepo-core:div>
+                  <alepo-core:div class="row">
+                     <alepo-core:textarea name="description" class="" id="description"><%=serviceOptions.getDescription()%></alepo-core:textarea>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row pr-4 pl-2 pb-2" dependson="active">
+               <%String active =(serviceOptions.isActive()) ? "true":"false"; %>
+               <alepo-core:check name="active" checked="<%=active %>"/>
+               <label>
+                  <alepo-core:message key="ACTIVE" dependson="active"/>
+               </label>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="selectCurrency">
+               <alepo-core:div class="col-sm-12 pb-2 text">
+                  <alepo-core:div class="row">
+                     <label>
+                        <alepo-core:message key="Currency" />
+                     </label>
+                  </alepo-core:div>
+                  <alepo-core:div class="row">
+                     <alepo-core:select id="CurrencyIndex" name="CurrencyIndex" onchange="selectCurrency()" >
+                        <%
+                           Map<String, String> currencyOptionList = ConfUtil.getInstance()
+                           		.getKeyValues("[Supported_Currencies]", "admin.conf");
+                           		String ServiceCurrency = serviceOptions.getCurrency();
+                           for (Object key : currencyOptionList.keySet().toArray()) {
+                           		if(key.toString().equals(ServiceCurrency)){
+                           %>
+                        <option  value="<%=currencyOptionList.get((String) key)%>"  selected="selected"><%=key.toString()%></option>
+                        <%
+                           }else{%>
+                        <option  value="<%=currencyOptionList.get((String) key)%>"><%=key.toString()%></option>
+                        <%
+                           }}
+                           %>		
+                     </alepo-core:select>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="serviceAvailable">
+               <alepo-core:div class="col-sm-12 pb-2 text">
+                  <alepo-core:div class="row">
+                     <label>
+                        <alepo-core:message key="SERVICES_AVILABLE_TO_PURCHASE" />
+                     </label>
+                  </alepo-core:div>
+                  <alepo-core:div class="row">
+                     <alepo-core:div class="col-sm-12 pb-2">
+                        <alepo-core:div class="row">
+                           <label>
+                              <alepo-core:message key="From"/>
+                           </label>
+                        </alepo-core:div>
+                        <alepo-core:div class="row">
+                           <alepo-core:input  name="startDate" size="20" readonly="readonly" id="optionStartDate" value="<%=sd %>"  class="dateTime notPastDate"dependson="startDate"/>
+                        </alepo-core:div>
+                        <alepo-core:div class="row">
+                           <label>
+                              <alepo-core:message key="SERVICE_END_DATE" dependson="endDate"/>
+                           </label>
+                        </alepo-core:div>
+                        <alepo-core:div class="row">
+                           <alepo-core:input name="endDate" size="20" readonly="readonly" id="optionEndDate"   value="<%=ed %>" class="dateTime notPastDate"  dependson="endDate"/>
+                        </alepo-core:div>
+                     </alepo-core:div>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="purchaseOption">
+               <alepo-core:div class="col-sm-12 pb-2 text">
+                  <alepo-core:div class="row">
+                     <label>
+                        <alepo-core:message key="serviceOptions_purchaseOption" dependson="purchaseOption" />
+                     </label>
+                  </alepo-core:div>
+                  <alepo-core:div class="row">
+                     <%
+                        int optionId7 = serviceOptions.getPurchaseOption();
+                             %>
+                     <select name="<portlet:namespace/>purchaseOption" class="">
+                        <%
+                           Map<String, String> purchaseOptionList = ConfUtil.getInstance()
+                           		.getKeyValues("[PurchaseOption]", "admin.conf");
+                           for (Object key : purchaseOptionList.keySet().toArray()) {										
+                           %>
+                        <option <%=(optionId7) == (Integer.parseInt(key.toString()))? "selected": ""%> value="<%=key.toString()%>"><%=purchaseOptionList.get((String) key)%></option>
+                        <%
+                           }
+                           %>	
+                     </select>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="providesTokens">
+               <alepo-core:div class="col-sm-12 pb-2 text">
+                  <alepo-core:div class="row">
+                     <label>
+						<liferay-ui:icon-help message="Subscription Tokens" />
+                        <alepo-core:message key="SERVICECOST_PROVIDES_TOKEN" dependson="providesTokens"/>
+                     </label>
+                  </alepo-core:div>
+                  <alepo-core:div class="row">
+                     <alepo-core:textarea name="providesTokens"  id="providesTokens"><%=serviceOptions.getProvidesTokens()%></alepo-core:textarea>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="purchaseCount">
+               <alepo-core:div class="col-sm-12 pb-2 text">
+                  <alepo-core:div class="row">
+                     <label>
+                        <liferay-ui:icon-help message="Maximum number of times the service can be purchased by the customer" />
+                        <alepo-core:message key="serviceOptions_purchaseCount" dependson="purchaseCount"/>
+                     </label>
+                  </alepo-core:div>
+                  <alepo-core:div class="row">
+                     <alepo-core:input name="purchaseCount" maxlength="8" id="purchaseCount" class="digits purchaseCount" value="<%=serviceOptions.getPurchaseCount()%>" />
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="requiredTokens">
+               <alepo-core:div class="col-sm-12 pb-2 text">
+                  <alepo-core:div class="row">
+                     <label>
+                        <liferay-ui:icon-help message="Tokens required to purchase this service" />
+                        <alepo-core:message key="serviceOptions_requiredTokens" dependson="requiredTokens"/>
+                     </label>
+                  </alepo-core:div>
+                  <alepo-core:div class="row">
+                     <alepo-core:input  id="requiredTokens" name="requiredTokens" maxlength="50" value="<%=serviceOptions.getRequiredTokens()%>" />
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="disallowedTokens">
+               <alepo-core:div class="col-sm-12 pb-2 text">
+                  <alepo-core:div class="row">
+                     <label>
+                        <liferay-ui:icon-help message="Tokens that don't work with this service" />
+                        <alepo-core:message key="serviceOptions_disallowedTokens" dependson="disallowedTokens"/>
+                     </label>
+                  </alepo-core:div>
+                  <alepo-core:div class="row">
+                     <alepo-core:input   name="disallowedTokens" id="disallowedTokens "maxlength="50" value="<%=serviceOptions.getDisallowedTokens()%>" />
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="rewardPoint">
+               <alepo-core:div class="col-sm-12 pb-2 text">
+                  <alepo-core:div class="row">
+                     <label style="white-space: nowrap;">
+                        <alepo-core:message key="REWARD_POINT" dependson="rewardPont"/>
+                     </label>
+                  </alepo-core:div>
+                  <alepo-core:div class="row">
+                     <alepo-core:input name="rewardPoint" value="<%=serviceOptions.getRewardPoint() %>"  size="10" min="0" class="number" />
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="rewardPointsOnRenewal">
+               <alepo-core:div class="col-sm-12 pb-2 text">
+                  <alepo-core:div class="row" id="rewardPointsOnRenewalTD1">
+                     <label style="white-space: nowrap;">
+                        <liferay-ui:icon-help message="To disable enter '0', if a non-zero value is entered then points equivalent to that value with be credited on service renewal" />
+                        <alepo-core:message key="REWARD_POINT_ON_RENEWAL" dependson="rewardPointsOnRenewal"/>
+                     </label>
+                  </alepo-core:div>
+                  <alepo-core:div class="row" id="rewardPointsOnRenewalTD2">
+                     <alepo-core:input id="rewardPointsOnRenewal" name="rewardPointsOnRenewal" value="<%=serviceOptions.getRewardPointsOnRenewal() %>"  size="10" min="0" class="number" />
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <% if ("true".equalsIgnoreCase(enableAutoDataTopup)) { %>
+            <alepo-core:div class="row px-4 pb-2" id="autoTopUpId" dependson="autoTopUp">
+               <% String autoTopUp =(serviceOptions.getAutoTopUp()) ? "true":"false"; %>
+               <alepo-core:div class="col-sm-12 pb-2 text">
+                  <alepo-core:div class="row">
+                     <label>
+                        <alepo-core:message key="AUTO_TOP_UP" dependson="autoTopUp"/>
+                     </label>
+                  </alepo-core:div>
+                  <alepo-core:div class="row">
+                     <alepo-core:check name="autoTopUp" id="autoTopUp" checked="<%=autoTopUp %>"/>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <% } %>
+         </fieldset>
+      </alepo-core:div>
+      <alepo-core:div class="col-md-7 pb-2">
+         <fieldset>
+            <legend>
+               <label>
+                  <alepo-core:message key="SERVICECOST_SERVICE_VALIDITY" />
+               </label>
+            </legend>
+            <alepo-core:div class="row px-4" dependson="autoRenew">
+               <alepo-core:div class="col-sm-3 pb-2">
+                  <alepo-core:div class="row pt-2" >
+                     <input type="radio" name="<portlet:namespace/>autoRenew" id="autoRenew" class=" autorenewRadio"  checked="checked" dependson="autoRenew" value="<%=serviceOptions.getAutoRenew() %>" <%=(Boolean.valueOf(serviceOptions.getAutoRenew()) == true) ? "checked": ""%> onchange="javascript:enableExpiryDays(); renewalPointOnAutoRenew();"/>
+                     <alepo-core:div class="services-radio">
+                        <b>
+                           <alepo-core:message class="services-radio" key="PREPAY_CARD_AUTO_RENEW" dependson="autoRenew"/>
+                        </b>
+                     </alepo-core:div>
+                  </alepo-core:div>
+               </alepo-core:div>
+               <alepo-core:div class="col-sm-9 pb-2">
+                  <alepo-core:div class="row">
+                     <div class="input-group col-sm-12  pb-2 mb-3">
+                           <div class="input-group-prepend">
+                             <span class="input-group-text input-group-left"><alepo-core:message key="SERVICECOST_RECURRING_FEE_CYCLE" /></span>
+                           </div>
+                             <alepo-core:input id="recurringFeeCycle" size="10" name="recurringFeeCycle" class="recurringFeeCycle mx-0 prepend-left digits" value="<%=serviceOptions.getRecurringFeeCycle() %>" />
+                     </div>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4" dependson="expiresAfterCycles">
+               <alepo-core:div class="col-sm-3 pb-2">
+                  <alepo-core:div class="row pt-2" >
+                     <input type="radio" name="<portlet:namespace/>autoRenew" id="autoRenew" class="expiresafterRadio"  value="<%=serviceOptions.getAutoRenew() %>" <%=(Boolean.valueOf(serviceOptions.getAutoRenew()) == false) ? "checked": ""%> onchange="javascript:enableExpiryDays(); renewalPointOnExpiresAfterCycles();" dependson=expiresAfterCycles/>
+                     <alepo-core:div class="services-radio">
+                        <b>
+                           <alepo-core:message key="SERVICECOST_EXPIRES_AFTER" dependson="expiresAfterCycles"/>
+                        </b>
+                     </alepo-core:div>
+                  </alepo-core:div>
+               </alepo-core:div>
+               <alepo-core:div class="col-sm-9 pb-2">
+                  <alepo-core:div class="row">
+                     <alepo-core:div class="input-group col-sm-12 pb-2 mb-3">
+                       <div class="input-group-prepend">
+                         <span class="input-group-text input-group-left"><alepo-core:message key="DAYS" /></span>
+                       </div>
+                       <alepo-core:input id="validityDays" size="10" name="validityDays" class="validityDays mx-0 prepend-left digits" value="<%=serviceOptions.getValidityDays() %>" />
+                     </alepo-core:div>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4" dependson="validityHours">
+               <alepo-core:div class="col-sm-3 pb-2" >
+                  <alepo-core:div class="services-radio pt-2">
+                     <b>
+                        <alepo-core:message key="OR" />
+                     </b>
+                  </alepo-core:div>
+               </alepo-core:div>
+               <alepo-core:div class="col-sm-9">
+                  <alepo-core:div class="row">
+                     <alepo-core:div class="input-group col-sm-12 pb-2 mb-3">
+                       <div class="input-group-prepend">
+                         <span class="input-group-text input-group-left"><alepo-core:message key="HOURS" /></span>
+                       </div>
+                       <alepo-core:input id="validityHours" size="10" name="validityHours" class="validityHours mx-0 prepend-left digits" value="<%=serviceOptions.getValidityHours() %>" />
+                     </alepo-core:div>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4" dependson="expiresAfterCycles">
+               <alepo-core:div class="col-sm-3 pb-2" >
+                  <alepo-core:div class="services-radio pt-2">
+                     <b>
+                        <alepo-core:message key="OR" />
+                     </b>
+                  </alepo-core:div>
+               </alepo-core:div>
+               <alepo-core:div class="col-sm-9 pb-2">
+                  <alepo-core:div class="row">
+                     <alepo-core:div class="input-group col-sm-12 pb-2 mb-3">
+                       <div class="input-group-prepend">
+                         <span class="input-group-text input-group-left"><alepo-core:message key="SERVICECOST_RECURRING_FEE_CYCLE" /></span>
+                       </div>
+                       <alepo-core:input id="expiresAfterCycles" size="10" name="expiresAfterCycles" class="expiresAfterCycles mx-0 prepend-left digits" value="<%=serviceOptions.getExpiresAfterCycles() %>" />
+                     </alepo-core:div>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2"  dependson="perpetual">
+               <alepo-core:div class="col-sm-12 pb-2">
+                  <alepo-core:div class="row" >
+                     <input type="radio" name="<portlet:namespace/>autoRenew" id="autoRenew" class="perpetualRadio"  value="<%=serviceOptions.getAutoRenew() %>" <%=(serviceOptions.isPerpetual())?"checked":"" %> onchange="javascript:enableExpiryDays(); renewalPointOnExpiresAfterCycles();" dependson="perpetual" />
+                     <%String perpetual =(serviceOptions.isPerpetual()) ? "true":"false"; %>
+                     <alepo-core:div class="services-radio">
+                        <b>
+                           <alepo-core:message key="SERVICECOST_PERPETUAL" />
+                        </b>
+                     </alepo-core:div>
+                     <alepo-core:check  size="10" style="display:none" name="perpetual" class="perpetual" dependson="perpetual" checked="<%=perpetual%>"/>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <%String isDriveAccountValidity =(serviceOptions.isDriveAccountValidity()) ? "true":"false";
+               String displayRow = isDriveAccountValidity.equals("true") ? "block":"none";
+               %>
+            <alepo-core:div class="row px-4 pb-2" dependson="isDriveAccountValidity" id="isDriveAccountValidityRow" style="display: <%=displayRow%>;">
+               <alepo-core:div class="col-sm-12 pb-2">
+                  <alepo-core:div class="row">
+                     <alepo-core:check name="DriveAccountValidity" checked="<%=isDriveAccountValidity %>"/>
+                     <b>
+                        <alepo-core:message key="IS_DRIVE_ACCOUNT_VALIDITY"/>
+                     </b>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="cancelAllowedAfterDays">
+               <alepo-core:div class="col-sm-12 pb-2" >
+                  <alepo-core:div class="row d-flex align-items-center">
+                     <%String cancelAllowed =(serviceOptions.isCancelAllowed()) ? "true":"false"; %>
+                     <alepo-core:check name="cancelAllowed" checked="<%=cancelAllowed %>"/>
+                     <label>
+                        <alepo-core:message key="ALLOWED_CANCEL"/>
+                     </label>
+                     <label>
+                        <alepo-core:message key="AFTER"/>
+                     </label>
+                     &nbsp;
+                     <div class="input-group col" >
+                           <div class="input-group-prepend">
+                             <span class="input-group-text input-group-left"><alepo-core:message key="DAYS" dependson="cancelAllowedAfterDays"/></span>
+                           </div>
+                           <alepo-core:input name="cancelAllowedAfterDays" value="<%=serviceOptions.getCancelAllowedAfterDays() %>" class="digits mx-0 prepend-left"/>
+                     </div>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="allowBlockingOfService">
+               <alepo-core:div class="col-sm-12 pb-2">
+                  <alepo-core:div class="row" >
+                     <alepo-core:check name="blockAllowed" checked='<%=serviceOptions.getBlockAllowed()?"true":"false"%>'/>
+                     <b>
+                        <alepo-core:message key="ALLOW_BLOCKING_OF_SERVICE"/>
+                     </b>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="isupdateAllowed">
+               <alepo-core:div class="col-sm-12 pb-2">
+                  <alepo-core:div class="row" >
+                     <alepo-core:check name="updateAllowed" checked='<%=serviceOptions.getUpdateAllowed()?"true":"false"%>'/>
+                     <b>
+                        <alepo-core:message key="ALLOWED_UPDATE"/>
+                     </b>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
+         </fieldset>
+         <alepo-core:div class="row">
+            <alepo-core:div class="col-md pb-2">
+               <jsp:include page="/serviceOptions/prepaycards_banks.jsp"></jsp:include>
+            </alepo-core:div>
+         </alepo-core:div>
+      </alepo-core:div>
+   </alepo-core:div>
+</alepo-core:div>
+<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+   <%if (mode.equals("clone")){%>
+      <button id="general-update" class="save-button" type="submit" onclick="return OptionvalidateFields();">
+          <i class="fa-solid fa-clone btn-icon"></i> <alepo-core:message key="CLONE" />
+      </button>					
+      <button id="cancel-button" type="button" class="cancel" dependson="cancel" onClick="location.href='<%=backURL.toString()%>'">
+          <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="Cancel" />
+      </button>
+   <%}else{ %>
+      <alepo-core:submit class="update-button" languageKey="UPDATE" onclick="return OptionvalidateFields();" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="updateServiceOptions"><alepo-core:message key="UPDATE" />
+      </alepo-core:submit>
+      <button id="clone-button" class="save-button" type="button" onclick="return cloneServiceOptions('<liferay-ui:message key="SERVICE_OPTION_CLONE" />','<%=cloneServiceOption%>');">
+          <i class="fa-solid fa-clone  btn-icon"></i> <alepo-core:message key="CLONE" />
+      </button>	
+      <button id="cancel-button" type="button" class="cancel" dependson="cancel" onClick="location.href='<%=backURL.toString()%>'">
+          <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="Cancel" />
+      </button>
+   <%} %>
+</alepo-core:div>

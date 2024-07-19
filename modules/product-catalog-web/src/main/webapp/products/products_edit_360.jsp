@@ -11,7 +11,7 @@
 %>
 <label id="PlanNameup">Plan: <%=productsName%></label>
 <br/><br/>
-
+    <alepo-core:div  class="card">
 	<alepo-core:div  id="alepo-liferay-tabs">
 	<liferay-ui:tabs names="Plan,AVAILABLE_WITH_SERVICEOPTION,AVAILABLE_CONTRACT_WITH_PLAN" refresh="false">
 		<liferay-ui:section>
@@ -32,17 +32,16 @@
 			</jsp:include>
 		</liferay-ui:section> --%>
 		<liferay-ui:section>
-		<jsp:include page="360/associated_contract.jsp">
+		<jsp:include page="/products/360/associated_contract.jsp">
 			 <jsp:param name="planrecId" value="<%=planrecId%>"/>
 		</jsp:include>
 	</liferay-ui:section>
 	</liferay-ui:tabs>
 	</alepo-core:div>
-
+</alepo-core:div>
 
 <script type="text/javascript">
 jQuery(document).ready(function() {
-	
 	
 	
 	<% if(serviceCosts!=null){%>
@@ -66,10 +65,11 @@ jQuery(document).ready(function() {
 	$('#alepo-products-fm input:submit').hide();
 	$('#alepo-products-fm textarea').attr('disabled',true);
 	$('#alepo-products-fm select').attr('disabled',true);
-	$("#alepo-products-fm").append('<input type="button" id="cancel-button"  value="Close" onclick="Liferay.Popup.close(this);"/>');
-	$('#assosiatedServicesHolder').append('<input type="button" id="cancel-button" class="cancel" value="Close" onclick="Liferay.Popup.close(this);"/>');
+	$("#alepo-products-fm").append('<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE"/></button>');
+	$('#assosiatedServicesHolder').append('<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE"/></button>');
 	// hiding the paticular column of paticular jqury datatable
 	oTablePlanServicesCost.fnSetColumnVis( 9, false );
+	datepickerDestroyandRecreate();
 <% }%>
 });
 </script>

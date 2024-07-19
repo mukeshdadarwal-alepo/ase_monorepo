@@ -1,15 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 <%@ include file="serviceparameters.js.jsp"%>
 <%@page import="com.alepo.se.crm.inventory.model.InventoryType"%>
@@ -65,15 +53,17 @@ $(document).ready(function() {
 	$('#oTableServiceParameters-table tbody').on('click', 'td.dt-control', function() {
 		var tr = $(this).closest('tr');
 		var row = oTableServiceParameters.row(tr);
-
+         var icon = $(this).find('i');
 		if (row.child.isShown()) {
 			// This row is already open - close it
 			row.child.hide();
 			tr.removeClass('shown');
+			icon.removeClass('fa-angle-up').addClass('fa-angle-down');
 		} else {
 			// Open this row
 			row.child(getTable(row.data())).show();
 			tr.addClass('shown');
+			icon.removeClass('fa-angle-down').addClass('fa-angle-up');
 			loadDataTable(row.data());
 		}
 	});
@@ -81,7 +71,7 @@ $(document).ready(function() {
 
 	function getUpdateUrl(serviceParameterIndex){
 		var url = '<%=parameterupdateURL%>' + '&' + '<%=plns%>' + 'serviceParameterIndex='+ serviceParameterIndex+'&serviceIndex='+$("#serviceIndex").val();		
-		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_UPDATE"/>', url, '1000', '600');
+		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_UPDATE"/>', url, '1000', '900');
 	}
 
 	function addServiceIndex(){
@@ -110,8 +100,6 @@ $(document).ready(function() {
 	
 	
 	function loadDataTable(row){
-		console.log('row:',row);
-		
 		oTableParameterMapping = jQuery('#alepo-parametermapping-table-'+row['serviceParameterIndex']).DataTable({
 	        'processing': true,
 	        'serverSide': true,
@@ -150,17 +138,17 @@ $(document).ready(function() {
 			'columns': [{
 	            'data': 'PROVISIONINGTARGETNAME',
 	            'name': 'table.mapping.PROVISIONINGTARGETNAME',
-	            'title': 'mapping_PROVISIONINGTARGETNAME'
+	            'title': '<liferay-ui:message key="mapping_PROVISIONINGTARGETNAME" />'
 	        },
 	        {
 	            'data': 'TARGETPARAMETERNAME',
 	            'name': 'table.mapping.TARGETPARAMETERNAME',
-	            'title': 'mapping_TARGETPARAMETERNAME'
+	            'title': '<liferay-ui:message key="mapping_TARGETPARAMETERNAME" />'
 	        },
 	        {
 	            'data': 'SERVICEOPTIONNAME',
 	            'name': 'table.mapping.SERVICEOPTIONNAME',
-	            'title': 'mapping_SERVICEOPTIONNAME',
+	            'title': '<liferay-ui:message key="mapping_SERVICEOPTIONNAME" />'
 	        }]
 	    });
 	}
@@ -174,7 +162,6 @@ $(document).ready(function() {
 			datatableColumns="
 			  checkbox,
 	          table.serviceparameters.serviceParameterIndex,
-			  serviceparameters.details,
 			  table.serviceparameters.parameterName,
 		      table.serviceparameters.storevalueIn,
 	          table.inventoryType.inventoryTypename,
@@ -195,14 +182,14 @@ $(document).ready(function() {
 			languageKeyPrefix="serviceparameters"
 			entityClass="<%=ServiceParameters.class.getName() %>"
 			processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-			hidddenColumnsIndex="1,4,7,10"
+			hiddenColumnsIndex="1,3,6,9"
 			addVisible="false"
 			sAjaxSource="<%=cleanResourceURL.toString() %>">
 	
 	<actionHTML>
 		<input type="hidden" id="serviceIndex" value="<%=serviceIndex%>"/>
 		
-		<alepo-core:button id="add-button" class="float-right" languageKey="SERVICE_PARAMETER_ADD_BUTTON" onClick="addServiceIndex()" dependson="addServiceParameter"/>
+		<alepo-core:button id="add-button" iconClass="fa-solid fa-plus btn-icon" class="float-right" languageKey="SERVICE_PARAMETER_ADD_BUTTON" onClick="addServiceIndex()" dependson="addServiceParameter"/>
 			
 	</actionHTML>
 		<searchColumnCriterias columnName="table.serviceparameters.serviceParameterIndex">
@@ -297,11 +284,11 @@ $(document).ready(function() {
 				return '<a href="javascript: ;;" onclick=getUpdateUrl("'+row['serviceParameterIndex']+'") >'+row['parameterName']+'</a>';
 		</fnrender>	
 		
-		<fnrender columnIndex="7"> 
+		<fnrender columnIndex="6"> 
 				return serviceParameterAccessModeArray[row['accessMode']];
 		</fnrender>	
 		
-		<fnrender columnIndex="9"> 
+		<fnrender columnIndex="8"> 
 				if(parseInt(row['valueInputControl'])==1)
 					return "Textbox - Plain Text";
 				else if(parseInt(row['valueInputControl'])==9)
@@ -315,10 +302,10 @@ $(document).ready(function() {
 				else if(parseInt(row['valueInputControl'])==2)
 					return "MultiSelect List";
 				else if(parseInt(row['valueInputControl'])==10)
-					return "Readonly Textbox - Auto Generated";
+					return "Textbox - Auto Generated";
 		</fnrender>	
 		
-		<fnrender columnIndex="10"> 
+		<fnrender columnIndex="9"> 
 				if(row['displayType']==1)
 					return "Updatable";
 				else if(parseInt(row['displayType'])==2)

@@ -43,7 +43,7 @@ var planMap = new Object();
 	          table.a.accountsSwitchFeesIndex,
 	          link,
 			  table.sourcePlan.planName@SourcePlan,
-			  table.destPlan.planIndex@DestPlan,
+			  table.destPlan.planName@DestPlan,
 			  table.a.charge,
 			  table.a.adminImmediate,
 			  table.a.adminPeriodEnd,
@@ -68,7 +68,7 @@ var planMap = new Object();
 	deleteKeyColumnIndex="1"
 	linkColumnIndex="2"
 	usePostMethod="true"
-    hidddenColumnsIndex="1,2,5,6,7,8,9,11,12,14"
+    hiddenColumnsIndex="1,2,5,6,7,8,9,11,12,14"
 	addVisible="true"
 	showUpdateLink="true"
 	addUpdateWithPopup="false">

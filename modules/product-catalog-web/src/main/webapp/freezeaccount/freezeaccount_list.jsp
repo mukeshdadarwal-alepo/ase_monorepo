@@ -18,11 +18,10 @@
 		table.FREEZEACCOUNTPOLICY.MAXFREEZEPERIOD,
 		table.FREEZEACCOUNTPOLICY.MININTERVAL,
 		table.FREEZEACCOUNTPOLICY.MAXTIMESINYEAR,
-		table.FREEZEACCOUNTPOLICY.PROCESSINGFEE,
-		table.FREEZEACCOUNTPOLICY.GLCODE,
+		table.FREEZEACCOUNTPOLICY.FIXEDFREEZEFEE,
+		table.FREEZEACCOUNTPOLICY.GLCODEFORFIXEDFREEZEFEE,
 		table.FREEZEACCOUNTPOLICY.FREEZEFEEPERBILLINGCYCLE,
-		table.FREEZEACCOUNTPOLICY.GLCODEPERBILLINGCYCLE,
-		checkbox"
+		table.FREEZEACCOUNTPOLICY.GLCODEPERBILLINGCYCLE"
 	searchColumns="
 		table.FREEZEACCOUNTPOLICY.FREEZEACCOUNTPOLICYNAME"
 	queryId="FREEZEACCOUNTPOLICY.LIST" languageKeyPrefix="freezeAccountPolicy"
@@ -31,7 +30,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath="/freezeaccount/freezeaccount_form.jsp"
 	updateMvcPath="/freezeaccount/freezeaccount_form.jsp"
-	hidddenColumnsIndex="0,2,8,9,10" addVisible="true" deleteVisible="false"
+	hiddenColumnsIndex="0,2,8,9,10" addVisible="true" deleteVisible="false"
 	showUpdateLink="true" addUpdateWithPopup="false"
 	sortedColumnIndex="1"
 	aaSorting="[[1,'asc']]">

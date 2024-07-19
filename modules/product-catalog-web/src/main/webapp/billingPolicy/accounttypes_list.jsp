@@ -72,7 +72,7 @@
 		table.billingPolicies.cycleDate,
 		table.billingPolicies.isBillInAdvance,
 		table.billingPolicies.isPrepaid,
-		clone"
+		Action"
 	searchColumns="
 		table.billingPolicies.billingPolicyName,
 		table.billingPolicies.isBillInAdvance,
@@ -85,7 +85,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath="/billingPolicy/accounttypes_form.jsp"
 	updateMvcPath="/billingPolicy/accounttypes_form.jsp" 		
-	hidddenColumnsIndex="1,5" 
+	hiddenColumnsIndex="1,5" 
 	deleteKeyColumnIndex="1"
 	linkColumnIndex="2"
 	addVisible="true" 
@@ -139,7 +139,7 @@
 			return 'Inactive';
 		}
 	</fnrender>
-	<fnrender columnIndex="7">
+	<fnrender columnIndex="6">
 		if(row['cycleDuration'] == 'Daily') {
 			 return 'Daily';
 		} else if(row['cycleDuration'] == 'Weekly On') {
@@ -151,6 +151,6 @@
 		}
 	</fnrender>
 	<fnrender columnIndex="9">
-	  return '<a  href="javascript: ;;" onclick=cloneRecord("'+row['billingPolicyIndex']+'") >Clone</a>';
+	  return '<a href="javascript:;" onclick=\'cloneRecord("' + row['billingPolicyIndex'] + '")\'><i class="fa-regular fa-clone gray-icon"></i></a>';
 	</fnrender>
 </alepo-datatable:datatable>

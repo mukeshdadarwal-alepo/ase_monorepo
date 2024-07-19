@@ -6,9 +6,9 @@
 
 <%
 	
-	actionURL.setParameter("ENTITY", "com.alepo.se.crm.pc.model.ChargePolicy");
+	actionURL.setParameter("ENTITY", ChargePolicy.class.getName());
 	actionURL.setParameter("CMD", "updateChargePolicy");
-	actionURL.setParameter("mvcPath", "/ase/onetimecharge_action");
+	actionURL.setParameter("mvcPath", "/onetimecharge/onetimecharge_edit.jsp");
 	actionURL.setParameter("generatePrimaryKey", "true");
 	actionURL.setParameter("chargePolicyIndex", request.getParameter("recId"));
 	
@@ -24,7 +24,7 @@
 	request.setAttribute("oneTimeCharge",oneTimeCharge);
 	
 	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	backURL.setParameter("mvcPath", "/ase/onetimecharge_action");
+	backURL.setParameter("mvcPath", "/onetimecharge/onetimecharge_list.jsp");
 	
 %>
 <script type="text/javascript">
@@ -40,97 +40,92 @@
 	
 </script>
 
+<alepo-core:div class="card">
 <form id="alepo-onetimecharge-fm" name="updatefm"   class="crudform" method="POST" action="<%=actionURL%>">
-    <fieldset>
-        <legend>
-            <alepo-core:message key="ONE_TIME_CHARGE" />
-        </legend>
-        <table class="taglib-search-iterator" width="100%">
-        	<tr valign="top">
-				<alepo-core:td width="50%">
-					<table class="taglib-search-iterator">
-		                <alepo-core:tr dependson="oneTimeChargeName">
-		                    <alepo-core:td>
+      <h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="ONE_TIME_CHARGE"/></h4> 
+	  <alepo-core:div class="alepo-card-body border-bottom card-border-color">    
+        	<alepo-core:div class="taglib-search-iterator row px-4">
+		                <alepo-core:div dependson="oneTimeChargeName" class="col-md-6 pb-2">
+		                    <alepo-core:div class="row">
 		                        <label for="chargePolicyName">
 		                            <alepo-core:message key="chargepolicy_CHARGEPOLICYNAME" dependson="chargePolicyName" /><font color="red">*</font></label>
 		                        </label>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
+		                    </alepo-core:div>
+		                    <alepo-core:div class="row">
 		                        <alepo-core:input id="chargePolicyName"   name="chargePolicyName" maxlength="255" value="${oneTimeCharge.chargePolicyName}" class="required"/>
-		                    </alepo-core:td>
-		                </alepo-core:tr>
-		                 <alepo-core:tr dependson="chargePolicyDescription" >
-		                    <alepo-core:td>
+		                    </alepo-core:div>
+		                </alepo-core:div>
+		                
+		                <alepo-core:div class="active col-md-6 pb-2 pt-1" dependson="active">
+		                    <alepo-core:div class="row">
+		                    	<alepo-core:check id="active" name="active" checked="${oneTimeCharge.active}" />
+		                        <label><alepo-core:message key="ACTIVE" /></label>
+		                    </alepo-core:div>
+		                </alepo-core:div>
+		                
+		                 <alepo-core:div dependson="chargePolicyDescription" class="col-md-6 pb-2">
+		                    <alepo-core:div class="row">
 		                        <label>
 		                            <alepo-core:message key="chargepolicy_CHARGEPOLICYDESCRIPTION" dependson="chargePolicyDescription" /></label>
 		                        </label>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
-		                        <alepo-core:textarea id="chargePolicyDescription" name="chargePolicyDescription" style="height: 48px;" >${oneTimeCharge.chargePolicyDescription}</alepo-core:textarea>
-		                    </alepo-core:td>
-		                </alepo-core:tr>
-						<alepo-core:tr class="active" dependson="active">
-		                    <alepo-core:td>
-		                        <label>
-		                            <alepo-core:message key="ACTIVE" />
-		                        </label>
-		                    </alepo-core:td>
-		                    <alepo-core:td align="left">
-		                        <alepo-core:check id="active" name="active" checked="${oneTimeCharge.active}" />
-		                    </alepo-core:td>
-		                </alepo-core:tr>
-		                <alepo-core:tr dependson="charge">
-		                    <alepo-core:td>
+		                    </alepo-core:div>
+		                    <alepo-core:div class="row">
+		                        <alepo-core:textarea id="chargePolicyDescription" name="chargePolicyDescription" >${oneTimeCharge.chargePolicyDescription}</alepo-core:textarea>
+		                    </alepo-core:div>
+		                </alepo-core:div>
+		                
+		                <alepo-core:div dependson="charge" class="col-md-6 pb-2">
+		                    <alepo-core:div class="row">
 		                        <label>
 		                            <alepo-core:message key="chargepolicy_CHARGE" /><font color="red">*</font></label>
 		                        </label>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
-		                        <alepo-core:input id="charge" type="text" class="number required" name="charge" value="${oneTimeCharge.charge}" /><%=currencySymbol%>
-		                    </alepo-core:td>
-		                </alepo-core:tr>
-		                <alepo-core:tr dependson="GlCode">
-		                    <alepo-core:td>
+		                    </alepo-core:div>
+		                    <div class="input-group row mb-3 pr-4">
+                                    <div class="input-group-prepend">
+                                      <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                                    </div>
+                                     <alepo-core:input id="charge" type="text" class="number mx-0 prepend-left required" name="charge" value="${oneTimeCharge.charge}" />
+                             </div>
+		                </alepo-core:div>
+		                
+		                <alepo-core:div dependson="GlCode" class="col-md-6 pb-2">
+		                    <alepo-core:div class="row">
 		                        <label>
 		                            <alepo-core:message key="GL_CODE" />
 		                        </label>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
+		                    </alepo-core:div>
+		                    <alepo-core:div class="row">
 		                        <alepo-core:select id="glcode" name="glcode">
 		                            <c:forEach items="${gLcodeMap}" var="glCodeEntry">
 		                                <option value="${glCodeEntry.key}" <c:out value="${glCodeEntry.key==oneTimeCharge.glcode?'selected':''}" />>${glCodeEntry.value}</option>
 		                            </c:forEach>
 		                        </alepo-core:select>
-		                    </alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="taxPolicy">
-		                    <alepo-core:td>
+		                    </alepo-core:div>
+						</alepo-core:div>
+						
+						<alepo-core:div dependson="taxPolicy" class="col-md-6 pb-2">
+		                    <alepo-core:div class="row">
 		                        <label >
 		                            <alepo-core:message key="TAX_TYPE" dependson="taxPolicy" />
 		                        </label>
-		                    </alepo-core:td>
-							<alepo-core:td>
+		                    </alepo-core:div>
+							<alepo-core:div class="row">
 		                        <alepo-core:select id="taxPolicy" name="taxPolicy">
 									<option value=""></option>
 		                            <c:forEach items="${taxTypes}" var="taxType">
 		                                <option value="${taxType.taxTypeIndex}" <c:out value="${taxType.taxTypeIndex==oneTimeCharge.taxPolicy?'selected':''}" />>${taxType.name}</option>
 		                            </c:forEach>
 		                        </alepo-core:select>
-		                    </alepo-core:td>
-		                </alepo-core:tr>
-            		</table>
-				</alepo-core:td>
-				<td width="50%">
-					<table>
-					</table>
-				<td>
-			</tr>
-        </table>
-		<br><hr><br>		 
-		<div class="actions">
-            <alepo-core:submit id="update-button" languageKey="UPDATE" dependson="save" />
-            <input id="reset-button"	type="reset" value="<liferay-ui:message key="RESET" />"> 
-			<alepo-core:button  id="cancel-button" class="cancel"  languageKey="CANCEL"  onClick="back()" /> 
+		                    </alepo-core:div>
+		                </alepo-core:div>
+			</alepo-core:div>
+			</alepo-core:div>
+		<div class="actions alepo-card-footer p-3 mx-2">
+			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon" />
+            <button type="reset" id="reset-button">
+              <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+            </button>
+			<alepo-core:button  class="cancel-button" id="cancel-button"  languageKey="CANCEL"  onClick="back()" iconClass="fa-solid fa-xmark btn-outline-icon" /> 
         </div>
-    </fieldset>
 </form>
+</alepo-core:div>

@@ -13,6 +13,8 @@
 		
 	function selectDefaultValue(value)
 	{
+	   var elemId = '<%=eleID%>';
+       parent.jQuery('#'+elemId).val(value);
 		try{
 			parent.window[0].setDefaultValue(value,'<%=eleID%>');
 		}catch(e){}
@@ -28,13 +30,13 @@
 		table.groupName,
 		table.groupIndex,
 		table.active"
-	languageKeyPrefix="EXTERNAL_SYSTEM_LIST"
+	languageKeyPrefix="EXTERNAL_SYSTEM"
 	entityClass=""
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=url.toString() %>"
 	sortedColumnIndex="1"
 	aaSorting="[[ 1, 'asc' ]]"
-	hidddenColumnsIndex="1,2"
+	hiddenColumnsIndex="1,2"
 	addVisible="false"
 	deleteVisible="false">
 	
@@ -44,4 +46,5 @@
 		
 </alepo-datatable:datatable>
 <br>
-<input type="button" class="cancel-button" id="cancel-button-ext" value="<liferay-ui:message key="CANCEL"/>" onclick="closePopup('listsPopup');">
+<button type="button" class="cancel-button"  id="cancel-button-ext" onclick="closePopup('listsPopup');"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+</button>

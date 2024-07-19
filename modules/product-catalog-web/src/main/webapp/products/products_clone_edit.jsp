@@ -15,10 +15,10 @@ actionURL2.setParameter("generatePrimaryKey", String.valueOf(true));
 %>
 <script>
 jQuery(document).ready(function() 
-{ 
+{
+	document.getElementById("tagToken_clone").value=parent.document.getElementById("tagToken").value;
 			makeAjaxSubmit('alepo-ratePlanClone-fm', false, true);
 });
-jQuery("#tagToken_clone").val(jQuery("#tagToken").val());
 function onSuccessExecute(data)	
 {
 	if(data.statusCode == 0) 
@@ -29,36 +29,32 @@ function onSuccessExecute(data)
 	}
 }
 </script>
-<fieldset>
-	<form id="alepo-ratePlanClone-fm" name="fm" action="<%=actionURL2 %>" method="POST">
-	<input type="hidden" name="<portlet:namespace/>planIndexForClone" id="planIndexForClone" value="<%=request.getParameter("planIndexForClone") %>" />
-		<div class="taglib-search-iterator row px-4" >
-			<alepo-core:div dependson="planName" class="col-md-6 pb-2">
-					<alepo-core:div class="row">
-					   <label>
-					      <alepo-core:message key="PRODUCTS_PRODUCT_NAME"  dependson="planName"/>
-					   </label>
-					  </alepo-core:div>
-					  <alepo-core:div class="row">
-					   <alepo-core:input type="text"  maxchars="240" id='planName_to_display_on_tab' name="planName"> </alepo-core:input>
-					  </alepo-core:div>
+<alepo-core:div class="container-fluid">
+<form id="alepo-ratePlanClone-fm" name="fm" action="<%=actionURL2 %>" method="POST">
+	<alepo-core:div class="row px-4 taglib-search-iterator">
+		<input type="hidden" name="<portlet:namespace/>planIndexForClone" id="planIndexForClone" value="<%=request.getParameter("planIndexForClone") %>" />
+		<alepo-core:div class="col-sm-6 pb-2" dependson="planName">
+			<alepo-core:div class="row">
+			<label>
+			    <alepo-core:message key="PRODUCTS_PRODUCT_NAME"  dependson="planName"/>
+			</label>
 			</alepo-core:div>
-			<alepo-core:div dependson="tagToken" style="display: none;" class="col-md-6 pb-2">
-				<alepo-core:div class="row">
-					<label><alepo-core:message key="PLAN_TAG" dependson="tagToken"/></label>
-				</alepo-core:div>
-				<alepo-core:div  style="display: inline-block; margin-right: 4em;" class="row">
-					<alepo-core:textarea id="tagToken_clone" name="tagToken"></alepo-core:textarea>
-				</alepo-core:div>
+			<alepo-core:div class="row">
+				<alepo-core:input type="text"  maxchars="240" id='planName_to_display_on_tab' name="planName"> </alepo-core:input>
 			</alepo-core:div>
-		</div>
-	<br/>
-	<br/>
-	<hr/>
-	<br/>
-    <alepo-core:div class="actions">
-		<alepo-core:submit class="save-button" languageKey="SAVE"  dependson="save"/>
-		<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Liferay.Popup.close(this);"/>
+		</alepo-core:div>
+		<alepo-core:div class="col-sm-6 pb-2" dependson="tagToken" style="display: none;">
+			<alepo-core:div class="row">
+				<label><alepo-core:message key="PLAN_TAG" dependson="tagToken"/></label>
+			</alepo-core:div>
+			<alepo-core:div class="row">
+				<alepo-core:textarea id="tagToken_clone" name="tagToken"></alepo-core:textarea>
+			</alepo-core:div>
+		</alepo-core:div>
 	</alepo-core:div>
-	 </form>
-</fieldset>
+	<alepo-core:div class="actions alepo-card-footer pt-3 mr-0 pr-0">
+		<alepo-core:submit class="save-button" languageKey="SAVE" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="save"/>
+		<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Liferay.Popup.close(this);"/>
+	</alepo-core:div>
+</form>
+</alepo-core:div>

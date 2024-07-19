@@ -54,16 +54,13 @@ $("#reset-button").click(function(){
     {
        checkInvoiceTotal();
     });
+ 
  function checkInvoiceTotal(){
 	 if($('#ignoreInvoiceTotal').is(':checked'))
      {      
           $('.dollarPercentDiscount').hide();
           $('#percentDiscount').val("");
      }
-     else
-     {
-          $('.dollarPercentDiscount').show();
-		}
  	}
  	
 	jQuery(document).ready(function() 
@@ -104,39 +101,6 @@ $("#reset-button").click(function(){
 				        </alepo-core:div>
 				    </alepo-core:div>
 				    
-				    <alepo-core:div class="col-md-6 pb-2 active" dependson="active">
-				        <alepo-core:div class="row pt-4">
-				            <label>
-				            	 <alepo-core:check id="active" name="active" checked="true" />
-				                <alepo-core:message key="ACTIVE" />
-				            </label>
-				        </alepo-core:div>
-				    </alepo-core:div>
-
-					<!--TODO:REPLACE-START-->
-					<alepo-core:tr class="availableFrom" dependson="availableFrom">
-		                    <alepo-core:td>
-		                        <label>
-		                            <alepo-core:message key="AVAILABLE_FROM" />
-		                        </label>
-		                    </alepo-core:td>
-		                    <alepo-core:td align="left" dependson="availableFrom">
-		                        <alepo-core:input type="text" name="startDate" readonly="readonly" id="startDate"  class="dateTime" value=''></alepo-core:input>
-							</alepo-core:td>
-		                </alepo-core:tr>
-						<alepo-core:tr class="availableTo" dependson="availableTo">
-		                    <alepo-core:td>
-		                        <label>
-		                            <alepo-core:message key="AVAILABLE_UNTIL" />
-		                        </label>
-		                    </alepo-core:td>
-		                    <alepo-core:td align="left" dependson="availableTo">
-		                        <alepo-core:input type="text" name="endDate" readonly="readonly" id="endDate"  class="dateTime" value=''></alepo-core:input>
-							</alepo-core:td>
-		                </alepo-core:tr>
-					<!--TODO:REPLACE-START-->
-
-				    
 				    <alepo-core:div class="col-md-6 pb-2" dependson="description">
 				        <alepo-core:div class="row">
 				            <label>
@@ -147,21 +111,41 @@ $("#reset-button").click(function(){
 				            <alepo-core:textarea id="discountDescription" name="description"/>
 				        </alepo-core:div>
 				    </alepo-core:div>
-				    
-				    <alepo-core:div class="col-md-6 pb-2" dependson="promotionOffer">
-				        <alepo-core:div class="row">
+
+					<alepo-core:div class="col-md-6 pb-2 availableFrom" dependson="availableFrom">
+		                    <alepo-core:div class="row">
+		                        <label>
+		                            <alepo-core:message key="AVAILABLE_FROM" />
+		                        </label>
+		                    </alepo-core:div>
+		                    <alepo-core:div class="row" dependson="availableFrom">
+		                        <alepo-core:input type="text" name="startDate" readonly="readonly" id="startDate"  class="dateTime" value=''></alepo-core:input>
+							</alepo-core:div>
+		            </alepo-core:div>
+		            
+					<alepo-core:div class="col-md-6 pb-2 availableTo" dependson="availableTo">
+		                    <alepo-core:div class="row">
+		                        <label>
+		                            <alepo-core:message key="AVAILABLE_UNTIL" />
+		                        </label>
+		                    </alepo-core:div>
+		                    <alepo-core:div class="row"dependson="availableTo">
+		                        <alepo-core:input type="text" name="endDate" readonly="readonly" id="endDate"  class="dateTime" value=''></alepo-core:input>
+							</alepo-core:div>
+		             </alepo-core:div>
+		             
+		             <alepo-core:div class="col-md-6 pb-2 active" dependson="active">
+				        <alepo-core:div class="row pt-2 pb-2">
 				            <label>
-				                <alepo-core:message key="PROMOTION_OFFER" />
+				            	 <alepo-core:check id="active" name="active" checked="true" />
+				                <alepo-core:message key="ACTIVE" />
 				            </label>
-				        </alepo-core:div>
-				        <alepo-core:div class="row">
-				            <alepo-core:select id="promotionOfferId" name="promotionOfferId" onchange="loadDescription()">
-				                <option value="">--select offer--</option>
-				            </alepo-core:select>
-				            <span class="offerDescription"></span>
 				        </alepo-core:div>
 				    </alepo-core:div>
 				    
+				    <alepo-core:div class="col-md-6 pb-2">
+				    </alepo-core:div>
+					<div class="col-md-12 h-line"></div>
 				    <alepo-core:div class="col-md-6 pb-2" dependson="type">
 				        <alepo-core:div class="row">
 				            <label>
@@ -177,18 +161,39 @@ $("#reset-button").click(function(){
 				        </alepo-core:div>
 				    </alepo-core:div>
 				    
-				    <alepo-core:div class="col-md-6 pb-2 queryrule" dependson="rule">
+				    <alepo-core:div class="col-md-6 pb-2" dependson="promotionOffer">
 				        <alepo-core:div class="row">
 				            <label>
-				                <img class="icon" src="/wintersky-theme/images/spacer.png" onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><liferay-ui:message key="TT_RULE"/></font>')" style="background-image: url('/wintersky-theme/images/common/.sprite.png'); background-position: 50% -240px; background-repeat: no-repeat; height: 16px; width: 16px;">
-				                <alepo-core:message key="DISCOUNT_RULE" dependon="rule" />
+				            	<i id="offerDescription" class="fa-solid fa-circle-question pt-2" title="This shows the description of promotional offer." style="color: black;"></i>
+				                <alepo-core:message key="PROMOTION_OFFER" />
 				            </label>
 				        </alepo-core:div>
 				        <alepo-core:div class="row">
-				            <textarea name="rule" id="rule"></textarea>
+				            <alepo-core:select id="promotionOfferId" name="promotionOfferId" onchange="loadDescription()">
+				                <option value="">--select offer--</option>
+				            </alepo-core:select>
+				            <alepo-core:textarea name="offerdetails" id="offerdetails" class="" style="display:none;"></alepo-core:textarea>
 				        </alepo-core:div>
 				    </alepo-core:div>
 				    
+				    <alepo-core:div class="col-md-6 pb-2 ignoreInvoiceTotal" dependson="ignoreInvoiceTotal">
+				        <alepo-core:div class="row pt-2">
+				            <label>
+				            	 <alepo-core:check id="ignoreInvoiceTotal" name="ignoreInvoiceTotal" checked="" />
+				                <alepo-core:message key="IGNORE_INVOICE_TOTAL" />
+				            </label>
+				        </alepo-core:div>
+				    </alepo-core:div>
+				    
+				    <alepo-core:div class="col-md-6 pb-2 PRORATEFLATDISCOUNT" dependson="PRORATEFLATDISCOUNT" id="PRORATEFLATDISCOUNT" >
+		                    <alepo-core:div class="row pt-2">
+		                        <label>
+		                        	<alepo-core:check name="PRORATEFLATDISCOUNT" checked="" onchange="checkProrateFlatDiscount();"/>
+		                            <alepo-core:message key="PRORATE_FLAT_DISCOUNT" />
+		                        </label>
+		             		</alepo-core:div>
+		             </alepo-core:div>
+		             
 				    <alepo-core:div class="col-md-6 pb-2 referralCount" dependson="referralCount">
 				        <alepo-core:div class="row">
 				            <label>
@@ -200,46 +205,46 @@ $("#reset-button").click(function(){
 				        </alepo-core:div>
 				    </alepo-core:div>
 				    
-				    <alepo-core:div class="col-md-6 pb-2 minReferralRevenue" dependson="minReferralRevenue">
+				    <alepo-core:div class="col-md-6 pb-2 mt-2 minReferralRevenue" dependson="minReferralRevenue">
 				        <alepo-core:div class="row">
 				            <label>
 				                <alepo-core:message key="MIN_REFERRAL_REVENUE" />
 				            </label>
 				        </alepo-core:div>
-				        <alepo-core:div class="row">
-				            <alepo-core:input id="minReferralRevenue" type="text" name="minReferralRevenue" class="digits" /><%=currencySymbol%>
-				        </alepo-core:div>
+                        <div class="input-group row pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                              </div>
+                             <alepo-core:input id="minReferralRevenue" type="text" name="minReferralRevenue" class="digits mx-0 prepend-left"/>
+                        </div>
 				    </alepo-core:div>
 				    
-				    <alepo-core:div class="col-md-6 pb-2 ignoreInvoiceTotal" dependson="ignoreInvoiceTotal">
-				        <alepo-core:div class="row pt-4">
-				            <label>
-				            	 <alepo-core:check id="ignoreInvoiceTotal" name="ignoreInvoiceTotal" checked="" />
-				                <alepo-core:message key="IGNORE_INVOICE_TOTAL" />
-				            </label>
-				        </alepo-core:div>
-				    </alepo-core:div>
-				    
-				    <alepo-core:div class="col-md-6 pb-2 dollarPercentDiscount" dependson="percentDiscount">
-				        <alepo-core:div class="row">
-				            <label>
-				                <alepo-core:message key="DOLLAR_PERCENT_DISCOUNT" />
-				            </label>
-				        </alepo-core:div>
-				        <alepo-core:div class="row">
-				            <alepo-core:input type="text" id="percentDiscount" name="percentDiscount" min="0" max="100" class="number" /><b>(%)</b>
-				        </alepo-core:div>
-				    </alepo-core:div>
-				    
-				    <alepo-core:div class="col-md-6 pb-2" dependson="fixedDiscount">
+				    <alepo-core:div class="col-md-6 pb-2 pt-1" dependson="fixedDiscount">
 				            <alepo-core:div class="row">
 				                <label>
 				                    <alepo-core:message key="DOLLAR_FIXED_DISCOUNT" />
 				                </label>
 				            </alepo-core:div>
-				            <alepo-core:div class="row">
-				                <alepo-core:input id="dollarFixedDiscount" type="text" name="fixedDiscount" class="number" /><%=currencySymbol%>
-				            </alepo-core:div>
+                            <div class="input-group row mb-2 pr-4">
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                                  </div>
+                                  <alepo-core:input id="dollarFixedDiscount" type="text" name="fixedDiscount" class="number mx-0 prepend-left" />
+                            </div>
+				    </alepo-core:div>
+				    
+				    <alepo-core:div class="col-md-6 pb-2 dollarPercentDiscount" id="dollarPercentDiscount" dependson="percentDiscount">
+				        <alepo-core:div class="row">
+				            <label id="percentage">
+				                <alepo-core:message key="DOLLAR_PERCENT_DISCOUNT" />
+				            </label>
+				        </alepo-core:div>
+                        <div class="input-group row pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left" id="percentageSign">(%)</span>
+                              </div>
+                             <alepo-core:input type="text" id="percentDiscount" name="percentDiscount" min="0" max="100" class="number mx-0 prepend-left" />
+                        </div>
 				    </alepo-core:div>
 				    
 				    <alepo-core:div class="col-md-6 pb-2" dependson="creditGlCode">
@@ -256,49 +261,53 @@ $("#reset-button").click(function(){
 				                </alepo-core:select>
 				            </alepo-core:div>
 				    </alepo-core:div>
-					<!--TODO:REPLACE-START-->
-					<alepo-core:tr class="PRORATEFLATDISCOUNT" dependson="PRORATEFLATDISCOUNT" id="PRORATEFLATDISCOUNT" >
-		                    <alepo-core:td>
-		                        <label>
-		                            <alepo-core:message key="PRORATE_FLAT_DISCOUNT" />
-		                        </label>
-		                    </alepo-core:td>
-		                    <alepo-core:td align="left">
-		                        <alepo-core:check name="PRORATEFLATDISCOUNT" checked="" onchange="checkProrateFlatDiscount();"/>
-		                    </alepo-core:td>
-		                </alepo-core:tr>
-		                
-		                <alepo-core:tr dependson="priority">
-		                    <alepo-core:td>
+				    
+				    <alepo-core:div class="col-md-6 pb-2 queryrule" dependson="rule">
+				        <alepo-core:div class="row">
+				            <label>
+				                <img class="icon" src="/wintersky-theme/images/spacer.png" onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><liferay-ui:message key="TT_RULE"/></font>')" style="background-image: url('/wintersky-theme/images/common/.sprite.png'); background-position: 50% -240px; background-repeat: no-repeat; height: 16px; width: 16px;">
+				                <alepo-core:message key="DISCOUNT_RULE" dependon="rule" />
+				            </label>
+				        </alepo-core:div>
+				        <alepo-core:div class="row">
+				            <textarea name="rule" id="rule"></textarea>
+				        </alepo-core:div>
+				    </alepo-core:div>
+
+		             <alepo-core:div class="col-md-6 pb-2" dependson="priority">
+		                    <alepo-core:div class="row">
 		                        <label>
 									<liferay-ui:icon-help message="Enter the priority order in which multiple policies associated to the user will get applied; lowest the number, highest the priority; Limit: 0-999"/>
 		                            <alepo-core:message key="PRIORITY_DISCOUNT_POLICIES" />
 		                        </label>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
+		                    </alepo-core:div>
+		                    <alepo-core:div class="row">
 		                        <alepo-core:input id="priority" name="priority" class="number" type="text" min="0" max="999" oninput="this.value=(parseInt(this.value)||0)" />
-		                    </alepo-core:td>
-		                </alepo-core:tr>
-						<alepo-core:tr dependson="cap">
-		                    <alepo-core:td>
+		                    </alepo-core:div>
+		            </alepo-core:div>
+		           
+				    <alepo-core:div class="col-md-6 pb-2" dependson="cap">
+		                    <alepo-core:div class="row">
 		                        <label>
 									<liferay-ui:icon-help message="Define maximum discount amount given by this policy beyond which this policy will not be applied to the customer"/>
 		                            <alepo-core:message key="CAPPING_AMOUNT_DISCOUNT_POLICIES" />
 		                        </label>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
-		                        <alepo-core:input id="cap" name="cap" class="number" type="text" min="0" oninput="validate(this)" /><%=currencySymbol%>
-		                    </alepo-core:td>
-		                </alepo-core:tr>
-					<!--TODO:REPLACE-START-->
+		                    </alepo-core:div>
+                            <div class="input-group row mb-3 pr-4">
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                                  </div>
+                                   <alepo-core:input id="cap" name="cap" type="text" min="0" oninput="validate(this)" class="number mx-0 prepend-left"/>
+                            </div>
+		             </alepo-core:div>
 
 				</alepo-core:div>
 	      </alepo-core:div>
         </div>
         <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-            <alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validateDiscountPolicy(this);" dependson="save"/>
-            <alepo-core:button id="reset-button" languageKey="RESET"/>
-			<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="renderStringUrl();"/>
+			<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validateDiscountPolicy(this);" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+            <alepo-core:button id="reset-button" languageKey="RESET" iconClass="fa-solid fa-arrows-rotate btn-outline-icon"/>
+			<alepo-core:button class="cancel-button"  languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="renderStringUrl();"/>
         </alepo-core:div>
 </form>
 </alepo-core:div>

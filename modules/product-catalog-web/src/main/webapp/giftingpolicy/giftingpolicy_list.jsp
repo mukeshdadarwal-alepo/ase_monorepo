@@ -11,6 +11,11 @@
 	gifterPlanUrl.setParameter("ENTITY", CreditTransferPolicy.class.getName());
 	gifterPlanUrl.setParameter("mvcPath", "/giftingpolicy/giftingpolicy_form.jsp");
 	gifterPlanUrl.setParameter("CMD", "edit");
+	
+	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL2.setParameter("CMD", "addGiftingPolicy");
+	renderURL2.setParameter("ENTITY", CreditTransferPolicy.class.getName());
+	renderURL2.setParameter("mvcPath","/giftingpolicy/giftingpolicy_form.jsp");
 %>
 <script type="text/javascript">
 function getGifterPlanUrl(gifterPlan,recId)
@@ -87,14 +92,14 @@ function getGifterPlanUrl(gifterPlan,recId)
 	deleteCMD="deleteGiftingPolicy"
 	entityClass="<%=CreditTransferPolicy.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	linkColumnIndex="3"
 	updateCMD="updateGiftingPolicy"
-	addMvcPath="/giftingpolicy/giftingpolicy_form.jsp"
-	hidddenColumnsIndex="1,2"
+	hiddenColumnsIndex="1,2"
 	deleteKeyColumnIndex="1"
-	addVisible="true" deleteVisible="true" addUpdateWithPopup="false">
+	addVisible="false" deleteVisible="true" addUpdateWithPopup="false">
 	<fnrender columnIndex="3">
-		var gifterPlan = (row['planName@GifterPlan'] == ""?'All':row['planName@GifterPlan']);
+		var gifterPlan = (row['PolicyName'] == ""?'All':row['PolicyName']);
 		return getGifterPlanUrl(gifterPlan,row['creditTransferPolicyIndex']); 
 	</fnrender>
 	<fnrender columnIndex="4"> 
@@ -104,6 +109,11 @@ function getGifterPlanUrl(gifterPlan,recId)
 		return getAllowedTransferNames(row['allowedTransfer']);
 	</fnrender>
 	<fnrender columnIndex="7"> 
-		return getAllowedPlanNames(row[6]);
+		return getAllowedPlanNames(row['destPlanIndex']);
 	</fnrender>	  
+	<actionHTML>
+       <button type="button" id="add-button" class="float-right" onclick="location.href='<%=renderURL2.toString()%>'">
+         <i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="CREDITTRANSFERPOLICY_ADD"/>
+       </button>
+    </actionHTML>
 </alepo-datatable:datatable>
