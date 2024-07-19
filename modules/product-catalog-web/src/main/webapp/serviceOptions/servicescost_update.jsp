@@ -144,7 +144,6 @@ AUI().use('liferay-loader', function(A) {
         }
     }, function(error) {
         console.error('Failed to load the TabsSupport module:', error);
-        // Handle the error appropriately
         Liferay.fire('initFailure', {
             error: error,
             module: 'frontend-js-tabs-support-web@2.0.0'
