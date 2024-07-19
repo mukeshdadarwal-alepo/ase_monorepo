@@ -55,6 +55,12 @@
     String pcrfDataBank = ConfUtil.getInstance().getKeyValue("Misc", "PCRFDataBank", "Message.properties");
     
 %>
+<style>
+ #expireValue
+ {
+  margin-right:40px !important;
+ }
+</style>
 <alepo-core:div class="card">
 <form id="alepo-giftingpolicy-fm" name="<portlet:namespace/>fm"
 	action="<%=actionURL%>" method="POST">
@@ -145,7 +151,7 @@
 								<alepo-core:div class="row" >
 											<c:choose>
 												<c:when test="${recordId == 0}">
-													<alepo-core:select name="allowedTransfer"  multiple="multiple" class="mulsel-ht-70">
+													<alepo-core:select name="allowedTransfer"  multiple="multiple" class="mulsel-ht-100">
 															<option value="0"><%=pcrfDataBank%></option>
 														<c:forEach items="${activeBanksList}" var="bankTypes">
 															<option value="${bankTypes.bankTypeIndex}">${bankTypes.bankName}</option>
@@ -187,28 +193,28 @@
 												<label><alepo-core:message key="CREDITTRANSFERPOLICY_chargeAmount" dependson="chargeAmount"/></label>
 											</alepo-core:span>
 										</alepo-core:div>
-										<alepo-core:div class="row">
-											<alepo-core:div class="col-md-6 px-0 pb-2">
-												<alepo-core:input id="expireValue" type="text" name="chargeAmount" class="number notZero" value="${creditTransferPolicy.chargeAmount}" ></alepo-core:input>
-											</alepo-core:div>
-											<alepo-core:div class="col-md-6 px-4 pb-2">
-												<alepo-core:select id="chargeAmountType" name="chargeAmountType">
+										<alepo-core:div class="row py-0">
+											 <alepo-core:div class="form-group search-field-group input-group my-0 pb-2">
+                                                <div class="input-group-prepend py-0">
+												  <select id="chargeAmountType" name="chargeAmountType" class="search-condition-select form-control my-0 ml-0">
 														<option value="0" > Flat </option>
 														<option value="1" <%if(recordId != 0L && creditTransferPolicy!=null && creditTransferPolicy.getChargeAmountType()==1){%> selected="selected" <%} %>> Percentage </option>
-												</alepo-core:select>
-											</alepo-core:div>
-											<label id="expireValue-error" class="error mt-0" for="expireValue"></label>
+												  <select>
+												  <label id="expireValue-error" class="error mt-0" for="expireValue"></label>
+												</div>
+												 <alepo-core:input id="expireValue" type="text" name="chargeAmount" class="form-control number notZero prepend-left my-0 ml-0" value="${creditTransferPolicy.chargeAmount}" ></alepo-core:input>
+											 </alepo-core:div>
 										</alepo-core:div>
 									</alepo-core:div>
 							    </alepo-core:div>
 								<alepo-core:div class="row px-0">	
 									<alepo-core:div class="col-md-12 pb-2" dependson="dataCommission">
-										<alepo-core:div class="row px-1">
+										<alepo-core:div class="row px-0">
 											<alepo-core:span class="dataCommission">												
 												<label><alepo-core:message key="CREDITTRANSFERPOLICY_DATACOMMISSION" dependson="dataCommission"/></label>
 											</alepo-core:span>
 										</alepo-core:div>
-										<alepo-core:div class="row px-2">
+										<alepo-core:div class="row pl-0 pr-3">
 										  <alepo-core:div class="form-group search-field-group input-group">
                                             <div class="input-group-prepend">
                                                <select id="dataCommissionType" name="dataCommissionType" class="search-condition-select form-control my-0 ml-0">
