@@ -1,6 +1,7 @@
 #!/bin/bash
 RED='\033[0;31m'
 GREEN='\033[0;32m'
+ORANGE='\033[0;33m'
 NC='\033[0m' # No Color
 PRODUCT=$1
 DBVENDOR=$2
@@ -40,8 +41,12 @@ echo "WORKSPACE : $WORKSPACE "
 MODULES="$WORKSPACE/modules"
 BUILD_DIST_PATH=$WORKSPACE/build/dist
 PATCH_PATH=$WORKSPACE/build/patch
-PATCH_PIPELINE=$WORKSPACE/build/patch/$TOMCAT_VERSION/conf/ase/pipeline/$DBVENDOR
-PATCH_CONTENT=$WORKSPACE/build/patch/$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content
+PATCH_PIPELINE=$PATCH_PATH/$TOMCAT_VERSION/conf/ase/pipeline/$DBVENDOR
+PATCH_CONTENT=$PATCH_PATH/$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content
+PATCH_PROV_SCRIPT=$PATCH_PATH/$TOMCAT_VERSION/conf/ase/templates/provisioning_script
+PATCH_EVENT_SCRIPT=$PATCH_PATH/$TOMCAT_VERSION/conf/ase/scripts
+PATCH_LAR=$PATCH_PATH/$TOMCAT_VERSION/conf/ase/menu
+PATCH_DB=$PATCH_PATH/$TOMCAT_VERSION/conf/ase/database
 PATCH_FILE_NAME=ase-patch-${VERSION_TAG}.tar
 rm -rf $PATCH_PATH
 mkdir -p $PATCH_PATH/deploy
@@ -112,17 +117,40 @@ for module in "${moduleList[@]}"; do
                                         if [[ $changedFile == *operations*.txt ]];then
                                                 mkdir -p $PATCH_PIPELINE
                                                 FILE_NAME=$(basename $changedFile)
-                                                echo "Copying files 1  $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/pipeline/$DBVENDOR/$FILE_NAME $PATCH_PIPELINE/ "
+                                                printf "Copying files $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/pipeline/$DBVENDOR/${GREEN}$FILE_NAME${NC} $PATCH_PIPELINE/ \n"
                                                 cp $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/pipeline/$DBVENDOR/$FILE_NAME $PATCH_PIPELINE/
                                                 echo "${TOMCAT_VERSION}/conf/ase/pipeline/$DBVENDOR/$FILE_NAME" >> $PATCH_PATH/backup-file-list.txt
+					        printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
                                         elif [[ $changedFile == *.properties && $changedFile == *content*  ]];then
                                                 printf "prop file changed : $changedFile \n"
                                                 mkdir -p $PATCH_CONTENT
                                                 cp $MODULES/$MODULENAME/$changedFile $PATCH_CONTENT/
                                                 FILE_NAME=$(basename $changedFile)
-                                                echo "Copying files 2 $BUILD_DIST_PATH/$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content/$FILE_NAME $PATCH_CONTENT/ "
+                                                printf "Copying files $BUILD_DIST_PATH/$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content/${GREEN}$FILE_NAME${NC} $PATCH_CONTENT/ \n"
                                                 cp $BUILD_DIST_PATH/$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content/$FILE_NAME $PATCH_CONTENT/
                                                 echo "${TOMCAT_VERSION}/webapps/ROOT/WEB-INF/classes/content/$FILE_NAME" >> $PATCH_PATH/backup-file-list.txt
+						printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
+					elif [[ $changedFile == *.lar ]];then
+						FILE_NAME=$(basename $changedFile)
+                                                printf "LAR file changed : ${GREEN}$FILE_NAME${NC} \n"
+                                                printf "${ORANGE}There is change in LAR file, provide it separately as manual import of LAR is needed. Hence excluding it from patch tar file${NC} \n"
+						printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
+					elif [[ $changedFile == *beforesc.txt || $changedFile == *aftersc.txt ]];then
+                                                printf "Event Script file changed : $changedFile \n"
+                                                mkdir -p $PATCH_EVENT_SCRIPT
+						FILE_NAME=$(basename $changedFile)
+                                                printf "Copying file $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/scripts/${GREEN}$FILE_NAME${NC} $PATCH_EVENT_SCRIPT/ \n"
+                                                cp $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/scripts/$FILE_NAME $PATCH_EVENT_SCRIPT/
+                                                echo "${TOMCAT_VERSION}/conf/ase/scripts/$FILE_NAME" >> $PATCH_PATH/backup-file-list.txt
+						printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
+					elif [[ $changedFile == *.bsh ]];then
+                                                printf "Provisioning Script file changed : $changedFile \n"
+                                                mkdir -p $PATCH_PROV_SCRIPT
+						FILE_NAME=$(basename $changedFile)
+                                                printf "Copying file $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/templates/provisioning_script/${GREEN}$FILE_NAME${NC} $PATCH_PROV_SCRIPT/ \n"
+                                                cp $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/templates/provisioning_script/$FILE_NAME $PATCH_PROV_SCRIPT/
+                                                echo "${TOMCAT_VERSION}/conf/ase/templates/provisioning_script/$FILE_NAME" >> $PATCH_PATH/backup-file-list.txt
+						printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
                                         fi
                                 fi
                         else
@@ -145,6 +173,43 @@ for module in "${moduleList[@]}"; do
         cd "$WORKSPACE"
 done
 cd $PATCH_PATH
+printf "********************************************************************************** \n"
+printf "${GREEN}Copying database folder${NC} \n"
+mkdir -p $PATCH_DB
+cp $WORKSPACE/modules/database/Oracle/* $PATCH_DB
+printf "********************************************************************************** \n"
+
+# Add or update git.properties file
+if [ -z "$WORKSPACE" ]; then
+    echo "WORKSPACE environment variable is not set. Skipping git.properties update."
+else
+    SOURCE_GIT_PROPERTIES="$WORKSPACE/build/dist/git.properties"
+    DEST_GIT_PROPERTIES="$WORKSPACE/build/patch/git.properties"
+
+    # Ensure the destination directory exists
+    mkdir -p "$(dirname "$DEST_GIT_PROPERTIES")"
+
+    if [ -f "$SOURCE_GIT_PROPERTIES" ]; then
+        # Copy the file
+        cp "$SOURCE_GIT_PROPERTIES" "$DEST_GIT_PROPERTIES"
+        echo "Copied git.properties from build/dist to build/patch"
+
+        # Check if version_tag already exists in the copied file
+        if grep -q "^version_tag=" "$DEST_GIT_PROPERTIES"; then
+            # If it exists, update it
+            sed -i "s/^version_tag=.*/version_tag=$VERSION_TAG/" "$DEST_GIT_PROPERTIES"
+        else
+            # If it doesn't exist, append it
+            echo "version_tag=$VERSION_TAG" >> "$DEST_GIT_PROPERTIES"
+        fi
+        echo "Updated $DEST_GIT_PROPERTIES with version_tag=$VERSION_TAG"
+    else
+        # If the source file doesn't exist, create a new one at the destination
+        echo "version_tag=$VERSION_TAG" > "$DEST_GIT_PROPERTIES"
+        echo "Created new $DEST_GIT_PROPERTIES with version_tag=$VERSION_TAG"
+    fi
+fi
+
 tar -cf $PATCH_FILE_NAME --exclude=metadata * 2>/dev/null
 gzip $PATCH_FILE_NAME 2>/dev/null
 echo "Patch created successfully"

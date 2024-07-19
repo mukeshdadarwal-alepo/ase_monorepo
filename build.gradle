@@ -22,6 +22,36 @@ project.ext.set("tomcatPath", "${project.property('rootDir')}/configs/${project.
 project.ext.set("bundlePath", "${project.property('rootDir')}/bundles/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'local'}/${project.property('liferay.workspace.product.tomcat')}")
 project.ext.set("dbvendor", "${project.hasProperty('dbvendor') ? project.property('dbvendor') : 'MySQL'}")
 
+allprojects {
+    apply plugin: 'java'
+
+    task checkPublicClasses {
+        doLast {
+            def publicClasses = fileTree(dir: 'src/main/java', include: '**/*.java').filter { file ->
+                file.text.contains('public class') || file.text.contains('protected class')
+            }
+            project.ext.hasPublicClasses = !publicClasses.isEmpty()
+        }
+    }
+
+    javadoc {
+        options {
+            tags = [
+                'param:a:Parameters:',
+                'return:a:Returns:',
+                'author:a:Author:'
+            ]
+            docEncoding = 'UTF-8'
+            charSet = 'UTF-8'
+            encoding = 'UTF-8'
+            addStringOption('Xdoclint:-missing', '-quiet')
+        }
+        failOnError = false
+        onlyIf { project.ext.hasPublicClasses }
+        dependsOn checkPublicClasses
+    }
+}
+
 task copyDatabase(type: Copy) {
 	from "modules/database/${project.dbvendor}"
 	into "${project.tomcatPath}/conf/ase/database"

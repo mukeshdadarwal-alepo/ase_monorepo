@@ -36,6 +36,13 @@ else
   echo "LIFERAY_HOME: " $LIFERAY_HOME
 fi
 
+#####################################
+#### Clear state, work and temp folders
+#####################################
+rm -rf $LIFERAY_HOME/osgi/state/*
+rm -rf $LIFERAY_HOME/$TOMCAT_DIR/temp/*
+rm -rf $LIFERAY_HOME/$TOMCAT_DIR/work/*
+echo "Cleared state, work and temp folders"
 
 ###################################
 #### Function to copy libs and war

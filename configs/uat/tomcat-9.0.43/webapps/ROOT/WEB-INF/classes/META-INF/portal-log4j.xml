@@ -1,66 +1,77 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="UTF-8"?>
 
 <Configuration strict="true">
 	<Appenders>
 		<Appender name="CONSOLE" type="Console">
-			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
+		<Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
 		</Appender>
 
-		<Appender name="OUT_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/out.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
-			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
-
-			<TimeBasedTriggeringPolicy />
-
-			<DirectWriteRolloverStrategy />
-
-		</Appender>		
+		<RollingFile name="OUT_FILE_APPENDER" fileName="${sys:catalina.base}/logs/out.log" filePattern="${sys:catalina.base}/logs/out-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
+			<Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="100MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="50"/>
+        </RollingFile>
 		<Async name="OUT_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
 		  <AppenderRef ref="OUT_FILE_APPENDER"/>
 		</Async>
 		
-		<Appender name="ASE_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/ase.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
-			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
-
-			<TimeBasedTriggeringPolicy />
-
-			<DirectWriteRolloverStrategy />
-
-		</Appender>		
+		<RollingFile name="ASE_FILE_APPENDER" fileName="${sys:catalina.base}/logs/ase.log" 
+                     filePattern="${sys:catalina.base}/logs/ase-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
+            <Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="100MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="50"/>
+        </RollingFile>
 		<Async name="ASE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
 		  <AppenderRef ref="ASE_FILE_APPENDER"/>
 		</Async>
 		
-		<Appender name="NOTIFICATION_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/notification.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
-			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
-
-			<TimeBasedTriggeringPolicy />
-
-			<DirectWriteRolloverStrategy />
-		</Appender>	
+        <RollingFile name="NOTIFICATION_FILE_APPENDER" fileName="${sys:catalina.base}/logs/notification.log" 
+                     filePattern="${sys:catalina.base}/logs/notification-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
+            <Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="100MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="50"/>
+        </RollingFile>
 		<Async name="NOTIFICATION_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
 		  <AppenderRef ref="NOTIFICATION_FILE_APPENDER"/>
 		</Async>
 		
-		<Appender name="PERFORMANCE_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/performance.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
-			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
-
-			<TimeBasedTriggeringPolicy />
-
-			<DirectWriteRolloverStrategy />
-		</Appender>
+		<RollingFile name="PERFORMANCE_FILE_APPENDER" fileName="${sys:catalina.base}/logs/performance.log" filePattern="${sys:catalina.base}/logs/performance-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
+            <Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="100MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="50"/>
+        </RollingFile>
 		<Async name="PERFORMANCE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
 		  <AppenderRef ref="PERFORMANCE_FILE_APPENDER"/>
 		</Async>
 		
-		<Appender name="WEBSERVICE_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/webesrvice.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
-			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
-
-			<TimeBasedTriggeringPolicy />
-
-			<DirectWriteRolloverStrategy />
-		</Appender>
+        <RollingFile name="WEBSERVICE_FILE_APPENDER" fileName="${sys:catalina.base}/logs/webesrvice.log" filePattern="${sys:catalina.base}/logs/webesrvice-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
+            <Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="100MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="50"/>
+        </RollingFile>
 		<Async name="WEBSERVICE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
 		  <AppenderRef ref="WEBSERVICE_FILE_APPENDER"/>
+		</Async>
+		
+		<RollingFile name="PROVISIONING_FILE_APPENDER" fileName="${sys:catalina.base}/logs/provisioning.log" filePattern="${sys:catalina.base}/logs/provisioning-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
+            <Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="100MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="50"/>
+        </RollingFile>
+		<Async name="PROVISIONING_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+		  <AppenderRef ref="PROVISIONING_FILE_APPENDER"/>
 		</Async>
 
 	</Appenders>
@@ -620,6 +631,10 @@
 		
 		<logger name="com.alepo.product.ase.service.impl.FunctionalDomainServiceImpl" level="INFO" additivity="false">
 			<AppenderRef ref="WEBSERVICE_ASYNC_APPENDER" />
+		</logger>
+		
+		<logger name="com.alepo.se.crm.provisioning" level="INFO" additivity="false">
+			<AppenderRef ref="PROVISIONING_ASYNC_APPENDER" />
 		</logger>
 		
 		<logger name="OUT.LOG" level="INFO" additivity="false">
