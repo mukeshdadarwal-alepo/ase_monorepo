@@ -21,23 +21,33 @@ import org.apache.commons.lang.StringUtils;
 import org.json.JSONException;
 
 
+/**
+ * The InAppNotificationProcessor class extends the base Notification class to provide
+ * specific functionalities for processing in-app notifications. This class is designed to
+ * handle various aspects of in-app notification logic, such as preparing notification
+ * content, managing delivery, and processing user interactions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class InAppNotificationProcessor extends Notification
 {
 
-    /** The logger */
     private static final Log logger = LogFactoryUtil.getLog(InAppNotificationProcessor.class);
-    /**
-     * The special characters array
-     */
     private static String[] specialChars = {StringPool.NEW_LINE, StringPool.TAB, StringPool.RETURN};
-    /**
-     * The special characters replacement array
-     */
     private static String[] charsToReplace = {"\\n", "\\t", "\\r"};
-    /** The alepoRESTClient */
     private AlepoRESTClient alepoRESTClient;
 
 
+    /**
+     * Constructor for InAppNotificationProcessor. Initializes a new instance of the
+     * processor which is responsible for handling in-app notifications. This may involve
+     * setting up any necessary state or resources required for the notification
+     * processing.
+     *
+     * @AIGeneratedComment.
+     */
     public InAppNotificationProcessor()
     {
         String username = ConfUtil.getInstance().getKeyValue("Selfcare", "inAppNotificationUser", "");
@@ -47,7 +57,16 @@ public class InAppNotificationProcessor extends Notification
 
 
     /**
-     * Method to process the notification event.
+     * Processes the trigger for the in-app notification. This method is the core of the
+     * notification processing logic, where it determines the actions to be taken when a
+     * trigger is activated. It may involve sending notifications, updating records, or
+     * any other business logic associated with the trigger event.
+     *
+     * @return A TriggerResponse object containing the results of the trigger processing.
+     * @throws TriggerProcessException If there is an error in processing the trigger,
+     *             encapsulating the issue that occurred.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected TriggerResponse process() throws TriggerProcessException
@@ -59,7 +78,7 @@ public class InAppNotificationProcessor extends Notification
             String restURL = event.getCustom1();
             Map<String, String> notificationDataMap = new HashMap<String, String>();
             notificationDataMap.put("title", escapeSpecialCharacters(parseContents(event.getSentfrom())));
-            notificationDataMap.put("content", escapeSpecialCharacters(parseContents(event.getContents())));
+            notificationDataMap.put("body", escapeSpecialCharacters(parseContents(event.getContents())));
             notificationDataMap.put("iconUrl", event.getCustom2());
             notificationDataMap.put("additionalInfo", event.getCustom3());
             notificationDataMap.put("externalEventId", event.getCustom4());
@@ -103,12 +122,18 @@ public class InAppNotificationProcessor extends Notification
 
 
     /**
-     * Method to post a notification.
+     * Sends a notification to the specified REST URL using the provided notification data
+     * map. This method constructs a JSON object from the map and posts it to the given
+     * URL. It handles JSON-related exceptions that might occur during the process.
      *
-     * @param restURL The URL where the notification will be posted.
-     * @param notificationDataMap A map containing the notification data.
-     * @return A response message indicating the status of the post operation.
-     * @throws JSONException If there is an error during JSON processing.
+     * @param restURL The REST endpoint URL where the notification will be posted.
+     * @return A string response from the server after the notification is posted
+     *         successfully.
+     * @param notificationDataMap A map containing notification data to be sent.
+     * @throws JSONException If an error occurs while constructing the JSON payload or
+     *             parsing the response.
+     *
+     * @AIGeneratedComment.
      */
     private String postNotification(String restURL, Map<String, String> notificationDataMap) throws JSONException
     {
@@ -152,10 +177,15 @@ public class InAppNotificationProcessor extends Notification
 
 
     /**
-     * append back slash to encode newline like chars
-     * 
-     * @param contents the contents.
-     * @return escaped special characters string
+     * Escapes special characters in the given string contents to ensure that it can be
+     * safely included in JSON or XML payloads. This method is typically used to prepare
+     * data for network transmission or storage where special characters might need to be
+     * escaped to maintain data integrity.
+     *
+     * @param contents The string that may contain special characters to be escaped.
+     * @return A new string with special characters escaped.
+     *
+     * @AIGeneratedComment.
      */
     private String escapeSpecialCharacters(String contents)
     {

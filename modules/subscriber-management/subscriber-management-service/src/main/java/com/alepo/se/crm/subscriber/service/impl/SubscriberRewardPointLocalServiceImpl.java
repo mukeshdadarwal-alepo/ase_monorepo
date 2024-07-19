@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.administrator.utils.DateUtil;
@@ -36,37 +25,46 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the subscriber reward point local service.
+ * Provides the local service implementation for managing subscriber reward points. This
+ * class handles the business logic for adding, retrieving, expiring, and redeeming reward
+ * points associated with subscribers. It works in conjunction with the data access layer
+ * to interact with the underlying database.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.service.SubscriberRewardPointLocalService</code>
- * interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see SubscriberRewardPointLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.SubscriberRewardPoint", service = AopService.class)
 public class SubscriberRewardPointLocalServiceImpl extends SubscriberRewardPointLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.subscriber.service.SubscriberRewardPointLocalService</code>
+     * via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.subscriber.service.SubscriberRewardPointLocalServiceUtil</
+     * code>.
+     */
 
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
 
     /**
-     * Reward point accrual for subscriber
-     * 
-     * @param subscriberIndex
-     * @param rewardPoint
-     * @return
-     * @throws SystemException
+     * Adds reward points to a subscriber's account with associated service options. This
+     * method creates a new SubscriberRewardPoint entry with the provided points, links it
+     * to the given subscriber index, and associates it with the specified service
+     * options.
+     *
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @param rewardPoint The number of reward points to add.
+     * @param serviceOptionsidx A list of service option identifiers that the reward
+     *            points are associated with.
+     * @return The newly created SubscriberRewardPoint object.
+     * @throws SystemException If there is an issue creating the record in the data
+     *             source.
+     *
+     * @AIGeneratedComment.
      */
     public SubscriberRewardPoint addSubscriberRewardPoint(long subscriberIndex, long rewardPoint, List<Long> serviceOptionsidx) throws SystemException
     {
@@ -80,7 +78,6 @@ public class SubscriberRewardPointLocalServiceImpl extends SubscriberRewardPoint
                 ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(sOIdx);
                 subscriberRewardPointHistory.setUserIndex(subscriberIndex);
                 subscriberRewardPointHistory.setServiceOptionIndex(sOIdx);
-                /* subscriberRewardPointHistory.setPcOfferName(pcOfferName); */
                 subscriberRewardPointHistory.setRewardPoints(serviceOptions.getRewardPoint());
                 subscriberRewardPointHistory.setOperationCode(ContextHelperUtil.getOpereationCode());
                 SubscriberRewardPointHistoryLocalServiceUtil.addSubscriberRewardPointHistory(subscriberRewardPointHistory);
@@ -110,6 +107,19 @@ public class SubscriberRewardPointLocalServiceImpl extends SubscriberRewardPoint
     }
 
 
+    /**
+     * Adds reward points to a subscriber's account. This method creates a new
+     * SubscriberRewardPoint entry with the provided points and associates it with the
+     * given subscriber index.
+     *
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @param rewardPoint The number of reward points to add to the subscriber's account.
+     * @return The newly created SubscriberRewardPoint object.
+     * @throws SystemException If there is an issue creating the record in the data
+     *             source.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriberRewardPoint addSubscriberRewardPoint(long subscriberIndex, long rewardPoint) throws SystemException
     {
         SubscriberRewardPoint subscriberRewardPoint = getExistingSubscriberRewardPoint(subscriberIndex, ContextHelperUtil.getContextDate());
@@ -133,6 +143,18 @@ public class SubscriberRewardPointLocalServiceImpl extends SubscriberRewardPoint
     }
 
 
+    /**
+     * Fetches an existing SubscriberRewardPoint based on the subscriber index and context
+     * date. This private method is used internally to retrieve a specific reward point
+     * entry that matches the given criteria, typically for update operations.
+     *
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @param contextDate The date that is relevant to the reward point entry.
+     * @return The SubscriberRewardPoint object if found, otherwise null.
+     * @throws SystemException If there is an issue accessing the data source.
+     *
+     * @AIGeneratedComment.
+     */
     private SubscriberRewardPoint getExistingSubscriberRewardPoint(long subscriberIndex, Date contextDate) throws SystemException
     {
         Date expireDate = DateUtil.calculateRewordPointExpireDate(contextDate);
@@ -152,11 +174,15 @@ public class SubscriberRewardPointLocalServiceImpl extends SubscriberRewardPoint
 
 
     /**
-     * List active reward Point
-     * 
-     * @param subscriberIndex
-     * @return
-     * @throws SystemException
+     * Retrieves a list of active reward points for a given subscriber. This method
+     * fetches all reward points that are currently active and not expired for the
+     * subscriber.
+     *
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @return A list of active SubscriberRewardPoint objects for the subscriber.
+     * @throws SystemException If there is an issue accessing the data source.
+     *
+     * @AIGeneratedComment.
      */
     public List<SubscriberRewardPoint> getActiveRewardPoints(long subscriberIndex) throws SystemException
     {
@@ -165,11 +191,16 @@ public class SubscriberRewardPointLocalServiceImpl extends SubscriberRewardPoint
 
 
     /**
-     * Get all subscriber reward points which are less then passed date
-     * 
-     * @param currentDate
-     * @return
-     * @throws SystemException
+     * Retrieves a list of SubscriberRewardPoint entries that are set to expire on the
+     * given date. This method is used to identify all reward points that need to be
+     * expired from the system.
+     *
+     * @param currentDate The date to check for expiring reward points.
+     * @return A list of SubscriberRewardPoint objects that are due to expire on the
+     *         specified date.
+     * @throws SystemException If there is an issue accessing the data source.
+     *
+     * @AIGeneratedComment.
      */
     public List<SubscriberRewardPoint> getExpireRewardPoint(Date currentDate) throws SystemException
     {
@@ -178,11 +209,17 @@ public class SubscriberRewardPointLocalServiceImpl extends SubscriberRewardPoint
 
 
     /**
-     * Function is used to redeem subscriber point
-     * 
-     * @param subscriberIndex
-     * @param rewardPointToReedem
-     * @throws SystemException
+     * Redeems a specified number of reward points for a subscriber. This method deducts
+     * the given number of reward points from the subscriber's total points, provided that
+     * the subscriber has enough points to redeem.
+     *
+     * @param subscriberIndex The unique identifier for the subscriber whose points are to
+     *            be redeemed.
+     * @param rewardPointToReedem The number of reward points to redeem.
+     * @throws SystemException If there is an issue with the redemption process or data
+     *             access.
+     *
+     * @AIGeneratedComment.
      */
     public void redeemSubscriberPoint(long subscriberIndex, long rewardPointToReedem) throws SystemException
     {
@@ -218,10 +255,15 @@ public class SubscriberRewardPointLocalServiceImpl extends SubscriberRewardPoint
 
 
     /**
-     * Mark subscriber reward Point as expired
-     * 
-     * @param subscriberRewardPoint
-     * @throws SystemException
+     * Expires a specific SubscriberRewardPoint entry. This method marks the reward points
+     * as expired in the system, effectively removing their availability for redemption by
+     * the subscriber.
+     *
+     * @param subscriberRewardPoint The SubscriberRewardPoint object to be expired.
+     * @throws SystemException If there is an issue updating the record in the data
+     *             source.
+     *
+     * @AIGeneratedComment.
      */
     public void expireSubscriberRewardPoint(SubscriberRewardPoint subscriberRewardPoint) throws SystemException
     {
@@ -231,11 +273,15 @@ public class SubscriberRewardPointLocalServiceImpl extends SubscriberRewardPoint
 
 
     /**
-     * The total reward point of a subscriber
-     * 
-     * @param subscriberIndex
-     * @return
-     * @throws SystemException
+     * Retrieves the total reward points for a given subscriber index. This method queries
+     * the database to find the sum of all active reward points associated with the
+     * subscriber.
+     *
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @return The total reward points associated with the subscriber index.
+     * @throws SystemException If there is an issue accessing the data source.
+     *
+     * @AIGeneratedComment.
      */
     public long getRewardPoint(long subscriberIndex) throws SystemException
     {

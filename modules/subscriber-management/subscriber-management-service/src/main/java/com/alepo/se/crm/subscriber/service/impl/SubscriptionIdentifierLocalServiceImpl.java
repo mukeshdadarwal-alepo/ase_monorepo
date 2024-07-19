@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -44,6 +33,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Map.Entry;
 
 import org.apache.commons.lang.StringUtils;
@@ -51,30 +41,73 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the subscription identifier local service.
+ * Implements the local service layer for managing SubscriptionIdentifier entities.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalService</code>
- * interface.
+ * This class provides the concrete implementation for the local service interface. It
+ * allows clients to add, update, and retrieve subscription identifiers within the system.
+ * Extends the base service implementation to utilize common persistence operations.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see SubscriptionIdentifierLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.SubscriptionIdentifier", service = AopService.class)
 public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifierLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalService</code>
+     * via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil</
+     * code>.
+     */
 
     private static final Log logger = LogFactoryUtil.getLog(SubscriptionIdentifierLocalServiceImpl.class);
 
 
+    /**
+     * Adds a new subscription identifier to the system.
+     *
+     * This method is responsible for persisting a new SubscriptionIdentifier object to
+     * the data store. It ensures that all necessary validation and pre-persistence logic
+     * is executed prior to saving.
+     *
+     * @param subscriptionIdentifier The SubscriptionIdentifier object to be added.
+     * @return The SubscriptionIdentifier object that was added, with updated persistence
+     *         information.
+     *
+     * @AIGeneratedComment.
+     */
+    public SubscriptionIdentifier addSubscriptionIdentifier(SubscriptionIdentifier subscriptionIdentifier)
+    {
+        subscriptionIdentifier.setSubscriptionType(Optional.ofNullable(subscriptionIdentifier.getSubscriptionType())
+                .filter(identifier -> !identifier.isBlank()).orElse(StringPool.SPACE));
+        return subscriptionIdentifierPersistence.update(subscriptionIdentifier);
+    }
+
+
+    /**
+     * Manages the lifecycle of a SubscriptionIdentifier entity for a given service. This
+     * method is responsible for creating or updating the SubscriptionIdentifier based on
+     * the provided service parameters and identifier value. It plays a crucial role in
+     * ensuring that services transactions are correctly associated with their
+     * identifiers.
+     *
+     * @param serviceParameter The parameters of the service that may affect the
+     *            management of the identifier.
+     * @param identifierValue The value of the identifier that needs to be managed.
+     * @param servicesTransaction The services transaction that is associated with this
+     *            identifier.
+     * @return The SubscriptionIdentifier object that has been managed.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If an error occurs that necessitates a rollback of
+     *             the transaction.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriptionIdentifier manageSubscriptionIdentifierEntity(ServiceParameters serviceParameter, String identifierValue,
             ServicesTransactions servicesTransaction) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -83,16 +116,23 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
 
 
     /**
-     * This method configures subscriberIdentifierindex to servicesTransactions.
-     * 
-     * @param serviceParameter
-     * @param identifierValue
-     * @param servicesTransaction
-     * @param isDependentRequest
-     * @return
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * Manages the lifecycle of a SubscriptionIdentifier entity, with additional
+     * consideration for whether the request is dependent on another service. This method
+     * may create or update subscription identifiers as needed.
+     *
+     * @param serviceParameter The service parameters that may influence the management
+     *            process.
+     * @param identifierValue The value of the identifier to be managed.
+     * @param servicesTransaction The transaction associated with the service.
+     * @param isDependentRequest A flag indicating whether the request is dependent on
+     *            another service.
+     * @return The managed SubscriptionIdentifier object.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If an error occurs that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     public SubscriptionIdentifier manageSubscriptionIdentifierEntity(ServiceParameters serviceParameter, String identifierValue,
             ServicesTransactions servicesTransaction, boolean isDependentRequest) throws PortalException, SystemException, AlepoRollBackException
@@ -148,6 +188,23 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Manages the subscription identifier for an add-on service, handling the creation or
+     * update of a SubscriptionIdentifier based on the given service parameters,
+     * identifier value, and services transaction. This method ensures the correct
+     * association between add-ons and their corresponding subscription identifiers.
+     *
+     * @param serviceParameter The parameters defining the service.
+     * @param identifierValue The value of the identifier to be managed.
+     * @param servicesTransaction The transaction associated with the service.
+     * @return The updated or newly created SubscriptionIdentifier object.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If an error occurs that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriptionIdentifier manageSubscriptionIdentifierForAddon(ServiceParameters serviceParameter, String identifierValue,
             ServicesTransactions servicesTransaction) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -167,6 +224,21 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Updates dependent service transactions based on the provided identifier key and
+     * value. This private method is used to ensure that all related service transactions
+     * reflect changes made to a main transaction. It is a part of the transaction
+     * consistency mechanism within the system.
+     *
+     * @param identifierKey The key associated with the identifier for the transaction.
+     * @param identifierValue The value of the identifier.
+     * @param mainTransaction The main ServicesTransactions object to be updated.
+     * @param serviceParameter Additional parameters related to the service.
+     * @param subscriptionIdentifierIndex The index of the subscription identifier
+     *            associated with the transaction.
+     *
+     * @AIGeneratedComment.
+     */
     private void updateDependantServicesTransaction(String identifierKey, String identifierValue, ServicesTransactions mainTransaction,
             ServiceParameters serviceParameter, long subscriptionIdentifierIndex)
     {
@@ -192,6 +264,18 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Updates the store with the given identifier value in the specified service
+     * transaction column. This is a private method typically used internally to maintain
+     * the consistency of transaction-related data.
+     *
+     * @param identifierValue The value to be updated in the store.
+     * @param serviceTransactionColumn The column in which the value is to be updated.
+     * @param servicesTransaction The ServicesTransactions object containing the
+     *            transaction data.
+     *
+     * @AIGeneratedComment.
+     */
     private void updateStoreInValueColumn(String identifierValue, String serviceTransactionColumn, ServicesTransactions servicesTransaction)
             throws AlepoRollBackException, SystemException
     {
@@ -200,6 +284,22 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Retrieves a SubscriptionIdentifier object that matches the given subscriber index,
+     * identifier key, identifier value, and subscription type. Throws an
+     * AlepoRollBackException if the identifier cannot be found or if any other error
+     * occurs during retrieval.
+     *
+     * @param subscriberIndex The index of the subscriber.
+     * @param identifierKey The key for the identifier.
+     * @param identifierValue The value of the identifier.
+     * @param subscriptionType The type of subscription associated with the identifier.
+     * @return The matching SubscriptionIdentifier object.
+     * @throws AlepoRollBackException If the identifier cannot be retrieved or if an error
+     *             occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriptionIdentifier getSubscriberIdentifierByIDKeyAndType(long subscriberIndex, String identifierKey, String identifierValue,
             String subscriptionType) throws AlepoRollBackException
     {
@@ -220,6 +320,23 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Attempts to retrieve any SubscriptionIdentifier based on the provided criteria. If
+     * no identifier is present, it may perform additional operations to handle the
+     * absence, potentially including the creation of a new identifier or triggering a
+     * rollback exception.
+     *
+     * @param subscriberIndex The subscriber index to search for.
+     * @param identifierKey The key for the identifier to retrieve.
+     * @param identifierValue The value of the identifier to match.
+     * @param subscriptionType The subscription type associated with the identifier.
+     * @return A SubscriptionIdentifier if one is found or meets certain conditions;
+     *         otherwise, an exception is thrown.
+     * @throws AlepoRollBackException If the operation cannot be completed and a rollback
+     *             is required.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriptionIdentifier getAnySubscriberIdentifierIfNotPresentAndSubscriptionType(long subscriberIndex, String identifierKey,
             String identifierValue, String subscriptionType) throws AlepoRollBackException
     {
@@ -262,6 +379,18 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Retrieves a list of SubscriptionIdentifier objects for a given subscriber type and
+     * identifier, sorted in descending order. This method is useful when the most
+     * recently created identifiers are to be fetched first.
+     *
+     * @param subscriberIndex The index of the subscriber to filter by.
+     * @param identifierKey The key associated with the subscriber's identifier.
+     * @param subscriptionType The type of subscription to filter the results.
+     * @return A list of SubscriptionIdentifier objects sorted in descending order.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<SubscriptionIdentifier> getBySubscriberTypeAndIdentifierWithDescOrder(long subscriberIndex, String identifierKey,
             String subscriptionType)
@@ -275,6 +404,10 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
                     .add(PropertyFactoryUtil.forName("subscriptionType").eq(subscriptionType))
                     .addOrder(OrderFactoryUtil.desc("subscriptionIdentifierIndex"));
             list = (List) SubscriptionIdentifierLocalServiceUtil.dynamicQuery(dynamicQuery);
+            if (list.isEmpty())
+            {
+                list = SubscriptionIdentifierLocalServiceUtil.getBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType);
+            }
         }
         catch (SystemException e)
         {
@@ -285,6 +418,22 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Fetches a single SubscriptionIdentifier object based on the provided subscriber
+     * index, identifier key, identifier value, and subscription type, with results
+     * ordered in descending order. If no matching SubscriptionIdentifier is found, a
+     * NoSuchSubscriptionIdentifierException is thrown.
+     *
+     * @param subscriberIndex The index of the subscriber.
+     * @param identifierKey The key used for the identifier.
+     * @param identifierValue The value of the identifier.
+     * @param subscriptionType The type of the subscription.
+     * @return The SubscriptionIdentifier object that matches the provided criteria.
+     * @throws NoSuchSubscriptionIdentifierException If no SubscriptionIdentifier is
+     *             found.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public SubscriptionIdentifier getSubscriberIdentifierAndSubscriptionTypeWithDescOrder(long subscriberIndex, String identifierKey,
             String identifierValue, String subscriptionType) throws NoSuchSubscriptionIdentifierException
@@ -316,6 +465,19 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Retrieves a list of SubscriptionIdentifier objects filtered by subscriber type and
+     * identifier. It uses the subscriber index to narrow down the search scope and the
+     * identifier key and subscription type to further filter the results. Useful for
+     * obtaining all identifiers associated with a particular subscriber type and key.
+     *
+     * @param subscriberIndex The index of the subscriber.
+     * @param identifierKey The key that identifies the subscriber.
+     * @param subscriptionType The type of subscription to filter by.
+     * @return A list of SubscriptionIdentifier objects that match the given criteria.
+     *
+     * @AIGeneratedComment.
+     */
     public List<SubscriptionIdentifier> getBySubscriberTypeAndIdentifier(long subscriberIndex, String identifierKey, String subscriptionType)
     {
         List<SubscriptionIdentifier> list = new ArrayList<>();
@@ -331,6 +493,20 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Fetches a single SubscriptionIdentifier for a subscriber based on both an
+     * identifier key and value. This method is particularly useful when a unique
+     * identifier is required for a subscriber, and ensures that the correct identifier is
+     * retrieved based on the specified criteria.
+     *
+     * @param subscriberIndex The index of the subscriber.
+     * @param identifierKey The key part of the identifier to search for.
+     * @param identifierValue The value part of the identifier to search for.
+     * @return The SubscriptionIdentifier that matches the key and value, or null if there
+     *         is no match.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriptionIdentifier getBySubscriberAndIdentifier(long subscriberIndex, String identifierKey, String identifierValue)
     {
         try
@@ -345,6 +521,19 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Obtains a list of SubscriptionIdentifier objects for a subscriber based on a
+     * specific identifier key. This method filters subscription identifiers by key for a
+     * given subscriber, which can be useful in scenarios where identifiers need to be
+     * segregated or processed based on their types or categories.
+     *
+     * @param subscriberIndex The index of the subscriber.
+     * @param identifierKey The identifier key to filter the subscription identifiers.
+     * @return A list of SubscriptionIdentifier objects that match the specified key for
+     *         the subscriber.
+     *
+     * @AIGeneratedComment.
+     */
     public List<SubscriptionIdentifier> getBySubscriberAndIdentifierKey(long subscriberIndex, String identifierKey)
     {
         try
@@ -359,6 +548,18 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Retrieves a specific SubscriptionIdentifier based on a combination of identifier
+     * key and value. This method locates a subscription identifier that matches both the
+     * provided key and value, ensuring a precise match for operations that require a high
+     * level of specificity.
+     *
+     * @param identifierKey The key part of the identifier to match.
+     * @param identifierValue The value part of the identifier to match.
+     * @return The matching SubscriptionIdentifier object, or null if no match is found.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriptionIdentifier getSubscriptionIdentifierByIdentifierKeyAndValue(String identifierKey, String identifierValue)
     {
         try
@@ -373,6 +574,18 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Retrieves a list of SubscriptionIdentifier objects associated with a given
+     * subscriber index. This method is used to fetch all subscription identifiers linked
+     * to a specific subscriber, which can then be used for various business logic
+     * operations.
+     *
+     * @param subscriberIndex The index identifying the subscriber.
+     * @return A list of SubscriptionIdentifier objects associated with the subscriber
+     *         index.
+     *
+     * @AIGeneratedComment.
+     */
     public List<SubscriptionIdentifier> getBySubscriberIndex(long subscriberIndex)
     {
         List<SubscriptionIdentifier> list = new ArrayList<>();
@@ -388,6 +601,19 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Compiles a map of subscription types to their ordered list of
+     * SubscriptionIdentifier objects for a subscriber. This method is used to organize
+     * subscription identifiers by their types and order them in a predefined manner,
+     * facilitating easy access and management of these identifiers.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the map is to be
+     *            constructed.
+     * @return A map with subscription type strings as keys and lists of
+     *         SubscriptionIdentifier objects as values.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, List<SubscriptionIdentifier>> getOrderedSubscriptionTypeIdentifierMap(long subscriberIndex)
     {
         Map<String, List<SubscriptionIdentifier>> identifierMap = new HashMap<>();
@@ -429,6 +655,21 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Retrieves a map of unique subscription identifiers and their corresponding index
+     * values for a subscriber. This method is useful for operations that require a
+     * reverse lookup from identifier value to its index, and can be used in various data
+     * processing scenarios.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the identifier
+     *            index-value map is to be fetched.
+     * @return A map where keys are subscription identifier indices and values are the
+     *         identifier values.
+     * @throws PortalException If a portal-related exception occurs during the operation.
+     * @throws SystemException If a system-level exception occurs during the operation.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<Long, String> fetchUnqiueSubscriptionIdentifierIndexValueMap(long subscriberIndex) throws PortalException, SystemException
     {
         Map<Long, String> subscriptionIdentifierMap = new LinkedHashMap<>();
@@ -441,6 +682,20 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Fetches a map of unique subscription identifiers and their corresponding values for
+     * a specific subscriber. This method constructs a key-value mapping of subscription
+     * identifiers, which can be used for various lookup and validation purposes.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the identifier map is
+     *            to be fetched.
+     * @return A map where keys are subscription identifier keys and values are their
+     *         corresponding values.
+     * @throws PortalException If a portal-related exception occurs during the operation.
+     * @throws SystemException If a system-level exception occurs during the operation.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, String> fetchUnqiueSubscriptionIdentifierKeyValueMap(long subscriberIndex) throws PortalException, SystemException
     {
         Map<String, String> subscriptionIdentifierMap = new LinkedHashMap<>();
@@ -454,6 +709,16 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Resets the subscription identifier associated with a given service transaction.
+     * This method is typically used to clear or reinitialize the subscription identifier
+     * in cases such as transaction rollback or cleanup operations.
+     *
+     * @param servicesTransaction The service transaction whose subscription identifier
+     *            needs to be reset.
+     *
+     * @AIGeneratedComment.
+     */
     public void resetSubscriptionIdentifier(ServicesTransactions servicesTransaction)
     {
         if (servicesTransaction.getSubscriptionIdentifierIndex() > 0)
@@ -470,6 +735,20 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Obtains a unique subscription identifier for a given service request. This method
+     * is used to fetch a subscription identifier that is linked to a particular user and
+     * service request of a specified subscription type.
+     *
+     * @param userIndex The index of the user associated with the service request.
+     * @param serviceRequest The service request for which the subscription identifier is
+     *            required.
+     * @param subscriptionType The type of subscription associated with the service
+     *            request.
+     * @return The subscription identifier as a long value.
+     *
+     * @AIGeneratedComment.
+     */
     public long getServiceRequestSubscriptionIdentifier(long userIndex, ServiceRequest serviceRequest, String subscriptionType)
     {
         Map<String, String> parameters = serviceRequest.getInputDataParameters();
@@ -495,6 +774,17 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     }
 
 
+    /**
+     * Retrieves a SubscriptionIdentifier object based on the provided identifier value.
+     * This method searches through the available subscription identifiers and returns the
+     * one that matches the given identifier value.
+     *
+     * @param IdentifierValue The value of the identifier to search for.
+     * @return The SubscriptionIdentifier object that corresponds to the provided value,
+     *         or null if no matching identifier is found.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriptionIdentifier getSubscriptionIdentifierByIdentifierValue(String IdentifierValue)
     {
         try

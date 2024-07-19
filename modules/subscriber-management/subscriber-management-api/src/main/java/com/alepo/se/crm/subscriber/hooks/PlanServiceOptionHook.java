@@ -10,18 +10,51 @@ import com.alepo.se.crm.rc.service.TieredTariffPolicyLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.logging.Logger;
 
 
+/**
+ * The PlanServiceOptionHook class provides custom hooks for importing and exporting plan
+ * service options. This class is designed to be used within systems that require custom
+ * business logic during the import and export processes. It implements the
+ * ImportExportHook interface, providing methods that are called during import and export
+ * operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 // TODO:resolve the interface
 public class PlanServiceOptionHook // implements ImportExportHook
 {
 
+    private static Log logger = LogFactoryUtil.getLog(PlanServiceOptionHook.class);
+
+
+    /**
+     * Processes the given entity by applying business rules to the provided list and
+     * updating the map accordingly. This method takes an entity name, a list of items
+     * related to that entity, and a map that holds sets of strings categorized by entity
+     * names. It iterates over the list, applies processing logic based on the entity
+     * type, and updates the map with the results.
+     *
+     * @param entity The name of the entity to be processed.
+     * @param list The list of items associated with the entity to be processed.
+     * @param map The map to be updated with the processing results, where keys are entity
+     *            names and values are sets of strings.
+     * @return A map reflecting the updated sets of strings after processing the list for
+     *         the given entity.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"rawtypes", "unchecked"})
     public Map<String, Set<String>> process(String entity, List list, Map<String, Set<String>> map)
     {
@@ -66,8 +99,7 @@ public class PlanServiceOptionHook // implements ImportExportHook
         }
         catch (SystemException e)
         {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.warn("Error occurred: " + e.getMessage());
         }
         DynamicQuery dynamicQuery2 = RatePlanLocalServiceUtil.dynamicQuery();
         dynamicQuery2.add(PropertyFactoryUtil.forName("name").in(rateOrTieredNames.toArray()));
@@ -93,8 +125,7 @@ public class PlanServiceOptionHook // implements ImportExportHook
         }
         catch (SystemException e)
         {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.warn("Error occurred: " + e.getMessage());
         }
         DynamicQuery dynamicQuery3 = TieredTariffPolicyLocalServiceUtil.dynamicQuery();
         dynamicQuery3.add(PropertyFactoryUtil.forName("name").in(rateOrTieredNames.toArray()));
@@ -120,8 +151,7 @@ public class PlanServiceOptionHook // implements ImportExportHook
         }
         catch (SystemException e)
         {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.warn("Error occurred: " + e.getMessage());
         }
         return map;
     }

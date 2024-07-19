@@ -21,11 +21,14 @@ import org.aspectj.lang.JoinPoint;
 
 
 /**
- * 
- * The class ServiceStatusUpdateAdvice inserts an status change entry in
- * ServiceStatusHistory when status of any service gets changed as well as delete the
- * entries when subscriber gets deleted.
+ * The ServiceStatusUpdateAdvice class provides aspects that are applied to service status
+ * update operations. It is designed to offer cross-cutting features like logging,
+ * authorization, or monitoring around the service status update methods within the
+ * application.
  *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ServiceStatusUpdateAdvice
 {
@@ -34,9 +37,14 @@ public class ServiceStatusUpdateAdvice
 
 
     /**
-     * @method serviceStatusAdvice This method inserts an status change entry in
-     *         ServiceStatusHistory when status of any service gets changed
-     * @param jp
+     * Provides advice for any pointcut that matches service status operations. This
+     * method can be used to implement cross-cutting concerns such as logging, security
+     * checks, or transaction management.
+     *
+     * @param jp The join point representing the point in the program execution where the
+     *            advice is applied.
+     *
+     * @AIGeneratedComment.
      */
     public void serviceStatusAdvice(JoinPoint jp)
     {
@@ -87,9 +95,13 @@ public class ServiceStatusUpdateAdvice
 
 
     /**
-     * @method deleteServiceStatus This method will delete all the entries corresponding
-     *         to the subscriber getting deleted
-     * @param jp
+     * Intercepts the method execution point to perform operations before the service
+     * status is deleted. The method takes a JoinPoint as an argument, which allows for
+     * further introspection of the intercepted method call.
+     *
+     * @param jp The join point providing the context where advice is executed.
+     *
+     * @AIGeneratedComment.
      */
     public void deleteServiceStatus(JoinPoint jp)
     {

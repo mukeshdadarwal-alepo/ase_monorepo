@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.wsrc.processor;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -25,7 +22,6 @@ import com.alepo.se.crm.subscriber.service.SubscriberRewardPointLocalServiceUtil
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
@@ -44,27 +40,41 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import org.apache.commons.lang.StringUtils;
-// TODO: Auto-generated Javadoc
-/**
- * The class GetSubscriberInfoProcessor extends a request processor class which fetches
- * the subscriber information.
- */
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The GetSubscriberInfoProcessor class handles the retrieval of subscriber information in
+ * the system.
+ *
+ * This class extends RequestProcessorAbstract and provides functionality to process
+ * requests related to subscriber information, such as fetching subscriber details,
+ * calculating rewards, and checking contract durations. It is designed to encapsulate the
+ * business logic associated with subscriber information processing.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
-public class GetSubscriberInfoProcessor extends RequestProcessor
+public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
 {
 
     private final static Log logger = LogFactoryUtil.getLog(GetSubscriberInfoProcessor.class);
 
 
     /**
-     * Instantiates a new get subscriber info processor.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for GetSubscriberInfoProcessor which initializes the processor for
+     * handling subscriber information requests. It may throw an AlepoCustomException if
+     * an error occurs during initialization.
+     *
+     * @throws AlepoCustomException If initialization fails due to system or configuration
+     *             issues.
+     *
+     * @AIGeneratedComment.
      */
     public GetSubscriberInfoProcessor() throws AlepoCustomException
     {
@@ -72,12 +82,17 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
-     * alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the request of a delegate operation in the context of a subscriber
+     * information request. This method takes the context of the request, applies business
+     * logic, and prepares the response. It is intended to be overridden by subclasses to
+     * implement specific request processing logic.
+     *
+     * @param ctx The context of the delegate operation containing the request
+     *            information.
+     * @return The DelegateResponse representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -95,6 +110,18 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Processes the response of a delegate operation in the context of a subscriber
+     * information request. This method takes the context of the request, performs
+     * necessary processing on the response, and returns the processed response.
+     *
+     * @param ctx The context of the delegate operation containing both the request and
+     *            response information.
+     * @return The processed DelegateResponse after applying business logic to the initial
+     *         response.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse processResponse(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
@@ -115,16 +142,35 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
             subscriberObjectMap.remove("lockoutCount");
             subscriberObjectMap.remove("lockoutTime");
             subscriberObjectMap.remove("pushNotificationToken");
-            response.getKeyparamMap().putAll(subscriberObjectMap);
+            for (Map.Entry<String, Object> entry : subscriberObjectMap.entrySet())
+            {
+                response.getKeyparamMap().put(entry.getKey(), Optional.ofNullable(entry.getValue()).orElse(""));
+            }
             // For backward compatibility , setting in userIndex & userId
             response.setValue("userId", subscriber.getSubscriberId());
             response.setValue("userIndex", subscriber.getSubscriberIndex());
             SubscriberDetail subscriberDetail = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
-            response.getKeyparamMap().putAll(UIHelper.getObjectPropertiesAsMap(subscriberDetail));
+            for (Map.Entry<String, Object> entry : UIHelper.getObjectPropertiesAsMap(subscriberDetail).entrySet())
+            {
+                response.getKeyparamMap().put(entry.getKey(), Optional.ofNullable(entry.getValue()).orElse(""));
+            }
             response.setValue("userCategory", subscriberDetail.getUserCategoryName());
             response.setValue("timeRemaining", subscriber.fetchDaysToExpire());
             response.setValue("userName", subscriberDetail.getFirstName() + " " + subscriberDetail.getLastName());
             response.setValue("paymentDueDate", subscriber.getPaymentDueDate());
+            logger.info("loggged in user" + ctx.getUser().getScreenName());
+            response.setValue("gender", subscriberDetail.getUserGenderName());
+            if (DelegateContext.SOURCE_WSRC.equalsIgnoreCase(ctx.getUser().getScreenName())
+                    || DelegateContext.WSRC_SUBSYSTEM.equalsIgnoreCase(ctx.getUser().getScreenName()))
+            {
+                Boolean Enable = subscriber.getEnableSelfCare();
+                if (!Enable)
+                {
+                    logger.info("Selfcare Access for this user :" + Enable);
+                    response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_SELFCARE_NOT_ACCESSIBLE);
+                    return response;
+                }
+            }
             if (subscriber.isPrepaid())
             {
                 response.setValue("manualExpirationDate", AjaxHelper.formatDate(expiryDate).split(" ")[0]);
@@ -281,13 +327,23 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
         }
         catch (Exception e)
         {
-            logger_.error("Error occured while fetching subscriber data :" + e);
+            logger.error("Error occured while fetching subscriber data :" + e);
             response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_FAILED_TO_FETCH_SUBSCRIBER_DETAIL);
         }
         return response;
     }
 
 
+    /**
+     * Calculates the time spent by a subscriber in a contract since the purchase date.
+     * This method uses the purchase contract date to determine the duration of time a
+     * subscriber has been in the contract. It returns the time spent in days.
+     *
+     * @param purchaseContractDate The date when the subscriber's contract was purchased.
+     * @return The number of days the subscriber has spent in the contract.
+     *
+     * @AIGeneratedComment.
+     */
     private int getTimeSpentInContract(Date purchaseContractDate)
     {
         LocalDate purchaseLocalDate = purchaseContractDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
@@ -297,6 +353,15 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Checks if the Alepo PCRF (Policy and Charging Rules Function) is deployed in the
+     * system. This method queries the system configuration to determine the deployment
+     * status of Alepo PCRF. It returns a string indicating the deployment status.
+     *
+     * @return A string indicating whether Alepo PCRF is deployed or not.
+     *
+     * @AIGeneratedComment.
+     */
     private String checkIsAlepoPCRFDeployed()
     {
         String isAlepoPCRFDeployed = "false";
@@ -307,12 +372,25 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
         }
         catch (Exception e)
         {
-            logger_.info("AlepoDeployedSystems system configuration is not define. It checks Alepo PCRF system is deployed or not.");
+            logger.info("AlepoDeployedSystems system configuration is not define. It checks Alepo PCRF system is deployed or not.");
         }
         return isAlepoPCRFDeployed;
     }
 
 
+    /**
+     * Retrieves the reward points for the given subscriber. This method looks up the
+     * subscriber's account and calculates the reward points based on their subscription
+     * details. It may throw a SystemException if there is an issue accessing the
+     * subscriber's information.
+     *
+     * @param subscriber The subscriber whose reward points need to be retrieved.
+     * @return The number of reward points associated with the subscriber.
+     * @throws SystemException If there is a system error preventing retrieval of reward
+     *             points.
+     *
+     * @AIGeneratedComment.
+     */
     private String getRewardPoint(Subscriber subscriber) throws SystemException
     {
         StringBuffer str = new StringBuffer("");

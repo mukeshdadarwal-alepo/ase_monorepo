@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.model.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -37,27 +26,37 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The extended model implementation for the ServicesTransactions service. Represents a
- * row in the &quot;servicestransactions&quot; database table, with each column mapped to
- * a property of this class.
+ * Implements the core functionalities for service transactions within the system.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.model.ServicesTransactions</code> interface.
- * </p>
+ * This class provides concrete implementations for the service transaction operations
+ * defined in the ServicesTransactionsBaseImpl class. It includes methods to fetch and
+ * manipulate service transaction data, and to interact with related entities such as
+ * subscribers and service options.
  *
- * @author Brian Wing Shun Chan
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link
+     * com.alepo.se.crm.subscriber.model.ServicesTransactions} instead.
+     */
 
     /**
-     * Fetches the subscriber object for whom this service belongs.
-     * 
-     * @return the subscriber
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Retrieves the subscriber associated with the service transaction. This method
+     * attempts to fetch the subscriber entity related to the current service transaction.
+     * It may throw exceptions if there are issues retrieving the subscriber.
+     *
+     * @return The Subscriber object associated with the transaction.
+     * @throws PortalException if a portal-specific error occurs during the operation.
+     * @throws SystemException if a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public Subscriber fetchSubscriber() throws PortalException, SystemException
     {
@@ -65,12 +64,34 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
     }
 
 
+    /**
+     * Retrieves the type of service transaction from the system. This method fetches the
+     * service option type that is associated with the current transaction, and may throw
+     * an exception if the service option does not exist.
+     *
+     * @return The ServiceOptionType associated with the transaction.
+     * @throws NoSuchServiceOptionsException if the service option type cannot be found.
+     * @throws SystemException if a system-level error occurs during the operation.
+     * @throws PortalException if a portal-specific error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public ServiceOptionType fetchServiceTransactionType() throws NoSuchServiceOptionsException, SystemException, PortalException
     {
         return fetchServiceOption().getServiceOptionType();
     }
 
 
+    /**
+     * Checks if the service transaction is currently active. This method determines the
+     * active status by checking relevant flags and conditions in the system.
+     *
+     * @return true if the service transaction is active, false otherwise.
+     * @throws SystemException if a system-level error occurs during the operation.
+     * @throws PortalException if a portal-specific error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean isActive() throws SystemException, PortalException
     {
         if ((fetchServiceOption().isPerpetual() || getEndDate().after(new Date())) && getState() == 0)
@@ -81,6 +102,17 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
     }
 
 
+    /**
+     * Checks if the current service transaction includes inventory parameters. This
+     * method determines whether there are parameters related to inventory management that
+     * need to be considered during processing of the service transaction.
+     *
+     * @return true if inventory parameters are present; false otherwise.
+     * @throws PortalException If there is an issue with the portal environment.
+     * @throws SystemException If there is a system-level error.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean hasInventoryParameter() throws PortalException, SystemException
     {
         ServiceOptions serviceOption = ServiceOptionsLocalServiceUtil.getServiceOptions(Long.valueOf(getServiceOptionIndex()));
@@ -96,10 +128,16 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.model.Subscriber#deepClone()
+    /**
+     * Creates a deep copy of the current ServicesTransactions instance. This method is
+     * used to duplicate the current instance with all its properties, ensuring that
+     * changes to the clone do not affect the original instance. This is particularly
+     * useful in scenarios where an immutable snapshot of the current state is needed.
+     *
+     * @return A new ServicesTransactions instance that is a deep clone of the current
+     *         one.
+     *
+     * @AIGeneratedComment.
      */
     public ServicesTransactions deepClone()
     {
@@ -117,11 +155,17 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
 
 
     /**
-     * Fetches the service option object.
-     * 
-     * @return the service options
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Fetches the current service options for a particular service. Service options may
+     * include various settings and preferences that affect how the service is delivered
+     * and billed. This method is used to retrieve those settings for further processing
+     * or display.
+     *
+     * @return An instance of ServiceOptions containing the current settings for the
+     *         service.
+     * @throws PortalException If there is an issue with the portal environment.
+     * @throws SystemException If there is a system-level error.
+     *
+     * @AIGeneratedComment.
      */
     public ServiceOptions fetchServiceOption() throws PortalException, SystemException
     {
@@ -129,16 +173,35 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
     }
 
 
+    /**
+     * Retrieves the service details associated with the current context. This method
+     * accesses the underlying service management system to obtain all relevant details
+     * about the service, such as service type, configuration, and status.
+     *
+     * @return An instance of Services containing the service details.
+     * @throws PortalException If there is an issue with the portal environment.
+     * @throws SystemException If there is a system-level error.
+     *
+     * @AIGeneratedComment.
+     */
     public Services fetchService() throws PortalException, SystemException
     {
         return ServicesLocalServiceUtil.getServices((long) getServiceIndex());
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.model.ServicesTransactions#updateTokens()
+    /**
+     * Updates the tokens associated with a service based on the given service options.
+     * This method is responsible for recalculating and persisting token values that may
+     * affect user billing or service access, triggered by changes in service options.
+     *
+     * @param serviceOption The new service options to be considered for token updates.
+     * @throws PortalException If there is an issue with the portal environment.
+     * @throws SystemException If there is a system-level error.
+     * @throws AlepoRollBackException If there is an error that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     public void updateTokens(ServiceOptions serviceOption) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -154,6 +217,20 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
     }
 
 
+    /**
+     * Evaluates and updates the rating tokens based on the provided service options. This
+     * private method is used internally to process and apply rating logic to tokens when
+     * service options change, ensuring that billing and rating systems have the correct
+     * information.
+     *
+     * @param serviceOption The service options that may affect rating tokens.
+     * @throws SystemException If there is a system-level error during processing.
+     * @throws PortalException If there is an issue with the portal environment.
+     * @throws AlepoRollBackException If there is an error that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
+     */
     private void evaluateRatingTokens(ServiceOptions serviceOption) throws SystemException, PortalException, AlepoRollBackException
     {
         Services service = serviceOption.fetchService();
@@ -170,10 +247,17 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.model.ServicesTransactions#reSetTokens()
+    /**
+     * Resets the tokens associated with the current context to their default state. This
+     * method is typically called to clear any cached or stored tokens during a session or
+     * after certain transactions, ensuring that subsequent operations use fresh tokens.
+     *
+     * @throws PortalException If there is an issue with the portal environment.
+     * @throws SystemException If there is a system-level error.
+     * @throws AlepoRollBackException If there is an error that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     // TODO: accept service option or check from where this method is getting called
     public void reSetTokens() throws PortalException, SystemException, AlepoRollBackException
@@ -186,9 +270,14 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
 
 
     /**
-     * Fetches the current service transaction state.
-     * 
-     * @return the service transaction state
+     * Fetches the current state of the service transaction. This method is used to
+     * determine the status of a transaction associated with a service, which could be in
+     * various states such as 'active', 'suspended', or 'terminated'.
+     *
+     * @return An enum of type ServiceState representing the current state of the service
+     *         transaction.
+     *
+     * @AIGeneratedComment.
      */
     public ServiceState fetchServiceTransactionState()
     {
@@ -196,6 +285,16 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
     }
 
 
+    /**
+     * Obtains the unique identifier for the current subscription. The
+     * SubscriptionIdentifier object encapsulates the necessary details to uniquely
+     * identify a subscription within the system.
+     *
+     * @return An instance of SubscriptionIdentifier representing the unique ID of the
+     *         subscription.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriptionIdentifier fetchSubscriptionIdentifier()
     {
         SubscriptionIdentifier subscriptionIdentifier = null;
@@ -211,6 +310,15 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
     }
 
 
+    /**
+     * Retrieves the type of subscription associated with the current context. This method
+     * queries the underlying data store to determine the subscription type, which may
+     * include values like 'prepaid' or 'postpaid'.
+     *
+     * @return The subscription type as a String.
+     *
+     * @AIGeneratedComment.
+     */
     public String fetchSubscriptionType()
     {
         try

@@ -1,42 +1,24 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.enums;
 
 import java.util.HashMap;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The Enum ServiceState.
+ * The ServiceState enum defines the possible states (e.g., ACTIVE, INACTIVE, SUSPENDED)
+ * that a service can be in throughout its lifecycle. It is used to represent and manage
+ * the current operational state of a service within an application or system.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public enum ServiceState {
-    /** The Pending. */
-    PENDING(-1),
-    /** The active. */
-    ACTIVE(0),
-    /** The cancel. */
-    CANCELLED(2),
-    /** The expire. */
-    EXPIRED(5),
-    /** The suspended. */
-    SUSPENDED(6),
-    /** The blocked. */
-    BLOCKED(7),
-    /** The freeze. */
-    FREEZE(8),
-    /** partial Suspend */
-    PARTIAL_SUSPEND(3);
+    PENDING(-1), ACTIVE(0), CANCELLED(2), EXPIRED(5), SUSPENDED(6), BLOCKED(7), FREEZE(8), PARTIAL_SUSPEND(3);
 
     private static Map<Integer, ServiceState> map = new HashMap<>();
 
 
-    /**
-     * Instantiates a new service state.
-     *
-     * @param stateVal the state val
-     */
     private ServiceState(int stateVal)
     {
         _val = stateVal;
@@ -57,16 +39,10 @@ public enum ServiceState {
     }
 
 
-    /**
-     * Gets the int value.
-     *
-     * @return the int value
-     */
     public Integer getIntValue()
     {
         return _val;
     }
 
-    /** The _val. */
     private Integer _val;
 }

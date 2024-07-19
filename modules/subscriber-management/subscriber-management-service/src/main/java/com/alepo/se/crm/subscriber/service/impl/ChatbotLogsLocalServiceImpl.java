@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.crm.subscriber.model.ChatbotLogs;
@@ -22,29 +11,37 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the chatbot logs local service.
+ * Provides the local service implementation for managing ChatbotLogs entities. This class
+ * handles data access operations for chatbot logs, such as retrieval and storage of
+ * chatbot interaction records. It extends the base service implementation, adding
+ * specific data handling methods for chatbot logs.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.service.ChatbotLogsLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see ChatbotLogsLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.ChatbotLogs", service = AopService.class)
 public class ChatbotLogsLocalServiceImpl extends ChatbotLogsLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.subscriber.service.ChatbotLogsLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.subscriber.service.ChatbotLogsLocalServiceUtil</code>.
+     */
 
     /**
-     * @param SubscriberIndex
-     * @return
+     * Fetches chatbot logs by a numeric subscriber index. This method is useful when logs
+     * are indexed by a numeric ID rather than a string-based subscriber ID.
+     *
+     * @param SubscriberIndex The index of the subscriber for which to retrieve the
+     *            chatbot logs.
+     * @return A list of ChatbotLogs entities that correspond to the specified
+     *         SubscriberIndex. If no logs are found, an empty list is returned.
+     *
+     * @AIGeneratedComment.
      */
     public List<ChatbotLogs> findBySubscriberIndex(long SubscriberIndex)
     {
@@ -59,6 +56,18 @@ public class ChatbotLogsLocalServiceImpl extends ChatbotLogsLocalServiceBaseImpl
     }
 
 
+    /**
+     * Retrieves a list of ChatbotLogs entities based on the provided subscriberId. This
+     * method is typically used to fetch all chatbot interaction logs for a specific
+     * subscriber.
+     *
+     * @param subscriberId The unique identifier of the subscriber whose logs are to be
+     *            retrieved.
+     * @return A list of ChatbotLogs entities associated with the given subscriberId. If
+     *         no logs are found, an empty list is returned.
+     *
+     * @AIGeneratedComment.
+     */
     public List<ChatbotLogs> findBySubscriberId(String subscriberId)
     {
         try

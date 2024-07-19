@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.model.impl;
 
 import com.alepo.se.administrator.security.EncoderAlgo;
@@ -32,20 +21,24 @@ import org.apache.commons.collections.CollectionUtils;
 
 
 /**
- * The extended model implementation for the PasswordHistory service. Represents a row in
- * the &quot;passwordhistory&quot; database table, with each column mapped to a property
- * of this class.
+ * Implements the password history logic specific to the system. This class extends
+ * PasswordHistoryBaseImpl to provide concrete implementations of password history
+ * management, including tracking password changes, enforcing password history policies,
+ * and other related functionalities.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.model.PasswordHistory</code> interface.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
+ * @author jitendra.jaware
  */
 public class PasswordHistoryImpl extends PasswordHistoryBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link
+     * com.alepo.se.crm.subscriber.model.PasswordHistory} instead.
+     */
 
     private static final Log log_ = LogFactoryUtil.getLog(PasswordHistoryImpl.class);
     private static final String dateTimeFormat = "yyyy-MM-dd HH:mm:ss.S";
@@ -53,11 +46,28 @@ public class PasswordHistoryImpl extends PasswordHistoryBaseImpl
     private static final int MONTHS = 5;
 
 
+    /**
+     * Constructor for PasswordHistoryImpl. Initializes a new instance of the
+     * PasswordHistoryImpl class, setting up any necessary internal structures or initial
+     * state.
+     *
+     * @AIGeneratedComment.
+     */
     public PasswordHistoryImpl()
     {
     }
 
 
+    /**
+     * Encrypts the provided plaintext password and returns the encrypted version. This
+     * method uses the system's encryption algorithm configured for password security to
+     * convert a plaintext password into a secure, encrypted form.
+     *
+     * @param password_ The plaintext password to be encrypted.
+     * @return The encrypted password.
+     *
+     * @AIGeneratedComment.
+     */
     public String enryptPassword(String password_)
     {
         try
@@ -76,6 +86,16 @@ public class PasswordHistoryImpl extends PasswordHistoryBaseImpl
     }
 
 
+    /**
+     * Decrypts the provided encrypted password and returns the plaintext version. This
+     * method uses the system's decryption algorithm configured for password security to
+     * convert an encrypted password back into its original plaintext form.
+     *
+     * @param password_ The encrypted password to be decrypted.
+     * @return The decrypted plaintext password.
+     *
+     * @AIGeneratedComment.
+     */
     public String decryptPassword(String password_)
     {
         try
@@ -90,6 +110,18 @@ public class PasswordHistoryImpl extends PasswordHistoryBaseImpl
     }
 
 
+    /**
+     * Calculates the password expiry date for a given subscriber index. This method takes
+     * the subscriber's index and computes the date on which the subscriber's password is
+     * set to expire. The expiration logic is based on predefined system settings or
+     * policies.
+     *
+     * @param subscriberIndex The unique index of the subscriber for whom the password
+     *            expiry date is to be calculated.
+     * @return A String representing the calculated password expiry date.
+     *
+     * @AIGeneratedComment.
+     */
     public static String getPasswordExpiry(Long subscriberIndex)
     {
         int validity = 0;

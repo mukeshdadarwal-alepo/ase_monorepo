@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
@@ -33,31 +22,42 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the user documents local service.
+ * Implements local service methods for managing user documents. This class provides the
+ * concrete implementation of the local service interface for operations related to
+ * UserDocuments entities, such as uploading, updating, and deleting documents.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.service.UserDocumentsLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see UserDocumentsLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.UserDocuments", service = AopService.class)
 public class UserDocumentsLocalServiceImpl extends UserDocumentsLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.subscriber.service.UserDocumentsLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.subscriber.service.UserDocumentsLocalServiceUtil</code>.
+     */
 
     protected static final Log logger = LogFactoryUtil.getLog(UserDocumentsLocalServiceImpl.class);
 
 
     /**
-     * This method is used to upload the user document for verification.
+     * Handles the upload of a document and creates a new UserDocuments entity. This
+     * method takes a map of parameters which includes the necessary information to upload
+     * a document and creates a UserDocuments entity to represent this document in the
+     * system.
+     *
+     * @param keyparamMap A map containing the parameters required for the document
+     *            upload.
+     * @return The newly created UserDocuments entity representing the uploaded document.
+     * @throws SystemException If there is a system-level failure during the upload
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public UserDocuments uploadDocument(Map<String, Object> keyparamMap) throws SystemException
     {
@@ -81,6 +81,16 @@ public class UserDocumentsLocalServiceImpl extends UserDocumentsLocalServiceBase
     }
 
 
+    /**
+     * Deletes the photo of a subscriber identified by the subscriber index. This method
+     * removes the associated UserDocuments entity that contains the subscriber's photo,
+     * effectively deleting the photo from the system.
+     *
+     * @param subscriberIndex The unique index of the subscriber whose photo is to be
+     *            deleted.
+     *
+     * @AIGeneratedComment.
+     */
     public void deletePhotoOfSubscriber(long subscriberIndex)
     {
         String deleteQuery = "delete from userdocuments where document='Subscriber Photograph' and subscriberindex= " + subscriberIndex;
@@ -96,14 +106,37 @@ public class UserDocumentsLocalServiceImpl extends UserDocumentsLocalServiceBase
     }
 
 
+    /**
+     * Updates the user documents data in the system. This method is used to update the
+     * information of a UserDocuments entity, such as changing the attached documents or
+     * updating metadata.
+     *
+     * @param userDocuments The UserDocuments entity with updated information.
+     * @return The updated UserDocuments entity after persistence.
+     * @throws SystemException If there is a system-level failure during the update
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     public UserDocuments updateUserDocuments(UserDocuments userDocuments) throws SystemException
     {
         userDocuments.setNew(false);
         userDocuments.setLastModifiedDate(new Date());
-        return userDocumentsPersistence.update(userDocuments);
+        return super.updateUserDocuments(userDocuments);
     }
 
 
+    /**
+     * Checks if a photo is associated with the given subscriber index. This method
+     * determines whether a subscriber's photo exists in the system by checking the
+     * corresponding UserDocuments entity.
+     *
+     * @param subscriberIndex The unique index of the subscriber to check for a photo.
+     * @return true if a photo is present, false otherwise.
+     * @throws SystemException If there is a system-level failure during the operation.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean isPhotoPresent(long subscriberIndex) throws SystemException
     {
         DynamicQuery dynamicQuery = UserDocumentsLocalServiceUtil.dynamicQuery();
@@ -113,7 +146,7 @@ public class UserDocumentsLocalServiceImpl extends UserDocumentsLocalServiceBase
         List<Object> list = UserDocumentsLocalServiceUtil.dynamicQuery(dynamicQuery);
         if (list != null && list.size() != 0)
         {
-            Integer count = (Integer) list.get(0);
+            Long count = (Long) list.get(0);
             if (count != null && count >= 1)
             {
                 return true;
@@ -123,6 +156,17 @@ public class UserDocumentsLocalServiceImpl extends UserDocumentsLocalServiceBase
     }
 
 
+    /**
+     * Retrieves the profile picture associated with a given subscriber. The method
+     * fetches the UserDocuments entity where the subscriber's picture is stored.
+     *
+     * @param subscriberIndex The unique index of the subscriber whose picture is to be
+     *            retrieved.
+     * @return The UserDocuments entity containing the subscriber's picture, or null if
+     *         not found.
+     *
+     * @AIGeneratedComment.
+     */
     public UserDocuments getSubscriberPic(long subscriberIndex)
     {
         try

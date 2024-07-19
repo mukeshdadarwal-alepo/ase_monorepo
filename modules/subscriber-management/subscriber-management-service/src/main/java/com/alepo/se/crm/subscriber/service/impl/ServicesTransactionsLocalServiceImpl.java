@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -24,7 +13,6 @@ import com.alepo.se.crm.inventory.model.InventoryType;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
 import com.alepo.se.crm.inventory.threadlocal.CanceledInventoriesThreadLocal;
-import com.alepo.se.crm.pc.constants.FeesTypeGLCodeConstant;
 import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
 import com.alepo.se.crm.pc.constants.ServiceOptionType;
 import com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException;
@@ -34,6 +22,7 @@ import com.alepo.se.crm.pc.model.ServiceOptionsFees;
 import com.alepo.se.crm.pc.model.ServiceParameters;
 import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
+import com.alepo.se.crm.pc.service.FeesTypeLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
@@ -54,7 +43,6 @@ import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 import com.alepo.se.crm.subscriber.model.impl.ServicesTransactionsImpl;
 import com.alepo.se.crm.subscriber.model.impl.SubscriberDetailImpl;
 import com.alepo.se.crm.subscriber.model.impl.SubscriberImpl;
-import com.alepo.se.crm.subscriber.model.impl.SubscriberModelImpl;
 import com.alepo.se.crm.subscriber.model.util.BaseModelComparator;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
@@ -81,9 +69,6 @@ import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.Session;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.json.JSONException;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
-import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -91,6 +76,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.lang.reflect.Method;
 import java.math.BigInteger;
 import java.text.DateFormat;
+import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -112,42 +98,74 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.time.DateUtils;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
- * The implementation of the services transactions local service.
+ * The ServicesTransactionsLocalServiceImpl class provides a local service implementation
+ * for processing service transactions. It extends
+ * ServicesTransactionsLocalServiceBaseImpl to inherit base service functionalities and
+ * provides additional business logic for service transactions.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalService</code>
- * interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see ServicesTransactionsLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.ServicesTransactions", service = AopService.class)
 public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalService</code>
+     * via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil</
+     * code>.
+     */
 
-    /** The logger. */
     private static final Log logger = LogFactoryUtil.getLog(ServicesTransactionsLocalServiceImpl.class);
-    /** The Constant BARRED. */
     private static final int BARRED = 1;
-    /** The Constant UNBARRED. */
     private static final int UNBARRED = 0;
     private static boolean isDeriveFlagChecked = false;
+    /**
+     * A map to store the mapping of services transactions implementation method names to
+     * their corresponding Method objects. The TreeMap is initialized with
+     * case-insensitive ordering to facilitate method name lookup regardless of the case
+     * used.
+     *
+     * @AIGeneratedComment.
+     */
     private static Map<String, Method> servicesTransactionsImplMethodMap = new TreeMap<String, Method>(String.CASE_INSENSITIVE_ORDER);
+    /**
+     * A map to store the mapping of subscriber implementation method names to their
+     * corresponding Method objects. The TreeMap is initialized with case-insensitive
+     * ordering to allow for flexible method name lookup.
+     *
+     * @AIGeneratedComment.
+     */
     private static Map<String, Method> subscriberImplGetMethodMap = new TreeMap<String, Method>(String.CASE_INSENSITIVE_ORDER);
+    /**
+     * A map to store getter methods of the SubscriberDetails implementation classes. This
+     * map is case-insensitive and allows for the retrieval of method references based on
+     * string keys, facilitating dynamic invocation of getter methods without hardcoding
+     * them.
+     *
+     * @AIGeneratedComment.
+     */
     private static Map<String, Method> subscriberDetailsImplGetMethodMap = new TreeMap<String, Method>(String.CASE_INSENSITIVE_ORDER);
+    /**
+     * A DecimalFormat instance for formatting currency values according to the pattern
+     * defined in the system's configuration. This field is initialized with a format
+     * pattern retrieved from the configuration, ensuring consistent currency formatting
+     * across the application.
+     *
+     * @AIGeneratedComment.
+     */
+    private DecimalFormat currencyFormat = new DecimalFormat(ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf").get("currencyFormat"));
     static
     {
         try
@@ -165,16 +183,23 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * This method persist the service transaction to database.
-     * 
-     * @param subscriber the subscriber
-     * @param serviceOption the service option
-     * @param inputDataParam the input data param
-     * @return the services transactions
-     * @throws SystemException the system exception
-     * @throws NumberFormatException the number format exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Adds a new service transaction for a subscriber with the specified details and
+     * service options. This method creates a record of a service transaction, capturing
+     * all relevant data such as subscriber information, service option details, and any
+     * additional input parameters. It also updates the services transaction index
+     * accordingly.
+     *
+     * @param subscriber The subscriber for whom the service transaction is being added.
+     * @param subscriberDetail Additional details about the subscriber that may be
+     *            relevant to the transaction.
+     * @param serviceOption The service option that is being transacted.
+     * @param inputDataParam A map containing any other input parameters for the
+     *            transaction.
+     * @param servicesTransactionIndex A StringJoiner that is used to keep track of
+     *            service transaction indices.
+     * @return The newly created ServicesTransactions object representing the transaction.
+     *
+     * @AIGeneratedComment.
      */
     public ServicesTransactions addServicesTransactions(Subscriber subscriber, SubscriberDetail subscriberDetail, ServiceOptions serviceOption,
             Map<String, String> inputDataParam, StringJoiner servicesTransactionIndex)
@@ -228,6 +253,20 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Calculates the end date of a service transaction based on the service option and
+     * subscriber details. This method determines when the service provided to a
+     * subscriber will expire by taking into account the duration of the service option
+     * and any subscriber-specific factors that may influence the end date.
+     *
+     * @param servicesTransaction The service transaction for which the end date is being
+     *            calculated.
+     * @param serviceOption The service option that defines the duration of the service.
+     * @param subscriber The subscriber to whom the service is provided.
+     * @return The calculated end date for the service transaction.
+     *
+     * @AIGeneratedComment.
+     */
     public Date calculateEndDate(ServicesTransactions servicesTransaction, ServiceOptions serviceOption, Subscriber subscriber)
             throws PortalException, SystemException, AlepoRollBackException
     {
@@ -254,6 +293,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Sets the renewal options for a service transaction based on the provided service
+     * option. This method is responsible for updating the service transaction with
+     * information related to renewal, such as renewal price and period, according to the
+     * specifics of the service option.
+     *
+     * @param serviceTransaction The service transaction to be updated with renewal
+     *            options.
+     * @param serviceOption The service option that provides the renewal parameters.
+     *
+     * @AIGeneratedComment.
+     */
     private void setRenewalOptions(ServicesTransactions serviceTransaction, ServiceOptions serviceOption)
     {
         if (serviceOption.getExpiresAfterCycles() > 0)
@@ -281,14 +332,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * validates required tokens of the service option with the service tokens of services
-     * transactions
-     * 
-     * @param subscriber
-     * @param serviceOption
-     * @throws AlepoRollBackException
-     * @throws SystemException
-     * @throws PortalException
+     * Validates that a subscriber has all the required tokens for a given service option.
+     * This method ensures compliance with service option requirements by checking the
+     * subscriber's tokens against the tokens required by the service option.
+     *
+     * @param subscriber The subscriber whose tokens are to be validated.
+     * @param serviceOption The service option against which the subscriber's tokens will
+     *            be checked.
+     * @throws InvalidTokenException If the subscriber does not have all the required
+     *             tokens.
+     *
+     * @AIGeneratedComment.
      */
     private void validateRequiredTokens(Subscriber subscriber, ServiceOptions serviceOption)
             throws AlepoRollBackException, SystemException, PortalException
@@ -316,14 +370,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * this fetches service tokens of subscriber from services transactions which are not
-     * in pending state
-     * 
-     * @param subscriber
-     * @param serviceOption
-     * @return service tokens
-     * @throws SystemException
-     * @throws PortalException
+     * Retrieves a list of service tokens associated with a subscriber for a given service
+     * option. This method is used to fetch tokens from service transactions that are
+     * relevant to the subscriber's current service options, aiding in the management of
+     * service-specific tokens.
+     *
+     * @param subscriber The subscriber whose service tokens are to be fetched.
+     * @param serviceOption The service option for which tokens are to be retrieved.
+     * @return A string of service tokens associated with the subscriber for the specified
+     *         service option.
+     *
+     * @AIGeneratedComment.
      */
     private String fetchServiceTokensFromServicesTransactions(Subscriber subscriber, ServiceOptions serviceOption)
             throws SystemException, PortalException
@@ -345,14 +402,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Following are the criteria to Remove disallowed tokens from subscriber's token 1.
-     * The fixed validity services which is active but its expiration date is reached 2.
-     * service option which is about to purchase has disallowed tokens.3.services options
-     * should not be auto renew
-     * 
-     * @param serviceOption
-     * @param usertokens
-     * @return
+     * Removes a subscription token from a subscriber's record based on the service
+     * options. This method is used to manage a subscriber's active tokens, ensuring that
+     * tokens associated with certain service options are correctly removed when no longer
+     * applicable.
+     *
+     * @param serviceOption The service options that may require a token to be removed.
+     * @param subscriber The subscriber from whose record the token will be removed.
+     * @return The updated string of tokens for the subscriber after removal of the
+     *         specified token.
+     *
+     * @AIGeneratedComment.
      */
     private String removeSubscriptionToken(ServiceOptions serviceOption, Subscriber subscriber)
     {
@@ -410,12 +470,20 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Remove expired service token and returns remaining tokens from subscribersToken
-     * 
-     * @param serviceOptionsDisallowedTokens
-     * @param allExpiredDisallowedTokens
-     * @param subscriberTokens
-     * @return
+     * Prepares a token for a subscriber by filtering out disallowed and expired tokens.
+     * This method ensures that the subscriber is only associated with valid and permitted
+     * tokens by cross-referencing the provided tokens with disallowed and expired tokens
+     * lists.
+     *
+     * @param serviceOptionsDisallowedTokens A map of tokens that are disallowed for the
+     *            service options.
+     * @param allExpiredDisallowedTokens A map of tokens that have expired and are
+     *            disallowed.
+     * @param subscriberTokens A string of tokens associated with a subscriber.
+     * @return A string of filtered subscriber tokens, excluding any disallowed or expired
+     *         tokens.
+     *
+     * @AIGeneratedComment.
      */
     private String prepareSubscriberToken(Map<String, String> serviceOptionsDisallowedTokens, Map<String, String> allExpiredDisallowedTokens,
             String subscriberTokens)
@@ -441,10 +509,15 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the token array.
-     * 
-     * @param tokens the tokens
-     * @return the tokens array
+     * Converts a string of tokens separated by commas into an array of individual tokens.
+     * This method is typically used to parse a configuration setting or input where
+     * multiple tokens are provided in a single string, facilitating further processing of
+     * individual tokens.
+     *
+     * @param tokens A string containing tokens separated by commas.
+     * @return An array of strings, each representing a single token.
+     *
+     * @AIGeneratedComment.
      */
     private String[] getTokensArray(String tokens)
     {
@@ -470,15 +543,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Sets the service transaction end date.
-     * 
-     * @param servicesTransaction the services transaction
-     * @param serviceOption the service option
-     * @param subscriber the subscriber
-     * @return the services transactions
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Sets the end date for a service transaction based on the associated service option
+     * and subscriber. This method calculates the appropriate end date for a service
+     * transaction and applies it, which is essential for tracking service durations and
+     * expirations.
+     *
+     * @param servicesTransaction The transaction to be updated with an end date.
+     * @param serviceOption The service option that influences the end date calculation.
+     * @param subscriber The subscriber related to the transaction.
+     * @return The updated services transaction with the new end date set.
+     *
+     * @AIGeneratedComment.
      */
     public ServicesTransactions setEndDate(ServicesTransactions servicesTransaction, ServiceOptions serviceOption, Subscriber subscriber)
             throws PortalException, SystemException, AlepoRollBackException
@@ -510,13 +585,21 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * @param subscriber
-     * @param serviceOption
-     * @param serviceEndDate
-     * @param servicetxn
-     * @throws SystemException
-     * @throws PortalException
-     * @throws AlepoRollBackException
+     * Validates and sets the expiration date for a user's service option within a
+     * transaction. This method ensures that the service end date is valid and updates the
+     * transaction with the new expiration date. It is a critical step in maintaining the
+     * integrity of service durations within the system.
+     *
+     * @param subscriber The subscriber whose expiration date is being set.
+     * @param serviceOption The service option that dictates the expiration date.
+     * @param serviceEndDate The proposed end date for the service.
+     * @param servicetxn The transaction to which the expiration date applies.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-specific exception occurs.
+     * @throws AlepoRollBackException If an error occurs that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     private void validateAndSetUserExpirationDate(Subscriber subscriber, ServiceOptions serviceOption, Date serviceEndDate,
             ServicesTransactions servicetxn) throws SystemException, PortalException, AlepoRollBackException
@@ -545,10 +628,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * @param subscriber
-     * @return
-     * @throws PortalException
-     * @throws SystemException
+     * Retrieves a list of service transactions based on the validity of the drive account
+     * associated with a subscriber. This method is used to fetch transactions that are
+     * within the valid date range of a subscriber's drive account, which is essential for
+     * maintaining accurate service records.
+     *
+     * @param subscriber The subscriber whose transactions are to be retrieved.
+     * @return A list of valid service transactions associated with the subscriber's drive
+     *         account.
+     * @throws PortalException If a portal-specific exception occurs.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> getTxnsByDriveAccountValidity(Subscriber subscriber) throws PortalException, SystemException
     {
@@ -568,11 +659,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * @param endDate
-     * @param servicesTransaction
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * Sets the end date for a given services transaction. This method directly updates a
+     * services transaction with the provided end date, ensuring that the transaction
+     * reflects the correct service duration.
+     *
+     * @param endDate The end date to be set for the transaction.
+     * @param servicesTransaction The transaction to be updated.
+     * @throws PortalException If a portal-specific exception occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If an error occurs that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     private void setEndDate(Date endDate, ServicesTransactions servicesTransaction) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -581,10 +679,6 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         String operationCode = DelegateHandlerThreadLocal.getThreadObect().getContext().getOperationCode();
         boolean extendValidity = operationCode.equalsIgnoreCase(PipelineOperationsConstants.EXTENDVALIDITY) ? true : false;
         int state = servicesTransaction.getState();
-        /*
-         * On Recharge (Physical voucher / offer), Extend validity will be invoked for
-         * 'Expired / Partial Suspend / Suspended' service.
-         */
         if (state == 5 || (extendValidity && (state == 3 || state == 6)))
         {
             if (endDate.after(ContextHelperUtil.getContextDate()))
@@ -594,11 +688,6 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                 servicesTransaction.reSetTokens();
             }
         }
-        /**
-         * SER-6976 Prepaid service - Validity of rate-cutter (base) service in
-         * priority-token column (under subscriptions table) is not updated, when refill
-         * is performed.
-         **/
         if (extendValidity && servicesTransaction.fetchService().getServiceType() == 3)
         {
             updateEndateInPriorityTokens(servicesTransaction);
@@ -607,6 +696,19 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Sets the end date for a transaction with a specified interval period. This method
+     * is responsible for calculating and setting the end date of a service transaction,
+     * taking into account the interval period and the type of transaction.
+     *
+     * @param servicesTransactions The transaction for which the end date is to be set.
+     * @param intervalPeriod The period of time (in milliseconds) to be added to the
+     *            current date to calculate the end date.
+     * @param transactionType The type of transaction being processed.
+     * @param durationOption The duration option that affects how the interval is applied.
+     *
+     * @AIGeneratedComment.
+     */
     public void setEndDateWithInterval(ServicesTransactions servicesTransactions, long intervalPeriod, String transactionType, String durationOption)
             throws AlepoRollBackException, PortalException, SystemException
     {
@@ -621,15 +723,15 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Sets the expiry date for the subscriber.
-     * 
-     * @param subscriber the subscriber
-     * @param serviceOption the service option
-     * @param serviceEndDate the service end date
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws NumberFormatException the number format exception
+     * Sets the expiration date for a user's service option. This method is used to update
+     * the subscriber's record with the appropriate service end date, based on the service
+     * option provided.
+     *
+     * @param subscriber The subscriber whose service expiration date is to be set.
+     * @param serviceOption The service option that dictates the end date.
+     * @param serviceEndDate The end date to be set for the service option.
+     *
+     * @AIGeneratedComment.
      */
     private void setExpirationDateForUser(Subscriber subscriber, ServiceOptions serviceOption, Date serviceEndDate)
             throws SystemException, PortalException, AlepoRollBackException
@@ -684,17 +786,28 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Maps the service parameters with service transaction column based on the values
-     * stored in it.
-     * 
-     * @param servicesTransaction the services transaction
-     * @param inputDataParam the input data param
-     * @param serviceOption the service option
-     * @param subscriber the subscriber
-     * @throws SystemException the system exception
-     * @throws NumberFormatException the number format exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Maps service parameters to the corresponding service options within a transaction.
+     * This method is responsible for associating service parameters with service options
+     * and ensuring that the transaction is updated to reflect these mappings. It is used
+     * in both new and existing transactions and accounts for dependent requests.
+     *
+     * @param servicesTransaction The services transaction being updated.
+     * @param inputDataParam A map of input data parameters to be mapped.
+     * @param serviceOption The service option to which the parameters are mapped.
+     * @param subscriber The subscriber associated with the transaction.
+     * @param subscriberDetail Additional subscriber details.
+     * @param isNewTransaction Flag indicating whether this is a new transaction.
+     * @param isDependentRequest Flag indicating if this is a dependent request.
+     * @param servicesTransactionIndex A StringJoiner for maintaining an index of services
+     *            transactions.
+     * @return true if the mapping is successful, false otherwise.
+     * @throws SystemException If a system-level error occurs.
+     * @throws NumberFormatException If a number format related error occurs.
+     * @throws PortalException If a portal-specific exception occurs.
+     * @throws AlepoRollBackException If an error occurs that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     private boolean mapServiceParameter(ServicesTransactions servicesTransaction, Map<String, String> inputDataParam, ServiceOptions serviceOption,
             Subscriber subscriber, SubscriberDetail subscriberDetail, boolean isNewTransaction, boolean isDependentRequest,
@@ -704,6 +817,9 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         Map<String, ServiceParameters> serviceParamMap = ServiceParametersLocalServiceUtil.getAllServiceParameter(serviceOption);
         if (serviceParamMap != null)
         {
+            boolean hasMultipleDependentTransactions = false;
+            ServiceParameters selectedServiceParameterForMultipleTransactions = null;
+            String selectedInputDataForMultipleTransactions = "";
             if (inputDataParam == null)
             {
                 inputDataParam = java.util.Collections.emptyMap();
@@ -716,9 +832,13 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                     inputData = inputDataParam.get(entry.getKey());
                 }
                 ServiceParameters serviceParameter = entry.getValue();
-                String defaultValue = serviceParameter.getDefaultValue();
-                processServiceParameter(servicesTransaction, inputDataParam, subscriber, subscriberDetail, isNewTransaction, inputData,
-                        serviceParameter, isDependentRequest, servicesTransactionIndex);
+                hasMultipleDependentTransactions = processServiceParameter(servicesTransaction, inputDataParam, subscriber, subscriberDetail,
+                        isNewTransaction, inputData, serviceParameter, isDependentRequest, servicesTransactionIndex);
+                if (hasMultipleDependentTransactions)
+                {
+                    selectedServiceParameterForMultipleTransactions = serviceParameter;
+                    selectedInputDataForMultipleTransactions = inputData;
+                }
             }
         }
         return identifierChanged;
@@ -726,17 +846,21 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Maps the service parameters with service transaction column based on the values
-     * stored in it.
-     * 
-     * @param servicesTransaction the services transaction
-     * @param inputDataParam the input data param
-     * @param serviceOption the service option
-     * @param subscriber the subscriber
-     * @throws SystemException the system exception
-     * @throws NumberFormatException the number format exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Processes paired service parameters for a given transaction and updates the
+     * transaction accordingly. This method is crucial for handling service options that
+     * are paired with specific parameters, ensuring that the transaction reflects the
+     * correct service state.
+     *
+     * @param servicesTransaction The services transaction to be updated.
+     * @param inputDataParam A map containing the input data parameters.
+     * @param serviceOption The service option related to the parameter.
+     * @param subscriber The subscriber associated with the service transaction.
+     * @param subscriberDetail Additional details about the subscriber.
+     * @param isNewTransaction Indicates if the transaction is new or existing.
+     * @return true if the paired service parameter was processed successfully, false
+     *         otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean processPairedServiceParameter(ServicesTransactions servicesTransaction, Map<String, String> inputDataParam,
             ServiceOptions serviceOption, Subscriber subscriber, SubscriberDetail subscriberDetail, boolean isNewTransaction)
@@ -770,16 +894,50 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    private void processServiceParameter(ServicesTransactions servicesTransaction, Map<String, String> inputDataParam, Subscriber subscriber,
+    /**
+     * Processes service parameters for a given transaction, updating or creating new
+     * parameters as needed. This method handles the logic of processing service
+     * parameters based on the input data, subscriber details, and the nature of the
+     * transaction (new or existing). It also manages dependent requests and maintains a
+     * transaction index.
+     *
+     * @param servicesTransaction The current services transaction being processed.
+     * @param inputDataParam A map of input data parameters for the service.
+     * @param subscriber The subscriber associated with the service transaction.
+     * @param subscriberDetail Additional subscriber details.
+     * @param isNewTransaction Flag indicating whether this is a new transaction.
+     * @param inputData The input data for service processing.
+     * @param serviceParameter The service parameter to be processed.
+     * @param isDependentRequest Flag indicating whether this is a dependent request.
+     * @param servicesTransactionIndex A StringJoiner to keep track of service transaction
+     *            indices.
+     * @return true if the service parameter was processed successfully, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
+    private boolean processServiceParameter(ServicesTransactions servicesTransaction, Map<String, String> inputDataParam, Subscriber subscriber,
             SubscriberDetail subscriberDetail, boolean isNewTransaction, String inputData, ServiceParameters serviceParameter,
             boolean isDependentRequest, StringJoiner servicesTransactionIndex)
             throws NoSuchInventoryTypeException, SystemException, PortalException, AlepoRollBackException
     {
+        boolean shouldCreateMultipleDependentTransactions = false;
         String defaultValue = serviceParameter.getDefaultValue();
         if (StringUtils.isEmpty(inputData) && defaultValue != null && defaultValue.startsWith("<INV"))
         {
             logger.info("processing boundel Inventory" + inputData);
             inputData = InventoryRepositoryLocalServiceUtil.procesBoundelInventory(defaultValue, subscriber.getSubscriberIndex());
+            // Handle dependent inventory allocation for bundled items when the main
+            // inventory is not yet allocated
+            if (StringUtils.isEmpty(inputData))
+            {
+                String[] bundledInventory = defaultValue.replace("<", "").replace(">", "").split(":");
+                if (bundledInventory.length > 2 && inputDataParam.containsKey(bundledInventory[1]))
+                {
+                    InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil
+                            .getInventoryRepository(inputDataParam.get(bundledInventory[1]));
+                    inputData = (String) UIHelper.getValue(inventoryRepository, bundledInventory[2]);
+                }
+            }
         }
         if (StringUtils.isEmpty(inputData) && StringUtils.isNotEmpty(defaultValue) && !defaultValue.startsWith("<INV"))
         {
@@ -803,7 +961,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             if (!StringUtils.isEmpty(storeValueIn) && !StringUtils.isEmpty(inputData)
                     && "PackageList".equalsIgnoreCase(serviceParameter.getExternalProcessor()))
             {
-                inputData = createMultipleServiceTransaction(inputData, servicesTransaction, servicesTransactionIndex, serviceParameter);
+                shouldCreateMultipleDependentTransactions = true;
+                inputData = Arrays.asList(inputData.split(",")).get(0);
             }
             else if (!StringUtils.isEmpty(storeValueIn) && !StringUtils.isEmpty(inputData))
             {
@@ -814,22 +973,38 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                 inputData = StringUtils.isEmpty(inputData)
                         ? getInputDataForSubscriptionIdentifier(storeValueIn, servicesTransaction, subscriber, subscriberDetail)
                         : inputData;
-                // subscriptionIdentifier is being created/updated for this
-                // servicesTransaction in following method
+                // creating/updating subscription Identifier for this services Transaction
                 logger.info("Is request to modify dependent services" + isDependentRequest);
                 SubscriptionIdentifierLocalServiceUtil.manageSubscriptionIdentifierEntity(serviceParameter, inputData, servicesTransaction,
                         isDependentRequest);
             }
             else
             {
-                // subscriptionIdentifier is being linked for this
-                // servicesTransaction in following method
+                // linking subscription Identifier for this services Transaction
                 SubscriptionIdentifierLocalServiceUtil.manageSubscriptionIdentifierForAddon(serviceParameter, inputData, servicesTransaction);
             }
         }
+        return shouldCreateMultipleDependentTransactions;
     }
 
 
+    /**
+     * Retrieves input data for a subscription identifier based on the provided
+     * transaction and subscriber details. This method is used to fetch and process the
+     * input data required for identifying a subscription in the system. It may involve
+     * retrieving data from various service-related transactions and subscriber-specific
+     * details.
+     *
+     * @param storeValueIn The key under which the input data should be stored.
+     * @param servicesTransaction The transaction from which to retrieve the input data.
+     * @param subscriber The subscriber associated with the transaction.
+     * @param subscriberDetail Additional details of the subscriber.
+     * @return A string representing the input data for the subscription identifier.
+     * @throws PortalException If a portal-specific exception occurs.
+     * @throws SystemException If a system-level error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     private String getInputDataForSubscriptionIdentifier(String storeValueIn, ServicesTransactions servicesTransaction, Subscriber subscriber,
             SubscriberDetail subscriberDetail) throws PortalException, SystemException
     {
@@ -860,6 +1035,27 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Creates multiple service transactions based on the input data, existing service
+     * transaction, and service parameters. This method is used when a single operation
+     * may result in the creation of multiple related service transactions, such as batch
+     * processing or grouped services.
+     *
+     * @param inputData The input data used to create the service transactions.
+     * @param serviceTransaction The existing service transaction that the new
+     *            transactions will be related to.
+     * @param servicesTransactionIndex A StringJoiner to accumulate the indices of the
+     *            newly created service transactions.
+     * @param serviceParameter The parameters that define how the service transactions
+     *            should be created.
+     * @return A string representing the indices of the created service transactions.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-related error occurs.
+     * @throws AlepoRollBackException If an error occurs that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
+     */
     private String createMultipleServiceTransaction(String inputData, ServicesTransactions serviceTransaction, StringJoiner servicesTransactionIndex,
             ServiceParameters serviceParameter) throws SystemException, PortalException, AlepoRollBackException
     {
@@ -895,15 +1091,23 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Processes the token parameters.
-     * 
-     * @param servicesTransaction the services transaction
-     * @param serviceParameter the service parameter
-     * @param extranalProcessing the extranal processing
-     * @param inputData the input data
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException
+     * Processes a token parameter within a service transaction, potentially involving
+     * external processing steps. This method is responsible for handling token-related
+     * parameters that may require additional processing logic, such as external system
+     * interactions.
+     *
+     * @param servicesTransaction The service transaction to which the token parameter
+     *            belongs.
+     * @param serviceParameter The specific service parameter that requires processing.
+     * @param extranalProcessing A flag or identifier for any external processing that may
+     *            be required.
+     * @param inputData The input data associated with the token parameter.
+     * @throws PortalException If a portal-related error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If an error occurs that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     private void processTokenParameter(ServicesTransactions servicesTransaction, ServiceParameters serviceParameter, String extranalProcessing,
             String inputData) throws PortalException, SystemException, AlepoRollBackException
@@ -928,16 +1132,20 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Processes the inventory.
-     * 
-     * @param inventoryTypeIndex the inventory type index
-     * @param servicesTransaction the services transaction
-     * @param subscriber the subscriber
-     * @param inputData the input data
-     * @throws NumberFormatException the number format exception
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Processes inventory based on service parameters, service transaction details,
+     * subscriber information, and input data. This method handles the logic for updating
+     * or allocating inventory as part of a service transaction, ensuring consistency and
+     * correctness of inventory records.
+     *
+     * @param parameter The service parameters that dictate how inventory should be
+     *            processed.
+     * @param servicesTransaction The current service transaction that requires inventory
+     *            processing.
+     * @param subscriber The subscriber associated with the inventory.
+     * @param subscriberDetail Detailed information about the subscriber.
+     * @param inputData Additional data required for processing the inventory.
+     *
+     * @AIGeneratedComment.
      */
     private void processInventory(ServiceParameters parameter, ServicesTransactions servicesTransaction, Subscriber subscriber,
             SubscriberDetail subscriberDetail, String inputData)
@@ -999,11 +1207,15 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * @param subscriberDetail
-     * @param inventoryItem
-     * @throws NoSuchInventoryRepositoryException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * Verifies whether the inventory item is owned by the affiliate associated with the
+     * subscriber detail. This method is used to ensure that the inventory being processed
+     * is valid and owned by the correct entity before proceeding with further operations.
+     *
+     * @param subscriberDetail Detailed information about the subscriber which includes
+     *            affiliate data.
+     * @param inventoryItem The inventory item to be verified.
+     *
+     * @AIGeneratedComment.
      */
     private void verifyInventoryOwnedByAffiliate(SubscriberDetail subscriberDetail, String inventoryItem)
             throws NoSuchInventoryRepositoryException, SystemException, AlepoRollBackException
@@ -1028,14 +1240,16 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Sets the parameter value in column.
-     * 
-     * @param inputData the input data
-     * @param storeValueIn the store value in
-     * @param subscriber the subscriber
-     * @param servicesTransaction the services transaction
-     * @param parameterName
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Sets a parameter value in a specified column for a given service transaction. This
+     * method is used to update a specific column in a database table with the value
+     * provided in the input data for the associated service transaction.
+     *
+     * @param inputData The data to be set as a parameter value.
+     * @param storeValueIn The name of the column where the input data will be set.
+     * @param servicesTransaction The service transaction associated with this parameter
+     *            value.
+     *
+     * @AIGeneratedComment.
      */
     public void setParameterValueInColumn(String inputData, String storeValueIn, ServicesTransactions servicesTransaction)
             throws AlepoRollBackException
@@ -1052,13 +1266,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * 
-     * 
-     * @param inputData
-     * @param columnName
-     * @param tableName
-     * @param servicesTransaction
-     * @throws AlepoRollBackException
+     * Stores the input data as a parameter value in the specified column and table,
+     * associated with a service transaction. This method is typically used to persist
+     * transaction-specific parameters to the database for record-keeping and further
+     * processing.
+     *
+     * @param inputData The data to be stored as a parameter value.
+     * @param columnName The name of the column where the input data will be stored.
+     * @param tableName The name of the table where the column resides.
+     * @param servicesTransaction The service transaction associated with this parameter
+     *            value.
+     *
+     * @AIGeneratedComment.
      */
     public void storeParameterValue(String inputData, String columnName, String tableName, ServicesTransactions servicesTransaction)
             throws AlepoRollBackException
@@ -1066,7 +1285,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         try
         {
             logger.trace("Column : " + columnName);
-            Object returnValue = MetaDataUtils.convertToColumnType(inputData, columnName, SubscriberModelImpl.class);
+            Object returnValue = MetaDataUtils.convertToColumnType(inputData, columnName, tableName);
             logger.trace("returnValue from " + tableName + "  : " + returnValue);
             Object object = servicesTransaction;
             Method pkMethod = servicesTransactionsImplMethodMap.get(columnName);
@@ -1081,14 +1300,16 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the existing inventory repository associated with the service transaction.
-     * Returns null, if no inventory is associated with the service transaction.
-     * 
-     * @param inventoryTypeIndex the inventory type index
-     * @param subscriberTransactions the subscriber transactions
-     * @return the existing inventory
-     * @throws NumberFormatException the number format exception
-     * @throws SystemException the system exception
+     * Retrieves the existing inventory repository based on the inventory type and
+     * associated service transactions. This method is used to fetch the inventory records
+     * that match the given criteria for further processing or validation.
+     *
+     * @param inventoryTypeIndex The index representing the type of inventory to retrieve.
+     * @param subscriberTransactions The service transactions associated with the
+     *            subscriber.
+     * @return The InventoryRepository instance containing the matched inventory records.
+     *
+     * @AIGeneratedComment.
      */
     public InventoryRepository getExistingInventory(String inventoryTypeIndex, ServicesTransactions subscriberTransactions)
             throws NumberFormatException, SystemException
@@ -1113,11 +1334,22 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.ServicesTransactionsLocalService#
-     * updateServiceTransaction (long, java.util.Map)
+    /**
+     * Updates a service transaction with the provided input parameters and subscriber
+     * details. This method is used to modify the existing records of a service
+     * transaction to reflect changes in subscriber details or other transaction-related
+     * parameters.
+     *
+     * @param serviceTransactionIndex The index of the service transaction to update.
+     * @param inputDataParam A map containing input parameters for the update.
+     * @param subscriber The subscriber associated with the transaction.
+     * @param subscriberDetail Detailed information about the subscriber.
+     * @throws PortalException If a portal-related error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If an error occurs that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     public void updateServiceTransaction(long serviceTransactionIndex, Map<String, String> inputDataParam, Subscriber subscriber,
             SubscriberDetail subscriberDetail) throws PortalException, SystemException, AlepoRollBackException
@@ -1127,18 +1359,33 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * @param serviceTransactionIndex
-     * @param inputDataParam
-     * @param subscriber
-     * @param subscriberDetail
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * Updates a service transaction with additional input parameters and subscriber
+     * details, taking into account if the request is a dependent one. This method is
+     * responsible for updating the records of a service transaction that might be
+     * affected by other transactions or dependencies.
+     *
+     * @param serviceTransactionIndex The index of the service transaction to update.
+     * @param inputDataParam A map containing input parameters for the update.
+     * @param subscriber The subscriber associated with the transaction.
+     * @param subscriberDetail Detailed information about the subscriber.
+     * @param isDependentRequest A flag indicating if the request is dependent on other
+     *            transactions.
+     * @throws PortalException If a portal-related error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If an error occurs that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
      */
     public void updateServiceTransaction(long serviceTransactionIndex, Map<String, String> inputDataParam, Subscriber subscriber,
             SubscriberDetail subscriberDetail, boolean isDependentRequest) throws PortalException, SystemException, AlepoRollBackException
     {
         ServicesTransactions serviceTransaction = getServicesTransactions(serviceTransactionIndex);
+        ServiceOptions serviceOptions = serviceTransaction.fetchServiceOption();
+        if (!serviceOptions.getUpdateAllowed())
+        {
+            throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_SERVICE_UPDATE_NOT_ALLOWED);
+        }
         serviceTransaction = ServicesTransactionsUpdateHistoryLocalServiceUtil.createServicesTransactionsUpdateHistory(serviceTransaction);
         serviceTransaction.reSetTokens();
         ServicesTransactions clonedTransaction = serviceTransaction.deepClone();
@@ -1151,6 +1398,23 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Processes the shared inventory for a given subscriber based on the transaction
+     * index and input parameters. This method is used to handle inventory that is shared
+     * across multiple subscribers or services. It updates the inventory records and
+     * subscriber details accordingly.
+     *
+     * @param serviceTransactionIndex The index of the service transaction.
+     * @param inputDataParam A map containing input parameters required for processing.
+     * @param subscriber The subscriber associated with the transaction.
+     * @param subscriberDetail Detailed information about the subscriber.
+     * @throws PortalException If a portal-related error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If an error occurs that requires transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
+     */
     public void processSharedInventory(long serviceTransactionIndex, Map<String, String> inputDataParam, Subscriber subscriber,
             SubscriberDetail subscriberDetail) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -1169,6 +1433,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Updates the bank subscription identifier of a cloned transaction to match the
+     * original transaction. This method is a utility used during the cloning process of
+     * service transactions to ensure consistency in identifiers.
+     *
+     * @param clonedTransaction the cloned ServicesTransactions object
+     * @param transaction the original ServicesTransactions object whose identifier is to
+     *            be copied
+     *
+     * @AIGeneratedComment.
+     */
     private void updateBankSubscriptionIdentifier(ServicesTransactions clonedTransaction, ServicesTransactions transaction)
             throws PortalException, SystemException
     {
@@ -1183,11 +1458,14 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Updates the old service transaction object to support roll back services.
-     * 
-     * @param servicesTransactions
-     * @return
-     * @throws SystemException
+     * Reverts changes made by a service transaction. This method is used to undo a
+     * transaction, typically in the event of a failure or cancellation.
+     *
+     * @param servicesTransactions the ServicesTransactions object to be rolled back
+     * @return the rolled-back ServicesTransactions object
+     * @throws SystemException if a system-level error occurs during the rollback
+     *
+     * @AIGeneratedComment.
      */
     public ServicesTransactions rollBackServicesTransactions(ServicesTransactions servicesTransactions) throws SystemException
     {
@@ -1196,13 +1474,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the list of service transactions of a Un approved subscriber.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param productIndex the product index
-     * @return list of active service transaction of subscriber
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Retrieves all service transactions associated with a subscriber and product. This
+     * method includes all states of transactions, whether active, pending, expired, or
+     * otherwise.
+     *
+     * @param subscriberIndex the index identifying the subscriber
+     * @param productIndex the index identifying the product
+     * @return a comprehensive list of ServicesTransactions for the subscriber and product
+     * @throws PortalException if a portal-specific error occurs
+     * @throws SystemException if a system-level error occurs
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<ServicesTransactions> getServicesOfSubscriber(Long subscriberIndex, long productIndex) throws PortalException, SystemException
@@ -1215,13 +1497,15 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the list of active service transactions of a subscriber.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param productIndex the product index
-     * @return list of active service transaction of subscriber
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Fetches a list of active service transactions for a given subscriber and product.
+     * This method is used to retrieve all transactions that are currently in effect and
+     * have not expired or been terminated.
+     *
+     * @param subscriberIndex the index identifying the subscriber
+     * @param productIndex the index identifying the product
+     * @return a list of ServicesTransactions that are currently active
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<ServicesTransactions> getActiveServiceTransactionsOfSubscriber(Long subscriberIndex, long productIndex)
@@ -1238,14 +1522,19 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns drive account validity for blocked,freeze and cancel service transactions
-     * of a subscriber.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param productIndex the product index
-     * @return is Exist drive Account validity of subscriber service
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Determines if it is appropriate to drive the account validity for operations like
+     * canceling, blocking, or freezing service transactions of a subscriber. This method
+     * checks certain conditions based on the provided identifiers to make such a
+     * decision.
+     *
+     * @param subscriberIndex the index identifying the subscriber
+     * @param identifierKey the key used to identify the specific condition or rule
+     * @param identifierValue the value associated with the identifierKey
+     * @return true if the account validity should be driven, false otherwise
+     * @throws PortalException if a portal-specific error occurs
+     * @throws SystemException if a system-level error occurs
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public boolean isDriveAccountValidityForCancelBlockedFreezeServiceTransactionsOfSubscriber(Long subscriberIndex, String identifierKey,
@@ -1285,14 +1574,15 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the list of active service transactions of a subscriber which are not fixed
-     * validity services.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param productIndex the product index
-     * @return list of active service transaction of subscriber
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Obtains a list of active service transactions for a subscriber and product that do
+     * not have a fixed validity period. This method is used for services that are ongoing
+     * without a predetermined end date.
+     *
+     * @param subscriberIndex the index identifying the subscriber
+     * @param productIndex the index identifying the product
+     * @return a list of active ServicesTransactions without a fixed validity
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<ServicesTransactions> getActiveServiceTxnsOfSubscriberNotFixedValidity(Long subscriberIndex, long productIndex)
@@ -1310,13 +1600,15 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the list of block service transactions of a subscriber.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param productIndex the product index
-     * @return list of active service transaction of subscriber
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Retrieves a list of blocked service transactions for a subscriber and product. This
+     * method is used to list transactions that have been blocked due to various reasons
+     * such as non-payment or fraud.
+     *
+     * @param subscriberIndex the index identifying the subscriber
+     * @param productIndex the index identifying the product
+     * @return a list of ServicesTransactions that are currently blocked
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<ServicesTransactions> getBlockServiceTransactionsOfSubscriber(Long subscriberIndex, long productIndex)
@@ -1330,6 +1622,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Fetches a list of pending service transactions for a subscriber and product. This
+     * method is used to retrieve transactions that have been initiated but not yet
+     * completed or confirmed.
+     *
+     * @param subscriberIndex the index identifying the subscriber
+     * @param productIndex the index identifying the product
+     * @return a list of ServicesTransactions that are in a pending state
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<ServicesTransactions> getPendingServiceTransactionsOfSubscriber(Long subscriberIndex, long productIndex)
             throws PortalException, SystemException
@@ -1344,6 +1647,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Obtains service transactions associated with a particular subscriber and product
+     * that are linked to a specific token. This method is typically used to identify
+     * transactions that are part of a session or temporary operation.
+     *
+     * @param subscriberIndex the index identifying the subscriber
+     * @param productIndex the index identifying the product
+     * @return a list of ServicesTransactions associated with the specified token
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<ServicesTransactions> getSubscriberServiceTransactionsForToken(Long subscriberIndex, long productIndex)
             throws PortalException, SystemException
@@ -1361,13 +1675,15 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the list of expired service transactions of a subscriber.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param productIndex the product index
-     * @return list of expire service transaction of subscriber
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Retrieves a list of expired service transactions for a given subscriber and
+     * product. This method is used to fetch all transactions that have passed their
+     * validity date and are no longer active.
+     *
+     * @param subscriberIndex the index identifying the subscriber
+     * @param productIndex the index identifying the product
+     * @return a list of ServicesTransactions that have expired
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> getExpiredServiceTransactionsOfSubscriber(Long subscriberIndex, long productIndex)
             throws PortalException, SystemException
@@ -1379,15 +1695,16 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the list of service transactions for a subscriber based on the parameters
-     * passed.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param productIndex the product index
-     * @param state the state
-     * @return list of suspended service transaction of subscriber
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Retrieves service transactions for a subscriber that are in a specific state. This
+     * private method is used to filter transactions based on their state, allowing for
+     * targeted retrieval of transactions for status-specific operations.
+     *
+     * @param subscriberIndex The index of the subscriber.
+     * @param productIndex The index of the product associated with the transactions.
+     * @param state The specific state of transactions to retrieve.
+     * @return A list of ServicesTransactions in the specified state.
+     *
+     * @AIGeneratedComment.
      */
     private List<ServicesTransactions> getServiceTransactionsOfSubscriber(Long subscriberIndex, long productIndex, int state)
             throws PortalException, SystemException
@@ -1399,15 +1716,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the list of service transactions for a subscriber based on the parameter
-     * passed.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param productIndex the product index
-     * @param state the state
-     * @return list of suspended service transaction of subscriber
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Retrieves all service transactions for a subscriber related to a particular product
+     * index. This method is used to gather a comprehensive list of transactions for a
+     * subscriber, which can then be used for analysis, reporting, or further processing.
+     *
+     * @param subscriberIndex The index of the subscriber whose transactions are to be
+     *            retrieved.
+     * @param productIndex The product index for which transactions are being sought.
+     * @return A list of all ServicesTransactions associated with the specified product
+     *         index.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<ServicesTransactions> getServiceTransactionsOfSubscriber(Long subscriberIndex, long productIndex)
@@ -1424,15 +1743,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the list of service transactions for a subscriber not equal to the
-     * parameters passed.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param productIndex the product index
-     * @param state the state
-     * @return list of cancel service transaction of subscriber
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Obtains a list of service transactions for a subscriber that are not in a specific
+     * state. This private method is used internally to filter out transactions based on
+     * their state, typically as part of a larger transaction processing or status update
+     * routine.
+     *
+     * @param subscriberIndex The subscriber's index.
+     * @param productIndex The product index related to the transactions.
+     * @param state The state to exclude from the results.
+     * @return A list of ServicesTransactions that are not in the given state.
+     *
+     * @AIGeneratedComment.
      */
     private List<ServicesTransactions> getServiceTransactionsOfSubscriberNotequal(Long subscriberIndex, long productIndex, int state)
             throws PortalException, SystemException
@@ -1444,13 +1765,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the list of active service transactions of a subscriber via service index.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param planIndex the plan index
-     * @param serviceIndex the service index
-     * @return Active service transactions
-     * @throws SystemException the system exception
+     * Fetches all active service transactions for a subscriber based on a specific
+     * service index. This method is useful for identifying all currently active
+     * transactions associated with a given service, typically for management or reporting
+     * purposes.
+     *
+     * @param subscriberIndex The index of the subscriber.
+     * @param planIndex The index of the plan under which the service falls.
+     * @param serviceIndex The index of the service in question.
+     * @return A list of active ServicesTransactions for the specified service index.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> getActiveServiceTansactionsByServiceIndex(Long subscriberIndex, long planIndex, int serviceIndex)
             throws SystemException
@@ -1461,14 +1786,20 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the list of service transactions based on service option index and
-     * subscriber index.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param serviceOptionIndex the service option index
-     * @param notEqualState the not equal state
-     * @return Active service transactions
-     * @throws SystemException the system exception
+     * Retrieves a list of service transactions for a subscriber that do not match a
+     * specific state. This method is used to filter transactions based on their current
+     * state, excluding those that are in the specified 'notEqualState'.
+     *
+     * @param subscriberIndex The index of the subscriber whose transactions are to be
+     *            retrieved.
+     * @param serviceOptionIndex The index of the service option applied to the
+     *            transactions.
+     * @param notEqualState The state that the transactions should not be in.
+     * @return A list of ServicesTransactions that meet the specified criteria.
+     * @throws SystemException If a system-level error occurs during the retrieval
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> getServicesTransactions(Long subscriberIndex, int serviceOptionIndex, int notEqualState) throws SystemException
     {
@@ -1477,15 +1808,23 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Cancels the service transactions of a subscriber.
-     * 
-     * @param serviceTransaction the service transaction
-     * @param subscriber the subscriber
-     * @param option the option
-     * @param requestDateTime the request date time
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Cancels a service transaction, allowing for any necessary cleanup or rollback
+     * procedures. This method is invoked to safely terminate a service transaction,
+     * ensuring that any related resources are released and system state remains
+     * consistent.
+     *
+     * @param serviceTransactionObj The service transaction to cancel.
+     * @param subscriber The subscriber associated with the transaction.
+     * @param option The service options that were in effect for the transaction.
+     * @param requestDateTime The date and time at which the cancellation request was
+     *            made.
+     * @throws SystemException If a system-level error is encountered during cancellation.
+     * @throws PortalException If an error related to the portal occurs during
+     *             cancellation.
+     * @throws AlepoRollBackException If an error occurs during the rollback phase of the
+     *             cancellation.
+     *
+     * @AIGeneratedComment.
      */
     public void cancelServiceTransaction(ServicesTransactions serviceTransactionObj, Subscriber subscriber, ServiceOptions option,
             Date requestDateTime) throws SystemException, PortalException, AlepoRollBackException
@@ -1501,10 +1840,6 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         serviceTransaction.setPriorityTokens(StringPool.BLANK);
         // reset input parameters
         resetParameters(serviceTransaction, option, subscriber);
-        /**
-         * SER-2593 : Multicycle billing: In real time events, CRM setting up the end date
-         * of multicycle services in ServicesTransactions.
-         */
         if (subscriber.isPrepaid() && !serviceTransaction.fetchServiceOption().isPerpetual())
         {
             logger.info("Prepaid subscriber , so setting enddate of the service : " + serviceTransaction.getServiceTransactionIndex());
@@ -1516,16 +1851,22 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * cancelServiceTransaction method copied to skip setting endDate as billing will
-     * handle it.
-     * 
-     * @param serviceTransactionObj
-     * @param subscriber
-     * @param option
-     * @param requestDateTime
-     * @throws SystemException
-     * @throws PortalException
-     * @throws AlepoRollBackException
+     * Immediately cancels a service transaction and reverts any changes made by it. This
+     * method is used for immediate rollback of a service transaction in case of errors or
+     * user-initiated cancellations.
+     *
+     * @param serviceTransactionObj The service transaction to cancel.
+     * @param subscriber The subscriber who owns the service transaction.
+     * @param option The service options that were applied to the transaction.
+     * @param requestDateTime The date and time when the cancellation was requested.
+     * @throws SystemException If a system-level error occurs during the cancellation
+     *             process.
+     * @throws PortalException If there is an issue with portal integration during the
+     *             cancellation.
+     * @throws AlepoRollBackException If there is an error during the rollback of the
+     *             transaction.
+     *
+     * @AIGeneratedComment.
      */
     public void cancelServiceTransactionSwitchNow(ServicesTransactions serviceTransactionObj, Subscriber subscriber, ServiceOptions option,
             Date requestDateTime) throws SystemException, PortalException, AlepoRollBackException
@@ -1549,14 +1890,15 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Resets the service parameters.
-     * 
-     * @param serviceTransaction the service transaction
-     * @param serviceOption the service option
-     * @param subscriber the subscriber
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws PortalException
+     * Resets the parameters associated with a service transaction. This method is
+     * typically called when a transaction needs to be re-initialized or updated with new
+     * information.
+     *
+     * @param serviceTransaction The service transaction to reset parameters for.
+     * @param serviceOption The new service options to apply to the transaction.
+     * @param subscriber The subscriber associated with the transaction.
+     *
+     * @AIGeneratedComment.
      */
     private void resetParameters(ServicesTransactions serviceTransaction, ServiceOptions serviceOption, Subscriber subscriber)
             throws SystemException, AlepoRollBackException, PortalException
@@ -1595,6 +1937,20 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Checks if the provided service option corresponds to a 'Pay Later Plan' (PLP) type
+     * of service. This method is used internally to determine the type of service for
+     * further processing.
+     *
+     * @param serviceOption The service options to check for PLP type.
+     * @return true if the service option is of PLP type; false otherwise.
+     * @throws PortalException If there is an issue with the portal's configuration or
+     *             state.
+     * @throws SystemException If there is a system-level error encountered while
+     *             performing the check.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean CheckForPLPServiceType(ServiceOptions serviceOption) throws PortalException, SystemException
     {
         Services service = ServicesLocalServiceUtil.getServices((long) serviceOption.getServiceIndex());
@@ -1606,13 +1962,20 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.product.ase.service.ServicesTransactionsLocalService#purchaseService(
-     * com.alepo.product.ase.model.Subscriber, com.alepo.product.ase.model.ServiceOptions,
-     * java.util.Map)
+    /**
+     * Executes the purchase of a service for a given subscriber. This method handles the
+     * entire process of service acquisition including validation of subscriber details,
+     * application of service options, and updating the system with the transaction data.
+     *
+     * @param subscriber The subscriber who is purchasing the service.
+     * @param subscriberDetail Detailed information about the subscriber.
+     * @param serviceOption The service options to apply to the purchase.
+     * @param inputDataParam Additional input parameters required for processing the
+     *            service purchase.
+     * @return A ServicesTransactions object representing the completed transaction.
+     * @throws Exception If there is a failure during the service purchase process.
+     *
+     * @AIGeneratedComment.
      */
     public ServicesTransactions purchaseService(Subscriber subscriber, SubscriberDetail subscriberDetail, ServiceOptions serviceOption,
             Map<String, String> inputDataParam) throws Exception
@@ -1623,11 +1986,20 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Checks and releases the inventory associated with the service transaction object.
-     * 
-     * @param serviceTransaction the service transaction
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Verifies and releases any inventories associated with a given service transaction.
+     * This method is part of the cleanup process where resources are freed once a service
+     * transaction is completed or cancelled.
+     *
+     * @param serviceTransaction The service transaction whose associated inventories need
+     *            to be released.
+     * @throws PortalException If there is a portal-level issue during the inventory
+     *             release.
+     * @throws SystemException If there is a system-level issue during the inventory
+     *             release.
+     * @throws AlepoRollBackException If there is an error that requires reversing the
+     *             inventory release.
+     *
+     * @AIGeneratedComment.
      */
     public void checkAndReleaseInventories(ServicesTransactions serviceTransaction) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -1657,6 +2029,23 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Releases an inventory item associated with a subscriber back into the available
+     * inventory pool. This method is typically called when a service transaction is
+     * cancelled or a service option is no longer needed by the subscriber.
+     *
+     * @param inventoryItem The inventory item to be released.
+     * @param subscriberIndex The unique identifier for the subscriber associated with the
+     *            inventory item.
+     * @throws SystemException If there is a system-level error during the release
+     *             process.
+     * @throws PortalException If there is a portal-level error during the release
+     *             process.
+     * @throws AlepoRollBackException If there is an error that necessitates a rollback of
+     *             the transaction.
+     *
+     * @AIGeneratedComment.
+     */
     private void releaseInventory(String inventoryItem, Long subscriberIndex) throws SystemException, PortalException, AlepoRollBackException
     {
         InventoryRepository inventoryRepositoryTemp = InventoryRepositoryLocalServiceUtil.getInventoryRepository(inventoryItem);
@@ -1692,11 +2081,16 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.ServicesTransactionsLocalService#
-     * getServiceTransactionFromDB(com.alepo.product.ase.model.ServicesTransactions)
+    /**
+     * Retrieves a service transaction record from the database based on the provided
+     * ServicesTransactions object. This method is used for fetching the persisted state
+     * of a service transaction, often for verification or update purposes.
+     *
+     * @param servicesTransactionsObj The ServicesTransactions object containing the
+     *            identifiers used to locate the transaction in the database.
+     * @return The retrieved ServicesTransactions record from the database.
+     *
+     * @AIGeneratedComment.
      */
     public ServicesTransactions getServiceTransactionFromDB(ServicesTransactions servicesTransactionsObj)
             throws SystemException, NoSuchServicesTransactionsException, NoSuchServiceOptionsException, PortalException
@@ -1737,14 +2131,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the service transaction of a subscriber based on subscriber index, service
-     * index and service option index.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param serviceIndex the service index
-     * @param serviceOptionIndex the service option index
-     * @return the service transactions
-     * @throws SystemException the system exception
+     * Retrieves a list of service transactions for a specific subscriber, service, and
+     * service option combination. This method is commonly used to audit or manage a
+     * subscriber's service transactions.
+     *
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @param serviceIndex The index representing the service.
+     * @param serviceOptionIndex The index representing the service option.
+     * @return A list of matching service transactions.
+     * @throws SystemException If there is a system-level exception encountered while
+     *             processing.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> getServiceTransactions(long subscriberIndex, int serviceIndex, int serviceOptionIndex) throws SystemException
     {
@@ -1752,6 +2150,19 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Checks if the specified subscriber currently has the given service option. This
+     * method is used to verify whether a service option is already associated with a
+     * subscriber, typically before attempting to add or renew the service option.
+     *
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @param serviceOption The service option to check against the subscriber's services.
+     * @return True if the subscriber has the service option, false otherwise.
+     * @throws SystemException If there is a system-level exception encountered while
+     *             processing.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean isSubscriberHaveThisServiceOption(long subscriberIndex, ServiceOptions serviceOption) throws SystemException
     {
         List<ServicesTransactions> serviceTransactions = getServiceTransactions(subscriberIndex, serviceOption.getServiceIndex(),
@@ -1769,16 +2180,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the list of services that belongs to a specific product and subscriber and
-     * that are not in cancelled state. It also filters the list of service transactions
-     * which belongs to a specific service option.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param productIndex the product index
-     * @param serviceOptions the service options
-     * @return the service to cancel
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Identifies service transactions for cancellation based on the provided subscriber
+     * index, product index, and service options. This method filters the transactions
+     * that match the given criteria and prepares them for cancellation.
+     *
+     * @param subscriberIndex The unique identifier of the subscriber.
+     * @param productIndex The unique identifier of the product.
+     * @param serviceOptions A list of service options that may be associated with the
+     *            transactions to cancel.
+     * @return A list of service transactions that are eligible for cancellation.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> getServiceToCancel(long subscriberIndex, long productIndex, List<ServiceOptions> serviceOptions)
             throws PortalException, SystemException
@@ -1802,13 +2214,19 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Cancels the service and retrieves the list of services for a subscriber.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param productIndex the product index
-     * @return the services to cancel
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Fetches a list of service transactions that are candidates for cancellation for a
+     * specific subscriber and product. This method is typically used to identify services
+     * that a subscriber no longer wishes to maintain or that are no longer valid.
+     *
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @param productIndex The unique identifier for the product.
+     * @return A list of service transactions that can be cancelled.
+     * @throws PortalException If there is a portal-level exception encountered while
+     *             processing.
+     * @throws SystemException If there is a system-level exception encountered while
+     *             processing.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> getServicesToCancel(long subscriberIndex, long productIndex) throws PortalException, SystemException
     {
@@ -1819,14 +2237,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Allows the subscriber to purchase a service from the available services.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param productIndex the product index
-     * @param serviceOptions the service options
-     * @return the service to purchase
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Obtains a list of service options that a subscriber can purchase for a given
+     * product. This method determines which service options are available for purchase by
+     * comparing the provided options with the subscriber's existing services.
+     *
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @param productIndex The unique identifier for the product.
+     * @param serviceOptions A list of potential service options to be considered for
+     *            purchase.
+     * @return A list of service options that the subscriber can purchase.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServiceOptions> getServiceToPurchase(long subscriberIndex, long productIndex, List<ServiceOptions> serviceOptions)
             throws PortalException, SystemException
@@ -1850,12 +2271,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.product.ase.service.ServicesTransactionsLocalService#getServiceToRenew
-     * (long, long, java.util.List)
+    /**
+     * Retrieves a list of service options available for renewal for a given subscriber
+     * and product. This method filters through all service options and identifies which
+     * ones are eligible for renewal based on the subscriber's current subscriptions.
+     *
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @param productIndex The unique identifier for the product.
+     * @param serviceOptions A list of potential service options to be considered for
+     *            renewal.
+     * @return A list of service options that are eligible for renewal.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServiceOptions> getServiceToRenew(long subscriberIndex, long productIndex, List<ServiceOptions> serviceOptions)
             throws PortalException, SystemException
@@ -1880,15 +2307,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the renewed service transaction object.
-     * 
-     * @param serviceTransaction the service transaction
-     * @param serviceOption the service option
-     * @param subscriber the subscriber
-     * @return the services transactions
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Renews an existing service transaction for a subscriber using the specified service
+     * options. This method updates the service transaction to reflect the new state after
+     * renewal. It is typically called when a subscription service period has ended, and
+     * the subscriber wishes to continue the service.
+     *
+     * @param serviceTransaction The current service transaction that needs to be renewed.
+     * @param serviceOption The service options to apply to the renewal transaction.
+     * @param subscriber The subscriber who owns the service transaction.
+     * @return The updated service transaction post renewal.
+     *
+     * @AIGeneratedComment.
      */
     public ServicesTransactions renewServiceTransaction(ServicesTransactions serviceTransaction, ServiceOptions serviceOption, Subscriber subscriber)
             throws SystemException, PortalException, AlepoRollBackException
@@ -1917,11 +2346,14 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Service end date the time stamp in all operation should be set in consistent
-     * format. Service end date Time is truncate i.e. time will be set as 00:00:00
-     * 
-     * @param serviceTransaction
-     * @return
+     * Set the end date of a service transaction and truncate the time to the start of the
+     * day. This private method is used internally to standardize the end time of service
+     * transactions to simplify calculations and comparisons.
+     *
+     * @param serviceTransaction The service transaction whose end date is to be set.
+     * @return The service transaction with the modified end date.
+     *
+     * @AIGeneratedComment.
      */
     private ServicesTransactions setEndDateWithTimeTruncate(ServicesTransactions serviceTransaction)
     {
@@ -1938,16 +2370,26 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Adjusts the validity of a service.
-     * 
-     * @param subscriber the subscriber
-     * @param transactionType the transaction type
-     * @param durationOption the duration option
-     * @param duration the duration
-     * @return the list
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Adjust the validity period of services based on various parameters such as service
+     * identifier, transaction type, and duration. This method is used to modify the
+     * validity of service transactions, which can be useful in scenarios like promotional
+     * offers or penalties.
+     *
+     * @param serviceIdentifierName The name of the service identifier to match.
+     * @param serviceIdentifierValue The value of the service identifier to match.
+     * @param transactionType The type of transaction to filter by.
+     * @param durationOption The option indicating how to apply the duration change.
+     * @param duration The duration to apply to the service's validity.
+     * @param maxValidity The maximum allowed validity to enforce.
+     * @return A list of transaction IDs that have been adjusted.
+     * @throws PortalException If the adjustment process encounters any portal-specific
+     *             issues.
+     * @throws SystemException If there is a system-level failure during the adjustment
+     *             process.
+     * @throws AlepoRollBackException If there is an issue that requires rolling back the
+     *             transaction.
+     *
+     * @AIGeneratedComment.
      */
     public List<Long> adjustServiceValidity(String serviceIdentifierName, String serviceIdentifierValue, String transactionType,
             String durationOption, String duration, String maxValidity) throws PortalException, SystemException, AlepoRollBackException
@@ -1998,10 +2440,16 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * @param serviceIdentifierName
-     * @param serviceIdentifierValue
-     * @return List of all service transaction with the given identifier
-     * @throws SystemException
+     * Retrieve all service transactions that match a given service identifier name and
+     * value, for the purpose of extending their validity. This private method is used
+     * internally to fetch multiple transaction records that need their validity periods
+     * extended.
+     *
+     * @param serviceIdentifierName The name of the service identifier to match.
+     * @param serviceIdentifierValue The value of the service identifier to match.
+     * @return A list of ServicesTransactions objects that match the criteria.
+     *
+     * @AIGeneratedComment.
      */
     private List<ServicesTransactions> fetchAllTxnForExtendValidity(String serviceIdentifierName, String serviceIdentifierValue)
             throws SystemException
@@ -2022,24 +2470,25 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * @param serviceIdentifierName
-     * @param serviceIdentifierValue
-     * @return
-     * @throws SystemException
+     * Retrieve a service transaction that matches a given service identifier name and
+     * value, for the purpose of extending its validity. This private method is used
+     * internally to fetch a specific transaction record that needs its validity period
+     * extended.
+     *
+     * @param serviceIdentifierName The name of the service identifier to match.
+     * @param serviceIdentifierValue The value of the service identifier to match.
+     * @return The matching ServicesTransactions object, or null if no match is found.
+     * @throws SystemException If there is a system-level failure during the retrieval
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     private ServicesTransactions fetchTxnForExtendValidity(String serviceIdentifierName, String serviceIdentifierValue) throws SystemException
     {
         // Following method changed for getting all services
         List<ServicesTransactions> serviceTransactionsActiveAndExpire = fetchServiceTrasnactionUsingServiceIdentifier(serviceIdentifierName,
                 serviceIdentifierValue);
-        /**
-         * Getting service with max validity
-         */
         Comparator<ServicesTransactions> dateComparator = Comparator.comparing(ServicesTransactions::getEndDate);
-        /*
-         * fetch txn with max enddate based on driveAccountValidity true
-         *
-         */
         ServicesTransactions srTxn = null;
         try
         {
@@ -2069,15 +2518,21 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the maximum service end date.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param productIndex the product index
-     * @param serviceIndexes the service indexes
-     * @return the max service date
-     * @throws SystemException the system exception
-     * @throws ParseException the parse exception
-     * @throws java.text.ParseException
+     * Calculate the latest date until which services are valid for a given subscriber and
+     * product, considering a list of service indexes. This method is typically used to
+     * determine the end date of a service bundle or package for a subscriber.
+     *
+     * @param subscriberIndex The index of the subscriber in question.
+     * @param productIndex The index of the product associated with the subscriber.
+     * @param serviceIndexes A list of indexes representing the services for which the
+     *            maximum date is to be calculated.
+     * @return The latest valid date for the services.
+     * @throws SystemException If there is a system-level failure during the calculation
+     *             process.
+     * @throws ParseException If there is an error parsing the date during the
+     *             calculation.
+     *
+     * @AIGeneratedComment.
      */
     public Date getMaxServiceDate(long subscriberIndex, long productIndex, List<Long> serviceIndexes) throws SystemException, ParseException
     {
@@ -2095,11 +2550,21 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.ServicesTransactionsLocalService#
-     * unSuspendSubscriberServices(com.alepo.product.ase.model.Subscriber)
+    /**
+     * Re-activate all services for a given subscriber. This method is used to remove the
+     * suspension from all services of a subscriber, typically after the subscriber has
+     * addressed the reasons for the original suspension, such as settling an overdue
+     * bill.
+     *
+     * @param subscriber The subscriber whose service suspensions are to be lifted.
+     * @throws PortalException If the unsuspension process encounters any portal-specific
+     *             issues.
+     * @throws SystemException If there is a system-level failure during the unsuspension
+     *             process.
+     * @throws AlepoRollBackException If there is an issue that requires rolling back the
+     *             transaction.
+     *
+     * @AIGeneratedComment.
      */
     public void unSuspendSubscriberServices(Subscriber subscriber) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -2112,11 +2577,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.ServicesTransactionsLocalService#
-     * unSuspendSubscriberServices(com.alepo.product.ase.model.Subscriber)
+    /**
+     * Lift the suspension on specific services for a subscriber based on a dunning
+     * action. This method reverses the suspension applied by the
+     * suspendSubscriberActionServices method, typically after the subscriber has taken
+     * corrective action.
+     *
+     * @param subscriber The subscriber whose service suspensions are to be lifted.
+     * @param dunningAction The dunning action associated with the services to be
+     *            unsuspended.
+     *
+     * @AIGeneratedComment.
      */
     public void unSuspendSubscriberActionServices(Subscriber subscriber, String dunningAction)
             throws PortalException, SystemException, AlepoRollBackException
@@ -2150,9 +2621,20 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * UnSuspend Individual Services.
-     * 
-     * @param serviceTransaction
+     * Re-activate a previously suspended service transaction. This method is used to lift
+     * the suspension on a service, allowing the subscriber to use it again. It is
+     * typically called after a subscriber has resolved the issues that led to the
+     * suspension.
+     *
+     * @param serviceTransaction The service transaction that is to be unsuspended.
+     * @throws PortalException If the unsuspension process encounters any portal-specific
+     *             issues.
+     * @throws SystemException If there is a system-level failure during the unsuspension
+     *             process.
+     * @throws AlepoRollBackException If there is an issue that requires rolling back the
+     *             transaction.
+     *
+     * @AIGeneratedComment.
      */
     public void unSuspendService(ServicesTransactions serviceTransaction) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -2171,11 +2653,19 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.ServicesTransactionsLocalService#
-     * suspendSubscriberService (com.alepo.product.ase.model.Subscriber)
+    /**
+     * Suspend all services for a given subscriber as of a specified date. This method is
+     * used to temporarily disable access to all services for a subscriber, typically in
+     * the case of overdue payments or other compliance issues.
+     *
+     * @param subscriber The subscriber whose services are to be suspended.
+     * @param suspendDate The date when the suspension should take effect.
+     * @throws PortalException If the suspension process encounters any portal-specific
+     *             issues.
+     * @throws SystemException If there is a system-level failure during the suspension
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public void suspendSubscriberServices(Subscriber subscriber, Date suspendDate) throws PortalException, SystemException
     {
@@ -2188,11 +2678,24 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.ServicesTransactionsLocalService#
-     * suspendSubscriberService (com.alepo.product.ase.model.Subscriber)
+    /**
+     * Suspend specific services and service options for a subscriber based on a dunning
+     * action. This method allows for targeted suspension of services by specifying names
+     * and options of the services to be suspended. It is typically used in response to
+     * non-compliance with billing or service policies.
+     *
+     * @param subscriber The subscriber whose services are to be suspended.
+     * @param dunningAction The dunning action that triggered the suspension.
+     * @param suspendDate The date when the suspension should take effect.
+     * @param serviceName A StringJoiner containing the names of the services to suspend.
+     * @param serviceOptionName A StringJoiner containing the names of the service options
+     *            to suspend.
+     * @throws PortalException If the suspension process encounters any portal-specific
+     *             issues.
+     * @throws SystemException If there is a system-level failure during the suspension
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public void suspendSubscriberActionServices(Subscriber subscriber, String dunningAction, Date suspendDate, StringJoiner serviceName,
             StringJoiner serviceOptionName) throws PortalException, SystemException
@@ -2230,9 +2733,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Suspend individual services
-     * 
-     * @param serviceTransaction
+     * Suspends a service transaction as of the specified suspend date. This method
+     * updates the transaction's status to suspended and records the date of suspension,
+     * which can be used for billing or service resumption purposes.
+     *
+     * @param serviceTransaction The service transaction to suspend.
+     * @param suspendDate The date on which the service is to be suspended.
+     * @throws PortalException if there are issues with the portal's operations during
+     *             suspension.
+     * @throws SystemException if there is a system-level error preventing the suspension.
+     *
+     * @AIGeneratedComment.
      */
     public void suspendService(ServicesTransactions serviceTransaction, Date suspendDate) throws PortalException, SystemException
     {
@@ -2243,11 +2754,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.ServicesTransactionsLocalService#
-     * getServiceTransactions (long)
+    /**
+     * Retrieves a list of service transactions for a particular service index. This
+     * method simplifies the process of obtaining all transactions associated with a
+     * specific service identified by the service index.
+     *
+     * @param serviceIndex The index of the service for which transactions are to be
+     *            retrieved.
+     * @return A list of service transactions associated with the specified service index.
+     * @throws SystemException if there is an issue accessing the transactions.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> getServiceTransactions(long serviceIndex) throws SystemException
     {
@@ -2255,11 +2772,19 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.ServicesTransactionsLocalService#
-     * getServiceTransactions (long, long)
+    /**
+     * Fetches a list of service transactions based on a given service index and service
+     * option index. This method is used to retrieve specific transactions that match the
+     * provided indices, which represent particular service configurations.
+     *
+     * @param serviceIndex The index representing a specific service.
+     * @param serviceOptionIndex The index representing a specific option within the
+     *            service.
+     * @return A list of service transactions that match the given indices.
+     * @throws SystemException if there is an issue retrieving the transactions from the
+     *             system.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> getServiceTransactions(long serviceIndex, long serviceOptionIndex) throws SystemException
     {
@@ -2267,12 +2792,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.ServicesTransactionsLocalService#
-     * getServiceIndexForSelectInv(java.lang.String,
-     * com.alepo.product.ase.model.ServicesTransactions)
+    /**
+     * Determines the service index for a selected inventory item in relation to a
+     * subscriber's transaction. This method is used to map an inventory item to a service
+     * index that is relevant to a particular service transaction.
+     *
+     * @param inventoryItem The inventory item to find the service index for.
+     * @param subscriberTransaction The subscriber's service transaction that is
+     *            associated with the inventory item.
+     * @return The service index that corresponds to the selected inventory item, or null
+     *         if not found.
+     *
+     * @AIGeneratedComment.
      */
     public Integer getServiceIndexForSelectInv(String inventoryItem, ServicesTransactions subscriberTransaction)
     {
@@ -2299,12 +2830,15 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.product.ase.service.ServicesTransactionsLocalService#getServiceOptions
-     * (com.alepo.product.ase.model.Subscriber)
+    /**
+     * Obtains a set of service options associated with a given subscriber. This method is
+     * used to identify all the possible service options a subscriber is entitled to or is
+     * currently using.
+     *
+     * @param users The subscriber whose service options are to be retrieved.
+     * @return A set of strings representing the service options of the subscriber.
+     *
+     * @AIGeneratedComment.
      */
     public Set<String> getServiceOptions(Subscriber users)
     {
@@ -2327,6 +2861,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Retrieves a map of service transactions that are ready for provisioning based on
+     * the current transaction. This method filters and organizes transactions that need
+     * to be provisioned next based on business logic.
+     *
+     * @param currentTransaction The current service transaction used as a basis for
+     *            determining which transactions are ready for provisioning.
+     * @return A map of service transactions keyed by a unique identifier, ready for
+     *         provisioning.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, ServicesTransactions> getTransactionsForProvisioning(ServicesTransactions currentTransaction)
             throws PortalException, SystemException
     {
@@ -2345,6 +2891,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Creates a map of service transactions grouped by different source options from the
+     * provided list. This method is typically used to organize transactions for further
+     * processing or analysis.
+     *
+     * @param serviceTransactionsList The list of service transactions to be grouped.
+     * @return A map with the source option as a key and the corresponding service
+     *         transaction as the value.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, ServicesTransactions> getServiceTxnOfDifferentsrcOptns(List<ServicesTransactions> serviceTransactionsList)
     {
         Map<String, ServicesTransactions> txnMap = new HashMap<>();
@@ -2367,6 +2924,19 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Retrieves a list of service transactions that have the same identifier as the
+     * current transaction but are not in the specified states. This method is useful for
+     * identifying related transactions that are in different stages of processing.
+     *
+     * @param currentTransaction The current service transaction to use as a reference for
+     *            the identifier.
+     * @param states A string representing the states that the retrieved transactions
+     *            should not be in.
+     * @return A list of service transactions matching the criteria.
+     *
+     * @AIGeneratedComment.
+     */
     public List<ServicesTransactions> getTransactionsWithIdentifierAndNotEqualStates(ServicesTransactions currentTransaction, String states)
             throws PortalException, SystemException
     {
@@ -2384,12 +2954,16 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.ServicesTransactionsLocalService#
-     * validateIfServiceEligibleToCancel(com.alepo.product.ase.model.
-     * ServicesTransactions, java.util.Date)
+    /**
+     * Checks if a service transaction is eligible for cancellation as of the provided
+     * current date. This method may involve checking the service's status, duration, and
+     * other conditions that affect its eligibility for cancellation.
+     *
+     * @param servicesTransactions The service transactions to evaluate for cancellation
+     *            eligibility.
+     * @param currentDate The date against which the eligibility is to be checked.
+     *
+     * @AIGeneratedComment.
      */
     public void validateIfServiceEligibleToCancel(ServicesTransactions servicesTransactions, Date currentDate)
             throws AlepoRollBackException, PortalException, SystemException
@@ -2401,12 +2975,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Validates the service option and allows to cancel a service.
-     * 
-     * @param serviceOptions the service options
-     * @param startDate the start date
-     * @param currentDate the current date
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Validates whether a service can be cancelled based on its options, start date, and
+     * the current date. This method checks if the service is within the allowed time
+     * frame for cancellation and throws an exception if the cancellation is not
+     * permitted.
+     *
+     * @param serviceOptions The service options that contain cancellation policies.
+     * @param startDate The start date of the service.
+     * @param currentDate The current date to compare against the start date.
+     * @throws AlepoRollBackException if the service is not allowed to be cancelled based
+     *             on the conditions.
+     *
+     * @AIGeneratedComment.
      */
     private void validateIfAllowedToCancel(ServiceOptions serviceOptions, Date startDate, Date currentDate) throws AlepoRollBackException
     {
@@ -2428,10 +3008,16 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Validates the service option and restricts to cancel a compulsory service.
-     * 
-     * @param serviceOptions the service options
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Validates whether the provided service options correspond to a compulsory service.
+     * This method is critical for ensuring that mandatory services are not inadvertently
+     * removed or modified, which could lead to a breach of service contracts or
+     * regulatory requirements.
+     *
+     * @param serviceOptions The service options to be validated for compulsory status.
+     * @throws AlepoRollBackException If the service options are not valid and a rollback
+     *             is required.
+     *
+     * @AIGeneratedComment.
      */
     private void validateIfCompulsoryService(ServiceOptions serviceOptions) throws AlepoRollBackException
     {
@@ -2444,12 +3030,19 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Sets the service transaction to expire state and bar the services.
-     * 
-     * @param serviceTransaction the service transaction
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Marks a service transaction as expired, effectively ending the service's active
+     * status. This method is used to manage the lifecycle of services, ensuring that
+     * services that have reached their end-of-life or are no longer valid are properly
+     * transitioned to an expired state.
+     *
+     * @param serviceTransactionObj The ServicesTransactions object representing the
+     *            service to be expired.
+     * @throws SystemException If there is an issue accessing the system's data.
+     * @throws PortalException If there is a portal-related exception.
+     * @throws AlepoRollBackException If there is an exception that necessitates a
+     *             rollback of the transaction.
+     *
+     * @AIGeneratedComment.
      */
     public void expireService(ServicesTransactions serviceTransactionObj) throws SystemException, PortalException, AlepoRollBackException
     {
@@ -2467,13 +3060,19 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the list of active services of a subscriber.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param planIndex the plan index
-     * @return the subscriber non cancel services
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Retrieves a list of service transactions for services that have not been cancelled
+     * for a subscriber. This method is important for understanding the active service
+     * portfolio of a subscriber and ensuring that only active services are considered for
+     * billing and service delivery.
+     *
+     * @param subscriberIndex The index of the subscriber to retrieve non-cancelled
+     *            services for.
+     * @param planIndex The index of the plan to filter the non-cancelled services.
+     * @return A list of ServicesTransactions for non-cancelled services.
+     * @throws PortalException If there is a portal-related exception.
+     * @throws SystemException If there is an issue accessing the system's data.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> getSubscriberNonCancelServices(long subscriberIndex, long planIndex) throws PortalException, SystemException
     {
@@ -2482,13 +3081,19 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the list of suspended services of a subscriber.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param planIndex the plan index
-     * @return the subscriber suspended services
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Retrieves a list of service transactions for services that are currently suspended
+     * for a subscriber. This method is vital for managing subscriber services that may be
+     * temporarily inactive due to various reasons, such as non-payment or service
+     * migration.
+     *
+     * @param subscriberIndex The index of the subscriber to retrieve suspended services
+     *            for.
+     * @param planIndex The index of the plan to filter the suspended services.
+     * @return A list of ServicesTransactions for suspended services.
+     * @throws PortalException If there is a portal-related exception.
+     * @throws SystemException If there is an issue accessing the system's data.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> getSubscriberSuspendedServices(long subscriberIndex, long planIndex) throws PortalException, SystemException
     {
@@ -2497,13 +3102,19 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the list of cancelled services of a subscriber.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param planIndex the plan index
-     * @return the subscriber cancel services
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Retrieves a list of service transactions representing services that have been
+     * cancelled for a given subscriber. This method is used to audit and manage service
+     * cancellations, ensuring that subscribers are not billed for services they have
+     * elected to discontinue.
+     *
+     * @param subscriberIndex The index of the subscriber to retrieve cancelled services
+     *            for.
+     * @param planIndex The index of the plan to filter the cancelled services.
+     * @return A list of ServicesTransactions corresponding to cancelled services.
+     * @throws PortalException If there is a portal-related exception.
+     * @throws SystemException If there is an issue accessing the system's data.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> getSubscriberCancelServices(long subscriberIndex, long planIndex) throws PortalException, SystemException
     {
@@ -2511,12 +3122,19 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.ServicesTransactionsLocalService#
-     * isSubscriberHaveThisService(com.alepo.product.ase.model.Subscriber, int, int,
-     * java.util.Date)
+    /**
+     * Checks whether a subscriber has a specific service with a particular service
+     * option. This method is useful for validating a subscriber's service enrollment and
+     * eligibility for certain operations or promotions based on their service portfolio.
+     *
+     * @param subscriber The subscriber to check for service enrollment.
+     * @param serviceIndex The index of the service to check against.
+     * @param serviceOptionIndex The index of the service option to check against.
+     * @param dateStamp The date stamp to consider for the service enrollment check.
+     * @return true if the subscriber has the service and service option; false otherwise.
+     * @throws SystemException If there is an issue accessing the system's data.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public boolean isSubscriberHaveThisService(Subscriber subscriber, int serviceIndex, int serviceOptionIndex, Date dateStamp) throws SystemException
@@ -2539,6 +3157,25 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Retrieves transactions for a subscriber that have the same service but different
+     * service options. This method is used to identify transactions within the same
+     * service category but with variations in the options they include, which may affect
+     * billing or service delivery.
+     *
+     * @param subscriber The subscriber for whom the transactions are to be retrieved.
+     * @param serviceIndex The index of the service to match transactions against.
+     * @param serviceOptionIndex The index of the service option to differentiate
+     *            transactions.
+     * @param dateStamp The date stamp to filter transactions that occurred on or after
+     *            this date.
+     * @param subscriptionIdentifierIndex The index of the subscription identifier to
+     *            narrow down the search.
+     * @return A list of ServicesTransactions that meet the criteria.
+     * @throws SystemException If there is an issue accessing the system's data.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<ServicesTransactions> getTransactionWithSameServiceAndDifferentServiceOption(Subscriber subscriber, int serviceIndex,
             int serviceOptionIndex, Date dateStamp, long subscriptionIdentifierIndex) throws SystemException
@@ -2556,6 +3193,15 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Obtains a set of allowed service identifier names that can be used to filter
+     * service transactions. This method provides a way to retrieve all valid identifiers
+     * which can be used in various transaction-related operations and validations.
+     *
+     * @return A Set of strings containing the names of allowed service identifiers.
+     *
+     * @AIGeneratedComment.
+     */
     public Set<String> getAllowedServiceIdentifiers()
     {
         return ServiceParametersLocalServiceUtil.getSubscriptionIdentifierParameterNameSet();
@@ -2563,13 +3209,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * @param serviceIdentifierName
-     * @param serviceIdentifierValue
-     * @return
-     * @throws SystemException
-     * 
-     *             This method is used to fetch 'Active / Expired / Partial Suspended /
-     *             Suspended' services.
+     * Fetches a list of service transactions based on a specific service identifier name
+     * and value. This method is typically used for targeted retrieval of transaction
+     * records associated with a particular service attribute, such as a subscription ID
+     * or user identifier.
+     *
+     * @param serviceIdentifierName The name of the service identifier to filter
+     *            transactions.
+     * @param serviceIdentifierValue The corresponding value of the service identifier for
+     *            filtering.
+     * @return A list of ServicesTransactions filtered by the given service identifier.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> fetchServiceTrasnactionUsingServiceIdentifier(String serviceIdentifierName, String serviceIdentifierValue)
             throws SystemException
@@ -2587,10 +3238,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * @param serviceIdentifierName
-     * @param serviceIdentifierValue
-     * @return
-     * @throws SystemException
+     * Retrieves a list of all service transactions that match the given service
+     * identifier name and value. This method is useful for obtaining a comprehensive list
+     * of transactions across all services that share a common identifier, such as a
+     * customer ID or account number.
+     *
+     * @param serviceIdentifierName The name of the service identifier to match against.
+     * @param serviceIdentifierValue The value of the service identifier to match against.
+     * @return A list of ServicesTransactions that match the specified service identifier
+     *         criteria.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> fetchAllServiceTrasnactionUsingServiceIdentifier(String serviceIdentifierName, String serviceIdentifierValue)
             throws SystemException
@@ -2609,6 +3267,21 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Fetches service transactions that are compulsory based on a specific service
+     * identifier. This method is used to enforce mandatory services by identifying them
+     * through unique service identifiers.
+     *
+     * @param serviceIdentifierName The name of the service identifier to use for fetching
+     *            transactions.
+     * @param serviceIdentifierValue The value of the service identifier to match against
+     *            service transactions.
+     * @return A list of compulsory ServicesTransactions that match the given identifier
+     *         name and value.
+     * @throws SystemException If a system error occurs during the fetch process.
+     *
+     * @AIGeneratedComment.
+     */
     public List<ServicesTransactions> fetchCompulsoryServiceTrasnactionUsingServiceIdentifier(String serviceIdentifierName,
             String serviceIdentifierValue) throws SystemException
     {
@@ -2635,6 +3308,19 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Retrieves a map of service identifiers for a given subscriber. This method is used
+     * to obtain service-related identifiers that are unique to the subscriber, which may
+     * be required for processing.
+     *
+     * @param subscriber The subscriber whose service identifiers are to be retrieved.
+     * @return A map where keys are identifier names and values are the corresponding
+     *         identifier values for the subscriber.
+     * @throws PortalException If an issue occurs within the portal framework.
+     * @throws SystemException If a system error occurs during retrieval.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, String> getServiceIdentifiers(Subscriber subscriber) throws PortalException, SystemException
     {
         Map<String, String> serviceIdentifiers = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
@@ -2661,7 +3347,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * The method validate if the PLP
+     * Validates the provisioning of a service based on predefined loyalty program
+     * parameters. This method checks the eligibility of the subscriber for a particular
+     * service option according to the input parameters.
+     *
+     * @param subscriber The subscriber whose service is being validated.
+     * @param serviceOption The service option to be validated against the subscriber's
+     *            eligibility.
+     * @param inputParameters A map containing key-value pairs of parameters required for
+     *            validation.
+     *
+     * @AIGeneratedComment.
      */
     public void validatePLPService(Subscriber subscriber, ServiceOptions serviceOption, Map<String, String> inputParameters)
             throws PortalException, SystemException, AlepoRollBackException
@@ -2685,6 +3381,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Retrieves a specific service transaction for a subscriber based on the subscriber
+     * index and service index. This method is used to fetch a particular service
+     * transaction in scenarios where the exact service is known.
+     *
+     * @param subscriberIndex The index of the subscriber whose service transaction is to
+     *            be retrieved.
+     * @param serviceIndex The index of the service associated with the transaction.
+     * @return The ServicesTransactions object corresponding to the specified indices.
+     *
+     * @AIGeneratedComment.
+     */
     public ServicesTransactions getServiceTransactionsBySubscriberAndService(long subscriberIndex, int serviceIndex)
             throws SystemException, NoSuchServicesTransactionsException
     {
@@ -2692,81 +3400,175 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    public void processServiceDepositAmount(ServicesTransactions serviceTransaction, ServiceOptions serviceOptions, float waiverAmount,
+    /**
+     * Processes the deposit amount for a service transaction, applying any deposit
+     * waivers. Throws exceptions if the processing fails due to system issues or rollback
+     * conditions.
+     *
+     * @param serviceTransaction The service transaction for which the deposit amount is
+     *            to be processed.
+     * @param serviceOptions The service options that may influence the deposit
+     *            processing.
+     * @param depositWaiverAmount The amount of deposit to be waived, if applicable.
+     * @param contractIndex The index of the contract under which the service transaction
+     *            falls.
+     * @throws SystemException If a system error occurs during processing.
+     * @throws AlepoRollBackException If conditions require the transaction to be rolled
+     *             back.
+     *
+     * @AIGeneratedComment.
+     */
+    public void processServiceDepositAmount(ServicesTransactions serviceTransaction, ServiceOptions serviceOptions, String depositWaiverAmount,
             long contractIndex) throws SystemException, AlepoRollBackException
     {
-        float depositFee = 0f;
-        // If no contract attached with Plan then fetch the deposit which is assigned in
-        // service option
-        if (contractIndex == 0)
+        try
         {
-            ServiceOptionsFees serviceOptionDepositFee = ServiceOptionsFeesLocalServiceUtil
-                    .findByServiceOptionAndFeeTypeGLCode(serviceOptions.getServiceOptionIndex(), FeesTypeGLCodeConstant.DEPOSIT_FEE);
-            if (serviceOptionDepositFee != null)
+            // Check if deposit waiver amount is empty or blank
+            if (StringUtils.isEmpty(depositWaiverAmount) || StringUtils.isBlank(depositWaiverAmount))
             {
-                logger.debug("Process Service Deposit Amount :" + serviceOptionDepositFee.getFeeAmount());
-                logger.debug("Process Service Waiver Deposit Amount :" + waiverAmount);
-                depositFee = new Double(serviceOptionDepositFee.getFeeAmount()).floatValue();
+                logger.debug("Deposit waiver amount is empty or blank.");
+                return;
             }
-        }
-        else
-        {
-            ServiceOptionContractFees contractDepositFee = ServiceOptionContractFeesLocalServiceUtil
-                    .findByContractSpecificFee(serviceOptions.getServiceOptionIndex(), FeesTypeGLCodeConstant.DEPOSIT_FEE, contractIndex);
-            if (contractDepositFee != null)
+            JSONArray depositWaiverFeeArray = new JSONArray(depositWaiverAmount);
+            logger.info("Processing deposit waiver amount: " + depositWaiverFeeArray.toString());
+            // Iterate through each waiver fee in the array
+            for (int waiverFeeIndex = 0; waiverFeeIndex < depositWaiverFeeArray.length(); waiverFeeIndex++)
             {
-                logger.debug("Process Service contract Deposit Amount :" + contractDepositFee.getFeeAmount());
-                logger.debug("Process Service contract Waiver Deposit Amount :" + waiverAmount);
-                depositFee = new Double(contractDepositFee.getFeeAmount()).floatValue();
+                JSONObject waiverFee = depositWaiverFeeArray.getJSONObject(waiverFeeIndex);
+                float depositFee = 0f;
+                float waiverAmount = GetterUtil.getFloat(currencyFormat.format(waiverFee.getDouble("feeAmount")));
+                if (contractIndex == 0)
+                {
+                    // Fetch the deposit fees mentioned in the service option
+                    ServiceOptionsFees serviceOptionDepositFee = ServiceOptionsFeesLocalServiceUtil
+                            .findByServiceOptionAndFeeType(serviceOptions.getServiceOptionIndex(), waiverFee.getLong("feeTypeIndex"));
+                    if (serviceOptionDepositFee != null)
+                    {
+                        logger.debug("Processing Service Deposit Amount: " + serviceOptionDepositFee.getFeeAmount());
+                        logger.debug("Processing Service Waiver Deposit Amount: " + waiverAmount);
+                        depositFee = GetterUtil.getFloat(currencyFormat.format(serviceOptionDepositFee.getFeeAmount()));
+                    }
+                }
+                else
+                {
+                    // Fetch contract-specific deposit fees
+                    ServiceOptionContractFees contractDepositFee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(
+                            serviceOptions.getServiceOptionIndex(),
+                            FeesTypeLocalServiceUtil.getFeesType(waiverFee.getLong("feeTypeIndex")).getGlCode(), contractIndex);
+                    if (contractDepositFee != null)
+                    {
+                        logger.debug("Processing Service contract Deposit Amount: " + contractDepositFee.getFeeAmount());
+                        logger.debug("Processing Service contract Waiver Deposit Amount: " + waiverAmount);
+                        depositFee = GetterUtil.getFloat(currencyFormat.format(contractDepositFee.getFeeAmount()));
+                    }
+                }
+                // Check if waiver fee exceeds the actual deposit fee
+                if (waiverAmount > depositFee)
+                {
+                    logger.error("Fee amount exceeds the actual deposit fee for waiver: " + waiverFee);
+                    throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_DEPOSIT_FEE);
+                }
             }
+            // Set deposit waiver amount in the service transaction
+            serviceTransaction.setDepositWaiverAmount(depositWaiverAmount);
         }
-        if (waiverAmount > depositFee)
+        catch (JSONException | PortalException e)
         {
-            throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_DEPOSIT_FEE);
+            logger.error("Exception occurred during processing waiver for deposit: " + e.getMessage());
         }
-        serviceTransaction.setDeposit(depositFee);
-        serviceTransaction.setDepositWaiverAmount(waiverAmount);
     }
 
 
-    public void processServiceSetupFeeAmount(ServicesTransactions serviceTransaction, ServiceOptions serviceOptions, float setupFeeWaiverAmount,
+    /**
+     * Processes the setup fee for a service transaction, applying any applicable waivers.
+     * Throws exceptions if the processing fails due to system issues or rollback
+     * conditions.
+     *
+     * @param serviceTransaction The service transaction for which the setup fee is to be
+     *            processed.
+     * @param serviceOptions The service options that may influence the setup fee
+     *            processing.
+     * @param setUpFeeWaiverAmount The amount of setup fee to be waived, if applicable.
+     * @param contractIndex The index of the contract under which the service transaction
+     *            falls.
+     * @throws SystemException If a system error occurs during processing.
+     * @throws AlepoRollBackException If conditions require the transaction to be rolled
+     *             back.
+     *
+     * @AIGeneratedComment.
+     */
+    public void processServiceSetupFeeAmount(ServicesTransactions serviceTransaction, ServiceOptions serviceOptions, String setUpFeeWaiverAmount,
             long contractIndex) throws SystemException, AlepoRollBackException
     {
-        float setupFee = 0f;
-        // If no contract attached with Plan then fetch the deposit which is assigned in
-        // service option
-        if (contractIndex == 0)
+        try
         {
-            ServiceOptionsFees serviceOptionSetupFee = ServiceOptionsFeesLocalServiceUtil
-                    .findByServiceOptionAndFeeTypeGLCode(serviceOptions.getServiceOptionIndex(), FeesTypeGLCodeConstant.SERVICE_SETUP_FEE);
-            if (serviceOptionSetupFee != null)
+            // Check if setup fee waiver amount is empty or blank
+            if (StringUtils.isEmpty(setUpFeeWaiverAmount) || StringUtils.isBlank(setUpFeeWaiverAmount))
             {
-                logger.debug("Process Service Setup Fee Amount :" + serviceOptionSetupFee.getFeeAmount());
-                logger.debug("Process Service Waiver Setup Fee Amount :" + setupFeeWaiverAmount);
-                setupFee = new Double(serviceOptionSetupFee.getFeeAmount()).floatValue();
+                logger.debug("SetUp waiver amount is empty or blank.");
+                return;
             }
-        }
-        else
-        {
-            ServiceOptionContractFees contractSetupFee = ServiceOptionContractFeesLocalServiceUtil
-                    .findByContractSpecificFee(serviceOptions.getServiceOptionIndex(), FeesTypeGLCodeConstant.SERVICE_SETUP_FEE, contractIndex);
-            if (contractSetupFee != null)
+            JSONArray setUpWaiverFeeArray = new JSONArray(setUpFeeWaiverAmount);
+            logger.info("Processing setUp waiver amount: " + setUpWaiverFeeArray.toString());
+            // Iterate through each waiver fee in the array
+            for (int waiverFeeIndex = 0; waiverFeeIndex < setUpWaiverFeeArray.length(); waiverFeeIndex++)
             {
-                logger.debug("Process Service contract Deposit Amount :" + contractSetupFee.getFeeAmount());
-                logger.debug("Process Service contract Waiver Deposit Amount :" + setupFeeWaiverAmount);
-                setupFee = new Double(contractSetupFee.getFeeAmount()).floatValue();
+                JSONObject waiverFee = setUpWaiverFeeArray.getJSONObject(waiverFeeIndex);
+                float setupFee = 0f;
+                float waiverAmount = GetterUtil.getFloat(currencyFormat.format(waiverFee.getDouble("feeAmount")));
+                if (contractIndex == 0)
+                {
+                    // Fetch the setup fees mentioned in the service option
+                    ServiceOptionsFees serviceOptionSetupFee = ServiceOptionsFeesLocalServiceUtil
+                            .findByServiceOptionAndFeeType(serviceOptions.getServiceOptionIndex(), waiverFee.getLong("feeTypeIndex"));
+                    if (serviceOptionSetupFee != null)
+                    {
+                        logger.debug("Processing Service Setup Fee Amount :" + serviceOptionSetupFee.getFeeAmount());
+                        logger.debug("Processing Service Waiver Setup Fee Amount :" + waiverAmount);
+                        setupFee = new Double(serviceOptionSetupFee.getFeeAmount()).floatValue();
+                    }
+                }
+                else
+                {
+                    // Fetch contract-specific setup fees
+                    ServiceOptionContractFees contractSetupFee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(
+                            serviceOptions.getServiceOptionIndex(),
+                            FeesTypeLocalServiceUtil.getFeesType(waiverFee.getLong("feeTypeIndex")).getGlCode(), contractIndex);
+                    if (contractSetupFee != null)
+                    {
+                        logger.debug("Processing Service contract Setup Fee Amount :" + contractSetupFee.getFeeAmount());
+                        logger.debug("Processing Service contract Waiver Setup Fee Amount :" + waiverAmount);
+                        setupFee = GetterUtil.getFloat(currencyFormat.format(contractSetupFee.getFeeAmount()));
+                    }
+                }
+                // Check if waiver fee exceeds the actual setup fee
+                if (waiverAmount > setupFee)
+                {
+                    logger.error("Fee amount exceeds the actual setup fee for waiver: " + waiverFee);
+                    throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_SETUP_FEE);
+                }
             }
+            // Set setup fee waiver amount in the service transaction
+            serviceTransaction.setSetupFeeWaiverAmount(setUpFeeWaiverAmount);
         }
-        if (setupFeeWaiverAmount > setupFee)
+        catch (JSONException | PortalException e)
         {
-            throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_SETUP_FEE);
+            logger.error("Exception occurred during processing waiver for setup fee: " + e.getMessage());
         }
-        serviceTransaction.setSetupFeeWaiverAmount(setupFeeWaiverAmount);
     }
 
 
-    /*
-     * It retrieves All Service Transaction by subscriber Index
+    /**
+     * Retrieves all service transactions associated with a given subscriber index. This
+     * method is useful for obtaining the full list of services that a subscriber is
+     * using.
+     *
+     * @param subscriberIndex The index of the subscriber whose service transactions are
+     *            to be fetched.
+     * @return A list of ServicesTransactions associated with the specified subscriber
+     *         index.
+     *
+     * @AIGeneratedComment.
      */
     public List<ServicesTransactions> getServiceTransactionsBySubscriberIndex(long subscriberIndex)
             throws SystemException, NoSuchServicesTransactionsException
@@ -2775,11 +3577,16 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.ServicesTransactionsLocalService#
-     * updateServiceTransaction (long, java.util.Map)
+    /**
+     * Activates a specific service transaction for a given subscriber. This method is
+     * typically used to enable services that have been previously set up or resumed from
+     * a frozen state.
+     *
+     * @param serviceTransaction The service transaction to be activated.
+     * @param subscriber The subscriber for whom the service transaction is to be
+     *            activated.
+     *
+     * @AIGeneratedComment.
      */
     public void activatServiceTransaction(ServicesTransactions serviceTransaction, Subscriber subscriber)
             throws PortalException, SystemException, AlepoRollBackException
@@ -2809,13 +3616,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the list of freeze service transactions of a subscriber.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param productIndex the product index
-     * @return list of active service transaction of subscriber
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Retrieves a list of frozen service transactions for a specific subscriber and
+     * product.
+     *
+     * @param subscriberIndex The index of the subscriber whose frozen service
+     *            transactions are to be retrieved.
+     * @param productIndex The index of the product associated with the service
+     *            transactions.
+     * @return A list of ServicesTransactions that are currently frozen for the given
+     *         subscriber and product.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<ServicesTransactions> getFreezeServiceTransactionsOfSubscriber(Long subscriberIndex, long productIndex)
@@ -2830,12 +3641,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Sets the service transaction to freeze state and bar the services.
-     * 
-     * @param serviceTransaction the service transaction
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Temporarily suspends a service transaction for a specified interval period. If the
+     * extendValidity flag is set to true, the service validity is extended by the
+     * interval period.
+     *
+     * @param serviceTransactionObj The service transaction object to be frozen.
+     * @param intervalPeriod The period in milliseconds for which the service is to be
+     *            suspended.
+     * @param extendValidity A boolean flag indicating whether to extend the service's
+     *            validity period.
+     *
+     * @AIGeneratedComment.
      */
     public void freezeService(ServicesTransactions serviceTransactionObj, long intervalPeriod, boolean extendValidity)
             throws SystemException, PortalException, AlepoRollBackException
@@ -2859,12 +3675,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Sets the service transaction to freeze state and bar the services.
-     * 
-     * @param serviceTransaction the service transaction
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Unfreezes a service transaction and optionally extends its validity period. This
+     * method is used to reactivate a previously frozen service, with the option to extend
+     * the service's validity based on the interval period provided.
+     *
+     * @param serviceTransactionObj The ServicesTransactions object representing the
+     *            service to unfreeze.
+     * @param intervalPeriod The period in milliseconds by which to extend the service's
+     *            validity, if applicable.
+     * @param extendValidity A boolean indicating whether to extend the service's validity
+     *            period.
+     *
+     * @AIGeneratedComment.
      */
     public void unFreezeService(ServicesTransactions serviceTransactionObj, long intervalPeriod, boolean extendValidity)
             throws SystemException, PortalException, AlepoRollBackException
@@ -2887,6 +3709,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Retrieves a list of service transactions associated with a specific subscription
+     * identifier index. This method is used to gather all service transactions linked to
+     * a particular subscription identifier, regardless of their state.
+     *
+     * @param subscriptionIdentifierIndex The index of the subscription identifier for
+     *            which to retrieve transactions.
+     * @return A list of ServicesTransactions associated with the given subscription
+     *         identifier index.
+     *
+     * @AIGeneratedComment.
+     */
     public List<ServicesTransactions> getServiceTransactionsBySubscriptionIdentifierIndex(long subscriptionIdentifierIndex)
             throws SystemException, NoSuchServicesTransactionsException
     {
@@ -2894,6 +3728,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Retrieves a list of service transactions for a given subscription identifier index
+     * and transaction state. This method filters service transactions based on the
+     * subscription identifier and a specific state (e.g., active, suspended).
+     *
+     * @param subscriptionIdentifierIndex The index of the subscription identifier to
+     *            filter by.
+     * @param state The state of the service transactions to retrieve.
+     * @return A list of ServicesTransactions matching the specified criteria.
+     *
+     * @AIGeneratedComment.
+     */
     public List<ServicesTransactions> getServiceTransactionsBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state)
             throws SystemException
     {
@@ -2901,6 +3747,17 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Fetches the inventory type parameters in JSON format for a given service
+     * transaction index. This method is used to serialize the parameters associated with
+     * a specific inventory type into a JSON string.
+     *
+     * @param serviceTransactionIndex The index of the service transaction for which to
+     *            fetch parameters.
+     * @return A JSON string representing the inventory type parameters.
+     *
+     * @AIGeneratedComment.
+     */
     public String fetchParameterInventoryTypeJSON(long serviceTransactionIndex)
     {
         try
@@ -2920,14 +3777,6 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                         InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType((long) serviceParameter.getInventoryTypeIndex());
                         inventoryTypeName = inventoryType.getInventoryTypeName();
                     }
-                    /**
-                     * {
-                     * {'InventoryType':'DNNumber','ParameterName':'DNNumber','IsServiceIdentifier':'true'},
-                     * {'InventoryType':'','ParameterName':'DNNumber','IsServiceIdentifier':'true'},
-                     * {'InventoryType':'LEN','ParameterName':'LEN','IsServiceIdentifier':'false'},
-                     * {'InventoryType':'','ParameterName':'LEN','IsServiceIdentifier':'false'}
-                     * }
-                     */
                     inventoryTypeJSONBuffer.append(StringPool.COMMA);
                     inventoryTypeJSONBuffer.append(StringPool.OPEN_CURLY_BRACE);
                     //
@@ -2964,10 +3813,14 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Provide all the subscriptions of the provided subscribers.
-     * 
-     * @param subscriber
-     * @return
+     * Retrieves a set of subscription tokens associated with a given subscriber. This
+     * method is used to obtain all tokens that represent the subscriber's current
+     * subscriptions.
+     *
+     * @param subscriber The Subscriber object for whom to retrieve subscription tokens.
+     * @return A set of strings representing the subscriber's subscription tokens.
+     *
+     * @AIGeneratedComment.
      */
     public Set<String> getSubscriptionToken(Subscriber subscriber)
     {
@@ -2995,15 +3848,21 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * Returns the renewed service transaction object.
-     * 
-     * @param serviceTransaction the service transaction
-     * @param serviceOption the service option
-     * @param subscriber the subscriber
-     * @return the services transactions
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Approves a service transaction and applies the service options to the subscriber's
+     * account. This method is used to finalize the approval process for a service
+     * transaction, updating the subscriber's services as specified by the service
+     * options.
+     *
+     * @param serviceTransaction The ServicesTransactions object to approve.
+     * @param serviceOption The ServiceOptions to apply to the transaction.
+     * @param subscriber The Subscriber associated with the transaction.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-related error occurs.
+     * @throws AlepoRollBackException If the transaction needs to be rolled back due to an
+     *             error.
+     * @return The updated ServicesTransactions object after approval.
+     *
+     * @AIGeneratedComment.
      */
     public ServicesTransactions approveServiceTransaction(ServicesTransactions serviceTransaction, ServiceOptions serviceOption,
             Subscriber subscriber) throws SystemException, PortalException, AlepoRollBackException
@@ -3037,11 +3896,23 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Initiates the services associated with a transaction when a subscriber connects for
+     * the first time. This method is typically called to activate services when a new
+     * subscriber initially connects to the network.
+     *
+     * @param serviceTransaction The ServicesTransactions object representing the services
+     *            to start.
+     * @param subscriber The Subscriber object representing the subscriber initiating the
+     *            connection.
+     *
+     * @AIGeneratedComment.
+     */
     public void startOnFirstConnect(ServicesTransactions serviceTransaction, Subscriber subscriber)
             throws PortalException, SystemException, AlepoRollBackException
     {
         ServicesTransactions oldServiceTransaction = (ServicesTransactions) serviceTransaction.clone();
-        serviceTransaction = ServicesTransactionsUpdateHistoryLocalServiceUtil.createServicesTransactionsUpdateHistory(oldServiceTransaction);
+        ServicesTransactionsUpdateHistoryLocalServiceUtil.createServicesTransactionsUpdateHistory(oldServiceTransaction);
         serviceTransaction.setState(ServiceState.ACTIVE.getIntValue());
         logger.info("service state changed to active");
         serviceTransaction.setServiceActivationDate(ContextHelperUtil.getContextDate());
@@ -3058,11 +3929,16 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
 
 
     /**
-     * updates service validity in priorityTokens JSON of servicesTransactions
-     * 
-     * @param serviceTxn
-     * @throws PortalException
-     * @throws SystemException
+     * Updates the end date in priority tokens associated with a given
+     * ServicesTransactions object. This method ensures that the priority tokens reflect
+     * the correct end date as per the latest updates in the service transaction.
+     *
+     * @param serviceTxn The ServicesTransactions object containing the priority tokens to
+     *            update.
+     * @throws PortalException If there is an issue with the portal's internal operations.
+     * @throws SystemException If there is a system-level error preventing the update.
+     *
+     * @AIGeneratedComment.
      */
     public void updateEndateInPriorityTokens(ServicesTransactions serviceTxn) throws PortalException, SystemException
     {
@@ -3075,7 +3951,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         logger.info("updating enddate in prioritytokens JSON :" + endDate);
         try
         {
-            JSONObject prTokenJson = JSONFactoryUtil.createJSONObject(serviceTxn.getPriorityTokens());
+            JSONObject prTokenJson = new JSONObject(serviceTxn.getPriorityTokens());
             Iterator<String> chargeLableKeys = prTokenJson.keys();
             while (chargeLableKeys.hasNext())
             {
@@ -3091,6 +3967,20 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Retrieves a list of active and expired service transactions for a given subscriber
+     * and product. This method is used to obtain a comprehensive list of all service
+     * transactions, including those that are currently active and those that have
+     * expired.
+     *
+     * @param subscriberIndex The index of the subscriber for whom to retrieve
+     *            transactions.
+     * @param productIndex The index of the product associated with the transactions.
+     * @return A list of ServicesTransactions representing active and expired transactions
+     *         for the specified subscriber and product.
+     *
+     * @AIGeneratedComment.
+     */
     public List<ServicesTransactions> getActiveAndExpiredServiceTransactions(Long subscriberIndex, long productIndex)
             throws PortalException, SystemException
     {
@@ -3105,6 +3995,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
+    /**
+     * Compares the given ServicesTransactions object with the original transaction data.
+     * This method is used to identify differences between the current state of a
+     * transaction and its original state. It returns a map where each key represents a
+     * field name and the associated value is the Result of comparison.
+     *
+     * @param servicesTransactions The ServicesTransactions object to compare with the
+     *            original.
+     * @return A map of field names to Result objects, indicating the differences.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, Result> compareWithOriginal(ServicesTransactions servicesTransactions)
     {
         Map<String, Result> compareResult = new TreeMap<String, Result>();

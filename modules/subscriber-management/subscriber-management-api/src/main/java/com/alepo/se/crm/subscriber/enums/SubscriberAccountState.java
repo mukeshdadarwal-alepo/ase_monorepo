@@ -1,34 +1,19 @@
 package com.alepo.se.crm.subscriber.enums;
 
+/**
+ * The SubscriberAccountState enum defines the possible states of a subscriber's account,
+ * such as active, suspended, or terminated. This enumeration is used throughout the
+ * system to manage subscriber account lifecycles and enforce business rules based on the
+ * account state.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public enum SubscriberAccountState {
-    /** The unapproved. */
-    UNAPPROVED(10),
-    /** The not started. */
-    NOT_STARTED(11),
-    /** The suspended. */
-    SUSPENDED(0),
-    /** The blocked. */
-    BLOCKED(6),
-    /** The expired. */
-    EXPIRED(0),
-    /** The finalized. */
-    FINALIZED(5),
-    /** The inactive. */
-    INACTIVE(0),
-    /** The active. */
-    ACTIVE(0),
-    /** The payment pending */
-    PAYMENTPENDING(7),
-    /** The Freeze. */
-    FREEZE(8),
-    /** Customer is in dunning */
-    DUNNING(9);
+    UNAPPROVED(10), NOT_STARTED(11), SUSPENDED(0), BLOCKED(6), EXPIRED(0), FINALIZED(5), INACTIVE(0), ACTIVE(0), PAYMENTPENDING(7), FREEZE(
+            8), DUNNING(9);
 
-    /**
-     * Gets the int value.
-     *
-     * @return the int value
-     */
     public Integer getIntValue()
     {
         return _val;
@@ -45,6 +30,5 @@ public enum SubscriberAccountState {
         this._val = _val;
     }
 
-    /** The _val. */
     private Integer _val;
 }

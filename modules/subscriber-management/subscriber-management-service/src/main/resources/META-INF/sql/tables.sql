@@ -8,6 +8,10 @@ create table BillingAllowancePromotion (
 	retryCount INTEGER
 );
 
+create table QustomQuery (
+	queryId LONG not null primary key
+);
+
 create table ServiceStatusHistory (
 	serviceStatusHistoryIndex LONG not null primary key,
 	subscriberIndex LONG,
@@ -91,7 +95,8 @@ create table bankinstances (
 	subscriptionIdentifierIndex LONG,
 	features VARCHAR(75) null,
 	previousBalance DOUBLE,
-	recurringBalance DOUBLE
+	recurringBalance DOUBLE,
+	reservedUnits DOUBLE
 );
 
 create table billTestTarget (
@@ -274,7 +279,7 @@ create table financialTransactions (
 	customDate3 DATE null,
 	customDate4 DATE null,
 	customDate5 DATE null,
-	IsActive BOOLEAN,
+	Status INTEGER,
 	LastUpdateDate DATE null
 );
 
@@ -426,13 +431,16 @@ create table servicestransactions (
 	SuspendDate DATE null,
 	barringStatus INTEGER,
 	lastHistoryIndex LONG,
-	Deposit DOUBLE,
-	DepositWaiverAmount DOUBLE,
+	Deposit VARCHAR(75) null,
+	DepositWaiverAmount VARCHAR(75) null,
 	subscriptionIdentifierIndex LONG,
-	SetupFeeWaiverAmount DOUBLE,
+	SetupFeeWaiverAmount VARCHAR(75) null,
 	Item VARCHAR(75) null,
 	renewalOptions INTEGER,
-	billingActionPerformed INTEGER
+	billingActionPerformed INTEGER,
+	LastModify DATE null,
+	SubscriptionIndex INTEGER,
+	ProrateCoefficient DOUBLE
 );
 
 create table servicestransupdatehistory (
@@ -485,10 +493,14 @@ create table servicestransupdatehistory (
 	PriorityTokens VARCHAR(75) null,
 	SuspendDate DATE null,
 	barringStatus INTEGER,
-	Deposit DOUBLE,
-	DepositWaiverAmount DOUBLE,
+	Deposit VARCHAR(75) null,
+	DepositWaiverAmount VARCHAR(75) null,
 	subscriptionIdentifierIndex LONG,
-	billingActionPerformed INTEGER
+	SetupFeeWaiverAmount VARCHAR(75) null,
+	billingActionPerformed INTEGER,
+	LastModify DATE null,
+	SubscriptionIndex INTEGER,
+	LasthistoryIndex INTEGER
 );
 
 create table subscriberRewardPoints (
@@ -633,6 +645,7 @@ create table userdetails (
 	FaxHome VARCHAR(75) null,
 	Salutation VARCHAR(75) null,
 	DateOfBirth DATE null,
+	Gender INTEGER,
 	userFieldsUpdateFor VARCHAR(75) null,
 	lastselfcarelogin DATE null,
 	paymentResponsible BOOLEAN,
@@ -748,5 +761,8 @@ create table users (
 	FrequencyPeriod INTEGER,
 	Frequency INTEGER,
 	NextUpcomingTopupDate DATE null,
-	isAffiliate BOOLEAN
+	isAffiliate BOOLEAN,
+	CustomDate1 DATE null,
+	CustomDate2 DATE null,
+	ReferralDiscountProcessed INTEGER
 );

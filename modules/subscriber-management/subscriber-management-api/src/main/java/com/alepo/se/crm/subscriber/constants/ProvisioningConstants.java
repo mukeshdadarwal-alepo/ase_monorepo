@@ -1,97 +1,62 @@
 package com.alepo.se.crm.subscriber.constants;
 
+/**
+ * The ProvisioningConstants interface defines a collection of constant values that are
+ * used throughout the provisioning subsystem. This interface is implemented by classes
+ * that require access to these constants to ensure consistency in the values used across
+ * different parts of the system.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public interface ProvisioningConstants
 {
 
-    /** The emptystring. */
     String EMPTYSTRING = "";
-    /** The whitespace. */
     String WHITESPACE = " ";
-    /** The userid. */
     String USERID = "userId";
-    /** The bundledindex. */
     String BUNDLEDINDEX = "bundledIndex";
-    /** The methodname. */
     String METHODNAME = "methodName";
-    /** The services. */
     String SERVICES = "services";
-    /** The bundledpackages. */
     String BUNDLEDPACKAGES = "bundledpackages";
-    /** The troubleticketuser. */
     String TROUBLETICKETUSER = "TroubleTicketUser";
-    /** The troubleticketindex. */
     String TROUBLETICKETINDEX = "troubleTicketIndex";
-    /** The troubleticketadmin. */
     String TROUBLETICKETADMIN = "TroubleTicketAdmin";
-    /** The oncreatecommand. */
     String ONCREATECOMMAND = "OnCreateCommand";
-    /** The onupdatecommand. */
     String ONUPDATECOMMAND = "OnUpdateCommand";
-    /** The ondeletecommand. */
     String ONDELETECOMMAND = "OnDeleteCommand";
-    /** The servicesindex. */
     String SERVICESINDEX = "servicesIndex";
-    /** The bundledpackagesindex. */
     String BUNDLEDPACKAGESINDEX = "bundledpackagesIndex";
-    /** The servicetransactionindex. */
     String SERVICETRANSACTIONINDEX = "serviceTransactionIndex";
-    /** The bundledpkgtransindex. */
     String BUNDLEDPKGTRANSINDEX = "bundledPkgTransIndex";
-    /** The servicesonaddcommand. */
     String SERVICESONADDCOMMAND = "Services.onAddCommand";
-    /** The servicesonremovecommand. */
     String SERVICESONREMOVECOMMAND = "Services.onRemoveCommand";
-    /** The servicesonupdatecommand. */
     String SERVICESONUPDATECOMMAND = "Services.onUpdateCommand";
-    /** The troubleticketadminoncreatecommand. */
     String TROUBLETICKETADMINONCREATECOMMAND = "TroubleTicketAdmin.OnCreateCommand";
-    /** The troubleticketadminonupdatecommand. */
     String TROUBLETICKETADMINONUPDATECOMMAND = "TroubleTicketAdmin.OnUpdateCommand";
-    /** The troubleticketadminondeletecommand. */
     String TROUBLETICKETADMINONDELETECOMMAND = "TroubleTicketAdmin.OnDeleteCommand";
-    /** The troubleticketuseroncreatecommand. */
     String TROUBLETICKETUSERONCREATECOMMAND = "TroubleTicketUser.OnCreateCommand";
-    /** The troubleticketuseronupdatecommand. */
     String TROUBLETICKETUSERONUPDATECOMMAND = "TroubleTicketUser.OnUpdateCommand";
-    /** The troubleticketuserondeletecommand. */
     String TROUBLETICKETUSERONDELETECOMMAND = "TroubleTicketUser.OnDeleteCommand";
-    /** The bundledpackagesonpurchasecommand. */
     String BUNDLEDPACKAGESONPURCHASECOMMAND = "BundledPackages.onPurchaseCommand";
-    /** The loginuserid. */
     String LOGINUSERID = "LoginUserId";
-    /** The client ip. */
     String CLIENT_IP = "clientIp";
-    /** The accountsswitchfeesonswitchproductcommand. */
     String ACCOUNTSSWITCHFEESONSWITCHPRODUCTCOMMAND = "AccountsSwitchFees.onSwitchProductCommand";
-    /** The accountsswitchfees. */
     String ACCOUNTSSWITCHFEES = "AccountsSwitchFees";
-    /** The accountsswitchfeesindex. */
     String ACCOUNTSSWITCHFEESINDEX = "accountsSwitchFeesIndex";
-    /** The oldservicesindex. */
     String OLDSERVICESINDEX = "oldServicesIndex";
-    /** The oldservicetransactionindex. */
     String OLDSERVICETRANSACTIONINDEX = "oldServiceTransactionIndex";
-    /** The accounttypes. */
     String ACCOUNTTYPES = "AccountTypes";
-    /** The accounttypesafterdelusercommand. */
     String ACCOUNTTYPESAFTERDELUSERCOMMAND = "AccountTypes.afterDelUserCommand";
-    /** The accounttypesonreactivecommand. */
     String ACCOUNTTYPESONREACTIVECOMMAND = "AccountTypes.onReActiveCommand";
-    /** The accounttypesondeactivecommand. */
     String ACCOUNTTYPESONDEACTIVECOMMAND = "AccountTypes.onDeActiveCommand";
-    /** The accounttypesonsuspendcommand. */
     String ACCOUNTTYPESONSUSPENDCOMMAND = "AccountTypes.onSuspendCommand";
-    /** The accounttypesonupdatecommand. */
     String ACCOUNTTYPESONUPDATECOMMAND = "AccountTypes.onUpdateCommand";
-    /** The accounttypesafteraddusercommand. */
     String ACCOUNTTYPESAFTERADDUSERCOMMAND = "AccountTypes.afterAddUserCommand";
-    /** The accounttypesonpasswordchangecommand. */
     String ACCOUNTTYPESONPASSWORDCHANGECOMMAND = "AccountTypes.onPasswordChangeCommand";
-    /** The accounttypesonunsuspendcommand. */
     String ACCOUNTTYPESONUNSUSPENDCOMMAND = "AccountTypes.onUnSuspendCommand";
-    /** The accounttypesusrinitiatedactioncommand. */
     String ACCOUNTTYPESUSRINITIATEDACTIONCOMMAND = "AccountTypes.usrInitiatedActionCommand";
-    /** The accounttypesonsignupcommand. */
     String ACCOUNTTYPESONSIGNUPCOMMAND = "AccountTypes.onSignUpCommand";
     ///
     String SERVICESTATE = "SERVICESTATE";
@@ -99,4 +64,5 @@ public interface ProvisioningConstants
     String SERVICETYPE = "SERVICETYPE";
     String SERVICEINDEX = "SERVICEINDEX";
     String PROVISIONING_HOOK = "PROVISIONING_HOOK";
+    String TARGETSYSTEM = "TARGETSYSTEM";
 }

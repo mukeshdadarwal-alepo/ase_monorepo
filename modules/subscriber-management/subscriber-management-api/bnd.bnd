@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Subscriber Management API
 Bundle-SymbolicName: com.alepo.se.crm.subscriber.api
-Bundle-Version: 12.2.2
+Bundle-Version: 12.3.0
 Revision: HEAD
 Branch: main
 Export-Package: \
@@ -16,7 +16,11 @@ Export-Package: \
 	com.alepo.se.crm.subscriber.threadlocal,\
 	com.alepo.se.crm.subscriber.helper,\
 	com.alepo.se.crm.subscriber.advice.helper,\
-	com.alepo.se.crm.subscriber.action.utils
+	com.alepo.se.crm.subscriber.action.utils,\
+	com.alepo.se.crm.subscriber.hooks,\
+	com.alepo.se.crm.subscriber.processor,\
+	com.alepo.se.crm.subscriber.wsrc.processor,\
+	com.alepo.se.crm.subscriber.enums
 DynamicImport-Package: com.alepo.se.crm.provisioning.advice
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../subscriber-management-service/service.xml

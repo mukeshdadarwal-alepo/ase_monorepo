@@ -1,65 +1,121 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.model.impl;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.Arrays;
 import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
 
+
 /**
- * The extended model implementation for the SubscriptionIdentifier service. Represents a
- * row in the &quot;subscriptionIdentifier&quot; database table, with each column mapped
- * to a property of this class.
+ * The SubscriptionIdentifierImpl class provides a concrete implementation of subscription
+ * identifiers. It extends SubscriptionIdentifierBaseImpl to offer additional
+ * functionality specific to identifying and managing subscription entities within the
+ * system. This class typically interacts with subscription management and tracking
+ * systems.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.model.SubscriptionIdentifier</code> interface.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
+ * @author jitendra.jaware
  */
 public class SubscriptionIdentifierImpl extends SubscriptionIdentifierBaseImpl
 {
-
-    /**
-     * 
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link
+     * com.alepo.se.crm.subscriber.model.SubscriptionIdentifier} instead.
      */
+
+    private static final Log logger = LogFactoryUtil.getLog(SubscriptionIdentifierImpl.class);
     private static final long serialVersionUID = 1L;
 
 
+    /**
+     * Constructs a new instance of SubscriptionIdentifierImpl. This constructor
+     * initializes the instance with default values or configurations necessary for the
+     * subscription identifier implementation.
+     *
+     * @AIGeneratedComment.
+     */
     public SubscriptionIdentifierImpl()
     {
     }
 
 
-    public boolean isExternalActivationRequired() throws PortalException, SystemException
+    /**
+     * Checks if an external action (activation/cancellation) is required based on the
+     * action type. This method encapsulates the logic to determine whether a
+     * subscription's state necessitates an external system intervention, such as
+     * notifying third-party services or triggering external workflows.
+     *
+     * @param actionType The type of action to check, typically 'activation' or
+     *            'cancellation'.
+     * @return true if an external action is required for the given action type, false
+     *         otherwise.
+     * @throws PortalException if there is an issue with the portal's current state or
+     *             configurations.
+     * @throws SystemException if there is a system-level error.
+     *
+     * @AIGeneratedComment.
+     */
+    private boolean isExternalActionRequired(String actionType) throws PortalException, SystemException
     {
-        boolean isExtenalActivationRequired = false;
-        String tagsForActivationWorkFlowConf = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems",
-                "SubscriptionTagsForActivationWorkFlow");
-        if (StringUtils.isNotEmpty(tagsForActivationWorkFlowConf))
+        logger.debug("Checking if external " + actionType + " is required.");
+        boolean isExternalActionRequired = false;
+        String workflowConfigKey = "SubscriptionTagsFor" + actionType + "WorkFlow";
+        String tagsForWorkflowConf = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems", workflowConfigKey);
+        if (StringUtils.isNotEmpty(tagsForWorkflowConf))
         {
-            List<String> configuredTokenList = Arrays.asList(tagsForActivationWorkFlowConf.split(","));
+            List<String> configuredTokenList = Arrays.asList(tagsForWorkflowConf.split(","));
+            // Check if the subscription type is among the configured tokens
             if (configuredTokenList.contains(this.getSubscriptionType()))
             {
-                isExtenalActivationRequired = true;
+                isExternalActionRequired = true;
             }
         }
-        return isExtenalActivationRequired;
+        return isExternalActionRequired;
+    }
+
+
+    /**
+     * Determines if an external activation process is required for the subscription. This
+     * method checks the subscription's current state and related business rules to decide
+     * whether external systems need to be notified about the activation.
+     *
+     * @return true if external activation is required, false otherwise.
+     * @throws PortalException if there is an issue with the portal's current state or
+     *             configurations.
+     * @throws SystemException if there is a system-level error.
+     *
+     * @AIGeneratedComment.
+     */
+    public boolean isExternalActivationRequired() throws PortalException, SystemException
+    {
+        return isExternalActionRequired("Activation");
+    }
+
+
+    /**
+     * Determines if an external cancellation process is required for the subscription.
+     * This method checks the subscription's current state and related business rules to
+     * decide whether external systems need to be notified about the cancellation.
+     *
+     * @return true if external cancellation is required, false otherwise.
+     * @throws PortalException if there is an issue with the portal's current state or
+     *             configurations.
+     * @throws SystemException if there is a system-level error.
+     *
+     * @AIGeneratedComment.
+     */
+    public boolean isExternalCancellationRequired() throws PortalException, SystemException
+    {
+        return isExternalActionRequired("Cancellation");
     }
 }

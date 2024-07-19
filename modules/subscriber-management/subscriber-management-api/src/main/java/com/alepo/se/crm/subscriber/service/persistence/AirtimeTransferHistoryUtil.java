@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.service.persistence;
 
 import com.alepo.se.crm.subscriber.model.AirtimeTransferHistory;
@@ -30,8 +27,13 @@ import org.osgi.framework.Bundle;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.util.tracker.ServiceTracker;
 
+
 /**
- * The persistence utility for the airtime transfer history service. This utility wraps <code>com.alepo.se.crm.subscriber.service.persistence.impl.AirtimeTransferHistoryPersistenceImpl</code> and provides direct access to the database for CRUD operations. This utility should only be used by the service layer, as it must operate within a transaction. Never access this utility in a JSP, controller, model, or other front-end class.
+ * The persistence utility for the airtime transfer history service. This utility wraps
+ * <code>com.alepo.se.crm.subscriber.service.persistence.impl.AirtimeTransferHistoryPersistenceImpl</code>
+ * and provides direct access to the database for CRUD operations. This utility should
+ * only be used by the service layer, as it must operate within a transaction. Never
+ * access this utility in a JSP, controller, model, or other front-end class.
  *
  * <p>
  * Caching information and settings can be found in <code>portal.properties</code>
@@ -41,340 +43,383 @@ import org.osgi.util.tracker.ServiceTracker;
  * @see AirtimeTransferHistoryPersistence
  * @generated
  */
-public class AirtimeTransferHistoryUtil {
+public class AirtimeTransferHistoryUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
+     */
+    public static void clearCache()
+    {
+        getPersistence().clearCache();
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
-	 */
-	public static void clearCache() {
-		getPersistence().clearCache();
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static void clearCache(
-		AirtimeTransferHistory airtimeTransferHistory) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static void clearCache(AirtimeTransferHistory airtimeTransferHistory)
+    {
+        getPersistence().clearCache(airtimeTransferHistory);
+    }
 
-		getPersistence().clearCache(airtimeTransferHistory);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
-	 */
-	public static long countWithDynamicQuery(DynamicQuery dynamicQuery) {
-		return getPersistence().countWithDynamicQuery(dynamicQuery);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
+     */
+    public static long countWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().countWithDynamicQuery(dynamicQuery);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
-	 */
-	public static Map<Serializable, AirtimeTransferHistory> fetchByPrimaryKeys(
-		Set<Serializable> primaryKeys) {
 
-		return getPersistence().fetchByPrimaryKeys(primaryKeys);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
+     */
+    public static Map<Serializable, AirtimeTransferHistory> fetchByPrimaryKeys(Set<Serializable> primaryKeys)
+    {
+        return getPersistence().fetchByPrimaryKeys(primaryKeys);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
-	 */
-	public static List<AirtimeTransferHistory> findWithDynamicQuery(
-		DynamicQuery dynamicQuery) {
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
+     */
+    public static List<AirtimeTransferHistory> findWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int)
-	 */
-	public static List<AirtimeTransferHistory> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int)
+     */
+    public static List<AirtimeTransferHistory> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int, OrderByComparator)
-	 */
-	public static List<AirtimeTransferHistory> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<AirtimeTransferHistory> orderByComparator) {
 
-		return getPersistence().findWithDynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int, OrderByComparator)
+     */
+    public static List<AirtimeTransferHistory> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end,
+            OrderByComparator<AirtimeTransferHistory> orderByComparator)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static AirtimeTransferHistory update(
-		AirtimeTransferHistory airtimeTransferHistory) {
 
-		return getPersistence().update(airtimeTransferHistory);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static AirtimeTransferHistory update(AirtimeTransferHistory airtimeTransferHistory)
+    {
+        return getPersistence().update(airtimeTransferHistory);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel, ServiceContext)
-	 */
-	public static AirtimeTransferHistory update(
-		AirtimeTransferHistory airtimeTransferHistory,
-		ServiceContext serviceContext) {
 
-		return getPersistence().update(airtimeTransferHistory, serviceContext);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel,
+     *      ServiceContext)
+     */
+    public static AirtimeTransferHistory update(AirtimeTransferHistory airtimeTransferHistory, ServiceContext serviceContext)
+    {
+        return getPersistence().update(airtimeTransferHistory, serviceContext);
+    }
 
-	/**
-	 * Returns the airtime transfer history where transferFrom = &#63; or throws a <code>NoSuchAirtimeTransferHistoryException</code> if it could not be found.
-	 *
-	 * @param transferFrom the transfer from
-	 * @return the matching airtime transfer history
-	 * @throws NoSuchAirtimeTransferHistoryException if a matching airtime transfer history could not be found
-	 */
-	public static AirtimeTransferHistory findBysourceSubscriberIndex(
-			String transferFrom)
-		throws com.alepo.se.crm.subscriber.exception.
-			NoSuchAirtimeTransferHistoryException {
 
-		return getPersistence().findBysourceSubscriberIndex(transferFrom);
-	}
+    /**
+     * Returns the airtime transfer history where transferFrom = &#63; or throws a
+     * <code>NoSuchAirtimeTransferHistoryException</code> if it could not be found.
+     *
+     * @param transferFrom the transfer from
+     * @return the matching airtime transfer history
+     * @throws NoSuchAirtimeTransferHistoryException if a matching airtime transfer
+     *             history could not be found
+     */
+    public static AirtimeTransferHistory findBysourceSubscriberIndex(String transferFrom)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchAirtimeTransferHistoryException
+    {
+        return getPersistence().findBysourceSubscriberIndex(transferFrom);
+    }
 
-	/**
-	 * Returns the airtime transfer history where transferFrom = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
-	 *
-	 * @param transferFrom the transfer from
-	 * @return the matching airtime transfer history, or <code>null</code> if a matching airtime transfer history could not be found
-	 */
-	public static AirtimeTransferHistory fetchBysourceSubscriberIndex(
-		String transferFrom) {
 
-		return getPersistence().fetchBysourceSubscriberIndex(transferFrom);
-	}
+    /**
+     * Returns the airtime transfer history where transferFrom = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param transferFrom the transfer from
+     * @return the matching airtime transfer history, or <code>null</code> if a matching
+     *         airtime transfer history could not be found
+     */
+    public static AirtimeTransferHistory fetchBysourceSubscriberIndex(String transferFrom)
+    {
+        return getPersistence().fetchBysourceSubscriberIndex(transferFrom);
+    }
 
-	/**
-	 * Returns the airtime transfer history where transferFrom = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
-	 *
-	 * @param transferFrom the transfer from
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the matching airtime transfer history, or <code>null</code> if a matching airtime transfer history could not be found
-	 */
-	public static AirtimeTransferHistory fetchBysourceSubscriberIndex(
-		String transferFrom, boolean useFinderCache) {
 
-		return getPersistence().fetchBysourceSubscriberIndex(
-			transferFrom, useFinderCache);
-	}
+    /**
+     * Returns the airtime transfer history where transferFrom = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param transferFrom the transfer from
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching airtime transfer history, or <code>null</code> if a matching
+     *         airtime transfer history could not be found
+     */
+    public static AirtimeTransferHistory fetchBysourceSubscriberIndex(String transferFrom, boolean useFinderCache)
+    {
+        return getPersistence().fetchBysourceSubscriberIndex(transferFrom, useFinderCache);
+    }
 
-	/**
-	 * Removes the airtime transfer history where transferFrom = &#63; from the database.
-	 *
-	 * @param transferFrom the transfer from
-	 * @return the airtime transfer history that was removed
-	 */
-	public static AirtimeTransferHistory removeBysourceSubscriberIndex(
-			String transferFrom)
-		throws com.alepo.se.crm.subscriber.exception.
-			NoSuchAirtimeTransferHistoryException {
 
-		return getPersistence().removeBysourceSubscriberIndex(transferFrom);
-	}
+    /**
+     * Removes the airtime transfer history where transferFrom = &#63; from the database.
+     *
+     * @param transferFrom the transfer from
+     * @return the airtime transfer history that was removed
+     */
+    public static AirtimeTransferHistory removeBysourceSubscriberIndex(String transferFrom)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchAirtimeTransferHistoryException
+    {
+        return getPersistence().removeBysourceSubscriberIndex(transferFrom);
+    }
 
-	/**
-	 * Returns the number of airtime transfer histories where transferFrom = &#63;.
-	 *
-	 * @param transferFrom the transfer from
-	 * @return the number of matching airtime transfer histories
-	 */
-	public static int countBysourceSubscriberIndex(String transferFrom) {
-		return getPersistence().countBysourceSubscriberIndex(transferFrom);
-	}
 
-	/**
-	 * Caches the airtime transfer history in the entity cache if it is enabled.
-	 *
-	 * @param airtimeTransferHistory the airtime transfer history
-	 */
-	public static void cacheResult(
-		AirtimeTransferHistory airtimeTransferHistory) {
+    /**
+     * Returns the number of airtime transfer histories where transferFrom = &#63;.
+     *
+     * @param transferFrom the transfer from
+     * @return the number of matching airtime transfer histories
+     */
+    public static int countBysourceSubscriberIndex(String transferFrom)
+    {
+        return getPersistence().countBysourceSubscriberIndex(transferFrom);
+    }
 
-		getPersistence().cacheResult(airtimeTransferHistory);
-	}
 
-	/**
-	 * Caches the airtime transfer histories in the entity cache if it is enabled.
-	 *
-	 * @param airtimeTransferHistories the airtime transfer histories
-	 */
-	public static void cacheResult(
-		List<AirtimeTransferHistory> airtimeTransferHistories) {
+    /**
+     * Caches the airtime transfer history in the entity cache if it is enabled.
+     *
+     * @param airtimeTransferHistory the airtime transfer history
+     */
+    public static void cacheResult(AirtimeTransferHistory airtimeTransferHistory)
+    {
+        getPersistence().cacheResult(airtimeTransferHistory);
+    }
 
-		getPersistence().cacheResult(airtimeTransferHistories);
-	}
 
-	/**
-	 * Creates a new airtime transfer history with the primary key. Does not add the airtime transfer history to the database.
-	 *
-	 * @param historyIndex the primary key for the new airtime transfer history
-	 * @return the new airtime transfer history
-	 */
-	public static AirtimeTransferHistory create(long historyIndex) {
-		return getPersistence().create(historyIndex);
-	}
+    /**
+     * Caches the airtime transfer histories in the entity cache if it is enabled.
+     *
+     * @param airtimeTransferHistories the airtime transfer histories
+     */
+    public static void cacheResult(List<AirtimeTransferHistory> airtimeTransferHistories)
+    {
+        getPersistence().cacheResult(airtimeTransferHistories);
+    }
 
-	/**
-	 * Removes the airtime transfer history with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param historyIndex the primary key of the airtime transfer history
-	 * @return the airtime transfer history that was removed
-	 * @throws NoSuchAirtimeTransferHistoryException if a airtime transfer history with the primary key could not be found
-	 */
-	public static AirtimeTransferHistory remove(long historyIndex)
-		throws com.alepo.se.crm.subscriber.exception.
-			NoSuchAirtimeTransferHistoryException {
 
-		return getPersistence().remove(historyIndex);
-	}
+    /**
+     * Creates a new airtime transfer history with the primary key. Does not add the
+     * airtime transfer history to the database.
+     *
+     * @param historyIndex the primary key for the new airtime transfer history
+     * @return the new airtime transfer history
+     */
+    public static AirtimeTransferHistory create(long historyIndex)
+    {
+        return getPersistence().create(historyIndex);
+    }
 
-	public static AirtimeTransferHistory updateImpl(
-		AirtimeTransferHistory airtimeTransferHistory) {
 
-		return getPersistence().updateImpl(airtimeTransferHistory);
-	}
+    /**
+     * Removes the airtime transfer history with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param historyIndex the primary key of the airtime transfer history
+     * @return the airtime transfer history that was removed
+     * @throws NoSuchAirtimeTransferHistoryException if a airtime transfer history with
+     *             the primary key could not be found
+     */
+    public static AirtimeTransferHistory remove(long historyIndex) throws com.alepo.se.crm.subscriber.exception.NoSuchAirtimeTransferHistoryException
+    {
+        return getPersistence().remove(historyIndex);
+    }
 
-	/**
-	 * Returns the airtime transfer history with the primary key or throws a <code>NoSuchAirtimeTransferHistoryException</code> if it could not be found.
-	 *
-	 * @param historyIndex the primary key of the airtime transfer history
-	 * @return the airtime transfer history
-	 * @throws NoSuchAirtimeTransferHistoryException if a airtime transfer history with the primary key could not be found
-	 */
-	public static AirtimeTransferHistory findByPrimaryKey(long historyIndex)
-		throws com.alepo.se.crm.subscriber.exception.
-			NoSuchAirtimeTransferHistoryException {
 
-		return getPersistence().findByPrimaryKey(historyIndex);
-	}
+    public static AirtimeTransferHistory updateImpl(AirtimeTransferHistory airtimeTransferHistory)
+    {
+        return getPersistence().updateImpl(airtimeTransferHistory);
+    }
 
-	/**
-	 * Returns the airtime transfer history with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param historyIndex the primary key of the airtime transfer history
-	 * @return the airtime transfer history, or <code>null</code> if a airtime transfer history with the primary key could not be found
-	 */
-	public static AirtimeTransferHistory fetchByPrimaryKey(long historyIndex) {
-		return getPersistence().fetchByPrimaryKey(historyIndex);
-	}
 
-	/**
-	 * Returns all the airtime transfer histories.
-	 *
-	 * @return the airtime transfer histories
-	 */
-	public static List<AirtimeTransferHistory> findAll() {
-		return getPersistence().findAll();
-	}
+    /**
+     * Returns the airtime transfer history with the primary key or throws a
+     * <code>NoSuchAirtimeTransferHistoryException</code> if it could not be found.
+     *
+     * @param historyIndex the primary key of the airtime transfer history
+     * @return the airtime transfer history
+     * @throws NoSuchAirtimeTransferHistoryException if a airtime transfer history with
+     *             the primary key could not be found
+     */
+    public static AirtimeTransferHistory findByPrimaryKey(long historyIndex)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchAirtimeTransferHistoryException
+    {
+        return getPersistence().findByPrimaryKey(historyIndex);
+    }
 
-	/**
-	 * Returns a range of all the airtime transfer histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AirtimeTransferHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of airtime transfer histories
-	 * @param end the upper bound of the range of airtime transfer histories (not inclusive)
-	 * @return the range of airtime transfer histories
-	 */
-	public static List<AirtimeTransferHistory> findAll(int start, int end) {
-		return getPersistence().findAll(start, end);
-	}
 
-	/**
-	 * Returns an ordered range of all the airtime transfer histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AirtimeTransferHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of airtime transfer histories
-	 * @param end the upper bound of the range of airtime transfer histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of airtime transfer histories
-	 */
-	public static List<AirtimeTransferHistory> findAll(
-		int start, int end,
-		OrderByComparator<AirtimeTransferHistory> orderByComparator) {
+    /**
+     * Returns the airtime transfer history with the primary key or returns
+     * <code>null</code> if it could not be found.
+     *
+     * @param historyIndex the primary key of the airtime transfer history
+     * @return the airtime transfer history, or <code>null</code> if a airtime transfer
+     *         history with the primary key could not be found
+     */
+    public static AirtimeTransferHistory fetchByPrimaryKey(long historyIndex)
+    {
+        return getPersistence().fetchByPrimaryKey(historyIndex);
+    }
 
-		return getPersistence().findAll(start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns an ordered range of all the airtime transfer histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AirtimeTransferHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of airtime transfer histories
-	 * @param end the upper bound of the range of airtime transfer histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of airtime transfer histories
-	 */
-	public static List<AirtimeTransferHistory> findAll(
-		int start, int end,
-		OrderByComparator<AirtimeTransferHistory> orderByComparator,
-		boolean useFinderCache) {
+    /**
+     * Returns all the airtime transfer histories.
+     *
+     * @return the airtime transfer histories
+     */
+    public static List<AirtimeTransferHistory> findAll()
+    {
+        return getPersistence().findAll();
+    }
 
-		return getPersistence().findAll(
-			start, end, orderByComparator, useFinderCache);
-	}
 
-	/**
-	 * Removes all the airtime transfer histories from the database.
-	 */
-	public static void removeAll() {
-		getPersistence().removeAll();
-	}
+    /**
+     * Returns a range of all the airtime transfer histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AirtimeTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of airtime transfer histories
+     * @param end the upper bound of the range of airtime transfer histories (not
+     *            inclusive)
+     * @return the range of airtime transfer histories
+     */
+    public static List<AirtimeTransferHistory> findAll(int start, int end)
+    {
+        return getPersistence().findAll(start, end);
+    }
 
-	/**
-	 * Returns the number of airtime transfer histories.
-	 *
-	 * @return the number of airtime transfer histories
-	 */
-	public static int countAll() {
-		return getPersistence().countAll();
-	}
 
-	public static AirtimeTransferHistoryPersistence getPersistence() {
-		return _serviceTracker.getService();
-	}
+    /**
+     * Returns an ordered range of all the airtime transfer histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AirtimeTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of airtime transfer histories
+     * @param end the upper bound of the range of airtime transfer histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of airtime transfer histories
+     */
+    public static List<AirtimeTransferHistory> findAll(int start, int end, OrderByComparator<AirtimeTransferHistory> orderByComparator)
+    {
+        return getPersistence().findAll(start, end, orderByComparator);
+    }
 
-	private static ServiceTracker
-		<AirtimeTransferHistoryPersistence, AirtimeTransferHistoryPersistence>
-			_serviceTracker;
 
-	static {
-		Bundle bundle = FrameworkUtil.getBundle(
-			AirtimeTransferHistoryPersistence.class);
+    /**
+     * Returns an ordered range of all the airtime transfer histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AirtimeTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of airtime transfer histories
+     * @param end the upper bound of the range of airtime transfer histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of airtime transfer histories
+     */
+    public static List<AirtimeTransferHistory> findAll(int start, int end, OrderByComparator<AirtimeTransferHistory> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findAll(start, end, orderByComparator, useFinderCache);
+    }
 
-		ServiceTracker
-			<AirtimeTransferHistoryPersistence,
-			 AirtimeTransferHistoryPersistence> serviceTracker =
-				new ServiceTracker
-					<AirtimeTransferHistoryPersistence,
-					 AirtimeTransferHistoryPersistence>(
-						 bundle.getBundleContext(),
-						 AirtimeTransferHistoryPersistence.class, null);
 
-		serviceTracker.open();
+    /**
+     * Removes all the airtime transfer histories from the database.
+     */
+    public static void removeAll()
+    {
+        getPersistence().removeAll();
+    }
 
-		_serviceTracker = serviceTracker;
-	}
 
+    /**
+     * Returns the number of airtime transfer histories.
+     *
+     * @return the number of airtime transfer histories
+     */
+    public static int countAll()
+    {
+        return getPersistence().countAll();
+    }
+
+
+    public static AirtimeTransferHistoryPersistence getPersistence()
+    {
+        return _serviceTracker.getService();
+    }
+
+    private static ServiceTracker<AirtimeTransferHistoryPersistence, AirtimeTransferHistoryPersistence> _serviceTracker;
+    static
+    {
+        Bundle bundle = FrameworkUtil.getBundle(AirtimeTransferHistoryPersistence.class);
+        ServiceTracker<AirtimeTransferHistoryPersistence, AirtimeTransferHistoryPersistence> serviceTracker = new ServiceTracker<AirtimeTransferHistoryPersistence, AirtimeTransferHistoryPersistence>(
+                bundle.getBundleContext(), AirtimeTransferHistoryPersistence.class, null);
+        serviceTracker.open();
+        _serviceTracker = serviceTracker;
+    }
 }

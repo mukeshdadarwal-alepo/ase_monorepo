@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.model.ModelWrapper;
@@ -19,6 +16,7 @@ import com.liferay.portal.kernel.model.wrapper.BaseModelWrapper;
 
 import java.util.HashMap;
 import java.util.Map;
+
 
 /**
  * <p>
@@ -29,118 +27,127 @@ import java.util.Map;
  * @see SubscriberNotificationPreferences
  * @generated
  */
-public class SubscriberNotificationPreferencesWrapper
-	extends BaseModelWrapper<SubscriberNotificationPreferences>
-	implements ModelWrapper<SubscriberNotificationPreferences>,
-			   SubscriberNotificationPreferences {
+public class SubscriberNotificationPreferencesWrapper extends BaseModelWrapper<SubscriberNotificationPreferences>
+        implements
+            ModelWrapper<SubscriberNotificationPreferences>,
+            SubscriberNotificationPreferences
+{
 
-	public SubscriberNotificationPreferencesWrapper(
-		SubscriberNotificationPreferences subscriberNotificationPreferences) {
+    public SubscriberNotificationPreferencesWrapper(SubscriberNotificationPreferences subscriberNotificationPreferences)
+    {
+        super(subscriberNotificationPreferences);
+    }
 
-		super(subscriberNotificationPreferences);
-	}
 
-	@Override
-	public Map<String, Object> getModelAttributes() {
-		Map<String, Object> attributes = new HashMap<String, Object>();
+    @Override
+    public Map<String, Object> getModelAttributes()
+    {
+        Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("eventName", getEventName());
+        attributes.put("subscriberIndex", getSubscriberIndex());
+        return attributes;
+    }
 
-		attributes.put("eventName", getEventName());
-		attributes.put("subscriberIndex", getSubscriberIndex());
 
-		return attributes;
-	}
+    @Override
+    public void setModelAttributes(Map<String, Object> attributes)
+    {
+        String eventName = (String) attributes.get("eventName");
+        if (eventName != null)
+        {
+            setEventName(eventName);
+        }
+        Long subscriberIndex = (Long) attributes.get("subscriberIndex");
+        if (subscriberIndex != null)
+        {
+            setSubscriberIndex(subscriberIndex);
+        }
+    }
 
-	@Override
-	public void setModelAttributes(Map<String, Object> attributes) {
-		String eventName = (String)attributes.get("eventName");
 
-		if (eventName != null) {
-			setEventName(eventName);
-		}
+    /**
+     * Returns the event name of this subscriber notification preferences.
+     *
+     * @return the event name of this subscriber notification preferences
+     */
+    @Override
+    public String getEventName()
+    {
+        return model.getEventName();
+    }
 
-		Long subscriberIndex = (Long)attributes.get("subscriberIndex");
 
-		if (subscriberIndex != null) {
-			setSubscriberIndex(subscriberIndex);
-		}
-	}
+    /**
+     * Returns the primary key of this subscriber notification preferences.
+     *
+     * @return the primary key of this subscriber notification preferences
+     */
+    @Override
+    public com.alepo.se.crm.subscriber.service.persistence.SubscriberNotificationPreferencesPK getPrimaryKey()
+    {
+        return model.getPrimaryKey();
+    }
 
-	/**
-	 * Returns the event name of this subscriber notification preferences.
-	 *
-	 * @return the event name of this subscriber notification preferences
-	 */
-	@Override
-	public String getEventName() {
-		return model.getEventName();
-	}
 
-	/**
-	 * Returns the primary key of this subscriber notification preferences.
-	 *
-	 * @return the primary key of this subscriber notification preferences
-	 */
-	@Override
-	public com.alepo.se.crm.subscriber.service.persistence.
-		SubscriberNotificationPreferencesPK getPrimaryKey() {
+    /**
+     * Returns the subscriber index of this subscriber notification preferences.
+     *
+     * @return the subscriber index of this subscriber notification preferences
+     */
+    @Override
+    public long getSubscriberIndex()
+    {
+        return model.getSubscriberIndex();
+    }
 
-		return model.getPrimaryKey();
-	}
 
-	/**
-	 * Returns the subscriber index of this subscriber notification preferences.
-	 *
-	 * @return the subscriber index of this subscriber notification preferences
-	 */
-	@Override
-	public long getSubscriberIndex() {
-		return model.getSubscriberIndex();
-	}
+    @Override
+    public void persist()
+    {
+        model.persist();
+    }
 
-	@Override
-	public void persist() {
-		model.persist();
-	}
 
-	/**
-	 * Sets the event name of this subscriber notification preferences.
-	 *
-	 * @param eventName the event name of this subscriber notification preferences
-	 */
-	@Override
-	public void setEventName(String eventName) {
-		model.setEventName(eventName);
-	}
+    /**
+     * Sets the event name of this subscriber notification preferences.
+     *
+     * @param eventName the event name of this subscriber notification preferences
+     */
+    @Override
+    public void setEventName(String eventName)
+    {
+        model.setEventName(eventName);
+    }
 
-	/**
-	 * Sets the primary key of this subscriber notification preferences.
-	 *
-	 * @param primaryKey the primary key of this subscriber notification preferences
-	 */
-	@Override
-	public void setPrimaryKey(
-		com.alepo.se.crm.subscriber.service.persistence.
-			SubscriberNotificationPreferencesPK primaryKey) {
 
-		model.setPrimaryKey(primaryKey);
-	}
+    /**
+     * Sets the primary key of this subscriber notification preferences.
+     *
+     * @param primaryKey the primary key of this subscriber notification preferences
+     */
+    @Override
+    public void setPrimaryKey(com.alepo.se.crm.subscriber.service.persistence.SubscriberNotificationPreferencesPK primaryKey)
+    {
+        model.setPrimaryKey(primaryKey);
+    }
 
-	/**
-	 * Sets the subscriber index of this subscriber notification preferences.
-	 *
-	 * @param subscriberIndex the subscriber index of this subscriber notification preferences
-	 */
-	@Override
-	public void setSubscriberIndex(long subscriberIndex) {
-		model.setSubscriberIndex(subscriberIndex);
-	}
 
-	@Override
-	protected SubscriberNotificationPreferencesWrapper wrap(
-		SubscriberNotificationPreferences subscriberNotificationPreferences) {
+    /**
+     * Sets the subscriber index of this subscriber notification preferences.
+     *
+     * @param subscriberIndex the subscriber index of this subscriber notification
+     *            preferences
+     */
+    @Override
+    public void setSubscriberIndex(long subscriberIndex)
+    {
+        model.setSubscriberIndex(subscriberIndex);
+    }
 
-		return new SubscriberNotificationPreferencesWrapper(
-			subscriberNotificationPreferences);
-	}
 
+    @Override
+    protected SubscriberNotificationPreferencesWrapper wrap(SubscriberNotificationPreferences subscriberNotificationPreferences)
+    {
+        return new SubscriberNotificationPreferencesWrapper(subscriberNotificationPreferences);
+    }
 }

@@ -1,51 +1,28 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.subscriber.enums;
 
-// TODO: Auto-generated Javadoc
 /**
- * The Enum SubscriberEvents.
+ * The SubscriberEvents enum defines the set of possible events that can occur to a
+ * subscriber within a telecommunication system. This may include events such as
+ * activation, deactivation, suspension, and restoration. Each event is represented as an
+ * enum constant.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
-public enum SubscriberEvents
-{
-    
-    /** The postamount. */
-    POSTAMOUNT("Post Amount"), 
-    /** The postamountwsrc. */
-    POSTAMOUNTWSRC("Post Amount"), 
- /** The adjustvalidity. */
-  EXTENDVALIDITY("Extend Validity"), 
- /** The adjustbank. */
- ADJUSTBANK("Adjust Bank"), 
- /** The suspendsubscriber. */
- SUSPENDSUBSCRIBER("Suspend Subscriber"), 
- /** The giftcredit. */
- GIFTCREDIT( "Gift Credit"),
- /** the switchProductEOP*/ 
- SWITCHPRODUCTEOP("switch product EOP"),
- /** The creditLinePurchase */
- CREDITLINEPURCHASE("creditLine Purchase");
-    
+public enum SubscriberEvents {
+    POSTAMOUNT("Post Amount"), POSTAMOUNTWSRC("Post Amount"), EXTENDVALIDITY("Extend Validity"), ADJUSTBANK("Adjust Bank"), SUSPENDSUBSCRIBER(
+            "Suspend Subscriber"), GIFTCREDIT("Gift Credit"), SWITCHPRODUCTEOP("switch product EOP"), CREDITLINEPURCHASE("creditLine Purchase");
 
-    /** The operation code. */
     private String operationCode;
 
 
-    /**
-     * Instantiates a new subscriber events.
-     *
-     * @param operationCode the operation code
-     */
     private SubscriberEvents(String operationCode)
     {
         this.operationCode = operationCode;
     }
 
 
-    /* (non-Javadoc)
-     * @see java.lang.Enum#toString()
-     */
     @Override
     public String toString()
     {
@@ -53,12 +30,6 @@ public enum SubscriberEvents
     }
 
 
-    /**
-     * From string.
-     *
-     * @param event the event
-     * @return the subscriber events
-     */
     public static SubscriberEvents fromString(String event)
     {
         return SubscriberEvents.valueOf(event.toUpperCase());

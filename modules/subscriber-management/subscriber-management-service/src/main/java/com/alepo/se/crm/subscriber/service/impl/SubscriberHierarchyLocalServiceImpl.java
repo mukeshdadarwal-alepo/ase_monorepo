@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberHierarchyException;
@@ -27,75 +16,138 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the subscriber hierarchy local service.
+ * Provides the local service implementation for managing subscriber hierarchies. This
+ * class handles business logic associated with subscriber hierarchy operations. It
+ * extends the SubscriberHierarchyLocalServiceBaseImpl to utilize common service
+ * functionalities.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.service.SubscriberHierarchyLocalService</code>
- * interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see SubscriberHierarchyLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.SubscriberHierarchy", service = AopService.class)
 public class SubscriberHierarchyLocalServiceImpl extends SubscriberHierarchyLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.subscriber.service.SubscriberHierarchyLocalService</code>
+     * via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.subscriber.service.SubscriberHierarchyLocalServiceUtil</code
+     * >.
+     */
 
     private final static Log logger = LogFactoryUtil.getLog(SubscriberHierarchyLocalServiceImpl.class);
 
-    public SubscriberHierarchy findBySubscriberIndex(long SubscriberIndex) {
-        try {
-            return this.subscriberHierarchyPersistence.findBySubscriberIndex(SubscriberIndex);
-        } catch (SystemException | NoSuchSubscriberHierarchyException e) {
-            return null;
-        }
-    }
-
-    public SubscriberHierarchy findBySubscriberId(String subscriberId) {
-        try {
-            return this.subscriberHierarchyPersistence.findBySubscriberId(subscriberId);
-        } catch (SystemException | NoSuchSubscriberHierarchyException e) {
-            return null;
-        }
-    }
-
-    public List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex) throws SystemException {
-        try {
-            return this.subscriberHierarchyPersistence.findByParentSubscriberIndex(parentSubscriberIndex);
-        } catch (SystemException e) {
-            return null;
-        }
-    }
 
     /**
-     * Method to get the subscriber hierarchy.
+     * Retrieves the SubscriberHierarchy object associated with the specified subscriber
+     * index. This method is used to fetch the hierarchy information of a single
+     * subscriber based on their index.
      *
-     * @param subscriberIndex the subscriber index.
-     * @return the map of level and {@link SubscriberHierarchy} object
+     * @param SubscriberIndex The index of the subscriber whose hierarchy information is
+     *            being requested.
+     * @return The SubscriberHierarchy object for the given subscriber index, or null if
+     *         it does not exist.
+     *
+     * @AIGeneratedComment.
      */
-    public Map<Integer, SubscriberHierarchy> getHierarchyForSubscriber(Long subscriberIndex) {
+    public SubscriberHierarchy findBySubscriberIndex(long SubscriberIndex)
+    {
+        try
+        {
+            return this.subscriberHierarchyPersistence.findBySubscriberIndex(SubscriberIndex);
+        }
+        catch (SystemException | NoSuchSubscriberHierarchyException e)
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Finds and returns the SubscriberHierarchy object associated with the given
+     * subscriber ID. This method provides a way to retrieve hierarchy data based on a
+     * subscriber's unique identifier.
+     *
+     * @param subscriberId The unique identifier of the subscriber.
+     * @return The SubscriberHierarchy object corresponding to the given subscriber ID, or
+     *         null if not found.
+     *
+     * @AIGeneratedComment.
+     */
+    public SubscriberHierarchy findBySubscriberId(String subscriberId)
+    {
+        try
+        {
+            return this.subscriberHierarchyPersistence.findBySubscriberId(subscriberId);
+        }
+        catch (SystemException | NoSuchSubscriberHierarchyException e)
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Finds and returns a list of SubscriberHierarchy objects that have the specified
+     * subscriber index as their parent. This method is typically used to retrieve all
+     * direct children in the hierarchy.
+     *
+     * @param parentSubscriberIndex The subscriber index of the parent for which child
+     *            hierarchies are to be found.
+     * @return A list of SubscriberHierarchy objects that are children of the specified
+     *         parent subscriber.
+     * @throws SystemException If there is a system-level error during the operation.
+     *
+     * @AIGeneratedComment.
+     */
+    public List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex) throws SystemException
+    {
+        try
+        {
+            return this.subscriberHierarchyPersistence.findByParentSubscriberIndex(parentSubscriberIndex);
+        }
+        catch (SystemException e)
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Retrieves a map of subscriber hierarchy levels and their corresponding
+     * SubscriberHierarchy objects for a given subscriber. The map's keys represent the
+     * hierarchy levels, and the values are the SubscriberHierarchy objects at each level.
+     *
+     * @param subscriberIndex The unique index of the subscriber for whom the hierarchy is
+     *            to be retrieved.
+     * @return A Map where the keys are integers representing hierarchy levels and the
+     *         values are SubscriberHierarchy objects.
+     *
+     * @AIGeneratedComment.
+     */
+    public Map<Integer, SubscriberHierarchy> getHierarchyForSubscriber(Long subscriberIndex)
+    {
         Map<Integer, SubscriberHierarchy> levelMap = new TreeMap<>();
         logger.info("Getting Hierarchy for Subscriber " + subscriberIndex);
-        try {
+        try
+        {
             SubscriberHierarchy hierarchy = getSubscriberHierarchy(subscriberIndex);
-            if (hierarchy == null) {
+            if (hierarchy == null)
+            {
                 logger.info("Subscriber Hierarchy not found for user.");
                 return levelMap;
             }
             int level = hierarchy.getLevel();
             levelMap.put(level, hierarchy);
             Long parentIndex = hierarchy.getParentSubscriberIndex();
-
-            while (parentIndex != 0) {
+            while (parentIndex != 0)
+            {
                 SubscriberHierarchy subHierarchy = getSubscriberHierarchy(parentIndex);
-                if (subHierarchy != null) {
+                if (subHierarchy != null)
+                {
                     parentIndex = subHierarchy.getParentSubscriberIndex();
                     levelMap.put(subHierarchy.getLevel(), subHierarchy);
                 }

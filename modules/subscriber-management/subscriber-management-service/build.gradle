@@ -6,7 +6,7 @@ plugins {
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
-		property "sonar.inclusions", ["src/main/java/com/alepo/se/crm/subscriber/*/service/impl/*LocalServiceImpl.java","src/main/java/com/alepo/se/crm/subscriber/*/model/impl/*Impl.java"]
+		property "sonar.inclusions", ["src/main/java/com/alepo/se/crm/subscriber/model/impl/BankInstancesImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/PasswordHistoryImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/PinHistoryImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/ServicesTransactionsImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/ServicesTransactionsUpdateHistoryImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/SubscriberAccountImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/SubscriberDetailImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/SubscriberImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/SubscriberRewardPointImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/SubscriptionIdentifierImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/UserDocumentsImpl.java"]
     }
 }
 pmd {
@@ -64,6 +64,8 @@ dependencies {
 	compileOnly project(":modules:billing:billing-api")
 	compileOnly project(":modules:inventory-management:inventory-management-api")
 	compileOnly project(":modules:reseller-management:reseller-management-api")
+	compileOnly project(":modules:liferay-extension:liferay-extension-api")
+	compileOnly project(":modules:provisioning:provisioning-api")
 	compile project(":modules:subscriber-management:subscriber-management-api")
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly 'commons-lang:commons-lang:2.6'

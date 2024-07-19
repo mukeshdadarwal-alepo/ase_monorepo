@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.crm.subscriber.model.FreezeRequests;
@@ -27,38 +16,78 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the freeze requests local service.
+ * Provides the implementation for local service methods that manage freeze requests. This
+ * class handles business logic associated with creating, updating, and retrieving freeze
+ * requests for subscribers within the system. It extends the base service implementation
+ * to provide concrete functionality.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.service.FreezeRequestsLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see FreezeRequestsLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.FreezeRequests", service = AopService.class)
 public class FreezeRequestsLocalServiceImpl extends FreezeRequestsLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.subscriber.service.FreezeRequestsLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.subscriber.service.FreezeRequestsLocalServiceUtil</code>.
+     */
 
+    /**
+     * Retrieves a list of pending freeze requests for a subscriber made within the
+     * current year. This method is essential for identifying requests that have been
+     * initiated but not yet processed, allowing for follow-up actions to be taken.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the requests are being
+     *            retrieved.
+     * @return A list of pending FreezeRequests objects from the current year.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     public List<FreezeRequests> getSubscriberCurrentYearPendingFreezeRequests(Long subscriberIndex) throws SystemException
     {
         return getSubscriberCurrentYearRequests(subscriberIndex, 0);
     }
 
 
+    /**
+     * Obtains a list of active freeze requests for a subscriber that were initiated in
+     * the current year. This method is used to track and manage ongoing freeze requests
+     * that have not yet been resolved or closed.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the requests are being
+     *            retrieved.
+     * @return A list of active FreezeRequests objects from the current year.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     public List<FreezeRequests> getSubscriberCurrentYearActiveFreezeRequests(Long subscriberIndex) throws SystemException
     {
         return getSubscriberCurrentYearRequests(subscriberIndex, 1);
     }
 
 
+    /**
+     * Retrieves all unfreeze requests made by a subscriber in the current year. This
+     * method does not impose any limit on the number of requests returned and is used
+     * when all current year unfreeze requests need to be considered.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the requests are being
+     *            retrieved.
+     * @return A list of all FreezeRequests objects made in the current year.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     public List<FreezeRequests> getSubscriberCurrentYearUnFreezeRequests(Long subscriberIndex) throws SystemException
     {
         DynamicQuery queryForSubscriberRequest = FreezeRequestsLocalServiceUtil.dynamicQuery()
@@ -69,6 +98,20 @@ public class FreezeRequestsLocalServiceImpl extends FreezeRequestsLocalServiceBa
     }
 
 
+    /**
+     * Fetches a list of unfreeze requests for a subscriber made within the current year,
+     * limited to a specified maximum count. This method is used to ensure that the number
+     * of unfreeze requests does not exceed a predefined threshold.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the requests are being
+     *            retrieved.
+     * @param maxLimit The maximum number of unfreeze requests to retrieve.
+     * @return A list of FreezeRequests objects up to the specified maxLimit.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     public List<FreezeRequests> getSubscriberCurrentYearUnFreezeRequests(Long subscriberIndex, int maxLimit) throws SystemException
     {
         DynamicQuery queryForSubscriberRequest = FreezeRequestsLocalServiceUtil.dynamicQuery()
@@ -83,6 +126,20 @@ public class FreezeRequestsLocalServiceImpl extends FreezeRequestsLocalServiceBa
     }
 
 
+    /**
+     * Retrieves a list of freeze requests for a subscriber that were created in the
+     * current year and have a specific status. This private method is used internally to
+     * filter requests based on status criteria.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the requests are being
+     *            retrieved.
+     * @param status The status of the freeze requests to filter by.
+     * @return A list of FreezeRequests objects matching the specified criteria.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     private List<FreezeRequests> getSubscriberCurrentYearRequests(Long subscriberIndex, int status) throws SystemException
     {
         DynamicQuery queryForSubscriberRequest = FreezeRequestsLocalServiceUtil.dynamicQuery()
@@ -92,6 +149,21 @@ public class FreezeRequestsLocalServiceImpl extends FreezeRequestsLocalServiceBa
     }
 
 
+    /**
+     * Updates the status of a specific freeze request based on the provided response code
+     * and message. This method is typically called after receiving a response from an
+     * external service or process that determines the outcome of the freeze request.
+     *
+     * @param freezeRequestIndex The unique identifier of the freeze request to be
+     *            updated.
+     * @param responseCode The code indicating the result of the freeze request
+     *            processing.
+     * @param responseMessage A human-readable message providing additional information
+     *            about the response.
+     * @return The updated FreezeRequests object reflecting the new status.
+     *
+     * @AIGeneratedComment.
+     */
     public FreezeRequests updateFreezeRequestStatus(long freezeRequestIndex, long responseCode, String responseMessage)
             throws SystemException, PortalException
     {

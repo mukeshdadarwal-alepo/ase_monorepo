@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -23,26 +12,45 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the bill test target local service.
+ * Provides the local service implementation for managing BillTestTarget entities.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.service.BillTestTargetLocalService</code> interface.
+ * This class implements the business logic for adding, retrieving, updating, and deleting
+ * BillTestTarget entities. It extends the base service class which provides the
+ * connection to the persistence layer. This service should be used locally and not
+ * remotely.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see BillTestTargetLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.BillTestTarget", service = AopService.class)
 public class BillTestTargetLocalServiceImpl extends BillTestTargetLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.subscriber.service.BillTestTargetLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.subscriber.service.BillTestTargetLocalServiceUtil</code>.
+     */
 
+    /**
+     * Retrieves a BillTestTarget entity based on its name.
+     *
+     * This method searches for a BillTestTarget entity with the specified name. If found,
+     * it returns the entity, otherwise, it throws a NoSuchBillTestTargetException. If the
+     * operation cannot be completed due to a system error, a SystemException is thrown.
+     *
+     * @param billTestTargetName The name of the BillTestTarget to retrieve.
+     * @return The BillTestTarget entity with the specified name.
+     * @throws SystemException If there is a system-level error that prevents the
+     *             operation.
+     * @throws NoSuchBillTestTargetException If no BillTestTarget is found with the given
+     *             name.
+     *
+     * @AIGeneratedComment.
+     */
     public BillTestTarget getByBillTestTargetName(String billTestTargetName) throws SystemException, NoSuchBillTestTargetException
     {
         return billTestTargetPersistence.findByBillTestTargetByTargetName(billTestTargetName);
@@ -50,13 +58,19 @@ public class BillTestTargetLocalServiceImpl extends BillTestTargetLocalServiceBa
 
 
     /**
-     * Purpose of this function is to check wither given bill target is associated with
-     * Bill Test Users.
-     * 
-     * @throws AlepoRollBackException
-     * 
+     * Deletes the given BillTestTarget from the system.
+     *
+     * This method will remove the provided BillTestTarget entity from the data store. It
+     * is expected to be used when a BillTestTarget is no longer needed or valid. If the
+     * operation fails due to system-level issues, a SystemException will be thrown.
+     *
+     * @param billTestTarget The BillTestTarget entity to delete.
+     * @return The deleted BillTestTarget entity.
+     * @throws SystemException If there is a system-level error preventing the operation.
+     *
+     * @AIGeneratedComment.
      */
-    public BillTestTarget deleteBillTestTarget(BillTestTarget billTestTarget) throws SystemException, AlepoRollBackException
+    public BillTestTarget deleteBillTestTarget(BillTestTarget billTestTarget) throws SystemException
     {
         DependentCheckUtil.getInstance().validateDependencies("billTestTarget", billTestTarget.getBillTestTargetName(), billTestTarget);
         return super.deleteBillTestTarget(billTestTarget);

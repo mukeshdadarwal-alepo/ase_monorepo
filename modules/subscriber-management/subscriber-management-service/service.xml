@@ -134,6 +134,7 @@
 		<column name="faxHome" type="String" db-name="FaxHome" />
 		<column name="salutation" type="String" db-name="Salutation" />
 		<column name="dateOfBirth" type="Date" db-name="DateOfBirth" />
+		<column name="gender" type ="int" db-name="Gender" />
 		<column name="userFieldsUpdateFor" type="String" db-name="userFieldsUpdateFor" />
 		<column name="lastselfcarelogin" type="Date" db-name="lastselfcarelogin" />
 		<column name="paymentResponsible" type="boolean" db-name="paymentResponsible" />
@@ -233,6 +234,9 @@
 		<column name="frequency" type="int" db-name="Frequency" />
 		<column name="nextUpcomingTopupDate" type="Date" db-name="NextUpcomingTopupDate" />
 		<column name="isAffiliate" type="boolean" db-name="isAffiliate"></column>
+		<column name="CustomDate1" type="Date" db-name="CustomDate1"></column>
+		<column name="CustomDate2" type="Date" db-name="CustomDate2"></column>
+		<column name="referralDiscountProcessed" type="int" db-name="ReferralDiscountProcessed"></column>
 		
 		<finder return-type="Subscriber" name="subscriberId">
 			<finder-column name="subscriberId" />
@@ -299,13 +303,16 @@
 		<column name="suspendDate" type="Date" db-name="SuspendDate" />
 		<column name="barringStatus" type="int" db-name="barringStatus" />
 		<column name="lastHistoryIndex" type="long" db-name="lastHistoryIndex" />
-		<column name="deposit" type="float" db-name="Deposit" />
-		<column name="depositWaiverAmount" type="float" db-name="DepositWaiverAmount" />
+		<column name="deposit" type="String" db-name="Deposit" />
+		<column name="depositWaiverAmount" type="String" db-name="DepositWaiverAmount" />
 		<column name="subscriptionIdentifierIndex" type="long" db-name="subscriptionIdentifierIndex" />
-		<column name="setupFeeWaiverAmount" type="float" db-name="SetupFeeWaiverAmount" />
+		<column name="setupFeeWaiverAmount" type="String" db-name="SetupFeeWaiverAmount" />
 		<column name="item" type="String" db-name="Item" />
 		<column name="renewalOptions" type="int" db-name="renewalOptions" />
-		<column name="billingActionCode" type="int" db-name="billingActionPerformed" />		
+		<column name="billingActionCode" type="int" db-name="billingActionPerformed" />
+		<column name="LastModify" type="Date" db-name="LastModify" />
+		<column name="SubscriptionIndex" type="int" db-name="SubscriptionIndex" />
+		<column name="ProrateCoefficient" type="float" db-name="ProrateCoefficient" />		
 		<!-- end of service Identifers -->
 		<finder return-type="ServicesTransactions" name="FixedDateServiceTransaction">
 			<finder-column name="userIndex" />
@@ -435,12 +442,16 @@
 		<column name="serviceTokens" type="String" db-name="ServiceTokens" />
 		<column name="ratingTokens" type="String" db-name="RatingTokens" />
 		<column name="priorityTokens" type="String" db-name="PriorityTokens" />
-		<column name="suspendDate" type="Date" db-name="SuspendDate" />
-		<column name="barringStatus" type="int" db-name="barringStatus" />
-		<column name="deposit" type="float" db-name="Deposit" />
-		<column name="depositWaiverAmount" type="float" db-name="DepositWaiverAmount" />
-		<column name="subscriptionIdentifierIndex" type="long" db-name="subscriptionIdentifierIndex" />
+		<column name="suspendDate" type="Date" db-name="SuspendDate" />		
+		<column name="barringStatus" type="int" db-name="barringStatus" />		
+		<column name="deposit" type="String" db-name="Deposit" />
+		<column name="depositWaiverAmount" type="String" db-name="DepositWaiverAmount" />
+ 		<column name="subscriptionIdentifierIndex" type="long" db-name="subscriptionIdentifierIndex" />
+		<column name="setupFeeWaiverAmount" type="String" db-name="SetupFeeWaiverAmount" />
 		<column name="billingActionCode" type="int" db-name="billingActionPerformed" />
+		<column name="LastModify" type="Date" db-name="LastModify" />
+		<column name="SubscriptionIndex" type="int" db-name="SubscriptionIndex" />
+		<column name="LasthistoryIndex" type="int" db-name="LasthistoryIndex" />
 	</entity>
 	<!-- Dunning -->
 	<entity name="DunningNotificationLogs" table="dunningnotificationlogs"
@@ -511,6 +522,7 @@
 		<column name="features" type="String" db-name="features" />
 		<column name="previousBalance" type="Double" />
 		<column name="recurringBalance" type="Double" />
+		<column name="reservedUnits" type="Double" db-name="reservedUnits" />
 		<finder return-type="Collection" name="SubscriberBanks">
 			<finder-column name="crmSystemId" />
 		</finder>
@@ -746,7 +758,7 @@
 		<column name="customDate3" type="Date" db-name="customDate3" />
 		<column name="customDate4" type="Date" db-name="customDate4" />
 		<column name="customDate5" type="Date" db-name="customDate5" />
-		<column name="isActive" type="boolean" db-name="IsActive" />
+		<column name="status" type="int" db-name="Status" />
 		<column name="lastUpdateDate" type="Date" db-name="LastUpdateDate" />
 	</entity>
 		<entity name="BillTestTarget" table="billTestTarget" local-service="true" cache-enabled="false">
@@ -808,7 +820,7 @@
 		<column name="subscriberIndex" type="long" db-name="subscriberIndex"/>
 		<column name="identifierKey" type="String" db-name="identifierKey"/>
 		<column name="identifierValue" type="String" db-name="identifierValue"/>
-		<column name="subscriptionType" type="String" db-name="subscriptionType"/>
+		<column name="subscriptionType" type="String" db-name="subscriptionType" convert-null="false"/>
 		<finder return-type="SubscriptionIdentifier" name="SubscriberIdentifierAndSubscriptionType">
 			<finder-column name="subscriberIndex"/>
 			<finder-column name="identifierKey"/>
@@ -1069,5 +1081,10 @@
 		<column name="notificationEnabled" type="boolean" db-name="notificationenabled" />
 		<column name="notificationPeriod" type="int" db-name="notificationperiod" />
 		<column name="notificationPeriodUnit" type="int" db-name="notificationperiodunit" />
+	</entity>
+	<!-- CustomQuery -->
+	<entity name="CustomQuery" table="QustomQuery"
+		local-service="true" remote-service="false">
+		<column name="queryId" type="long" primary="true" />
 	</entity>
 </service-builder>

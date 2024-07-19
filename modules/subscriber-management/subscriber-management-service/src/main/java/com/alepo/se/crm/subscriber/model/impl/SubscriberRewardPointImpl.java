@@ -1,36 +1,39 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.subscriber.model.impl;
 
 import com.alepo.se.workflow.utils.AjaxHelper;
 
+
 /**
- * The extended model implementation for the SubscriberRewardPoint service. Represents a
- * row in the &quot;subscriberRewardPoints&quot; database table, with each column mapped
- * to a property of this class.
+ * The SubscriberRewardPointImpl class is an implementation of the
+ * SubscriberRewardPointBaseImpl that provides the methods to manage subscriber reward
+ * point data.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.subscriber.model.SubscriberRewardPoint</code> interface.
- * </p>
+ * This class includes functionality to handle business logic associated with the reward
+ * points that subscribers accumulate. It may interact with a database to retrieve and
+ * update reward point balances, calculate expiry dates, and handle redemption of points.
  *
- * @author Brian Wing Shun Chan
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class SubscriberRewardPointImpl extends SubscriberRewardPointBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link
+     * com.alepo.se.crm.subscriber.model.SubscriberRewardPoint} instead.
+     */
 
     /**
-     * Return reward point expire date in alepo format
+     * Retrieves the expiry date of the reward points as a formatted string. This method
+     * formats the expiry date according to a predefined date format and returns it as a
+     * string for display or logging purposes.
+     *
+     * @return A string representing the formatted expiry date of the reward points.
+     *
+     * @AIGeneratedComment.
      */
     public String getExpiryDateString()
     {
