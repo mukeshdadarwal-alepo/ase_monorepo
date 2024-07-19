@@ -62,7 +62,15 @@ public class SqlQueryLocalServiceImpl extends SqlQueryLocalServiceBaseImpl
     {
         List<SqlQuery> allSqlQueries = new ArrayList<SqlQuery>();
 
-        // Case-insensitive search for 'all'
+        /*
+         * While inserting SQL queries via Liquibase tool using SQLQueries.sql,
+         * DatabaseType is going in lowercase, whereas it is mentioned in uppercase in the schema.
+         * When any insertion is done via changeset through .xml files, it is preserving the case
+         * and going as 'ALL'.
+         *
+         * To handle both types of data, the code has been modified to get all the queries
+         * having Database type as both "all" and "ALL".
+         */
         List<SqlQuery> queriesListAll = new ArrayList<SqlQuery>();
         queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("all"));
         queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("ALL"));
