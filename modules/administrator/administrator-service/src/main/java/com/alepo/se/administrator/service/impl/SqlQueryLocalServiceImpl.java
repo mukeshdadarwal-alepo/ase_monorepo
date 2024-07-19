@@ -62,7 +62,7 @@ public class SqlQueryLocalServiceImpl extends SqlQueryLocalServiceBaseImpl
     {
         List<SqlQuery> allSqlQueries = new ArrayList<SqlQuery>();
 
-        /*
+        /**
          * While inserting SQL queries via Liquibase tool using SQLQueries.sql,
          * DatabaseType is going in lowercase, whereas it is mentioned in uppercase in the schema.
          * When any insertion is done via changeset through .xml files, it is preserving the case
