@@ -27,17 +27,17 @@
 
 	li.mytdclass {
   		color: var(--alepo-color1000);
-  		background-color: white;
+  		background-color: var(--alepo-color1000);
 	}
 	li.mytdclass:hover {
         background-color: var(--alepo-nav200) !important;
     }
-.moon li.mytdclass {
+   .moon li.mytdclass {
   		color:var(--alepo-color1000);
 	}
-.moon li.mytdclass:hover {
+   .moon li.mytdclass:hover {
     background-color: var(--alepo-dark900) !important;
-}
+   }
 
 
 </style>
