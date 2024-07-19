@@ -58,7 +58,7 @@
 	function CreditTransferLimits_updateRecord(policyIndex){			
 			var link="<%=addURL%>";
 			link = link + "&&creditLimitsRecId="+policyIndex;	
-			modalPopup("Update Limits",link,470,470);
+			modalPopup("Update Limits",link,470,435);
 	}
 	
 	function updateLink(policyIndex,bankName)
@@ -75,7 +75,7 @@
 	}
 	
 	function CreditTransferLimits_addRecord(){
-		modalPopup("Add Limits",'<%=addURL.toString()%>',470,420);
+		modalPopup("Add Limits",'<%=addURL.toString()%>',470,455);
 		return false;
     }
 	

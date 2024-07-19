@@ -51,7 +51,7 @@
         <alepo-core:div class="taglib-search-iterator row px-4" >
             <alepo-core:div class="col-md-6 pb-2">
                 <alepo-core:div class="row">
-                    <alepo-core:div class="taglib-search-iterator row px-4">
+                    <alepo-core:div class="taglib-search-iterator row pl-4 pr-2">
                         <alepo-core:div dependson="GifterPolicyName" class="col-md-6 pb-2">
                             <alepo-core:div class="row">
                                 <label>
