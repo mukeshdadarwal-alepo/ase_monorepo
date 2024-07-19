@@ -42,10 +42,10 @@ import javax.xml.bind.DatatypeConverter;
 import org.apache.commons.io.FileUtils;
 
 
-public class TroubleTicektAction extends TroubleTicketUtilsAction
+public class TroubleTicketAction extends TroubleTicketUtilsAction
 {
 
-    protected static final Log logger = LogFactoryUtil.getLog(TroubleTicektAction.class);
+    protected static final Log logger = LogFactoryUtil.getLog(TroubleTicketAction.class);
 
 
     public ActionResponseClass fileUpload(ActionRequest req)
@@ -145,7 +145,7 @@ public class TroubleTicektAction extends TroubleTicketUtilsAction
         }
         catch (SystemException e)
         {
-            e.printStackTrace();
+            logger.error("Error in checking duplicate file: " + e.getMessage());
         }
     }
 
@@ -164,7 +164,7 @@ public class TroubleTicektAction extends TroubleTicketUtilsAction
                 {
                     TicketAttachments file = TicketAttachmentsLocalServiceUtil.getTicketAttachments(attachmentIndex);
                     response1.setContentType("application/json");
-                    String fileLocation = System.getProperty("CATALINA_HOME") + File.separator + "temp" + File.separator;
+                    String fileLocation = System.getProperty("catalina.base") + File.separator + "temp" + File.separator;
                     String folderLocation = file.getAttachmentIndex() + "_" + PortalUtil.getUserId(actionRequest);
                     File destination = new File(fileLocation + File.separator + folderLocation);
                     if (!destination.exists())

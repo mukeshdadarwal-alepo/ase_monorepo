@@ -1,51 +1,38 @@
-<%
-	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticketsubcategory_WAR_troubleticket5231"); 
-	PortletURL addURL = new PortletURLImpl(request, "troubleticketsubcategory_WAR_troubleticket5231", plidVal1, PortletRequest.RENDER_PHASE);
-	String strutsPath = "/ase/troubleticketsubcategory_action";
-	addURL.setParameter("struts_action", strutsPath);
-	addURL.setParameter("CMD", "form");
-	addURL.setParameter("category", GetterUtil.getString(request.getParameter("recId")));
-	addURL.setWindowState(LiferayWindowState.POP_UP);
-	ResourceURL ttsubcategoryURL = renderResponse.createResourceURL();
-    ttsubcategoryURL.setParameter("BLOCK_MODE", "true");
+<%@ include file="../init.jsp"%>
+
+<%	
+Map<String, String> priorityMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","TTpriority");
 %>
-	<script>
-		function onSuccessExecute(data){
-			oTableSubcategory.fnDraw(false);
-		}
-	</script>
+
+<script type="text/javascript">
+	function onSuccessExecute(data){
+		oTableSubcategory.draw(false);
+	}
+</script>
+
 <alepo-datatable:datatable tableIdentifier="oTableSubcategory"
-	datatableColumns="table.a.ttsubcategoryIndex,
-					 table.a.ttsubcategoryName,
-					 table.a.ttsubcategoryPriority,
-					 table.b.ttcategoryName,
-					 table.a.estimatedHoursToClose,
-					 checkbox"
+	datatableColumns="
+		checkbox,
+		table.a.ttsubcategoryIndex,
+		table.a.ttsubcategoryName,
+		table.a.ttsubcategoryPriority,
+		table.b.ttcategoryName,
+		table.a.estimatedHoursToClose"
 	queryId="troubleticket.subcategoryquery"	
 	searchColumns="
-					table.ttsubcategoryName,
-					table.ttsubcategoryPriority"
+		table.a.ttsubcategoryName,
+		table.a.ttsubcategoryPriority"
 	languageKeyPrefix="TROUBLETICKETSUBCATEGORY"
 	entityClass="<%=TroubleTicketSubcategory.class.getName() %>"
-	sAjaxSource="<%=ttsubcategoryURL.toString() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath="/troubleticketcategory/troubleticketsubcategory_form.jsp"
 	deleteCMD="deleteSubCategory"
-	hidddenColumnsIndex="0">
-	<searchColumnValues columnName="table.ttsubcategoryPriority">
-			 =All,Normal=Normal,Low=Low,High=High,Emergency=Emergency
+	hiddenColumnsIndex="1"
+	deleteKeyColumnIndex="1"
+	popupWidthHeight = "1000,700">
+	<searchColumnValues columnName="table.a.ttsubcategoryPriority">
+			<%=SearchCriteriasHelper.getCriteriaByMap(priorityMap, true) %>
 	</searchColumnValues>
-	<searchColumnCriterias columnName="table.ttsubcategoryPriority">
+	<searchColumnCriterias columnName="table.a.ttsubcategoryPriority">
 	</searchColumnCriterias>
 </alepo-datatable:datatable>
-<script language="javascript">
-	jQuery(document).ready(function () {
-		$(".oTableSubcategory-list_addbutton").removeAttr('onClick');
-		$(".oTableSubcategory-list_addbutton").click(function (){
-			<%=plns.substring(0, plns.lastIndexOf("_"))%>addRecord();
-		});
-		oTableSubcategory.fnDraw(true);
-	});
-	function <%=plns.substring(0, plns.lastIndexOf("_"))%>addRecord(){
-			popup("Add Subcategory",'<%=addURL.toString()%>');
-			return false;
-	    }
-</script>

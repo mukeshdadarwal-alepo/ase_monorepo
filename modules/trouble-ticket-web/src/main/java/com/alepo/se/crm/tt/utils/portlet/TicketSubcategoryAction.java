@@ -65,6 +65,10 @@ public class TicketSubcategoryAction extends GenericCRUDPortlet
         {
             response = updateSubcategory(req, url, entity);
         }
+        else
+        {
+            return super.processSpecific(req, url, entity);
+        }
         return response;
     }
 
@@ -165,7 +169,7 @@ public class TicketSubcategoryAction extends GenericCRUDPortlet
         }
         catch (SystemException e)
         {
-            e.printStackTrace();
+            logger.warn("Error occured: " + e.getMessage());
         }
         return response;
     }

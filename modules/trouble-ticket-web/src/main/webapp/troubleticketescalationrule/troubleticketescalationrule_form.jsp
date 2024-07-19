@@ -1,19 +1,20 @@
-<jsp:directive.include file="../init.jsp" />
-<%! Log logger = LogFactoryUtil.getLog("troubleticketescalationrule_form_jsp"); %>
+<%@ include file="../init.jsp"%>
+
 <%
-	String strutsActionPath = "/ase/troubleticketescalationrule_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
 	actionURL.setParameter("ENTITY", TroubleTicketEscalationRule.class.getName());
+	
 	TroubleTicketEscalationRule troubleTicketEscalationRule = null;
+	
 	List<TroubleTicketCategory> ttCategoryList = TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategories(0, TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategoriesCount());
 	List<TroubleTicketSubcategory> ttSubCategoryList = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategories(0, TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategoriesCount());
+	
 	long recordId = GetterUtil.getLong(request.getParameter("recId"));
+	
 	if(recordId == 0L)
 	{
 		actionURL.setParameter("CMD", "addTroubleTicketEscalationRule");
 		actionURL.setParameter("generatePrimaryKey", "true");
 		troubleTicketEscalationRule = TroubleTicketEscalationRuleLocalServiceUtil.createTroubleTicketEscalationRule(recordId);
-		troubleTicketEscalationRule.setCreateDate(new Date());
 		troubleTicketEscalationRule.setActive(true);
 	}
 	else
@@ -21,29 +22,42 @@
 	    actionURL.setParameter("CMD", "updateTroubleTicketEscalationRule");
 	    troubleTicketEscalationRule = TroubleTicketEscalationRuleLocalServiceUtil.getTroubleTicketEscalationRule(recordId);
 	}
-	PortletURL getSubCagegoryURL = renderResponse.createActionURL();
-	getSubCagegoryURL.setParameter("struts_action", strutsActionPath);
+	
+	PortletURL getSubCagegoryURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	getSubCagegoryURL.setParameter("CMD", "GetTroubleTicketSubCategory");
-	PortletURL getSubCagegoryDetailURL = renderResponse.createActionURL();
-	getSubCagegoryDetailURL.setParameter("struts_action", strutsActionPath);
+	
+	PortletURL getSubCagegoryDetailURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	getSubCagegoryDetailURL.setParameter("CMD", "GetTroubleTicketSubCategoryDetail");
+	
 	request.setAttribute("recordId", recordId);
     request.setAttribute("ttCategoryList", ttCategoryList);
     request.setAttribute("ttSubCategoryList", ttSubCategoryList);
 %>
+
 <script type="text/javascript">	
+
 	jQuery(document).ready(function() {
+		
 		var recordId = "${recordId}";
 		if (recordId!=0) {
 			makeAjaxSubmit('troubleTicketEscalationRule-fm', false, true);
 			changeCategory();
 			changeSubCategory();
+			if(<%=troubleTicketEscalationRule.getAssignedTo()%>){
+				$("#toAffiliate").attr('checked', true);
+				assignedToRadioButtonValidation();
+			}else{
+				$("#toDepartment").attr('checked', true);
+			}
+			$("#toDepartment").hide();
+			$("#toAffiliate").hide();
 		}
 		else 
 		{
 			makeAjaxSubmit('troubleTicketEscalationRule-fm', true, true);
 		}
 	});
+	
 	function onSuccessExecute(data){
 		$('#subCategoryIndex').html('');
 		$('#autoAssignTo').html('');
@@ -55,6 +69,7 @@
 		$("#userRoles").val("");
 		$('.submitbutton').hide();
 	}
+	
 	function changeCategory()
 	{
 		var categoryIndex = $("#categoryIndex").val();
@@ -108,6 +123,7 @@
 			$('#subCategoryIndex').html('');
 		}
 	}
+	
 	function changeSubCategory()
 	{
 		var categoryIndex = $("#categoryIndex").val();
@@ -169,6 +185,7 @@
 			});
 		}
 	}
+	
 	function setUserRoles()
 	{
 		var autoAssignTo = $("#autoAssignTo").val();
@@ -180,9 +197,10 @@
 			$("#userRoles").val(roleJSON[autoAssignTo]);
 		}
 	}
+	
 	function getRoleData(roleData)
 	{
-		if(roleData !== "")
+		if(roleData && roleData !== "")
 		{
 			var array = roleData.split(',');
 			array = $.grep(array, function(value) {
@@ -195,179 +213,211 @@
 			return '';
 		}
 	}
+	
+	function assignedToRadioButtonValidation(){
+		if($('input[name=assignedTo]:checked').val()=="0"){
+			$(".userGroup").show();
+			$('.autoAssignTo').show();
+			changeSubCategory();
+			
+		}else{
+			$("label[for=userGroup]").html("");
+			$(".userGroup").hide();
+			$('#autoAssignTo').html('');
+			$("label[for=userRoles]").html("");
+			$("#userRoles").val("");
+			$('.autoAssignTo').hide();
+		}
+	}
+	
+	function formValidation(){
+		if($('input[name=assignedTo]:checked').val()=="1"){
+			$("label[for=userGroup]").html("");
+			$('#autoAssignTo').html('');
+			$("#autoAssignTo").append($("<option value='0' selected>none</option>"));
+			$("#userRoles").val("");
+		}else{
+			$("#autoAssignTo").addClass("required");
+		}
+	}
 </script>
-<div id="troubleTicketEscalationRule">		
-	<form id="troubleTicketEscalationRule-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-		<fieldset>
-			<legend>
-				<alepo-core:message key="ETESCALATION_RULE"/>
-			</legend>
-			<input type="hidden" name="<portlet:namespace/>troubleTicketEscalationRuleIndex" value="${recordId}"/>
-			<input type="hidden" id="userRoles" name="<portlet:namespace/>userRoleNames" value="<%=troubleTicketEscalationRule.getUserRoleNames()%>"/>
-			<input type="hidden" name="<portlet:namespace/>active" value="<%=troubleTicketEscalationRule.getActive()%>"/>
-			<input type="hidden" id="tempUserRoleJSON"/>
-			<input type="hidden" name="<portlet:namespace/>compositeUniqueCheckColumns" value="categoryIndex,subCategoryIndex,escalationTime"/>
-			<table class="taglib-search-iterator" style="width:100%">
-				<tr valign="top">
-					<alepo-core:td width="50%">
-						<table class="taglib-search-iterator">
-							<alepo-core:tr dependson="categoryIndex">
-								<alepo-core:td>
-									<alepo-core:span class="categoryIndex">
-										<label><alepo-core:message key="ETESCALATION_CATEGORY_NAME" dependson="categoryIndex"/></label>
-									</alepo-core:span>
-								</alepo-core:td>
-								<alepo-core:td>
-									<c:choose>
-										<c:when test="${recordId!=0}">
-											<alepo-core:select name="categoryIndex" id="categoryIndex" class="categoryIndex" onChange="changeCategory()">
-												<c:set var="categoryIndexDB" scope="request" value="<%=troubleTicketEscalationRule.getCategoryIndex() %>" />
-												<c:forEach var="ttCategory" items="${ttCategoryList}">
-													<option value="${ttCategory.ttCategoryIndex}" <c:out value="${ttCategory.ttCategoryIndex==categoryIndexDB?'selected' : ' '}" />>${ttCategory.ttCategoryName}</option>
-												</c:forEach>
-											</alepo-core:select>
-										</c:when>
-										<c:otherwise>
-											<alepo-core:select name="categoryIndex" id="categoryIndex" class="categoryIndex" onChange="changeCategory()">
-												<option value="">Select</option>
-												<c:forEach var="ttCategory" items="${ttCategoryList}">
-													<option value="${ttCategory.ttCategoryIndex}">${ttCategory.ttCategoryName}</option>
-												</c:forEach>
-											</alepo-core:select>
-										</c:otherwise>
-									</c:choose>
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="subCategoryIndex">
-								<alepo-core:td>
-									<alepo-core:span class="subCategoryIndex">
-										<label><alepo-core:message key="ETESCALATION_SUBCATEGORY_NAME" dependson="subCategoryIndex"/></label>
-									</alepo-core:span>
-								</alepo-core:td>
-								<alepo-core:td>
-									<c:choose>
-										<c:when test="${recordId!=0}">
-											<alepo-core:select name="subCategoryIndex" id="subCategoryIndex" class="subCategoryIndex" onChange="changeSubCategory()">
-												<c:set var="subCategoryIndexDB" scope="request" value="${troubleTicketEscalationRule.subCategoryIndex}" />
-												<c:forEach var="ttSubCategory" items="${ttSubCategoryList}">
-													<option value="${ttSubCategory.ttSubcategoryIndex}" <c:out value="${ttSubCategory.ttSubcategoryIndex==subCategoryIndexDB ? 'selected' : ''}" />>${ttSubCategory.ttSubcategoryName}</option>
-												</c:forEach>
-											</alepo-core:select>
-										</c:when>
-										<c:otherwise>
-											<alepo-core:select name="subCategoryIndex" id="subCategoryIndex" class="subCategoryIndex" onChange="changeSubCategory()">
-											</alepo-core:select>
-										</c:otherwise>
-									</c:choose>
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="ttSubcategoryPriority">
-								<alepo-core:td>
-									<alepo-core:span class="ttSubcategoryPriority">
-										<label><alepo-core:message key="TROUBLETICKETSUBCATEGORY_PRIORITY" dependson="ttSubcategoryPriority"/></label>
-									</alepo-core:span>
-								</alepo-core:td>
-								<alepo-core:td>
-									<label for="ttSubcategoryPriority" style="text-align:left;"></label>
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="ttSubcategorySeverity">
-								<alepo-core:td>
-									<alepo-core:span class="ttSubcategorySeverity">
-										<label><alepo-core:message key="TROUBLETICKETSUBCATEGORY_SEVERITY" dependson="ttSubcategorySeverity"/></label>
-									</alepo-core:span>
-								</alepo-core:td>
-								<alepo-core:td>
-									<label for="ttSubcategorySeverity" style="text-align:left;"></label>
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="userGroup">
-								<alepo-core:td>
-									<alepo-core:span class="userGroup">
-										<label><alepo-core:message key="ETESCALATION_USERGROUP" dependson="userGroup"/></label>
-									</alepo-core:span>
-								</alepo-core:td>
-								<alepo-core:td>
-									<label for="userGroup" style="text-align:left;"></label>
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="escalationTime">
-								<alepo-core:td>
-									<alepo-core:span class="escalationTime">
-										<label><alepo-core:message key="ETESCALATION_ESCALATIONTIME" dependson="escalationTime"/></label>
-									</alepo-core:span>
-								</alepo-core:td>
-								<alepo-core:td>
-									<c:choose>
-										<c:when test="${recordId!=0}">
-											<alepo-core:input name="escalationTime" id="escalationTime" value="<%=troubleTicketEscalationRule.getEscalationTime()%>" class="digits escalationTime"/>
-										</c:when>
-										<c:otherwise>
-											<alepo-core:input name="escalationTime" id="escalationTime" size="39" class="digits escalationTime"/>
-										</c:otherwise>
-									</c:choose>
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="autoAssignTo">
-								<alepo-core:td>
-									<alepo-core:span class="autoAssignTo">
-										<label><alepo-core:message key="ETESCALATION_AUTOASSIGNTO" dependson="autoAssignTo"/></label>
-									</alepo-core:span>
-								</alepo-core:td>
-								<alepo-core:td>
-									<c:choose>
-										<c:when test="${recordId!=0}">
-											<select name="autoAssignTo" id="autoAssignTo" onchange="setUserRoles()" class="autoAssignTo required" 
-											onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><liferay-ui:message key="TROUBLETICK_AUTOASSIGNTO"/></font>')">
-											</select>
-										</c:when>
-										<c:otherwise>
-											<alepo-core:select name="autoAssignTo" id="autoAssignTo" onchange="setUserRoles()" class="autoAssignTo">
-											</alepo-core:select>
-										</c:otherwise>
-									</c:choose>
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="autoAssignTo">
-								<alepo-core:td>
-									<alepo-core:span>
-										<label><alepo-core:message key="ETESCALATION_USER_ROLE" dependson="autoAssignTo"/></label>
-									</alepo-core:span>
-								</alepo-core:td>
-								<alepo-core:td>
-									<label for="userRoles" style="text-align:left;"></label>
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>
-					</alepo-core:td>
-					<td width="50%">
-						<table>
-						</table>
-					<td>
-			</table>
-			<hr/>
-			<br/>
-			<alepo-core:div class="actions">
-            	<c:choose>
-            		<c:when test="${recordId==0}">
-            			<alepo-core:submit id="save-button" languageKey="SAVE" dependson="save" class="submitbutton"/>
-                    	<input id="reset-button" type="button" onclick="resetForm('troubleTicketEscalationRule-fm');" value="<liferay-ui:message key="RESET" />"/>
-            		</c:when>
-            		<c:otherwise>
-            			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="update" class="submitbutton"/>
-					</c:otherwise>
-            	</c:choose>
-            	<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="oTableTroubleTicketEscalationRule_cancelPage()"/>
+<style>
+	.wraptext{
+		white-space:normal !important;
+	}
+</style>
+
+<div id="troubleTicketEscalationRule" class="card">
+   <form id="troubleTicketEscalationRule-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
+   <input type="hidden" name="<portlet:namespace/>troubleTicketEscalationRuleIndex" value="${recordId}"/>
+   <input type="hidden" id="userRoles" name="<portlet:namespace/>userRoleNames" value="<%=troubleTicketEscalationRule.getUserRoleNames()%>"/>
+   <input type="hidden" name="<portlet:namespace/>active" value="<%=troubleTicketEscalationRule.getActive()%>"/>
+   <input type="hidden" id="tempUserRoleJSON"/>
+   <input type="hidden" name="<portlet:namespace/>compositeUniqueCheckColumns" value="categoryIndex,subCategoryIndex,escalationTime,assignedTo"/>
+   <% if(recordId==0){%><input type="hidden" name="createDate" value="<%=AjaxHelper.formatDate(new Date()) %>"/><%}%>
+      <h4 class="alepo-card-header generic-text-color"><alepo-core:message key="ETESCALATION_RULE"/></h4>
+      <div class="alepo-card-body border-bottom card-border-color">
+         <div class="row px-4">
+          <div class="col-12">
+           <div class="row">
+            <alepo-core:div class="col-md-6 pb-2" dependson="assignedTo">
+               <alepo-core:div class="row assignedTo pt-4">
+               		<label class="mr-3"><alepo-core:message key="ASSIGNED_TO" dependson="assignedTo"/></label>
+               		<input type="radio" id="toDepartment" name="assignedTo" value="0" onchange="assignedToRadioButtonValidation()" checked="checked" class="mr-1"/>
+					<% if(recordId==0){%>
+						<alepo-core:message key="DEPARTMENT" dependson="assignedTo"/>&nbsp;&nbsp;&nbsp;
+					<%}else{
+						if(!troubleTicketEscalationRule.getAssignedTo()){
+						%>
+						<alepo-core:message key="DEPARTMENT" dependson="assignedTo"/>&nbsp;&nbsp;&nbsp;
+						<%
+                    	}
+					}%>
+					<input type="radio" id="toAffiliate" name="assignedTo" value="1" onchange="assignedToRadioButtonValidation()" class="mr-1"/>
+					<% if(recordId==0){%>
+						<alepo-core:message key="AFFILIATE" dependson="assignedTo"/>
+					<%}
+					else{
+						if(troubleTicketEscalationRule.getAssignedTo()){
+					%>
+						<alepo-core:message key="AFFILIATE" dependson="assignedTo"/>
+					<%
+						}
+					}%>
+               </alepo-core:div>
             </alepo-core:div>
-		</fieldset>
-	</form>
+            <alepo-core:div class="col-md-6 pb-2" dependson="categoryIndex">
+               <alepo-core:div class="row">
+               		<label><alepo-core:message key="ETESCALATION_CATEGORY_NAME" dependson="categoryIndex"/></label>
+               </alepo-core:div>
+               <alepo-core:div class="row">
+					<c:choose>
+						<c:when test="${recordId!=0}">
+							<alepo-core:select name="categoryIndex" id="categoryIndex" class="categoryIndex" onChange="changeCategory()">
+								<c:set var="categoryIndexDB" scope="request" value="<%=troubleTicketEscalationRule.getCategoryIndex() %>" />
+								<c:forEach var="ttCategory" items="${ttCategoryList}">
+									<option value="${ttCategory.ttCategoryIndex}" <c:out value="${ttCategory.ttCategoryIndex==categoryIndexDB?'selected' : ' '}" />>${ttCategory.ttCategoryName}</option>
+								</c:forEach>
+							</alepo-core:select>
+						</c:when>
+						<c:otherwise>
+							<alepo-core:select name="categoryIndex" id="categoryIndex" class="categoryIndex" onChange="changeCategory()">
+								<option value="">Select</option>
+								<c:forEach var="ttCategory" items="${ttCategoryList}">
+									<option value="${ttCategory.ttCategoryIndex}">${ttCategory.ttCategoryName}</option>
+								</c:forEach>
+							</alepo-core:select>
+						</c:otherwise>
+					</c:choose>             		
+               </alepo-core:div>
+            </alepo-core:div>
+          </div>
+         </div>
+          <div class="col-6">
+          <div class="row">
+            <alepo-core:div class="col-md-12 pb-2" dependson="subCategoryIndex">
+               <alepo-core:div class="row">
+					<label><alepo-core:message key="ETESCALATION_SUBCATEGORY_NAME" dependson="subCategoryIndex"/></label>
+               </alepo-core:div>
+               <alepo-core:div class="row">
+					<c:choose>
+						<c:when test="${recordId!=0}">
+							<alepo-core:select name="subCategoryIndex" id="subCategoryIndex" class="subCategoryIndex" onChange="changeSubCategory()">
+								<c:set var="subCategoryIndexDB" scope="request" value="${troubleTicketEscalationRule.subCategoryIndex}" />
+								<c:forEach var="ttSubCategory" items="${ttSubCategoryList}">
+									<option value="${ttSubCategory.ttSubcategoryIndex}" <c:out value="${ttSubCategory.ttSubcategoryIndex==subCategoryIndexDB ? 'selected' : ''}" />>${ttSubCategory.ttSubcategoryName}</option>
+								</c:forEach>
+							</alepo-core:select>
+						</c:when>
+						<c:otherwise>
+							<alepo-core:select name="subCategoryIndex" id="subCategoryIndex" class="subCategoryIndex" onChange="changeSubCategory()">
+							</alepo-core:select>
+						</c:otherwise>
+					</c:choose>
+               </alepo-core:div>
+            </alepo-core:div>
+            <alepo-core:div class="col-md-12 pb-2" dependson="escalationTime">
+               <alepo-core:div class="row">
+					<label><alepo-core:message key="ETESCALATION_ESCALATIONTIME" dependson="escalationTime"/></label>
+               </alepo-core:div>
+               <alepo-core:div class="row">
+					<c:choose>
+						<c:when test="${recordId!=0}">
+							<alepo-core:input name="escalationTime" id="escalationTime" value="<%=troubleTicketEscalationRule.getEscalationTime()%>" class="digits escalationTime" min="1"/>
+						</c:when>
+						<c:otherwise>
+							<alepo-core:input name="escalationTime" id="escalationTime" size="39" class="digits escalationTime" min="1"/>
+						</c:otherwise>
+					</c:choose>
+               </alepo-core:div>
+            </alepo-core:div>
+			<alepo-core:div class="col-md-12 pb-2 autoAssignTo" dependson="autoAssignTo">
+               <alepo-core:div class="row">
+					<label><alepo-core:message key="ETESCALATION_AUTOASSIGNTO" dependson="autoAssignTo"/><font color="red">*</font></label>	
+               </alepo-core:div>
+               <alepo-core:div class="row">
+					<c:choose>
+						<c:when test="${recordId!=0}">
+							<select name="autoAssignTo" id="autoAssignTo" onchange="setUserRoles()" class="autoAssignTo"></select>
+						</c:when>
+						<c:otherwise>
+							<alepo-core:select name="autoAssignTo" id="autoAssignTo" onchange="setUserRoles()" class="autoAssignTo"></alepo-core:select>
+						</c:otherwise>
+					</c:choose>
+               </alepo-core:div>
+            </alepo-core:div>
+         </div>
+        </div>
+        <div class="col-6">
+        	<alepo-core:div class="row pb-4 pt-4" dependson="ttSubcategoryPriority">
+        		<div class="col-2 pl-0">
+					<label><alepo-core:message key="TROUBLETICKETSUBCATEGORY_PRIORITY" dependson="ttSubcategoryPriority"/></label>
+				</div>
+				<div class="col-6">
+					<label for="ttSubcategoryPriority"></label>
+				</div>
+            </alepo-core:div>
+            <alepo-core:div class="row pb-4" dependson="ttSubcategorySeverity">
+            	<div class="col-2 pl-0">
+					<label><alepo-core:message key="TROUBLETICKETSUBCATEGORY_SEVERITY" dependson="ttSubcategorySeverity"/></label>
+				</div>
+				<div class="col-6">
+					<label for="ttSubcategorySeverity"></label>
+				</div>
+            </alepo-core:div>
+            <alepo-core:div class="row userGroup pb-4" dependson="userGroup">
+            	<div class="col-2 pl-0">
+					<label><alepo-core:message key="ETESCALATION_USERGROUP" dependson="userGroup"/></label>
+				</div>
+				<div class="col-6">
+					<label for="userGroup"></label>
+				</div>
+            </alepo-core:div>
+            <alepo-core:div class="row pb-4">
+            	<div class="col-2 pl-0">
+					<label><alepo-core:message key="ETESCALATION_USER_ROLE" dependson="autoAssignTo"/></label>
+				</div>
+				<div class="col-9">
+					<label for="userRoles" class="wraptext"></label>
+				</div>
+            </alepo-core:div>
+        </div>
+      </div>
+     </div>
+      <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+      	<c:choose>
+        	<c:when test="${recordId==0}">
+            	<alepo-core:submit id="save-button" languageKey="SAVE" dependson="save" class="submitbutton" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="formValidation();"/>
+				<button id="reset-button" type="button" onclick="resetForm('troubleTicketEscalationRule-fm');">
+					<i class="fas fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+				</button>
+            </c:when>
+            <c:otherwise>
+            	<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="update"  iconClass="fa-solid fa-floppy-disk btn-icon" class="submitbutton" onclick="formValidation();"/>
+			</c:otherwise>
+        </c:choose>
+		  <button class="cancel-button" onclick="closeForm('<%=renderURL.toString()%>')"><i class="fas fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+		  </button>
+      </alepo-core:div>
+   </form>
 </div>
-<script type="text/javascript">	
-	jQuery(document).ready(function() {
-		$("select[multiple]").each(function(){
-			$("[name="+$(this).attr("name")+"_hidden]").attr("class",$(this).attr("class")+" multiselect");
-		});
-		// Options displayed in comma-separated list	
-		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
-	});
-</script>

@@ -2,7 +2,7 @@
     <portlet>
         <portlet-name>troubleticket</portlet-name>
         <display-name>Trouble Ticket</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.tt.utils.portlet.TroubleTicketAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
@@ -41,14 +41,14 @@
     <portlet>
         <portlet-name>ttstandardreply</portlet-name>
         <display-name>Trouble Ticket Standard reply</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.tt.utils.portlet.StandardReplyAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/standardreply/standardreply_view.jsp</value>
+            <value>/standardreply/standardreply_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -119,14 +119,14 @@
     <portlet>
         <portlet-name>troubleticketcategory</portlet-name>
         <display-name>Trouble Ticket Category</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.tt.utils.portlet.TicketCategoryAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/troubleticketcategory/troubleticketcategory_view.jsp</value>
+            <value>/troubleticketcategory/troubleticketcategory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -158,14 +158,14 @@
     <portlet>
         <portlet-name>troubleticketsubcategory</portlet-name>
         <display-name>Trouble Ticket Subcategory</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.tt.utils.portlet.TicketSubcategoryAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/troubleticketcategory/troubleticketsubcategory_view.jsp</value>
+            <value>/troubleticketcategory/troubleticketsubcategory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -204,7 +204,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/troubleticketescalationrule/troubleticketescalationrule_view.jsp</value>
+            <value>/troubleticketescalationrule/troubleticketescalationrule_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -243,7 +243,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/releasedtroubleticketreport/releasedtroubleticketreport_view.jsp</value>
+            <value>/releasedtroubleticketreport/releasedtroubleticketreport_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>

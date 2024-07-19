@@ -14,6 +14,8 @@ import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.se.crm.tt.utils.TroubleTicketUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -101,7 +103,7 @@ public class TicketCategoryAction extends GenericCRUDPortlet
             else
             {
                 // Deleting record from troubleTicketSubCategory
-                String[] fKeysArray = req.getParameterValues("deleteItem");
+                String[] fKeysArray = UIHelper.getStringValues(req, StringPoolExt.DELETEITEM);
                 for (int j = 0; j < fKeysArray.length; j++)
                 {
                     long ttSubCategoryIndex = GetterUtil.getLong(fKeysArray[j]);

@@ -1,69 +1,77 @@
-<%
-ResourceURL standardReplyURL = renderResponse.createResourceURL();
-standardReplyURL.setParameter("BLOCK_MODE", "true");
-long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "ttstandardreply_WAR_troubleticket5231");
-PortletURL addReplay = new PortletURLImpl(request, "ttstandardreply_WAR_troubleticket5231", plidVal1, PortletRequest.RENDER_PHASE);
-String strutsPath = "/ase/ttstandardreply_action";
-addReplay.setParameter("struts_action", strutsPath);
-addReplay.setParameter("CMD", "form");
-addReplay.setWindowState(LiferayWindowState.POP_UP);
-%>	
-<script>
+<%@ include file="../init.jsp"%>
+
+<script type="text/javascript">
 		function onSuccessExecute(data){
-			oTableKB.fnDraw(false);
-		}
-		function returnRenderURL(dataValue, displayVal)
-		{
-			var url = Liferay.PortletURL.createRenderURL();
-			url.setWindowState('exclusive');
-			url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "ttstandardreply_WAR_troubleticket5231")%>');
-			url.setPortletId('ttstandardreply_WAR_troubleticket5231');
-			url.setParameter("CMD","edit");
-			url.setParameter("recId",dataValue);
-			return '<a href="javascript:modalPopup(\'Update Reply\',\'' + url + '\');">' + displayVal + '</a>';
+			oTableKB.draw(false);
 		}
 </script>
+
 <alepo-datatable:datatable tableIdentifier="oTableKB"
-	datatableColumns="table.STANDARDREPLY.ttStandardReplyIndex,
+	datatableColumns="checkbox,
+		table.STANDARDREPLY.ttStandardReplyIndex,
 		table.STANDARDREPLY.title,
 		table.STANDARDREPLY.status,
 		table.STANDARDREPLY.visibility,
 		table.STANDARDREPLY.REPLYTEXT,
 		table.DEPARTMENT.NAME,
-		checkbox"
+		table.STANDARDREPLY.FORAFFILIATES"
 	queryId="TTSTANDARDREPLY.REPLYLISTQUERY"	
 	searchColumns="table.STANDARDREPLY.REPLYTEXT,
 		table.STANDARDREPLY.status,
 		table.STANDARDREPLY.title,
 		table.DEPARTMENT.NAME,
+		table.STANDARDREPLY.FORAFFILIATES,
 		table.STANDARDREPLY.visibility"
 	languageKeyPrefix="TROUBLETICKET_STANDARDREPLY"
 	entityClass="<%=TTStandardReply.class.getName() %>"
-	sAjaxSource="<%=standardReplyURL.toString() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath="/standardreply/standardreply_form.jsp"
+	updateMvcPath="/standardreply/standardreply_edit.jsp"
+	showUpdateLink="true"
+	linkColumnIndex="2"
 	deleteCMD="deleteReply"
-	addVisible="false" 
-	hidddenColumnsIndex="0">
- 	<fnrender columnIndex="1"> 
-		return returnRenderURL(oObj.aData[0], oObj.aData[1]);
-	</fnrender>
-	<fnrender columnIndex="2"> 
-		if(oObj.aData[2] ==1){
+	addVisible="true" 
+	hiddenColumnsIndex="1"
+	deleteKeyColumnIndex="1"
+	popupWidthHeight = "450,500">
+	<fnrender columnIndex="3"> 
+		if(row['status'] ==1){
 			return "Active";
 		}else{
 			return "Inactive";
 		}
 	</fnrender>
-	<fnrender columnIndex="3"> 
-		if(oObj.aData[3] ==1){
+	<fnrender columnIndex="4"> 
+		if(row['visibility'] ==1){
 			return "Internal comments";
-		}else if(oObj.aData[3] ==2){
+		}else if(row['visibility'] ==2){
 			return "External comments";
 		}else {
 		return "Both";
 		}
 	</fnrender>
-	<fnrender columnIndex="4"> 
-	   return '<div style="word-wrap: break-word; width: 200px" >'+oObj.aData[4]+'</div>';
+	<fnrender columnIndex="5"> 
+	   return '<div style="word-wrap: break-word; width: 200px" >'+row['REPLYTEXT']+'</div>';
+	</fnrender>
+	<fnrender columnIndex="6">
+		if((row['NAME'] != null) && (row['NAME'] != ""))
+		{
+			return row['NAME'];
+		}
+		else
+		{
+			return "N/A";
+		}
+	</fnrender>
+	<fnrender columnIndex="7"> 
+			if(row['FORAFFILIATES'] ==1)
+			{
+				return "Yes";
+			}
+			else if(row['FORAFFILIATES'] ==0)
+			{
+				return "No";
+			}
 	</fnrender>
 	<searchColumnValues columnName="table.STANDARDREPLY.status">
 			 =All,1=Active,0=Inactive
@@ -75,14 +83,9 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 	</searchColumnValues>
 	<searchColumnCriterias columnName="table.STANDARDREPLY.visibility">
 	</searchColumnCriterias>
-	<rowGroupingJS>
-			rowGrouping({
-			iGroupingColumnIndex: 5,
-			bExpandableGrouping:true,
-			sEmptyGroupLabel:'N/A',
-		});
-	</rowGroupingJS>
-	<actionHTML> 
-		<input id="add-button"  class="add-button" type="Button" value="<liferay-ui:message key="ADD"/>" onClick="popup('Add Reply','<%=addReplay.toString()%>');" />
-	</actionHTML>
+	<searchColumnValues columnName="table.STANDARDREPLY.FORAFFILIATES">
+			=All,1=Yes,0=No
+	</searchColumnValues>
+	<searchColumnCriterias columnName="table.STANDARDREPLY.FORAFFILIATES">
+	</searchColumnCriterias>
 </alepo-datatable:datatable>

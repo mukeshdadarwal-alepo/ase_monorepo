@@ -1,4 +1,4 @@
-<link href="<%=ctxPath%>/html/css/jquery.multiselect.css?t=<%=request.getSession().getCreationTime()%>" rel="stylesheet" type="text/css" />
+<link href="<%=ctxPath%>/css/jquery.multiselect.css?t=<%=request.getSession().getCreationTime()%>" rel="stylesheet" type="text/css" />
 <style>
 .seperator{
 	top: -14px;

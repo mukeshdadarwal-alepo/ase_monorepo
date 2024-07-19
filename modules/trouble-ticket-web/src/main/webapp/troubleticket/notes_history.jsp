@@ -1,55 +1,59 @@
 <%@ include file="../init.jsp" %>
+<%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 <%
 Long troubleTicketIndex = Long.parseLong(request.getParameter("recId"));
 String noteType = request.getParameter("noteType");
-DynamicQuery ticketHistory = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery().
-	add(PropertyFactoryUtil.forName("primaryKey.troubleTicketIndex").eq(troubleTicketIndex));
-List<Object> ticketHistoryList = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery(ticketHistory);
+/*DynamicQuery ticketHistory = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery().
+	add(PropertyFactoryUtil.forName("troubleTicketIndex").eq(troubleTicketIndex));
+List<Object> ticketHistoryList = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery(ticketHistory);*/
+
+String query = "SELECT INTERNALCOMMENTS,EXTERNALCOMMENTS,OPERATOR,LASTMODIFY FROM troubleticketshistory where TROUBLETICKETINDEX = " + troubleTicketIndex;
+List<Object> ticketHistoryList = CustomQueryLocalServiceUtil.queryResultSet(query, 9999);
+
 %>
-<style>
-  span{
-    display:block;
-    width:700px;
-    word-break:break-all;
-}
-</style>
-<FIELDSET>
-	<div style="max-height:500px;overflow-y:auto;margin-bottom:10px;padding-right: 25px;">
-	<table class="taglib-search-iterator" style="width:700px;">
+
+<div class="container-fluid">
+	<div class="row px-4">
 	<% 
-		boolean available = false;
-		for(Object ticketHistoryObj : ticketHistoryList){
-			        TroubleTicketsHistory troubleTicketobj = (TroubleTicketsHistory)ticketHistoryObj;
-		            String comments = troubleTicketobj.getExternalComments();
-		            if (noteType.equalsIgnoreCase("internalComments")){
-		                comments = troubleTicketobj.getInternalComments();
-		            }
-		            if (!StringUtils.isEmpty(comments.trim())){
-		                available = true;
+	boolean available = false;
+	String comments = StringPool.BLANK;
+	SimpleDateFormat dateFormat = new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT);
+	for(Object ticketHistory : ticketHistoryList){
+	    Object[] ticketHistoryObj=(Object[])ticketHistory;
+				Date lastModifyDate = dateFormat.parse(String.valueOf(ticketHistoryObj[3]));
+				if (noteType.equalsIgnoreCase("internalComments")){
+					comments = String.valueOf(ticketHistoryObj[0]);
+				}
+				else{
+				    comments = String.valueOf(ticketHistoryObj[1]);
+				}
+				if (!StringUtils.isEmpty(comments.trim())){
+					available = true;
+%>
+				<div class="col-md-12 pb-2" >
+					<div class="row">
+						<label><%=String.valueOf(ticketHistoryObj[2]) %>&nbsp;-&nbsp;<%=AjaxHelper.formatDate(lastModifyDate)%></label>
+					</div>
+					<div class="row">
+						<hr class="line-seperator">
+					</div>
+					<div class="row">
+						<span style="word-break:break-all;"><%=comments %></span>
+					</div>
+				</div>
+			<%}
+		}
+		if (!available){
 	%>
-		<tr>
-			<td>
-		        <label><%=troubleTicketobj.getUpdatedBy() %>&nbsp;-&nbsp;<%=AjaxHelper.formatDate(troubleTicketobj.getLastModify()) %></label>
-				<hr/>
-				<span style="word-break:break-all;"><%=comments %></span>
-				<br/>
-			</td>
-		</tr>
-	<%
-			        }
-	}
-	if (!available){
-	%>
-		<tr>
-			<td>
-		        <span class="response portlet-msg-error"><liferay-ui:message key="NO_DATA_AVAILABLE_IN_TABLE"/></span>
-			</td>
-		</tr>
+		<div class="col-md-12 pb-2" >
+			<div class="row">
+				<span class="response portlet-msg-error"><liferay-ui:message key="NO_DATA_AVAILABLE_IN_TABLE"/></span>
+			</div>
+		</div>
 	<%} %>
-	</table>
 	</div>
-	<br/>
-	<hr/>
-	<br/>
-	<input class="cancel-button" type="button" value="<liferay-ui:message key='CANCEL'/>" onclick="Liferay.Popup.close(this);"/>
-</FIELDSET>
+	<div class="actions alepo-card-footer p-3 mx-2"> 
+		<button class="cancel-button" type="button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/>
+		</button>
+	</div>
+ </div>

@@ -7,9 +7,9 @@
 	Long affiliateIndex = 0L;
 	int partnerType =1; // by deafult partnerType is
 	String queryId="customerTroubleTicket.query";
-	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
+	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
 	{
-		affiliateIndex = (Long)session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
+		affiliateIndex = (Long)sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
 		Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex);
 		affiliateName = affiliate.getAffiliateName();
 		partnerType = affiliate.getPartnerType();
@@ -23,31 +23,35 @@
 %>
 	function returnJavascript( userIndex, userName)
 	{
-		jQuery("#index").val(userIndex);
-		jQuery("#name").val(userName);
-		setUser(userIndex , userName );
-		$('.ui-dialog-titlebar-close').click();
+		parent.setUser(userIndex , userName);
+		closePopup('customerPopup');
 	}
 </script>
+<div class="container-fluid">
 <alepo-datatable:datatable tableIdentifier="oTableCustomerDetails"
 	datatableColumns="
 	   table.users.userIndex,
 	   table.users.userId,
-	   table.userDetails.firstName,
+	   table.UserDetails.firstName,
 	   table.userDetails.lastName,
 	   table.userDetails.email,
 	   completeName"
 	searchColumns="
-		table.users.userId,table.userDetails.firstName"
+		table.users.userId,
+		table.UserDetails.firstName"
 	queryId="<%=queryId%>"
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="USERS"
-	entityClass="<%=Affiliates.class.getName()%>" 
-	hidddenColumnsIndex="0,2,3,4" addVisible="false" >
+	entityClass="<%=Affiliates.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	hiddenColumnsIndex="0,2,3,4"
+	addVisible="false"
+	sAjaxSource="<%=cleanResourceURL.toString() %>">
 	<fnrender columnIndex="1"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ oObj.aData[0] + "\',\'" + oObj.aData[1] +"\');\">" + oObj.aData[1] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['userIndex'] + "\',\'" + row['userId'] +"\');\">" + row['userId'] + "</a>";
 	</fnrender>
 	<fnrender columnIndex="5">
-	  return  oObj.aData[2] + " " + oObj.aData[3];
+	  return  row['firstName'] + " " + row['lastName'];
 	</fnrender>
 </alepo-datatable:datatable>
+</div>

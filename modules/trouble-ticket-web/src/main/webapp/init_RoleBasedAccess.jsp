@@ -15,14 +15,8 @@
 	if (search.get("recId") == null) {
 		search.put("recId", new ArrayList());
 	}
-	String sourcePage =  ParamUtil.getString(request, "sourcePage","");
-	String portletResource = ParamUtil.getString(request, "portletResource","");
-	//TODO: To be commented
-	String portletNameVar = portletResource;
-	if(!"op-permission".equalsIgnoreCase(sourcePage)){
-	    portletNameVar = portletResource + "5231";
-	}
-	portletMapClass = FetchRoles.getPortletMapClass(portletNameVar, request, user);
+	String portletId = themeDisplay.getPortletDisplay().getId() + "5231";
+	portletMapClass = FetchRoles.getPortletMapClass(portletId, request, user);
 	roleMap = RoleBasedAccessUtility.getInstance().getRoleMap();
 %>
 <%!public boolean isShowable(String fldName)
@@ -32,6 +26,8 @@
         else
             return true;
     }
+
+
     public String getDisplay(String fldName)
     {
         fldName += "display";
@@ -41,6 +37,8 @@
         else
             return "";
     }
+
+
     public String getDisabled(String fldName)
     {
         fldName += "disabled";
@@ -50,6 +48,8 @@
         else
             return "";
     }
+
+
     public String getReadonly(String fldName)
     {
         fldName += "readonly";
@@ -59,6 +59,8 @@
         else
             return "";
     }
+
+
     public String getRequiredClass(String fldName)
     {
         Map<String, String> portletFieldMandatoryMap = portletMapClass.getPortletFieldMandatoryMap();
@@ -67,6 +69,8 @@
         else
             return "";
     }
+
+
     public String getRequiredFont(String fldName)
     {
         Map<String, String> portletFieldMandatoryMap = portletMapClass.getPortletFieldMandatoryMap();
@@ -75,3 +79,5 @@
         else
             return "";
     }%>
+
+

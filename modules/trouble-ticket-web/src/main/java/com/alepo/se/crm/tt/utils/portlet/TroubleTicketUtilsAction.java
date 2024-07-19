@@ -13,8 +13,6 @@ import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.model.InventoryType;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
@@ -22,6 +20,7 @@ import com.alepo.se.crm.tt.exception.NoSuchEscalationJobException;
 import com.alepo.se.crm.tt.model.AppliedEscalationRule;
 import com.alepo.se.crm.tt.model.EntityLocks;
 import com.alepo.se.crm.tt.model.EscalationJob;
+import com.alepo.se.crm.tt.model.TTReplyDept;
 import com.alepo.se.crm.tt.model.TTStandardReply;
 import com.alepo.se.crm.tt.model.TTSubcategoryDept;
 import com.alepo.se.crm.tt.model.TicketAttachments;
@@ -39,6 +38,7 @@ import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsHistoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.se.extension.constants.RoleBasedAccessConstants;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.utils.AjaxHelper;
@@ -46,9 +46,8 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -74,6 +73,12 @@ import javax.servlet.http.HttpSession;
 
 import org.apache.commons.lang.StringUtils;
 
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+
 
 public class TroubleTicketUtilsAction extends GenericCRUDPortlet
 {
@@ -85,7 +90,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
     @Override
     public ActionResponseClass processUpdate(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
-        Map<String, String> templateMap = ConfUtil.getInstance().getConfiguration("admin", "", "TroubleTickets");
+        Map<String, String> templateMap = ConfUtil.getConfiguration("admin", "", "TroubleTickets");
         String timeout = "";
         boolean isLocked = false;
         try
@@ -208,7 +213,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
             {
                 int deletedCount = 0;
                 int notDeletedCount = 0;
-                String[] pKeys = req.getParameterValues("deleteItem");
+                String[] pKeys = UIHelper.getStringValues(req, StringPoolExt.DELETEITEM);
                 Map<String, String[]> parameterMap = new HashMap<String, String[]>();
                 Map<String, Method> methods = AjaxHelper.getGetterMethods(entity);
                 parameterMap.put("pKeys", pKeys);
@@ -430,7 +435,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
         try
         {
             DynamicQuery dynamicQuery = InventoryRepositoryLocalServiceUtil.dynamicQuery()
-                    .add(PropertyFactoryUtil.forName("userIndex").eq(Integer.parseInt(userIndex)));
+                    .add(PropertyFactoryUtil.forName("userIndex").eq(Long.parseLong(userIndex)));
             List<Object> inventoryList = InventoryRepositoryLocalServiceUtil.dynamicQuery(dynamicQuery);
             StringBuffer inventories = new StringBuffer();
             for (Object inventory : inventoryList)
@@ -559,7 +564,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
         try
         {
             String customQuery = SqlQueriesUtil.getInstance().getQuery("TROUBLETICKET.GETMEMBERS");
-            if (assignedTo.equals("Affiliate"))
+            if (assignedTo != null && assignedTo.equals("Affiliate"))
             {
                 customQuery = SqlQueriesUtil.getInstance().getQuery("TROUBLETICKET.GETAFFILIATEMEMBERS");
                 customQuery = customQuery.replace("1=1", "AFFILIATEINDEX = '" + assignedAffiliateIndex + "'");
@@ -591,6 +596,34 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
                     .add(PropertyFactoryUtil.forName("ttStandardReplyIndex")
                             .in(TTReplyDeptLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("userGroupIndex").eq(userGroupIndex))
                                     .setProjection(PropertyFactoryUtil.forName("ttStandardReplyIndex"))));
+            List<Object> automatedReply = TTStandardReplyLocalServiceUtil.dynamicQuery(query);
+            JSONObject replyJSON = JSONFactoryUtil.createJSONObject();
+            for (Object object : automatedReply)
+            {
+                TTStandardReply reply = (TTStandardReply) object;
+                replyJSON.put(String.valueOf(reply.getPrimaryKey()), UIHelper.getJSONObject(reply));
+            }
+            obj.put("reply", replyJSON);
+        }
+        catch (Exception e)
+        {
+            logger.error("Exception while getting department reply: " + e.getMessage());
+            logger.trace(e);
+        }
+        try
+        {
+            DynamicQuery query;
+            if (assignedTo.equals("Affiliate"))
+            {
+                query = TTStandardReplyLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("forAffiliates").eq(true));
+            }
+            else
+            {
+                query = TTStandardReplyLocalServiceUtil.dynamicQuery()
+                        .add(PropertyFactoryUtil.forName("ttStandardReplyIndex")
+                                .in(TTReplyDeptLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("userGroupIndex").eq(userGroupIndex))
+                                        .setProjection(PropertyFactoryUtil.forName("ttStandardReplyIndex"))));
+            }
             List<Object> automatedReply = TTStandardReplyLocalServiceUtil.dynamicQuery(query);
             JSONObject replyJSON = JSONFactoryUtil.createJSONObject();
             for (Object object : automatedReply)
@@ -743,7 +776,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
             {
                 int deletedCount = 0;
                 int notDeletedCount = 0;
-                String[] pKeys = req.getParameterValues("deleteItem");
+                String[] pKeys = UIHelper.getStringValues(req, StringPoolExt.DELETEITEM);
                 int totalCount = 0;
                 StringBuffer fileNme = new StringBuffer();
                 long troubleTicketIndex = 0L;

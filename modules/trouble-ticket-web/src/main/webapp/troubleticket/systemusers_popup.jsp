@@ -9,11 +9,10 @@
 var requestFrom="";	
 function returnJavascript(userId, screenName)
 {
-	console.log("var requestFrom",requestFrom)
-	if(requestFrom==="serachFilter"){
-		setSystemUser(userId,screenName);
+	if(requestFrom==="searchFilter"){
+		parent.setSystemUser(userId,screenName);
 	}
-	$('.ui-dialog-titlebar-close').click();
+	closePopup('systemUserPopup');
 }
 jQuery(document).ready(function() {
 	 requestFrom="<%=requestFrom%>";
@@ -24,6 +23,7 @@ jQuery(document).ready(function() {
 		%>
 });
 </script>
+<div class="container-fluid">
 <alepo-datatable:datatable tableIdentifier="oTableSystemUsers"
 	datatableColumns="
 	   table.user_.USERID, 
@@ -35,9 +35,11 @@ jQuery(document).ready(function() {
 	queryId="TROUBLETICKET_SYSTEMUSERS.LIST" 
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="SYSTEMUSERS"
-	entityClass="<%=Affiliates.class.getName()%>" 
-	hidddenColumnsIndex="0,2" addVisible="false" >
+	entityClass="<%=Affiliates.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	hiddenColumnsIndex="0,2" addVisible="false" >
 	<fnrender columnIndex="1"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ oObj.aData[0] + "\',\'" + oObj.aData[1] +"\');\">" + oObj.aData[1] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['USERID'] + "\',\'" + row['SCREENNAME'] +"\');\">" + row['SCREENNAME'] + "</a>";
 	</fnrender>
 </alepo-datatable:datatable>
+</div>

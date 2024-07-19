@@ -23,21 +23,20 @@
 var requestFrom="";	
 function returnJavascript(affiliateIndex, affiliateName)
 {
-	console.log("var requestFrom",requestFrom)
 	if(requestFrom===""){
-		setAffiliate(affiliateIndex , affiliateName );
-	}else if(requestFrom==="serachFilter"){
-		setAffiliateSearchFor(affiliateIndex , affiliateName );
+		parent.setAffiliate(affiliateIndex , affiliateName );
+	}else if(requestFrom==="searchFilter"){
+		parent.setAffiliateSearchFor(affiliateIndex , affiliateName );
 	}else{
-		setAssignedAffiliate(affiliateIndex , affiliateName );
+		parent.setAssignedAffiliate(affiliateIndex , affiliateName );
 	}
-	$('.ui-dialog-titlebar-close').click();
+	closePopup('affiliatePopup');
 }
 jQuery(document).ready(function() {
 	 requestFrom="<%=requestFrom%>";
 	    <%		   
 	    	if (loggedInAffiliateIndex > 0) {
-				appFilter.add("table.affiliates.affiliateIndex:com.alepo.product.ase.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in");
+				appFilter.add("table.affiliates.affiliateIndex:com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in");
 			 	pushVariables ="appFilter="+appFilter;			
 				 if(requestFrom.equalsIgnoreCase("assginedTo")){
 					 appFilter.add("table.affiliates.affiliateIndex:" + affiliates+":in");
@@ -51,6 +50,8 @@ jQuery(document).ready(function() {
 		%>
 });
 </script>
+
+<div class="container-fluid">
 <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="
 	   table.affiliates.affiliateIndex,
@@ -60,9 +61,12 @@ jQuery(document).ready(function() {
 	queryId="TROUBLETICKET_AFFILIATES.LIST" 
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="AFFILIATES"
-	entityClass="<%=Affiliates.class.getName()%>" 
-	hidddenColumnsIndex="0" addVisible="false" >
+	aaSorting="[[0,'asc']]"
+	entityClass="<%=Affiliates.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	hiddenColumnsIndex="0" addVisible="false" >
 	<fnrender columnIndex="1"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ oObj.aData[0] + "\',\'" + oObj.aData[1] +"\');\">" + oObj.aData[1] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['affiliateIndex'] + "\',\'" + row['affiliateName'] +"\');\">" + row['affiliateName'] + "</a>";
 	</fnrender>
 </alepo-datatable:datatable>
+</div>
