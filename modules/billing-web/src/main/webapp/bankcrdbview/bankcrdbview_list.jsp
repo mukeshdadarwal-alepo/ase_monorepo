@@ -1,16 +1,8 @@
-<%@page import="com.liferay.portal.kernel.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
 <%@ include file="../init.jsp" %>
-<%@page import="org.apache.commons.lang.StringEscapeUtils"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.product.ase.model.BankInstances"%>
-<%@page import="com.alepo.se.crm.rc.model.BankTypes"%>
-<%@page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"%>
 <%@include file="banktypes.js.jsp" %>
 
-<%
 
+<%
 	Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
 		
 	String userId = "";
@@ -18,30 +10,29 @@
 	if (request.getParameter("userId") != null && !request.getParameter("userId").equals("")){
 		userId = request.getParameter("userId");
 	}	
-
 %>
 
 <script type="text/javascript">
-	function pushfunction(searchFormId,aoData)
+	function pushfunction(searchFormId,data)
 	{
-		
 		var userId="<%=userId%>";
 		if(userId != ''){
-			aoData.push({ 'name':'appFilter','value':'table.USERS.USERID:'+userId});
-			
+			data['appFilter']="table.USERS.USERID:"+ userId;
 		}
 	}
-	function excludeReset()
-	{
-		<%if(StringUtils.isNotEmpty(userId)){%>
-			$('[name=table.USERS.USERID]').val('<%=userId%>');    
-			oTableBL.fnDraw(true);
-		<%}%>
-	}
+    function excludeReset()
+    {
+        <%if(StringUtils.isNotEmpty(userId)){%>
+           $('input[name="table.USERS.USERID"]').val('<%=userId%>');
+           oTableBL.draw(true);
+        <%}%>
+    }
 	jQuery(document).ready(function() {
 		<%if(StringUtils.isNotEmpty(userId)){%>
-			$('[name=table.USERS.USERID]').val('<%=userId%>'); 
-			$('[name=table.USERS.USERID]').attr('readonly', 'readonly');				
+			<!--TODO:Can only be tested once Customer View is implemented-->
+			$('[name="table.USERS.USERID"]').val('<%=userId%>'); 
+			$("[for='table.USERS.USERID']").parent().css("display", "none");				
+			<!--TODO:REPLACE-END-->
 		<%}%>		
 	});
 </script>
@@ -71,19 +62,20 @@
 	
 	languageKeyPrefix="BANK_TRANS"
     addVisible="false"
-	entityClass="<%=UserBankLog.class.getName() %>"	
-    hidddenColumnsIndex="6,7,8"
+	entityClass="<%=UserBankLog.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+    hiddenColumnsIndex="6,7,8"
+    sortedColumnIndex="3"
 	aaSorting="[[ 3, 'asc' ]]" 
 	beforecallbackfunction="pushfunction" 
 	defaultDate="1" 
-	dataColumnToAddDefaultDateSerach="table.USERBANKLOG.CREATEDATE">
+	dataColumnToAddDefaultDateSearch="table.USERBANKLOG.CREATEDATE">
 	
 	<searchColumnCriterias columnName="table.USERBANKLOG.TRANSACTIONVALUE">
             eq=Is,ge=Greater Than Equals,le=Less Than Equals
 	</searchColumnCriterias>
 		
 	<searchColumnCriterias columnName="table.BANKTYPES.BANKNAME">
-          
 	</searchColumnCriterias>
 	
 	<searchColumnValues columnName="table.BANKTYPES.BANKNAME">
@@ -93,7 +85,7 @@
 		for (Object obj : banktypeList) 
 		{
 			BankTypes banktypeObj = (BankTypes) obj;
-			String key=banktypeObj.getBankTypeIndex().toString();
+			String key=Long.toString(banktypeObj.getBankTypeIndex());
 			String value=banktypeObj.getBankName();
 			Integer isExternalBank=banktypeObj.getIsExternalBank();
 			
@@ -139,11 +131,8 @@
             eq=Is,ge=Greater Than Equals,le=Less Than Equals
 	</searchColumnCriterias>
 	
-	
-	  
-	
     <fnrender columnIndex="4"> 
-      if(parseFloat(oObj.aData[4]) == "1")
+      if(row['type']== "1")
 	    {
 	        return "Credit";
 	    } 
@@ -153,18 +142,18 @@
 	    }
    </fnrender>
  	<fnrender columnIndex="5"> 
-	if((oObj.aData[5] != null) || (oObj.aData[5] != "")) 
+	if((row['TRANSACTIONVALUE'] != null) || (row['TRANSACTIONVALUE'] != "")) 
 		{
 			var transactionValue = 0;
-			if(parseFloat(oObj.aData[5]) < 0) 
+			if(parseFloat(row['TRANSACTIONVALUE']) < 0) 
 			{
-				transactionValue = parseFloat(oObj.aData[5]) * (-1);
+				transactionValue = parseFloat(row['TRANSACTIONVALUE']) * (-1);
 			} else 
 			{				
-				transactionValue = parseFloat(oObj.aData[5]);
+				transactionValue = parseFloat(row['TRANSACTIONVALUE']);
 			}
-			var convertedValue = convertSmallUnitToBigUnit(oObj.aData[2], transactionValue);
-			var unitValue = getBankTypeUnitAndValue(oObj.aData[2])[0];
+			var convertedValue = convertSmallUnitToBigUnit(row['CONFIGVALUE'], transactionValue);
+			var unitValue = getBankTypeUnitAndValue(row['CONFIGVALUE'])[0];
 
 			return convertedValue + " " +unitValue;
 		} else 
@@ -174,20 +163,3 @@
 									
   </fnrender>   
  </alepo-datatable:datatable>
-
-
-
-<style type="text/css">
-	select[name="table.BANKCATEGORY.CONFIGVALUE"], select[name="table.BANKTYPES.BANKNAME"], select[name="table.OPERATIONSEVENT.operationsEventIndex"] {
-		max-width:245px;
-		min-width:223px;
-		width:222px;
-	}
-	
-	
-	select {	
-		width:60px;
-	}
-	
-
-</style>

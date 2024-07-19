@@ -1,12 +1,10 @@
-<jsp:directive.page isELIgnored="false" />
-<jsp:directive.page	import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor" />
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.se.crm.billing.model.BillingStatistics"/>
 
 <%
-	actionURL.setParameter("struts_action", "/ase/billingstatistics_action");
 	actionURL.setParameter("ENTITY",BillingStatistics.class.getName());
-	renderURL.setParameter("struts_action", "/ase/billingstatistics_action");
+	renderURL.setParameter("mvcPath", "/ase/billingstatistics_action");
 	renderURL.setParameter("recId", "replaceRecId");
 %>
 
@@ -24,9 +22,9 @@
 		datatableColumns="
         table.billingstatistics.billingstatisticsindex,
         table.billingstatistics.actiondate,
-				table.billingstatistics.starttime,
-				table.billingstatistics.endtime,
-				table.billingstatistics.status,
+		table.billingstatistics.starttime,
+		table.billingstatistics.endtime,
+		table.billingstatistics.status,
         table.billingstatistics.totalnoofuserspicked,
         table.billingstatistics.totalnoofusersprocessed,
         table.billingstatistics.noofusersfailed,
@@ -34,12 +32,13 @@
         table.billingstatistics.noofinvoices,
         table.billingstatistics.duration" 
 		searchColumns="
-				[d]table.billingstatistics.actiondate,
-        table.billingstatistics.status"
+			[d]table.billingstatistics.actiondate,
+        	table.billingstatistics.status"
      
 		queryId="BillingStatistics.list" 
-		entityClass="<%=BillingStatistics.class.getName()%>" 
-    hidddenColumnsIndex="0"
+		entityClass="<%=BillingStatistics.class.getName()%>"
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+    	hiddenColumnsIndex="0"
 		deleteVisible="false" 
 		addVisible="false"	
 		languageKeyPrefix="BILLINGSTATISTICS"

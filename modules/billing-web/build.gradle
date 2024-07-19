@@ -1,7 +1,7 @@
 buildscript {
 	dependencies {
-		classpath group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
-		classpath group: "com.liferay", name: "com.liferay.gradle.plugins.css.builder", version: "5.0.1"
+		classpath group: "com.liferay", name: "com.liferay.css.builder", version: "3.1.0"
+		classpath group: "com.liferay", name: "com.liferay.gradle.plugins.css.builder", version: "5.0.4"
 	}
 
 	repositories {
@@ -49,11 +49,15 @@ apply plugin: "com.liferay.css.builder"
 
 dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
-	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
+	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.1.0"
+
 	portalCommonCSS group: "com.liferay", name: "com.liferay.frontend.css.common"
+	//
 	compileOnly project(":modules:utils")
     compileOnly project(":modules:administrator:administrator-api")
     compileOnly project(":modules:billing:billing-api")
+    compileOnly project(":modules:subscriber-management:subscriber-management-api")
+    //
     compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly 'com.liferay.portal:com.liferay.portal.impl'
 }

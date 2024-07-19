@@ -1,26 +1,26 @@
-<%@page import="com.liferay.portal.security.auth.CompanyThreadLocal"%>
-<%@page import="com.alepo.se.workflow.helper.datatable.SearchCriteriasHelper"%>
-<jsp:directive.page isELIgnored="false"/>
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.liferay.portlet.PortletURLImpl"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page import= "com.alepo.se.crm.billing.model.CashRegisterLedger"/>
-<jsp:directive.page import= "com.alepo.se.taglib.util.LiferayExtensionHelper"/>
-<jsp:directive.page import= "java.util.Map"/>
- <jsp:directive.page import= "java.util.Map.Entry"/>
+
+
+
+
+
+
+
+ 
 <%
 	Long cashRegisterIndex = ParamUtil.getLong(request, "cashRegisterIndex");
 	RoleBasedAccessUtility rbaUtility=RoleBasedAccessUtility.getInstance();
 	Map<String,String> adminRoleMap =SystemConfigurationsLocalServiceUtil.getConfiguration("admin","PartnerTypeRoleMap");
-	String hidddenColumnsIndex="0";
+	String hiddenColumnsIndex="0";
 	String pushVariables="appFilter=1:1,";
 	String searchColumns="";
 	boolean isAffiliateParentRole = false;
 	boolean isAffiliateChildRole = false;
 	
-	for (Entry<String, String> entry : adminRoleMap.entrySet())
+	for (Map.Entry<String, String> entry : adminRoleMap.entrySet())
         {
             if (rbaUtility.hasRole(entry.getValue(), user.getUserId()))
             {
@@ -46,9 +46,9 @@
 			
 	if(isAffiliateParentRole){
 	    searchColumns+="table.CD.CASHREGISTERID,";
-		 hidddenColumnsIndex="0";
+		 hiddenColumnsIndex="0";
 	}else if(isAffiliateChildRole){
-	    hidddenColumnsIndex="0,1,4";
+	    hiddenColumnsIndex="0,1,4";
 		pushVariables+=",table.CD.ASSIGNEDTO:"+user.getScreenName();
 	}
 	
@@ -75,6 +75,10 @@
 		paymentMethodValue = paymentMethodMap.get(paymentMethodKey);
 		return paymentMethodValue;
 	}
+	
+	function getAffiliateIndex(formId, data){
+		data['appFilter']="<%=pushVariables%>";
+	}	
 </script>	
 <alepo-datatable:datatable tableIdentifier="oTableCashRegisterLedger"
 	datatableColumns="
@@ -91,16 +95,18 @@
 		table.CR.remarks"
 	searchColumns="<%=searchColumns %>"		
 	queryId="CASHREGISTERLEDGER.LIST"
-	pushVariables="<%=pushVariables%>"
-	hidddenColumnsIndex="0,5,8" 
+	hiddenColumnsIndex="0,5,8" 
 	sortedColumnIndex="0"
     aaSorting='[[ 8, "desc" ]]'
 	languageKeyPrefix="CASHREGISTERLEDGER"
-	entityClass="<%=CashRegisterLedger.class.getName()%>" 
+	entityClass="<%=CashRegisterLedger.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>" 
 	addVisible="false"
 	deleteVisible="false" 
 	showUpdateLink="false" 
-	addUpdateWithPopup="false">
+	addUpdateWithPopup="false"
+	beforecallbackfunction="getAffiliateIndex"
+	usePostMethod="true">
 	
 	<searchColumnValues columnName="table.CR.paymentMethod">
          <%= SearchCriteriasHelper.getCriteriaByMap(paymentMethodMap, true)%>
@@ -111,7 +117,7 @@
 	</searchColumnValues>
 	
 	<fnrender columnIndex="2"> 
-		var transactionValue=oObj.aData[2];
+		var transactionValue=row['transactionValue'];
 		if(transactionValue>0){
 			return '<span style="color:green">'+transactionValue+'<span>';
 		}else{
@@ -119,6 +125,6 @@
 		}
 	</fnrender>
 	<fnrender columnIndex="7"> 
-		   return getPaymentMethod(oObj.aData[7]);
+		   return getPaymentMethod(row['paymentMethod']);
 	</fnrender>
 </alepo-datatable:datatable>

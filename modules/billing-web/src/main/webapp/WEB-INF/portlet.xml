@@ -78,45 +78,6 @@
         </security-role-ref>
     </portlet>
     <portlet>
-        <portlet-name>viewFinancialStatements</portlet-name>
-        <display-name>View Financial Statement</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
-        <init-param>
-            <name>template-path</name>
-            <value>/</value>
-        </init-param>
-        <init-param>
-            <name>view-template</name>
-            <value>/viewFinancialStatements/viewFinancialStatement_list.jsp</value>
-        </init-param>
-        <init-param>
-            <name>config-template</name>
-            <value>/fieldpermission/fieldpermission_list.jsp</value>
-        </init-param>
-        <expiration-cache>0</expiration-cache>
-        <supports>
-            <mime-type>text/html</mime-type>
-        </supports>
-        <resource-bundle>content.Language</resource-bundle>
-        <portlet-info>
-            <title>View Financial Statement</title>
-            <short-title>View Financial Statement</short-title>
-            <keywords>View Financial Statement</keywords>
-        </portlet-info>
-        <security-role-ref>
-            <role-name>administrator</role-name>
-        </security-role-ref>
-        <security-role-ref>
-            <role-name>guest</role-name>
-        </security-role-ref>
-        <security-role-ref>
-            <role-name>power-user</role-name>
-        </security-role-ref>
-        <security-role-ref>
-            <role-name>user</role-name>
-        </security-role-ref>
-    </portlet>
-    <portlet>
         <portlet-name>Payments</portlet-name>
         <display-name>Payments</display-name>
         <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
@@ -158,14 +119,14 @@
     <portlet>
         <portlet-name>viewinvoice</portlet-name>
         <display-name>View Invoices</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.billing.web.ViewInvoicePortlet</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/viewinvoice/view.jsp</value>
+            <value>/viewinvoice/viewinvoice_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -204,7 +165,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/balanceadjustment/balanceadjustment_view.jsp</value>
+            <value>/balanceadjustment/balanceadjustment_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -234,45 +195,6 @@
         </security-role-ref>
     </portlet>
     <portlet>
-        <portlet-name>PcrfUserBankLog</portlet-name>
-        <display-name>Pcrf UserBankLog</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
-        <init-param>
-            <name>template-path</name>
-            <value>/</value>
-        </init-param>
-        <init-param>
-            <name>view-template</name>
-            <value>/pcrfUserBankLog/pcrfUserBankLog_view.jsp</value>
-        </init-param>
-        <init-param>
-            <name>config-template</name>
-            <value>/fieldpermission/fieldpermission_list.jsp</value>
-        </init-param>
-        <expiration-cache>0</expiration-cache>
-        <supports>
-            <mime-type>text/html</mime-type>
-        </supports>
-        <resource-bundle>content.Language</resource-bundle>
-        <portlet-info>
-            <title>Pcrf UserBankLog</title>
-            <short-title>PcrfUserBankLog</short-title>
-            <keywords>PcrfUserBankLog</keywords>
-        </portlet-info>
-        <security-role-ref>
-            <role-name>administrator</role-name>
-        </security-role-ref>
-        <security-role-ref>
-            <role-name>guest</role-name>
-        </security-role-ref>
-        <security-role-ref>
-            <role-name>power-user</role-name>
-        </security-role-ref>
-        <security-role-ref>
-            <role-name>user</role-name>
-        </security-role-ref>
-    </portlet>
-    <portlet>
         <portlet-name>customerview</portlet-name>
         <display-name>customerview</display-name>
         <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
@@ -282,7 +204,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/bankcrdbview/bankcrdbview_view.jsp</value>
+            <value>/bankcrdbview/bankcrdbview_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -555,7 +477,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/transferredInvoices/transferredinvoices_view.jsp</value>
+            <value>/transferredInvoices/transferredinvoices_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -570,6 +492,84 @@
             <title>Transferred Invoices</title>
             <short-title>Transferred Invoices</short-title>
             <keywords>Transferred Invoices</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>viewFinancialStatements</portlet-name>
+        <display-name>View Financial Statement</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/viewFinancialStatements/viewFinancialStatement_list.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>View Financial Statement</title>
+            <short-title>View Financial Statement</short-title>
+            <keywords>View Financial Statement</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>PcrfUserBankLog</portlet-name>
+        <display-name>Pcrf UserBankLog</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/pcrfUserBankLog/pcrfUserBankLog_list.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Pcrf UserBankLog</title>
+            <short-title>PcrfUserBankLog</short-title>
+            <keywords>PcrfUserBankLog</keywords>
         </portlet-info>
         <security-role-ref>
             <role-name>administrator</role-name>

@@ -1,19 +1,18 @@
-<%@page import="com.alepo.se.workflow.handler.DelegateHandler"%>
-<%@page import="com.alepo.se.workflow.handler.DelegateContext"%>
-<%@page import="com.alepo.se.workflow.handler.DelegateResponse"%>
 <%@page import="java.io.File"%>
+<%@page import="com.alepo.se.workflow.handler.*"%>
+<%@page import="com.alepo.stateful.context.StateFullContext"%>
 <%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
 <%@page import="com.liferay.portal.kernel.json.JSONObject"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 <%@page import="com.liferay.portal.kernel.log.Log"%>
 <%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
 <%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
-<%@page import="com.alepo.product.ase.model.SubscriberDetail"%>
-<%@page	import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.subscriber.model.SubscriberDetail"%>
+<%@page import="com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil" %>
 <%@page import="com.alepo.se.crm.billing.model.Payments"%>
 <%@page	import="com.alepo.se.crm.billing.service.PaymentsLocalServiceUtil"%>
 <%@page import="org.apache.commons.lang.StringUtils"%>
-<% 
+<%@page import="com.alepo.se.administrator.utils.CommonUtils" %>
+<%
 		Log logger = LogFactoryUtil.getLog("view payment jsp");
 		logger.info("................................."+request.getParameter("paymentIndex"));
 		String paymentIndex=request.getParameter("paymentIndex");
@@ -22,7 +21,7 @@
         "Message.properties");
 		logger.info("outputfilePath................................."+outputfilePath);
         String templateFile=outputfilePath+File.separator+"paymentreceipt.rptdesign";
-        String outputfileName = "paymentReceipt"+paymentIndex+".pdf";
+        String outputfileName = "paymentReceipt"+paymentIndex+"."+CommonUtils.getRPTFileExtension();
         outputfilePath = outputfilePath +File.separator+"payment_receipt"+File.separator;
         String downloadFilePath = outputfilePath + outputfileName;
         File file=new File(downloadFilePath);
@@ -44,7 +43,7 @@
                 context.setValue("language",subscriberDetail.getLanguage());
                 if(!file.exists()){
                     delegateResponse = DelegateHandler.getInstance().process(context, "generateReport");
-                    if (delegateResponse.isSucceeded())
+                    if (delegateResponse.getStatusCode() != 0)
                     {
                         downloadFilePath=null;
                     }
@@ -88,4 +87,3 @@
 		
         
 %>
-			

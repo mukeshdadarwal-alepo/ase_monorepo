@@ -1,7 +1,7 @@
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.util.ParamUtil"/>
-<jsp:directive.page import= "org.apache.axis.utils.StringUtils"/>
+
+
+
 
 
 <%
@@ -50,7 +50,7 @@
 		if (formReq != null && formReq.length > 0 ) {
 			$("#userId").val('<%=userId%>');
 		}
-		oTableManulaBillingStatement.fnDraw(true);
+		oTableManulaBillingStatement.draw(true);
 	}
 </script>
 
@@ -166,7 +166,8 @@
 		<br />
 		<hr/>
 		<br/>
-		<alepo-core:button id="search-button" TYPE="submit" languageKey="SEARCH" value="SEARCH" onclick="doSearch(oTableManulaBillingStatement, '#alepo-balanceadjustment-list');" />
-		<input name="reset-button"  id="reset-button" type="reset" value='RESET'/>
+		<alepo-core:button id="search-button" TYPE="submit" languageKey="SEARCH" value="SEARCH" iconClass="fa-solid fa-magnifying-glass btn-icon" onclick="doSearch(oTableManulaBillingStatement, '#alepo-balanceadjustment-list');" />
+		<button name="reset-button" id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+		</button>
 	</form>
 </fieldset>

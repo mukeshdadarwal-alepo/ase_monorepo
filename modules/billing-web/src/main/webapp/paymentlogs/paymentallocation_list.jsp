@@ -1,20 +1,12 @@
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.liferay.portlet.PortletURLImpl"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-
-<jsp:directive.page import="com.alepo.se.administrator.conf.ConfUtil"/>
-<jsp:directive.page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor" />
-<jsp:directive.page import="com.alepo.se.crm.billing.model.PaymentAllocation"/>
-<jsp:directive.page import="com.alepo.se.workflow.helper.datatable.SearchCriteriasHelper" />
 
 <%
 	String paymentIndex = (String) request.getParameter("paymentIndex");
 %>
 <script type="text/javascript">
+	function pushFunctionPaymentsAllocationLogs(formId, data){
+		data['appFilter']= "table.p.paymentnumber:<%=paymentIndex%>";
+	}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTablePaymetAllocation" 
 		datatableColumns="
@@ -27,13 +19,14 @@
 		searchColumns="" 
 		queryId="ALLOCATEDPAYMENTS.LIST" 
 		languageKeyPrefix="ALLOCATEDPAYMENTS" 
-		entityClass="<%=PaymentAllocation.class.getName() %>" 
-		hidddenColumnsIndex="" 
+		entityClass="<%=PaymentAllocation.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
+		hiddenColumnsIndex="" 
 		aaSorting="[[ 2, 'desc' ]]"
 		addVisible="false" 
 		defaultDate="1" 
-		dataColumnToAddDefaultDateSerach="">
-    <fnServerDataAdditionalJS>
-		{ 'name': 'appFilter', 'value': 'table.p.paymentnumber:' + <%=paymentIndex%>},	
-	</fnServerDataAdditionalJS>
+		dataColumnToAddDefaultDateSearch=""
+		beforecallbackfunction="pushFunctionPaymentsAllocationLogs">
 </alepo-datatable:datatable>

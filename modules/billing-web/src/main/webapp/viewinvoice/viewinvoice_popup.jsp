@@ -1,21 +1,21 @@
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.dao.orm.DynamicQuery"/>
-<jsp:directive.page import= "com.alepo.se.crm.billing.model.Bills"/>
-<jsp:directive.page import= "com.alepo.se.crm.billing.service.BillsSectionsLocalServiceUtil"/>
-<jsp:directive.page import= "com.alepo.se.crm.billing.model.BillsSections"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page import= "com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page import= "com.alepo.se.crm.billing.service.BillsLocalServiceUtil"/>
-<jsp:directive.page import= "com.alepo.se.administrator.conf.ConfUtil"/>
-<jsp:directive.page import="com.alepo.se.crm.pc.model.Plan"/>
-<jsp:directive.page import="com.alepo.se.crm.pc.service.PlanLocalServiceUtil"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%
-    PortletURL renderURL2 = renderResponse.createRenderURL();
+    PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     String recId = (String) request.getAttribute("recId");
     renderURL2.setParameter("recId", request.getAttribute("recId").toString());
     Bills record = null;
@@ -55,59 +55,59 @@ jQuery().ready(function(){
 </script>
 <form id="fm" name="fm" action="<%=actionURL%>"  method="POST">
 	<center>
-	<table class="taglib-search-iterator" style="width: 50%" border="1">
+	<div class="taglib-search-iterator row px-4" style="width: 50%" border="1">
 
-					<alepo-core:tr>
-						<alepo-core:td>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<liferay-ui:message key="INVOICE_NUMBER" />
-						</alepo-core:td>
-						<alepo-core:td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<label for="invoiceNumber"><%=billList.getBillIndex()%></label>
-						</alepo-core:td>
-					</alepo-core:tr>
+						</alepo-core:div>
+					</alepo-core:div>
 					<%
 					    userIndex = billList.getUserIndex();
 					    userList = SubscriberLocalServiceUtil.getSubscriber(new Long(userIndex));
 					    userId = userList.getSubscriberId();
 					    productIndex = userList.getProductIndex();
 					%>
-					<alepo-core:tr>
-						<alepo-core:td>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<liferay-ui:message key="NAME" />
-						</alepo-core:td>
-						<alepo-core:td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<label for="userId"><%=userId%></label>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr>
-						<alepo-core:td>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<liferay-ui:message key="START_DATE_VIEWINVOICE" />
-						</alepo-core:td>
-						<alepo-core:td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<label for="startDate"><%=startDate.split(" ")[0]%></label>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr>
-						<alepo-core:td>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<liferay-ui:message key="END_DATE" />
-						</alepo-core:td>
-						<alepo-core:td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<label for="endDate"><%=endDate.split(" ")[0]%></label>
-						</alepo-core:td>
-					</alepo-core:tr>
+						</alepo-core:div>
+					</alepo-core:div>
 					<%
 					    Plan objAutoRegAccounts = PlanLocalServiceUtil.getPlan(new Long(productIndex));
 					    productName = objAutoRegAccounts.getPlanName();
 					%>
-					<alepo-core:tr>
-						<alepo-core:td>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<liferay-ui:message key="PRODUCT_NAME" />
-						</alepo-core:td>
-						<alepo-core:td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<label for="productName"><%=productName%></label>
-						</alepo-core:td>
-					</alepo-core:tr>
-				</table>
+						</alepo-core:div>
+					</alepo-core:div>
+				</div>
 			</center>	
 			<br>
 				<%
@@ -144,32 +144,32 @@ jQuery().ready(function(){
                     Map<String, String> objMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
                     String symbol = objMap.get("CurrencySymbol");
                 %> 
-				<table class="taglib-search-iterator">
-					<alepo-core:tr>
-						<alepo-core:td width="20%" nowrap="nowrap">
+				<div class="taglib-search-iterator row px-4">
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row" width="20%" nowrap="nowrap">
 						<b>	<liferay-ui:message key="SUB_TOTAL" /> </b>
-						</alepo-core:td>
-						<alepo-core:td width="20%"></alepo-core:td>
-						<alepo-core:td width="20%">
+						</alepo-core:div>
+						<alepo-core:div class="row" width="20%"></alepo-core:div>
+						<alepo-core:div class="row" width="20%">
 							<label for="item">
 								$<alepo-core:span currencyFormat="true" ><%=String.valueOf(sumValue)%></alepo-core:span></label>
-						</alepo-core:td>
-						<alepo-core:td width="20%"></alepo-core:td>
-						<alepo-core:td width="20%"></alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr>
-						<alepo-core:td width="20%" nowrap="nowrap">
+						</alepo-core:div>
+						<alepo-core:div class="row" width="20%"></alepo-core:div>
+						<alepo-core:div class="row" width="20%"></alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row" width="20%" nowrap="nowrap">
 						<h4><liferay-ui:message key="TOTAL" /></h4>
-						</alepo-core:td>
-						<alepo-core:td width="20%"></alepo-core:td>
-						<alepo-core:td width="20%">
+						</alepo-core:div>
+						<alepo-core:div class="row" width="20%"></alepo-core:div>
+						<alepo-core:div class="row" width="20%">
 							$<alepo-core:span currencyFormat="true" ><%=String.valueOf(sumValue)%></alepo-core:span>
-						</alepo-core:td>
-						<alepo-core:td width="20%"></alepo-core:td>
-						<alepo-core:td width="20%"></alepo-core:td>
-					</alepo-core:tr>
+						</alepo-core:div>
+						<alepo-core:div class="row" width="20%"></alepo-core:div>
+						<alepo-core:div class="row" width="20%"></alepo-core:div>
+					</alepo-core:div>
 
-				</table>
+				</div>
 		
 	</form>
 	

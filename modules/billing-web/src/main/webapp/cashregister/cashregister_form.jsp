@@ -1,22 +1,16 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.se.workflow.utils.AjaxHelper"%>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
-<%@page import="org.apache.commons.lang.StringUtils"%>
+<%@include file="../init.jsp"%>
+
 <%
 	final Log logger = LogFactoryUtil.getLog("CashRegister.jsp");
 	CashRegister cashRegister=null; 
-	String strutsActionPath = "/ase/cashregister_view";
-	actionURL.setParameter("struts_action", strutsActionPath);
 	actionURL.setParameter("ENTITY", CashRegister.class.getName());	
 	long cashRegisterIndex = ParamUtil.getLong(request, "recId", 0);
 	logger.info("cashRegisterIndex : "+cashRegisterIndex );
 	boolean isInsert = false;
 	RoleBasedAccessUtility rbaUtility=RoleBasedAccessUtility.getInstance();
 	boolean isVisible=false;
-	String affiliateIndex=String.valueOf(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
-	String loggedUser = (String) session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
+	String affiliateIndex=String.valueOf(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
+	String loggedUser = (String) sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
 	if (cashRegisterIndex == 0L)
 	{
 	    isInsert = true;
@@ -41,26 +35,28 @@
 	request.setAttribute("cashRegisterIndex", cashRegisterIndex);
 	request.setAttribute("isVisible", isVisible);
 	
-	long plidValRewardStatement=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cashregisterledger_WAR_billing5231");
+	long plidValRewardStatement=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cashregisterledger_WAR_billing");
 	
-	PortletURL withdrawURL = renderResponse.createRenderURL();
-	withdrawURL.setParameter("struts_action", strutsActionPath);
+	PortletURL withdrawURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	withdrawURL.setParameter("mvcPath", "/cashregister/cashregister_withdraw.jsp");
 	withdrawURL.setParameter("CMD", "withdraw");
-	withdrawURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	withdrawURL.setWindowState(LiferayWindowState.POP_UP);
 	request.setAttribute("withdrawURL", withdrawURL);
 	
-	PortletURL changeStausURL = renderResponse.createActionURL();
+	PortletURL changeStausURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	changeStausURL.setWindowState(WindowState.NORMAL);
-	changeStausURL.setParameter("struts_action", strutsActionPath);
+	changeStausURL.setParameter("mvcPath","/cashregister/cashregister_assign.jsp");
 	changeStausURL.setParameter("ENTITY", CashRegister.class.getName());	
 	changeStausURL.setParameter("CMD", "updateCashRegister");
 	request.setAttribute("changeStausURL", changeStausURL);
 	long timeStamp=new Date().getTime();
 %>
-<link href="<%=ctxPath %>/html/cashregister/css/cashregister.css?t=<%=timeStamp %>" rel="stylesheet">
-<liferay-portlet:renderURL  varImpl="cashRegisterLedgerRenderURL" windowState="exclusive" plid="<%=plidValRewardStatement%>" 
-	portletName="cashregisterledger_WAR_billing5231">
-	<liferay-portlet:param name="struts_action" value="/ase/cashregisterledger_view" />
+<link href="<%=ctxPath %>/cashregister/css/cashregister.css?t=<%=timeStamp %>" rel="stylesheet">
+<liferay-portlet:renderURL  varImpl="cashRegisterLedgerRenderURL" windowState="normal" plid="<%=plidValRewardStatement%>" 
+	portletName="cashregisterledger_WAR_billing">
+	<liferay-portlet:param name="mvcPath" value="/cashregisterledger/cashregisterledger_list.jsp" />
 	<liferay-portlet:param name="CMD" value="view"/>
 	<liferay-portlet:param name="cashRegisterIndex" value="<%=String.valueOf(cashRegisterIndex) %>"/>
 </liferay-portlet:renderURL >
@@ -90,7 +86,7 @@
 			{
 				console.log('In beforeSed...');
 				downloading = $(ele).html();
-				$(ele).html('<span class="processing">&nbsp;</span>');
+				$(ele).html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 			},
 			success: function(data)
 			{
@@ -135,7 +131,7 @@
 		}
 	});
 	function withDrawMoneyPopup(index){
-		modalPopup('<liferay-ui:message key="CD_WITHDRAW" />','${withdrawURL}&cashRegisterIndex=' + index + '');
+		modalPopup('<liferay-ui:message key="CD_WITHDRAW" />','${withdrawURL}&cashRegisterIndex=' + index + '',400,550);
 	}
 	function clockInOut(){
 		console.log('test');
@@ -161,7 +157,7 @@
 			beforeSend: function()
 			{
 				downloading = $(ele).html();
-				$(ele).html('<span class="processing">&nbsp;</span>');
+				$(ele).html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 			},
 			success: function(data)
 			{
@@ -176,106 +172,117 @@
 			}
 		});
 	}
+	function redirectList()
+	{
+		location.href='<%=renderURL.toString()%>';
+	}
 </script>
+<alepo-core:div class="card">
 <form id="cashRegister-general-fm" name="fm" action="${actionURL}" method="POST" class="crudform">
-	<fieldset>
-		<legend><alepo-core:message key="CASHREGISTER_formName"/></legend>
-			<table class="taglib-search-iterator" style="width:60%">	
-				<alepo-core:tr >
-					<alepo-core:td dependson="cashRegisterId">
-						<alepo-core:span class="cashRegisterId">
-							<label><alepo-core:message key="CD_cashRegisterId" dependson="cashRegisterId"/><FONT color=red>*</FONT></label>
-						</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td dependson="cashRegisterId">
-							<input type="text" name="cashRegisterId"  value="${cashRegister.cashRegisterId}" class="required"/>
-							<input type="hidden" name="cashRegisterIndex"  value="${cashRegister.cashRegisterIndex}"/>
-					</alepo-core:td>
+        <h4 class="alepo-card-header generic-text-color"><alepo-core:message key="CASHREGISTER_formName"/></h4>
+		<alepo-core:div class="alepo-card-body border-bottom card-border-color">
+			<alepo-core:div class="taglib-search-iterator row px-4">	
+						<alepo-core:div class="col-md-6 pb-2">
+							<alepo-core:div dependson="cashRegisterId" class="row">
+								<alepo-core:span class="cashRegisterId">
+									<label><alepo-core:message key="CD_cashRegisterId" dependson="cashRegisterId"/><FONT color=red>*</FONT></label>
+								</alepo-core:span>
+							</alepo-core:div>
+							<alepo-core:div dependson="cashRegisterId" class="row">
+									<input type="text" name="cashRegisterId"  value="${cashRegister.cashRegisterId}" class="required"/>
+									<input type="hidden" name="cashRegisterIndex"  value="${cashRegister.cashRegisterIndex}"/>
+							</alepo-core:div>
+						</alepo-core:div>	
 					<%if(!isInsert){ %>
-					<alepo-core:td dependson="currentBalance">
-						<alepo-core:span class="currentBalance">
-							<label><alepo-core:message key="CD_currentBalance"/></label>
-						</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td dependson="currentBalance">
-							<alepo-core:span class="currentBalance">${cashRegister.currentBalance}</alepo-core:span>
-							
-					</alepo-core:td>
-						<tr>
-						<alepo-core:td >
-					</alepo-core:td>
-						<alepo-core:td >
-					</alepo-core:td>
-						<alepo-core:td >
-					</alepo-core:td>
-					<alepo-core:td >
-					
-					<a href="#" onclick="withDrawMoneyPopup(${cashRegister.cashRegisterIndex})">Add/Withdraw Money</a>
-					</alepo-core:td>
-					</tr>
+						<alepo-core:div class="col-md-6 pb-2 pt-4">
+						<alepo-core:div class="row">
+								<alepo-core:div dependson="currentBalance" class="col-md-3 pb-2">
+									<alepo-core:span class="currentBalance">
+										<label><alepo-core:message key="CD_currentBalance"/></label>
+									</alepo-core:span>
+								</alepo-core:div>
+								<alepo-core:div dependson="currentBalance" class="col-md-9 pb-2">
+									<alepo-core:span class="currentBalance">${cashRegister.currentBalance}</alepo-core:span>
+									&nbsp;
+									<a href="#" onclick="withDrawMoneyPopup(${cashRegister.cashRegisterIndex})">Add/Withdraw Money</a>
+								</alepo-core:div>	
+							</alepo-core:div>
+						</alepo-core:div>
 					<%} %>
-					</alepo-core:tr>
-				<tr>
-					<alepo-core:td dependson="description">
+
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div dependson="description" class="row">
 						<alepo-core:span class="description">
 							<label><alepo-core:message key="CD_description"/><FONT color=red>*</FONT></label>
 						</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td dependson="description">
+					</alepo-core:div>
+					<alepo-core:div dependson="description" class="row">
 						<textarea id="description"
 						name="description" maxchars="250"
 						cols="50" rows="5" class="required">${cashRegister.description}</textarea>
-					</alepo-core:td>
-					<alepo-core:td dependson="status" class="status">
-						<label><alepo-core:message key="CD_status"/></label>
-					</alepo-core:td>
-					<alepo-core:td dependson="status" class="status statusvalue">
-					
-						<div class="toggle-btn">
-						  <input type="checkbox" class="cb-value" />
-						  <span class="toggle-text"></span>
-						  <span class="round-btn"></span>
-						</div>
+					</alepo-core:div>
+				</alepo-core:div>	
+				<alepo-core:div class="col-md-6 pb-2 pt-4">
+					<alepo-core:div class="row">
+						<alepo-core:div dependson="status" class="status col-md-3 pb-2">
+							<label><alepo-core:message key="CD_status"/></label>
+						</alepo-core:div>
+						<alepo-core:div dependson="status" class="status statusvalue col-md-9 pb-2">
 						
-					</alepo-core:td>
-				</tr>
+							<div class="toggle-btn">
+							  <input type="checkbox" class="cb-value" />
+							  <span class="toggle-text"></span>
+							  <span class="round-btn"></span>
+							</div>
+						</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>	
 				<!-- 2nd row -->
-				<tr style="display: none" >
-					<alepo-core:td dependson="assignedTo" style="display: none">
-						<alepo-core:span class="assignedTo">
-							<label><alepo-core:message key="CD_assignedTo" dependson="assignedTo"/></label>
-						</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td dependson="assignedTo" style="display: none">
-						<alepo-core:span class="assignedTo">${cashRegister.assignedTo}</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td dependson="updatedBy">
-						<alepo-core:span class="updatedBy">
-							<label><alepo-core:message key="CD_updatedBy" dependson="updatedBy"/></label>
-						</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td dependson="updatedBy">
-						<alepo-core:span class="updatedBy">${cashRegister.updatedBy}</alepo-core:span>
-						<input type="hidden" name="updatedBy"  value="${loggedUser}"/>
-						<input type="hidden" name="affiliateIndex"  value="${cashRegister.affiliateIndex}"/>
-						<input type="hidden" name="updatedDate"  value="<%=AjaxHelper.formatDate(new Date())%>"/>
-					</alepo-core:td>
-				</tr>
-			</table>
-			<br/>
-			<hr/>
-			<br/>
-			<div class="actions">
+				<alepo-core:div class="col-md-12 pb-2" style="display: none">
+					<alepo-core:div class="row">
+						<alepo-core:div class="col-md-6 pb-2">
+							<alepo-core:div class="row">
+								<alepo-core:div dependson="assignedTo" style="display: none" class="col-md-3 pb-2 px-0">
+									<alepo-core:span class="assignedTo">
+										<label><alepo-core:message key="CD_assignedTo" dependson="assignedTo"/></label>
+									</alepo-core:span>
+								</alepo-core:div>
+								<alepo-core:div dependson="assignedTo" style="display: none" class="col-md-3 pb-2">
+									<alepo-core:span class="assignedTo">${cashRegister.assignedTo}</alepo-core:span>
+								</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>
+						<alepo-core:div class="col-md-6 pb-2">
+							<alepo-core:div class="row">
+								<alepo-core:div dependson="updatedBy" class="col-md-4 pb-2 px-0">
+									<alepo-core:span class="updatedBy">
+										<label><alepo-core:message key="CD_updatedBy" dependson="updatedBy"/></label>
+									</alepo-core:span>
+								</alepo-core:div>
+								<alepo-core:div dependson="updatedBy" class="col-md-3 pb-2">
+									<alepo-core:span class="updatedBy">${cashRegister.updatedBy}</alepo-core:span>
+									<input type="hidden" name="updatedBy"  value="${loggedUser}"/>
+									<input type="hidden" name="affiliateIndex"  value="${cashRegister.affiliateIndex}"/>
+									<input type="hidden" name="updatedDate"  value="<%=AjaxHelper.formatDate(new Date())%>"/>
+								</alepo-core:div>
+				 			</alepo-core:div>
+				 		</alepo-core:div>
+				 </alepo-core:div>
+			</alepo-core:div>
+			</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 			<%if(isInsert){ %>
-				<alepo-core:submit id="save-button" class="submitbutton" languageKey='SAVE' dependson="save"/>
-				<input id="reset-button" type="button" onclick="resetForm('cashRegister-general-fm');setDefaultValues()" value="<liferay-ui:message key="RESET" />"/>
+				<alepo-core:submit id="save-button" class="submitbutton" languageKey='SAVE' dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+				<button id="reset-button" type="button" onclick="resetForm('cashRegister-general-fm');setDefaultValues()"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
+				</button>
 			<%}else{ %>
-				<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' dependson="update"/>
+				<alepo-core:submit id="update-button" class="submitbutton" iconClass="fa-solid fa-floppy-disk btn-icon" languageKey='UPDATE' dependson="update"/>
 			<%} %>				
-			<alepo-core:button class="cancel-button"  languageKey="Close" onclick="oTableCashRegister_cancelPage()"/> 
-			</div>
-	</fieldset>	
+			<alepo-core:button class="cancel-button"  languageKey="Close" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="redirectList()"/>
+			</alepo-core:div>
 </form>
+</alepo-core:div>
 <%if(!isInsert){ %>
 <div id="cashRegisterContent">Loading cash Register Ledger ....</div>
 <%} %>

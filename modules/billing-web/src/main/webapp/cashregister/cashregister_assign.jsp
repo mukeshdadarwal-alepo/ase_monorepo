@@ -1,22 +1,16 @@
-<%@page import="com.alepo.se.workflow.utils.AjaxHelper"%>
-<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
-<%@page import="com.alepo.product.ase.service.persistence.SqlQueryUtil"%>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
+<%@include file="../init.jsp"%>
+<%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 <%
 	final Log logger = LogFactoryUtil.getLog("AssignCashRegister.jsp");
-	String strutsActionPath = "/ase/cashregister_view";
-	actionURL.setParameter("struts_action", strutsActionPath);
 	actionURL.setParameter("ENTITY", CashRegister.class.getName());	
 	long cashRegisterIndex = ParamUtil.getLong(request, "cashRegisterIndex", 0);
     actionURL.setParameter("CMD", "updateCashRegister");
     CashRegister cashRegister = CashRegisterLocalServiceUtil.getCashRegister(cashRegisterIndex);
     request.setAttribute("actionURL", actionURL);
     request.setAttribute("cashRegister", cashRegister);
-    String loggedUser = (String) session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
+    String loggedUser = (String) sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
     RoleBasedAccessUtility rbaUtility=RoleBasedAccessUtility.getInstance();
-    String affiliateIndex=String.valueOf(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
+    String affiliateIndex=String.valueOf(LiferayExtensionHelper.getLoggedInAffiliateIndex());
     String queryString = "";
     if(affiliateIndex!=null){
 	  	queryString = SqlQueriesUtil.getInstance().getQuery("LIFERAYEXTENSION.SYSTEMAFFILIATEUSERS");
@@ -43,32 +37,27 @@
 		makeAjaxSubmit('cashRegister-asignee-fm', false, true);
 	});
 	function onSuccessExecute(data){
-		oTableCashRegister.fnDraw(true);
+		parent.oTableCashRegister.draw(true);
 	}
 </script>
+<alepo-core:div class="container-fluid">
 <form id="cashRegister-asignee-fm" name="cashRegister-asignee-fm" action="${actionURL}" method="POST">
-	<fieldset>
-		<legend></legend>
-			<table class="taglib-search-iterator">	
-				<alepo-core:tr dependson="cashRegisterId">
-					<alepo-core:td>
-						<alepo-core:span class="cashRegisterId">
-							<label><alepo-core:message key="CD_cashRegisterId" dependson="cashRegisterId"/></label>
-						</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td>
-							<alepo-core:span>${cashRegister.cashRegisterId}</alepo-core:span>
-							<input type="hidden" name="cashRegisterIndex"  value="${cashRegister.cashRegisterIndex}"/>
-					</alepo-core:td>
-				</alepo-core:tr>
-				<alepo-core:tr dependson="assignedTo">
-					<alepo-core:td>
+			<alepo-core:div class="taglib-search-iterator row px-4">	
+				<alepo-core:div dependson="cashRegisterId" class="col-md-6 pb-2">
+					<alepo-core:div class="row">
+						<label class="mr-3"><alepo-core:message key="CD_cashRegisterId" dependson="cashRegisterId"/></label>
+						<alepo-core:span>${cashRegister.cashRegisterId}</alepo-core:span>
+						<input type="hidden" name="cashRegisterIndex"  value="${cashRegister.cashRegisterIndex}"/>
+					</alepo-core:div>
+				</alepo-core:div>
+				<alepo-core:div dependson="assignedTo" class="col-md-6 pb-2">
+					<alepo-core:div class="row">
 						<alepo-core:span class="assignedTo">
 							<label><alepo-core:message key="Select Agent" dependson="assignedTo"/></label>
 						</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td>
-						<alepo-core:select style="width: 150px;" name="assignedTo" id="assignedTo" class="required">
+					</alepo-core:div>
+					<alepo-core:div class="row">
+						<alepo-core:select name="assignedTo" id="assignedTo" class="required">
 							<option value="0">None</option>
 							<c:forEach items="${affilaiteUserMap}" var="affilaiteUserEntry">
 								<option value="${affilaiteUserEntry.key}" <c:out value="${cashRegister.assignedTo == affilaiteUserEntry.key?'selected':''}"   />>${affilaiteUserEntry.value}</option>
@@ -76,15 +65,12 @@
 						</alepo-core:select>	
 						<input type="hidden" name="updatedBy"  value="${cashRegister.updatedBy}"/>
 						<input type="hidden" name="updatedDate"  value="<%=AjaxHelper.formatDate(new Date())%>"/>			
-					</alepo-core:td>
-				</alepo-core:tr>
-			</table>
-			<br/>
-			<hr/>
-			<br/>
-			<div class="actions">
-				<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' dependson="update"/>
-				<alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/>
-			</div>
-	</fieldset>	
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+				<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' iconClass="fa-solid fa-floppy-disk btn-icon" dependson="update"/>
+				<alepo-core:button class="cancel-button"  languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onClick="Liferay.Popup.close(this);"/>
+			</alepo-core:div>
 </form>
+</alepo-core:div>

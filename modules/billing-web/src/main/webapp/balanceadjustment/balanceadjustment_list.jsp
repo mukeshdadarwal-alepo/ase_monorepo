@@ -1,18 +1,14 @@
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.BankInstances"/>
-<jsp:directive.page import= "org.apache.commons.lang.StringEscapeUtils"/>
-<jsp:directive.page import= "com.liferay.portlet.PortletURLImpl"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page import= "com.alepo.se.administrator.conf.ConfUtil"/>
-<jsp:directive.page import= "com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"/>
-<jsp:directive.page import= "com.alepo.se.crm.billing.model.ManualBilling"/>
-<jsp:directive.page import="com.alepo.se.workflow.helper.datatable.SearchCriteriasHelper" />
-<alepo-core:help name="balanceAdjustment-guide"/>
+
 <%
     Map<String, String> glcodeMap = ConfUtil.getInstance().getKeyValues("[GLCode]", "Message.properties");
-    String pName = "customerview_WAR_subscribermanagement5231";
-    long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement5231");
+	String pName = "customerview_WAR_subscribermanagement"; 
+	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
+	PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
+    pUsersURL.setWindowState(WindowState.NORMAL);
+    pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
+    pUsersURL.setParameter("CMD", "view");
+    String currentTime = String.valueOf(System.currentTimeMillis());
 %>
  <script type="text/javascript">
     function GLCodeName(index) {
@@ -26,34 +22,16 @@
     }
 
     function renderURL(userId, userIndex) { 
-    <% PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
-        pUsersURL.setWindowState(WindowState.NORMAL);
-        pUsersURL.setParameter("struts_action", "/ase/customerview_action");
-        pUsersURL.setParameter("CMD", "view");
-        String currentTime = String.valueOf(System.currentTimeMillis()); %>
         var url = '<%=pUsersURL%>' +
             '&userIndex=' + userIndex +
             '&_' + '<%=pName%>' +
             '_recId=' + userIndex +
             '&userId=' + userId +
             '&refreshTime=<%=currentTime%>';
+            console.log("url is : " + url);
         return '<a href="' + url + '">' + userId + '</a>'
     }
 </script>
-
-<style type="text/css">
-
-	input[name="table.USER_.SCREENNAME"]{
-		max-width:235px;
-		width:214px;
-	}
-	
-	select {	
-		width:60px;
-	}
-	
-</style>
-
 
 <alepo-datatable:datatable tableIdentifier="oTableMB" 
 		datatableColumns="
@@ -74,16 +52,22 @@
     		 [d]table.MANUALBILLING.CREATEDATE" 
    		 queryId="MANUALBILLING" 
    		 languageKeyPrefix="MANUAL_BILLING" 
-   		 entityClass="<%=ManualBilling.class.getName() %>" 
-   		 hidddenColumnsIndex="5,6,7,8,9" 
+   		 entityClass="<%=ManualBilling.class.getName() %>"
+		 processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	     addMvcPath="/balanceadjustment/balanceadjustment_form.jsp"
+	     updateMvcPath="/balanceadjustment/balanceadjustment_form.jsp" 
+   		 hiddenColumnsIndex="5,6,7,8,9" 
    		 addVisible="true" 
-   		 defaultDate="1" 
-   		 dataColumnToAddDefaultDateSerach="table.MANUALBILLING.CREATEDATE">
+   		 defaultDate="1"
+   		 sortedColumnIndex="1"
+		 aaSorting="[[1,'asc']]"
+   		 popupWidthHeight = "550,550" 
+   		 dataColumnToAddDefaultDateSearch="table.MANUALBILLING.CREATEDATE">
 
     <searchColumnCriterias columnName="table.USERCATEGORY.CONFIGVALUE">
         eq=Is
     </searchColumnCriterias>
-    <searchColumnValues columnName="table.USERCATEGORY.CONFIGVALUE"> // Change
+    <searchColumnValues columnName="table.USERCATEGORY.CONFIGVALUE">
       =All,
         <%=SearchCriteriasHelper.getCriteriaByMap(ConfUtil.getInstance().getKeyValues("[UserCategory]", "admin.conf"), true) %>
     </searchColumnValues>
@@ -96,12 +80,12 @@
     <searchColumnCriterias columnName="table.USER_.SCREENNAME">
     </searchColumnCriterias>
     <fnrender columnIndex="0">
-        return renderURL(oObj.aData[0], oObj.aData[9]);
+        return renderURL(row['USERID'], row['USERINDEX']);
     </fnrender>
     <fnrender columnIndex="3">
-        if(parseFloat(oObj.aData[2])>= 0) { return "Debit"; } else { return "Credit"; }
+        if(parseFloat(row['CHARGE'])>= 0) { return "Debit"; } else { return "Credit"; }
     </fnrender>
     <fnrender columnIndex=5 ">
-	    return GLCodeName(oObj.aData[5]);
+	    return GLCodeName(row['CONFIGVALUE']);
     </fnrender>
 </alepo-datatable:datatable>

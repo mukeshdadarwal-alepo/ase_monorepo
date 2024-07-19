@@ -1,16 +1,10 @@
-<%@page import="com.liferay.portal.kernel.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="org.apache.commons.lang.StringUtils"%><%@ include file="../init.jsp" %>
-<%@page import="org.apache.commons.lang.StringEscapeUtils"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.product.ase.model.BankInstances"%>
-<%@page import="com.alepo.se.crm.rc.model.BankTypes"%>
-<%@page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"%>
+<%@ include file="../init.jsp" %>
+<%@page import="com.alepo.se.crm.subscriber.model.UserBankLog"%>
 
 
 <alepo-datatable:datatable tableIdentifier="oTableBL"	
 	datatableColumns="
-	        table.USERS.USERID,			
+	        table.users.userId,			
 	        [d]table.USERBANKLOG.CREATEDATE,
 			table.USERBANKLOG.type,
 	        table.USERBANKLOG.TRANSACTIONVALUE,		  
@@ -18,16 +12,17 @@
 			table.USERBANKLOG.remark"		
 			
 	searchColumns="
-	        table.USERS.USERID=subscriberId,           
+			table.users.userId,           
 			[d]table.USERBANKLOG.CREATEDATE"
 		    
 	queryId="PCRFUSERBANKLOG"	
 	
 	languageKeyPrefix="BANK_TRANS"
     addVisible="false"
-	entityClass="<%=UserBankLog.class.getName() %>"	
-    hidddenColumnsIndex="4"
-	aaSorting="[[ 3, 'asc' ]]" defaultDate="1" dataColumnToAddDefaultDateSerach="table.USERBANKLOG.CREATEDATE">
+	entityClass="<%=UserBankLog.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"	
+    hiddenColumnsIndex="4"
+	aaSorting="[[ 3, 'asc' ]]" defaultDate="1" dataColumnToAddDefaultDateSearch="table.USERBANKLOG.CREATEDATE">
 	
 	<searchColumnCriterias columnName="table.USERBANKLOG.TRANSACTIONVALUE">
             eq=Is,ge=Greater Than Equals,le=Less Than Equals
@@ -41,7 +36,7 @@
 	  
 	
     <fnrender columnIndex="2"> 
-      if(parseFloat(oObj.aData[2]) == "1")
+      if(parseFloat(row['type']) == "1")
 	    {
 	        return "Credit";
 	    } 
@@ -51,15 +46,15 @@
 	    }
    </fnrender>
  	<fnrender columnIndex="3"> 
-	if((oObj.aData[3] != null) || (oObj.aData[3] != "")) 
+	if((row['TRANSACTIONVALUE'] != null) || (row['TRANSACTIONVALUE'] != "")) 
 		{
 			var transactionValue = 0;
-			if(parseFloat(oObj.aData[3]) < 0) 
+			if(parseFloat(row['TRANSACTIONVALUE']) < 0) 
 			{
-				transactionValue = parseFloat(oObj.aData[5]) * (-1);
+				transactionValue = parseFloat(row['remark']) * (-1);
 			} else 
 			{				
-				transactionValue = parseFloat(oObj.aData[3]);
+				transactionValue = parseFloat(row['TRANSACTIONVALUE']);
 			}
 			var convertedValue = convertByteToGbMbKb(transactionValue);
 			return convertedValue;
@@ -85,24 +80,12 @@
 	    if(isNaN(gbData)) { gbData = 0;}
 	    if(isNaN(mbData)) { mbData = 0;}
 	    if(isNaN(kbData)) { kbData = 0;}
+	    if (gbData   < 10) {gbData   = "0" + gbData;}
+	    if (mbData   < 10) {mbData   = "0" + mbData;}
+	    if (kbData < 10) {kbData = "0" + kbData;}
 		
 	    var data = gbData+':'+mbData +':'+kbData ;
 	    return data + " (GB:MB:KB)";
 	}
 
 </script>
-
-<style type="text/css">
-	select[name="table.BANKCATEGORY.CONFIGVALUE"], select[name="table.BANKTYPES.BANKNAME"], select[name="table.OPERATIONSEVENT.operationsEventIndex"] {
-		max-width:245px;
-		min-width:223px;
-		width:222px;
-	}
-	
-	
-	select {	
-		width:60px;
-	}
-	
-
-</style>

@@ -1,34 +1,33 @@
-<%@page import="java.text.DecimalFormat"%>
-<%@page import="java.text.NumberFormat"%>
-<%@page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"%>
-<%@page import="java.util.Date"%>
-<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.subscriber.model.FinancialTransactions" %>
 
+<%
+	Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
+	String currencySymbol = constantsMap.get("CurrencySymbol");
+	String currencyPattern = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat");
+%>
 <alepo-datatable:datatable tableIdentifier="oTableFinancialTransactions"	
 	datatableColumns="
-	table.financialtransactions.reference,
-		table.financialtransactions.CREATEDATE,
-		table.users.userid,
-		table.operationsevent.COMMANDNAME,
+		table.financialtransactions.reference,
+		[d]table.financialtransactions.CREATEDATE,
+		table.users.userId,
+		table.OPERATIONSEVENT.commandname,
 		table.financialtransactions.REMARK,
 		table.financialtransactions.TransType,
 		table.financialtransactions.userIndex,
-		[cf]table.financialtransactions.Total,
-		[cf]table.financialtransactions.Balance"
+		table.financialtransactions.Total,
+		table.financialtransactions.Balance"
 	searchColumns="
-		table.users.userid,
+		table.users.userId,
 	    table.financialtransactions.TransType,
-		[d]table.financialtransactions.CreateDate"
+		[d]table.financialtransactions.CREATEDATE"
 	queryId="ASE.FINANCIALTRANSACTIONS.LIST"
 	languageKeyPrefix="FINANCIALTRANSACTIONS"
 	entityClass="<%=FinancialTransactions.class.getName()%>"
-	hidddenColumnsIndex="0,6"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	hiddenColumnsIndex="0,6"
 	addVisible="false"
+	aaSorting="[[ 1, 'asc' ]]"
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false">
 
 	<searchColumnCriterias columnName="table.financialtransactions.TransType">
@@ -39,34 +38,27 @@
     </searchColumnValues>
     
     <fnrender columnIndex="5">
-     	if(oObj.aData[5] == 1){
+     	if(row['TransType'] == 1){
      		return "Debit";
      	}else{
      		return "Credit";
      	}
     </fnrender>
-
+    
+    <fnrender columnIndex="7">
+    	return '<%=currencySymbol%>' +' '+ currencyFormater(row["Total"], '<%=currencyPattern%>');
+	</fnrender>
+	<fnrender columnIndex="8">
+    	return '<%=currencySymbol%>' +' '+ currencyFormater(row["Balance"], '<%=currencyPattern%>');
+	</fnrender>
 </alepo-datatable:datatable>
 
 <script>
 	jQuery(document).ready(function(){
 		<% if(request.getParameter("userId")!=null){ %>
-			jQuery("[name='table.users.userid']").val("<%=request.getParameter("userId")%>");
-			jQuery("#oTableFinancialTransactions-search .search-button").click();
-			jQuery("[name='table.users.userid']").attr("readonly","readonly");
+			jQuery("[name='table.users.userId']").val("<%=request.getParameter("userId")%>");
+			oTableFinancialTransactions.draw();
+			$("[for='table.users.userId']").parent().css("display", "none");
 		<% }%>
-		
 	});
 </script>
-
-<style type="text/css">
-	select[name="table.financialtransactions.TransType"] {
-		max-width:245px;
-		min-width:223px;
-		width:222px;
-	}
-	
-	select {
-		width:60px;
-	}
-</style>
