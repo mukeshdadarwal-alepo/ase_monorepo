@@ -13,5 +13,10 @@
 		<tagDatabase tag='10.4-seed-data-mysql' />
 	</changeSet>
 	<include file="MySqlPatch.xml" relativeToChangelogFile="true"/>
+	<include file="MySqlPartitioning.xml" relativeToChangelogFile="true"/>
+	<changeSet author='Liquibase' id='Partitioning-mysql'>
+		<tagDatabase tag='Partitioning-mysql' />
+	</changeSet>
+	<include file="UPGRADE_PATCH_FOR_12.0.0.xml" relativeToChangelogFile="true"/>
 	<include file="extended.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>

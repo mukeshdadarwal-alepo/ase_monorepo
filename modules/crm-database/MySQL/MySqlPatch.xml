@@ -10783,4 +10783,2424 @@ if (resultMap.containsKey("TROUBLETICKETINDEX"))
 		<tagDatabase tag='11.3.5_13Dec2022_18:30:00' />
 	</changeSet>
 	
+	<changeSet author='mukesh.dadarwal' id='21Dec2022_14:30:00'>
+		<comment> SER-10271:CRM - Unable to View Balance Adjustment Archived Records for the Deleted Customer</comment>
+		<sql>
+			<![CDATA[
+				Alter Table ManualBillingHistory Add Column Info1 varchar(128) default NULL;
+				Alter Table ManualBillingHistory Add Column Info2 varchar(128) default NULL;
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE ManualBillingHistory Drop column Info1;
+				ALTER TABLE ManualBillingHistory Drop column Info2;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mukesh.dadarwal' id='21Dec2022_14:30:00_tag'>
+		<tagDatabase tag='11.3.5_21Dec2022_14:30:00' />
+	</changeSet>
+	
+	<changeSet author='mukesh.dadarwal' id='22Dec2022_19:30:00'>
+		<comment> SER-10136:schema changes for non functional table mediationedrusagedetails. </comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE mediationedrusagedetails ADD COLUMN userIndex bigint(20) DEFAULT NULL, ADD COLUMN chargelabel varchar(255) DEFAULT NULL, ADD COLUMN starttime datetime DEFAULT "0000-00-00 00:00:00",ADD COLUMN endtime datetime DEFAULT NULL,ADD COLUMN OVERAGEUSAGEFLAG int(11) DEFAULT NULL,ADD COLUMN SubscriptionIdentifier varchar(256), ADD COLUMN Destinationpartyaddress varchar(255) DEFAULT NULL,ADD COLUMN acctsessiontime datetime DEFAULT NULL,ADD COLUMN MSISDN varchar(512) DEFAULT NULL;
+				CREATE INDEX ALEPOEDRID ON MEDIATIONEDRUSAGEDETAILS (ALEPOEDRID); 
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE mediationedrusagedetails DROP COLUMN userIndex,DROP COLUMN chargelabel,DROP COLUMN starttime,DROP COLUMN endtime,DROP COLUMN OVERAGEUSAGEFLAG,DROP COLUMN SubscriptionIdentifier,DROP COLUMN Destinationpartyaddress,DROP COLUMN acctsessiontime,DROP COLUMN MSISDN;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mukesh.dadarwal' id='22Dec2022_19:30:00_tag'>
+		<tagDatabase tag='11.3.5_22Dec2022_19:30:00' />
+	</changeSet>
+	
+	<changeSet author='mukesh.dadarwal' id='28Dec2022_11:30:00'>
+		<comment> SER-10186:Localization not supported in birt invoice / payment receipt templates.</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('English', 'en_US', 'text', '1', 'PreferredLanguageLocale', 'key will be language and value will be locale that used to generate the invoices/receipts', '', '0', '0');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('French', 'fr_FR', 'text', '1', 'PreferredLanguageLocale', 'key will be language and value will be locale that used to generate the invoices/receipts', '', '0', '0'); 
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'English' and CONFIGGROUP = 'PreferredLanguageLocale';
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'French' and CONFIGGROUP = 'PreferredLanguageLocale';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mukesh.dadarwal' id='28Dec2022_11:30:00_tag'>
+		<tagDatabase tag='11.3.5_28Dec2022_11:30:00' />
+	</changeSet>
+	
+	<changeSet author='mukesh.dadarwal' id='29Dec2022_14:30:00'>
+		<comment> SER-10277 : service fees 8 Digits or more isnt saved in service options error observed </comment>
+		<sql>
+			<![CDATA[
+				alter table serviceoptionsfees modify column FEEAMOUNT double(15,4);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				alter table serviceoptionsfees modify column FEEAMOUNT double(11,4);
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mukesh.dadarwal' id='29Dec2022_14:30:00_tag'>
+		<tagDatabase tag='11.3.5_29Dec2022_14:30:00' />
+	</changeSet>
+	
+	<changeSet author='mukesh.dadarwal' id='17Jan2023_01:15:00'>
+		<comment> SER-10259:while switching plan from portal service parameters like caller ID disappears. But API switch plan is ok </comment>
+		<sql>
+			<![CDATA[
+					INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('serviceParameterPopulationFlag', 'false', 'text', '1', 'Misc', 'true will enable the autofill of the service parameters values during plan switch', '', '0', '0');
+				]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+					DELETE FROM systemconfigurations WHERE CONFIGKEY = 'serviceParameterPopulationFlag' and CONFIGGROUP = 'Misc';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mukesh.dadarwal' id='17Jan2023_01:15:00_tag'>
+		<tagDatabase tag='11.3.5_17Jan2023_01:15:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='03Feb2023_12:45:00'>
+		<comment> SER-6493 : As a system user I want that system should display additional fields w.r.t trouble tickets on master ticket pop screen</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery SET SQLQUERY = "SELECT TROUBLETICKETS.TROUBLETICKETINDEX, CATEGORY.TTCATEGORYNAME, SUBCATEGORY.TTSUBCATEGORYNAME, STATUS.CONFIGVALUE, TROUBLETICKETS.RAISEDFOR, CASE TROUBLETICKETS.RAISEDFOR WHEN 'CUSTOMER' THEN CUSTOMERS.USERID WHEN 'AFFILIATE' THEN AFFILIATES.AFFILIATENAME END AS CustomerOrAffiliateId, DATE_FORMAT(TROUBLETICKETS.CREATEDATE, '%M %d, %Y %H:%i:%s'), TROUBLETICKETS.TROUBLETICKETTYPE FROM TROUBLETICKETS TROUBLETICKETS LEFT JOIN USERS CUSTOMERS ON TROUBLETICKETS.USERINDEX = CUSTOMERS.USERINDEX LEFT JOIN AFFILIATES ON TROUBLETICKETS.AFFILIATEINDEX=AFFILIATES.AFFILIATEINDEX JOIN TROUBLETICKETCATEGORY CATEGORY ON TROUBLETICKETS.TTCATEGORYINDEX = CATEGORY.TTCATEGORYINDEX JOIN TROUBLETICKETSUBCATEGORY SUBCATEGORY ON TROUBLETICKETS.TTSUBCATEGORYINDEX = SUBCATEGORY.TTSUBCATEGORYINDEX JOIN SYSTEMCONFIGURATIONS STATUS ON STATUS.SUBSYSTEMINDEX = 1 AND STATUS.CONFIGGROUP = 'TTSTATUS' AND TROUBLETICKETS.STATUS = STATUS.CONFIGKEY WHERE WHERE_CLAUSE" WHERE queryID='TROUBLETICKETS_MASTERPOPUPLIST';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE sqlquery SET SQLQUERY = "SELECT SELECT_CLAUSE FROM TROUBLETICKETS TROUBLETICKETS JOIN USERS CUSTOMERS ON TROUBLETICKETS.USERINDEX = CUSTOMERS.USERINDEX WHERE WHERE_CLAUSE" WHERE queryID='TROUBLETICKETS_MASTERPOPUPLIST';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='03Feb2023_12:45:00_tag'>
+		<tagDatabase tag='11.3.5_03Feb2023_12:45:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='06Feb2023_19:10:00'>
+		<comment> SER-10387 : As an operator, I want the system shall have a parameter which will control if the affiliate ticket shall be escalated to the same or higher level</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('AllowSameLevelEscalationsForAffiliate','false','text',1,'Misc','If this parameter is false then the ticket shall be escalated to the higher level in hierarchy directly without escalating to same level. Whereas if this parameter is true then the ticket shall be escalated to the same level first then later to higher level in hierarchy if required','',0,'0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'AllowSameLevelEscalationsForAffiliate' and CONFIGGROUP = 'Misc';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='06Feb2023_19:10:00_tag'>
+		<tagDatabase tag='11.3.5_06Feb2023_19:10:00' />
+	</changeSet>
+	
+	<changeSet author='Mukesh.Dadarwal' id='07Feb2023_11:10:00'>
+		<comment> SER-10384:As a CRM manager, I shall be able to define the ticket escalation rule for external users like affiliates </comment>
+		<sql>
+			<![CDATA[
+				alter table troubleticketescalationrule add  column AssignedTo smallint(6) not null;
+				UPDATE portletfieldstable SET MANDATORY='0', SYSTEMMANDATORY='0' WHERE portletname='troubleticketescalationrule_WAR_troubleticket5231' and CONTROLLNAME='EscalationRule_autoAssignTo';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				alter table troubleticketescalationrule drop  column AssignedTo;
+				UPDATE portletfieldstable SET MANDATORY='1', SYSTEMMANDATORY='1' WHERE portletname='troubleticketescalationrule_WAR_troubleticket5231' and CONTROLLNAME='EscalationRule_autoAssignTo';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='Mukesh.Dadarwal' id='07Feb2023_11:10:00_tag'>
+		<tagDatabase tag='11.3.5_07Feb2023_11:10:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='10Feb2023_17:45:00'>
+		<comment> SER-10386 : As a CRM system user, I shall be able to define which system user of the affiliate the ticket shall be escalated</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery VALUES (0,"getActiveSystemUsersByAffiliateIndex","SELECT usr.USERID,usr.screenName FROM user_ usr LEFT JOIN systemuserextended sysUser ON (sysUser.USERID=usr.userId) WHERE usr.active_=1 AND sysUser.AFFILIATEINDEX=AFF_INDEX","ALL","Fetches the list of all the active system users of the Affiliate");
+				ALTER TABLE affiliates ADD COLUMN assignTicketOnEscalationTo bigint(20) DEFAULT '0';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM sqlquery WHERE queryid = "getActiveSystemUsersByAffiliateIndex";
+				ALTER TABLE affiliates DROP COLUMN assignTicketOnEscalationTo;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='10Feb2023_17:45:00_tag'>
+		<tagDatabase tag='11.3.5_10Feb2023_17:45:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='13Feb2023_17:00:00'>
+		<comment> SER-5288:As system user I want to see affiliate wise ticket summary report</comment>
+		<sql>
+			<![CDATA[
+				 update sqlquery SET SQLQUERY=" SELECT DEPARTMENT, SUM(OPEN) AS OPEN, SUM(RESOLVED) AS RESOLVED, 
+						SUM(INPROGRESS) AS INPROGRESS, SUM(VERIFIED) AS VERIFIED, SUM(CLOSED) AS CLOSED,    
+						SUM(OVERDUE) AS OVERDUE FROM (
+						select CASE WHEN (T.ASSIGNEDAFFILIATEINDEX = '0') THEN U.NAME ELSE concat ('AFF@', AFF.AFFILIATENAME) END AS DEPARTMENT,
+						CASE WHEN (T.STATUS = '1') THEN 1 ELSE 0 END AS 'OPEN',   
+						CASE WHEN (T.STATUS = '2') THEN 1 ELSE 0 END AS 'RESOLVED',     
+						CASE WHEN (T.STATUS = '3') THEN 1 ELSE 0 END AS 'INPROGRESS',   
+						CASE WHEN (T.STATUS = '4') THEN 1 ELSE 0 END AS 'VERIFIED',     
+						CASE WHEN (T.STATUS = '99') THEN 1 ELSE 0 END AS 'CLOSED',      
+						CASE WHEN (T.STATUS != '99' AND NOW() > T.TICKETDUEDATE) THEN 1 ELSE 0 END AS 'OVERDUE' 
+						FROM TROUBLETICKETS T LEFT JOIN USERGROUP U ON T.USERGROUPINDEX = U.USERGROUPID 
+						LEFT JOIN AFFILIATES AFF ON T.ASSIGNEDAFFILIATEINDEX = AFF.AFFILIATEINDEX where WHERE_CLAUSE) A 
+						GROUP BY DEPARTMENT" where QUERYID="TROUBLETICKET.SUMMARY";
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				update sqlquery SET SQLQUERY="SELECT DEPARTMENT, SUM(OPEN) AS OPEN, SUM(RESOLVED) AS RESOLVED, 
+					SUM(INPROGRESS) AS INPROGRESS, SUM(VERIFIED) AS VERIFIED, SUM(CLOSED) AS CLOSED,    
+					SUM(OVERDUE) AS OVERDUE FROM ( SELECT  U.NAME AS DEPARTMENT,
+					CASE WHEN (T.STATUS = '1') THEN 1 ELSE 0 END AS 'OPEN',   
+					CASE WHEN (T.STATUS = '2') THEN 1 ELSE 0 END AS 'RESOLVED',     
+					CASE WHEN (T.STATUS = '3') THEN 1 ELSE 0 END AS 'INPROGRESS',   
+					CASE WHEN (T.STATUS = '4') THEN 1 ELSE 0 END AS 'VERIFIED',     
+					CASE WHEN (T.STATUS = '99') THEN 1 ELSE 0 END AS 'CLOSED',      
+					CASE WHEN (T.STATUS != '99' AND NOW() > T.TICKETDUEDATE) THEN 1 ELSE 0 END AS 'OVERDUE' 
+					FROM TROUBLETICKETS T LEFT JOIN USERGROUP U ON T.USERGROUPINDEX = U.USERGROUPID WHERE  U.NAME IS NOT NULL) A   
+					GROUP BY DEPARTMENT" where QUERYID="TROUBLETICKET.SUMMARY";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='13Feb2023_17:00:00_tag'>
+		<tagDatabase tag='11.3.5_13Feb2023_17:00:00' />
+	</changeSet>
+
+	<changeSet author='pritish.thapa' id='14February2023_10:17:00'>
+		<comment> SER-10379 : Affiliate Management: Charge for Inventory Transfer not getting deducted for affiliate </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate,tags) VALUES ('3','1,3','text',1,'DebitBalanceForPartnerType','This configuration is for defining, which combination of source to destination affiliate are eligible for debiting dest account.','',0,0,'');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				DELETE FROM systemconfigurations WHERE (CONFIGKEY = '3' AND CONFIGGROUP = 'DebitBalanceForPartnerType');
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='pritish.thapa' id='14February2023_10:17:00_tag'>
+		<tagDatabase tag='11.3.5_14Feb2023_10:17:00' />
+	</changeSet>
+	
+	<changeSet author='Mukesh.Dadarwal' id='14Feb2023_20:10:00'>
+		<comment> SER-10389:As an affiliate system user I shall be notified of the ticket been escalated to me via email SMS in-app </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO event (EVENTNAME,EVENTTYPE,SENTFROM,SUBJECT,CUSTOM1,CUSTOM2,CUSTOM3,CONTENTS,BEFORESC,AFTERSC,CUSTOM4,isUpdatableByCustomer,displayname,eventCategory) VALUES ('TICKET_ESCALATION_EMAIL_NOTIFICATION', '1', 'noreply@alepo.com', 'Escalated Ticket #[TROUBLETICKETINDEX] - Urgent Request for Resolution', '[AGENT.EMAILADDRESS]', '', '', '<p>Hello [AGENT.FIRSTNAME] [AGENT.LASTNAME],</p>\n<p>The Ticket #[TROUBLETICKETS.TROUBLETICKETINDEX] which was raised on [TROUBLETICKETS.CREATEDATE] and was assigned to user [OLDUSERFIRSTNAME] [OLDUSERLASTNAME] of affiliate [OLDAFFILIATENAME] has been breached. The ticket has been escalated to you & requires immediate action. Following are the Ticket Details</p>\n<p>Ticket Owner:[TROUBLETICKETS.TICKETOWNER]</p>\n<p>Priority: [TROUBLETICKETS.PRIORITY]</p>\n<p>Severity: [TROUBLETICKETS.SEVERITY]</p>\n<p>Category: [TROUBLETICKETS.CATEGORY]</p>\n<p>Sub-Category: [TROUBLETICKETS.SUBCATEGORY]</p>\n<p>Summary: [TROUBLETICKETS.SYNOPSIS]</p>\n<p>Description: [TROUBLETICKETS.PROBLEMDESCRIPTION]</p>\n<p>Resolution: [TROUBLETICKETS.EXTERNALCOMMENTS]</p>', '', '', '', '0', '', '0');
+				INSERT INTO event (EVENTNAME,EVENTTYPE,SENTFROM,SUBJECT,CUSTOM1,CUSTOM2,CUSTOM3,CONTENTS,BEFORESC,AFTERSC,CUSTOM4,isUpdatableByCustomer,displayname,eventCategory) VALUES ('TICKET_ESCALATION_SMS_NOTIFICATION', '17', '9876543210', '', '[USERMOBILENUMBER]', '', '', 'Hello [AGENT.FIRSTNAME] [AGENT.LASTNAME],\n\nThe Ticket #[TROUBLETICKETS.TROUBLETICKETINDEX] which was raised on [TROUBLETICKETS.CREATEDATE] and was assigned to user [OLDUSERFIRSTNAME] [OLDUSERLASTNAME] of affiliate [OLDAFFILIATENAME] has been breached. The ticket has been escalated to you & requires immediate action. Following are the Ticket Details\n\nTicket Owner: [TROUBLETICKETS.TICKETOWNER]\n\nPriority: [TROUBLETICKETS.PRIORITY]\n\nSeverity: [TROUBLETICKETS.SEVERITY]\n\nCategory: [TROUBLETICKETS.CATEGORY]\n\nSub-Category: [TROUBLETICKETS.SUBCATEGORY]\n\nSummary: [TROUBLETICKETS.SYNOPSIS]\n\nDescription: [TROUBLETICKETS.PROBLEMDESCRIPTION]\n\nResolution: [TROUBLETICKETS.EXTERNALCOMMENTS]', '', '', '', '0', '', '0');
+				INSERT INTO event (EVENTNAME,EVENTTYPE,SENTFROM,SUBJECT,CUSTOM1,CUSTOM2,CUSTOM3,CONTENTS,BEFORESC,AFTERSC,CUSTOM4,isUpdatableByCustomer,displayname,eventCategory) VALUES ('TICKET_ESCALATION_INAPP_NOTIFICATION', '22', 'Escalated Ticket #[TROUBLETICKETINDEX]', '', 'restUrl', 'iconUrl', '', '<p>The Ticket #[TROUBLETICKETS.TROUBLETICKETINDEX] which was raised on&nbsp;[TROUBLETICKETS.CREATEDATE] and was assigned to user&nbsp;[OLDUSERFIRSTNAME] [OLDUSERLASTNAME] of affiliate&nbsp;[OLDAFFILIATENAME] has been breached &amp; assigned to you. Please take necessary actions.</p>', '', '', '', '0', '', '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				delete from EVENT where EVENTNAME = 'TICKET_ESCALATION_EMAIL_NOTIFICATION';
+				delete from EVENT where EVENTNAME = 'TICKET_ESCALATION_SMS_NOTIFICATION';
+				delete from EVENT where EVENTNAME = 'TICKET_ESCALATION_INAPP_NOTIFICATION';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='Mukesh.Dadarwal' id='14Feb2023_20:10:00_tag'>
+		<tagDatabase tag='11.3.5_14Feb2023_20:10:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='17Feb2023_14:10:00'>
+		<comment>SER-10418:As an operatorI want the customer onboarding form to have customer sub-type</comment>
+		<sql>
+			<![CDATA[
+				alter table userdetails ADD USERSUBCATEGORY varchar(100) after USERCATEGORY;
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				alter table userdetails Drop COLUMN USERSUBCATEGORY;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='17Feb2023_14:10:00_tag'>
+		<tagDatabase tag='11.3.5_17Feb2023_14:10:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='17Feb2023_14:20:00'>
+		<comment>SER-10418:As an operatorI want the customer onboarding form to have customer sub-type</comment>
+		<sql>
+			<![CDATA[
+				alter table userdetailshistory ADD USERSUBCATEGORY varchar(100) after USERCATEGORY;
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				alter table userdetailshistory Drop COLUMN USERSUBCATEGORY;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='17Feb2023_14:20:00_tag'>
+		<tagDatabase tag='11.3.5_17Feb2023_14:20:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='17Feb2023_14:30:00'>
+		<comment>SER-10418:As an operatorI want the customer onboarding form to have customer sub-type</comment>
+		<sql>
+			<![CDATA[
+				insert into systemconfigurations (CONFIGKEY, CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION) values ('1','Student,Senior Citizen,Service','text','1','UserSubCategory','This configuration is used to define comma separated list of user Sub Category options. The values are displayed as a drop down. Configuration based on the usercategory Key Index.');
+				insert into systemconfigurations (CONFIGKEY, CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION) values ('2','Manufacturing,Merchandising,MNC,Franchise','text','1','UserSubCategory','This configuration is used to define comma separated list of user Sub Category options. The values are displayed as a drop down. Configuration based on the usercategory Key Index.');
+				insert into systemconfigurations (CONFIGKEY, CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION) values ('3','Employee,Partner','text','1','UserSubCategory','This configuration is used to define comma separated list of user Sub Category options. The values are displayed as a drop down. Configuration based on the usercategory Key Index.');
+				insert into systemconfigurations (CONFIGKEY, CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION) values ('4','S corp,C corp,non-profit,LLC','text','1','UserSubCategory','This configuration is used to define comma separated list of user Sub Category options. The values are displayed as a drop down. Configuration based on the usercategory Key Index.');
+				insert into systemconfigurations (CONFIGKEY, CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION) values ('5','Tax authority,agency,local municipality','text','1','UserSubCategory','This configuration is used to define comma separated list of user Sub Category options. The values are displayed as a drop down. Configuration based on the usercategory Key Index.');
+				insert into systemconfigurations (CONFIGKEY, CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION) values ('6','School,Hostel,MNC','text','1','UserSubCategory','This configuration is used to define comma separated list of user Sub Category options. The values are displayed as a drop down. Configuration based on the usercategory Key Index.');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				DELETE from systemconfigurations where CONFIGGROUP="UserSubCategory";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='17Feb2023_14:30:00_tag'>
+		<tagDatabase tag='11.3.5_17Feb2023_14:30:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='17Feb2023_14:40:00'>
+		<comment>SER-10418:As an operatorI want the customer onboarding form to have customer sub-type</comment>
+		<sql>
+			<![CDATA[
+				insert into systemconfigurations (CONFIGKEY, CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,WhoCanUpdate) values ('6','Enterprise','text','1','UserCategory','This configuration is done to list all the subscriber types in Alepo SE. All the values of the parameter User Category is displayed as a drop down for the label Customer Type. This label is available while creating a new customer in the Alepo System.','Authorized System User,SI');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				DELETE from systemconfigurations where CONFIGGROUP="UserCategory" and CONFIGKEY=6;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='17Feb2023_14:40:00_tag'>
+		<tagDatabase tag='11.3.5_17Feb2023_14:40:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='17FEB2023_14:47:00'>
+		<comment> SER-10377: Changed the template for the update service import</comment>
+		<sql>
+			<![CDATA[
+				update systemconfigurations set CONFIGVALUE="@subscriberId@|@SERVICENAME_identifier@|@service_SERVICENAME@|@SERVICENAME_Parameters@
+				SUBSCRIBERID|SERVICETRANSACTIONINDEX|SERVICEOPTIONNAME|PRAMETERNAME=VALUETOUDPATE" where CONFIGKEY="updateSubscriberService" and CONFIGGROUP="ImportTemplates";
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				update systemconfigurations set CONFIGVALUE="@subscriberId@|@service_SERVICENAME@|@SERVICENAME_Parameters@
+				SUBSCRIBERID|SERVICEOPTIONNAME|PRAMETERNAME=VALUETOUDPATE" where CONFIGKEY="updateSubscriberService" and CONFIGGROUP="ImportTemplates";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='17FEB2023_14:47:00_tag'>
+		<tagDatabase tag='11.3.5_17FEB2023_14:47:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='20Feb2023_11:30:00'>
+		<comment> SER-10369:LocationId Set to default</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE affiliatecommission ALTER LOCATIONID SET DEFAULT '0';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE affiliatecommission ALTER COLUMN LOCATIONID DROP DEFAULT;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='20Feb2023_11:30:00_tag'>
+		<tagDatabase tag='11.3.5_20Feb2023_11:30:00' />
+	</changeSet>
+
+	<changeSet author='pritish.thapa' id='20February2023_16:16:00'>
+		<comment> SER-10426 : As a parent userI shall be notified once a user has been added under me as a child </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO `event` (`EVENTNAME`, `EVENTTYPE`, `SENTFROM`, `SUBJECT`, `CONTENTS`, `eventCategory`) VALUES ("PARENT_LINKED_CHILD_INAPP", 22, "Child account added under you", "", "Hello [PARENTFIRSTNAME] [PARENTLASTNAME] <br/> <br/>A new account with the name [CHILDFIRSTNAME] [CHILDLASTNAME] (Customer ID: [CHILDSUBSCRIBERID]) has been added under you. If this was not done by you, please contact our customer support.", 0);	
+				UPDATE event SET BEFORESC = "import org.apache.commons.lang.StringUtils;	\nimport java.util.*;\nimport com.alepo.notification.processors.vo.*;\nimport com.alepo.product.ase.service.*;\nimport com.alepo.product.ase.model.*;\nimport com.liferay.portal.model.*;\nimport com.liferay.portal.service.*;\n\n	Long subscriberIndex = null;\n	\n\n	List<String> eventList = new ArrayList<String>();\n	eventList.add(\"PARENT_LINKED_CHILD_PUSH\");\n	eventList.add(\"CHILD_LINKED_PUSH\");\n   eventList.add(\"PARENT_LINKED_CHILD_INAPP\");\n\n	DataItem[] dataItems = request.getDataItems();\n	List<DataItem> dataItemsList = new ArrayList<DataItem>();\n	try {\n    	DataItem item = request.containsItem(\"mbrUserIndex\");\n        if (item != null) {\n            String subIndex = item.getValue();\n            subscriberIndex = Long.parseLong(subIndex);\n        }\n      \n        for (DataItem dataItem : dataItems) {\n              logger.info(dataItem);\n              if (\"firstname\".equalsIgnoreCase(dataItem.getKey())) {\n                  dataItemsList.add(new DataItem(\"CHILDFIRSTNAME\", dataItem.getValue()));\n				  resultMap.put(\"CHILDFIRSTNAME\", dataItem.getValue());\n              } else if (\"lastname\".equalsIgnoreCase(dataItem.getKey())) {\n                  dataItemsList.add(new DataItem(\"CHILDLASTNAME\", dataItem.getValue()));\n				  resultMap.put(\"CHILDLASTNAME\", dataItem.getValue());\n              } else if (\"subscriberId\".equalsIgnoreCase(dataItem.getKey())) {\n                  dataItemsList.add(new DataItem(\"CHILDSUBSCRIBERID\", dataItem.getValue()));\n				  resultMap.put(\"CHILDSUBSCRIBERID\", dataItem.getValue());\n              }\n        }\n            \n        logger.info(\"Parent Subscriber Index  \" + subscriberIndex);\n        if (subscriberIndex != null && subscriberIndex != 0L) {\n            SubscriberDetail subscriber = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriberIndex);\n            Subscriber user = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);\n             \n			String email = subscriber.getEmail();\n            if (StringUtils.isNotBlank(email))\n            {\n			  eventList.add(\"PARENT_LINKED_CHILD_EMAIL\");\n			  dataItemsList.add(new DataItem(\"PARENTEMAIL\", email));\n            }\n\n\n            String mobile = subscriber.getMobile();\n            if (StringUtils.isNotBlank(mobile))\n            {\n              eventList.add(\"PARENT_LINKED_CHILD_SMS\");\n			  dataItemsList.add(new DataItem(\"PARENTMOBILE\", mobile));\n            }\n          \n            DataItem emailItem = request.containsItem(\"email\");\n            if (emailItem != null) {\n              eventList.add(\"CHILD_LINKED_EMAIL\");\n			  dataItemsList.add(new DataItem(\"CHILDEMAIL\", emailItem.getValue()));\n            }\n          \n            DataItem mobileItem = request.containsItem(\"mobile\");\n            if (mobileItem != null) {\n              eventList.add(\"CHILD_LINKED_SMS\");\n			  dataItemsList.add(new DataItem(\"CHILDMOBILE\", mobileItem.getValue()));\n            }\n          \n            dataItemsList.add(new DataItem(\"PARENTFIRSTNAME\", subscriber.getFirstName()));\n			resultMap.put(\"PARENTFIRSTNAME\", subscriber.getFirstName());\n            dataItemsList.add(new DataItem(\"PARENTLASTNAME\", subscriber.getLastName()));\n			resultMap.put(\"PARENTLASTNAME\",subscriber.getLastName());\n            dataItemsList.add(new DataItem(\"PARENTSUBSCRIBERID\", user.getSubscriberId()));\n			resultMap.put(\"PARENTSUBSCRIBERID\", user.getSubscriberId());\n              \n            for (String eventName : eventList) {\n              logger.info(\"Triggering event : \" + eventName);\n              request.setEventName(eventName);\n              request.setSync(true);\n              request.setDataItems(dataItemsList.toArray(new DataItem[dataItemsList.size()]));\n              TriggerRequest[] requestArr = new TriggerRequest[1];\n              requestArr[0] = request;\n              TriggerResponse[] respArray = NotificationServiceUtil.trigger(requestArr);\n              if (respArray != null && respArray.length > 0)\n			  {\n                  resultMap.put(eventName, \"\" + respArray[0].getStatusCode());\n              }\n            }\n        }\n      } catch (Exception e) {\n        logger.error(e);\n      }" WHERE EVENTNAME='PARENT_CHILD_ASSOCIATION';
+				UPDATE event SET SUBJECT="Child account added under you", CONTENTS="Hello [PARENTFIRSTNAME] [PARENTLASTNAME] <br/> <br/>A new account with the name [CHILDFIRSTNAME] [CHILDLASTNAME] (Customer ID: [CHILDSUBSCRIBERID]) has been added under you. If this was not done by you, please contact our customer support." WHERE EVENTNAME='PARENT_LINKED_CHILD_EMAIL';	
+				UPDATE event SET SUBJECT="Child account added under you", CONTENTS="Hello [PARENTFIRSTNAME] [PARENTLASTNAME] \n \nA new account with the name [CHILDFIRSTNAME] [CHILDLASTNAME] (Customer ID: [CHILDSUBSCRIBERID]) has been added under you. If this was not done by you, please contact our customer support." WHERE EVENTNAME='PARENT_LINKED_CHILD_SMS';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				DELETE FROM `event` WHERE `EVENTNAME` = 'PARENT_LINKED_CHILD_INAPP';
+				UPDATE event SET BEFORESC = "import org.apache.commons.lang.StringUtils;	\nimport java.util.*;\nimport com.alepo.notification.processors.vo.*;\nimport com.alepo.product.ase.service.*;\nimport com.alepo.product.ase.model.*;\nimport com.liferay.portal.model.*;\nimport com.liferay.portal.service.*;\n\n	Long subscriberIndex = null;\n	\n\n	List<String> eventList = new ArrayList<String>();\n	eventList.add(\"PARENT_LINKED_CHILD_PUSH\");\n	eventList.add(\"CHILD_LINKED_PUSH\");\n\n	DataItem[] dataItems = request.getDataItems();\n	List<DataItem> dataItemsList = new ArrayList<DataItem>();\n	try {\n    	DataItem item = request.containsItem(\"mbrUserIndex\");\n        if (item != null) {\n            String subIndex = item.getValue();\n            subscriberIndex = Long.parseLong(subIndex);\n        }\n      \n        for (DataItem dataItem : dataItems) {\n              logger.info(dataItem);\n              if (\"firstname\".equalsIgnoreCase(dataItem.getKey())) {\n                  dataItemsList.add(new DataItem(\"CHILDFIRSTNAME\", dataItem.getValue()));\n				  resultMap.put(\"CHILDFIRSTNAME\", dataItem.getValue());\n              } else if (\"lastname\".equalsIgnoreCase(dataItem.getKey())) {\n                  dataItemsList.add(new DataItem(\"CHILDLASTNAME\", dataItem.getValue()));\n				  resultMap.put(\"CHILDLASTNAME\", dataItem.getValue());\n              } else if (\"subscriberId\".equalsIgnoreCase(dataItem.getKey())) {\n                  dataItemsList.add(new DataItem(\"CHILDSUBSCRIBERID\", dataItem.getValue()));\n				  resultMap.put(\"CHILDSUBSCRIBERID\", dataItem.getValue());\n              }\n        }\n            \n        logger.info(\"Parent Subscriber Index  \" + subscriberIndex);\n        if (subscriberIndex != null && subscriberIndex != 0L) {\n            SubscriberDetail subscriber = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriberIndex);\n            Subscriber user = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);\n             \n			String email = subscriber.getEmail();\n            if (StringUtils.isNotBlank(email))\n            {\n			  eventList.add(\"PARENT_LINKED_CHILD_EMAIL\");\n			  dataItemsList.add(new DataItem(\"PARENTEMAIL\", email));\n            }\n\n\n            String mobile = subscriber.getMobile();\n            if (StringUtils.isNotBlank(mobile))\n            {\n              eventList.add(\"PARENT_LINKED_CHILD_SMS\");\n			  dataItemsList.add(new DataItem(\"PARENTMOBILE\", mobile));\n            }\n          \n            DataItem emailItem = request.containsItem(\"email\");\n            if (emailItem != null) {\n              eventList.add(\"CHILD_LINKED_EMAIL\");\n			  dataItemsList.add(new DataItem(\"CHILDEMAIL\", emailItem.getValue()));\n            }\n          \n            DataItem mobileItem = request.containsItem(\"mobile\");\n            if (mobileItem != null) {\n              eventList.add(\"CHILD_LINKED_SMS\");\n			  dataItemsList.add(new DataItem(\"CHILDMOBILE\", mobileItem.getValue()));\n            }\n          \n            dataItemsList.add(new DataItem(\"PARENTFIRSTNAME\", subscriber.getFirstName()));\n			resultMap.put(\"PARENTFIRSTNAME\", subscriber.getFirstName());\n            dataItemsList.add(new DataItem(\"PARENTLASTNAME\", subscriber.getLastName()));\n			resultMap.put(\"PARENTLASTNAME\",subscriber.getLastName());\n            dataItemsList.add(new DataItem(\"PARENTSUBSCRIBERID\", user.getSubscriberId()));\n			resultMap.put(\"PARENTSUBSCRIBERID\", user.getSubscriberId());\n              \n            for (String eventName : eventList) {\n              logger.info(\"Triggering event : \" + eventName);\n              request.setEventName(eventName);\n              request.setSync(true);\n              request.setDataItems(dataItemsList.toArray(new DataItem[dataItemsList.size()]));\n              TriggerRequest[] requestArr = new TriggerRequest[1];\n              requestArr[0] = request;\n              TriggerResponse[] respArray = NotificationServiceUtil.trigger(requestArr);\n              if (respArray != null && respArray.length > 0)\n			  {\n                  resultMap.put(eventName, \"\" + respArray[0].getStatusCode());\n              }\n            }\n        }\n      } catch (Exception e) {\n        logger.error(e);\n      }" WHERE EVENTNAME='PARENT_CHILD_ASSOCIATION';
+				UPDATE event SET SUBJECT="Welcome to SmartTel", CONTENTS="<p>Hello [PARENTFIRSTNAME] [PARENTLASTNAME],<br/>You have successfully Onboarded [CHILDFIRSTNAME] [CHILDLASTNAME] (Customer ID: [CHILDSUBSCRIBERID]) as a new child connection. You can now access and manage the child's account from your selfcare.<br/>Thank you for connecting with our network.</p>" WHERE EVENTNAME='PARENT_LINKED_CHILD_EMAIL';
+				UPDATE event SET SUBJECT="Welcome to SmartTel", CONTENTS="Welcome to SmartTel, Hello [PARENTFIRSTNAME] [PARENTLASTNAME],\nYou have successfully Onboarded [CHILDFIRSTNAME] [CHILDLASTNAME] (Customer ID: [CHILDSUBSCRIBERID]) as a new child connection.\nYou can now access and manage the child's account from your selfcare. Thank you for connecting with our network." WHERE EVENTNAME='PARENT_LINKED_CHILD_SMS';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='pritish.thapa' id='20February2023_16:16:00_tag'>
+		<tagDatabase tag='11.3.5_20Feb2023_16:16:00' />
+	</changeSet>
+	
+	<changeSet author='Mukesh.Dadarwal' id='21Feb2023_13:10:00'>
+		<comment> SER-5778:As a product owner I want that system should trigger notifications email sms in-app when ticket is assigned to affiliate system user</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO event (EVENTNAME,EVENTTYPE,SENTFROM,SUBJECT,CUSTOM1,CUSTOM2,CUSTOM3,CONTENTS,BEFORESC,AFTERSC,CUSTOM4,isUpdatableByCustomer,displayname,eventCategory) VALUES ('TT_ASSIGNED_TO_SYSTEMUSER_EMAIL', '1', 'noreply@alepo.com', 'Ticket # [TicketNo] created - [Summary]', '[SystemUserEmailId][AffiliateEmailId]', '', '', '<p><strong>Ticket No.</strong> : [TicketNo]</p>\n<p><strong>Affiliate Name</strong> : [AffiliateName]</p>\n<p><strong>Ticket Owner:</strong> [TicketOwner]</p>\n<p><strong>Summary:&nbsp;</strong>[Summary]</p>\n<p><strong>Description: </strong>[Description]</p>\n<p><strong>Priority</strong>: [Priority]</p>\n<p><strong>Severity</strong>: [Severity]</p>\n<p><strong>Category</strong>: [Category]</p>\n<p><strong>Sub Category</strong>: [SubCategory]</p>\n<p><strong>External Notes :</strong> [ExternalNotes]</p>\n<p><strong>Internal Notes : </strong>[InternalNotes]</p>', '', '', '', '0', '', '0');
+				INSERT INTO event (EVENTNAME,EVENTTYPE,SENTFROM,SUBJECT,CUSTOM1,CUSTOM2,CUSTOM3,CONTENTS,BEFORESC,AFTERSC,CUSTOM4,isUpdatableByCustomer,displayname,eventCategory) VALUES ('TT_ASSIGNED_TO_SYSTEMUSER_INAPP', '22', 'Ticket assigned', '', 'restUrl', 'IconUrl', '', '<p><strong></strong>Ticket # [TicketNo] has been assigned to you</p>', '', '', '', '0', '', '0');
+				INSERT INTO event (EVENTNAME,EVENTTYPE,SENTFROM,SUBJECT,CUSTOM1,CUSTOM2,CUSTOM3,CONTENTS,BEFORESC,AFTERSC,CUSTOM4,isUpdatableByCustomer,displayname,eventCategory) VALUES ('TT_ASSIGNED_TO_SYSTEMUSER_SMS', '17', '9876543210', '', '[SystemUserMobile][AffiliateMobile]', '', '', 'Ticket No. : [TicketNo]\n\nAffiliate Name : [AffiliateName]\n\nTicket Owner: [TicketOwner]\n\nSummary: [Summary]\n\nDescription: [Description]\n\nPriority: [Priority]\n\nSeverity: [Severity]\n\nCategory: [Category]\n\nSub Category: [SubCategory]\n\nExternal Notes : [ExternalNotes]\n\nInternal Notes : [InternalNotes]', '', '', '', '0', '', '0');
+				INSERT INTO event (EVENTNAME,EVENTTYPE,SENTFROM,SUBJECT,CUSTOM1,CUSTOM2,CUSTOM3,CONTENTS,BEFORESC,AFTERSC,CUSTOM4,isUpdatableByCustomer,displayname,eventCategory) VALUES ('TT_ASSIGNED_TO_SYSTEMUSER', '18', '', '', '', '', '', '', 'import java.lang.reflect.Method;\nimport java.util.*;\n\nimport org.apache.commons.*;\n\nimport com.alepo.delegate.handler.DelegateContext;\nimport com.alepo.delegate.handler.DelegateHandlerThreadLocal;\nimport com.alepo.notification.processors.vo.DataItem;\nimport com.alepo.notification.processors.vo.TriggerRequest;\nimport com.alepo.notification.processors.vo.TriggerResponse;\nimport com.alepo.product.ase.NoSuchEscalationJobException;\nimport com.alepo.product.ase.common.utils.ConfUtil;\nimport com.alepo.product.ase.model.*;\nimport com.alepo.product.ase.service.*;\nimport com.alepo.utils.*;\nimport com.liferay.counter.service.CounterLocalServiceUtil;\nimport com.liferay.ibm.icu.util.Calendar;\nimport com.liferay.portal.PortalException;\nimport com.liferay.portal.SystemException;\nimport com.liferay.portal.kernel.*;\nimport com.liferay.portal.model.User;\nimport com.liferay.portal.security.auth.UserObjectThreadLocal;\nimport com.liferay.portal.service.UserLocalServiceUtil;\n\nList<String> eventList = new ArrayList<String>();\n        try\n        {\n            DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();\n            troubleTicket = TroubleTicketsLocalServiceUtil.getTroubleTickets(Long.parseLong(context.getStringValue(\"troubleTicketIndex\")));\n            String modifiedValues = context.getKeyparamMap().get(\"modifiedValues\").toString();\n            boolean notificationTTFlag = (modifiedValues.contains(\"ticketOwner\")\n                    && context.getOperationCode().equalsIgnoreCase(\"updateTroubleTicket\"));\n            logger.info(\" notificationTTFlag : \" + notificationTTFlag);\n            if (troubleTicket.getAssignedAffiliateIndex() > 0 && notificationTTFlag)\n            {\n                eventList.add(\"TT_ASSIGNED_TO_SYSTEMUSER_EMAIL\");\n                eventList.add(\"TT_ASSIGNED_TO_SYSTEMUSER_SMS\");\n                eventList.add(\"TT_ASSIGNED_TO_SYSTEMUSER_INAPP\");\n                Map<String, String> keyparamMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);\n                keyparamMap.put(\"TicketNo\", String.valueOf(troubleTicket.getTroubleTicketIndex()));\n                Affiliates aff = AffiliatesLocalServiceUtil.getAffiliates(troubleTicket.getAssignedAffiliateIndex());\n                keyparamMap.put(\"AffiliateName\", aff.getAffiliateName());\n                keyparamMap.put(\"AffiliateMobile\", aff.getPhone());\n                keyparamMap.put(\"AffiliateEmailId\", aff.getEmail());\n                if (troubleTicket.getTicketOwner() != null && Long.parseLong(troubleTicket.getTicketOwner()) > 0)\n                {\n                    User user = UserLocalServiceUtil.getUser(Long.parseLong(troubleTicket.getTicketOwner()));\n                    SystemUserExtended systemUserExtended = SystemUserExtendedLocalServiceUtil\n                            .getSystemUserExtended(Long.parseLong(troubleTicket.getTicketOwner()));\n                    keyparamMap.put(\"TicketOwner\", user.getScreenName());\n                    keyparamMap.put(\"SystemUserEmailId\", user.getEmailAddress());\n                    if (systemUserExtended.getMobile() > 0)\n                    {\n                        keyparamMap.put(\"SystemUserMobile\", String.valueOf(systemUserExtended.getMobile()));\n                    }\n                }\n                keyparamMap.put(\"Summary\", troubleTicket.getSynopsis());\n                keyparamMap.put(\"Description\", troubleTicket.getProblemDescription());\n                keyparamMap.put(\"Priority\", ConfUtil.getInstance().getKeyValue(\"TTpriority\", String.valueOf(troubleTicket.getPriority()), \"\"));\n                keyparamMap.put(\"Severity\", troubleTicket.getSeverity());\n                keyparamMap.put(\"Category\", troubleTicket.getCategory());\n                keyparamMap.put(\"SubCategory\", troubleTicket.getSubCategory());\n                keyparamMap.put(\"ExternalNotes\", troubleTicket.getExternalComments());\n                keyparamMap.put(\"InternalNotes\", troubleTicket.getInternalComments());\n                List<DataItem> dataItemsList = new ArrayList<DataItem>();\n                for (Map.Entry<String, String> entry : keyparamMap.entrySet())\n                {\n                    DataItem item = new DataItem();\n                    item.setKey(entry.getKey());\n                    item.setValue(String.valueOf(entry.getValue()));\n                    dataItemsList.add(item);\n                }\n                for (String eventName : eventList)\n                {\n                    logger.info(\"Triggering event : \" + eventName);\n                    //TriggerRequest request = new TriggerRequest();\n                    request.setEventName(eventName);\n                    request.setSync(true);\n                    request.setPriority(4);;\n                    request.setDataItems(dataItemsList.toArray(new DataItem[dataItemsList.size()]));;\n                    TriggerRequest[] requestArr = new TriggerRequest[1];\n                    requestArr[0] = request;\n                    TriggerResponse[] responseArray = NotificationServiceUtil.trigger(requestArr);\n                    if (responseArray != null)\n                    {\n                        logger.debug(\"Response array is: \" + Arrays.toString(responseArray));\n                        if (responseArray.length > 0)\n                        {\n                            if (responseArray[0].getStatusCode() == 102)\n                            {\n                                logger.debug(\"Event [\" + eventName + \"] successfully queued with following parametes [\" + keyparamMap + \"]\");\n                            }\n                            else\n                            {\n                                logger.error(\"Event [\" + eventName + \"] failed. Parametes passed [\" + keyparamMap + \"]\");\n                            }\n                        }\n                    }\n                }\n            }\n        }\n        catch (SystemException | PortalException e)\n        {\n            logger.debug(\"Error occured while sending mail\" + e.getMessage());\n            logger.debug(e);\n        }', '', '', '0', '', '0');
+		]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				delete from EVENT where EVENTNAME = 'TT_ASSIGNED_TO_SYSTEMUSER_EMAIL';
+				delete from EVENT where EVENTNAME = 'TT_ASSIGNED_TO_SYSTEMUSER_INAPP';
+				delete from EVENT where EVENTNAME = 'TT_ASSIGNED_TO_SYSTEMUSER_SMS';
+				delete from EVENT where EVENTNAME = 'TT_ASSIGNED_TO_SYSTEMUSER';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='Mukesh.Dadarwal' id='21Feb2023_13:10:00_tag'>
+		<tagDatabase tag='11.3.5_21Feb2023_13:10:00' />
+	</changeSet>
+	
+	
+	<changeSet author='mayur.jaware' id='22FEB2023_02:00:00'>
+		<comment> SER-10130 : Fetching ocs Provision target index  </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('fetchTargetIndex', "select PROVISIONINGTARGETINDEX from provisioningtargets where PROVISIONINGTARGETNAME='OCS'",'ALL','Get OCS Provisioning taget index');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM sqlquery WHERE QUERYID = "fetchTargetIndex";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='22FEB2023_02:00:00_tag'>
+		<tagDatabase tag='11.3.5_22FEB2023_02:00:00' />
+	</changeSet>
+
+	<changeSet author='pritish.thapa' id='22FEB2023_16:07:00'>
+		<comment> SER-10259: Adding all roles in Prepaid Plan gives error in v11.3.2 </comment>
+		<sql>
+			<![CDATA[
+					ALTER TABLE PLANS MODIFY COLUMN ALLOWEDROLES varchar(1024);
+				]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+					ALTER TABLE PLANS MODIFY COLUMN ALLOWEDROLES varchar(256);
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='pritish.thapa' id='22FEB2023_16:07:00_tag'>
+		<tagDatabase tag='11.3.5_22FEB2023_16:07:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='22FEB2023_19:00:00'>
+		<comment> SER-10430: As an operator, I want the service configuration to have Service display name</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE Services ADD COLUMN SERVICEDISPLAYNAME varchar(240);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE Services DROP COLUMN SERVICEDISPLAYNAME;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='22FEB2023_19:00:00_tag'>
+		<tagDatabase tag='11.3.5_22FEB2023_19:00:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='23FEB2023_11:48:00'>
+		<comment> SER-10431:As an operator, I want the service option configuration to have Service Option display name</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE serviceoptions ADD COLUMN SERVICEOPTIONDISPLAYNAME varchar(240);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE serviceoptions DROP COLUMN SERVICEOPTIONDISPLAYNAME;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='23FEB2023_11:48:00_tag'>
+		<tagDatabase tag='11.3.6_23FEB2023_11:48:00' />
+	</changeSet>
+	
+	<changeSet author='shubham.mahajan' id='23Feb2023_14:40:00'>
+		<comment>SER-10453 : The Delete button is not present in the Search/Column Preferences configuration</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) VALUES ('Products_WAR_productcatalog5231', 'Button_delete', 'button', 'delete', 0, 0);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM portletfieldstable WHERE PORTLETNAME = 'Products_WAR_productcatalog5231' AND CONTROLLKEY = 'delete';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='shubham.mahajan' id='23Feb2023_14:40:00_tag'>
+		<tagDatabase tag='11.3.6_23Feb2023_14:40:00' />
+	</changeSet>
+	
+	<changeSet author='shubham.mahajan' id='23Feb2023_14:50:00'>
+		<comment>SER-10452 : The Add button is present in a CRM page even when it has been hidden from the system user role</comment>
+		<sql>
+			<![CDATA[
+				UPDATE portletfieldstable SET CONTROLLNAME = 'oTableAutoRegAccounts-addbutton' WHERE PORTLETNAME = 'Products_WAR_productcatalog5231' AND CONTROLLKEY = 'add';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE portletfieldstable SET CONTROLLNAME = 'Button_add' WHERE PORTLETNAME = 'Products_WAR_productcatalog5231' AND CONTROLLKEY = 'add';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='shubham.mahajan' id='23Feb2023_14:50:00_tag'>
+		<tagDatabase tag='11.3.6_23Feb2023_14:50:00' />
+	</changeSet>
+
+	<changeSet author='pritish.thapa' id='26Feb2023_19:36:00'>
+		<comment>SER-10457 : As an operator  I shall be able to define what all offers to fetch from PC for item selection</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate,tags) VALUES ('itemOffers','','text',1,'PCTAGS','This configuration contains the tags of the PC offers those are going to be fetched while package listing.','',0,0,'');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE from systemconfigurations where CONFIGGROUP="PCTAGS" and CONFIGKEY="itemoffers";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='pritish.thapa' id='26Feb2023_19:36:00_tag'>
+		<tagDatabase tag='11.3.6.1_26Feb2023_19:36:00' />
+	</changeSet>
+	
+	<changeSet author='shubham.mahajan' id='08March2023_12:30:00'>
+		<comment>SER-10442 : Slow query when clicking on Update action in View purchased service from customer 360degree</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery SET SQLQUERY="SELECT [SELECT_CLAUSE] FROM servicesTransactions JOIN users ON  servicestransactions.UserIndex= users.UserIndex AND (servicestransactions.EndDate Is Null Or servicestransactions.EndDate >= @APPLICATION_DATE@) JOIN services ON servicestransactions.ServiceIndex = services.ServiceIndex JOIN serviceoptions ON (users.planIndex = servicestransactions.planIndex ) AND servicestransactions.ServiceIndex = serviceoptions.ServiceIndex AND servicestransactions.ServiceOptionIndex = serviceoptions.ServiceOptionIndex JOIN serviceParameters ON (serviceparameters.serviceIndex=services.serviceindex) and (serviceparameters.ServiceOptionIndex=serviceoptions.ServiceOptionIndex OR serviceparameters.ServiceOptionIndex=0) WHERE 1=1 and state<> 2 and state<>5 [WHERE_CLAUSE] ORDER BY serviceoptions.purchaseoption, serviceparameters.displayorder" where queryid='GETUSERSSERVICES';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE sqlquery SET SQLQUERY="SELECT [SELECT_CLAUSE] FROM servicesTransactions JOIN users ON  servicestransactions.UserIndex= users.UserIndex AND (servicestransactions.EndDate Is Null Or servicestransactions.EndDate >= @APPLICATION_DATE@) JOIN services ON servicestransactions.ServiceIndex = services.ServiceIndex JOIN serviceoptions ON (users.planIndex = servicestransactions.planIndex ) AND servicestransactions.ServiceIndex = serviceoptions.ServiceIndex AND servicestransactions.ServiceOptionIndex = serviceoptions.ServiceOptionIndex LEFT JOIN serviceParameters ON (serviceparameters.serviceIndex=services.serviceindex) and (serviceparameters.ServiceOptionIndex=serviceoptions.ServiceOptionIndex OR serviceparameters.ServiceOptionIndex=0) WHERE 1=1 and state<> 2 and state<>5 [WHERE_CLAUSE] ORDER BY serviceoptions.purchaseoption, serviceparameters.displayorder" where queryid='GETUSERSSERVICES';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='shubham.mahajan' id='08March2023_12:30:00_tag'>
+		<tagDatabase tag='11.3.6.1_08March2023_12:30:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='08March2023_14:30:00'>
+		<comment> SER-5821 : As a system admin  I want system should allow to map pre-configured replies to affiliates</comment>
+		<sql>
+			<![CDATA[
+				UPDATE portletfieldstable SET MANDATORY = '0', SYSTEMMANDATORY = '0' WHERE PORTLETNAME='ttstandardreply_WAR_troubleticket5231' AND CONTROLLNAME='TTReplyDept_userGroupIndex';
+				ALTER TABLE ttstandardreply ADD FORAFFILIATES smallint(6) NOT NULL DEFAULT '0' AFTER STATUS;
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE portletfieldstable SET MANDATORY = '1', SYSTEMMANDATORY = '1' WHERE PORTLETNAME='ttstandardreply_WAR_troubleticket5231' AND CONTROLLNAME='TTReplyDept_userGroupIndex';
+				ALTER TABLE ttstandardreply DROP COLUMN FORAFFILIATES;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='08March2023_14:30:00_tag'>
+		<tagDatabase tag='11.3.6.1_08March2023_14:30:00' />
+	</changeSet>
+	
+	<changeSet author='kapish.tikkiwal' id='09March2023_22:10:00'>
+		<comment> SER-10402 : As an operator, I want the ERefill success and fail notifications to include 'offer description' dynamic value</comment>
+		<sql>
+			<![CDATA[
+				UPDATE event SET CONTENTS = '<p>Hi [firstName] [lastName], Your [benefitType] purchase having [benefitDescription] failed! Please try again later. Thank you for connecting with our network.</p>' where EVENTNAME = 'EREFILL_FAILURE_NOTIFICATION_EMAIL';
+				UPDATE event SET CONTENTS = '<p>Hi [firstName] [lastName], Your [benefitType] purchase having [benefitDescription] failed! Please try again later. Thank you for connecting with our network.</p>' where EVENTNAME = 'EREFILL_FAILURE_NOTIFICATION_INAPP';
+				UPDATE event SET CONTENTS = 'Hi [firstName] [lastName], Your [benefitType] purchase having [benefitDescription] failed! Please try again later. Thank you for connecting with our network.' where EVENTNAME = 'EREFILL_FAILURE_NOTIFICATION_PUSH';
+				UPDATE event SET CONTENTS = 'Hi [firstName] [lastName], Your [benefitType] purchase having [benefitDescription] failed! Please try again later. Thank you for connecting with our network.' where EVENTNAME = 'EREFILL_FAILURE_NOTIFICATION_SMS';
+				UPDATE event SET CONTENTS = '<p>Hi [firstName] [lastName], Your [benefitName] [benefitType] purchase was successful. The offer gives you [benefitDescription]. Your offer will expire in [expiryDate]. Thank you for connecting with our network.</p>' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_EMAIL';
+				UPDATE event SET CONTENTS = '<p>Hi [firstName] [lastName], Your [benefitName] [benefitType] purchase was successful. The offer gives you [benefitDescription]. Your offer will expire in [expiryDate]. Thank you for connecting with our network.</p>' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_INAPP';
+				UPDATE event SET CONTENTS = 'Hi [firstName] [lastName], Your [benefitName] [benefitType] purchase was successful. The offer gives you [benefitDescription]. Your offer will expire in [expiryDate]. Thank you for connecting with our network.' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_PUSH';
+				UPDATE event SET CONTENTS = 'Hi [firstName] [lastName], Your [benefitName] [benefitType] purchase was successful. The offer gives you [benefitDescription]. Your offer will expire in [expiryDate]. Thank you for connecting with our network.' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_SMS';
+				UPDATE systemconfigurations SET CONFIGVALUE = 'firstName,lastName,benefitName,benefitType,benefitDescription,expiryDate,email,mobile,ffmContext,offerValidity,benefitCost,subscriberId,benefitData' WHERE (CONFIGKEY = 'erefillNotificationParams') and (CONFIGGROUP = 'PipelineConfig');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE event SET CONTENTS = '<p><em data-renderer-mark=\"true\">Hi [customerFirstname] [customerLastname],&nbsp;</em></p>\n<p data-renderer-start-pos=\"2970\"><em data-renderer-mark=\"true\">Your [benefitType]<em data-renderer-mark=\"true\">&nbsp;purchase failed! Please try again later.</em></em></p>\n<p data-renderer-start-pos=\"2970\"><em data-renderer-mark=\"true\">Thank you for connecting with our network.</em></p>' where EVENTNAME = 'EREFILL_FAILURE_NOTIFICATION_EMAIL';
+				UPDATE event SET CONTENTS = '<p><em data-renderer-mark=\"true\">Hi [customerFirstname] [customerLastname],&nbsp;</em></p>\n<p data-renderer-start-pos=\"2970\"><em data-renderer-mark=\"true\">Your [benefitType]<em data-renderer-mark=\"true\">&nbsp;purchase failed! Please try again later.</em></em></p>\n<p data-renderer-start-pos=\"2970\"><em data-renderer-mark=\"true\">Thank you for connecting with our network.</em></p>' where EVENTNAME = 'EREFILL_FAILURE_NOTIFICATION_INAPP';
+				UPDATE event SET CONTENTS = 'Hi [customerFirstname] [customerLastname], \n\nYour [benefitType] purchase failed! Please try again later.\n\nThank you for connecting with our network.' where EVENTNAME = 'EREFILL_FAILURE_NOTIFICATION_PUSH';
+				UPDATE event SET CONTENTS = 'Hi [customerFirstname] [customerLastname], \n\nYour [benefitType] purchase failed! Please try again later.\n\nThank you for connecting with our network.' where EVENTNAME = 'EREFILL_FAILURE_NOTIFICATION_SMS';
+				UPDATE event SET CONTENTS = '<p>Hi [customerFirstname] [customerLastname], Your [benefitName] [benefitType] purchase was successful. Your offer will expire in [expiryDate]. Thank you for connecting with our network.</p>' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_EMAIL';
+				UPDATE event SET CONTENTS = '<p><em data-renderer-mark=\"true\">Hi [customerFirstname] [customerLastname],&nbsp;</em></p>\n<p data-renderer-start-pos=\"2970\"><em data-renderer-mark=\"true\">Your [benefitName] [benefitType] purchase was successful. Your offer will expire on [expiryDate].</em></p>\n<p data-renderer-start-pos=\"2970\"><em data-renderer-mark=\"true\">Thank you for connecting with our network.</em></p>' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_INAPP';
+				UPDATE event SET CONTENTS = 'Hi [customer firstname] [customer lastname], \n\nYour [benefitName] [benefitType] purchase was successful. Your offer will expire on [expiryDate].\n\nThank you for connecting with our network.' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_PUSH';
+				UPDATE event SET CONTENTS = 'Hi [customerFirstname] [customerLastname], \n\nYour [benefitName] [benefitType] purchase was successful. Your offer will expire in [expiryDate].\n\nThank you for connecting with our network.' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_SMS';
+				UPDATE systemconfigurations SET CONFIGVALUE = 'customerFirstname,customerLastname,benefitName,benefitType,expiryDate,subscriberEmail,subscriberMobile,ffmContext,offerValidity,benefitCost,subscriberId,benefitData' WHERE (CONFIGKEY = 'erefillNotificationParams') and (CONFIGGROUP = 'PipelineConfig');
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='kapish.tikkiwal' id='09March2023_22:10:00_tag'>
+		<tagDatabase tag='11.3.6.1_09March2023_22:10:00' />
+	</changeSet>
+	
+	<changeSet author='mukesh.dadarwal' id='14March2023_01:15:00'>
+		<comment> SER-10468:As an operator, I want the CRM to expose an API that will search the user in a hierarchy </comment>
+		<sql>
+			<![CDATA[
+					INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('maxResultSize', '1000', 'text', '1', 'Misc', 'This configuration is used to set the maximum result size that can be searched in a user hierarchy', '', '0', '0');
+					INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('GETUSERIDS', "select users.USERID from users users left join userdetails userdetails on userdetails.USERINDEX=users.USERINDEX where 1=1 WHERE_CLAUSE",'ALL','Get subscriber Ids');
+				]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+					DELETE FROM systemconfigurations WHERE CONFIGKEY = 'maxResultSize' and CONFIGGROUP = 'Misc';
+					DELETE FROM sqlquery WHERE QUERYID = "GETUSERIDS";
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mukesh.dadarwal' id='14March2023_01:15:00_tag'>
+		<tagDatabase tag='11.3.6.1_14March2023_01:15:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='23March2023_13:00:00'>
+		<comment> SER-10425 : As an operator I shall be able to search for any customer account in the customer hierarchy based on ID and name</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO customerviewtabs (TABINDEX, TABNAME, PORTLETID, CMD) VALUES (15,'VIEW_USER_HIERARCHY','customerview_WAR_subscribermanagement5231','viewUserHierarchy');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM customerviewtabs WHERE TABNAME='VIEW_USER_HIERARCHY' and PORTLETID='customerview_WAR_subscribermanagement5231';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='23March2023_13:00:00_tag'>
+		<tagDatabase tag='11.3.6.1_23March2023_13:00:00' />
+	</changeSet>
+	
+	<changeSet author='shubham.mahajan' id='25March2023_23:30:00'>
+		<comment>SER-4818 : As a billing operations manager I want that system should have capability to perform bulk credit/debit adjustments for subscriber</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('adjustBalance', 'Adjust Balance', 'Text', '1', 'ImportOperations', 'This configuration is used to display list of operations which are supported in batch execution. The key is the operation name and value is the description of the operation. The values are displayed in "Operation Name" drop down while performing an Import operation.', '', '0', '0');
+				
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('adjustBalance', '@subscriberId@|@transactionType@|@amount@|@glcode@|@description@
+John|Credit|200|Credit|Crediting Amount
+Emma|Debit|75|Debit|Debiting Amount', 'Text', '1', 'ImportTemplates', 'This configuration shows sample template to adjust amount.', '', '0', '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'adjustBalance' and CONFIGGROUP = 'ImportOperations';
+				
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'adjustBalance' and CONFIGGROUP = 'ImportTemplates';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='shubham.mahajan' id='25March2023_23:30:00_tag'>
+		<tagDatabase tag='11.3.6.1_25March2023_23:30:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='26March2023_12:00:00'>
+		<comment> SER-10377: Changed the template for the update service import</comment>
+		<sql>
+			<![CDATA[
+				update systemconfigurations set CONFIGVALUE="@subscriberId@|@SERVICENAME_identifier@|@service_SERVICENAME@|@SERVICENAME_Parameters@\nSUBSCRIBERID|SERVICETRANSACTIONINDEX|SERVICEOPTIONNAME|PRAMETERNAME=VALUETOUDPATE" where CONFIGKEY="updateSubscriberService" and CONFIGGROUP="ImportTemplates";
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				update systemconfigurations set CONFIGVALUE="@subscriberId@|@service_SERVICENAME@|@SERVICENAME_Parameters@\nSUBSCRIBERID|SERVICEOPTIONNAME|PRAMETERNAME=VALUETOUDPATE" where CONFIGKEY="updateSubscriberService" and CONFIGGROUP="ImportTemplates";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='26March2023_12:00:00_tag'>
+		<tagDatabase tag='11.3.6.1_26March2023_12:00:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='31March2023_17:00:00'>
+		<comment> SER-10547 : As an operator I want to remove the block service option against the alacarte service</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE serviceoptions ADD BLOCKALLOWED smallint(6) NOT NULL DEFAULT '1' AFTER CANCELALLOWEDAFTERDAYS;
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('alacarteServiceTag','Alacarte','text',1,'Misc','Service Tag to be used for the Alacarte Services','',0,'0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE serviceoptions DROP COLUMN BLOCKALLOWED;
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'alacarteServiceTag' and CONFIGGROUP = 'Misc';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='31March2023_17:00:00_tag'>
+		<tagDatabase tag='11.3.6.1_31March2023_17:00:00' />
+	</changeSet>
+	
+	<changeSet author='Mukesh.dadarwal' id='03April2023_17:00:00'>
+		<comment> SER-5778:As a product owner I want that system should trigger notifications email sms in-app when ticket is assigned to affiliate system user </comment>
+		<sql>
+			<![CDATA[
+				UPDATE `event` SET `BEFORESC` = 'import java.lang.reflect.Method;\nimport java.util.*;\n\nimport org.apache.commons.*;\n\nimport com.alepo.delegate.handler.DelegateContext;\nimport com.alepo.delegate.handler.DelegateHandlerThreadLocal;\nimport com.alepo.notification.processors.vo.DataItem;\nimport com.alepo.notification.processors.vo.TriggerRequest;\nimport com.alepo.notification.processors.vo.TriggerResponse;\nimport com.alepo.product.ase.NoSuchEscalationJobException;\nimport com.alepo.product.ase.common.utils.ConfUtil;\nimport com.alepo.product.ase.model.*;\nimport com.alepo.product.ase.service.*;\nimport com.alepo.utils.*;\nimport com.liferay.counter.service.CounterLocalServiceUtil;\nimport com.liferay.ibm.icu.util.Calendar;\nimport com.liferay.portal.PortalException;\nimport com.liferay.portal.SystemException;\nimport com.liferay.portal.kernel.*;\nimport com.liferay.portal.model.User;\nimport com.liferay.portal.security.auth.UserObjectThreadLocal;\nimport com.liferay.portal.service.UserLocalServiceUtil;\n\nList<String> eventList = new ArrayList<String>();\n        try\n        {\n            DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();\n            troubleTicket = TroubleTicketsLocalServiceUtil.getTroubleTickets(Long.parseLong(context.getStringValue(\"troubleTicketIndex\")));\n            String modifiedValues = context.getKeyparamMap().get(\"modifiedValues\").toString();\n            boolean notificationTTFlag = (modifiedValues.contains(\"ticketOwner\")\n                    && context.getOperationCode().equalsIgnoreCase(\"updateTroubleTicket\"))  || context.getOperationCode().equalsIgnoreCase(\"addTroubleTicket\") ;\n            logger.info(\" notificationTTFlag : \" + notificationTTFlag);\n            if (troubleTicket.getAssignedAffiliateIndex() > 0 && notificationTTFlag)\n            {\n               if(context.getOperationCode().equalsIgnoreCase(\"updateTroubleTicket\")){\n                	eventList.add(\"TT_ASSIGNED_TO_SYSTEMUSER_EMAIL\");\n                }\n                eventList.add(\"TT_ASSIGNED_TO_SYSTEMUSER_SMS\");\n                eventList.add(\"TT_ASSIGNED_TO_SYSTEMUSER_INAPP\");\n                Map<String, String> keyparamMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);\n                keyparamMap.put(\"TicketNo\", String.valueOf(troubleTicket.getTroubleTicketIndex()));\n                Affiliates aff = AffiliatesLocalServiceUtil.getAffiliates(troubleTicket.getAssignedAffiliateIndex());\n                keyparamMap.put(\"AffiliateName\", aff.getAffiliateName());\n                keyparamMap.put(\"AffiliateMobile\", aff.getPhone());\n                keyparamMap.put(\"AffiliateEmailId\", aff.getEmail());\n                if (troubleTicket.getTicketOwner() != null && Long.parseLong(troubleTicket.getTicketOwner()) > 0)\n                {\n                    User user = UserLocalServiceUtil.getUser(Long.parseLong(troubleTicket.getTicketOwner()));\n                    SystemUserExtended systemUserExtended = SystemUserExtendedLocalServiceUtil\n                            .getSystemUserExtended(Long.parseLong(troubleTicket.getTicketOwner()));\n                    keyparamMap.put(\"TicketOwner\", user.getScreenName());\n                    keyparamMap.put(\"SystemUserEmailId\", user.getEmailAddress());\n                    if (systemUserExtended.getMobile() > 0)\n                    {\n                        keyparamMap.put(\"SystemUserMobile\", String.valueOf(systemUserExtended.getMobile()));\n                    }\n                }\n              	keyparamMap.put(\"operationType\", context.getOperationCode().equalsIgnoreCase(\"addTroubleTicket\")?\"created\":\"updated\");\n                keyparamMap.put(\"Summary\", troubleTicket.getSynopsis());\n                keyparamMap.put(\"Description\", troubleTicket.getProblemDescription());\n                keyparamMap.put(\"Priority\", ConfUtil.getInstance().getKeyValue(\"TTpriority\", String.valueOf(troubleTicket.getPriority()), \"\"));\n                keyparamMap.put(\"Severity\", troubleTicket.getSeverity());\n                keyparamMap.put(\"Category\", troubleTicket.getCategory());\n                keyparamMap.put(\"SubCategory\", troubleTicket.getSubCategory());\n                List<DataItem> dataItemsList = new ArrayList<DataItem>();\n                for (Map.Entry<String, String> entry : keyparamMap.entrySet())\n                {\n                    DataItem item = new DataItem();\n                    item.setKey(entry.getKey());\n                    item.setValue(String.valueOf(entry.getValue()));\n                    dataItemsList.add(item);\n                }\n                for (String eventName : eventList)\n                {\n                    logger.info(\"Triggering event : \" + eventName);\n                    //TriggerRequest request = new TriggerRequest();\n                    request.setEventName(eventName);\n                    request.setSync(true);\n                    request.setPriority(4);;\n                    request.setDataItems(dataItemsList.toArray(new DataItem[dataItemsList.size()]));;\n                    TriggerRequest[] requestArr = new TriggerRequest[1];\n                    requestArr[0] = request;\n                    TriggerResponse[] responseArray = NotificationServiceUtil.trigger(requestArr);\n                    if (responseArray != null)\n                    {\n                        logger.debug(\"Response array is: \" + Arrays.toString(responseArray));\n                        if (responseArray.length > 0)\n                        {\n                            if (responseArray[0].getStatusCode() == 102)\n                            {\n                                logger.debug(\"Event [\" + eventName + \"] successfully queued with following parametes [\" + keyparamMap + \"]\");\n                            }\n                            else\n                            {\n                                logger.error(\"Event [\" + eventName + \"] failed. Parametes passed [\" + keyparamMap + \"]\");\n                            }\n                        }\n                    }\n                }\n            }\n        }\n        catch (SystemException | PortalException e)\n        {\n            logger.debug(\"Error occured while sending mail\" + e.getMessage());\n            logger.debug(e);\n        }\n' WHERE (`EVENTNAME` = 'TT_ASSIGNED_TO_SYSTEMUSER');
+				UPDATE `event` SET `SUBJECT` = 'Ticket # [TicketNo]  updated - [Summary]', `CONTENTS` = '<p>Ticket No. : [TicketNo]</p>\n<p>Affiliate Name : [AffiliateName]</p>\n<p>Ticket Owner: [TicketOwner]</p>\n<p>Summary : [Summary]</p>\n<p>Description :[Description]</p>\n<p>Priority : [Priority]</p>\n<p>Severity : [Severity]</p>\n<p>Category : [Category]</p>\n<p>Sub Category : [SubCategory]</p>' WHERE (`EVENTNAME` = 'TT_ASSIGNED_TO_SYSTEMUSER_EMAIL');
+				UPDATE `event` SET `CONTENTS` = 'Ticket #[TicketNo] has been assigned to you. \n\nSummary: [Summary]\n\nPriority: [Priority]\n\nSeverity: [Severity]' WHERE (`EVENTNAME` = 'TT_ASSIGNED_TO_SYSTEMUSER_SMS');
+				UPDATE `event` SET `SUBJECT` = 'Ticket #[TROUBLETICKETS.TROUBLETICKETINDEX] Created: - [TROUBLETICKETS.SYNOPSIS]', `CONTENTS` = '<p>Ticket No. [TROUBLETICKETS.TROUBLETICKETINDEX] created.</p>\n<p>&nbsp;Following are the Ticket Details:</p>\n<p>[RaisedFor]</p>\n<p>Ticket Owner: [AGENT.SCREENNAME]</p>\n<p>Status: [Status]</p>\n<p>Priority: [TROUBLETICKETS.PRIORITY]</p>\n<p>Severity: [TROUBLETICKETS.SEVERITY]</p>\n<p>Category: [TROUBLETICKETS.CATEGORY]</p>\n<p>Sub Category: [TROUBLETICKETS.SUBCATEGORY]</p>\n<p>Description: [TROUBLETICKETS.PROBLEMDESCRIPTION]</p>\n<p>Resolution: [TROUBLETICKETS.RESOULTIONDESCRIPTION]</p>', `BEFORESC` = 'import org.apache.commons.lang.StringUtils;	\nimport com.alepo.notification.processors.vo.*;\nimport com.alepo.product.ase.service.*;\nimport com.alepo.product.ase.model.*;\nimport java.util.*;\nimport com.liferay.portal.security.auth.UserObjectThreadLocal;\nimport com.liferay.portal.model.*;\nimport com.liferay.portal.service.*;\nimport com.liferay.portal.PortalException;\nimport com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;\n\nresultMap.put(\"departmentEmail\",\"defaultDept@alepo.com\"); \nresultMap.put(\"AffiliateEmail\",\"default@alepo.com\"); \nif(StringUtils.isNotBlank(resultMap.get(\"assignedAffiliateIndex\")) && AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(resultMap.get(\"assignedAffiliateIndex\"))) !=null \n      && AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(resultMap.get(\"assignedAffiliateIndex\"))).getEmail() != null)\n    {\n 	resultMap.put(\"AffiliateEmail\",AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(resultMap.get(\"assignedAffiliateIndex\"))).getEmail());  \n}\nif (resultMap.containsKey(\"TROUBLETICKETINDEX\"))\n{\n  	TroubleTickets troubleTicket = TroubleTicketsLocalServiceUtil.getTroubleTickets(Long.parseLong(resultMap.get(\"troubleTicketIndex\")));\n	if (troubleTicket.getRaisedFor().equals(\"Customer\") && troubleTicket.getSubscriberIndex() > 0)\n                {\n                    try\n                    {\n                        Subscriber s = SubscriberLocalServiceUtil.getSubscriber(troubleTicket.getSubscriberIndex());\n                        if (s != null)\n                        {\n                            resultMap.put(\"RaisedFor\", \"Customer Id : \" + s.getSubscriberId());\n                        }\n                    }\n                    catch (PortalException e)\n                    {\n                        logger.info(\" no user exists with the user Index : \" + troubleTicket.getSubscriberIndex());\n                    }\n                }\n       else if (troubleTicket.getRaisedFor().equals(\"Affiliate\") && troubleTicket.getAffiliateIndex() > 0)\n                {\n                    try\n                    {\n                        Affiliates aff = AffiliatesLocalServiceUtil.getAffiliates(troubleTicket.getAffiliateIndex());\n                        if (aff != null)\n                        {\n                            resultMap.put(\"RaisedFor\", \"Affilate : \" + aff.getAffiliateName());\n                        }\n                    }\n                    catch (PortalException e)\n                    {\n                        logger.info(\" no Affiliate exists with the Affilate Index : \" + troubleTicket.getAffiliateIndex());\n                    }\n                }\n	resultMap.put(\"Status\", SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue(\"admin\", \"TTStatus\",String.valueOf(troubleTicket.getStatus())));\n  	if (StringUtils.isNotBlank(troubleTicket.getTicketOwner()) && !(\"0\".equals(troubleTicket.getTicketOwner())))\n  	{\n      	logger.info(\"--------------------------TicketOwner Found\");\n    	resultMap.put(\"agentIndex\", troubleTicket.getTicketOwner());\n  	}\n  	else\n  	{\n      	logger.info(\"--------------------------TicketOwner not sound, we set agent index as logged in user\");\n    	resultMap.put(\"agentIndex\", UserObjectThreadLocal.getObject().getUser().getUserId() + \"\");\n    	logger.debug(UserObjectThreadLocal.getObject().getUser().getEmailAddress());\n  	}\n  	if(troubleTicket.getUserGroupIndex() != null && troubleTicket.getUserGroupIndex() != 0 && UserGroupExtendedLocalServiceUtil.getUserGroupExtended(troubleTicket.getUserGroupIndex()) !=null \n      && UserGroupExtendedLocalServiceUtil.getUserGroupExtended(troubleTicket.getUserGroupIndex()).getEmail() != null)\n    {\n  	resultMap.put(\"departmentEmail\", UserGroupExtendedLocalServiceUtil.getUserGroupExtended(troubleTicket.getUserGroupIndex()).getEmail());\n    }\n}' WHERE (`EVENTNAME` = 'TROUBLE_TICKET_CREATE_MAIL');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE `event` SET `BEFORESC` = 'import java.lang.reflect.Method;\nimport java.util.*;\n\nimport org.apache.commons.*;\n\nimport com.alepo.delegate.handler.DelegateContext;\nimport com.alepo.delegate.handler.DelegateHandlerThreadLocal;\nimport com.alepo.notification.processors.vo.DataItem;\nimport com.alepo.notification.processors.vo.TriggerRequest;\nimport com.alepo.notification.processors.vo.TriggerResponse;\nimport com.alepo.product.ase.NoSuchEscalationJobException;\nimport com.alepo.product.ase.common.utils.ConfUtil;\nimport com.alepo.product.ase.model.*;\nimport com.alepo.product.ase.service.*;\nimport com.alepo.utils.*;\nimport com.liferay.counter.service.CounterLocalServiceUtil;\nimport com.liferay.ibm.icu.util.Calendar;\nimport com.liferay.portal.PortalException;\nimport com.liferay.portal.SystemException;\nimport com.liferay.portal.kernel.*;\nimport com.liferay.portal.model.User;\nimport com.liferay.portal.security.auth.UserObjectThreadLocal;\nimport com.liferay.portal.service.UserLocalServiceUtil;\n\nList<String> eventList = new ArrayList<String>();\n        try\n        {\n            DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();\n            troubleTicket = TroubleTicketsLocalServiceUtil.getTroubleTickets(Long.parseLong(context.getStringValue(\"troubleTicketIndex\")));\n            String modifiedValues = context.getKeyparamMap().get(\"modifiedValues\").toString();\n            boolean notificationTTFlag = (modifiedValues.contains(\"ticketOwner\")\n                    && context.getOperationCode().equalsIgnoreCase(\"updateTroubleTicket\"));\n            logger.info(\" notificationTTFlag : \" + notificationTTFlag);\n            if (troubleTicket.getAssignedAffiliateIndex() > 0 && notificationTTFlag)\n            {\n                eventList.add(\"TT_ASSIGNED_TO_SYSTEMUSER_EMAIL\");\n                eventList.add(\"TT_ASSIGNED_TO_SYSTEMUSER_SMS\");\n                eventList.add(\"TT_ASSIGNED_TO_SYSTEMUSER_INAPP\");\n                Map<String, String> keyparamMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);\n                keyparamMap.put(\"TicketNo\", String.valueOf(troubleTicket.getTroubleTicketIndex()));\n                Affiliates aff = AffiliatesLocalServiceUtil.getAffiliates(troubleTicket.getAssignedAffiliateIndex());\n                keyparamMap.put(\"AffiliateName\", aff.getAffiliateName());\n                keyparamMap.put(\"AffiliateMobile\", aff.getPhone());\n                keyparamMap.put(\"AffiliateEmailId\", aff.getEmail());\n                if (troubleTicket.getTicketOwner() != null && Long.parseLong(troubleTicket.getTicketOwner()) > 0)\n                {\n                    User user = UserLocalServiceUtil.getUser(Long.parseLong(troubleTicket.getTicketOwner()));\n                    SystemUserExtended systemUserExtended = SystemUserExtendedLocalServiceUtil\n                            .getSystemUserExtended(Long.parseLong(troubleTicket.getTicketOwner()));\n                    keyparamMap.put(\"TicketOwner\", user.getScreenName());\n                    keyparamMap.put(\"SystemUserEmailId\", user.getEmailAddress());\n                    if (systemUserExtended.getMobile() > 0)\n                    {\n                        keyparamMap.put(\"SystemUserMobile\", String.valueOf(systemUserExtended.getMobile()));\n                    }\n                }\n                keyparamMap.put(\"Summary\", troubleTicket.getSynopsis());\n                keyparamMap.put(\"Description\", troubleTicket.getProblemDescription());\n                keyparamMap.put(\"Priority\", ConfUtil.getInstance().getKeyValue(\"TTpriority\", String.valueOf(troubleTicket.getPriority()), \"\"));\n                keyparamMap.put(\"Severity\", troubleTicket.getSeverity());\n                keyparamMap.put(\"Category\", troubleTicket.getCategory());\n                keyparamMap.put(\"SubCategory\", troubleTicket.getSubCategory());\n                keyparamMap.put(\"ExternalNotes\", troubleTicket.getExternalComments());\n                keyparamMap.put(\"InternalNotes\", troubleTicket.getInternalComments());\n                List<DataItem> dataItemsList = new ArrayList<DataItem>();\n                for (Map.Entry<String, String> entry : keyparamMap.entrySet())\n                {\n                    DataItem item = new DataItem();\n                    item.setKey(entry.getKey());\n                    item.setValue(String.valueOf(entry.getValue()));\n                    dataItemsList.add(item);\n                }\n                for (String eventName : eventList)\n                {\n                    logger.info(\"Triggering event : \" + eventName);\n                    //TriggerRequest request = new TriggerRequest();\n                    request.setEventName(eventName);\n                    request.setSync(true);\n                    request.setPriority(4);;\n                    request.setDataItems(dataItemsList.toArray(new DataItem[dataItemsList.size()]));;\n                    TriggerRequest[] requestArr = new TriggerRequest[1];\n                    requestArr[0] = request;\n                    TriggerResponse[] responseArray = NotificationServiceUtil.trigger(requestArr);\n                    if (responseArray != null)\n                    {\n                        logger.debug(\"Response array is: \" + Arrays.toString(responseArray));\n                        if (responseArray.length > 0)\n                        {\n                            if (responseArray[0].getStatusCode() == 102)\n                            {\n                                logger.debug(\"Event [\" + eventName + \"] successfully queued with following parametes [\" + keyparamMap + \"]\");\n                            }\n                            else\n                            {\n                                logger.error(\"Event [\" + eventName + \"] failed. Parametes passed [\" + keyparamMap + \"]\");\n                            }\n                        }\n                    }\n                }\n            }\n        }\n        catch (SystemException | PortalException e)\n        {\n            logger.debug(\"Error occured while sending mail\" + e.getMessage());\n            logger.debug(e);\n        }' WHERE (`EVENTNAME` = 'TT_ASSIGNED_TO_SYSTEMUSER');
+				UPDATE `event` SET `SUBJECT` = 'Ticket # [TicketNo] created - [Summary]', `CONTENTS` = '<p><strong>Ticket No.</strong> : [TicketNo]</p>\n<p><strong>Affiliate Name</strong> : [AffiliateName]</p>\n<p><strong>Ticket Owner:</strong> [TicketOwner]</p>\n<p><strong>Summary:&nbsp;</strong>[Summary]</p>\n<p><strong>Description: </strong>[Description]</p>\n<p><strong>Priority</strong>: [Priority]</p>\n<p><strong>Severity</strong>: [Severity]</p>\n<p><strong>Category</strong>: [Category]</p>\n<p><strong>Sub Category</strong>: [SubCategory]</p>\n<p><strong>External Notes :</strong> [ExternalNotes]</p>\n<p><strong>Internal Notes : </strong>[InternalNotes]</p>' WHERE (`EVENTNAME` = 'TT_ASSIGNED_TO_SYSTEMUSER_EMAIL');
+				UPDATE `event` SET `CONTENTS` = 'Ticket No. : [TicketNo]\n\nAffiliate Name : [AffiliateName]\n\nTicket Owner: [TicketOwner]\n\nSummary: [Summary]\n\nDescription: [Description]\n\nPriority: [Priority]\n\nSeverity: [Severity]\n\nCategory: [Category]\n\nSub Category: [SubCategory]\n\nExternal Notes : [ExternalNotes]\n\nInternal Notes : [InternalNotes]' WHERE (`EVENTNAME` = 'TT_ASSIGNED_TO_SYSTEMUSER_SMS');
+				UPDATE `event` SET `SUBJECT` = 'Ticket Created: - [TROUBLETICKETS.SYNOPSIS] - [TROUBLETICKETS.TICKETSTATUS]', `CONTENTS` = '<p>Ticket No. [TROUBLETICKETS.TROUBLETICKETINDEX] created.</p>\n<p>&nbsp;Following are the Ticket Details:</p>\n<p>Customer ID: [Subscriber.subscriberId]</p>\n<p>Ticket Owner: [AGENT.SCREENNAME]</p>\n<p>Priority: [TROUBLETICKETS.PRIORITY]</p>\n<p>Severity: [TROUBLETICKETS.SEVERITY]</p>\n<p>Category: [TROUBLETICKETS.CATEGORY]</p>\n<p>Sub Category: [TROUBLETICKETS.SUBCATEGORY]</p>\n<p>Description: [TROUBLETICKETS.PROBLEMDESCRIPTION]</p>\n<p>Resolution: [TROUBLETICKETS.RESOULTIONDESCRIPTION]</p>', `BEFORESC` = 'import org.apache.commons.lang.StringUtils;	\nimport com.alepo.notification.processors.vo.*;\nimport com.alepo.product.ase.service.*;\nimport com.alepo.product.ase.model.*;\nimport java.util.*;\nimport com.liferay.portal.security.auth.UserObjectThreadLocal;\nimport com.liferay.portal.model.*;\nimport com.liferay.portal.service.*;\n\nresultMap.put(\"departmentEmail\",\"defaultDept@alepo.com\"); \nresultMap.put(\"AffiliateEmail\",\"default@alepo.com\"); \nif(StringUtils.isNotBlank(resultMap.get(\"assignedAffiliateIndex\")) && AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(resultMap.get(\"assignedAffiliateIndex\"))) !=null \n      && AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(resultMap.get(\"assignedAffiliateIndex\"))).getEmail() != null)\n    {\n 	resultMap.put(\"AffiliateEmail\",AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(resultMap.get(\"assignedAffiliateIndex\"))).getEmail());  \n}\nif (resultMap.containsKey(\"TROUBLETICKETINDEX\"))\n{\n  	TroubleTickets troubleTicket = TroubleTicketsLocalServiceUtil.getTroubleTickets(Long.parseLong(resultMap.get(\"troubleTicketIndex\")));\n  	resultMap.put(\"subscriberIndex\", String.valueOf(troubleTicket.getSubscriberIndex()));\n  	if (StringUtils.isNotBlank(troubleTicket.getTicketOwner()) && !(\"0\".equals(troubleTicket.getTicketOwner())))\n  	{\n      	logger.info(\"--------------------------TicketOwner Found\");\n    	resultMap.put(\"agentIndex\", troubleTicket.getTicketOwner());\n  	}\n  	else\n  	{\n      	logger.info(\"--------------------------TicketOwner not sound, we set agent index as logged in user\");\n    	resultMap.put(\"agentIndex\", UserObjectThreadLocal.getObject().getUser().getUserId() + \"\");\n    	logger.debug(UserObjectThreadLocal.getObject().getUser().getEmailAddress());\n  	}\n  	if(troubleTicket.getUserGroupIndex() != null && troubleTicket.getUserGroupIndex() != 0 && UserGroupExtendedLocalServiceUtil.getUserGroupExtended(troubleTicket.getUserGroupIndex()) !=null \n      && UserGroupExtendedLocalServiceUtil.getUserGroupExtended(troubleTicket.getUserGroupIndex()).getEmail() != null)\n    {\n  	resultMap.put(\"departmentEmail\", UserGroupExtendedLocalServiceUtil.getUserGroupExtended(troubleTicket.getUserGroupIndex()).getEmail());\n    }\n}' WHERE (`EVENTNAME` = 'TROUBLE_TICKET_CREATE_MAIL');
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='Mukesh.dadarwal' id='03April2023_17:00:00_tag'>
+		<tagDatabase tag='11.3.6.1_03April2023_17:00:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='07April2023_14:30:00'>
+		<comment> SER-10545 : As a admin user I want to view the channels as per its categories on the channel selection pop-up</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('PCItemCategoriesTabs','Movies,Entertainment,Sports,Knowledge,News','text',1,'PCTAGS','It will have comma-separated multiple values which will decide the name and number of tabs (categories) to be displayed while selecting the channels.','',0,'0');	
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'PCItemCategoriesTabs' and CONFIGGROUP = 'PCTAGS';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='07April2023_14:30:00_tag'>
+		<tagDatabase tag='11.3.6.1_07April2023_14:30:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='12April2023_15:30:00'>
+		<comment> SER-10623 : Import Content Rates Incorrect Template and Unable to import unless provided all three rates</comment>
+		<sql>
+			<![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = '@contentlabel@|@category@|@description@|@rate@|@rate2@|@rate3@\nRingtone123|VAS1|test desc|3|2|1' WHERE CONFIGKEY = 'addContentRate' and CONFIGGROUP = 'ImportTemplates';	
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = 'contentlabel|category|description|rate\nRingtone123|VAS1|test desc|3' WHERE CONFIGKEY = 'addContentRate' and CONFIGGROUP = 'ImportTemplates';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='12April2023_15:30:00_tag'>
+		<tagDatabase tag='11.3.6.1_12April2023_15:30:00' />
+	</changeSet>
+	
+	<changeSet author='mukesh.dadarwal' id='12April2023_14:30:00'>
+		<comment> SER-10621 : Prepaid User unable to purchase Perpetual services after cancellation</comment>
+		<sql>
+			<![CDATA[
+				UPDATE `sqlquery` SET `SQLQUERY` = 'SELECT [SELECT_CLAUSE] FROM users JOIN planServiceOptions ON users.planIndex=planServiceOptions.planIndex LEFT JOIN serviceOptions ON planServiceOptions.serviceOptionIndex=serviceOptions.serviceOptionIndex JOIN services ON  serviceOptions.serviceIndex=services.serviceIndex LEFT JOIN serviceParameters ON serviceparameters.serviceIndex = services.serviceindex and (serviceparameters.ServiceOptionIndex = serviceoptions.ServiceOptionIndex OR serviceparameters.ServiceOptionIndex = 0) WHERE serviceOptions.Active=1 AND 1=1 [WHERE_CLAUSE] AND serviceoptions.PurchaseCount > (Select count(servicestransactions.ServiceTransactionIndex) From ServicesTransactions servicestransactions WHERE servicestransactions.state != 2 and servicestransactions.UserIndex=users.UserIndex AND (servicestransactions.EndDate >= @APPLICATION_DATE@ OR (servicestransactions.EndDate IS NULL AND serviceOptions.PERPETUAL = 1)) AND serviceoptions.ServiceIndex=servicestransactions.ServiceIndex  and servicestransactions.ServiceOptionIndex=serviceoptions.ServiceOptionIndex) ORDER BY services.ServiceIndex [ORDERBY_CLAUSE]' WHERE (QUERYID="SUBSCRIBERSAVAILABLESERVICES");
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE `sqlquery` SET `SQLQUERY` = 'SELECT [SELECT_CLAUSE] FROM users JOIN planServiceOptions ON users.planIndex=planServiceOptions.planIndex LEFT JOIN serviceOptions ON planServiceOptions.serviceOptionIndex=serviceOptions.serviceOptionIndex JOIN services ON  serviceOptions.serviceIndex=services.serviceIndex LEFT JOIN serviceParameters ON serviceparameters.serviceIndex = services.serviceindex and (serviceparameters.ServiceOptionIndex = serviceoptions.ServiceOptionIndex OR serviceparameters.ServiceOptionIndex = 0) WHERE serviceOptions.Active=1 AND 1=1 [WHERE_CLAUSE] AND serviceoptions.PurchaseCount > (Select count(servicestransactions.ServiceTransactionIndex) From ServicesTransactions servicestransactions WHERE  servicestransactions.UserIndex=users.UserIndex AND (servicestransactions.EndDate >= @APPLICATION_DATE@ OR (servicestransactions.EndDate IS NULL AND serviceOptions.PERPETUAL = 1)) AND serviceoptions.ServiceIndex=servicestransactions.ServiceIndex  and servicestransactions.ServiceOptionIndex=serviceoptions.ServiceOptionIndex) ORDER BY services.ServiceIndex [ORDERBY_CLAUSE]' WHERE (QUERYID="SUBSCRIBERSAVAILABLESERVICES");
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mukesh.dadarwal' id='12April2023_14:30:00_tag'>
+		<tagDatabase tag='11.3.6.1_12April2023_14:30:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='19April2023_02:51:00'>
+		<comment> SER-10601 : MUUP: Bank statement and operation history issue for E Refill offer recharge and Voucher recharge.</comment>
+		<sql>
+			<![CDATA[
+				UPDATE operationsevent SET FIELDSUPDATED = 'OfferId, VoucherId, OfferCost, Allowances, Actor, OfferName, transactionId,PCOfferDetails,operationComment,MAINWALLETBALANCE' WHERE COMMANDNAME = "refill";
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE operationsevent SET FIELDSUPDATED = 'OfferId, VoucherId, OfferCost, Allowances, Actor, OfferName, transactionId,PCOfferDetails,MAINWALLETBALANCE' WHERE COMMANDNAME = "refill";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='19April2023_02:51:00_tag'>
+		<tagDatabase tag='11.3.6.1_19April2023_02:51:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='19April2023_03:00:00'>
+		<comment> SER-10601 : MUUP: Bank statement and operation history issue for E Refill offer recharge and Voucher recharge.</comment>
+		<sql>
+			<![CDATA[
+				alter table userbanklog modify column REMARK varchar(750);
+				alter table userbankloghistory modify column REMARK varchar(750);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				alter table userbanklog modify column REMARK varchar(400);
+				alter table userbankloghistory modify column REMARK varchar(400);
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='19April2023_03:00:00_tag'>
+		<tagDatabase tag='11.3.6.1_19April2023_03:00:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='19April2023_03:18:00'>
+		<comment> SER-10628: Unable to add PLP member after Service auto expiry</comment>
+		<sql>
+			<![CDATA[
+					update SQLQUERY SET SQLQUERY="select ServicesTransactions.ServiceTransactionIndex,ServicesTransactions.UserIndex,ServicesTransactions.EndDate,serviceOptions.purchaseOption from servicesTransactions join plans on servicesTransactions.PLANINDEX=plans.PLANINDEX join serviceOptions on servicesTransactions.serviceoptionIndex=serviceOptions.serviceoptionIndex join billingPolicies on billingPolicies.BillingPolicyIndex = plans.BillingPolicyIndex where servicesTransactions.RENEWALOPTIONS=4 and ServicesTransactions.StartDate IS NOT NULL and ServicesTransactions.State not in (2,3,5,6) and servicesTransactions.ENDDATE <= (SELECT DATE_FORMAT(CURDATE(), \'%Y-%m-%d %H:%i:%s\')) and BillingPolicies.CycleDuration = 0" where QUERYID='FETCH_SUBSCRIBER_SERVICE_TO_EXPIRE';
+					update SQLQUERY SET SQLQUERY="select count(ServicesTransactions.ServiceTransactionIndex) from servicesTransactions join plans on servicesTransactions.PLANINDEX=plans.PLANINDEX and servicesTransactions.RENEWALOPTIONS=4 and ServicesTransactions.StartDate IS NOT NULL and ServicesTransactions.State not in (2,3,5,6) join serviceOptions on servicesTransactions.serviceoptionIndex=serviceOptions.serviceoptionIndex join billingPolicies on billingPolicies.BillingPolicyIndex = plans.BillingPolicyIndex and BillingPolicies.CycleDuration = 0 and servicesTransactions.ENDDATE <= (SELECT DATE_FORMAT(CURDATE(),\'%Y-%m-%d %H:%i:%s\'))" where QUERYID='FETCH_SUBSCRIBER_SERVICE_TO_EXPIRE_COUNT';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+					update SQLQUERY SET SQLQUERY="select ServicesTransactions.ServiceTransactionIndex,ServicesTransactions.UserIndex,ServicesTransactions.EndDate,serviceOptions.purchaseOption from servicesTransactions join plans on servicesTransactions.PLANINDEX=plans.PLANINDEX join serviceOptions on servicesTransactions.serviceoptionIndex=serviceOptions.serviceoptionIndex join billingPolicies on billingPolicies.BillingPolicyIndex = plans.BillingPolicyIndex where servicesTransactions.RENEWALOPTIONS=4 and ServicesTransactions.StartDate IS NOT NULL and ServicesTransactions.State not in (2,3,5,6) and servicesTransactions.ENDDATE <= (SELECT DATE_FORMAT(CURDATE(), '%Y-%m-%d %H:%i:%s')) and BillingPolicies.CycleDuration = 0 and serviceOptions.purchaseOption=0" where QUERYID='FETCH_SUBSCRIBER_SERVICE_TO_EXPIRE';
+					update SQLQUERY SET SQLQUERY="select count(ServicesTransactions.ServiceTransactionIndex) from servicesTransactions join plans on servicesTransactions.PLANINDEX=plans.PLANINDEX  and servicesTransactions.RENEWALOPTIONS=4 and ServicesTransactions.StartDate IS NOT NULL and  ServicesTransactions.State not in (2,3,5,6) join serviceOptions on servicesTransactions.serviceoptionIndex=serviceOptions.serviceoptionIndex join billingPolicies on billingPolicies.BillingPolicyIndex = plans.BillingPolicyIndex and BillingPolicies.CycleDuration = 0 and serviceOptions.purchaseOption=0 and servicesTransactions.ENDDATE <= (SELECT DATE_FORMAT(CURDATE(), '%Y-%m-%d %H:%i:%s'))" where QUERYID='FETCH_SUBSCRIBER_SERVICE_TO_EXPIRE_COUNT';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='19April2023_03:18:00_tag'>
+		<tagDatabase tag='11.3.6.1_19April2023_03:18:00' />
+	</changeSet>
+	
+	<changeSet author='Mukesh.Dadarwal' id='24April2023_12:18:00'>
+		<comment>SER-10644: ERFILL Notification Not working for Mutli Language </comment>
+		<sql>
+			<![CDATA[
+					UPDATE systemconfigurations SET CONFIGVALUE = 'firstName,lastName,benefitName,benefitType,benefitDescription,expiryDate,email,mobile,ffmContext,offerValidity,benefitCost,subscriberId,benefitData,userIndex' WHERE (CONFIGKEY = 'erefillNotificationParams') and (CONFIGGROUP = 'PipelineConfig');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+					UPDATE systemconfigurations SET CONFIGVALUE = 'firstName,lastName,benefitName,benefitType,benefitDescription,expiryDate,email,mobile,ffmContext,offerValidity,benefitCost,subscriberId,benefitData' WHERE (CONFIGKEY = 'erefillNotificationParams') and (CONFIGGROUP = 'PipelineConfig');
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='Mukesh.Dadarwal' id='24April2023_12:18:00_tag'>
+		<tagDatabase tag='11.3.6.2_24April2023_12:18:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='25April2023_13:27:00'>
+		<comment>SER-10667: Issue generated the Customer ID value</comment>
+		<sql>
+			<![CDATA[
+				update systemconfigurations set CONFIGKEY="AutoSubscriberID" where configkey="AutoUserID" and CONFIGGROUP="Misc";	
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				update systemconfigurations set CONFIGKEY="AutoUserID" where configkey="AutoSubscriberID" and CONFIGGROUP="Misc";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='25April2023_13:27:00_tag'>
+		<tagDatabase tag='11.3.6.2_25April2023_13:27:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='03May2023_09:58:00'>
+		<comment>SER-10675:Inventory history not visible for Roles other than Admin/Co-Admin</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO portletfieldstable (PORTLETNAME ,CONTROLLNAME,CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) VALUES ('inventoryrepository_WAR_inventorymanagement5231' ,'showHistoryLink', 'text','showHistoryLink',0,0);	
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				delete  from portletfieldstable where CONTROLLNAME='showHistoryLink' and PORTLETNAME='inventoryrepository_WAR_inventorymanagement5231';	
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='03May2023_09:58:00_tag'>
+		<tagDatabase tag='11.3.6.3_03May2023_09:58:00' />
+	</changeSet>
+	
+	<changeSet author='mukesh.dadarwal' id='08May2023_11:30:00'>
+		<comment> SER-10686:Extend Validity Not working for all Compulsory Services post recharge </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('allowExtendValidityForMandatoryServices','false','text',1,'Misc','true will allow to extended the validity of complusory services and in case of false only one service validity will get extend based on identifiers .','',0,'0');	
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'allowExtendValidityForMandatoryServices' and CONFIGGROUP = 'Misc';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mukesh.dadarwal' id='08May2023_11:30:00_tag'>
+		<tagDatabase tag='11.3.6.4_08May2023_11:30:00' />
+	</changeSet>
+	
+	<changeSet author='mukesh.dadarwal' id='11May2023_13:30:00'>
+		<comment> SER-10698:Unable to add a customer when more than one compulsory service options of the same service are associated with the plan and the system parameter mandatoryServiceCheckAssociatedWithPlan is set to true. </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID,SQLQUERY,DATABASETYPE, DESCRIPTION) VALUES ( 'getPlansServiceOptions.list', 'select SELECT_CLAUSE from planserviceoptions pso left join serviceoptions so on pso.SERVICEOPTIONINDEX=so.SERVICEOPTIONINDEX where WHERE_CLAUSE ', 'ALL', 'Get all serviceoptionIndex associated with the user');	
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				delete from sqlquery where QUERYID = 'getPlansServiceOptions.list';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mukesh.dadarwal' id='11May2023_13:30:00_tag'>
+		<tagDatabase tag='11.3.6.4_11May2023_13:30:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='15May2023_18:50:00'>
+		<comment> SER-10699 : Subscriber Expiry Date coming instead of Offer's expiry in EREFILL_SUCCESS_NOTIFICATION</comment>
+		<sql>
+			<![CDATA[
+				UPDATE event SET CONTENTS = '<p>Hi [firstName] [lastName], Your [benefitName] [benefitType] purchase was successful. The offer gives you [benefitDescription]. Your offer will expire on [offerExpiryDate]. Thank you for connecting with our network.</p>' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_EMAIL';
+				UPDATE event SET CONTENTS = '<p>Hi [firstName] [lastName], Your [benefitName] [benefitType] purchase was successful. The offer gives you [benefitDescription]. Your offer will expire on [offerExpiryDate]. Thank you for connecting with our network.</p>' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_INAPP';
+				UPDATE event SET CONTENTS = 'Hi [firstName] [lastName], Your [benefitName] [benefitType] purchase was successful. The offer gives you [benefitDescription]. Your offer will expire on [offerExpiryDate]. Thank you for connecting with our network.' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_PUSH';
+				UPDATE event SET CONTENTS = 'Hi [firstName] [lastName], Your [benefitName] [benefitType] purchase was successful. The offer gives you [benefitDescription]. Your offer will expire on [offerExpiryDate]. Thank you for connecting with our network.' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_SMS';
+				UPDATE systemconfigurations SET CONFIGVALUE = 'firstName,lastName,benefitName,benefitType,benefitDescription,offerExpiryDate,email,mobile,ffmContext,offerValidity,benefitCost,subscriberId,benefitData' WHERE (CONFIGKEY = 'erefillNotificationParams') and (CONFIGGROUP = 'PipelineConfig');	
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE event SET CONTENTS = '<p>Hi [firstName] [lastName], Your [benefitsName] [benefitType] purchase was successful. The offer gives you [benefitDescription]. Your offer will expire in [expiryDate]. Thank you for connecting with our network.</p>' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_EMAIL';
+				UPDATE event SET CONTENTS = '<p>Hi [firstName] [lastName], Your [benefitName] [benefitType] purchase was successful. The offer gives you [benefitDescription]. Your offer will expire in [expiryDate]. Thank you for connecting with our network.</p>' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_INAPP';
+				UPDATE event SET CONTENTS = 'Hi [firstName] [lastName], Your [benefitName] [benefitType] purchase was successful. The offer gives you [benefitDescription]. Your offer will expire in [expiryDate]. Thank you for connecting with our network.' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_PUSH';
+				UPDATE event SET CONTENTS = 'Hi [firstName] [lastName], Your [benefitName] [benefitType] purchase was successful. The offer gives you [benefitDescription]. Your offer will expire in [expiryDate]. Thank you for connecting with our network.' where EVENTNAME = 'EREFILL_SUCCESS_NOTIFICATION_SMS';
+				UPDATE systemconfigurations SET CONFIGVALUE = 'firstName,lastName,benefitName,benefitType,benefitDescription,expiryDate,email,mobile,ffmContext,offerValidity,benefitCost,subscriberId,benefitData' WHERE (CONFIGKEY = 'erefillNotificationParams') and (CONFIGGROUP = 'PipelineConfig');
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='15May2023_18:50:00_tag'>
+		<tagDatabase tag='11.3.6.4_15May2023_18:50:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='16May2023_14:00:00'>
+		<comment> SER-10643:MUUP: Operation History (Source, Performed by, IP Address and Comments) issues for E Refill, Voucher recharge and Service Purchase operations.</comment>
+		<sql>
+			<![CDATA[
+				UPDATE operationsevent SET FIELDSUPDATED = 'OfferId, VoucherId, OfferCost, Allowances, Actor, OfferName, transactionId,PCOfferDetails,operationComment,MAINWALLETBALANCE' WHERE COMMANDNAME = "refillMultipleBank";
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE operationsevent SET FIELDSUPDATED = 'OfferId, VoucherId, OfferCost, Allowances, Actor, OfferName, transactionId,PCOfferDetails,MAINWALLETBALANCE' WHERE COMMANDNAME = "refillMultipleBank";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='16May2023_14:00:00_tag'>
+		<tagDatabase tag='11.3.6.4_16May2023_14:00:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='22May2023_11:40:00'>
+		<comment> SER-10706 : As an operator, I want the CRM to have a conversion configuration for data bytes PCRF data passes</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ("dataByteConversion","1024","text",1,"Misc","This parameter will define the value that will form 1KB/MB/GB. Based on whether it's value is 1000 or 1024. This parameter will only be used for displaying the PCRF data related conversions.","",0,"0");	
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = "dataByteConversion" and CONFIGGROUP = "Misc";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22May2023_11:40:00_tag'>
+		<tagDatabase tag='11.3.6.4_22May2023_11:40:00' />
+	</changeSet>
+	
+	<changeSet author='mukesh.dadarwal' id='24May2023_11:40:00'>
+		<comment> SER-10672 : As a customer I shall be notified via Email SMS InApp whenever there is change in my service status Active Expired Blocked Cancelled</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('ServiceStateUpdateParam','serviceoption,status,firstname,lastname,date,email,mobile','text',1,'PipelineConfig','Notification params for service state update.','',0,'0');
+				INSERT INTO event (EVENTNAME,EVENTTYPE,SENTFROM,SUBJECT,CUSTOM1,CUSTOM2,CUSTOM3,CONTENTS,BEFORESC,AFTERSC,CUSTOM4,isUpdatableByCustomer,displayname,eventCategory) VALUES ('SERVICE_UPDATE_NOTIFICATION_EMAIL', '1', 'noreply@alepo.com', 'Service status Update for \'[serviceoption]\' : [status]', '[SUBSCRIBERDETAIL.EMAIL]', '', '', '<p>Hello [SUBSCRIBERDETAIL.FIRSTNAME] [SUBSCRIBERDETAIL.LASTNAME],</p>\n<p>We want to inform you that the status of your service \'[serviceoption]\' has been updated to [status] effective from [date]</p>\n<p>If you have any questions or concerns, please contact our customer support</p>', '', '', '', '0', '', '0');
+				INSERT INTO event (EVENTNAME,EVENTTYPE,SENTFROM,SUBJECT,CUSTOM1,CUSTOM2,CUSTOM3,CONTENTS,BEFORESC,AFTERSC,CUSTOM4,isUpdatableByCustomer,displayname,eventCategory) VALUES ('SERVICE_UPDATE_NOTIFICATION_INAPP', '22', '[serviceoption] service status update', '', 'restUrl', 'iconUrl', '', '<p>Updated status: [status]</p>\n<p>Effective date: [date]</p>', '', '', '', '0', '', '0');
+				INSERT INTO event (EVENTNAME,EVENTTYPE,SENTFROM,SUBJECT,CUSTOM1,CUSTOM2,CUSTOM3,CONTENTS,BEFORESC,AFTERSC,CUSTOM4,isUpdatableByCustomer,displayname,eventCategory) VALUES ('SERVICE_UPDATE_NOTIFICATION_SMS', '17', '1234567890', '', '[SUBSCRIBERDETAIL.MOBILE]', '', '', 'The service status for \'[serviceoption]\' has been updated to [status] effective from [date]\nIn case of any concerns, please contact our customer support', '', '', '', '0', '', '0');
+				]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'ServiceStateUpdateParam' and CONFIGGROUP = 'PipelineConfig';
+				delete from EVENT where EVENTNAME = 'SERVICE_UPDATE_NOTIFICATION_EMAIL';
+				delete from EVENT where EVENTNAME = 'SERVICE_UPDATE_NOTIFICATION_INAPP';
+				delete from EVENT where EVENTNAME = 'SERVICE_UPDATE_NOTIFICATION_SMS';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mukesh.dadarwal' id='24May2023_11:40:00_tag'>
+		<tagDatabase tag='11.3.6.4_24May2023_11:40:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='24May2023_17:10:00'>
+		<comment> SER-10714 : Service Purchase and Bundle Purchase Not Restricted if Customer has Less Credit Limit</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ("eRefillPostpaidBillingCall","true","text",1,"Misc","This parameter will identify whether there will be a billing call or not. Based on whether it's new flow or old. In new flow billing call will be there for postpaid users or when invoice is to be generated whereas in the old flow billing call will be there only if invoice is to be generated or not irrespective of prepaid or postpaid.","",0,"0");	
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = "eRefillPostpaidBillingCall" and CONFIGGROUP = "Misc";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='24May2023_17:10:00_tag'>
+		<tagDatabase tag='11.3.6.4_24May2023_17:10:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='30May2023_20:00:00'>
+		<comment> SER-10726: Wrong logic behind the list of qualifying users for the NOTIFICATION_TO_SYSTEMUSER_PASSWORD_EXPIRY Scheduler</comment>
+		<sql>
+			<![CDATA[
+				update sqlquery set SQLQUERY="select USERID from systemuserextended where keycloakId is Not Null" where QUERYID="keycloakId.list";
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				update sqlquery set SQLQUERY="select USERID from systemuserextended where keycloakId>0" where QUERYID="keycloakId.list";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='30May2023_20:00:00_tag'>
+		<tagDatabase tag='11.3.6.5_30May2023_20:00:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='01Jun2023_12:30:00'>
+		<comment>SER-10720:As an operations manager I want the users who have been excluded in SKIP_USER_AGAINST_EXPIRE_PASSWORD_POLICY to be excluded from the Email and SMS notifications as well So that the expiry notifications will not be sent to such users </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES 
+				("PasswordExpiryNotificationSkipUsers","api","text",1,"Misc","This parameter is configured comma seperated value of the system user that wanted to skip password notification.","",0,"0");	
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = "PasswordExpiryNotificationSkipUsers" and CONFIGGROUP = "Misc";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='01Jun2023_12:30:00_tag'>
+		<tagDatabase tag='11.3.6.5_01Jun2023_12:30:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='28Jun2023_18:00:00'>
+		<comment>SER-10775: Recharge Success Notification Operation History Error</comment>
+		<sql>
+			<![CDATA[
+					UPDATE systemconfigurations SET CONFIGVALUE = 'firstName,lastName,benefitName,benefitType,benefitDescription,offerExpiryDate,email,mobile,ffmContext,offerValidity,benefitCost,subscriberId,benefitData,userIndex' WHERE (CONFIGKEY = 'erefillNotificationParams') and (CONFIGGROUP = 'PipelineConfig');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+					UPDATE systemconfigurations SET CONFIGVALUE = 'firstName,lastName,benefitName,benefitType,benefitDescription,offerExpiryDate,email,mobile,ffmContext,offerValidity,benefitCost,subscriberId,benefitData' WHERE (CONFIGKEY = 'erefillNotificationParams') and (CONFIGGROUP = 'PipelineConfig');
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='28Jun2023_18:00:00_tag'>
+		<tagDatabase tag='11.3.6.6_28Jun2023_18:00:00' />
+	</changeSet>	
+
+	<changeSet author='mayur.jaware' id='03Jul2023_11:33:00'>
+		<comment>SER-10754:MSISDN Should not be Mandatory in Inventory SIM Sale</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ("InventorySaleMandatoryMSISDN","AIRTIME","text",1,"Misc","The purpose of this parameter is to make MSISDN mandatory during the inventory sale operation. Default Value for this parameter is AIRTIME. If more inventory types are to be added then comma separated values can be included in the list.If the inventory type is not included in the list, then MSISDN will not be mandatory during the sale of that inventory type","",0,"0");
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				delete from systemconfigurations where CONFIGKEY="InventorySaleMandatoryMSISDN" and CONFIGGROUP="Misc";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='03Jul2023_11:33:00_tag'>
+		<tagDatabase tag='11.3.6.6_03Jul2023_11:33:00' />
+	</changeSet>
+	
+	<changeSet author='Mukesh.Dadarwal' id='17Jul2023_11:30:00'>
+		<comment>SER-10829 : CLONE During the switchPlanEOP the Service Parameters are not updated in AAA</comment>
+		<sql>
+			<![CDATA[
+				UPDATE OPERATIONSEVENT SET ROLLBACKSUPPORTED=1 WHERE COMMANDNAME="switchProductEndOfPeriod";
+				]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE OPERATIONSEVENT SET ROLLBACKSUPPORTED=0 WHERE COMMANDNAME="switchProductEndOfPeriod";
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='Mukesh.Dadarwal' id='17Jul2023_11:30:00_tag'>
+		<tagDatabase tag='11.3.6.6_17Jul2023_11:30:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='27Jul2023_16:00:00'>
+		<comment>SER-10821: As an operator, I want the payment modes used while inventory sale to be captured and stored in DB so that same can be displayed on the receipt for the customer</comment>
+		<sql>
+			<![CDATA[
+				alter table dispatchorder add paymentMethodsDetails longtext;
+				]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				alter table dispatchorder drop column paymentMethodsDetails;
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='27Jul2023_16:00:00_tag'>
+		<tagDatabase tag='11.3.6.6_27Jul2023_16:00:00' />
+	</changeSet>
+	
+	<changeSet author='Mukesh.Dadarwal' id='31July2023_17:30:00'>
+		<comment>SER-10839 : As an operator, I want the billing promotion policy to have start and end dates, so that a certain policy will be only applicable within a range as per requirement </comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE discountpolicies ADD COLUMN STARTDATE DATETIME DEFAULT NULL AFTER CAP,ADD COLUMN ENDDATE DATETIME DEFAULT NULL AFTER STARTDATE;
+				]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE discountpolicies DROP COLUMN STARTDATE,DROP COLUMN ENDDATE;
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='Mukesh.Dadarwal' id='31July2023_17:30:00_tag'>
+		<tagDatabase tag='11.3.6.7_31July2023_17:30:00' />
+	</changeSet>
+	
+	<changeSet author='Mukesh.Dadarwal' id='01Aug2023_13:30:00'>
+		<comment>SER-10852 : As an operator, I want the CRM system to have a flag that will control whether a global level tax has to be applied along with the service level tax</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE serviceoptions add column ISPLANLEVELTAXAPPLIED TINYINT(1) DEFAULT 1 COMMENT 'Flag used to decide whether plan level tax shall be applied or not' after SERVICEOPTIONDISPLAYNAME ;
+				DELETE FROM systemconfigurations where CONFIGKEY='TaxBeforeDiscount' and CONFIGGROUP='Billing';
+				]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE serviceoptions DROP COLUMN ISPLANLEVELTAXAPPLIED ;
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('TaxBeforeDiscount','0','text',1,'Billing','This configuration is used to support tax at service level. If this configuration is set to 1, then tax at service level can be applied.','',0,'R&D and SI');
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='Mukesh.Dadarwal' id='01Aug2023_13:30:00_tag'>
+		<tagDatabase tag='11.3.6.7_01Aug2023_13:30:00' />
+	</changeSet>
+	
+	<changeSet author='Mukesh.dadarwal' id='08Aug2023_12:30:00'>
+		<comment>SER-10877 : Error using the API getUsersServices</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery SET SQLQUERY="SELECT [SELECT_CLAUSE] FROM servicesTransactions JOIN users ON  servicestransactions.UserIndex= users.UserIndex AND (servicestransactions.EndDate Is Null Or servicestransactions.EndDate >= @APPLICATION_DATE@) JOIN services ON servicestransactions.ServiceIndex = services.ServiceIndex JOIN serviceoptions ON (users.planIndex = servicestransactions.planIndex ) AND servicestransactions.ServiceIndex = serviceoptions.ServiceIndex AND servicestransactions.ServiceOptionIndex = serviceoptions.ServiceOptionIndex LEFT JOIN serviceParameters ON (serviceparameters.serviceIndex=services.serviceindex) and (serviceparameters.ServiceOptionIndex=serviceoptions.ServiceOptionIndex OR serviceparameters.ServiceOptionIndex=0) WHERE 1=1 and state<> 2 and state<>5 [WHERE_CLAUSE] ORDER BY serviceoptions.purchaseoption, serviceparameters.displayorder" where queryid='GETUSERSSERVICES';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE sqlquery SET SQLQUERY="SELECT [SELECT_CLAUSE] FROM servicesTransactions JOIN users ON  servicestransactions.UserIndex= users.UserIndex AND (servicestransactions.EndDate Is Null Or servicestransactions.EndDate >= @APPLICATION_DATE@) JOIN services ON servicestransactions.ServiceIndex = services.ServiceIndex JOIN serviceoptions ON (users.planIndex = servicestransactions.planIndex ) AND servicestransactions.ServiceIndex = serviceoptions.ServiceIndex AND servicestransactions.ServiceOptionIndex = serviceoptions.ServiceOptionIndex JOIN serviceParameters ON (serviceparameters.serviceIndex=services.serviceindex) and (serviceparameters.ServiceOptionIndex=serviceoptions.ServiceOptionIndex OR serviceparameters.ServiceOptionIndex=0) WHERE 1=1 and state<> 2 and state<>5 [WHERE_CLAUSE] ORDER BY serviceoptions.purchaseoption, serviceparameters.displayorder" where queryid='GETUSERSSERVICES';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='Mukesh.dadarwal' id='08Aug2023_12:30:00_tag'>
+		<tagDatabase tag='11.3.6.7_08Aug2023_12:30:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='16Aug2023_11:20:00'>
+		<comment>SER-10867: As an operator,I want the CRM system to have a configurations that will control whether a plan level discount has to be applied along with the service level discount</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE serviceoptions add column ISPLANLEVELDISCOUNTAPPLIED TINYINT(1) DEFAULT 1 COMMENT 'Flag used to decide whether plan level discount shall be applied or not' after ISPLANLEVELTAXAPPLIED;
+				ALTER TABLE serviceoptions add column DISCOUNTPOLICYINDEXES varchar(250) after ISPLANLEVELDISCOUNTAPPLIED;
+				]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE serviceoptions DROP COLUMN ISPLANLEVELDISCOUNTAPPLIED ;
+				ALTER TABLE serviceoptions DROP COLUMN DISCOUNTPOLICYINDEXES;
+
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='16Aug2023_11:20:00_tag'>
+		<tagDatabase tag='11.3.6.7_16Aug2023_11:20:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='16Aug2023_13:10:00'>
+		<comment>SER-10890:As an operator I want to have the flexibility to control whether taxes are applied to the discounted value or the base value of products and services</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('TaxonDiscountedAmount','1','text',1,'Billing','Configuration 1: Tax on discounted amount for % discount at plan/user/service level or flat discount at service level. Configuration 0: Tax on service fee regardless of discount. Flat discount at plan/user level always applies at invoice level, post calculation of service discounts and taxes, irrespective of this configuration.','',0,'R&D and SI');
+				]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations where CONFIGKEY='TaxonDiscountedAmount' and CONFIGGROUP='Billing';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='16Aug2023_13:10:00_tag'>
+		<tagDatabase tag='11.3.6.7_16Aug2023_13:10:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='16Aug2023_15:00:00'>
+		<comment>SER-10888: As a operator I want to have control over the refund of discounts when customers cancel a service, switch their plan, or finalize their accounts</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('RefundDiscountedAmount','1','text',1,'Billing','This configuration is used to determine whether the discounted amount will be refund or not. This parameter can take the values 0 or 1, the default value set to 1. When the value is set to 1 then the refund amount will be refunded.conversly, If the value is set to 0 then the discounted amount will not be refunded.','',0,'R&D and SI');
+				]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations where CONFIGKEY='RefundDiscountedAmount' and CONFIGGROUP='Billing';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='16Aug2023_15:00:00_tag'>
+		<tagDatabase tag='11.3.6.7_16Aug2023_15:00:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='18Aug2023_16:50:00'>
+		<comment>SER-10891 : As a operator I want the service transactions and service transaction history table to store the service purchase date and service activation date</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE servicestransactions ADD COLUMN serviceActivationDate datetime DEFAULT NULL COMMENT 'Date on which the service is activated' AFTER USERINDEX, ADD COLUMN servicePurchaseDate datetime DEFAULT NULL COMMENT 'Date on which the service is purchased' AFTER USERINDEX;
+				ALTER TABLE servicestransactionshist ADD COLUMN serviceActivationDate datetime DEFAULT NULL COMMENT 'Date on which the service is activated' AFTER USERINDEX, ADD COLUMN servicePurchaseDate datetime DEFAULT NULL COMMENT 'Date on which the service is purchased' AFTER USERINDEX;
+				ALTER TABLE servicestransupdatehistory ADD COLUMN serviceActivationDate datetime DEFAULT NULL COMMENT 'Date on which the service is activated' AFTER USERINDEX, ADD COLUMN servicePurchaseDate datetime DEFAULT NULL COMMENT 'Date on which the service is purchased' AFTER USERINDEX;	
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE servicestransactions DROP COLUMN serviceActivationDate, DROP COLUMN servicePurchaseDate;
+				ALTER TABLE servicestransactionshist DROP COLUMN serviceActivationDate, DROP COLUMN servicePurchaseDate;
+				ALTER TABLE servicestransupdatehistory DROP COLUMN serviceActivationDate, DROP COLUMN servicePurchaseDate;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='18Aug2023_16:50:00_tag'>
+		<tagDatabase tag='11.3.6.7_18Aug2023_16:50:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='07Sep2023_18:50:00'>
+		<comment>SER-10954 : Authentication parameters are required to be send the InApp Notifications to mPOS</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ("inAppNotificationUser","superadmin","text",1,"mPOS","This configuration is used to set username of api for In App Notification on mPOS","",0,"0");
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ("inAppNotificationPassword","superadmin","text",1,"mPOS","This configuration is used to set password of api for In App Notification on mPOS","",0,"0");	
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGGROUP = "mPOS";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='07Sep2023_18:50:00_tag'>
+		<tagDatabase tag='11.3.6.8_07Sep2023_18:50:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='12Sep2023_18:50:00'>
+		<comment>SEBL-676: As a billing operations manager, I want the billing system to support multiple one time and deposit fees configured against the service option</comment>
+		<sql>
+			<![CDATA[
+				UPDATE feestype SET isRecurring=2 WHERE name='Service Setup Fee';
+				UPDATE feestype SET isRecurring=3 WHERE name='Deposit Fee';
+				UPDATE feestype SET isRecurring=4 WHERE name='Reactivation Fee';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE feestype SET isRecurring=0 WHERE name='Service Setup Fee';
+				UPDATE feestype SET isRecurring=0 WHERE name='Deposit Fee';
+				UPDATE feestype SET isRecurring=0 WHERE name='Reactivation Fee';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='12Sep2023_18:50:00_tag'>
+		<tagDatabase tag='11.3.6.8_12Sep2023_18:50:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='14Sep2023_10:00:00'>
+		<comment>SER-10966: Schema Changes and its Related Implementation</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE feestype CHANGE isRecurring FeeCategory smallint(6) DEFAULT 0 COMMENT 'Refers to the category of the fees';
+				ALTER TABLE serviceoptionsfees CHANGE isRecurring FeeCategory smallint(6) DEFAULT 0 COMMENT 'Refers to the category of the fees';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE feestype CHANGE FeeCategory isRecurring boolean DEFAULT 0 COMMENT 'Fee Price is Recurring Flag';
+				ALTER TABLE serviceoptionsfees CHANGE FeeCategory isRecurring boolean DEFAULT 0 COMMENT 'Fee Price is Recurring Flag';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='14Sep2023_10:00:00_tag'>
+		<tagDatabase tag='11.3.6.8_14Sep2023_10:00:00' />
+	</changeSet>
+	
+	<changeSet author='rimjhim.agarwal' id='18Sep2023_13:58:00'>
+		<comment>SER-10958:System Parameter : in the billing group, 'DeleteBillIfSuffWallet' key has two entries for the same key.</comment>
+		<sql>
+			<![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY= "DeleteBillIfSuffWallet" AND SUBSYSTEMINDEX = "0"; 
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				Insert Into systemconfigurations(ConfigValue,CONFIGGROUP,ConfigKey) VALUES(1,'Billing', 'DeleteBillIfSuffWallet');
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='rimjhim.agarwal' id='18Sep2023_13:58:00_tag'>
+		<tagDatabase tag='11.3.6.8_18Sep2023_13:58:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='18Sep2023_16:20:00'>
+		<comment>SER-10950: As an operator, I want service options fees to only allow Period Fees, Setup fees and Deposit fees</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('ServiceOptionsAllowedFeeCategory', '1,2,3,4','text','1','FeesConfiguration','This field is comma-separated and will contain a list of fee categories that can be configured at the service option level. For example, 1 represents "Service Period Fee", 2 represents "Service Setup Fee", 3 represents "Deposit Fee", and 4 represents "Reactivation Fee"','','0','0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations where CONFIGKEY='ServiceOptionsAllowedFeeCategory' and CONFIGGROUP='FeesConfiguration';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='18Sep2023_16:20:00_tag'>
+		<tagDatabase tag='11.3.6.8_18Sep2023_16:20:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='20Sep2023_16:23:00'>
+		<comment>SER-10982:As an operator, I want a system parameter (flag) to control if while applying the plan level taxes, discounted amount shall be considered or no</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('PlanTaxonDiscountedAmount','1','text',1,'Billing','If Value is 1 then The plan level tax will be applied on discounted amount of service. If value is 0 then The plan level tax will not consider the discounts applied at service level.','',0,'R&D and SI');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations where CONFIGGROUP="Billing" and CONFIGKEY="PlanTaxonDiscountedAmount";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='20Sep2023_16:23:00_tag'>
+		<tagDatabase tag='11.3.6.8_20Sep2023_16:23:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='21Sep2023_20:00:00'>
+		<comment>SER-10946: As an operator, I shall be able to define multiple gifting polices having same gifter and different giftees or vice versa</comment>
+		<sql>
+			<![CDATA[
+				UPDATE portletfieldstable SET CONTROLLKEY = 'allowedPlanIndex' WHERE PORTLETNAME='giftingpolicy_WAR_productcatalog5231' AND CONTROLLNAME='CreditTransferPolicy_allowedPlanIndex';
+				INSERT INTO portletfieldstable(PORTLETNAME,CONTROLLNAME,CONTROLLTYPE,CONTROLLKEY,MANDATORY,SYSTEMMANDATORY) VALUES ("giftingpolicy_WAR_productcatalog5231","CreditTransferPolicy_destPlanIndex","text","destPlanIndex",1,1);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE portletfieldstable SET CONTROLLKEY = 'PlanName' WHERE PORTLETNAME='giftingpolicy_WAR_productcatalog5231' AND CONTROLLNAME='CreditTransferPolicy_allowedPlanIndex';		
+				DELETE FROM portletfieldstable WHERE (PORTLETNAME='giftingpolicy_WAR_productcatalog5231' AND CONTROLLNAME='CreditTransferPolicy_destPlanIndex');
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='21Sep2023_20:00:00_tag'>
+		<tagDatabase tag='11.3.6.8_21Sep2023_20:00:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='22Sep2023_18:20:00'>
+		<comment>SER-10942: As an operator, I want the activate service API of CRM to support multiple services</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ("maxModifyServiceAllowed","5","text",1,"Misc","This parameter will hold the maximum number of the services allowed to be modified at a time.","",0,"0");
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY="maxModifyServiceAllowed";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22Sep2023_18:20:00_tag'>
+		<tagDatabase tag='11.3.6.8_22Sep2023_18:20:00' />
+	</changeSet>
+	
+	<changeSet author='rimjhim.agarwal' id='25Sep2023_11:37:00'>
+		<comment>SER-7931:Email is getting triggered even if only mobile is passed for GenerateAnonymousOTP</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO event (EVENTNAME,EVENTTYPE,SENTFROM,SUBJECT,CUSTOM1,CUSTOM2,CUSTOM3,CONTENTS,BEFORESC,AFTERSC,CUSTOM4) VALUES ('SEND_SUBSCRIBER_OTP',18,'','','','','','','','',''); 
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM EVENT WHERE EVENTNAME="SEND_SUBSCRIBER_OTP";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='rimjhim.agarwal' id='25Sep2023_11:37:00_tag'>
+		<tagDatabase tag='11.3.6.8_25Sep2023_11:37:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='26Sep2023_15:40:00'>
+		<comment>SER-10981: add Is Basic Auth flag in provisioning target and accordingly provisioning happen in external systems.</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE provisioningtargets ADD COLUMN BASICAUTH tinyint(1) DEFAULT 0 COMMENT 'Basic Auth is enabled or not for the execution of Provisioning target' AFTER ASYNC;
+				UPDATE provisioningtargets SET BASICAUTH=1 WHERE provisioningtargetname IN ("Mautic", "FFM", "OCS", "CampaignApp");
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE provisioningtargets DROP COLUMN BASICAUTH;
+				UPDATE provisioningtargets SET BASICAUTH=0 WHERE provisioningtargetname IN ("Mautic", "FFM", "OCS", "CampaignApp");
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='26Sep2023_15:40:00_tag'>
+		<tagDatabase tag='11.3.6.8_26Sep2023_15:40:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='26Sep2023_16:50:00'>
+		<comment>SER-10984:A few additional fields required in the response of API listPresentServicesOfUserSelfcare to take a decision and display on client (selfcare and mPOS)</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('listPresentServicesOfUserSelfcare.LIST.WSRC','SELECT [SELECT_CLAUSE] From ServicesTransactions servicestransactions JOIN Users users JOIN ServiceOptions serviceoptions JOIN Services services LEFT JOIN ServiceParameters serviceparameters ON serviceparameters.serviceIndex = serviceoptions.serviceIndex LEFT JOIN TagsandTokens tagsandtokens ON tagsandtokens.EntityIndex = serviceoptions.serviceIndex Where servicestransactions.UserIndex=users.UserIndex And servicestransactions.ServiceIndex=serviceoptions.ServiceIndex And servicestransactions.planIndex=users.planIndex And servicestransactions.ServiceIndex=services.ServiceIndex and servicestransactions.ServiceOptionIndex=serviceoptions.ServiceOptionIndex [WHERE_CLAUSE] And servicestransactions.state !=2 And servicestransactions.state !=5 And (servicestransactions.state = -1  OR servicestransactions.state = 6 OR servicestransactions.state = 3 OR servicestransactions.EndDate Is Null Or servicestransactions.EndDate >= @APPLICATION_DATE@) GROUP BY servicestransactions.ServiceTransactionIndex','ALL','This Query is used to fetch all the current services of user on selfcare');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				delete from sqlquery where QUERYID="listPresentServicesOfUserSelfcare.LIST.WSRC";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='26Sep2023_16:50:00_tag'>
+		<tagDatabase tag='11.3.6.8_26Sep2023_16:50:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='11Oct2023_15:50:00'>
+		<comment>SER-11040: Add Operation event entry for Cancel, Generate and Regenerate operation.</comment>
+		<sql>
+			<![CDATA[
+				UPDATE operationsevent SET COMMANDNAME='generateInvoice', DISPLAYEVENTNAME='Generate Invoice', FIELDSUPDATED='subscriberId,subscriberIndex,invoiceData', ENTITYCLASS='', ROLLBACKSUPPORTED='0' where COMMANDNAME='generateinvoice';
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('cancelInvoice','Cancels the Invoice','subscriberId,subscriberIndex,billIndex','','0','0','1','0'), ('regenerateInvoice','Cancels and Regenerate the Invoice','subscriberId,subscriberIndex,invoiceData','','0','0','1','0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE operationsevent SET COMMANDNAME='generateinvoice', DISPLAYEVENTNAME='It  for debitAccount operation', FIELDSUPDATED=NULL, ENTITYCLASS='com.alepo.product.ase.model.Payments', ROLLBACKSUPPORTED='1' where COMMANDNAME='generateInvoice';
+				DELETE FROM operationsevent WHERE COMMANDNAME IN ('cancelInvoice', 'regenerateInvoice');
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='11Oct2023_15:50:00_tag'>
+		<tagDatabase tag='11.3.6.9_11Oct2023_15:50:00' />
+	</changeSet>
+	
+	<changeSet author='Pratik.Singal' id='12Oct2023_10:27:27'>
+		<comment>XTRIMCR-17 : Cancel invoices and generate invoice on demand</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE bills add column ISACTIVE TINYINT(1) DEFAULT 1 COMMENT 'Flag used to decide whether invoice is active or not';
+				ALTER TABLE financialtransactions add column ISACTIVE TINYINT(1) DEFAULT 1 COMMENT 'Flag used to decide whether record is active or not';
+				ALTER TABLE financialtransactionshistory add column ISACTIVE TINYINT(1) DEFAULT 1 COMMENT 'Flag used to decide whether record is active or not';
+				ALTER TABLE billshistory add column ISACTIVE TINYINT(1) DEFAULT 1 COMMENT 'Flag used to decide whether invoice is active or not';
+				ALTER TABLE bills add column referenceBillIndex INT(11) DEFAULT 0 COMMENT 'BillIndex of the cancel invoice for which this invoice is generated';
+				ALTER TABLE billshistory add column referenceBillIndex INT(11) DEFAULT 0 COMMENT 'BillIndex of the cancel invoice for which this invoice is generated';
+				ALTER TABLE bills ADD customfield1 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE bills ADD customfield2 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE bills ADD customfield3 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE bills ADD customfield4 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE bills ADD customfield5 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE billshistory ADD customfield1 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE billshistory ADD customfield2 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE billshistory ADD customfield3 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE billshistory ADD customfield4 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE billshistory ADD customfield5 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE billssections ADD customfield1 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE billssections ADD customfield2 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE billssections ADD customfield3 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE billssections ADD customfield4 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE billssections ADD customfield5 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE billssectionshistory ADD customfield1 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE billssectionshistory ADD customfield2 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE billssectionshistory ADD customfield3 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE billssectionshistory ADD customfield4 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE billssectionshistory ADD customfield5 VARCHAR(1024) DEFAULT NULL;
+				ALTER TABLE bills ADD lastUpdateDate DATETIME DEFAULT NULL;
+				ALTER TABLE billshistory ADD lastUpdateDate DATETIME DEFAULT NULL;
+				ALTER TABLE financialtransactions ADD lastUpdateDate DATETIME DEFAULT NULL;
+				ALTER TABLE financialtransactionshistory ADD lastUpdateDate DATETIME DEFAULT NULL;
+			]]>	
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE bills DROP COLUMN ISACTIVE;
+				ALTER TABLE financialtransactions DROP COLUMN ISACTIVE;
+				ALTER TABLE financialtransactionshistory DROP COLUMN ISACTIVE;
+				ALTER TABLE billshistory DROP COLUMN ISACTIVE;
+				ALTER TABLE bills DROP COLUMN referenceBillIndex;
+				ALTER TABLE billshistory DROP COLUMN referenceBillIndex;
+				ALTER TABLE bills DROP COLUMN customfield1;
+				ALTER TABLE bills DROP COLUMN customfield2;
+				ALTER TABLE bills DROP COLUMN customfield3;
+				ALTER TABLE bills DROP COLUMN customfield4;
+				ALTER TABLE bills DROP COLUMN customfield5;
+				ALTER TABLE billshistory DROP COLUMN customfield1;
+				ALTER TABLE billshistory DROP COLUMN customfield2;
+				ALTER TABLE billshistory DROP COLUMN customfield3;
+				ALTER TABLE billshistory DROP COLUMN customfield4;
+				ALTER TABLE billshistory DROP COLUMN customfield5;
+				ALTER TABLE billssections DROP COLUMN customfield1;
+				ALTER TABLE billssections DROP COLUMN customfield2;
+				ALTER TABLE billssections DROP COLUMN customfield3;
+				ALTER TABLE billssections DROP COLUMN customfield4;
+				ALTER TABLE billssections DROP COLUMN customfield5;
+				ALTER TABLE billssectionshistory DROP COLUMN customfield1;
+				ALTER TABLE billssectionshistory DROP COLUMN customfield2;
+				ALTER TABLE billssectionshistory DROP COLUMN customfield3;
+				ALTER TABLE billssectionshistory DROP COLUMN customfield4;
+				ALTER TABLE billssectionshistory DROP COLUMN customfield5;			
+				ALTER TABLE bills DROP COLUMN lastUpdateDate;
+				ALTER TABLE billshistory DROP COLUMN lastUpdateDate;
+				ALTER TABLE financialtransactions DROP COLUMN lastUpdateDate;
+				ALTER TABLE financialtransactionshistory DROP COLUMN lastUpdateDate;
+			]]>		
+			</sql>
+		</rollback>
+	</changeSet>	
+	<changeSet author='Pratik.Singal' id='12Oct2023_10:27:27_tag'>
+		<tagDatabase tag='11.3.6.9_12Oct2023_10:27:27' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='18Oct2023_09:40:00'>
+		<comment>SER-10997:As an operator, I want CRM shall NOT consider the cancelled invoices while settling and allocating the payments</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery SET sqlquery='SELECT SELECT_CLAUSE from Bills a, users b where a.userindex=b.userindex and a.unpaidamount > 0 and  a.isActive != 0 and WHERE_CLAUSE' where QueryId='BILLSALLOCATION.LIST';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE sqlquery SET sqlquery='SELECT SELECT_CLAUSE from Bills a, users b where a.userindex=b.userindex and a.unpaidamount > 0 and WHERE_CLAUSE' where QueryId='BILLSALLOCATION.LIST';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='18Oct2023_09:40:00_tag'>
+		<tagDatabase tag='11.3.6.9_18Oct2023_09:40:00' />
+	</changeSet>
+
+	<changeSet author='lovish.kalra' id='26Oct2023_19:40:00'>
+		<comment>SER-10991:As an operator, I want CRM to expose get Invoice API which will return all the details of the invoice</comment>
+		<sql>
+			<![CDATA[
+				CREATE VIEW bills_section_combine AS
+				SELECT b.BILLINDEX as billindex,b.BILLTYPE as BILLTYPE,b.USERINDEX as USERINDEX,b.BILLSTARTDATE as BILLSTARTDATE,b.BILLENDDATE as BILLENDDATE,b.CREATEDATE as CREATEDATE,b.EMAILED as EMAILED,
+				b.CHARGED as CHARGED,b.EMAILEDSESSIONS as EMAILEDSESSIONS,b.paymentnumber as paymentnumber,b.EXPORTED1 as EXPORTED1,b.EXPORTED2 as EXPORTED2,b.EXPORTED3 as EXPORTED3,b.PAYMENTBALANCE as PAYMENTBALANCE,
+				b.TOTAL as TOTAL,b.SUBTOTAL as SUBTOTAL,b.DUEDATE as DUEDATE,b.INVOICEPATH as INVOICEPATH,b.PREFERREDCURRENCY as PREFERREDCURRENCY,b.TOTALFOREIGNCURRENCYCHARGE as TOTALFOREIGNCURRENCYCHARGE,b.TOFOREIGNCURRENCYEXCHRATE as TOFOREIGNCURRENCYEXCHRATE,
+				b.FROMFOREIGNCURRENCYEXCHRATE as FROMFOREIGNCURRENCYEXCHRATE,b.FOREIGNCURRENCYTOTAL as FOREIGNCURRENCYTOTAL,b.FOREIGNCURRENCYSUBTOTAL as FOREIGNCURRENCYSUBTOTAL,b.EXTERNALREFNO as EXTERNALREFNO,b.USAGEPERIODSTARTDATE as USAGEPERIODSTARTDATE,
+				b.USAGEPERIODENDDATE as USAGEPERIODENDDATE,b.SRCACCTINDEX as SRCACCTINDEX,b.DESTACCTINDEX as DESTACCTINDEX,b.UNPAIDAMOUNT as UNPAIDAMOUNT,b.PAYBYDATE as PAYBYDATE,b.SENDFORALLOCATION as SENDFORALLOCATION,b.BILLINGFUNCTIONCODE as BILLINGFUNCTIONCODE,
+				b.BILLTESTTARGETINDEX as BILLTESTTARGETINDEX,b.ISACTIVE as ISACTIVE,b.referenceBillIndex as referenceBillIndex,b.lastUpdateDate as lastUpdateDate,b.customfield1 as billsCustomField1,b.customfield2 as billsCustomField2,b.customfield3 as billsCustomField3,
+				b.customfield4 as billsCustomField4,b.customfield5 as billsCustomField5,bs.BILLINDEX as billsectionbillindex,bs.BILLSECTIONINDEX as BILLSECTIONINDEX,bs.SERVICEOPTIONINDEX as SERVICEOPTIONINDEX,bs.TYPE as TYPE,bs.CHARGE as CHARGE,bs.INFO1 as INFO1,
+				bs.INFO2 as INFO2,bs.INFO3 as INFO3,bs.REMARK as REMARK,bs.GLCODE as GLCODE,bs.FOREIGNCURRENCYCHARGE as FOREIGNCURRENCYCHARGE,bs.PRODUCTINDEX as PRODUCTINDEX,bs.ServiceIdentifier as ServiceIdentifier,
+				bs.customfield1 as billsectionsCustomField1,bs.customfield2 as billsectionsCustomField2,bs.customfield3 as billsectionsCustomField3,bs.customfield4 as billsectionsCustomField4,bs.customfield5 as billsectionsCustomField5
+				FROM bills b
+				JOIN billssections bs ON b.billindex = bs.billindex;
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES('billsandBillsSection.List','select [SELECT_CLAUSE] from bills_section_combine as v WHERE 1=1 [WHERE_CLAUSE]','ALL','This query use to fetch the data from the view for bills and billssections');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DROP VIEW bills_section_combine;
+				DELETE FROM sqlquery where queryId="billsandBillsSection.List";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='26Oct2023_19:40:00_tag'>
+		<tagDatabase tag='11.3.6.9_26Oct2023_19:40:00' />
+	</changeSet>
+
+   <changeSet author='Mangesh.Sawant' id='10Nov2023_10:27:27'>
+		<comment>SEBL-825: Bill sections to log serviceTransactionIndex against the entry and add support in generate and regenerate API.</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE BillsSections ADD COLUMN ServiceTransactionIndex INT DEFAULT 0 NULL;
+				ALTER TABLE TestBillsSections ADD COLUMN ServiceTransactionIndex INT DEFAULT 0 NULL;
+				ALTER TABLE BillsSectionsHistory ADD COLUMN ServiceTransactionIndex INT DEFAULT 0 NULL;
+				ALTER TABLE TestBillsSectionsHistory ADD COLUMN ServiceTransactionIndex INT DEFAULT 0 NULL;
+			]]>	
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE BillsSections DROP COLUMN ServiceTransactionIndex;
+				ALTER TABLE TestBillsSections DROP COLUMN ServiceTransactionIndex;
+				ALTER TABLE BillsSectionsHistory DROP COLUMN ServiceTransactionIndex;
+				ALTER TABLE TestBillsSectionsHistory DROP COLUMN ServiceTransactionIndex;
+			]]>		
+			</sql>
+		</rollback>
+	</changeSet>	
+	<changeSet author='Mangesh.Sawant' id='10Nov2023_10:27:27_tag'>
+		<tagDatabase tag='11.3.6.10_10Nov2023_10:27:27' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='10Nov2023_15:30:00'>
+		<comment>SER-11103: Update query missed in patch for CRM v11.3.6.8</comment>
+		<sql>
+			<![CDATA[
+				UPDATE event SET BEFORESC = NULL WHERE EVENTNAME = 'TT_ASSIGNED_TO_SYSTEMUSER';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE event SET BEFORESC = NULL WHERE EVENTNAME = 'TT_ASSIGNED_TO_SYSTEMUSER';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='10Nov2023_15:30:00_tag'>
+		<tagDatabase tag='11.3.6.10_10Nov2023_15:30:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='01Dec2023_20:45:00'>
+		<preConditions onFail="MARK_RAN">
+			<sqlCheck expectedResult="0">              
+            	  SELECT COUNT(*) FROM information_schema.PARTITIONS WHERE TABLE_SCHEMA = (SELECT DATABASE()) AND TABLE_NAME IN ('actionlog', 'billingtransactions', 'billingtransactionshistory', 'dunningnotificationlogs', 'externaltransactionlog', 'financialtransactionshistory', 'logintracker', 'notifications', 'operationserrorhistory', 'operationshistory', 'payments', 'paymentshistory', 'provisioninglogs') AND PARTITION_NAME = 'P202312'
+         	</sqlCheck>
+         </preConditions>
+		<comment>SER-11163 : Unbale to add customer from CRM/selfcare/MPOS</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE actionlog REORGANIZE PARTITION P202311 INTO (
+					PARTITION P202311 VALUES LESS THAN ('2023-12-01') ENGINE = InnoDB,
+					PARTITION P202312 VALUES LESS THAN ('2024-01-01') ENGINE = InnoDB,
+					PARTITION P202401 VALUES LESS THAN ('2024-02-01') ENGINE = InnoDB,
+					PARTITION P202402 VALUES LESS THAN ('2024-03-01') ENGINE = InnoDB,
+					PARTITION P202403 VALUES LESS THAN ('2024-04-01') ENGINE = InnoDB,
+					PARTITION P202404 VALUES LESS THAN ('2024-05-01') ENGINE = InnoDB,
+					PARTITION P202405 VALUES LESS THAN ('2024-06-01') ENGINE = InnoDB,
+					PARTITION P202406 VALUES LESS THAN ('2024-07-01') ENGINE = InnoDB,
+					PARTITION P202407 VALUES LESS THAN ('2024-08-01') ENGINE = InnoDB,
+					PARTITION P202408 VALUES LESS THAN ('2024-09-01') ENGINE = InnoDB,
+					PARTITION P202409 VALUES LESS THAN ('2024-10-01') ENGINE = InnoDB,
+					PARTITION P202410 VALUES LESS THAN ('2024-11-01') ENGINE = InnoDB,
+					PARTITION P202411 VALUES LESS THAN ('2024-12-01') ENGINE = InnoDB,
+					PARTITION P202412 VALUES LESS THAN (MAXVALUE) ENGINE = InnoDB
+				);
+			
+				ALTER TABLE billingtransactions REORGANIZE PARTITION P202311 INTO (
+					PARTITION P202311 VALUES LESS THAN ('2023-12-01') ENGINE = InnoDB,
+					PARTITION P202312 VALUES LESS THAN ('2024-01-01') ENGINE = InnoDB,
+					PARTITION P202401 VALUES LESS THAN ('2024-02-01') ENGINE = InnoDB,
+					PARTITION P202402 VALUES LESS THAN ('2024-03-01') ENGINE = InnoDB,
+					PARTITION P202403 VALUES LESS THAN ('2024-04-01') ENGINE = InnoDB,
+					PARTITION P202404 VALUES LESS THAN ('2024-05-01') ENGINE = InnoDB,
+					PARTITION P202405 VALUES LESS THAN ('2024-06-01') ENGINE = InnoDB,
+					PARTITION P202406 VALUES LESS THAN ('2024-07-01') ENGINE = InnoDB,
+					PARTITION P202407 VALUES LESS THAN ('2024-08-01') ENGINE = InnoDB,
+					PARTITION P202408 VALUES LESS THAN ('2024-09-01') ENGINE = InnoDB,
+					PARTITION P202409 VALUES LESS THAN ('2024-10-01') ENGINE = InnoDB,
+					PARTITION P202410 VALUES LESS THAN ('2024-11-01') ENGINE = InnoDB,
+					PARTITION P202411 VALUES LESS THAN ('2024-12-01') ENGINE = InnoDB,
+					PARTITION P202412 VALUES LESS THAN (MAXVALUE) ENGINE = InnoDB
+				);
+	
+				ALTER TABLE billingtransactionshistory REORGANIZE PARTITION P202311 INTO (
+					PARTITION P202311 VALUES LESS THAN ('2023-12-01') ENGINE = InnoDB,
+					PARTITION P202312 VALUES LESS THAN ('2024-01-01') ENGINE = InnoDB,
+					PARTITION P202401 VALUES LESS THAN ('2024-02-01') ENGINE = InnoDB,
+					PARTITION P202402 VALUES LESS THAN ('2024-03-01') ENGINE = InnoDB,
+					PARTITION P202403 VALUES LESS THAN ('2024-04-01') ENGINE = InnoDB,
+					PARTITION P202404 VALUES LESS THAN ('2024-05-01') ENGINE = InnoDB,
+					PARTITION P202405 VALUES LESS THAN ('2024-06-01') ENGINE = InnoDB,
+					PARTITION P202406 VALUES LESS THAN ('2024-07-01') ENGINE = InnoDB,
+					PARTITION P202407 VALUES LESS THAN ('2024-08-01') ENGINE = InnoDB,
+					PARTITION P202408 VALUES LESS THAN ('2024-09-01') ENGINE = InnoDB,
+					PARTITION P202409 VALUES LESS THAN ('2024-10-01') ENGINE = InnoDB,
+					PARTITION P202410 VALUES LESS THAN ('2024-11-01') ENGINE = InnoDB,
+					PARTITION P202411 VALUES LESS THAN ('2024-12-01') ENGINE = InnoDB,
+					PARTITION P202412 VALUES LESS THAN (MAXVALUE) ENGINE = InnoDB
+				);
+	
+				ALTER TABLE dunningnotificationlogs REORGANIZE PARTITION P202311 INTO (
+					PARTITION P202311 VALUES LESS THAN ('2023-12-01') ENGINE = InnoDB,
+					PARTITION P202312 VALUES LESS THAN ('2024-01-01') ENGINE = InnoDB,
+					PARTITION P202401 VALUES LESS THAN ('2024-02-01') ENGINE = InnoDB,
+					PARTITION P202402 VALUES LESS THAN ('2024-03-01') ENGINE = InnoDB,
+					PARTITION P202403 VALUES LESS THAN ('2024-04-01') ENGINE = InnoDB,
+					PARTITION P202404 VALUES LESS THAN ('2024-05-01') ENGINE = InnoDB,
+					PARTITION P202405 VALUES LESS THAN ('2024-06-01') ENGINE = InnoDB,
+					PARTITION P202406 VALUES LESS THAN ('2024-07-01') ENGINE = InnoDB,
+					PARTITION P202407 VALUES LESS THAN ('2024-08-01') ENGINE = InnoDB,
+					PARTITION P202408 VALUES LESS THAN ('2024-09-01') ENGINE = InnoDB,
+					PARTITION P202409 VALUES LESS THAN ('2024-10-01') ENGINE = InnoDB,
+					PARTITION P202410 VALUES LESS THAN ('2024-11-01') ENGINE = InnoDB,
+					PARTITION P202411 VALUES LESS THAN ('2024-12-01') ENGINE = InnoDB,
+					PARTITION P202412 VALUES LESS THAN (MAXVALUE) ENGINE = InnoDB
+				);
+			
+				ALTER TABLE externaltransactionlog REORGANIZE PARTITION P202311 INTO (
+					PARTITION P202311 VALUES LESS THAN ('2023-12-01') ENGINE = InnoDB,
+					PARTITION P202312 VALUES LESS THAN ('2024-01-01') ENGINE = InnoDB,
+					PARTITION P202401 VALUES LESS THAN ('2024-02-01') ENGINE = InnoDB,
+					PARTITION P202402 VALUES LESS THAN ('2024-03-01') ENGINE = InnoDB,
+					PARTITION P202403 VALUES LESS THAN ('2024-04-01') ENGINE = InnoDB,
+					PARTITION P202404 VALUES LESS THAN ('2024-05-01') ENGINE = InnoDB,
+					PARTITION P202405 VALUES LESS THAN ('2024-06-01') ENGINE = InnoDB,
+					PARTITION P202406 VALUES LESS THAN ('2024-07-01') ENGINE = InnoDB,
+					PARTITION P202407 VALUES LESS THAN ('2024-08-01') ENGINE = InnoDB,
+					PARTITION P202408 VALUES LESS THAN ('2024-09-01') ENGINE = InnoDB,
+					PARTITION P202409 VALUES LESS THAN ('2024-10-01') ENGINE = InnoDB,
+					PARTITION P202410 VALUES LESS THAN ('2024-11-01') ENGINE = InnoDB,
+					PARTITION P202411 VALUES LESS THAN ('2024-12-01') ENGINE = InnoDB,
+					PARTITION P202412 VALUES LESS THAN (MAXVALUE) ENGINE = InnoDB
+				);
+			
+				ALTER TABLE financialtransactionshistory REORGANIZE PARTITION P202311 INTO (
+					PARTITION P202311 VALUES LESS THAN ('2023-12-01') ENGINE = InnoDB,
+					PARTITION P202312 VALUES LESS THAN ('2024-01-01') ENGINE = InnoDB,
+					PARTITION P202401 VALUES LESS THAN ('2024-02-01') ENGINE = InnoDB,
+					PARTITION P202402 VALUES LESS THAN ('2024-03-01') ENGINE = InnoDB,
+					PARTITION P202403 VALUES LESS THAN ('2024-04-01') ENGINE = InnoDB,
+					PARTITION P202404 VALUES LESS THAN ('2024-05-01') ENGINE = InnoDB,
+					PARTITION P202405 VALUES LESS THAN ('2024-06-01') ENGINE = InnoDB,
+					PARTITION P202406 VALUES LESS THAN ('2024-07-01') ENGINE = InnoDB,
+					PARTITION P202407 VALUES LESS THAN ('2024-08-01') ENGINE = InnoDB,
+					PARTITION P202408 VALUES LESS THAN ('2024-09-01') ENGINE = InnoDB,
+					PARTITION P202409 VALUES LESS THAN ('2024-10-01') ENGINE = InnoDB,
+					PARTITION P202410 VALUES LESS THAN ('2024-11-01') ENGINE = InnoDB,
+					PARTITION P202411 VALUES LESS THAN ('2024-12-01') ENGINE = InnoDB,
+					PARTITION P202412 VALUES LESS THAN (MAXVALUE) ENGINE = InnoDB
+				);
+			
+				ALTER TABLE logintracker REORGANIZE PARTITION P202311 INTO (
+					PARTITION P202311 VALUES LESS THAN ('2023-12-01') ENGINE = InnoDB,
+					PARTITION P202312 VALUES LESS THAN ('2024-01-01') ENGINE = InnoDB,
+					PARTITION P202401 VALUES LESS THAN ('2024-02-01') ENGINE = InnoDB,
+					PARTITION P202402 VALUES LESS THAN ('2024-03-01') ENGINE = InnoDB,
+					PARTITION P202403 VALUES LESS THAN ('2024-04-01') ENGINE = InnoDB,
+					PARTITION P202404 VALUES LESS THAN ('2024-05-01') ENGINE = InnoDB,
+					PARTITION P202405 VALUES LESS THAN ('2024-06-01') ENGINE = InnoDB,
+					PARTITION P202406 VALUES LESS THAN ('2024-07-01') ENGINE = InnoDB,
+					PARTITION P202407 VALUES LESS THAN ('2024-08-01') ENGINE = InnoDB,
+					PARTITION P202408 VALUES LESS THAN ('2024-09-01') ENGINE = InnoDB,
+					PARTITION P202409 VALUES LESS THAN ('2024-10-01') ENGINE = InnoDB,
+					PARTITION P202410 VALUES LESS THAN ('2024-11-01') ENGINE = InnoDB,
+					PARTITION P202411 VALUES LESS THAN ('2024-12-01') ENGINE = InnoDB,
+					PARTITION P202412 VALUES LESS THAN (MAXVALUE) ENGINE = InnoDB
+				);
+			
+				ALTER TABLE notifications REORGANIZE PARTITION P202311 INTO (
+					PARTITION P202311 VALUES LESS THAN ('2023-12-01') ENGINE = InnoDB,
+					PARTITION P202312 VALUES LESS THAN ('2024-01-01') ENGINE = InnoDB,
+					PARTITION P202401 VALUES LESS THAN ('2024-02-01') ENGINE = InnoDB,
+					PARTITION P202402 VALUES LESS THAN ('2024-03-01') ENGINE = InnoDB,
+					PARTITION P202403 VALUES LESS THAN ('2024-04-01') ENGINE = InnoDB,
+					PARTITION P202404 VALUES LESS THAN ('2024-05-01') ENGINE = InnoDB,
+					PARTITION P202405 VALUES LESS THAN ('2024-06-01') ENGINE = InnoDB,
+					PARTITION P202406 VALUES LESS THAN ('2024-07-01') ENGINE = InnoDB,
+					PARTITION P202407 VALUES LESS THAN ('2024-08-01') ENGINE = InnoDB,
+					PARTITION P202408 VALUES LESS THAN ('2024-09-01') ENGINE = InnoDB,
+					PARTITION P202409 VALUES LESS THAN ('2024-10-01') ENGINE = InnoDB,
+					PARTITION P202410 VALUES LESS THAN ('2024-11-01') ENGINE = InnoDB,
+					PARTITION P202411 VALUES LESS THAN ('2024-12-01') ENGINE = InnoDB,
+					PARTITION P202412 VALUES LESS THAN (MAXVALUE) ENGINE = InnoDB
+				);
+			
+				ALTER TABLE operationserrorhistory REORGANIZE PARTITION P202311 INTO (
+					PARTITION P202311 VALUES LESS THAN ('2023-12-01') ENGINE = InnoDB,
+					PARTITION P202312 VALUES LESS THAN ('2024-01-01') ENGINE = InnoDB,
+					PARTITION P202401 VALUES LESS THAN ('2024-02-01') ENGINE = InnoDB,
+					PARTITION P202402 VALUES LESS THAN ('2024-03-01') ENGINE = InnoDB,
+					PARTITION P202403 VALUES LESS THAN ('2024-04-01') ENGINE = InnoDB,
+					PARTITION P202404 VALUES LESS THAN ('2024-05-01') ENGINE = InnoDB,
+					PARTITION P202405 VALUES LESS THAN ('2024-06-01') ENGINE = InnoDB,
+					PARTITION P202406 VALUES LESS THAN ('2024-07-01') ENGINE = InnoDB,
+					PARTITION P202407 VALUES LESS THAN ('2024-08-01') ENGINE = InnoDB,
+					PARTITION P202408 VALUES LESS THAN ('2024-09-01') ENGINE = InnoDB,
+					PARTITION P202409 VALUES LESS THAN ('2024-10-01') ENGINE = InnoDB,
+					PARTITION P202410 VALUES LESS THAN ('2024-11-01') ENGINE = InnoDB,
+					PARTITION P202411 VALUES LESS THAN ('2024-12-01') ENGINE = InnoDB,
+					PARTITION P202412 VALUES LESS THAN (MAXVALUE) ENGINE = InnoDB
+				);
+	
+				ALTER TABLE operationshistory REORGANIZE PARTITION P202311 INTO (
+					PARTITION P202311 VALUES LESS THAN ('2023-12-01') ENGINE = InnoDB,
+					PARTITION P202312 VALUES LESS THAN ('2024-01-01') ENGINE = InnoDB,
+					PARTITION P202401 VALUES LESS THAN ('2024-02-01') ENGINE = InnoDB,
+					PARTITION P202402 VALUES LESS THAN ('2024-03-01') ENGINE = InnoDB,
+					PARTITION P202403 VALUES LESS THAN ('2024-04-01') ENGINE = InnoDB,
+					PARTITION P202404 VALUES LESS THAN ('2024-05-01') ENGINE = InnoDB,
+					PARTITION P202405 VALUES LESS THAN ('2024-06-01') ENGINE = InnoDB,
+					PARTITION P202406 VALUES LESS THAN ('2024-07-01') ENGINE = InnoDB,
+					PARTITION P202407 VALUES LESS THAN ('2024-08-01') ENGINE = InnoDB,
+					PARTITION P202408 VALUES LESS THAN ('2024-09-01') ENGINE = InnoDB,
+					PARTITION P202409 VALUES LESS THAN ('2024-10-01') ENGINE = InnoDB,
+					PARTITION P202410 VALUES LESS THAN ('2024-11-01') ENGINE = InnoDB,
+					PARTITION P202411 VALUES LESS THAN ('2024-12-01') ENGINE = InnoDB,
+					PARTITION P202412 VALUES LESS THAN (MAXVALUE) ENGINE = InnoDB
+				);
+
+				ALTER TABLE payments REORGANIZE PARTITION P202311 INTO (
+					PARTITION P202311 VALUES LESS THAN ('2023-12-01') ENGINE = InnoDB,
+					PARTITION P202312 VALUES LESS THAN ('2024-01-01') ENGINE = InnoDB,
+					PARTITION P202401 VALUES LESS THAN ('2024-02-01') ENGINE = InnoDB,
+					PARTITION P202402 VALUES LESS THAN ('2024-03-01') ENGINE = InnoDB,
+					PARTITION P202403 VALUES LESS THAN ('2024-04-01') ENGINE = InnoDB,
+					PARTITION P202404 VALUES LESS THAN ('2024-05-01') ENGINE = InnoDB,
+					PARTITION P202405 VALUES LESS THAN ('2024-06-01') ENGINE = InnoDB,
+					PARTITION P202406 VALUES LESS THAN ('2024-07-01') ENGINE = InnoDB,
+					PARTITION P202407 VALUES LESS THAN ('2024-08-01') ENGINE = InnoDB,
+					PARTITION P202408 VALUES LESS THAN ('2024-09-01') ENGINE = InnoDB,
+					PARTITION P202409 VALUES LESS THAN ('2024-10-01') ENGINE = InnoDB,
+					PARTITION P202410 VALUES LESS THAN ('2024-11-01') ENGINE = InnoDB,
+					PARTITION P202411 VALUES LESS THAN ('2024-12-01') ENGINE = InnoDB,
+					PARTITION P202412 VALUES LESS THAN (MAXVALUE) ENGINE = InnoDB
+				);
+	
+				ALTER TABLE paymentshistory REORGANIZE PARTITION P202311 INTO (
+					PARTITION P202311 VALUES LESS THAN ('2023-12-01') ENGINE = InnoDB,
+					PARTITION P202312 VALUES LESS THAN ('2024-01-01') ENGINE = InnoDB,
+					PARTITION P202401 VALUES LESS THAN ('2024-02-01') ENGINE = InnoDB,
+					PARTITION P202402 VALUES LESS THAN ('2024-03-01') ENGINE = InnoDB,
+					PARTITION P202403 VALUES LESS THAN ('2024-04-01') ENGINE = InnoDB,
+					PARTITION P202404 VALUES LESS THAN ('2024-05-01') ENGINE = InnoDB,
+					PARTITION P202405 VALUES LESS THAN ('2024-06-01') ENGINE = InnoDB,
+					PARTITION P202406 VALUES LESS THAN ('2024-07-01') ENGINE = InnoDB,
+					PARTITION P202407 VALUES LESS THAN ('2024-08-01') ENGINE = InnoDB,
+					PARTITION P202408 VALUES LESS THAN ('2024-09-01') ENGINE = InnoDB,
+					PARTITION P202409 VALUES LESS THAN ('2024-10-01') ENGINE = InnoDB,
+					PARTITION P202410 VALUES LESS THAN ('2024-11-01') ENGINE = InnoDB,
+					PARTITION P202411 VALUES LESS THAN ('2024-12-01') ENGINE = InnoDB,
+					PARTITION P202412 VALUES LESS THAN (MAXVALUE) ENGINE = InnoDB
+				);
+	
+				ALTER TABLE provisioninglogs REORGANIZE PARTITION P202311 INTO (
+					PARTITION P202311 VALUES LESS THAN ('2023-12-01') ENGINE = InnoDB,
+					PARTITION P202312 VALUES LESS THAN ('2024-01-01') ENGINE = InnoDB,
+					PARTITION P202401 VALUES LESS THAN ('2024-02-01') ENGINE = InnoDB,
+					PARTITION P202402 VALUES LESS THAN ('2024-03-01') ENGINE = InnoDB,
+					PARTITION P202403 VALUES LESS THAN ('2024-04-01') ENGINE = InnoDB,
+					PARTITION P202404 VALUES LESS THAN ('2024-05-01') ENGINE = InnoDB,
+					PARTITION P202405 VALUES LESS THAN ('2024-06-01') ENGINE = InnoDB,
+					PARTITION P202406 VALUES LESS THAN ('2024-07-01') ENGINE = InnoDB,
+					PARTITION P202407 VALUES LESS THAN ('2024-08-01') ENGINE = InnoDB,
+					PARTITION P202408 VALUES LESS THAN ('2024-09-01') ENGINE = InnoDB,
+					PARTITION P202409 VALUES LESS THAN ('2024-10-01') ENGINE = InnoDB,
+					PARTITION P202410 VALUES LESS THAN ('2024-11-01') ENGINE = InnoDB,
+					PARTITION P202411 VALUES LESS THAN ('2024-12-01') ENGINE = InnoDB,
+					PARTITION P202412 VALUES LESS THAN (MAXVALUE) ENGINE = InnoDB
+				);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE actionlog DROP PARTITION P202312, P202401, P202402, P202403, P202404, P202405, P202406, P202407, P202408, P202409, P202410, P202411, P202412;		
+				ALTER TABLE billingtransactions DROP PARTITION P202312, P202401, P202402, P202403, P202404, P202405, P202406, P202407, P202408, P202409, P202410, P202411, P202412;
+				ALTER TABLE billingtransactionshistory DROP PARTITION P202312, P202401, P202402, P202403, P202404, P202405, P202406, P202407, P202408, P202409, P202410, P202411, P202412;
+				ALTER TABLE dunningnotificationlogs DROP PARTITION P202312, P202401, P202402, P202403, P202404, P202405, P202406, P202407, P202408, P202409, P202410, P202411, P202412;
+				ALTER TABLE externaltransactionlog DROP PARTITION P202312, P202401, P202402, P202403, P202404, P202405, P202406, P202407, P202408, P202409, P202410, P202411, P202412;
+				ALTER TABLE financialtransactionshistory DROP PARTITION P202312, P202401, P202402, P202403, P202404, P202405, P202406, P202407, P202408, P202409, P202410, P202411, P202412;
+				ALTER TABLE logintracker DROP PARTITION P202312, P202401, P202402, P202403, P202404, P202405, P202406, P202407, P202408, P202409, P202410, P202411, P202412;
+				ALTER TABLE notifications DROP PARTITION P202312, P202401, P202402, P202403, P202404, P202405, P202406, P202407, P202408, P202409, P202410, P202411, P202412;
+				ALTER TABLE operationserrorhistory DROP PARTITION P202312, P202401, P202402, P202403, P202404, P202405, P202406, P202407, P202408, P202409, P202410, P202411, P202412;
+				ALTER TABLE operationshistory DROP PARTITION P202312, P202401, P202402, P202403, P202404, P202405, P202406, P202407, P202408, P202409, P202410, P202411, P202412;
+				ALTER TABLE payments DROP PARTITION P202312, P202401, P202402, P202403, P202404, P202405, P202406, P202407, P202408, P202409, P202410, P202411, P202412;
+				ALTER TABLE paymentshistory DROP PARTITION P202312, P202401, P202402, P202403, P202404, P202405, P202406, P202407, P202408, P202409, P202410, P202411, P202412;
+				ALTER TABLE provisioninglogs DROP PARTITION P202312, P202401, P202402, P202403, P202404, P202405, P202406, P202407, P202408, P202409, P202410, P202411, P202412;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='01Dec2023_20:45:00_tag'>
+		<tagDatabase tag='11.3.6.10_01Dec2023_20:45:00' />
+	</changeSet>
+	
+	<changeSet author='kapish.tikkiwal' id='04Dec2023_13:00:00'>
+		<comment>SER-11138:Separate operation events for refill by voucher and refill by offer</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO operationsevent (`COMMANDNAME`,`DISPLAYEVENTNAME`,`FIELDSUPDATED`,`ENTITYCLASS`,`ALLOWINSERT`,`ROLESLIMIT`,`ROLLBACKSUPPORTED`,`FIELDPERMISSIONKEY`,`OPERATIONHISTORYSUPPORTED`,`RELATIVE`) VALUES ('RefillByOffer','Refills the subscriber account based on product catalog offer','OfferId, VoucherId, OfferCost, Allowances, Actor, OfferName, transactionId,PCOfferDetails,operationComment,MAINWALLETBALANCE,refillType','com.alepo.product.ase.model.Subscriber',0,'',0,'',1,0);
+				INSERT INTO operationsevent (`COMMANDNAME`,`DISPLAYEVENTNAME`,`FIELDSUPDATED`,`ENTITYCLASS`,`ALLOWINSERT`,`ROLESLIMIT`,`ROLLBACKSUPPORTED`,`FIELDPERMISSIONKEY`,`OPERATIONHISTORYSUPPORTED`,`RELATIVE`) VALUES ('RefillByVoucher','Refills the subscriber account based on voucher','OfferId, VoucherId, OfferCost, Allowances, Actor, OfferName, transactionId,PCOfferDetails,operationComment,MAINWALLETBALANCE,refillType','com.alepo.product.ase.model.Subscriber',0,'',0,'',1,0);	
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				delete from operationsevent where commandname in ('RefillByVoucher','RefillByOffer');
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='kapish.tikkiwal' id='04Dec2023_13:00:00_tag'>
+		<tagDatabase tag='11.3.6.11_04Dec2023_13:00:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='04Dec2023_18:30:00'>
+		<comment>SER-11106: TT_ASSIGNED_TO_SYSTEMUSER_INAPP event is not working as expected</comment>
+		<sql>
+			<![CDATA[
+				UPDATE event SET BEFORESC = NULL WHERE EVENTNAME = 'TT_ASSIGNED_TO_SYSTEMUSER';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE event SET BEFORESC = NULL WHERE EVENTNAME = 'TT_ASSIGNED_TO_SYSTEMUSER';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='04Dec2023_18:30:00_tag'>
+		<tagDatabase tag='11.3.6.11_04Dec2023_18:30:00' />
+	</changeSet>
+	
+	<changeSet author='rimjhim.agarwal' id='07Dec2023_16:30:00'>
+		<comment>SER-11155: As an operator, I want the CRM to capture customer gender while customer onboarding</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('1','Male','text',1,'UserGender','This configuration is used to define gender of user','',0,'R&D and SI');
+                INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('2','Female','text',1,'UserGender','This configuration is used to define gender of user','',0,'R&D and SI');
+                INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('3','Others','text',1,'UserGender','This configuration is used to define gender of user','',0,'R&D and SI');
+                ALTER TABLE userdetails ADD COLUMN GENDER smallint(6) DEFAULT 0 COMMENT 'Gender of user' AFTER DATEOFBIRTH;
+                UPDATE operationsevent SET FIELDSUPDATED = 'serviceIndex,servicesTransactionIndex,serviceOptions,service_,promotionalCode,serviceOptionName,gender' WHERE COMMANDNAME = 'addSubscriber';
+                INSERT INTO portletfieldstable (PORTLETNAME ,CONTROLLNAME,CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) VALUES ('addcustomerwizard_WAR_SubscriberManagement5231' ,'userDetails_gender', 'text','GENDER',0,0);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE from systemconfigurations where CONFIGGROUP="UserGender";
+				ALTER TABLE userdetails DROP COLUMN GENDER;
+				UPDATE operationsevent SET FIELDSUPDATED = 'serviceIndex,servicesTransactionIndex,serviceOptions,service_,promotionalCode,serviceOptionName' WHERE COMMANDNAME = 'addSubscriber';
+				DELETE FROM portletfieldstable WHERE PORTLETNAME = 'addcustomerwizard_WAR_SubscriberManagement5231' AND CONTROLLNAME = 'userDetails_gender';
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='rimjhim.agarwal' id='07Dec2023_16:30:00_tag'>
+		<tagDatabase tag='11.3.6.11_07Dec2023_16:30:00' />
+	</changeSet>
+	
+	<changeSet author='rimjhim.agarwal' id='07Dec2023_18:30:00'>
+		<comment>SER-11158: As an operator, I want the deleted history of the customer to support gender field</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE userdetailshistory ADD COLUMN GENDER smallint(6) DEFAULT 0 COMMENT 'Gender of user' AFTER DATEOFBIRTH;
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+			   ALTER TABLE userdetailshistory DROP COLUMN GENDER;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='rimjhim.agarwal' id='07Dec2023_18:30:00_tag'>
+		<tagDatabase tag='11.3.6.11_07Dec2023_18:30:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='08Dec2023_18:40:00'>
+		<comment> SER-11085 : Requirement for API to fetch all services contracted by customer</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery VALUES (0,"getAllServicesOfSubscriber","SELECT [SELECT_CLAUSE] FROM ServicesTransactions ST, Users U, ServiceOptions SO, Services S WHERE ST.UserIndex=U.UserIndex AND ST.ServiceIndex=SO.ServiceIndex AND ST.planIndex=U.planIndex AND ST.ServiceIndex=S.ServiceIndex  AND ST.ServiceOptionIndex=SO.ServiceOptionIndex [WHERE_CLAUSE]","ALL","Fetches the list of all the services of the subscriber.");
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM sqlquery WHERE queryid = "getAllServicesOfSubscriber";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='08Dec2023_18:40:00_tag'>
+		<tagDatabase tag='11.3.6.11_08Dec2023_18:40:00' />
+	</changeSet>
+	
+	<changeSet author='rimjhim.agarwal' id='11Dec2023_12:00:00'>
+		<comment>SER-11156: As a CSR agent, I shall be able to view and update the customer gender via customer 360</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO portletfieldstable (PORTLETNAME ,CONTROLLNAME,CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) VALUES ('customerview_WAR_subscribermanagement5231' ,'userDetails_gender', 'text','GENDER',0,0);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+			   DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_gender';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='rimjhim.agarwal' id='11Dec2023_12:00:00_tag'>
+		<tagDatabase tag='11.3.6.11_11Dec2023_12:00:00' />
+	</changeSet>
+	 
+	 <changeSet author='lovish.kalra' id='21Dec2023_16:30:00'>
+		<comment>SER-10437: Adding field level permission for 'Assign ticket on escalation to'</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO portletfieldstable (PORTLETNAME ,CONTROLLNAME,CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) VALUES ('affiliates_WAR_resellermanagement5231' ,'assignTicketOnEscalationTo', 'text','assign_Ticket_On_Escalation_To',0,0);
+				INSERT INTO portletfieldspermission (PORTLETFIELDID, ROLENAME, PERMISSION, PORTLETNAME)
+					SELECT pft.ID, role, 'R', 'affiliates_WAR_resellermanagement5231' FROM portletfieldstable pft
+					CROSS JOIN (SELECT 'POS Admin' AS role UNION ALL SELECT 'POS Agent' UNION ALL SELECT 'Distributor Agent' UNION ALL SELECT 'Distributor Admin') AS roles
+					WHERE pft.PORTLETNAME = 'affiliates_WAR_resellermanagement5231'	AND pft.CONTROLLNAME = 'assignTicketOnEscalationTo';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM portletfieldspermission WHERE PORTLETFIELDID IN (SELECT pft.ID FROM portletfieldstable pft 
+					WHERE pft.PORTLETNAME = 'affiliates_WAR_resellermanagement5231' AND pft.CONTROLLNAME = 'assignTicketOnEscalationTo');
+				DELETE FROM portletfieldstable WHERE PORTLETNAME = 'affiliates_WAR_resellermanagement5231' AND CONTROLLNAME = 'assignTicketOnEscalationTo';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='21Dec2023_16:30:00_tag'>
+		<tagDatabase tag='11.3.6.11_21Dec2023_16:30:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='26Dec2023_16:00:00'>
+		<comment>SER-11180:Preventing notification to the customer on any update in internal comments</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,DISABLED,WhoCanUpdate) VALUES("SkipTroubleTicketNotification","internalComments",'text',1,"MISC","This system paramter use for the skipping Email and whatsapp notification of the user on the updating the trouble ticket. The Configuration contains the comma seperated values.The key must be in appropriate case.",0,0);
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,DISABLED,WhoCanUpdate) VALUES("SkippingNotificationForEvents","TROUBLE_TICKET_CUSTOM_EMAIL,TROUBLE_TICKET_CUSTOM_WHATSAPP",'text',1,"MISC","This system paramter contains the comma seperated event name use for the skipping the notification sending for the user",0,0);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE from systemconfigurations where CONFIGGROUP="MISC" and CONFIGKEY="SkipTroubleTicketNotification";
+				DELETE from systemconfigurations where CONFIGGROUP="MISC" and CONFIGKEY="SkippingNotificationForEvents";
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='mayur.jaware' id='26Dec2023_16:00:00_tag'>
+		<tagDatabase tag='11.3.6.12_26Dec2023_16:00:00' />
+	</changeSet>
+	
+	<changeSet author='sparsh.gupta' id='05Jan2024_16:00:00'>
+		<comment>SER-11206:CRM Language translation changes</comment>
+		<sql>
+			<![CDATA[
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'Title'},
+					'subject':{'enable':0,'label':'N/A'},
+					'contents':{'enable':1,'label':'Body'},
+					'custom1':{'enable':1,'label':'REST_URL'},
+					'custom2':{'enable':1,'label':'Icon_URL'},
+					'custom3':{'enable':1,'label':'Additional_Fields'},
+					'custom4':{'enable':1,'label':'External_Event_Id'}
+				}" where EVENTTYPEID= "22";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'Email_From'},
+					'subject':{'enable':1,'label':'Email_Subject'},
+					'contents':{'enable':1,'label':'Email_Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':1,'label':'Attachments'},
+					'custom3':{'enable':1,'label':'BCC/CC'}
+				}" where EVENTTYPEID= "1";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'SMS_From'},
+					'subject':{'enable':0,'label':'N/A'},
+					'contents':{'enable':1,'label':'SMS_Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':0,'label':'N/A'},
+					'custom3':{'enable':0,'label':'N/A'},
+					'custom4':{'enable':1,'label':'Data_Encoding'}
+				}" where EVENTTYPEID= "17";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'Server_API_Key'},
+					'subject':{'enable':1,'label':'Title'},
+					'contents':{'enable':1,'label':'Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':1,'label':'Server_URL'},
+					'custom3':{'enable':1,'label':'Type'}
+				}" where EVENTTYPEID= "20";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'SMS_From'},
+					'subject':{'enable':0,'label':'N/A'},
+					'contents':{'enable':1,'label':'SMS_Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':0,'label':'N/A'},
+					'custom3':{'enable':0,'label':'N/A'}
+				}" where EVENTTYPEID= "21";
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'Title'},
+					'subject':{'enable':0,'label':'N/A'},
+					'contents':{'enable':1,'label':'Body'},
+					'custom1':{'enable':1,'label':'REST URL'},
+					'custom2':{'enable':1,'label':'Icon URL'},
+					'custom3':{'enable':1,'label':'Additional Fields'},
+					'custom4':{'enable':1,'label':'External Event Id'}
+				}" where EVENTTYPEID= "22";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'Email From'},
+					'subject':{'enable':1,'label':'Email Subject'},
+					'contents':{'enable':1,'label':'Email Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':1,'label':'Attachments'},
+					'custom3':{'enable':1,'label':'BCC/CC'}
+				}" where EVENTTYPEID= "1";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'SMS From'},
+					'subject':{'enable':0,'label':'N/A'},
+					'contents':{'enable':1,'label':'SMS Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':0,'label':'N/A'},
+					'custom3':{'enable':0,'label':'N/A'},
+					'custom4':{'enable':1,'label':'Data Encoding'}
+				}" where EVENTTYPEID= "17";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'Server API Key'},
+					'subject':{'enable':1,'label':'Title'},
+					'contents':{'enable':1,'label':'Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':1,'label':'Server URL'},
+					'custom3':{'enable':1,'label':'Type'}
+				}" where EVENTTYPEID= "20";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'SMS From'},
+					'subject':{'enable':0,'label':'N/A'},
+					'contents':{'enable':1,'label':'SMS Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':0,'label':'N/A'},
+					'custom3':{'enable':0,'label':'N/A'}
+				}" where EVENTTYPEID= "21";
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='sparsh.gupta' id='05Jan2024_16:00:00_tag'>
+		<tagDatabase tag='11.3.6.12_05Jan2024_16:00:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='11Jan2024_11:30:00'>
+		<comment>SER-10988: As an operator I want the schema of the waiver amount column in the service transactions table to be changed to support multiple setup and deposit charges</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE servicestransactions MODIFY COLUMN SETUPFEEWAIVERAMOUNT TEXT DEFAULT '' COMMENT 'Stores the amount waived for the service setup fee.';
+				ALTER TABLE servicestransactions MODIFY COLUMN DEPOSITWAIVERAMOUNT TEXT DEFAULT '' COMMENT 'Stores the amount waived for the service deposit fee.';
+				ALTER TABLE servicestransactions MODIFY COLUMN DEPOSIT TEXT DEFAULT '' COMMENT 'Represents the deposit amount required during service registration.';
+				
+				ALTER TABLE servicestransupdatehistory MODIFY COLUMN SETUPFEEWAIVERAMOUNT TEXT DEFAULT '' COMMENT 'Stores the amount waived for the service setup fee.';
+				ALTER TABLE servicestransupdatehistory MODIFY COLUMN DEPOSITWAIVERAMOUNT TEXT DEFAULT '' COMMENT 'Stores the amount waived for the service deposit fee.';
+				ALTER TABLE servicestransupdatehistory MODIFY COLUMN DEPOSIT TEXT DEFAULT '' COMMENT 'Represents the deposit amount required during service registration.';
+				
+				ALTER TABLE servicestransactionshist MODIFY COLUMN SETUPFEEWAIVERAMOUNT TEXT DEFAULT '' COMMENT 'Stores the amount waived for the service setup fee.';
+				ALTER TABLE servicestransactionshist MODIFY COLUMN DEPOSITWAIVERAMOUNT TEXT DEFAULT '' COMMENT 'Stores the amount waived for the service deposit fee.';
+				ALTER TABLE servicestransactionshist MODIFY COLUMN DEPOSIT TEXT DEFAULT '' COMMENT 'Represents the deposit amount required during service registration.';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+					ALTER TABLE servicestransactions MODIFY COLUMN SETUPFEEWAIVERAMOUNT double DEFAULT 0 COMMENT 'It stores the waived amount on service setup fee';
+					ALTER TABLE servicestransactions MODIFY COLUMN DEPOSITWAIVERAMOUNT double DEFAULT 0 COMMENT 'Waiver Amount that the user has to deposit at the time of registration.';
+					ALTER TABLE servicestransactions MODIFY COLUMN DEPOSIT double DEFAULT 0 COMMENT 'Amount that the user has to deposit at the time of registration.';
+					
+					ALTER TABLE servicestransupdatehistory MODIFY COLUMN SETUPFEEWAIVERAMOUNT double DEFAULT 0 COMMENT 'It stores the waived amount on service setup fee';
+					ALTER TABLE servicestransupdatehistory MODIFY COLUMN DEPOSITWAIVERAMOUNT double DEFAULT 0 COMMENT 'Waiver Amount that the user has to deposit at the time of registration.';
+					ALTER TABLE servicestransupdatehistory MODIFY COLUMN DEPOSIT double DEFAULT 0 COMMENT 'Amount that the user has to deposit at the time of registration.';
+					
+					ALTER TABLE servicestransactionshist MODIFY COLUMN SETUPFEEWAIVERAMOUNT double DEFAULT 0;
+					ALTER TABLE servicestransactionshist MODIFY COLUMN DEPOSITWAIVERAMOUNT double DEFAULT 0;
+					ALTER TABLE servicestransactionshist MODIFY COLUMN DEPOSIT double DEFAULT 0;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='11Jan2024_11:30:00_tag'>
+		<tagDatabase tag='11.3.6.12_11Jan2024_11:30:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='11Jan2024_15:00:00'>
+		<comment>SER-11181:As an operator I want the waiver amount field to be RBA enabled</comment>
+		<sql>
+			<![CDATA[
+				UPDATE portletfieldstable SET CONTROLLKEY = 'DEPOSIT_WAIVER_AMOUNT' WHERE PORTLETNAME='addcustomerwizard_WAR_subscribermanagement5231' AND CONTROLLNAME='Subscriber_DepositWaiverAmount';
+				UPDATE portletfieldstable SET CONTROLLKEY = 'DEPOSIT_WAIVER_AMOUNT' WHERE PORTLETNAME='customerview_WAR_subscribermanagement5231' AND CONTROLLNAME='Subscriber_DepositWaiverAmount';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE portletfieldstable SET CONTROLLKEY = 'WAIVER_AMOUNT' WHERE PORTLETNAME='addcustomerwizard_WAR_subscribermanagement5231' AND CONTROLLNAME='Subscriber_DepositWaiverAmount';
+				UPDATE portletfieldstable SET CONTROLLKEY = 'WAIVER_AMOUNT' WHERE PORTLETNAME='customerview_WAR_subscribermanagement5231' AND CONTROLLNAME='Subscriber_DepositWaiverAmount';
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='mayur.jaware' id='11Jan2024_15:00:00_tag'>
+		<tagDatabase tag='11.3.6.12_11Jan2024_15:00:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='17Jan2024_19:10:00'>
+		<comment>SER-10248:Subscriber Registration API Unable to register a customer with category Enterprise and subcategory MNC</comment>
+		<sql>
+			<![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = 'Manufacturing,Merchandising,Franchise' WHERE CONFIGKEY='2' AND CONFIGGROUP='UserSubCategory';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = 'Manufacturing,Merchandising,MNC,Franchise' WHERE CONFIGKEY='2' AND CONFIGGROUP='UserSubCategory';
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='mayur.jaware' id='17Jan2024_19:10:00_tag'>
+		<tagDatabase tag='11.3.6.12_17Jan2024_19:10:00' />
+	</changeSet>
+	
+	<changeSet author='rimjhim.agarwal' id='05Feb2024_11:30:00'>
+		<comment>SER-11254:Unable to Search Customers based on Contract type on ManageCustomers Page on CRM</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE from users users join userdetails userDetails on userDetails.userIndex=users.userIndex join plans plans on plans.planIndex = users.planIndex left join userhierarchy userhierarchy on users.userIndex = userhierarchy.subscriberindex left join affiliates on   users.userid = affiliates.affiliatename left join billingpolicies on users.BILLINGPOLICYINDEX = billingpolicies.BILLINGPOLICYINDEX where affiliates.affiliatename is null and  WHERE_CLAUSE ' WHERE QUERYID = 'CUSTOMER.QUERY';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE from users users join userdetails userDetails on userDetails.userIndex=users.userIndex join plans plans on plans.planIndex = users.planIndex left join userhierarchy userhierarchy on users.userIndex = userhierarchy.subscriberindex left join affiliates on   users.userid = affiliates.affiliatename  where affiliates.affiliatename is null and  WHERE_CLAUSE ' WHERE QUERYID = 'CUSTOMER.QUERY';
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='rimjhim.agarwal' id='05Feb2024_11:30:00_tag'>
+		<tagDatabase tag='11.3.6.12_05Feb2024_11:30:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='12Feb2024_15:20:00'>
+		<comment>SER-11349:Handling Separate operation events for refill by voucher and refill by offer in getRefillHistory API</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery SET sqlquery = 'SELECT [SELECT_CLAUSE] FROM operationshistory JOIN operationsevent ON operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  AND operationsevent.commandname IN (''refillAccountByVoucher'', ''refillAccountByOffer'',''refill'') JOIN users ON operationshistory.userIndex = users.userIndex JOIN userdetails ON operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]'WHERE QueryID = 'REFILL.LIST.WSRC';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE sqlquery SET sqlquery = 'SELECT [SELECT_CLAUSE] FROM operationshistory JOIN operationsevent ON operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  AND operationsevent.commandname = ''refill '' JOIN users ON operationshistory.userIndex = users.userIndex JOIN userdetails ON operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]'WHERE QueryID = 'REFILL.LIST.WSRC';
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='mayur.jaware' id='12Feb2024_15:20:00_tag'>
+		<tagDatabase tag='11.3.6.12_12Feb2024_15:20:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='13Feb2024_19:00:00'>
+		<comment>SER-11323: As an operator, I want the triggering of the OMS workflow upon service cancellation to be configurable, so depending on the use case the same can be enabled</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('SubscriptionTagsForCancellationWorkFlow', '', 'text', '1', 'ExternalSystems', 'Comma-separated list of subscription types requiring external processing for cancellation workflow.', '0', 'R&D,SI');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'SubscriptionTagsForCancellationWorkFlow' AND CONFIGGROUP = 'ExternalSystems';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='13Feb2024_19:00:00_tag'>
+		<tagDatabase tag='11.3.6.12_13Feb2024_19:00:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='14Feb2024_18:30:00'>
+		<comment>SER-11372: As an operator, I want when a certain discount policy is associated to billing policy or service or user then it should be allowed to get deleted, So that the system integrity remains intact and the system functions properly</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery VALUES (0,"DiscountPolicyDependencyCheckOnServiceOptions","SELECT serviceoptionindex FROM serviceoptions WHERE FIND_IN_SET([DISCOUNTPOLICYINDEX],DISCOUNTPOLICYINDEXES)","ALL","This query checks the dependency of billing promotions with service options");
+				INSERT INTO sqlquery VALUES (0,"DiscountPolicyDependencyCheckOnUsers","SELECT userindex FROM users WHERE FIND_IN_SET([DISCOUNTPOLICYINDEX],DISCOUNTPOLICYINDEX)","ALL","This query checks the dependency of billing promotions with service options");
+				UPDATE systemconfigurations SET CONFIGVALUE="DiscountPolicydependencyCheckonbilling,DiscountPolicyDependencyCheckOnServiceOptions,DiscountPolicyDependencyCheckOnUsers" WHERE CONFIGKEY="discountPolicies" and CONFIGGROUP="DependentCheckQueryIds";
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE="DiscountPolicydependencyCheckonbilling" WHERE CONFIGKEY="discountPolicies" and CONFIGGROUP="DependentCheckQueryIds";
+				DELETE FROM sqlquery WHERE queryid="DiscountPolicyDependencyCheckOnServiceOptions";
+				DELETE FROM sqlquery WHERE queryid="DiscountPolicyDependencyCheckOnUsers";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='14Feb2024_18:30:00_tag'>
+		<tagDatabase tag='11.3.6.12_14Feb2024_18:30:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='29Feb2024_15:15:00'>
+		<comment> SER-11403 : The display of column names related to content rates should in sync at all the places</comment>
+		<sql>
+			<![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = '@ContentLabel@|@Category@|@Description@|@Rate1@|@Rate2@|@Rate3@\nRingtone123|VAS1|test desc|3|2|1' WHERE CONFIGKEY = 'addContentRate' and CONFIGGROUP = 'ImportTemplates';
+				ALTER TABLE ref_chargepcrates CHANGE COLUMN rate rate1 DOUBLE;
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = '@contentlabel@|@category@|@description@|@rate@|@rate2@|@rate3@\nRingtone123|VAS1|test desc|3|2|1' WHERE CONFIGKEY = 'addContentRate' and CONFIGGROUP = 'ImportTemplates';
+				ALTER TABLE ref_chargepcrates CHANGE COLUMN rate1 rate DOUBLE;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='29Feb2024_15:15:00_tag'>
+		<tagDatabase tag='11.3.6.13_29Feb2024_15:15:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='29Feb2024_18:20:00'>
+		<comment> SER-6565:As a product catalog manger I should be able to configure whether service information can be updated or not </comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE serviceoptions ADD COLUMN UPDATEALLOWED smallint(6) NOT NULL DEFAULT 1 AFTER BLOCKALLOWED;
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE serviceoptions drop column UPDATEALLOWED;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='29Feb2024_18:20:00_tag'>
+		<tagDatabase tag='11.3.6.13_29Feb2024_18:20:00' />
+	</changeSet>
+	
+	<changeSet author='mangesh.sawant' id='16Apr2024_18:00:00'>
+		<comment>SEBL-910 : Single Charging on Switching Day</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('ChargeOnDayOfSwitch','0','text',1,'Billing','This configuration is used to decide if source or destination plan shall be charged on day of switch.','',0,'R&D and SI');
+				ALTER TABLE UserDetails ADD COLUMN LastAction SMALLINT DEFAULT 0 NULL COMMENT 'Stores last billing action like switch or optionswitch. To be used by billing only.';
+				ALTER TABLE UserDetailsHistory ADD COLUMN LastAction SMALLINT DEFAULT 0 NULL COMMENT 'Stores last billing action like switch or optionswitch. To be used by billing only.';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				Delete FROM systemconfigurations WHERE CONFIGKEY="ChargeOnDayOfSwitch" AND CONFIGGROUP="Billing";
+				ALTER TABLE UserDetails DROP COLUMN LastAction;
+				ALTER TABLE UserDetailsHistory DROP COLUMN LastAction;
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='mangesh.sawant' id='16Apr2024_18:30:00_tag'>
+		<tagDatabase tag='11.3.6.13_16Apr2024_18:30:00' />
+	</changeSet>
+
 </databaseChangeLog>

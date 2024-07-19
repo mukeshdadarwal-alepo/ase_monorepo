@@ -1,0 +1,1786 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-2.0.xsd">
+    <changeSet author='Adarsh.Kotian' id='26December2023_16:51:47'>
+        <comment>CRMUP-711 : Search column preference UI issue</comment>
+        <sql>
+            <![CDATA[ALTER TABLE datatableviewpreferences CHANGE COLUMN HIDDENCOLUMNS HIDDENCOLUMNS TEXT NULL DEFAULT NULL COMMENT 'Hidden columns' , CHANGE COLUMN SEARCHCOLUMNS SEARCHCOLUMNS TEXT NULL DEFAULT NULL COMMENT 'Columns to be searched' , CHANGE COLUMN COLUMNORDER COLUMNORDER TEXT NULL DEFAULT NULL COMMENT 'Order in which column is to be displayed' ;]]>
+        </sql>
+        <rollback>
+            <sql>   
+                <![CDATA[ALTER TABLE datatableviewpreferences CHANGE COLUMN HIDDENCOLUMNS HIDDENCOLUMNS TEXT NOT NULL COMMENT 'Hidden columns' , CHANGE COLUMN SEARCHCOLUMNS SEARCHCOLUMNS TEXT NOT NULL COMMENT 'Columns to be searched' , CHANGE COLUMN COLUMNORDER COLUMNORDER TEXT NOT NULL COMMENT 'Order in which column is to be displayed' ;]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='Adarsh.Kotian' id='26December2023_16:51:47_tag'>
+        <tagDatabase tag='12.0.0_26December2023_16:51:47' />
+    </changeSet>
+    <changeSet author='Adarsh Kotian' id='26December2023_17:45:44'>
+        <comment>CRMUP-709 : No audit trail logged for for any operation</comment>
+        <sql>
+            <![CDATA[ALTER TABLE actionlog ADD COLUMN REASON VARCHAR(255) NULL DEFAULT NULL AFTER RECORDID, ADD COLUMN SOURCEIP VARCHAR(255) NULL DEFAULT NULL AFTER REASON,ADD COLUMN comments VARCHAR(512) NULL DEFAULT NULL AFTER IPAddress;]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[ALTER TABLE actionlog DROP COLUMN REASON, DROP COLUMN SOURCEIP, DROP COLUMN comments;]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='Adarsh Kotian' id='26December2023_17:45:44_tag'>
+        <tagDatabase tag='12.0.0_26December2023_17:45:44' />
+    </changeSet>
+    <changeSet author='Adarsh.Kotian' id='05January2024_16:31:59'>
+        <comment>CRMUP-732 : Customer View</comment>
+        <sql>
+            <![CDATA[UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE   FROM USERBANKLOG JOIN BANKTYPES ON USERBANKLOG.BANKTYPEINDEX=BANKTYPES.BANKTYPEINDEX JOIN OPERATIONSEVENT ON OPERATIONSEVENT.OPERATIONSEVENTINDEX = USERBANKLOG.OPERATIONSEVENTINDEX JOIN USER_ ON USER_.USERID=USERBANKLOG.CREATOR JOIN USERS ON USERBANKLOG.USERINDEX=USERS.USERINDEX JOIN SYSTEMCONFIGURATIONS BANKCATEGORY ON BANKCATEGORY.CONFIGGROUP=\'BANKCATEGORY\' AND BANKTYPES.BANKCATEGORY=BANKCATEGORY.CONFIGKEY WHERE WHERE_CLAUSE AND USERS.USERINDEX IS NOT NULL' WHERE (QUERYID = 'USERBANKLOG');]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE   FROM USERBANKLOG JOIN BANKTYPES ON USERBANKLOG.BANKTYPEINDEX=BANKTYPES.BANKTYPEINDEX JOIN\nOPERATIONSEVENT ON OPERATIONSEVENT.OPERATIONSEVENTINDEX = USERBANKLOG.OPERATIONSEVENTINDEX JOIN USER_ ON USER_.USERID=USERBANKLOG.CREATOR JOIN USERS ON USERBANKLOG.USERINDEX=USERS.USERINDEX JOIN SYSTEMCONFIGURATIONS BANKCATEGORY ON BANKCATEGORY.CONFIGGROUP=\'BANKCATEGORY\' AND BANKTYPES.BANKCATEGORY=BANKCATEGORY.CONFIGKEY WHERE WHERE_CLAUSE AND USERS.USERINDEX IS NOT NULL' WHERE (QUERYID = 'USERBANKLOG');]]>
+            </sql>
+        </rollback>
+    </changeSet>
+        <changeSet author='Adarsh.Kotian' id='05January2024_16:31:59_tag'>
+        <tagDatabase tag='12.0.0_05January2024_16:31:59' />
+    </changeSet>
+    <changeSet author='Ruhi Sharma' id='08January2024_16:30:00'>
+        <comment>CRMUP-709 : No audit trail logged for for any operation</comment>
+        <sql>
+            <![CDATA[UPDATE sqlquery SET DATABASETYPE = 'ALL' WHERE QUERYID = 'GIFTINGPOLICY.LIST';
+                     UPDATE sqlquery SET DATABASETYPE = 'ALL' WHERE QUERYID = 'REWARDPOINTPOLICIES.LIST';]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[UPDATE sqlquery SET DATABASETYPE = 'MYSQL' WHERE QUERYID = 'GIFTINGPOLICY.LIST';
+                    UPDATE sqlquery SET DATABASETYPE = 'MYSQL' WHERE QUERYID = 'REWARDPOINTPOLICIES.LIST';]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='Ruhi Sharma' id='08January2024_16:30:00_tag'>
+        <tagDatabase tag='12.0.0_08January2024_16:30:00' />
+    </changeSet>
+    <changeSet author='Ruhi Sharma' id='16January2024_20:15:00'>
+        <comment>CRMUP-970 : regionId has been replaced with region name</comment>
+        <sql>
+            <![CDATA[UPDATE sqlquery SET SQLQuery = 'SELECT SELECT_CLAUSE from TaxTypes join region on TaxTypes.state=region.name left join taxtypesextended on TaxTypes.TAXTYPEINDEX=taxtypesextended.TAXTYPEINDEX where WHERE_CLAUSE' WHERE QUERYID = 'TAXTYPES.LIST';]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[UPDATE sqlquery SET SQLQuery = 'SELECT SELECT_CLAUSE from TaxTypes join region on TaxTypes.state=region.regionid left join taxtypesextended on TaxTypes.TAXTYPEINDEX=taxtypesextended.TAXTYPEINDEX where WHERE_CLAUSE' WHERE QUERYID = 'TAXTYPES.LIST';]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='Ruhi Sharma' id='16January2024_20:15:00_tag'>
+        <tagDatabase tag='12.0.0_16January2024_20:15:00' />
+    </changeSet> 
+	<changeSet author='ratnesh.sachan' id='24January2024_20:15:00'>
+        <comment>CRMUP-970 : regionId has been replaced with region name</comment>
+        <sql>
+            <![CDATA[
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.Subscriber' where entityclass='com.alepo.product.ase.model.Subscriber';
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.SubscriberDetail' where entityclass='com.alepo.product.ase.model.SubscriberDetail';
+				update operationsevent set entityclass='com.alepo.se.crm.rc.model.BankTypes' where entityclass='com.alepo.product.ase.model.BankTypes';
+				update operationsevent set entityclass='com.alepo.se.crm.rc.model.TieredTariff' where entityclass='com.alepo.product.ase.model.TieredTariff';
+				update operationsevent set entityclass='com.alepo.se.crm.rc.model.TieredTariffPolicy' where entityclass='com.alepo.product.ase.model.TieredTariffPolicy';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.ServiceParameters' where entityclass='com.alepo.product.ase.model.ServiceParameters';
+				update operationsevent set entityclass='com.alepo.se.crm.inventory.model.InventoryType' where entityclass='com.alepo.product.ase.model.InventoryType';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.Services' where entityclass='com.alepo.product.ase.model.Services';
+				update operationsevent set entityclass='com.alepo.se.crm.provisioning.model.ProvisioningTargets' where entityclass='com.alepo.product.ase.model.ProvisioningTargets';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.FreezeAccountPolicy' where entityclass='com.alepo.product.ase.model.FreezeAccountPolicy';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.DiscountPolicies' where entityclass='com.alepo.product.ase.model.DiscountPolicies';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.CreditTransferPolicy' where entityclass='com.alepo.product.ase.model.CreditTransferPolicy';
+				update operationsevent set entityclass='com.alepo.se.notification.model.Event' where entityclass='com.alepo.product.ase.model.Event';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.PlanServiceOptions' where entityclass='com.alepo.product.ase.model.PlanServiceOptions';
+				update operationsevent set entityclass='com.alepo.se.crm.inventory.model.InventoryRepository' where entityclass='com.alepo.product.ase.model.InventoryRepository';
+				update operationsevent set entityclass='com.alepo.se.crm.inventory.model.StockTransferNotes' where entityclass='com.alepo.product.ase.model.StockTransferNotes';
+				update operationsevent set entityclass='com.alepo.se.crm.reseller.model.Affiliates' where entityclass='com.alepo.product.ase.model.Affiliates';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.BillingPolicy' where entityclass='com.alepo.product.ase.model.BillingPolicy';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.TaxTypes' where entityclass='com.alepo.product.ase.model.TaxTypes';
+				update operationsevent set entityclass='com.alepo.se.crm.rc.model.CUG' where entityclass='com.alepo.product.ase.model.CUG';
+				update operationsevent set entityclass='com.alepo.se.notification.model.EventType' where entityclass='com.alepo.product.ase.model.EventType';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.Plan' where entityclass='com.alepo.product.ase.model.Plan';
+				update operationsevent set entityclass='com.alepo.se.administrator.model.OperationsEvent' where entityclass='com.alepo.product.ase.model.OperationsEvent';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.ServiceOptions' where entityclass='com.alepo.product.ase.model.ServiceOptions';
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.BankInstances' where entityclass='com.alepo.product.ase.model.BankInstances';
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.UserDocuments' where entityclass='com.alepo.product.ase.model.UserDocuments';
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.FreezeRequests' where entityclass='com.alepo.product.ase.model.FreezeRequests';
+				update operationsevent set entityclass='com.alepo.se.crm.rc.model.RatePlan' where entityclass='com.alepo.product.ase.model.RatePlan';
+				update operationsevent set entityclass='com.alepo.se.administrator.model.SqlQuery' where entityclass='com.alepo.product.ase.model.SqlQuery';
+				update operationsevent set entityclass='com.alepo.se.administrator.model.PipelineOperations' where entityclass='com.alepo.product.ase.model.PipelineOperations';
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.SubscriberRewardPoint' where entityclass='com.alepo.product.ase.model.SubscriberRewardPoint';
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.ServicesTransactions' where entityclass='com.alepo.product.ase.model.ServicesTransactions';
+				update operationsevent set entityclass='com.alepo.se.crm.billing.model.Payments' where entityclass='com.alepo.product.ase.model.Payments';
+				update operationsevent set entityclass='com.alepo.se.crm.reseller.model.AffiliateAllowances' where entityclass='com.alepo.product.ase.model.AffiliateAllowances';
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.RecurringGiftTransfer' where entityclass='com.alepo.product.ase.model.RecurringGiftTransfer';
+				update operationsevent set entityclass='com.alepo.se.crm.inventory.model.AirtimeReversals' where entityclass='com.alepo.product.ase.model.AirtimeReversals';
+				update operationsevent set entityclass='com.alepo.se.crm.tt.model.TroubleTickets' where entityclass='com.alepo.product.ase.model.TroubleTickets';
+				update operationsevent set entityclass='com.alepo.se.crm.tt.model.TicketAttachments' where entityclass='com.alepo.product.ase.model.TicketAttachments';
+				]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					update operationsevent set entityclass='com.alepo.product.ase.model.Subscriber' where entityclass='com.alepo.se.crm.subscriber.model.Subscriber';
+					update operationsevent set entityclass='com.alepo.product.ase.model.SubscriberDetail' where entityclass='com.alepo.se.crm.subscriber.model.SubscriberDetail';
+					update operationsevent set entityclass='com.alepo.product.ase.model.BankTypes' where entityclass='com.alepo.se.crm.rc.model.BankTypes';
+					update operationsevent set entityclass='com.alepo.product.ase.model.TieredTariff' where entityclass='com.alepo.se.crm.rc.model.TieredTariff';
+					update operationsevent set entityclass='com.alepo.product.ase.model.TieredTariffPolicy' where entityclass='com.alepo.se.crm.rc.model.TieredTariffPolicy';
+					update operationsevent set entityclass='com.alepo.product.ase.model.ServiceParameters' where entityclass='com.alepo.se.crm.pc.model.ServiceParameters';
+					update operationsevent set entityclass='com.alepo.product.ase.model.InventoryType' where entityclass='com.alepo.se.crm.inventory.model.InventoryType';
+					update operationsevent set entityclass='com.alepo.product.ase.model.Services' where entityclass='com.alepo.se.crm.pc.model.Services';
+					update operationsevent set entityclass='com.alepo.product.ase.model.ProvisioningTargets' where entityclass='com.alepo.se.crm.provisioning.model.ProvisioningTargets';
+					update operationsevent set entityclass='com.alepo.product.ase.model.FreezeAccountPolicy' where entityclass='com.alepo.se.crm.pc.model.FreezeAccountPolicy';
+					update operationsevent set entityclass='com.alepo.product.ase.model.DiscountPolicies' where entityclass='com.alepo.se.crm.pc.model.DiscountPolicies';
+					update operationsevent set entityclass='com.alepo.product.ase.model.CreditTransferPolicy' where entityclass='com.alepo.se.crm.pc.model.CreditTransferPolicy';
+					update operationsevent set entityclass='com.alepo.product.ase.model.Event' where entityclass='com.alepo.se.notification.model.Event';
+					update operationsevent set entityclass='com.alepo.product.ase.model.PlanServiceOptions' where entityclass='com.alepo.se.crm.pc.model.PlanServiceOptions';
+					update operationsevent set entityclass='com.alepo.product.ase.model.InventoryRepository' where entityclass='com.alepo.se.crm.inventory.model.InventoryRepository';
+					update operationsevent set entityclass='com.alepo.product.ase.model.StockTransferNotes' where entityclass='com.alepo.se.crm.inventory.model.StockTransferNotes';
+					update operationsevent set entityclass='com.alepo.product.ase.model.Affiliates' where entityclass='com.alepo.se.crm.reseller.model.Affiliates';
+					update operationsevent set entityclass='com.alepo.product.ase.model.BillingPolicy' where entityclass='com.alepo.se.crm.pc.model.BillingPolicy';
+					update operationsevent set entityclass='com.alepo.product.ase.model.TaxTypes' where entityclass='com.alepo.se.crm.pc.model.TaxTypes';
+					update operationsevent set entityclass='com.alepo.product.ase.model.CUG' where entityclass='com.alepo.se.crm.rc.model.CUG';
+					update operationsevent set entityclass='com.alepo.product.ase.model.EventType' where entityclass='com.alepo.se.notification.model.EventType';
+					update operationsevent set entityclass='com.alepo.product.ase.model.Plan' where entityclass='com.alepo.se.crm.pc.model.Plan';
+					update operationsevent set entityclass='com.alepo.product.ase.model.OperationsEvent' where entityclass='com.alepo.se.administrator.model.OperationsEvent';
+					update operationsevent set entityclass='com.alepo.product.ase.model.ServiceOptions' where entityclass='com.alepo.se.crm.pc.model.ServiceOptions';
+					update operationsevent set entityclass='com.alepo.product.ase.model.BankInstances' where entityclass='com.alepo.se.crm.subscriber.model.BankInstances';
+					update operationsevent set entityclass='com.alepo.product.ase.model.UserDocuments' where entityclass='com.alepo.se.crm.subscriber.model.UserDocuments';
+					update operationsevent set entityclass='com.alepo.product.ase.model.FreezeRequests' where entityclass='com.alepo.se.crm.subscriber.model.FreezeRequests';
+					update operationsevent set entityclass='com.alepo.product.ase.model.RatePlan' where entityclass='com.alepo.se.crm.rc.model.RatePlan';
+					update operationsevent set entityclass='com.alepo.product.ase.model.SqlQuery' where entityclass='com.alepo.se.administrator.model.SqlQuery';
+					update operationsevent set entityclass='com.alepo.product.ase.model.PipelineOperations' where entityclass='com.alepo.se.administrator.model.PipelineOperations';
+					update operationsevent set entityclass='com.alepo.product.ase.model.SubscriberRewardPoint' where entityclass='com.alepo.se.crm.subscriber.model.SubscriberRewardPoint';
+					update operationsevent set entityclass='com.alepo.product.ase.model.ServicesTransactions' where entityclass='com.alepo.se.crm.subscriber.model.ServicesTransactions';
+					update operationsevent set entityclass='com.alepo.product.ase.model.Payments' where entityclass='com.alepo.se.crm.billing.model.Payments';
+					update operationsevent set entityclass='com.alepo.product.ase.model.AffiliateAllowances' where entityclass='com.alepo.se.crm.reseller.model.AffiliateAllowances';
+					update operationsevent set entityclass='com.alepo.product.ase.model.RecurringGiftTransfer' where entityclass='com.alepo.se.crm.subscriber.model.RecurringGiftTransfer';
+					update operationsevent set entityclass='com.alepo.product.ase.model.AirtimeReversals' where entityclass='com.alepo.se.crm.inventory.model.AirtimeReversals';
+					update operationsevent set entityclass='com.alepo.product.ase.model.TroubleTickets' where entityclass='com.alepo.se.crm.tt.model.TroubleTickets';
+					update operationsevent set entityclass='com.alepo.product.ase.model.TicketAttachments' where entityclass='com.alepo.se.crm.tt.model.TicketAttachments';
+					]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ratnesh.sachan' id='24January2024_20:15:00_tag'>
+        <tagDatabase tag='12.0.0_24January2024_20:15:00' />
+    </changeSet> 
+<changeSet author='ratnesh.sachan' id='24January2024_21:15:00'>
+        <comment>CRMUP-761 : updating eventtype package names</comment>
+        <sql>
+            <![CDATA[
+				update eventtype set CLASSNAME='com.alepo.se.notification.processors.impl.EmailNotificationProcessor' where CLASSNAME='com.alepo.notification.processors.impl.EmailNotificationProcessor';
+				update eventtype set CLASSNAME='com.alepo.se.notification.processors.impl.SMSNotificationProcessor' where CLASSNAME='com.alepo.notification.processors.impl.SMSNotificationProcessor';
+				update eventtype set CLASSNAME='com.alepo.se.notification.processors.impl.CustomNotificationProcessor' where CLASSNAME='com.alepo.notification.processors.impl.CustomNotificationProcessor';
+				update eventtype set CLASSNAME='com.alepo.se.notification.processors.impl.PushNotificationProcessor' where CLASSNAME='com.alepo.notification.processors.impl.PushNotificationProcessor';
+				update eventtype set CLASSNAME='com.alepo.se.notification.processors.impl.WhatsAppNotificationProcessor' where CLASSNAME='com.alepo.notification.processors.impl.WhatsAppNotificationProcessor';
+				update eventtype set CLASSNAME='com.alepo.se.crm.subscriber.processor.InAppNotificationProcessor' where CLASSNAME='com.alepo.delegate.processor.subscriber.InAppNotificationProcessor';
+
+				]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					update eventtype set CLASSNAME='com.alepo.notification.processors.impl.EmailNotificationProcessor' where CLASSNAME='com.alepo.se.notification.processors.impl.EmailNotificationProcessor';
+					update eventtype set CLASSNAME='com.alepo.notification.processors.impl.SMSNotificationProcessor' where CLASSNAME='com.alepo.se.notification.processors.impl.SMSNotificationProcessor';
+					update eventtype set CLASSNAME='com.alepo.notification.processors.impl.CustomNotificationProcessor' where CLASSNAME='com.alepo.se.notification.processors.impl.CustomNotificationProcessor';
+					update eventtype set CLASSNAME='com.alepo.notification.processors.impl.PushNotificationProcessor' where CLASSNAME='com.alepo.se.notification.processors.impl.PushNotificationProcessor';
+					update eventtype set CLASSNAME='com.alepo.notification.processors.impl.WhatsAppNotificationProcessor' where CLASSNAME='com.alepo.se.notification.processors.impl.WhatsAppNotificationProcessor';
+					update eventtype set CLASSNAME='com.alepo.delegate.processor.subscriber.InAppNotificationProcessor' where CLASSNAME='com.alepo.se.crm.subscriber.processor.InAppNotificationProcessor';
+
+					]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ratnesh.sachan' id='24January2024_21:15:00_tag'>
+        <tagDatabase tag='12.0.0_24January2024_21:15:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='02February2024_18:00:00'>
+        <comment>CRMUP-81 : New column in table customfieldsentity is added to maintain order of customFields</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE customfieldsentity ADD COLUMN ORDERNUMBER INT(4) NULL DEFAULT 0 AFTER FIELDLENGTH;
+				
+				UPDATE customfieldsentity SET ORDERNUMBER = '1' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMDATE1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '2' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMDATE2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '3' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMDATE3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '4' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMDATE4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '5' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMDATE5');
+				UPDATE customfieldsentity SET ORDERNUMBER = '6' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMFIELD1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '7' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMFIELD2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '8' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMFIELD3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '9' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMFIELD4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '10' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMFIELD5');
+				UPDATE customfieldsentity SET ORDERNUMBER = '11' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMNUMFIELD1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '12' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMNUMFIELD2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '13' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMNUMFIELD3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '14' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMNUMFIELD4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '15' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMNUMFIELD5');
+
+				UPDATE customfieldsentity SET ORDERNUMBER = '1' WHERE (ENTITYNAME = 'Plan') and (FIELDNAME = 'CUSTOMINFO1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '2' WHERE (ENTITYNAME = 'Plan') and (FIELDNAME = 'CUSTOMINFO2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '3' WHERE (ENTITYNAME = 'Plan') and (FIELDNAME = 'CUSTOMINFO3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '4' WHERE (ENTITYNAME = 'Plan') and (FIELDNAME = 'CUSTOMINFO4');
+
+				UPDATE customfieldsentity SET ORDERNUMBER = '1' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '2' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '3' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '4' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '5' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD5');
+				UPDATE customfieldsentity SET ORDERNUMBER = '6' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD6');
+				UPDATE customfieldsentity SET ORDERNUMBER = '7' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD7');
+				UPDATE customfieldsentity SET ORDERNUMBER = '8' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD8');
+				UPDATE customfieldsentity SET ORDERNUMBER = '9' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD9');
+				UPDATE customfieldsentity SET ORDERNUMBER = '10' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD10');
+				UPDATE customfieldsentity SET ORDERNUMBER = '11' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMNUMFIELD1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '12' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMNUMFIELD2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '13' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMNUMFIELD3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '14' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMNUMFIELD4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '15' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMNUMFIELD5');
+
+				UPDATE customfieldsentity SET ORDERNUMBER = '1' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '2' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '3' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '4' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '5' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO5');
+				UPDATE customfieldsentity SET ORDERNUMBER = '6' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO6');
+				UPDATE customfieldsentity SET ORDERNUMBER = '7' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO7');
+				UPDATE customfieldsentity SET ORDERNUMBER = '8' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO8');
+				UPDATE customfieldsentity SET ORDERNUMBER = '9' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO9');
+				UPDATE customfieldsentity SET ORDERNUMBER = '10' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO10');
+				UPDATE customfieldsentity SET ORDERNUMBER = '11' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO11');
+				UPDATE customfieldsentity SET ORDERNUMBER = '12' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO12');
+				UPDATE customfieldsentity SET ORDERNUMBER = '13' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO13');
+				UPDATE customfieldsentity SET ORDERNUMBER = '14' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO14');
+				UPDATE customfieldsentity SET ORDERNUMBER = '15' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO15');
+				UPDATE customfieldsentity SET ORDERNUMBER = '16' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO16');
+				UPDATE customfieldsentity SET ORDERNUMBER = '17' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO17');
+				UPDATE customfieldsentity SET ORDERNUMBER = '18' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO18');
+				UPDATE customfieldsentity SET ORDERNUMBER = '19' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO19');
+				UPDATE customfieldsentity SET ORDERNUMBER = '20' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO20');
+				UPDATE customfieldsentity SET ORDERNUMBER = '21' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO21');
+				UPDATE customfieldsentity SET ORDERNUMBER = '22' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO22');
+				UPDATE customfieldsentity SET ORDERNUMBER = '23' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO23');
+				UPDATE customfieldsentity SET ORDERNUMBER = '24' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO24');
+				UPDATE customfieldsentity SET ORDERNUMBER = '25' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO25');
+				UPDATE customfieldsentity SET ORDERNUMBER = '26' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO26');
+				UPDATE customfieldsentity SET ORDERNUMBER = '27' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO27');
+				UPDATE customfieldsentity SET ORDERNUMBER = '28' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO28');
+				UPDATE customfieldsentity SET ORDERNUMBER = '29' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO29');
+				UPDATE customfieldsentity SET ORDERNUMBER = '30' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO30');
+
+				UPDATE customfieldsentity SET ORDERNUMBER = '1' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '2' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '3' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '4' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '5' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField5');
+				UPDATE customfieldsentity SET ORDERNUMBER = '6' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField6');
+				UPDATE customfieldsentity SET ORDERNUMBER = '7' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField7');
+				UPDATE customfieldsentity SET ORDERNUMBER = '8' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField8');
+				UPDATE customfieldsentity SET ORDERNUMBER = '9' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField9');
+				UPDATE customfieldsentity SET ORDERNUMBER = '10' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField10');
+				UPDATE customfieldsentity SET ORDERNUMBER = '11' WHERE (ENTITYNAME = 'SystemUserExtended') and (FIELDNAME = 'customNumField1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '12' WHERE (ENTITYNAME = 'SystemUserExtended') and (FIELDNAME = 'customNumField2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '13' WHERE (ENTITYNAME = 'SystemUserExtended') and (FIELDNAME = 'customNumField3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '14' WHERE (ENTITYNAME = 'SystemUserExtended') and (FIELDNAME = 'customNumField4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '15' WHERE (ENTITYNAME = 'SystemUserExtended') and (FIELDNAME = 'customNumField5');
+
+				UPDATE customfieldsentity SET ORDERNUMBER = '1' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '2' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '3' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '4' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '5' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField5');
+				UPDATE customfieldsentity SET ORDERNUMBER = '6' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField6');
+				UPDATE customfieldsentity SET ORDERNUMBER = '7' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField7');
+				UPDATE customfieldsentity SET ORDERNUMBER = '8' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField8');
+				UPDATE customfieldsentity SET ORDERNUMBER = '9' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField9');
+				UPDATE customfieldsentity SET ORDERNUMBER = '10' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField10');
+				UPDATE customfieldsentity SET ORDERNUMBER = '11' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField11');
+				UPDATE customfieldsentity SET ORDERNUMBER = '12' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField12');
+				UPDATE customfieldsentity SET ORDERNUMBER = '13' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField13');
+				UPDATE customfieldsentity SET ORDERNUMBER = '14' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField14');
+				UPDATE customfieldsentity SET ORDERNUMBER = '15' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField15');
+				UPDATE customfieldsentity SET ORDERNUMBER = '16' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField16');
+				UPDATE customfieldsentity SET ORDERNUMBER = '17' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField17');
+				UPDATE customfieldsentity SET ORDERNUMBER = '18' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField18');
+				UPDATE customfieldsentity SET ORDERNUMBER = '19' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField19');
+				UPDATE customfieldsentity SET ORDERNUMBER = '20' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField20');
+				]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE customfieldsentity DROP COLUMN ORDERNUMBER;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='02February2024_18:00:00_tag'>
+        <tagDatabase tag='12.0.0_02February2024_18:00:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='02February2024_18:10:00'>
+        <comment>CRMUP-749 : appFilter where clause is unnecessarily being added twice</comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'select SELECT_CLAUSE from airtimereversalpolicy where WHERE_CLAUSE' WHERE QUERYID = 'AirTimeReversalPolicy.list';
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE sqlquery SET SQLQUERY = 'select SELECT_CLAUSE from airtimereversalpolicy where 1=1 AND WHERE_CLAUSE' WHERE QUERYID = 'AirTimeReversalPolicy.list';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='02February2024_18:10:00_tag'>
+        <tagDatabase tag='12.0.0_02February2024_18:10:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='08February2024_10:10:00'>
+        <comment>CRMUP-81: Replaced deprecated column name 'active_' by 'status' in query 'getActiveSystemUsersByAffiliateIndex' and limit removed in count query</comment>
+        <sql>
+            <![CDATA[
+				update sqlquery set sqlquery="SELECT usr.USERID,usr.screenName FROM user_ usr LEFT JOIN systemuserextended sysUser ON (sysUser.USERID=usr.userId) WHERE usr.status=0 AND sysUser.AFFILIATEINDEX=AFF_INDEX" WHERE queryid='getActiveSystemUsersByAffiliateIndex';
+				
+				update sqlquery set sqlquery="SELECT count(*) FROM USER_  LEFT JOIN SYSTEMUSEREXTENDED ON SYSTEMUSEREXTENDED.USERID=USER_.USERID  WHERE SYSTEMUSEREXTENDED.affiliateIndex = @affiliateIndex@    GROUP BY USER_.SCREENNAME" WHERE queryid = 'systemaffiliateusers.count';
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					update sqlquery set sqlquery="SELECT usr.USERID,usr.screenName FROM user_ usr LEFT JOIN systemuserextended sysUser ON (sysUser.USERID=usr.userId) WHERE usr.active_=1 AND sysUser.AFFILIATEINDEX=AFF_INDEX" WHERE queryid='getActiveSystemUsersByAffiliateIndex';
+					
+					update sqlquery set sqlquery="SELECT count(*) FROM USER_  LEFT JOIN SYSTEMUSEREXTENDED ON SYSTEMUSEREXTENDED.USERID=USER_.USERID  WHERE SYSTEMUSEREXTENDED.affiliateIndex = @affiliateIndex@    GROUP BY USER_.SCREENNAME limit 1" WHERE queryid = 'systemaffiliateusers.count';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='08February2024_10:10:00_tag'>
+        <tagDatabase tag='12.0.0_08February2024_10:10:00' />
+    </changeSet>
+	<changeSet author='ratnesh.sachan' id='15February2024_10:10:00'>
+	<comment>CRMUP-897: activateAccount API corrected emtity class references</comment>
+	<sql>
+	<![CDATA[
+					update operationsEvent set Entityclass='com.alepo.se.crm.subscriber.model.SubscriberDetail,com.alepo.se.crm.subscriber.model.Subscriber',ROLLBACKSUPPORTED='1' where COMMANDNAME='activateAccount';
+					update operationsEvent set Entityclass='com.alepo.se.crm.subscriber.model.Subscriber' where Entityclass='com.alepo.product.ase.model.Subscribers';
+					update operationsEvent set Entityclass='com.alepo.se.crm.subscriber.model.ServicesTransactions,com.alepo.se.crm.subscriber.model.Subscriber' where COMMANDNAME='suspendSubscriptions';
+				]]>
+	</sql>
+	<rollback>
+	<sql>
+	<![CDATA[
+						update operationsEvent set Entityclass='com.alepo.product.ase.model.SubscriberDetail,com.alepo.product.ase.model.Subscriber',ROLLBACKSUPPORTED='0' where COMMANDNAME='activateAccount';
+						update operationsEvent set Entityclass='com.alepo.product.ase.model.Subscribers' where Entityclass='com.alepo.se.crm.subscriber.model.Subscriber';
+						update operationsEvent set Entityclass='com.alepo.product.ase.model.ServicesTransactions,com.alepo.product.ase.model.Subscriber' where COMMANDNAME='suspendSubscriptions';
+					]]>
+	</sql>
+	</rollback>
+	</changeSet>
+	<changeSet author='ratnesh.sachan' id='15February2024_10:10:00_tag'>
+	<tagDatabase tag='12.0.0_15February2024_10:10:00' />
+	</changeSet>
+	
+	<changeSet author='shubham.mahajan' id='19February2024_10:10:00'>
+        <comment>CRMUP-41 : Updated PortletID and CMD in customerViewTabs for Tab Account</comment>
+        <sql>
+            <![CDATA[
+				UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement', CMD = '/360customerview/accountsummary/accountsummary.jsp&CMD=accountsummary' WHERE (TABNAME = 'ACCOUNT');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement5231', CMD = 'accountsummary' WHERE (TABNAME = 'ACCOUNT');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19February2024_10:10:00_tag'>
+        <tagDatabase tag='12.0.0_19February2024_10:10:00' />
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='23February2024_10:10:00'>
+        <comment>CRMUP-28 : Updated PortletID and CMD in Operations History for Tab Account</comment>
+        <sql>
+            <![CDATA[
+				UPDATE customerviewtabs SET PORTLETID = 'accounthistory_WAR_administrator', CMD = '/account_history/account_history_view.jsp&CMD=tabview' WHERE (TABNAME = 'HISTORY');
+				UPDATE customerviewtabs SET PORTLETID = 'provisioninglogs_WAR_provisioning', CMD = '/provisioninglogs/provisioninglogs_view.jsp' WHERE (TABNAME = 'PROVISIONING');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE customerviewtabs SET PORTLETID = 'accounthistory_WAR_administrator5231', CMD = 'tabview' WHERE (TABNAME = 'HISTORY');
+					UPDATE customerviewtabs SET PORTLETID = 'provisioninglogs_WAR_provisioning5231', CMD = 'view' WHERE (TABNAME = 'PROVISIONING');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='23February2024_10:10:00_tag'>
+        <tagDatabase tag='12.0.0_23February2024_10:10:00' />
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='23February2024_14:10:00'>
+        <comment>CRMUP-1044 : Delete query failure TROUBLETICKETSHISTORY while deleting user</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE TROUBLETICKETSHISTORY ADD COLUMN IsMbr TINYINT(1) NULL, ADD COLUMN hierarchyType INT(11) NULL;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE TROUBLETICKETSHISTORY DROP COLUMN IsMbr, DROP COLUMN hierarchyType;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='23February2024_14:10:00_tag'>
+        <tagDatabase tag='12.0.0_23February2024_14:10:00' />
+    </changeSet>
+	<changeSet author='ratnesh.sachan' id='26February2024_14:10:00'>
+        <comment>CRMUP-805: resetting events beforehook and after hooks</comment>
+        <sql>
+            <![CDATA[
+				update event set BEFORESC=null and AFTERSC=null;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					update event set BEFORESC=null and AFTERSC=null;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='ratnesh.sachan' id='26February2024_14:10:00_tag'>
+        <tagDatabase tag='12.0.0_26February2024_14:10:00' />
+    </changeSet>
+	<changeSet author='Ruhi Sharma' id='27February2024_12:00:00'>
+        <comment>CRMUP-970 : regionName has been replaced with regionId</comment>
+        <sql>
+            <![CDATA[UPDATE sqlquery SET SQLQuery = 'SELECT SELECT_CLAUSE from TaxTypes join region on TaxTypes.state=region.regionid left join taxtypesextended on TaxTypes.TAXTYPEINDEX=taxtypesextended.TAXTYPEINDEX where WHERE_CLAUSE' WHERE QUERYID = 'TAXTYPES.LIST';]]>
+        </sql>
+        <rollback>
+            <sql>
+            	<![CDATA[UPDATE sqlquery SET SQLQuery = 'SELECT SELECT_CLAUSE from TaxTypes join region on TaxTypes.state=region.name left join taxtypesextended on TaxTypes.TAXTYPEINDEX=taxtypesextended.TAXTYPEINDEX where WHERE_CLAUSE' WHERE QUERYID = 'TAXTYPES.LIST';]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='Ruhi Sharma' id='27February2024_12:00:00_tag'>
+        <tagDatabase tag='12.0.0_27February2024_12:00:00' />
+    </changeSet>	
+	<changeSet author='sparsh.gupta' id='28February2024_10:10:00'>
+        <comment>CRMUP-28 : Update Customer and CMD in for customer 360 Account</comment>
+        <sql>
+            <![CDATA[
+				UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement', CMD = '/360customerview/contactinfo/contactinfo.jsp&CMD=edit' WHERE (TABNAME = 'CONTACTINFO');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement5231', CMD = 'edit' WHERE (TABNAME = 'CONTACTINFO');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='28February2024_10:10:00_tag'>
+        <tagDatabase tag='12.0.0_28February2024_10:10:00' />
+    </changeSet>
+	<changeSet author='jitendra.jaware' id='28February2024_14:10:00'>
+        <comment>CRMUP-1106 : Backward compatibility flag added so that userid/userIndex is also accepted as input in place of subscriberId/userId</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO `systemconfigurations` (`CONFIGKEY`, `CONFIGVALUE`, `VALUETYPE`, `SUBSYSTEMINDEX`, `CONFIGGROUP`, `DESCRIPTION`, `LISTVALUE`, `DISABLED`, `WhoCanUpdate`, `tags`) VALUES ('processBackwardCompatibility', 'true', 'text', 1, 'Misc', NULL, NULL, 0, '0', NULL);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM systemconfigurations WHERE configKey = 'processBackwardCompatibility';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='jitendra.jaware' id='28February2024_14:10:00_tag'>
+        <tagDatabase tag='12.0.0_28February2024_14:10:00' />
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='28February2024_15:10:00'>
+        <comment>CRMUP-33 : View EDR and CMD in for customer 360 Account</comment>
+        <sql>
+            <![CDATA[
+				UPDATE customerviewtabs SET PORTLETID = 'sessioncalls_WAR_ratingcharging', CMD = '/sessioncalls/sessioncalls_list.jsp&CMD=view' WHERE (TABNAME = 'VIEW_EDR');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE customerviewtabs SET PORTLETID = 'sessioncalls_WAR_ratingcharging5231', CMD = 'view' WHERE (TABNAME = 'VIEW_EDR');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='28February2024_15:10:00_tag'>
+        <tagDatabase tag='12.0.0_28February2024_15:10:00' />
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='29February2024_18:10:00'>
+        <comment>CRMUP-33 : Scheduled Freeze and CMD in for customer 360 Account</comment>
+        <sql>
+            <![CDATA[
+				UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement', CMD = '/360customerview/scheduledFreeze.jsp&CMD=scheduledFreeze' WHERE (TABNAME = 'SCHEDULED_FREEZE');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement5231', CMD = 'scheduledFreeze' WHERE (TABNAME = 'SCHEDULED_FREEZE');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='29February2024_18:10:00_tag'>
+        <tagDatabase tag='12.0.0_29February2024_18:10:00' />
+    </changeSet>
+	<changeSet author='kapish.tikkiwal' id='01March2024_12:00:00'>
+        <comment>CRMUP-858 : Removed escape character causing error in sql </comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET sqlquery='SELECT [SELECT_CLAUSE] from payments left join users on payments.UserIndex=users.Userindex Left Join UserDetails On UserDetails.UserIndex =users.UserIndex Left Join SystemConfigurations s On (s.configGroup=\'UserCategory\' and s.configkey = UserDetails.UserCategory) where 1=1 [WHERE_CLAUSE] order by payments.createDate [ORDERBY_CLAUSE]'WHERE queryid='GETPAYMENTLIST';
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE sqlquery SET SQLQUERY='SELECT [SELECT_CLAUSE] from payments left join users on payments.UserIndex=users.Userindex Left Join UserDetails On UserDetails.UserIndex =users.UserIndex Left Join SystemConfigurations s On (s.configGroup=\\\'UserCategory\\\' and s.configkey = UserDetails.UserCategory) where 1=1 [WHERE_CLAUSE] order by payments.createDate [ORDERBY_CLAUSE]' where QUERYID='GETPAYMENTLIST';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='kapish.tikkiwal' id='01March2024_12:00:00_tag'>
+        <tagDatabase tag='12.0.0_01March2024_12:00:00'/>
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='03March2024_10:10:00'>
+        <comment>CRMUP-575 : Added Query for EventTypes List</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('EventType.list', 'SELECT SELECT_CLAUSE FROM EventType WHERE WHERE_CLAUSE', 'ALL', 'List down the event types');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM sqlquery WHERE QUERYID = 'EventType.list';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='03March2024_10:10:00_tag'>
+        <tagDatabase tag='12.0.0_03March2024_10:10:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='04March2024_10:10:00'>
+        <comment>CRMUP-1102 : Added subSystems in subsystems table</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO subsystems (SUBSYSTEMINDEX, SUBSYSTEMID) VALUES ('2', 'WSRC');
+				INSERT INTO subsystems (SUBSYSTEMINDEX, SUBSYSTEMID) VALUES ('3', 'Dunning');
+				INSERT INTO subsystems (SUBSYSTEMINDEX, SUBSYSTEMID) VALUES ('4', 'Billing');
+				INSERT INTO subsystems (SUBSYSTEMINDEX, SUBSYSTEMID) VALUES ('5', 'Mpos');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM subsystems WHERE SUBSYSTEMID = 'WSRC';
+					DELETE FROM subsystems WHERE SUBSYSTEMID = 'Dunning';
+					DELETE FROM subsystems WHERE SUBSYSTEMID = 'Billing';
+					DELETE FROM subsystems WHERE SUBSYSTEMID = 'Mpos';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='04March2024_10:10:00_tag'>
+        <tagDatabase tag='12.0.0_04March2024_10:10:00' />
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='04March2024_13:10:00'>
+        <comment>CRMUP-1126 : view User Hierarchy and CMD in for customer 360 Account</comment>
+        <sql>
+            <![CDATA[
+				UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement', CMD = '/360customerview/viewUserHierarchy.jsp&CMD=viewUserHierarchy' WHERE (TABNAME = 'VIEW_USER_HIERARCHY');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement5231', CMD = 'viewUserHierarchy' WHERE (TABNAME = 'VIEW_USER_HIERARCHY');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='04March2024_13:10:00_tag'>
+        <tagDatabase tag='12.0.0_04March2024_13:10:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='06March2024_12:00:00'>
+        <comment>CRMUP-1138 : Inventory Repository API unit testing</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO `operationsevent` (`COMMANDNAME`, `DISPLAYEVENTNAME`, `FIELDSUPDATED`, `ENTITYCLASS`, `ALLOWINSERT`, `ROLESLIMIT`, `ROLLBACKSUPPORTED`, `FIELDPERMISSIONKEY`, `OPERATIONHISTORYSUPPORTED`, `RELATIVE`) VALUES ( 'reserveInventoryItems', 'Adds a new subscriber', 'serviceIndex,servicesTransactionIndex,serviceOptions,service_,promotionalCode,serviceOptionName', 'com.alepo.se.crm.subscriber.model.Subscriber', 0, NULL, 1, '', 1, 0);
+				INSERT INTO `operationsevent` (`COMMANDNAME`, `DISPLAYEVENTNAME`, `FIELDSUPDATED`, `ENTITYCLASS`, `ALLOWINSERT`, `ROLESLIMIT`, `ROLLBACKSUPPORTED`, `FIELDPERMISSIONKEY`, `OPERATIONHISTORYSUPPORTED`, `RELATIVE`) VALUES ( 'releaseReservedInventoryItems', 'Adds a new subscriber', 'serviceIndex,servicesTransactionIndex,serviceOptions,service_,promotionalCode,serviceOptionName', 'com.alepo.se.crm.subscriber.model.Subscriber', 0, NULL, 1, '', 1, 0);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE from `operationsevent`where `COMMANDNAME`='reserveInventoryItems';
+					DELETE from `operationsevent` where `COMMANDNAME`='releaseReservedInventoryItems';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='06March2024_12:00:00_tag'>
+        <tagDatabase tag='12.0.0_06March2024_12:00:00' />
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='08March2024_12:00:00'>
+        <comment>CRMUP-56 : service tab on 360 view</comment>
+        <sql>
+            <![CDATA[
+				UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement', CMD = '/360customerview/customerservices.jsp&CMD=services' WHERE (TABNAME = 'SERVICES');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement5231', CMD = 'services' WHERE (TABNAME = 'SERVICES');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='08March2024_12:00:00_tag'>
+        <tagDatabase tag='12.0.0_08March2024_12:00:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='09March2024_05:00:00'>
+        <comment>CRMUP-29 : Updated PortletID and CMD in customerViewTabs for Tab Usage </comment>
+        <sql>
+            <![CDATA[
+                UPDATE customerviewtabs SET PORTLETID = 'pcrfaccumulatedusage_WAR_subscribermanagement', CMD = '/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp&CMD=view' WHERE (TABNAME = 'USAGE');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE customerviewtabs SET PORTLETID = 'pcrfaccumulatedusage_WAR_subscribermanagement5231', CMD = 'view' WHERE (TABNAME = 'USAGE');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='09March2024_05:00:00_tag'>
+        <tagDatabase tag='12.0.0_09March2024_05:00:00' />
+    </changeSet>    
+    <changeSet author='kapish.tikkiwal' id='11March2024_18:00:00'>
+        <comment>CRMUP-1129 : SystemConfiguration - Issues in ADD new system parameter Page</comment>
+        <sql>
+            <![CDATA[
+                UPDATE subsystems  SET SUBSYSTEMID = 'Admin' WHERE SUBSYSTEMINDEX = 1;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE subsystems SET SUBSYSTEMID = 'admin' WHERE SUBSYSTEMINDEX = 1;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='kapish.tikkiwal' id='11March2024_18:00:00_tag'>
+        <tagDatabase tag='12.0.0_11March2024_18:00:00' />
+    </changeSet> 
+    <changeSet author='ruhi.sharma' id='15March2024_9:30:00'>
+        <comment>CRMUP-1214 : Updated PortletID and CMD in customerViewTabs for Tab Customer Insight </comment>
+        <sql>
+            <![CDATA[
+                UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement', CMD = '/360customerview/customerinsights.jsp&CMD=customerinsights' WHERE (TABNAME = 'CUSTOMER_INSIGHT');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement5231', CMD = 'customerinsights' WHERE (TABNAME = 'CUSTOMER_INSIGHT');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='15March2024_09:30:00_tag'>
+        <tagDatabase tag='12.0.0_15March2024_09:30:00' />
+    </changeSet>    
+    <changeSet author='lovish.kalra' id='19March2024_16:15:00'>
+		<comment>CRMUP-99 : Bank Statements - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE From UserBankLogHistory UserBankLogHistory Left Join UsersHistory UsersHistory On UserBankLogHistory.UserIndex = UsersHistory.UserIndex LEFT JOIN USER_ ON USER_.USERID = UserBankLogHistory.CREATOR Left Join BankTypes BankTypes On UserBankLogHistory.bankTypeIndex = BankTypes.bankTypeIndex JOIN SYSTEMCONFIGURATIONS BANKCATEGORY ON BANKCATEGORY.CONFIGGROUP = ''BANKCATEGORY'' AND BankTypes.BANKCATEGORY = BANKCATEGORY.CONFIGKEY Where WHERE_CLAUSE',
+				DESCRIPTION = 'query to retrieve the bank statements history for deleted subscribers'
+				WHERE QueryId = 'DELETEDHISTORY_BANKCRDB_USER';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE From UserBankLogHistory ublh Left Join UsersHistory b On ublh.UserIndex = b.UserIndex LEFT JOIN USER_ ON USER_.USERID=ublh.CREATOR Left Join BankTypes banktypes On ublh.bankTypeIndex=banktypes.bankTypeIndex JOIN SYSTEMCONFIGURATIONS BANKCATEGORY ON BANKCATEGORY.CONFIGGROUP=''BANKCATEGORY'' AND banktypes.BANKCATEGORY=BANKCATEGORY.CONFIGKEY Where WHERE_CLAUSE',
+					DESCRIPTION = 'TestDescription'
+					WHERE QueryId = 'DELETEDHISTORY_BANKCRDB_USER';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='19March2024_16:15:00_tag'>
+		<tagDatabase tag='12.0.0_19March2024_16:15:00' />
+	</changeSet> 
+    <changeSet author='lovish.kalra' id='20March2024_12:15:00'>
+		<comment>CRMUP-96 : Payments History - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE From PaymentsHistory PaymentsHistory Left Join UsersHistory UsersHistory On PaymentsHistory.UserIndex = UsersHistory.UserIndex Join UserDetailsHistory UserDetailsHistory On UserDetailsHistory.UserIndex = UsersHistory.UserIndex Left Join SystemConfigurations UserCategory ON UserCategory.ConfigGroup = ''UserCategory'' AND UserDetailsHistory.UserCategory = UserCategory.CONFIGKEY Where WHERE_CLAUSE',
+				DESCRIPTION = 'query to retrieve the payments history for deleted subscribers'
+				WHERE QueryId = 'deletedhistory.paymentshistory.user';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE From PaymentsHistory a Left Join UsersHistory b On a.UserIndex = b.UserIndex Join UserDetailsHistory ud On ud.UserIndex = b.UserIndex Left Join SystemConfigurations s On (s.configGroup=''UserCategory'' and s.configkey = ud.UserCategory) Where WHERE_CLAUSE',
+					DESCRIPTION = 'This query is used for all the  deleted users payments history  in the system.Referred On UI: Utilities >> View Archived Records >> Payments'
+					WHERE QueryId = 'deletedhistory.paymentshistory.user';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20March2024_12:15:00_tag'>
+		<tagDatabase tag='12.0.0_20March2024_12:15:00' />
+	</changeSet>  
+	<changeSet author='ruhi.sharma' id='22March2024_3:40:00'>
+        <comment>CRMUP-30 : Updated PortletID and CMD in customerViewTabs for Tab Dunning Activities </comment>
+        <sql>
+            <![CDATA[
+                UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement', CMD = '/360customerview/dunningActivities.jsp&CMD=dunningactivities' WHERE (TABNAME = 'DUNNING_ACTIVITIES');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement5231', CMD = 'dunningactivities' WHERE (TABNAME = 'DUNNING_ACTIVITIES');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='22March2024_3:40:00_tag'>
+        <tagDatabase tag='12.0.0_22March2024_3:40:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='27March2024_15:30:00'>
+        <comment>CRMUP-1102 : Used [SELECT_CLAUSE] placeholder in place of select clause added in viewtestinvoices.list</comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'Select [SELECT_CLAUSE] from TestBills bills , users users, userdetails userdetails, billtesttarget billtesttarget where  bills.UserIndex=users.UserIndex and users.userindex=userdetails.userindex and bills.billtesttargetindex=billtesttarget.billtesttargetindex and WHERE_CLAUSE' WHERE (QUERYID = 'viewtestinvoices.list');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE sqlquery SET SQLQUERY = 'Select bills.BillIndex, bills.UserIndex, users.UserId, bills.BillStartDate,bills.BillEndDate, bills.PreferredCurrency, bills.total,bills.CreateDate,userdetails.userCategory,billtesttarget.billtesttargetname from TestBills bills , users users, userdetails userdetails, billtesttarget billtesttarget where  bills.UserIndex=users.UserIndex and users.userindex=userdetails.userindex and bills.billtesttargetindex=billtesttarget.billtesttargetindex and WHERE_CLAUSE' WHERE (QUERYID = 'viewtestinvoices.list');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='27March2024_15:30:00_tag'>
+        <tagDatabase tag='12.0.0_27March2024_15:30:00' />
+    </changeSet>
+	<changeSet author='lovish.kalra' id='29March2024_10:50:00'>
+		<comment>CRMUP-100 : Balance Adjustment - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE From ManualBillingHistory ManualBillingHistory Left Join UsersHistory UsersHistory On ManualBillingHistory.UserIndex = UsersHistory.UserIndex Left Join UserDetailsHistory UserDetailsHistory On UserDetailsHistory.UserIndex = UsersHistory.UserIndex LEFT JOIN USER_ USER_ ON USER_.USERID = ManualBillingHistory.CREATOR Where WHERE_CLAUSE', 
+				DESCRIPTION = 'query to retrieve the balance adjustment history for deleted subscribers' 
+				WHERE QueryId = 'DELETEDHISTORY_BALANCECDR_USER';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE From ManualBillingHistory a Left Join UsersHistory b On a.UserIndex = b.UserIndex Left Join UserDetailsHistory ud On ud.UserIndex = b.UserIndex LEFT JOIN USER_ ON USER_.USERID=a.CREATOR where WHERE_CLAUSE', 
+					DESCRIPTION = 'TestDiscription' 
+					WHERE QueryId = 'DELETEDHISTORY_BALANCECDR_USER';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='29March2024_10:50:00_tag'>
+		<tagDatabase tag='12.0.0_29March2024_10:50:00' />
+	</changeSet> 
+	<changeSet author='lovish.kalra' id='29March2024_18:20:00'>
+		<comment>CRMUP-101 : Validity Adjustment - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE From UserAccumulateDaysHistory UserAccumulateDaysHistory Left Join UsersHistory UsersHistory On UserAccumulateDaysHistory.UserIndex = UsersHistory.UserIndex Join UserDetailsHistory UserDetailsHistory On UserDetailsHistory.UserIndex = UsersHistory.UserIndex Left Join SystemConfigurations UserCategory On (UserCategory.ConfigGroup = ''UserCategory'' and UserCategory.ConfigKey = UserDetailsHistory.UserCategory) Where WHERE_CLAUSE', 
+				DESCRIPTION = 'query to retrieve the validity adjustment history for deleted subscribers' 
+				WHERE QueryId = 'deletedhistory.timecdr';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE From UserAccumulateDaysHistory a Left Join UsersHistory b On a.UserIndex = b.UserIndex Join UserDetailsHistory ud On ud.UserIndex = b.UserIndex Left Join SystemConfigurations s On (s.configGroup=''UserCategory'' and s.configkey = ud.UserCategory) Where WHERE_CLAUSE', 
+					DESCRIPTION = 'This query is used for fetching all the validity adjustment performed in the system.Referred On UI: Utilities >> View Archived Records >> Validity Adjustments' 
+					WHERE QueryId = 'deletedhistory.timecdr';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='29March2024_18:20:00_tag'>
+		<tagDatabase tag='12.0.0_29March2024_18:20:00' />
+	</changeSet>
+    <changeSet author='shubham.mahajan' id='30March2024_13:30:00'>
+        <comment>CRMUP-1299 : Corrected spelling of DunnedStatus systemConfiguration</comment>
+        <sql>
+            <![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = '75% Quota Notification' WHERE (CONFIGKEY = '1') and (CONFIGGROUP = 'DunnedStatus') and (SUBSYSTEMINDEX = '1');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE systemconfigurations SET CONFIGVALUE = '75% Quato Notification' WHERE (CONFIGKEY = '1') and (CONFIGGROUP = 'DunnedStatus') and (SUBSYSTEMINDEX = '1');	
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='30March2024_13:30:00_tag'>
+        <tagDatabase tag='12.0.0_30March2024_13:30:00' />
+    </changeSet>
+	<changeSet author="Adarsh.Kotian" id="29March2024_19:28:31">
+		<comment>CRMUP-57 : User Documents User360 GUI visibility changes</comment>
+		<sql>
+			<![CDATA[
+				UPDATE customerviewtabs 
+				SET PORTLETID = 'userdocuments_WAR_subscribermanagement', 
+					CMD = '/userdocuments/userdocuments_view.jsp&CMD=view' 
+				WHERE (TABNAME = 'CUSTOMER_DETAILS_UPLOAD_DOCUMENT');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE customerviewtabs 
+					SET PORTLETID = 'userdocuments_WAR_subscribermanagement5231', 
+						CMD = 'view' 
+					WHERE (TABNAME = 'CUSTOMER_DETAILS_UPLOAD_DOCUMENT');
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="Adarsh.Kotian" id="29March2024_19:28:31_tag">
+		<tagDatabase tag="12.0.0_29March2024_19:28:31" />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='02April2024_14:10:00'>
+		<comment>CRMUP-103 : Data Bank Statement - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM USERBANKLOGHISTORY USERBANKLOGHISTORY JOIN USERSHISTORY USERSHISTORY ON USERBANKLOGHISTORY.USERINDEX = USERSHISTORY.USERINDEX WHERE WHERE_CLAUSE AND USERSHISTORY.USERINDEX IS NOT NULL', 
+				DESCRIPTION = 'query to retrieve the data bank statement history for deleted subscribers' 
+				WHERE QueryId = 'PCRFUSERBANKLOGHistory';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM USERBANKLOGHISTORY ublh JOIN USERSHISTORY ON ublh.USERINDEX=USERSHISTORY.USERINDEX WHERE WHERE_CLAUSE AND USERSHISTORY.USERINDEX IS NOT NULL', 
+					DESCRIPTION = 'TestDiscription' 
+					WHERE QueryId = 'PCRFUSERBANKLOGHistory';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='02April2024_14:10:00_tag'>
+		<tagDatabase tag='12.0.0_02April2024_14:10:00' />
+	</changeSet>
+	<changeSet author="Adarsh.Kotian" id="2April2024_16:11:3">
+		<comment>CRMUP-1199 : Removal of Provisioning and Service orders tab</comment>
+		<sql>
+			<![CDATA[
+				DELETE FROM customerviewtabs WHERE TABNAME="SERVICE_ORDER";
+				DELETE FROM customerviewtabs WHERE TABNAME="PROVISIONING";
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					INSERT INTO customerviewtabs (TABINDEX, TABNAME, PORTLETID, CMD) VALUES
+					(9, 'PROVISIONING', 'provisioninglogs_WAR_provisioning', '/provisioninglogs/provisioninglogs_view.jsp'),
+					(14, 'SERVICE_ORDER', 'customerview_WAR_subscribermanagement5231', 'serviceorders');
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="Adarsh.Kotian" id="2April2024_16:11:3_tag">
+		<tagDatabase tag="12.0.0_2April2024_16:11:3" />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='04April2024_15:30:00'>
+		<comment>CRMUP-97 : Customer Care Audit History - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM OPERATIONSHISTORY DELETEDOPERATIONSHISTORY JOIN OPERATIONSEVENT DELETEDOPERATIONSEVENT ON DELETEDOPERATIONSEVENT.OPERATIONSEVENTINDEX = DELETEDOPERATIONSHISTORY.OPERATIONSEVENTINDEX JOIN USERSHISTORY USERSHISTORY ON DELETEDOPERATIONSHISTORY.USERINDEX = USERSHISTORY.USERINDEX JOIN USERDETAILSHISTORY USERDETAILSHISTORY ON DELETEDOPERATIONSHISTORY.USERINDEX = USERDETAILSHISTORY.USERINDEX LEFT JOIN USERS USERS_OPERATORS ON DELETEDOPERATIONSHISTORY.OPERATORID = USERS_OPERATORS.USERID LEFT JOIN USERDETAILS USERDETAILS_OPERATORS ON USERDETAILS_OPERATORS.USERINDEX = USERS_OPERATORS.USERINDEX WHERE (WHERE_CLAUSE)', 
+				DESCRIPTION = 'query to retrieve the operations history for deleted subscribers' 
+				WHERE QueryId = 'ACCOUNTHISTORY_DELETED.LIST';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE   FROM OPERATIONSHISTORY OPERATIONSHISTORY   JOIN OPERATIONSEVENT OPERATIONSEVENT ON OPERATIONSEVENT.OPERATIONSEVENTINDEX=OPERATIONSHISTORY.OPERATIONSEVENTINDEX   JOIN USERSHISTORY USERS ON OPERATIONSHISTORY.USERINDEX=USERS.USERINDEX   JOIN USERDETAILSHISTORY USERDETAILS ON OPERATIONSHISTORY.USERINDEX=USERDETAILS.USERINDEX   LEFT JOIN USERS USERS_OPERATORS ON OPERATIONSHISTORY.OPERATORID=USERS_OPERATORS.USERID   LEFT JOIN USERDETAILS OPERATORS ON OPERATORS.USERINDEX=USERS_OPERATORS.USERINDEX   WHERE (WHERE_CLAUSE)', 
+					DESCRIPTION = 'This query is  used for the fetching  all the deleted  subscribers.Referred On UI:Utilities >> View Archived Records >> Deleted Users >> select any User >> Go to customer Operation History' 
+					WHERE QueryId = 'ACCOUNTHISTORY_DELETED.LIST';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='04April2024_15:30:00_tag'>
+		<tagDatabase tag='12.0.0_04April2024_15:30:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='05April2024_13:10:00'>
+		<comment>CRMUP-94 : Users History - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM UsersHistory AS UsersHistory JOIN (SELECT UsersHistory.UserIndex, UsersHistory.UserID, UsersHistory.HistoryDate, UsersHistory.BillingPolicyIndex, UsersHistory.PlanIndex, OperationsEvent.OperationsEventIndex AS OperationEventIndex, OperationsHistory.Comments, OperationsHistory.Source, OperationsHistory.OperatorID FROM OperationsHistory AS OperationsHistory JOIN UsersHistory AS UsersHistory ON UsersHistory.UserIndex = OperationsHistory.UserIndex JOIN OperationsEvent AS OperationsEvent ON OperationsEvent.OperationsEventIndex = OperationsHistory.OperationsEventIndex WHERE OperationsEvent.CommandName = ''deleteSubscriber'') AS OperationsHistory ON OperationsHistory.UserIndex = UsersHistory.UserIndex LEFT JOIN Plans AS Plans ON UsersHistory.PlanIndex = Plans.PlanIndex LEFT JOIN BillingPolicies AS BillingPolicies ON UsersHistory.BillingPolicyIndex = BillingPolicies.BillingPolicyIndex LEFT JOIN UserDetailsHistory AS UserDetailsHistory ON UsersHistory.UserIndex = UserDetailsHistory.UserIndex LEFT JOIN SystemConfigurations AS UserCategory ON UserCategory.ConfigGroup = ''UserCategory'' AND UserCategory.ConfigKey = UserDetailsHistory.UserCategory WHERE WHERE_CLAUSE',
+				DESCRIPTION = 'query to retrieve the users history list for deleted subscribers'
+				WHERE QueryId = 'deletedhistory.usershistory';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE from usershistory JOIN (select usershistory.userindex, usershistory.UserID, usershistory.HistoryDate, usershistory.billingpolicyindex, usershistory.planindex, operationsEvent.OPERATIONSEVENTINDEX, operationshistory.comments,operationshistory.source, operationshistory.operatorid from OperationsHistory operationshistory,usershistory,  operationsEvent where usershistory.UserIndex  = operationshistory.UserIndex and operationsEvent.OPERATIONSEVENTINDEX= operationshistory.OPERATIONSEVENTINDEX AND operationsEvent.commandname = ''deleteSubscriber'') as Users ON Users.userindex = usershistory.userindex LEFT JOIN plans plans ON Users.PLANINDEX = plans.PLANINDEX LEFT JOIN  billingpolicies ON Users.BILLINGPOLICYINDEX = billingpolicies.BILLINGPOLICYINDEX LEFT JOIN UserDetailsHistory UserDetails ON Users.UserIndex = UserDetails.UserIndex  LEFT JOIN SystemConfigurations s ON (s.configGroup = ''UserCategory'' AND s.configkey = UserDetails.UserCategory) where WHERE_CLAUSE', 
+					DESCRIPTION = 'This query is used for fetching all the user delete history  system system.Referred On UI: Utilities >> View Archived Records >> Deleted Users' 
+					WHERE QueryId = 'deletedhistory.usershistory';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='05April2024_13:10:00_tag'>
+		<tagDatabase tag='12.0.0_05April2024_13:10:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='05April2024_20:10:00'>
+		<comment>CRMUP-1313 : Financial Transactions - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM FINANCIALTRANSACTIONSHISTORY FINANCIALTRANSACTIONSHISTORY LEFT JOIN USERSHISTORY USERSHISTORY ON FINANCIALTRANSACTIONSHISTORY.USERINDEX = USERSHISTORY.USERINDEX LEFT JOIN OPERATIONSEVENT OPERATIONSEVENT ON FINANCIALTRANSACTIONSHISTORY.OPERATIONEVENTINDEX = OPERATIONSEVENT.OPERATIONSEVENTINDEX WHERE WHERE_CLAUSE',
+				DESCRIPTION = 'query to retrieve the financial transactions history list for deleted subscribers'
+				WHERE QueryId = 'ASE.FINANCIALTRANSACTIONS.HISTORY.LIST';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM FINANCIALTRANSACTIONSHISTORY financialtransactions  LEFT JOIN usershistory ON financialtransactions.USERINDEX=usershistory.USERINDEX LEFT JOIN operationsevent ON financialtransactions.OPERATIONEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX WHERE WHERE_CLAUSE', 
+					DESCRIPTION = 'This query is used to list the FINANCIAL TRANSACTION HISTORY' 
+					WHERE QueryId = 'ASE.FINANCIALTRANSACTIONS.HISTORY.LIST';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='05April2024_20:10:00_tag'>
+		<tagDatabase tag='12.0.0_05April2024_20:10:00' />
+	</changeSet>
+	<changeSet author='Adarsh.Kotian' id='5April2024_21:34:44'>
+		<comment>Keycloak Autologin - when the user is present on keycloak but not on EMS/CRM portal</comment>
+		<sql endDelimiter="GO" stripComments="true">
+			<![CDATA[
+				GO 
+				CREATE TRIGGER TRIGGER_SYSTEMUSEREXTENDED BEFORE INSERT ON SYSTEMUSEREXTENDED
+				FOR EACH ROW 
+				BEGIN 
+					IF @DISABLE_TRIGGERS IS NULL THEN 
+						IF NEW.MOBILE = 0 THEN 
+							SET NEW.MOBILE = NULL;
+						END IF;
+					END IF;
+				END
+				GO
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					DROP TRIGGER IF EXISTS TRIGGER_SYSTEMUSEREXTENDED;
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='Adarsh.Kotian' id='5April2024_21:34:44_tag'>
+		<tagDatabase tag='12.0.0_5April2024_21:34:44' />
+	</changeSet>
+	<changeSet author='shubham.mahajan' id='07April2024_13:30:00'>
+        <comment>CRMUP-1248 : Removed png format from system configuration allowedImageExtensions as it is not supported</comment>
+        <sql>
+            <![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = 'jpg,jpeg' WHERE (CONFIGKEY = 'allowedImageExtensions') and (CONFIGGROUP = 'UserDocuments') and (SUBSYSTEMINDEX = '1');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE systemconfigurations SET CONFIGVALUE = 'png,jpg,jpeg' WHERE (CONFIGKEY = 'allowedImageExtensions') and (CONFIGGROUP = 'UserDocuments') and (SUBSYSTEMINDEX = '1');	
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='07April2024_13:30:00_tag'>
+        <tagDatabase tag='12.0.0_07April2024_13:30:00' />
+    </changeSet>
+	<changeSet author='lovish.kalra' id='08April2024_12:10:00'>
+		<comment>CRMUP-98 : Session Calls - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM MediationEDRHistory MediationEDRHistory LEFT JOIN UsersHistory UsersHistory ON MediationEDRHistory.SubscriberId = UsersHistory.UserId LEFT JOIN UserDetailsHistory UserDetailsHistory ON UsersHistory.UserIndex = UserDetailsHistory.UserIndex LEFT JOIN SubscriptionsHistory SubscriptionsHistory ON SubscriptionsHistory.SubscriberId = UsersHistory.UserIndex WHERE WHERE_CLAUSE',
+				DESCRIPTION = 'query to retrieve the session calls history list for deleted subscribers'
+				WHERE QueryId = 'DELETEDHISTORY.SESSIONCALLSHISTORY';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[	
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE From mediationedrhistory a Left Join UsersHistory b On a.subscriberId=b.UserIndex Left Join UserDetailsHistory c On b.UserIndex = c.UserIndex Left Join subscriptionshistory s On s.subscriberId = b.UserIndex Where WHERE_CLAUSE', 
+					DESCRIPTION = 'TestDiscription' 
+					WHERE QueryId = 'DELETEDHISTORY.SESSIONCALLSHISTORY';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='08April2024_12:10:00_tag'>
+		<tagDatabase tag='12.0.0_08April2024_12:10:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='08April2024_17:00:00'>
+		<comment>CRMUP-102 : Customer (Subscription History) - Added the list query</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('SUBSCRIPTIONSHISTORY.LIST', 'SELECT SELECT_CLAUSE FROM SubscriptionsHistory SubscriptionsHistory LEFT JOIN UsersHistory UsersHistory ON SubscriptionsHistory.SubscriberId = UsersHistory.UserIndex WHERE WHERE_CLAUSE', 'ALL', 'query to retrieve the subscriptions history list for deleted subscribers');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[	
+					DELETE FROM sqlquery WHERE queryid="SUBSCRIPTIONSHISTORY.LIST";
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='08April2024_17:00:00_tag'>
+		<tagDatabase tag='12.0.0_08April2024_17:00:00' />
+	</changeSet>
+	<changeSet author="Adarsh.Kotian" id="10April2024_16:53:54">
+		<comment>CRMUP-65 :  Fixed an issue where response params were shown in list instead of request params</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'select SELECT_CLAUSE from webpaymentrequestparams a where WHERE_CLAUSE' 
+				WHERE QUERYID="REQUESTPARAMETERS.LIST";
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery 
+					SET SQLQUERY = 'select SELECT_CLAUSE from WebPaymentResponseParams a where WHERE_CLAUSE' 
+					WHERE QUERYID="REQUESTPARAMETERS.LIST";
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="Adarsh.Kotian" id="10April2024_16:53:54_tag">
+		<tagDatabase tag="12.0.0_10April2024_16:53:54" />
+	</changeSet>	
+	<changeSet author='lovish.kalra' id='10April2024_18:30:00'>
+		<comment>CRMUP-1341 : Failed Operation History - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM OperationsErrorHistory OperationsErrorHistory JOIN OperationsEvent OperationsEvent ON OperationsEvent.OperationsEventIndex = OperationsErrorHistory.OperationsEventIndex WHERE WHERE_CLAUSE',
+				DESCRIPTION = 'query to retrieve all the failed operations history'
+				WHERE QueryId = 'FAILURE_OPERATIONS_HISOTRY.LIST';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[	
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE   FROM operationserrorhistory operationserrorhistory   JOIN OPERATIONSEVENT OPERATIONSEVENT ON OPERATIONSEVENT.OPERATIONSEVENTINDEX=operationserrorhistory.OPERATIONSEVENTINDEX    WHERE (WHERE_CLAUSE)', 
+					DESCRIPTION = 'This query is used to fetch all the failed operations perfomed by system user / End subsicber / any external system who is accessing alepo system. Referred On UI : Utilities >> View Logs >> Audit Trail >> Failed Operations' 
+					WHERE QueryId = 'FAILURE_OPERATIONS_HISOTRY.LIST';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='10April2024_18:30:00_tag'>
+		<tagDatabase tag='12.0.0_10April2024_18:30:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='11April2024_09:30:00'>
+		<comment>CRMUP-95 : BIlls History - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM BillsHistory BillsHistory JOIN UsersHistory UsersHistory ON UsersHistory.UserIndex = BillsHistory.UserIndex JOIN (SELECT BillIndex, HistoryDate, SUM(charge) AS SumCharge FROM BillsSectionsHistory GROUP BY BillIndex, HistoryDate) AS TotalCharge ON BillsHistory.BillIndex = TotalCharge.BillIndex AND BillsHistory.HistoryDate = TotalCharge.HistoryDate JOIN BillsSectionsHistory BillsSectionsHistory ON BillsHistory.BillIndex = BillsSectionsHistory.BillIndex WHERE WHERE_CLAUSE GROUP BY BillsHistory.BillIndex', 
+				DESCRIPTION = 'query to retrieve the invoices history for deleted subscribers' 
+				WHERE QueryId = 'deletedhistory.invoicehistory.user';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE From BillsHistory a join BillsSectionsHistory c ON a.BillIndex = c.BillIndex join UsersHistory b ON b.UserIndex = a.UserIndex where WHERE_CLAUSE group by a.Billindex', 
+					DESCRIPTION = 'This query is used for fetching all the deleted invoices  for a user in the system system.Referred On UI: Utilities >> View Archived Records >> Invoices' 
+					WHERE QueryId = 'deletedhistory.invoicehistory.user';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='11April2024_09:30:00_tag'>
+		<tagDatabase tag='12.0.0_11April2024_09:30:00' />
+	</changeSet>  
+	<changeSet author='lovish.kalra' id='16April2024_18:30:00'>
+		<comment>CRMUP-1245 : Deleted Subscriber's 360 Tabs - Updated the bank instances history list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM BankInstancesHistory BankInstancesHistory LEFT JOIN BankTypes BankTypes ON BankInstancesHistory.BankTypeIndex = BankTypes.BankTypeIndex WHERE WHERE_CLAUSE', DESCRIPTION = 'query to retrieve the bank allowance history for a deleted subscriber' WHERE QueryId = 'bankinstanceshistory.list';
+				
+				UPDATE customerviewhistorytabs SET PORTLETID = 'customerviewhistory_WAR_deletedhistory', CMD = '/360customerviewhistory/accountsummaryhistory/accountsummaryhistory.jsp&CMD=accountsummary' WHERE (TABNAME = 'ACCOUNT');
+				UPDATE customerviewhistorytabs SET PORTLETID = 'customerviewhistory_WAR_deletedhistory', CMD = '/360customerviewhistory/contactinfohistory/contactinfohistory.jsp&CMD=edit' WHERE (TABNAME = 'CONTACTINFO');
+				UPDATE customerviewhistorytabs SET PORTLETID = 'customerviewhistory_WAR_deletedhistory', CMD = '/360customerviewhistory/customFieldsHistory.jsp&CMD=customfields' WHERE (TABNAME = 'CUSTOMFIELDS');
+				UPDATE customerviewhistorytabs SET PORTLETID = 'accounthistory_WAR_administrator', CMD = '/account_history/account_history_view.jsp&CMD=view' WHERE (TABNAME = 'HISTORY');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE from bankinstanceshistory bi,banktypes bt where bi.banktypeindex = bt.banktypeindex and WHERE_CLAUSE', DESCRIPTION = 'This query is used to fetch all the bank instances for a deleted user on customer 360 page.Referred On UI :Utilities >> View Archived Records >>Deleted Users >> select any User >> Bank And Balance' WHERE QueryId = 'bankinstanceshistory.list';
+					
+					UPDATE customerviewhistorytabs SET PORTLETID = 'customerviewhistory_WAR_deletedhistory5231', CMD = 'accountsummary' WHERE (TABNAME = 'ACCOUNT');
+					UPDATE customerviewhistorytabs SET PORTLETID = 'customerviewhistory_WAR_deletedhistory5231', CMD = 'edit' WHERE (TABNAME = 'CONTACTINFO');
+					UPDATE customerviewhistorytabs SET PORTLETID = 'customerviewhistory_WAR_deletedhistory5231', CMD = 'customfields' WHERE (TABNAME = 'CUSTOMFIELDS');
+					UPDATE customerviewhistorytabs SET PORTLETID = 'accounthistory_WAR_administrator5231', CMD = 'view' WHERE (TABNAME = 'HISTORY');
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='16April2024_18:30:00_tag'>
+		<tagDatabase tag='12.0.0_16April2024_18:30:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22April2024_12:20:00'>
+		<comment>CRMUP-1235 : SessionsCalls - View CDR page is not available - dropped the tables and deleted the queries</comment>
+		<sql>
+			<![CDATA[
+				DROP TABLE IF EXISTS pcrfaccountinglogs;
+				DROP TABLE IF EXISTS pcrfaccountinglogshistory;
+
+				DELETE FROM sqlquery WHERE queryid = 'AAAACCOUNTINGLOGS.LIST';
+				DELETE FROM sqlquery WHERE queryid = 'OCSACCOUNTINGLOG.SUMMARY';
+				DELETE FROM sqlquery WHERE queryid = 'OCSACCOUNTINGLOG.DETAILSLIST';
+				DELETE FROM sqlquery WHERE queryid = 'GETSESSIONHISTORYLIST';
+				DELETE FROM sqlquery WHERE queryid = 'PCRFACCOUNTINGLOGS.LIST';
+				DELETE FROM sqlquery WHERE queryid = 'PCRFACCOUNTINGLOG.SUMMARY';
+				DELETE FROM sqlquery WHERE queryid = 'PCRFACCOUNTINGLOG.DETAILSLIST';
+				DELETE FROM sqlquery WHERE queryid = 'DELETEDHISTORY.PCRFACCOUNTINGLOGHISTORY';
+				DELETE FROM sqlquery WHERE queryid = 'ACCOUNTINGLOG.SUMMARY';
+				DELETE FROM sqlquery WHERE queryid = 'ACCOUNTINGLOG.DETAILSLIST';
+				DELETE FROM sqlquery WHERE queryid = 'PCRFACCOUNTINGLOGSTARTDATE';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					CREATE TABLE pcrfaccountinglogs (ALEPOEDRID varchar(253) NOT NULL DEFAULT '' COMMENT 'unique id associated with each edr', PCRFHOSTNAME varchar(52) DEFAULT NULL COMMENT 'server host name', PARENTSESSIONID varchar(253) DEFAULT NULL COMMENT 'unique id associated with each parent session', ACCTTIMEMARK int(11) NOT NULL DEFAULT 0 COMMENT 'round time to hour when stop was received.', ACCTDATE datetime NOT NULL COMMENT 'the actual time when accounting request was received.', SUBSCRIPTIONINDEX int(20) DEFAULT 0 COMMENT 'the subscription index', SUBSCRIBERID varchar(253) DEFAULT NULL COMMENT 'subscriber id of the subscriber making the session/call.', MSISDN varchar(16) DEFAULT NULL COMMENT 'the identifier is in international e.164 format (e.g., msisdn )', IMSI varchar(16) DEFAULT NULL COMMENT 'the identifier is in international imsi format.', SIPURI varchar(52) DEFAULT NULL COMMENT 'the identifier is in the form of a sip uri.', USERNAI varchar(52) DEFAULT NULL COMMENT 'the identifier is in the form of a network access identifier (nai).', FRAMEDADDRESS varchar(32) DEFAULT NULL, ACCTSESSIONTIME int(11) DEFAULT 0 COMMENT 'value of the radius attribute - acct-session-time. session length in seconds.', ACCTINPUTOCTETS bigint(20) DEFAULT 0 COMMENT 'value of the radius attribute - acct-input-octets. number of output dwords.', ACCTOUTPUTOCTETS bigint(20) DEFAULT 0 COMMENT 'value of the radius attribute - acct-output-octets. number of input dwords.', ACCTTOTALOCTETS bigint(20) DEFAULT 0 COMMENT 'acct-input-octets + acct-output-octets', DISCOUNTEDACCTINPUTOCTETS bigint(20) DEFAULT 0 COMMENT 'value of Discounted acct-input-octets. number of input dwords.', DISCOUNTEDACCTOUTPUTOCTETS bigint(20) DEFAULT 0 COMMENT 'value of Discounted acct-output-octets. number of output dwords.', DISCOUNTEDACCTTOTALOCTETS bigint(20) DEFAULT 0 COMMENT 'value of Discounted Total-octets. number of total dwords.', ACCTTERMINATECAUSE smallint(6) DEFAULT 0 COMMENT 'value of the radius attribute - acct-terminate-cause', POLICYNAME varchar(52) DEFAULT NULL COMMENT 'the policy name', ASSETNAME varchar(256) DEFAULT NULL COMMENT 'Stores Asset Name-Asset Id matched', APPLICATIONID int(11) NOT NULL DEFAULT 0 COMMENT 'the application id', RAT_TYPE varchar(16) DEFAULT NULL COMMENT 'Radio Access Type to which the subscriber connected', IP_CAN_TYPE varchar(16) DEFAULT NULL COMMENT 'Connectivity Access Network to which the subscriber connected', CC_REQUEST_TYPE varchar(16) DEFAULT NULL COMMENT 'Request Type on which EDR was logged', CC_REQUEST_NUMBER varchar(16) DEFAULT NULL COMMENT 'Diameter request number on which EDR was logged', ECI varchar(16) DEFAULT NULL COMMENT 'Cell Identifier or BTS ID for LTE network', CGI varchar(16) DEFAULT NULL COMMENT 'Cell Identifier or BTS ID', EQUIPMENTTYPE varchar(16) DEFAULT NULL COMMENT 'Equipment Type subscriber used to connect', IMEI varchar(52) DEFAULT NULL COMMENT 'Hardware address of User Equipment', DESTINATIONHOST varchar(52) DEFAULT NULL COMMENT 'the destination host', DESTINATIONREALM varchar(52) DEFAULT NULL COMMENT 'logs the realm of destination peer', ORIGINHOST varchar(52) DEFAULT NULL COMMENT 'logs the hostname of origin peer', ORIGINREALM varchar(52) DEFAULT NULL COMMENT 'logs the realm of origin peer', PACKAGENAME varchar(52) DEFAULT NULL COMMENT 'Package Name of the subscriber in PCRF', POLICYMAPNAME varchar(52) DEFAULT NULL COMMENT 'PCRF Policy Map Name that was applied for the session', MONITORINGKEY varchar(52) DEFAULT NULL COMMENT 'Monitoring Key used to monitor session usage', RECORDTYPE varchar(52) DEFAULT NULL COMMENT 'Type of record whether it is internet session EDR or application session EDR', CUSTOMFIELD1 varchar(32) DEFAULT NULL COMMENT 'Custom Field to store customer values', CUSTOMFIELD2 varchar(32) DEFAULT NULL COMMENT 'Custom Field to store custom values', CUSTOMFIELD3 varchar(32) DEFAULT NULL COMMENT 'Custom Field to store custom values', CUSTOMFIELD4 varchar(32) DEFAULT NULL COMMENT 'Custom Field to store custom values', CUSTOMFIELD5 varchar(32) DEFAULT NULL COMMENT 'Custom Field to store custom values', SIP_URI varchar(256) DEFAULT NULL, USER_NAI varchar(256) DEFAULT NULL, Request_Type varchar(128) DEFAULT NULL, Request_Number varchar(128) DEFAULT NULL, AccumulatorType varchar(32) DEFAULT NULL, ChargingAssetName varchar(256) DEFAULT NULL, PRIMARY KEY (ALEPOEDRID, ACCTDATE), KEY ACCOUNTINGLOG_USER (SUBSCRIBERID, ACCTDATE), KEY FRAMEDADDRESS_IDX (FRAMEDADDRESS), KEY ACCTDATE_IDX (ACCTDATE), KEY ACCOUNTINGLOG_USERINDEX (SUBSCRIBERID));
+					CREATE TABLE pcrfaccountinglogshistory (HISTORYDATE datetime NOT NULL COMMENT 'The Date on which PCRFAccountingLog records was deleted.', ALEPOEDRID varchar(253) NOT NULL COMMENT 'Unique Identifier of the policy session.', PARENTSESSIONID varchar(253) DEFAULT NULL COMMENT 'Diameter Session ID in the Gx message sent by PCEF/GGSN/DPI to PCRF', ACCTTIMEMARK int(11) NOT NULL COMMENT 'Time when EDR was logged by PCRF', ACCTDATE datetime DEFAULT NULL COMMENT 'Date when EDR was logged by PCRF', FRAMEDADDRESS bigint(20) DEFAULT 0 COMMENT 'IP Address specified in the Gx message sent by PCEF/GGSN/DPI to PCRF for the subscriber session.', ACCTSESSIONTIME int(11) DEFAULT 0 COMMENT 'Duration of session (seconds)', ACCTINPUTOCTETS bigint(20) DEFAULT 0 COMMENT 'Bytes downloaded by the subscriber', ACCTOUTPUTOCTETS bigint(20) DEFAULT 0 COMMENT 'Bytes uploaded by the subscriber', ACCTTERMINATECAUSE smallint(6) DEFAULT 0 COMMENT 'Reason for Session Termination.', POLICYNAME varchar(52) DEFAULT NULL COMMENT 'Speed Policy that is applied for the session', SUBSCRIPTIONINDEX int(20) DEFAULT 0 COMMENT 'Subscription Index subscriber in PCRF', APPLICATIONID int(11) NOT NULL DEFAULT 0 COMMENT 'Application ID in the Gx message sent by PCEF/GGSN/DPI to PCRF', MSISDN varchar(16) DEFAULT NULL COMMENT 'MSISDN in the Gx message sent by PCEF/GGSN/DPI to PCRF', IMSI varchar(16) DEFAULT NULL COMMENT 'IMSI in the Gx message sent by PCEF/GGSN/DPI to PCRF', ECI varchar(16) DEFAULT NULL COMMENT 'Cell Identifier or BTS ID for LTE network', ACCTTOTALOCTETS bigint(20) DEFAULT 0 COMMENT 'Total bytes uploaded or downloaded by the subscriber', DESTINATIONHOST varchar(52) DEFAULT NULL COMMENT 'Destination Host Address in the Gx message sent by PCEF/GGSN/DPI to PCRF', DESTINATIONREALM varchar(52) DEFAULT NULL COMMENT 'Destination Realm in the Gx message sent by PCEF/GGSN/DPI to PCRF', ORIGINHOST varchar(52) DEFAULT NULL COMMENT 'Origin Host Address in the Gx message sent by PCEF/GGSN/DPI to PCRF', ORIGINREALM varchar(52) DEFAULT NULL COMMENT 'Origin Realm in the Gx message sent by PCEF/GGSN/DPI to PCRF', SIP_URI varchar(256) DEFAULT NULL COMMENT 'SIP URI in the Gx message sent by PCEF/GGSN/DPI to PCRF', USER_NAI varchar(256) DEFAULT NULL COMMENT 'USER NAI in the Gx message sent by PCEF/GGSN/DPI to PCRF', PCRFHostName varchar(128) DEFAULT NULL COMMENT 'PCRF Host Name', RAT_Type varchar(128) DEFAULT NULL COMMENT 'Radio Access Type to which the subscriber connected', IP_CAN_Type varchar(128) DEFAULT NULL COMMENT 'Connectivity Access Network to which the subscriber connected', Request_Type varchar(128) DEFAULT NULL COMMENT 'Request Type on which EDR was logged.', Request_Number varchar(128) DEFAULT NULL COMMENT 'Diameter request number on which EDR was logged', CGI varchar(128) DEFAULT NULL COMMENT 'Cell Identifier or BTS ID', EquipmentType varchar(128) DEFAULT NULL COMMENT 'Equipment Type subscriber used to connect', IMEI varchar(128) DEFAULT NULL COMMENT 'Hardware address of User Equipment', PACKAGENAME varchar(128) DEFAULT NULL COMMENT 'Package Name of the subscriber in PCRF', POLICYMAPNAME varchar(128) DEFAULT NULL COMMENT 'PCRF Policy Map Name that was applied for the session.', MONITORINGKEY varchar(128) DEFAULT NULL COMMENT 'Monitoring Key used to monitor session usage', RECORDTYPE varchar(128) DEFAULT NULL COMMENT 'Type of record whether it is internet session EDR or application session EDR', SUBSCRIBERID varchar(128) DEFAULT NULL COMMENT 'Subscriber ID of the subscriber specified in PCRF', ASSETNAME varchar(128) DEFAULT NULL COMMENT 'Accumulator or Usage Transaction Type used in the quota allocation.', DISCOUNTEDACCTINPUTOCTETS varchar(128) DEFAULT NULL COMMENT 'Discounted bytes downloaded by the subscriber', DISCOUNTEDACCTOUTPUTOCTETS varchar(128) DEFAULT NULL COMMENT 'Discounted bytes uploaded by the subscriber', DISCOUNTEDACCTTOTALOCTETS varchar(128) DEFAULT NULL COMMENT 'Total discounted bytes uploaded or downloaded by the subscriber', PRIMARY KEY (HISTORYDATE, ALEPOEDRID, ACCTTIMEMARK)) ENGINE=InnoDB DEFAULT CHARSET=latin1 COMMENT='Maintains details of CDR of all the customers that are deleted.';
+					
+					INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION)
+					VALUES 
+    					('AAAACCOUNTINGLOGS.LIST', 'select [SELECT_CLAUSE] from accountinglog accountinglog where 1=1  [WHERE_CLAUSE] order by accountinglog.acctdate [ORDERBY_CLAUSE]', 'ALL', 'This query is used to fetch records in AAA CDR List for the userReferred from selfcare'),
+    					('OCSACCOUNTINGLOG.SUMMARY', 'Select b.UserId, (SELECT CONCAT((c.FirstName), ' ' ,(c.LastName)) AS customerName), Max(d.BillingPolicyName), Sum(a.AcctSessionTime), Sum(a.accttotaloctets), sum(a.bankDeducted), Max(c.CustomInfo1), Max(c.CustomInfo2), Max(c.CustomInfo3), Max(c.CustomInfo4), Max(b.UserActive + 1) - 1 From ((Users b Join BillingPolicies d On b.BillingPolicyIndex = d.BillingPolicyIndex) Join UserDetails c On b.UserIndex = c.UserIndex) Join AccountingLog a On (a.UserId = b.Userindex And a.UserId Like (select userindex from users where userid=''@USERID@'')) Where a.UserId Like (select userindex from users where userid=''@USERID@'') and (WHERE_CLAUSE) Group By b.UserId', 'ALL', 'It will display OCS accounting logs based on userindex'),
+    					('OCSACCOUNTINGLOG.DETAILSLIST', 'select SELECT_CLAUSE from AccountingLog a join Users users on  (a.UserId = users.Userindex And a.UserId Like (select userindex from users where userid=''@USERID@'')) join billingpolicies at On users.BILLINGPOLICYINDEX = at.BILLINGPOLICYINDEX join  UserDetails c On users.UserIndex = c.UserIndex and (WHERE_CLAUSE)', 'ALL', 'TestDiscription'),
+    					('GETSESSIONHISTORYLIST', 'select [SELECT_CLAUSE] from accountingLog, users where accountingLog.userid=users.userindex and 1=1 [WHERE_CLAUSE] order by accountingLog.acctDate [ORDERBY_CLAUSE]', 'ALL', 'This query is used to fetch user sessions'),
+    					('PCRFACCOUNTINGLOGS.LIST', 'select [SELECT_CLAUSE] from Pcrfaccountinglogs pcrfaccountinglogs where 1=1 [WHERE_CLAUSE] order by pcrfaccountinglogs.acctdate [ORDERBY_CLAUSE]', 'ALL', 'This query is used to fetch records in CDR List for the userReferred from selfcare'),
+    					('PCRFACCOUNTINGLOG.SUMMARY', 'Select Max(a.SUBSCRIBERID), Max(a.MSISDN), Max(a.FRAMEDADDRESS), Max(a.PACKAGENAME), Max(a.POLICYMAPNAME), Max(a.ASSETNAME), Sum(a.AcctSessionTime), Sum(a.accttotaloctets) From PCRFAccountingLogs a Where a.SUBSCRIBERID = "@SUBSCRIBERID@" and (WHERE_CLAUSE) Group By a.SUBSCRIBERID', 'ALL', 'TestDiscription'),
+    					('PCRFACCOUNTINGLOG.DETAILSLIST', 'Select SELECT_CLAUSE From PCRFAccountingLogs a Where a.SUBSCRIBERID = "@SUBSCRIBERID@" and (WHERE_CLAUSE)', 'ALL', 'TestDiscription'),
+    					('DELETEDHISTORY.PCRFACCOUNTINGLOGHISTORY', 'SELECT SELECT_CLAUSE From PcrfAccountingLogsHistory pcrfHistory join usershistory usershistory on usershistory.USERID=pcrfHistory.subscriberid Where WHERE_CLAUSE', 'ALL', 'This query is used to fetch all the pcrf accountinglog history for a deleted user on Utilities >> View Archived Records >>View CDRS History'),
+    					('ACCOUNTINGLOG.SUMMARY', 'Select b.UserId, (SELECT CONCAT((c.FirstName), ' ' ,(c.LastName)) AS customerName), Max(d.BillingPolicyName), Sum(a.AcctSessionTime), Sum(a.accttotaloctets), sum(a.bankDeducted), Max(c.CustomInfo1), Max(c.CustomInfo2), Max(c.CustomInfo3), Max(c.CustomInfo4), Max(b.UserActive + 1) - 1 From ((Users b Left Join BillingPolicies d On b.BillingPolicyIndex = d.BillingPolicyIndex) Left Join UserDetails c On b.UserIndex = c.UserIndex) Left Join AccountingLog a On (a.UserId = b.Userindex And a.UserId Like (select userindex from users where userid=''@USERID@'')) Where a.UserId Like (select userindex from users where userid=''@USERID@'') and (WHERE_CLAUSE) Group By b.UserId', 'ALL', 'TestDiscription'),
+    					('ACCOUNTINGLOG.DETAILSLIST', 'select SELECT_CLAUSE From ((Users users Left Join BillingPolicies at On users.BillingPolicyIndex = at.BILLINGPOLICYINDEX) Left Join UserDetails c On users.UserIndex = c.UserIndex) Left Join AccountingLog a On (a.UserId = users.Userindex And a.UserId Like (select userindex from users where userid=''@USERID@'') ) Where a.UserId Like (select userindex from users where userid=''@USERID@'') and (WHERE_CLAUSE)', 'ALL', 'TestDiscription'),
+    					('PCRFACCOUNTINGLOGSTARTDATE', 'select [SELECT_CLAUSE] from pcrfaccountinglogs where pcrfaccountinglogs.ACCTDATE = (select max(ACCTDATE)  from pcrfaccountinglogs where pcrfaccountinglogs.ChargingAssetName = "PayAsYouGo" AND 1=1  [WHERE_CLAUSE]) AND pcrfaccountinglogs.ChargingAssetName = "PayAsYouGo" AND 1=1  [WHERE_CLAUSE] order by pcrfaccountinglogs.acctdate [ORDERBY_CLAUSE]', 'ALL', 'To get PAyGo Start Date');
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22April2024_12:20:00_tag'>
+		<tagDatabase tag='12.0.0_22April2024_12:20:00' />
+	</changeSet>
+    <changeSet author='rimjhim.agarwal' id='22April2024_15:16:54'>
+        <comment> CRMUP 1365: Service order Visibility: Implement a configuration option to hide service order</comment>
+        <sql>
+            <![CDATA[
+                 Update  systemconfigurations  Set Description = 'This config is used to show service order in subscriber and affiliate or workflow status tab showable.' where  Configkey ='IsServiceOrderShowable' AND ConfigGroup = 'ExternalSystems';
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                 Update  systemconfigurations  Set Description = 'This config is used to show service order in subscriber or workflow status tab showable.' where  Configkey ='IsServiceOrderShowable' AND ConfigGroup = 'ExternalSystems';
+              ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='22April2024_15:16:54_tag'>
+        <tagDatabase tag='12.0.0_22April2024_15:16:54' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='26April2024_15:00:00'>
+        <comment>CRMUP-69 : Removed line breaks from sql queries as failed to execute</comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM USER_ LEFT JOIN USERS_ROLES ON USERS_ROLES.USERID=USER_.USERID JOIN ROLE_ ON USERS_ROLES.ROLEID = ROLE_.ROLEID JOIN USERGROUP WHERE WHERE_CLAUSE AND USER_.USERID NOT IN (SELECT USERID FROM USERS_USERGROUPS WHERE USERS_USERGROUPS.USERGROUPID=USERGROUP.USERGROUPID) AND ROLE_.SUBTYPE=\'System Admin\' GROUP BY USER_.USERID' WHERE QUERYID = 'LIFERAYEXTENSION.USERGROUP_ASSIGNMEMBERS';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM USER_  LEFT JOIN USERS_ROLES ON USERS_ROLES.USERID = USER_.USERID JOIN ROLE_ ON USERS_ROLES.ROLEID = ROLE_.ROLEID LEFT JOIN USERS_USERGROUPS ON USER_.USERID = USERS_USERGROUPS.USERID LEFT JOIN USERGROUPOWNER ON USERGROUPOWNER.USERID=USER_.USERID WHERE (WHERE_CLAUSE) GROUP BY USER_.USERID' WHERE QUERYID = 'LIFERAYEXTENSION.USERGROUP_MEMBERS';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryrepository inventoryrepository join inventorytype inventorytype on inventoryrepository.InventoryTypeIndex=inventorytype.InventoryTypeIndex LEFT JOIN users users ON inventoryrepository.UserIndex=users.UserIndex WHERE WHERE_CLAUSE' WHERE QUERYID = 'ALLINVENTORYREPOSITORY.LIST';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT DEPARTMENT, SUM(OPEN) AS OPEN, SUM(RESOLVED) AS RESOLVED, SUM(INPROGRESS) AS INPROGRESS, SUM(VERIFIED) AS VERIFIED, SUM(CLOSED) AS CLOSED, SUM(OVERDUE) AS OVERDUE FROM (select CASE WHEN (T.ASSIGNEDAFFILIATEINDEX = \'0\') THEN U.NAME ELSE concat (\'AFF@\', AFF.AFFILIATENAME) END AS DEPARTMENT, CASE WHEN (T.STATUS = \'1\') THEN 1 ELSE 0 END AS \'OPEN\', CASE WHEN (T.STATUS = \'2\') THEN 1 ELSE 0 END AS \'RESOLVED\', CASE WHEN (T.STATUS = \'3\') THEN 1 ELSE 0 END AS \'INPROGRESS\', CASE WHEN (T.STATUS = \'4\') THEN 1 ELSE 0 END AS \'VERIFIED\', CASE WHEN (T.STATUS = \'99\') THEN 1 ELSE 0 END AS \'CLOSED\', CASE WHEN (T.STATUS != \'99\' AND NOW() > T.TICKETDUEDATE) THEN 1 ELSE 0 END AS \'OVERDUE\' FROM TROUBLETICKETS T LEFT JOIN USERGROUP U ON T.USERGROUPINDEX = U.USERGROUPID LEFT JOIN AFFILIATES AFF ON T.ASSIGNEDAFFILIATEINDEX = AFF.AFFILIATEINDEX where WHERE_CLAUSE) A GROUP BY DEPARTMENT' WHERE QUERYID = 'TROUBLETICKET.SUMMARY';
+
+				UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from users LEFT JOIN billingTransactions ON (billingTransactions.userIndex = users.userIndex) LEFT JOIN payments ON (payments.paymentnumber = billingTransactions.reference) JOIN systemConfigurations  ON systemConfigurations.configgroup=\'paymentmethods\' and systemConfigurations.configKey=payments.paymentmethod WHERE 1=1 [WHERE_CLAUSE] order by billingTransactions.createDate desc' WHERE QUERYID = 'GETTRANSACTIONHISTORYLIST';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM operationshistory join operationsevent on operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  and operationsevent.commandname = \'manualRenew\' join users on operationshistory.userIndex = users.userIndex join userdetails on operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE QUERYID = 'GETMANUALRENEWHISTORY';
+
+				UPDATE sqlquery SET SQLQUERY = ' SELECT [SELECT_CLAUSE] from operationshistory join operationsevent on (operationsevent.commandname=\'SwitchProduct\' or operationsevent.commandname=\'switchProductEndOfPeriod\') AND operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX join users on operationshistory.userIndex=users.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE QUERYID = 'GETSWITCHPRODUCTHISTORY';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] from REWARDPOINTSSTATEMENT LEFT JOIN OPERATIONSEVENT ON  REWARDPOINTSSTATEMENT.operationseventindex=OPERATIONSEVENT.OPERATIONSEVENTINDEX LEFT JOIN subscriberrewardpointhistory ON REWARDPOINTSSTATEMENT.historyindex=subscriberrewardpointhistory.rewardpointhistoryindex LEFT JOIN serviceoptions ON serviceoptions.SERVICEOPTIONINDEX=subscriberrewardpointhistory.serviceoptionindex WHERE 1=1 [WHERE_CLAUSE]' WHERE QUERYID = 'REDEMPTION.HISTORYLIST.WSRC';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM operationshistory join operationsevent on operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  and operationsevent.commandname =\'refill\' join users on operationshistory.userIndex = users.userIndex join userdetails on operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE QUERYID = 'REFILL.LIST.WSRC';
+
+				UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from SUBSCRIBERREWARDPOINTS left join users on users.userindex = SUBSCRIBERREWARDPOINTS.userindex where SUBSCRIBERREWARDPOINTS.EXPIRYDATE >= now() and SUBSCRIBERREWARDPOINTS.REWARDPOINT > 0 AND 1=1 [WHERE_CLAUSE]' WHERE QUERYID = 'GETREWARDSPOINTS.LIST';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM MANUALBILLING  mb LEFT JOIN USERS ON USERS.USERINDEX=mb.USERINDEX LEFT JOIN userdetails ON userdetails.USERINDEX=mb.USERINDEX LEFT JOIN CHARGEPOLICY cp ON cp.CHARGEPOLICYINDEX = mb.CHARGEPOLICYINDEX WHERE (WHERE_CLAUSE) AND mb.STATUS != -1  AND (mb.CREATEDATE >userdetails.LASTRENEWALDATE OR userdetails.LASTRENEWALDATE is NULL)' WHERE QUERYID = 'VIEWONETIMECHARGE';
+
+				UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from payments JOIN systemConfigurations  ON systemConfigurations.configgroup=\'paymentmethods\' and systemConfigurations.configKey=payments.paymentmethod WHERE 1=1 [WHERE_CLAUSE] order by payments.createDate desc' WHERE QUERYID = 'GETPAYMENTSLIST';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE From troubleTicketEscalationRule escalationRule left join troubleticketcategory ttCategory on escalationRule.categoryIndex = ttCategory.ttCategoryIndex  left join troubleticketsubcategory ttSubCategory on escalationRule.subCategoryIndex = ttSubCategory.ttSubcategoryIndex left join user_ user on escalationRule.autoAssignTo = user.userId Where WHERE_CLAUSE' WHERE QUERYID = 'troubleTicketEscalationRule.list';
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM USER_ LEFT JOIN USERS_ROLES ON USERS_ROLES.USERID=USER_.USERID JOIN ROLE_ ON USERS_ROLES.ROLEID = ROLE_.ROLEID JOIN USERGROUP WHERE WHERE_CLAUSE AND USER_.USERID NOT IN (SELECT USERID FROM USERS_USERGROUPS WHERE USERS_USERGROUPS.USERGROUPID=USERGROUP.USERGROUPID) AND ROLE_.SUBTYPE=\'System Admin\' GROUP BY USER_.USERID' WHERE QUERYID = 'LIFERAYEXTENSION.USERGROUP_ASSIGNMEMBERS';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM USER_  LEFT JOIN USERS_ROLES ON USERS_ROLES.USERID = USER_.USERID JOIN ROLE_ ON USERS_ROLES.ROLEID = ROLE_.ROLEID LEFT JOIN USERS_USERGROUPS ON USER_.USERID = USERS_USERGROUPS.USERID LEFT JOIN USERGROUPOWNER ON USERGROUPOWNER.USERID=USER_.USERID WHERE (WHERE_CLAUSE) GROUP BY USER_.USERID' WHERE QUERYID = 'LIFERAYEXTENSION.USERGROUP_MEMBERS';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryrepository inventoryrepository join inventorytype inventorytype on inventoryrepository.InventoryTypeIndex=inventorytype.InventoryTypeIndex LEFT JOIN users users ON inventoryrepository.UserIndex=users.UserIndex WHERE WHERE_CLAUSE' WHERE QUERYID = 'ALLINVENTORYREPOSITORY.LIST';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT DEPARTMENT, SUM(OPEN) AS OPEN, SUM(RESOLVED) AS RESOLVED, SUM(INPROGRESS) AS INPROGRESS, SUM(VERIFIED) AS VERIFIED, SUM(CLOSED) AS CLOSED, SUM(OVERDUE) AS OVERDUE FROM (select CASE WHEN (T.ASSIGNEDAFFILIATEINDEX = \'0\') THEN U.NAME ELSE concat (\'AFF@\', AFF.AFFILIATENAME) END AS DEPARTMENT, CASE WHEN (T.STATUS = \'1\') THEN 1 ELSE 0 END AS \'OPEN\', CASE WHEN (T.STATUS = \'2\') THEN 1 ELSE 0 END AS \'RESOLVED\', CASE WHEN (T.STATUS = \'3\') THEN 1 ELSE 0 END AS \'INPROGRESS\', CASE WHEN (T.STATUS = \'4\') THEN 1 ELSE 0 END AS \'VERIFIED\', CASE WHEN (T.STATUS = \'99\') THEN 1 ELSE 0 END AS \'CLOSED\', CASE WHEN (T.STATUS != \'99\' AND NOW() > T.TICKETDUEDATE) THEN 1 ELSE 0 END AS \'OVERDUE\' FROM TROUBLETICKETS T LEFT JOIN USERGROUP U ON T.USERGROUPINDEX = U.USERGROUPID LEFT JOIN AFFILIATES AFF ON T.ASSIGNEDAFFILIATEINDEX = AFF.AFFILIATEINDEX where WHERE_CLAUSE) A GROUP BY DEPARTMENT' WHERE QUERYID = 'TROUBLETICKET.SUMMARY';
+
+					UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from users LEFT JOIN billingTransactions ON (billingTransactions.userIndex = users.userIndex) LEFT JOIN payments ON (payments.paymentnumber = billingTransactions.reference) JOIN systemConfigurations  ON systemConfigurations.configgroup=\'paymentmethods\' and systemConfigurations.configKey=payments.paymentmethod WHERE 1=1 [WHERE_CLAUSE] order by billingTransactions.createDate desc' WHERE QUERYID = 'GETTRANSACTIONHISTORYLIST';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM operationshistory join operationsevent on operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  and operationsevent.commandname = \'manualRenew\' join users on operationshistory.userIndex = users.userIndex join userdetails on operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE QUERYID = 'GETMANUALRENEWHISTORY';
+
+					UPDATE sqlquery SET SQLQUERY = ' SELECT [SELECT_CLAUSE] from operationshistory join operationsevent on (operationsevent.commandname=\'SwitchProduct\' or operationsevent.commandname=\'switchProductEndOfPeriod\') AND operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX join users on operationshistory.userIndex=users.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE QUERYID = 'GETSWITCHPRODUCTHISTORY';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] from REWARDPOINTSSTATEMENT LEFT JOIN OPERATIONSEVENT ON  REWARDPOINTSSTATEMENT.operationseventindex=OPERATIONSEVENT.OPERATIONSEVENTINDEX LEFT JOIN subscriberrewardpointhistory ON REWARDPOINTSSTATEMENT.historyindex=subscriberrewardpointhistory.rewardpointhistoryindex LEFT JOIN serviceoptions ON serviceoptions.SERVICEOPTIONINDEX=subscriberrewardpointhistory.serviceoptionindex WHERE 1=1 [WHERE_CLAUSE]' WHERE QUERYID = 'REDEMPTION.HISTORYLIST.WSRC';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM operationshistory join operationsevent on operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  and operationsevent.commandname =\'refill\' join users on operationshistory.userIndex = users.userIndex join userdetails on operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE QUERYID = 'REFILL.LIST.WSRC';
+
+					UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from SUBSCRIBERREWARDPOINTS left join users on users.userindex = SUBSCRIBERREWARDPOINTS.userindex where SUBSCRIBERREWARDPOINTS.EXPIRYDATE >= now() and SUBSCRIBERREWARDPOINTS.REWARDPOINT > 0 AND 1=1 [WHERE_CLAUSE]' WHERE QUERYID = 'GETREWARDSPOINTS.LIST';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM MANUALBILLING  mb LEFT JOIN USERS ON USERS.USERINDEX=mb.USERINDEX LEFT JOIN userdetails ON userdetails.USERINDEX=mb.USERINDEX LEFT JOIN CHARGEPOLICY cp ON cp.CHARGEPOLICYINDEX = mb.CHARGEPOLICYINDEX WHERE (WHERE_CLAUSE) AND mb.STATUS != -1  AND (mb.CREATEDATE >userdetails.LASTRENEWALDATE OR userdetails.LASTRENEWALDATE is NULL)' WHERE QUERYID = 'VIEWONETIMECHARGE';
+
+					UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from payments JOIN systemConfigurations  ON systemConfigurations.configgroup=\'paymentmethods\' and systemConfigurations.configKey=payments.paymentmethod WHERE 1=1 [WHERE_CLAUSE] order by payments.createDate desc' WHERE QUERYID = 'GETPAYMENTSLIST';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE From troubleTicketEscalationRule escalationRule left join troubleticketcategory ttCategory on escalationRule.categoryIndex = ttCategory.ttCategoryIndex  left join troubleticketsubcategory ttSubCategory on escalationRule.subCategoryIndex = ttSubCategory.ttSubcategoryIndex left join user_ user on escalationRule.autoAssignTo = user.userId Where WHERE_CLAUSE' WHERE QUERYID = 'troubleTicketEscalationRule.list';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='26April2024_15:00:00_tag'>
+        <tagDatabase tag='12.0.0_26April2024_15:00:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='30April2024_00:30:00'>
+        <comment>CRMUP-71 : Column name ACTIVE_ for table USER_ corrected in sqlQueries as STATUS </comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'SELECT user_.userId, user_.screenName, user_.firstName, user_.lastName,  1 FROM USER_  LEFT JOIN USERS_USERGROUPS ON USER_.USERID = USERS_USERGROUPS.USERID LEFT JOIN USERGROUPOWNER ON USERGROUPOWNER.USERID=USER_.USERID WHERE 1=1 AND USER_.STATUS=0 order by user_.screenname asc' WHERE QUERYID = 'TROUBLETICKET.GETMEMBERS';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT USER_.USERID, USER_.SCREENNAME, USER_.FIRSTNAME, USER_.LASTNAME,  1 FROM USER_ JOIN  SYSTEMUSEREXTENDED ON USER_.USERID=SYSTEMUSEREXTENDED.USERID WHERE 1=1 AND USER_.STATUS=0 ORDER BY USER_.SCREENNAME ASC' WHERE QUERYID = 'TROUBLETICKET.GETAFFILIATEMEMBERS';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT 1 FROM USER_ JOIN USERS_ROLES  ON USERS_ROLES.USERID = USER_.USERID JOIN ROLE_ ON USERS_ROLES.ROLEID = ROLE_.ROLEID LEFT JOIN USERS_USERGROUPS ON USER_.USERID = USERS_USERGROUPS.USERID LEFT JOIN USERGROUP ON USERGROUP.USERGROUPID=USERS_USERGROUPS.USERGROUPID LEFT JOIN SYSTEMUSEREXTENDED ON SYSTEMUSEREXTENDED.USERID=USER_.USERID WHERE 1=1 AND USER_.STATUS=0 AND (USERGROUP.NAME!=\'\' OR SYSTEMUSEREXTENDED.AFFILIATEINDEX!=0) GROUP BY SCREENNAME' WHERE QUERYID = 'TROUBLETICKET_SYSTEMUSERS.LIST';
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE sqlquery SET SQLQUERY = 'SELECT user_.userId, user_.screenName, user_.firstName, user_.lastName,  1 FROM USER_  LEFT JOIN USERS_USERGROUPS ON USER_.USERID = USERS_USERGROUPS.USERID LEFT JOIN USERGROUPOWNER ON USERGROUPOWNER.USERID=USER_.USERID WHERE 1=1 AND USER_.active_=1 order by user_.screenname asc' WHERE QUERYID = 'TROUBLETICKET.GETMEMBERS';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT USER_.USERID, USER_.SCREENNAME, USER_.FIRSTNAME, USER_.LASTNAME,  1 FROM USER_ JOIN  SYSTEMUSEREXTENDED ON USER_.USERID=SYSTEMUSEREXTENDED.USERID WHERE 1=1 AND USER_.active_=1 ORDER BY USER_.SCREENNAME ASC' WHERE QUERYID = 'TROUBLETICKET.GETAFFILIATEMEMBERS';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT 1 FROM USER_ JOIN USERS_ROLES  ON USERS_ROLES.USERID = USER_.USERID JOIN ROLE_ ON USERS_ROLES.ROLEID = ROLE_.ROLEID LEFT JOIN USERS_USERGROUPS ON USER_.USERID = USERS_USERGROUPS.USERID LEFT JOIN USERGROUP ON USERGROUP.USERGROUPID=USERS_USERGROUPS.USERGROUPID LEFT JOIN SYSTEMUSEREXTENDED ON SYSTEMUSEREXTENDED.USERID=USER_.USERID WHERE 1=1 AND USER_.ACTIVE_=1 AND (USERGROUP.NAME!=\'\' OR SYSTEMUSEREXTENDED.AFFILIATEINDEX!=0) GROUP BY SCREENNAME' WHERE QUERYID = 'TROUBLETICKET_SYSTEMUSERS.LIST';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='07May2024_15:30:00'>
+        <comment>CRMUP-71 : Added mvcPath for Trouble Ticket Tab from customer 360 </comment>
+        <sql>
+            <![CDATA[
+				UPDATE customerviewtabs SET PORTLETID = 'troubleticket_WAR_troubleticket', CMD = '/troubleticket/view.jsp' WHERE (TABNAME = 'HELPDESK');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE customerviewtabs SET PORTLETID = 'troubleticket_WAR_troubleticket5231', CMD = 'view' WHERE (TABNAME = 'HELPDESK');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='07May2024_15:30:00_tag'>
+        <tagDatabase tag='12.0.0_07May2024_15:30:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='08May2024_16:00:00'>
+        <comment>CRMUP-1562 : Currency Format should change to - 0.00 instead of .0000 </comment>
+        <sql>
+            <![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = '#0.00' WHERE (CONFIGKEY = 'currencyFormat') and (CONFIGGROUP = 'Constants') and (SUBSYSTEMINDEX = '1');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE systemconfigurations SET CONFIGVALUE = '#.0000' WHERE (CONFIGKEY = 'currencyFormat') and (CONFIGGROUP = 'Constants') and (SUBSYSTEMINDEX = '1');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='08May2024_16:00:00_tag'>
+        <tagDatabase tag='12.0.0_08May2024_16:00:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='09May2024_13:30:00'>
+        <comment>CRMUP-71 : Removed unused column from Trouble Ticket List Query </comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'SELECT TROUBLETICKETS.TROUBLETICKETINDEX,TROUBLETICKETS.TROUBLETICKETTYPE,CASE TROUBLETICKETS.RAISEDFOR WHEN \'CUSTOMER\' THEN CUSTOMERS.USERID WHEN \'AFFILIATE\' THEN AFFILIATES.AFFILIATENAME WHEN \'LEAD\' THEN TROUBLETICKETS.MOBILE END AS RAISEDFOR, SEVERITY.CONFIGVALUE AS SEVERTY,TROUBLETICKETS.STATUS AS STATUS, CATEGORY.TTCATEGORYNAME,    SUBCATEGORY.TTSUBCATEGORYNAME,    ASSIGNEDUSER.SCREENNAME,    TROUBLETICKETS.CREATEDATE , TROUBLETICKETS.LASTMODIFY, TROUBLETICKETS.TICKETDUEDATE ,    TROUBLETICKETS.PROBLEMDESCRIPTION, TROUBLETICKETS.RESOULTIONDESCRIPTION,  TROUBLETICKETS.SYNOPSIS,    TROUBLETICKETS.INTERNALCOMMENTS,    TROUBLETICKETS.EXTERNALCOMMENTS, TROUBLETICKETS.MASTERTICKETID, IF(TROUBLETICKETS.USERGROUPINDEX=0,ASSGINEDAFFILIATES.AFFILIATENAME,DEPARTMENT.NAME) as ASSINGEDDEPARTMENT,    TROUBLETICKETS.CREATEDBY, PRIORITY.CONFIGVALUE AS PRIORITY,IF(TROUBLETICKETS.STATUS!=99 AND TROUBLETICKETS.TICKETDUEDATE<@APPLICATION_DATE@,5,TROUBLETICKETS.STATUS) AS OVERDUE FROM TROUBLETICKETS TROUBLETICKETS LEFT JOIN USERS CUSTOMERS ON TROUBLETICKETS.USERINDEX = CUSTOMERS.USERINDEX  LEFT JOIN USERDETAILS USERDETAILS ON TROUBLETICKETS.USERINDEX = USERDETAILS.USERINDEX LEFT JOIN AFFILIATES ON TROUBLETICKETS.AFFILIATEINDEX=AFFILIATES.AFFILIATEINDEX LEFT JOIN AFFILIATES AS ASSGINEDAFFILIATES ON  TROUBLETICKETS.ASSIGNEDAFFILIATEINDEX=ASSGINEDAFFILIATES.AFFILIATEINDEX  LEFT JOIN USER_ ASSIGNEDUSER ON TROUBLETICKETS.TICKETOWNER = ASSIGNEDUSER.USERID LEFT JOIN USERGROUP DEPARTMENT ON TROUBLETICKETS.USERGROUPINDEX = DEPARTMENT.USERGROUPID   JOIN SYSTEMCONFIGURATIONS PRIORITY ON PRIORITY.CONFIGGROUP = \'TTPRIORITY\'     AND TROUBLETICKETS.PRIORITY = PRIORITY.CONFIGKEY    JOIN SYSTEMCONFIGURATIONS STATUS ON STATUS.SUBSYSTEMINDEX = 1 AND STATUS.CONFIGGROUP = \'TTSTATUS\'     AND TROUBLETICKETS.STATUS = STATUS.CONFIGKEY       JOIN SYSTEMCONFIGURATIONS SEVERITY ON SEVERITY.CONFIGGROUP = \'TTSEVERITY\'     AND TROUBLETICKETS.SEVERITY = SEVERITY.CONFIGKEY    JOIN TROUBLETICKETCATEGORY CATEGORY ON TROUBLETICKETS.TTCATEGORYINDEX = CATEGORY.TTCATEGORYINDEX    JOIN TROUBLETICKETSUBCATEGORY SUBCATEGORY ON TROUBLETICKETS.TTSUBCATEGORYINDEX = SUBCATEGORY.TTSUBCATEGORYINDEX  WHERE 1 = 1' WHERE QUERYID = 'TROUBLETICKETS_LIST';
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE sqlquery SET SQLQUERY = 'SELECT  TROUBLETICKETS.TROUBLETICKETINDEX AS ORIG,TROUBLETICKETS.TROUBLETICKETTYPE,CASE TROUBLETICKETS.RAISEDFOR WHEN \'CUSTOMER\' THEN CUSTOMERS.USERID WHEN \'AFFILIATE\' THEN AFFILIATES.AFFILIATENAME WHEN \'LEAD\' THEN TROUBLETICKETS.MOBILE END AS RAISEDFOR, SEVERITY.CONFIGVALUE AS SEVERTY,TROUBLETICKETS.STATUS AS STATUS, CATEGORY.TTCATEGORYNAME,    SUBCATEGORY.TTSUBCATEGORYNAME,    ASSIGNEDUSER.SCREENNAME,    TROUBLETICKETS.CREATEDATE , TROUBLETICKETS.LASTMODIFY, TROUBLETICKETS.TICKETDUEDATE ,    TROUBLETICKETS.PROBLEMDESCRIPTION, TROUBLETICKETS.RESOULTIONDESCRIPTION,  TROUBLETICKETS.SYNOPSIS,    TROUBLETICKETS.INTERNALCOMMENTS,    TROUBLETICKETS.EXTERNALCOMMENTS, TROUBLETICKETS.MASTERTICKETID, IF(TROUBLETICKETS.USERGROUPINDEX=0,ASSGINEDAFFILIATES.AFFILIATENAME,DEPARTMENT.NAME) as ASSINGEDDEPARTMENT,    TROUBLETICKETS.CREATEDBY, PRIORITY.CONFIGVALUE AS PRIORITY,IF(TROUBLETICKETS.STATUS!=99 AND TROUBLETICKETS.TICKETDUEDATE<@APPLICATION_DATE@,5,TROUBLETICKETS.STATUS) AS OVERDUE FROM TROUBLETICKETS TROUBLETICKETS LEFT JOIN USERS CUSTOMERS ON TROUBLETICKETS.USERINDEX = CUSTOMERS.USERINDEX  LEFT JOIN USERDETAILS USERDETAILS ON TROUBLETICKETS.USERINDEX = USERDETAILS.USERINDEX LEFT JOIN AFFILIATES ON TROUBLETICKETS.AFFILIATEINDEX=AFFILIATES.AFFILIATEINDEX LEFT JOIN AFFILIATES AS ASSGINEDAFFILIATES ON  TROUBLETICKETS.ASSIGNEDAFFILIATEINDEX=ASSGINEDAFFILIATES.AFFILIATEINDEX  LEFT JOIN USER_ ASSIGNEDUSER ON TROUBLETICKETS.TICKETOWNER = ASSIGNEDUSER.USERID LEFT JOIN USERGROUP DEPARTMENT ON TROUBLETICKETS.USERGROUPINDEX = DEPARTMENT.USERGROUPID   JOIN SYSTEMCONFIGURATIONS PRIORITY ON PRIORITY.CONFIGGROUP = \'TTPRIORITY\'     AND TROUBLETICKETS.PRIORITY = PRIORITY.CONFIGKEY    JOIN SYSTEMCONFIGURATIONS STATUS ON STATUS.SUBSYSTEMINDEX = 1 AND STATUS.CONFIGGROUP = \'TTSTATUS\'     AND TROUBLETICKETS.STATUS = STATUS.CONFIGKEY       JOIN SYSTEMCONFIGURATIONS SEVERITY ON SEVERITY.CONFIGGROUP = \'TTSEVERITY\'     AND TROUBLETICKETS.SEVERITY = SEVERITY.CONFIGKEY    JOIN TROUBLETICKETCATEGORY CATEGORY ON TROUBLETICKETS.TTCATEGORYINDEX = CATEGORY.TTCATEGORYINDEX    JOIN TROUBLETICKETSUBCATEGORY SUBCATEGORY ON TROUBLETICKETS.TTSUBCATEGORYINDEX = SUBCATEGORY.TTSUBCATEGORYINDEX  WHERE 1 = 1' WHERE QUERYID = 'TROUBLETICKETS_LIST';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='09May2024_13:30:00_tag'>
+        <tagDatabase tag='12.0.0_09May2024_13:30:00' />
+    </changeSet>
+
+    <changeSet author='rimjhim.agarwal' id='14May2024_18:18:54'>
+        <comment> CRMUP-1482 :Provisioning target Update( CM,CampaignApp, Prmotional Manager) showing error.</comment>
+        <sql>
+            <![CDATA[
+                 UPDATE  provisioningtargets  Set  PROVISIONINGTARGETLABEL ="PromotionalManager" where PROVISIONINGTARGETNAME = "PromotionalManager";
+                 UPDATE  provisioningtargets  Set  PROVISIONINGTARGETLABEL ="CampaignApp" where PROVISIONINGTARGETNAME = "CampaignApp";
+                 UPDATE  provisioningtargets  Set  PROVISIONINGTARGETLABEL ="CM" where PROVISIONINGTARGETNAME = "CM";
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                 UPDATE  provisioningtargets  Set  PROVISIONINGTARGETLABEL ="" where PROVISIONINGTARGETNAME = "PromotionalManager";
+                 UPDATE  provisioningtargets  Set  PROVISIONINGTARGETLABEL ="" where PROVISIONINGTARGETNAME = "CampaignAp";
+                 UPDATE  provisioningtargets  Set  PROVISIONINGTARGETLABEL ="" where PROVISIONINGTARGETNAME = "CM";
+              ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='14May2024_18:18:54_tag'>
+        <tagDatabase tag='12.0.0_14May2024_18:18:54' />
+    </changeSet>
+	<changeSet author='ratnesh.sachan' id='28May2024_18:18:54'>
+        <comment> CRMUP-31 :Tableau system configuration</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO `systemconfigurations` (`CONFIGKEY`, `CONFIGVALUE`, `VALUETYPE`, `SUBSYSTEMINDEX`, `CONFIGGROUP`, `DESCRIPTION`, `LISTVALUE`, `DISABLED`, `WhoCanUpdate`, `tags`) VALUES ('enabled', 'false', 'text', 1, 'TableauSettings', NULL, NULL, 0, '0', NULL);
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                 Delete from systemconfigurations where CONFIGKEY='enabled' and CONFIGGROUP='TableauSettings';
+              ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ratnesh.sachan' id='28May2024_18:18:54_tag'>
+        <tagDatabase tag='12.0.0_28May2024_18:18:54' />
+    </changeSet>
+    <changeSet author='lovish.kalra' id='06June2024_14:45:00'>
+		<comment>CRMUP-1314: Data Bank Statement Listing Query for the Archive records is Incorrect</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM USERBANKLOGHISTORY USERBANKLOGHISTORY JOIN USERSHISTORY USERSHISTORY ON USERBANKLOGHISTORY.USERINDEX = USERSHISTORY.USERINDEX WHERE WHERE_CLAUSE AND USERSHISTORY.USERINDEX IS NOT NULL AND USERBANKLOGHISTORY.BANKTYPEINDEX=0' 
+				WHERE QUERYID = 'PCRFUSERBANKLOGHistory';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM USERBANKLOGHISTORY USERBANKLOGHISTORY JOIN USERSHISTORY USERSHISTORY ON USERBANKLOGHISTORY.USERINDEX = USERSHISTORY.USERINDEX WHERE WHERE_CLAUSE AND USERSHISTORY.USERINDEX IS NOT NULL' 
+					WHERE QUERYID = 'PCRFUSERBANKLOGHistory';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='06June2024_14:45:00_tag'>
+		<tagDatabase tag='12.0.0_06June2024_14:45:00' />
+	</changeSet>
+	<changeSet author='Adarsh.Kotian' id='06June2024_15:00:00'>
+		<comment>CRMUP-1728: Insert missing configuration for LicenseReqFreq</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate)
+				VALUES ('LicenseReqFreq', '86400', 'text', 1, 'Periodic', '', '', 0, '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					DELETE FROM systemconfigurations
+					WHERE CONFIGKEY = 'LicenseReqFreq';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='Adarsh.Kotian' id='06June2024_15:00:00_tag'>
+		<tagDatabase tag='12.0.0_06June2024_15:00:00' />
+	</changeSet>
+	 <changeSet author='rimjhim.agarwal' id='10June2024_13:00:54'>
+        <comment>CRMUP-1745:Invoice status for Transferred Invoices to be marked as 'Transferred'(SER-11433:Confirm the utility of the database view and deprecate if it has no utility)</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE bills CHANGE COLUMN ISACTIVE  STATUS INT(11) DEFAULT 1 COMMENT 'Flag used to decide whether invoice is cancelled, transferred or active ';
+				ALTER TABLE financialtransactions CHANGE COLUMN ISACTIVE  STATUS INT(11) DEFAULT 1 COMMENT 'Flag used to decide whether record is cancelled, transferred or active ';
+				ALTER TABLE financialtransactionshistory CHANGE COLUMN ISACTIVE  STATUS INT(11) DEFAULT 1 COMMENT 'Flag used to decide whether record is cancelled, transferred or active ';
+				ALTER TABLE billshistory CHANGE COLUMN ISACTIVE  STATUS INT(11) DEFAULT 1 COMMENT 'Flag used to decide whether invoice is cancelled, transferred or active ';
+				UPDATE sqlquery SET sqlquery='SELECT SELECT_CLAUSE from Bills a, users b where a.userindex=b.userindex and a.unpaidamount > 0 and  a.status != 0 and WHERE_CLAUSE' where QueryId='BILLSALLOCATION.LIST';
+                DROP VIEW bills_section_combine;
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                ALTER TABLE bills CHANGE COLUMN  STATUS ISACTIVE TINYINT(1) DEFAULT 1 COMMENT 'Flag used to decide whether invoice is active or not';
+				ALTER TABLE financialtransactions CHANGE COLUMN  STATUS ISACTIVE TINYINT(1) DEFAULT 1 COMMENT 'Flag used to decide whether record is active or not';
+				ALTER TABLE financialtransactionshistory CHANGE COLUMN  STATUS ISACTIVE TINYINT(1) DEFAULT 1 COMMENT 'Flag used to decide whether record is active or not';
+				ALTER TABLE billshistory CHANGE COLUMN  STATUS ISACTIVE TINYINT(1) DEFAULT 1 COMMENT 'Flag used to decide whether invoice is active or not';
+				UPDATE sqlquery SET sqlquery='SELECT SELECT_CLAUSE from Bills a, users b where a.userindex=b.userindex and a.unpaidamount > 0 and  a.isActive != 0 and WHERE_CLAUSE' where QueryId='BILLSALLOCATION.LIST';
+                CREATE VIEW bills_section_combine AS
+				SELECT b.BILLINDEX as billindex,b.BILLTYPE as BILLTYPE,b.USERINDEX as USERINDEX,b.BILLSTARTDATE as BILLSTARTDATE,b.BILLENDDATE as BILLENDDATE,b.CREATEDATE as CREATEDATE,b.EMAILED as EMAILED,
+				b.CHARGED as CHARGED,b.EMAILEDSESSIONS as EMAILEDSESSIONS,b.paymentnumber as paymentnumber,b.EXPORTED1 as EXPORTED1,b.EXPORTED2 as EXPORTED2,b.EXPORTED3 as EXPORTED3,b.PAYMENTBALANCE as PAYMENTBALANCE,
+				b.TOTAL as TOTAL,b.SUBTOTAL as SUBTOTAL,b.DUEDATE as DUEDATE,b.INVOICEPATH as INVOICEPATH,b.PREFERREDCURRENCY as PREFERREDCURRENCY,b.TOTALFOREIGNCURRENCYCHARGE as TOTALFOREIGNCURRENCYCHARGE,b.TOFOREIGNCURRENCYEXCHRATE as TOFOREIGNCURRENCYEXCHRATE,
+				b.FROMFOREIGNCURRENCYEXCHRATE as FROMFOREIGNCURRENCYEXCHRATE,b.FOREIGNCURRENCYTOTAL as FOREIGNCURRENCYTOTAL,b.FOREIGNCURRENCYSUBTOTAL as FOREIGNCURRENCYSUBTOTAL,b.EXTERNALREFNO as EXTERNALREFNO,b.USAGEPERIODSTARTDATE as USAGEPERIODSTARTDATE,
+				b.USAGEPERIODENDDATE as USAGEPERIODENDDATE,b.SRCACCTINDEX as SRCACCTINDEX,b.DESTACCTINDEX as DESTACCTINDEX,b.UNPAIDAMOUNT as UNPAIDAMOUNT,b.PAYBYDATE as PAYBYDATE,b.SENDFORALLOCATION as SENDFORALLOCATION,b.BILLINGFUNCTIONCODE as BILLINGFUNCTIONCODE,
+				b.BILLTESTTARGETINDEX as BILLTESTTARGETINDEX,b.ISACTIVE as ISACTIVE,b.referenceBillIndex as referenceBillIndex,b.lastUpdateDate as lastUpdateDate,b.customfield1 as billsCustomField1,b.customfield2 as billsCustomField2,b.customfield3 as billsCustomField3,
+				b.customfield4 as billsCustomField4,b.customfield5 as billsCustomField5,bs.BILLINDEX as billsectionbillindex,bs.BILLSECTIONINDEX as BILLSECTIONINDEX,bs.SERVICEOPTIONINDEX as SERVICEOPTIONINDEX,bs.TYPE as TYPE,bs.CHARGE as CHARGE,bs.INFO1 as INFO1,
+				bs.INFO2 as INFO2,bs.INFO3 as INFO3,bs.REMARK as REMARK,bs.GLCODE as GLCODE,bs.FOREIGNCURRENCYCHARGE as FOREIGNCURRENCYCHARGE,bs.PRODUCTINDEX as PRODUCTINDEX,bs.ServiceIdentifier as ServiceIdentifier,
+				bs.customfield1 as billsectionsCustomField1,bs.customfield2 as billsectionsCustomField2,bs.customfield3 as billsectionsCustomField3,bs.customfield4 as billsectionsCustomField4,bs.customfield5 as billsectionsCustomField5
+				FROM bills b
+				JOIN billssections bs ON b.billindex = bs.billindex;
+              ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='10June2024_13:00:54_tag'>
+        <tagDatabase tag='12.0.0_10June2024_13:00:54' />
+    </changeSet>
+    <changeSet author="lovish.kalra" id="12June2024_13:15:00">
+    	<comment>CRMUP-1776: Creating an index on USERINDEX in FINANCIALTRANSACTIONS</comment>
+    	<sql>
+	        <![CDATA[
+            	CREATE INDEX idx_userindex ON FINANCIALTRANSACTIONS(USERINDEX);
+        	]]>
+    	</sql>
+    	<rollback>
+	        <sql>
+            	<![CDATA[
+	                DROP INDEX idx_userindex ON FINANCIALTRANSACTIONS;
+            	]]>
+        	</sql>
+    	</rollback>
+    </changeSet>
+    <changeSet author="lovish.kalra" id="12June2024_13:15:00_tag">
+    	<tagDatabase tag="12.0.0_12June2024_13:15:00" />
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='18June2024_16:12:00'>
+        <comment>CRMUP-1785: Add ServiceContextId column in session table</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE Sessions ADD COLUMN ServiceContextId varchar(255);
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                   ALTER TABLE Sessions DROP COLUMN ServiceContextId;
+              ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='18June2024_16:12:00_tag'>
+        <tagDatabase tag='12.0.0_18June2024_16:12:00' />
+    </changeSet>
+    <changeSet author='lovish.kalra' id='25June2024_17:30:00'>
+    	<comment>CRMUP-1857 : Add Datapass - On performing add datapass operation, the customer operation history is not logged.</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('AddDataPass', 'Adding Data Pass', 'subscriberId,subscriberIndex,allotment,priority,expiresOn', 'com.alepo.product.ase.model.Subscriber', '0', '0', '1', '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					DELETE FROM operationsevent WHERE COMMANDNAME = 'AddDataPass';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='25June2024_17:30:00_tag'>
+		<tagDatabase tag='12.0.0_25June2024_17:30:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='26June2024_18:00:00'>
+		<comment>CRMUP-1840: Dropping the trigger TRIGGER_LICENSEVALIDATIONDELETEUSER</comment>
+		<sql>
+			<![CDATA[
+				DROP TRIGGER IF EXISTS TRIGGER_LICENSEVALIDATIONDELETEUSER;
+			]]>
+		</sql>
+		<rollback>
+			<sql endDelimiter="GO" stripComments="true">
+				<![CDATA[
+					GO
+						CREATE TRIGGER TRIGGER_LICENSEVALIDATIONDELETEUSER AFTER DELETE ON USERS 
+						FOR EACH ROW
+						BEGIN
+							IF OLD.userActive = 1 THEN 
+								UPDATE LICENSEVALIDATIONUSERCOUNT SET userCount = userCount - 1, activeUserCount = activeUserCount - 1 WHERE LICENSEVALIDATIONINDEX = 1 AND userCount > 0 AND activeUserCount > 0;
+							END IF;
+							IF OLD.userActive = 0 THEN
+								UPDATE LICENSEVALIDATIONUSERCOUNT SET userCount = userCount - 1 WHERE LICENSEVALIDATIONINDEX = 1 AND userCount > 0;
+							END IF;
+						END
+					GO				
+				]]>
+			</sql>	
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='26June2024_18:00:00_tag'>
+		<tagDatabase tag='12.0.0_26June2024_18:00:00' />
+	</changeSet>
+	<changeSet author='ruhi.sharma' id='27June2024_18:00:00'>
+		<comment>CRMUP-1734 : Operation history details does not contain entry of main wallet balance.</comment>
+		<sql>
+			<![CDATA[
+				UPDATE operationsevent SET FIELDSUPDATED = "MAINWALLETBALANCE" WHERE commandname = "refillAccountByOffer";
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE operationsevent SET FIELDSUPDATED = " " WHERE commandname = "refillAccountByOffer";
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>	
+	<changeSet author='ruhi.sharma' id='27June2024_18:00:00_tag'>
+		<tagDatabase tag='12.0.0_27June2024_18:00:00' />
+	</changeSet>
+	<changeSet author='shubham.mahajan' id='02July2024_15:00:00'>
+        <comment>CRMUP-1608 : Add indexes to improve query performance. </comment>
+        <sql>
+            <![CDATA[
+				CREATE INDEX idx_SUBSCRIBERID ON subscriptions (SUBSCRIBERID);
+				CREATE INDEX idx_userindex_unallocatedamount ON payments (UserIndex, UnAllocatedAmount);
+				CREATE INDEX idx_provisioninglogs_user_provisioning_target ON provisioninglogs(userindex, provisioningTargetIndex);
+				CREATE INDEX idx_provisioninglogs_date_error_retry ON provisioninglogs(dateofprovisioning, errorcode, retrycount);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DROP INDEX idx_SUBSCRIBERID ON subscriptions;
+					DROP INDEX idx_userindex_unallocatedamount ON payments;
+					DROP INDEX idx_provisioninglogs_user_provisioning_target ON provisioninglogs;
+					DROP INDEX idx_provisioninglogs_date_error_retry ON provisioninglogs;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='02July2024_15:00:00_tag'>
+        <tagDatabase tag='12.0.0_02July2024_15:00:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='03July2024_15:00:00'>
+        <comment>CRMUP-1608 : Add indexes to improve query performance. </comment>
+        <sql>
+            <![CDATA[
+				CREATE INDEX idx_subscription_search ON subscriptionIdentifier (subscriberIndex, identifierKey, identifierValue, subscriptionType);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DROP INDEX idx_subscription_search ON subscriptionIdentifier;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='03July2024_15:00:00_tag'>
+        <tagDatabase tag='12.0.0_03July2024_15:00:00' />
+    </changeSet>
+	<changeSet author='jitendra.jaware' id='03July2024_18:00:00'>
+        <comment>CRMUP-605 : Configuration added to maintain , for which tables it should fetched and reset in the actionlog table. </comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO systemconfigurations VALUES ('com.alepo.se.crm.rc.model.BankTypes', 'bankName', 'text', 1, 'AuditTrailPrimaryIdentifier', NULL, NULL, 0, '0', NULL);
+				INSERT INTO `systemconfigurations` VALUES ('com.alepo.se.crm.pc.model.TaxTypes', 'name', 'text', 1, 'AuditTrailPrimaryIdentifier', NULL, NULL, 0, '0', NULL);
+				INSERT INTO `systemconfigurations` VALUES ('com.alepo.se.crm.pc.model.BillingPolicy', 'billingPolicyName', 'text', 1, 'AuditTrailPrimaryIdentifier', NULL, NULL, 0, '0', NULL);
+				INSERT INTO `systemconfigurations` VALUES ('com.alepo.se.crm.subscriber.model.BankInstances', 'crmSystemId', 'text', 1, 'AuditTrailPrimaryIdentifier', NULL, NULL, 0, '0', NULL);
+				INSERT INTO `systemconfigurations` VALUES ('com.alepo.se.extension.model.RoleMapping', 'childRole', 'text', 1, 'AuditTrailPrimaryIdentifier', NULL, NULL, 0, '0', NULL);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM systemconfigurations 
+					WHERE CONFIGKEY IN (
+						'com.alepo.se.crm.rc.model.BankTypes',
+						'com.alepo.se.crm.pc.model.TaxTypes',
+						'com.alepo.se.crm.pc.model.BillingPolicy',
+						'com.alepo.se.crm.subscriber.model.BankInstances',
+						'com.alepo.se.extension.model.RoleMapping'
+					) AND CONFIGGROUP='AuditTrailPrimaryIdentifier' AND SUBSYSTEMINDEX=1;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='jitendra.jaware' id='03July2024_18:00:00_tag'>
+        <tagDatabase tag='12.3.0_03July2024_18:00:00' />
+    </changeSet>
+	<changeSet author='mayur.jaware' id='05July2024_15:00:00'>
+        <comment>CRMUP-605 : Configuration added to maintain , for which tables it should fetched and reset in the actionlog table. </comment>
+        <sql>
+            <![CDATA[
+				update systemconfigurations SET CONFIGVALUE= 'payments,financialtransactions'  where CONFIGKEY="SkipAuditTrail";
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					update systemconfigurations SET CONFIGVALUE= 'correlationids'  where CONFIGKEY="SkipAuditTrail";
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='mayur.jaware' id='05July2024_15:00:00_tag'>
+        <tagDatabase tag='12.3.0_05July2024_15:00:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='06July2024_11:30:00'>
+        <comment>CRMUP-1888 : QuickLinks by default is not enabled.</comment>
+        <sql>
+            <![CDATA[
+				 UPDATE systemconfigurations SET CONFIGVALUE = 'true' WHERE (CONFIGKEY = 'enabled') and (CONFIGGROUP = 'QuickLinks') and (SUBSYSTEMINDEX = '1');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE systemconfigurations SET CONFIGVALUE = 'false' WHERE (CONFIGKEY = 'enabled') and (CONFIGGROUP = 'QuickLinks') and (SUBSYSTEMINDEX = '1');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='06July2024_11:30:00_tag'>
+        <tagDatabase tag='12.3.0_06July2024_11:30:00' />
+    </changeSet>
+	<changeSet author='ratnesh.sachan' id='15July2024_14:30:00'>
+        <comment>CRMUP-1964:Optimize menu count queries where data listings are derived from multiple tables.</comment>
+        <sql>
+            <![CDATA[
+					INSERT INTO sqlquery (`QUERYID`,`SQLQUERY`,`DATABASETYPE`,`DESCRIPTION`) VALUES ('ALLINVENTORYREPOSITORY.LIST.COUNT.DEFAULT','select count(inventoryrepository.inventoryrepositoryindex) from inventoryrepository inventoryrepository\r JOIN\r inventorytype inventorytype ON inventoryrepository.InventoryTypeIndex = inventorytype.InventoryTypeIndex WHERE WHERE_CLAUSE','ALL','This query is used to get count of all records.');
+					INSERT INTO sqlquery (`QUERYID`,`SQLQUERY`,`DATABASETYPE`,`DESCRIPTION`) VALUES ('TROUBLETICKETS_LIST.COUNT.DEFAULT','SELECT COUNT(TROUBLETICKETS.TROUBLETICKETINDEX) FROM TROUBLETICKETS INNER JOIN TROUBLETICKETCATEGORY ON TROUBLETICKETS.TTCATEGORYINDEX = TROUBLETICKETCATEGORY.TTCATEGORYINDEX INNER JOIN TROUBLETICKETSUBCATEGORY ON TROUBLETICKETS.TTSUBCATEGORYINDEX = TROUBLETICKETSUBCATEGORY.TTSUBCATEGORYINDEX INNER JOIN SYSTEMCONFIGURATIONS STATUS ON STATUS.CONFIGGROUP = ''TTSTATUS'' AND STATUS.CONFIGKEY = TROUBLETICKETS.STATUS AND STATUS.SUBSYSTEMINDEX = 1 INNER JOIN SYSTEMCONFIGURATIONS PRIORITY ON PRIORITY.CONFIGGROUP = ''TTPRIORITY'' AND PRIORITY.CONFIGKEY = TROUBLETICKETS.PRIORITY INNER JOIN SYSTEMCONFIGURATIONS SEVERITY ON SEVERITY.CONFIGGROUP = ''TTSEVERITY'' AND SEVERITY.CONFIGKEY = TROUBLETICKETS.SEVERITY WHERE WHERE_CLAUSE','ALL',' This query is used to fetch count of trouble tickets list');
+
+
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM sqlquery WHERE QUERYID = 'ALLINVENTORYREPOSITORY.LIST.COUNT.DEFAULT';
+					DELETE FROM sqlquery WHERE QUERYID = 'TROUBLETICKETS_LIST.COUNT.DEFAULT';
+
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ratnesh.sachan' id='15July2024_14:30:00_tag'>
+        <tagDatabase tag='12.3.0_15July2024_14:30:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='16July2024_12:00:00'>
+        <comment>CRMUP-1608 : Applying order by clause for query executing in getProductList operation </comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM plans join billingpolicies on plans.BILLINGPOLICYINDEX=billingpolicies.BILLINGPOLICYINDEX join locationplanmappings on plans.planIndex= locationplanmappings.planIndex join affiliatePlans on plans.planIndex=affiliatePlans.planIndex  WHERE 1=1 and plans.active=1  and (plans.startDate is null or plans.endDate is null or  now() between plans.startDate AND plans.endDate) [WHERE_CLAUSE] ORDER BY plans.PLANNAME [ORDERBY_CLAUSE]' WHERE (QUERYID = 'products.list');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM plans join billingpolicies on plans.BILLINGPOLICYINDEX=billingpolicies.BILLINGPOLICYINDEX join locationplanmappings on plans.planIndex= locationplanmappings.planIndex join affiliatePlans on plans.planIndex=affiliatePlans.planIndex  WHERE 1=1 and plans.active=1  and (plans.startDate is null or plans.endDate is null or  now() between plans.startDate AND plans.endDate) [WHERE_CLAUSE]' WHERE (QUERYID = 'products.list');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='16July2024_12:00:00_tag'>
+        <tagDatabase tag='12.3.0_16July2024_12:00:00' />
+    </changeSet>
+    <changeSet author="mayur.jaware" id="17July2024:10:20:00">
+    	<comment>CRMUP-1825:Freeze Account - Operation history is not logged for ScheduledUnfreezeJob</comment>
+	    <sql>
+	        <![CDATA[
+	            UPDATE operationsevent SET rollbacksupported = 1 WHERE CommandName = 'ScheduledUnfreezeJob';
+	        ]]>
+	    </sql>
+	    <rollback>
+	        <sql>
+	            <![CDATA[
+	                UPDATE operationsevent SET rollbacksupported = 0 WHERE CommandName = 'ScheduledUnfreezeJob';
+	            ]]>
+	        </sql>
+	    </rollback>
+	</changeSet>
+	<changeSet author="mayur.jaware" id="17July2024:10:20:00_tag">
+	    <tagDatabase tag="12.3.0_17July2024:10:20:00" />
+	</changeSet>
+</databaseChangeLog>
