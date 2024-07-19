@@ -1,21 +1,16 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.archive.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.archive.exception.*;
 import com.alepo.se.crm.archive.model.SubscriberHistory;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -41,236 +36,284 @@ import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
 
+
 /**
- * Provides the local service interface for SubscriberHistory. Methods of this
- * service will not have security checks based on the propagated JAAS
- * credentials because this service can only be accessed from within the same
- * VM.
+ * Provides the local service interface for SubscriberHistory. Methods of this service
+ * will not have security checks based on the propagated JAAS credentials because this
+ * service can only be accessed from within the same VM.
  *
  * @author Brian Wing Shun Chan
  * @see SubscriberHistoryLocalServiceUtil
  * @generated
  */
 @ProviderType
-@Transactional(
-	isolation = Isolation.PORTAL,
-	rollbackFor = {
-		PortalException.class, SystemException.class,
-		AlepoRollBackException.class
-	}
-)
-public interface SubscriberHistoryLocalService
-	extends BaseLocalService, PersistedModelLocalService {
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+public interface SubscriberHistoryLocalService extends BaseLocalService, PersistedModelLocalService
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this interface directly. Add custom service methods to <code>com.alepo.se.crm.archive.service.impl.SubscriberHistoryLocalServiceImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface. Consume the subscriber history local service via injection or a <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link SubscriberHistoryLocalServiceUtil} if injection and service tracking are not available.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this interface directly. Add custom service methods to
+     * <code>com.alepo.se.crm.archive.service.impl.SubscriberHistoryLocalServiceImpl</
+     * code> and rerun ServiceBuilder to automatically copy the method declarations to
+     * this interface. Consume the subscriber history local service via injection or a
+     * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link
+     * SubscriberHistoryLocalServiceUtil} if injection and service tracking are not
+     * available.
+     */
+    /**
+     * Adds the subscriber history to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect SubscriberHistoryLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param subscriberHistory the subscriber history
+     * @return the subscriber history that was added
+     */
+    @Indexable(type = IndexableType.REINDEX)
+    public SubscriberHistory addSubscriberHistory(SubscriberHistory subscriberHistory);
 
-	/**
-	 * Adds the subscriber history to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect SubscriberHistoryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param subscriberHistory the subscriber history
-	 * @return the subscriber history that was added
-	 */
-	@Indexable(type = IndexableType.REINDEX)
-	public SubscriberHistory addSubscriberHistory(
-		SubscriberHistory subscriberHistory);
 
-	/**
-	 * @throws PortalException
-	 */
-	public PersistedModel createPersistedModel(Serializable primaryKeyObj)
-		throws PortalException;
+    /**
+     * @throws PortalException
+     */
+    public PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException;
 
-	/**
-	 * Creates a new subscriber history with the primary key. Does not add the subscriber history to the database.
-	 *
-	 * @param userIndex the primary key for the new subscriber history
-	 * @return the new subscriber history
-	 */
-	@Transactional(enabled = false)
-	public SubscriberHistory createSubscriberHistory(long userIndex);
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public PersistedModel deletePersistedModel(PersistedModel persistedModel)
-		throws PortalException;
+    /**
+     * Creates a new subscriber history with the primary key. Does not add the subscriber
+     * history to the database.
+     *
+     * @param userIndex the primary key for the new subscriber history
+     * @return the new subscriber history
+     */
+    @Transactional(enabled = false)
+    public SubscriberHistory createSubscriberHistory(long userIndex);
 
-	/**
-	 * Deletes the subscriber history with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect SubscriberHistoryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param userIndex the primary key of the subscriber history
-	 * @return the subscriber history that was removed
-	 * @throws PortalException if a subscriber history with the primary key could not be found
-	 */
-	@Indexable(type = IndexableType.DELETE)
-	public SubscriberHistory deleteSubscriberHistory(long userIndex)
-		throws PortalException;
 
-	/**
-	 * Deletes the subscriber history from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect SubscriberHistoryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param subscriberHistory the subscriber history
-	 * @return the subscriber history that was removed
-	 */
-	@Indexable(type = IndexableType.DELETE)
-	public SubscriberHistory deleteSubscriberHistory(
-		SubscriberHistory subscriberHistory);
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException;
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> T dslQuery(DSLQuery dslQuery);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public DynamicQuery dynamicQuery();
+    /**
+     * Deletes the subscriber history with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect SubscriberHistoryLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param userIndex the primary key of the subscriber history
+     * @return the subscriber history that was removed
+     * @throws PortalException if a subscriber history with the primary key could not be
+     *             found
+     */
+    @Indexable(type = IndexableType.DELETE)
+    public SubscriberHistory deleteSubscriberHistory(long userIndex) throws PortalException;
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery);
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.archive.model.impl.SubscriberHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end);
+    /**
+     * Deletes the subscriber history from the database. Also notifies the appropriate
+     * model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect SubscriberHistoryLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param subscriberHistory the subscriber history
+     * @return the subscriber history that was removed
+     */
+    @Indexable(type = IndexableType.DELETE)
+    public SubscriberHistory deleteSubscriberHistory(SubscriberHistory subscriberHistory);
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.archive.model.impl.SubscriberHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator);
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public long dynamicQueryCount(DynamicQuery dynamicQuery);
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> T dslQuery(DSLQuery dslQuery);
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public long dynamicQueryCount(
-		DynamicQuery dynamicQuery, Projection projection);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public SubscriberHistory fetchSubscriberHistory(long userIndex);
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public DynamicQuery dynamicQuery();
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public ActionableDynamicQuery getActionableDynamicQuery();
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery);
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public String getOSGiServiceIdentifier();
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException;
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.archive.model.impl.SubscriberHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end);
 
-	/**
-	 * Returns a range of all the subscriber histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.archive.model.impl.SubscriberHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of subscriber histories
-	 * @param end the upper bound of the range of subscriber histories (not inclusive)
-	 * @return the range of subscriber histories
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public List<SubscriberHistory> getSubscriberHistories(int start, int end);
 
-	/**
-	 * Returns the number of subscriber histories.
-	 *
-	 * @return the number of subscriber histories
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public int getSubscriberHistoriesCount();
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.archive.model.impl.SubscriberHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator);
 
-	/**
-	 * Returns the subscriber history with the primary key.
-	 *
-	 * @param userIndex the primary key of the subscriber history
-	 * @return the subscriber history
-	 * @throws PortalException if a subscriber history with the primary key could not be found
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public SubscriberHistory getSubscriberHistory(long userIndex)
-		throws PortalException;
 
-	/**
-	 * Updates the subscriber history in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect SubscriberHistoryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param subscriberHistory the subscriber history
-	 * @return the subscriber history that was updated
-	 */
-	@Indexable(type = IndexableType.REINDEX)
-	public SubscriberHistory updateSubscriberHistory(
-		SubscriberHistory subscriberHistory);
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public long dynamicQueryCount(DynamicQuery dynamicQuery);
 
+
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public long dynamicQueryCount(DynamicQuery dynamicQuery, Projection projection);
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public SubscriberHistory fetchSubscriberHistory(long userIndex);
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public ActionableDynamicQuery getActionableDynamicQuery();
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
+
+
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public String getOSGiServiceIdentifier();
+
+
+    /**
+     * @throws PortalException
+     */
+    @Override
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
+
+
+    /**
+     * Returns a range of all the subscriber histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.archive.model.impl.SubscriberHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of subscriber histories
+     * @param end the upper bound of the range of subscriber histories (not inclusive)
+     * @return the range of subscriber histories
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<SubscriberHistory> getSubscriberHistories(int start, int end);
+
+
+    /**
+     * Returns the number of subscriber histories.
+     *
+     * @return the number of subscriber histories
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public int getSubscriberHistoriesCount();
+
+
+    /**
+     * Returns the subscriber history with the primary key.
+     *
+     * @param userIndex the primary key of the subscriber history
+     * @return the subscriber history
+     * @throws PortalException if a subscriber history with the primary key could not be
+     *             found
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public SubscriberHistory getSubscriberHistory(long userIndex) throws PortalException;
+
+
+    /**
+     * Updates the subscriber history in the database or adds it if it does not yet exist.
+     * Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect SubscriberHistoryLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param subscriberHistory the subscriber history
+     * @return the subscriber history that was updated
+     */
+    @Indexable(type = IndexableType.REINDEX)
+    public SubscriberHistory updateSubscriberHistory(SubscriberHistory subscriberHistory);
 }

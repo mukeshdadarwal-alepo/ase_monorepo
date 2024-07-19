@@ -1,64 +1,46 @@
-
 <%@ include file="../../init.jsp" %>
+
 <%	
-	String recId = (String) request.getParameter("recId");
-	SubscriberHistory usersHistoryObject = null;
-	SubscriberDetailHistory userDetailsHistoryObject = null;
-	DynamicQuery userHistoryQuery = SubscriberHistoryLocalServiceUtil.dynamicQuery().add(
-	        PropertyFactoryUtil.forName("userIndex").eq(Long.parseLong(recId)));
-	List<SubscriberHistory> usershistoryList = (List)SubscriberHistoryLocalServiceUtil.dynamicQuery(userHistoryQuery);
-	for (Object object : usershistoryList) {
-	    usersHistoryObject = (SubscriberHistory) object;
-	}
-	DynamicQuery userDetailsHistoryQuery = SubscriberDetailHistoryLocalServiceUtil.dynamicQuery().add(
-	        PropertyFactoryUtil.forName("userIndex").eq(Long.parseLong(recId)));
-	List<SubscriberDetailHistory> userDetailshistoryList = (List)SubscriberDetailHistoryLocalServiceUtil.dynamicQuery(userDetailsHistoryQuery);
-	for (Object object : userDetailshistoryList) {
-	    userDetailsHistoryObject = (SubscriberDetailHistory) object;
-	}
-	
-	String updatePage = request.getParameter("UpdatePage");
-	
-	PortletURL updateUrl = renderResponse.createRenderURL();
-	updateUrl.setWindowState(LiferayWindowState.POP_UP);
-	updateUrl.setParameter("struts_action", "/ase/customerview_action");
-	updateUrl.setParameter("CMD", "edit");
-	updateUrl.setParameter("recId",recId);
-	
-	if(updatePage == null) updatePage="";
-	if(updatePage.equals("")){	
-		
-		
-%>
-<div class="customtabs crudform">
-	<%if(isShowable("PERSONNELDETAILS")){
-		updateUrl.setParameter("UpdatePage","PERSONNELDETAILS");
-	%>
-		<%@ include file="contactInfoHistory_includes/contact_personnelHistory.jsp" %>
-	<%}%>
-	<%if(isShowable("ADDRESSDETAILS")){
-		updateUrl.setParameter("UpdatePage","ADDRESSDETAILS");
-	%>
-	    <%@ include file="contactInfoHistory_includes/contact_addressHistory.jsp" %>
-	<%}%>
-	<%if(isShowable("CONTACTDETAILS")){
-		updateUrl.setParameter("UpdatePage","CONTACTDETAILS");
-	%>
-		<%@ include file="contactInfoHistory_includes/contact_contactHistory.jsp" %>
-	<%}%>
-	<%if(isShowable("PAYMENTDETAILS")){
-		updateUrl.setParameter("UpdatePage","PAYMENTDETAILS");
-	%>
-<%}
-}else{	
-	
-	if(updatePage.equals("PERSONNELDETAILS")){%>
-	<%--<%@ include file="contactInfoHistory_includes/contact_personnelHistory.jsp" %>	--%>	
-	<%}else if(updatePage.equals("ADDRESSDETAILS")){%>
-	<%--<%@ include file="contactInfoHistory_includes/contact_addressHistory.jsp" %>--%>
-	<%}else if(updatePage.equals("CONTACTDETAILS")){%>
-	<%--<%@ include file="contactInfoHistory_includes/contact_contactHistory.jsp" %>--%>
-	<%}else if(updatePage.equals("PAYMENTDETAILS")){%>
-	<%}
-}%>
+	String recId = (String) request.getParameter("recId");	
+	SubscriberHistory usersHistoryObject = SubscriberHistoryLocalServiceUtil.getSubscriberHistory(Long.parseLong(recId));
+	SubscriberDetailHistory userDetailsHistoryObject = SubscriberDetailHistoryLocalServiceUtil.getSubscriberDetailHistory(Long.parseLong(recId));
+	request.setAttribute(SubscriberHistory.class.getName(), usersHistoryObject);
+	request.setAttribute(SubscriberDetailHistory.class.getName(), userDetailsHistoryObject);
+%>	
+
+<script type="text/javascript">
+	jQuery(document).ready(function() 
+	{
+        // Set all input fields to readonly
+        $('input').prop('readonly', true);
+
+        // Set all select fields to disabled
+        $('select').prop('disabled', true);
+    });
+</script>
+
+<div>
+    <% if (isShowable("PERSONNELDETAILS")) { %>
+        <alepo-core:div class="row">
+            <alepo-core:div class="col-md-12 pb-2">
+                <%@ include file="contactInfoHistory_includes/contact_personnelHistory.jsp" %>
+            </alepo-core:div>
+        </alepo-core:div>
+    <% } %>
+
+    <% if (isShowable("ADDRESSDETAILS")) { %>
+        <alepo-core:div class="row">
+            <alepo-core:div class="col-md-12 pb-2">
+                <%@ include file="contactInfoHistory_includes/contact_addressHistory.jsp" %>
+            </alepo-core:div>
+        </alepo-core:div>
+    <% } %>
+
+    <% if (isShowable("CONTACTDETAILS")) { %>
+        <alepo-core:div class="row">
+            <alepo-core:div class="col-md-12 pb-2">
+                <%@ include file="contactInfoHistory_includes/contact_contactHistory.jsp" %>
+            </alepo-core:div>
+        </alepo-core:div>
+    <% } %>
 </div>

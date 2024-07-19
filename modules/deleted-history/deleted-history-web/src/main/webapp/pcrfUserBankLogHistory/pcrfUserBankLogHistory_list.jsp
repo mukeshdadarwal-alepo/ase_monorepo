@@ -1,105 +1,66 @@
+<%@ include file="../init.jsp"%>
 
+<script type="text/javascript">
+	function convertBytesToGBMBKB(value) 
+	{
+	    var bytes = parseInt(value);
+	    var gigabytes = Math.floor(bytes / 1073741824);
+	    var remainingBytesAfterGB = bytes - (gigabytes * 1073741824);
+	    var megabytes = Math.floor(remainingBytesAfterGB / 1048576);
+	    var remainingBytesAfterMB = remainingBytesAfterGB - (megabytes * 1048576);
+	    var kilobytes = Math.floor(remainingBytesAfterMB / 1024);
 
-<%@ include file="../init.jsp" %>
+	    if (isNaN(gigabytes)) { gigabytes = 0; }
+	    if (isNaN(megabytes)) { megabytes = 0; }
+	    if (isNaN(kilobytes)) { kilobytes = 0; }
 
+	    var result = gigabytes + ':' + megabytes + ':' + kilobytes;
+	    return result + " (GB:MB:KB)";
+	}
+</script>
 
-
-
-
-
-
-<alepo-datatable:datatable tableIdentifier="oTableBL"	
+<alepo-datatable:datatable tableIdentifier="oTableDataBankStatementsHistoryDetails"	
 	datatableColumns="
-			[d]table.ublh.historydate,
-	        table.USERSHISTORY.USERID,			
-	        [d]table.ublh.CREATEDATE,
-			table.ublh.type,
-	        table.ublh.TRANSACTIONVALUE,		  
-		    table.USERSHISTORY.USERINDEX,
-			table.ublh.remark"		
-			
+			[d]table.UserBankLogHistory.HistoryDate,
+	        table.UsersHistory.UserId,			
+	        [d]table.UserBankLogHistory.CreateDate,
+			table.UserBankLogHistory.Type,
+	        table.UserBankLogHistory.TransactionValue,		  
+		    table.UsersHistory.UserIndex,
+			table.UserBankLogHistory.Remark"		
 	searchColumns="
-	        table.USERSHISTORY.USERID=subscriberId,           
-			[d]table.ublh.CREATEDATE"
-		    
+	        table.UsersHistory.UserId,	      
+			[d]table.UserBankLogHistory.CreateDate"
 	queryId="PCRFUSERBANKLOGHistory"	
-	languageKeyPrefix="BankCrDbHistory"
+	languageKeyPrefix="DELETEDUSERDATABANKSTATEMENT"
 	addVisible="false"
-	entityClass="<%=UserBankLog.class.getName() %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""	
-    hidddenColumnsIndex="5"
-	aaSorting="[[ 3, 'asc' ]]" defaultDate="1" dataColumnToAddDefaultDateSerach="table.ublh.historydate">
+	entityClass="<%=SubscriberHistory.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
+    hiddenColumnsIndex="5"
+	sortedColumnIndex="0,1,2,4"
+	aaSorting="[[ 3, 'asc' ]]" 
+	defaultDate="1" 
+	dataColumnToAddDefaultDateSearch="table.UserBankLogHistory.HistoryDate">
 	
-	<searchColumnCriterias columnName="table.ublh.TRANSACTIONVALUE">
+	<searchColumnCriterias columnName="table.UserBankLogHistory.TransactionValue">
             eq=Is,ge=Greater Than Equals,le=Less Than Equals
 	</searchColumnCriterias>	
-		
-	<searchColumnCriterias columnName="table.USERSHISTORY.USERINDEX">
+	<searchColumnCriterias columnName="table.UsersHistory.UserIndex">
             eq=Is,ge=Greater Than Equals,le=Less Than Equals
 	</searchColumnCriterias>
 	
-	
-	  
-	
-    <fnrender columnIndex="3"> 
-      if(parseFloat(oObj.aData[3]) == "1")
-	    {
-	        return "Credit";
-	    } 
-	  else 
-	    {
-			return "Debit";
-	    }
+   <fnrender columnIndex="3">
+	    return parseInt(row['Type']) == 1 ? "Credit" : "Debit";
    </fnrender>
- 	<fnrender columnIndex="4"> 
-	if((oObj.aData[4] != null) || (oObj.aData[4] != "")) 
+   <fnrender columnIndex="4"> 
+		if (row['TransactionValue'] != null && row['TransactionValue'] !== "") 
 		{
-			var transactionValue = 0;
-			if(parseFloat(oObj.aData[4]) < 0) 
-			{
-				transactionValue = parseFloat(oObj.aData[4]) * (-1);
-			} else 
-			{				
-				transactionValue = parseFloat(oObj.aData[4]);
-			}
-			var convertedValue = convertByteToGbMbKb(transactionValue);
-			return convertedValue;
-		} else 
+    		var transactionValue = Math.abs(parseFloat(row['TransactionValue']));
+			return convertBytesToGBMBKB(transactionValue);
+		} 
+		else 
 		{
-			return "0";
+    		return "0";
 		}
-									
-  </fnrender>   
- </alepo-datatable:datatable>
-
-
-<script type="text/javascript">
-
-
-	function convertByteToGbMbKb(value)
-	{
-		var byte_data   = parseInt(value);
-		var gbData = Math.floor(byte_data / 1073741824);
-		var mbData = Math.floor((byte_data - (gbData * 1073741824)) / 1048576);
-		var kbData = Math.floor((byte_data - (gbData * 1073741824) - (mbData * 1048576)) / 1024);
-		
-	    if(isNaN(gbData)) { gbData = 0;}
-	    if(isNaN(mbData)) { mbData = 0;}
-	    if(isNaN(kbData)) { kbData = 0;}
-		
-	    var data = gbData+':'+mbData +':'+kbData ;
-	    return data + " (GB:MB:KB)";
-	}
-
-</script>
-
-<style type="text/css">
-	select[name="table.BANKCATEGORY.CONFIGVALUE"], select[name="table.BANKTYPES.BANKNAME"], 	
-	select {	
-		width:60px;
-	}
-	
-
-</style>
+	</fnrender>
+</alepo-datatable:datatable>

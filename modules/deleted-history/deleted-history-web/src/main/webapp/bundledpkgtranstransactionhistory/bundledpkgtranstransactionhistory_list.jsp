@@ -6,7 +6,7 @@
 	var searchValues='';
 	var searchConditions='';
 	jQuery(document).ready(function() {
-		TableToolsInit.sSwfPath = '<%=ctxPath%>/html/media/swf/ZeroClipboard.swf';
+		TableToolsInit.sSwfPath = '<%=ctxPath%>/media/swf/ZeroClipboard.swf';
 		TableToolsInit.oFeatures.bPrint = false;
 		TableToolsInit.oFeatures.bCopy = false;
 		TableToolsInit.oFeatures.bXls = false;
@@ -35,7 +35,7 @@
 								{"sName" : "table.b.UserId", "bVisible": true, "bSortable": true,  "aTargets": [0]},
 								{"sName" : "table.a.purchaseDate", "bVisible": true, "bSortable": true ,"aTargets": [ 1 ],
 									"fnRender": function ( oObj ) {
-										return removeLastZeroOfDate(oObj.aData[1]);
+										return removeLastZeroOfDate(row[1]);
 									}
 								
 								},
@@ -43,7 +43,7 @@
 								{"sName" : "table.a.purchaseAttempt" , "bVisible": true, "bSortable": true,  "aTargets": [3]},
 								{"sName" : "table.a.provScriptResult", "bVisible": true, "bSortable": true,  "aTargets": [4],
 									"fnRender": function ( oObj ) {									
-										if(parseInt(oObj.aData[4])==0){
+										if(parseInt(row[4])==0){
 											return "Success";
 										}
 											return "Failed";

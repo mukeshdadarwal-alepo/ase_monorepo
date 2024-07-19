@@ -26,19 +26,32 @@
 <!-- Java Dependancies -->
 <%@page import="java.util.*"%>
 <%@page import="java.util.concurrent.ConcurrentHashMap"%>
+<%@page import="java.util.stream.Collectors"%>
 <!-- 3rd Party Dependancies -->
 <%@page import="org.apache.commons.lang.*"%>
 <!-- Applicatin Dependancies -->
 <%@page import="com.alepo.se.crm.archive.model.*"%>
 <%@page import="com.alepo.se.crm.archive.service.persistence.*"%>
 <%@page import="com.alepo.se.crm.archive.service.*"%>
+<%@page import="com.alepo.se.crm.subscriber.model.*"%>
+<%@page import="com.alepo.se.crm.subscriber.service.*"%>
+<%@page import="com.alepo.se.crm.pc.model.*"%>
+<%@page import="com.alepo.se.crm.pc.service.*"%>
+<%@page import="com.alepo.se.crm.reseller.model.*"%>
+<%@page import="com.alepo.se.crm.reseller.service.*"%>
+<%@page import="com.alepo.se.crm.rc.model.*"%>
+<%@page import="com.alepo.se.crm.rc.service.*"%>
 <%@page import="com.alepo.se.administrator.conf.*"%>
 <%@page import="com.alepo.se.workflow.utils.*"%>
 <%@page import="com.alepo.se.administrator.processor.list.*"%>
 <%@page import="com.alepo.se.administrator.datatable.list.*"%>
+<%@page import="com.alepo.se.administrator.service.*"%>
 <%@page import="com.alepo.se.taglib.util.*"%>
 <%@page import="com.alepo.se.administrator.model.*"%>
-<%@ include file="init_RoleBasedAccess.jsp" %>
+<%@page import="com.alepo.se.administrator.utils.*"%>
+<%@page import="com.alepo.se.taglib.datatable.*"%>
+
+<%@include file="init_RoleBasedAccess.jsp"%>
 
 <%
 	String ctxPath = request.getContextPath();
@@ -65,5 +78,11 @@
 	String plns = "";
 	if (renderRequest != null) {
 		plns = renderResponse.getNamespace();
+	}
+	
+	CustomSession sessionInstance = SessionManager.getInstance().getSession();
+	if(sessionInstance == null)
+	{
+	    sessionInstance = LiferayExtensionHelper.restoreSession();  
 	}
 %>

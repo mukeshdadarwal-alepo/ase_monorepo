@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.archive.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link BankInstancesHistoryService}.
@@ -23,38 +21,39 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see BankInstancesHistoryService
  * @generated
  */
-public class BankInstancesHistoryServiceWrapper
-	implements BankInstancesHistoryService,
-			   ServiceWrapper<BankInstancesHistoryService> {
+public class BankInstancesHistoryServiceWrapper implements BankInstancesHistoryService, ServiceWrapper<BankInstancesHistoryService>
+{
 
-	public BankInstancesHistoryServiceWrapper(
-		BankInstancesHistoryService bankInstancesHistoryService) {
+    public BankInstancesHistoryServiceWrapper(BankInstancesHistoryService bankInstancesHistoryService)
+    {
+        _bankInstancesHistoryService = bankInstancesHistoryService;
+    }
 
-		_bankInstancesHistoryService = bankInstancesHistoryService;
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _bankInstancesHistoryService.getOSGiServiceIdentifier();
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _bankInstancesHistoryService.getOSGiServiceIdentifier();
+    }
 
-	@Override
-	public BankInstancesHistoryService getWrappedService() {
-		return _bankInstancesHistoryService;
-	}
 
-	@Override
-	public void setWrappedService(
-		BankInstancesHistoryService bankInstancesHistoryService) {
+    @Override
+    public BankInstancesHistoryService getWrappedService()
+    {
+        return _bankInstancesHistoryService;
+    }
 
-		_bankInstancesHistoryService = bankInstancesHistoryService;
-	}
 
-	private BankInstancesHistoryService _bankInstancesHistoryService;
+    @Override
+    public void setWrappedService(BankInstancesHistoryService bankInstancesHistoryService)
+    {
+        _bankInstancesHistoryService = bankInstancesHistoryService;
+    }
 
+    private BankInstancesHistoryService _bankInstancesHistoryService;
 }

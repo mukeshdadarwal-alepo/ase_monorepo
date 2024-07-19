@@ -1,116 +1,86 @@
+<%@ include file="../init.jsp" %>
 
-
-
-
-
-
-
-
-
-
-
-<%@page import="com.liferay.petra.string.StringPool"%>
-<%@page import="com.liferay.portal.kernel.model.Layout"%>
-<%@page import="com.alepo.se.crm.subscriber.service.CustomerViewHistoryTabLocalServiceUtil"%>
-<%@page import="com.alepo.se.crm.subscriber.model.CustomerViewHistoryTab"%>
-<%@ include file="../init.jsp"%>
-
-<script type="text/javascript" src="<%=ctxPath%>/js/custom.js"></script>
 <%
-	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest); 
-	httpRequest = PortalUtil.getOriginalServletRequest(httpRequest);
-	String recId = (String) request.getParameter("recId");
-	SubscriberHistory  users = null;
-	SubscriberDetailHistory userDetails = null;
-	String name = "";
-	
-	if(recId == null)
-	{
-		recId = (String) request.getAttribute("recId");
-	}
-	
-	if((recId == null) || StringUtils.isEmpty(recId))
-	{
-		recId = (String)session.getAttribute("sessionRecId");
-	}
-	
-	if(null == session.getAttribute("sessionRecId"))
-	{
-		session.setAttribute("sessionRecId", recId);
-	}
-	
-	DynamicQuery userHistoryQuery = SubscriberHistoryLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("userIndex").eq(Long.parseLong(recId)));
-	List<SubscriberHistory> usershistoryList = (List)SubscriberHistoryLocalServiceUtil.dynamicQuery(userHistoryQuery);
-	for (Object object : usershistoryList) 
-	{
-	     users = (SubscriberHistory) object;
-	}
-	DynamicQuery userDetailsHistoryQuery = SubscriberDetailHistoryLocalServiceUtil.dynamicQuery().add(
-            PropertyFactoryUtil.forName("userIndex").eq(Long.parseLong(recId)));
-	List<SubscriberDetailHistory> userDetailshistoryList = (List)SubscriberDetailHistoryLocalServiceUtil.dynamicQuery(userDetailsHistoryQuery);
-	for (Object object : userDetailshistoryList) 
-	{
-	     userDetails = (SubscriberDetailHistory) object;
-	}
-	/* String portletId= "prepaycards_WAR_prepaycards5231";
-	long plid1 = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), portletId);
-	PortletURL portletURL = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-	portletURL.setParameter("p_p_state","exclusive"); */
-	
-	if(users != null) {
-		name = users.getUserId() + " (" + userDetails.getEncryptedFirstName() + " " + userDetails.getEncryptedLastName() +")";
-	}
+HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
+httpRequest = PortalUtil.getOriginalServletRequest(httpRequest);
+String recId = (String) request.getParameter("recId");
+SubscriberHistory userHistory = null;
+SubscriberDetailHistory userDetailsHistory = null;
+String name = "";
+
+if (recId == null) 
+{
+    recId = (String) request.getAttribute("recId");
+}
+if (recId == null || StringUtils.isEmpty(recId)) 
+{
+    recId = (String) session.getAttribute("sessionRecId");
+}
+if (session.getAttribute("sessionRecId") == null) 
+{
+    session.setAttribute("sessionRecId", recId);
+}
+
+userHistory = SubscriberHistoryLocalServiceUtil.getSubscriberHistory(Long.parseLong(recId));
+userDetailsHistory = SubscriberDetailHistoryLocalServiceUtil.getSubscriberDetailHistory(Long.parseLong(recId));
+
+if (userHistory != null) 
+{
+    name = userHistory.getUserId() + " (" + userDetailsHistory.getFirstName() + " " + userDetailsHistory.getLastName() + ")";
+}
 %>
 
-<alepo-core:div class="card">
-	<form id="alepo-Groups-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-	  <h4 class="alepo-card-header generic-text-color">User :   <%= name %></h4>
-		<alepo-core:div class="user-card-body">
-			<alepo-core:div id="alepo-tabs">
-				<ul>		
-		<%	List<CustomerViewHistoryTab> tabs = CustomerViewHistoryTabLocalServiceUtil.getCustomerViewHistoryTabs(0, CustomerViewHistoryTabLocalServiceUtil.getCustomerViewHistoryTabsCount());
-			for(CustomerViewHistoryTab tab :tabs)
-			{
-				String tabportletId= tab.getPortletId();
-				long currentTime = System.currentTimeMillis();
-				String tabPortletName = tab.getPortletId().split("_WAR_")[0];
-				Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, StringPool.SLASH + tabPortletName);
-				long plid1 = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), portletId);
-				PortletURL portletURL = PortletURLFactoryUtil.create(httpRequest, tab.getPortletId(), layout1.getPlid(), PortletRequest.RENDER_PHASE);
-				portletURL.setParameter("p_p_state", "pop_up");
-				String[] CMDARRAY=tab.getCmd().split("&");
-				portletURL.setParameter("mvcPath",CMDARRAY[0]);
-				if(CMDARRAY.length>1){
-				    for(int index = 1 ; index < CMDARRAY.length;index++ ){
-				        String[] paramKeyValuePair = CMDARRAY[index].split("=");
-				        portletURL.setParameter(paramKeyValuePair[0] , paramKeyValuePair[1]);
-				    }
-				}
-				portletURL.setParameter("recId", recId);
-				portletURL.setParameter("displayActive", String.valueOf(false));
-				portletURL.setParameter("displayDeleted", String.valueOf(true));
-				portletURL.setParameter("refreshTime", String.valueOf(currentTime));
-		%>
-			<li><a id='tab-<%=tab.getTabIndex()%>' href="<%=portletURL%>"><liferay-ui:message key="<%=tab.getTabName() %>"/></a></li>
-		<%	}	%>		
-				</ul>
-			</alepo-core:div>
-		</alepo-core:div>
-	</form>
-</alepo-core:div>
+<script type="text/javascript" src="<%=ctxPath%>/js/custom.js"></script>
+
 <script type="text/javascript">
-	jQuery(document).ready(function(){
-		var name = '<%=StringEscapeUtils.escapeJavaScript(name)%>';
-		$("#lfr-tools-right ul li a:last").before('<span id="lfr-tools-name">'+name+'</span>').remove();
-		$('#lfr-tools-right ul li a').attr('href', 'javascript:;;');
-		jQuery( "#alepo-tabs" ).tabs({
-			cache: true,
-			ajaxOptions: {
-				error: function( xhr, status, index, anchor ) {
-					$( anchor.hash ).html(
-						"Couldn't load this tab. We'll try to fix this as soon as possible. " );
-				}
-			}
-		});
-	});
+jQuery(document).ready(function() 
+{
+    var userName = "<%=StringEscapeUtils.escapeJavaScript(name)%>";
+    $("#lfr-tools-right ul li a:last").before('<span id="lfr-tools-name">' + userName + '</span>').remove();
+    $('#lfr-tools-right ul li a').attr('href', 'javascript: void(0);');
+
+    jQuery("#alepo-tabs").tabs({
+        cache: true,
+        ajaxOptions: {
+            error: function(xhr, status, index, anchor) {
+                $(anchor.hash).html("Couldn't load this tab. We'll try to fix this as soon as possible.");
+            }
+        }
+    });
+}); 
 </script>
+
+<alepo-core:div class="card customtabs">
+    <alepo-core:div class="user-card-body">
+        <alepo-core:div id="alepo-tabs">
+            <ul>
+                <% 
+                List<CustomerViewHistoryTab> historyTabs = CustomerViewHistoryTabLocalServiceUtil.getCustomerViewHistoryTabs(0, CustomerViewHistoryTabLocalServiceUtil.getCustomerViewHistoryTabsCount());
+                for (CustomerViewHistoryTab historyTab : historyTabs) {
+                    String historyPortletId = historyTab.getPortletId();
+                    long historyPlid = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, historyPortletId);
+                    PortletURL historyPortletURL = PortletURLFactoryUtil.create(httpRequest, historyPortletId, historyPlid, PortletRequest.RENDER_PHASE);
+                    String[] cmdArray = historyTab.getCmd().split("&");
+                    historyPortletURL.setParameter("mvcPath", cmdArray[0]);
+
+                    for (int index = 1; index < cmdArray.length; index++) {
+                        String[] parameterKeyValue = cmdArray[index].split("=");
+                        historyPortletURL.setParameter(parameterKeyValue[0], parameterKeyValue[1]);
+                    }
+                    
+                    historyPortletURL.setParameter("recId", recId);
+                    historyPortletURL.setParameter("userId", userHistory.getUserId());
+                    historyPortletURL.setParameter("displayActive", String.valueOf(false));
+                    historyPortletURL.setParameter("displayDeleted", String.valueOf(true));
+                    historyPortletURL.setParameter("isFromCust360","true");
+                    historyPortletURL.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
+                    historyPortletURL.setWindowState(LiferayWindowState.POP_UP);
+                %>
+                    <li id='tabId-<%=historyTab.getTabIndex()%>'>
+                        <a id='tab-<%=historyTab.getTabIndex()%>' href="<%=historyPortletURL%>"><liferay-ui:message key="<%=historyTab.getTabName()%>"/></a>
+                    </li>
+                <% } %>       
+            </ul>   
+        </alepo-core:div>
+    </alepo-core:div>
+</alepo-core:div>

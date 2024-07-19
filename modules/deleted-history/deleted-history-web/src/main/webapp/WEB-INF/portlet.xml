@@ -48,7 +48,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/pcrfUserBankLogHistory/pcrfUserBankLogHistory_view.jsp</value>
+            <value>/pcrfUserBankLogHistory/pcrfUserBankLogHistory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -126,7 +126,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/sessioncallshistory/sessioncallshistory_view.jsp</value>
+            <value>/sessioncallshistory/sessioncallshistory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -165,7 +165,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/invoiceshistory/invoiceshistory_view.jsp</value>
+            <value>/invoiceshistory/invoiceshistory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -204,7 +204,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/paymentshistory/paymentshistory_view.jsp</value>
+            <value>/paymentshistory/paymentshistory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -243,7 +243,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/balancecrdbhistory/balancecrdbhistory_view.jsp</value>
+            <value>/balancecrdbhistory/balancecrdbhistory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -282,7 +282,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/bankcrdbhistory/bankcrdbhistory_view.jsp</value>
+            <value>/bankcrdbhistory/bankcrdbhistory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -321,7 +321,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/timecrdbhistory/timecrdbhistory_view.jsp</value>
+            <value>/timecrdbhistory/timecrdbhistory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -360,7 +360,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/transactionshistory/transactionshistory_view.jsp</value>
+            <value>/transactionshistory/transactionshistory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -470,7 +470,7 @@
     <portlet>
         <portlet-name>purgedata</portlet-name>
         <display-name>Purge Data</display-name>
-        <portlet-class>com.alepo.product.deletedhistory.action.PurgeDataAction</portlet-class>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
@@ -516,7 +516,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/deletedSubscribers/view.jsp</value>
+            <value>/deletedSubscribers/deletedSubscriptions_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -555,7 +555,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/customercareaudittrail/customercareaudittrail_view.jsp</value>
+            <value>/customercareaudittrail/customercareaudittrail_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
