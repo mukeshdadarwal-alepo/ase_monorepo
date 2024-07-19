@@ -126,23 +126,37 @@
 		}
 	%>
 <script type="text/javascript">
-	jQuery(document).ready(function(){
-		jQuery( "#alepo-tabs" ).tabs({
-			active: 0,
-			activate: function(event, ui) {
-				datepickerDestroyandRecreate();
-            }
-		});
-		
+
+AUI().use('liferay-loader', function(A) {
+    Liferay.Loader.require('frontend-js-tabs-support-web@2.0.0', function(TabsSupport) {
+        console.log('TabsSupport module loaded successfully');
+    	jQuery("#alepo-tabs").tabs();
+
+        
+        if (TabsSupport && TabsSupport.default) {
+            var tabsSupport = new TabsSupport.default();
+            tabsSupport.init('#alepo-tabs');
+        }
+    }, function(error) {
+        console.error('Failed to load the TabsSupport module:', error);
+        Liferay.fire('initFailure', {
+            error: error,
+            module: 'frontend-js-tabs-support-web@2.0.0'
+        });
+    });
+});
+
+jQuery(document).ready(function(){
+
 	   $("#tab-5").click(function(){
 		  setTimeout(function(){
-               $("#searchAccountHistory label , #alepo-usershistory-table th").filter(function() {
+            $("#searchAccountHistory label , #alepo-usershistory-table th").filter(function() {
 				return $(this).text().includes("Customer ID");
 				}).html("Affiliate ID");   
 			}, 500);
 		})	
 		
-	});
+});
 </script>
 <style type="text/css">		
 @import "<%=ctxPath%>/css_wizard/wizard_custom.css?<%=currentTime%>";
