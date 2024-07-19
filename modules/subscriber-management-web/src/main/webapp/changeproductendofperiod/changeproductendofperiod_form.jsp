@@ -47,13 +47,13 @@
 	jQuery(document).ready(function() {
 		selectedProductType=$('#productIndex').val();
 		 $("#productIndex").change(function()
-			       {
-		 				var productName=$(this).val();
-		 				if(productName != "")
-		 				{
-		 					$('.productDescription').html(planMap[productName]);
-						}							
-			       });
+	       {
+ 				var productName=$(this).val();
+ 				if(productName != "")
+ 				{
+ 					$('.productDescription').val(planMap[productName]);
+				}							
+	       });
 		makeAjaxSubmit('changeproduct-eop-fm', false, true);
 	});
 	function onSuccessExecute(data){
