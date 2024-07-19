@@ -22,14 +22,6 @@
 			isExternalAffiliate = true;
 		}
 	}
-	
-	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	affListURL.setParameter("mvcPath", "/subscriberdetails/affiliates_popup.jsp");
-	affListURL.setParameter("CMD", "affiliateList");	
-	affListURL.setWindowState(LiferayWindowState.POP_UP);
-	affListURL.setParameter("affiliateELE", "#checkAffiliateIndexValue");
-	affListURL.setParameter("affiliateELEdisplay", "#checkAffiliateIndexName");
-	
 %>
 
 <% if(request.getParameter("fromHome") != null && !request.getParameter("fromHome").equals("")) { %>
@@ -168,7 +160,7 @@ function setAffiliateSearchFor(affiliateNames) {
 	
 	<searchFieldHTML columnName="table.affiliates.affiliateIndex@affiliates_affiliateName">
 		<div class="row">
-			<!-- <div class="col-8">
+			<div class="col-8">
 				<input type="hidden" id="userIndex" value="eq"/>
 				<input type="hidden" class="search" name="table.userDetails.affiliateIndex" searchCondition="affiliateIndex" />
 				<select id="transferFromCheck"  style="display:none;"><option value="in">In</option></select>
@@ -176,15 +168,15 @@ function setAffiliateSearchFor(affiliateNames) {
 		 			<option value="" >All</option>
 		 			<option value="" >None</option>
 				</select>
-			</div>-->
-			<div class="col-12 pl-2">
-                <div class="search-input-container w-100">
-                   <input id="checkAffiliateIndexValue" type="text" class="search" name="table.userDetails.affiliateIndex" searchCondition="checkAffiliateIndex" style="display: none;"/>
-                   <input id="checkAffiliateIndexName" class="search bdr-pill" type="text"/>
-                   <button  id="affiliate-assign-search" type="button" name="search" class="search-icon-button"
-                      onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=affListURL%>',800,600,'affiliatesPopup');"><i class="fa-solid fa-magnifying-glass  gray-icon"></i></button>
-               </div>
 			</div>
+			<div class="col-4 pt-2 pl-2">
+				<input id="affiliate-assign-search" class="search-button demo" type="button" value="<liferay-ui:message key="SELECT_AFFILIATE_APPROVE"/>"
+				 onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
+				 <portlet:param name="mvcPath" value="/autoapprove/affiliates_popup.jsp" />
+				 <portlet:param name="CMD" value="affiliates" />
+				 <portlet:param name="openfrom" value= "searchFilter" />
+				</portlet:renderURL>', 850, 600, 'affiliatesPopup');">
+			</div>		
 		</div>	
     </searchFieldHTML>	
 
