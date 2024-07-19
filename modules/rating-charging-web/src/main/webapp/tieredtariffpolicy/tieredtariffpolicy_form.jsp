@@ -176,7 +176,7 @@
 		            </c:when>
 		            <c:otherwise>
 		                <alepo-core:div class="row">
-		                    <select multiple="multiple" name="usageAccumulator" id="usageAccumulator" size="7" class="required usageAccumulator mulsel-ht">	
+		                    <select multiple="multiple" name="usageAccumulator" id="usageAccumulator" size="7" class="required usageAccumulator mulsel-ht-70">	
 		                        <% for (BankTypes obBankTypes : bankTypeList) {							
 		                                if(tieredTariffPolicy.getServiceUnitType().contains("Volume")) {
 		                                    if(obBankTypes.getServiceUnitType().contains("Volume") || obBankTypes.getServiceUnitType().equals("Money")) {
