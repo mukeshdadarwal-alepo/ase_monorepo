@@ -61,5 +61,6 @@ function getBackUrl()
 	deleteVisible="true"
 	deleteCMD="DeleteSubscribersFromTestBIllTarget"
 	hiddenColumnsIndex="1"
-	deleteKeyColumnIndex="1">
+	deleteKeyColumnIndex="1"
+	sAjaxSource="<%=cleanResourceURL.toString() %>">
 </alepo-datatable:datatable>
