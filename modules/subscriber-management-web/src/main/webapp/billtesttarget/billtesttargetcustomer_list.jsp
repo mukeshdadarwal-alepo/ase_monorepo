@@ -59,7 +59,7 @@ function addCustomers(){
 	}
 	var addCustomersToTargetListURL = "${addCustomersToTargetListURL}";
 	addCustomersToTargetListURL = addCustomersToTargetListURL.replace('replaceDeleteItem',deleteItem);
-	modalPopup('<liferay-ui:message key="ADD_TO_TARGET_LIST"/>', addCustomersToTargetListURL, '430', '400');
+	modalPopup('<liferay-ui:message key="ADD_TO_TARGET_LIST"/>', addCustomersToTargetListURL, '430', '300');
 }
 
 function getBackUrl()

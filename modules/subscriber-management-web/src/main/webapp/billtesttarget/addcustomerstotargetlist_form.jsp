@@ -57,7 +57,7 @@
             <alepo-core:div class="row">
                <div class="row"><label><alepo-core:message key="TEST_TARGET" /><font color="red">*</font></label></div>
             </alepo-core:div>
-            <alepo-core:div class="row">
+            <alepo-core:div class="row px-2">
                <input type="text" list="testTargetNameList" id="testTargetName" name="testTargetName" onchange="showImportOptions()" class="required">
                <datalist id="testTargetNameList"></datalist>
             </alepo-core:div>
@@ -66,13 +66,13 @@
             <alepo-core:div class="row">
                <div class="row"><label><liferay-ui:message key="Description" /><font color="red">*</font></label></div>
             </alepo-core:div>
-            <alepo-core:div class="row">
+            <alepo-core:div class="row px-2">
                <textarea name="<portlet:namespace/>description" id="description" class="required" maxchars="750"></textarea>
             </alepo-core:div>
          </alepo-core:div>
       </alepo-core:div>
       <div class="actions alepo-card-footer p-3 mx-2"> 
-		<alepo-core:submit class="save-button" id="save-button" value="Save" languageKey="ADD_TO_TEST_TARGET" iconClass="fa-solid fa-plus btn-icon"  />	
+		<alepo-core:submit class="save-button" id="save-button" value="Save" languageKey="Add" iconClass="fa-solid fa-plus btn-icon"  />	
 		<button type="reset" class="reset-button" id="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
 		</button>
 		<alepo-core:button id="cancel-button" languageKey="Cancel" iconClass="fa-solid fa-xmark btn-outline-icon"  dependson="cancel" onclick="Liferay.Popup.close(this);" />
