@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.report.birt.service.persistence.impl;
 
 import com.alepo.report.birt.exception.NoSuchReportsException;
@@ -58,6 +55,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the reports service.
  *
@@ -69,674 +67,685 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {ReportsPersistence.class, BasePersistence.class})
-public class ReportsPersistenceImpl
-	extends BasePersistenceImpl<Reports> implements ReportsPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>ReportsUtil</code> to access the reports persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		ReportsImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public ReportsPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("reportIndex", "ReportIndex");
-		dbColumnNames.put("reportLanguageKey", "ReportLanguageKey");
-		dbColumnNames.put("rptFileName", "RptFileName");
-		dbColumnNames.put("tabLanguageKey", "TabLanguageKey");
-		dbColumnNames.put("enabled", "Enabled");
-		dbColumnNames.put("iconPath", "IconPath");
-		dbColumnNames.put("lastUpdatedOn", "LastUpdatedOn");
-		dbColumnNames.put("lastUpdatedBy", "LastUpdatedBy");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(Reports.class);
-
-		setModelImplClass(ReportsImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(ReportsTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the reports in the entity cache if it is enabled.
-	 *
-	 * @param reports the reports
-	 */
-	@Override
-	public void cacheResult(Reports reports) {
-		dummyEntityCache.putResult(
-			ReportsImpl.class, reports.getPrimaryKey(), reports);
-	}
-
-	/**
-	 * Caches the reportses in the entity cache if it is enabled.
-	 *
-	 * @param reportses the reportses
-	 */
-	@Override
-	public void cacheResult(List<Reports> reportses) {
-		for (Reports reports : reportses) {
-			if (dummyEntityCache.getResult(
-					ReportsImpl.class, reports.getPrimaryKey()) == null) {
-
-				cacheResult(reports);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all reportses.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(ReportsImpl.class);
-
-		dummyFinderCache.clearCache(ReportsImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the reports.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(Reports reports) {
-		dummyEntityCache.removeResult(ReportsImpl.class, reports);
-	}
-
-	@Override
-	public void clearCache(List<Reports> reportses) {
-		for (Reports reports : reportses) {
-			dummyEntityCache.removeResult(ReportsImpl.class, reports);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(ReportsImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(ReportsImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new reports with the primary key. Does not add the reports to the database.
-	 *
-	 * @param reportIndex the primary key for the new reports
-	 * @return the new reports
-	 */
-	@Override
-	public Reports create(long reportIndex) {
-		Reports reports = new ReportsImpl();
-
-		reports.setNew(true);
-		reports.setPrimaryKey(reportIndex);
-
-		return reports;
-	}
-
-	/**
-	 * Removes the reports with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param reportIndex the primary key of the reports
-	 * @return the reports that was removed
-	 * @throws NoSuchReportsException if a reports with the primary key could not be found
-	 */
-	@Override
-	public Reports remove(long reportIndex) throws NoSuchReportsException {
-		return remove((Serializable)reportIndex);
-	}
-
-	/**
-	 * Removes the reports with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the reports
-	 * @return the reports that was removed
-	 * @throws NoSuchReportsException if a reports with the primary key could not be found
-	 */
-	@Override
-	public Reports remove(Serializable primaryKey)
-		throws NoSuchReportsException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			Reports reports = (Reports)session.get(
-				ReportsImpl.class, primaryKey);
-
-			if (reports == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchReportsException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(reports);
-		}
-		catch (NoSuchReportsException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected Reports removeImpl(Reports reports) {
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(reports)) {
-				reports = (Reports)session.get(
-					ReportsImpl.class, reports.getPrimaryKeyObj());
-			}
-
-			if (reports != null) {
-				session.delete(reports);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (reports != null) {
-			clearCache(reports);
-		}
-
-		return reports;
-	}
-
-	@Override
-	public Reports updateImpl(Reports reports) {
-		boolean isNew = reports.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(reports);
-			}
-			else {
-				reports = (Reports)session.merge(reports);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(ReportsImpl.class, reports, false, true);
-
-		if (isNew) {
-			reports.setNew(false);
-		}
-
-		reports.resetOriginalValues();
-
-		return reports;
-	}
-
-	/**
-	 * Returns the reports with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the reports
-	 * @return the reports
-	 * @throws NoSuchReportsException if a reports with the primary key could not be found
-	 */
-	@Override
-	public Reports findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchReportsException {
-
-		Reports reports = fetchByPrimaryKey(primaryKey);
-
-		if (reports == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchReportsException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return reports;
-	}
-
-	/**
-	 * Returns the reports with the primary key or throws a <code>NoSuchReportsException</code> if it could not be found.
-	 *
-	 * @param reportIndex the primary key of the reports
-	 * @return the reports
-	 * @throws NoSuchReportsException if a reports with the primary key could not be found
-	 */
-	@Override
-	public Reports findByPrimaryKey(long reportIndex)
-		throws NoSuchReportsException {
-
-		return findByPrimaryKey((Serializable)reportIndex);
-	}
-
-	/**
-	 * Returns the reports with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param reportIndex the primary key of the reports
-	 * @return the reports, or <code>null</code> if a reports with the primary key could not be found
-	 */
-	@Override
-	public Reports fetchByPrimaryKey(long reportIndex) {
-		return fetchByPrimaryKey((Serializable)reportIndex);
-	}
-
-	/**
-	 * Returns all the reportses.
-	 *
-	 * @return the reportses
-	 */
-	@Override
-	public List<Reports> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the reportses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ReportsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of reportses
-	 * @param end the upper bound of the range of reportses (not inclusive)
-	 * @return the range of reportses
-	 */
-	@Override
-	public List<Reports> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the reportses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ReportsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of reportses
-	 * @param end the upper bound of the range of reportses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of reportses
-	 */
-	@Override
-	public List<Reports> findAll(
-		int start, int end, OrderByComparator<Reports> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the reportses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ReportsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of reportses
-	 * @param end the upper bound of the range of reportses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of reportses
-	 */
-	@Override
-	public List<Reports> findAll(
-		int start, int end, OrderByComparator<Reports> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<Reports> list = null;
-
-		if (useFinderCache) {
-			list = (List<Reports>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_REPORTS);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_REPORTS;
-
-				sql = sql.concat(ReportsModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<Reports>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the reportses from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (Reports reports : findAll()) {
-			remove(reports);
-		}
-	}
-
-	/**
-	 * Returns the number of reportses.
-	 *
-	 * @return the number of reportses
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_REPORTS);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "ReportIndex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_REPORTS;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return ReportsModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the reports persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class, new ReportsModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(ReportsImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = reportsPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = reportsPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = reportsPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_REPORTS =
-		"SELECT reports FROM Reports reports";
-
-	private static final String _SQL_COUNT_REPORTS =
-		"SELECT COUNT(reports) FROM Reports reports";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "reports.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No Reports exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		ReportsPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {
-			"reportIndex", "reportLanguageKey", "rptFileName", "tabLanguageKey",
-			"enabled", "iconPath", "lastUpdatedOn", "lastUpdatedBy"
-		});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class ReportsModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			ReportsModelImpl reportsModelImpl = (ReportsModelImpl)baseModel;
-
-			long columnBitmask = reportsModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(reportsModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						reportsModelImpl.getColumnBitmask(columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(reportsModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return ReportsImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return ReportsTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			ReportsModelImpl reportsModelImpl, String[] columnNames,
-			boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] = reportsModelImpl.getColumnOriginalValue(
-						columnName);
-				}
-				else {
-					arguments[i] = reportsModelImpl.getColumnValue(columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+public class ReportsPersistenceImpl extends BasePersistenceImpl<Reports> implements ReportsPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use <code>ReportsUtil</code>
+     * to access the reports persistence. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = ReportsImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public ReportsPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("reportIndex", "ReportIndex");
+        dbColumnNames.put("reportLanguageKey", "ReportLanguageKey");
+        dbColumnNames.put("rptFileName", "RptFileName");
+        dbColumnNames.put("tabLanguageKey", "TabLanguageKey");
+        dbColumnNames.put("enabled", "Enabled");
+        dbColumnNames.put("iconPath", "IconPath");
+        dbColumnNames.put("lastUpdatedOn", "LastUpdatedOn");
+        dbColumnNames.put("lastUpdatedBy", "LastUpdatedBy");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(Reports.class);
+        setModelImplClass(ReportsImpl.class);
+        setModelPKClass(long.class);
+        setTable(ReportsTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the reports in the entity cache if it is enabled.
+     *
+     * @param reports the reports
+     */
+    @Override
+    public void cacheResult(Reports reports)
+    {
+        dummyEntityCache.putResult(ReportsImpl.class, reports.getPrimaryKey(), reports);
+    }
+
+
+    /**
+     * Caches the reportses in the entity cache if it is enabled.
+     *
+     * @param reportses the reportses
+     */
+    @Override
+    public void cacheResult(List<Reports> reportses)
+    {
+        for (Reports reports : reportses)
+        {
+            if (dummyEntityCache.getResult(ReportsImpl.class, reports.getPrimaryKey()) == null)
+            {
+                cacheResult(reports);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all reportses.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(ReportsImpl.class);
+        dummyFinderCache.clearCache(ReportsImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the reports.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(Reports reports)
+    {
+        dummyEntityCache.removeResult(ReportsImpl.class, reports);
+    }
+
+
+    @Override
+    public void clearCache(List<Reports> reportses)
+    {
+        for (Reports reports : reportses)
+        {
+            dummyEntityCache.removeResult(ReportsImpl.class, reports);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(ReportsImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(ReportsImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new reports with the primary key. Does not add the reports to the
+     * database.
+     *
+     * @param reportIndex the primary key for the new reports
+     * @return the new reports
+     */
+    @Override
+    public Reports create(long reportIndex)
+    {
+        Reports reports = new ReportsImpl();
+        reports.setNew(true);
+        reports.setPrimaryKey(reportIndex);
+        return reports;
+    }
+
+
+    /**
+     * Removes the reports with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param reportIndex the primary key of the reports
+     * @return the reports that was removed
+     * @throws NoSuchReportsException if a reports with the primary key could not be found
+     */
+    @Override
+    public Reports remove(long reportIndex) throws NoSuchReportsException
+    {
+        return remove((Serializable) reportIndex);
+    }
+
+
+    /**
+     * Removes the reports with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the reports
+     * @return the reports that was removed
+     * @throws NoSuchReportsException if a reports with the primary key could not be found
+     */
+    @Override
+    public Reports remove(Serializable primaryKey) throws NoSuchReportsException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            Reports reports = (Reports) session.get(ReportsImpl.class, primaryKey);
+            if (reports == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchReportsException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(reports);
+        }
+        catch (NoSuchReportsException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected Reports removeImpl(Reports reports)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(reports))
+            {
+                reports = (Reports) session.get(ReportsImpl.class, reports.getPrimaryKeyObj());
+            }
+            if (reports != null)
+            {
+                session.delete(reports);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (reports != null)
+        {
+            clearCache(reports);
+        }
+        return reports;
+    }
+
+
+    @Override
+    public Reports updateImpl(Reports reports)
+    {
+        boolean isNew = reports.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(reports);
+            }
+            else
+            {
+                reports = (Reports) session.merge(reports);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(ReportsImpl.class, reports, false, true);
+        if (isNew)
+        {
+            reports.setNew(false);
+        }
+        reports.resetOriginalValues();
+        return reports;
+    }
+
+
+    /**
+     * Returns the reports with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the reports
+     * @return the reports
+     * @throws NoSuchReportsException if a reports with the primary key could not be found
+     */
+    @Override
+    public Reports findByPrimaryKey(Serializable primaryKey) throws NoSuchReportsException
+    {
+        Reports reports = fetchByPrimaryKey(primaryKey);
+        if (reports == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchReportsException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return reports;
+    }
+
+
+    /**
+     * Returns the reports with the primary key or throws a
+     * <code>NoSuchReportsException</code> if it could not be found.
+     *
+     * @param reportIndex the primary key of the reports
+     * @return the reports
+     * @throws NoSuchReportsException if a reports with the primary key could not be found
+     */
+    @Override
+    public Reports findByPrimaryKey(long reportIndex) throws NoSuchReportsException
+    {
+        return findByPrimaryKey((Serializable) reportIndex);
+    }
+
+
+    /**
+     * Returns the reports with the primary key or returns <code>null</code> if it could
+     * not be found.
+     *
+     * @param reportIndex the primary key of the reports
+     * @return the reports, or <code>null</code> if a reports with the primary key could
+     *         not be found
+     */
+    @Override
+    public Reports fetchByPrimaryKey(long reportIndex)
+    {
+        return fetchByPrimaryKey((Serializable) reportIndex);
+    }
+
+
+    /**
+     * Returns all the reportses.
+     *
+     * @return the reportses
+     */
+    @Override
+    public List<Reports> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the reportses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ReportsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of reportses
+     * @param end the upper bound of the range of reportses (not inclusive)
+     * @return the range of reportses
+     */
+    @Override
+    public List<Reports> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the reportses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ReportsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of reportses
+     * @param end the upper bound of the range of reportses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of reportses
+     */
+    @Override
+    public List<Reports> findAll(int start, int end, OrderByComparator<Reports> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the reportses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ReportsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of reportses
+     * @param end the upper bound of the range of reportses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of reportses
+     */
+    @Override
+    public List<Reports> findAll(int start, int end, OrderByComparator<Reports> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<Reports> list = null;
+        if (useFinderCache)
+        {
+            list = (List<Reports>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_REPORTS);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_REPORTS;
+                sql = sql.concat(ReportsModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<Reports>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the reportses from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (Reports reports : findAll())
+        {
+            remove(reports);
+        }
+    }
+
+
+    /**
+     * Returns the number of reportses.
+     *
+     * @return the number of reportses
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_REPORTS);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "ReportIndex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_REPORTS;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return ReportsModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the reports persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new ReportsModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(ReportsImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = reportsPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = reportsPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = reportsPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_REPORTS = "SELECT reports FROM Reports reports";
+    private static final String _SQL_COUNT_REPORTS = "SELECT COUNT(reports) FROM Reports reports";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "reports.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No Reports exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(ReportsPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"reportIndex", "reportLanguageKey", "rptFileName",
+            "tabLanguageKey", "enabled", "iconPath", "lastUpdatedOn", "lastUpdatedBy"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class ReportsModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            ReportsModelImpl reportsModelImpl = (ReportsModelImpl) baseModel;
+            long columnBitmask = reportsModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(reportsModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= reportsModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(reportsModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return ReportsImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return ReportsTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(ReportsModelImpl reportsModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = reportsModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = reportsModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

@@ -5,18 +5,41 @@ configurations {
 }
 dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
-
-	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.1.0"
-	//
 	compileOnly project(":modules:administrator:administrator-api")
-	compileOnly project(":modules:utils")
+	compileOnly project(":modules:subscriber-management:subscriber-management-service")
+	compileOnly project(":modules:subscriber-management:subscriber-management-api")
+	compileOnly project(":modules:product-catalog:product-catalog-api")
+	compileOnly project(":modules:reports:reports-api")
 	compileOnly 'commons-io:commons-io:2.8.0'
-	//
+	compileOnly 'commons-lang:commons-lang:2.6'
+	compileOnly project(":modules:liferay-extension:keycloak-connect")
 	extraLibs fileTree("./libs") {include "*.jar"}
+	extraLibs fileTree("./src/main/resources/platform/lib/") {
+        include "org.eclipse.datatools.connectivity.oda.consumer_3.4.101.201811012051.jar"
+        include "org.eclipse.datatools.connectivity_1.14.102.201911250848.jar"
+        include "org.osgi.service.prefs_1.1.2.202109301733.jar"
+    }
+	
     configurations.compile.extendsFrom(configurations.extraLibs)
 }
 jar {
     from {
-            configurations.extraLibs.collect { it.isDirectory() ? it : zipTree(it) }
+            configurations.extraLibs.collect { it.isDirectory() ? it : zipTree(it).matching { exclude 'plugin.xml' } }
         }
+    from('src/main/resources') {
+        include 'plugin.xml'
+        into '/'
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    exclude 'META-INF/versions/**'
+}
+sourceSets {
+    main {
+        java {
+            exclude 'src/main/resources/platform/**'
+        }
+        resources {
+            exclude 'platform/**'
+        }
+    }
 }

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<config date="1664637986489" transient="false">
-	<site updateable="true" url="platform:/base/" enabled="true" policy="USER-EXCLUDE">
-		<feature id="org.eclipse.birt.engine.runtime" version="4.10.0.v202210011458" url="features/org.eclipse.birt.engine.runtime_4.10.0.v202210011458/">
-		</feature>
-	</site>
-</config>
