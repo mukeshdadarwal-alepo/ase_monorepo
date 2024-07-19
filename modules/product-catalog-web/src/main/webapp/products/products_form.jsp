@@ -468,8 +468,8 @@
 		else if (mode.equals("edit")) 
 		{ 
 	    	if(request.getParameter("clone") != null) { %>
-				<button type="submit" id="clone-button" class="btn btn-outline-primary" onclick="return clone();">
-                    <i class="fa-solid fa-clone btn-outline-icon"></i> <alepo-core:message key="CLONE" />
+				<button type="submit" id="clone-button" class="btn btn-primary" onclick="return clone();">
+                    <i class="fa-solid fa-clone btn-icon"></i> <alepo-core:message key="CLONE" />
                 </button>
 				<button type="button" id="cancel-button" onclick="location.href='<%=renderURL2.toString()%>'">
                     <i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key="CANCEL" />

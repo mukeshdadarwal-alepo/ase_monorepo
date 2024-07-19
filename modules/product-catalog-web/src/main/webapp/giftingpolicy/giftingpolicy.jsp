@@ -55,7 +55,6 @@
     String pcrfDataBank = ConfUtil.getInstance().getKeyValue("Misc", "PCRFDataBank", "Message.properties");
     
 %>
-
 <alepo-core:div class="card">
 <form id="alepo-giftingpolicy-fm" name="<portlet:namespace/>fm"
 	action="<%=actionURL%>" method="POST">
@@ -180,12 +179,11 @@
 											</c:choose>
 								</alepo-core:div>
 							</alepo-core:div>
-							
 							<alepo-core:div class="col-md-6 pb-2">
 								<alepo-core:div class="row px-0">
 									<alepo-core:div class="col-md-12" dependson="chargeAmount">
 										<alepo-core:div class="row">
-											<alepo-core:span class="chargeAmount">												
+											<alepo-core:span class="chargeAmount">
 												<label><alepo-core:message key="CREDITTRANSFERPOLICY_chargeAmount" dependson="chargeAmount"/></label>
 											</alepo-core:span>
 										</alepo-core:div>
@@ -196,13 +194,13 @@
 											<alepo-core:div class="col-md-6 px-4 pb-2">
 												<alepo-core:select id="chargeAmountType" name="chargeAmountType">
 														<option value="0" > Flat </option>
-														<option value="1" <%if(recordId != 0L && creditTransferPolicy!=null && creditTransferPolicy.getChargeAmountType()==1){%> selected="selected" <%} %>> Percentage </option>						
+														<option value="1" <%if(recordId != 0L && creditTransferPolicy!=null && creditTransferPolicy.getChargeAmountType()==1){%> selected="selected" <%} %>> Percentage </option>
 												</alepo-core:select>
 											</alepo-core:div>
 											<label id="expireValue-error" class="error mt-0" for="expireValue"></label>
 										</alepo-core:div>
 									</alepo-core:div>
-								</alepo-core:div>
+							    </alepo-core:div>
 								<alepo-core:div class="row px-0">	
 									<alepo-core:div class="col-md-12 pb-2" dependson="dataCommission">
 										<alepo-core:div class="row px-1">
@@ -210,23 +208,21 @@
 												<label><alepo-core:message key="CREDITTRANSFERPOLICY_DATACOMMISSION" dependson="dataCommission"/></label>
 											</alepo-core:span>
 										</alepo-core:div>
-										<alepo-core:div class="row">
-											<alepo-core:div class="col-md-4 px-1 pb-2">
-												<alepo-core:input id="expireValueDataComission" type="text" name="dataCommission" class="number dataCommissionPercentage" value="${creditTransferPolicy.dataCommission}"></alepo-core:input>
-											</alepo-core:div>	
-											<alepo-core:div class="col-md-4 px-0 mx-1 pb-2">
-												<alepo-core:select id="dataCommissionType" name="dataCommissionType">
-													<option value="0" > Flat </option>
-													<option value="1" <%if(recordId != 0L &&  creditTransferPolicy!=null && creditTransferPolicy.getDataCommissionType()==1){%> selected="selected" <%} %>> Percentage </option>						
-												</alepo-core:select>
-											</alepo-core:div>
-											<alepo-core:div class="col-md-3 px-0 mx-2 pb-2">
-												<alepo-core:select name="dataCommissionUnit" >
-													<option value="MB" > MB </option>
-												</alepo-core:select>
-											</alepo-core:div>
-											<label id="expireValueDataComission-error" class="error mt-0" for="expireValueDataComission"></label>
-										</alepo-core:div>
+										<alepo-core:div class="row px-2">
+										  <alepo-core:div class="form-group search-field-group input-group">
+                                            <div class="input-group-prepend">
+                                               <select id="dataCommissionType" name="dataCommissionType" class="search-condition-select form-control my-0 ml-0">
+                                                   <option value="0">Flat</option>
+                                                   <option value="1" <%if(recordId != 0L && creditTransferPolicy!=null && creditTransferPolicy.getDataCommissionType()==1){%> selected="selected" <%} %>>Percentage</option>
+                                               </select>
+                                                   <label id="expireValueDataComission-error" class="error mt-0" for="expireValueDataComission"></label>
+                                            </div>
+                                                <alepo-core:input id="expireValueDataComission" type="text" name="dataCommission" class="form-control number dataCommissionPercentage prepend-left prepend-right" value="${creditTransferPolicy.dataCommission}"></alepo-core:input>
+                                                   <div class="input-group-append">
+                                                      <span class="input-group-text input-group-right my-0 mr-4" name="dataCommissionUnit">MB</span>
+                                                   </div>
+                                          </alepo-core:div>
+									    </alepo-core:div >
 									</alepo-core:div >
 								</alepo-core:div>										
 							</alepo-core:div>
