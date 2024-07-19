@@ -171,7 +171,7 @@
 		        <c:choose>
 		            <c:when test="${recordId == 0}">
 		                <alepo-core:div class="row">
-		                    <select multiple="multiple" name="usageAccumulator" size="7" class="required usageAccumulator mulsel-ht"></select>
+		                    <select multiple="multiple" name="usageAccumulator" size="7" class="required usageAccumulator mulsel-ht-70"></select>
 		                </alepo-core:div>
 		            </c:when>
 		            <c:otherwise>
