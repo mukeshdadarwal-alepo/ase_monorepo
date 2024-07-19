@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.pc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -9,22 +6,36 @@ import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
+import org.osgi.service.component.annotations.Component;
 
-// TODO: Auto-generated Javadoc
+
 /**
- * The class AssociateServiceOption extends a generic entity processor class to associate service options with the plan.
+ * Represents a service option that is associated with a generic entity processor. This
+ * class provides functionality to process entities with additional service options based
+ * on configuration parameters.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
+@Component(service = RequestProcessorAbstract.class)
 public class AssoicateServiceOption extends GenericEntityProcessor
 {
 
     /**
-     * Instantiates a new associate service option.
+     * Constructs a new AssoicateServiceOption with the specified configuration parameter.
+     * It initializes the service option based on the provided configuration.
      *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * @param configurationParam The configuration parameter used to set up the service
+     *            option.
+     * @throws AlepoCustomException If there is an error during the initialization
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public AssoicateServiceOption(String configurationParam) throws AlepoCustomException
     {
@@ -32,8 +43,16 @@ public class AssoicateServiceOption extends GenericEntityProcessor
     }
 
 
-    /* Processes the request.
-     * @see com.alepo.delegate.processor.base.GenericEntityProcessor#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /**
+     * Processes a request using the provided DelegateContext. It handles the business
+     * logic associated with the request and returns a DelegateResponse.
+     *
+     * @param ctx The DelegateContext containing the request and other relevant data
+     *            needed for processing.
+     * @return The response resulting from processing the request within the given
+     *         context.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

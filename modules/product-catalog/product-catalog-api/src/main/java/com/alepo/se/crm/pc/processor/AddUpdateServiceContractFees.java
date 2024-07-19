@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.crm.pc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -23,12 +20,21 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
- * @author KailasChougule
+ * Handles the addition and updating of service contract fees in the system.
  *
+ * This class extends RequestProcessorAbstract to provide specific implementations for
+ * adding or updating service contract fees. It encapsulates the business logic required
+ * to process these types of requests and ensure that contract fees are correctly managed.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
+@Component(service = RequestProcessorAbstract.class)
 public class AddUpdateServiceContractFees extends RequestProcessorAbstract
 {
 
@@ -36,7 +42,16 @@ public class AddUpdateServiceContractFees extends RequestProcessorAbstract
 
 
     /**
-     * @throws AlepoCustomException
+     * Constructor for AddUpdateServiceContractFees.
+     *
+     * Initializes a new instance of the AddUpdateServiceContractFees class, setting up
+     * any necessary state or resources needed for the addition or update of service
+     * contract fees. May throw an AlepoCustomException if an error occurs during
+     * initialization.
+     *
+     * @throws AlepoCustomException If initialization fails due to an error.
+     *
+     * @AIGeneratedComment.
      */
     public AddUpdateServiceContractFees() throws AlepoCustomException
     {
@@ -44,10 +59,19 @@ public class AddUpdateServiceContractFees extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest (com.alepo.delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming service contract fee request.
+     *
+     * This method is responsible for processing the request to add or update service
+     * contract fees. It utilizes the delegate context to apply the necessary business
+     * logic and return the result encapsulated in a DelegateResponse object.
+     *
+     * @param ctx The delegate context that contains information and state needed for
+     *            processing.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -71,6 +95,20 @@ public class AddUpdateServiceContractFees extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Adds or updates service option contract fees within the given context.
+     *
+     * This method handles the logic for adding or updating the contract fees associated
+     * with a service option. It takes the service option as input and updates the fees in
+     * the system's context. If the operation fails, an AlepoCustomException is thrown.
+     *
+     * @param ctx The delegate context in which the operation is performed.
+     * @param serviceOption The service option for which contract fees are being added or
+     *            updated.
+     * @throws AlepoCustomException If there is an error during the operation.
+     *
+     * @AIGeneratedComment.
+     */
     private void addUpdateServiceOptionContractFee(DelegateContext ctx, ServiceOptions serviceOption) throws AlepoCustomException
     {
         try

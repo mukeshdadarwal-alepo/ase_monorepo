@@ -1,17 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
-
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -29,36 +15,39 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import org.osgi.service.component.annotations.Component;
 
-/**
- * The implementation of the tax types local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.pc.service.TaxTypesLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see TaxTypesLocalServiceBaseImpl
- */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.pc.model.TaxTypes",
-	service = AopService.class
-)
-public class TaxTypesLocalServiceImpl extends TaxTypesLocalServiceBaseImpl {
 
-    /** The logger. */
+/**
+ * Provides a concrete implementation of local service for managing TaxTypes. This service
+ * allows for creating, retrieving, updating, and deleting tax type records.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
+@Component(property = "model.class.name=com.alepo.se.crm.pc.model.TaxTypes", service = AopService.class)
+public class TaxTypesLocalServiceImpl extends TaxTypesLocalServiceBaseImpl
+{
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.TaxTypesLocalService</code> via injection or a
+     * <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.TaxTypesLocalServiceUtil</code>.
+     */
+
     private static Log logger = LogFactoryUtil.getLog(TaxTypesLocalServiceImpl.class);
 
 
     /**
-     * Adds the tax policy with given tax policy object.
+     * Adds a new TaxTypes object to the database.
      *
-     * @param taxTypes the tax types
-     * @return taxTypes
-     * @throws SystemException the system exception
-     * @throws NoSuchTaxTypesException the no such tax types exception
+     * @param taxTypes The TaxTypes object to add.
+     * @return The TaxTypes object that was added to the database.
+     * @throws SystemException if there is a system-level error during the addition
+     *             operation.
+     *
+     * @AIGeneratedComment.
      */
     public TaxTypes addTaxTypes(TaxTypes taxTypes) throws SystemException
     {
@@ -69,22 +58,35 @@ public class TaxTypesLocalServiceImpl extends TaxTypesLocalServiceBaseImpl {
 
 
     /**
-     * Deletes the tax policy with given tax policy object, if it's not associated with any billing policy.
+     * Deletes the specified TaxTypes object from the database.
      *
-     * @param taxTypes the tax types
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param taxTypes The TaxTypes object to delete.
+     * @return The deleted TaxTypes object.
+     * @throws SystemException if there is a system-level error during the delete
+     *             operation.
+     * @throws AlepoRollBackException if there is a rollback condition met during the
+     *             delete operation.
+     *
+     * @AIGeneratedComment.
      */
     public TaxTypes deleteTaxTypes(TaxTypes taxTypes) throws SystemException, AlepoRollBackException
     {
         logger.info("Checking" + taxTypes + " Tax Types association with billing policy before deletion");
         DependentCheckUtil.getInstance().validateDependencies("taxTypes", taxTypes.getName(), taxTypes);
-       return taxTypesPersistence.remove(taxTypes);
+        return taxTypesPersistence.remove(taxTypes);
     }
 
 
-    /* Returns the tax types.
-     * @see com.alepo.product.ase.service.TaxTypesLocalService#getTaxTypes(java.lang.String)
+    /**
+     * Retrieves a TaxTypes object based on the given name.
+     *
+     * @param name The name of the tax type to retrieve.
+     * @return The TaxTypes object associated with the specified name, or null if not
+     *         found.
+     * @throws SystemException if there is an issue with the underlying system or database
+     *             access.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public TaxTypes getTaxTypes(String name) throws SystemException

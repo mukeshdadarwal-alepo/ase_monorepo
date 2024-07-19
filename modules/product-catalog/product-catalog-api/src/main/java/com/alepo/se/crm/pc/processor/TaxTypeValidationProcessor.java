@@ -9,87 +9,129 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.dao.orm.ORMException;
+import com.liferay.portal.kernel.model.Region;
+import com.liferay.portal.kernel.service.RegionServiceUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
-public class TaxTypeValidationProcessor extends RequestProcessor
+
+/**
+ * The TaxTypeValidationProcessor class is responsible for validating tax types in
+ * processing requests.
+ *
+ * It extends RequestProcessorAbstract to inherit the request processing framework and
+ * adds tax type specific validation.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
+@Component(service = RequestProcessorAbstract.class)
+public class TaxTypeValidationProcessor extends RequestProcessorAbstract
 {
 
-  /** The OPERATION_NAME_LIST constant */
-  private static List<String> OPERATION_NAME_LIST = Arrays.asList(PipelineOperationsConstants.ADDTAXTYPES, PipelineOperationsConstants.UPDATETAXTYPES);
+    private static List<String> OPERATION_NAME_LIST = Arrays.asList(PipelineOperationsConstants.ADDTAXTYPES,
+            PipelineOperationsConstants.UPDATETAXTYPES);
 
-  public TaxTypeValidationProcessor() throws AlepoCustomException
-  {
-    super(null, false);
-  }
 
-  @Override
-  protected DelegateResponse processRequest(DelegateContext ctx)
-  {
-    DelegateResponse response = getNewResponseObject();
+    /**
+     * Constructs a new TaxTypeValidationProcessor instance. Initialization involves
+     * setting up necessary states or configurations.
+     *
+     * @throws AlepoCustomException If an error occurs during initialization.
+     *
+     * @AIGeneratedComment.
+     */
+    public TaxTypeValidationProcessor() throws AlepoCustomException
+    {
+        super(null, false);
+    }
+
+
+    /**
+     * Processes a request using the given delegate context and returns the response. This
+     * method encapsulates the core logic for request processing in the
+     * TaxTypeValidationProcessor.
+     *
+     * @param ctx The delegate context containing the request information.
+     * @return The processed delegate response.
+     *
+     * @AIGeneratedComment.
+     */
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
         response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         try
         {
-          if (OPERATION_NAME_LIST.contains(operation))
+            if (OPERATION_NAME_LIST.contains(operation))
             {
-              validateTaxTypesObject(ctx, response);
+                validateTaxTypesObject(ctx, response);
             }
         }
         catch (AlepoCustomException ex)
         {
-          response.setStatusKey(operation, ex.getMessage());
-          logger_.error("Error while Validating TaxType Object ", ex);
-        }        
-    return response;
-  }
-
-  /**
-   * Method to validate taxTypes object and description of tax1, tax2, tax3.
-   *
-   * @param ctx      the DelegateContext
-   * @param response the DelegateResponse
-   * @throws AlepoCustomException   the AlepoCustomException
-   */
-  private void validateTaxTypesObject(DelegateContext ctx, DelegateResponse response) throws AlepoCustomException
-  {
-    try
-    {
-      Object entityObj = UIHelper.getObjectByType(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(TaxTypes.class));
-      TaxTypes taxTypes = (TaxTypes) entityObj;
-      if (taxTypes != null)
-      {
-			String desc1 = taxTypes.getTaxOneDesc();
-			String desc2 = taxTypes.getTaxTwoDesc();
-			String desc3 = taxTypes.getTaxThreeDesc();
-
-			boolean result1 = areNonEmptyStringsEquals(desc1, desc2);
-			boolean result2 = areNonEmptyStringsEquals(desc2, desc3);
-			boolean result3 = areNonEmptyStringsEquals(desc1, desc3);
-
-			if (result1 || result2 || result3)
-			{
-				response.setStatusKey(operation, ProductCatalogErrorKeys.KEY_TAX_DESCRIPTION_NOT_UNIQUE);
-			}
-      }
+            response.setStatusKey(operation, ex.getMessage());
+            logger_.error("Error while Validating TaxType Object ", ex);
+        }
+        return response;
     }
-    
-        catch (IllegalArgumentException illArg)
+
+
+    /**
+     * Validates the tax types within the given delegate context and updates the response
+     * accordingly. Throws an exception if validation fails.
+     *
+     * @param ctx The delegate context containing tax type information.
+     * @param response The delegate response to be updated with validation results.
+     * @throws AlepoCustomException If validation fails or an error occurs.
+     *
+     * @AIGeneratedComment.
+     */
+    private void validateTaxTypesObject(DelegateContext ctx, DelegateResponse response) throws AlepoCustomException
+    {
+        try
         {
-            logger_.error(illArg);
-            throw new AlepoCustomException(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_CONFIG_PARAM_MISSING, illArg, illArg.getMessage());
+            Object entityObj = UIHelper.getObjectByType(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(TaxTypes.class));
+            TaxTypes taxTypes = (TaxTypes) entityObj;
+            if (taxTypes != null)
+            {
+                String desc1 = taxTypes.getTaxOneDesc();
+                String desc2 = taxTypes.getTaxTwoDesc();
+                String desc3 = taxTypes.getTaxThreeDesc();
+                boolean result1 = areNonEmptyStringsEquals(desc1, desc2);
+                boolean result2 = areNonEmptyStringsEquals(desc2, desc3);
+                boolean result3 = areNonEmptyStringsEquals(desc1, desc3);
+                if (result1 || result2 || result3)
+                {
+                    response.setStatusKey(operation, ProductCatalogErrorKeys.KEY_TAX_DESCRIPTION_NOT_UNIQUE);
+                }
+                // Added below condition if state is not set with default value.
+                if (!ctx.containsKey("state"))
+                {
+                    String state = "Agrigento";
+                    List<Region> regions = RegionServiceUtil.getRegions(true);
+                    for (Region region : regions)
+                    {
+                        if (region.getName().equalsIgnoreCase(state))
+                        {
+                            logger_.info("regionId:" + region.getRegionId());
+                            ctx.setValue("state", region.getRegionId());
+                            break;
+                        }
+                    }
+                }
+            }
         }
-        catch (IllegalAccessException illAcc)
-        {
-            logger_.error(illAcc);
-            throw new AlepoCustomException(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_CONFIG_PARAM_MISSING, illAcc, illAcc.getMessage());
-        }
-        
         catch (ClassNotFoundException noClass)
         {
             logger_.error(noClass);
@@ -100,7 +142,7 @@ public class TaxTypeValidationProcessor extends RequestProcessor
             logger_.error(oException);
             throw new AlepoCustomException(ctx.getOperationCode(), oException.getErrorKey(), oException, oException.getMessage());
         }
-        catch (InvocationTargetException invoTarget)
+        catch (RuntimeException invoTarget)
         {
             if (invoTarget.getCause() instanceof AlepoRollBackException)
             {
@@ -113,32 +155,30 @@ public class TaxTypeValidationProcessor extends RequestProcessor
                         invoTarget.getCause().getCause().getMessage());
             }
             logger_.error(invoTarget);
-            throw new AlepoCustomException(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_INVALID_PARAMETER_VALUE, invoTarget, invoTarget.getMessage());
+            throw new AlepoCustomException(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_INVALID_PARAMETER_VALUE, invoTarget,
+                    invoTarget.getMessage());
         }
-        catch (Exception e)
-        {
-            logger_.error(e);
-            throw new AlepoCustomException(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_UNKNOWN_ERROR, e);
-        }
-  }
+    }
 
-  /**
-   * Method to check if non empty strings are equal.
-   *
-   * @param input1 the input1 string.
-   * @param input2 the input2 string.
-   * @return true if both strings are not empty and equal.
-   */
+
+    /**
+     * Compares two strings for equality, ensuring neither is null or empty.
+     *
+     * @param _input1 The first string to compare.
+     * @param _input2 The second string to compare.
+     * @return True if both strings are non-empty and equal, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean areNonEmptyStringsEquals(String _input1, String _input2)
     {
-		String input1 = _input1;
-		String input2 = _input2;
-    if (StringUtils.isBlank(input1) && StringUtils.isBlank(input2))
-    {
-      return false;
+        String input1 = _input1;
+        String input2 = _input2;
+        if (StringUtils.isBlank(input1) && StringUtils.isBlank(input2))
+        {
+            return false;
+        }
+        input1 = input1 == null ? "" : input1;
+        return input1.equals(input2);
     }
-    /* To avoid potential null pointer exception */
-    input1 = input1 == null ? "" : input1; 
-    return input1.equals(input2);    
-  }
 }

@@ -1,17 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
-
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.crm.pc.exception.NoSuchPlanServiceOptionsException;
@@ -36,33 +22,41 @@ import java.util.stream.Collectors;
 import org.apache.commons.collections.CollectionUtils;
 import org.osgi.service.component.annotations.Component;
 
+
 /**
- * The implementation of the contract local service.
+ * The ContractLocalServiceImpl class provides the concrete implementation of the local
+ * service for managing contracts.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.pc.service.ContractLocalService</code> interface.
+ * This class implements the business logic for contract retrieval and management, and
+ * extends ContractLocalServiceBaseImpl to inherit base service functionalities.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see ContractLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.pc.model.Contract",
-	service = AopService.class
-)
-public class ContractLocalServiceImpl extends ContractLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.crm.pc.model.Contract", service = AopService.class)
+public class ContractLocalServiceImpl extends ContractLocalServiceBaseImpl
+{
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.ContractLocalService</code> via injection or a
+     * <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.ContractLocalServiceUtil</code>.
+     */
 
     private static final Log logger = LogFactoryUtil.getLog(ContractLocalServiceImpl.class);
 
+
     /**
-     * Returns the contract object based on contract name.
-     * 
-     * @param name
-     * @return
-     * @throws SystemException
+     * Finds a single contract by its name.
+     *
+     * @param name The name of the contract to find.
+     * @return The Contract object with the specified name, or null if no match is found.
+     * @throws SystemException if there is an error during the search operation.
+     *
+     * @AIGeneratedComment.
      */
     public Contract findByName(String name) throws SystemException
     {
@@ -71,12 +65,15 @@ public class ContractLocalServiceImpl extends ContractLocalServiceBaseImpl {
 
 
     /**
-     * This method return the contract list which is associated with service option. But
-     * Service option must be associated with any plan otherwise this method return null.
-     * 
-     * @param serviceOptionIndex
-     * @return list
-     * @throws SystemException
+     * Retrieves a list of contracts associated with a specific service option plan index.
+     *
+     * @param serviceOptionIndex The index of the service option plan used to filter
+     *            contracts.
+     * @return A list of Contract objects associated with the given service option plan
+     *         index.
+     * @throws SystemException if there is an error accessing the data source.
+     *
+     * @AIGeneratedComment.
      */
     public List<Contract> getContractsByServiceOptionPlan(long serviceOptionIndex) throws SystemException
     {
@@ -110,6 +107,15 @@ public class ContractLocalServiceImpl extends ContractLocalServiceBaseImpl {
     }
 
 
+    /**
+     * Retrieves a list of contracts that match the given name.
+     *
+     * @param name The name of the contracts to retrieve.
+     * @return A list of Contract objects that have the specified name.
+     * @throws SystemException if there is an error accessing the data source.
+     *
+     * @AIGeneratedComment.
+     */
     public List<Contract> getContractsByName(String name) throws SystemException
     {
         List<Contract> contractList = null;

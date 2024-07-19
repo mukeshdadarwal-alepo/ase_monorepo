@@ -1,17 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
-
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.crm.pc.model.FreezeAccountPolicy;
@@ -26,33 +12,43 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
 /**
- * The implementation of the freeze account policy local service.
+ * Provides the local service implementation for managing freeze account policies.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.pc.service.FreezeAccountPolicyLocalService</code> interface.
+ * This class implements the business logic to handle freeze account policy operations,
+ * such as retrieval and management of policies that determine when an account should be
+ * frozen. It extends the base service implementation to utilize common functionality.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see FreezeAccountPolicyLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.pc.model.FreezeAccountPolicy",
-	service = AopService.class
-)
-public class FreezeAccountPolicyLocalServiceImpl
-	extends FreezeAccountPolicyLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.crm.pc.model.FreezeAccountPolicy", service = AopService.class)
+public class FreezeAccountPolicyLocalServiceImpl extends FreezeAccountPolicyLocalServiceBaseImpl
+{
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.FreezeAccountPolicyLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.FreezeAccountPolicyLocalServiceUtil</code>.
+     */
+
     protected static final Log logger = LogFactoryUtil.getLog(FreezeAccountPolicyLocalServiceImpl.class);
 
+
     /**
-     * This method is used to fetch Freeze Account policy.
-     * 
-     * @param active
-     * @return
-     * @throws SystemException
+     * Fetches the freeze account policy.
+     *
+     * This method retrieves the current freeze account policy from the database. If
+     * multiple policies exist, it should define the logic to determine which policy is
+     * applicable, typically the most recently added or updated.
+     *
+     * @return The FreezeAccountPolicy object, or null if no policy is found.
+     *
+     * @AIGeneratedComment.
      */
     public FreezeAccountPolicy getFreezeAccountPolicy()
     {
@@ -73,15 +69,18 @@ public class FreezeAccountPolicyLocalServiceImpl
         }
         return freezeAccountPolicy;
     }
-    
+
+
     /**
-     * This method is used to fetch all Active Freeze Policies.
-     * 
-     * @param active
-     * @return
-     * @throws SystemException
+     * Retrieves a list of all active freeze account policies.
+     *
+     * This method queries the database to find all FreezeAccountPolicy instances that are
+     * currently active and returns them in a list.
+     *
+     * @return A list of FreezeAccountPolicy objects representing the active policies.
+     *
+     * @AIGeneratedComment.
      */
-    
     public List<FreezeAccountPolicy> getActiveFreezePolicies()
     {
         List<FreezeAccountPolicy> activeFreezePolicies = null;

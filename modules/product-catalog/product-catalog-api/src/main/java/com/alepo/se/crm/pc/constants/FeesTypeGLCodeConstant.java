@@ -1,11 +1,16 @@
-/**
- * 
- */
 package com.alepo.se.crm.pc.constants;
 
 /**
- * @author KailasChougule
+ * The FeesTypeGLCodeConstant class serves as a repository for constants related to GL
+ * codes for fee types.
  *
+ * This class is a utility class containing static members only, which represent the GL
+ * code constants used throughout the application to map fee types to their corresponding
+ * General Ledger (GL) codes.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class FeesTypeGLCodeConstant
 {

@@ -1,17 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
-
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.crm.pc.exception.NoSuchCreditTransferPolicyException;
@@ -30,35 +16,41 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
-/**
- * The implementation of the credit transfer policy local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.pc.service.CreditTransferPolicyLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see CreditTransferPolicyLocalServiceBaseImpl
- */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.pc.model.CreditTransferPolicy",
-	service = AopService.class
-)
-public class CreditTransferPolicyLocalServiceImpl
-	extends CreditTransferPolicyLocalServiceBaseImpl {
 
-    /** The Constant LOGGER. */
+/**
+ * Implements the local service layer for managing credit transfer policies. This class
+ * provides the business logic for creating, retrieving, updating, and deleting credit
+ * transfer policies.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
+@Component(property = "model.class.name=com.alepo.se.crm.pc.model.CreditTransferPolicy", service = AopService.class)
+public class CreditTransferPolicyLocalServiceImpl extends CreditTransferPolicyLocalServiceBaseImpl
+{
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.CreditTransferPolicyLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.CreditTransferPolicyLocalServiceUtil</code>.
+     */
+
     private static Log logger_ = LogFactoryUtil.getLog(CreditTransferPolicyLocalServiceImpl.class);
 
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Updates an existing credit transfer policy with new information. This method is
+     * crucial for maintaining the relevance and accuracy of credit transfer rules as
+     * business requirements change.
      * 
-     * @see com.alepo.product.ase.service.base.CreditTransferPolicyLocalServiceBaseImpl#
-     * updateCreditTransferPolicy(com.alepo.product.ase.model.CreditTransferPolicy)
+     * @param creditTransferPolicy The credit transfer policy with updated information.
+     * @return The updated CreditTransferPolicy object.
+     * @throws SystemException if there is an error during the update process.
+     *
+     * @AIGeneratedComment.
      */
     public CreditTransferPolicy updateCreditTransferPolicy(CreditTransferPolicy creditTransferPolicy) throws SystemException
     {
@@ -83,11 +75,16 @@ public class CreditTransferPolicyLocalServiceImpl
     }
 
 
-    /*
-     * (non-Javadoc)
+    /**
+     * Deletes the specified credit transfer policy from the system. This method is used
+     * to remove a policy that is no longer applicable or needed.
      * 
-     * @see com.alepo.product.ase.service.base.CreditTransferPolicyLocalServiceBaseImpl#
-     * deleteCreditTransferPolicy(com.alepo.product.ase.model.CreditTransferPolicy)
+     * @param creditTransferPolicy The credit transfer policy to be deleted.
+     * @return The deleted CreditTransferPolicy object.
+     * @throws SystemException if there is a system-level error during the deletion
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public CreditTransferPolicy deleteCreditTransferPolicy(CreditTransferPolicy creditTransferPolicy) throws SystemException
     {
@@ -108,6 +105,17 @@ public class CreditTransferPolicyLocalServiceImpl
     }
 
 
+    /**
+     * Retrieves a list of all credit transfer policies. This method is used to obtain all
+     * policies that govern the credit transfer process within the system.
+     * 
+     * @return A list of CreditTransferPolicy objects representing all the credit transfer
+     *         policies available.
+     * @throws SystemException if there is an error retrieving the policies from the
+     *             system.
+     *
+     * @AIGeneratedComment.
+     */
     public List<CreditTransferPolicy> getCreditTransferPolicy() throws SystemException
     {
         return this.creditTransferPolicyPersistence.findAll();
@@ -115,14 +123,17 @@ public class CreditTransferPolicyLocalServiceImpl
 
 
     /**
-     * Retrieves the credit transfer policy based on the source and destination plan. This
-     * method iterates through various combinations of gifter and giftee plans to find an
-     * active policy.
+     * Retrieves the credit transfer policy for a gift transaction based on the source and
+     * destination plan indices. This method is used to fetch the specific policy that
+     * governs the credit transfer between two distinct plans.
+     * 
+     * @param srcPlanIndex The index of the source plan in the transaction.
+     * @param destPlanIndex The index of the destination plan in the transaction.
+     * @return The CreditTransferPolicy applicable for the transaction between the
+     *         specified plans.
+     * @throws SystemException if there is a system-level error while fetching the policy.
      *
-     * @param srcPlanIndex Plan index of the gifter.
-     * @param destPlanIndex Plan index of the giftee.
-     * @return The credit transfer policy if found; otherwise, null.
-     * @throws SystemException If an error occurs during the process.
+     * @AIGeneratedComment.
      */
     public CreditTransferPolicy getGiftPolicyForTransaction(String srcPlanIndex, String destPlanIndex) throws SystemException
     {
@@ -157,12 +168,15 @@ public class CreditTransferPolicyLocalServiceImpl
 
 
     /**
-     * Checks if a credit transfer policy is currently active based on its start and end
-     * dates.
+     * Checks if the provided credit transfer policy is currently active. This method is
+     * essential for validating whether credit transfers can be performed under the
+     * specified policy.
+     * 
+     * @param creditTransferPolicy The credit transfer policy to be checked for activity.
+     * @return True if the policy is active, false otherwise.
+     * @throws SystemException if there is a system-level error during the check.
      *
-     * @param creditTransferPolicy The credit transfer policy to be checked.
-     * @return true if the policy is currently active, false otherwise.
-     * @throws SystemException if there's an error in the system.
+     * @AIGeneratedComment.
      */
     public boolean isActiveCreditTransfer(CreditTransferPolicy creditTransferPolicy) throws SystemException
     {
@@ -179,13 +193,17 @@ public class CreditTransferPolicyLocalServiceImpl
 
 
     /**
-     * Retrieves a CreditTransferPolicy based on gifter and giftee plans.
+     * Retrieves the credit transfer policy based on the plans of the gifter and giftee.
+     * This method is used to determine the applicable policy for a gift transaction
+     * between two users with specific plans.
+     * 
+     * @param gifterPlan The plan of the user who is gifting credits.
+     * @param gifteePlan The plan of the user who is receiving the gift.
+     * @return The CreditTransferPolicy that applies to the given gifter and giftee plans.
+     * @throws SystemException if there is a system-level error while retrieving the
+     *             policy.
      *
-     * @param gifterPlan The plan of the gifter.
-     * @param gifteePlan The plan of the giftee.
-     * @return The CreditTransferPolicy, or null if not found.
-     * @throws NoSuchCreditTransferPolicyException If the policy is not found.
-     * @throws SystemException If a system error occurs.
+     * @AIGeneratedComment.
      */
     public CreditTransferPolicy getGiftPolicyByGifterAndGifteePlan(String gifterPlan, String gifteePlan) throws SystemException
     {

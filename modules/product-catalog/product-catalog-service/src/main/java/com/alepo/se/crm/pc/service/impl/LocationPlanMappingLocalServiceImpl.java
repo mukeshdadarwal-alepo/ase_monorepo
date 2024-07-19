@@ -1,17 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
-
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.crm.pc.model.LocationPlanMapping;
@@ -27,32 +13,38 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
+
 /**
- * The implementation of the location plan mapping local service.
+ * Provides local service implementation for managing location and plan mappings. This
+ * service handles the creation, retrieval, and deletion of mappings between locations and
+ * plans within the system.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.pc.service.LocationPlanMappingLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see LocationPlanMappingLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.pc.model.LocationPlanMapping",
-	service = AopService.class
-)
-public class LocationPlanMappingLocalServiceImpl
-	extends LocationPlanMappingLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.crm.pc.model.LocationPlanMapping", service = AopService.class)
+public class LocationPlanMappingLocalServiceImpl extends LocationPlanMappingLocalServiceBaseImpl
+{
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.LocationPlanMappingLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.LocationPlanMappingLocalServiceUtil</code>.
+     */
 
     /**
-     * Creates the plan location mapping. Adds multiple entry for same plan index for various location. 
+     * Creates mappings between a plan and multiple locations. The locations parameter
+     * contains location indexes separated by commas.
      *
-     * @param planIndex the plan index
-     * @param locations the locations
-     * @throws SystemException the system exception
+     * @param planIndex The index of the plan for which mappings are to be created.
+     * @param locations A comma-separated string of location indexes to be mapped to the
+     *            plan.
+     * @throws SystemException if there is an error while creating the mappings.
+     *
+     * @AIGeneratedComment.
      */
     public void createPlanLocationMapping(long planIndex, String locations) throws SystemException
     {
@@ -76,11 +68,15 @@ public class LocationPlanMappingLocalServiceImpl
 
 
     /**
-     * Creates the mapping.
+     * Creates a mapping between a location and a plan using their respective indexes.
+     * This is a private utility method used internally within the service.
      *
-     * @param locationIndex the location index
-     * @param planIndex the plan index
-     * @throws SystemException the system exception
+     * @param locationIndex The index of the location to be mapped.
+     * @param planIndex The index of the plan to which the location will be mapped.
+     * @throws SystemException if there is an error creating the mapping in the data
+     *             store.
+     *
+     * @AIGeneratedComment.
      */
     private void createMapping(String locationIndex, long planIndex) throws SystemException
     {
@@ -93,10 +89,12 @@ public class LocationPlanMappingLocalServiceImpl
 
 
     /**
-     * Deletes all the plan location mapping.
+     * Removes all mappings between locations and a specific plan indexed by planIndex.
      *
-     * @param planIndex the plan index
-     * @throws SystemException the system exception
+     * @param planIndex The index of the plan for which mappings should be removed.
+     * @throws SystemException if there is an error while removing the mappings.
+     *
+     * @AIGeneratedComment.
      */
     public void removePlanLocationMapping(long planIndex) throws SystemException
     {
@@ -112,11 +110,14 @@ public class LocationPlanMappingLocalServiceImpl
 
 
     /**
-     * Returns the list of location plan mapping.
+     * Fetches a list of LocationPlanMapping objects for a specific plan index. Each
+     * object represents a mapping between a plan and a location.
      *
-     * @param planIndex the plan index
-     * @return the plan location list
-     * @throws SystemException the system exception
+     * @param planIndex The plan index used to retrieve the mappings.
+     * @return A list of LocationPlanMapping objects.
+     * @throws SystemException if there is an error during the data retrieval process.
+     *
+     * @AIGeneratedComment.
      */
     public List<LocationPlanMapping> getPlanLocationList(long planIndex) throws SystemException
     {
@@ -124,8 +125,14 @@ public class LocationPlanMappingLocalServiceImpl
     }
 
 
-    /* Returns the location.
-     * @see com.alepo.product.ase.service.LocationPlanMappingLocalService#getLocations(long)
+    /**
+     * Retrieves a list of location identifiers associated with a given plan index.
+     *
+     * @param planIndex The index of the plan for which to retrieve location identifiers.
+     * @return A list of location identifiers.
+     * @throws SystemException if there is an error accessing the data.
+     *
+     * @AIGeneratedComment.
      */
     public List<Long> getLocations(long planIndex) throws SystemException
     {

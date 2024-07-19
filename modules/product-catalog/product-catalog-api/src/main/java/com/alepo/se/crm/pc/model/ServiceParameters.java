@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.annotation.ImplementationClassName;
@@ -20,8 +17,11 @@ import com.liferay.portal.kernel.util.Accessor;
 
 import org.osgi.annotation.versioning.ProviderType;
 
+
 /**
- * The extended model interface for the ServiceParameters service. Represents a row in the &quot;ServiceParameters&quot; database table, with each column mapped to a property of this class.
+ * The extended model interface for the ServiceParameters service. Represents a row in the
+ * &quot;ServiceParameters&quot; database table, with each column mapped to a property of
+ * this class.
  *
  * @author Brian Wing Shun Chan
  * @see ServiceParametersModel
@@ -29,39 +29,49 @@ import org.osgi.annotation.versioning.ProviderType;
  */
 @ImplementationClassName("com.alepo.se.crm.pc.model.impl.ServiceParametersImpl")
 @ProviderType
-public interface ServiceParameters
-	extends PersistedModel, ServiceParametersModel {
+public interface ServiceParameters extends PersistedModel, ServiceParametersModel
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this interface directly. Add methods to <code>com.alepo.se.crm.pc.model.impl.ServiceParametersImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface.
-	 */
-	public static final Accessor<ServiceParameters, Long>
-		SERVICE_PARAMETER_INDEX_ACCESSOR =
-			new Accessor<ServiceParameters, Long>() {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this interface directly. Add methods to
+     * <code>com.alepo.se.crm.pc.model.impl.ServiceParametersImpl</code> and rerun
+     * ServiceBuilder to automatically copy the method declarations to this interface.
+     */
+    public static final Accessor<ServiceParameters, Long> SERVICE_PARAMETER_INDEX_ACCESSOR = new Accessor<ServiceParameters, Long>()
+    {
 
-				@Override
-				public Long get(ServiceParameters serviceParameters) {
-					return serviceParameters.getServiceParameterIndex();
-				}
+        @Override
+        public Long get(ServiceParameters serviceParameters)
+        {
+            return serviceParameters.getServiceParameterIndex();
+        }
 
-				@Override
-				public Class<Long> getAttributeClass() {
-					return Long.class;
-				}
 
-				@Override
-				public Class<ServiceParameters> getTypeClass() {
-					return ServiceParameters.class;
-				}
+        @Override
+        public Class<Long> getAttributeClass()
+        {
+            return Long.class;
+        }
 
-			};
 
-	public String getDefaultValue();
+        @Override
+        public Class<ServiceParameters> getTypeClass()
+        {
+            return ServiceParameters.class;
+        }
+    };
 
-	public void setDefaultValue(String value_);
 
-	public boolean isIdentifierForAddon();
+    public String getDefaultValue();
 
+
+    public void setDefaultValue(String value_);
+
+
+    public boolean isIdentifierForAddon();
+
+
+    public boolean isIdentifierForAddon(int serviceOptionIndex);
 }

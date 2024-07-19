@@ -16,56 +16,113 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
-public class CloneServiceOptionProcessor extends RequestProcessorAbstract {
+import org.osgi.service.component.annotations.Component;
 
-	public CloneServiceOptionProcessor() throws AlepoCustomException {
-		super(null, false);
-	}
 
-	@Override
-	protected DelegateResponse processRequest(DelegateContext ctx) {
-		DelegateResponse response = getNewResponseObject();
-		response.setStatusKey(operation, ProductCatalogErrorKeys.KEY_SUCCESS);
-		long oldServiceOptionIndex = Long.parseLong(ctx.getStringValue("serviceOptionIndex"));
-		String newServiceOptionName = ctx.getStringValue("serviceOptionName");
-		try {
-			checkForDublicateServiceOptionName(newServiceOptionName);
-			ServiceOptions clonedServiceOption = ServiceOptionsLocalServiceUtil.cloneServiceOption(newServiceOptionName,
-					oldServiceOptionIndex);
-			response.setValue("entity", clonedServiceOption);
-			ServiceAllowanceLocalServiceUtil.cloneServiceAllowance(oldServiceOptionIndex,
-					clonedServiceOption.getServiceOptionIndex());
-			ServiceOptionsFeesLocalServiceUtil.cloneServiceOptionFees(oldServiceOptionIndex,
-					clonedServiceOption.getServiceOptionIndex());
-			ServiceOptionContractFeesLocalServiceUtil.cloneServiceOptionContractFees(oldServiceOptionIndex,
-					clonedServiceOption.getServiceOptionIndex());
-			PlanServiceOptionsLocalServiceUtil.clonePlanServiceOption(oldServiceOptionIndex,
-					clonedServiceOption.getServiceOptionIndex());
-		} catch (PortalException e) {
-			logger_.error(e);
-			response.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_FAIL_TO_CLONE_SERVICE_OPTION,
-					e.getMessage());
-		} catch (SystemException e) {
-			logger_.error(e);
-			response.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_FAIL_TO_CLONE_SERVICE_OPTION,
-					e.getMessage());
-		} catch (AlepoCustomException e) {
-			response.setStatus(e);
-		} catch (AlepoRollBackException e) {
-			response.setStatus(e);
-		}
-		return response;
-	}
+/**
+ * The CloneServiceOptionProcessor class is responsible for processing service option
+ * cloning requests.
+ *
+ * This class extends RequestProcessorAbstract and is designed to handle the specific
+ * logic required to clone service options within the system, ensuring that all necessary
+ * checks and operations are performed.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
+@Component(service = RequestProcessorAbstract.class)
+public class CloneServiceOptionProcessor extends RequestProcessorAbstract
+{
 
-	protected void checkForDublicateServiceOptionName(String newServiceOptionName)
-			throws SystemException, AlepoCustomException {
-		try {
-			ServiceOptions oldServiceOption = ServiceOptionsLocalServiceUtil.getServiceOptions(newServiceOptionName);
-			if (oldServiceOption != null) {
-				throw new AlepoCustomException(operation, ProductCatalogErrorKeys.KEY_SERVICE_OPTION_ALREADY_EXIST);
-			}
-		} catch (NoSuchServiceOptionsException e) {
-			logger_.info("valid service Option Name");
-		}
-	}
+    /**
+     * Constructor for CloneServiceOptionProcessor. Initializes the processor and throws
+     * an AlepoCustomException if initialization fails.
+     *
+     * @throws AlepoCustomException If an error occurs during initialization.
+     *
+     * @AIGeneratedComment.
+     */
+    public CloneServiceOptionProcessor() throws AlepoCustomException
+    {
+        super(null, false);
+    }
+
+
+    /**
+     * Processes the incoming request encapsulated in the DelegateContext. This method
+     * handles the specific business logic associated with the request and returns an
+     * appropriate response.
+     *
+     * @param ctx The context of the delegate request containing necessary data.
+     * @return The response after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        response.setStatusKey(operation, ProductCatalogErrorKeys.KEY_SUCCESS);
+        long oldServiceOptionIndex = Long.parseLong(ctx.getStringValue("serviceOptionIndex"));
+        String newServiceOptionName = ctx.getStringValue("serviceOptionName");
+        try
+        {
+            checkForDublicateServiceOptionName(newServiceOptionName);
+            ServiceOptions clonedServiceOption = ServiceOptionsLocalServiceUtil.cloneServiceOption(newServiceOptionName, oldServiceOptionIndex);
+            response.setValue("entity", clonedServiceOption);
+            ServiceAllowanceLocalServiceUtil.cloneServiceAllowance(oldServiceOptionIndex, clonedServiceOption.getServiceOptionIndex());
+            ServiceOptionsFeesLocalServiceUtil.cloneServiceOptionFees(oldServiceOptionIndex, clonedServiceOption.getServiceOptionIndex());
+            ServiceOptionContractFeesLocalServiceUtil.cloneServiceOptionContractFees(oldServiceOptionIndex,
+                    clonedServiceOption.getServiceOptionIndex());
+            PlanServiceOptionsLocalServiceUtil.clonePlanServiceOption(oldServiceOptionIndex, clonedServiceOption.getServiceOptionIndex());
+        }
+        catch (PortalException e)
+        {
+            logger_.error(e);
+            response.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_FAIL_TO_CLONE_SERVICE_OPTION, e.getMessage());
+        }
+        catch (SystemException e)
+        {
+            logger_.error(e);
+            response.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_FAIL_TO_CLONE_SERVICE_OPTION, e.getMessage());
+        }
+        catch (AlepoCustomException e)
+        {
+            response.setStatus(e);
+        }
+        catch (AlepoRollBackException e)
+        {
+            response.setStatus(e);
+        }
+        return response;
+    }
+
+
+    /**
+     * Checks for the existence of a service option name in the system to prevent
+     * duplicates. If a duplicate is found, it throws an AlepoCustomException.
+     *
+     * @param newServiceOptionName The name of the new service option to check for
+     *            duplicates.
+     * @throws SystemException If there is a system-level error during the check.
+     * @throws AlepoCustomException If a duplicate service option name is found.
+     *
+     * @AIGeneratedComment.
+     */
+    protected void checkForDublicateServiceOptionName(String newServiceOptionName) throws SystemException, AlepoCustomException
+    {
+        try
+        {
+            ServiceOptions oldServiceOption = ServiceOptionsLocalServiceUtil.getServiceOptions(newServiceOptionName);
+            if (oldServiceOption != null)
+            {
+                throw new AlepoCustomException(operation, ProductCatalogErrorKeys.KEY_SERVICE_OPTION_ALREADY_EXIST);
+            }
+        }
+        catch (NoSuchServiceOptionsException e)
+        {
+            logger_.info("valid service Option Name");
+        }
+    }
 }

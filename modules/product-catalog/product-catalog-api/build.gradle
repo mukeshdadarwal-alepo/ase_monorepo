@@ -6,7 +6,7 @@ plugins {
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
-        property "sonar.exclusions", ["src/main/java/com/alepo/se/*/exception/**", "src/main/java/com/alepo/se/*/model/**", "src/main/java/com/alepo/se/*/service/**"]
+        property "sonar.exclusions", ["src/main/java/com/alepo/se/crm/*/exception/**", "src/main/java/com/alepo/crm/se/*/model/**", "src/main/java/com/alepo/se/crm/*/service/**"]
     }
 }
 pmd {
@@ -36,8 +36,8 @@ tasks.withType(Checkstyle) {
 }
 dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
-	compileOnly project(":modules:administrator:administrator-api")
 	compileOnly project(":modules:utils")
+	compileOnly project(":modules:administrator:administrator-api")
 	compileOnly group: "org.osgi", name: "org.osgi.service.component.annotations", version: "1.3.0"
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly 'commons-collections:commons-collections:3.2.2'

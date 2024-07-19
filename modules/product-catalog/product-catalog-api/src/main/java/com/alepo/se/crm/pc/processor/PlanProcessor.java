@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.pc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -16,27 +13,40 @@ import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class PlanProcessor instantiate a new plan processor and adds/updates the plans, tags and tokens.
+ * The PlanProcessor class extends the GenericEntityProcessor to provide specialized
+ * processing logic for plan-related entities. It is designed to handle the complexities
+ * associated with plan operations such as creation, update, and deletion, while ensuring
+ * compliance with business rules and system configurations.
  *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
+@Component(service = RequestProcessorAbstract.class)
 public class PlanProcessor extends GenericEntityProcessor
 {
 
     /**
-     * Instantiates a new plan processor.
+     * Constructs a new PlanProcessor using the specified configuration parameter. The
+     * configuration parameter typically defines settings and rules specific to the
+     * processing of plans, which may include aspects like validation criteria, processing
+     * steps, and other operational parameters.
      *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * @param configurationParam A string parameter used to configure the PlanProcessor.
+     * @throws AlepoCustomException if there is an issue with the configuration parameter.
+     *
+     * @AIGeneratedComment.
      */
     public PlanProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -45,12 +55,18 @@ public class PlanProcessor extends GenericEntityProcessor
 
 
     /**
-     * Adds the plan, tags and tokens respectively.
+     * Processes a create request for a new entity within the provided delegate context.
+     * This method is responsible for the entire lifecycle of entity creation including
+     * validation, persistence, and the application of any business logic specific to the
+     * entity being created.
      *
-     * @param ctx the ctx
-     * @param entity the entity
-     * @return delegateResponse
-     * @throws AlepoCustomException the alepo custom exception
+     * @param ctx The delegate context containing information about the current processing
+     *            environment.
+     * @param entity The class of the entity to be created.
+     * @return A DelegateResponse object encapsulating the result of the create operation.
+     * @throws AlepoCustomException if an error occurs during the creation process.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
     {
@@ -70,15 +86,12 @@ public class PlanProcessor extends GenericEntityProcessor
                 Integer serviceIndex = ServiceOptionsLocalServiceUtil.getServiceOptions(serviceOptionIndex).getServiceIndex();
                 long planIndex = planObj.getPlanIndex();
                 logger_.debug("ServiceOptionIndex :: " + serviceOptionIndex + "  &  Plan Index :: " + planIndex);
-                
                 long counter = CounterLocalServiceUtil.increment(PlanServiceOptions.class.getName());
                 PlanServiceOptions planServiceOptions = PlanServiceOptionsLocalServiceUtil.createPlanServiceOptions(counter);
-           
                 planServiceOptions.setServiceIndex(serviceIndex);
                 planServiceOptions.setServiceOptionIndex(serviceOptionIndex);
                 planServiceOptions.setPlanIndex(planIndex);
                 PlanServiceOptionsLocalServiceUtil.addPlanServiceOptions(planServiceOptions);
-                
                 logger_.debug("Plan name " + planObj.getPlanName() + " associated successfully with service option index " + serviceOptionIndex);
             }
             return delegateResponse;
@@ -97,12 +110,18 @@ public class PlanProcessor extends GenericEntityProcessor
 
 
     /**
-     * Updates the plan, tags and tokens respectively.
+     * Processes an update request for a given entity class within the provided delegate
+     * context. It handles the logic necessary to update the entity in the system,
+     * including validation, persistence, and any additional business rules specific to
+     * the entity being updated.
      *
-     * @param ctx the ctx
-     * @param entityClass the entity class
-     * @return delegateResponse
-     * @throws AlepoCustomException the alepo custom exception
+     * @param ctx The delegate context containing information about the current processing
+     *            environment.
+     * @param entityClass The class of the entity to be updated.
+     * @return A DelegateResponse object encapsulating the result of the update operation.
+     * @throws AlepoCustomException if an error occurs during the update process.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse processUpdate(DelegateContext ctx, Class<?> entityClass) throws AlepoCustomException
     {
@@ -118,7 +137,7 @@ public class PlanProcessor extends GenericEntityProcessor
             LocationPlanMappingLocalServiceUtil.removePlanLocationMapping(planObj.getPlanIndex());
             LocationPlanMappingLocalServiceUtil.createPlanLocationMapping(planObj.getPlanIndex(), String.valueOf(ctx.getValue("productLocations")));
             AffiliatePlanLocalServiceUtil.removeAffiliatePlanMapping(planObj.getPlanIndex());
-            AffiliatePlanLocalServiceUtil.createAffiliatePlanMaping(planObj.getPlanIndex(), String.valueOf(ctx.getValue("productAffiliates")));
+            AffiliatePlanLocalServiceUtil.createAffiliatePlanMaping(planObj.getPlanIndex(), (String) ctx.getValue("productAffiliates"));
             return delegateResponse;
         }
         catch (SystemException systemException)

@@ -1,36 +1,34 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
-
 package com.alepo.se.crm.pc.model.impl;
 
 import java.util.Calendar;
 
+
 /**
- * The extended model implementation for the BillingPolicy service. Represents a row in the &quot;billingPolicies&quot; database table, with each column mapped to a property of this class.
+ * Implementation of BillingPolicy providing concrete behaviors for billing processes.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.pc.model.BillingPolicy</code> interface.
- * </p>
+ * This class extends BillingPolicyBaseImpl to provide specific implementations of billing
+ * policy methods, such as calculating charges and managing billing cycles.
  *
- * @author Brian Wing Shun Chan
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
-public class BillingPolicyImpl extends BillingPolicyBaseImpl {
+public class BillingPolicyImpl extends BillingPolicyBaseImpl
+{
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link
+     * com.alepo.se.crm.pc.model.BillingPolicy} instead.
+     */
 
     /**
-     * Returns the number of days in a billing cycle duration.
-     * 
-     * @return the billing policy duration
+     * Retrieves the duration of the billing policy.
+     *
+     * @return The duration, in days, of the billing policy as an integer.
+     *
+     * @AIGeneratedComment.
      */
     public int getBillingPolicyDuration()
     {
@@ -49,4 +47,4 @@ public class BillingPolicyImpl extends BillingPolicyBaseImpl {
             return 0;
         }
     }
-}
+}

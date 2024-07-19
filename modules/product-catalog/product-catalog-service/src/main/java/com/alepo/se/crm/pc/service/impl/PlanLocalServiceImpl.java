@@ -1,17 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
-
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -35,37 +21,43 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
-/**
- * The implementation of the plan local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.pc.service.PlanLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see PlanLocalServiceBaseImpl
- */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.pc.model.Plan",
-	service = AopService.class
-)
-public class PlanLocalServiceImpl extends PlanLocalServiceBaseImpl {
 
-    /** The Constant _logger. */
+/**
+ * Provides the local service implementation for managing plans.
+ *
+ * This class implements the business logic for adding, updating, deleting, and retrieving
+ * plans within the system. It serves as an intermediary between the application's data
+ * layer and the service layer.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
+@Component(property = "model.class.name=com.alepo.se.crm.pc.model.Plan", service = AopService.class)
+public class PlanLocalServiceImpl extends PlanLocalServiceBaseImpl
+{
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.PlanLocalService</code> via injection or a
+     * <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.PlanLocalServiceUtil</code>.
+     */
+
     private static final Log _logger = LogFactoryUtil.getLog(PlanLocalServiceImpl.class);
 
 
     /**
-     * Deletes the plan if not associated with subscriber.
-     * 
-     * @param plan the plan
-     * @return AlepoRollBack Exception if subscriber is associated with plan, else delete
-     *         the plan
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Deletes the specified plan from the system.
+     *
+     * @param plan The Plan object to be deleted.
+     * @return The deleted Plan object.
+     * @throws SystemException if a system-level error occurs during the deletion process.
+     * @throws AlepoRollBackException if a rollback is required due to a failure in the
+     *             deletion process.
+     *
+     * @AIGeneratedComment.
      */
     public Plan deletePlan(Plan plan) throws SystemException, AlepoRollBackException
     {
@@ -77,12 +69,35 @@ public class PlanLocalServiceImpl extends PlanLocalServiceBaseImpl {
     }
 
 
+    /**
+     * Retrieves a plan by its name.
+     *
+     * @param planName The name of the plan to retrieve.
+     * @return The Plan object corresponding to the given name, or null if no such plan
+     *         exists.
+     * @throws SystemException if a system-level error occurs during the retrieval
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     public Plan getPlan(String planName) throws SystemException
     {
         return planPersistence.fetchByplanName(planName);
     }
 
 
+    /**
+     * Retrieves all plans that do not have a configuration reword policy set.
+     *
+     * This method is used to fetch all plans that are not governed by a specific reword
+     * policy, usually for administrative or auditing purposes.
+     * 
+     * @return A list of Plan objects that do not have a configuration reword policy.
+     * @throws SystemException if a system-level error occurs.
+     * @throws NoSuchPlanException if no such plans are found.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<Plan> getAllNonConfigRewordPolicyPlans() throws SystemException, NoSuchPlanException
     {
@@ -96,12 +111,16 @@ public class PlanLocalServiceImpl extends PlanLocalServiceBaseImpl {
 
 
     /**
-     * Returns the plan details based on billing policy index.
-     * 
-     * @param billingIndex the billing index
-     * @return Plan Object
-     * @throws SystemException the system exception
-     * @throws NoSuchPlanException the no such plan exception
+     * Retrieves a list of plans associated with a specific billing policy index.
+     *
+     * @param billingIndex The index of the billing policy to filter plans by.
+     * @return A list of Plan objects that are associated with the specified billing
+     *         policy.
+     * @throws SystemException if a system-level error occurs.
+     * @throws NoSuchPlanException if there are no plans associated with the given billing
+     *             policy index.
+     *
+     * @AIGeneratedComment.
      */
     public List<Plan> getPlansByBillingPolicy(long billingIndex) throws SystemException, NoSuchPlanException
     {
@@ -110,12 +129,14 @@ public class PlanLocalServiceImpl extends PlanLocalServiceBaseImpl {
 
 
     /**
-     * Returns the plan name.
-     * 
-     * @param planIndex the plan index
-     * @return Plan name
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Retrieves the name of the plan corresponding to the given index.
+     *
+     * @param planIndex The index of the plan whose name is to be retrieved.
+     * @return The name of the plan, or null if no plan exists for the given index.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public String getPlanName(Long planIndex) throws PortalException, SystemException
     {
@@ -124,12 +145,14 @@ public class PlanLocalServiceImpl extends PlanLocalServiceBaseImpl {
 
 
     /**
-     * Checks whether the given plan index is auto-approved or not.
-     * 
-     * @param planIndex the plan index
-     * @return true or false
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
+     * Checks if the plan with the given index is set to auto-approve.
+     *
+     * @param planIndex The index of the plan to check.
+     * @return True if the plan is set to auto-approve, false otherwise.
+     * @throws SystemException if a system-level error occurs.
+     * @throws PortalException if a portal-specific error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isPlanAutoApprove(Long planIndex) throws SystemException, PortalException
     {
@@ -144,6 +167,18 @@ public class PlanLocalServiceImpl extends PlanLocalServiceBaseImpl {
     }
 
 
+    /**
+     * Clears the cache for the plan data.
+     *
+     * This method is used to remove all cached plan data to ensure that any subsequent
+     * requests for plan information will receive the most up-to-date data from the
+     * source.
+     * 
+     * @throws SystemException if a system-level error occurs during cache clearing.
+     * @throws NoSuchPlanException if the specified plan does not exist.
+     *
+     * @AIGeneratedComment.
+     */
     public void clearCache() throws SystemException, NoSuchPlanException
     {
         _logger.debug("Clearing Plan cache ....");

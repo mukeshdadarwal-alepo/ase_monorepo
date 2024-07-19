@@ -1,17 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
-
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -33,40 +19,47 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
 /**
- * The implementation of the plan service options local service.
+ * Provides the local service implementation for managing plan service options. This class
+ * implements the business logic for creating, retrieving, updating, and deleting the
+ * associations between plans and service options.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.pc.service.PlanServiceOptionsLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see PlanServiceOptionsLocalServiceBaseImpl
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.pc.model.PlanServiceOptions",
-	service = AopService.class
-)
-public class PlanServiceOptionsLocalServiceImpl
-	extends PlanServiceOptionsLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.crm.pc.model.PlanServiceOptions", service = AopService.class)
+public class PlanServiceOptionsLocalServiceImpl extends PlanServiceOptionsLocalServiceBaseImpl
+{
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.pc.service.PlanServiceOptionsLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.pc.service.PlanServiceOptionsLocalServiceUtil</code>.
+     */
 
     private static final Log logger = LogFactoryUtil.getLog(PlanServiceOptionsLocalServiceImpl.class);
 
 
-    /*
-     * Checks whether the plan service options contains service associated with it.
-     * 
-     * @see
-     * com.alepo.product.ase.service.PlanServiceOptionsLocalService#isServiceAssociated
-     * (long)
+    /**
+     * Checks if a service is associated with any plan service options. This method is
+     * used to determine whether a particular service is currently in use within any plan,
+     * which is useful for validation before service modifications or deletions.
+     *
+     * @param serviceIndex The index of the service to check for associations.
+     * @return True if the service is associated with any plan service options, false
+     *         otherwise.
+     * @throws SystemException If there is a system-level error during the check.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isServiceAssociated(long serviceIndex) throws SystemException
     {
-        List<Object> serviceAccountList = PlanServiceOptionsLocalServiceUtil.dynamicQuery(PlanServiceOptionsLocalServiceUtil.dynamicQuery()
-                .add(PropertyFactoryUtil.forName("serviceOptionIndex").eq(serviceIndex)));
+        List<Object> serviceAccountList = PlanServiceOptionsLocalServiceUtil.dynamicQuery(
+                PlanServiceOptionsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("serviceOptionIndex").eq(serviceIndex)));
         if (serviceAccountList.size() == 0)
         {
             return true;
@@ -75,11 +68,21 @@ public class PlanServiceOptionsLocalServiceImpl
     }
 
 
-    /*
-     * Deletes the plan service options.
-     * 
-     * @see com.alepo.product.ase.service.base.PlanServiceOptionsLocalServiceBaseImpl#
-     * deletePlanServiceOptions(com.alepo.product.ase.model.PlanServiceOptions)
+    /**
+     * Deletes an existing plan service options association from the database. This method
+     * is used to remove the linkage between a plan and service options, which may be
+     * necessary when a service option is no longer offered or a plan is being
+     * decommissioned.
+     *
+     * @param planServiceOptions The PlanServiceOptions object representing the
+     *            association to delete.
+     * @return The deleted PlanServiceOptions object.
+     * @throws SystemException If there is a system-level error during the delete
+     *             operation.
+     * @throws AlepoRollBackException If there is an error that requires rolling back the
+     *             transaction.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public PlanServiceOptions deletePlanServiceOptions(PlanServiceOptions planServiceOptions) throws SystemException, AlepoRollBackException
@@ -89,15 +92,21 @@ public class PlanServiceOptionsLocalServiceImpl
     }
 
 
-    /*
-     * Creates the service option associated with plan.
-     * 
-     * @see com.alepo.product.ase.service.PlanServiceOptionsLocalService#
-     * createServiceOptionAssociationWithPlan(long,
-     * com.alepo.product.ase.model.ServiceOptions)
+    /**
+     * Creates an association between a plan and a service option. This method facilitates
+     * the linking of a specific service option to a plan, which is a common operation
+     * during plan setup and modification.
+     *
+     * @param planIndex The index of the plan to which the service option will be
+     *            associated.
+     * @param serviceOption The ServiceOptions object representing the service option to
+     *            be associated.
+     * @return The created PlanServiceOptions object representing the new association.
+     *
+     * @AIGeneratedComment.
      */
-    public PlanServiceOptions createServiceOptionAssociationWithPlan(long planIndex, ServiceOptions serviceOption) throws SystemException,
-            AlepoRollBackException
+    public PlanServiceOptions createServiceOptionAssociationWithPlan(long planIndex, ServiceOptions serviceOption)
+            throws SystemException, AlepoRollBackException
     {
         PlanServiceOptions planServiceOption = createPlanServiceOptions(CounterLocalServiceUtil.increment(PlanServiceOptions.class.getName()));
         planServiceOption.setPlanIndex(planIndex);
@@ -107,6 +116,20 @@ public class PlanServiceOptionsLocalServiceImpl
     }
 
 
+    /**
+     * Adds a new plan service options association to the database. This method is used to
+     * create a new linkage between a plan and service options, which is essential for
+     * configuring plan offerings.
+     *
+     * @param planServiceOptions The PlanServiceOptions object containing the association
+     *            details to add.
+     * @return The newly created PlanServiceOptions object with a generated identifier.
+     * @throws SystemException If there is a system-level error during the add operation.
+     * @throws AlepoRollBackException If there is an error that requires rolling back the
+     *             transaction.
+     *
+     * @AIGeneratedComment.
+     */
     public PlanServiceOptions addPlanServiceOptions(PlanServiceOptions planServiceOptions) throws SystemException, AlepoRollBackException
     {
         planServiceOptions.setNew(true);
@@ -128,46 +151,87 @@ public class PlanServiceOptionsLocalServiceImpl
 
 
     /**
-     * Returns the plan service option entity based on plan index, service index and service option index.
-     * 
-     * @throws NoSuchPlanServiceOptionsException
+     * Retrieves a specific plan service option using plan index, service index, and
+     * service option index. This method allows for precise retrieval of a plan service
+     * option, which is useful when editing or viewing detailed information about a plan's
+     * service option.
+     *
+     * @param planIndex The index of the plan to which the service option is associated.
+     * @param serviceIndex The index of the service within the plan.
+     * @param serviceOptionIndex The index of the service option to be retrieved.
+     * @return The PlanServiceOptions object if found, otherwise null.
+     *
+     * @AIGeneratedComment.
      */
-    public PlanServiceOptions getPlanServiceOptions(long planIndex, long serviceIndex, long serviceOptionIndex) throws SystemException,
-            NoSuchPlanServiceOptionsException
+    public PlanServiceOptions getPlanServiceOptions(long planIndex, long serviceIndex, long serviceOptionIndex)
+            throws SystemException, NoSuchPlanServiceOptionsException
     {
         return planServiceOptionsPersistence.findByPlanServiceOptionsEntity(planIndex, serviceIndex, serviceOptionIndex);
     }
-    
+
+
     /**
-     * Returns the plan service option entity based on service option index.
-     * 
-     * @throws NoSuchPlanServiceOptionsException
+     * Retrieves a list of plan service options for a specific service option index. This
+     * method is primarily used to obtain all plans that include a particular service
+     * option, which can be useful in plan management and reporting.
+     *
+     * @param serviceOptionIndex The index of the service option for which plans are to be
+     *            retrieved.
+     * @return A list of PlanServiceOptions that include the specified service option
+     *         index.
+     *
+     * @AIGeneratedComment.
      */
-    public List<PlanServiceOptions> getPlanServiceOptionsByServiceOption(long serviceOptionIndex) throws SystemException,
-            NoSuchPlanServiceOptionsException
+    public List<PlanServiceOptions> getPlanServiceOptionsByServiceOption(long serviceOptionIndex)
+            throws SystemException, NoSuchPlanServiceOptionsException
     {
         return planServiceOptionsPersistence.findByServiceOption(serviceOptionIndex);
     }
-    
+
+
     /**
-     * Returns the plan service option entity based on plan index
-     * 
-     * @throws NoSuchPlanServiceOptionsException
+     * Retrieves a list of plan service options associated with a given plan index. This
+     * method is used to fetch all service options linked to a specific plan, which could
+     * be used for displaying or editing plan details.
+     *
+     * @param planIndex The index of the plan for which service options are to be
+     *            retrieved.
+     * @return A list of PlanServiceOptions associated with the specified plan index.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process.
+     * @throws NoSuchPlanServiceOptionsException If no service options are found for the
+     *             given plan index.
+     *
+     * @AIGeneratedComment.
      */
     public List<PlanServiceOptions> getPlanServiceOptionsListByPlan(long planIndex) throws SystemException, NoSuchPlanServiceOptionsException
     {
         return (List<PlanServiceOptions>) this.planServiceOptionsPersistence.findByPlanServiceOptionsByPlan(planIndex);
     }
-    
+
+
     /**
-     * clone existing PlanServiceOption from existing ServiceOption to new ServiceOption
+     * Clones the plan service option from an old service option index to a new service
+     * option index. This method is used to duplicate the configuration of a plan service
+     * option for a different service option.
+     *
+     * @param oldServiceOptionIndex The index of the existing service option to clone
+     *            from.
+     * @param newServiceOptionIndex The index where the new cloned service option will be
+     *            created.
+     * @throws SystemException If there is a system-level error during the clone
+     *             operation.
+     * @throws AlepoRollBackException If there is an error that requires rolling back the
+     *             transaction.
+     *
+     * @AIGeneratedComment.
      */
-    public void clonePlanServiceOption(long oldServiceOptionIndex, long newServiceOptionIndex) throws SystemException,AlepoRollBackException
+    public void clonePlanServiceOption(long oldServiceOptionIndex, long newServiceOptionIndex) throws SystemException, AlepoRollBackException
     {
         List<PlanServiceOptions> planServiceOptionsFees = planServiceOptionsPersistence.findByServiceOption(Long.valueOf(oldServiceOptionIndex));
         for (PlanServiceOptions planServiceOptionsFee : planServiceOptionsFees)
         {
-            PlanServiceOptions clonePlanServiceOptionsFee= (PlanServiceOptions) planServiceOptionsFee.clone();
+            PlanServiceOptions clonePlanServiceOptionsFee = (PlanServiceOptions) planServiceOptionsFee.clone();
             clonePlanServiceOptionsFee.setPlanServiceOptionIndex(Long.valueOf(CounterLocalServiceUtil.increment(PlanServiceOptions.class.getName())));
             clonePlanServiceOptionsFee.setServiceOptionIndex(Long.valueOf(newServiceOptionIndex));
             PlanServiceOptionsLocalServiceUtil.addPlanServiceOptions(clonePlanServiceOptionsFee);

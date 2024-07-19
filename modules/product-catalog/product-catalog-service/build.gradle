@@ -6,7 +6,7 @@ plugins {
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
-		property "sonar.inclusions", ["src/main/java/com/alepo/se/crm/pc/*/service/impl/*LocalServiceImpl.java","src/main/java/com/alepo/se/crm/pc/*/model/impl/*Impl.java"]
+		property "sonar.inclusions",["src/main/java/com/alepo/se/crm/pc/service/impl/*LocalServiceImpl.java","src/main/java/com/alepo/se/crm/pc/model/impl/BillingPolicyImpl.java", "src/main/java/com/alepo/se/crm/pc/model/impl/PlanImpl.java", "src/main/java/com/alepo/se/crm/pc/model/impl/ServiceAllowanceImpl.java", "src/main/java/com/alepo/se/crm/pc/model/impl/ServiceOptionsImpl.java", "src/main/java/com/alepo/se/crm/pc/model/impl/ServiceParametersImpl.java", "src/main/java/com/alepo/se/crm/pc/model/impl/ServicesImpl.java"]
     }
 }
 pmd {
@@ -56,9 +56,10 @@ configurations {
     ajc
 }
 dependencies {
+	compile project(":modules:administrator:administrator-api")
+	compile project(":modules:rating-charging:rating-charging-api")	
 	compile project(":modules:product-catalog:product-catalog-api")
-	compile project(":modules:rating-charging:rating-charging-api")
-	compile project(":modules:administrator:administrator-api")	
+
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly 'commons-collections:commons-collections:3.2.2'

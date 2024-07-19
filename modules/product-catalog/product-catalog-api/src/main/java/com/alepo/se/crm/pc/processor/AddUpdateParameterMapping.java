@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.pc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -21,18 +18,31 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
+import org.osgi.service.component.annotations.Component;
 
-// TODO: Auto-generated Javadoc
+
 /**
- * The Class AddUpdateParameterMapping.
+ * The AddUpdateParameterMapping class handles the addition and updating of parameter
+ * mappings for service provisioning.
+ *
+ * It extends RequestProcessorAbstract to leverage common request processing
+ * functionalities and provides specific implementations for handling parameter mappings
+ * in a service provisioning context.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
+@Component(service = RequestProcessorAbstract.class)
 public class AddUpdateParameterMapping extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new adds the update parameter mapping.
-     * 
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for AddUpdateParameterMapping which initializes the request processor.
+     *
+     * @throws AlepoCustomException If an error occurs during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public AddUpdateParameterMapping() throws AlepoCustomException
     {
@@ -40,10 +50,14 @@ public class AddUpdateParameterMapping extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and performs the necessary updates to the parameter
+     * mappings.
+     *
+     * @param ctx The delegate context containing information about the request.
+     * @return A DelegateResponse object indicating the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -65,12 +79,16 @@ public class AddUpdateParameterMapping extends RequestProcessorAbstract
 
 
     /**
-     * Update parameter mapping.
-     * 
-     * @param ctx the ctx
-     * @param serviceParameters the service parameters
-     * @return the int
-     * @throws AlepoCustomException the alepo custom exception
+     * Updates the parameter mapping for a service based on the provided context and
+     * service parameters.
+     *
+     * @param ctx The delegate context containing environmental data for the operation.
+     * @param serviceParameters The service parameters containing the mappings to be
+     *            updated.
+     * @return The number of updated mappings.
+     * @throws AlepoCustomException If an error occurs during the update process.
+     *
+     * @AIGeneratedComment.
      */
     public int updateParameterMapping(DelegateContext ctx, ServiceParameters serviceParameters) throws AlepoCustomException
     {
@@ -118,14 +136,23 @@ public class AddUpdateParameterMapping extends RequestProcessorAbstract
 
 
     /**
-     * @param serviceParameters
-     * @param existingParameterMappingList
-     * @param targetParameters
-     * @throws NumberFormatException
+     * Deletes parameters from the service parameters that are not used in the current
+     * target parameters list.
+     *
+     * @param serviceParameters The service parameters from which unused parameters should
+     *            be deleted.
+     * @param existingParameterMappingList The list of existing parameter mappings to
+     *            check against.
+     * @param targetParameters An array of target parameters to retain.
+     * @throws NumberFormatException If parsing of the parameters' indices fails.
+     *
+     * @AIGeneratedComment.
      */
     private void deleteUnUsedParameter(ServiceParameters serviceParameters, List<ParameterMapping> existingParameterMappingList,
             String[] targetParameters) throws NumberFormatException
     {
+        // Converts the array of target parameters into a LinkedList for easier
+        // manipulation.
         List<String> list = new LinkedList<String>(Arrays.asList(targetParameters));
         list.removeAll(Collections.singleton(""));
         List<Long> longList = new ArrayList<Long>();
@@ -147,10 +174,15 @@ public class AddUpdateParameterMapping extends RequestProcessorAbstract
 
 
     /**
-     * Delete all paramter mapping.
-     * 
-     * @param serviceParameters the service parameters
-     * @param provisiongTragets the provisiong tragets
+     * Deletes all parameter mappings associated with the given service parameters for the
+     * specified provisioning targets.
+     *
+     * @param serviceParameters The service parameters whose associated mappings are to be
+     *            deleted.
+     * @param provisiongTragets An array of provisioning target names for which the
+     *            parameter mappings should be deleted.
+     *
+     * @AIGeneratedComment.
      */
     private void deleteAllParamterMapping(ServiceParameters serviceParameters, String[] provisiongTragets)
     {
@@ -165,10 +197,15 @@ public class AddUpdateParameterMapping extends RequestProcessorAbstract
 
 
     /**
-     * Delete parameter.
-     * 
-     * @param provisioningTargetIndex the provisioning target index
-     * @param serviceParameters the service parameters
+     * Deletes a parameter from a service parameter set based on the provisioning target
+     * index.
+     *
+     * @param provisioningTargetIndex The index of the provisioning target from which the
+     *            parameter should be deleted.
+     * @param serviceParameters The set of service parameters from which the parameter
+     *            should be deleted.
+     *
+     * @AIGeneratedComment.
      */
     private void deleteParameter(long provisioningTargetIndex, ServiceParameters serviceParameters)
     {
@@ -176,7 +213,8 @@ public class AddUpdateParameterMapping extends RequestProcessorAbstract
         {
             ParameterMapping parameterMapping = ParameterMappingLocalServiceUtil.findByProvisioningTargetAndServiceParameter(provisioningTargetIndex,
                     serviceParameters.getServiceParameterIndex());
-            ParameterMappingLocalServiceUtil.deleteParameterMapping(parameterMapping);
+            ParameterMappingLocalServiceUtil.deleteParameterMapping(parameterMapping.getParameterMappingIndex());
+            ParameterMappingLocalServiceUtil.clearCache();
         }
         catch (Exception e)
         {
@@ -186,11 +224,15 @@ public class AddUpdateParameterMapping extends RequestProcessorAbstract
 
 
     /**
-     * Adds the parameter.
-     * 
-     * @param provisioningTargetIndex the provisioning target index
-     * @param serviceParameters the service parameters
-     * @param targetParameterIndex the target parameter index
+     * Adds a parameter to a service parameter set at a specified index.
+     *
+     * @param provisioningTargetIndex The index of the provisioning target where the
+     *            parameter should be added.
+     * @param serviceParameters The set of service parameters to which the parameter
+     *            should be added.
+     * @param targetParameterIndex The index at which the parameter should be inserted.
+     *
+     * @AIGeneratedComment.
      */
     private void addParameter(long provisioningTargetIndex, ServiceParameters serviceParameters, long targetParameterIndex)
     {

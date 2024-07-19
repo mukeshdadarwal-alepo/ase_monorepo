@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Product Catalog API
 Bundle-SymbolicName: com.alepo.se.crm.pc.api
-Bundle-Version: 12.0.0
+Bundle-Version: 12.3.0
 Revision: HEAD
 Branch: main
 Export-Package:\
@@ -10,6 +10,7 @@ Export-Package:\
 	com.alepo.se.crm.pc.service.persistence,\
 	com.alepo.se.crm.pc.constants,\
 	com.alepo.se.crm.pc.processor
+	#,\
 DynamicImport-Package: *	
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../product-catalog-service/service.xml

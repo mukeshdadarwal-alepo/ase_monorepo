@@ -1,34 +1,33 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
-
 package com.alepo.se.crm.pc.model.impl;
 
 /**
- * The extended model implementation for the ServiceAllowance service. Represents a row in the &quot;ServiceAllowances&quot; database table, with each column mapped to a property of this class.
+ * The ServiceAllowanceImpl class is an implementation of the ServiceAllowanceBaseImpl.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.pc.model.ServiceAllowance</code> interface.
- * </p>
+ * It provides specific functionalities to manage service allowances, such as querying and
+ * updating allowance data. This class is typically used in the context of a
+ * telecommunications system where service allowances are tracked and managed.
  *
- * @author Brian Wing Shun Chan
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
-public class ServiceAllowanceImpl extends ServiceAllowanceBaseImpl {
+public class ServiceAllowanceImpl extends ServiceAllowanceBaseImpl
+{
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link
+     * com.alepo.se.crm.pc.model.ServiceAllowance} instead.
+     */
 
     /**
-     * Returns the integer value for boolean field.
+     * Retrieves the unlimited service allowance status.
      *
-     * @return int
+     * @return An integer representing the unlimited status, typically 0 for not unlimited
+     *         and 1 for unlimited.
+     *
+     * @AIGeneratedComment.
      */
     public int getUnlimited()
     {
@@ -41,4 +40,4 @@ public class ServiceAllowanceImpl extends ServiceAllowanceBaseImpl {
             return 0;
         }
     }
-}
+}
