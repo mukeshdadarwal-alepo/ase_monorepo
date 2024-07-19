@@ -137,14 +137,14 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 		            click: function() {
 		                savePreferences();
 		            },
-		            class: "btn btn-outline-primary"
+		            class: "btn btn-outline-secondary"
 		        },
 		        {
 		            text: ''+Liferay.Language.get('CLEAR_PREFERENCES'),
 		            click: function() {
 		                clearPreferences();
 		            },
-		            class: "btn btn-outline-primary"
+		            class: "btn btn-outline-secondary"
 		        },
 		        {
 		            text: "Close",
