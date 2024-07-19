@@ -143,7 +143,8 @@ function onSuccessExecute(data){
             <input type="hidden" class="selectedOfferPointCost" name="pointCost" >
          </alepo-core:div>
          <alepo-core:div class="col-md-12 pb-2">
-            <alepo-core:div class="row" colspan="2">
+           <alepo-core:div class="row" colspan="2">
+            <div class="alptablewrapper">
                <table class="taglib-search-iterator display" width="100%"  id="voucherOfferTable">
                   <thead>
                      <alepo-core:tr>
@@ -170,10 +171,11 @@ function onSuccessExecute(data){
 							<input type="radio" name="pointsCost" class="offerSelection" value="${offerObject.pointCost}" onchange='javscript: deductePoint(this,"${offerObject.offerId}");'/>
 						</alepo-core:td>
 					</alepo-core:tr>
-			      </c:forEach>
+			        </c:forEach>
                   </tbody>
                </table>
-            </alepo-core:div>
+            </div>
+           </alepo-core:div>
          </alepo-core:div>
       </div>
       <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
