@@ -1,97 +1,67 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.reseller.constants;
 
 import com.alepo.se.utils.constants.BasicErrorCodes;
 
+
 /**
- * The class ResellerErrorCode provides information on reseller error codes along with the error messages.
+ * Defines error codes specific to reseller operations.
+ *
+ * This interface extends BasicErrorCodes to include error scenarios encountered in the
+ * context of reseller functionalities. Implementing classes should provide concrete error
+ * code values for reseller-related exceptions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public interface ResellerErrorCode extends BasicErrorCodes
 {
 
-    /** The Constant KEY_FAIL_TO_ADD_AFFILIATE. */
     public static final String KEY_FAIL_TO_ADD_AFFILIATE = "ADD_AFFILIATE_FAIL";
-    
-    /** The Constant KEY_AFFILIATEID_NOT_AVAILABLE. */
     public static final String KEY_AFFILIATEID_NOT_AVAILABLE = "AFFILIATEID_NOT_AVAILABLE";
-    
-    /** The Constant KEY_FAIL_TO_UPDATE_AFFILIATE. */
     public static final String KEY_FAIL_TO_UPDATE_AFFILIATE = "UPDATE_AFFILIATE_FAIL";
-    
-    /** The Constant KEY_AFFILIATE_IS_HAVING_SUBSCRIBERS_ASSOCIATED. */
     public static final String KEY_AFFILIATE_IS_HAVING_SUBSCRIBERS_ASSOCIATED = "AFFILIATE_IS_HAVING_SUBSCRIBERS_ASSOCIATED";
-    
-    /** The Constant KEY_AFFILIATE_IS_HAVING_INVENTORIES_ASSOCIATED. */
     public static final String KEY_AFFILIATE_IS_HAVING_INVENTORIES_ASSOCIATED = "AFFILIATE_IS_HAVING_INVENTORIES_ASSOCIATED";
-    
-    /** The Constant KEY_AFFILIATE_IS_HAVING_STOCKNOTES_ASSOCIATED. */
     public static final String KEY_AFFILIATE_IS_HAVING_STOCKNOTES_ASSOCIATED = "AFFILIATE_IS_HAVING_STOCKNOTES_ASSOCIATED";
-
     public static final String KEY_PARENT_AFFILIATE_NOT_FOUND = "PARENT_AFFILIATE_NOT_FOUND";
-
     public static final String KEY_HAS_CHILD_AFFILIATES = "HAS_CHILD_AFFILIATES";
-
     public static final String KEY_FAILED_TO_DELETE_AFFILIATE_HIERARCHY = "FAILED_TO_DELETE_AFFILIATE_HIERARCHY";
-
     public static final String KEY_FAILED_TO_ADD_AFFILIATE_HIERARCHY = "FAILED_TO_ADD_AFFILIATE_HIERARCHY";
-
     public static final String KEY_FAILED_TO_UPDATE_AFFILIATE_HIERARCHY = "FAILED_TO_UPDATE_AFFILIATE_HIERARCHY";
-
     public static final String KEY_FAILED_TO_GET_AFFILIATE_HIERARCHY = "FAILED_TO_GET_AFFILIATE_HIERARCHY";
-    
     public static final String KEY_FAILED_TO_GET_AFFILIATE = "FAILED_TO_GET_AFFILIATE";
-
     public static final String KEY_NO_OF_ALLOWED_CHILD_EXCEEDED = "NO_OF_ALLOWED_CHILD_EXCEEDED";
-    
     public static final String KEY_NO_OF_ALLOWED_CHILD_ISSUE = "NO_OF_ALLOWED_CHILD_ISSUE";
-
     public static final String KEY_STOCK_TRANSFER_POLICY_NOT_DEFINED = "STOCK_TRANSFER_POLICY_NOT_DEFINED";
-    
     public static final String KEY_AFFILIATE_NOT_FOUND = "AFFILIATE_NOT_FOUND";
-    
     public static final String KEY_ACCOUNT_STATUS_UPDATE_NOT_ALLOWED = "ACCOUNT_STATUS_UPDATE_NOT_ALLOWED";
-    
     public static final String KEY_FAILED_TO_UPDATE_AFFILIATE_STATUS = "FAILED_TO_UPDATE_AFFILIATE_STATUS";
-
     public static final String KEY_UNAPPROVED_CHILD_AFFILIATES_EXIST = "UNAPPROVED_CHILD_AFFILIATES_EXIST";
-
     public static final String AFFILIATE_OPERATION_NOT_ALLOWED_IN_CURRENT_STATE = "AFFILIATE_OPERATION_NOT_ALLOWED_IN_CURRENT_STATE";
-    
     public static final String AFFILIATE_INVENTORY_TRANSFER_OPERATION_NOT_ALLOWED_IN_CURRENT_STATE = "AFFILIATE_INVENTORY_TRANSFER_OPERATION_NOT_ALLOWED_IN_CURRENT_STATE";
-
     public static final String KEY_INVALID_ACCOUNT_STATUS = "INVALID_ACCOUNT_STATUS";
-    
     public static final String KEY_FROM_AFFILIATE_MSISDN_NOT_FOUND = "FROM_AFFILIATE_MSISDN_NOT_FOUND";
-    
     public static final String KEY_TO_AFFILIATE_MSISDN_NOT_FOUND = "TO_AFFILIATE_MSISDN_NOT_FOUND";
-    
     public static final String AFFILIATE_TYPE_AND_SUBTYPE_NOTLINKED = "AFFILIATE_TYPE_AND_SUBTYPE_NOTLINKED";
     public static final String AFFILIATE_LINKED = "AFFILIATE_LINKED";
     public static final String KEY_MANDATORY_PARAMETER_ID_OR_EMAIL_MISSING = "MANDATORY_PARAMETER_ID_OR_EMAIL_MISSING";
     public static final String KEY_EXTRA_PARAMETER_ID_OR_EMAIL_PASSED = "EXTRA_PARAMETER_ID_OR_EMAIL_PASSED";
     public static final String KEY_ERROR_WHILE_DELETING_SYSTEM_USER = "ERROR_WHILE_DELETING_SYSTEM_USER";
-
     public static final String KEY_ERROR_ONE_OR_BOTH_AFFILIATE_ID_MISSING = "ERROR_ONE_OR_BOTH_AFFILIATE_ID_MISSING";
     public static final String KEY_ERROR_NOT_IN_SAME_HIERARCHY = "ERROR_NOT_IN_SAME_HIERARCHY";
     public static final String KEY_ERROR_INVALID_ID_FOR_AFFILIATE = "ERROR_INVALID_ID_FOR_AFFILIATE";
-    
     public static final String KEY_ERROR_WHILE_PROVIDING_ALLOWANCE = "ERROR_WHILE_PROVIDING_ALLOWANCE";
     public static final String KEY_ERROR_WHILE_FETCHING_HIERARCHY = "ERROR_WHILE_FETCHING_HIERARCHY";
     public static final String KEY_ERROR_WHILE_FETCHING_BANKTYPEINDEX = "ERROR_WHILE_FETCHING_BANKTYPEINDEX";
     public static final String KEY_ERROR_WHILE_ADJUSTING_ALLOWANCES = "ERROR_WHILE_ADJUSTING_ALLOWANCES";
-
     public static final String KEY_AFFILIATE_AIRTIME_BANK_NOT_FOUND = "AFFILIATE_AIRTIME_BANK_NOT_FOUND";
     public static final String KEY_AFFILIATE_AIRTIME_BANKS_CANNOT_BE_USED = "AFFILIATE_AIRTIME_BANKS_CANNOT_BE_USED";
     public static final String KEY_AFFILIATE_CREDIT_SHARING_INSUFFICIENT_BALANCE = "AFFILIATE_CREDIT_SHARING_INSUFFICIENT_BALANCE";
     public static final String KEY_AFFILIATE_INVALID_AMOUNT = "AFFILIATE_INVALID_AMOUNT";
-    
     public static final String KEY_FAILED_TO_FETCH_AFFILIATE = "FAILED_TO_FETCH_AFFILIATE";
     public static final String KEY_INVALID_COMBINATION = "INVALID_COMBINATION";
-
     public static final String KEY_DUPLICATE_PHONE_NUMBER = "DUPLICATE_PHONE_NUMBER";
-    
     public static final String KEY_POST_PAYMENT_TO_AFFILIATE_FAILED = "POST_PAYMENT_TO_AFFILIATE_FAILED";
-    public static final String KEY_POST_PAYMENT_TO_AFFILIATE_SUCCESS = "postPaymentAffiliate_keySuccess";   
+    public static final String KEY_POST_PAYMENT_TO_AFFILIATE_SUCCESS = "postPaymentAffiliate_keySuccess";
+    public static final String KEY_FAILED_TO_GET_CHILD_AFFILIATE = "FAILED_TO_GET_CHILD_AFFILIATE";
 }

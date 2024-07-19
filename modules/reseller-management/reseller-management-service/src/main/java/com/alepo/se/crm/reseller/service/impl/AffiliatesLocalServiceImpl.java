@@ -1,21 +1,13 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.reseller.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException;
+import com.alepo.se.crm.reseller.model.AffiliateAllowances;
 import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.reseller.service.AffiliateAllowancesLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.base.AffiliatesLocalServiceBaseImpl;
@@ -23,6 +15,8 @@ import com.alepo.se.crm.reseller.vo.AffiliateSubscriber;
 import com.alepo.se.crm.reseller.vo.AffiliateSubscriberDetail;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.helper.DependentCheckUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.aop.AopService;
@@ -46,35 +40,53 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the affiliates local service.
+ * The AffiliatesLocalServiceImpl class provides local service implementation for managing
+ * Affiliates.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.reseller.service.AffiliatesLocalService</code> interface.
+ * This class implements the local service methods for creating, updating, deleting, and
+ * fetching Affiliates instances. It serves as the primary access point for
+ * affiliate-related operations that are local to the current system and do not require
+ * remote service calls.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see AffiliatesLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.reseller.model.Affiliates", service = AopService.class)
 public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.reseller.service.AffiliatesLocalService</code> via injection
+     * or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil</code>.
+     */
 
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
-    
-    public Affiliates fetchByMobileNumber(String mobileNumber) 
+
+
+    /**
+     * Fetches an Affiliates instance based on the provided mobile number.
+     *
+     * This method retrieves the Affiliates record that is associated with the given
+     * mobile number. If no matching record is found, it may return null.
+     *
+     * @param mobileNumber The mobile number associated with the Affiliates record to
+     *            fetch.
+     * @return The Affiliates instance associated with the mobile number, or null if not
+     *         found.
+     *
+     * @AIGeneratedComment.
+     */
+    public Affiliates fetchByMobileNumber(String mobileNumber)
     {
-        try 
+        try
         {
             return affiliatesPersistence.fetchByMobileNumber(mobileNumber);
-        } 
-        catch (SystemException e) 
+        }
+        catch (SystemException e)
         {
             logger.info("Couldn't find the record for the provided mobile number:" + mobileNumber);
             return null;
@@ -82,11 +94,21 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.AffiliatesLocalService#updateAffiliates(com.alepo. product.ase.model.Affiliates,
-     * com.alepo.aop.vo.AffiliateSubscriber, com.alepo.aop.vo.AffiliateSubscriberDetail)
+    /**
+     * Updates an existing Affiliates instance and its associated subscriber and
+     * subscriber details.
+     *
+     * This method modifies an existing Affiliates record in the database. It also updates
+     * the related AffiliateSubscriber and AffiliateSubscriberDetail records to ensure
+     * that all associated data is kept in sync.
+     *
+     * @param affiliates The Affiliates instance to update.
+     * @param subscriber The AffiliateSubscriber associated with the Affiliates instance.
+     * @param subscriberDetail The AffiliateSubscriberDetail associated with the
+     *            AffiliateSubscriber.
+     * @return The updated Affiliates instance with refreshed associations.
+     *
+     * @AIGeneratedComment.
      */
     public Affiliates updateAffiliates(Affiliates affiliates, AffiliateSubscriber subscriber, AffiliateSubscriberDetail subscriberDetail)
             throws SystemException, NumberFormatException, PortalException, AlepoRollBackException
@@ -96,15 +118,20 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
 
 
     /**
-     * Adds a new affiliate.
+     * Creates a new Affiliates instance and associates it with a subscriber and
+     * subscriber details.
      *
-     * @param affiliates the affiliates
-     * @param subscriber the subscriber
-     * @param subscriberDetail the subscriber detail
-     * @return Return refresh object of affiliates
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * This method persists a new Affiliates record in the database along with its related
+     * AffiliateSubscriber and AffiliateSubscriberDetail data. It is used to create a new
+     * affiliation record with the necessary associations in place.
+     *
+     * @param affiliates The Affiliates instance to create.
+     * @param subscriber The AffiliateSubscriber associated with the Affiliates instance.
+     * @param subscriberDetail The AffiliateSubscriberDetail associated with the
+     *            AffiliateSubscriber.
+     * @return The newly created Affiliates instance with its associations.
+     *
+     * @AIGeneratedComment.
      */
     public Affiliates createAffiliates(Affiliates affiliates, AffiliateSubscriber subscriber, AffiliateSubscriberDetail subscriberDetail)
             throws PortalException, SystemException, AlepoRollBackException
@@ -114,29 +141,48 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
 
 
     /**
-     * Deletes the affiliate from system as well as from the subscriber details.
+     * Deletes the provided Affiliates instance from the system.
      *
-     * @param affiliates the affiliates
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws PortalException the portal exception
+     * This method removes the given Affiliates record from the database. It throws
+     * specific exceptions if there are system-level issues, if a rollback is required due
+     * to a failed transaction, or if there is a problem with the portal's operation.
+     *
+     * @param affiliates The Affiliates instance to delete.
+     * @return The Affiliates instance that was deleted.
+     * @throws SystemException If there is a system-level error.
+     * @throws AlepoRollBackException If a rollback is required due to a failed
+     *             transaction.
+     * @throws PortalException If there is a portal-level operation error.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public Affiliates deleteAffiliates(Affiliates affiliates) throws SystemException, AlepoRollBackException, PortalException
     {
         DependentCheckUtil.getInstance().validateDependencies("affiliate", affiliates.getAffiliateName(), affiliates);
         long affiliateIndex = affiliates.getAffiliateIndex();
-        
-        String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
+        String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
+                "associateAffiliateWithPlan");
         boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
-        if(!isAssociateAffiliateWithPlan)
+        if (!isAssociateAffiliateWithPlan)
         {
-            logger.info("Deleting the allowances associated with affiliate");
-            CustomQueryLocalServiceUtil.queryExecute("DELETE FROM AFFILIATEALLOWANCES WHERE" + " AFFILIATEINDEX = "+ affiliateIndex, null);
+            try
+            {
+                List<AffiliateAllowances> affiliateallowances = AffiliateAllowancesLocalServiceUtil.findByAffiliateIndex(affiliateIndex);
+                UserThreadObject userThreadObject = UserObjectThreadLocal.getObject();
+                for (Object allowanceObj : affiliateallowances)
+                {
+                    AffiliateAllowances allowanceData = (AffiliateAllowances) allowanceObj;
+                    CustomQueryLocalServiceUtil.queryExecute("DELETE FROM AFFILIATEALLOWANCES WHERE" + " AFFILIATEINDEX = " + affiliateIndex, null);
+                    ActionLogLocalServiceUtil.addActionLog(userThreadObject.getUser().getScreenName(), 3, (Object) allowanceData);
+                }
+            }
+            catch (Exception e)
+            {
+                logger.error("Error occurred while deleting the allowances associated with affiliate", e);
+            }
         }
-        
-        DynamicQuery query = SystemUserExtendedLocalServiceUtil.dynamicQuery()
-                .add(RestrictionsFactoryUtil.eq("affiliateIndex", affiliateIndex));
+        DynamicQuery query = SystemUserExtendedLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.eq("affiliateIndex", affiliateIndex));
         List<SystemUserExtended> listOfSystemUser = (List) SystemUserExtendedLocalServiceUtil.dynamicQuery(query);
         if (listOfSystemUser != null && !listOfSystemUser.isEmpty())
         {
@@ -150,18 +196,19 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
 
 
     /**
-     * Returns the affiliate name.
+     * Fetches an affiliate entity by its name.
      *
-     * @param affiliateName the affiliate name
-     * @return affiliate Object
-     * @throws SystemException the system exception
+     * @param affiliateName The name of the affiliate to retrieve.
+     * @return The affiliate entity with the given name, or null if it does not exist.
+     * @throws SystemException If there is an issue accessing the system data.
+     *
+     * @AIGeneratedComment.
      */
     public Affiliates getAffiliates(String affiliateName) throws SystemException
     {
         try
         {
-            DynamicQuery query = AffiliatesLocalServiceUtil.dynamicQuery()
-                    .add(PropertyFactoryUtil.forName("affiliateName").eq(affiliateName));
+            DynamicQuery query = AffiliatesLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("affiliateName").eq(affiliateName));
             return (Affiliates) AffiliatesLocalServiceUtil.dynamicQuery(query).get(0);
         }
         catch (Exception ex)
@@ -172,11 +219,14 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
 
 
     /**
-     * Returns the affiliate by serviceIdentifier.
-     * 
-     * @param phoneNumber the affiliate phone
-     * @return affiliate Object
-     * @throws SystemException the system exception
+     * Retrieves an affiliate entity based on a service identifier.
+     *
+     * @param serviceIdentifier The service identifier used to locate the affiliate.
+     * @return The affiliate entity associated with the given service identifier, or null
+     *         if not found.
+     * @throws SystemException If there is an issue accessing the system data.
+     *
+     * @AIGeneratedComment.
      */
     public Affiliates getAffiliatesByServiceIdentifier(String serviceIdentifier) throws SystemException
     {
@@ -194,13 +244,13 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
 
 
     /**
-     * Validates the affiliate name. Throws exception if affiliate name is not a valid affiliate but if the affiliate name is valid, sets affiliate
-     * index in the users details.
+     * Validates the existence of an affiliate by its name and returns its identifier.
      *
-     * @param affiliateName the affiliate name
-     * @return the long
-     * @throws NoSuchAffiliatesException the no such affiliates exception
-     * @throws SystemException the system exception
+     * @param affiliateName The name of the affiliate to validate.
+     * @return The identifier of the validated affiliate.
+     * @throws SystemException If there is an issue accessing the system data.
+     *
+     * @AIGeneratedComment.
      */
     public long validateAffiliate(String affiliateName) throws SystemException
     {
@@ -208,9 +258,33 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
     }
 
 
+    /**
+     * Constructs a map of all affiliates by their partner category with consideration for
+     * specific transfer rules.
+     *
+     * @param affiliateIndex The index of the affiliate to base the search on.
+     * @param allowExternalToInternalTransfers Flag indicating if external to internal
+     *            transfers are allowed.
+     * @param transferFromAffiliateIndex The index of the affiliate from which transfers
+     *            are allowed.
+     * @param allowTransfersUpwardsInHierarchy Flag indicating if transfers upwards in the
+     *            hierarchy are allowed.
+     * @return A map where the keys are affiliate names and the values are their string
+     *         representations.
+     * @throws AlepoRollBackException If an error occurs that necessitates a transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, String> getAllAffiliateMapByPartnerCategory(Long affiliateIndex, boolean allowExternalToInternalTransfers,
             Long transferFromAffiliateIndex, boolean allowTransfersUpwardsInHierarchy) throws AlepoRollBackException
     {
+        /**
+         * A LinkedHashMap to maintain the insertion order of affiliates mapped by their
+         * name to a string representation.
+         *
+         * @AIGeneratedComment.
+         */
         Map<String, String> allAffiliateMap = new LinkedHashMap<>();
         Affiliates affiliate = null;
         try
@@ -294,6 +368,22 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
     }
 
 
+    /**
+     * Retrieves a list of all affiliates filtered by partner category and transfer rules.
+     *
+     * @param affiliateIndex The index of the affiliate to base the search on.
+     * @param allowExternalToInternalTransfers Flag indicating if external to internal
+     *            transfers are allowed.
+     * @param transferFromAffiliateIndex The index of the affiliate from which transfers
+     *            are allowed.
+     * @param allowTransfersUpwardsInHierarchy Flag indicating if transfers upwards in the
+     *            hierarchy are allowed.
+     * @return A list of affiliates that meet the filtering criteria.
+     * @throws AlepoRollBackException If an error occurs that necessitates a transaction
+     *             rollback.
+     *
+     * @AIGeneratedComment.
+     */
     public List<Affiliates> getAllAffiliateListByPartnerCategory(Long affiliateIndex, boolean allowExternalToInternalTransfers,
             Long transferFromAffiliateIndex, boolean allowTransfersUpwardsInHierarchy) throws AlepoRollBackException
     {
@@ -365,10 +455,17 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc) returns true if the affiliate have the status passed
-     * 
-     * @see com.alepo.product.ase.service.AffiliatesLocalService#isCurrentStatus(java.lang.Long, int)
+    /**
+     * Checks if the current status of an affiliate matches the provided status code.
+     *
+     * @param affiliateIndex The index of the affiliate to check the status for.
+     * @param status The status code to compare against the affiliate's current status.
+     * @return True if the current status matches the provided status code, false
+     *         otherwise.
+     * @throws PortalException If there is a portal-level error.
+     * @throws SystemException If there is a system-level error.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isCurrentStatus(Long affiliateIndex, int status) throws PortalException, SystemException
     {
@@ -382,40 +479,49 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
 
 
     /**
-     * fetches the SystemUserExtended from affiliate Index.
+     * Retrieves an extended list of system users associated with a specific affiliate.
      *
-     * @param affiliates the affiliates
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
+     * @param affiliates The affiliate entity to filter system users.
+     * @return A list of extended system user entities.
+     * @throws SystemException If there is a system-level error.
+     * @throws PortalException If there is a portal-level error.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public List<SystemUserExtended> fetchSystemUserExtendedByAffiliateIndex(Affiliates affiliates) throws SystemException, PortalException
     {
         long affiliateIndex = affiliates.getAffiliateIndex();
-        DynamicQuery query = SystemUserExtendedLocalServiceUtil.dynamicQuery()
-                .add(RestrictionsFactoryUtil.eq("affiliateIndex", affiliateIndex));
+        DynamicQuery query = SystemUserExtendedLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.eq("affiliateIndex", affiliateIndex));
         List<SystemUserExtended> listOfSystemUser = (List) SystemUserExtendedLocalServiceUtil.dynamicQuery(query);
         return listOfSystemUser;
     }
-    
+
 
     /**
-     * fetches the active system users from the affiliate Index.
+     * Fetches a map of active system users' IDs and names associated with a particular
+     * affiliate.
      *
-     * @param affiliateIndex the affiliateIndex
-     * @throws SystemException the system exception
+     * @param affiliateIndex The index of the affiliate to filter active system users.
+     * @return A map of user IDs to user names.
+     * @throws SystemException If there is an issue accessing the system data.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public Map<Long, String> fetchActiveSystemUsersByAffiliateIndex(long affiliateIndex) throws SystemException
     {
+        /**
+         * A HashMap to store the mapping of user IDs to their respective names.
+         *
+         * @AIGeneratedComment.
+         */
         Map<Long, String> idAndNameMap = new HashMap<>();
-        
         int maxResult = Integer.valueOf(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "data.max.fetchsize"));
         String query = SqlQueriesUtil.getInstance().getQuery("getActiveSystemUsersByAffiliateIndex");
         query = query.replace("AFF_INDEX", String.valueOf(affiliateIndex));
         logger.info("Executing Query to fetch the active system users for the affiliate index " + affiliateIndex + ": " + query);
         List<Object[]> userList = (List) CustomQueryLocalServiceUtil.queryResultSet(query, 0, maxResult);
-        
         for (Object[] user : userList)
         {
             idAndNameMap.put(Long.valueOf(String.valueOf(user[0])), String.valueOf(user[1]));

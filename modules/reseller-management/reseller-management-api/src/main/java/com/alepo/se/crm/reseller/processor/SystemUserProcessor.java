@@ -6,73 +6,73 @@ import com.alepo.se.administrator.security.EncoderFactory;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.crm.reseller.constants.AffiliateState;
+import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
 import com.alepo.se.extension.exception.NoSuchSystemUserExtendedException;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
+import com.alepo.se.extension.utils.SystemUserHelper;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
-import com.alepo.se.workflow.utils.UIHelper;
-import com.liferay.announcements.kernel.model.AnnouncementsDelivery;
-import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.exception.*;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.liferay.portal.kernel.language.LanguageUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.Map;
+
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang.math.NumberUtils;
+import org.osgi.service.component.annotations.Component;
+
 import com.liferay.portal.kernel.exception.AddressCityException;
 import com.liferay.portal.kernel.exception.AddressStreetException;
 import com.liferay.portal.kernel.exception.AddressZipException;
+import com.liferay.portal.kernel.exception.ContactNameException;
 import com.liferay.portal.kernel.exception.PhoneNumberException;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.exception.UserEmailAddressException;
 import com.liferay.portal.kernel.exception.UserIdException;
 import com.liferay.portal.kernel.exception.UserPasswordException;
 import com.liferay.portal.kernel.exception.UserScreenNameException;
-import com.liferay.portal.kernel.language.LanguageUtil;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.model.Address;
-import com.liferay.portal.kernel.model.Company;
-import com.liferay.portal.kernel.model.EmailAddress;
-import com.liferay.portal.kernel.model.Phone;
-import com.liferay.portal.kernel.model.User;
-import com.liferay.portal.kernel.model.UserGroupRole;
-import com.liferay.portal.kernel.model.Website;
-import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
-import com.liferay.portal.kernel.service.PasswordPolicyLocalServiceUtil;
-import com.liferay.portal.kernel.service.ServiceContext;
-import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.LocaleUtil;
-import com.liferay.portal.kernel.util.PropsUtil;
-import com.liferay.portal.kernel.util.TimeZoneUtil;
-import com.liferay.portal.model.impl.UserImpl;
-
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.List;
-
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.lang.math.NumberUtils;
 
 
 /**
- * SystemUserProcessor does add update of affiliate users.
- * 
- * @author Hussain Rana & ratnesh.sachan
+ * The SystemUserProcessor class extends the RequestProcessorAbstract to provide specific
+ * implementations for processing system user requests.
+ *
+ * This class is designed to handle operations such as creating, updating, and deleting
+ * system user records. It leverages methods defined in the abstract superclass to ensure
+ * consistent request processing behavior.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
-public class SystemUserProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class SystemUserProcessor extends RequestProcessorAbstract
 {
 
     private static Log _logger = LogFactoryUtil.getLog(SystemUserProcessor.class);
 
 
     /**
-     * Instantiates a new SystemUserProcessor.
-     * 
-     * @throws Exception the exception
+     * Constructs a new SystemUserProcessor instance.
+     *
+     * This constructor initializes the processor for handling system user operations. It
+     * may throw an exception if an error occurs during the initialization process.
+     *
+     * @throws Exception if initialization fails.
+     *
+     * @AIGeneratedComment.
      */
     public SystemUserProcessor() throws Exception
     {
@@ -81,10 +81,15 @@ public class SystemUserProcessor extends RequestProcessor
 
 
     /**
-     * Instantiates a new default value processor.
+     * Constructs a new SystemUserProcessor with the specified configuration parameter.
+     * This constructor initializes the processor with necessary configuration settings
+     * that will be used in the processing of system user-related requests.
      *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * @param configurationParam The configuration parameter required for initializing the
+     *            processor.
+     * @throws AlepoCustomException If an error occurs during the initialization process.
+     *
+     * @AIGeneratedComment.
      */
     public SystemUserProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -92,6 +97,16 @@ public class SystemUserProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Processes a request encapsulated in the DelegateContext. This protected method
+     * serves as the entry point for processing various types of requests and generating
+     * the appropriate DelegateResponse based on the context data.
+     *
+     * @param ctx The DelegateContext containing the request details and parameters.
+     * @return A DelegateResponse representing the result of the request processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -99,312 +114,179 @@ public class SystemUserProcessor extends RequestProcessor
         String cmd = getConfigurationParamName();
         try
         {
-            if (cmd.equals("ADD"))
+            switch (cmd)
             {
-                return addSystemUser(ctx);
-            }
-            else if (cmd.equals("UPDATE"))
-            {
-                return updateSystemUser(ctx);
-            }
-            else if (cmd.equals("SETPIN"))
-            {
-                return setSystemUserPIN(ctx);
-            }
-            else if (cmd.equals("AUTHPIN"))
-            {
-                return authenticatePIN(ctx);
+                case "ADD" :
+                    return addSystemUser(ctx);
+                case "UPDATE" :
+                    return updateSystemUser(ctx);
+                case "SETPIN" :
+                    return setSystemUserPIN(ctx);
+                case "AUTHPIN" :
+                    return authenticatePIN(ctx);
+                default :
+                    throw new IllegalArgumentException("Invalid command: " + cmd);
             }
         }
-        catch (Exception ex)
+        catch (PortalException | SystemException ex)
         {
-            Throwable e = null;
-            String errorMessageKey = ex.getMessage();
-            if (ex instanceof SystemException)
+            setErrorMessageKey(response, ctx, ex);
+        }
+        catch (RuntimeException e)
+        {
+            String errorMessageKey = e.getMessage();
+            if (e.getCause().getMessage().contains("UQ_systemuserextended_mobile"))
             {
-                e = ex.getCause();
-            }
-            if (e == null)
-            {
-                e = ex;
-            }
-            if (e instanceof UserScreenNameException.MustNotBeDuplicate)
-            {
-                errorMessageKey = "the-screen-name-you-requested-is-already-taken";
-            }
-            else if (e instanceof UserScreenNameException.MustNotBeReserved)
-            {
-                errorMessageKey = "the-screen-name-you-requested-is-reserved";
-            }
-            else if (e instanceof UserScreenNameException)
-            {
-                errorMessageKey = "Please enter a valid User ID.";
-            }
-            else if (e instanceof UserEmailAddressException.MustNotBeDuplicate)
-            {
-                errorMessageKey = "the-email-address-you-requested-is-already-taken";
-            }
-            else if (e instanceof UserEmailAddressException.MustNotBeReserved)
-            {
-                errorMessageKey = "the-email-address-you-requested-is-reserved";
-            }
-            else if (e instanceof UserEmailAddressException)
-            {
-                errorMessageKey = "please-enter-a-valid-email-address";
-            }
-            else if (e instanceof ContactNameException.MustHaveFirstName)
-            {
-                errorMessageKey = "please-enter-a-valid-first-name";
-            }
-            else if (e instanceof ContactNameException.MustHaveLastName)
-            {
-                errorMessageKey = "please-enter-a-valid-last-name";
-            }
-            else if (e instanceof UserIdException)
-            {
-                errorMessageKey = "the-user-id-you-requested-is-already-taken";
-            }
-            else if (e instanceof UserIdException.MustNotBeReserved)
-            {
-                errorMessageKey = "the-user-id-you-requested-is-reserved";
-            }
-            else if (e instanceof UserIdException)
-            {
-                errorMessageKey = "please-enter-a-valid-user-id";
-            }
-            else if (e instanceof AddressCityException)
-            {
-                errorMessageKey = "please-enter-a-valid-city";
-            }
-            else if (e instanceof AddressStreetException)
-            {
-                errorMessageKey = "please-enter-a-valid-street";
-            }
-            else if (e instanceof AddressZipException)
-            {
-                errorMessageKey = "please-enter-a-valid-zip";
-            }
-            else if (e instanceof NumberFormatException)
-            {
-            	errorMessageKey = "please-enter-a-valid-phone-number";
-            }
-			else if (e.getCause() instanceof com.liferay.portal.kernel.dao.orm.ORMException
-					&& e.getMessage().contains("Duplicate entry")
-					&& e.getMessage().contains("UQ_systemuserextended_mobile")) 
-			{
-				if (cmd.equals("ADD")) 
-				{
-					SystemUserExtended systemUserExtendedObj = (SystemUserExtended) ctx.getValue("systemUserExtendedObj");
-					User userObj = (User) ctx.getValue("userObj");
-					userObj.setUserId(systemUserExtendedObj.getUserId());
-					logger_.info("Deleting the User Created at KC");
-					//TODO: resolve after liferay module migration 
-					//KeyCloakUtil.deleteUser(userObj, systemUserExtendedObj);
-				}
-				errorMessageKey = LiferayExtensionErrorKeys.KEY_MOBILE_NUMBER_ALREADY_EXISTS_ERROR;
-			}
-            else if (e instanceof PhoneNumberException)
-            {
-                errorMessageKey = "please-enter-a-valid-phone-number";
-            }
-            else if (e instanceof UserPasswordException)
-            {
-                UserPasswordException upe = (UserPasswordException) e;
-                //TODO : Check with latest Liferay documentation for UserPasswordException and update below code
-				/*
-				 * if (upe.getType() == UserPasswordException.PASSWORD_ALREADY_USED) {
-				 * errorMessageKey =
-				 * "that-password-has-already-been-used-please-enter-in-a-different-password"; }
-				 * else if (upe.getType() ==
-				 * UserPasswordException.PASSWORD_CONTAINS_TRIVIAL_WORDS) { errorMessageKey =
-				 * "that-password-uses-common-words-please-enter-in-a-password-that-is-harder-to-guess-i-e-contains-a-mix-of-numbers-and-letters";
-				 * } if (upe.getType() == UserPasswordException.PASSWORD_INVALID) {
-				 * errorMessageKey =
-				 * "that-password-is-invalid-please-enter-in-a-different-password"; } else if
-				 * (upe.getType() == UserPasswordException.PASSWORD_LENGTH) { errorMessageKey =
-				 * "that-password-is-too-short-or-too-long-please-make-sure-your-password-is-between-x-and-512-characters";
-				 * } if (upe.getType() == UserPasswordException.PASSWORD_NOT_CHANGEABLE) {
-				 * errorMessageKey = "your-password-cannot-be-changed"; } else if (upe.getType()
-				 * == UserPasswordException.PASSWORD_SAME_AS_CURRENT) { errorMessageKey =
-				 * "your-new-password-cannot-be-the-same-as-your-old-password-please-enter-in-a-different-password";
-				 * } if (upe.getType() == UserPasswordException.PASSWORD_TOO_YOUNG) {
-				 * errorMessageKey =
-				 * "you-cannot-change-your-password-yet-please-wait-at-least-x-before-changing-your-password-again";
-				 * } else if (upe.getType() == UserPasswordException.PASSWORDS_DO_NOT_MATCH) {
-				 * errorMessageKey =
-				 * "the-passwords-you-entered-do-not-match-each-other-please-re-enter-your-password";
-				 * }
-				 */
+                errorMessageKey = LiferayExtensionErrorKeys.KEY_MOBILE_NUMBER_ALREADY_EXISTS_ERROR;
             }
             response.setStatusKey(ctx.getOperationCode(), LanguageUtil.get(CommonUtils.getUserLocale(), errorMessageKey));
         }
+        catch (AlepoCustomException e)
+        {
+            response.setStatus(e);
+        }
         return response;
     }
 
 
-    /*
-     * Adds the affiliate system user .
-     * 
-     * @param DelegateContext the DelegateContext
-     * 
-     * @returns DelegateResponse the DelegateResponse
+    /**
+     * Sets the error message key in the DelegateResponse based on the exception
+     * encountered. This method is used to map exceptions to user-friendly error messages
+     * that can be displayed or logged.
+     *
+     * @param response The DelegateResponse to be updated with the error message key.
+     * @param ctx The DelegateContext associated with the current operation.
+     * @param e The Exception that was caught during processing.
+     *
+     * @AIGeneratedComment.
      */
-    private DelegateResponse addSystemUser(DelegateContext ctx) throws Exception
+    private void setErrorMessageKey(DelegateResponse response, DelegateContext ctx, Exception e)
     {
-        DelegateResponse response = new DelegateResponse();
-        String password1 = ctx.getValue("password", "password").toString();
-        String password2 = password1;
-        boolean autoScreenName = GetterUtil.getBoolean(ctx.getStringValue("autoScreenName"), false);
-        String screenName = GetterUtil.getString(ctx.getStringValue("screenName"), StringPool.BLANK);
-        String emailAddress = GetterUtil.getString(ctx.getStringValue("emailAddress"), StringPool.BLANK);
-        String openId = GetterUtil.getString(ctx.getStringValue("openId"), StringPool.BLANK);
-        String languageId = LocaleUtil.toLanguageId(LocaleUtil.getDefault());
-        // check
-        String timeZoneId = TimeZoneUtil.getDefault().getID();
-        String firstName = GetterUtil.getString(ctx.getStringValue("firstName"), StringPool.BLANK);
-        String middleName = GetterUtil.getString(ctx.getStringValue("middleName"), StringPool.BLANK);
-        String lastName = GetterUtil.getString(ctx.getStringValue("lastName"), StringPool.BLANK);
-        int prefixId = GetterUtil.getInteger(ctx.getStringValue("prefixId"), 0);
-        int suffixId = GetterUtil.getInteger(ctx.getStringValue("suffixId"), 0);
-        boolean male = GetterUtil.getBoolean(ctx.getStringValue("male"), true);
-        int birthdayMonth = Calendar.JANUARY;
-        int birthdayDay = 1;
-        int birthdayYear = 1970;
-        String jobTitle = GetterUtil.getString(ctx.getStringValue("jobTitle"), StringPool.BLANK);
-        Company company = CompanyLocalServiceUtil.getCompanyByWebId(PropsUtil.get("company.default.web.id"));
-        long passwordPolicy = PasswordPolicyLocalServiceUtil.getDefaultPasswordPolicy(company.getCompanyId()).getPrimaryKey();
-        long groupIds[] = null;
-        long[] organizationIds = null;
-        long[] roleIds = null;
-        long[] userGroupIds = null;
-        roleIds = SystemUserHelper.getRolesLongArray(ctx);
-        boolean sendEmail = true;
-        List<Address> addresses = SystemUserHelper.getAddresses(ctx);
-        List<Phone> phones = SystemUserHelper.getPhones(ctx);
-        List<Website> websites = new ArrayList<Website>();
-        List<AnnouncementsDelivery> announcementsDeliveries = new ArrayList<AnnouncementsDelivery>();
-        List<EmailAddress> emailAddresses = new ArrayList<EmailAddress>();
-        ServiceContext serviceContext = new ServiceContext();
-        SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObjectByType(ctx.getKeyparamMap(), SystemUserExtended.class);
-        SystemUserExtended extendedUserActual = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(0l);
-        UIHelper.copyBean(extendedUserActual, extendedUser, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
-        long affiliateIndex = 0l;
-        boolean userInActiveFlag = false;
-        if (ctx.containsKey("affiliateId"))
+        String errorMessageKey = e.getMessage();
+        //
+        if (e.getCause() instanceof UserScreenNameException.MustNotBeDuplicate)
         {
-            Affiliates aff = AffiliatesLocalServiceUtil.getAffiliates(ctx.getStringValue("affiliateId"));
-            affiliateIndex = aff.getAffiliateIndex();
-            if (aff.getAccountStatus() != AffiliateState.Active.getIntValue())
-            {
-                userInActiveFlag = true;
-            }
+            errorMessageKey = "the-screen-name-you-requested-is-already-taken";
         }
-        extendedUserActual.setAffiliateIndex(affiliateIndex);
-        extendedUserActual.setMobile(Long.parseLong((ctx.getStringValue("userMobile"))));
-        
-        User user = (User) UIHelper.getObjectByType(ctx.getKeyparamMap(), UserImpl.class);
-        ctx.setValue("userObj", user);
-        ctx.setValue("systemUserExtendedObj", extendedUserActual);
-      
-        User createdUser = SystemUserExtendedLocalServiceUtil.addUser(0, company.getCompanyId(), false, password1, password2, autoScreenName,
-                screenName, emailAddress, openId, LocaleUtil.getDefault(), languageId, timeZoneId, firstName, middleName, lastName, prefixId,
-                suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail,
-                addresses, emailAddresses, phones, websites, announcementsDeliveries, serviceContext, passwordPolicy, extendedUserActual);
-        logger_.info("System User Added: " + createdUser);
-        if (userInActiveFlag)
+        else if (e.getCause() instanceof UserScreenNameException.MustNotBeReserved)
         {
-        	//TODO: resolve after liferay module migration 
-        	//UserLocalServiceUtil.updateActive(createdUser.getUserId(), false);
+            errorMessageKey = "the-screen-name-you-requested-is-reserved";
         }
-        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
-        response.setValue("status", BasicErrorCodes.KEY_SUCCESS);
-        return response;
+        else if (e.getCause() instanceof UserScreenNameException.MustValidate)
+        {
+            errorMessageKey = "Please enter a valid User ID.";
+        }
+        else if (e.getCause() instanceof UserScreenNameException)
+        {
+            errorMessageKey = "Please enter a valid User ID.";
+        }
+        else if (e.getCause() instanceof UserEmailAddressException.MustNotBeDuplicate)
+        {
+            errorMessageKey = "the-email-address-you-requested-is-already-taken";
+        }
+        else if (e.getCause() instanceof UserEmailAddressException.MustNotBeReserved)
+        {
+            errorMessageKey = "the-email-address-you-requested-is-reserved";
+        }
+        else if (e.getCause() instanceof UserEmailAddressException)
+        {
+            errorMessageKey = "please-enter-a-valid-email-address";
+        }
+        else if (e.getCause() instanceof ContactNameException.MustHaveFirstName)
+        {
+            errorMessageKey = "please-enter-a-valid-first-name";
+        }
+        else if (e.getCause() instanceof ContactNameException.MustHaveLastName)
+        {
+            errorMessageKey = "please-enter-a-valid-last-name";
+        }
+        else if (e.getCause() instanceof UserIdException.MustNotBeReserved)
+        {
+            errorMessageKey = "the-user-id-you-requested-is-reserved";
+        }
+        else if (e.getCause() instanceof UserIdException.MustNotBeNull)
+        {
+            errorMessageKey = "please-enter-a-valid-user-id";
+        }
+        else if (e.getCause() instanceof AddressCityException)
+        {
+            errorMessageKey = "please-enter-a-valid-city";
+        }
+        else if (e.getCause() instanceof AddressStreetException)
+        {
+            errorMessageKey = "please-enter-a-valid-street";
+        }
+        else if (e.getCause() instanceof AddressZipException)
+        {
+            errorMessageKey = "please-enter-a-valid-zip";
+        }
+        else if (e.getCause() instanceof NumberFormatException)
+        {
+            errorMessageKey = "please-enter-a-valid-phone-number";
+        }
+        else if (e.getCause() instanceof PhoneNumberException)
+        {
+            errorMessageKey = "please-enter-a-valid-phone-number";
+        }
+        if (e.getCause() instanceof UserPasswordException.MustNotBeRecentlyUsed)
+        {
+            errorMessageKey = "that-password-has-already-been-used-please-enter-in-a-different-password";
+        }
+        else if (e.getCause() instanceof UserPasswordException.MustNotBeTrivial)
+        {
+            errorMessageKey = "that-password-uses-common-words-please-enter-in-a-password-that-is-harder-to-guess-i-e-contains-a-mix-of-numbers-and-letters";
+        }
+        else if (e.getCause() instanceof UserPasswordException.MustBeLonger)
+        {
+            errorMessageKey = "that-password-is-too-short-or-too-long-please-make-sure-your-password-is-between-x-and-512-characters";
+        }
+        else if (e.getCause() instanceof UserPasswordException.MustNotBeChanged)
+        {
+            errorMessageKey = "your-password-cannot-be-changed";
+        }
+        else if (e.getCause() instanceof UserPasswordException.MustNotBeEqualToCurrent)
+        {
+            errorMessageKey = "your-new-password-cannot-be-the-same-as-your-old-password-please-enter-in-a-different-password";
+        }
+        if (e.getCause() instanceof UserPasswordException.MustNotBeChangedYet)
+        {
+            errorMessageKey = "you-cannot-change-your-password-yet-please-wait-at-least-x-before-changing-your-password-again";
+        }
+        else if (e.getCause() instanceof UserPasswordException.MustMatch)
+        {
+            errorMessageKey = "the-passwords-you-entered-do-not-match-each-other-please-re-enter-your-password";
+        }
+        else if (e.getCause() instanceof UserPasswordException)
+        {
+            errorMessageKey = "that-password-is-invalid-please-enter-in-a-different-password";
+        }
+        //
+        response.setStatusKey(ctx.getOperationCode(), LanguageUtil.get(CommonUtils.getUserLocale(), errorMessageKey));
     }
 
 
-    /*
-     * Updates the affiliate system user .
-     * 
-     * @param DelegateContext the DelegateContext
-     * 
-     * @returns DelegateResponse the DelegateResponse
+    /**
+     * Adds a new system user based on the information provided in the DelegateContext.
+     * This method creates a system user record and returns a DelegateResponse indicating
+     * the success or failure of the operation.
+     *
+     * @param ctx The DelegateContext containing the new system user's details.
+     * @return A DelegateResponse encapsulating the result of the add operation.
+     * @throws AlepoCustomException If a custom exception occurs during user creation.
+     * @throws PortalException If there is an issue with the portal's operation while
+     *             adding the user.
+     *
+     * @AIGeneratedComment.
      */
-    private DelegateResponse updateSystemUser(DelegateContext ctx) throws Exception
+    private DelegateResponse addSystemUser(DelegateContext ctx) throws AlepoCustomException, PortalException
     {
         DelegateResponse response = new DelegateResponse();
-        String password1 = StringPool.BLANK;
-        String smsSn = GetterUtil.getString(ctx.getStringValue("smsSn"), StringPool.BLANK);
-        String aimSn = GetterUtil.getString(ctx.getStringValue("aimSn"), StringPool.BLANK);
-        String facebookSn = GetterUtil.getString(ctx.getStringValue("facebookSn"), StringPool.BLANK);
-        String icqSn = GetterUtil.getString(ctx.getStringValue("icqSn"), StringPool.BLANK);
-        String jabberSn = GetterUtil.getString(ctx.getStringValue("jabberSn"), StringPool.BLANK);
-        String msnSn = GetterUtil.getString(ctx.getStringValue("msnSn"), StringPool.BLANK);
-        String mySpaceSn = GetterUtil.getString(ctx.getStringValue("mySpaceSn"), StringPool.BLANK);
-        String skypeSn = GetterUtil.getString(ctx.getStringValue("skypeSn"), StringPool.BLANK);
-        String twitterSn = GetterUtil.getString(ctx.getStringValue("twitterSn"), StringPool.BLANK);
-        String ymSn = GetterUtil.getString(ctx.getStringValue("ymSn"), StringPool.BLANK);
-        String reminderQueryQuestion = GetterUtil.getString(ctx.getStringValue("reminderQueryQuestion"), StringPool.BLANK);
-        String reminderQueryAnswer = GetterUtil.getString(ctx.getStringValue("reminderQueryAnswer"), StringPool.BLANK);
-        int prefixId = GetterUtil.getInteger(ctx.getStringValue("prefixId"), 0);
-        int suffixId = GetterUtil.getInteger(ctx.getStringValue("suffixId"), 0);
-        List<UserGroupRole> userGroupRoles = new ArrayList<UserGroupRole>();
-        List<Website> websites = new ArrayList<Website>();
-        List<AnnouncementsDelivery> announcementsDeliveries = new ArrayList<AnnouncementsDelivery>();
-        List<EmailAddress> emailAddresses = new ArrayList<EmailAddress>();
-        ServiceContext serviceContext = new ServiceContext();
-        int birthdayMonth = Calendar.JANUARY;
-        int birthdayDay = 1;
-        int birthdayYear = 1970;
-        Company company = CompanyLocalServiceUtil.getCompanyByWebId(PropsUtil.get("company.default.web.id"));
-        User actualUser = UserLocalServiceUtil.getUserByScreenName(company.getCompanyId(), ctx.getStringValue("screenName"));
-        User user = (User) UIHelper.getObjectByType(ctx.getKeyparamMap(), UserImpl.class);
-        UIHelper.copyBean(actualUser, user, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
-        user = actualUser;
-        List<Address> addresses = new ArrayList<Address>();
-        addresses.add(SystemUserHelper.updateAddresses(ctx, user));
-        List<Phone> phones = SystemUserHelper.getPhones(ctx);
-        SystemUserExtended extendedUserActual = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
-        long[] roleIds = SystemUserHelper.getRolesLongArray(ctx);
-        SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObjectByType(ctx.getKeyparamMap(), SystemUserExtended.class);
-        UIHelper.copyBean(extendedUserActual, extendedUser, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
-        if (roleIds.length < 1)
-        {
-            roleIds = user.getRoleIds();
-        }
-        
-        if (ctx.containsKey("userMobile"))
-        {
-            extendedUserActual.setMobile(Long.parseLong((ctx.getStringValue("userMobile"))));
-        }
-        
-        user = SystemUserExtendedLocalServiceUtil.updateUser(user.getUserId(), user.getPassword(), password1, password1, false, reminderQueryQuestion,
-                reminderQueryAnswer, user.getScreenName(), user.getEmailAddress(), user.getOpenId(), user.getLanguageId(), user.getTimeZoneId(),
-                user.getGreeting(), user.getComments(), user.getFirstName(), user.getMiddleName(), user.getLastName(), prefixId, suffixId,
-                user.getMale(), birthdayMonth, birthdayDay, birthdayYear, smsSn, aimSn, facebookSn, icqSn, jabberSn, msnSn, mySpaceSn, skypeSn,
-                twitterSn, ymSn, user.getJobTitle(), user.getGroupIds(), user.getOrganizationIds(), roleIds, userGroupRoles, user.getUserGroupIds(),
-                addresses, emailAddresses, phones, websites, announcementsDeliveries, serviceContext, user.getPasswordPolicy().getPrimaryKey(),
-                extendedUserActual);
-        logger_.info("Updated System User: " + user);
-        //TODO: resolve after liferay module migration 
-        boolean userActiveFlag = true; //user.getActive();
-        boolean userLockoutFlag = user.getLockout();
-        if (!StringUtils.isEmpty(ctx.getStringValue("userActive")))
-        {
-            userActiveFlag = GetterUtil.getBoolean((String) ctx.getValue("userActive"));
-        }
-        if (!StringUtils.isEmpty(ctx.getStringValue("userLockout")))
-        {
-            userLockoutFlag = GetterUtil.getBoolean((String) ctx.getValue("userLockout"));
-        }
-        //TODO: resolve after liferay module migration 
-        User updateActive = null; //UserLocalServiceUtil.updateActive(user.getUserId(), userActiveFlag);
-        UserLocalServiceUtil.updateLockout(updateActive, userLockoutFlag);
-        UserLocalServiceUtil.updateAgreedToTermsOfUse(user.getUserId(), true);
-        if (ctx.containsKey("password"))
-        {
-            logger_.info("requested to change password...");
-            SystemUserHelper.processChangePassword(ctx, user);
-        }
+        Affiliates affiliate = getAffiliate(ctx.getOperationCode(), ctx.getKeyparamMap());
+        ctx.setValue("affiliateIndex", affiliate.getAffiliateIndex());
+        ctx.setValue("email", SystemUserHelper.getString(ctx.getKeyparamMap(), "emailAddress"));
+        boolean status = (affiliate.getAccountStatus() == AffiliateState.Active.getIntValue());
+        SystemUserHelper.addUser(ctx.getKeyparamMap(), UserObjectThreadLocal.getObject().getUser().getUserId(), CompanyThreadLocal.getCompanyId(),
+                status);
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         response.setValue("status", BasicErrorCodes.KEY_SUCCESS);
         return response;
@@ -412,11 +294,71 @@ public class SystemUserProcessor extends RequestProcessor
 
 
     /**
-     * this method will find the user linked to email id and then will set pin & device
-     * token for that user.
-     * 
-     * @param ctx
-     * @return
+     * Retrieves an affiliate based on the operation code and additional parameters. This
+     * method searches for an affiliate that matches the given operation code and uses the
+     * provided map of parameters for further query refinement.
+     *
+     * @param operationCode The operation code associated with the affiliate.
+     * @param map A map containing additional parameters to aid in the search.
+     * @return The Affiliates object corresponding to the operation code and parameters.
+     * @throws AlepoCustomException If an error occurs during the retrieval process.
+     *
+     * @AIGeneratedComment.
+     */
+    private Affiliates getAffiliate(String operationCode, Map<String, Object> map) throws AlepoCustomException
+    {
+        Affiliates affiliate = AffiliatesLocalServiceUtil.createAffiliates(0L);
+        if (map.containsKey("affiliateId"))
+        {
+            String affiliateId = (String) map.get("affiliateId");
+            affiliate = AffiliatesLocalServiceUtil.getAffiliates(affiliateId);
+            if (affiliate == null)
+            {
+                throw new AlepoCustomException(operationCode, ResellerErrorCode.KEY_AFFILIATE_NOT_FOUND, affiliateId);
+            }
+            return affiliate;
+        }
+        return affiliate;
+    }
+
+
+    /**
+     * Updates the system user's information based on the data provided in the
+     * DelegateContext. This method applies changes to the system user's details and
+     * handles any exceptions that may occur during the update process.
+     *
+     * @param ctx The DelegateContext containing the updated system user's information.
+     * @return A DelegateResponse indicating the outcome of the update operation.
+     * @throws PortalException If there is an issue with the portal's operation during the
+     *             update.
+     * @throws AlepoCustomException If a custom exception occurs specific to the Alepo
+     *             system.
+     *
+     * @AIGeneratedComment.
+     */
+    private DelegateResponse updateSystemUser(DelegateContext ctx) throws PortalException, AlepoCustomException
+    {
+        DelegateResponse response = new DelegateResponse();
+        Affiliates affiliate = getAffiliate(ctx.getOperationCode(), ctx.getKeyparamMap());
+        ctx.setValue("affiliateIndex", affiliate.getAffiliateIndex());
+        SystemUserHelper.updateSystemUser(ctx.getKeyparamMap(), CompanyThreadLocal.getCompanyId());
+        // TODO: To be checked and remove this comment after testing. The keycloak
+        // password update is removed from here.
+        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+        response.setValue("status", BasicErrorCodes.KEY_SUCCESS);
+        return response;
+    }
+
+
+    /**
+     * Sets the PIN for a system user within the DelegateContext. This method is
+     * responsible for assigning a new PIN to the system user and encapsulating the result
+     * in a DelegateResponse.
+     *
+     * @param ctx The DelegateContext containing the system user's details.
+     * @return A DelegateResponse indicating the success or failure of setting the PIN.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse setSystemUserPIN(DelegateContext ctx)
     {
@@ -446,25 +388,32 @@ public class SystemUserProcessor extends RequestProcessor
         catch (SystemException e)
         {
             response.setStatusKey(ctx.getOperationCode(), "Unable to set PIN", e.getMessage());
-            e.printStackTrace();
+            _logger.warn("Error occurred in setting system user pin: " + e.getMessage());
         }
         return response;
     }
 
 
     /**
-     * this method is used to check mandatory params and do validations
-     * 
-     * @param DelegateContext,DelegateResponse
-     * @param ctx
-     * @return DelegateResponse
+     * Checks for the presence of mandatory parameters in the DelegateContext. This method
+     * validates that all required parameters for processing are present and updates the
+     * response accordingly.
+     *
+     * @param response The initial DelegateResponse to be updated based on parameter
+     *            presence.
+     * @param ctx The DelegateContext containing the parameters to be checked.
+     * @return An updated DelegateResponse reflecting the presence or absence of mandatory
+     *         parameters.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse checkMandatoryParams(DelegateResponse response, DelegateContext ctx)
     {
         String cmd = getConfigurationParamName();
-		if (!ctx.containsKey("deviceToken") && !ctx.containsKey("email") && !ctx.containsKey("systemUserId") && !ctx.containsKey("mobileNumber")) 
-		{
-            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "deviceToken / email / systemUserId / mobileNumber");
+        if (!ctx.containsKey("deviceToken") && !ctx.containsKey("email") && !ctx.containsKey("systemUserId") && !ctx.containsKey("mobileNumber"))
+        {
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,
+                    "deviceToken / email / systemUserId / mobileNumber");
             return response;
         }
         if ((ctx.containsKey("deviceToken") && org.apache.commons.lang.StringUtils.isBlank(ctx.getStringValue("deviceToken")))
@@ -472,7 +421,8 @@ public class SystemUserProcessor extends RequestProcessor
                 || (ctx.containsKey("systemUserId") && org.apache.commons.lang.StringUtils.isBlank(ctx.getStringValue("systemUserId")))
                 || (ctx.containsKey("mobileNumber") && org.apache.commons.lang.StringUtils.isBlank(ctx.getStringValue("mobileNumber"))))
         {
-            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_PARAMETER_DATA_RECEIVED, "deviceToken / email / systemUserId / mobileNumber");
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_PARAMETER_DATA_RECEIVED,
+                    "deviceToken / email / systemUserId / mobileNumber");
             return response;
         }
         String pinLength = null;
@@ -482,7 +432,7 @@ public class SystemUserProcessor extends RequestProcessor
         }
         catch (SystemException e)
         {
-            e.printStackTrace();
+            _logger.error("Error occurred: " + e.getMessage());
         }
         if (!NumberUtils.isDigits(String.valueOf(ctx.getValue("PIN"))))
         {
@@ -499,6 +449,16 @@ public class SystemUserProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Encrypts the provided PIN using a predefined encryption algorithm. The method takes
+     * a plain text PIN and returns its encrypted version, ensuring that the PIN is stored
+     * securely.
+     *
+     * @param pin The plain text PIN to be encrypted.
+     * @return The encrypted PIN as a String.
+     *
+     * @AIGeneratedComment.
+     */
     private String encryptPIN(String pin)
     {
         EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());
@@ -508,18 +468,22 @@ public class SystemUserProcessor extends RequestProcessor
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            _logger.error("Error occurred: " + e.getMessage());
         }
         return null;
     }
 
 
     /**
-     * This method will authenticate PIN linked to device token.
-     * 
-     * @param ctx
-     * @return
-     * @throws Exception
+     * Authenticates the PIN provided in the DelegateContext. This method checks if the
+     * PIN associated with the system user in the context is valid and throws an exception
+     * if no such user exists.
+     *
+     * @param ctx The DelegateContext containing the system user's information.
+     * @return A DelegateResponse indicating the result of the authentication process.
+     * @throws NoSuchSystemUserExtendedException if the system user does not exist.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse authenticatePIN(DelegateContext ctx) throws NoSuchSystemUserExtendedException
     {
@@ -542,9 +506,10 @@ public class SystemUserProcessor extends RequestProcessor
             response.setValue("status", LiferayExtensionErrorKeys.KEY_INVALID_PIN);
             return response;
         }
-        ctx.setValue("deviceToken", sysUser.getDeviceToken().toString());
-        ctx.setOperationCode("fetchSystemUserByAttribute");
-        response = DelegateHandler.getInstance().process(ctx);
-        return response;
+        if (StringUtils.isNotBlank(sysUser.getDeviceToken()))
+        {
+            ctx.setValue("deviceToken", sysUser.getDeviceToken());
+        }
+        return DelegateHandler.getInstance().process(ctx, "fetchSystemUserByAttribute");
     }
 }

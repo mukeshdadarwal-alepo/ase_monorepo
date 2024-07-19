@@ -1,35 +1,24 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.reseller.constants;
 
 import java.util.HashMap;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The Enum AffiliateState.
+ * Defines the possible states for affiliates within a system. This enumeration represents
+ * various stages in the lifecycle of an affiliate, such as active, inactive, pending
+ * approval, or suspended.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public enum AffiliateState {
-    
-    /** The active. */
-    Active(0),
-    /** The Inactive. */
-    Inactive(1),
-    /** The Unapproved. */
-    Unapproved(2),
-	/** The Rejected. */
-    Rejected(3);
+    Active(0), Inactive(1), Unapproved(2), Rejected(3);
 
     private static Map<Integer, AffiliateState> map = new HashMap<>();
 
 
-    /**
-     * Instantiates a new Affiliate state.
-     *
-     * @param stateVal the state val
-     */
     private AffiliateState(int stateVal)
     {
         _val = stateVal;
@@ -50,26 +39,16 @@ public enum AffiliateState {
     }
 
 
-    /**
-     * Gets the int value.
-     *
-     * @return the int value
-     */
     public Integer getIntValue()
     {
         return _val;
     }
-    
-    /**
-     * Gets the int value.
-     *
-     * @return the int value
-     */
-    public  static Map<Integer, AffiliateState> getAffiliateStateMap()
+
+
+    public static Map<Integer, AffiliateState> getAffiliateStateMap()
     {
         return map;
     }
 
-    /** The _val. */
     private Integer _val;
 }

@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.reseller.service.impl;
 
 import com.alepo.se.crm.reseller.model.AffiliateAllowances;
@@ -25,40 +14,65 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the affiliate allowances local service.
+ * Provides the local service implementation for managing AffiliateAllowances.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.reseller.service.AffiliateAllowancesLocalService</code>
- * interface.
+ * This class implements the business logic for creating, updating, and retrieving
+ * AffiliateAllowances entries. It extends the base service implementation to leverage
+ * common service functionalities.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see AffiliateAllowancesLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.reseller.model.AffiliateAllowances", service = AopService.class)
 public class AffiliateAllowancesLocalServiceImpl extends AffiliateAllowancesLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.reseller.service.AffiliateAllowancesLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.reseller.service.AffiliateAllowancesLocalServiceUtil</code>.
+     */
+
     protected static final Log logger = LogFactoryUtil.getLog(AffiliateAllowancesLocalServiceImpl.class);
 
-    public AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(long affiliateIndex, long bankTypeIndex) 
+
+    /**
+     * Fetches a single AffiliateAllowances entry based on the affiliate index and bank
+     * type index.
+     *
+     * @param affiliateIndex The index of the affiliate.
+     * @param bankTypeIndex The index of the bank type.
+     * @return The AffiliateAllowances object if found, or null if not found.
+     *
+     * @AIGeneratedComment.
+     */
+    public AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(long affiliateIndex, long bankTypeIndex)
     {
-        try 
+        try
         {
             return affiliateAllowancesPersistence.fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex);
-        } 
-        catch (SystemException e) 
+        }
+        catch (SystemException e)
         {
             logger.info("Couldn't find the record for the provided affiliateIndex:" + affiliateIndex + " and bankTypeIndex:" + bankTypeIndex);
             return null;
         }
     }
+
+
+    /**
+     * Retrieves a list of AffiliateAllowances for a given affiliate index.
+     *
+     * @param affiliateIndex The index of the affiliate for which allowances are to be
+     *            retrieved.
+     * @return A list of AffiliateAllowances associated with the specified affiliate
+     *         index.
+     *
+     * @AIGeneratedComment.
+     */
     public List<AffiliateAllowances> findByAffiliateIndex(long affiliateIndex)
     {
         try

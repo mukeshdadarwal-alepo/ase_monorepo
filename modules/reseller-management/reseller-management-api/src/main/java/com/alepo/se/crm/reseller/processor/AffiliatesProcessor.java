@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.reseller.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -18,16 +15,17 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.ORMException;
 import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Country;
 import com.liferay.portal.kernel.model.Region;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.CountryServiceUtil;
 import com.liferay.portal.kernel.service.RegionServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -36,12 +34,19 @@ import com.liferay.portal.kernel.util.PropsUtil;
 import java.util.Date;
 import java.util.List;
 
+import org.osgi.service.component.annotations.Component;
 
-// TODO: Auto-generated Javadoc
+
 /**
- * The class AffiliatesProcessor extends the generic entity processor to perform
- * functional operations on stream of elements associated with the type "affiliates".
+ * The AffiliatesProcessor class is responsible for processing affiliate-related
+ * operations. It extends the GenericEntityProcessor to leverage common entity processing
+ * functionalities while implementing affiliate-specific business logic.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
+@Component(service = RequestProcessorAbstract.class)
 public class AffiliatesProcessor extends GenericEntityProcessor
 {
 
@@ -49,10 +54,14 @@ public class AffiliatesProcessor extends GenericEntityProcessor
 
 
     /**
-     * Instantiates a new affiliate processor.
+     * Constructs a new AffiliatesProcessor with the specified configuration parameter.
+     * This constructor initializes the processor with necessary configurations that
+     * dictate its behavior during affiliate processing operations.
      *
-     * @param configurationParam the configuration param
-     * @throws Exception the exception
+     * @param configurationParam The configuration parameter used to set up the processor.
+     * @throws Exception if there is an issue with the processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public AffiliatesProcessor(String configurationParam) throws Exception
     {
@@ -60,12 +69,18 @@ public class AffiliatesProcessor extends GenericEntityProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.GenericEntityRequest#processCreate(com.alepo.
-     * delegate.handler.DelegateContext, java.lang.Class)
+    /**
+     * Processes the creation of a new entity of the specified class within the given
+     * context. This method orchestrates the validation, preparation, and persistence of a
+     * new entity to ensure it meets all business rules and constraints before adding it
+     * to the system.
+     *
+     * @param ctx The context in which the entity creation is to be processed.
+     * @param entity The class of the entity that is to be created.
+     * @return A DelegateResponse indicating the outcome of the entity creation process.
+     * @throws AlepoCustomException if there is any issue during the creation process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
@@ -79,7 +94,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
                 // This case is added only for import Affiliate
                 if (ctx.containsKey("countryName") && ctx.containsKey("stateName"))
                 {
-                    Country country = CountryServiceUtil.getCountryByName(ctx.getStringValue("countryName"));
+                    Country country = CountryServiceUtil.getCountryByName(CompanyThreadLocal.getCompanyId(), ctx.getStringValue("countryName"));
                     logger.info("countryId:" + country.getCountryId());
                     ctx.setValue("country", country.getCountryId());
                     List<Region> regions = RegionServiceUtil.getRegions(country.getCountryId(), true);
@@ -102,29 +117,28 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             Affiliates affiliates = (Affiliates) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
             affiliates.setAffiliateIndex(CounterLocalServiceUtil.increment(Affiliates.class.getName()));
             AffiliateSubscriber usersImpl = (AffiliateSubscriber) UIHelper.getObject(ctx.getKeyparamMap(), AffiliateSubscriber.class);
-            AffiliateSubscriberDetail userDetailsImpl = (AffiliateSubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(), AffiliateSubscriberDetail.class);
-            
-            String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
+            AffiliateSubscriberDetail userDetailsImpl = (AffiliateSubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(),
+                    AffiliateSubscriberDetail.class);
+            String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
+                    "associateAffiliateWithPlan");
             boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
-            logger.info("Associate Affiliate with Plan : "+isAssociateAffiliateWithPlan);
-            
+            logger.info("Associate Affiliate with Plan : " + isAssociateAffiliateWithPlan);
             if (isAssociateAffiliateWithPlan)
-            {	
-            	userDetailsImpl.set_address1(ctx.getStringValue("address"));
-            	userDetailsImpl.set_state(ctx.getStringValue("state"));
-            	userDetailsImpl.set_mobile(ctx.getStringValue("phone"));
-            	userDetailsImpl.set_zip(ctx.getStringValue("zip"));
-            	userDetailsImpl.set_city(ctx.getStringValue("city"));
-            	userDetailsImpl.set_country(ctx.getStringValue("country"));
-            	userDetailsImpl.set_email(ctx.getStringValue("email"));
+            {
+                userDetailsImpl.set_address1(ctx.getStringValue("address"));
+                userDetailsImpl.set_state(ctx.getStringValue("state"));
+                userDetailsImpl.set_mobile(ctx.getStringValue("phone"));
+                userDetailsImpl.set_zip(ctx.getStringValue("zip"));
+                userDetailsImpl.set_city(ctx.getStringValue("city"));
+                userDetailsImpl.set_country(ctx.getStringValue("country"));
+                userDetailsImpl.set_email(ctx.getStringValue("email"));
             }
             else
             {
-            	affiliates.setCreationDate(new Date());
-            	affiliates.setLastUpdateDate(new Date());
-            	affiliates.setUserPaymentBalance(usersImpl.get_userPaymentBalance());
+                affiliates.setCreationDate(new Date());
+                affiliates.setLastUpdateDate(new Date());
+                affiliates.setUserPaymentBalance(usersImpl.get_userPaymentBalance());
             }
-            
             String AffiliateStatusForActivationWorkFlow = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
                     "IsAffiliateAutoApprove");
             boolean IsAffiliateAutoApprove = GetterUtil.getBoolean(AffiliateStatusForActivationWorkFlow, true);
@@ -140,7 +154,6 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             {
                 affiliates.setAccountStatus(AffiliateState.Unapproved.getIntValue());
             }
-            
             affiliates = AffiliatesLocalServiceUtil.createAffiliates(affiliates, usersImpl, userDetailsImpl);
             response.setValue("entity", affiliates);
             ctx.setValue("affiliateIndex", affiliates.getAffiliateIndex());
@@ -150,17 +163,6 @@ public class AffiliatesProcessor extends GenericEntityProcessor
         catch (AlepoCustomException ae)
         {
             throw ae;
-        }
-        catch (SystemException e)
-        {
-        	if (e.getCause() instanceof com.liferay.portal.kernel.dao.orm.ORMException && e.getMessage().contains("Duplicate entry") && e.getMessage().contains("UQ_affiliates_phone")) 
-			{
-				throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
-			}
-			else 
-			{
-				throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
-			}
         }
         catch (PortalException e)
         {
@@ -174,6 +176,17 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             }
             throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
         }
+        catch (RuntimeException e)
+        {
+            if (e.getCause().getMessage().contains("UQ_affiliates_phone"))
+            {
+                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
+            }
+            else
+            {
+                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
+            }
+        }
         catch (Exception e)
         {
             throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
@@ -182,12 +195,18 @@ public class AffiliatesProcessor extends GenericEntityProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.GenericEntityRequest#processUpdate(com.alepo.
-     * delegate.handler.DelegateContext, java.lang.Class)
+    /**
+     * Processes the update operation for a given entity class within the specified
+     * context. This method applies business logic to update an entity's state and ensures
+     * that all necessary validations and state transitions are performed before
+     * persisting changes.
+     *
+     * @param ctx The context in which the update operation is to be processed.
+     * @param entityClass_ The class of the entity that is to be updated.
+     * @return A DelegateResponse containing the result of the update operation.
+     * @throws AlepoCustomException if there is any issue during the update process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processUpdate(DelegateContext ctx, Class<?> entityClass_) throws AlepoCustomException
@@ -198,7 +217,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             // This case is added only for import Affiliate
             if (ctx.containsKey("countryName") && ctx.containsKey("stateName"))
             {
-                Country country = CountryServiceUtil.getCountryByName(ctx.getStringValue("countryName"));
+                Country country = CountryServiceUtil.getCountryByName(CompanyThreadLocal.getCompanyId(), ctx.getStringValue("countryName"));
                 logger.info("countryId:" + country.getCountryId());
                 ctx.setValue("country", country.getCountryId());
                 List<Region> regions = RegionServiceUtil.getRegions(country.getCountryId(), true);
@@ -218,7 +237,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
                 ctx.setValue("partnerSubType", "");
                 validateSubType = false;
             }
-            Affiliates actualAffiliates = AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(ctx.getStringValue("affiliateIndex")));
+            Affiliates actualAffiliates = AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(String.valueOf(ctx.getValue("affiliateIndex"))));
             Affiliates affiliates = (Affiliates) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entityClass_));
             UIHelper.copyBean(actualAffiliates, affiliates, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
             if (validateSubType)
@@ -228,26 +247,24 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             AffiliateSubscriber usersImpl = (AffiliateSubscriber) UIHelper.getObject(ctx.getKeyparamMap(), AffiliateSubscriber.class);
             AffiliateSubscriberDetail userDetailsImpl = (AffiliateSubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(),
                     AffiliateSubscriberDetail.class);
-            
-            String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
+            String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
+                    "associateAffiliateWithPlan");
             boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
-            logger.info("Associate Affiliate with Plan : "+isAssociateAffiliateWithPlan);
-            
+            logger.info("Associate Affiliate with Plan : " + isAssociateAffiliateWithPlan);
             if (isAssociateAffiliateWithPlan)
             {
-            	userDetailsImpl.set_address1(ctx.getStringValue("address"));
-            	userDetailsImpl.set_state(ctx.getStringValue("state"));
-            	userDetailsImpl.set_mobile(ctx.getStringValue("phone"));
-            	userDetailsImpl.set_zip(ctx.getStringValue("zip"));
-            	userDetailsImpl.set_city(ctx.getStringValue("city"));
-            	userDetailsImpl.set_country(ctx.getStringValue("country"));
-            	userDetailsImpl.set_email(ctx.getStringValue("email"));
-            }	
+                userDetailsImpl.set_address1(ctx.getStringValue("address"));
+                userDetailsImpl.set_state(ctx.getStringValue("state"));
+                userDetailsImpl.set_mobile(ctx.getStringValue("phone"));
+                userDetailsImpl.set_zip(ctx.getStringValue("zip"));
+                userDetailsImpl.set_city(ctx.getStringValue("city"));
+                userDetailsImpl.set_country(ctx.getStringValue("country"));
+                userDetailsImpl.set_email(ctx.getStringValue("email"));
+            }
             else
             {
-            	actualAffiliates.setLastUpdateDate(new Date());
+                actualAffiliates.setLastUpdateDate(new Date());
             }
-            
             AffiliatesLocalServiceUtil.updateAffiliates(actualAffiliates, usersImpl, userDetailsImpl);
             int noOfChildAllowed = GetterUtil.getInteger(ctx.getStringValue("noOfChildAllowed"), 0);
             long affiliateIndex = affiliates.getAffiliateIndex();
@@ -280,21 +297,6 @@ public class AffiliatesProcessor extends GenericEntityProcessor
         {
             throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_UPDATE_AFFILIATE, e);
         }
-        catch (SystemException e)
-        {
-        	if (e.getCause() instanceof com.liferay.portal.kernel.dao.orm.ORMException && e.getMessage().contains("Duplicate entry") && e.getMessage().contains("UQ_affiliates_phone")) 
-			{
-				throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
-			}
-        	else if (e.getCause() instanceof ORMException)
-            {
-                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_COLUMN_LEN_ISSUE, e, e.getCause().getMessage());
-            }
-        	else
-        	{
-        		throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_UPDATE_AFFILIATE, e);
-        	}
-        }
         catch (NumberFormatException e)
         {
             throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_UPDATE_AFFILIATE, e);
@@ -303,10 +305,39 @@ public class AffiliatesProcessor extends GenericEntityProcessor
         {
             throw new AlepoCustomException(e);
         }
+        catch (RuntimeException e)
+        {
+            if (e.getCause().getMessage().contains("UQ_affiliates_phone"))
+            {
+                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
+            }
+            else if (e.getCause() instanceof ORMException)
+            {
+                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_COLUMN_LEN_ISSUE, e, e.getCause().getMessage());
+            }
+            else
+            {
+                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_UPDATE_AFFILIATE, e);
+            }
+        }
         return response;
     }
 
 
+    /**
+     * Validates the affiliate subtype based on the provided partner type within the given
+     * context. This method ensures that the affiliate subtype adheres to the business
+     * rules and constraints associated with the partner type. If validation fails, an
+     * AlepoCustomException is thrown.
+     *
+     * @param ctx The context in which the affiliate subtype needs to be validated.
+     * @param partnerType The partner type against which the affiliate subtype will be
+     *            validated.
+     * @throws AlepoCustomException if the affiliate subtype does not meet the required
+     *             criteria.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateAffiliateSubType(DelegateContext ctx, String partnerType) throws AlepoCustomException
     {
         try

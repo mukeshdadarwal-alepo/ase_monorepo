@@ -1,6 +1,5 @@
 package com.alepo.se.crm.reseller.processor;
 
-
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.reseller.constants.AffiliateState;
@@ -18,23 +17,35 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 
 /**
- * AffiliateAllowedStateUtil contains methods for affiliate state validation
+ * Utility class for managing and validating the allowed states of affiliates. This class
+ * provides static methods to check and validate the state of an affiliate against a set
+ * of configuration parameters. It is designed to ensure that affiliates are operating
+ * within their allowed states.
  *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class AffiliateAllowedStateUtil
 {
 
-    /** The Constant logger_. */
     private static final Log logger_ = LogFactoryUtil.getLog(AffiliateAllowedStateUtil.class.getName());
     private static final String[] possibleKeys = {"affiliateId", "affiliateName", "subscriberId"};
 
 
     /**
-     * Fetches affiliate and check if its current state is in one of the states passed in the context
-     * 
-     * @param ctx
-     * @param configurationParams
-     * @return DelegateResponse
+     * Validates the affiliate's state within the delegate context against the provided
+     * configuration parameters. This method is responsible for ensuring that the
+     * affiliate's state adheres to the rules defined in the configuration parameters. It
+     * returns a response indicating the result of the validation.
+     *
+     * @param ctx The delegate context that provides the environment and data for the
+     *            validation.
+     * @param configurationParams The string containing the configuration parameters
+     *            against which to validate the affiliate's state.
+     * @return A DelegateResponse indicating the success or failure of the validation.
+     *
+     * @AIGeneratedComment.
      */
     public static DelegateResponse validateAffiliateState(DelegateContext ctx, String configurationParams)
     {
@@ -69,11 +80,17 @@ public class AffiliateAllowedStateUtil
 
 
     /**
-     * Fetches affiliate object based on the context 
-     * @param ctx
-     * @return Affiliates
-     * @throws SystemException
-     * @throws PortalException
+     * Fetches the affiliate information from the delegate context. This method retrieves
+     * the affiliate details based on the context provided and is expected to be called
+     * within a specific delegate execution environment where the context contains
+     * necessary data.
+     *
+     * @param ctx The delegate context that holds the execution environment and data.
+     * @return The Affiliates object retrieved from the context.
+     * @throws SystemException if there is a system-level failure during the operation.
+     * @throws PortalException if there is an issue specific to the portal environment.
+     *
+     * @AIGeneratedComment.
      */
     private static Affiliates fetchAffiliate(DelegateContext ctx) throws SystemException, PortalException
     {
@@ -93,10 +110,18 @@ public class AffiliateAllowedStateUtil
 
 
     /**
-     * This method checks if affiliate's current state matches with any 1 of allowed states.
-     * 
-     * @param affiliate
-     * @throws AlepoRollBackException
+     * Checks if the given affiliate's state is allowed based on the provided
+     * configuration parameters. The method parses the configuration parameters to
+     * determine the valid states and compares them with the affiliate's current state,
+     * throwing an exception if the state is not allowed.
+     *
+     * @param affiliate The affiliate object whose state is to be checked.
+     * @param configurationParams The string containing the configuration parameters that
+     *            define allowed states.
+     * @throws InvalidStateException if the affiliate's state is not within the allowed
+     *             states as per the configuration.
+     *
+     * @AIGeneratedComment.
      */
     public static void checkAffiliateState(Affiliates affiliate, String configurationParams)
             throws AlepoRollBackException, PortalException, SystemException

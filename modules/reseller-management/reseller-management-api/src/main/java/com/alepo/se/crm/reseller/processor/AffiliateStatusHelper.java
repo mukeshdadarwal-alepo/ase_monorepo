@@ -14,8 +14,10 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.workflow.WorkflowConstants;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -25,44 +27,66 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
-/*
- * AffiliateStatusHelper managers affiliate account status operation .
+/**
+ * The AffiliateStatusHelper class provides utility methods to manage and validate
+ * affiliate status transitions. It encapsulates the logic for checking allowed states and
+ * updating affiliate statuses.
+ *
+ * @AIGeneratedComment.
  * 
- * 
+ * @author jitendra.jaware
  */
 public class AffiliateStatusHelper
 {
 
     private static Log _logger = LogFactoryUtil.getLog(AffiliateStatusHelper.class);
-    // MAP contains key as allowedstate From and value as list of allowed State to list
+    /**
+     * A static map that defines the allowed states for affiliates. The map keys represent
+     * the current state, and the associated list contains the allowed subsequent states.
+     *
+     * @AIGeneratedComment.
+     */
     private static Map<Integer, List<Integer>> allowedStateMap = new HashMap<>();
     static
     {
-        allowedStateMap.put(AffiliateState.Active.getIntValue(),
-                Arrays.asList(AffiliateState.Inactive.getIntValue()));
-        allowedStateMap.put(AffiliateState.Inactive.getIntValue(),
-                Arrays.asList(AffiliateState.Active.getIntValue()));
+        allowedStateMap.put(AffiliateState.Active.getIntValue(), Arrays.asList(AffiliateState.Inactive.getIntValue()));
+        allowedStateMap.put(AffiliateState.Inactive.getIntValue(), Arrays.asList(AffiliateState.Active.getIntValue()));
         allowedStateMap.put(AffiliateState.Unapproved.getIntValue(),
                 Arrays.asList(AffiliateState.Active.getIntValue(), AffiliateState.Rejected.getIntValue()));
-        allowedStateMap.put(AffiliateState.Rejected.getIntValue(),
-                Arrays.asList(AffiliateState.Unapproved.getIntValue()));
+        allowedStateMap.put(AffiliateState.Rejected.getIntValue(), Arrays.asList(AffiliateState.Unapproved.getIntValue()));
     }
 
 
+    /**
+     * Provides a singleton instance of the AffiliateStatusHelper class. Ensures that only
+     * one instance of the class is used throughout the application to maintain state
+     * consistency.
+     *
+     * @return The singleton instance of the AffiliateStatusHelper.
+     *
+     * @AIGeneratedComment.
+     */
     public static AffiliateStatusHelper getInstance()
     {
         return new AffiliateStatusHelper();
     }
 
 
-    /*
-     * update affiliate account status .
-     * 
-     * @param DelegateContext the DelegateContext
-     * 
-     * @returns updated affiliates
+    /**
+     * Updates the status of an affiliate based on the context provided. This method
+     * handles the business logic associated with the status change, including state
+     * validation and persistence.
+     *
+     * @param ctx The context containing affiliate information and the desired status
+     *            update.
+     * @throws SystemException If a system-level error occurs during the update process.
+     * @throws PortalException If an exception specific to the portal operations is
+     *             encountered.
+     * @throws AlepoCustomException If a custom Alepo-defined exception occurs.
+     *
+     * @AIGeneratedComment.
      */
-    public void updateAffiliateStatus(DelegateContext ctx) throws SystemException,PortalException, AlepoCustomException
+    public void updateAffiliateStatus(DelegateContext ctx) throws SystemException, PortalException, AlepoCustomException
     {
         String accountStatus = ctx.getStringValue("accountStatus");
         String affiliateName = ctx.getStringValue("affiliateName");
@@ -74,44 +98,45 @@ public class AffiliateStatusHelper
             {
                 if (checkAllowedState(affiliates, accountStatus))
                 {
-                    if(affiliates.getAccountStatus() == AffiliateState.Active.getIntValue())
+                    if (affiliates.getAccountStatus() == AffiliateState.Active.getIntValue())
                     {
                         boolean isExistStatus = false;
-                        if(GetterUtil.getInteger(accountStatus) == AffiliateState.Inactive.getIntValue())
+                        if (GetterUtil.getInteger(accountStatus) == AffiliateState.Inactive.getIntValue())
                         {
-                            List<Integer> childStatesExist = Arrays.asList(AffiliateState.Unapproved.getIntValue(),AffiliateState.Active.getIntValue());
-                            isExistStatus = AffiliateHierarchyLocalServiceUtil.
-                                    checkChildAffiliateExistWithStatus(affiliates.getAffiliateIndex(),childStatesExist);
+                            List<Integer> childStatesExist = Arrays.asList(AffiliateState.Unapproved.getIntValue(),
+                                    AffiliateState.Active.getIntValue());
+                            isExistStatus = AffiliateHierarchyLocalServiceUtil.checkChildAffiliateExistWithStatus(affiliates.getAffiliateIndex(),
+                                    childStatesExist);
                         }
-                        if(isExistStatus)
-                            throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_UNAPPROVED_CHILD_AFFILIATES_EXIST, affiliateName);
-                    } 
+                        if (isExistStatus)
+                            throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_UNAPPROVED_CHILD_AFFILIATES_EXIST,
+                                    affiliateName);
+                    }
                     affiliates.setAccountStatus(GetterUtil.getInteger(accountStatus));
                     updatedAffiliates = AffiliatesLocalServiceUtil.updateAffiliates(affiliates);
-                    
                     List<SystemUserExtended> listOfSystemUser = AffiliatesLocalServiceUtil.fetchSystemUserExtendedByAffiliateIndex(affiliates);
                     if (listOfSystemUser != null && !listOfSystemUser.isEmpty())
                     {
                         for (SystemUserExtended sysUser : listOfSystemUser)
                         {
-                            boolean userActiveFlag = false;
-                            if(GetterUtil.getInteger(accountStatus) == AffiliateState.Active.getIntValue())
+                            int userActiveStatus = WorkflowConstants.STATUS_INACTIVE;
+                            if (GetterUtil.getInteger(accountStatus) == AffiliateState.Active.getIntValue())
                             {
-                                userActiveFlag = true;
+                                userActiveStatus = WorkflowConstants.STATUS_APPROVED;
                             }
-                            //TODO: resolve after liferay module migration
-                            //User updateActive = UserLocalServiceUtil.updateActive(sysUser.getUserId(), userActiveFlag);
+                            UserLocalServiceUtil.updateStatus(sysUser.getUserId(), userActiveStatus, new ServiceContext());
                         }
-                    }   
+                    }
                 }
                 else
                 {
-                    if(AffiliateState.getAffiliateStateMap().get(GetterUtil.getInteger(accountStatus)) == null)
+                    if (AffiliateState.getAffiliateStateMap().get(GetterUtil.getInteger(accountStatus)) == null)
                     {
                         throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_INVALID_ACCOUNT_STATUS);
                     }
                     throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_ACCOUNT_STATUS_UPDATE_NOT_ALLOWED,
-                            AffiliateState.valueOf(affiliates.getAccountStatus()).toString(), AffiliateState.valueOf(GetterUtil.getInteger(accountStatus)).toString());
+                            AffiliateState.valueOf(affiliates.getAccountStatus()).toString(),
+                            AffiliateState.valueOf(GetterUtil.getInteger(accountStatus)).toString());
                 }
             }
             else
@@ -125,13 +150,20 @@ public class AffiliateStatusHelper
 
 
     /**
-     * check account status is it allowed or not .
-     * 
-     * @param affiliates
-     * @param accountStatus
-     * @return
-     * @throws SystemException
-     * @throws AlepoCustomException
+     * Checks if the account status is allowed for the given affiliate based on predefined
+     * state rules. It utilizes the allowedStateMap to determine if the transition to the
+     * new account status is permitted.
+     *
+     * @param affiliates The affiliate entity for which the state check is to be
+     *            performed.
+     * @param accountStatus The target account status to check against the allowed states.
+     * @return True if the account status is allowed, false otherwise.
+     * @throws SystemException If there is a system-level issue that prevents the method
+     *             from executing.
+     * @throws AlepoCustomException If there is a custom exception defined by Alepo that
+     *             occurs during execution.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean checkAllowedState(Affiliates affiliates, String accountStatus) throws SystemException, AlepoCustomException
     {

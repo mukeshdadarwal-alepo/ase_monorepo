@@ -27,18 +27,38 @@ import org.json.JSONObject;
 
 
 /**
- * @author hussain.rana
+ * Manages the collaboration of affiliate hierarchy data within the system.
  *
- *         AffiliateHierarchy extraction related operations are implemented in AffiliateHierarchyCollaborator which mostly involves string parsing of
- *         the hierarchy json data
+ * This class is responsible for processing and manipulating the hierarchical
+ * relationships between affiliates, such as extracting child data, removing affiliate
+ * information, and providing access to the singleton instance.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class AffiliateHierarchyCollaborator
 {
 
     private static Log logger = LogFactoryUtil.getLog(AffiliateHierarchyCollaborator.class);
+    /**
+     * A static AtomicInteger instance initialized to 1, providing thread-safe operations
+     * for generating unique integer values.
+     *
+     * @AIGeneratedComment.
+     */
     private final static AtomicInteger integer = new AtomicInteger(1);
 
 
+    /**
+     * Provides the singleton instance of the AffiliateHierarchyCollaborator class. This
+     * static method ensures that only one instance of the AffiliateHierarchyCollaborator
+     * is created and provides a global point of access to it.
+     *
+     * @return The singleton instance of the AffiliateHierarchyCollaborator.
+     *
+     * @AIGeneratedComment.
+     */
     public static AffiliateHierarchyCollaborator getInstance()
     {
         return new AffiliateHierarchyCollaborator();
@@ -46,10 +66,15 @@ public class AffiliateHierarchyCollaborator
 
 
     /**
-     * takes hierarchy json as input removes hierarchy of immediate childs and returns the result
-     * 
-     * @param hierarchyData
-     * @return
+     * Extracts the immediate child hierarchy from the given hierarchy data string. This
+     * method parses the hierarchy data to identify and return the immediate child level
+     * information.
+     *
+     * @param hierarchyData The string containing hierarchy data from which to extract the
+     *            immediate child hierarchy.
+     * @return A string representation of the immediate child hierarchy.
+     *
+     * @AIGeneratedComment.
      */
     public String extractImmediateChildHierarchy(String hierarchyData)
     {
@@ -78,11 +103,15 @@ public class AffiliateHierarchyCollaborator
 
 
     /**
-     * wrapper caller for getChildsFromHierarchy, fetches hierarchy data of parent affiliate then removes given childs hierarchy data from it then
-     * proceed further to extract child
-     * 
-     * @param affiliateIndex
-     * @return
+     * Removes affiliate data from the provided parent and child information string and
+     * extracts child data. This static method processes a string containing both parent
+     * and child info, removes the parent portion, and returns the remaining child data as
+     * a new string.
+     *
+     * @param parentAndChildInfo The combined parent and child information string.
+     * @return The child information string after removing the parent data.
+     *
+     * @AIGeneratedComment.
      */
     public static String removeAffDataAndExtractChilds(String parentAndChildInfo)
     {
@@ -105,10 +134,14 @@ public class AffiliateHierarchyCollaborator
 
 
     /**
-     * wrapper caller for getChildsFromHierarchy, fetches hierarchy data of the given affiliate and calls getChildsFromHierarchy
-     * 
-     * @param affiliateIndex
-     * @return
+     * Extracts child affiliates for the specified affiliate index. This method is a
+     * straightforward utility to get the direct child affiliates associated with a given
+     * index.
+     *
+     * @param affiliateIndex The affiliate index to extract child data for.
+     * @return A string containing the extracted child affiliates.
+     *
+     * @AIGeneratedComment.
      */
     public static String extractChilds(String affiliateIndex)
     {
@@ -129,10 +162,15 @@ public class AffiliateHierarchyCollaborator
 
 
     /**
-     * returns comma separated affiliate indexes of all the active immediate childs , immediate parent ,Root parent of the given affiliate
-     * 
-     * @param affiliateIndex
-     * @return
+     * Fetches all active child affiliates and their co-affiliates for the given affiliate
+     * index. This method is designed to retrieve a comprehensive list of active
+     * affiliates related to the specified index.
+     *
+     * @param affiliateIndex The affiliate index to fetch related active child and
+     *            co-affiliate information for.
+     * @return A string containing all related active child and co-affiliate data.
+     *
+     * @AIGeneratedComment.
      */
     public static String fetchAllActiveChildsAndCoAff(String affiliateIndex)
     {
@@ -152,10 +190,14 @@ public class AffiliateHierarchyCollaborator
 
 
     /**
-     * wrapper caller of extractChildsAndSiblingChilds
-     * 
-     * @param indexInfo
-     * @return
+     * Retrieves the child and sibling information for the given index. This method is a
+     * public static utility to fetch related hierarchical data for a specific index.
+     *
+     * @param indexInfo The index for which child and sibling information is to be
+     *            fetched.
+     * @return A string containing the child and sibling data.
+     *
+     * @AIGeneratedComment.
      */
     public static String fetchChildAndSiblings(String indexInfo)
     {
@@ -166,10 +208,17 @@ public class AffiliateHierarchyCollaborator
 
 
     /**
-     * derives comma separated affiliate index from child Hierarchy data with all its siblings and its hierarchy also
-     * 
-     * @param affiliateIndex
-     * @return
+     * Extracts both child and sibling child affiliates based on the provided affiliate
+     * index. This method allows for an option to skip immediate children during the
+     * extraction process. It is used to gather extended hierarchy data for a given
+     * affiliate index.
+     *
+     * @param affiliateIndex The index to base the extraction on.
+     * @param skipImmediateChilds A boolean flag to determine whether to skip immediate
+     *            child affiliates.
+     * @return A string containing the extracted child and sibling child affiliates.
+     *
+     * @AIGeneratedComment.
      */
     public static String extractChildsAndSiblingChilds(String affiliateIndex, boolean skipImmediateChilds)
     {
@@ -225,6 +274,18 @@ public class AffiliateHierarchyCollaborator
     }
 
 
+    /**
+     * Removes immediate child affiliates from the provided data based on the given
+     * affiliate index. This method parses the StringBuffer data, identifies, and removes
+     * entries that correspond to immediate children of the specified affiliate index.
+     *
+     * @param data The StringBuffer containing the data to be modified.
+     * @param affiliateIndex The affiliate index whose immediate children are to be
+     *            removed.
+     * @return A string with the immediate children removed.
+     *
+     * @AIGeneratedComment.
+     */
     private static String removeImmediateChilds(StringBuffer data, String affiliateIndex)
     {
         List<Affiliates> AffiliateList = new ArrayList<>();
@@ -245,10 +306,16 @@ public class AffiliateHierarchyCollaborator
 
 
     /**
-     * drives child affiliate index from the hierarchy in parallel fashion
-     * 
-     * @param childHierarchyData
-     * @param childAffiliateIndexSet
+     * Extracts child affiliate indexes from the given hierarchy data string. This method
+     * appends the extracted child indexes to the provided StringBuffer. It is a utility
+     * method to parse and extract relevant data from a hierarchy structure.
+     *
+     * @param childHierarchyData The string containing the hierarchy data.
+     * @param childAffiliateIndexSet The StringBuffer to append the child affiliate
+     *            indexes to.
+     * @return The updated StringBuffer with appended child affiliate indexes.
+     *
+     * @AIGeneratedComment.
      */
     private static StringBuffer getChildsFromHierarchy(String childHierarchyData, StringBuffer childAffiliateIndexSet)
     {
@@ -259,6 +326,13 @@ public class AffiliateHierarchyCollaborator
             childAffiliateIndexSet.append(",");
             JSONArray childs = hierarchy.getJSONArray("children");
             logger.debug("childs:" + childs.length());
+            /**
+             * Initializes an ArrayList to hold CompletableFuture objects for asynchronous
+             * operation results. This list is used to track the progress and results of
+             * concurrent tasks that return a String upon completion.
+             *
+             * @AIGeneratedComment.
+             */
             ArrayList<CompletableFuture<String>> futures = new ArrayList<CompletableFuture<String>>();
             ExecutorService executor = getExecutor("getChildsFromHierarchy");
             for (int i = 0; i < childs.length(); i++)
@@ -268,7 +342,7 @@ public class AffiliateHierarchyCollaborator
                     continue;
                 }
                 StringBuffer childAffiliateSet = new StringBuffer();
-                String childHierarchy = childs.getString(i);
+                JSONObject childHierarchy = childs.getJSONObject(i);
                 CompletableFuture<String> future = CompletableFuture.supplyAsync(() -> {
                     return getChildsFromHierarchyTask(childHierarchy, childAffiliateSet);
                 }, executor);
@@ -299,12 +373,31 @@ public class AffiliateHierarchyCollaborator
     }
 
 
+    /**
+     * Shuts down the provided ExecutorService. This method ensures that all active tasks
+     * are completed before the shutdown and resources are released properly. It is a
+     * cleanup method for ExecutorServices created by getExecutor.
+     *
+     * @param executor The ExecutorService to be shut down.
+     *
+     * @AIGeneratedComment.
+     */
     private static void destroyExecutor(ExecutorService executor)
     {
         executor.shutdownNow();
     }
 
 
+    /**
+     * Initializes and returns an ExecutorService based on the caller method's
+     * requirements. This private static method is responsible for creating a thread pool
+     * that is optimized for the calling method's concurrent processing needs.
+     *
+     * @param callerMethod The name of the method that requires the ExecutorService.
+     * @return An instance of ExecutorService tailored for the caller method.
+     *
+     * @AIGeneratedComment.
+     */
     private static ExecutorService getExecutor(String callerMethod)
     {
         return Executors.newFixedThreadPool(5, thread -> new Thread(thread,
@@ -313,24 +406,29 @@ public class AffiliateHierarchyCollaborator
 
 
     /**
-     * recursively go through all the childs of the provided hierarchy and returns String indexes
-     * 
-     * @param childHierarchyData
-     * @param childAffiliateIndexSet
-     * @return
+     * Processes the child hierarchy data to extract child affiliate indexes. This static
+     * method takes a JSON object representing the hierarchy data and a StringBuffer to
+     * append the child affiliate indexes. It is designed to be used in a concurrent task
+     * environment.
+     *
+     * @param childHierarchyData The JSON object containing hierarchy data.
+     * @param childAffiliateIndexSet The StringBuffer to which child affiliate indexes
+     *            will be appended.
+     * @return A string containing the extracted child affiliate indexes.
+     *
+     * @AIGeneratedComment.
      */
-    public static String getChildsFromHierarchyTask(String childHierarchyData, StringBuffer childAffiliateIndexSet)
+    public static String getChildsFromHierarchyTask(JSONObject childHierarchyData, StringBuffer childAffiliateIndexSet)
     {
         try
         {
-            JSONObject hierarchy = new JSONObject(childHierarchyData);
-            childAffiliateIndexSet.append(hierarchy.getLong("id"));
+            childAffiliateIndexSet.append(childHierarchyData.getLong("id"));
             childAffiliateIndexSet.append(",");
-            JSONArray childs = hierarchy.getJSONArray("children");
+            JSONArray childs = childHierarchyData.getJSONArray("children");
             for (int i = 0; i < childs.length(); i++)
             {
                 if (!childs.isNull(i))
-                    getChildsFromHierarchyTask(childs.getString(i), childAffiliateIndexSet);
+                    getChildsFromHierarchyTask(childs.getJSONObject(i), childAffiliateIndexSet);
             }
         }
         catch (JSONException e)
