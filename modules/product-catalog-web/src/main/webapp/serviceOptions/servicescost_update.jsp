@@ -132,11 +132,24 @@ function onSuccessExecute(data)	{
 <a href="javascript: ;;" style="float:right;" onclick=getBackUrl(); ><liferay-ui:message key="BACK" /></a>
 
 <script>
-    jQuery(document).ready(function(){
-		jQuery( "#alepo-tabs" ).tabs({
-			
-		});
-	});
+AUI().use('liferay-loader', function(A) {
+    Liferay.Loader.require('frontend-js-tabs-support-web@2.0.0', function(TabsSupport) {
+        console.log('TabsSupport module loaded successfully');
+    	jQuery("#alepo-tabs").tabs();
+
+        
+        if (TabsSupport && TabsSupport.default) {
+            var tabsSupport = new TabsSupport.default();
+            tabsSupport.init('#alepo-tabs');
+        }
+    }, function(error) {
+        console.error('Failed to load the TabsSupport module:', error);
+        Liferay.fire('initFailure', {
+            error: error,
+            module: 'frontend-js-tabs-support-web@2.0.0'
+        });
+    });
+});
 </script>
 
 <form id="alepo-servicecost-fm" name="<portlet:namespace/>fm" action="<%=updateURL%>" method="POST">
