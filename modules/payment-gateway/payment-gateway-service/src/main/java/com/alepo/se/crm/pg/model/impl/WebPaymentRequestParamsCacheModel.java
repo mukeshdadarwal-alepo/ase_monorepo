@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.pg.model.impl;
 
 import com.alepo.se.crm.pg.model.WebPaymentRequestParams;
@@ -25,119 +22,122 @@ import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
 
+
 /**
  * The cache model class for representing WebPaymentRequestParams in entity cache.
  *
  * @author Brian Wing Shun Chan
  * @generated
  */
-public class WebPaymentRequestParamsCacheModel
-	implements CacheModel<WebPaymentRequestParams>, Externalizable {
+public class WebPaymentRequestParamsCacheModel implements CacheModel<WebPaymentRequestParams>, Externalizable
+{
 
-	@Override
-	public boolean equals(Object object) {
-		if (this == object) {
-			return true;
-		}
+    @Override
+    public boolean equals(Object object)
+    {
+        if (this == object)
+        {
+            return true;
+        }
+        if (!(object instanceof WebPaymentRequestParamsCacheModel))
+        {
+            return false;
+        }
+        WebPaymentRequestParamsCacheModel webPaymentRequestParamsCacheModel = (WebPaymentRequestParamsCacheModel) object;
+        if (parameterIndex == webPaymentRequestParamsCacheModel.parameterIndex)
+        {
+            return true;
+        }
+        return false;
+    }
 
-		if (!(object instanceof WebPaymentRequestParamsCacheModel)) {
-			return false;
-		}
 
-		WebPaymentRequestParamsCacheModel webPaymentRequestParamsCacheModel =
-			(WebPaymentRequestParamsCacheModel)object;
+    @Override
+    public int hashCode()
+    {
+        return HashUtil.hash(0, parameterIndex);
+    }
 
-		if (parameterIndex ==
-				webPaymentRequestParamsCacheModel.parameterIndex) {
 
-			return true;
-		}
+    @Override
+    public String toString()
+    {
+        StringBundler sb = new StringBundler(9);
+        sb.append("{paymentLogIndex=");
+        sb.append(paymentLogIndex);
+        sb.append(", parameterIndex=");
+        sb.append(parameterIndex);
+        sb.append(", parameterName=");
+        sb.append(parameterName);
+        sb.append(", parameterValue=");
+        sb.append(parameterValue);
+        sb.append("}");
+        return sb.toString();
+    }
 
-		return false;
-	}
 
-	@Override
-	public int hashCode() {
-		return HashUtil.hash(0, parameterIndex);
-	}
+    @Override
+    public WebPaymentRequestParams toEntityModel()
+    {
+        WebPaymentRequestParamsImpl webPaymentRequestParamsImpl = new WebPaymentRequestParamsImpl();
+        webPaymentRequestParamsImpl.setPaymentLogIndex(paymentLogIndex);
+        webPaymentRequestParamsImpl.setParameterIndex(parameterIndex);
+        if (parameterName == null)
+        {
+            webPaymentRequestParamsImpl.setParameterName("");
+        }
+        else
+        {
+            webPaymentRequestParamsImpl.setParameterName(parameterName);
+        }
+        if (parameterValue == null)
+        {
+            webPaymentRequestParamsImpl.setParameterValue("");
+        }
+        else
+        {
+            webPaymentRequestParamsImpl.setParameterValue(parameterValue);
+        }
+        webPaymentRequestParamsImpl.resetOriginalValues();
+        return webPaymentRequestParamsImpl;
+    }
 
-	@Override
-	public String toString() {
-		StringBundler sb = new StringBundler(9);
 
-		sb.append("{paymentLogIndex=");
-		sb.append(paymentLogIndex);
-		sb.append(", parameterIndex=");
-		sb.append(parameterIndex);
-		sb.append(", parameterName=");
-		sb.append(parameterName);
-		sb.append(", parameterValue=");
-		sb.append(parameterValue);
-		sb.append("}");
+    @Override
+    public void readExternal(ObjectInput objectInput) throws IOException
+    {
+        paymentLogIndex = objectInput.readLong();
+        parameterIndex = objectInput.readLong();
+        parameterName = objectInput.readUTF();
+        parameterValue = objectInput.readUTF();
+    }
 
-		return sb.toString();
-	}
 
-	@Override
-	public WebPaymentRequestParams toEntityModel() {
-		WebPaymentRequestParamsImpl webPaymentRequestParamsImpl =
-			new WebPaymentRequestParamsImpl();
+    @Override
+    public void writeExternal(ObjectOutput objectOutput) throws IOException
+    {
+        objectOutput.writeLong(paymentLogIndex);
+        objectOutput.writeLong(parameterIndex);
+        if (parameterName == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(parameterName);
+        }
+        if (parameterValue == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(parameterValue);
+        }
+    }
 
-		webPaymentRequestParamsImpl.setPaymentLogIndex(paymentLogIndex);
-		webPaymentRequestParamsImpl.setParameterIndex(parameterIndex);
-
-		if (parameterName == null) {
-			webPaymentRequestParamsImpl.setParameterName("");
-		}
-		else {
-			webPaymentRequestParamsImpl.setParameterName(parameterName);
-		}
-
-		if (parameterValue == null) {
-			webPaymentRequestParamsImpl.setParameterValue("");
-		}
-		else {
-			webPaymentRequestParamsImpl.setParameterValue(parameterValue);
-		}
-
-		webPaymentRequestParamsImpl.resetOriginalValues();
-
-		return webPaymentRequestParamsImpl;
-	}
-
-	@Override
-	public void readExternal(ObjectInput objectInput) throws IOException {
-		paymentLogIndex = objectInput.readLong();
-
-		parameterIndex = objectInput.readLong();
-		parameterName = objectInput.readUTF();
-		parameterValue = objectInput.readUTF();
-	}
-
-	@Override
-	public void writeExternal(ObjectOutput objectOutput) throws IOException {
-		objectOutput.writeLong(paymentLogIndex);
-
-		objectOutput.writeLong(parameterIndex);
-
-		if (parameterName == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(parameterName);
-		}
-
-		if (parameterValue == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(parameterValue);
-		}
-	}
-
-	public long paymentLogIndex;
-	public long parameterIndex;
-	public String parameterName;
-	public String parameterValue;
-
+    public long paymentLogIndex;
+    public long parameterIndex;
+    public String parameterName;
+    public String parameterValue;
 }

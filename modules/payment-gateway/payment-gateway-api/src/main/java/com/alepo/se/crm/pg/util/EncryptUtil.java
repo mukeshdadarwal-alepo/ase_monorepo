@@ -10,8 +10,10 @@ import java.security.NoSuchAlgorithmException;
 import org.apache.commons.codec.binary.Hex;
 import org.apache.commons.lang.StringUtils;
 
+
 public class EncryptUtil
 {
+
     public static String encryptValue(String hashMethod, String hashValue)
     {
         if (StringUtils.isEmpty(hashValue) || StringUtils.isEmpty(hashMethod))
@@ -38,6 +40,8 @@ public class EncryptUtil
         }
         return hashValue;
     }
+
+
     public static String encrypt(String algorithm, String encryptValue)
     {
         try

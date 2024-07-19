@@ -90,7 +90,6 @@ public class PendingPaymentProcessor implements ScheduledEventProcessor
                         }
                         catch (AlepoCustomException ex)
                         {
-                            logger_.debug(ex);
                             logger_.error(ex.getErrorMessage());
                             try
                             {
@@ -116,7 +115,6 @@ public class PendingPaymentProcessor implements ScheduledEventProcessor
         }
         catch (Exception ex)
         {
-            logger_.debug(ex);
             logger_.error(ex.getMessage());
         }
     }

@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Payment Gateway API
 Bundle-SymbolicName: com.alepo.se.crm.pg.api
-Bundle-Version: 1.0.0
+Bundle-Version: 12.3.0
 Export-Package:\
 	com.alepo.se.crm.pg.exception,\
 	com.alepo.se.crm.pg.model,\
@@ -28,4 +28,5 @@ Import-Package: !org.apache.avalon.*,\
 	!bsh.*,\
 	*
 -check: EXPORTS
+DynamicImport-Package: *
 -includeresource: META-INF/service.xml=../payment-gateway-service/service.xml

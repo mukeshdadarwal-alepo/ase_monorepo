@@ -828,7 +828,6 @@ public class PaymentGatewayUtil
         catch (Exception ex)
         {
             logger_.error(ex.getMessage());
-            logger_.debug(ex);
         }
     }
 
