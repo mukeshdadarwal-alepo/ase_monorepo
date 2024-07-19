@@ -130,7 +130,12 @@
 AUI().use('liferay-loader', function(A) {
     Liferay.Loader.require('frontend-js-tabs-support-web@2.0.0', function(TabsSupport) {
         console.log('TabsSupport module loaded successfully');
-    	jQuery("#alepo-tabs").tabs();
+        jQuery( "#alepo-tabs" ).tabs({
+			active: 0,
+			activate: function(event, ui) {
+				datepickerDestroyandRecreate();
+            }
+		});
 
         
         if (TabsSupport && TabsSupport.default) {
