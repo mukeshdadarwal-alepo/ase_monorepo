@@ -61,16 +61,15 @@
 }
 
 .affiliatetree div.zTreeDemoBackground {
-	width: 250px;
+	width: 100%;
 	height: 362px;
 	text-align: left;
 }
 
 .affiliatetree ul.ztree {
 	margin-top: 10px;
-	border: 1px solid #929494;
-	background: #f9f9f9;
-	width: 220px;
+	background: #ffffff;
+	width: 98%;
 	height: 350px;
 	overflow-y: auto;
 	overflow-x: auto;
@@ -122,12 +121,17 @@
     background-color: #77adf1;
     color: #fbf9f9;
     height: 16px;
-    border: 1px #b3b2b0 solid;
     opacity: 0.8;
 }
+.ztree *{
+	padding:0;
+	 margin:0;
+	 font-size:12px !important;
+	 font-family:var(--font-family-base) !important; 
+}
 .ztree li span.button.diy01_ico_open, .ztree li span.button.diy01_ico_close{
-	background: url(/reseller-management-5.2.3.1/html/css/tree/zTreeStyle/img/diy/10.png) 0 0 no-repeat;
+	background: url(/o/reseller-management/css/tree/zTreeStyle/img/diy/10.png) 0 0 no-repeat;
 }
 .ztree li span.button.diy02_ico_open, .ztree li span.button.diy02_ico_close{
-	background: url(/reseller-management-5.2.3.1/html/css/tree/zTreeStyle/img/diy/11.png) 0 0 no-repeat;
+	background: url(/o/reseller-management/css/tree/zTreeStyle/img/diy/11.png) 0 0 no-repeat;
 }

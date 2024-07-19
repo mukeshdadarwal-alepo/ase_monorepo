@@ -13,15 +13,7 @@
 
 
 
-<style>
-select{
-	width: 190px;
-}
 
-input[type="text"],input[type="password"] {
-	width: 185px;
-}
-</style>
 
 <%	
 	
@@ -100,7 +92,7 @@ input[type="text"],input[type="password"] {
 	actionURL.setParameter("CMD", "processAccountUpdate");	
 	
 	renderURL.setParameter("CMD","changepassword");
-	renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderURL.setWindowState(LiferayWindowState.POP_UP);
 	renderURL.setParameter("p_u_i_d",selectedUser.getUserId()+"");
 	renderURL.setParameter("myaccount","true");
 	long affiliateIndex=0;
@@ -233,7 +225,7 @@ input[type="text"],input[type="password"] {
                         </label>
                      </alepo-core:div>
                      <alepo-core:div class="row">
-                        <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL %>');return false;">
+                        <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>', '<%=renderURL %>','450','300');return false;">
                           	<alepo-core:message key="SYSUSERCHANGEPASSWORD_LINK"/>
                         </a>
                      </alepo-core:div>
@@ -402,9 +394,12 @@ input[type="text"],input[type="password"] {
    <hr/>
    <br/>
    <div class="actions alepo-card-footer p-3 mx-2">
-      <input class="save-button" type="submit" value="<liferay-ui:message key="UPDATE" />" onclick="return saveCustomerForm();">
-      <input class="reset-button" type="reset" value="<liferay-ui:message key="RESET" />">
-      <input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="history.back()">
+	  <button class="save-button" type="submit" onclick="return saveCustomerForm();"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE" />
+	  </button>
+	  <button class="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+	  </button>
+	  <button class="cancel-button" type="button" onclick="history.back()"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+	  </button>
    </div>
    <input  type="hidden" value="<%=selectedUser.getUserId() %>" name="<portlet:namespace/>p_u_i_d">
 </form>
@@ -420,7 +415,7 @@ input[type="text"],input[type="password"] {
 					{
 						select: "<portlet:namespace/>addressCountryId1",
 						selectId: "countryId",
-						selectDesc: "name",
+						selectDesc: "nameCurrentValue",
 						selectVal: "<%=selecteUserAddress.getCountryId() %>",
 						selectData: Liferay.Address.getCountries
 					},

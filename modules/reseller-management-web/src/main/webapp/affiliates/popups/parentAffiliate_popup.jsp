@@ -15,29 +15,39 @@
             {
 			    if (loggedInAffiliateIndex > 0)
 	    	    {	     
-			       appFilter.add("table.affiliates.affiliateIndex:com.alepo.product.ase.processor.AffiliateHierarchyCollaborator@removeAffDataAndExtractChilds@"+loggedInAffiliateIndex+"&"+affiliateIndex+":customFilter$in");
+			       appFilter.add("table.affiliates.affiliateIndex:com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator@removeAffDataAndExtractChilds@"+loggedInAffiliateIndex+"&"+affiliateIndex+":customFilter$in");
 				}
 				else
 				{
-					appFilter.add("table.affiliates.affiliateIndex:com.alepo.product.ase.processor.AffiliateHierarchyCollaborator@extractChilds@"+affiliateIndex+":customFilter$not in");
+					appFilter.add("table.affiliates.affiliateIndex:com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator@extractChilds@"+affiliateIndex+":customFilter$not in");
 				}
 				pushVariables ="appFilter="+appFilter;			
 			} 
 			else if (loggedInAffiliateIndex > 0)
 	    	{						
-			   appFilter.add("table.affiliates.affiliateIndex:com.alepo.product.ase.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in");
+			   appFilter.add("table.affiliates.affiliateIndex:com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in");
 			   pushVariables ="appFilter="+appFilter;			
 		    }						
 			String affiliateQuery = "select SELECT_CLAUSE from affiliates join affiliatehierarchy affiliatehierarchy on affiliatehierarchy.affiliateIndex= affiliates.affiliateIndex where affiliates.accountstatus=0 and  affiliatehierarchy.noofchildallowed > 0 and WHERE_CLAUSE" ;	
 						
 %>
 <script type="text/javascript">
-var eleSelector= ""	;
-function returnJavascript(affiliateName)
-{	
-    $(eleSelector).val(affiliateName);
-	$('#parentAffiliate-cancel-button').click();
-}
+	var eleSelector= ""	;
+	function returnJavascript(affiliateName)
+	{	
+		 if(parent.hasOwnProperty("1"))
+		{	
+			parent.window[0].jQuery("#alepo-hierarchy-fm #parentAffiliateName").val(affiliateName);
+			return $('#parentAffiliate-cancel-button').click();
+		}
+		else if(parent.hasOwnProperty("0"))
+		{
+			parent.document.getElementById(eleSelector.substring(1)).value = affiliateName;
+			return $('#parentAffiliate-cancel-button').click();
+		}	
+	    
+		
+	}
 	
 	jQuery(document).ready(function() {         
 		eleSelector="<%=eleSelector%>";					
@@ -45,7 +55,8 @@ function returnJavascript(affiliateName)
 
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableParentAffiliate"
+
+         <alepo-datatable:datatable tableIdentifier="oTableParentAffiliate"
 	datatableColumns="	   	   
 	   table.affiliates.affiliateName@Name,
 	   table.affiliates.partnerType@Type,
@@ -60,16 +71,16 @@ function returnJavascript(affiliateName)
 	updateMvcPath="" 
 	pushVariables="<%=pushVariables%>"
 	aaSorting="[[ 2, \"asc\" ]]"
-	hidddenColumnsIndex="2" 
+	hiddenColumnsIndex="2" 
 	 addVisible="false" >
 	<fnrender columnIndex="0"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row[0] + "\');\">" + row[0] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['affiliateName@Name'] + "\');\">" + row['affiliateName@Name'] + "</a>";
 	</fnrender>
 	
 	<fnrender columnIndex="1">
-		if(row[1]==1){
+		if(row['partnerType@Type']==1){
 			return "Internal";
-		}else if(row[1]==3){
+		}else if(row['partnerType@Type']==3){
 			return "External";
 		}
 	</fnrender>

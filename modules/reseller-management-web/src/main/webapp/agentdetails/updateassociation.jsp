@@ -4,14 +4,14 @@
 	jQuery(document).ready(function() {
 		$('#update-admin').click(function(){
 			$.ajax({
-						url:  '<%=ctxPath%>/agentdetails/setupAdmin.jsp',
+						url:  '<%=ctxPath%>/liferayusers/setupAdmin.jsp',
 						type: 'POST', 
 						dataType: 'json',
 						beforeSend: function(){
 							$('.response').remove();
 							var cnf = confirm("Are you sure you want to update Admin Association?");
 							if (cnf){
-								$.blockUI({ message: '<h3><img src="<%=ctxPath%>/images/wait30trans.gif" /> Updating Association...</h3>' }); 
+								$.blockUI({ message: '<h3><img src="<%=ctxPath%>/html/images/wait30trans.gif" /> Updating Association...</h3>' }); 
 								return true;
 							}
 							return false;
@@ -31,7 +31,7 @@
 </script>
 
 
-<input id="update-admin" type="button" value="<liferay-ui:message key="update-associations" />"/>
+<alepo-core:button id="update-admin" class="update-button" iconClass="fa-solid fa-floppy-disk btn-icon" languageKey="update-associations" />
   
 	
 		

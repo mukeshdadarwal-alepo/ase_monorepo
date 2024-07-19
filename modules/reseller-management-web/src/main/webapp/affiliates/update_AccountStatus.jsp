@@ -1,15 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
 <%@include file="../init.jsp"%>
 
 <%
@@ -23,12 +11,6 @@
 	String affliateAccount = String.valueOf(affiliates.getAccountStatus());
 	Map<String, String> affiliateStateMap = new HashMap<String, String>();
 
-	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	addURL.setWindowState(LiferayWindowState.NORMAL);
-	addURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
-	addURL.setParameter("CMD", "form");
-	addURL.setParameter("recId", String.valueOf(affiliates.getAffiliateIndex()));
-	
 	AffiliateState[] values = AffiliateState.values();
 	for (AffiliateState affiliateStatus : values)
      {
@@ -45,23 +27,21 @@
     makeAjaxSubmit('alepo-affiliate-status-fm', false, true);
     });
 	function onSuccessExecute(data){
+		parent.showSuccessAlert('',  data.statusText);
 		Liferay.Popup.close(this);
-		var URL = "<%=addURL%>";
-		window.location = URL; 
 	}
 	
 </script>
-<fieldset>
 	
-    <div class="card">
+    <div class="container-fluid">
         <form id="alepo-affiliate-status-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" style="max-width: 500px;">
-            <div class="alepo-card-body">
+            <div>
                 <div class="taglib-search-iterator row px-4">
                     <alepo-core:div class="col-md-6 pb-2">
-                        <alepo-core:div width="20%" class="row">
+                        <alepo-core:div class="row">
                             <label><alepo-core:message key="CHANGE_TO"  dependson="accountStatus"/></label>
                         </alepo-core:div>
-                        <alepo-core:div width="30%" dependson="accountStatus" class="row">
+                        <alepo-core:div dependson="accountStatus" class="row">
                             <alepo-core:select name="accountStatus"  id="accountStatus" class="" >
                                 <option value="">--Select--</option>
                             <%for (Iterator<String> iterator = affiliateStateKey.iterator(); iterator.hasNext();)
@@ -82,14 +62,11 @@
                         </div>
                     </alepo-core:div>
                 </div>
-                <br/>
-                <hr/>
-                <br/>
+
             </div>
             <div class="actions alepo-card-footer p-3 mx-2">
-                <alepo-core:submit  id="update-button" languageKey="UPDATE" dependson="update"/> 
-                <alepo-core:button id="cancel-button" class="back-button" languageKey="CANCEL_BUTTON" onclick="Liferay.Popup.close(this);"  />
+                <alepo-core:submit  id="update-button" iconClass="fa-solid fa-floppy-disk btn-icon" languageKey="UPDATE" dependson="update"/> 
+                <alepo-core:button id="cancel-button"  iconClass="fa-solid fa-xmark btn-outline-icon" class="back-button" languageKey="CANCEL_BUTTON" onclick="Liferay.Popup.close(this);"  />
             </div>
         </form>
     </div>
-</fieldset>

@@ -1,44 +1,42 @@
 <%@ include file="../init.jsp"%>
 <%
 
-	String strutsPath = "/ase/affiliates_view";
 	PortletURL viewAffiliateHierarchyURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	viewAffiliateHierarchyURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	viewAffiliateHierarchyURL.setWindowState(LiferayWindowState.POP_UP);
 	viewAffiliateHierarchyURL.setParameter("mvcPath", "/affiliates/affiliate_hierarchy.jsp");
 	viewAffiliateHierarchyURL.setParameter("CMD", "hierarchy");
 	
 %>
-<head>
-	<script type="text/javascript">
+
+<script type="text/javascript">
 	
-		$(document).ready(function(){
-			displayAffiliateHierarchy();
-		});
-		
-		function displayAffiliateHierarchy()
-		{
-			displayPage('<%=viewAffiliateHierarchyURL%>');
-		}
-	</script>
+	function displayAffiliateHierarchy()
+	{
+		displayPage('<%=viewAffiliateHierarchyURL%>');
+	}
+</script>	
 	
-</head>
-<body>
-	<table class="taglib-search-iterator">
-		<tr>
-			<td style="width: 20%"></td>
-			<td style="width: 20%"></td>
-			<td style="width: 20%"></td>
-			<td style="width: 20%"></td>
-			<td style="width: 20%"></td>
-		</tr>
-		<tr>
-			<td style="float:right;">
-				<input class="reset-button" type="button" value="Refresh" onclick="displayAffiliateHierarchy();" style="width: 232px;margin-left: 0px;margin-bottom: -11px;Background-image:none!important;">
-				<div id="content-panel"></div>
-			</td>
-			<td colspan="4" style="vertical-align: top;">
-				<div class="colapse-section"><jsp:include page="affiliates_list.jsp"></jsp:include></div>
-			</td>
-		</tr>
-	</table>
-</body>
+<div class="card">
+	<div class="alepo-card-body card-border-color card-body">
+		<div>
+				<div class="row">
+				   <div class="col-md-2 pb-2">
+						<button class="reset-button" type="button" onclick="displayAffiliateHierarchy();" style="width:94%">
+						<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i>
+						<liferay-ui:message key="REFRESH"></liferay-ui:message>
+						</button>
+						<div class="colapse-section">
+						<div id="hiearchyPage">
+						 <jsp:include page="affiliate_hierarchy.jsp"></jsp:include>
+					  	</div>
+					  </div>
+					</div>
+				   <div class="col-md-10 pb-2">
+					  <div class="colapse-section">
+						 <jsp:include page="affiliates_list.jsp"></jsp:include>
+					  </div>
+				   </div>
+				</div>
+		</div>
+	</div>
+</div>

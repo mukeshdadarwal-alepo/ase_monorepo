@@ -2,7 +2,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -25,7 +25,6 @@
 
 	ResourceURL generateAirTimeReverseInvoice = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	generateAirTimeReverseInvoice.setParameter("CMD", "generateAirtimeReverseInvoice");
-	generateAirTimeReverseInvoice.setParameter("mvcPath", "/ase/affiliates_view");
 	generateAirTimeReverseInvoice.setParameter("generateOperation", "generateAirtimeReverseInvoice");
 	generateAirTimeReverseInvoice.setParameter("downloadRequest", "downloadRequest");
 	generateAirTimeReverseInvoice.setParameter("fileName", "fileName");
@@ -49,11 +48,11 @@ function downloadReciept(airtimeReversalIndex){
     
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableAirtimeReversalTransferHistory"	
+ <alepo-datatable:datatable tableIdentifier="oTableAirtimeReversalTransferHistory"	
 	datatableColumns="
   table.airtimereversals.AIRTIMEREVERSALINDEX,
   table.affiliates.AFFILIATENAME,
-  table.users.USERID,
+  table.users.userId,
   table.dispatchorderdetail.ITEMTOTAL,
   [d]table.airtimereversals.TRANSACTIONDATE,
   table.airtimereversals.REMARK,
@@ -65,18 +64,16 @@ function downloadReciept(airtimeReversalIndex){
 	languageKeyPrefix="AirtimeReversals"
 	entityClass="<%=AirtimeReversals.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-	hidddenColumnsIndex="" 
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	addVisible="false" 
 	aaSorting="[[ 4, \"desc\" ]]"
 	deleteVisible="false" 
 	showUpdateLink="false">
   <fnrender columnIndex="3">
-        return '<%=currencySymbol%>' + ' ' + row[3];
+        return '<%=currencySymbol%>' + ' ' + row['ITEMTOTAL'];
   </fnrender>
   <fnrender columnIndex="6"> 
-			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row[0] + '\');" > Download </a>';
+			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row['AIRTIMEREVERSALINDEX'] + '\');" > Download </a>';
 	</fnrender>
 </alepo-datatable:datatable>
 

@@ -12,8 +12,7 @@ var  affNamesMap ={};
 
 function selectAffiliates()	
 {	 
-	
-  var names=","+$(displaySelector).val(); 
+  var names = parent.$(displaySelector).val() ? "," + parent.$(displaySelector).val() : "";
   $("#oTableAffiliates-table input[name=deleteItem]:checked").each(function(i, obj) {
        var aff = $(this).attr("affiliateName");
 	 if(!names.includes(aff+",") && !names.includes(","+aff))
@@ -22,20 +21,18 @@ function selectAffiliates()
 	   }
 	});     
 	 if(names.charAt(0) == ",")	
-	 {
-		names = names.slice(1,names.length);				
-		
+	 {			 
+		names = names.slice(1,names.length);		
 	 }	
-	$(displaySelector).val(names);		
-	$('.ui-dialog-titlebar-close').click();
+	parent.$(displaySelector).val(names);
+	closePopup('affiliatesPopup');
 }
 
 
 jQuery(document).ready(function() {	 
 	 displaySelector="<%=displaySelector%>";	 
-	 affNames = $(displaySelector).val();		 
+	 affNames = parent.$(displaySelector).val();		 
 	 affNames.split(",").map(function(name){
-		 
 		 affNamesMap[name] = name;
 		 return name;
 	 });
@@ -45,7 +42,7 @@ function checkAffiliate(ele)
 {
   if(ele.checked)
   {return;}  
-  var names=$(displaySelector).val();    
+  var names=parent.$(displaySelector).val();    
   var name = $(ele).attr("affiliateName");  
   if(names.includes(name+",")) 
   {
@@ -59,7 +56,7 @@ function checkAffiliate(ele)
   {
 	 names = names.replace(name,"");  
   }	 
-  $(displaySelector).val(names); 
+  parent.$(displaySelector).val(names); 
 }
 
 function checkAll(obj) {	
@@ -92,11 +89,11 @@ function checkDeleteAll(obj) {
 	return false;
 }
 </script>
-<alepo-datatable:datatable tableIdentifier="oTableAffiliates"
-	datatableColumns="	   
+ <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
+	datatableColumns="
+	   checkbox,
 	   table.affiliates.affiliateName,
-	   table.affiliates.affiliateIndex,
-	   checkbox"
+	   table.affiliates.affiliateIndex"
 	searchColumns="
 		table.affiliates.affiliateName"
 	queryId="<%=affiliateQuery%>" 	
@@ -106,17 +103,18 @@ function checkDeleteAll(obj) {
 	addMvcPath=""
 	updateMvcPath="" 
 	pushVariables="<%=pushVariables%>"
-	hidddenColumnsIndex="1" addVisible="false"  deleteVisible="false" aaSorting="[[1,'asc']]">	
-	<fnrender columnIndex="2"> 	    	    
-		if(affNamesMap[row[0]] != undefined){
-		 return '<input type="checkbox" name="deleteItem" checked onclick="checkAffiliate(this);" value="'+row[1]+'" affiliateName="'+row[0]+'">'	
+	deleteKeyColumnIndex="2"
+	hiddenColumnsIndex="2" addVisible="false"  deleteVisible="false" aaSorting="[[2,'asc']]">	
+	<fnrender columnIndex="0"> 	    	    
+		if(affNamesMap[row['affiliateName']] != undefined){
+		 return '<input type="checkbox" name="deleteItem" checked onclick="checkAffiliate(this);" value="'+row['affiliateIndex']+'" affiliateName="'+row['affiliateName']+'">'	
 		}
 		else
 		{
-			return '<input type="checkbox" name="deleteItem"  value="'+row[1]+'" affiliateName="'+row[0]+'">'	
+			return '<input type="checkbox" name="deleteItem"  value="'+row['affiliateIndex']+'" affiliateName="'+row['affiliateName']+'">'	
 		}
-	</fnrender>	
-	
+	</fnrender>
+
 </alepo-datatable:datatable>
 <div class="actions" >
 <hr>

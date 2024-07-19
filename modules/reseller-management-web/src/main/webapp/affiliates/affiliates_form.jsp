@@ -1,26 +1,9 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@include file="../init.jsp"%>
 <%
 		long currentTime = System.currentTimeMillis();
 		long recordId = GetterUtil.getLong(request.getParameter("recId"),0);
 		Affiliates affiliates = AffiliatesLocalServiceUtil.createAffiliates(recordId);
-		Subscriber subscriber = SubscriberLocalServiceUtil.createSubscriber(/* TODO: FIX PRIMARY KEY*/);
+		Subscriber subscriber = SubscriberLocalServiceUtil.createSubscriber(0L);
 		PortletURL systemUserURL = null;
 		PortletURL transferPolicyURL = null;
 		PortletURL viewPaymentsURL = null;
@@ -36,10 +19,11 @@
 		/** AFFILIATE ACCOUNT **/
 		String strutsPath = "/ase/affiliates_view";
 		PortletURL affiliateAccountURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-		affiliateAccountURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+		affiliateAccountURL.setWindowState(LiferayWindowState.POP_UP);
 		affiliateAccountURL.setParameter("mvcPath", "/affiliates/affiliates_account.jsp");
 		affiliateAccountURL.setParameter("CMD", "account");
 		affiliateAccountURL.setParameter("recId", String.valueOf(affiliates.getAffiliateIndex()));
+		affiliateAccountURL.setParameter("refreshTime",String.valueOf(currentTime));
 		
 		if(recordId != 0L){
 			affiliates = AffiliatesLocalServiceUtil.getAffiliates(recordId);
@@ -47,9 +31,10 @@
 			/**  SYSTEM USER Tab URLS**/
 			HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
             
-			long portletTroubleTickets = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket5231");
-			troubleTicketURL = PortletURLFactoryUtil.create(httpRequest ,"troubleticket_WAR_troubleticket5231", portletTroubleTickets ,PortletRequest.RENDER_PHASE);
-			troubleTicketURL.setParameter("p_p_state","exclusive");
+			long portletTroubleTickets = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket");
+			troubleTicketURL = PortletURLFactoryUtil.create(httpRequest ,"troubleticket_WAR_troubleticket", portletTroubleTickets ,PortletRequest.RENDER_PHASE);
+			troubleTicketURL.setParameter("mvcPath","/troubleticket/view.jsp");
+			troubleTicketURL.setParameter("p_p_state","pop_up");
 			troubleTicketURL.setParameter("CMD","view");
 			troubleTicketURL.setParameter("displayActive", String.valueOf(true));
 			troubleTicketURL.setParameter("displayDeleted", String.valueOf(false));
@@ -59,26 +44,25 @@
 			troubleTicketURL.setParameter("fromAffiliate360","true");
 			  
 			affiliateCustomFielsURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-			affiliateCustomFielsURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+			affiliateCustomFielsURL.setWindowState(LiferayWindowState.POP_UP);
 			affiliateCustomFielsURL.setParameter("mvcPath", "/affiliates/affiliates_customfield.jsp");
 			affiliateCustomFielsURL.setParameter("CMD", "customfield");
 			affiliateCustomFielsURL.setParameter("recId", String.valueOf(affiliates.getAffiliateIndex()));
 			
-			long airtimeTransferHistoryPLID = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "airtimeTransactions_WAR_resellermanagement5231");
-			airtimeTransferHistoryURL = PortletURLFactoryUtil.create(httpRequest ,"airtimeTransactions_WAR_resellermanagement5231", airtimeTransferHistoryPLID ,PortletRequest.RENDER_PHASE);
-			airtimeTransferHistoryURL.setParameter("p_p_state","exclusive");
-			airtimeTransferHistoryURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+			long airtimeTransferHistoryPLID = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "airtimeTransactions_WAR_resellermanagement");
+			airtimeTransferHistoryURL = PortletURLFactoryUtil.create(httpRequest ,"airtimeTransactions_WAR_resellermanagement", airtimeTransferHistoryPLID ,PortletRequest.RENDER_PHASE);
+			airtimeTransferHistoryURL.setParameter("p_p_state","pop_up");
+			airtimeTransferHistoryURL.setWindowState(LiferayWindowState.POP_UP);
 			airtimeTransferHistoryURL.setParameter("mvcPath", "/affiliates/airtimeTransferHistory_view.jsp");
 			airtimeTransferHistoryURL.setParameter("CMD", "view");
 			airtimeTransferHistoryURL.setParameter("affiliateName", String.valueOf(affiliates.getAffiliateName()));
 			airtimeTransferHistoryURL.setParameter("refreshTime",String.valueOf(currentTime));
 			airtimeTransferHistoryURL.setParameter("affiliateIndex", String.valueOf(affiliates.getAffiliateIndex()));
       
-			long systemUserPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement5231");
-			systemUserURL = PortletURLFactoryUtil.create(httpRequest ,"affiliates_WAR_resellermanagement5231", systemUserPLID ,PortletRequest.RENDER_PHASE);
-			systemUserURL.setParameter("p_p_state","exclusive");
-			systemUserURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-			systemUserURL.setParameter("mvcPath","/agentdetails/view.jsp");
+			long systemUserPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
+			systemUserURL = PortletURLFactoryUtil.create(request ,"affiliates_WAR_resellermanagement", systemUserPLID ,PortletRequest.RENDER_PHASE);
+			systemUserURL.setWindowState(LiferayWindowState.POP_UP);
+			systemUserURL.setParameter("mvcPath", "/agentdetails/agentdetails_list.jsp");
 			systemUserURL.setParameter("ENTITY",SystemUserExtended.class.getName());
 			systemUserURL.setParameter("CMD","u_view");
 			systemUserURL.setParameter("displayActive", String.valueOf(true));
@@ -87,53 +71,50 @@
 			systemUserURL.setParameter("affiliateType", String.valueOf(affiliates.getPartnerType()));
 			systemUserURL.setParameter("refreshTime",String.valueOf(currentTime));
 			
-			String targetPageURL = "/affiliate-overriden-sale-policy";
-			long transferPolicyPLID =LayoutLocalServiceUtil.getFriendlyURLLayout(layout.getGroupId(), true, targetPageURL).getPlid();			
-			transferPolicyURL = PortletURLFactoryUtil.create(httpRequest ,"stocktransferpolicy_WAR_inventorymanagement5231", transferPolicyPLID ,PortletRequest.RENDER_PHASE);
-			transferPolicyURL.setParameter("p_p_state","exclusive");
-			transferPolicyURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-			transferPolicyURL.setParameter("mvcPath","/ase/stocktransferpolicy_view");//TODO :Check and add for mvcPath
+			String pName = "stocktransferpolicy_WAR_inventorymanagement"; 
+    		long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
+			transferPolicyURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
+			transferPolicyURL.setWindowState(LiferayWindowState.POP_UP);
+			transferPolicyURL.setParameter("mvcPath", "/stocktransferpolicy/view.jsp");
 			transferPolicyURL.setParameter("ENTITY",StockTransferPolicy.class.getName());
 			transferPolicyURL.setParameter("CMD","view");
 			transferPolicyURL.setParameter("affiliateIndex", String.valueOf(affiliates.getAffiliateIndex()));
 			transferPolicyURL.setParameter("policyIndex", String.valueOf(affiliates.getPolicyIndex()));
 			transferPolicyURL.setParameter("airtimeReversalPolicyIndex", String.valueOf(affiliates.getAirtimeReversalPolicyIndex()));
 			
-			long viewPaymentPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "Payments_WAR_billing5231");
-			viewPaymentsURL = PortletURLFactoryUtil.create(httpRequest ,"Payments_WAR_billing5231", viewPaymentPLID ,PortletRequest.RENDER_PHASE);
-			viewPaymentsURL.setParameter("p_p_state","exclusive");
-			viewPaymentsURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-			viewPaymentsURL.setParameter("mvcPath","/ase/paymentlogs_action");//TODO :Check and add for mvcPath
+			long viewPaymentPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "Payments_WAR_billing");
+			viewPaymentsURL = PortletURLFactoryUtil.create(request ,"Payments_WAR_billing", viewPaymentPLID ,PortletRequest.RENDER_PHASE);
+			viewPaymentsURL.setWindowState(LiferayWindowState.POP_UP);
+			viewPaymentsURL.setParameter("mvcPath", "/paymentlogs/paymentlogs_view.jsp");
 			viewPaymentsURL.setParameter("ENTITY",Payments.class.getName());
 			viewPaymentsURL.setParameter("CMD","view");
 			viewPaymentsURL.setParameter("userId", subscriber.getSubscriberId());
 			viewPaymentsURL.setParameter("userIndex", String.valueOf(subscriber.getSubscriberIndex()));
 			viewPaymentsURL.setParameter("recId", String.valueOf(subscriber.getSubscriberIndex()));
-			viewPaymentsURL.setParameter("from360", "from360");
+			viewPaymentsURL.setParameter("from360", "true");
 			viewPaymentsURL.setParameter("refreshTime",String.valueOf(currentTime));
-			
-			long portletHistoryPLID = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "accounthistory_WAR_administrator5231");
-			portletHistoryURL = PortletURLFactoryUtil.create(httpRequest ,"accounthistory_WAR_administrator5231", portletHistoryPLID ,PortletRequest.RENDER_PHASE);
-			portletHistoryURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-			portletHistoryURL.setParameter("p_p_state","exclusive");
+
+			long portletHistoryPLID = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "accounthistory_WAR_administrator");
+			portletHistoryURL = PortletURLFactoryUtil.create(request ,"accounthistory_WAR_administrator", portletHistoryPLID ,PortletRequest.RENDER_PHASE);
+			portletHistoryURL.setWindowState(LiferayWindowState.POP_UP);
+			portletHistoryURL.setParameter("mvcPath", "/account_history/account_history_list.jsp");
 			portletHistoryURL.setParameter("CMD","tabview");
 			portletHistoryURL.setParameter("displayActive", String.valueOf(true));
 			portletHistoryURL.setParameter("displayDeleted", String.valueOf(false));
 			portletHistoryURL.setParameter("userId", subscriber.getSubscriberId());
 			portletHistoryURL.setParameter("recId",String.valueOf(subscriber.getSubscriberIndex()));
-			portletHistoryURL.setParameter("from360","true");
+			portletHistoryURL.setParameter("isFromCust360","true");
 			portletHistoryURL.setParameter("refreshTime",String.valueOf(currentTime));
 			
 			affiliateServiceOrderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-			affiliateServiceOrderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+			affiliateServiceOrderURL.setWindowState(LiferayWindowState.POP_UP);
 			affiliateServiceOrderURL.setParameter("mvcPath", "/affiliates/serviceorders.jsp");
 			affiliateServiceOrderURL.setParameter("CMD", "serviceorders");
 			affiliateServiceOrderURL.setParameter("recId", String.valueOf(affiliates.getAffiliateName()));
 
-			long portletDocumentPLID = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliatesuserdocuments_WAR_resellermanagement5231");
-			affiliatesUserdocumentsURL = PortletURLFactoryUtil.create(httpRequest ,"affiliatesuserdocuments_WAR_resellermanagement5231", portletDocumentPLID ,PortletRequest.RENDER_PHASE);
-			affiliatesUserdocumentsURL.setParameter("p_p_state","exclusive");
-			affiliatesUserdocumentsURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+			long portletDocumentPLID = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliatesuserdocuments_WAR_resellermanagement");
+			affiliatesUserdocumentsURL = PortletURLFactoryUtil.create(request ,"affiliatesuserdocuments_WAR_resellermanagement", portletDocumentPLID ,PortletRequest.RENDER_PHASE);
+			affiliatesUserdocumentsURL.setWindowState(LiferayWindowState.POP_UP);
 			affiliatesUserdocumentsURL.setParameter("mvcPath", "/affiliates/userdocuments_view.jsp");
 			affiliatesUserdocumentsURL.setParameter("CMD", "view");
 			affiliatesUserdocumentsURL.setParameter("userId", subscriber.getSubscriberId());
@@ -141,51 +122,65 @@
 			affiliatesUserdocumentsURL.setParameter("recId",String.valueOf(subscriber.getSubscriberIndex()));
 			affiliatesUserdocumentsURL.setParameter("from360","true");
 			affiliatesUserdocumentsURL.setParameter("refreshTime",String.valueOf(currentTime));
-			
-			
-			
 
 		}
 	%>
 <script type="text/javascript">
-	jQuery(document).ready(function(){
-		jQuery( "#tabs" ).tabs({
-			cache: true,
-			ajaxOptions: {
-				error: function( xhr, status, index, anchor ) {
-					$( anchor.hash ).html("Couldn't load this tab. We'll try to fix this as soon as possible. " );
-				}
-			},
-			load: function(event, ui) { 
-				$("#tabs").append('<script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js" />');
-			}
+
+AUI().use('liferay-loader', function(A) {
+    Liferay.Loader.require('frontend-js-tabs-support-web@2.0.0', function(TabsSupport) {
+        console.log('TabsSupport module loaded successfully');
+        jQuery( "#alepo-tabs" ).tabs({
+			active: 0,
+			activate: function(event, ui) {
+				datepickerDestroyandRecreate();
+            }
 		});
-		
+
+        
+        if (TabsSupport && TabsSupport.default) {
+            var tabsSupport = new TabsSupport.default();
+            tabsSupport.init('#alepo-tabs');
+        }
+    }, function(error) {
+        console.error('Failed to load the TabsSupport module:', error);
+        Liferay.fire('initFailure', {
+            error: error,
+            module: 'frontend-js-tabs-support-web@2.0.0'
+        });
+    });
+});
+
+jQuery(document).ready(function(){
+
 	   $("#tab-5").click(function(){
 		  setTimeout(function(){
-               $("#searchAccountHistory label , #alepo-usershistory-table th").filter(function() {
+            $("#searchAccountHistory label , #alepo-usershistory-table th").filter(function() {
 				return $(this).text().includes("Customer ID");
 				}).html("Affiliate ID");   
 			}, 500);
 		})	
 		
-	});
+});
 </script>
 <style type="text/css">		
-@import "<%=ctxPath%>/css_wizard/smart_wizard.css?<%=currentTime%>";
 @import "<%=ctxPath%>/css_wizard/wizard_custom.css?<%=currentTime%>";
-</style>
-<style>
-.swMain ul.anchor li a{
-	width: 240px;
+
+.ui-tabs .ui-tabs-panel {
+    padding: 1em 0em !important;
 }
 </style>
-<div id="tabs">
+
+<%if(affiliates.getAffiliateIndex()==0){%>
+		<jsp:include page="affiliates_account.jsp"></jsp:include>
+<%}else if(affiliates.getAffiliateIndex()>0){%>
+<div id="alepo-tabs">
 	<ul>
+
+
 	<% if(isShowable("INFORMATION")){%>
 		<li><a id='tab-1' href="<%=affiliateAccountURL%>"><liferay-ui:message key="AFFILIATES_INFORMATION"/></a></li>
-	<%} %>	
-<%if(affiliates.getAffiliateIndex()>0){%>
+	<%} %>
 	<% if(isShowable("CUSTOMFIELDS")){%>
 		<li><a id='tab-1' href="<%=affiliateCustomFielsURL%>"><liferay-ui:message key="AFFILIATES_CUSTOM_FIELDS"/></a></li>
 	<%} %>

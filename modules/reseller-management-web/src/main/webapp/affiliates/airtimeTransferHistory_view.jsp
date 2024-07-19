@@ -2,13 +2,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
-
-
-	
-
-
-
+<%@include file="../init.jsp"%>
 
 <%
 	String pushVariables="appFilter=1:1";
@@ -42,7 +36,6 @@
 	
 	ResourceURL generateAirTimeInvoice = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	generateAirTimeInvoice.setParameter("CMD", "generateAirtimeInvoice");
-	generateAirTimeInvoice.setParameter("mvcPath", "/ase/affiliates_view");//TODO : No mvcpath present in tiles def file
 	generateAirTimeInvoice.setParameter("generateOperation", "generateAirtimeInvoice");
 	generateAirTimeInvoice.setParameter("downloadRequest", "downloadRequest");
 	generateAirTimeInvoice.setParameter("fileName", "fileName");
@@ -86,255 +79,143 @@
 	languageKeyPrefix="AirtimeTransferHistory"
 	entityClass="<%=AirtimeTransferHistory.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-	hidddenColumnsIndex="0" 
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
+	hiddenColumnsIndex="0" 
 	addVisible="false" 
 	aaSorting="[[ 12, \"asc\" ]]"
 	defaultDate="1"
-	dataColumnToAddDefaultDateSerach="table.AirtimeTransferHistory.transactionDate"
-	deleteVisible="false" showUpdateLink="false">
+	dataColumnToAddDefaultDateSearch="table.AirtimeTransferHistory.transactionDate"
+	deleteVisible="false"
+	usePostMethod="true" showUpdateLink="false">
+	<searchColumnValues columnName="table.AirtimeTransferHistory.transfertype">
+	[multiselect]=All,0=Airtime (B-B),2=Commission
+	</searchColumnValues>
 	<fnrender columnIndex="1">
-		if(row[1] == '0')
+		if(row['transfertype'] == '0')
 		{
 			return 'Airtime (B-B)';
 		}
-		else if(row[1] == '1')
+		else if(row['transfertype'] == '1')
 		{
 			return 'Airtime (B-C)';
 		}
-		else if(row[1] == '2')
+		else if(row['transfertype'] == '2')
 		{
 			return 'Commission'
 		}
 	</fnrender>
   <fnrender columnIndex="4">
-        return '<%=currencySymbol%>' + ' ' + row[4];
+        return '<%=currencySymbol%>' + ' ' + row['balanceTransferred'];
   </fnrender>
   <fnrender columnIndex="5">
-        return '<%=currencySymbol%>' + ' ' + row[5];
+        return '<%=currencySymbol%>' + ' ' + row['transferFee'];
   </fnrender>
   <fnrender columnIndex="14">
-    return "<a href='javascript:;;' onclick=openAirTimePopUp('"+row[0]+"');><liferay-ui:message key="VIEW_DOWNLOAD" /></a>";
+  	return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row['historyIndex'] + '\');" ><liferay-ui:message key="VIEW_DOWNLOAD" /></a>';
   </fnrender>
   
   <fnrender columnIndex="6">	
-
-    <%for(String role : allowedRoles){%>	
-
- 	
-
-		if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
-
-   return row[6];	
-
-   }	
-
-   <%}%>	
-
-    <%for(String role : allowedRoles){%>	
-
-   if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
-
-   return row[6] = "N.A.";	
-
-   }	
-
-    <%}%>	
-
-    if(row[3] === '<%=affiliateName%>' )	
-
+	    <%for(String role : allowedRoles){%>	
+			if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
+	   			return row['senderOldBalance'];	
+		   	}	
+	   <%}%>	
+	
+	    <%for(String role : allowedRoles){%>	
+	   		if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
+	   			return row['senderOldBalance'] = "N.A.";	
+	   		}	
+	    <%}%>	
+	
+	    if(row['transferTo'] === '<%=affiliateName%>' )	
 		{	
-
-			return row[6] = "N.A.";	
-
+			return row['senderOldBalance'] = "N.A.";	
+		}else if(row['transferFrom'] === '<%=affiliateName%>')	
+	   	{	
+	     	return row['senderOldBalance'];	
 		}	
-
-      else if(row[2] === '<%=affiliateName%>')	
-
-   {	
-
-     return row[6];	
-
-   }	
-
- 	
-
 	</fnrender>	
 
 	<fnrender columnIndex="7">	
-
-    <%for(String role : allowedRoles){%>	
-
-   		
-
-		if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
-
-   return row[7];	
-
-   }	
-
-   	
-
-   <%}%>	
-
-   	
-
-       <%for(String role : allowedRoles){%>	
-
-   if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
-
-   return row[7] = "N.A.";	
-
-   }	
-
-    <%}%>	
-
-    	
-
-    if(row[3] === '<%=affiliateName%>')	
-
+	    <%for(String role : allowedRoles){%>	
+			if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
+	   			return row['senderNewBalance'];	
+	   		}	
+	   	<%}%>
+	   		
+	    <%for(String role : allowedRoles){%>	
+	  		 if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
+	   			return row['senderNewBalance'] = "N.A.";	
+	   		}	
+	    <%}%>	
+	
+	    if(row['transferTo'] === '<%=affiliateName%>')	
 		{	
-
-			return row[7] = "N.A.";	
-
-		}	
-
-      else if(row[2] === '<%=affiliateName%>')	
-
-   {	
-
-     return row[7];	
-
-   } 	
-
-   	
-
-  	
-
+			return row['senderNewBalance'] = "N.A.";	
+		}else if(row['transferFrom'] === '<%=affiliateName%>')	
+	   	{	
+	     	return row['senderNewBalance'];	
+	   	} 	
 	</fnrender>	
 
 	<fnrender columnIndex="8">	
-
-    <%for(String role : allowedRoles){%>	
-
-   		
-
-		if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
-
-   return row[8];	
-
-  	
-
-   }	
-
-   <%}%>	
-
-   	
-
-       <%for(String role : allowedRoles){%>	
-
-   if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
-
-   return row[8] = "N.A.";	
-
-   }	
-
-    <%}%>	
-
-    if(row[2] == '<%=affiliateName%>')	
-
+	    <%for(String role : allowedRoles){%>	
+			if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
+	   			return row['receiverOldBalance'];	
+		   }	
+	    <%}%>	
+	
+	    <%for(String role : allowedRoles){%>	
+	   		if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
+	   			return row['receiverOldBalance'] = "N.A.";	
+	   		}	
+	    <%}%>	
+	
+	    if(row['transferFrom'] == '<%=affiliateName%>')	
 		{	
-
-			return row[8] = "N.A.";	
-
-		}	
-
-   else if(row[3] == '<%=affiliateName%>')	
-
-   {	
-
-     return row[8];	
-
-   } 	
-
-   	
-
+			return row['receiverOldBalance'] = "N.A.";	
+		}else if(row['transferTo'] == '<%=affiliateName%>')	
+	    {	
+	     	return row['receiverOldBalance'];	
+	   	} 	
 	</fnrender>	
 
 	<fnrender columnIndex="9">	
-
-    <%for(String role : allowedRoles){%>	
-
-   		
-
-		if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
-
-   return row[9];	
-
-  	
-
-   }	
-
-   <%}%>	
-
-   	
-
-       <%for(String role : allowedRoles){%>	
-
-   if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
-
-   return row[6] = "N.A.";	
-
-   }	
-
-    <%}%>	
-
-    	
-
-    if(row[2] == '<%=affiliateName%>')	
-
+	    <%for(String role : allowedRoles){%>	
+			if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
+			    return row['receiverNewBalance'];	
+	   		}	
+	   	<%}%>	
+	
+	    <%for(String role : allowedRoles){%>	
+		    if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
+	   			return row['senderOldBalance'] = "N.A.";	
+	   		}	
+	    <%}%>	
+	  	
+	    if(row['transferFrom'] == '<%=affiliateName%>')	
 		{	
-
-			return row[9] = "N.A.";	
-
-		}	
-
-      else if(row[3] == '<%=affiliateName%>')	
-
-   {	
-
-     return row[9];	
-
-   } 	
-
- 	
-
+				return row['receiverNewBalance'] = "N.A.";	
+		}else if(row['transferTo'] == '<%=affiliateName%>')	
+	   	{	
+	     	return row['receiverNewBalance'];	
+	   	} 	
 	</fnrender>
-
-  
-	<searchFieldHTML columnName="table.AirtimeTransferHistory.transfertype">
-		<select id="transfertypeCheck"  style="display:none;">
-					 <option value="in">In</option>
-				</select>
-		<select class="search" multiple="multiple" name="table.AirtimeTransferHistory.transfertype" searchcondition="transfertypeCheck" style="max-width:256px;width:150px;">
-			<option value="0">Airtime (B-B)</option>
-			<option value="2">Commission</option>
-		</select>		
-	</searchFieldHTML>
 	<searchFieldHTML columnName="table.AirtimeTransferHistory.transferFrom">
+	<div class="input-group">
 		<select id="transferFromAffiliateCheck" style="display:none;">
 			<option value="in">In</option>
 		</select>
-		 <input class="search" readonly="readonly" id="transferFromAffiliates" type="text" value="" name="table.StockTransferNotes.TRANSFERFROM"   searchcondition="transferFromAffiliateCheck" />
-		<input id="affiliate-TRANSFERFROM-search" class="search-button" type="button" value="&nbsp;" onclick="javascript:modalPopup('Select Affiliate','<%=affListURL%>');"/>	
+		<alepo-core:buttonsearch id="transferFromAffiliates" class="search" readOnly="readonly" buttonId="affiliate-TRANSFERFROM-search" buttonClass="" name="table.AirtimeTransferHistory.TRANSFERFROM"   searchcondition="transferFromAffiliateCheck" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="700" popupheight="600" popupId="affiliatesPopup" />
+	</div>		
 	</searchFieldHTML>
 	<searchFieldHTML columnName="table.AirtimeTransferHistory.transferTo">
+	<div class="input-group">
 		<select id="transferToAffiliate"  style="display:none;">
 					 <option value="in">In</option>
 		</select>
-		<input class="search" readonly="readonly" id="transferTo" type="text" value="" searchcondition="transferToAffiliate" name="table.StockTransferNotes.TRANSFERTO"/>		
-		<input id="affiliate-TRANSFERTO-search" class="search-button" type="button" value="&nbsp;" onclick="javascript:modalPopup('Select Affiliate','<%=affListURL2%>');"/>		
+		<alepo-core:buttonsearch id="transferTo" class="search" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search"  buttonClass="" searchcondition="transferToAffiliate" name="table.AirtimeTransferHistory.TRANSFERTO" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL2.toString()%>" popupwidth="700" popupheight="600" popupId="affiliatesPopup" />
+	</div>		
 	</searchFieldHTML>
 </alepo-datatable:datatable>
 
@@ -343,9 +224,9 @@ function openAirTimePopUp(historyIndex){
 	window.open('<%=generateAirTimeInvoice%>&historyIndex='+historyIndex);
 }
 
-jQuery(document).ready(function(){
-		$("select[name=table.AirtimeTransferHistory.transfertype]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
-   });
+jQuery(document).ready(function() {
+    $("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+});   
 </script>
 
 <jsp:include page="airtimeReversals_list.jsp" />

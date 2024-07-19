@@ -52,24 +52,26 @@ jQuery(document).ready(function() {
 	}	
 });
 </script>
-<fieldset>
-	<legend><liferay-ui:message key="USERDOCUMENTS_SEARCH"/></legend>
-			
-	<div class="card">
-    <form id="searchAffiliateDocument">
-        <div class="alepo-card-body">
-            <div class="row px-4 taglib-search-iterator" width="100%">
-                <div class="col-md-6 pb-2">
-                    <div class="row">
-                        <div class="row px-4 taglib-search-iterator" width="100%">
-                            <div class="col-md-6 pb-2" align="left">
-                                <div class="row">
+<form id="searchAffiliateDocument" class="searchForm">			
+	<div class="accordion" id="alepo-search-accordion-searchAffiliateDocument-Acc-searchtab">    
+	   <div class="card">
+	   		<div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color collapsed" data-toggle="collapse" data-target="#collapse-searchAffiliateDocument-Acc-searchtab" aria-expanded="false">
+				<a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse-searchAffiliateDocument-Acc-searchtab" aria-expanded="false">
+				<liferay-ui:message key="USERDOCUMENTS_SEARCH"/>
+				</a>
+			</div>
+			<div id="collapse-searchAffiliateDocument-Acc-searchtab" class="collapse" data-parent="#alepo-search-accordion-searchAffiliateDocument-Acc-searchtab" style="">
+            <div class="card-body">
+            <alepo-core:div class="taglib-search-iterator" >
+            	<alepo-core:div class="row px-4 ">
+                            <alepo-core:div class="col-md-4 pb-2 px-4" >
+                                <alepo-core:div class="row">
                                     <label><liferay-ui:message key="USERDOCUMENTS_DOCUMENTTYPE" /></label>
                                     <br />
                                     <select id="documenttypecheck" style="display: none">
                                         <option value="eq">Is</option>
                                     </select>
-                                    <select  name="table.ud.documentType" style="width: 150px" class="search" searchCondition="documenttypecheck" onchange="populateDocumentSearch(this)">
+                                    <select  name="table.ud.documentType"  class="search" searchCondition="documenttypecheck" onchange="populateDocumentSearch(this)">
                                         <option value=""><liferay-ui:message key="ALL"/></option>
                                         <%
                                         if(userDocumentsDocTypes!=null){
@@ -82,54 +84,53 @@ jQuery(document).ready(function() {
                                         }
                                         %>
                                     </select>
-                                </div>
-                            </div>
-                            <div class="col-md-6 pb-2">
-                                <div class="row">
+                                </alepo-core:div>
+                            </alepo-core:div>
+                            <alepo-core:div class="col-md-4 pb-2  px-4">
+                                <alepo-core:div class="row">
                                     <label><liferay-ui:message key="USERDOCUMENTS_DOCUMENT" /></label>
                                     <br />
                                     <select id="documentTypeCheck" style="display: none">
                                         <option value="like">Contains</option>
                                     </select>
-                                    <select  name="table.ud.document" style="width: 150px" class="search" searchCondition="documentTypeCheck" >
+                                    <select  name="table.ud.document"  class="search" searchCondition="documentTypeCheck" >
                                         <option value=""><liferay-ui:message key="ALL"/></option>										
                                     </select>
-                                </div>
-                            </div>
-                            <div class="col-md-6 pb-2" style="display:none">
-                                <div class="row">
+                                </alepo-core:div>
+                            </alepo-core:div>
+                            <alepo-core:div class="col-md-4 pb-2 px-4" style="display:none">
+                                <alepo-core:div class="row">
                                     <br />
                                     <select id="documentTypeCheck" style="display: none">
                                         <option value="eq">Equals</option>
                                     </select>
                                     <input type="text" size="20" readonly="readonly" class="search" name="table.ud.isAffiliateDocument"  value="1"/>
-                                </div>
-                            </div>	
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="row px-4 taglib-search-iterator" width="100%">
-                            <div class="col-md-6 pb-2">
-                                <div class="row">
-                                    <label><liferay-ui:message key="AFFILIATE_NAME" /></label>
-                                    <br />
-                                    <select id="userId">
+                                </alepo-core:div>
+                            </alepo-core:div>	
+                            <alepo-core:div class="col-md-4 pb-2  px-4">
+                            	<label><liferay-ui:message key="AFFILIATE_NAME" /></label>	
+                                <alepo-core:div class="row">
+                                	<alepo-core:div class="row input-group">
+										<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
+											<select id="userId" class="customer-search-input-group" >
                                         <option value="eq">Is</option>
                                         <option value="sw">StartsWith</option>
                                         <option value="ew">EndsWith</option>
                                         <option value="like">Contains</option>
                                     </select>
-                                    <input type="text" size="20" class="search" name="table.u.userid"  searchCondition="userId" />
-                                </div>
-                            </div>					
-                            <div class="col-md-6 pb-2" align="left">
-                                <div class="row">
+                                    <input type="text" size="20" class="search" name="table.u.userid"  searchCondition="userId" />	
+										</alepo-core:div>
+									</alepo-core:div>				
+                                </alepo-core:div>
+                            </alepo-core:div>					
+                            <alepo-core:div class="col-md-4 pb-2 px-4" >
+                                <alepo-core:div class="row">
                                     <label><liferay-ui:message key="USERDOCUMENTS_VERIFICATIONSTATUS" /></label>
                                     <br />
                                     <select id="verificationStatusCheck" style="display: none">
                                         <option value="eq">Is</option>
                                     </select>
-                                    <select  name="table.ud.verificationStatus" class="search" searchCondition="verificationStatusCheck" style="width: 77px;">
+                                    <select  name="table.ud.verificationStatus" class="search" searchCondition="verificationStatusCheck" >
                                         <option value=""><liferay-ui:message key="ALL"/></option>
                                         <%
                                         if(userDocumentsVerificationStatus!=null){
@@ -142,14 +143,10 @@ jQuery(document).ready(function() {
                                         }
                                         %>
                                     </select>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row" valign="top">
-                        <div class="row px-4 taglib-search-iterator">
-                            <div class="col-md-6 pb-2">
-                                <div class="row">
+                                </alepo-core:div>
+                            </alepo-core:div>
+                            <alepo-core:div class="col-md-4 pb-2 px-4">
+                                <alepo-core:div class="row">
                                     <label><liferay-ui:message key="USERDOCUMENTS_CREATEDDATE"/></label>
                                     <br/>
                                     <select id="fromDateOfUseCheck" style="display: none;">
@@ -161,10 +158,10 @@ jQuery(document).ready(function() {
                                         <option value="le" selected="selected">Less Than Equals</option>
                                     </select>
                                     <input type="text" class="toDate search sqlDate" readonly="readonly" name="table.ud.createdDate" searchCondition="toDateOfUseCheck" >
-                                </div>
-                            </div>
-                            <div class="col-md-6 pb-2">
-                                <div class="row">
+                                </alepo-core:div>
+                            </alepo-core:div>
+                            <alepo-core:div class="col-md-4 pb-2 px-4">
+                                <alepo-core:div class="row">
                                     <label><liferay-ui:message key="USERDOCUMENTS_MODIFIEDDATE"/></label>
                                     <br/>
                                     <select id="fromDateOfUseCheck" style="display: none;">
@@ -176,21 +173,18 @@ jQuery(document).ready(function() {
                                         <option value="le" selected="selected">Less Than Equals</option>
                                     </select>
                                     <input type="text" class="toDate search sqlDate" readonly="readonly" name="table.ud.lastModifiedDate" searchCondition="toDateOfUseCheck" >
-                                </div>
-                            </div>		
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <br />
-            <hr>
-            <br />
-        </div>
-        <div class="actions alepo-card-footer p-3 mx-2">
-            <input class="search-button" TYPE="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="oTableAffiliateDocument.draw(true);"/> 
-            <input class="reset-button" TYPE="button" 	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('searchAffiliateDocument');oTableAffiliateDocument.draw(true);"/>
-            <input class="hide-search" TYPE="button" value="<liferay-ui:message key="HIDE_SEARCH"/>" onClick="toggleSearch('#searchAffiliateDocument','#alepo-userdocument-list');" />	
-        </div>
-    </form>
-</div>
-</fieldset>					
+                                </alepo-core:div>
+                            </alepo-core:div>		
+            		</alepo-core:div>
+       			</alepo-core:div>
+		        <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+                    <button class="search-button" type="button" onclick="oTableAffiliateDocument.draw(true);"><i class="fa-solid fa-magnifying-glass btn-icon"></i><liferay-ui:message key="SEARCH_BUTTON"/>
+                    </button>
+                    <button class="reset-button" type="button" onclick="resetForm('searchAffiliateDocument');oTableAffiliateDocument.draw(true);"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+                    </button>
+		        </alepo-core:div>
+		         </div>
+        	</div>
+		</div>
+	</div>
+</form>

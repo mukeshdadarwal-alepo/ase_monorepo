@@ -5,7 +5,7 @@
 <%@ include file="../init.jsp" %>
 <%
 	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	renderURL3.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderURL3.setWindowState(LiferayWindowState.POP_UP);
 	renderURL3.setParameter("CMD", "edit"); 	  
 
    ConcurrentSkipListMap<Long, ImportFileProcessor> runningJobs = FileImporter.getRunningJobs() ;
@@ -47,4 +47,5 @@
    }
    %>
    <br />
-     <input id="cancel-button" type="button" class="cancel" onclick="obatchimporttable_cancelPage()" value="<liferay-ui:message key="BACK" />" />
+   <button id="cancel-button" type="button" class="cancel" onclick="obatchimporttable_cancelPage()"><i class="fa-solid fa-arrow-left btn-icon"></i><liferay-ui:message key="BACK" />
+  </button>

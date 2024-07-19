@@ -11,7 +11,7 @@ function makeAjaxSubmitUpload(formId, doFormReset, extendSuccessAction){
 			$("#bulk-transfer-submit").remove();
 			if($('#' + formId).valid()){
 				actionHTMLUpload = $('#' + formId).find('.actions:first').html();				
-				$('#' + formId).find('.actions:first').html('<span class="processing">&nbsp;</span>');
+				$('#' + formId).find('.actions:first').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 				$(".uploadProgressDiv").show();
 				return true;
 			}			

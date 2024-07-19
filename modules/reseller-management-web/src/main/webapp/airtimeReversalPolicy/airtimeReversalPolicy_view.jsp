@@ -6,11 +6,10 @@
 <%
  	actionURL.setParameter("CMD", "deleteAirtimereversalpolicy");
 	actionURL.setParameter("ENTITY",AirTimeReversalPolicy.class.getName());
-	renderURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");//TODO : Check and add for mvcpath
+	renderURL.setParameter("ENTITY",AirTimeReversalPolicy.class.getName());
+	renderURL.setParameter("mvcPath", "/airtimeReversalPolicy/airtimeReversalPolicy_edit.jsp");
 	renderURL.setParameter("recId", "replaceRecId");
 	renderURL.setParameter("CMD", "edit");
-	StringBuilder pushVariables = new StringBuilder("appFilter=");
-	pushVariables.append(",table.airtimereversalpolicy.AFFILIATEINDEX:0");
 %>
 
 <script type="text/javascript">
@@ -20,54 +19,48 @@
 		renderURL = renderURL.replace('replaceRecId', recId);
 		return renderURL;
 	}
+	function getAffiliateIndex(formId, data){
+		data['appFilter']="table.airtimereversalpolicy.AFFILIATEINDEX:0";
+	}
 
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableAirTimeReversalPolicy" 
 		datatableColumns="
+		checkbox,
         table.airtimereversalpolicy.airtimeReversalPolicyIndex,
-				table.airtimereversalpolicy.policyName,
-				table.airtimereversalpolicy.description,
-				table.airtimereversalpolicy.reversalTimeLimit,
+		table.airtimereversalpolicy.policyName,
+		table.airtimereversalpolicy.description,
+		table.airtimereversalpolicy.reversalTimeLimit,
         table.airtimereversalpolicy.reversalTimeUnit,
         table.airtimereversalpolicy.limitPerDay,
-        table.airtimereversalpolicy.limitPerMonth,
-				checkbox" 
+        table.airtimereversalpolicy.limitPerMonth"
 		searchColumns="
-				table.airtimereversalpolicy.policyName"
+		table.airtimereversalpolicy.policyName"
 		queryId="AirTimeReversalPolicy.list" 
-		pushVariables="<%=pushVariables.toString()%>"
 		entityClass="<%=AirTimeReversalPolicy.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-    hidddenColumnsIndex="0,3,4,5,6" 
-		deleteVisible="false" 
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+		sAjaxSource="<%=cleanResourceURL.toString() %>"
+		addMvcPath="/airtimeReversalPolicy/airtimeReversalPolicy_form.jsp"
+    	hiddenColumnsIndex="1,4,5,6,7" 
+		deleteVisible="true" 
 		addVisible="true"	
 		languageKeyPrefix="AIRTIMEREVERSALPOLICY"
+		deleteKeyColumnIndex="1"
 		showUpdateLink="true" 
 		addUpdateWithPopup="false"
-		aaSorting="[[ 1, 'asc' ]]" 		>
-    
-    
-    		<actionHTML>
-		
-		<input id="deleteButton" type="Button" class="delete-button"
-			value="<liferay-ui:message key="AIRTIMEREVERSALPOLICY_DELETE"/>"
-			onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableAirTimeReversalPolicy,'oTableAirTimeReversalPolicy-list','','json');"  style="display: none;"/>
-		
-		</actionHTML>  
-	
-   <fnrender columnIndex="4"> 
-		if(row[4]==0){
-		  	return "Hour";		
-		}else{
-			return 'Minute';
-		}
+		aaSorting="[[ 2, 'asc' ]]"
+		beforecallbackfunction="getAffiliateIndex"
+		deleteCMD="deleteAirtimereversalpolicy">
+   		<fnrender columnIndex="5"> 
+			if(row['reversalTimeUnit']==0){
+			  	return "Hour";		
+			}else{
+				return 'Minute';
+			}
 		</fnrender>
-		
-		<fnrender columnIndex="1"> 
-		     var url = returnRenderURL(row[0]);
-			return '<a href="'+ url +'">' + row[1] +'<a>';
- 		</fnrender>
+		<fnrender columnIndex="2"> 
+		     var url = returnRenderURL(row['airtimeReversalPolicyIndex']);
+			 return '<a href="'+ url +'">' + row['policyName'] +'<a>';
+ 		</fnrender> 
 </alepo-datatable:datatable> 
