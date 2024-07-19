@@ -26,13 +26,18 @@
   	#sortable li span { position: absolute; margin-left: -1.3em; }
 
 	li.mytdclass {
-  		color:black;
-  			background-color: white;
+  		color: var(--alepo-color1000);
+  		background-color: var(--alepo-color1000);
 	}
 	li.mytdclass:hover {
-  		color: #5858FA;
-  		background-color: #c0c0c0 !important;
-}
+        background-color: var(--alepo-nav200) !important;
+    }
+   .moon li.mytdclass {
+  		color:var(--alepo-color1000);
+	}
+   .moon li.mytdclass:hover {
+    background-color: var(--alepo-dark900) !important;
+   }
 
 
 </style>
