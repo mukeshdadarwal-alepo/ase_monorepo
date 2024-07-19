@@ -1,7 +1,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -13,11 +13,9 @@
 		pushVariables += "appFilter=table.dispatchorder.affiliateIndex:" + loggedInAffiliateIndex;
 	}
 	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-	String strutsPath="/ase/dispatchorder_action";
-	downloadURL.setParameter("mvcPath", strutsPath);
 	downloadURL.setParameter("CMD", "downloadRefundFile");
 	
-    renderURL.setParameter("mvcPath", "/ase/inventoryreturn_action");
+    renderURL.setParameter("mvcPath", "/inventorysale/inventory_return.jsp");
     renderURL.setParameter("CMD", "return");
     renderURL.setParameter("ENTITY", DispatchOrder.class.getName());
     
@@ -50,16 +48,17 @@ function downloadReciept(returnIndex){
 		table.user_.screenname,
 	    [d]table.salesreturn.dateOfReturn"
 		queryId="SALESORDERRETURN.LIST"
-		aaSorting="[[ 0, 'desc' ]]" 
+		aaSorting="[[ 0, 'desc' ]]"
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		languageKeyPrefix="INVENTORYSALESRETURN"
 		pushVariables="<%=pushVariables%>"
 		entityClass="" 
-		hidddenColumnsIndex="1,7" 
+		hiddenColumnsIndex="1,7" 
 		deleteVisible="false" 
 		addVisible="false" 
 		addUpdateWithPopup="false">
 		
 		<fnrender columnIndex="8"> 
-			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row[0] + '\');" > Download </a>';
+			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row['returnIndex'] + '\');" > Download </a>';
 		</fnrender>
 </alepo-datatable:datatable>

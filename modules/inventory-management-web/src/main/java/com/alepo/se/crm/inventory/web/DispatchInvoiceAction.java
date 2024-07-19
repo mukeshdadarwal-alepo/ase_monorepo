@@ -4,21 +4,19 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.se.crm.inventory.model.DispatchOrder;
-import com.alepo.se.crm.inventory.model.InventoryType;
-import com.alepo.se.crm.inventory.model.SalesOrder;
-import com.alepo.se.crm.inventory.model.SalesOrderDetail;
-import com.alepo.se.crm.inventory.model.SalesReturn;
-import com.alepo.se.crm.inventory.service.DispatchOrderLocalServiceUtil;
-import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
-import com.alepo.se.crm.inventory.service.SalesOrderDetailLocalServiceUtil;
-import com.alepo.se.crm.inventory.service.SalesOrderLocalServiceUtil;
-import com.alepo.se.crm.inventory.service.SalesReturnLocalServiceUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
+import com.alepo.se.crm.inventory.model.*;
+import com.alepo.se.crm.inventory.service.*;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
@@ -26,19 +24,16 @@ import java.io.File;
 import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
-import javax.portlet.ActionRequest;
-import javax.portlet.PortletException;
-import javax.portlet.PortletURL;
-import javax.portlet.ResourceRequest;
-import javax.portlet.ResourceResponse;
+import javax.portlet.*;
 
 
 public class DispatchInvoiceAction extends GenericPortlet
 {
+
+    private static final Log log = LogFactoryUtil.getLog(DispatchInvoiceAction.class);
+
 
     /*
      * (non-Javadoc)
@@ -56,78 +51,105 @@ public class DispatchInvoiceAction extends GenericPortlet
             SalesOrderDetail salesOrderDetail = isRechargeCall(actionRequest);
             if (salesOrderDetail != null)
             {
-                String offerId = StringPool.BLANK;
                 String affiliateId = getAffiliateId(actionRequest);
-                DelegateContext ctx = createContext(actionRequest);
-                DelegateContext ctxFetchOffer = new DelegateContext();
-                DelegateContext ctxRecharge = new DelegateContext();
-                DelegateContext ctxRechargeValidation = new DelegateContext();
-                String mobileNo = ctx.getStringValue("mobileNo");
-                double balance = salesOrderDetail.getCost();
-                // ctxRechargeValidation.setValue("subscriberId",
-                // ctx.getStringValue("customerName"));
-                ctxRechargeValidation.setValue("identifierName", "msisdn");
-                ctxRechargeValidation.setValue("identifierVal", mobileNo);
-                ctxRechargeValidation.setValue("transactionValue", balance);
-                ctxRechargeValidation.setValue("affiliateId", affiliateId);
-                logger.info("Calling Operation validateRecharge");
-                ctxRechargeValidation.setOperationCode("validateRecharge");
+                DelegateContext context = createContext(actionRequest);
+                String mobileNumber = context.getStringValue("mobileNo");
+                double rechargeAmount = salesOrderDetail.getCost();
+                // Validate recharge operation
+                DelegateContext rechargeValidationContext = new DelegateContext();
+                rechargeValidationContext.setValue("identifierName", "msisdn");
+                rechargeValidationContext.setValue("identifierVal", mobileNumber);
+                rechargeValidationContext.setValue("transactionValue", rechargeAmount);
+                rechargeValidationContext.setValue("affiliateId", affiliateId);
+                rechargeValidationContext.setOperationCode("validateRecharge");
+                logger.info("Calling Operation validateRecharge for mobileNumber: " + mobileNumber + ", rechargeAmount: " + rechargeAmount);
+                ActionResponseClass validationResponse = processOperation(rechargeValidationContext);
+                if (validationResponse.getStatusCode() != 0)
+                {
+                    return validationResponse;
+                }
+                // Get subscriber ID from validation response
+                JSONObject validationAttributes = validationResponse.getAdditionalAttributes();
                 String subscriberId = StringPool.BLANK;
-                ActionResponseClass actionResponseClass = processOperation(ctxRechargeValidation);
-                if (actionResponseClass.getStatusCode() != 0)
+                if (validationAttributes != null)
                 {
-                    return actionResponseClass;
+                    subscriberId = validationAttributes.getString("subscriberId");
                 }
-                JSONObject additionalAttributes = actionResponseClass.getAdditionalAttributes();
-                subscriberId = additionalAttributes.getString("subscriberId");
-                ctxFetchOffer.setValue("features", "money");
-                ctxFetchOffer.setValue("subscriberId", affiliateId);
-                ctxFetchOffer.setValue("price", String.valueOf(balance));
-                logger.info("Calling Operation getPCOfferList");
-                ctxFetchOffer.setOperationCode("getPCOfferList");
-                actionResponseClass = processOperation(ctxFetchOffer);
-                if (actionResponseClass.getStatusCode() != 0)
+                // Get offer details
+                DelegateContext offerContext = new DelegateContext();
+                offerContext.setValue("features", "money");
+                offerContext.setValue("subscriberId", affiliateId);
+                offerContext.setValue("price", String.valueOf(rechargeAmount));
+                offerContext.setOperationCode("getPCOfferList");
+                logger.info("Calling Operation getPCOfferList for rechargeAmount: " + rechargeAmount);
+                ActionResponseClass offerResponse = processOperation(offerContext);
+                if (offerResponse.getStatusCode() != 0)
                 {
-                    return actionResponseClass;
+                    logger.error("Offer retrieval failed with status code: " + offerResponse.getStatusCode());
+                    return offerResponse;
                 }
-                additionalAttributes = actionResponseClass.getAdditionalAttributes();
-                if (additionalAttributes != null)
+                JSONObject offerAttributes = offerResponse.getAdditionalAttributes();
+                String offerId = StringPool.BLANK;
+                JSONObject offerJson = JSONFactoryUtil.createJSONObject();
+                if (offerAttributes != null)
                 {
-                    JSONObject json = additionalAttributes.getJSONArray("rowMap").getJSONObject(0);
-                    offerId = json.getString("id");
-                    ctxRecharge.setValue("pcOfferJSON", json);
+                    offerJson = offerAttributes.getJSONArray("rowMap").getJSONObject(0);
+                    offerId = offerJson.getString("id");
                 }
-                String subscriptionIdentifier = mobileNo + "-msisdn";
-                ctxRecharge.setValue("subscriptionIdentifier", subscriptionIdentifier);
-                ActionResponseClass dispatchOrderResponseClass = processOperation(ctx);
-                if (dispatchOrderResponseClass.getStatusCode() != 0)
+                ActionResponseClass dispatchOrderResponse = processOperation(context);
+                if (dispatchOrderResponse.getStatusCode() != 0)
                 {
-                    return dispatchOrderResponseClass;
+                    logger.error("Order dispatch failed with status code: " + dispatchOrderResponse.getStatusCode());
+                    return dispatchOrderResponse;
                 }
-                ctxRecharge.setValue("subscriberId", subscriberId);
-                ctxRecharge.setValue("offerPriceUsedForRecharge", String.valueOf(balance));
-                ctxRecharge.setValue("offerId", offerId);
-                ctxRecharge.setValue("msisdn", mobileNo);
-                ctxRecharge.setValue("affiliateId", affiliateId);
-                ctxRecharge.setValue("isDebitAffiliateWallet", "true");
-                ctxRecharge.setValue("itemCostTotal", balance);
-                ctxRecharge.setValue("dispatchOrderDetailIndex", ctx.getStringValue("dispatchOrderDetailIndex"));
-                logger.info("Calling Operation refillAccountByOffer");
-                ctxRecharge.setOperationCode("refillAccountByOffer");
-                actionResponseClass = processOperation(ctxRecharge);
-                if (actionResponseClass.getStatusCode() != 0)
+                JSONObject dispatchOrderResponseAttributes = dispatchOrderResponse.getAdditionalAttributes();
+                long dispatchOrderDetailIndex = dispatchOrderResponseAttributes.getLong("dispatchOrderDetailIndex");
+                DelegateContext rechargeContext = new DelegateContext();
+                rechargeContext.setValue("subscriptionIdentifier", mobileNumber + "-msisdn");
+                rechargeContext.setValue("pcOfferJSON", offerJson);
+                rechargeContext.setValue("subscriberId", subscriberId);
+                rechargeContext.setValue("offerPriceUsedForRecharge", String.valueOf(rechargeAmount));
+                rechargeContext.setValue("offerId", offerId);
+                rechargeContext.setValue("msisdn", mobileNumber);
+                rechargeContext.setValue("affiliateId", affiliateId);
+                rechargeContext.setValue("isDebitAffiliateWallet", "true");
+                rechargeContext.setValue("itemCostTotal", String.valueOf(rechargeAmount));
+                rechargeContext.setValue("dispatchOrderDetailIndex", String.valueOf(dispatchOrderDetailIndex));
+                rechargeContext.setOperationCode("refillAccountByOffer");
+                logger.info("Calling Operation refillAccountByOffer for mobileNumber: " + mobileNumber + ", rechargeAmount: " + rechargeAmount);
+                ActionResponseClass rechargeResponse = processOperation(rechargeContext);
+                if (rechargeResponse.getStatusCode() != 0)
                 {
-                    return actionResponseClass;
+                    logger.error("Account refill failed with status code: " + rechargeResponse.getStatusCode());
+                    return rechargeResponse;
                 }
-                additionalAttributes = dispatchOrderResponseClass.getAdditionalAttributes();
-                additionalAttributes.put("refillCall", "refillCall");
-                actionResponseClass.setAdditionalAttributes(additionalAttributes);
-                String currencyName = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol");
-                actionResponseClass.setStatusText("Congratulations! Refill of airtime " + currencyName + " " + balance + " successfully done.");
-                return actionResponseClass;
+                // Update response with refill call and success message
+                dispatchOrderResponseAttributes.put("refillCall", "refillCall");
+                rechargeResponse.setAdditionalAttributes(dispatchOrderResponseAttributes);
+                String currencySymbol = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol");
+                rechargeResponse.setStatusText("Congratulations! Refill of airtime " + currencySymbol + " " + rechargeAmount + " successfully done.");
+                logger.info("Account refill successful for mobileNumber: " + mobileNumber + ", rechargeAmount: " + rechargeAmount);
+                return rechargeResponse;
             }
         }
         return super.processSpecific(actionRequest, url, entity);
+    }
+
+
+    public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws PortletException, IOException
+    {
+        log.trace("Opration name :" + renderRequest.getParameter(StringPoolExt.CMD));
+        String cmd = renderRequest.getParameter(StringPoolExt.CMD);
+        if ("return".equals(cmd))
+        {
+            getReturnOrderDetails(renderRequest);
+            renderRequest.setAttribute("mvcPath", "/returninventory/return.jsp");
+        }
+        else
+        {
+            renderRequest.setAttribute("mvcPath", "/returninventory/returninventory_list.jsp");
+        }
+        super.renderSpecific(renderRequest, renderResponse);
     }
 
 
@@ -199,7 +221,7 @@ public class DispatchInvoiceAction extends GenericPortlet
     {
         logger.info("Fetching record from Inventory Type entity");
         InventoryType inventoryTypeObj = null;
-        String[] salesOrderDetailArray = String.valueOf(req.getParameter("salesOrderDetailIndexArray")).split(",");
+        String[] salesOrderDetailArray = String.valueOf(req.getParameter("salesOrderDetailIndexArray[]")).split(",");
         for (String salesOrderDetailIndex : salesOrderDetailArray)
         {
             SalesOrderDetail salesOrderDetail = SalesOrderDetailLocalServiceUtil.getSalesOrderDetail(GetterUtil.getLong(salesOrderDetailIndex, 0));
@@ -225,7 +247,7 @@ public class DispatchInvoiceAction extends GenericPortlet
     {
         logger.info("Fetching record from Affiliate Id");
         InventoryType inventoryTypeObj = null;
-        String salesOrderDetailIndex = String.valueOf(req.getParameter("salesOrderDetailIndexArray")).split(",")[0];
+        String salesOrderDetailIndex = String.valueOf(req.getParameter("salesOrderDetailIndexArray[]")).split(",")[0];
         SalesOrderDetail salesOrderDetail = SalesOrderDetailLocalServiceUtil.getSalesOrderDetail(GetterUtil.getLong(salesOrderDetailIndex, 0));
         SalesOrder sales = SalesOrderLocalServiceUtil.getSalesOrder(salesOrderDetail.getSalesOrderIndex());
         return AffiliatesLocalServiceUtil.getAffiliates(sales.getAffiliateIndex()).getAffiliateName();
@@ -236,7 +258,7 @@ public class DispatchInvoiceAction extends GenericPortlet
     {
         DateFormat df = new SimpleDateFormat("yyyyMMdd");
         String date = df.format(dispatchDate);
-        return "dispatchorder_" + date + "_" + dispatchIndex + ".pdf";
+        return "dispatchorder_" + date + "_" + dispatchIndex + "." + CommonUtils.getRPTFileExtension();
     }
 
 
@@ -244,6 +266,47 @@ public class DispatchInvoiceAction extends GenericPortlet
     {
         DateFormat df = new SimpleDateFormat("yyyyMMdd");
         String date = df.format(dispatchDate);
-        return "salereturn_" + date + "_" + dispatchIndex + ".pdf";
+        return "salereturn_" + date + "_" + dispatchIndex + "." + CommonUtils.getRPTFileExtension();
+    }
+
+
+    public void getReturnOrderDetails(RenderRequest renderRequest)
+    {
+        try
+        {
+            List<ReturnDetail> returnDetailList = new ArrayList<ReturnDetail>();
+            List<DispatchOrderDetail> dispatchList = new ArrayList<DispatchOrderDetail>();
+            String[] dispatchOrderItems = renderRequest.getParameter("dispatchOrderItems").split(",");
+            for (String dispatchOrderItem : dispatchOrderItems)
+            {
+                log.info("dispatchOrderItem " + dispatchOrderItem);
+                dispatchList.add(DispatchOrderDetailLocalServiceUtil.getDispatchOrderDetail(Long.parseLong(dispatchOrderItem)));
+            }
+            double total = 0;
+            for (DispatchOrderDetail dispatchDetail : dispatchList)
+            {
+                total = total + dispatchDetail.getCost();
+                ReturnDetail returnDetail = new ReturnDetail(dispatchDetail,
+                        InventoryTypeLocalServiceUtil.getInventoryType(dispatchDetail.getInventoryTypeIndex()),
+                        SalesReturnDetailLocalServiceUtil.getByDispatchOrderItemIndex(dispatchDetail.getDispatchOrderDetailIndex()));
+                returnDetailList.add(returnDetail);
+            }
+            renderRequest.setAttribute("screenName", "");
+            renderRequest.setAttribute("total", total);
+            renderRequest.setAttribute("returnDetailList", returnDetailList);
+        }
+        catch (PortalException e)
+        {
+            log.error(e);
+        }
+        catch (SystemException e)
+        {
+            log.error(e);
+        }
+        catch (Throwable e)
+        {
+            log.debug("error in fetch::" + e.getMessage());
+            log.error(e);
+        }
     }
 }

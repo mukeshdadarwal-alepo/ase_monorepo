@@ -2,7 +2,7 @@
     <portlet>
         <portlet-name>inventoryrepository</portlet-name>
         <display-name>Inventory Repository</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.inventory.web.InventoryRepositoryAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
@@ -119,7 +119,7 @@
     <portlet>
         <portlet-name>inventorysale</portlet-name>
         <display-name>inventorysale</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.inventory.web.DispatchInvoiceAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
@@ -158,7 +158,7 @@
     <portlet>
         <portlet-name>dispatchorder</portlet-name>
         <display-name>dispatchorder</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.inventory.web.InventoryReturnAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
@@ -236,7 +236,7 @@
     <portlet>
         <portlet-name>salesreturn</portlet-name>
         <display-name>Sales Return</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.inventory.web.DispatchInvoiceAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
@@ -275,7 +275,7 @@
     <portlet>
         <portlet-name>returninventory</portlet-name>
         <display-name>Return Inventory</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.inventory.web.DispatchInvoiceAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>

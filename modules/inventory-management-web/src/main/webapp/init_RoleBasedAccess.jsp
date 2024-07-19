@@ -1,6 +1,10 @@
+
+
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
 <%!
 	PortletMapClass portletMapClass = null;
-    Map<Long, String> roleMap = new ConcurrentHashMap<Long, String>();%>
+    Map<Long, String> roleMap = new ConcurrentHashMap<Long, String>();
+    String currencyPattern = ""; %>
 <%
     if (request.getSession().getAttribute("filterKey") == null) {
 		Map searchMap = new HashMap();
@@ -18,6 +22,7 @@
 	String portletId = themeDisplay.getPortletDisplay().getId() + "5231";
 	portletMapClass = FetchRoles.getPortletMapClass(portletId, request, user);
 	roleMap = RoleBasedAccessUtility.getInstance().getRoleMap();
+    currencyPattern = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat");
 %>
 <%!public boolean isShowable(String fldName)
     {

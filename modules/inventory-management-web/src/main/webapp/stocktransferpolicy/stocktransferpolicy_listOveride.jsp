@@ -1,42 +1,24 @@
-
-
-
-
-
-
-<jsp:directive.include file="../init.jsp" />
-
-
-
-
-
-
-
-
-
+<%@ include file="../init.jsp"%>
 <%
-	String strutsPath="/ase/stocktransfer_view";
 	PortletURL deleteStockPolicy = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	deleteStockPolicy.setParameter("CMD", "deleteStockTransferPolicy");
-	deleteStockPolicy.setParameter("mvcPath", strutsPath);
 	deleteStockPolicy.setParameter("primaryKey", "primaryKey_val");
 
 	long affiliateIndex=GetterUtil.getLong((String) request.getParameter("affiliateIndex"), 0);
 	long policyIndex=GetterUtil.getLong((String) request.getParameter("policyIndex"), 0);
 	long airtimeReversalPolicyIndex=GetterUtil.getLong((String) request.getParameter("airtimeReversalPolicyIndex"), 0);
-	StringBuilder pushVariables = new StringBuilder("appFilter=");
 
-  String queryId = "AFFILIATEPOLICY.LIST";
-  String queryUserFilter="affiliateIndex="+affiliateIndex+",policyIndex="+policyIndex+",airtimeReversalPolicyIndex="+airtimeReversalPolicyIndex;
+  	String queryUserFilter="affiliateIndex="+affiliateIndex+",policyIndex="+policyIndex+",airtimeReversalPolicyIndex="+airtimeReversalPolicyIndex;
 	List<StockTransferPolicy> stockTransferList = StockTransferPolicyLocalServiceUtil.getStockTransferPolicyByAffiliate(affiliateIndex);
 
-	renderURL.setParameter("mvcPath", "/ase/stocktransferpolicy_view");
+	renderURL.setParameter("mvcPath", "/stocktransferpolicy/stocktransferpolicy_edit.jsp");
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("policyIndex", "policyIndex_Val");
 	renderURL.setParameter("affiliateIndex", affiliateIndex+"");
 	renderURL.setParameter("requestType", "type");
+
 	PortletURL renderURL1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	renderURL1.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
+	renderURL1.setParameter("mvcPath", "/airtimeReversalPolicy/airtimeReversalPolicy_edit.jsp");
 	renderURL1.setWindowState(LiferayWindowState.NORMAL);
 	renderURL1.setParameter("CMD", "edit");
 	renderURL1.setParameter("policyIndex", "policyIndex_Val");
@@ -44,12 +26,11 @@
 	renderURL1.setParameter("requestType", "type");
  
   PortletURL actionURL1 =PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	actionURL1.setParameter("mvcPath", "/ase/airtimereversalpolicy_action"); 
 	actionURL1.setParameter("CMD", "deleteAirtimereversalpolicy"); 
 	actionURL1.setParameter("ENTITY", AirTimeReversalPolicy.class.getName());
 	String url = actionURL1.toString();
-  url = url.replace("affiliate-overriden-sale-policy","airtime-reversal-policy");
-	url = url.replaceAll("stocktransferpolicy_WAR_inventorymanagement5231","airtimereversalpolicy_WAR_resellermanagement5231");
+    url = url.replace("affiliate-billing-policy","airtime-reversal-policy");
+	url = url.replaceAll("stocktransferpolicy_WAR_inventorymanagement","airtimereversalpolicy_WAR_resellermanagement");
  
   ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
@@ -61,9 +42,9 @@
 function goToAffiliateAccountPageUrl()
 	{
 		var url = Liferay.PortletURL.createRenderURL();
-		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement5231")%>');
-		url.setPortletId('affiliates_WAR_resellermanagement5231');
-		url.setParameter("mvcPath","/ase/affiliates_view");
+		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement")%>');
+		url.setPortletId('affiliates_WAR_resellermanagement');
+		url.setParameter("mvcPath", "/affiliates/view.jsp");
 		url.setParameter("CMD","form");
 		url.setParameter("recId",<%=affiliateIndex%>);
 		url.setPortletMode("view");
@@ -77,14 +58,12 @@ function goToAffiliateAccountPageUrl()
 		if(error){
 			console.log('error:',error);
 		}
-		var boundary = $(oTableStockTransferPolicy).parent().parent();
-					if(data.statusCode==0){
-				$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
-			}else{
-				$(boundary).before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');	
-			}
-		goToAffiliateAccountPageUrl();
-		return false;
+		if(data.statusCode==0){
+			showSuccessAlert('', data.statusText);
+		}else{
+			showErrorAlert('', getResponseMessageWithCovertedCode(data));	
+		}
+		oTableStockTransferPolicy.draw(true);
 	});
  
  }
@@ -122,25 +101,19 @@ function deleteAirtimeReversalPolicy(element){
 				success:    function(data) {
 					if(data.statusCode == 0)
 					{
-					   $('.customtabs').html('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
-						$('.actions').html(actionHTML);
-						$(".ui-dialog-titlebar-close").click();	
+						showSuccessAlert('', data.statusText);
 					}
 					else
 					{
-						$('#alepo-affiliatepolicy-fm').before('<span class="response portlet-msg-error"> '+ data.statusText +' </span>');
-						$('.actions').html(actionHTML);
+						showErrorAlert('', data.statusText)
 					}
-					
 				},
 				error: function(data)
 				{
-					$('#alepo-affiliatepolicy-fm').before('<span class="response portlet-msg-error"> Unkown Error </span>');
-					$('.actions').html(actionHTML);
+					showErrorAlert('', 'Unkown Error')
 				}
-				
 			});
-     
+			oTableStockTransferPolicy.draw(true);
 }
 
  function createLink(policyIndex,policyName,policyType,type)
@@ -148,12 +121,11 @@ function deleteAirtimeReversalPolicy(element){
 	var url ='<%=renderURL%>';
 	if(policyType === "Airtime Reversal Policy"){ 
 		url ='<%=renderURL1%>';
-		url = url.replace("affiliate-overriden-sale-policy","affiliate-overriden-reversal-policy");
-		url = url.replaceAll("stocktransferpolicy_WAR_inventorymanagement5231","airtimereversalpolicy_WAR_resellermanagement5231");
+		url = url.replace("affiliate-billing-policy","airtime-reversal-policy");
+		url = url.replaceAll("stocktransferpolicy_WAR_inventorymanagement","airtimereversalpolicy_WAR_resellermanagement");
 		url = url.replaceAll("_policyIndex","_recId");
 	}
 
-	var deleteStockPolicy ='<%=deleteStockPolicy%>';
 	url = url.replace("policyIndex_Val",policyIndex+""); 
 
 	if(type === "Override")
@@ -163,73 +135,44 @@ function deleteAirtimeReversalPolicy(element){
 		return '<a href='+url+'>Override</a>';
 	}
 	url=url.replace("type",type);
-	 if(policyType === "Airtime Reversal Policy")
+	 
+	if(policyType === "Airtime Reversal Policy")
     	return '<a href='+url+'>update</a>/<a href="javascript:;;" onClick="deleteAirtimeReversalPolicy('+policyIndex+');">delete</a>';
-  else
-     return '<a href='+url+'>update</a>/<a href="#" onClick="return deletePolicy('+policyIndex+')">delete</a>';
+  	else
+    	return '<a href='+url+'>update</a>/<a href="#" onClick="return deletePolicy('+policyIndex+')">delete</a>';
  }
- 
- var oTablehistoryLog;
-	jQuery(document).ready(function() {
- 	TableToolsInit.sSwfPath = '/wintersky-theme/javascript/ase/media/swf/ZeroClipboard.swf';
-		TableToolsInit.oFeatures.bPrint = false;
-		TableToolsInit.oFeatures.bCopy = false;
-		TableToolsInit.oFeatures.bXls = false;
-		oTablehistoryLog = jQuery('#alepo-affiliatepolicy-table').dataTable({
-			"bProcessing": true,
-			"bServerSide": true,
-			"sAjaxSource": '<%=resourceURL%>',
-			"bFilter": false,			
-			"fnServerData": function ( sSource, aoData, fnCallback ) {    
-				aoData.push( 
-            {"name": "queryId", "value": '<%=queryId%>'},
-            {"name": "replaceValues",	"value": "<%=queryUserFilter%>"}
-						);
-				jQuery.getJSON( sSource, aoData, function (json) {
-					fnCallback(json);
-				} );
-			},
-			"sPaginationType": "full_numbers",
-			"sDom": 'lCTrRtip',
-			"bAutoWidth": false,
-			"aaSorting": [[ 0, "asc" ]],			
-			"aoColumnDefs": [
-								{"sName" : "table.t1.policyIndex", "bVisible": false, "bSortable": false,  "aTargets": [0]},
-								{"sName" : "table.t1.type", "bVisible": true, "bSortable": false,  "aTargets": [1]},
- 		            {"sName" : "table.t1.policyname", "bVisible": true, "bSortable": false, "aTargets": [2]},                                
-								{"sName" : "table.t1.description", "bVisible": true, "bSortable": false,  "aTargets": [3]},
-								{"sName" : "table.t1.affiliateIndex", "bVisible": false, "bSortable": false, "aTargets": [4]},
-                {"sName" : "override", "bVisible": true, "bSortable": false, "aTargets": [5],
-										"fnRender": function ( oObj ) {										
-										      if(row[4] === '0')
-	                    	      return createLink(row[0],row[2],row[1],"Override");
-    	                    else
-	                  		        return createLink(row[0],row[2],row[1],"update");
-										}
-                }
-				     		]
-		});
-	});
+
+ function replaceValues(formId, data){
+	data['replaceValues']="<%=queryUserFilter%>";
+}
  </script>
 
-<form id="alepo-affiliatepolicy-fm" class="alepo-affiliatepolicy-list">
-<fieldset><legend >List</legend>
-<table id="alepo-affiliatepolicy-table" class="taglib-search-iterator">
-	<thead>
-		<tr class="portlet-section-header results-header">
-			<th><liferay-ui:message key="POLICY_INDEX" /></th>
-			<th><liferay-ui:message key="POLICY_TYPE" /></th>
-			<th><liferay-ui:message key="POLICY_NAME" /></th>
-			<th><liferay-ui:message key="DESCRIPTION" /></th>
-			<th><liferay-ui:message key="AFFILIATE_INDEX" /></th>
-			<th><liferay-ui:message key="OVERRIDE" /></th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td colspan="13" class="dataTables_empty">Loading data from server</td>
-		</tr>
-	</tbody>
-</table>
-</fieldset>
-</form>
+<alepo-datatable:datatable tableIdentifier="oTableStockTransferPolicy"  
+  datatableColumns="
+  table.t1.policyIndex,
+  table.t1.type,
+  table.t1.policyname,
+  table.t1.description,
+  table.t1.affiliateIndex,
+  Override"
+  queryId="AFFILIATEPOLICY.LIST"
+  aaSorting='[[0, "asc" ]]'
+  languageKeyPrefix=""
+  entityClass="<%=StockTransferPolicy.class.getName()%>"
+  processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+  addVisible="false"
+  deleteVisible="false"
+  beforecallbackfunction="replaceValues"
+  hiddenColumnsIndex="0,4">
+
+  <fnrender columnIndex="5"> 
+	if(row['affiliateIndex'] === '0')
+	{
+		return createLink(row['policyIndex'],row['policyname'],row['type'],"Override");
+	}
+	else
+	{
+		return createLink(row['policyIndex'],row['policyname'],row['type'],"Update");
+	}	                  		        
+  </fnrender>
+</alepo-datatable:datatable>

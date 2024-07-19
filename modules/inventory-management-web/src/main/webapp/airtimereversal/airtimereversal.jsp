@@ -1,13 +1,13 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 <%
 	long timeStamp=new Date().getTime();
 	Map<String,String> confMap=SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryReturnReason");
 	PortletURL processRefundURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	processRefundURL.setParameter("mvcPath", "/ase/airtimereversal_view");
+	processRefundURL.setParameter("mvcPath", "/airtimereversal/airtimereversal_list.jsp");
 	processRefundURL.setParameter("CMD", "reverseAirtime");
 	request.setAttribute("processRefundURL",processRefundURL);
 	request.setAttribute("confMap",confMap);
@@ -40,29 +40,22 @@ $(document).ready(function(){
 				data: {'dispatchItemIndex':dispatchItemIndex,'remarks':remarks},
 				beforeSend: function()
 				{
-					console.log('Before send');
 				},
 				success: function(data)
 				{
 					
 					console.log('Success');
-					if(data.statusCode == 0){	
-							console.log('Code 0');
-							oTableDispatchOrder.draw(true);
-							
-							$('#oTableDispatchOrder-list').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');						
-							$('.cancel-button').click();
+					if(data.statusCode == 0){
+					   parent.oTableDispatchOrder.draw(true);
+					   showSuccessAlert('#return-inventory-fm',data.statusText);
 					}
 					else{
-						console.log('Code NOT 0');
-						$('#return-inventory-fm').before('<span class="response portlet-msg-error"> '+ data.statusText +' </span>');
+						showErrorAlert("#return-inventory-fm",data.statusText);
 					}
-					
 				},
 				error: function(data)
 				{
-					console.log('Error');
-					$('#return-inventory-fm').before('<span class="response portlet-msg-error"> Unknown Error </span>');
+					showErrorAlert("#return-inventory-fm","Unknown error");
 				}
 			});
 		}
@@ -72,19 +65,10 @@ $(document).ready(function(){
 		return false;
 	}
 </script>
-<link href="<%=ctxPath %>/inventorysale/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
 <link href="<%=ctxPath %>/inventorysale/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
 <link href="<%=ctxPath %>/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
 <link href="<%=ctxPath %>/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
 
-<style>
-.taglib-search-iterator th{
-	padding: 5px
-}
-.flipbox{
-	padding:0px 0px 20px 20px;
-}
-</style>
 <%
 try{
 	String affiliateName="";
@@ -95,30 +79,24 @@ try{
 	}
 %>
 
-<form id="return-inventory-fm" name="<portlet:namespace/>fm" class="crudform" action='<%=actionURL %>' method="POST" >	
-		
-		<fieldset>
-			<hr>
-			<table width="90%" class="taglib-search-iterator">
-				<tr>
-					<td><label style="text-align: left">Comments (Max 750 Characters)<font color="red">*</font></label></td>
-				</tr>
-				<tr>
-					<td><textarea name="remark" id="remark"  maxchars="750" style="text-align: left" class="required" required></textarea></td>
-					<td><input type="hidden" id="dispatchDetailsId" name="dispatchDetailsId" maxlength="255" value="<%=data%>" class="required"/></td>
-				</tr>
-			</table>
-			
-			<hr>
-
-			<div class="actions">
-				<alepo-core:submit id="update-button"class="update-button" languageKey="Confirm" onClick="return processRefund();" />
-				<alepo-core:button id="cancel-button" class="cancel-button" languageKey="Cancel" dependson="cancel" onclick="Liferay.Popup.close(this);" />
-			</div>
-		</fieldset>		
-			
-		
+<div class="container-fluid">
+<form id="return-inventory-fm" name="<portlet:namespace/>fm" class="crudform" action='<%=actionURL %>' method="POST" >
+			<alepo-core:div class="taglib-search-iterator row px-2">
+			 <alepo-core:div class="col-md-12 pb-2">
+               <alepo-core:div class="row"><label><alepo-core:message key="Comments"/><font color="red">*</font></label>
+               </alepo-core:div>
+             <alepo-core:div class="row">
+              <textarea name="remark" id="remark"  class="w-100 required"  maxchars="750"></textarea>
+               <alepo-core:div class="row"><input type="hidden" id="dispatchDetailsId" name="dispatchDetailsId" maxlength="255" value="<%=data%>" class="required"/></alepo-core:div>
+             </alepo-core:div>
+             </alepo-core:div>
+             </alepo-core:div>
+			<div class="actions alepo-card-footer p-2 mx-2">
+                  <alepo-core:submit id="update-button" onclick="return processRefund();" class="update-button" languageKey="Confirm" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+                  <alepo-core:button class="cancel-button" id="cancel-button" dependson="cancel" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onClick="Liferay.Popup.close(this);"/>
+            </div>
 </form>
+</div>
 
 <%}catch(Exception e){%>
     <div class="alert alert-danger fade in alert-dismissable">

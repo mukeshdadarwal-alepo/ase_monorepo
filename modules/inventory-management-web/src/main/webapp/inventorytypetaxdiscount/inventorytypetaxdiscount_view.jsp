@@ -1,7 +1,7 @@
 <%@ include file="../init.jsp"%>
 
 
-<%@ page import="com.alepo.product.ase.model.TroubleTickets"%>
+<%@ page import="com.alepo.se.crm.tt.model.TroubleTickets"%>
 <%
 	Log logger = LogFactoryUtil.getLog(TroubleTickets.class);
     String struts_path = "/ase/troubleticket_action";

@@ -16,7 +16,7 @@ if (state != null && state.toString().equals(LiferayWindowState.POP_UP.toString(
             @import "/wintersky-theme/css/ase/common.css";
     </style>
 <%
-}else if(state != null && state.toString().equals(LiferayWindowState.EXCLUSIVE.toString())){
+}else if(state != null && state.toString().equals(LiferayWindowState.POP_UP.toString())){
 %>
 <script type="text/javascript" language="javascript" src="/wintersky-theme/javascript/ase/onload.js?t=<%=request.getSession().getCreationTime()%>"></script>
 <% } %>

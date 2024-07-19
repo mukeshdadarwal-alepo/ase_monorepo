@@ -1,7 +1,4 @@
 
-
-
-
 <%@ page import="com.alepo.se.crm.inventory.model.InventoryType"%>
 
 
@@ -9,12 +6,12 @@
 <%
 	Log logger=LogFactoryUtil.getLog("repository_search.jsp");
 	PortletURL availableInventoriesUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	availableInventoriesUrl.setParameter("mvcPath", "/ase/inventoryrepository_action");
+	availableInventoriesUrl.setParameter("mvcPath", "/inventoryrepository/inventoryrepository_form.jsp");
 	availableInventoriesUrl.setParameter("CMD", "getInventoryByQuantity");
 	String origAffiliateName = "";
-	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
+	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
     {
-    	Long affiliateIndex = (Long)session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
+    	Long affiliateIndex = (Long)sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
         origAffiliateName = AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex).getAffiliateName();
     }
 	else
@@ -23,9 +20,9 @@
 	}
 	
 	PortletURL transferURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    transferURL.setParameter("mvcPath","/ase/inventoryrepository_action");
+    transferURL.setParameter("mvcPath","/inventoryrepository/inventorytransfer_form.jsp");
     transferURL.setParameter("CMD","transfer");
-    transferURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+    transferURL.setWindowState(LiferayWindowState.POP_UP);
 	transferURL.setParameter("origAffiliateName",origAffiliateName);	
 	transferURL.setParameter("isQuantityBasedTransfer","true");
 %>
@@ -238,7 +235,7 @@ var  autoAcceptSet = new Set();
 		   success: function(data){			   		   
 			   $("#quantityBasedInventoryTransferView").css("display","none");
 			   $("#InventoryTransferView").html(data);			   
-				$("#alepo-inventorytransfer-fm #cancel-button").after('<input id="back-button" type="button" class="return-button" value="Back" />');
+				$("#alepo-inventorytransfer-fm #cancel-button").after('<button id="back-button" type="button" class="return-button btn btn-primary"><i class="fas fa-arrow-left"></i> Back</button>');
 				$("#alepo-inventorytransfer-fm #cancel-button").css("display","none");				
 				$("#alepo-inventorytransfer-fm #back-button").click(function(){
 					$("#quantityBasedInventoryTransferView").css("display","block");
@@ -253,93 +250,99 @@ var  autoAcceptSet = new Set();
 		   timeout: 3000
 		});
 	}
-	
+
 </script>
 <style>
-input[type="number"]{
-	background-repeat: no-repeat;
-    border: 1px solid;
-    border-color: #BFBFBF #DEDEDE #DEDEDE #BFBFBF;
-    font: 1em Arial,Helvetica,Verdana,sans-serif;
-    padding: 3px 3px;
-	height: 11px;
-    width: 70px;
+.error{
+  color:#da1414 !important;
 }
-
-.modalInput{
-	height: 11px;
-    width: 70px;
-}
-
-#transferCriteriaTable .filterRow{
-	    height: 80px;
-}
-
 </style>
-<div id="quantityBasedInventoryTransferView">
-<form id="quantityBasedInventoryTransfer" >
-	<table class="taglib-search-iterator" width="100%"  >
-		<tr>
-			<td>
-			   <br>
-				<table id="transferCriteriaTable" class="taglib-search-iterator" width="100%">
-					<tr align="left" class="row_identifier filterRow searchForm">
-						<td>
-							<span><liferay-ui:message key="INVENTORY_TYPE" /></span><font color="red">*</font><br/>
-							<select  onchange="getAvailableInventories(identifier)"  class="inventorytypeNameSelect required"  id="inventorytypename_identifier" >
-								<option value="">Please Select</option>
-								<%	List<InventoryType> inventoryTypeList =  (InventoryTypeLocalServiceUtil.getInventoryTypes(0, InventoryTypeLocalServiceUtil.getInventoryTypesCount())); 
-									if(inventoryTypeList.size() > 0){
-									for(InventoryType obj : inventoryTypeList){	
-								%>
-									<option value="<%=obj.getInventoryTypeName() %>"> <%=obj.getInventoryTypeName() %>  </option>
-								<%}} %>
-							</select>
-						</td>
-						<td></td>
-						<td>
-							<span><liferay-ui:message key="Batch" /></span><br/>
-							<input type="text" class="modalInput" placeholder="Batch No" onchange="getAvailableInventories(identifier)" id="BatchNo_identifier">													
-						</td>
-						<td></td>
-						<td>
-							<span><liferay-ui:message key="SerialNumber" /></span><br/>
-							<input type="number" placeholder="From"	onchange="getAvailableInventories(identifier)" id="SerialNumberFrom_identifier">						
-							<input type="number" placeholder="To" onchange="getAvailableInventories(identifier)" id="SerialNumberTo_identifier" >
-						</td>						
-							<input type="hidden" id="inventoryIndexValues_identifier" value="" >
-							<input type="hidden" id="isAutoAccept_identifier" value="" >
-						<td></td>	
-						<td>
-							<span><liferay-ui:message key="Available Quantity" /></span><br/>
-							<span id="AvailableQuantity_identifier">0</span> 
-						</td>
-						<td></td>
-						<td>
-							<span><liferay-ui:message key="Transfer Quantity" /></span><font color="red">*</font><br/>
-							<input class="required" type="number" onchange="validateQuantity(identifier)" placeholder="Quantity"	value="" id="TransferQuantity_identifier">
+	<div id="quantityBasedInventoryTransferView">
+		<div class="card">
+		   <form id="quantityBasedInventoryTransfer">
+			  <div class="alepo-card-body">
+				 <div class=" px-4 taglib-search-iterator">
+						
+						  <div id="transferCriteriaTable" class=" px-4 taglib-search-iterator">
+							 <div  class="pb-2 row row_identifier filterRow searchForm">
+								<div class="col-md-2 ">
+								   <span>
+									  <liferay-ui:message key="INVENTORY_TYPE" />
+								   </span>
+								   <font color="red">*</font><br/>
+								   <select onchange="getAvailableInventories(identifier)" class="inventorytypeNameSelect required form-control" id="inventorytypename_identifier">
+									  <option value="">Please Select</option>
+									  <%	List<InventoryType> inventoryTypeList =  (InventoryTypeLocalServiceUtil.getInventoryTypes(0, InventoryTypeLocalServiceUtil.getInventoryTypesCount())); 
+										 if(inventoryTypeList.size() > 0){
+										 for(InventoryType obj : inventoryTypeList){	
+										 %>
+									  <option value="<%=obj.getInventoryTypeName() %>"> <%=obj.getInventoryTypeName() %>  </option>
+									  <%}} %>
+								   </select>
+								</div>
+								
+								<div class="col-md-2  ">
+								   <span>
+									  <liferay-ui:message key="Batch" />
+								   </span>
+								   <br/>
+								   <input type="text" class="modalInput form-control" placeholder="Batch No" onchange="getAvailableInventories(identifier)" id="BatchNo_identifier">													
+								</div>
+
 							
-						</td>
-						<td></td>
-						<td style="padding-top: 17px;">
-							<img src='/wintersky-theme/images/ase/plus.png' id='buttonAddNewRow_identifier' value="identifier" onclick='addNewRow(this)' />
-							<img src='/wintersky-theme/images/ase/minus.png' id='buttonRemoveOption_identifier' onclick='removeNewRow(this)'  value="identifier" />
-						</td>
-						<td></td>						
-					</tr>
-					<tr class="row_identifier"></tr>
-			 </table>
-			</td>
-		</tr>
-		<tr> 
-		    <td>
-			     <input id="QuantityBased-transfer-button" type="submit"   value="Proceed" />				 
-			 </td>
-		</tr>
-	</table>
-	<br />	
-</form>
-</div>
-<div>
-	<div id="InventoryTransferView"></div>
-</div>
+
+								<div class="col-md-3  ">
+									<span>
+										<liferay-ui:message key="SerialNumber" />
+									</span>
+									<div class="row ">
+										<input style="width: 45%;" class="form-control" type="number" placeholder="From"	onchange="getAvailableInventories(identifier)" id="SerialNumberFrom_identifier">						
+									<input style="width: 45%;" class="form-control" type="number" placeholder="To" onchange="getAvailableInventories(identifier)" id="SerialNumberTo_identifier" >
+									</div>
+									
+									
+								</div>
+								<input type="hidden" id="inventoryIndexValues_identifier" value="" >
+								<input type="hidden" id="isAutoAccept_identifier" value="" >
+							
+								<div class="col-md-2">
+								   <span>
+									  <liferay-ui:message key="Available Quantity" />
+								   </span>
+							        <br/>
+								   <div class="mt-2" id="AvailableQuantity_identifier">0</div>
+								</div>
+								
+								<div class="col-md-2  ">
+								   <span>
+									  <liferay-ui:message key="Transfer Quantity" />
+								   </span>
+								   <font color="red">*</font><br/>
+								   <input class="required form-control" type="number" onchange="validateQuantity(identifier)" placeholder="Quantity"	value="" id="TransferQuantity_identifier">
+								</div>
+							
+								<div class="col-md-1 " >
+									<i class="fa-solid fa-circle-plus mt-4 pt-2" id='buttonAddNewRow_identifier' value="identifier" onclick='addNewRow(this)' ></i>
+									<i class="fa-solid fa-circle-minus mt-4 pt-2 " id='buttonRemoveOption_identifier' onclick='removeNewRow(this)'  value="identifier"  ></i>
+								</div>
+								
+							 </div>
+							 <div class="col-md-6 pb-2 row_identifier "></div>
+						  </div>
+					
+					
+					   
+					
+				 </div>
+				
+			  </div>
+			  <div class="actions alepo-card-footer p-3 mx-2">
+				<button id="QuantityBased-transfer-button" class="btn btn-outline-secondary" type="submit"><i class="fa-solid fa-arrow-right btn-outline-icon"></i><liferay-ui:message key="PROCEED"/>
+                </button>
+			  </div>
+		   </form>
+		</div>
+	 </div>
+	 <div>
+		<div id="InventoryTransferView"></div>
+	 </div>

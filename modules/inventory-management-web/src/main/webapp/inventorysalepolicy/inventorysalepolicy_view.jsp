@@ -4,7 +4,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -29,34 +29,35 @@
 </script>
 
 
-<form id="alepo-inventorysalepolicy-fm" name="fm" action="${updateURL}" method="POST">
-    <fieldset>
-        <legend>
+
+         <div class="card">
+    <form id="alepo-inventorysalepolicy-fm" name="fm" action="${updateURL}" method="POST">
+        <h4 class="alepo-card-header generic-text-color">
             <alepo-core:message key="INVENTORY_TYPE_INFORMATION" />
-        </legend>
-			        <table  width="100%" class="taglib-search-iterator">
-			            <alepo-core:tr valign="top">
-			                <alepo-core:td width="40%">
-			                    <table class="taglib-search-iterator">
-			                        <alepo-core:tr dependson="inventoryTypeName">
-			                            <alepo-core:td width="50%">
-			                                <label>
-			                                    <alepo-core:message key="INVENTORYTYPE_INVENTORY_TYPE_NAME" dependson="inventoryTypeName" />
-			                                </label>
-			                            </alepo-core:td>
-			                            <alepo-core:td width="50%">
-			                                <alepo-core:input type="text"  name="inventoryTypeName" value="" maxlength="32" />
-			                                <alepo-core:div id="inventoryTypeName"></alepo-core:div>
-			                            </alepo-core:td>
-			                        </alepo-core:tr>
-			                        
-			                    </table>
-			                </alepo-core:td>
-		                </alepo-core:tr>
-                    </table>
-                    
-                    <alepo-core:div class="actions">
-                        <alepo-core:submit id="save-button" languageKey="UPDATE" dependson="update"/>
+        </h4>
+        <div class="alepo-card-body">
+            <div class="taglib-search-iterator row px-4">
+                <alepo-core:div class="col-md-6 pb-2" valign="top">
+                    <alepo-core:div class="row">
+                        <div class="taglib-search-iterator row px-4">
+                            <alepo-core:div class="col-md-6 pb-2" dependson="inventoryTypeName">
+                                <alepo-core:div class="row">
+                                    <label>
+                                        <alepo-core:message key="INVENTORYTYPE_INVENTORY_TYPE_NAME" dependson="inventoryTypeName" />
+                                    </label>
+                                </alepo-core:div>
+                                <alepo-core:div class="row">
+                                    <alepo-core:input type="text"  name="inventoryTypeName" value="" maxlength="32" />
+                                    <alepo-core:div id="inventoryTypeName"></alepo-core:div>
+                                </alepo-core:div>
+                            </alepo-core:div>
+                        </div>
                     </alepo-core:div>
-                </fieldset>
-            </form>
+                </alepo-core:div>
+            </div>
+        </div>
+        <div class="actions alepo-card-footer p-3 mx-2">
+            <alepo-core:submit id="save-button" languageKey="UPDATE" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+        </div>
+    </form>
+</div>

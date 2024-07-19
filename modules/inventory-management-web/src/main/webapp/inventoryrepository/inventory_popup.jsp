@@ -1,38 +1,42 @@
-<%@ include file="../init.jsp" %>
-<%@ page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
-<%@ page import="com.alepo.se.extension.constants.RoleBasedAccessConstants"%>
+<%@include file="../init.jsp"%>
+<%@page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
+<%@page import="org.apache.commons.lang.StringUtils"%>
+<%@page import="com.alepo.se.extension.constants.RoleBasedAccessConstants"%>
 
 <%
 	Log logger = LogFactoryUtil.getLog("inventory_popup_jsp");
+
 	boolean fromAddSubscriber = ParamUtil.getBoolean(request, "fromAddSubscriber",false);
 	long subscriberIndex = ParamUtil.getLong(request, "subscriberIndex",0);
 	String queryId="inventory_allocation.list";
 	String queryUserFilter="userIndex=0";
-	if(!fromAddSubscriber){
-	    queryId="inventory_allocation_services.list";
-	   	if(subscriberIndex>0){
-	   	 	queryUserFilter="userIndex="+subscriberIndex;	    
-	   	}
+	if(!fromAddSubscriber)
+	{
+    	queryId="inventory_allocation_services.list";
+   		if(subscriberIndex>0)
+		{
+   	 		queryUserFilter="userIndex="+subscriberIndex;	    
+   		}
 	}
-	
+
 	String inventoryTypeIndex = request.getParameter("inventoryTypeIndex");   
     logger.debug("inventoryTypeIndex : "+inventoryTypeIndex);
     
     String counter = request.getParameter("counter");
-    logger.debug("counter : "+counter); 
-	
-	String serviceOptionElementName = request.getParameter("serviceOptionElementName");
-	
-    logger.debug("loginuserid : "+session.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
+    logger.debug("counter : "+counter);
+    
+    String serviceOptionElementName = request.getParameter("serviceOptionElementName");
+    
+    logger.debug("loginuserid : "+sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
     
     String parameter=request.getParameter("parameter");   
     logger.debug("parameter : "+parameter); 
     
     String serviceOptionIndex = request.getParameter("serviceOptionIndex"); 
     String affiliateName = "";
-    if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
+    if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
     {
-    	Long affiliateIndex = (Long)session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
+    	Long affiliateIndex = (Long)sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
         affiliateName = AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex).getAffiliateName();
         logger.info("affiliateName : "+affiliateName);
     }
@@ -58,12 +62,14 @@
 		}
 		logger.debug("keyValueMap : "+keyValueMap.toString()); 
 	}
-  	StringBuilder templatePath1 = new StringBuilder(); 
-  	templatePath1.append(PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE)+"&");
-  	templatePath1.append("iDisplayLength=1&");
-  	templatePath1.append("modelClass="+InventoryRepository.class.getName()+"&");    
-  	templatePath1.append("sColumns="+columns+"&");    
-  	templatePath1.append("appFilter=inventoryRepositoryIndex:");
+    
+    PortletURL inventoryParamURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+    inventoryParamURL.setParameter("iDisplayLength", "1");
+    inventoryParamURL.setParameter("modelClass", InventoryRepository.class.getName());
+    inventoryParamURL.setParameter("sColumns", columns.toString());
+    inventoryParamURL.setParameter("appFilter", "inventoryRepositoryIndex:invRepoIndex");
+    
   	StringBuilder inputColumns = new StringBuilder();
   	inputColumns.append("InputData1%2CInputData2%2CInputData3%2CInputData4%2CInputData5%2CInputData6%2CInputData7%2CInputData8%2CInputData9%2CInputData10%2CInputData11%2CInputData12%2CInputData13%2CInputData14%2CInputData15%2CInputData16"+
   	  		"%2CInputData17%2CInputData18%2CInputData19%2CInputData20%2CInputData21%2CInputData22%2CInputData23%2CInputData24%2CInputData25%2CInputData26%2CInputData27%2CInputData28%2CInputData29%2CInputData30");
@@ -75,6 +81,8 @@
   	getInputParam.append("appFilter=inventoryRepositoryIndex:");
 	
 	InventoryType typedata = InventoryTypeLocalServiceUtil.getInventoryType(GetterUtil.getLong(inventoryTypeIndex));
+	
+	boolean fromServParam = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromServParam")),false);
 %>
 <script type="text/javascript">
 	
@@ -83,60 +91,90 @@
 	$('#oTableInventoryPopup-table tbody').on('click', 'td.dt-control', function() {
 		var tr = $(this).closest('tr');
 		var row = oTableInventoryPopup.row(tr);
-
+        var icon = $(this).find('i');
 		if (row.child.isShown()) {
 			// This row is already open - close it
 			row.child.hide();
 			tr.removeClass('shown');
+			icon.removeClass('fa-angle-up').addClass('fa-angle-down');
 		} else {
 			// Open this row
 			row.child(getTableData()).show();
 			tr.addClass('shown');
+			icon.removeClass('fa-angle-down').addClass('fa-angle-up');
 		}
 	});
 });
 
-	function getAppFilter(formId, data)
-	{	
-		data['appFilter']="table.inventorytype.inventorytypeindex:"+<%=inventoryTypeIndex%>+
-		<%if(!StringUtils.isEmpty(affiliateName)) { %>
-		",table.location:"+<%=affiliateName%>
-		<%}%>;
+	function getAppFilterInventoryPopup(formId, data)
+	{
+		// Constructing additional filter based on affiliate name
+		var appendFilter = '<%=StringUtils.isEmpty(affiliateName) ? "" : ",table.location:" + affiliateName %>';
+		// Setting the app filter based on inventory type and additional filter
+		data['appFilter'] = "table.inventorytype.inventorytypeindex:" + '<%=inventoryTypeIndex%>' + appendFilter;
+		// Replacing specific values within the data object
+		data['replaceValues'] = '<%=queryUserFilter%>';
 	}
+	
 	function setInventory(inventoryRespositoryIndex)
 	{
+		var obj;
 		var columns = '<%=columns%>'.split('%2C');
-		var path = '<%=templatePath1%>'+inventoryRespositoryIndex;
-		jQuery.getJSON( path, null, function (json) {
-			var obj = json.aaData[0];
-			for(var i = 0; i<columns.length; i++)
-			{
-				var id;
-				var columnName = columns[i];
-				var columnValue = obj[i];
-				<% 
-					Iterator<String> iterator = keyValueMap.keySet().iterator();
-					while(iterator.hasNext()) {
-					String key = iterator.next();
-				%>
-				var objMapKey = '<%=key%>';
-				var objMapValue = "<%=keyValueMap.get(key)%>";
-				if(objMapKey == columnName)
+		var inventoryParamURL = '<%=inventoryParamURL%>';
+		inventoryParamURL = inventoryParamURL.replace("invRepoIndex",inventoryRespositoryIndex);
+		<%if(!fromServParam){%>
+		$.ajax({
+			  url: inventoryParamURL,
+			  type: 'GET',
+			  dataType: 'json',
+			  success: function(data) {
+                if(data.aaData && data.aaData.length > 0) {
+				obj = data.aaData[0];
+				for(var i = 0; i<columns.length; i++)
 				{
-					id = "<%=keyValueMap.get(key)%>";
-					if(columnValue != undefined && columnValue != '' && columnValue != null && columnValue.length>0)
+					var id;
+					var columnName = columns[i];
+					var columnValue = obj[i];
+					<% 
+						Iterator<String> iterator = keyValueMap.keySet().iterator();
+						while(iterator.hasNext()) {
+						String key = iterator.next();
+					%>
+					var objMapKey = '<%=key%>';
+					var objMapValue = "<%=keyValueMap.get(key)%>";
+					if(objMapKey == columnName)
 					{
-						jQuery('#service-renderer #'+id+"_"+<%=serviceOptionIndex%>).val(columnValue);
-						jQuery('#outputDataId<%=serviceOptionElementName%>_'+id).val(columnValue);
+						id = "<%=keyValueMap.get(key)%>";
+						if(columnValue != undefined && columnValue != '' && columnValue != null && columnValue.length>0)
+						{
+                        try {
+							parent.window.$("#outputDataId<%=serviceOptionElementName%>_" +id).val(columnValue);
+							parent.window[0].$('#'+id+"_"+<%=serviceOptionIndex%>).val(columnValue);
+                            } catch (error)
+							{
+                                console.error("An error occurred while setting inventory values:", error);
+                            }
+						}
 					}
+					<%  } %>
 				}
-				<%  } %>
-			}
+				closePopup('listsPopup');
+                  } else {
+                      closePopup('listsPopup');
+                  }
+			  },
+			  error: function(xhr, status, error) {
+			    console.error("Error: " + error);
+			    closePopup('listsPopup');
+			  }
 		});
-		jQuery('#alepo-serviceparameters-fm #defaultValue').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
-		jQuery('#service-renderer #outputDataId<%=counter%>' ).val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
-		jQuery('#outputDataId<%=counter%>').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
-		$('#searchInventoryRepository .cancel-button').click();
+		<%}%>
+		parent.window.$('#outputDataId<%=counter%>').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
+		parent.window[0].$('#outputDataId<%=counter%>').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
+		parent.window[0].$('#defaultValue').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
+		<%if(fromServParam){%>
+			closePopup('listsPopup');
+		<%}%>
 	}
 	
 	function getTableData()
@@ -322,36 +360,6 @@
 		sOut += "</table>";
 		return sOut;
 	}
-	
-	
-	function sessionCallsDetails(id) 
-	{
-		var nTr = id.parentNode.parentNode;
-		if ( id.src.match('minus') )
-		{
-		    /* This row is already open - close it */
-		    id.src = "/wintersky-theme/images/ase/plus.png";
-		    oTableInventoryPopup.fnClose( nTr );
-		}
-		else
-		{
-           	/* Open this row */
-           	id.src = "/wintersky-theme/images/ase/minus.png";
-           	var aData = oTableInventoryPopup.fnGetData(nTr);
-	        var obj = new Array();
-			var tableData = getTableData();
-			var url = '<%=getInputParam%>'+aData[1];
-			jQuery.getJSON( url, null, function (json) 
-			{
-				obj = json.aaData[0];
-				for(var j = 0; j < obj.length; j++)
-				{
-					tableData = tableData.replace('undefined', obj[j]);
-				}
-				oTableInventoryPopup.fnOpen(nTr, tableData, 'details');
-			});
-		}
-	}
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableInventoryPopup" 
@@ -368,16 +376,16 @@
 				table.inventoryType.inventoryTypeIndex,
 				null"
 		searchColumns="table.inventoryitem"
-		queryId="inventory_allocation.list"
+		queryId="<%=queryId%>"
 		entityClass="<%=InventoryRepository.class.getName()%>"
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		languageKeyPrefix="INVENTORY_REPOSITORY"
 		sortedColumnIndex="0,2,3,4,5,6,7,8" 
-		hidddenColumnsIndex="0,4,5,6,7,8,9" 
+		hiddenColumnsIndex="0,4,5,6,7,8,9" 
 		deleteVisible="false" 
 		addVisible="false" 
 		showUpdateLink="false" 
-		beforecallbackfunction="getAppFilter">
+		beforecallbackfunction="getAppFilterInventoryPopup">
 		
 		<fnrender columnIndex="1">
         	return "<a id="+row['inventoryrepositoryindex']+"-inventoryItem href='javascript:;;' onClick=javascript:setInventory('"+row['inventoryrepositoryindex']+"');>"+row['inventoryitem']+"</a>";

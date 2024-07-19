@@ -1,7 +1,7 @@
  
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 <%
 	long timeStamp=new Date().getTime();
@@ -9,23 +9,27 @@
 	Map<String,String> confMap=SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryReturnReason");
 	PortletURL processRefundURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	processRefundURL.setWindowState(WindowState.NORMAL);
-	processRefundURL.setParameter("mvcPath", "/ase/inventorysale_action");
+	processRefundURL.setParameter("mvcPath", "/inventorysale/inventorysale_view.jsp");
 	processRefundURL.setParameter("CMD", "returnInventory");
 	request.setAttribute("processRefundURL",processRefundURL);
 	request.setAttribute("confMap",confMap);
 	
 	PortletURL goToReturnURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	goToReturnURL .setWindowState(WindowState.NORMAL);
-	goToReturnURL .setParameter("mvcPath", "/ase/inventoryreturn_action");
+	goToReturnURL .setParameter("mvcPath", "/inventorysale/inventory_return.jsp");
 	goToReturnURL .setParameter("CMD", "return");
 	goToReturnURL .setParameter("ENTITY", DispatchOrder.class.getName());
 	
-	long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"dispatchorder_WAR_inventorymanagement5231");
-	String pNameADD = "dispatchorder_WAR_inventorymanagement5231";
-	PortletURL downloadURL = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RESOURCE_PHASE);
+	long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"dispatchorder_WAR_inventorymanagement");
+	String pNameADD = "dispatchorder_WAR_inventorymanagement";
+	PortletURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	downloadURL.setWindowState(WindowState.NORMAL);
-	downloadURL.setParameter("mvcPath", "/ase/dispatchorder_action");
+	downloadURL.setParameter("mvcPath", "/dispatchorder/dispatchorder_list.jsp");
 	downloadURL.setParameter("CMD", "downloadRefundFile");
+	
+	renderURL.setParameter("mvcPath", "/inventorysale/return.jsp");
+	renderURL.setParameter("CMD", "view");
+	renderURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 <script type="text/javascript">
 	var ctxPath='<%=ctxPath%>';
@@ -39,12 +43,60 @@ function downloadRecieptForReturn(returnIndex){
 	 window.open('<%=downloadURL%>&returnIndex='+returnIndex);
 	return false;
 }
+
+function returnOrder(){
+	var returnItems=new Array();
+	var returnReasons=new Array();
+	var returnRemarks=new Array();
+	var url = '<%=renderURL%>';
+	try{
+		if($('input[type=checkbox]:checked').length==0){
+			alert('Please check the item to be returned');
+			$('.checkmark').css('background-color', '#ff4444');
+			return false;
+		}
+		$('input[type=checkbox]:checked').each(function (index){
+			returnItems.push($(this).val());
+		});
+		
+		$('[name=reason]').each(function (index){
+			returnReasons.push($(this).val());
+		});
+		
+		$('[name=remark]').each(function (index){
+			returnRemarks.push($(this).val());
+		});
+		console.log(returnItems,returnReasons,returnRemarks);
+		var ele=$('#returnCart');
+		$.ajax({
+			type: "POST",
+			url: url,
+			//async:   false,
+			dataType: 'html',
+			data: {'returnItems':returnItems,'returnReasons':returnReasons,'returnRemarks':returnRemarks},
+			beforeSend: function()
+			{
+				downloading = $(ele).html();
+				$(ele).html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
+			},
+			success: function(data)
+			{
+				$(ele).html(data);
+			},
+			error: function(data)
+			{
+				$(ele).html('Error occurred!');
+			}
+		});
+	}catch(e){
+		console.log('Error ',e);
+		return false;
+	}
+	return false;
+}
 </script>
-<link href="<%=ctxPath %>/inventorysale/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/inventorysale/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
 <link href="<%=ctxPath %>/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
-<script src="<%=ctxPath %>/inventorysale/js/sales.js?t=<%=timeStamp %>"></script>
+<script type="text/javascript" src="<%=ctxPath%>/js/sales.js?t=<%=timeStamp%>"></script>
 
 <%
 try{
@@ -61,12 +113,12 @@ try{
 			<div id="returnOrderSummary" class="col-lg-4 col-md-4 col-xs-4">
 				<div class="panel cart">
 					<div  class="panel-title">
-						Order Summary
+						<liferay-ui:message key="ORDER_SUMMARY" />
 					</div>
 					<div  class="panel-body " >
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Order Number :
+								<liferay-ui:message key="ORDER_NUMBER" /> :
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 								${dispatchOrder.dispatchOrderIndex}
@@ -74,7 +126,7 @@ try{
 						</div>
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Order Date :
+								<liferay-ui:message key="ORDER_DATE" /> :
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 								${dispatchOrder.dispatchDate}
@@ -82,7 +134,7 @@ try{
 						</div>
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Customer Name :
+								<liferay-ui:message key="CUSTOMER_NAME" /> :
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 								${dispatchOrder.customerName}
@@ -90,7 +142,7 @@ try{
 						</div>
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Mobile Number :
+								<liferay-ui:message key="MOBILE_NUMBER" /> :
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 								${dispatchOrder.customerMobile}
@@ -98,7 +150,7 @@ try{
 						</div>
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Order Processed By :
+								<liferay-ui:message key="ORDER_PROCESSED_BY" /> :
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 								${screenName}
@@ -106,7 +158,7 @@ try{
 						</div>
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Total Tax :
+								<liferay-ui:message key="TOTAL_TAX" /> :
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 								<alepo-core:span currencyFormat="true" >${dispatchOrder.taxTotal}</alepo-core:span>
@@ -114,7 +166,7 @@ try{
 						</div>
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Total Discount :
+								<liferay-ui:message key="TOTAL_DISCOUNT" />
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 							<alepo-core:span currencyFormat="true" >${dispatchOrder.discountTotal}</alepo-core:span>
@@ -124,7 +176,7 @@ try{
 					<div  class="panel-footer">
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Total Amount :
+								<liferay-ui:message key="TOTAL_AMOUNT" /> :
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 								<alepo-core:span currencyFormat="true" >${dispatchOrder.totalPayable}</alepo-core:span>
@@ -137,25 +189,19 @@ try{
 			<div id="returnOrderDetail" class="col-lg-4 col-md-4 col-xs-4">
 					<div class="panel cart" >
 						<div  class="panel-title">
-							Order Detail
+							<liferay-ui:message key="ORDER_DETAIL" />
 						</div>
-						<div  class="panel-body" style="padding-top: 0;">
-								<div class="row nowrap">
-									<div class="col-lg-12 col-md-12 col-xs-12 nowrap text-right">
-										<button id="returnorderbtn" onclick="return returnOrder();"><span>Return</span></button>
-									</div>	
-								</div>
-								
+						<div  class="panel-body" style="padding-top: 0;">								
 								<c:forEach items="${returnDetailList}" var="returnItem">
-									<div class="panel cart" style="box-shadow: none;margin-top: -5px;">
-										<div  class="panel-body"  >
+									<div class="panel cart" style="box-shadow: none;">
+										
 											<div class='item <c:if test = "${returnItem.dispatchOrderDetail.isReturned}">returnedItem </c:if>'  >
 												<div class="row nowrap" >
 													<div  style="float:left; width: 60%;padding: 10px;" class="col-lg-4 col-md-4 col-xs-4 nowrap">						
 														<p style="font-weight:bold">${returnItem.inventoryType.inventoryTypeName}</p >
 													</div>
 													<div  style="float:left;width: 30%;padding: 10px;" class="col-lg-6 col-md-6 col-xs-6 nowrap">						
-														<p> Sr. No. : <label>${returnItem.dispatchOrderDetail.serialNumber} </label></p >
+														<p><liferay-ui:message key="SR_NO" /> :<label>${returnItem.dispatchOrderDetail.serialNumber} </label></p >
 													</div>
 													<div  style="float:left; width: 10%" class="col-lg-2 col-md-2 col-xs-2 nowrap">
 														<label class="container">
@@ -172,13 +218,13 @@ try{
 												</div>
 												<div class="row nowrap ">
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap">
-														Price : 
+														<liferay-ui:message key="PRICE" /> : 
 													</div>
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap text-right">
 														<alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.cost}</alepo-core:span>
 													</div>
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap">
-														Discount : 
+														<liferay-ui:message key="DISCOUNT" /> : 
 													</div>
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap text-right">
 														<alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.discountTotal}</alepo-core:span>				
@@ -187,13 +233,13 @@ try{
 												</div>
 												<div class="row nowrap ">
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap">
-														Tax : 
+														<liferay-ui:message key="TAX" /> : 
 													</div>
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap text-right">
 														<alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.taxTotal}</alepo-core:span>				
 													</div>
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap">
-														Total : 
+														<liferay-ui:message key="TOTAL" /> : 
 													</div>
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap text-right">
 														<alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.itemTotal}</alepo-core:span>				
@@ -202,10 +248,10 @@ try{
 												<hr style="margin-bottom: 0px;">
 												<div class="row nowrap ">
 													<div class="col-lg-4 col-md-4 col-xs-4 nowrap">
-														<label>Reason :</label> 	 
+														<label><liferay-ui:message key="REASON" /> :</label> 	 
 													</div>
 													<div class="col-lg-8 col-md-8 col-xs-8 nowrap">
-														<label>Remark :</label> 				
+														<label><liferay-ui:message key="REMARK" /> :</label> 				
 													</div>
 												</div>
 												
@@ -223,12 +269,14 @@ try{
 													</div>
 												</div>
 											</div>
-										</div>
-										<div  class="panel-footer">
-										</div>	
 									</div>	
 								</c:forEach>
 						</div>
+						<div  class="modal-footer">
+							<div class="col-lg-12 col-md-12 col-xs-12 nowrap text-right">
+								<button id="returnorderbtn" class="btn btn-outline-primary" onclick="return returnOrder();"><span><liferay-ui:message key="RETURN" /></span></button>
+							</div>	
+						</div>	
 					</div>	
 			</div>
 		
@@ -240,8 +288,7 @@ try{
 </form>
 
 <%}catch(Exception e){%>
-    <div class="alert alert-danger fade in alert-dismissable">
-	    <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
-	    Only affiliate can perform the inventory sale.
+    <div class="alert alert-danger">
+	    <liferay-ui:message key="ONLY_AFFILIATE_CAN_PERFORM_INVENTORY_SALE" />
 	</div>
 <%} %>

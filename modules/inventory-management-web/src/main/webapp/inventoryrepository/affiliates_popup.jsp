@@ -31,8 +31,8 @@ jQuery(document).ready(function() {
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
 	updateMvcPath="" 
-	hidddenColumnsIndex="0" addVisible="false" >
+	hiddenColumnsIndex="0" addVisible="false" >
 	<fnrender columnIndex="1"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row[0] + "\',\'" + row[1] +"\');\">" + row[1] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['affiliateIndex'] + "\',\'" + row['affiliateName'] +"\');\">" + row['affiliateName'] + "</a>";
 	</fnrender>
 </alepo-datatable:datatable>

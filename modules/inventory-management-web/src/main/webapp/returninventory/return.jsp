@@ -1,14 +1,14 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 <%
 	long timeStamp=new Date().getTime();
 	//
 	Map<String,String> confMap=SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryReturnReason");
 	PortletURL processRefundURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	processRefundURL.setParameter("mvcPath", "/ase/returninventory_view");
+	processRefundURL.setParameter("mvcPath", "/returninventory/returninventory_list.jsp");
 	processRefundURL.setParameter("CMD", "returnInventory");
 	request.setAttribute("processRefundURL",processRefundURL);
 	request.setAttribute("confMap",confMap);
@@ -39,7 +39,7 @@ function processRefund(){
 			type: "POST",
 			url: processRefundURL,
 			dataType: 'json',
-			data: {'dispatchItemIndexArray':dispatchItemIndexArray,'returnRemarks':remarks},
+			data: {'dispatchItemIndexArray':dispatchItemIndexArray,'returnRemarks':remarks , 'returnReasons':remarks },
 			beforeSend: function()
 			{
 				
@@ -47,19 +47,17 @@ function processRefund(){
 			success: function(data)
 			{
 				if(data.statusCode == 0){												
-			            oTableDispatchOrder.draw(true);
-						
-						$('#oTableDispatchOrder-list').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');						
-						$('#return-inventory-fm').find('#cancel-button').click();
+			            parent.oTableDispatchOrder.draw(true);
+						showSuccessAlert('#return-inventory-fm', data.statusText);
 				}
 				else{
-					$('#return-inventory-fm').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+					showErrorAlert('#return-inventory-fm', data.statusText);
 				}
 				
 			},
 			error: function(data)
 			{
-				$('#return-inventory-fm').before('<span class="response portlet-msg-error"> Unknown Error </span>');
+				showErrorAlert('#return-inventory-fm', "Unknown Error");
 			}
 		});
 	}
@@ -83,9 +81,6 @@ function clearTheError(){
 	}
 	
 </script>
-<link href="<%=ctxPath %>/inventorysale/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/inventorysale/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
 <link href="<%=ctxPath %>/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
 
 <style>
@@ -95,6 +90,26 @@ function clearTheError(){
 .flipbox{
 	padding:0px 0px 20px 20px;
 }
+.col-sm-2
+{
+  border-bottom : 1px solid #000000;
+  border-right: 1px solid #000000;
+  border-collapse : collapse;
+}
+.bordered-row
+{
+border-top : 1px solid #000000;
+border-left: 1px solid #000000;
+}
+.col-sm-4
+{
+ border-right: 1px solid #000000;
+}
+.total-row{
+ border:1px solid #000000;
+ border-top:none;
+}
+
 </style>
 <%
 try{
@@ -106,69 +121,76 @@ try{
 	}
 %>
 
-<form id="return-inventory-fm" name="<portlet:namespace/>fm" class="crudform" action='<%=actionURL %>' method="POST" >	
-	<fieldset style="display: block !important;">
-		<div class="flipbox">
-			<div   style="resize: vertical; height=150px; max-height:350px; overflow-y: auto; width: 400px">
-				<table  class="taglib-search-iterator"  border="2" style="width:70%">
-					<tr>
-						<th><label>Inventory Item</label></th>
-						<th><label>Serial Number</label></th>
-						<th><label>Cost</label></th>
-						<th><label>Tax</label></th>
-						<th><label>Discount</label></th>
-						<th><label>Item Total</label></th>
-					</tr>
-						<c:forEach items="${returnDetailList}" var="returnItem">
-							<tr>
-								<td>${returnItem.inventoryType.inventoryTypeName}</td>
-								<td>${returnItem.dispatchOrderDetail.serialNumber}</td>
-								<td><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.cost}</alepo-core:span></td>
-								<td><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.taxTotal}</alepo-core:span></td>
-								<td><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.discountTotal}</alepo-core:span></td>
-								<td><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.itemTotal}</alepo-core:span></td>
-								<input type="hidden" name="returnItem" value="${returnItem.dispatchOrderDetail.dispatchOrderDetailIndex}" checked/>
-							</tr>
-						</c:forEach>
-					<tr>
-						
-						<td  colspan="5"><label>Total: </td>
-						<td><label style="text-align: left" ><alepo-core:span currencyFormat="true" >${total}</alepo-core:span></td>
-						
-					<tr>
-				</table>			
-				<br>
-			<div>
-		</div>
-		</fieldset>
-		
-		<fieldset>
-		
-			<hr>
-			<table width="90%" class="taglib-search-iterator">
-				<tr>
-					<td><label>Remark<font color="red">*</font></label></td>
-					<td><textarea name="remark" id="remark"  maxchars="750" style="text-align: left" oninput="clearTheError(); "required></textarea>
-					<b id="remarkError" class="error" style="display: none;"><br>Field is required.</b></td>
-				</tr>
-			</table>
-			
-			<hr>
+ 
 
-			<div class="actions">
-				<alepo-core:submit class="return-button" languageKey="PROCESS_REFUND" onClick="return validateTheForm();" />
-				<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="Liferay.Popup.close(this);" />
+<div class="container-fluid">
+<form id="return-inventory-fm" name="<portlet:namespace/>fm" class="crudform" action='<%=actionURL %>' method="POST" >
+			<div class="row mx-4 bordered-row">
+				<div class="col-sm-2 pb-2">
+					<div class="row"><b>Inventory Item</b></div>
+				</div>
+				<div class="col-sm-2 pb-2">
+				    <div class="row"><b>Serial Number</b></div>
+				</div>
+				<div class="col-sm-2 pb-2">
+				    <div class="row"><b>Cost</b></div>
+                </div>
+                <div class="col-sm-2 pb-2">
+                    <div class="row"><b>Tax</b></div>
+                </div>
+                <div class="col-sm-2 pb-2">
+                    <div class="row"><b>Discount</b></div>
+                </div>
+                <div class="col-sm-2 pb-2">
+                    <div class="row"><b>Item Total</b></div>
+                </div>
+				<c:forEach items="${returnDetailList}" var="returnItem">
+					<div class="col-sm-2 pb-2">
+					    <div class="row">${returnItem.inventoryType.inventoryTypeName}</div>
+					</div>
+					<div class="col-sm-2 pb-2">
+					    <div class="row">${returnItem.dispatchOrderDetail.serialNumber}</div>
+                    </div>
+                    <div class="col-sm-2 pb-2">
+                        <div class="row"><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.cost}</alepo-core:span></div>
+                    </div>
+                    <div class="col-sm-2 pb-2">
+                        <div class="row"><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.taxTotal}</alepo-core:span></div>
+                    </div>
+                    <div class="col-sm-2 pb-2">
+                        <div class="row"><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.discountTotal}</alepo-core:span></div>
+                    </div>
+                    <div class="col-sm-2 pb-2">
+                        <div class="row"><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.itemTotal}</alepo-core:span></div>
+                        <input type="hidden" name="returnItem" value="${returnItem.dispatchOrderDetail.dispatchOrderDetailIndex}" checked/>
+                    </div>
+				</c:forEach>
 			</div>
-		</fieldset>		
-			
-		
-</form>
+			<div class="row mx-4 total-row">
+                        <div class="col-sm-4 pb-2">
+                            <label style= "text-align:center">Total:</label></div>
+                            <div class="col-sm-8 pb-2">
+                              <alepo-core:span currencyFormat="true" class="pl-2">${total}</alepo-core:span>
+                            </div>
+            </div>
+			<div class="row pt-3 mx-2">
+				<div class="col-sm-12 pb-2">
+                	<div class="row"><label>Remark<font color="red">*</font></label></div>
+                	<div class="row"><textarea name="remark" id="remark"  maxchars="750" oninput="clearTheError(); " class =" w-100 mr-1"required></textarea>
+                	<b id="remarkError" class="error" style="display: none;"><br>Field is required.</b></div>
+                </div>
+			</div>
+            <div class="actions alepo-card-footer p-3 mx-2">
+                <alepo-core:submit class="return-button btn btn-primary" languageKey="PROCESS_REFUND" onClick="return validateTheForm();" />
+                <alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="Liferay.Popup.close(this);" />
+            </div>
+    </form>
+</div>
 
 <%}catch(Exception e){%>
-    <div class="alert alert-danger fade in alert-dismissable">
-	    <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close"></a>
-	    Only affiliate can perform the inventory sale.
-	</div>
+<div class="alert alert-danger">
+	<liferay-ui:message key="ONLY_AFFILIATE_CAN_PERFORM_INVENTORY_SALE" />
+</div>
 <%} %>
 
 <script >

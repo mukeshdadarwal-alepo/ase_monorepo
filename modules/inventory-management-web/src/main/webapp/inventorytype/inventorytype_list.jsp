@@ -13,6 +13,7 @@
     {
         String categoryNameInner = entry.getValue().substring(0, entry.getValue().indexOf(":"));
         categoriesString.append(",");
+        
         categoriesString.append(entry.getKey());
         categoriesString.append("=");
         categoriesString.append(categoryNameInner);
@@ -75,7 +76,7 @@ function getInventorySubType(InventorySubType) {
 				table.inventorytype.inventoryTypeIndex,
 				table.inventorytype.inventoryTypeName,
 				table.inventorytype.description,
-				table.systemconfigurations.configvalue,
+				table.systemconfigurations.configvalue@InventoryType,
 				table.inventorytype.InventorySubType,
 				table.inventorytype.QuarantinePeriod,
 				table.inventorytype.DepletionalertThreshold,
@@ -123,7 +124,7 @@ function getInventorySubType(InventorySubType) {
 		updateMvcPath="/inventorytype/inventorytype_form.jsp" 
 		deleteCMD="deleteInventoryTypes" 
 		languageKeyPrefix="INVENTORYTYPES" 
-		hidddenColumnsIndex="1,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,40" 
+		hiddenColumnsIndex="1,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,40" 
 		linkColumnIndex="2"
 		deleteKeyColumnIndex="1"
 		deleteVisible="true" 
@@ -150,9 +151,9 @@ function getInventorySubType(InventorySubType) {
         return getInventorySubType(row['InventorySubType'])
     </fnrender>
     <fnrender columnIndex="4">
-        return row['configvalue']!=null ?row['configvalue'].substring(0,row['configvalue'].indexOf(":")) : "";
+        return row['configvalue@InventoryType']!=null ?row['configvalue@InventoryType'].substring(0,row['configvalue@InventoryType'].indexOf(":")) : "";
     </fnrender>
     <fnrender columnIndex="40">
-		return capitalize(row['isAutoAccept']) ;       
+		return capitalize(row['isAutoAccept']);       
 	   </fnrender>
 </alepo-datatable:datatable>

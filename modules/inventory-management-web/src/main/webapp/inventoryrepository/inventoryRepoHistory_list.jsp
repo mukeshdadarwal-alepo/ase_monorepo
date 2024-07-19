@@ -66,32 +66,32 @@ function renderStatus(inveRepoQuranTime,releasedOn,status)
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
 	updateMvcPath="" 
-	hidddenColumnsIndex="0,4,6,10,11,12" addVisible="false" >
+	hiddenColumnsIndex="0,4,6,10,11,12" addVisible="false" >
 	<fnrender columnIndex="3"> 
-		if(row[4] && row[4]!=''){
-			return row[3] +" ("+row[4]+")";
+		if(row['fromLocationType'] && row['fromLocationType']!=''){
+			return row['fromLocation'] +" ("+row['fromLocationType']+")";
 		}else{
-		    return row[3]	
+		    return row['fromLocation']	
 		}
 	</fnrender>
       <fnrender columnIndex="5"> 
-		if(row[6] && row[6]!=''){
-			return row[5]+" ("+row[6]+")";
+		if(row['toLocationType'] && row['toLocationType']!=''){
+			return row['toLocation']+" ("+row['toLocationType']+")";
 		 }else{
-			return row[5]
+			return row['toLocation']
 		 }
 	</fnrender>
 	<fnrender columnIndex="7"> 
-		return renderStatus(row[11],row[12],row[7]);
+		return renderStatus(row['quarantineperiod'],row['ReleaseDate'],row['oldStatus']);
 	</fnrender>
 	<fnrender columnIndex="8"> 
-		return renderStatus(row[11],row[12],row[8]);
+		return renderStatus(row['quarantineperiod'],row['ReleaseDate'],row['newStatus']);
 	</fnrender>
 	<fnrender columnIndex="9"> 
-		if(row[10] && row[10]!=''){
-			return row[9]+" ("+row[10]+")";
+		if(row['PERFORMEDBYType'] && row['PERFORMEDBYType']!=''){
+			return row['PERFORMEDBY']+" ("+row['PERFORMEDBYType']+")";
 		}else{
-			return row[9]
+			return row['PERFORMEDBY']
 		 }
 	</fnrender>
 </alepo-datatable:datatable>

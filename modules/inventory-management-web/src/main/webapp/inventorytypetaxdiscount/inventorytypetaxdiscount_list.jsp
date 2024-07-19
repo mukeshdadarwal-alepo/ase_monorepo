@@ -1,7 +1,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -10,14 +10,17 @@
 <%
     int countColumn = 0;
     String strutsPath = "/ase/inventorytypetaxdiscount_action";
-    actionURL.setParameter("mvcPath", strutsPath);
+    
     actionURL.setParameter("CMD", "deleteInventoryPolicy");
     actionURL.setParameter("ENTITY", InventoryTypeConfig.class.getName());
-    
+
+    DynamicQuery dynamicQuery = InventoryTypeConfigLocalServiceUtil.dynamicQuery();
+    List<InventoryTypeConfig> inventoryTypeConfigList = (List) InventoryTypeConfigLocalServiceUtil.dynamicQuery(dynamicQuery);
+
     renderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    renderURL.setParameter("mvcPath", strutsPath);
+    renderURL.setParameter("mvcPath", "/inventorytypetaxdiscount/inventorytypetaxdiscount_form.jsp");
     renderURL.setParameter("CMD", "updateInventoryPolicy");
-    renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+    renderURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 <script type="text/javascript">
 
@@ -30,7 +33,7 @@ var inventoryIndexPolicyName = new Map();
 	if(LiferayExtensionHelper.getLoggedInAffiliateIndex()>0){
 		
 		String stateAff=AffiliatesLocalServiceUtil.getAffiliates(LiferayExtensionHelper.getLoggedInAffiliateIndex()).getState();
-		for(InventoryTypeConfig inventoryTypeConfig: InventoryTypeConfigServiceUtil.getAllInventoryTypeConfig())
+		for(InventoryTypeConfig inventoryTypeConfig: inventoryTypeConfigList)
 		{
 			String policyName = "";
 			Long policyId=new Long(0);
@@ -56,7 +59,7 @@ var inventoryIndexPolicyName = new Map();
 		}
 	}
 	else{
-		for(InventoryTypeConfig inventoryTypeConfig: InventoryTypeConfigServiceUtil.getAllInventoryTypeConfig()){
+		for(InventoryTypeConfig inventoryTypeConfig: inventoryTypeConfigList){
 			TaxTypes taxTypes = InventoryTypeConfigLocalServiceUtil.getTaxTypesByInventoryTypeIndex(inventoryTypeConfig.getInventoryTypeIndex());
 			String policyName = "";
 			String policyId="";
@@ -113,17 +116,18 @@ function getTaxPolicy(inventoryTypeIndex){
 
 function returnRenderURL(dataValue,policyName)
 	{
-		var url = Liferay.PortletURL.createRenderURL();
-		url.setWindowState('exclusive');
-		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "TaxTypes_WAR_productcatalog5231")%>');
-		url.setPortletId('TaxTypes_WAR_productcatalog5231');
-		url.setParameter("CMD","edit");
-		url.setParameter("fromInventorySales","true");
-		url.setPortletMode("view");
-		url.setParameter("mvcPath","/ase/taxtypes_action");
-		url.setParameter("recId",dataValue);		
+		<%
+        long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, "TaxTypes_WAR_productcatalog");
+        PortletURL url = PortletURLFactoryUtil.create(request, "TaxTypes_WAR_productcatalog", plidVal, PortletRequest.RENDER_PHASE);
+            url.setParameter("mvcPath", "/taxtypes/taxtypes_form.jsp");
+            url.setParameter("CMD", "edit");
+        	url.setParameter("fromInventorySales","true");
+        	url.setWindowState(LiferayWindowState.POP_UP);
+			url.setParameter("recId","dataValue");
 
-
+        %>
+        var url='<%=url%>';
+        url = url.replace('dataValue', dataValue);
 		return '<a name="inventorytypetaxdiscount" href="javascript:displayPage(\'' + url + '\',\'inventorytypetaxdiscount-content-panel\');">' + policyName + '</a>';
 	}
 	
@@ -131,6 +135,7 @@ function returnRenderURL(dataValue,policyName)
 
 <alepo-datatable:datatable tableIdentifier="oTableInventoryTypeConfig" 
 		datatableColumns="
+				checkbox,
 				table.inventoryTypeConfig.configIndex,
 				table.inventoryTypeConfig.inventorySalesConfigName@inventoryType_inventorySalesConfigName,
 				table.inventoryType.inventoryTypeName,
@@ -138,21 +143,23 @@ function returnRenderURL(dataValue,policyName)
 				table.inventoryTypeConfig.globalTaxPolicyIndex,
 				table.inventoryTypeConfig.stateTaxPolicyIndex,
 				table.inventoryTypeConfig.inventoryTypeIndex,
-				TAXPOLICY@TAX_POLICY,
-				checkbox" 
+				TAXPOLICY@TAX_POLICY" 
 		queryId="inventorytypeconfig.list" 
 		entityClass="<%=InventoryTypeConfig.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
-		deleteCMD="deleteInventoryPolicy" 
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+		sAjaxSource="<%=cleanResourceURL.toString() %>"
+		addMvcPath="/inventorytypetaxdiscount/inventorytypetaxdiscount_form.jsp"
+		updateMvcPath="/inventorytypetaxdiscount/inventorytypetaxdiscount_form.jsp"
+		deleteCMD="deleteInventoryPolicy"
 		languageKeyPrefix="INVENTORYTYPESTAXDISCOUNT" 
-		hidddenColumnsIndex="0,4,5,6"
+		hiddenColumnsIndex="1,5,6,7"
 		deleteVisible="true" 
 		addVisible="<%=invSalesConfigAddButton%>"
-		showUpdateLink="true" 
+		showUpdateLink="true"
+		linkColumnIndex="2"
+		deleteKeyColumnIndex="1" 
 		addUpdateWithPopup="false">
-		<fnrender columnIndex="7"> 
-			return getTaxPolicy(row[6]);
+		<fnrender columnIndex="8"> 
+			return getTaxPolicy(row['inventoryTypeIndex']);
 		</fnrender>
 </alepo-datatable:datatable>

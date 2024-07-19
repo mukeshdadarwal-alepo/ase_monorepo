@@ -4,7 +4,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -123,10 +123,8 @@
 
 <alepo-core:div class="card">
 <form id="alepo-inventoryType-fm" name="fm" action="<%=actionURL%>" method="POST">
+<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="INVENTORY_TYPE_INFORMATION"/></h4>
 	<alepo-core:div class="alepo-card-body border-bottom card-border-color">
-        <legend><label>
-            <alepo-core:message key="INVENTORY_TYPE_INFORMATION" />
-        </label></legend>
                     <alepo-core:div class="row px-4 taglib-search-iterator">
                         <alepo-core:div class="col-md-6 pb-2" dependson="inventoryTypeName">
                             <alepo-core:div class="row">
@@ -205,65 +203,64 @@
                                 </alepo-core:div>
                         </alepo-core:div>
                         
-                        <!--TODO:REPLACE-START-->
-                        <alepo-core:tr dependson="isSaleable" >
-							<alepo-core:td>
-								<alepo-core:span class="isSaleable">
-									<label><alepo-core:message key="isSaleable" dependson="isSaleable"/></label>&nbsp;&nbsp;
-								</alepo-core:span>
-							</alepo-core:td>
-							<alepo-core:td style="display: inline-block; margin-right: 4em;">
-								<alepo-core:check  id="isSaleable" dependson="isSaleable"  checked="${inventoryType.isSaleable eq true}" name="isSaleable" />
-						  </alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="totalCapacity" >
-							<alepo-core:td>
+                        
+                        <alepo-core:div class="col-md-6 pb-2" dependson="totalCapacity" >
+							<alepo-core:div class="row">
 								<alepo-core:span class="totalCapacity">
-									<label><alepo-core:message key="inventorytype_totalCapacity" dependson="INVENTORY_REPOSITORY_TOTALCAPACITY"/></label>&nbsp;&nbsp;
+									<label><alepo-core:message key="inventorytype_totalCapacity" dependson="INVENTORY_REPOSITORY_TOTALCAPACITY"/></label>
 								</alepo-core:span>
-							</alepo-core:td>
-							<alepo-core:td style="display: inline-block; margin-right: 4em;">
+							</alepo-core:div>
+							<alepo-core:div class="row ">
 								<alepo-core:input  id="totalCapacity" dependson="totalCapacity"  value="${inventoryType.totalCapacity}" name="totalCapacity" maxlength="2" max="10" min="1"/>
-						  </alepo-core:td>
-						</alepo-core:tr>
-                        <alepo-core:tr dependson="cost">
-                                <alepo-core:td>
+						  </alepo-core:div>
+						</alepo-core:div>
+
+                        <alepo-core:div class="col-md-6 pb-4 pt-4" dependson="isSaleable" >
+							<alepo-core:div class="row">
+							<alepo-core:check  id="isSaleable" dependson="isSaleable"  checked="${inventoryType.isSaleable eq true}" name="isSaleable" />
+								<alepo-core:span class="isSaleable ml-2">
+									<label><alepo-core:message key="isSaleable" dependson="isSaleable"/></label>
+								</alepo-core:span>
+								
+							</alepo-core:div>
+						</alepo-core:div>
+
+                        <alepo-core:div class="col-md-6 pb-2"  dependson="cost">
+                                <alepo-core:div class="row">
                                     <label>
                                         <alepo-core:message key="INVENTORY_COST" />
                                     </label>
-                                </alepo-core:td>
-                                <alepo-core:td>
+                                </alepo-core:div>
+                                <alepo-core:div class="row">
                                     <alepo-core:input type="text" name="cost" min="0" max="9999999999" value="${inventoryType.cost}" class="number" />
-                                </alepo-core:td>
-                            </alepo-core:tr>
-                            <alepo-core:tr dependson="saleableTag" style="display:${showSaleableTag}" class="saleableTag">
-                                <alepo-core:td>
+                                </alepo-core:div>
+                            </alepo-core:div>
+                            <alepo-core:div class="col-md-6 pb-2"  dependson="saleableTag" style="display:${showSaleableTag}" >
+                                <alepo-core:div class="row">
                                     <label>
                                         <alepo-core:message key="SaleableTag" />
                                     </label>
-                                </alepo-core:td>
-                                <alepo-core:td>
+                                </alepo-core:div>
+                                <alepo-core:div class="row">
                                     <alepo-core:input type="text" name="saleableTag" value="${inventoryType.saleableTag}" maxlength="50"/>
-                                </alepo-core:td>
-                            </alepo-core:tr>
+                                </alepo-core:div>
+                            </alepo-core:div>
 							<%if(isShowable("isAutoAccept")){%>
-							<alepo-core:tr >
-                                <alepo-core:td>
-                                    <label>
+							<alepo-core:div class="col-md-6 pb-4 pt-4"  >
+                                <alepo-core:div class="row">
+                                <alepo-core:check  id="isAutoAccept" dependson="isAutoAccept"  checked="${inventoryType.isAutoAccept eq true}" name="isAutoAccept" />
+                                    <label class="ml-2">
                                         <alepo-core:message key="inventorytype_isAutoAccept" />
                                     </label>
-                                </alepo-core:td>
-                                <alepo-core:td>                                    
-										<alepo-core:check  id="isAutoAccept" dependson="isAutoAccept"  checked="${inventoryType.isAutoAccept eq true}" name="isAutoAccept" />										
-                                </alepo-core:td>
-                            </alepo-core:tr>
+                                    
+                                </alepo-core:div>
+                            </alepo-core:div>
 							<%}else{%>							  
 							    <input type="hidden" name="isAutoAccept" value="<%=isAutoAccept%>" />
 							<%}%>
-                        <!--TODO:REPLACE-END-->
                     </alepo-core:div>
                     
-                   <legend>
+                   <legend class="my-4">
                    		<label>
                    			<alepo-core:message key="INVENTORY_META_DATA_LABELS" />
                    		</label>
@@ -622,10 +619,12 @@
                         </alepo-core:div>
                         
                     <alepo-core:div class="actions alepo-card-footer p-3 mx-2"><%if(recordId == 0L){ %>
-                        <alepo-core:submit id="save-button" languageKey="Save" dependson="save"/>
-                        <input name="reset-button" id="reset-button" type="reset" /><%}else{ %>
-                        <alepo-core:submit id="save-button" languageKey="UPDATE" dependson="update"/><%} %>
-                        <alepo-core:button id="cancel-button" languageKey="CANCEL" dependson="cancel" onclick="navigateToListPage()" />
+                        <alepo-core:submit id="save-button" languageKey="Save" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+                        <button name="reset-button" id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i>
+                          <liferay-ui:message key="RESET" />
+                        </button><%}else{ %>
+                        <alepo-core:submit id="save-button" languageKey="UPDATE" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="update"/><%} %>
+                        <alepo-core:button id="cancel-button" languageKey="CANCEL" dependson="cancel" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="navigateToListPage()" />
                     </alepo-core:div>
                 <input type="hidden" name="inventoryTypeIndex" value="${inventoryType.inventoryTypeIndex}" />
                </alepo-core:div> 

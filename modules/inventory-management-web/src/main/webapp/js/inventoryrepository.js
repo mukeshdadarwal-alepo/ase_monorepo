@@ -49,15 +49,17 @@ function onChangeInventoryType(selectedInventoryType, defaultLabel, actionInvURL
 function transferInventory(url,plns) 
 {
 	var affiliateIndexArray = new Array();
+	var deleteItemArray = new Array();
 	var tempArray = new Array();
 	var index = 0;
+	var itemIndex = 0;
 	var data = {
 		'deleteItem' : [],
 		'origAffiliateName' : []
 	};
 	var isAutoAcceptString='';
 	var isDifferentAutoAccept = false;
-	var items = document.getElementsByName(plns+"deleteItem");
+	var items = document.getElementsByName("deleteItem");
 	for (var i = 0; i < items.length; i++) 
 	{
 		if (items[i].checked) 
@@ -72,13 +74,14 @@ function transferInventory(url,plns)
 			if (array[1] == "Available" || array[1] == "Paired") 
 			{
 
-				data['deleteItem'].push(array[0]);
+				//data['deleteItem'].push(array[0]);
+				deleteItemArray[itemIndex++]=array[0];
 			} 
 			else 
 			{
 				alert("The inventory should be in 'Available' state");
 				return false;
-			}
+			}	
 			if(currentAutoAccept != isAutoAcceptString)
 			{		
 				isDifferentAutoAccept=true;								
@@ -117,41 +120,52 @@ function transferInventory(url,plns)
 		alert("All selected inventory should be from same warehouse");
 		return false;
 	}
-	data['origAffiliateName'].push(affiliateIndexArray);
-	// url = url.replace("origAffiliateNameVal",affiliateIndexArray);
+	//data['origAffiliateName'].push(affiliateIndexArray);
+	url = url.replace("origAffiliateNameVal",affiliateIndexArray);
+	url = url.replace("deleteItemVal",deleteItemArray);
+	
 	url = url + "&isDifferentAutoAccept=" + isDifferentAutoAccept;
-	modalPopup('Transfer Inventory', url, '500','500');
+	console.log(url);
+	modalPopup('Transfer Inventory', url, '800','530',"transferInventoryPopup");
 }
+
 function checkAllInventory(obj) 
 {
 	
-	var items = document.getElementsByName(portletNamespace+"deleteItem");
+	var items = document.getElementsByName("deleteItem");
 		for (var i=0; i<items.length && !items[i].disabled; i++) {
 			items[i].checked = obj.checked;
 		}
 		checkDeleteAllInventory();
 }
 
-function checkDeleteAllInventory() {
+function checkDeleteAllInventory(statusMap) {
 	
-		var items = document.getElementsByName(portletNamespace+"deleteItem");
-		checkedCount=0;
-		var inventoryStatus = $("#status").val();
-		
-		for (i=0; i< items.length; i++){
+		var items = document.getElementsByName("deleteItem");
+		let checkedCount=0;
+		let checkedItem='',inventoryStatus='';
+
+
+		for (let i=0; i< items.length; i++){
 	        if(items[i].checked)
 	        {
+				checkedItem=items[i];
+				let checkedItemValuesMap = checkedItem.value.split("-");
+				let temp='';
+				if(checkedItemValuesMap.length > 3){
+					temp= checkedItemValuesMap[1]+'-'+checkedItemValuesMap[2];
+					if(statusMap[temp]){
+						inventoryStatus = statusMap[temp];
+					}
+				}else{
+					inventoryStatus = statusMap[checkedItemValuesMap[1]];
+				}
 	            checkedCount += 1;
 	        }
 		}
        	if(checkedCount >= 1){
-			if(inventoryStatus == '3'){
-				showWhiteList();
-				hideBlackList();
-			}else if(inventoryStatus == '0' || inventoryStatus == '1'){   //for time being status = 1 i.e. Allocated is kept but as these records are freezed, it may not be needed.
-				showBlackList();
-				hideWhiteList();
-			}
+			hideWhiteList();
+            hideBlackList();
 			showDelete();
        		$('#transfer-button').css('display', '');
        	}else{
@@ -162,21 +176,21 @@ function checkDeleteAllInventory() {
        	}
 		return false;
 	}
-function checkAllRevInventory() {
-	
-		var items = document.getElementsByName(portletNamespace+"deleteItem");
+function checkAllRevInventory(statusMap) {
+		var items = document.getElementsByName("deleteItem");
 		
 		size = items.length;
+
 		if(size == getCheckedCountInventory()) {  
-			document.getElementsByName(portletNamespace+"check")[0].checked = true;
+			document.getElementsByName("check")[0].checked = true;
 			
 		} else {
-			document.getElementsByName(portletNamespace+"check")[0].checked = false;
+			document.getElementsByName("check")[0].checked = false;
 		}
-		checkDeleteAllInventory();
+		checkDeleteAllInventory(statusMap);
 	}
 	function getCheckedCountInventory() {
-		var items = document.getElementsByName(portletNamespace+"deleteItem");
+		var items = document.getElementsByName("deleteItem");
 		checkedCount = 0;
 		for (var i=0; i< items.length; i++)
 		{
@@ -210,7 +224,7 @@ function confirmDelRecordsInventory(param, url, oTable, resultId)
 				}
 				var postData = {'operationIdentifer':'processMultiple','processParamName':'deleteItem', 'deleteItem' : []};
 				if(confirm(msg)) {
-					var items = document.getElementsByName(portletNamespace+"deleteItem");
+					var items = document.getElementsByName("deleteItem");
 					for (i=0; i< items.length; i++)
 					{
 				        if(items[i].checked)
@@ -229,7 +243,7 @@ function confirmDelRecordsInventory(param, url, oTable, resultId)
 						beforeSend: function(){
 							$('.response').remove();
 							actionHTML = $(boundary).find('.actions').html();
-							$(boundary).find('.actions').html('<span class="processing">&nbsp;</span>');
+							$(boundary).find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 							return true;
 						},
 						success:    function(data) {
@@ -301,16 +315,13 @@ function confirmDelRecordsInventory(param, url, oTable, resultId)
 	}
 	
 function loadTabs(indentifer){
-	   jQuery("#"+indentifer).tabs({
-			cache: true,
-			ajaxOptions: {
-				error: function( xhr, status, index, anchor ) {
-					$( anchor.hash ).html(
-						"Couldn't load this tab. We'll try to fix this as soon as possible. " );
-				}
-			},
-			load: function(event, ui) { 
-				$("#"+indentifer).append('<script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js" />');
-			}
-		});
-   }
+	jQuery("#"+indentifer).tabs({
+		beforeLoad: function(event, ui) {
+			   if (ui.panel.html() === "") {
+				 return true;
+			   } else {
+				 return false;
+			   }
+		 }
+	 });
+}
