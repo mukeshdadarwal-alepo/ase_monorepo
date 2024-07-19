@@ -2153,7 +2153,6 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.userhierarchy.Ini
 [sendPasswordExpiryNotification]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@passwordExpiryNotificationParam|PASSWORD_EXPIRY_NOTIFICATION_EMAIL|false|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@passwordExpiryNotificationParam|PASSWORD_EXPIRY_NOTIFICATION_SMS|false|false
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@passwordExpiryNotificationParam|PASSWORD_EXPIRY_NOTIFICATION_PUSH|false|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@passwordExpiryNotificationParam|PASSWORD_EXPIRY_NOTIFICATION_INAPP|false|false
 
 [getCustomerPasswordPolicy]
@@ -2165,7 +2164,6 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 [sendPinExpiryNotification]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@passwordExpiryNotificationParam|PIN_EXPIRY_NOTIFICATION_EMAIL|false|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@passwordExpiryNotificationParam|PIN_EXPIRY_NOTIFICATION_SMS|false|false
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@passwordExpiryNotificationParam|PIN_EXPIRY_NOTIFICATION_PUSH|false|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@passwordExpiryNotificationParam|PIN_EXPIRY_NOTIFICATION_INAPP|false|false
 
 [eligibilityAPI]
@@ -2201,31 +2199,26 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLo
 [recurringTransferThresholdReachedNotification]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|RECURRING_GIFT_THRESHOLD_NOTIFICATION_EMAIL|false|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|RECURRING_GIFT_THRESHOLD_NOTIFICATION_SMS|false|false
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|RECURRING_GIFT_THRESHOLD_NOTIFICATION_PUSH|false|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|RECURRING_GIFT_THRESHOLD_NOTIFICATION_INAPP|false|false
 
 [recurringTransferSuccessGifterNotification]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|RECURRING_GIFT_SUCCESS_GIFTER_NOTIFICATION_EMAIL|false|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|RECURRING_GIFT_SUCCESS_GIFTER_NOTIFICATION_SMS|false|false
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|RECURRING_GIFT_SUCCESS_GIFTER_NOTIFICATION_PUSH|false|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|RECURRING_GIFT_SUCCESS_GIFTER_NOTIFICATION_INAPP|false|false
 
 [recurringTransferSuccessGifteeNotification]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|RECURRING_GIFT_SUCCESS_GIFTEE_NOTIFICATION_EMAIL|false|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|RECURRING_GIFT_SUCCESS_GIFTEE_NOTIFICATION_SMS|false|false
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|RECURRING_GIFT_SUCCESS_GIFTEE_NOTIFICATION_PUSH|false|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|RECURRING_GIFT_SUCCESS_GIFTEE_NOTIFICATION_INAPP|false|false
 
 [recurringGiftTransferFailedGifterNotification][This is for sending the notification to gifter for the recurring gift transfer failed as gifter don't have that particular bank.]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|BANK_DOES_NOT_EXIST_FOR_GIFTER_EMAIL|false|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|BANK_DOES_NOT_EXIST_FOR_GIFTER_SMS|false|false
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|BANK_DOES_NOT_EXIST_FOR_GIFTER_PUSH|false|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|BANK_DOES_NOT_EXIST_FOR_GIFTER_INAPP|false|false
 
 [recurringGiftTransferFailedGifteeNotification][This is for sending the notification to gifter for the recurring gift transfer failed as giftee don't have that particular bank.]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|BANK_DOES_NOT_EXIST_FOR_GIFTEE_EMAIL|false|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|BANK_DOES_NOT_EXIST_FOR_GIFTEE_SMS|false|false
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|BANK_DOES_NOT_EXIST_FOR_GIFTEE_PUSH|false|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|BANK_DOES_NOT_EXIST_FOR_GIFTEE_INAPP|false|false
 
 [updateAirtimeReversalPolicy]
@@ -2290,7 +2283,6 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 
 [sendNotificationBeforePasswordExpiry]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@passwordExpiryNotificationParam|NOTIFICATION_TO_SYSTEMUSER_PASSWORD_EXPIRY_EMAIL|true|false
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@passwordExpiryNotificationParam|NOTIFICATION_TO_SYSTEMUSER_PASSWORD_EXPIRY_PUSH|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@passwordExpiryNotificationParam|NOTIFICATION_TO_SYSTEMUSER_PASSWORD_EXPIRY_SMS|true|false
 
 [sendNotificationOnPasswordExpiry]
@@ -2299,7 +2291,6 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 [recurringGiftTransferFailedDueToInsufficientBalanceGifterNotification]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|BANK_BALANCE_INSUFFICIENT_FOR_GIFTER_TO_TRANSFER_EMAIL|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|BANK_BALANCE_INSUFFICIENT_FOR_GIFTER_TO_TRANSFER_SMS|true|false
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|BANK_BALANCE_INSUFFICIENT_FOR_GIFTER_TO_TRANSFER_PUSH|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|BANK_BALANCE_INSUFFICIENT_FOR_GIFTER_TO_TRANSFER_INAPP|true|false
 
 [getTicketCategoryForUserType]
@@ -2315,17 +2306,14 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.processor.AffiliateDetailsByScreenNa
 [sendNotificationBeforeAutoTopup]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@autoDataTopUpParam|NOTIFICATION_TO_USER_BEFORE_AUTO_TOPUP_EMAIL|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@autoDataTopUpParam|NOTIFICATION_TO_USER_BEFORE_AUTO_TOPUP_SMS|true|false
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@autoDataTopUpParam|NOTIFICATION_TO_USER_BEFORE_AUTO_TOPUP_PUSH|true|false
 
 [autoTopUpFailureNotification]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@autoDataTopUpParam|NOTIFICATION_TO_USER_ON_FAILURE_AUTO_TOPUP_EMAIL|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@autoDataTopUpParam|NOTIFICATION_TO_USER_ON_FAILURE_AUTO_TOPUP_SMS|true|false
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@autoDataTopUpParam|NOTIFICATION_TO_USER_ON_FAILURE_AUTO_TOPUP_PUSH|true|false
 
 [autoTopUpSuccessNotification]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@autoDataTopUpParam|NOTIFICATION_TO_USER_ON_SUCCESS_AUTO_TOPUP_EMAIL|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@autoDataTopUpParam|NOTIFICATION_TO_USER_ON_SUCCESS_AUTO_TOPUP_SMS|true|false
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@autoDataTopUpParam|NOTIFICATION_TO_USER_ON_SUCCESS_AUTO_TOPUP_PUSH|true|false
 
 [getTicketSubCategoryForUserType]
 JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"true","request":"CATEGORYINDEX:troubleticketsubcategory.TTCATEGORYINDEX:eq;APPLICABLEFOR:troubleticketsubcategory.TTAPPLICABLEFOR:like;","response":"troubleticketsubcategory.TTSUBCATEGORYINDEX:SUBCATEGORYINDEX;troubleticketsubcategory.TTSUBCATEGORYNAME:TYPE;troubleticketsubcategory.TTSUBCATEGORYDESCRIPTION:CATEGORYNAME;troubleticketsubcategory.TTSUBCATEGORYPRIORITY:CATEGORYDESCRIPTION;troubleticketsubcategory.TTSUBCATEGORYSEVERITY:SEVERITY;troubleticketsubcategory.ESTIMATEDHOURSTOCLOSE:ESTIMATEDHOURSTOCLOSE;troubleticketsubcategory.TTCATEGORYINDEX:CATEGORYINDEX;troubleticketsubcategory.AVAILABLEFOR:AVAILABLEFOR;troubleticketsubcategory.ADDITIONALDETAILS:ADDITIONALDETAILS;troubleticketsubcategory.ASSIGNTOAFFILIATE:ASSIGNTOAFFILIATE;troubleticketsubcategory.TTAPPLICABLEFOR:APPLICABLEFOR;","query":"TroubleticketSubCategory.list","maxresultset":"","orderby":"ASC"}
@@ -2367,7 +2355,6 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.wsrc.processor.GetSubscriberInfoProc
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@erefillNotificationParams|EREFILL_SUCCESS_NOTIFICATION_EMAIL|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@erefillNotificationParams|EREFILL_SUCCESS_NOTIFICATION_INAPP|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@erefillNotificationParams|EREFILL_SUCCESS_NOTIFICATION_SMS|true|false
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@erefillNotificationParams|EREFILL_SUCCESS_NOTIFICATION_PUSH|true|false
 
 [erefillFailureNotificationTrigger]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
@@ -2375,7 +2362,6 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.wsrc.processor.GetSubscriberInfoProc
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@erefillNotificationParams|EREFILL_FAILURE_NOTIFICATION_EMAIL|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@erefillNotificationParams|EREFILL_FAILURE_NOTIFICATION_INAPP|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@erefillNotificationParams|EREFILL_FAILURE_NOTIFICATION_SMS|true|false
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@erefillNotificationParams|EREFILL_FAILURE_NOTIFICATION_PUSH|true|false
 
 [addAffiliateWithPlan][This Operation is used to add Affilliate with a plan.]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@affiliateName,partnerType,productName,stockTransferPolicyName,phone
