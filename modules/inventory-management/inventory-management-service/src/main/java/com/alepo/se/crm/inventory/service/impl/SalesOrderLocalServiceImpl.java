@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.inventory.service.impl;
 
 import com.alepo.se.crm.inventory.exception.NoSuchSalesOrderException;
@@ -21,26 +10,32 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the sales order local service.
+ * Provides the local service implementation for handling sales orders.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.inventory.service.SalesOrderLocalService</code> interface.
+ * This class implements the business logic associated with sales orders, extending the
+ * base service implementation. It is typically used for actions that affect the sales
+ * orders data that is stored locally within the system.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see SalesOrderLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.SalesOrder", service = AopService.class)
 public class SalesOrderLocalServiceImpl extends SalesOrderLocalServiceBaseImpl
 {
 
+    /**
+     * Retrieves the first undispached sales order for a given affiliate and system user.
+     *
+     * This method searches for orders that have not yet been dispatched, associated with
+     * a specific affiliate and system user. If no such order exists, it returns null.
+     *
+     * @param affiliateIndex The index of the affiliate to match the order with.
+     * @param systemUserIndex The index of the system user to match the order with.
+     * @return The SalesOrder object if found, otherwise null.
+     *
+     * @AIGeneratedComment.
+     */
     public SalesOrder getUnDispatchedOrderByAffiliateAndSystemUser(Long affiliateIndex, Long systemUserIndex)
             throws NoSuchSalesOrderException, SystemException
     {

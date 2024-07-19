@@ -25,16 +25,48 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The SalesOrderProcessor class is responsible for processing all sales order related
+ * requests. It extends the RequestProcessorAbstract class and provides specific
+ * implementations for handling sales orders, such as adding orders to the cart, creating
+ * order details, and processing requests.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class SalesOrderProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructor for SalesOrderProcessor which initializes the processor for handling
+     * sales orders. It may throw an AlepoCustomException if the initialization fails due
+     * to system configuration or other startup issues.
+     *
+     * @throws AlepoCustomException If initialization of the processor fails.
+     *
+     * @AIGeneratedComment.
+     */
     public SalesOrderProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request encapsulated within the DelegateContext. This method
+     * acts as a central point for handling sales order requests and orchestrates various
+     * steps such as adding orders to cart, creating order details, and finalizing the
+     * sales order.
+     *
+     * @param ctx The delegate context containing all necessary information to process the
+     *            request.
+     * @return A DelegateResponse object representing the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -42,6 +74,17 @@ public class SalesOrderProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Adds an order to the shopping cart based on the provided context. This method
+     * handles the logic for taking an order from the initial state and adding it to the
+     * cart, preparing it for checkout. It returns a DelegateResponse indicating the
+     * success or failure of the operation.
+     *
+     * @param ctx The delegate context containing the order to be added to the cart.
+     * @return A DelegateResponse object with the outcome of the add to cart operation.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse addOrderToCart(DelegateContext ctx)
     {
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
@@ -61,9 +104,6 @@ public class SalesOrderProcessor extends RequestProcessorAbstract
                 SalesOrderLocalServiceUtil.addSalesOrder(salesOrder);
                 orderIndex = salesOrder.getSalesOrderIndex();
             }
-            /*
-             * else { salesOrder = SalesOrderLocalServiceUtil.getSalesOrder(orderIndex); }
-             */
             // Managing sales order details
             addSalesOrderDetails(ctx, orderIndex);
             delegateResponse.setValue("orderIndex", orderIndex);
@@ -82,6 +122,20 @@ public class SalesOrderProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Adds all sales order details to a given order based on the current context. This
+     * method is responsible for iterating through items in the context and invoking the
+     * creation of individual sales order details. It may throw an AlepoCustomException if
+     * there is an issue with the context or order processing.
+     *
+     * @param ctx The delegate context containing the necessary information to process the
+     *            order.
+     * @param orderIndex The index of the sales order to which details are being added.
+     * @throws AlepoCustomException If there is an error during the addition of sales
+     *             order details.
+     *
+     * @AIGeneratedComment.
+     */
     private void addSalesOrderDetails(DelegateContext ctx, Long orderIndex) throws AlepoCustomException
     {
         Long inventoryTypeIndex = GetterUtil.getLong(ctx.getValue("inventoryTypeIndex").toString());
@@ -125,7 +179,23 @@ public class SalesOrderProcessor extends RequestProcessorAbstract
     }
 
 
-    private void createSalesOrderDetail(String serialNumber, Long inventoryTypeIndex, long orderIndex, double cost, long quantity, String deviceType)
+    /**
+     * Creates a detailed sales order entry for a specific item. This method populates the
+     * sales order with information such as the serial number, inventory type, order
+     * index, cost, quantity, and device type. This is typically called when an item is
+     * being added to the sales order and all relevant details need to be recorded for
+     * inventory and billing purposes.
+     *
+     * @param serialNumber The unique identifier for the item.
+     * @param inventoryTypeIndex The index representing the type of inventory.
+     * @param orderIndex The index of the sales order to which the item is being added.
+     * @param cost The cost of the item.
+     * @param quantity The quantity of the item being ordered.
+     * @param deviceType The type of device if applicable.
+     *
+     * @AIGeneratedComment.
+     */
+    private void createSalesOrderDetail(String serialNumber, long inventoryTypeIndex, long orderIndex, double cost, long quantity, String deviceType)
             throws PortalException, SystemException, AlepoCustomException
     {
         SalesOrderDetail salesOrderDetail = null;
@@ -135,7 +205,7 @@ public class SalesOrderProcessor extends RequestProcessorAbstract
         {
             String affiliateName = AffiliatesLocalServiceUtil.getAffiliates(LiferayExtensionHelper.getLoggedInAffiliateIndex()).getAffiliateName();
             logger_.info("affiliateName" + affiliateName);
-            InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getRandomAvailableInventory(inventoryTypeIndex.intValue(),
+            InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getRandomAvailableInventory((int) inventoryTypeIndex,
                     affiliateName, orderIndex);
             logger_.info("inventoryRepository" + inventoryRepository);
             if (inventoryRepository == null)

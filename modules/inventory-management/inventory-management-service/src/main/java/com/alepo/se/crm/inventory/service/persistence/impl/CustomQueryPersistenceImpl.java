@@ -1,0 +1,738 @@
+/**
+ * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ */
+package com.alepo.se.crm.inventory.service.persistence.impl;
+
+import com.alepo.se.crm.inventory.exception.NoSuchCustomQueryException;
+import com.alepo.se.crm.inventory.model.CustomQuery;
+import com.alepo.se.crm.inventory.model.CustomQueryTable;
+import com.alepo.se.crm.inventory.model.impl.CustomQueryImpl;
+import com.alepo.se.crm.inventory.model.impl.CustomQueryModelImpl;
+import com.alepo.se.crm.inventory.service.persistence.CustomQueryPersistence;
+import com.alepo.se.crm.inventory.service.persistence.impl.constants.FOOPersistenceConstants;
+
+import com.liferay.petra.string.StringBundler;
+import com.liferay.portal.kernel.configuration.Configuration;
+import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
+import com.liferay.portal.kernel.dao.orm.EntityCache;
+import com.liferay.portal.kernel.dao.orm.FinderCache;
+import com.liferay.portal.kernel.dao.orm.FinderPath;
+import com.liferay.portal.kernel.dao.orm.Query;
+import com.liferay.portal.kernel.dao.orm.QueryUtil;
+import com.liferay.portal.kernel.dao.orm.Session;
+import com.liferay.portal.kernel.dao.orm.SessionFactory;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.service.persistence.BasePersistence;
+import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
+import com.liferay.portal.kernel.util.HashMapDictionary;
+import com.liferay.portal.kernel.util.OrderByComparator;
+
+import java.io.Serializable;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+import javax.sql.DataSource;
+
+import org.osgi.framework.BundleContext;
+import org.osgi.framework.ServiceRegistration;
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Deactivate;
+import org.osgi.service.component.annotations.Reference;
+
+
+/**
+ * The persistence implementation for the custom query service.
+ *
+ * <p>
+ * Caching information and settings can be found in <code>portal.properties</code>
+ * </p>
+ *
+ * @author Brian Wing Shun Chan
+ * @generated
+ */
+@Component(service = {CustomQueryPersistence.class, BasePersistence.class})
+public class CustomQueryPersistenceImpl extends BasePersistenceImpl<CustomQuery> implements CustomQueryPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>CustomQueryUtil</code> to access the custom query persistence. Modify
+     * <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = CustomQueryImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public CustomQueryPersistenceImpl()
+    {
+        setModelClass(CustomQuery.class);
+        setModelImplClass(CustomQueryImpl.class);
+        setModelPKClass(long.class);
+        setTable(CustomQueryTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the custom query in the entity cache if it is enabled.
+     *
+     * @param customQuery the custom query
+     */
+    @Override
+    public void cacheResult(CustomQuery customQuery)
+    {
+        entityCache.putResult(CustomQueryImpl.class, customQuery.getPrimaryKey(), customQuery);
+    }
+
+
+    /**
+     * Caches the custom queries in the entity cache if it is enabled.
+     *
+     * @param customQueries the custom queries
+     */
+    @Override
+    public void cacheResult(List<CustomQuery> customQueries)
+    {
+        for (CustomQuery customQuery : customQueries)
+        {
+            if (entityCache.getResult(CustomQueryImpl.class, customQuery.getPrimaryKey()) == null)
+            {
+                cacheResult(customQuery);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all custom queries.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        entityCache.clearCache(CustomQueryImpl.class);
+        finderCache.clearCache(CustomQueryImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the custom query.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(CustomQuery customQuery)
+    {
+        entityCache.removeResult(CustomQueryImpl.class, customQuery);
+    }
+
+
+    @Override
+    public void clearCache(List<CustomQuery> customQueries)
+    {
+        for (CustomQuery customQuery : customQueries)
+        {
+            entityCache.removeResult(CustomQueryImpl.class, customQuery);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        finderCache.clearCache(CustomQueryImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            entityCache.removeResult(CustomQueryImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new custom query with the primary key. Does not add the custom query to
+     * the database.
+     *
+     * @param queryId the primary key for the new custom query
+     * @return the new custom query
+     */
+    @Override
+    public CustomQuery create(long queryId)
+    {
+        CustomQuery customQuery = new CustomQueryImpl();
+        customQuery.setNew(true);
+        customQuery.setPrimaryKey(queryId);
+        return customQuery;
+    }
+
+
+    /**
+     * Removes the custom query with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param queryId the primary key of the custom query
+     * @return the custom query that was removed
+     * @throws NoSuchCustomQueryException if a custom query with the primary key could not
+     *             be found
+     */
+    @Override
+    public CustomQuery remove(long queryId) throws NoSuchCustomQueryException
+    {
+        return remove((Serializable) queryId);
+    }
+
+
+    /**
+     * Removes the custom query with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the custom query
+     * @return the custom query that was removed
+     * @throws NoSuchCustomQueryException if a custom query with the primary key could not
+     *             be found
+     */
+    @Override
+    public CustomQuery remove(Serializable primaryKey) throws NoSuchCustomQueryException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            CustomQuery customQuery = (CustomQuery) session.get(CustomQueryImpl.class, primaryKey);
+            if (customQuery == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchCustomQueryException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(customQuery);
+        }
+        catch (NoSuchCustomQueryException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected CustomQuery removeImpl(CustomQuery customQuery)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(customQuery))
+            {
+                customQuery = (CustomQuery) session.get(CustomQueryImpl.class, customQuery.getPrimaryKeyObj());
+            }
+            if (customQuery != null)
+            {
+                session.delete(customQuery);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (customQuery != null)
+        {
+            clearCache(customQuery);
+        }
+        return customQuery;
+    }
+
+
+    @Override
+    public CustomQuery updateImpl(CustomQuery customQuery)
+    {
+        boolean isNew = customQuery.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(customQuery);
+            }
+            else
+            {
+                customQuery = (CustomQuery) session.merge(customQuery);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        entityCache.putResult(CustomQueryImpl.class, customQuery, false, true);
+        if (isNew)
+        {
+            customQuery.setNew(false);
+        }
+        customQuery.resetOriginalValues();
+        return customQuery;
+    }
+
+
+    /**
+     * Returns the custom query with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the custom query
+     * @return the custom query
+     * @throws NoSuchCustomQueryException if a custom query with the primary key could not
+     *             be found
+     */
+    @Override
+    public CustomQuery findByPrimaryKey(Serializable primaryKey) throws NoSuchCustomQueryException
+    {
+        CustomQuery customQuery = fetchByPrimaryKey(primaryKey);
+        if (customQuery == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchCustomQueryException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return customQuery;
+    }
+
+
+    /**
+     * Returns the custom query with the primary key or throws a
+     * <code>NoSuchCustomQueryException</code> if it could not be found.
+     *
+     * @param queryId the primary key of the custom query
+     * @return the custom query
+     * @throws NoSuchCustomQueryException if a custom query with the primary key could not
+     *             be found
+     */
+    @Override
+    public CustomQuery findByPrimaryKey(long queryId) throws NoSuchCustomQueryException
+    {
+        return findByPrimaryKey((Serializable) queryId);
+    }
+
+
+    /**
+     * Returns the custom query with the primary key or returns <code>null</code> if it
+     * could not be found.
+     *
+     * @param queryId the primary key of the custom query
+     * @return the custom query, or <code>null</code> if a custom query with the primary
+     *         key could not be found
+     */
+    @Override
+    public CustomQuery fetchByPrimaryKey(long queryId)
+    {
+        return fetchByPrimaryKey((Serializable) queryId);
+    }
+
+
+    /**
+     * Returns all the custom queries.
+     *
+     * @return the custom queries
+     */
+    @Override
+    public List<CustomQuery> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the custom queries.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomQueryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of custom queries
+     * @param end the upper bound of the range of custom queries (not inclusive)
+     * @return the range of custom queries
+     */
+    @Override
+    public List<CustomQuery> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the custom queries.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomQueryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of custom queries
+     * @param end the upper bound of the range of custom queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of custom queries
+     */
+    @Override
+    public List<CustomQuery> findAll(int start, int end, OrderByComparator<CustomQuery> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the custom queries.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomQueryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of custom queries
+     * @param end the upper bound of the range of custom queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of custom queries
+     */
+    @Override
+    public List<CustomQuery> findAll(int start, int end, OrderByComparator<CustomQuery> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<CustomQuery> list = null;
+        if (useFinderCache)
+        {
+            list = (List<CustomQuery>) finderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_CUSTOMQUERY);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_CUSTOMQUERY;
+                sql = sql.concat(CustomQueryModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<CustomQuery>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the custom queries from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (CustomQuery customQuery : findAll())
+        {
+            remove(customQuery);
+        }
+    }
+
+
+    /**
+     * Returns the number of custom queries.
+     *
+     * @return the number of custom queries
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) finderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_CUSTOMQUERY);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return entityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "queryId";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_CUSTOMQUERY;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return CustomQueryModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the custom query persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new CustomQueryModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        entityCache.removeCache(CustomQueryImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = FOOPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = FOOPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = FOOPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    @Reference
+    protected EntityCache entityCache;
+    @Reference
+    protected FinderCache finderCache;
+    private static final String _SQL_SELECT_CUSTOMQUERY = "SELECT customQuery FROM CustomQuery customQuery";
+    private static final String _SQL_COUNT_CUSTOMQUERY = "SELECT COUNT(customQuery) FROM CustomQuery customQuery";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "customQuery.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No CustomQuery exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(CustomQueryPersistenceImpl.class);
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return finderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class CustomQueryModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            CustomQueryModelImpl customQueryModelImpl = (CustomQueryModelImpl) baseModel;
+            long columnBitmask = customQueryModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(customQueryModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= customQueryModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(customQueryModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return CustomQueryImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return CustomQueryTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(CustomQueryModelImpl customQueryModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = customQueryModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = customQueryModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
+}

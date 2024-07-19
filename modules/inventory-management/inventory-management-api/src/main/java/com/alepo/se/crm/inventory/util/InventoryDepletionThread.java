@@ -25,6 +25,16 @@ import org.apache.commons.beanutils.PropertyUtils;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * Represents a thread dedicated to depleting inventory based on an operation code. The
+ * InventoryDepletionThread class implements the Runnable interface, allowing it to be
+ * executed by a Thread. It is designed to handle inventory depletion in a multi-threaded
+ * environment.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class InventoryDepletionThread implements Runnable
 {
 
@@ -33,6 +43,17 @@ public class InventoryDepletionThread implements Runnable
     private String operationCode = null;
 
 
+    /**
+     * Constructs a new InventoryDepletionThread with the specified InventoryRepository
+     * and operation code. This constructor is used to initialize the thread with the
+     * necessary context to perform inventory depletion.
+     *
+     * @param inventoryRepository the repository responsible for inventory data access
+     * @param operationCode the specific operation code that dictates how inventory should
+     *            be depleted
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryDepletionThread(InventoryRepository inventoryRepository, String operationCode)
     {
         this.inventoryRepository = inventoryRepository;
@@ -40,6 +61,14 @@ public class InventoryDepletionThread implements Runnable
     }
 
 
+    /**
+     * Executes the core logic of the InventoryDepletionThread when the thread is started.
+     * This method is intended to deplete inventory based on the operation code provided
+     * during the thread's construction. It interacts with the InventoryRepository to
+     * update stock levels and handle any inventory-related operations.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {

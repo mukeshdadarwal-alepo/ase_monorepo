@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.inventory.service;
 
 import com.alepo.se.crm.inventory.model.StockTransferNotes;
@@ -27,294 +24,347 @@ import java.io.Serializable;
 
 import java.util.List;
 
+
 /**
  * Provides the local service utility for StockTransferNotes. This utility wraps
- * <code>com.alepo.se.crm.inventory.service.impl.StockTransferNotesLocalServiceImpl</code> and
- * is an access point for service operations in application layer code running
- * on the local server. Methods of this service will not have security checks
- * based on the propagated JAAS credentials because this service can only be
- * accessed from within the same VM.
+ * <code>com.alepo.se.crm.inventory.service.impl.StockTransferNotesLocalServiceImpl</code>
+ * and is an access point for service operations in application layer code running on the
+ * local server. Methods of this service will not have security checks based on the
+ * propagated JAAS credentials because this service can only be accessed from within the
+ * same VM.
  *
  * @author Brian Wing Shun Chan
  * @see StockTransferNotesLocalService
  * @generated
  */
-public class StockTransferNotesLocalServiceUtil {
+public class StockTransferNotesLocalServiceUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Add custom service methods to <code>com.alepo.se.crm.inventory.service.impl.StockTransferNotesLocalServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Add custom service methods to
+     * <code>com.alepo.se.crm.inventory.service.impl.StockTransferNotesLocalServiceImpl</
+     * code> and rerun ServiceBuilder to regenerate this class.
+     */
+    /**
+     * Adds the stock transfer notes to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect StockTransferNotesLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param stockTransferNotes the stock transfer notes
+     * @return the stock transfer notes that was added
+     */
+    public static StockTransferNotes addStockTransferNotes(StockTransferNotes stockTransferNotes)
+    {
+        return getService().addStockTransferNotes(stockTransferNotes);
+    }
 
-	/**
-	 * Adds the stock transfer notes to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect StockTransferNotesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param stockTransferNotes the stock transfer notes
-	 * @return the stock transfer notes that was added
-	 */
-	public static StockTransferNotes addStockTransferNotes(
-		StockTransferNotes stockTransferNotes) {
 
-		return getService().addStockTransferNotes(stockTransferNotes);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().createPersistedModel(primaryKeyObj);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel createPersistedModel(
-			Serializable primaryKeyObj)
-		throws PortalException {
 
-		return getService().createPersistedModel(primaryKeyObj);
-	}
+    /**
+     * Creates a new stock transfer notes with the primary key. Does not add the stock
+     * transfer notes to the database.
+     *
+     * @param noteIndex the primary key for the new stock transfer notes
+     * @return the new stock transfer notes
+     */
+    public static StockTransferNotes createStockTransferNotes(long noteIndex)
+    {
+        return getService().createStockTransferNotes(noteIndex);
+    }
 
-	/**
-	 * Creates a new stock transfer notes with the primary key. Does not add the stock transfer notes to the database.
-	 *
-	 * @param noteIndex the primary key for the new stock transfer notes
-	 * @return the new stock transfer notes
-	 */
-	public static StockTransferNotes createStockTransferNotes(long noteIndex) {
-		return getService().createStockTransferNotes(noteIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel deletePersistedModel(
-			PersistedModel persistedModel)
-		throws PortalException {
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException
+    {
+        return getService().deletePersistedModel(persistedModel);
+    }
 
-		return getService().deletePersistedModel(persistedModel);
-	}
 
-	/**
-	 * Deletes the stock transfer notes with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect StockTransferNotesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param noteIndex the primary key of the stock transfer notes
-	 * @return the stock transfer notes that was removed
-	 * @throws PortalException if a stock transfer notes with the primary key could not be found
-	 */
-	public static StockTransferNotes deleteStockTransferNotes(long noteIndex)
-		throws PortalException {
+    /**
+     * Deletes the stock transfer notes with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect StockTransferNotesLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param noteIndex the primary key of the stock transfer notes
+     * @return the stock transfer notes that was removed
+     * @throws PortalException if a stock transfer notes with the primary key could not be
+     *             found
+     */
+    public static StockTransferNotes deleteStockTransferNotes(long noteIndex) throws PortalException
+    {
+        return getService().deleteStockTransferNotes(noteIndex);
+    }
 
-		return getService().deleteStockTransferNotes(noteIndex);
-	}
 
-	/**
-	 * Deletes the stock transfer notes from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect StockTransferNotesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param stockTransferNotes the stock transfer notes
-	 * @return the stock transfer notes that was removed
-	 */
-	public static StockTransferNotes deleteStockTransferNotes(
-		StockTransferNotes stockTransferNotes) {
+    /**
+     * Deletes the stock transfer notes from the database. Also notifies the appropriate
+     * model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect StockTransferNotesLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param stockTransferNotes the stock transfer notes
+     * @return the stock transfer notes that was removed
+     */
+    public static StockTransferNotes deleteStockTransferNotes(StockTransferNotes stockTransferNotes)
+    {
+        return getService().deleteStockTransferNotes(stockTransferNotes);
+    }
 
-		return getService().deleteStockTransferNotes(stockTransferNotes);
-	}
 
-	public static <T> T dslQuery(DSLQuery dslQuery) {
-		return getService().dslQuery(dslQuery);
-	}
+    public static <T> T dslQuery(DSLQuery dslQuery)
+    {
+        return getService().dslQuery(dslQuery);
+    }
 
-	public static DynamicQuery dynamicQuery() {
-		return getService().dynamicQuery();
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery) {
-		return getService().dynamicQuery(dynamicQuery);
-	}
+    public static DynamicQuery dynamicQuery()
+    {
+        return getService().dynamicQuery();
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.StockTransferNotesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
 
-		return getService().dynamicQuery(dynamicQuery, start, end);
-	}
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQuery(dynamicQuery);
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.StockTransferNotesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator) {
 
-		return getService().dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.inventory.model.impl.StockTransferNotesModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end);
+    }
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(DynamicQuery dynamicQuery) {
-		return getService().dynamicQueryCount(dynamicQuery);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(
-		DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.inventory.model.impl.StockTransferNotesModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return getService().dynamicQueryCount(dynamicQuery, projection);
-	}
 
-	public static StockTransferNotes fetchStockTransferNotes(long noteIndex) {
-		return getService().fetchStockTransferNotes(noteIndex);
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQueryCount(dynamicQuery);
+    }
 
-	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
 
-		return getService().getActionableDynamicQuery();
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery, com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return getService().dynamicQueryCount(dynamicQuery, projection);
+    }
 
-	/**
-	 * Returns the list of stock-transfer note for affiliates.
-	 *
-	 * @param affiliateName the affiliate name
-	 * @return the affiliate stocks
-	 * @throws SystemException the system exception
-	 */
-	public static List<StockTransferNotes> getAffiliateStocks(
-			String affiliateName)
-		throws SystemException {
 
-		return getService().getAffiliateStocks(affiliateName);
-	}
+    public static StockTransferNotes fetchStockTransferNotes(long noteIndex)
+    {
+        return getService().fetchStockTransferNotes(noteIndex);
+    }
 
-	public static
-		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-			getIndexableActionableDynamicQuery() {
 
-		return getService().getIndexableActionableDynamicQuery();
-	}
+    public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return getService().getActionableDynamicQuery();
+    }
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public static String getOSGiServiceIdentifier() {
-		return getService().getOSGiServiceIdentifier();
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException {
+    /**
+     * Returns the list of stock-transfer note for affiliates.
+     *
+     * @param affiliateName the affiliate name
+     * @return the affiliate stocks
+     * @throws SystemException the system exception
+     */
+    public static List<StockTransferNotes> getAffiliateStocks(String affiliateName) throws SystemException
+    {
+        return getService().getAffiliateStocks(affiliateName);
+    }
 
-		return getService().getPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Returns the stock transfer notes with the primary key.
-	 *
-	 * @param noteIndex the primary key of the stock transfer notes
-	 * @return the stock transfer notes
-	 * @throws PortalException if a stock transfer notes with the primary key could not be found
-	 */
-	public static StockTransferNotes getStockTransferNotes(long noteIndex)
-		throws PortalException {
+    public static com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return getService().getIndexableActionableDynamicQuery();
+    }
 
-		return getService().getStockTransferNotes(noteIndex);
-	}
 
-	/**
-	 * Returns a range of all the stock transfer noteses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.StockTransferNotesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of stock transfer noteses
-	 * @param end the upper bound of the range of stock transfer noteses (not inclusive)
-	 * @return the range of stock transfer noteses
-	 */
-	public static List<StockTransferNotes> getStockTransferNoteses(
-		int start, int end) {
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public static String getOSGiServiceIdentifier()
+    {
+        return getService().getOSGiServiceIdentifier();
+    }
 
-		return getService().getStockTransferNoteses(start, end);
-	}
 
-	/**
-	 * Returns the number of stock transfer noteses.
-	 *
-	 * @return the number of stock transfer noteses
-	 */
-	public static int getStockTransferNotesesCount() {
-		return getService().getStockTransferNotesesCount();
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().getPersistedModel(primaryKeyObj);
+    }
 
-	/**
-	 * Updates the stock transfer notes in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect StockTransferNotesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param stockTransferNotes the stock transfer notes
-	 * @return the stock transfer notes that was updated
-	 */
-	public static StockTransferNotes updateStockTransferNotes(
-		StockTransferNotes stockTransferNotes) {
 
-		return getService().updateStockTransferNotes(stockTransferNotes);
-	}
+    /**
+     * Returns the stock transfer notes with the primary key.
+     *
+     * @param noteIndex the primary key of the stock transfer notes
+     * @return the stock transfer notes
+     * @throws PortalException if a stock transfer notes with the primary key could not be
+     *             found
+     */
+    public static StockTransferNotes getStockTransferNotes(long noteIndex) throws PortalException
+    {
+        return getService().getStockTransferNotes(noteIndex);
+    }
 
-	public static StockTransferNotesLocalService getService() {
-		return _service;
-	}
 
-	private static volatile StockTransferNotesLocalService _service;
+    /**
+     * Returns a range of all the stock transfer noteses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.inventory.model.impl.StockTransferNotesModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of stock transfer noteses
+     * @param end the upper bound of the range of stock transfer noteses (not inclusive)
+     * @return the range of stock transfer noteses
+     */
+    public static List<StockTransferNotes> getStockTransferNoteses(int start, int end)
+    {
+        return getService().getStockTransferNoteses(start, end);
+    }
 
+
+    /**
+     * Returns the number of stock transfer noteses.
+     *
+     * @return the number of stock transfer noteses
+     */
+    public static int getStockTransferNotesesCount()
+    {
+        return getService().getStockTransferNotesesCount();
+    }
+
+
+    /**
+     * Updates the stock transfer notes in the database or adds it if it does not yet
+     * exist. Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect StockTransferNotesLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param stockTransferNotes the stock transfer notes
+     * @return the stock transfer notes that was updated
+     */
+    public static StockTransferNotes updateStockTransferNotes(StockTransferNotes stockTransferNotes)
+    {
+        return getService().updateStockTransferNotes(stockTransferNotes);
+    }
+
+
+    public static StockTransferNotesLocalService getService()
+    {
+        return _service;
+    }
+
+    private static volatile StockTransferNotesLocalService _service;
 }

@@ -43,6 +43,17 @@ import org.json.simple.JSONArray;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The AirtimeReversalProcessor class is responsible for handling airtime reversal
+ * requests in a telecommunications system. It extends the RequestProcessor class and is
+ * designed to process requests to reverse previously made airtime transactions. This
+ * class manages the validation, execution, and response generation for airtime reversal
+ * operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class AirtimeReversalProcessor extends RequestProcessor
 {
@@ -60,12 +71,32 @@ public class AirtimeReversalProcessor extends RequestProcessor
     private boolean isAssociateAffiliateWithPlan;
 
 
+    /**
+     * Constructor for AirtimeReversalProcessor, initializes the processor with necessary
+     * configurations. It may throw an AlepoCustomException if there is a failure in
+     * loading the required configurations.
+     * 
+     * @throws AlepoCustomException If configuration loading fails.
+     *
+     * @AIGeneratedComment.
+     */
     public AirtimeReversalProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the airtime reversal request and generates a response. This method
+     * orchestrates the steps required to reverse an airtime transaction, including
+     * validation, business logic execution, and response generation.
+     * 
+     * @param ctx The delegate context containing the airtime reversal request details.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -84,6 +115,18 @@ public class AirtimeReversalProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Validates the airtime reversal request within the given delegate context and
+     * updates the delegate response accordingly. This method checks the validity of the
+     * airtime transaction to be reversed, ensuring it meets the necessary criteria before
+     * proceeding.
+     * 
+     * @param ctx The delegate context containing the airtime reversal request details.
+     * @param delegateResponse The response object to be updated based on the validation
+     *            outcome.
+     *
+     * @AIGeneratedComment.
+     */
     private void validateAirtimeReversal(DelegateContext ctx, DelegateResponse delegateResponse)
     {
         try
@@ -96,8 +139,9 @@ public class AirtimeReversalProcessor extends RequestProcessor
             AirtimeReversals ar = AirtimeReversalsLocalServiceUtil.fetchBydispatchOrderDetailIndex(dispatchItemIndex);
             if (ar != null)
             {
-                logger.error("Airtime already reversed");
+                logger.debug("Airtime for the dispatch order detail index " + dispatchItemIndex + " is already reversed");
                 delegateResponse.setStatusKey(ctx.getOperationCode(), AdminErrorCodes.KEY_OBJECT_NOT_FOUND, "Selected airtime is already reversed");
+                return;
             }
             long dispatchOrderIndex = dipatchOrderDetails.getDispatchOrderIndex();
             DispatchOrder dispatchOrder = DispatchOrderLocalServiceUtil.getDispatchOrder(dispatchOrderIndex);
@@ -137,6 +181,19 @@ public class AirtimeReversalProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Validates whether a policy is set for the given affiliate. Returns true if a policy
+     * is set. This method is typically used to ensure that business rules and constraints
+     * are met before proceeding with a transaction or operation.
+     *
+     * @param ctx The current delegate context with operation-specific data.
+     * @param delegateResponse The response object to be updated based on the validation
+     *            outcome.
+     * @param affiliate The affiliate for whom the policy validation is to be performed.
+     * @return true if a policy is set for the affiliate, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean validatePolicySet(DelegateContext ctx, DelegateResponse delegateResponse, Affiliates affiliate)
     {
         if (affiliate.getAirtimeReversalPolicyIndex() == null || affiliate.getAirtimeReversalPolicyIndex() == 0)
@@ -149,6 +206,21 @@ public class AirtimeReversalProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Validates whether the number of reversals has exceeded the limit set by the airtime
+     * reversal policy. Returns true if the number of reversals is within the allowed
+     * limit.
+     *
+     * @param ctx The current delegate context with operation-specific data.
+     * @param delegateResponse The response object to be updated based on the validation
+     *            outcome.
+     * @param dispatchOrder The order associated with the reversal request.
+     * @param airtimeReversalPolicy The policy that defines the limits for reversals.
+     * @return true if the number of reversals is within the allowed limit, false
+     *         otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean validateReversalExceeded(DelegateContext ctx, DelegateResponse delegateResponse, DispatchOrder dispatchOrder,
             AirTimeReversalPolicy airtimeReversalPolicy)
     {
@@ -169,6 +241,21 @@ public class AirtimeReversalProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Validates whether a reversal transaction falls within the allowed time limit as per
+     * the airtime reversal policy. Returns true if the reversal is within the time limit.
+     *
+     * @param ctx The current delegate context with operation-specific data.
+     * @param delegateResponse The response object to be updated based on the validation
+     *            outcome.
+     * @param airtimeReversalPolicy The policy defining the time limit for reversals.
+     * @param affiliateId The ID of the affiliate initiating the reversal.
+     * @return true if the reversal is within the time limit, false otherwise.
+     * @throws SystemException If there is a system-related exception during the
+     *             validation process.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean validateReversalTimeLimit(DelegateContext ctx, DelegateResponse delegateResponse, AirTimeReversalPolicy airtimeReversalPolicy,
             long affiliateId) throws SystemException
     {
@@ -216,6 +303,25 @@ public class AirtimeReversalProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Validates whether an affiliate user has sufficient balance to proceed with the
+     * transaction described in the dispatch order details. Returns true if the balance is
+     * sufficient.
+     *
+     * @param ctx The current delegate context with operation-specific data.
+     * @param delegateResponse The response object to be updated based on the validation
+     *            outcome.
+     * @param affiliateUserIndex The index of the affiliate user whose balance is to be
+     *            validated.
+     * @param dispatchOrder The order containing the transaction details.
+     * @param dipatchOrderDetails Specific details of the dispatch order related to the
+     *            transaction.
+     * @return true if the affiliate user has sufficient balance, false otherwise.
+     * @throws SystemException If there is a system-related exception during the
+     *             validation process.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unchecked")
     private boolean validateSufficientBalance(DelegateContext ctx, DelegateResponse delegateResponse, long affiliateUserIndex,
             DispatchOrder dispatchOrder, DispatchOrderDetail dipatchOrderDetails) throws SystemException
@@ -258,7 +364,20 @@ public class AirtimeReversalProcessor extends RequestProcessor
     }
 
 
-    private void createAirtimeReversal(DispatchOrderDetail dipatchOrderDetails, DispatchOrder dispatchOrder, String remarks, DelegateContext ctx)
+    /**
+     * Creates an airtime reversal transaction based on the dispatch order details. This
+     * involves creating a record that negates a previously made airtime transaction, and
+     * is typically used in the event of an error or customer return.
+     *
+     * @param dispatchOrderDetails The details of the dispatch order for which the
+     *            reversal is to be made.
+     * @param dispatchOrder The dispatch order associated with the airtime transaction.
+     * @param remarks Additional remarks or reasons for the reversal.
+     * @param ctx The current delegate context with operation-specific data.
+     *
+     * @AIGeneratedComment.
+     */
+    private void createAirtimeReversal(DispatchOrderDetail dispatchOrderDetails, DispatchOrder dispatchOrder, String remarks, DelegateContext ctx)
             throws SystemException
     {
         try
@@ -273,9 +392,9 @@ public class AirtimeReversalProcessor extends RequestProcessor
             long counter = CounterLocalServiceUtil.increment(AirtimeReversals.class.getName());
             AirtimeReversals airtimereversals = AirtimeReversalsLocalServiceUtil.createAirtimeReversals(counter);
             airtimereversals.setAffiliateIndex(dispatchOrder.getAffiliateIndex());
-            airtimereversals.setDispatchOrderDetailIndex(dipatchOrderDetails.getDispatchOrderDetailIndex());
+            airtimereversals.setDispatchOrderDetailIndex(dispatchOrderDetails.getDispatchOrderDetailIndex());
             airtimereversals.setSalesOrderIndex(dispatchOrder.getSalesOrderIndex());
-            airtimereversals.setSerialNumber(dipatchOrderDetails.getSerialNumber());
+            airtimereversals.setSerialNumber(dispatchOrderDetails.getSerialNumber());
             airtimereversals.setSystemUserIndex(dispatchOrder.getSystemUserIndex());
             airtimereversals.setTransactionDate(new Date());
             airtimereversals.setComments(remarks);
@@ -290,6 +409,7 @@ public class AirtimeReversalProcessor extends RequestProcessor
             String currencySymbol = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol");
             ctx.setValue("currencySymbol", currencySymbol);
             AirtimeReversalsLocalServiceUtil.addAirtimeReversals(airtimereversals);
+            markAsReturnedAndUpdateDetail(dispatchOrderDetails);
         }
         catch (PortalException e)
         {
@@ -298,6 +418,32 @@ public class AirtimeReversalProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Marks a dispatch order detail as returned and updates the associated detail record.
+     * This may involve setting a return flag and updating inventory or status fields.
+     *
+     * @param dispatchOrderDetail The dispatch order detail to be marked as returned and
+     *            updated.
+     *
+     * @AIGeneratedComment.
+     */
+    private void markAsReturnedAndUpdateDetail(DispatchOrderDetail dispatchOrderDetail)
+    {
+        dispatchOrderDetail.setIsReturned(true);
+        DispatchOrderDetailLocalServiceUtil.updateDispatchOrderDetail(dispatchOrderDetail);
+    }
+
+
+    /**
+     * Debits or credits balance in the delegate context based on the information provided
+     * in the delegate response. This method adjusts the financial records accordingly.
+     *
+     * @param ctx The current delegate context with operation-specific data.
+     * @param delegateResponse The response object containing data to be used for the
+     *            balance adjustment.
+     *
+     * @AIGeneratedComment.
+     */
     private void debitCreditBalance(DelegateContext ctx, DelegateResponse delegateResponse)
     {
         try
@@ -333,6 +479,21 @@ public class AirtimeReversalProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Debits airtime from a subscriber's account based on the dispatch order details and
+     * updates the delegate response accordingly.
+     *
+     * @param ctx The current delegate context with operation-specific data.
+     * @param dispatchOrder The order containing the airtime debit details.
+     * @param dipatchOrderDetails Specific details of the dispatch order related to the
+     *            airtime transaction.
+     * @param allowance The amount of airtime to be debited.
+     * @return A DelegateResponse object containing the results of the debit operation.
+     * @throws SystemException If there is a system-related exception during the debit
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse debitAirtimeFromSubscriber(DelegateContext ctx, DispatchOrder dispatchOrder, DispatchOrderDetail dipatchOrderDetails,
             String allowance) throws SystemException
     {
@@ -357,6 +518,23 @@ public class AirtimeReversalProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Credits airtime to an affiliate's account based on the details provided in the
+     * dispatch order. It involves updating the affiliate's balance and possibly other
+     * related records.
+     *
+     * @param ctx The current delegate context with operation-specific data.
+     * @param dispatchOrder The order containing the airtime credit details.
+     * @param dipatchOrderDetails Specific details of the dispatch order related to the
+     *            airtime transaction.
+     * @param affiliateUserIndex The index of the affiliate user to whom the airtime will
+     *            be credited.
+     * @param allowance The amount of airtime to be credited.
+     * @throws SystemException If there is a system-related exception.
+     * @throws PortalException If there is a portal-related exception.
+     *
+     * @AIGeneratedComment.
+     */
     private void creditAirtimeToAffiliate(DelegateContext ctx, DispatchOrder dispatchOrder, DispatchOrderDetail dipatchOrderDetails,
             long affiliateUserIndex, String allowance) throws SystemException, PortalException
     {
@@ -399,6 +577,16 @@ public class AirtimeReversalProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Sets the context for the PostPaymentCashRegisterProcessor by updating the
+     * DelegateContext with the necessary information extracted from the DelegateResponse.
+     *
+     * @param ctx The DelegateContext to be updated with information for processing.
+     * @param delegateResponse The response object containing data to be used in the
+     *            context.
+     *
+     * @AIGeneratedComment.
+     */
     private void setContextForPostPaymentCashRegisterProcessor(DelegateContext ctx, DelegateResponse delegateResponse)
     {
         try

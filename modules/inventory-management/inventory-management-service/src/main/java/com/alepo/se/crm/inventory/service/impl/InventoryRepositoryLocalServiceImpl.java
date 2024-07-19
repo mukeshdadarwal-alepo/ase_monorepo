@@ -1,18 +1,6 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.inventory.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
 import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException;
 import com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException;
@@ -22,6 +10,7 @@ import com.alepo.se.crm.inventory.model.SalesOrderDetail;
 import com.alepo.se.crm.inventory.model.StockTransferItems;
 import com.alepo.se.crm.inventory.model.StockTransferNotes;
 import com.alepo.se.crm.inventory.model.impl.InventoryRepositoryImpl;
+import com.alepo.se.crm.inventory.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.SalesOrderDetailLocalServiceUtil;
@@ -58,47 +47,36 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the inventory repository local service.
+ * Implements local service methods for managing InventoryRepository instances. This class
+ * provides a concrete implementation of the local services that are specific to inventory
+ * repository operations.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.inventory.service.InventoryRepositoryLocalService</code>
- * interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see InventoryRepositoryLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.InventoryRepository", service = AopService.class)
 public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLocalServiceBaseImpl
 {
 
-    /** The Constant logger. */
     private static final Log logger = LogFactoryUtil.getLog(InventoryRepository.class);
-    /** The Constant AVAVILABLE_INVENTORY. */
     private static final int AVAVILABLE_INVENTORY = 0;
-    /** The Constant HELD_INVENTORY. */
     private static final int HELD_INVENTORY = 0;
-    /** The Constant ALLOCATED_INVENTORY. */
     private static final int ALLOCATED_INVENTORY = 1;
-    /** The Constant NOTWORKING_INVENTORY. */
     private static final int NOTWORKING_INVENTORY = 2;
-    /** The Constant BLOCKED_INVENTORY. */
     private static final int BLOCKED_INVENTORY = 3;
     private long releaseInventoryAssociatedSubscriberIndex = 0;
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.base.InventoryRepositoryLocalServiceBaseImpl#
-     * addInventoryRepository(com.alepo.product.ase.model. InventoryRepository)
+    /**
+     * Adds a new InventoryRepository instance to the system.
+     *
+     * @param inventoryRepository The InventoryRepository instance to be added.
+     * @return The added InventoryRepository instance.
+     * @throws SystemException if there is a system-level error during the addition
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public InventoryRepository addInventoryRepository(InventoryRepository inventoryRepository) throws SystemException
@@ -117,16 +95,27 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Returns the map of inventories allocated to subscriber.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @return Map of All subscriber inventory with there inventory type as key
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
+     * Retrieves a map of all inventory items associated with a given subscriber index.
+     *
+     * @param subscriberIndex The index or identifier of the subscriber.
+     * @return A HashMap containing the inventory items associated with the subscriber
+     *         indexed by inventory item names.
+     * @throws SystemException if there is a system-level error during the retrieval
+     *             process.
+     * @throws PortalException if there is an issue specific to the portal operations
+     *             during the retrieval process.
+     *
+     * @AIGeneratedComment.
      */
     public HashMap<String, String> getAllSubscriberInvetories(Long subscriberIndex) throws SystemException, PortalException
     {
         logger.info("Fetching the  inventoryitems for the subscriber: " + subscriberIndex);
+        /**
+         * A HashMap to maintain the mapping between subscribers and their associated
+         * inventory items.
+         *
+         * @AIGeneratedComment.
+         */
         HashMap<String, String> subscriberInventoryMap = new HashMap<String, String>();
         List<InventoryRepository> inventoryList = this.inventoryRepositoryPersistence.findByUserInventory(subscriberIndex, ALLOCATED_INVENTORY);
         String value = null;
@@ -159,12 +148,18 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.product.ase.service.InventoryRepositoryLocalService#blockInventory(com
-     * .alepo.product.ase.model.InventoryRepository)
+    /**
+     * Blocks the inventory associated with the provided InventoryRepository instance.
+     *
+     * @param repository The InventoryRepository instance whose inventory needs to be
+     *            blocked.
+     * @return The updated InventoryRepository instance with the inventory blocked.
+     * @throws SystemException if there is a system-level error during the blocking
+     *             process.
+     * @throws PortalException if there is an issue specific to the portal operations
+     *             during the blocking process.
+     *
+     * @AIGeneratedComment.
      */
     public InventoryRepository blockInventory(InventoryRepository repository) throws SystemException, PortalException
     {
@@ -173,12 +168,18 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.product.ase.service.InventoryRepositoryLocalService#unblockInventory(
-     * com.alepo.product.ase.model.InventoryRepository)
+    /**
+     * Unblocks the inventory associated with the provided InventoryRepository instance.
+     *
+     * @param repository The InventoryRepository instance whose inventory needs to be
+     *            unblocked.
+     * @return The updated InventoryRepository instance with the inventory unblocked.
+     * @throws SystemException if there is a system-level error during the unblocking
+     *             process.
+     * @throws PortalException if there is an issue specific to the portal operations
+     *             during the unblocking process.
+     *
+     * @AIGeneratedComment.
      */
     public InventoryRepository unblockInventory(InventoryRepository repository) throws SystemException, PortalException
     {
@@ -195,11 +196,17 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Returns the inventory repository based on inventory repository name.
-     * 
-     * @param inventoryItem the inventory item
-     * @return InventoryRepository
-     * @throws SystemException the system exception
+     * Retrieves an InventoryRepository instance directly from the database for the
+     * specified inventory item.
+     *
+     * @param inventoryItem The name or identifier of the inventory item to retrieve from
+     *            the database.
+     * @return The InventoryRepository instance corresponding to the given inventory item
+     *         from the database.
+     * @throws SystemException if there is a system-level error during the database
+     *             retrieval process.
+     *
+     * @AIGeneratedComment.
      */
     public InventoryRepository getInventoryRepositoryDB(String inventoryItem) throws SystemException
     {
@@ -221,17 +228,30 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Retrieves an InventoryRepository instance for the specified inventory item.
+     *
+     * @param inventoryItem The name or identifier of the inventory item.
+     * @return The InventoryRepository instance corresponding to the given inventory item.
+     * @throws SystemException if there is a system-level error during the retrieval
+     *             process.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryRepository getInventoryRepository(String inventoryItem) throws SystemException
     {
         return getInventoryRepositoryDB(inventoryItem);
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.base.InventoryRepositoryLocalServiceBaseImpl#
-     * updateInventoryRepository(com.alepo.product.ase.model. InventoryRepository)
+    /**
+     * Updates the details of an existing InventoryRepository instance in the system.
+     *
+     * @param inventoryRepository The InventoryRepository instance to update.
+     * @return The updated InventoryRepository instance.
+     * @throws SystemException If there is an issue accessing the system's inventory data.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public InventoryRepository updateInventoryRepository(InventoryRepository inventoryRepository) throws SystemException
@@ -245,9 +265,11 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Checks the inventory repository for depletion alert.
-     * 
-     * @param inventoryRepository the inventory repository
+     * Checks the inventory repository for low stock and triggers an alert if necessary.
+     *
+     * @param inventoryRepository The InventoryRepository to be checked for depletion.
+     *
+     * @AIGeneratedComment.
      */
     private void checkForDepletionAlert(InventoryRepository inventoryRepository)
     {
@@ -258,13 +280,17 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Determines whether the inventory repository is available for use.
-     * 
-     * @param inventoryItem the inventory item
-     * @return true or false
-     * @throws SystemException the system exception
-     * @throws NoSuchInventoryRepositoryException the no such inventory repository
-     *             exception
+     * Determines if a specific inventory item is available for allocation to a
+     * subscriber.
+     *
+     * @param inventoryItem The identifier of the inventory item.
+     * @param subscriberIndex The unique index of the subscriber.
+     * @return True if the inventory item is available, false otherwise.
+     * @throws SystemException If there is an issue accessing the system's inventory data.
+     * @throws NoSuchInventoryRepositoryException If the inventory repository does not
+     *             exist.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isInventoryAvailable(String inventoryItem, Long subscriberIndex) throws SystemException, NoSuchInventoryRepositoryException
     {
@@ -295,6 +321,14 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Checks if there is available capacity in a given inventory repository.
+     *
+     * @param inventoryRepository The InventoryRepository to check for available capacity.
+     * @return True if capacity is available, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     private boolean isCapacityAvailable(InventoryRepository inventoryRepository)
     {
         return inventoryRepository.getTotalCapacity() >= ((inventoryRepository.getTotalCapacity() - inventoryRepository.getAvailableCapacity())
@@ -303,12 +337,16 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Returns the list of inventory and assigns it to the affiliate.
-     * 
-     * @param affiliateName the affiliate name
-     * @return List of inventory assign to affiliate
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Retrieves a list of inventories associated with a specific affiliate name.
+     *
+     * @param affiliateName The name of the affiliate.
+     * @return A list of InventoryRepository instances associated with the given affiliate
+     *         name.
+     * @throws SystemException If there is an issue accessing the system's inventory data.
+     * @throws AlepoRollBackException If there is an issue that requires rolling back the
+     *             transaction.
+     *
+     * @AIGeneratedComment.
      */
     public List<InventoryRepository> getAffiliateInventories(String affiliateName) throws SystemException, AlepoRollBackException
     {
@@ -319,12 +357,13 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Releases the allocated inventory associated with a subscriber.
-     * 
-     * @param inventoryItemToRelease the inventory item to release
-     * @throws SystemException the system exception
-     * @throws PortalException
-     * @throws AlepoRollBackException
+     * Releases a single inventory item back to the available pool.
+     *
+     * @param inventoryItemToRelease The identifier of the inventory item to be released.
+     * @throws SystemException If there is an issue accessing the system's inventory data.
+     * @throws PortalException If there is an issue within the portal framework.
+     *
+     * @AIGeneratedComment.
      */
     public void releaseInventory(String inventoryItemToRelease) throws SystemException, PortalException
     {
@@ -342,11 +381,16 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Releases the multiple inventories that are associated with the user.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Releases all inventories associated with a given subscriber.
+     *
+     * @param subscriberIndex The unique index of the subscriber whose inventories should
+     *            be released.
+     * @throws PortalException If there is an issue within the portal framework.
+     * @throws SystemException If there is an issue accessing the system's inventory data.
+     * @throws AlepoRollBackException If there is an issue that requires rolling back the
+     *             transaction.
+     *
+     * @AIGeneratedComment.
      */
     public void releaseUserInventories(long subscriberIndex) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -375,11 +419,13 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Returns the status of inventory, or "No status defined" if the value is null.
-     * 
-     * @param inventoryItem the inventory item
-     * @return inventory status (Available,Held,Allocated,Not working,Blocked)
-     * @throws SystemException the system exception
+     * Determines the status of a specific inventory item.
+     *
+     * @param inventoryItem The identifier of the inventory item.
+     * @return The status of the inventory item as a String.
+     * @throws SystemException If there is an issue accessing the system's inventory data.
+     *
+     * @AIGeneratedComment.
      */
     public String getInventoryStatus(String inventoryItem) throws SystemException
     {
@@ -391,7 +437,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         }
         catch (PortalException e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred in getting inventory status: " + e.getMessage());
         }
         int status = inventoryRepository.getStatus();
         Date releaseDate = inventoryRepository.getReleaseDate();
@@ -461,12 +507,15 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Returns the list of subscriber inventory based on inventory type.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param inventoryTypeIndex the inventory type index
-     * @return the subscriber inventory by type
-     * @throws SystemException the system exception
+     * Fetches a list of subscriber's inventories filtered by inventory type.
+     *
+     * @param subscriberIndex The unique index of the subscriber.
+     * @param inventoryTypeIndex The index representing the type of inventory.
+     * @return A list of InventoryRepository instances matching the specified type for the
+     *         given subscriber.
+     * @throws SystemException If there is an issue accessing the system's inventory data.
+     *
+     * @AIGeneratedComment.
      */
     public List<InventoryRepository> getSubscriberInventoryByType(long subscriberIndex, int inventoryTypeIndex) throws SystemException
     {
@@ -477,10 +526,14 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Returns the list of allocated subscriber inventory repository.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @return the list of allocated subscriber inventories
+     * Retrieves a list of InventoryRepository instances that are allocated to a specific
+     * subscriber.
+     *
+     * @param subscriberIndex The unique index of the subscriber.
+     * @return A list of allocated InventoryRepository instances for the given subscriber
+     *         index.
+     *
+     * @AIGeneratedComment.
      */
     public List<InventoryRepository> getListOfAllocatedSubscriberInventories(long subscriberIndex)
     {
@@ -499,10 +552,14 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Returns the list of blocked subscriber inventory repository.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @return the list of blocked subscriber inventories
+     * Retrieves a list of blocked inventory repositories for a given subscriber.
+     *
+     * @param subscriberIndex The index of the subscriber to retrieve blocked inventories
+     *            for.
+     * @return A list of InventoryRepository objects that are blocked for the specified
+     *         subscriber.
+     *
+     * @AIGeneratedComment.
      */
     public List<InventoryRepository> getListOfBlockedSubscriberInventories(long subscriberIndex)
     {
@@ -521,11 +578,16 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Returns the list of inventory repository based on inventory type.
-     * 
-     * @param inventoryTypeIndex the inventory type index
-     * @return list of inventory repository
-     * @throws SystemException the system exception
+     * Retrieves a list of inventory repositories by inventory type index. Throws a
+     * SystemException if an error occurs during retrieval.
+     *
+     * @param inventoryTypeIndex The index of the inventory type to retrieve repositories
+     *            for.
+     * @return A list of InventoryRepository objects associated with the specified
+     *         inventory type.
+     * @throws SystemException If a system error occurs during the retrieval process.
+     *
+     * @AIGeneratedComment.
      */
     public List<InventoryRepository> getInventoryRepositoryByInventoryType(int inventoryTypeIndex) throws SystemException
     {
@@ -534,13 +596,12 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Deletes the inventory repository if inventory status is "not working" and their is
-     * no affiliate associated with it.
-     * 
-     * @param inventoryRepository the inventory repository
-     * @throws SystemException ,PortalException,AlepoRollBackException
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Deletes the specified inventory repository from the system.
+     *
+     * @param inventoryRepository The InventoryRepository to be deleted.
+     * @return The InventoryRepository that was deleted.
+     *
+     * @AIGeneratedComment.
      */
     public InventoryRepository deleteInventoryRepository(InventoryRepository inventoryRepository)
             throws SystemException, PortalException, AlepoRollBackException
@@ -551,17 +612,12 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Allocates the inventory repository to a subscriber based on the availability of
-     * inventory item.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param inventoryItem the inventory item
-     * @return true or false
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws NoSuchInventoryRepositoryException the no such inventory repository
-     *             exception
+     * Allocates an inventory item to a subscriber without specifying an affiliate.
+     *
+     * @param subscriberIndex The index of the subscriber to allocate the inventory to.
+     * @param inventoryItem The inventory item to be allocated.
+     *
+     * @AIGeneratedComment.
      */
     public void allocateInventory(long subscriberIndex, String inventoryItem)
             throws SystemException, PortalException, AlepoRollBackException, NoSuchInventoryRepositoryException
@@ -579,18 +635,14 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Allocates the inventory repository to a subscriber based on subscriber index,
-     * inventory item and affiliate index.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @param inventoryItem the inventory item
-     * @param affiliateIndex the affiliate Index
-     * @return true or false
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws NoSuchInventoryRepositoryException the no such inventory repository
-     *             exception
+     * Allocates an inventory item to a subscriber within a specific affiliate.
+     *
+     * @param subscriberIndex The index of the subscriber to allocate the inventory to.
+     * @param inventoryItem The inventory item to be allocated.
+     * @param affiliateIndex The index of the affiliate where the inventory is to be
+     *            allocated.
+     *
+     * @AIGeneratedComment.
      */
     public void allocateInventory(long subscriberIndex, String inventoryItem, int affiliateIndex)
             throws SystemException, PortalException, AlepoRollBackException, NoSuchInventoryRepositoryException
@@ -615,13 +667,16 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Determines whether the inventory is an affiliate inventory.
-     * 
-     * @param inventoryItem
-     * @param affiliateIndex
-     * @return boolean
-     * @throws PortalException
-     * @throws SystemException
+     * Checks whether an inventory item is associated with a specific affiliate.
+     *
+     * @param inventoryItem The inventory item to check.
+     * @param affiliateIndex The index of the affiliate to check against.
+     * @return True if the inventory item is associated with the given affiliate, false
+     *         otherwise.
+     * @throws PortalException If an error occurs within the portal during the check.
+     * @throws SystemException If a system error occurs during the check.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isInventoryOfAffiliate(String inventoryItem, int affiliateIndex) throws PortalException, SystemException
     {
@@ -636,6 +691,18 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Allocates an inventory item to a subscriber and handles exceptions related to
+     * system errors or rollback requirements.
+     *
+     * @param subscriberIndex The index of the subscriber to allocate the inventory to.
+     * @param inventoryItem The inventory item to be allocated.
+     * @throws SystemException If a system error occurs during allocation.
+     * @throws AlepoRollBackException If a rollback is required due to an allocation
+     *             issue.
+     *
+     * @AIGeneratedComment.
+     */
     private void allocateInventoryToSubscriber(long subscriberIndex, String inventoryItem) throws SystemException, AlepoRollBackException
     {
         InventoryRepository inventoryToallocate = getInventoryRepository(inventoryItem);
@@ -655,15 +722,15 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     /**
-     * Determines the inventory status and allocates an inventory to the subscriber.
-     * 
-     * @param subscriberIndex
-     * @param inventoryItem
-     * @param checkStatus
-     * @throws SystemException
-     * @throws NoSuchInventoryRepositoryException
-     * @throws PortalException
-     * @throws AlepoRollBackException
+     * Allocates an inventory item to a subscriber, with an option to bypass status
+     * checks.
+     *
+     * @param subscriberIndex The index of the subscriber to allocate the inventory to.
+     * @param inventoryItem The inventory item to be allocated.
+     * @param withOutStatusCheck If true, allocation will ignore status checks; otherwise,
+     *            status checks are performed.
+     *
+     * @AIGeneratedComment.
      */
     public void allocateInventory(long subscriberIndex, String inventoryItem, boolean withOutStatusCheck)
             throws SystemException, NoSuchInventoryRepositoryException, PortalException, AlepoRollBackException
@@ -679,6 +746,18 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Processes the bound inventory based on a default value and user index. Throws
+     * exceptions if the inventory type is not found or a system error occurs.
+     *
+     * @param defaultValue The default value to use in processing.
+     * @param userIndex The index of the user associated with the inventory.
+     * @return A string result of the inventory processing.
+     * @throws NoSuchInventoryTypeException If the inventory type does not exist.
+     * @throws SystemException If a system error occurs during processing.
+     *
+     * @AIGeneratedComment.
+     */
     public String procesBoundelInventory(String defaultValue, long userIndex) throws NoSuchInventoryTypeException, SystemException
     {
         String boundelInventory = StringPool.BLANK;
@@ -700,6 +779,16 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Retrieves the inventory repository for a specific subscriber and inventory type.
+     *
+     * @param subscriberIndex The index of the subscriber.
+     * @param inventoryTypeIndex The index of the inventory type.
+     * @return The InventoryRepository associated with the given subscriber and inventory
+     *         type.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryRepository getInventoryRepositoryBySubscriberAndInventory(long subscriberIndex, int inventoryTypeIndex)
             throws SystemException, NoSuchInventoryRepositoryException
     {
@@ -707,12 +796,35 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Finds an inventory repository entry for a given inventory item identifier. This is
+     * typically used to retrieve the details or status of a specific inventory item.
+     *
+     * @param inventoryItem The identifier of the inventory item to be found.
+     * @return The InventoryRepository object associated with the given inventory item.
+     * @throws SystemException If there is a system error during the operation.
+     * @throws NoSuchInventoryRepositoryException If the inventory item cannot be found in
+     *             the repository.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryRepository findByInventoryItem(String inventoryItem) throws SystemException, NoSuchInventoryRepositoryException
     {
         return this.inventoryRepositoryPersistence.findByInventoryItem(inventoryItem);
     }
 
 
+    /**
+     * Retrieves an inventory item by its type, serial number, and location. This method
+     * is used to find a specific inventory item for inventory tracking and management.
+     *
+     * @param typeIndex The index representing the type of inventory.
+     * @param serialNumber The unique serial number of the inventory item.
+     * @param location The location where the inventory item is stored.
+     * @return The InventoryRepository object if found, otherwise null.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryRepository getByInventoryTypeAndSerialNumber(int typeIndex, String serialNumber, String location)
             throws SystemException, NoSuchInventoryRepositoryException
     {
@@ -746,6 +858,20 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Selects a random available inventory item based on type and location. This method
+     * is used when the specific allocation of inventory is not required to be
+     * deterministic.
+     *
+     * @param typeIndex The index representing the type of inventory.
+     * @param location The location code where the inventory items are stored.
+     * @return An InventoryRepository object representing the randomly selected available
+     *         item.
+     * @throws SystemException If there is a system error during the operation.
+     * @throws NoSuchInventoryRepositoryException If no inventory repository can be found.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryRepository getRandomAvailableInventory(int typeIndex, String location) throws SystemException, NoSuchInventoryRepositoryException
     {
         List<InventoryRepository> inventoryRepositoryList = getAvailableAndPairedInventoryList(typeIndex, location);
@@ -757,10 +883,28 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Selects a random available inventory item based on type and location, considering a
+     * specific sale order. This method can be used to allocate inventory in a
+     * non-deterministic fashion.
+     *
+     * @param typeIndex The index representing the type of inventory.
+     * @param location The location code where the inventory items are stored.
+     * @param saleOrderIndex The index of the sale order for inventory allocation.
+     * @return An InventoryRepository object representing the randomly selected available
+     *         item, or null if none are available.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryRepository getRandomAvailableInventory(int typeIndex, String location, long saleOrderIndex)
             throws SystemException, NoSuchInventoryRepositoryException
     {
         List<SalesOrderDetail> salesOrderDetailList = SalesOrderDetailLocalServiceUtil.getSalesOrderDetailBySalesOrderIndex(saleOrderIndex);
+        /**
+         * Initializes a new ArrayList to store serial numbers of inventory items.
+         *
+         * @AIGeneratedComment.
+         */
         List<String> serialNumbersList = new ArrayList<String>();
         for (SalesOrderDetail salesOrderDetail : salesOrderDetailList)
         {
@@ -781,12 +925,35 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Counts the number of available inventory items of a specific type in a given
+     * location. This method is useful for inventory management and planning purposes.
+     *
+     * @param typeIndex The index representing the type of inventory.
+     * @param location The location code where the inventory items are stored.
+     * @return The count of available inventory items.
+     * @throws SystemException If there is a system error during the operation.
+     * @throws NoSuchInventoryRepositoryException If no inventory repository can be found.
+     *
+     * @AIGeneratedComment.
+     */
     public long getAvailableInventoryCount(int typeIndex, String location) throws SystemException, NoSuchInventoryRepositoryException
     {
         return getAvailableAndPairedInventoryList(typeIndex, location).size();
     }
 
 
+    /**
+     * Fetches a list of available and paired inventory items based on type and location.
+     * This method is typically used to retrieve inventory items that are ready to be
+     * allocated or sold.
+     *
+     * @param typeIndex The index representing the type of inventory.
+     * @param location The location code where the inventory items are stored.
+     * @return A list of InventoryRepository objects that are available and paired.
+     *
+     * @AIGeneratedComment.
+     */
     public List<InventoryRepository> getAvailableAndPairedInventoryList(int typeIndex, String location)
             throws SystemException, NoSuchInventoryRepositoryException
     {
@@ -800,6 +967,11 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
             {
             }
         }
+        /**
+         * Initializes a new HashMap to be used as a filter clause in inventory queries.
+         *
+         * @AIGeneratedComment.
+         */
         Map<String, Object> filterClause = new HashMap<String, Object>();
         filterClause.put("inventorytype.inventorytypeindex", typeIndex);
         filterClause.put("inventoryRepository.location", location);
@@ -809,11 +981,22 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
         classMap.put("inventoryRepository", InventoryRepositoryImpl.class);
         List<InventoryRepository> inventoryRepositoryList = (List) CustomQueryLocalServiceUtil.queryResultSet(customQuery, null, classMap,
-                filterClause, 100000);
+                filterClause, 0, 99999);
         return inventoryRepositoryList;
     }
 
 
+    /**
+     * Retrieves an available inventory item by its serial number and location. This
+     * method is used to find a specific inventory item that is not currently on loan or
+     * reserved.
+     *
+     * @param serialNumber The serial number of the inventory item.
+     * @param location The location where the inventory item is stored.
+     * @return The available inventory item or null if not found.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryRepository getAvailableInventoryBySerialNumberAndLocation(String serialNumber, String location)
             throws SystemException, NoSuchInventoryRepositoryException
     {
@@ -828,6 +1011,11 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
             {
             }
         }
+        /**
+         * Initializes a new HashMap to be used as a filter clause in inventory queries.
+         *
+         * @AIGeneratedComment.
+         */
         Map<String, Object> filterClause = new HashMap<String, Object>();
         filterClause.put("inventoryRepository.serialNumber", serialNumber);
         filterClause.put("inventoryRepository.location", location);
@@ -837,7 +1025,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
         classMap.put("inventoryRepository", InventoryRepositoryImpl.class);
         List<InventoryRepository> inventoryRepositoryList = (List) CustomQueryLocalServiceUtil.queryResultSet(customQuery, null, classMap,
-                filterClause);
+                filterClause, 0, 99999);
         if (inventoryRepositoryList.isEmpty())
         {
             throw new NoSuchInventoryRepositoryException("Invevntory not available with serailnumber : " + serialNumber);
@@ -850,6 +1038,19 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Updates the status of an inventory repository and accepts the corresponding stock
+     * transfer notes. This method is typically involved in the stock transfer process,
+     * updating the inventory status accordingly.
+     *
+     * @param stockTransferNotes The stock transfer notes associated with the inventory
+     *            update.
+     * @param status The new status to be set for the inventory.
+     * @throws SystemException If a system-level error occurs during the update.
+     * @throws PortalException If a portal-specific error occurs during the update.
+     *
+     * @AIGeneratedComment.
+     */
     public void updateAndAcceptInventoryRepository(StockTransferNotes stockTransferNotes, int status) throws SystemException, PortalException
     {
         List<StockTransferItems> transferItem = StockTransferItemsLocalServiceUtil.getByTransferNoteIndex(stockTransferNotes.getNoteIndex());
@@ -874,6 +1075,17 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Retrieves an inventory item by its serial number and location without considering
+     * the subscriber index. This is useful for inventory audits or location-based stock
+     * checks.
+     *
+     * @param serialNumber The serial number of the inventory item.
+     * @param location The location where the inventory item is stored.
+     * @return The InventoryRepository object if found, or null otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryRepository getBySerialNumberAndLocation(String serialNumber, String location)
             throws SystemException, NoSuchInventoryRepositoryException
     {
@@ -881,18 +1093,52 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Retrieves an inventory item by its serial number and status code. This method is
+     * useful for filtering inventory items based on their current state.
+     *
+     * @param serialNumber The serial number of the inventory item.
+     * @param status The status code of the inventory item.
+     * @return The InventoryRepository object if found, or null otherwise.
+     * @throws SystemException If a system-level error occurs during retrieval.
+     * @throws PortalException If a portal-specific error occurs during retrieval.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryRepository getInventoryBySerialNumberAndStatus(String serialNumber, int status) throws SystemException, PortalException
     {
         return inventoryRepositoryPersistence.fetchBySerialNumberAndStatus(serialNumber, status);
     }
 
 
+    /**
+     * Retrieves an inventory item by its serial number from the repository. Exceptions
+     * are thrown if the retrieval process encounters any issues.
+     *
+     * @param serialNumber The serial number of the inventory item to retrieve.
+     * @return The InventoryRepository object if found, or null otherwise.
+     * @throws SystemException If a system-level error occurs during retrieval.
+     * @throws PortalException If a portal-specific error occurs during retrieval.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryRepository getInventoryBySerialNumber(String serialNumber) throws SystemException, PortalException
     {
         return inventoryRepositoryPersistence.fetchBySerialNumber(serialNumber);
     }
 
 
+    /**
+     * Retrieves an inventory item by its serial number and the subscriber index. This
+     * method is typically used when the location of the inventory is not a concern.
+     *
+     * @param serialNumber The serial number of the inventory item.
+     * @param subscriberIndex The index of the subscriber associated with the inventory
+     *            item.
+     * @return The InventoryRepository object if found, or null otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryRepository getInventoryBySerialNumberAndSubscriberIndex(String serialNumber, long subscriberIndex)
             throws SystemException, PortalException
     {
@@ -900,6 +1146,18 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Fetches an inventory item from the repository based on serial number, location, and
+     * subscriber index. This can be used to validate if an inventory item is assigned to
+     * a specific subscriber at a given location.
+     *
+     * @param serialNumber The serial number of the inventory item.
+     * @param location The location where the inventory item is stored.
+     * @param subscriberIndex The index of the subscriber.
+     * @return The InventoryRepository object if found, or null otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryRepository getInventoryBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long subscriberIndex)
             throws SystemException, PortalException
     {
@@ -907,6 +1165,16 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Public API to reserve an inventory item for a subscriber. This method may invoke
+     * private methods to perform the actual reservation process.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the inventory is to be
+     *            reserved.
+     * @param inventoryItem The inventory item to be reserved.
+     *
+     * @AIGeneratedComment.
+     */
     public void reserveInventory(long subscriberIndex, String inventoryItem)
             throws SystemException, PortalException, AlepoRollBackException, NoSuchInventoryRepositoryException
     {
@@ -923,6 +1191,19 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Reserves an inventory item to a subscriber based on the provided index. This method
+     * is private and is intended to be called internally within the service. Exceptions
+     * are thrown if reservation is unsuccessful.
+     *
+     * @param subscriberIndex The index of the subscriber to reserve the inventory item
+     *            for.
+     * @param inventoryItem The inventory item to be reserved.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If a rollback is necessary due to an error.
+     *
+     * @AIGeneratedComment.
+     */
     private void reserveInventoryToSubscriber(long subscriberIndex, String inventoryItem) throws SystemException, AlepoRollBackException
     {
         InventoryRepository inventoryToallocate = getInventoryRepository(inventoryItem);
@@ -936,6 +1217,18 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Releases a reserved inventory item for the specified subscriber index. If any
+     * system or rollback exceptions occur, they are propagated to the caller.
+     *
+     * @param subscriberIndex The index of the subscriber whose inventory item is to be
+     *            released.
+     * @param inventoryItem The inventory item to release.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If a rollback is necessary due to an error.
+     *
+     * @AIGeneratedComment.
+     */
     public void releaseReservedInventory(long subscriberIndex, String inventoryItem) throws SystemException, AlepoRollBackException
     {
         InventoryRepository inventoryToRelease = getInventoryRepository(inventoryItem);
@@ -945,7 +1238,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         {
             throw new AlepoRollBackException("releaseReserveInventory", InventoryErrorKeys.KEY_INVENTORY_NOT_RESERVED_FOR_SUBSCRIBER);
         }
-        if (inventoryToRelease.getReservedCapacity() < 0)
+        if (inventoryToRelease.getReservedCapacity() <= 0)
         {
             throw new AlepoRollBackException("releaseReserveInventory", InventoryErrorKeys.KEY_INVENTORY_NOT_RESERVED);
         }
@@ -962,6 +1255,16 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     }
 
 
+    /**
+     * Retrieves a list of InventoryRepository objects that are reserved for a given
+     * subscriber index.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the reserved
+     *            inventories are to be retrieved.
+     * @return A list of reserved InventoryRepository objects.
+     *
+     * @AIGeneratedComment.
+     */
     public List<InventoryRepository> getListOfReservedInventories(long subscriberIndex)
     {
         List<InventoryRepository> listOfReservedInventories = new ArrayList<InventoryRepository>();

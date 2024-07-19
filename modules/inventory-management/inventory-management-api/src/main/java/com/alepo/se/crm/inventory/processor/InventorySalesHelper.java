@@ -10,9 +10,31 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
+/**
+ * The InventorySalesHelper class provides utility methods for calculating taxes and
+ * discounts on inventory items. This class includes methods for determining tax rates,
+ * discount rates, and calculating totals with or without taxes and discounts applied. It
+ * is designed to assist with financial operations related to inventory sales
+ * transactions.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class InventorySalesHelper
 {
 
+    /**
+     * Calculates the total discount amount for a sales order detail and total amount.
+     * This method takes into account various discount parameters within the sales order
+     * detail to compute the total discount.
+     *
+     * @param salesOrderDetail The sales order detail containing discount information.
+     * @param totalAmount The total amount of the order before discount.
+     * @return The total discount amount.
+     *
+     * @AIGeneratedComment.
+     */
     public static double calculateDiscountTotal(SalesOrderDetail salesOrderDetail, double totalAmount)
     {
         double discountTotal = 0;
@@ -25,6 +47,18 @@ public class InventorySalesHelper
     }
 
 
+    /**
+     * Calculates the discount percentage for a given inventory type index and cost. This
+     * method looks up the applicable discount rate and applies it to the cost to
+     * determine the percentage discount.
+     *
+     * @param inventoryTypeIndex The index of the inventory type for which the discount
+     *            percentage is to be calculated.
+     * @param cost The cost of the item before discount.
+     * @return The discount percentage for the given inventory type index and cost.
+     *
+     * @AIGeneratedComment.
+     */
     public static double getDiscountPercent(Long inventoryTypeIndex, Double cost)
     {
         DiscountPolicies discountPolicy = InventoryTypeConfigLocalServiceUtil.getDiscountPolicyByInventoryTypeIndex(inventoryTypeIndex);
@@ -36,6 +70,18 @@ public class InventorySalesHelper
     }
 
 
+    /**
+     * Retrieves the flat discount amount for a given inventory type index and cost. This
+     * method looks up a predefined discount value based on the inventory type index and
+     * applies it to the cost.
+     *
+     * @param inventoryTypeIndex The index of the inventory type for which the discount is
+     *            to be retrieved.
+     * @param cost The cost of the item before discount.
+     * @return The flat discount amount to be applied.
+     *
+     * @AIGeneratedComment.
+     */
     public static double getFlatDiscount(Long inventoryTypeIndex, Double cost)
     {
         DiscountPolicies discountPolicy = InventoryTypeConfigLocalServiceUtil.getDiscountPolicyByInventoryTypeIndex(inventoryTypeIndex);
@@ -48,6 +94,21 @@ public class InventorySalesHelper
     }
 
 
+    /**
+     * Calculates the total amount excluding tax, based on the tax percentage, cost per
+     * item, quantity, and inventory type index. This method is typically used to
+     * determine the pre-tax total when the tax is not included in the displayed cost of
+     * items.
+     *
+     * @param taxPercent The tax rate to be applied, as a percentage.
+     * @param cost The cost per individual item.
+     * @param quantity The number of items being purchased.
+     * @param inventoryTypeIndex The index of the inventory type, which may affect the tax
+     *            calculation.
+     * @return The total amount excluding tax.
+     *
+     * @AIGeneratedComment.
+     */
     public static double calculateTaxExcusiveTotal(double taxPercent, Double cost, Long quantity, Long inventoryTypeIndex)
             throws PortalException, SystemException
     {
@@ -60,6 +121,17 @@ public class InventorySalesHelper
     }
 
 
+    /**
+     * Calculates the total tax amount based on the tax percentage and the total amount of
+     * an item or service. This method multiplies the tax percentage by the total amount
+     * to find the total tax charge.
+     *
+     * @param taxPercent The tax rate to be applied, as a percentage.
+     * @param totalAmount The total amount on which the tax is to be calculated.
+     * @return The calculated total tax amount.
+     *
+     * @AIGeneratedComment.
+     */
     public static double calculateTaxTotal(double taxPercent, double totalAmount)
     {
         double taxTotal = ((totalAmount * taxPercent) / 100);
@@ -67,9 +139,20 @@ public class InventorySalesHelper
     }
 
 
-    /*
-     * It calculates tax percentage that is applied on the products at the time of sale
-     * according to the state of the affiliate
+    /**
+     * Determines whether the tax for a given inventory type index is inclusive or
+     * exclusive. The method checks a configuration or database to ascertain the tax
+     * inclusivity status based on the inventory type index.
+     *
+     * @param inventoryTypeIndex The index of the inventory type to check for tax
+     *            inclusivity.
+     * @return true if the tax is inclusive, false otherwise.
+     * @throws PortalException If there is a failure in the portal framework during the
+     *             check.
+     * @throws SystemException If there is a system-level error during the inclusivity
+     *             status retrieval.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean isInclusive(Long inventoryTypeIndex) throws PortalException, SystemException
     {
@@ -110,9 +193,20 @@ public class InventorySalesHelper
     }
 
 
-    /*
-     * It calculates tax percentage that is applied on the products at the time of sale
-     * according to the state of the affiliate
+    /**
+     * Calculates the tax percentage for a given inventory type index. This method
+     * accesses a configuration or database to find the applicable tax rate based on the
+     * inventory type index.
+     *
+     * @param inventoryTypeIndex The index of the inventory type for which the tax
+     *            percentage is to be calculated.
+     * @return The tax percentage for the given inventory type index.
+     * @throws PortalException If there is a failure in the portal framework during the
+     *             calculation.
+     * @throws SystemException If there is a system-level error during the tax percentage
+     *             retrieval.
+     *
+     * @AIGeneratedComment.
      */
     public static double getTaxPercent(Long inventoryTypeIndex) throws PortalException, SystemException
     {
@@ -153,9 +247,20 @@ public class InventorySalesHelper
     }
 
 
-    /*
-     * It calculates tax percentage that is applied on the products at the time of sale
-     * according to the state of the affiliate
+    /**
+     * Retrieves the tax type identifier associated with a given inventory type index. The
+     * method looks up the tax type in a predefined configuration or database based on the
+     * inventory type index provided.
+     *
+     * @param inventoryTypeIndex The index of the inventory type for which the tax type is
+     *            to be retrieved.
+     * @return The tax type identifier corresponding to the inventory type index.
+     * @throws PortalException If there is a failure in the portal framework during the
+     *             lookup.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     public static long getTaxType(Long inventoryTypeIndex) throws PortalException, SystemException
     {

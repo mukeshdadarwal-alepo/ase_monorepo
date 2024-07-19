@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.inventory.service;
 
 import com.alepo.se.crm.inventory.model.StockTransferPolicyDetail;
@@ -28,348 +25,387 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
+
 /**
  * Provides the local service utility for StockTransferPolicyDetail. This utility wraps
- * <code>com.alepo.se.crm.inventory.service.impl.StockTransferPolicyDetailLocalServiceImpl</code> and
- * is an access point for service operations in application layer code running
- * on the local server. Methods of this service will not have security checks
- * based on the propagated JAAS credentials because this service can only be
- * accessed from within the same VM.
+ * <code>com.alepo.se.crm.inventory.service.impl.StockTransferPolicyDetailLocalServiceImpl</code>
+ * and is an access point for service operations in application layer code running on the
+ * local server. Methods of this service will not have security checks based on the
+ * propagated JAAS credentials because this service can only be accessed from within the
+ * same VM.
  *
  * @author Brian Wing Shun Chan
  * @see StockTransferPolicyDetailLocalService
  * @generated
  */
-public class StockTransferPolicyDetailLocalServiceUtil {
+public class StockTransferPolicyDetailLocalServiceUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Add custom service methods to <code>com.alepo.se.crm.inventory.service.impl.StockTransferPolicyDetailLocalServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Add custom service methods to
+     * <code>com.alepo.se.crm.inventory.service.impl.
+     * StockTransferPolicyDetailLocalServiceImpl</code> and rerun ServiceBuilder to
+     * regenerate this class.
+     */
+    /**
+     * Adds the stock transfer policy detail to the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect StockTransferPolicyDetailLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param stockTransferPolicyDetail the stock transfer policy detail
+     * @return the stock transfer policy detail that was added
+     */
+    public static StockTransferPolicyDetail addStockTransferPolicyDetail(StockTransferPolicyDetail stockTransferPolicyDetail)
+    {
+        return getService().addStockTransferPolicyDetail(stockTransferPolicyDetail);
+    }
 
-	/**
-	 * Adds the stock transfer policy detail to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect StockTransferPolicyDetailLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param stockTransferPolicyDetail the stock transfer policy detail
-	 * @return the stock transfer policy detail that was added
-	 */
-	public static StockTransferPolicyDetail addStockTransferPolicyDetail(
-		StockTransferPolicyDetail stockTransferPolicyDetail) {
 
-		return getService().addStockTransferPolicyDetail(
-			stockTransferPolicyDetail);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().createPersistedModel(primaryKeyObj);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel createPersistedModel(
-			Serializable primaryKeyObj)
-		throws PortalException {
 
-		return getService().createPersistedModel(primaryKeyObj);
-	}
+    /**
+     * Creates a new stock transfer policy detail with the primary key. Does not add the
+     * stock transfer policy detail to the database.
+     *
+     * @param stockTransferPolicyDetailPK the primary key for the new stock transfer
+     *            policy detail
+     * @return the new stock transfer policy detail
+     */
+    public static StockTransferPolicyDetail createStockTransferPolicyDetail(
+            com.alepo.se.crm.inventory.service.persistence.StockTransferPolicyDetailPK stockTransferPolicyDetailPK)
+    {
+        return getService().createStockTransferPolicyDetail(stockTransferPolicyDetailPK);
+    }
 
-	/**
-	 * Creates a new stock transfer policy detail with the primary key. Does not add the stock transfer policy detail to the database.
-	 *
-	 * @param stockTransferPolicyDetailPK the primary key for the new stock transfer policy detail
-	 * @return the new stock transfer policy detail
-	 */
-	public static StockTransferPolicyDetail createStockTransferPolicyDetail(
-		com.alepo.se.crm.inventory.service.persistence.
-			StockTransferPolicyDetailPK stockTransferPolicyDetailPK) {
 
-		return getService().createStockTransferPolicyDetail(
-			stockTransferPolicyDetailPK);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException
+    {
+        return getService().deletePersistedModel(persistedModel);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel deletePersistedModel(
-			PersistedModel persistedModel)
-		throws PortalException {
 
-		return getService().deletePersistedModel(persistedModel);
-	}
+    public static com.alepo.se.crm.inventory.model.StockTransferPolicy deletePolicyAndDetails(long policyIndex)
+            throws PortalException, SystemException
+    {
+        return getService().deletePolicyAndDetails(policyIndex);
+    }
 
-	public static com.alepo.se.crm.inventory.model.StockTransferPolicy
-			deletePolicyAndDetails(long policyIndex)
-		throws PortalException, SystemException {
 
-		return getService().deletePolicyAndDetails(policyIndex);
-	}
+    /**
+     * Deletes the stock transfer policy detail from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect StockTransferPolicyDetailLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param stockTransferPolicyDetail the stock transfer policy detail
+     * @return the stock transfer policy detail that was removed
+     */
+    public static StockTransferPolicyDetail deleteStockTransferPolicyDetail(StockTransferPolicyDetail stockTransferPolicyDetail)
+    {
+        return getService().deleteStockTransferPolicyDetail(stockTransferPolicyDetail);
+    }
 
-	/**
-	 * Deletes the stock transfer policy detail from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect StockTransferPolicyDetailLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param stockTransferPolicyDetail the stock transfer policy detail
-	 * @return the stock transfer policy detail that was removed
-	 */
-	public static StockTransferPolicyDetail deleteStockTransferPolicyDetail(
-		StockTransferPolicyDetail stockTransferPolicyDetail) {
 
-		return getService().deleteStockTransferPolicyDetail(
-			stockTransferPolicyDetail);
-	}
+    /**
+     * Deletes the stock transfer policy detail with the primary key from the database.
+     * Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect StockTransferPolicyDetailLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param stockTransferPolicyDetailPK the primary key of the stock transfer policy
+     *            detail
+     * @return the stock transfer policy detail that was removed
+     * @throws PortalException if a stock transfer policy detail with the primary key
+     *             could not be found
+     */
+    public static StockTransferPolicyDetail deleteStockTransferPolicyDetail(
+            com.alepo.se.crm.inventory.service.persistence.StockTransferPolicyDetailPK stockTransferPolicyDetailPK) throws PortalException
+    {
+        return getService().deleteStockTransferPolicyDetail(stockTransferPolicyDetailPK);
+    }
 
-	/**
-	 * Deletes the stock transfer policy detail with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect StockTransferPolicyDetailLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param stockTransferPolicyDetailPK the primary key of the stock transfer policy detail
-	 * @return the stock transfer policy detail that was removed
-	 * @throws PortalException if a stock transfer policy detail with the primary key could not be found
-	 */
-	public static StockTransferPolicyDetail deleteStockTransferPolicyDetail(
-			com.alepo.se.crm.inventory.service.persistence.
-				StockTransferPolicyDetailPK stockTransferPolicyDetailPK)
-		throws PortalException {
 
-		return getService().deleteStockTransferPolicyDetail(
-			stockTransferPolicyDetailPK);
-	}
+    public static <T> T dslQuery(DSLQuery dslQuery)
+    {
+        return getService().dslQuery(dslQuery);
+    }
 
-	public static <T> T dslQuery(DSLQuery dslQuery) {
-		return getService().dslQuery(dslQuery);
-	}
 
-	public static DynamicQuery dynamicQuery() {
-		return getService().dynamicQuery();
-	}
+    public static DynamicQuery dynamicQuery()
+    {
+        return getService().dynamicQuery();
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery) {
-		return getService().dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.StockTransferPolicyDetailModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQuery(dynamicQuery);
+    }
 
-		return getService().dynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.StockTransferPolicyDetailModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.inventory.model.impl.StockTransferPolicyDetailModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getService().dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(DynamicQuery dynamicQuery) {
-		return getService().dynamicQueryCount(dynamicQuery);
-	}
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.inventory.model.impl.StockTransferPolicyDetailModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(
-		DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
 
-		return getService().dynamicQueryCount(dynamicQuery, projection);
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQueryCount(dynamicQuery);
+    }
 
-	public static StockTransferPolicyDetail fetchStockTransferPolicyDetail(
-		com.alepo.se.crm.inventory.service.persistence.
-			StockTransferPolicyDetailPK stockTransferPolicyDetailPK) {
 
-		return getService().fetchStockTransferPolicyDetail(
-			stockTransferPolicyDetailPK);
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery, com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return getService().dynamicQueryCount(dynamicQuery, projection);
+    }
 
-	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
 
-		return getService().getActionableDynamicQuery();
-	}
+    public static StockTransferPolicyDetail fetchStockTransferPolicyDetail(
+            com.alepo.se.crm.inventory.service.persistence.StockTransferPolicyDetailPK stockTransferPolicyDetailPK)
+    {
+        return getService().fetchStockTransferPolicyDetail(stockTransferPolicyDetailPK);
+    }
 
-	public static
-		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-			getIndexableActionableDynamicQuery() {
 
-		return getService().getIndexableActionableDynamicQuery();
-	}
+    public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return getService().getActionableDynamicQuery();
+    }
 
-	public static Map<Long, StockTransferPolicyDetail>
-		getInventoryTypeWiseCostByPolicyIndex(long policyIndex) {
 
-		return getService().getInventoryTypeWiseCostByPolicyIndex(policyIndex);
-	}
+    public static com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return getService().getIndexableActionableDynamicQuery();
+    }
 
-	public static Map<Long, StockTransferPolicyDetail>
-		getInventoryTypeWiseCostByPolicyName(
-			String policyName, String[] inventoryrepositoryIndex) {
 
-		return getService().getInventoryTypeWiseCostByPolicyName(
-			policyName, inventoryrepositoryIndex);
-	}
+    public static Map<Long, StockTransferPolicyDetail> getInventoryTypeWiseCostByPolicyIndex(long policyIndex)
+    {
+        return getService().getInventoryTypeWiseCostByPolicyIndex(policyIndex);
+    }
 
-	public static Map<Long, StockTransferPolicyDetail>
-		getInventoryTypeWiseCostForAffiliate(long affiliateIndex) {
 
-		return getService().getInventoryTypeWiseCostForAffiliate(
-			affiliateIndex);
-	}
+    public static Map<Long, StockTransferPolicyDetail> getInventoryTypeWiseCostByPolicyName(String policyName, String[] inventoryrepositoryIndex)
+    {
+        return getService().getInventoryTypeWiseCostByPolicyName(policyName, inventoryrepositoryIndex);
+    }
 
-	public static Map<Long, StockTransferPolicyDetail>
-		getInventoryTypeWiseCostForAffiliate(
-			long affiliateIndex, long policyIndex,
-			String[] inventoryrepositoryIndex) {
 
-		return getService().getInventoryTypeWiseCostForAffiliate(
-			affiliateIndex, policyIndex, inventoryrepositoryIndex);
-	}
+    public static Map<Long, StockTransferPolicyDetail> getInventoryTypeWiseCostForAffiliate(long affiliateIndex)
+    {
+        return getService().getInventoryTypeWiseCostForAffiliate(affiliateIndex);
+    }
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public static String getOSGiServiceIdentifier() {
-		return getService().getOSGiServiceIdentifier();
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException {
+    public static Map<Long, StockTransferPolicyDetail> getInventoryTypeWiseCostForAffiliate(long affiliateIndex, long policyIndex,
+            String[] inventoryrepositoryIndex)
+    {
+        return getService().getInventoryTypeWiseCostForAffiliate(affiliateIndex, policyIndex, inventoryrepositoryIndex);
+    }
 
-		return getService().getPersistedModel(primaryKeyObj);
-	}
 
-	public static List<StockTransferPolicyDetail> getPolicyDetailsByPolicyIndex(
-		long policyIndex) {
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public static String getOSGiServiceIdentifier()
+    {
+        return getService().getOSGiServiceIdentifier();
+    }
 
-		return getService().getPolicyDetailsByPolicyIndex(policyIndex);
-	}
 
-	/**
-	 * Returns the stock transfer policy detail with the primary key.
-	 *
-	 * @param stockTransferPolicyDetailPK the primary key of the stock transfer policy detail
-	 * @return the stock transfer policy detail
-	 * @throws PortalException if a stock transfer policy detail with the primary key could not be found
-	 */
-	public static StockTransferPolicyDetail getStockTransferPolicyDetail(
-			com.alepo.se.crm.inventory.service.persistence.
-				StockTransferPolicyDetailPK stockTransferPolicyDetailPK)
-		throws PortalException {
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().getPersistedModel(primaryKeyObj);
+    }
 
-		return getService().getStockTransferPolicyDetail(
-			stockTransferPolicyDetailPK);
-	}
 
-	public static StockTransferPolicyDetail
-		getStockTransferPolicyDetailByPolicyAndInventory(
-			long policyIndex, long inventoryTypeIndex) {
+    public static List<StockTransferPolicyDetail> getPolicyDetailsByPolicyIndex(long policyIndex)
+    {
+        return getService().getPolicyDetailsByPolicyIndex(policyIndex);
+    }
 
-		return getService().getStockTransferPolicyDetailByPolicyAndInventory(
-			policyIndex, inventoryTypeIndex);
-	}
 
-	/**
-	 * Returns a range of all the stock transfer policy details.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.StockTransferPolicyDetailModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of stock transfer policy details
-	 * @param end the upper bound of the range of stock transfer policy details (not inclusive)
-	 * @return the range of stock transfer policy details
-	 */
-	public static List<StockTransferPolicyDetail> getStockTransferPolicyDetails(
-		int start, int end) {
+    /**
+     * Returns the stock transfer policy detail with the primary key.
+     *
+     * @param stockTransferPolicyDetailPK the primary key of the stock transfer policy
+     *            detail
+     * @return the stock transfer policy detail
+     * @throws PortalException if a stock transfer policy detail with the primary key
+     *             could not be found
+     */
+    public static StockTransferPolicyDetail getStockTransferPolicyDetail(
+            com.alepo.se.crm.inventory.service.persistence.StockTransferPolicyDetailPK stockTransferPolicyDetailPK) throws PortalException
+    {
+        return getService().getStockTransferPolicyDetail(stockTransferPolicyDetailPK);
+    }
 
-		return getService().getStockTransferPolicyDetails(start, end);
-	}
 
-	/**
-	 * Returns the number of stock transfer policy details.
-	 *
-	 * @return the number of stock transfer policy details
-	 */
-	public static int getStockTransferPolicyDetailsCount() {
-		return getService().getStockTransferPolicyDetailsCount();
-	}
+    public static StockTransferPolicyDetail getStockTransferPolicyDetailByPolicyAndInventory(long policyIndex, long inventoryTypeIndex)
+    {
+        return getService().getStockTransferPolicyDetailByPolicyAndInventory(policyIndex, inventoryTypeIndex);
+    }
 
-	/**
-	 * Updates the stock transfer policy detail in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect StockTransferPolicyDetailLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param stockTransferPolicyDetail the stock transfer policy detail
-	 * @return the stock transfer policy detail that was updated
-	 */
-	public static StockTransferPolicyDetail updateStockTransferPolicyDetail(
-		StockTransferPolicyDetail stockTransferPolicyDetail) {
 
-		return getService().updateStockTransferPolicyDetail(
-			stockTransferPolicyDetail);
-	}
+    /**
+     * Returns a range of all the stock transfer policy details.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.inventory.model.impl.StockTransferPolicyDetailModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of stock transfer policy details
+     * @param end the upper bound of the range of stock transfer policy details (not
+     *            inclusive)
+     * @return the range of stock transfer policy details
+     */
+    public static List<StockTransferPolicyDetail> getStockTransferPolicyDetails(int start, int end)
+    {
+        return getService().getStockTransferPolicyDetails(start, end);
+    }
 
-	public static StockTransferPolicyDetailLocalService getService() {
-		return _service;
-	}
 
-	private static volatile StockTransferPolicyDetailLocalService _service;
+    /**
+     * Returns the number of stock transfer policy details.
+     *
+     * @return the number of stock transfer policy details
+     */
+    public static int getStockTransferPolicyDetailsCount()
+    {
+        return getService().getStockTransferPolicyDetailsCount();
+    }
 
+
+    /**
+     * Updates the stock transfer policy detail in the database or adds it if it does not
+     * yet exist. Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect StockTransferPolicyDetailLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param stockTransferPolicyDetail the stock transfer policy detail
+     * @return the stock transfer policy detail that was updated
+     */
+    public static StockTransferPolicyDetail updateStockTransferPolicyDetail(StockTransferPolicyDetail stockTransferPolicyDetail)
+    {
+        return getService().updateStockTransferPolicyDetail(stockTransferPolicyDetail);
+    }
+
+
+    public static StockTransferPolicyDetailLocalService getService()
+    {
+        return _service;
+    }
+
+    private static volatile StockTransferPolicyDetailLocalService _service;
 }

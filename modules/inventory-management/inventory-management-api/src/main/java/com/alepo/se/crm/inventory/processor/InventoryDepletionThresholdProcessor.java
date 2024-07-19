@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.inventory.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -14,23 +11,34 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.util.GetterUtil;
 import org.osgi.service.component.annotations.Component;
 
-// TODO: Auto-generated Javadoc
-/**
- * * The class InventoryDepletionThresholdProcessor instantiate a new
- * InventoryDepletionThreshold Processor and adds/updates the
- * InventoryDepletionThresholdProcessor.
- *
- */
 
+/**
+ * The InventoryDepletionThresholdProcessor class extends the functionality of
+ * GenericEntityProcessor to specifically handle the processing of inventory depletion
+ * thresholds. It is responsible for monitoring inventory levels and triggering alerts or
+ * actions when certain thresholds are reached. This class may interact with inventory
+ * management systems and is designed to be extended or customized for different business
+ * requirements.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class InventoryDepletionThresholdProcessor extends GenericEntityProcessor
 {
 
     /**
-     * Instantiates a new InventoryDepletionThreshold Processor.
+     * Constructs a new InventoryDepletionThresholdProcessor with the specified
+     * configuration parameter. This constructor initializes the processor with the
+     * necessary configuration to handle inventory depletion thresholds.
+     * 
+     * @param configurationParam A string representing the configuration parameter
+     *            required to initialize the processor.
+     * @throws AlepoCustomException If the configuration parameter is invalid or there is
+     *             an error during initialization.
      *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * @AIGeneratedComment.
      */
     public InventoryDepletionThresholdProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -39,12 +47,20 @@ public class InventoryDepletionThresholdProcessor extends GenericEntityProcessor
 
 
     /**
-     * Add or update InventoryDepletion ThresholdProcessor.
+     * Processes the creation of a new entity within the system. This method is called
+     * when a new entity needs to be created and handled by the delegate. It takes a
+     * context object containing the necessary information for processing the creation,
+     * and the class type of the entity to be created.
+     * 
+     * @param ctx The DelegateContext containing information required for processing the
+     *            entity creation.
+     * @param entity The class type of the entity to be created.
+     * @return A DelegateResponse object containing the outcome of the entity creation
+     *         process.
+     * @throws AlepoCustomException If any error occurs during the processing of the
+     *             entity creation.
      *
-     * @param ctx the ctx
-     * @param entity the entity
-     * @return delegateResponse
-     * @throws AlepoCustomException the alepo custom exception
+     * @AIGeneratedComment.
      */
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
     {

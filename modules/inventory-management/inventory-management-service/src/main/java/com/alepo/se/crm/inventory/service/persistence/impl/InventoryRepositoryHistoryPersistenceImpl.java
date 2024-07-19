@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.inventory.service.persistence.impl;
 
 import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryHistoryException;
@@ -58,6 +55,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the inventory repository history service.
  *
@@ -68,754 +66,716 @@ import org.osgi.service.component.annotations.Reference;
  * @author Brian Wing Shun Chan
  * @generated
  */
-@Component(
-	service = {
-		InventoryRepositoryHistoryPersistence.class, BasePersistence.class
-	}
-)
-public class InventoryRepositoryHistoryPersistenceImpl
-	extends BasePersistenceImpl<InventoryRepositoryHistory>
-	implements InventoryRepositoryHistoryPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>InventoryRepositoryHistoryUtil</code> to access the inventory repository history persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		InventoryRepositoryHistoryImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public InventoryRepositoryHistoryPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("quarantinePeriod", "QuarantinePeriod");
-		dbColumnNames.put("releaseDate", "ReleaseDate");
-		dbColumnNames.put("customField1", "CustomField1");
-		dbColumnNames.put("customField2", "CustomField2");
-		dbColumnNames.put("customField3", "CustomField3");
-		dbColumnNames.put("customField4", "CustomField4");
-		dbColumnNames.put("customField5", "CustomField5");
-		dbColumnNames.put("customNumField1", "CustomNumField1");
-		dbColumnNames.put("customNumField2", "CustomNumField2");
-		dbColumnNames.put("customNumField3", "CustomNumField3");
-		dbColumnNames.put("customNumField4", "CustomNumField4");
-		dbColumnNames.put("customNumField5", "CustomNumField5");
-		dbColumnNames.put("customDate1", "customDateField1");
-		dbColumnNames.put("customDate2", "customDateField2");
-		dbColumnNames.put("customDate3", "customDateField3");
-		dbColumnNames.put("customDate4", "customDateField4");
-		dbColumnNames.put("customDate5", "customDateField5");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(InventoryRepositoryHistory.class);
-
-		setModelImplClass(InventoryRepositoryHistoryImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(InventoryRepositoryHistoryTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the inventory repository history in the entity cache if it is enabled.
-	 *
-	 * @param inventoryRepositoryHistory the inventory repository history
-	 */
-	@Override
-	public void cacheResult(
-		InventoryRepositoryHistory inventoryRepositoryHistory) {
-
-		dummyEntityCache.putResult(
-			InventoryRepositoryHistoryImpl.class,
-			inventoryRepositoryHistory.getPrimaryKey(),
-			inventoryRepositoryHistory);
-	}
-
-	/**
-	 * Caches the inventory repository histories in the entity cache if it is enabled.
-	 *
-	 * @param inventoryRepositoryHistories the inventory repository histories
-	 */
-	@Override
-	public void cacheResult(
-		List<InventoryRepositoryHistory> inventoryRepositoryHistories) {
-
-		for (InventoryRepositoryHistory inventoryRepositoryHistory :
-				inventoryRepositoryHistories) {
-
-			if (dummyEntityCache.getResult(
-					InventoryRepositoryHistoryImpl.class,
-					inventoryRepositoryHistory.getPrimaryKey()) == null) {
-
-				cacheResult(inventoryRepositoryHistory);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all inventory repository histories.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(InventoryRepositoryHistoryImpl.class);
-
-		dummyFinderCache.clearCache(InventoryRepositoryHistoryImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the inventory repository history.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(
-		InventoryRepositoryHistory inventoryRepositoryHistory) {
-
-		dummyEntityCache.removeResult(
-			InventoryRepositoryHistoryImpl.class, inventoryRepositoryHistory);
-	}
-
-	@Override
-	public void clearCache(
-		List<InventoryRepositoryHistory> inventoryRepositoryHistories) {
-
-		for (InventoryRepositoryHistory inventoryRepositoryHistory :
-				inventoryRepositoryHistories) {
-
-			dummyEntityCache.removeResult(
-				InventoryRepositoryHistoryImpl.class,
-				inventoryRepositoryHistory);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(InventoryRepositoryHistoryImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(
-				InventoryRepositoryHistoryImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new inventory repository history with the primary key. Does not add the inventory repository history to the database.
-	 *
-	 * @param inventoryRepositoryHistoryIndex the primary key for the new inventory repository history
-	 * @return the new inventory repository history
-	 */
-	@Override
-	public InventoryRepositoryHistory create(
-		long inventoryRepositoryHistoryIndex) {
-
-		InventoryRepositoryHistory inventoryRepositoryHistory =
-			new InventoryRepositoryHistoryImpl();
-
-		inventoryRepositoryHistory.setNew(true);
-		inventoryRepositoryHistory.setPrimaryKey(
-			inventoryRepositoryHistoryIndex);
-
-		return inventoryRepositoryHistory;
-	}
-
-	/**
-	 * Removes the inventory repository history with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param inventoryRepositoryHistoryIndex the primary key of the inventory repository history
-	 * @return the inventory repository history that was removed
-	 * @throws NoSuchInventoryRepositoryHistoryException if a inventory repository history with the primary key could not be found
-	 */
-	@Override
-	public InventoryRepositoryHistory remove(
-			long inventoryRepositoryHistoryIndex)
-		throws NoSuchInventoryRepositoryHistoryException {
-
-		return remove((Serializable)inventoryRepositoryHistoryIndex);
-	}
-
-	/**
-	 * Removes the inventory repository history with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the inventory repository history
-	 * @return the inventory repository history that was removed
-	 * @throws NoSuchInventoryRepositoryHistoryException if a inventory repository history with the primary key could not be found
-	 */
-	@Override
-	public InventoryRepositoryHistory remove(Serializable primaryKey)
-		throws NoSuchInventoryRepositoryHistoryException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			InventoryRepositoryHistory inventoryRepositoryHistory =
-				(InventoryRepositoryHistory)session.get(
-					InventoryRepositoryHistoryImpl.class, primaryKey);
-
-			if (inventoryRepositoryHistory == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchInventoryRepositoryHistoryException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(inventoryRepositoryHistory);
-		}
-		catch (NoSuchInventoryRepositoryHistoryException
-					noSuchEntityException) {
-
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected InventoryRepositoryHistory removeImpl(
-		InventoryRepositoryHistory inventoryRepositoryHistory) {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(inventoryRepositoryHistory)) {
-				inventoryRepositoryHistory =
-					(InventoryRepositoryHistory)session.get(
-						InventoryRepositoryHistoryImpl.class,
-						inventoryRepositoryHistory.getPrimaryKeyObj());
-			}
-
-			if (inventoryRepositoryHistory != null) {
-				session.delete(inventoryRepositoryHistory);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (inventoryRepositoryHistory != null) {
-			clearCache(inventoryRepositoryHistory);
-		}
-
-		return inventoryRepositoryHistory;
-	}
-
-	@Override
-	public InventoryRepositoryHistory updateImpl(
-		InventoryRepositoryHistory inventoryRepositoryHistory) {
-
-		boolean isNew = inventoryRepositoryHistory.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(inventoryRepositoryHistory);
-			}
-			else {
-				inventoryRepositoryHistory =
-					(InventoryRepositoryHistory)session.merge(
-						inventoryRepositoryHistory);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			InventoryRepositoryHistoryImpl.class, inventoryRepositoryHistory,
-			false, true);
-
-		if (isNew) {
-			inventoryRepositoryHistory.setNew(false);
-		}
-
-		inventoryRepositoryHistory.resetOriginalValues();
-
-		return inventoryRepositoryHistory;
-	}
-
-	/**
-	 * Returns the inventory repository history with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the inventory repository history
-	 * @return the inventory repository history
-	 * @throws NoSuchInventoryRepositoryHistoryException if a inventory repository history with the primary key could not be found
-	 */
-	@Override
-	public InventoryRepositoryHistory findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchInventoryRepositoryHistoryException {
-
-		InventoryRepositoryHistory inventoryRepositoryHistory =
-			fetchByPrimaryKey(primaryKey);
-
-		if (inventoryRepositoryHistory == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchInventoryRepositoryHistoryException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return inventoryRepositoryHistory;
-	}
-
-	/**
-	 * Returns the inventory repository history with the primary key or throws a <code>NoSuchInventoryRepositoryHistoryException</code> if it could not be found.
-	 *
-	 * @param inventoryRepositoryHistoryIndex the primary key of the inventory repository history
-	 * @return the inventory repository history
-	 * @throws NoSuchInventoryRepositoryHistoryException if a inventory repository history with the primary key could not be found
-	 */
-	@Override
-	public InventoryRepositoryHistory findByPrimaryKey(
-			long inventoryRepositoryHistoryIndex)
-		throws NoSuchInventoryRepositoryHistoryException {
-
-		return findByPrimaryKey((Serializable)inventoryRepositoryHistoryIndex);
-	}
-
-	/**
-	 * Returns the inventory repository history with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param inventoryRepositoryHistoryIndex the primary key of the inventory repository history
-	 * @return the inventory repository history, or <code>null</code> if a inventory repository history with the primary key could not be found
-	 */
-	@Override
-	public InventoryRepositoryHistory fetchByPrimaryKey(
-		long inventoryRepositoryHistoryIndex) {
-
-		return fetchByPrimaryKey((Serializable)inventoryRepositoryHistoryIndex);
-	}
-
-	/**
-	 * Returns all the inventory repository histories.
-	 *
-	 * @return the inventory repository histories
-	 */
-	@Override
-	public List<InventoryRepositoryHistory> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the inventory repository histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>InventoryRepositoryHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of inventory repository histories
-	 * @param end the upper bound of the range of inventory repository histories (not inclusive)
-	 * @return the range of inventory repository histories
-	 */
-	@Override
-	public List<InventoryRepositoryHistory> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the inventory repository histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>InventoryRepositoryHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of inventory repository histories
-	 * @param end the upper bound of the range of inventory repository histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of inventory repository histories
-	 */
-	@Override
-	public List<InventoryRepositoryHistory> findAll(
-		int start, int end,
-		OrderByComparator<InventoryRepositoryHistory> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the inventory repository histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>InventoryRepositoryHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of inventory repository histories
-	 * @param end the upper bound of the range of inventory repository histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of inventory repository histories
-	 */
-	@Override
-	public List<InventoryRepositoryHistory> findAll(
-		int start, int end,
-		OrderByComparator<InventoryRepositoryHistory> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<InventoryRepositoryHistory> list = null;
-
-		if (useFinderCache) {
-			list = (List<InventoryRepositoryHistory>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_INVENTORYREPOSITORYHISTORY);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_INVENTORYREPOSITORYHISTORY;
-
-				sql = sql.concat(
-					InventoryRepositoryHistoryModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<InventoryRepositoryHistory>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the inventory repository histories from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (InventoryRepositoryHistory inventoryRepositoryHistory :
-				findAll()) {
-
-			remove(inventoryRepositoryHistory);
-		}
-	}
-
-	/**
-	 * Returns the number of inventory repository histories.
-	 *
-	 * @return the number of inventory repository histories
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(
-					_SQL_COUNT_INVENTORYREPOSITORYHISTORY);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "inventoryRepositoryHistoryIndex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_INVENTORYREPOSITORYHISTORY;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return InventoryRepositoryHistoryModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the inventory repository history persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class,
-			new InventoryRepositoryHistoryModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(
-			InventoryRepositoryHistoryImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = FOOPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = FOOPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = FOOPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_INVENTORYREPOSITORYHISTORY =
-		"SELECT inventoryRepositoryHistory FROM InventoryRepositoryHistory inventoryRepositoryHistory";
-
-	private static final String _SQL_COUNT_INVENTORYREPOSITORYHISTORY =
-		"SELECT COUNT(inventoryRepositoryHistory) FROM InventoryRepositoryHistory inventoryRepositoryHistory";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS =
-		"inventoryRepositoryHistory.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No InventoryRepositoryHistory exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		InventoryRepositoryHistoryPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {
-			"quarantinePeriod", "releaseDate", "customField1", "customField2",
-			"customField3", "customField4", "customField5", "customNumField1",
-			"customNumField2", "customNumField3", "customNumField4",
-			"customNumField5", "customDate1", "customDate2", "customDate3",
-			"customDate4", "customDate5"
-		});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class InventoryRepositoryHistoryModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			InventoryRepositoryHistoryModelImpl
-				inventoryRepositoryHistoryModelImpl =
-					(InventoryRepositoryHistoryModelImpl)baseModel;
-
-			long columnBitmask =
-				inventoryRepositoryHistoryModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					inventoryRepositoryHistoryModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						inventoryRepositoryHistoryModelImpl.getColumnBitmask(
-							columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					inventoryRepositoryHistoryModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return InventoryRepositoryHistoryImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return InventoryRepositoryHistoryTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			InventoryRepositoryHistoryModelImpl
-				inventoryRepositoryHistoryModelImpl,
-			String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						inventoryRepositoryHistoryModelImpl.
-							getColumnOriginalValue(columnName);
-				}
-				else {
-					arguments[i] =
-						inventoryRepositoryHistoryModelImpl.getColumnValue(
-							columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+@Component(service = {InventoryRepositoryHistoryPersistence.class, BasePersistence.class})
+public class InventoryRepositoryHistoryPersistenceImpl extends BasePersistenceImpl<InventoryRepositoryHistory>
+        implements
+            InventoryRepositoryHistoryPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>InventoryRepositoryHistoryUtil</code> to access the inventory repository
+     * history persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to
+     * regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = InventoryRepositoryHistoryImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public InventoryRepositoryHistoryPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("quarantinePeriod", "QuarantinePeriod");
+        dbColumnNames.put("releaseDate", "ReleaseDate");
+        dbColumnNames.put("customField1", "CustomField1");
+        dbColumnNames.put("customField2", "CustomField2");
+        dbColumnNames.put("customField3", "CustomField3");
+        dbColumnNames.put("customField4", "CustomField4");
+        dbColumnNames.put("customField5", "CustomField5");
+        dbColumnNames.put("customNumField1", "CustomNumField1");
+        dbColumnNames.put("customNumField2", "CustomNumField2");
+        dbColumnNames.put("customNumField3", "CustomNumField3");
+        dbColumnNames.put("customNumField4", "CustomNumField4");
+        dbColumnNames.put("customNumField5", "CustomNumField5");
+        dbColumnNames.put("customDate1", "customDateField1");
+        dbColumnNames.put("customDate2", "customDateField2");
+        dbColumnNames.put("customDate3", "customDateField3");
+        dbColumnNames.put("customDate4", "customDateField4");
+        dbColumnNames.put("customDate5", "customDateField5");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(InventoryRepositoryHistory.class);
+        setModelImplClass(InventoryRepositoryHistoryImpl.class);
+        setModelPKClass(long.class);
+        setTable(InventoryRepositoryHistoryTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the inventory repository history in the entity cache if it is enabled.
+     *
+     * @param inventoryRepositoryHistory the inventory repository history
+     */
+    @Override
+    public void cacheResult(InventoryRepositoryHistory inventoryRepositoryHistory)
+    {
+        dummyEntityCache.putResult(InventoryRepositoryHistoryImpl.class, inventoryRepositoryHistory.getPrimaryKey(), inventoryRepositoryHistory);
+    }
+
+
+    /**
+     * Caches the inventory repository histories in the entity cache if it is enabled.
+     *
+     * @param inventoryRepositoryHistories the inventory repository histories
+     */
+    @Override
+    public void cacheResult(List<InventoryRepositoryHistory> inventoryRepositoryHistories)
+    {
+        for (InventoryRepositoryHistory inventoryRepositoryHistory : inventoryRepositoryHistories)
+        {
+            if (dummyEntityCache.getResult(InventoryRepositoryHistoryImpl.class, inventoryRepositoryHistory.getPrimaryKey()) == null)
+            {
+                cacheResult(inventoryRepositoryHistory);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all inventory repository histories.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(InventoryRepositoryHistoryImpl.class);
+        dummyFinderCache.clearCache(InventoryRepositoryHistoryImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the inventory repository history.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(InventoryRepositoryHistory inventoryRepositoryHistory)
+    {
+        dummyEntityCache.removeResult(InventoryRepositoryHistoryImpl.class, inventoryRepositoryHistory);
+    }
+
+
+    @Override
+    public void clearCache(List<InventoryRepositoryHistory> inventoryRepositoryHistories)
+    {
+        for (InventoryRepositoryHistory inventoryRepositoryHistory : inventoryRepositoryHistories)
+        {
+            dummyEntityCache.removeResult(InventoryRepositoryHistoryImpl.class, inventoryRepositoryHistory);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(InventoryRepositoryHistoryImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(InventoryRepositoryHistoryImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new inventory repository history with the primary key. Does not add the
+     * inventory repository history to the database.
+     *
+     * @param inventoryRepositoryHistoryIndex the primary key for the new inventory
+     *            repository history
+     * @return the new inventory repository history
+     */
+    @Override
+    public InventoryRepositoryHistory create(long inventoryRepositoryHistoryIndex)
+    {
+        InventoryRepositoryHistory inventoryRepositoryHistory = new InventoryRepositoryHistoryImpl();
+        inventoryRepositoryHistory.setNew(true);
+        inventoryRepositoryHistory.setPrimaryKey(inventoryRepositoryHistoryIndex);
+        return inventoryRepositoryHistory;
+    }
+
+
+    /**
+     * Removes the inventory repository history with the primary key from the database.
+     * Also notifies the appropriate model listeners.
+     *
+     * @param inventoryRepositoryHistoryIndex the primary key of the inventory repository
+     *            history
+     * @return the inventory repository history that was removed
+     * @throws NoSuchInventoryRepositoryHistoryException if a inventory repository history
+     *             with the primary key could not be found
+     */
+    @Override
+    public InventoryRepositoryHistory remove(long inventoryRepositoryHistoryIndex) throws NoSuchInventoryRepositoryHistoryException
+    {
+        return remove((Serializable) inventoryRepositoryHistoryIndex);
+    }
+
+
+    /**
+     * Removes the inventory repository history with the primary key from the database.
+     * Also notifies the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the inventory repository history
+     * @return the inventory repository history that was removed
+     * @throws NoSuchInventoryRepositoryHistoryException if a inventory repository history
+     *             with the primary key could not be found
+     */
+    @Override
+    public InventoryRepositoryHistory remove(Serializable primaryKey) throws NoSuchInventoryRepositoryHistoryException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            InventoryRepositoryHistory inventoryRepositoryHistory = (InventoryRepositoryHistory) session.get(InventoryRepositoryHistoryImpl.class,
+                    primaryKey);
+            if (inventoryRepositoryHistory == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchInventoryRepositoryHistoryException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(inventoryRepositoryHistory);
+        }
+        catch (NoSuchInventoryRepositoryHistoryException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected InventoryRepositoryHistory removeImpl(InventoryRepositoryHistory inventoryRepositoryHistory)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(inventoryRepositoryHistory))
+            {
+                inventoryRepositoryHistory = (InventoryRepositoryHistory) session.get(InventoryRepositoryHistoryImpl.class,
+                        inventoryRepositoryHistory.getPrimaryKeyObj());
+            }
+            if (inventoryRepositoryHistory != null)
+            {
+                session.delete(inventoryRepositoryHistory);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (inventoryRepositoryHistory != null)
+        {
+            clearCache(inventoryRepositoryHistory);
+        }
+        return inventoryRepositoryHistory;
+    }
+
+
+    @Override
+    public InventoryRepositoryHistory updateImpl(InventoryRepositoryHistory inventoryRepositoryHistory)
+    {
+        boolean isNew = inventoryRepositoryHistory.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(inventoryRepositoryHistory);
+            }
+            else
+            {
+                inventoryRepositoryHistory = (InventoryRepositoryHistory) session.merge(inventoryRepositoryHistory);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(InventoryRepositoryHistoryImpl.class, inventoryRepositoryHistory, false, true);
+        if (isNew)
+        {
+            inventoryRepositoryHistory.setNew(false);
+        }
+        inventoryRepositoryHistory.resetOriginalValues();
+        return inventoryRepositoryHistory;
+    }
+
+
+    /**
+     * Returns the inventory repository history with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the inventory repository history
+     * @return the inventory repository history
+     * @throws NoSuchInventoryRepositoryHistoryException if a inventory repository history
+     *             with the primary key could not be found
+     */
+    @Override
+    public InventoryRepositoryHistory findByPrimaryKey(Serializable primaryKey) throws NoSuchInventoryRepositoryHistoryException
+    {
+        InventoryRepositoryHistory inventoryRepositoryHistory = fetchByPrimaryKey(primaryKey);
+        if (inventoryRepositoryHistory == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchInventoryRepositoryHistoryException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return inventoryRepositoryHistory;
+    }
+
+
+    /**
+     * Returns the inventory repository history with the primary key or throws a
+     * <code>NoSuchInventoryRepositoryHistoryException</code> if it could not be found.
+     *
+     * @param inventoryRepositoryHistoryIndex the primary key of the inventory repository
+     *            history
+     * @return the inventory repository history
+     * @throws NoSuchInventoryRepositoryHistoryException if a inventory repository history
+     *             with the primary key could not be found
+     */
+    @Override
+    public InventoryRepositoryHistory findByPrimaryKey(long inventoryRepositoryHistoryIndex) throws NoSuchInventoryRepositoryHistoryException
+    {
+        return findByPrimaryKey((Serializable) inventoryRepositoryHistoryIndex);
+    }
+
+
+    /**
+     * Returns the inventory repository history with the primary key or returns
+     * <code>null</code> if it could not be found.
+     *
+     * @param inventoryRepositoryHistoryIndex the primary key of the inventory repository
+     *            history
+     * @return the inventory repository history, or <code>null</code> if a inventory
+     *         repository history with the primary key could not be found
+     */
+    @Override
+    public InventoryRepositoryHistory fetchByPrimaryKey(long inventoryRepositoryHistoryIndex)
+    {
+        return fetchByPrimaryKey((Serializable) inventoryRepositoryHistoryIndex);
+    }
+
+
+    /**
+     * Returns all the inventory repository histories.
+     *
+     * @return the inventory repository histories
+     */
+    @Override
+    public List<InventoryRepositoryHistory> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the inventory repository histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>InventoryRepositoryHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of inventory repository histories
+     * @param end the upper bound of the range of inventory repository histories (not
+     *            inclusive)
+     * @return the range of inventory repository histories
+     */
+    @Override
+    public List<InventoryRepositoryHistory> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the inventory repository histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>InventoryRepositoryHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of inventory repository histories
+     * @param end the upper bound of the range of inventory repository histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of inventory repository histories
+     */
+    @Override
+    public List<InventoryRepositoryHistory> findAll(int start, int end, OrderByComparator<InventoryRepositoryHistory> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the inventory repository histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>InventoryRepositoryHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of inventory repository histories
+     * @param end the upper bound of the range of inventory repository histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of inventory repository histories
+     */
+    @Override
+    public List<InventoryRepositoryHistory> findAll(int start, int end, OrderByComparator<InventoryRepositoryHistory> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<InventoryRepositoryHistory> list = null;
+        if (useFinderCache)
+        {
+            list = (List<InventoryRepositoryHistory>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_INVENTORYREPOSITORYHISTORY);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_INVENTORYREPOSITORYHISTORY;
+                sql = sql.concat(InventoryRepositoryHistoryModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<InventoryRepositoryHistory>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the inventory repository histories from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (InventoryRepositoryHistory inventoryRepositoryHistory : findAll())
+        {
+            remove(inventoryRepositoryHistory);
+        }
+    }
+
+
+    /**
+     * Returns the number of inventory repository histories.
+     *
+     * @return the number of inventory repository histories
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_INVENTORYREPOSITORYHISTORY);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "inventoryRepositoryHistoryIndex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_INVENTORYREPOSITORYHISTORY;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return InventoryRepositoryHistoryModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the inventory repository history persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class,
+                new InventoryRepositoryHistoryModelArgumentsResolver(), new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(InventoryRepositoryHistoryImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = FOOPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = FOOPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = FOOPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_INVENTORYREPOSITORYHISTORY = "SELECT inventoryRepositoryHistory FROM InventoryRepositoryHistory inventoryRepositoryHistory";
+    private static final String _SQL_COUNT_INVENTORYREPOSITORYHISTORY = "SELECT COUNT(inventoryRepositoryHistory) FROM InventoryRepositoryHistory inventoryRepositoryHistory";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "inventoryRepositoryHistory.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No InventoryRepositoryHistory exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(InventoryRepositoryHistoryPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"quarantinePeriod", "releaseDate", "customField1",
+            "customField2", "customField3", "customField4", "customField5", "customNumField1", "customNumField2", "customNumField3",
+            "customNumField4", "customNumField5", "customDate1", "customDate2", "customDate3", "customDate4", "customDate5"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class InventoryRepositoryHistoryModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            InventoryRepositoryHistoryModelImpl inventoryRepositoryHistoryModelImpl = (InventoryRepositoryHistoryModelImpl) baseModel;
+            long columnBitmask = inventoryRepositoryHistoryModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(inventoryRepositoryHistoryModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= inventoryRepositoryHistoryModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(inventoryRepositoryHistoryModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return InventoryRepositoryHistoryImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return InventoryRepositoryHistoryTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(InventoryRepositoryHistoryModelImpl inventoryRepositoryHistoryModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = inventoryRepositoryHistoryModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = inventoryRepositoryHistoryModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

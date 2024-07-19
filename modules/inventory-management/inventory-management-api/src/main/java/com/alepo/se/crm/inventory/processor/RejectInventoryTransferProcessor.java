@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.inventory.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -34,19 +31,34 @@ import org.osgi.service.component.annotations.Component;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class InventoryTransferProcessor manages inventory transfer movement from one
- * location to another.
+ * The RejectInventoryTransferProcessor class, extends the RequestProcessor to
+ * specifically handle the rejection of inventory transfers.
+ *
+ * This class is responsible for the business logic associated with rejecting inventory
+ * transfer requests. It ensures that the transfer is not only rejected but also that the
+ * inventory records reflect the correct statuses post-rejection. It is designed to work
+ * within a larger inventory management system and interfaces with other components to
+ * maintain data integrity.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class RejectInventoryTransferProcessor extends RequestProcessor
 {
 
     /**
-     * Instantiates a new inventory transfer processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for RejectInventoryTransferProcessor, initializes the processor with a
+     * configuration parameter. The configuration parameter is typically used to set up
+     * the processor with necessary settings or context required for the rejection
+     * process.
+     *
+     * @param configurationParam A string parameter used for processor configuration.
+     * @throws Exception if there is an issue with processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public RejectInventoryTransferProcessor(String configurationParam) throws Exception
     {
@@ -58,12 +70,17 @@ public class RejectInventoryTransferProcessor extends RequestProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
-     * alepo .delegate.handler.DelegateContext)
+    /**
+     * The method processRequest, processes the incoming request to reject an inventory
+     * transfer. It orchestrates the steps required to perform the rejection, such as
+     * validating the request, updating inventory statuses, and handling any exceptions.
+     *
+     * @param ctx The delegate context which provides the necessary information to process
+     *            the request.
+     * @return DelegateResponse The response object indicating the success or failure of
+     *         the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -72,6 +89,19 @@ public class RejectInventoryTransferProcessor extends RequestProcessor
     }
 
 
+    /**
+     * The method execute, is the entry point for processing a delegate context within the
+     * RejectInventoryTransferProcessor. It handles the execution of the business logic
+     * associated with the rejection of inventory transfers. The method takes a
+     * DelegateContext object, which contains all the necessary data and context for the
+     * execution.
+     *
+     * @param ctx The delegate context containing data for the execution process.
+     * @return DelegateResponse The response object representing the result of the
+     *         execution.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse execute(DelegateContext ctx)
     {
         DelegateResponse response = DelegateResponse.createResponse();
@@ -142,6 +172,23 @@ public class RejectInventoryTransferProcessor extends RequestProcessor
     }
 
 
+    /**
+     * The method rejectInventoryTransfer, rejects a stock transfer request and updates
+     * the inventory statuses accordingly. This method takes the stock transfer notes
+     * object, the desired transfer status to set, and the destination inventory status to
+     * update. It performs the necessary business logic to ensure the transfer is rejected
+     * and the inventory statuses reflect this change.
+     *
+     * @param stockTransferNotes The stock transfer notes containing information about the
+     *            transfer.
+     * @param transferStatus The status to set for the transfer rejection.
+     * @param destInventoryStatus The inventory status to set for the destination
+     *            inventory after rejection.
+     * @param ctx The delegate context for additional information required during
+     *            processing.
+     *
+     * @AIGeneratedComment.
+     */
     private void rejectInventoryTransfer(StockTransferNotes stockTransferNotes, int transferStatus, int destInventoryStatus, DelegateContext ctx)
             throws PortalException, SystemException
     {

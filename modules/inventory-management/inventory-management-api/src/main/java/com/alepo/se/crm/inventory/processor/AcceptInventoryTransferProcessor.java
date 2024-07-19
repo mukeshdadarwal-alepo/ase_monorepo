@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.inventory.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -35,19 +32,33 @@ import org.osgi.service.component.annotations.Component;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class InventoryTransferProcessor manages inventory transfer movement from one
- * location to another.
+ * Handles the processing of inventory transfer acceptance requests.
+ *
+ * This class is responsible for orchestrating the steps involved in accepting inventory
+ * transfers, including validation, updating inventory records, and maintaining
+ * transaction integrity. It extends the RequestProcessor to utilize common request
+ * handling infrastructure.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AcceptInventoryTransferProcessor extends RequestProcessor
 {
 
     /**
-     * Instantiates a new inventory transfer processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for AcceptInventoryTransferProcessor with a configuration parameter.
+     * Initializes the processor with the specified configuration, which could include
+     * settings relevant to the inventory transfer process.
+     *
+     * @param configurationParam A string containing configuration parameters for the
+     *            processor.
+     * @throws Exception If there is an issue initializing the processor with the given
+     *             configuration.
+     *
+     * @AIGeneratedComment.
      */
     public AcceptInventoryTransferProcessor(String configurationParam) throws Exception
     {
@@ -59,12 +70,15 @@ public class AcceptInventoryTransferProcessor extends RequestProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
-     * alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request for inventory transfer. This method is a protected
+     * entry point for handling requests related to inventory transfer, delegating the
+     * actual processing to the execute method.
+     *
+     * @param ctx The delegate context containing the request details.
+     * @return A DelegateResponse with the result of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -73,6 +87,17 @@ public class AcceptInventoryTransferProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Executes the inventory transfer process within the given context. This method
+     * orchestrates the steps involved in transferring inventory items from one location
+     * to another and returns the result as a DelegateResponse.
+     *
+     * @param ctx The delegate context that provides necessary information for the
+     *            execution.
+     * @return A DelegateResponse indicating the outcome of the execution process.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse execute(DelegateContext ctx)
     {
         DelegateResponse response = DelegateResponse.createResponse();
@@ -143,6 +168,18 @@ public class AcceptInventoryTransferProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Accepts an inventory transfer request and updates the transfer status accordingly.
+     * This method processes the stock transfer notes, updates the inventory, and sets the
+     * transfer status to the provided value within the given context.
+     *
+     * @param stockTransferNotes The stock transfer notes containing the details of the
+     *            transfer.
+     * @param transferStatus The status to be set for the inventory transfer.
+     * @param ctx The delegate context in which the operation is performed.
+     *
+     * @AIGeneratedComment.
+     */
     private void acceptInventoryTransfer(StockTransferNotes stockTransferNotes, int transferStatus, DelegateContext ctx)
             throws PortalException, SystemException
     {
@@ -164,14 +201,22 @@ public class AcceptInventoryTransferProcessor extends RequestProcessor
 
 
     /**
-     * @param stockTransferNotes
-     * @throws SystemException
+     * Deletes the file associated with the stock transfer notes. This method ensures that
+     * the file related to the stock transfer notes is removed from the system to maintain
+     * data integrity and free up storage.
+     *
+     * @param stockTransferNotes The stock transfer notes object whose associated file is
+     *            to be deleted.
+     * @throws SystemException If there is a system-level error preventing the file
+     *             deletion.
+     *
+     * @AIGeneratedComment.
      */
     private void deleteStockTransferNotesFile(StockTransferNotes stockTransferNotes) throws SystemException
     {
         StringBuilder filePath = new StringBuilder(
                 SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "GlobalFileBasePath"));
-        String fileName = "stocktransfernotes_" + stockTransferNotes.getNoteIndex() + ".pdf";
+        String fileName = "stocktransfernotes_" + stockTransferNotes.getNoteIndex() + "." + CommonUtils.getRPTFileExtension();
         filePath.append(File.separator);
         filePath.append("stock_transfer_notes");
         filePath.append(File.separator);
@@ -182,11 +227,17 @@ public class AcceptInventoryTransferProcessor extends RequestProcessor
 
 
     /**
-     * @param affiliateId
-     * @param configurationParams
-     * @throws SystemException
-     * @throws PortalException
-     * @throws AlepoRollBackException
+     * Validates the status of an affiliate based on the provided affiliate ID. This
+     * method checks if the affiliate is active and eligible for transactions. If the
+     * affiliate's status is not valid, it throws an exception.
+     *
+     * @param affiliateId The unique identifier of the affiliate to be validated.
+     * @throws SystemException If there is a system-level failure.
+     * @throws PortalException If there is an issue specific to the portal logic.
+     * @throws AlepoRollBackException If there is a need to roll back the transaction due
+     *             to an invalid affiliate status.
+     *
+     * @AIGeneratedComment.
      */
     private void validateAffiliateStatus(String affiliateId) throws SystemException, PortalException, AlepoRollBackException
     {

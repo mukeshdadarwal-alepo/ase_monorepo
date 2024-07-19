@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.inventory.model.impl;
 
 import com.alepo.se.crm.inventory.model.DispatchOrderDetail;
@@ -22,34 +11,45 @@ import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import java.util.ArrayList;
 import java.util.List;
 
+
 /**
- * The extended model implementation for the DispatchOrder service. Represents a row in
- * the &quot;DispatchOrder&quot; database table, with each column mapped to a property of
- * this class.
+ * Implements the functionality specific to a dispatch order within the system. This class
+ * extends DispatchOrderBaseImpl, providing concrete implementations for dispatch order
+ * management, such as retrieving order details, processing status, and user interactions.
  *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods
- * are added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.inventory.model.DispatchOrder</code> interface.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
+ * @author jitendra.jaware
  */
 public class DispatchOrderImpl extends DispatchOrderBaseImpl
 {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = 1L;
     private static final Log logger = LogFactoryUtil.getLog(DispatchOrderImpl.class);
 
 
+    /**
+     * Constructor for DispatchOrderImpl that initializes a new instance of a dispatch
+     * order. This constructor is typically used for creating a dispatch order object
+     * before setting its properties and persisting it to the database.
+     *
+     * @AIGeneratedComment.
+     */
     public DispatchOrderImpl()
     {
     }
 
 
+    /**
+     * Fetches a list of DispatchOrderDetail objects associated with the current dispatch
+     * order. Each DispatchOrderDetail contains information about a specific part of the
+     * dispatch, such as item details, quantities, and shipment information.
+     *
+     * @return A list of DispatchOrderDetail objects representing the details of the
+     *         dispatch order.
+     *
+     * @AIGeneratedComment.
+     */
     public List<DispatchOrderDetail> getDispatchOrderDetail()
     {
         List<DispatchOrderDetail> dispatchList = new ArrayList<DispatchOrderDetail>();
@@ -65,6 +65,14 @@ public class DispatchOrderImpl extends DispatchOrderBaseImpl
     }
 
 
+    /**
+     * Retrieves the name of the user or system process that has processed the order. This
+     * method is useful for audit trails and tracking order processing.
+     *
+     * @return The name of the user or system process that processed the order.
+     *
+     * @AIGeneratedComment.
+     */
     public String getOrderProcessedBy()
     {
         String screenName = "";
@@ -78,4 +86,4 @@ public class DispatchOrderImpl extends DispatchOrderBaseImpl
         }
         return screenName;
     }
-}
+}

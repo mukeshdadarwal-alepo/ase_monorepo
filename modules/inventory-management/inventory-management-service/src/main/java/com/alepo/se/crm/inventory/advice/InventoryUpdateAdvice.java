@@ -20,23 +20,43 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.List;
 
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.AfterReturning;
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.SuppressAjWarnings;
 
 
 /**
- * 
- * The class InventoryUpdateAdvice provides advice on update of the every Inventory Item.
+ * The InventoryUpdateAdvice class is an aspect-oriented programming (AOP) aspect that
+ * contains advice methods for cross-cutting concerns related to inventory updates, such
+ * as logging, security checks, or validations. It is typically used in the context of an
+ * application where inventory management is critical and where actions such as adding or
+ * removing inventory items require additional checks or related operations.
  *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
+@Aspect
+@SuppressAjWarnings("adviceDidNotMatch")
 public class InventoryUpdateAdvice
 {
 
-    /**
-     * 
-     * @param jp
-     */
     private static Log logger = LogFactoryUtil.getLog(InventoryUpdateAdvice.class);
 
 
+    /**
+     * The method inventoryDepletionAdvice is invoked as an aspect advice after a method
+     * that affects inventory levels is executed. It uses AOP's JoinPoint to access the
+     * details of the method execution that triggered this advice. The purpose is to
+     * perform additional operations related to inventory depletion, such as logging,
+     * notification, or validation.
+     *
+     * @param jp The join point providing the context where the advice is executed.
+     *
+     * @AIGeneratedComment.
+     */
+    @AfterReturning(
+            pointcut = "within(com.alepo.se.crm.inventory.service.base.*) && execution(* com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl.updateInventoryRepository(..))")
     public void inventoryDepletionAdvice(JoinPoint jp)
     {
         String afflilateName = StringPool.BLANK;

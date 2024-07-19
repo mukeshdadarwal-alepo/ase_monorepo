@@ -23,9 +23,16 @@ import java.util.Map;
 
 
 /**
- * @author hussain.rana
- * @class InventoryTransferTask performs inventory transfer task parallelly corresponding
- *        to inventory repository submitted
+ * The InventoryTransferTask class represents a task that can be executed to transfer
+ * inventory items.
+ *
+ * This class implements the Runnable interface, allowing it to be executed by a Thread or
+ * ExecutorService. It encapsulates the logic for the transfer operation, including
+ * validation, actual transfer, and notification upon completion.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class InventoryTransferTask implements Runnable
 {
@@ -35,12 +42,29 @@ public class InventoryTransferTask implements Runnable
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Constructs an InventoryTransferTask with the specified inventory index. This task
+     * is responsible for transferring inventory items from one location to another. The
+     * inventoryIndex is used to identify the specific inventory to be transferred.
+     *
+     * @param inventoryIndex The unique identifier for the inventory to be transferred.
+     *
+     * @AIGeneratedComment.
+     */
     public InventoryTransferTask(String inventoryIndex)
     {
         this.inventoryRepositoryIndex = inventoryIndex;
     }
 
 
+    /**
+     * The main execution method for the inventory transfer task. It orchestrates the
+     * entire process of transferring inventory from one state to another. This method is
+     * expected to be run in a separate thread or as part of a scheduled task, handling
+     * the necessary steps to complete the transfer.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {
@@ -77,9 +101,6 @@ public class InventoryTransferTask implements Runnable
                 inventoryRepository.setStatus(inventoryTransferTaskData.getStatus());
                 inventoryRepository.setLocation(inventoryTransferTaskData.getTransferTo());
                 InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventoryRepository);
-                /**
-                 * Insert StockTransferItems entry
-                 */
                 StockTransferItems inventoryTransferItemsImpl = StockTransferItemsLocalServiceUtil
                         .createStockTransferItems(CounterLocalServiceUtil.increment(StockTransferItems.class.getName()));
                 inventoryTransferItemsImpl.setItemIndex(inventoryRepositoryIndex);
@@ -102,6 +123,21 @@ public class InventoryTransferTask implements Runnable
     }
 
 
+    /**
+     * Retrieves the status of the inventory based on the given inventory type index. This
+     * method queries the system to obtain the status information, which is essential for
+     * validating the state of the inventory before a transfer. It throws specific
+     * exceptions if any issues arise during the retrieval process.
+     *
+     * @param inventoryTypeIndex The index representing the specific type of inventory.
+     * @return The status of the inventory.
+     * @throws PortalException If there is a portal-level issue during status retrieval.
+     * @throws SystemException If there is a system-level issue during status retrieval.
+     * @throws AlepoCustomException If there is a custom exception defined by Alepo during
+     *             status retrieval.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unused")
     private void getInventoryStatus(long inventoryTypeIndex) throws PortalException, SystemException, AlepoCustomException
     {
@@ -131,6 +167,15 @@ public class InventoryTransferTask implements Runnable
     }
 
 
+    /**
+     * Adds the given InventoryRepository instance to the inventory transfer data map.
+     * This method is used to store repository instances in a centralized map, making them
+     * accessible during the inventory transfer process.
+     *
+     * @param inventoryRepository The InventoryRepository instance to add to the map.
+     *
+     * @AIGeneratedComment.
+     */
     private void addInventoryRepositoryinMap(InventoryRepository inventoryRepository)
     {
         inventoryTransferTaskData.getInventoryRepositoryListLock().lock();
@@ -145,6 +190,16 @@ public class InventoryTransferTask implements Runnable
     }
 
 
+    /**
+     * Increments the count of successful inventory transfer operations. This method
+     * updates the count within the provided InventoryRepository, indicating a successful
+     * transfer. It is used to track successful operations for reporting purposes.
+     *
+     * @param iRepository The InventoryRepository instance in which to increment the
+     *            success count.
+     *
+     * @AIGeneratedComment.
+     */
     private void incrementSuccessCount(InventoryRepository iRepository)
     {
         inventoryTransferTaskData.getSuccessCountLock().lock();
@@ -164,6 +219,13 @@ public class InventoryTransferTask implements Runnable
     }
 
 
+    /**
+     * Increments the count of failed inventory transfer attempts. This method is used to
+     * keep track of the number of unsuccessful transfer operations, which can be used for
+     * reporting or retry logic.
+     *
+     * @AIGeneratedComment.
+     */
     private void incrementFailedCount()
     {
         inventoryTransferTaskData.getFailedCountLock().lock();
@@ -179,6 +241,16 @@ public class InventoryTransferTask implements Runnable
     }
 
 
+    /**
+     * Writes an error log entry with the provided error message and the list of columns
+     * involved. This method is used to log errors that occur during the inventory
+     * transfer process, providing details about the error and where it occurred.
+     *
+     * @param errorMessage The message describing the error.
+     * @param Columnlist A comma-separated list of column names involved in the error.
+     *
+     * @AIGeneratedComment.
+     */
     private void writeErrorLog(String errorMessage, String Columnlist)
     {
         LogWriterVO logWriterVO = new LogWriterVO();
@@ -197,6 +269,15 @@ public class InventoryTransferTask implements Runnable
     }
 
 
+    /**
+     * Populates the inventory transfer data map with data retrieved from the given
+     * InventoryRepository. This method is used internally to convert repository data into
+     * a format suitable for the inventory transfer process.
+     *
+     * @param iRepository The InventoryRepository instance from which to retrieve data.
+     *
+     * @AIGeneratedComment.
+     */
     private void populateInventoryTransferDataMap(InventoryRepository iRepository)
     {
         Map<Long, InventoryTransferData> InventoryTransferDataMap = inventoryTransferTaskData.getInventoryTransferDataMap();
@@ -227,6 +308,14 @@ public class InventoryTransferTask implements Runnable
     }
 
 
+    /**
+     * Sets the inventory transfer data map with the relevant data needed for the
+     * inventory transfer process. This method is responsible for populating the map that
+     * will be used throughout the inventory transfer steps. It is assumed to be called
+     * after the necessary data has been initialized and is ready to be mapped.
+     *
+     * @AIGeneratedComment.
+     */
     public static void setInventoryTransferDataMap()
     {
         DelegateContext ctx = inventoryTransferTaskData.getContext();
@@ -238,6 +327,19 @@ public class InventoryTransferTask implements Runnable
     }
 
 
+    /**
+     * Initializes the data required for an inventory transfer operation. It sets up the
+     * transfer destination, note index, status map, and the delegate context. This method
+     * is typically called before performing inventory transfer tasks to ensure that all
+     * necessary data is properly set up.
+     *
+     * @param transferTo The identifier of the transfer destination.
+     * @param noteIndex The index of the note associated with the transfer.
+     * @param statusMap A map containing status information.
+     * @param context The delegate context for the operation.
+     *
+     * @AIGeneratedComment.
+     */
     public static void initializeData(String transferTo, long noteIndex, Map<String, String> statusMap, DelegateContext context)
     {
         inventoryTransferTaskData = new InventoryTransferTaskData();
@@ -248,6 +350,16 @@ public class InventoryTransferTask implements Runnable
     }
 
 
+    /**
+     * Retrieves the current InventoryTransferTaskData instance, which contains the data
+     * necessary for inventory transfer tasks. This static method provides a way to access
+     * task data that is being used or manipulated across multiple parts of the
+     * application.
+     *
+     * @return The current instance of InventoryTransferTaskData.
+     *
+     * @AIGeneratedComment.
+     */
     public static InventoryTransferTaskData getinventoryTransferTaskData()
     {
         return inventoryTransferTaskData;

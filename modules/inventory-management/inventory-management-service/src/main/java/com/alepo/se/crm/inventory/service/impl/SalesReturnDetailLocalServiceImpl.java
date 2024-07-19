@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.inventory.service.impl;
 
 import com.alepo.se.crm.inventory.exception.NoSuchSalesReturnDetailException;
@@ -24,22 +13,15 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the sales return detail local service.
+ * Provides the local service implementation for managing sales return details.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.inventory.service.SalesReturnDetailLocalService</code>
- * interface.
+ * This class implements the business logic for the local service, which is typically used
+ * for database interactions that do not require remote service calls. It extends the base
+ * implementation, adding any service-specific methods or logic.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see SalesReturnDetailLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.SalesReturnDetail", service = AopService.class)
 public class SalesReturnDetailLocalServiceImpl extends SalesReturnDetailLocalServiceBaseImpl
@@ -48,6 +30,17 @@ public class SalesReturnDetailLocalServiceImpl extends SalesReturnDetailLocalSer
     private static Log logger = LogFactoryUtil.getLog(SalesReturnDetailLocalServiceImpl.class);
 
 
+    /**
+     * Retrieves the SalesReturnDetail object associated with the given dispatch order
+     * item index.
+     *
+     * @param dispatchOrderItemIndex The index of the dispatch order item for which the
+     *            details are to be retrieved.
+     * @return The SalesReturnDetail object corresponding to the dispatch order item
+     *         index, or null if not found.
+     *
+     * @AIGeneratedComment.
+     */
     public SalesReturnDetail getByDispatchOrderItemIndex(long dispatchOrderItemIndex)
     {
         SalesReturnDetail salesReturnDetail = SalesReturnDetailLocalServiceUtil.createSalesReturnDetail(0L);
