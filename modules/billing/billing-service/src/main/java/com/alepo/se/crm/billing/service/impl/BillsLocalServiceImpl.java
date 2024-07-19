@@ -1,16 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
 
 package com.alepo.se.crm.billing.service.impl;
 
@@ -35,75 +22,88 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
+
 /**
- * The implementation of the bills local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.billing.service.BillsLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see BillsLocalServiceBaseImpl
- */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.billing.model.Bills",
-	service = AopService.class
-)
-public class BillsLocalServiceImpl extends BillsLocalServiceBaseImpl {
+* Provides local service implementation for managing bills. It extends the base implementation
+* and includes methods for fetching and processing bill-related data.
+*
+* @AIGeneratedComment.
+*
+* @author jitendra.jaware
+*/
+@Component(property = "model.class.name=com.alepo.se.crm.billing.model.Bills", service = AopService.class)
+public class BillsLocalServiceImpl extends BillsLocalServiceBaseImpl
+{
 
     private static Log _log = LogFactoryUtil.getLog(BillsLocalServiceImpl.class);
 
 
-    /**
-     * Returns the bill object by bill index and user index.
-     *
-     * @param billIndex the bill index
-     * @param userIndex the user index
-     * @return the bills
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     */
+/**
+* Retrieves a specific bill using its bill index and the user index.
+*
+* @param billIndex The index of the bill to retrieve.
+* @param userIndex The index of the user associated with the bill.
+* @return The requested Bills object or null if the bill cannot be found.
+* @throws PortalException If a portal-specific error occurs.
+* @throws SystemException If there is a system error while retrieving the bill.
+*
+* @AIGeneratedComment.
+*/
+    
     public Bills getBills(Long billIndex, long userIndex) throws PortalException, SystemException
     {
         return this.billsPersistence.findByBills(billIndex, userIndex);
     }
+
+
+/**
+* Retrieves a list of outstanding invoices for a subscriber identified by the user index.
+*
+* @param userIndex The unique identifier for the subscriber.
+* @return A list of outstanding Bills objects for the subscriber.
+* @throws PortalException If a portal-specific error occurs.
+* @throws SystemException If there is a system error while retrieving the invoices.
+*
+* @AIGeneratedComment.
+*/
     
-    /**
-     * Returns the outstanding invoice of a subscriber.
-     *   
-     * @param userIndex the user index
-     * @return the bills
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     */
     public List<Bills> getOutstandingInvociesOfSubscriber(long userIndex) throws PortalException, SystemException
     {
-            DynamicQuery checkPaymentAgainstInvoiceQuery = BillsLocalServiceUtil.dynamicQuery()
-                    .add(PropertyFactoryUtil.forName("paymentNumber").eq(0))
-                    .add(PropertyFactoryUtil.forName("userIndex").eq(userIndex));
-            List<Bills> paymentAgainstInvoiceList = (List) PaymentsLocalServiceUtil.dynamicQuery(checkPaymentAgainstInvoiceQuery);
-           return paymentAgainstInvoiceList;
+        DynamicQuery checkPaymentAgainstInvoiceQuery = BillsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("paymentNumber").eq(0))
+                .add(PropertyFactoryUtil.forName("userIndex").eq(userIndex));
+        List<Bills> paymentAgainstInvoiceList = (List) PaymentsLocalServiceUtil.dynamicQuery(checkPaymentAgainstInvoiceQuery);
+        return paymentAgainstInvoiceList;
     }
 
 
-    /**
-     * Returns the bill amount.
-     *
-     * @param billIndex the bill index
-     * @param userIndex the user index
-     * @return the bill amount
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     */
+/**
+* Retrieves the amount due for a bill identified by the bill index.
+*
+* @param billIndex The index of the bill.
+* @param userIndex The index of the user associated with the bill.
+* @return The amount due for the specified bill.
+* @throws PortalException If a portal-specific error occurs.
+* @throws SystemException If there is a system error while retrieving the bill amount.
+*
+* @AIGeneratedComment.
+*/
+    
     public float getBillAmount(Long billIndex, long userIndex) throws PortalException, SystemException
     {
         Bills bill = getBills(billIndex, userIndex);
         return (float) bill.getTotal();
     }
 
+/**
+* Checks if a payment for the given bill has already been processed to prevent duplicate processing.
+*
+* @param bill The bill to check for processed payment.
+* @param userIndex The index of the user associated with the bill.
+* @throws AlepoRollBackException If the payment has already been processed and an error needs to be signaled.
+*
+* @AIGeneratedComment.
+*/
 
     public void checkIfPaymentAlreadyProcessed(Bills bill, long userIndex) throws AlepoRollBackException
     {
@@ -125,11 +125,18 @@ public class BillsLocalServiceImpl extends BillsLocalServiceBaseImpl {
         }
     }
 
+/**
+* Retrieves the most recent bill for a given subscriber index.
+*
+* @param subscriberIndex The unique identifier for the subscriber.
+* @return The last Bills object generated for the subscriber or null if no bills are found.
+*
+* @AIGeneratedComment.
+*/
 
     public Bills getLastBill(long subscriberIndex)
     {
-        DynamicQuery dynamicQuery = BillsLocalServiceUtil.dynamicQuery()
-                .add(PropertyFactoryUtil.forName("userIndex").eq(subscriberIndex));
+        DynamicQuery dynamicQuery = BillsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("userIndex").eq(subscriberIndex));
         dynamicQuery.addOrder(OrderFactoryUtil.desc("createDate")).setLimit(0, 2);
         List<Bills> bills;
         try
@@ -147,14 +154,35 @@ public class BillsLocalServiceImpl extends BillsLocalServiceBaseImpl {
         _log.debug("returning empty payment Object");
         return new BillsImpl();
     }
-    
+
+/**
+* Fetches all bills associated with a specific subscriber index.
+*
+* @param subscriberIndex The unique identifier for the subscriber.
+* @return A list of Bills objects for the specified subscriber index.
+* @throws PortalException If a portal-specific error occurs.
+* @throws SystemException If there is a system error while retrieving the bills.
+*
+* @AIGeneratedComment.
+*/
+
     public List<Bills> fetchBillsBySubscriberIndex(long subscriberIndex) throws PortalException, SystemException
     {
         return billsPersistence.findByBillsBySubscriberIndex(subscriberIndex);
     }
-    
+
+/**
+* Retrieves a list of unpaid bills for a given subscriber index.
+*
+* @param subscriberIndex The unique identifier for the subscriber.
+* @return A list of Bills objects representing unpaid bills for the subscriber.
+* @throws SystemException If there is a system error while retrieving the bills.
+*
+* @AIGeneratedComment.
+*/
+
     public List<Bills> getUnPaidBills(long subscriberIndex) throws SystemException
     {
-        return billsPersistence.findByUnPaidAmount(subscriberIndex, 0d);
+        return billsPersistence.findByUnPaidAmount(subscriberIndex, 0d, 1);
     }
 }

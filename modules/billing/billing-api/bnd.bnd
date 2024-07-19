@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Billing API
 Bundle-SymbolicName: com.alepo.se.crm.billing.api
-Bundle-Version: 12.0.0
+Bundle-Version: 12.3.0
 Revision: HEAD
 Branch: main
 Export-Package:\
@@ -9,7 +9,6 @@ Export-Package:\
 	com.alepo.se.crm.billing.service,\
 	com.alepo.se.crm.billing.service.persistence,\
 	com.alepo.se.crm.billing.invoice,\
-	com.alepo.se.crm.billing.processor,\
-	com.alepo.se.crm.billing.aspect.helper
+	com.alepo.se.crm.billing.processor
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../billing-service/service.xml

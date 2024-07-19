@@ -1,16 +1,19 @@
 Bundle-Name: Alepo Billing Service
 Bundle-SymbolicName: com.alepo.se.crm.billing.service
-Bundle-Version: 12.0.0
+Bundle-Version: 12.3.0
 Revision: HEAD
 Branch: main
 Liferay-Require-SchemaVersion: 1.0.0
 Liferay-Service: true
 -dsannotations-options: inherit
 Export-Package:\
-	com.alepo.se.crm.billing.model.impl
+	com.alepo.se.crm.billing.model.impl*
 Import-Package:\
 	!org.aspectj.runtime.internal,\
 	!com.bea.jvm,\
+	com.alepo.se.administrator.utils*,\
+	\
+	!groovyjarjarantlr
 	*
 DynamicImport-Package: *
 -liferay-aggregate-resource-bundles: \

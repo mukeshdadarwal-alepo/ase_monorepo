@@ -3,7 +3,7 @@ create index IX_7D5109B6 on CashRegisterAudit (cashRegisterId[$COLUMN_LENGTH:75$
 create index IX_4A3E150A on billingstatistics (status[$COLUMN_LENGTH:75$]);
 
 create index IX_3C49116E on bills (BillIndex, UserIndex);
-create index IX_3229AFF6 on bills (UserIndex, UnpaidAmount);
+create index IX_C6E5FCFC on bills (UserIndex, UnpaidAmount, Status);
 
 create index IX_B1F94859 on cashRegister (assignedTo[$COLUMN_LENGTH:75$]);
 

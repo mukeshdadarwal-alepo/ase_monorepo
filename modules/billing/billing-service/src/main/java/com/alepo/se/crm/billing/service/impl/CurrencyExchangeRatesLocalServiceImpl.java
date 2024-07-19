@@ -1,16 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
 
 package com.alepo.se.crm.billing.service.impl;
 
@@ -43,28 +30,39 @@ import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
 
+
+
 /**
- * The implementation of the currency exchange rates local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.billing.service.CurrencyExchangeRatesLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see CurrencyExchangeRatesLocalServiceBaseImpl
- */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.billing.model.CurrencyExchangeRates",
-	service = AopService.class
-)
-public class CurrencyExchangeRatesLocalServiceImpl
-	extends CurrencyExchangeRatesLocalServiceBaseImpl {
-    
+* Provides local service implementation for managing currency exchange rates.
+* This class extends the base service implementation to add business logic for currency conversion features.
+*
+* @AIGeneratedComment.
+*
+* @author jitendra.jaware
+*/
+@Component(property = "model.class.name=com.alepo.se.crm.billing.model.CurrencyExchangeRates", service = AopService.class)
+public class CurrencyExchangeRatesLocalServiceImpl extends CurrencyExchangeRatesLocalServiceBaseImpl
+{
+
+/**
+* The decimal format used for formatting currency values.
+* It is initialized with a format pattern obtained from the constants map.
+*
+* @AIGeneratedComment.
+*/
     protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     protected DecimalFormat decimalFormat = new DecimalFormat(constantsMap.get("currencyFormat"));
+
+/**
+* Converts a specified amount of money to a different currency.
+* The conversion uses the current exchange rate for the specified foreign currency.
+*
+* @param amount The amount of money to convert.
+* @param foreignCurrency The code of the foreign currency to convert to.
+* @throws AlepoRollBackException If there is an error during the conversion process.
+*
+* @AIGeneratedComment.
+*/
 
     public JSONObject convertCurrency(double amount, String foreignCurrency) throws AlepoRollBackException
     {
@@ -91,11 +89,11 @@ public class CurrencyExchangeRatesLocalServiceImpl
                 object.put("defaultCurrency", defaultCurrency);
                 Format formatter = new SimpleDateFormat("dd-MM-yyyy");
                 String dateString = formatter.format(currencyExchangeRate.getImportDate());
-                object.put("appiledExchangeRateDate",dateString);
+                object.put("appiledExchangeRateDate", dateString);
             }
             catch (NoSuchCurrencyExchangeRatesException e)
             {
-            	throw new AlepoRollBackException(BillingErrorKeys.KEY_NO_EXCHANGERATES_DEFINED, defaultCurrency, foreignCurrency);
+                throw new AlepoRollBackException(BillingErrorKeys.KEY_NO_EXCHANGERATES_DEFINED, defaultCurrency, foreignCurrency);
             }
             catch (SystemException e)
             {
@@ -105,6 +103,17 @@ public class CurrencyExchangeRatesLocalServiceImpl
         return object;
     }
 
+/**
+* Converts the currency of a subscriber's bill to a specified foreign currency.
+* This method uses the current exchange rate to calculate the converted amounts.
+*
+* @param subscriberIndex The index of the subscriber whose bill is to be converted.
+* @param invoiceNumber The invoice number of the bill to convert.
+* @param foreignCurrency The code of the foreign currency to convert to.
+* @throws AlepoRollBackException If there is an error during the conversion process.
+*
+* @AIGeneratedComment.
+*/
 
     public JSONObject convertCurrencyForBill(long subscriberIndex, long invoiceNumber, String foreignCurrency) throws AlepoRollBackException
     {
@@ -112,7 +121,7 @@ public class CurrencyExchangeRatesLocalServiceImpl
         String defaultCurrency = ConfUtil.getInstance().getKeyValue("Constants", "CurrencyName", "");
         try
         {
-        	Bills bill = BillsLocalServiceUtil.getBills(invoiceNumber, subscriberIndex);
+            Bills bill = BillsLocalServiceUtil.getBills(invoiceNumber, subscriberIndex);
             if (GetterUtil.getString(defaultCurrency).equalsIgnoreCase(foreignCurrency))
             {
                 object.put("totalAmountToPost", bill.getTotal() + "");
@@ -123,19 +132,19 @@ public class CurrencyExchangeRatesLocalServiceImpl
             }
             else
             {
-            	CurrencyExchangeRates currencyExchangeRate = getCurrencyExchangeRate(defaultCurrency, foreignCurrency);
-         		object.put("totalAmountToPost", bill.getTotal() + "");
-         		object.put("totalForeignCurrencyCharge", bill.getTotalForeignCurrencyCharge() + "");
-         		object.put("exchangeRate", bill.getToForeignCurrencyExchRate() + "");
-         		object.put("defaultCurrency", defaultCurrency);
-         		Format formatter = new SimpleDateFormat("dd-MM-yyyy");
-         		String dateString = formatter.format(bill.getCreateDate());
-         		object.put("appiledExchangeRateDate",dateString);
+                CurrencyExchangeRates currencyExchangeRate = getCurrencyExchangeRate(defaultCurrency, foreignCurrency);
+                object.put("totalAmountToPost", bill.getTotal() + "");
+                object.put("totalForeignCurrencyCharge", bill.getTotalForeignCurrencyCharge() + "");
+                object.put("exchangeRate", bill.getToForeignCurrencyExchRate() + "");
+                object.put("defaultCurrency", defaultCurrency);
+                Format formatter = new SimpleDateFormat("dd-MM-yyyy");
+                String dateString = formatter.format(bill.getCreateDate());
+                object.put("appiledExchangeRateDate", dateString);
             }
         }
         catch (NoSuchCurrencyExchangeRatesException e)
         {
-        	throw new AlepoRollBackException(BillingErrorKeys.KEY_NO_EXCHANGERATES_DEFINED, defaultCurrency, foreignCurrency);
+            throw new AlepoRollBackException(BillingErrorKeys.KEY_NO_EXCHANGERATES_DEFINED, defaultCurrency, foreignCurrency);
         }
         catch (NoSuchBillsException nex)
         {
@@ -152,6 +161,15 @@ public class CurrencyExchangeRatesLocalServiceImpl
         return object;
     }
 
+/**
+* Retrieves the exchange rate between two specified currencies.
+*
+* @param fromCurrency The currency code to convert from.
+* @param toCurrency The currency code to convert to.
+* @return The CurrencyExchangeRates object containing the exchange rate information.
+*
+* @AIGeneratedComment.
+*/
 
     public CurrencyExchangeRates getCurrencyExchangeRate(String fromCurrency, String toCurrency)
             throws SystemException, NoSuchCurrencyExchangeRatesException

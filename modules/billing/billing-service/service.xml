@@ -38,6 +38,7 @@
 		<column name="startTime" type="Date" db-name="StartTime" />
 		<column name="endTime" type="Date" db-name="EndTime" />
 		<column name="status" type="String" db-name="Status" />
+		<column name="maxBillingErrorAllowed" type="int" db-name="MaxBillingErrorAllowed" />
 	</entity>
 
 
@@ -107,6 +108,21 @@
 		<column name="unpaidAmount" type="double" db-name="UnpaidAmount"></column>
 		<column name="payBydate" type="Date" db-name="PayBydate" />
 		<column name="sendForAllocation" type="boolean" db-name="SendForAllocation" />
+		<column name="status" type="int" db-name="Status" />
+		<column name="referenceBillIndex" type="int" db-name="ReferenceBillIndex" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="lastUpdateDate" type="Date" db-name="LastUpdateDate" />
+		<column name="externalRefNo" type="String" db-name="ExternalRefNo" />
+		<column name="usagePeriodStartDate" type="Date" db-name="UsagePeriodStartDate" />
+		<column name="usagePeriodEndDate" type="Date" db-name="UsagePeriodEndDate" />
+		<column name="srcAcctIndex" type="int" db-name="SrcAcctIndex" />
+		<column name="descAcctIndex" type="int" db-name="descAcctIndex" />
+		<column name="billingFunctionalCode" type="int" db-name="BillingFunctionalCode" />
+		<column name="billTestTargetIndex" type="int" db-name="BillTestTargetIndex" />
 		<order>
 			<order-column name="createDate" order-by="asc" />
 		</order>
@@ -120,6 +136,7 @@
 		<finder return-type="Collection" name="UnPaidAmount">
 			<finder-column name="userIndex" />
 			<finder-column name="unpaidAmount" comparator="&gt;"/>
+			<finder-column name="status" />
 		</finder>
 	</entity>
 	<entity name="BillsSections" table="billssections"
@@ -135,8 +152,16 @@
 		<column name="infoThree" type="int" db-name="Info3" />
 		<column name="remark" type="String" db-name="Remark" />
 		<column name="glCode" type="int" db-name="GLCode" />
-		<column name="foreignCurrencyCharge" type="float"
-			db-name="ForeignCurrencyCharge" />
+		<column name="foreignCurrencyCharge" type="float" db-name="ForeignCurrencyCharge" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="serviceTransactionIndex" type="Long" db-name="ServiceTransactionIndex" />
+		<column name="serviceOptionIndex" type="int" db-name="ServiceOptionIndex" />
+		<column name="productIndex" type="int" db-name="ProductIndex" />
+		<column name="serviceIdentifier" type="String" db-name="serviceIdentifier" />
 	</entity>
 	<entity name="ManualBilling" table="manualbilling"
 		local-service="true" cache-enabled="false">
@@ -219,6 +244,8 @@
 		<column name="billDate" type="Date" db-name="BillDate" />
 		<column name="productIndex" type="Long" db-name="ProductIndex" />
 		<column name="chargeType" type="int" db-name="ChargeType" />
+		<column name="instalmentNumber" type="int" db-name="instalmentNumber" />
+		<column name="billIndex" type="long" db-name="billIndex" />
 		<finder return-type="Collection" name="BalanceSetupFee">
 			<finder-column name="userIndex" />
 			<finder-column name="productIndex" />
@@ -299,5 +326,10 @@
 		<finder return-type="BillingStatistics" name="BillingStatisticsByStatus">
 			<finder-column name="status"></finder-column>
 		</finder>
+	</entity>
+	<!-- CustomQuery -->
+	<entity name="CustomQuery" table="QustomQuery"
+		local-service="true" remote-service="false">
+		<column name="queryId" type="long" primary="true" />
 	</entity>
 </service-builder>

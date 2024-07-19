@@ -42,6 +42,14 @@
 		<field name="unpaidAmount" type="double" />
 		<field name="payBydate" type="Date" />
 		<field name="sendForAllocation" type="boolean" />
+		<field name="status" type="int" />
+		<field name="referenceBillIndex" type="int" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="lastUpdateDate" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.billing.model.BillsSections">
 		<field name="billSectionIndex" type="long" />
@@ -54,6 +62,12 @@
 		<field name="remark" type="String" />
 		<field name="glCode" type="int" />
 		<field name="foreignCurrencyCharge" type="float" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="serviceTransactionIndex" type="Long" />
 	</model>
 	<model name="com.alepo.se.crm.billing.model.CashRegister">
 		<field name="cashRegisterIndex" type="long" />

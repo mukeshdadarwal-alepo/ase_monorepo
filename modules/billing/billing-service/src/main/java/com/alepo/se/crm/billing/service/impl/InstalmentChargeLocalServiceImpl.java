@@ -1,16 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
 
 package com.alepo.se.crm.billing.service.impl;
 
@@ -24,27 +11,35 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
+
 /**
- * The implementation of the instalment charge local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.billing.service.InstalmentChargeLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see InstalmentChargeLocalServiceBaseImpl
- */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.billing.model.InstalmentCharge",
-	service = AopService.class
-)
-public class InstalmentChargeLocalServiceImpl
-	extends InstalmentChargeLocalServiceBaseImpl {
-    public List<InstalmentCharge> getBalanceSetupFee(long subscriberIndex, long productIndex, long serviceOptionIndex, int chargeType) throws PortalException, SystemException
+* The InstalmentChargeLocalServiceImpl class handles business logic related to instalment charges within the system.
+* It extends the InstalmentChargeLocalServiceBaseImpl to provide concrete implementations of the methods defined in the base class.
+*
+* @AIGeneratedComment.
+*
+* @author jitendra.jaware
+*/
+@Component(property = "model.class.name=com.alepo.se.crm.billing.model.InstalmentCharge", service = AopService.class)
+public class InstalmentChargeLocalServiceImpl extends InstalmentChargeLocalServiceBaseImpl
+{
+/**
+* Retrieves a list of InstalmentCharge objects that represent the balance setup fee for a given subscriber, product, and service option.
+* This method filters the charges based on the charge type provided.
+*
+* @param subscriberIndex The index of the subscriber for whom the charges are being retrieved.
+* @param productIndex The index of the product associated with the charges.
+* @param serviceOptionIndex The index of the service option associated with the charges.
+* @param chargeType The type of charge to be retrieved.
+* @return A list of InstalmentCharge objects corresponding to the balance setup fees.
+*
+* @AIGeneratedComment.
+*/
+
+    public List<InstalmentCharge> getBalanceSetupFee(long subscriberIndex, long productIndex, long serviceOptionIndex, int chargeType)
+            throws PortalException, SystemException
     {
-       return this.instalmentChargePersistence.findByBalanceSetupFee(subscriberIndex, productIndex, serviceOptionIndex, chargeType);
+        return this.instalmentChargePersistence.findByBalanceSetupFee(subscriberIndex, productIndex, serviceOptionIndex, chargeType);
     }
 }

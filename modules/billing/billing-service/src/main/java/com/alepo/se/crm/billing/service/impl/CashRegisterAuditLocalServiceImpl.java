@@ -1,16 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
 
 package com.alepo.se.crm.billing.service.impl;
 
@@ -21,28 +8,36 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 import org.osgi.service.component.annotations.Component;
 
+
+
 /**
- * The implementation of the cash register audit local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.billing.service.CashRegisterAuditLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see CashRegisterAuditLocalServiceBaseImpl
- */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.billing.model.CashRegisterAudit",
-	service = AopService.class
-)
-public class CashRegisterAuditLocalServiceImpl
-	extends CashRegisterAuditLocalServiceBaseImpl {
+* The CashRegisterAuditLocalServiceImpl class provides a concrete implementation
+* for handling operations related to CashRegisterAudit entities.
+* This service is responsible for business logic associated with cash register
+* audits, such as creating, retrieving, updating, and deleting audit records.
+*
+* @AIGeneratedComment.
+*
+* @author jitendra.jaware
+*/
+@Component(property = "model.class.name=com.alepo.se.crm.billing.model.CashRegisterAudit", service = AopService.class)
+public class CashRegisterAuditLocalServiceImpl extends CashRegisterAuditLocalServiceBaseImpl
+{
+/**
+* Retrieves a CashRegisterAudit object by its cash register ID and status.
+* This method is used to find a specific audit entry in the system based on the
+* unique identifier of the cash register and its processing status.
+*
+* @param cashRegisterId The unique identifier of the cash register.
+* @param status The processing status of the cash register audit.
+* @return The CashRegisterAudit object if found, otherwise null.
+* @throws SystemException if there is a problem accessing the system resources.
+*
+* @AIGeneratedComment.
+*/
 
     public CashRegisterAudit getByCashRegisterIdAndStatus(String cashRegisterId, int status) throws SystemException
     {
-        return this.cashRegisterAuditPersistence.fetchByCashRegisterAudit(cashRegisterId,status);
+        return this.cashRegisterAuditPersistence.fetchByCashRegisterAudit(cashRegisterId, status);
     }
 }

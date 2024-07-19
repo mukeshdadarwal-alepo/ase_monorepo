@@ -72,7 +72,15 @@ create table bills (
 	ForeignCurrencySubTotal DOUBLE,
 	UnpaidAmount DOUBLE,
 	PayBydate DATE null,
-	SendForAllocation BOOLEAN
+	SendForAllocation BOOLEAN,
+	Status INTEGER,
+	ReferenceBillIndex INTEGER,
+	CustomField1 VARCHAR(75) null,
+	CustomField2 VARCHAR(75) null,
+	CustomField3 VARCHAR(75) null,
+	CustomField4 VARCHAR(75) null,
+	CustomField5 VARCHAR(75) null,
+	LastUpdateDate DATE null
 );
 
 create table billssections (
@@ -86,6 +94,12 @@ create table billssections (
 	Remark VARCHAR(75) null,
 	GLCode INTEGER,
 	ForeignCurrencyCharge DOUBLE,
+	CustomField1 VARCHAR(75) null,
+	CustomField2 VARCHAR(75) null,
+	CustomField3 VARCHAR(75) null,
+	CustomField4 VARCHAR(75) null,
+	CustomField5 VARCHAR(75) null,
+	ServiceTransactionIndex LONG,
 	primary key (BillSectionIndex, BillIndex)
 );
 

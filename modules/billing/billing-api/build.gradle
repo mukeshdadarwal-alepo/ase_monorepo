@@ -36,7 +36,7 @@ tasks.withType(Checkstyle) {
 }
 dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
-	compileOnly project(":modules:administrator:administrator-api")
+    compileOnly project(":modules:administrator:administrator-api")
 	compileOnly project(":modules:utils")
 	compile project(":modules:rating-charging:rating-charging-api")
 	compileOnly group: "org.osgi", name: "org.osgi.service.component.annotations", version: "1.3.0"

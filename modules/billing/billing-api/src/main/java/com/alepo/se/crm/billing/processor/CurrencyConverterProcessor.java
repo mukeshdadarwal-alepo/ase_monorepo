@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.billing.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -19,16 +16,30 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class CurrencyConverterProcessor extends a request processor to convert currency into the desired currency.
+ * The CurrencyConverterProcessor class handles currency conversion requests.
+ *
+ * This class extends RequestProcessorAbstract and is responsible for processing currency
+ * conversion requests by performing the necessary calculations and applying exchange
+ * rates. It may interact with external services or databases to retrieve current exchange
+ * rate information.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class CurrencyConverterProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new currency converter processor.
+     * Constructor for CurrencyConverterProcessor which initializes the processor. This
+     * may involve setting up connections, resources, or configurations that are required
+     * for the processor to function properly.
      *
-     * @throws Exception the exception
+     * @throws Exception if initialization fails due to configuration errors or resource
+     *             unavailability.
+     *
+     * @AIGeneratedComment.
      */
     public CurrencyConverterProcessor() throws Exception
     {
@@ -36,10 +47,15 @@ public class CurrencyConverterProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response. This method takes a
+     * DelegateContext object containing request data and uses it to perform business
+     * logic, then constructs and returns a DelegateResponse.
+     *
+     * @param ctx The context of the delegate request containing necessary data.
+     * @return A DelegateResponse object containing the result of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -61,7 +77,9 @@ public class CurrencyConverterProcessor extends RequestProcessorAbstract
                 long invoiceNumber = GetterUtil.getLong((String) ctx.getValue("invoiceNumber"));
                 float invoiceAmount = BillsLocalServiceUtil.getBillAmount(invoiceNumber, subscriberIndex);
                 String foreignCurrency = GetterUtil.getString((String) ctx.getValue("exchangeCurrency"));
-                // object = CurrencyExchangeRatesLocalServicseUtil.convertCurrency(invoiceAmount, foreignCurrency);
+                // object =
+                // CurrencyExchangeRatesLocalServicseUtil.convertCurrency(invoiceAmount,
+                // foreignCurrency);
                 object = CurrencyExchangeRatesLocalServiceUtil.convertCurrencyForBill((int) subscriberIndex, invoiceNumber, foreignCurrency);
             }
             delegateResponse.setValue("totalAmountToPost", object.getString("totalAmountToPost"));

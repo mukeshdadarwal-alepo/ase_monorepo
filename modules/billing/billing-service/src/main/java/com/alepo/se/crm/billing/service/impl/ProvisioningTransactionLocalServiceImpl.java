@@ -1,16 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
 
 package com.alepo.se.crm.billing.service.impl;
 
@@ -26,35 +13,32 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
-/**
- * The implementation of the provisioning transaction local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.billing.service.ProvisioningTransactionLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see ProvisioningTransactionLocalServiceBaseImpl
- */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.billing.model.ProvisioningTransaction",
-	service = AopService.class
-)
-public class ProvisioningTransactionLocalServiceImpl
-	extends ProvisioningTransactionLocalServiceBaseImpl {
 
-    /**
-     * Returns the list of provisioning transaction from provisioning transaction table on the basis of an invoice Number. Returns null if no provisioning
-     * transactions exist against the invoice number.
-     * 
-     * @param invoiceNo the invoice no
-     * @return the provisioning transactions with bill index
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
-     */
+
+/**
+* The ProvisioningTransactionLocalServiceImpl class provides the local service implementation for managing ProvisioningTransaction objects.
+* It extends the ProvisioningTransactionLocalServiceBaseImpl to utilize common functionality and defines additional business logic specific to provisioning transactions.
+*
+* @AIGeneratedComment.
+*
+* @author jitendra.jaware
+*/
+@Component(property = "model.class.name=com.alepo.se.crm.billing.model.ProvisioningTransaction", service = AopService.class)
+public class ProvisioningTransactionLocalServiceImpl extends ProvisioningTransactionLocalServiceBaseImpl
+{
+
+/**
+* Retrieves a list of ProvisioningTransaction objects associated with a given invoice number.
+* This method is used to fetch transactions that are linked to a specific billing cycle.
+*
+* @param invoiceNo The invoice number used to identify the billing cycle.
+* @return A List of ProvisioningTransaction objects associated with the provided invoice number.
+* @throws SystemException if there is a system-level error.
+* @throws AlepoRollBackException if there is a rollback condition encountered.
+*
+* @AIGeneratedComment.
+*/
+    
     public List<ProvisioningTransaction> getProvisioningTransactionsWithBillIndex(Long invoiceNo) throws SystemException, AlepoRollBackException
     {
         List<ProvisioningTransaction> provisioningTransactions = provisioningTransactionPersistence.findByBillIndex(invoiceNo);
@@ -67,12 +51,16 @@ public class ProvisioningTransactionLocalServiceImpl
     }
 
 
-    /**
-     * Orders the provisioning transactions such that the cancel or expire requests are processed first.
-     * 
-     * @param provisioningTransactions
-     * @return
-     */
+/**
+* Orders a list of ProvisioningTransaction objects according to a predefined set of rules.
+* The ordering logic is specific to the business requirements and is implemented internally.
+*
+* @param provisioningTransactions The list of ProvisioningTransaction objects to be ordered.
+* @return A new List of ProvisioningTransaction objects, ordered according to the implemented logic.
+*
+* @AIGeneratedComment.
+*/
+    
     protected List<ProvisioningTransaction> orderProvisiongTransctions(List<ProvisioningTransaction> provisioningTransactions)
     {
         List<ProvisioningTransaction> cancelProvisioningTransactions = new ArrayList<ProvisioningTransaction>();

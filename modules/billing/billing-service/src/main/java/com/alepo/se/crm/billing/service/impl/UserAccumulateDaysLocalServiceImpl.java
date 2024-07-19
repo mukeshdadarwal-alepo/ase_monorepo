@@ -1,16 +1,7 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
+
 package com.alepo.se.crm.billing.service.impl;
 
+import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
 import com.alepo.se.crm.billing.exception.NoSuchUserAccumulateDaysException;
 import com.alepo.se.crm.billing.model.UserAccumulateDays;
 import com.alepo.se.crm.billing.service.UserAccumulateDaysLocalServiceUtil;
@@ -28,36 +19,38 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 
 
+
 /**
- * The implementation of the user accumulate days local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.billing.service.UserAccumulateDaysLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see UserAccumulateDaysLocalServiceBaseImpl
- */
+* Provides local service implementation for managing UserAccumulateDays entities.
+* This class extends the base service implementation to provide business logic for user accumulation of days based on transactions.
+*
+* @AIGeneratedComment.
+*
+* @author Your Name
+*/
 @Component(property = "model.class.name=com.alepo.se.crm.billing.model.UserAccumulateDays", service = AopService.class)
 public class UserAccumulateDaysLocalServiceImpl extends UserAccumulateDaysLocalServiceBaseImpl
 {
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.UserAccumulateDaysLocalService#
-     * logSubscriberAccumulateDays(java.lang.Long, java.lang.String, java.lang.String,
-     * java.lang.String, java.lang.String)
-     */
+/**
+* Logs the accumulation of days for a subscriber based on transaction type and duration, with a specific bank name.
+* This method captures the accumulation of days for a subscriber's transaction, taking into account the bank involved.
+*
+* @param subscriberIndex The index of the subscriber whose accumulation days are to be logged.
+* @param transactionType The type of transaction that affects the accumulation.
+* @param durationOption The option that defines how the duration affects the accumulation.
+* @param duration The duration value to be used in the calculation.
+* @param bankName The name of the bank involved in the transaction.
+* @return The updated UserAccumulateDays object after logging the accumulate days.
+* @throws SystemException if there is a system error during the logging process.
+* @throws NoSuchBankTypesException if the bank type does not exist.
+* @throws NoSuchOperationsEventException if the operation event does not exist.
+*
+* @AIGeneratedComment.
+*/
+    
     public UserAccumulateDays logSubscriberAccumulateDays(Long subscriberIndex, String transactionType, String durationOption, String duration,
-            String bankName) throws SystemException, NoSuchBankTypesException
+            String bankName) throws SystemException, NoSuchBankTypesException, NoSuchOperationsEventException
     {
         UserAccumulateDays userAccumulateDay = createAccumulateObject(subscriberIndex, transactionType, durationOption, duration);
         userAccumulateDay.setBankName(bankName);
@@ -65,6 +58,21 @@ public class UserAccumulateDaysLocalServiceImpl extends UserAccumulateDaysLocalS
         return addAndRefresh(subscriberIndex, userAccumulateDay);
     }
 
+/**
+* Logs the accumulation of days for a subscriber based on transaction type and duration, adjusting services accordingly.
+* This method handles the logic of logging and updating the accumulate days for a subscriber, considering service adjustments.
+*
+* @param subscriberIndex The index of the subscriber whose accumulation days are to be logged.
+* @param transactionType The type of transaction that affects the accumulation.
+* @param durationOption The option that defines how the duration affects the accumulation.
+* @param duration The duration value to be used in the calculation.
+* @param adjustServices A list of service identifiers that need adjustments.
+* @param serviceIndifers A string representing service indifferences that might affect the accumulation.
+* @return The updated UserAccumulateDays object after logging the accumulate days.
+* @throws SystemException if there is a system error during the logging process.
+*
+* @AIGeneratedComment.
+*/
 
     public UserAccumulateDays logSubscriberAccumulateDays(Long subscriberIndex, String transactionType, String durationOption, String duration,
             List<Long> adjustServices, String serviceIndifers) throws SystemException
@@ -75,6 +83,17 @@ public class UserAccumulateDaysLocalServiceImpl extends UserAccumulateDaysLocalS
         return addAndRefresh(subscriberIndex, userAccumulateDay);
     }
 
+/**
+* Adds and refreshes the accumulation days for a given subscriber's UserAccumulateDays object.
+* This method updates the accumulation days and refreshes the state of the object in the system.
+*
+* @param subscriberIndex The index of the subscriber whose accumulation is to be updated.
+* @param userAccumulateDay The UserAccumulateDays object to be refreshed and updated.
+* @return The refreshed UserAccumulateDays object with updated accumulation days.
+* @throws SystemException if there is a system error during the update process.
+*
+* @AIGeneratedComment.
+*/
 
     private UserAccumulateDays addAndRefresh(Long subscriberIndex, UserAccumulateDays userAccumulateDay) throws SystemException
     {
@@ -90,6 +109,18 @@ public class UserAccumulateDaysLocalServiceImpl extends UserAccumulateDaysLocalS
         }
     }
 
+/**
+* Creates a new UserAccumulateDays object for a subscriber with the specified transaction details.
+* This method initializes the accumulation object based on the subscriber's index and transaction information.
+*
+* @param subscriberIndex The index of the subscriber for whom the accumulation object is to be created.
+* @param transactionType The type of transaction that will affect the accumulation.
+* @param durationOption The option that defines how the duration affects the accumulation.
+* @param duration The duration value to be used in the accumulation.
+* @return A new UserAccumulateDays object initialized with the provided details.
+*
+* @AIGeneratedComment.
+*/
 
     private UserAccumulateDays createAccumulateObject(Long subscriberIndex, String transactionType, String durationOption, String duration)
             throws SystemException
@@ -105,16 +136,19 @@ public class UserAccumulateDaysLocalServiceImpl extends UserAccumulateDaysLocalS
     }
 
 
-    /**
-     * Sets the change time depending on duration of the user accumulated days, months or
-     * minutes.
-     * 
-     * @param userAccumulateDay the user accumulate day
-     * @param transactionType the transaction type
-     * @param durationOption the duration option
-     * @param duration the duration
-     * @return the user accumulate days
-     */
+/**
+* Sets the change time for a UserAccumulateDays object based on the transaction type and duration.
+* This method adjusts the accumulate days based on the transaction type and the specified duration option.
+*
+* @param userAccumulateDay The UserAccumulateDays object to be updated.
+* @param transactionType The type of transaction that affects the accumulation.
+* @param durationOption The option that defines how the duration affects the accumulation.
+* @param duration The duration value to be used in the calculation.
+* @return The updated UserAccumulateDays object with the new change time set.
+*
+* @AIGeneratedComment.
+*/
+    
     private UserAccumulateDays setchangeTime(UserAccumulateDays userAccumulateDay, String transactionType, String durationOption, String duration)
     {
         int timeTochange = 0;

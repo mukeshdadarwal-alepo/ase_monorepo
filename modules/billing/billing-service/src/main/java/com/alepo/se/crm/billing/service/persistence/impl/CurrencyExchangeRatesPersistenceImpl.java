@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.billing.service.persistence.impl;
 
 import com.alepo.se.crm.billing.exception.NoSuchCurrencyExchangeRatesException;
@@ -58,6 +55,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the currency exchange rates service.
  *
@@ -68,714 +66,695 @@ import org.osgi.service.component.annotations.Reference;
  * @author Brian Wing Shun Chan
  * @generated
  */
-@Component(
-	service = {CurrencyExchangeRatesPersistence.class, BasePersistence.class}
-)
-public class CurrencyExchangeRatesPersistenceImpl
-	extends BasePersistenceImpl<CurrencyExchangeRates>
-	implements CurrencyExchangeRatesPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>CurrencyExchangeRatesUtil</code> to access the currency exchange rates persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		CurrencyExchangeRatesImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public CurrencyExchangeRatesPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("currencyRatesIndex", "CurrencyRatesIndex");
-		dbColumnNames.put("fromCurrencyName", "FromCurrencyName");
-		dbColumnNames.put("toCurrencyName", "ToCurrencyName");
-		dbColumnNames.put("exchangeRate", "ExchangeRate");
-		dbColumnNames.put("importDate", "ImportDate");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(CurrencyExchangeRates.class);
-
-		setModelImplClass(CurrencyExchangeRatesImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(CurrencyExchangeRatesTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the currency exchange rates in the entity cache if it is enabled.
-	 *
-	 * @param currencyExchangeRates the currency exchange rates
-	 */
-	@Override
-	public void cacheResult(CurrencyExchangeRates currencyExchangeRates) {
-		dummyEntityCache.putResult(
-			CurrencyExchangeRatesImpl.class,
-			currencyExchangeRates.getPrimaryKey(), currencyExchangeRates);
-	}
-
-	/**
-	 * Caches the currency exchange rateses in the entity cache if it is enabled.
-	 *
-	 * @param currencyExchangeRateses the currency exchange rateses
-	 */
-	@Override
-	public void cacheResult(
-		List<CurrencyExchangeRates> currencyExchangeRateses) {
-
-		for (CurrencyExchangeRates currencyExchangeRates :
-				currencyExchangeRateses) {
-
-			if (dummyEntityCache.getResult(
-					CurrencyExchangeRatesImpl.class,
-					currencyExchangeRates.getPrimaryKey()) == null) {
-
-				cacheResult(currencyExchangeRates);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all currency exchange rateses.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(CurrencyExchangeRatesImpl.class);
-
-		dummyFinderCache.clearCache(CurrencyExchangeRatesImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the currency exchange rates.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(CurrencyExchangeRates currencyExchangeRates) {
-		dummyEntityCache.removeResult(
-			CurrencyExchangeRatesImpl.class, currencyExchangeRates);
-	}
-
-	@Override
-	public void clearCache(
-		List<CurrencyExchangeRates> currencyExchangeRateses) {
-
-		for (CurrencyExchangeRates currencyExchangeRates :
-				currencyExchangeRateses) {
-
-			dummyEntityCache.removeResult(
-				CurrencyExchangeRatesImpl.class, currencyExchangeRates);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(CurrencyExchangeRatesImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(
-				CurrencyExchangeRatesImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new currency exchange rates with the primary key. Does not add the currency exchange rates to the database.
-	 *
-	 * @param currencyRatesIndex the primary key for the new currency exchange rates
-	 * @return the new currency exchange rates
-	 */
-	@Override
-	public CurrencyExchangeRates create(long currencyRatesIndex) {
-		CurrencyExchangeRates currencyExchangeRates =
-			new CurrencyExchangeRatesImpl();
-
-		currencyExchangeRates.setNew(true);
-		currencyExchangeRates.setPrimaryKey(currencyRatesIndex);
-
-		return currencyExchangeRates;
-	}
-
-	/**
-	 * Removes the currency exchange rates with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param currencyRatesIndex the primary key of the currency exchange rates
-	 * @return the currency exchange rates that was removed
-	 * @throws NoSuchCurrencyExchangeRatesException if a currency exchange rates with the primary key could not be found
-	 */
-	@Override
-	public CurrencyExchangeRates remove(long currencyRatesIndex)
-		throws NoSuchCurrencyExchangeRatesException {
-
-		return remove((Serializable)currencyRatesIndex);
-	}
-
-	/**
-	 * Removes the currency exchange rates with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the currency exchange rates
-	 * @return the currency exchange rates that was removed
-	 * @throws NoSuchCurrencyExchangeRatesException if a currency exchange rates with the primary key could not be found
-	 */
-	@Override
-	public CurrencyExchangeRates remove(Serializable primaryKey)
-		throws NoSuchCurrencyExchangeRatesException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			CurrencyExchangeRates currencyExchangeRates =
-				(CurrencyExchangeRates)session.get(
-					CurrencyExchangeRatesImpl.class, primaryKey);
-
-			if (currencyExchangeRates == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchCurrencyExchangeRatesException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(currencyExchangeRates);
-		}
-		catch (NoSuchCurrencyExchangeRatesException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected CurrencyExchangeRates removeImpl(
-		CurrencyExchangeRates currencyExchangeRates) {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(currencyExchangeRates)) {
-				currencyExchangeRates = (CurrencyExchangeRates)session.get(
-					CurrencyExchangeRatesImpl.class,
-					currencyExchangeRates.getPrimaryKeyObj());
-			}
-
-			if (currencyExchangeRates != null) {
-				session.delete(currencyExchangeRates);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (currencyExchangeRates != null) {
-			clearCache(currencyExchangeRates);
-		}
-
-		return currencyExchangeRates;
-	}
-
-	@Override
-	public CurrencyExchangeRates updateImpl(
-		CurrencyExchangeRates currencyExchangeRates) {
-
-		boolean isNew = currencyExchangeRates.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(currencyExchangeRates);
-			}
-			else {
-				currencyExchangeRates = (CurrencyExchangeRates)session.merge(
-					currencyExchangeRates);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			CurrencyExchangeRatesImpl.class, currencyExchangeRates, false,
-			true);
-
-		if (isNew) {
-			currencyExchangeRates.setNew(false);
-		}
-
-		currencyExchangeRates.resetOriginalValues();
-
-		return currencyExchangeRates;
-	}
-
-	/**
-	 * Returns the currency exchange rates with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the currency exchange rates
-	 * @return the currency exchange rates
-	 * @throws NoSuchCurrencyExchangeRatesException if a currency exchange rates with the primary key could not be found
-	 */
-	@Override
-	public CurrencyExchangeRates findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchCurrencyExchangeRatesException {
-
-		CurrencyExchangeRates currencyExchangeRates = fetchByPrimaryKey(
-			primaryKey);
-
-		if (currencyExchangeRates == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchCurrencyExchangeRatesException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return currencyExchangeRates;
-	}
-
-	/**
-	 * Returns the currency exchange rates with the primary key or throws a <code>NoSuchCurrencyExchangeRatesException</code> if it could not be found.
-	 *
-	 * @param currencyRatesIndex the primary key of the currency exchange rates
-	 * @return the currency exchange rates
-	 * @throws NoSuchCurrencyExchangeRatesException if a currency exchange rates with the primary key could not be found
-	 */
-	@Override
-	public CurrencyExchangeRates findByPrimaryKey(long currencyRatesIndex)
-		throws NoSuchCurrencyExchangeRatesException {
-
-		return findByPrimaryKey((Serializable)currencyRatesIndex);
-	}
-
-	/**
-	 * Returns the currency exchange rates with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param currencyRatesIndex the primary key of the currency exchange rates
-	 * @return the currency exchange rates, or <code>null</code> if a currency exchange rates with the primary key could not be found
-	 */
-	@Override
-	public CurrencyExchangeRates fetchByPrimaryKey(long currencyRatesIndex) {
-		return fetchByPrimaryKey((Serializable)currencyRatesIndex);
-	}
-
-	/**
-	 * Returns all the currency exchange rateses.
-	 *
-	 * @return the currency exchange rateses
-	 */
-	@Override
-	public List<CurrencyExchangeRates> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the currency exchange rateses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>CurrencyExchangeRatesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of currency exchange rateses
-	 * @param end the upper bound of the range of currency exchange rateses (not inclusive)
-	 * @return the range of currency exchange rateses
-	 */
-	@Override
-	public List<CurrencyExchangeRates> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the currency exchange rateses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>CurrencyExchangeRatesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of currency exchange rateses
-	 * @param end the upper bound of the range of currency exchange rateses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of currency exchange rateses
-	 */
-	@Override
-	public List<CurrencyExchangeRates> findAll(
-		int start, int end,
-		OrderByComparator<CurrencyExchangeRates> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the currency exchange rateses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>CurrencyExchangeRatesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of currency exchange rateses
-	 * @param end the upper bound of the range of currency exchange rateses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of currency exchange rateses
-	 */
-	@Override
-	public List<CurrencyExchangeRates> findAll(
-		int start, int end,
-		OrderByComparator<CurrencyExchangeRates> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<CurrencyExchangeRates> list = null;
-
-		if (useFinderCache) {
-			list = (List<CurrencyExchangeRates>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_CURRENCYEXCHANGERATES);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_CURRENCYEXCHANGERATES;
-
-				sql = sql.concat(CurrencyExchangeRatesModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<CurrencyExchangeRates>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the currency exchange rateses from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (CurrencyExchangeRates currencyExchangeRates : findAll()) {
-			remove(currencyExchangeRates);
-		}
-	}
-
-	/**
-	 * Returns the number of currency exchange rateses.
-	 *
-	 * @return the number of currency exchange rateses
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(
-					_SQL_COUNT_CURRENCYEXCHANGERATES);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "CurrencyRatesIndex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_CURRENCYEXCHANGERATES;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return CurrencyExchangeRatesModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the currency exchange rates persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class,
-			new CurrencyExchangeRatesModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(CurrencyExchangeRatesImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = billingPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = billingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = billingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_CURRENCYEXCHANGERATES =
-		"SELECT currencyExchangeRates FROM CurrencyExchangeRates currencyExchangeRates";
-
-	private static final String _SQL_COUNT_CURRENCYEXCHANGERATES =
-		"SELECT COUNT(currencyExchangeRates) FROM CurrencyExchangeRates currencyExchangeRates";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS =
-		"currencyExchangeRates.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No CurrencyExchangeRates exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		CurrencyExchangeRatesPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {
-			"currencyRatesIndex", "fromCurrencyName", "toCurrencyName",
-			"exchangeRate", "importDate"
-		});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class CurrencyExchangeRatesModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			CurrencyExchangeRatesModelImpl currencyExchangeRatesModelImpl =
-				(CurrencyExchangeRatesModelImpl)baseModel;
-
-			long columnBitmask =
-				currencyExchangeRatesModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					currencyExchangeRatesModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						currencyExchangeRatesModelImpl.getColumnBitmask(
-							columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					currencyExchangeRatesModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return CurrencyExchangeRatesImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return CurrencyExchangeRatesTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			CurrencyExchangeRatesModelImpl currencyExchangeRatesModelImpl,
-			String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						currencyExchangeRatesModelImpl.getColumnOriginalValue(
-							columnName);
-				}
-				else {
-					arguments[i] =
-						currencyExchangeRatesModelImpl.getColumnValue(
-							columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+@Component(service = {CurrencyExchangeRatesPersistence.class, BasePersistence.class})
+public class CurrencyExchangeRatesPersistenceImpl extends BasePersistenceImpl<CurrencyExchangeRates> implements CurrencyExchangeRatesPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>CurrencyExchangeRatesUtil</code> to access the currency exchange rates
+     * persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate
+     * this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = CurrencyExchangeRatesImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public CurrencyExchangeRatesPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("currencyRatesIndex", "CurrencyRatesIndex");
+        dbColumnNames.put("fromCurrencyName", "FromCurrencyName");
+        dbColumnNames.put("toCurrencyName", "ToCurrencyName");
+        dbColumnNames.put("exchangeRate", "ExchangeRate");
+        dbColumnNames.put("importDate", "ImportDate");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(CurrencyExchangeRates.class);
+        setModelImplClass(CurrencyExchangeRatesImpl.class);
+        setModelPKClass(long.class);
+        setTable(CurrencyExchangeRatesTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the currency exchange rates in the entity cache if it is enabled.
+     *
+     * @param currencyExchangeRates the currency exchange rates
+     */
+    @Override
+    public void cacheResult(CurrencyExchangeRates currencyExchangeRates)
+    {
+        dummyEntityCache.putResult(CurrencyExchangeRatesImpl.class, currencyExchangeRates.getPrimaryKey(), currencyExchangeRates);
+    }
+
+
+    /**
+     * Caches the currency exchange rateses in the entity cache if it is enabled.
+     *
+     * @param currencyExchangeRateses the currency exchange rateses
+     */
+    @Override
+    public void cacheResult(List<CurrencyExchangeRates> currencyExchangeRateses)
+    {
+        for (CurrencyExchangeRates currencyExchangeRates : currencyExchangeRateses)
+        {
+            if (dummyEntityCache.getResult(CurrencyExchangeRatesImpl.class, currencyExchangeRates.getPrimaryKey()) == null)
+            {
+                cacheResult(currencyExchangeRates);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all currency exchange rateses.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(CurrencyExchangeRatesImpl.class);
+        dummyFinderCache.clearCache(CurrencyExchangeRatesImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the currency exchange rates.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(CurrencyExchangeRates currencyExchangeRates)
+    {
+        dummyEntityCache.removeResult(CurrencyExchangeRatesImpl.class, currencyExchangeRates);
+    }
+
+
+    @Override
+    public void clearCache(List<CurrencyExchangeRates> currencyExchangeRateses)
+    {
+        for (CurrencyExchangeRates currencyExchangeRates : currencyExchangeRateses)
+        {
+            dummyEntityCache.removeResult(CurrencyExchangeRatesImpl.class, currencyExchangeRates);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(CurrencyExchangeRatesImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(CurrencyExchangeRatesImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new currency exchange rates with the primary key. Does not add the
+     * currency exchange rates to the database.
+     *
+     * @param currencyRatesIndex the primary key for the new currency exchange rates
+     * @return the new currency exchange rates
+     */
+    @Override
+    public CurrencyExchangeRates create(long currencyRatesIndex)
+    {
+        CurrencyExchangeRates currencyExchangeRates = new CurrencyExchangeRatesImpl();
+        currencyExchangeRates.setNew(true);
+        currencyExchangeRates.setPrimaryKey(currencyRatesIndex);
+        return currencyExchangeRates;
+    }
+
+
+    /**
+     * Removes the currency exchange rates with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param currencyRatesIndex the primary key of the currency exchange rates
+     * @return the currency exchange rates that was removed
+     * @throws NoSuchCurrencyExchangeRatesException if a currency exchange rates with the
+     *             primary key could not be found
+     */
+    @Override
+    public CurrencyExchangeRates remove(long currencyRatesIndex) throws NoSuchCurrencyExchangeRatesException
+    {
+        return remove((Serializable) currencyRatesIndex);
+    }
+
+
+    /**
+     * Removes the currency exchange rates with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the currency exchange rates
+     * @return the currency exchange rates that was removed
+     * @throws NoSuchCurrencyExchangeRatesException if a currency exchange rates with the
+     *             primary key could not be found
+     */
+    @Override
+    public CurrencyExchangeRates remove(Serializable primaryKey) throws NoSuchCurrencyExchangeRatesException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            CurrencyExchangeRates currencyExchangeRates = (CurrencyExchangeRates) session.get(CurrencyExchangeRatesImpl.class, primaryKey);
+            if (currencyExchangeRates == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchCurrencyExchangeRatesException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(currencyExchangeRates);
+        }
+        catch (NoSuchCurrencyExchangeRatesException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected CurrencyExchangeRates removeImpl(CurrencyExchangeRates currencyExchangeRates)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(currencyExchangeRates))
+            {
+                currencyExchangeRates = (CurrencyExchangeRates) session.get(CurrencyExchangeRatesImpl.class,
+                        currencyExchangeRates.getPrimaryKeyObj());
+            }
+            if (currencyExchangeRates != null)
+            {
+                session.delete(currencyExchangeRates);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (currencyExchangeRates != null)
+        {
+            clearCache(currencyExchangeRates);
+        }
+        return currencyExchangeRates;
+    }
+
+
+    @Override
+    public CurrencyExchangeRates updateImpl(CurrencyExchangeRates currencyExchangeRates)
+    {
+        boolean isNew = currencyExchangeRates.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(currencyExchangeRates);
+            }
+            else
+            {
+                currencyExchangeRates = (CurrencyExchangeRates) session.merge(currencyExchangeRates);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(CurrencyExchangeRatesImpl.class, currencyExchangeRates, false, true);
+        if (isNew)
+        {
+            currencyExchangeRates.setNew(false);
+        }
+        currencyExchangeRates.resetOriginalValues();
+        return currencyExchangeRates;
+    }
+
+
+    /**
+     * Returns the currency exchange rates with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the currency exchange rates
+     * @return the currency exchange rates
+     * @throws NoSuchCurrencyExchangeRatesException if a currency exchange rates with the
+     *             primary key could not be found
+     */
+    @Override
+    public CurrencyExchangeRates findByPrimaryKey(Serializable primaryKey) throws NoSuchCurrencyExchangeRatesException
+    {
+        CurrencyExchangeRates currencyExchangeRates = fetchByPrimaryKey(primaryKey);
+        if (currencyExchangeRates == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchCurrencyExchangeRatesException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return currencyExchangeRates;
+    }
+
+
+    /**
+     * Returns the currency exchange rates with the primary key or throws a
+     * <code>NoSuchCurrencyExchangeRatesException</code> if it could not be found.
+     *
+     * @param currencyRatesIndex the primary key of the currency exchange rates
+     * @return the currency exchange rates
+     * @throws NoSuchCurrencyExchangeRatesException if a currency exchange rates with the
+     *             primary key could not be found
+     */
+    @Override
+    public CurrencyExchangeRates findByPrimaryKey(long currencyRatesIndex) throws NoSuchCurrencyExchangeRatesException
+    {
+        return findByPrimaryKey((Serializable) currencyRatesIndex);
+    }
+
+
+    /**
+     * Returns the currency exchange rates with the primary key or returns
+     * <code>null</code> if it could not be found.
+     *
+     * @param currencyRatesIndex the primary key of the currency exchange rates
+     * @return the currency exchange rates, or <code>null</code> if a currency exchange
+     *         rates with the primary key could not be found
+     */
+    @Override
+    public CurrencyExchangeRates fetchByPrimaryKey(long currencyRatesIndex)
+    {
+        return fetchByPrimaryKey((Serializable) currencyRatesIndex);
+    }
+
+
+    /**
+     * Returns all the currency exchange rateses.
+     *
+     * @return the currency exchange rateses
+     */
+    @Override
+    public List<CurrencyExchangeRates> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the currency exchange rateses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>CurrencyExchangeRatesModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of currency exchange rateses
+     * @param end the upper bound of the range of currency exchange rateses (not
+     *            inclusive)
+     * @return the range of currency exchange rateses
+     */
+    @Override
+    public List<CurrencyExchangeRates> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the currency exchange rateses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>CurrencyExchangeRatesModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of currency exchange rateses
+     * @param end the upper bound of the range of currency exchange rateses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of currency exchange rateses
+     */
+    @Override
+    public List<CurrencyExchangeRates> findAll(int start, int end, OrderByComparator<CurrencyExchangeRates> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the currency exchange rateses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>CurrencyExchangeRatesModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of currency exchange rateses
+     * @param end the upper bound of the range of currency exchange rateses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of currency exchange rateses
+     */
+    @Override
+    public List<CurrencyExchangeRates> findAll(int start, int end, OrderByComparator<CurrencyExchangeRates> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<CurrencyExchangeRates> list = null;
+        if (useFinderCache)
+        {
+            list = (List<CurrencyExchangeRates>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_CURRENCYEXCHANGERATES);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_CURRENCYEXCHANGERATES;
+                sql = sql.concat(CurrencyExchangeRatesModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<CurrencyExchangeRates>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the currency exchange rateses from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (CurrencyExchangeRates currencyExchangeRates : findAll())
+        {
+            remove(currencyExchangeRates);
+        }
+    }
+
+
+    /**
+     * Returns the number of currency exchange rateses.
+     *
+     * @return the number of currency exchange rateses
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_CURRENCYEXCHANGERATES);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "CurrencyRatesIndex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_CURRENCYEXCHANGERATES;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return CurrencyExchangeRatesModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the currency exchange rates persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class,
+                new CurrencyExchangeRatesModelArgumentsResolver(), new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(CurrencyExchangeRatesImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = billingPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = billingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = billingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_CURRENCYEXCHANGERATES = "SELECT currencyExchangeRates FROM CurrencyExchangeRates currencyExchangeRates";
+    private static final String _SQL_COUNT_CURRENCYEXCHANGERATES = "SELECT COUNT(currencyExchangeRates) FROM CurrencyExchangeRates currencyExchangeRates";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "currencyExchangeRates.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No CurrencyExchangeRates exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(CurrencyExchangeRatesPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil
+            .fromArray(new String[]{"currencyRatesIndex", "fromCurrencyName", "toCurrencyName", "exchangeRate", "importDate"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class CurrencyExchangeRatesModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            CurrencyExchangeRatesModelImpl currencyExchangeRatesModelImpl = (CurrencyExchangeRatesModelImpl) baseModel;
+            long columnBitmask = currencyExchangeRatesModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(currencyExchangeRatesModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= currencyExchangeRatesModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(currencyExchangeRatesModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return CurrencyExchangeRatesImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return CurrencyExchangeRatesTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(CurrencyExchangeRatesModelImpl currencyExchangeRatesModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = currencyExchangeRatesModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = currencyExchangeRatesModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

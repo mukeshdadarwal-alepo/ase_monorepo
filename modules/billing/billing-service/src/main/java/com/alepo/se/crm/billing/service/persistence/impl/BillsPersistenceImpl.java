@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.billing.service.persistence.impl;
 
 import com.alepo.se.crm.billing.exception.NoSuchBillsException;
@@ -64,6 +61,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the bills service.
  *
@@ -75,2048 +73,1960 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {BillsPersistence.class, BasePersistence.class})
-public class BillsPersistenceImpl
-	extends BasePersistenceImpl<Bills> implements BillsPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>BillsUtil</code> to access the bills persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		BillsImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-	private FinderPath _finderPathFetchByBills;
-	private FinderPath _finderPathCountByBills;
-
-	/**
-	 * Returns the bills where billIndex = &#63; and userIndex = &#63; or throws a <code>NoSuchBillsException</code> if it could not be found.
-	 *
-	 * @param billIndex the bill index
-	 * @param userIndex the user index
-	 * @return the matching bills
-	 * @throws NoSuchBillsException if a matching bills could not be found
-	 */
-	@Override
-	public Bills findByBills(long billIndex, long userIndex)
-		throws NoSuchBillsException {
-
-		Bills bills = fetchByBills(billIndex, userIndex);
-
-		if (bills == null) {
-			StringBundler sb = new StringBundler(6);
-
-			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-
-			sb.append("billIndex=");
-			sb.append(billIndex);
-
-			sb.append(", userIndex=");
-			sb.append(userIndex);
-
-			sb.append("}");
-
-			if (_log.isDebugEnabled()) {
-				_log.debug(sb.toString());
-			}
-
-			throw new NoSuchBillsException(sb.toString());
-		}
-
-		return bills;
-	}
-
-	/**
-	 * Returns the bills where billIndex = &#63; and userIndex = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
-	 *
-	 * @param billIndex the bill index
-	 * @param userIndex the user index
-	 * @return the matching bills, or <code>null</code> if a matching bills could not be found
-	 */
-	@Override
-	public Bills fetchByBills(long billIndex, long userIndex) {
-		return fetchByBills(billIndex, userIndex, true);
-	}
-
-	/**
-	 * Returns the bills where billIndex = &#63; and userIndex = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
-	 *
-	 * @param billIndex the bill index
-	 * @param userIndex the user index
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the matching bills, or <code>null</code> if a matching bills could not be found
-	 */
-	@Override
-	public Bills fetchByBills(
-		long billIndex, long userIndex, boolean useFinderCache) {
-
-		Object[] finderArgs = null;
-
-		if (useFinderCache) {
-			finderArgs = new Object[] {billIndex, userIndex};
-		}
-
-		Object result = null;
-
-		if (useFinderCache) {
-			result = dummyFinderCache.getResult(
-				_finderPathFetchByBills, finderArgs);
-		}
-
-		if (result instanceof Bills) {
-			Bills bills = (Bills)result;
-
-			if ((billIndex != bills.getBillIndex()) ||
-				(userIndex != bills.getUserIndex())) {
-
-				result = null;
-			}
-		}
-
-		if (result == null) {
-			StringBundler sb = new StringBundler(4);
-
-			sb.append(_SQL_SELECT_BILLS_WHERE);
-
-			sb.append(_FINDER_COLUMN_BILLS_BILLINDEX_2);
-
-			sb.append(_FINDER_COLUMN_BILLS_USERINDEX_2);
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				queryPos.add(billIndex);
-
-				queryPos.add(userIndex);
-
-				List<Bills> list = query.list();
-
-				if (list.isEmpty()) {
-					if (useFinderCache) {
-						dummyFinderCache.putResult(
-							_finderPathFetchByBills, finderArgs, list);
-					}
-				}
-				else {
-					if (list.size() > 1) {
-						Collections.sort(list, Collections.reverseOrder());
-
-						if (_log.isWarnEnabled()) {
-							if (!useFinderCache) {
-								finderArgs = new Object[] {
-									billIndex, userIndex
-								};
-							}
-
-							_log.warn(
-								"BillsPersistenceImpl.fetchByBills(long, long, boolean) with parameters (" +
-									StringUtil.merge(finderArgs) +
-										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
-						}
-					}
-
-					Bills bills = list.get(0);
-
-					result = bills;
-
-					cacheResult(bills);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		if (result instanceof List<?>) {
-			return null;
-		}
-		else {
-			return (Bills)result;
-		}
-	}
-
-	/**
-	 * Removes the bills where billIndex = &#63; and userIndex = &#63; from the database.
-	 *
-	 * @param billIndex the bill index
-	 * @param userIndex the user index
-	 * @return the bills that was removed
-	 */
-	@Override
-	public Bills removeByBills(long billIndex, long userIndex)
-		throws NoSuchBillsException {
-
-		Bills bills = findByBills(billIndex, userIndex);
-
-		return remove(bills);
-	}
-
-	/**
-	 * Returns the number of billses where billIndex = &#63; and userIndex = &#63;.
-	 *
-	 * @param billIndex the bill index
-	 * @param userIndex the user index
-	 * @return the number of matching billses
-	 */
-	@Override
-	public int countByBills(long billIndex, long userIndex) {
-		FinderPath finderPath = _finderPathCountByBills;
-
-		Object[] finderArgs = new Object[] {billIndex, userIndex};
-
-		Long count = (Long)dummyFinderCache.getResult(finderPath, finderArgs);
-
-		if (count == null) {
-			StringBundler sb = new StringBundler(3);
-
-			sb.append(_SQL_COUNT_BILLS_WHERE);
-
-			sb.append(_FINDER_COLUMN_BILLS_BILLINDEX_2);
-
-			sb.append(_FINDER_COLUMN_BILLS_USERINDEX_2);
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				queryPos.add(billIndex);
-
-				queryPos.add(userIndex);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(finderPath, finderArgs, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	private static final String _FINDER_COLUMN_BILLS_BILLINDEX_2 =
-		"bills.billIndex = ? AND ";
-
-	private static final String _FINDER_COLUMN_BILLS_USERINDEX_2 =
-		"bills.userIndex = ?";
-
-	private FinderPath _finderPathWithPaginationFindByBillsBySubscriberIndex;
-	private FinderPath _finderPathWithoutPaginationFindByBillsBySubscriberIndex;
-	private FinderPath _finderPathCountByBillsBySubscriberIndex;
-
-	/**
-	 * Returns all the billses where userIndex = &#63;.
-	 *
-	 * @param userIndex the user index
-	 * @return the matching billses
-	 */
-	@Override
-	public List<Bills> findByBillsBySubscriberIndex(long userIndex) {
-		return findByBillsBySubscriberIndex(
-			userIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the billses where userIndex = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BillsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param userIndex the user index
-	 * @param start the lower bound of the range of billses
-	 * @param end the upper bound of the range of billses (not inclusive)
-	 * @return the range of matching billses
-	 */
-	@Override
-	public List<Bills> findByBillsBySubscriberIndex(
-		long userIndex, int start, int end) {
-
-		return findByBillsBySubscriberIndex(userIndex, start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the billses where userIndex = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BillsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param userIndex the user index
-	 * @param start the lower bound of the range of billses
-	 * @param end the upper bound of the range of billses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching billses
-	 */
-	@Override
-	public List<Bills> findByBillsBySubscriberIndex(
-		long userIndex, int start, int end,
-		OrderByComparator<Bills> orderByComparator) {
-
-		return findByBillsBySubscriberIndex(
-			userIndex, start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the billses where userIndex = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BillsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param userIndex the user index
-	 * @param start the lower bound of the range of billses
-	 * @param end the upper bound of the range of billses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of matching billses
-	 */
-	@Override
-	public List<Bills> findByBillsBySubscriberIndex(
-		long userIndex, int start, int end,
-		OrderByComparator<Bills> orderByComparator, boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath =
-					_finderPathWithoutPaginationFindByBillsBySubscriberIndex;
-				finderArgs = new Object[] {userIndex};
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindByBillsBySubscriberIndex;
-			finderArgs = new Object[] {
-				userIndex, start, end, orderByComparator
-			};
-		}
-
-		List<Bills> list = null;
-
-		if (useFinderCache) {
-			list = (List<Bills>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-
-			if ((list != null) && !list.isEmpty()) {
-				for (Bills bills : list) {
-					if (userIndex != bills.getUserIndex()) {
-						list = null;
-
-						break;
-					}
-				}
-			}
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					3 + (orderByComparator.getOrderByFields().length * 2));
-			}
-			else {
-				sb = new StringBundler(3);
-			}
-
-			sb.append(_SQL_SELECT_BILLS_WHERE);
-
-			sb.append(_FINDER_COLUMN_BILLSBYSUBSCRIBERINDEX_USERINDEX_2);
-
-			if (orderByComparator != null) {
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-			}
-			else {
-				sb.append(BillsModelImpl.ORDER_BY_JPQL);
-			}
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				queryPos.add(userIndex);
-
-				list = (List<Bills>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Returns the first bills in the ordered set where userIndex = &#63;.
-	 *
-	 * @param userIndex the user index
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the first matching bills
-	 * @throws NoSuchBillsException if a matching bills could not be found
-	 */
-	@Override
-	public Bills findByBillsBySubscriberIndex_First(
-			long userIndex, OrderByComparator<Bills> orderByComparator)
-		throws NoSuchBillsException {
-
-		Bills bills = fetchByBillsBySubscriberIndex_First(
-			userIndex, orderByComparator);
-
-		if (bills != null) {
-			return bills;
-		}
-
-		StringBundler sb = new StringBundler(4);
-
-		sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-
-		sb.append("userIndex=");
-		sb.append(userIndex);
-
-		sb.append("}");
-
-		throw new NoSuchBillsException(sb.toString());
-	}
-
-	/**
-	 * Returns the first bills in the ordered set where userIndex = &#63;.
-	 *
-	 * @param userIndex the user index
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the first matching bills, or <code>null</code> if a matching bills could not be found
-	 */
-	@Override
-	public Bills fetchByBillsBySubscriberIndex_First(
-		long userIndex, OrderByComparator<Bills> orderByComparator) {
-
-		List<Bills> list = findByBillsBySubscriberIndex(
-			userIndex, 0, 1, orderByComparator);
-
-		if (!list.isEmpty()) {
-			return list.get(0);
-		}
-
-		return null;
-	}
-
-	/**
-	 * Returns the last bills in the ordered set where userIndex = &#63;.
-	 *
-	 * @param userIndex the user index
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the last matching bills
-	 * @throws NoSuchBillsException if a matching bills could not be found
-	 */
-	@Override
-	public Bills findByBillsBySubscriberIndex_Last(
-			long userIndex, OrderByComparator<Bills> orderByComparator)
-		throws NoSuchBillsException {
-
-		Bills bills = fetchByBillsBySubscriberIndex_Last(
-			userIndex, orderByComparator);
-
-		if (bills != null) {
-			return bills;
-		}
-
-		StringBundler sb = new StringBundler(4);
-
-		sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-
-		sb.append("userIndex=");
-		sb.append(userIndex);
-
-		sb.append("}");
-
-		throw new NoSuchBillsException(sb.toString());
-	}
-
-	/**
-	 * Returns the last bills in the ordered set where userIndex = &#63;.
-	 *
-	 * @param userIndex the user index
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the last matching bills, or <code>null</code> if a matching bills could not be found
-	 */
-	@Override
-	public Bills fetchByBillsBySubscriberIndex_Last(
-		long userIndex, OrderByComparator<Bills> orderByComparator) {
-
-		int count = countByBillsBySubscriberIndex(userIndex);
-
-		if (count == 0) {
-			return null;
-		}
-
-		List<Bills> list = findByBillsBySubscriberIndex(
-			userIndex, count - 1, count, orderByComparator);
-
-		if (!list.isEmpty()) {
-			return list.get(0);
-		}
-
-		return null;
-	}
-
-	/**
-	 * Returns the billses before and after the current bills in the ordered set where userIndex = &#63;.
-	 *
-	 * @param billIndex the primary key of the current bills
-	 * @param userIndex the user index
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the previous, current, and next bills
-	 * @throws NoSuchBillsException if a bills with the primary key could not be found
-	 */
-	@Override
-	public Bills[] findByBillsBySubscriberIndex_PrevAndNext(
-			long billIndex, long userIndex,
-			OrderByComparator<Bills> orderByComparator)
-		throws NoSuchBillsException {
-
-		Bills bills = findByPrimaryKey(billIndex);
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			Bills[] array = new BillsImpl[3];
-
-			array[0] = getByBillsBySubscriberIndex_PrevAndNext(
-				session, bills, userIndex, orderByComparator, true);
-
-			array[1] = bills;
-
-			array[2] = getByBillsBySubscriberIndex_PrevAndNext(
-				session, bills, userIndex, orderByComparator, false);
-
-			return array;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	protected Bills getByBillsBySubscriberIndex_PrevAndNext(
-		Session session, Bills bills, long userIndex,
-		OrderByComparator<Bills> orderByComparator, boolean previous) {
-
-		StringBundler sb = null;
-
-		if (orderByComparator != null) {
-			sb = new StringBundler(
-				4 + (orderByComparator.getOrderByConditionFields().length * 3) +
-					(orderByComparator.getOrderByFields().length * 3));
-		}
-		else {
-			sb = new StringBundler(3);
-		}
-
-		sb.append(_SQL_SELECT_BILLS_WHERE);
-
-		sb.append(_FINDER_COLUMN_BILLSBYSUBSCRIBERINDEX_USERINDEX_2);
-
-		if (orderByComparator != null) {
-			String[] orderByConditionFields =
-				orderByComparator.getOrderByConditionFields();
-
-			if (orderByConditionFields.length > 0) {
-				sb.append(WHERE_AND);
-			}
-
-			for (int i = 0; i < orderByConditionFields.length; i++) {
-				sb.append(_ORDER_BY_ENTITY_ALIAS);
-				sb.append(orderByConditionFields[i]);
-
-				if ((i + 1) < orderByConditionFields.length) {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(WHERE_GREATER_THAN_HAS_NEXT);
-					}
-					else {
-						sb.append(WHERE_LESSER_THAN_HAS_NEXT);
-					}
-				}
-				else {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(WHERE_GREATER_THAN);
-					}
-					else {
-						sb.append(WHERE_LESSER_THAN);
-					}
-				}
-			}
-
-			sb.append(ORDER_BY_CLAUSE);
-
-			String[] orderByFields = orderByComparator.getOrderByFields();
-
-			for (int i = 0; i < orderByFields.length; i++) {
-				sb.append(_ORDER_BY_ENTITY_ALIAS);
-				sb.append(orderByFields[i]);
-
-				if ((i + 1) < orderByFields.length) {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(ORDER_BY_ASC_HAS_NEXT);
-					}
-					else {
-						sb.append(ORDER_BY_DESC_HAS_NEXT);
-					}
-				}
-				else {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(ORDER_BY_ASC);
-					}
-					else {
-						sb.append(ORDER_BY_DESC);
-					}
-				}
-			}
-		}
-		else {
-			sb.append(BillsModelImpl.ORDER_BY_JPQL);
-		}
-
-		String sql = sb.toString();
-
-		Query query = session.createQuery(sql);
-
-		query.setFirstResult(0);
-		query.setMaxResults(2);
-
-		QueryPos queryPos = QueryPos.getInstance(query);
-
-		queryPos.add(userIndex);
-
-		if (orderByComparator != null) {
-			for (Object orderByConditionValue :
-					orderByComparator.getOrderByConditionValues(bills)) {
-
-				queryPos.add(orderByConditionValue);
-			}
-		}
-
-		List<Bills> list = query.list();
-
-		if (list.size() == 2) {
-			return list.get(1);
-		}
-		else {
-			return null;
-		}
-	}
-
-	/**
-	 * Removes all the billses where userIndex = &#63; from the database.
-	 *
-	 * @param userIndex the user index
-	 */
-	@Override
-	public void removeByBillsBySubscriberIndex(long userIndex) {
-		for (Bills bills :
-				findByBillsBySubscriberIndex(
-					userIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null)) {
-
-			remove(bills);
-		}
-	}
-
-	/**
-	 * Returns the number of billses where userIndex = &#63;.
-	 *
-	 * @param userIndex the user index
-	 * @return the number of matching billses
-	 */
-	@Override
-	public int countByBillsBySubscriberIndex(long userIndex) {
-		FinderPath finderPath = _finderPathCountByBillsBySubscriberIndex;
-
-		Object[] finderArgs = new Object[] {userIndex};
-
-		Long count = (Long)dummyFinderCache.getResult(finderPath, finderArgs);
-
-		if (count == null) {
-			StringBundler sb = new StringBundler(2);
-
-			sb.append(_SQL_COUNT_BILLS_WHERE);
-
-			sb.append(_FINDER_COLUMN_BILLSBYSUBSCRIBERINDEX_USERINDEX_2);
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				queryPos.add(userIndex);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(finderPath, finderArgs, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	private static final String
-		_FINDER_COLUMN_BILLSBYSUBSCRIBERINDEX_USERINDEX_2 =
-			"bills.userIndex = ?";
-
-	private FinderPath _finderPathWithPaginationFindByUnPaidAmount;
-	private FinderPath _finderPathWithPaginationCountByUnPaidAmount;
-
-	/**
-	 * Returns all the billses where userIndex = &#63; and unpaidAmount &gt; &#63;.
-	 *
-	 * @param userIndex the user index
-	 * @param unpaidAmount the unpaid amount
-	 * @return the matching billses
-	 */
-	@Override
-	public List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount) {
-		return findByUnPaidAmount(
-			userIndex, unpaidAmount, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
-			null);
-	}
-
-	/**
-	 * Returns a range of all the billses where userIndex = &#63; and unpaidAmount &gt; &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BillsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param userIndex the user index
-	 * @param unpaidAmount the unpaid amount
-	 * @param start the lower bound of the range of billses
-	 * @param end the upper bound of the range of billses (not inclusive)
-	 * @return the range of matching billses
-	 */
-	@Override
-	public List<Bills> findByUnPaidAmount(
-		long userIndex, double unpaidAmount, int start, int end) {
-
-		return findByUnPaidAmount(userIndex, unpaidAmount, start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the billses where userIndex = &#63; and unpaidAmount &gt; &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BillsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param userIndex the user index
-	 * @param unpaidAmount the unpaid amount
-	 * @param start the lower bound of the range of billses
-	 * @param end the upper bound of the range of billses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching billses
-	 */
-	@Override
-	public List<Bills> findByUnPaidAmount(
-		long userIndex, double unpaidAmount, int start, int end,
-		OrderByComparator<Bills> orderByComparator) {
-
-		return findByUnPaidAmount(
-			userIndex, unpaidAmount, start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the billses where userIndex = &#63; and unpaidAmount &gt; &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BillsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param userIndex the user index
-	 * @param unpaidAmount the unpaid amount
-	 * @param start the lower bound of the range of billses
-	 * @param end the upper bound of the range of billses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of matching billses
-	 */
-	@Override
-	public List<Bills> findByUnPaidAmount(
-		long userIndex, double unpaidAmount, int start, int end,
-		OrderByComparator<Bills> orderByComparator, boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		finderPath = _finderPathWithPaginationFindByUnPaidAmount;
-		finderArgs = new Object[] {
-			userIndex, unpaidAmount, start, end, orderByComparator
-		};
-
-		List<Bills> list = null;
-
-		if (useFinderCache) {
-			list = (List<Bills>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-
-			if ((list != null) && !list.isEmpty()) {
-				for (Bills bills : list) {
-					if ((userIndex != bills.getUserIndex()) ||
-						(unpaidAmount >= bills.getUnpaidAmount())) {
-
-						list = null;
-
-						break;
-					}
-				}
-			}
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					4 + (orderByComparator.getOrderByFields().length * 2));
-			}
-			else {
-				sb = new StringBundler(4);
-			}
-
-			sb.append(_SQL_SELECT_BILLS_WHERE);
-
-			sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_USERINDEX_2);
-
-			sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_UNPAIDAMOUNT_2);
-
-			if (orderByComparator != null) {
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-			}
-			else {
-				sb.append(BillsModelImpl.ORDER_BY_JPQL);
-			}
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				queryPos.add(userIndex);
-
-				queryPos.add(unpaidAmount);
-
-				list = (List<Bills>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Returns the first bills in the ordered set where userIndex = &#63; and unpaidAmount &gt; &#63;.
-	 *
-	 * @param userIndex the user index
-	 * @param unpaidAmount the unpaid amount
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the first matching bills
-	 * @throws NoSuchBillsException if a matching bills could not be found
-	 */
-	@Override
-	public Bills findByUnPaidAmount_First(
-			long userIndex, double unpaidAmount,
-			OrderByComparator<Bills> orderByComparator)
-		throws NoSuchBillsException {
-
-		Bills bills = fetchByUnPaidAmount_First(
-			userIndex, unpaidAmount, orderByComparator);
-
-		if (bills != null) {
-			return bills;
-		}
-
-		StringBundler sb = new StringBundler(6);
-
-		sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-
-		sb.append("userIndex=");
-		sb.append(userIndex);
-
-		sb.append(", unpaidAmount>");
-		sb.append(unpaidAmount);
-
-		sb.append("}");
-
-		throw new NoSuchBillsException(sb.toString());
-	}
-
-	/**
-	 * Returns the first bills in the ordered set where userIndex = &#63; and unpaidAmount &gt; &#63;.
-	 *
-	 * @param userIndex the user index
-	 * @param unpaidAmount the unpaid amount
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the first matching bills, or <code>null</code> if a matching bills could not be found
-	 */
-	@Override
-	public Bills fetchByUnPaidAmount_First(
-		long userIndex, double unpaidAmount,
-		OrderByComparator<Bills> orderByComparator) {
-
-		List<Bills> list = findByUnPaidAmount(
-			userIndex, unpaidAmount, 0, 1, orderByComparator);
-
-		if (!list.isEmpty()) {
-			return list.get(0);
-		}
-
-		return null;
-	}
-
-	/**
-	 * Returns the last bills in the ordered set where userIndex = &#63; and unpaidAmount &gt; &#63;.
-	 *
-	 * @param userIndex the user index
-	 * @param unpaidAmount the unpaid amount
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the last matching bills
-	 * @throws NoSuchBillsException if a matching bills could not be found
-	 */
-	@Override
-	public Bills findByUnPaidAmount_Last(
-			long userIndex, double unpaidAmount,
-			OrderByComparator<Bills> orderByComparator)
-		throws NoSuchBillsException {
-
-		Bills bills = fetchByUnPaidAmount_Last(
-			userIndex, unpaidAmount, orderByComparator);
-
-		if (bills != null) {
-			return bills;
-		}
-
-		StringBundler sb = new StringBundler(6);
-
-		sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-
-		sb.append("userIndex=");
-		sb.append(userIndex);
-
-		sb.append(", unpaidAmount>");
-		sb.append(unpaidAmount);
-
-		sb.append("}");
-
-		throw new NoSuchBillsException(sb.toString());
-	}
-
-	/**
-	 * Returns the last bills in the ordered set where userIndex = &#63; and unpaidAmount &gt; &#63;.
-	 *
-	 * @param userIndex the user index
-	 * @param unpaidAmount the unpaid amount
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the last matching bills, or <code>null</code> if a matching bills could not be found
-	 */
-	@Override
-	public Bills fetchByUnPaidAmount_Last(
-		long userIndex, double unpaidAmount,
-		OrderByComparator<Bills> orderByComparator) {
-
-		int count = countByUnPaidAmount(userIndex, unpaidAmount);
-
-		if (count == 0) {
-			return null;
-		}
-
-		List<Bills> list = findByUnPaidAmount(
-			userIndex, unpaidAmount, count - 1, count, orderByComparator);
-
-		if (!list.isEmpty()) {
-			return list.get(0);
-		}
-
-		return null;
-	}
-
-	/**
-	 * Returns the billses before and after the current bills in the ordered set where userIndex = &#63; and unpaidAmount &gt; &#63;.
-	 *
-	 * @param billIndex the primary key of the current bills
-	 * @param userIndex the user index
-	 * @param unpaidAmount the unpaid amount
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the previous, current, and next bills
-	 * @throws NoSuchBillsException if a bills with the primary key could not be found
-	 */
-	@Override
-	public Bills[] findByUnPaidAmount_PrevAndNext(
-			long billIndex, long userIndex, double unpaidAmount,
-			OrderByComparator<Bills> orderByComparator)
-		throws NoSuchBillsException {
-
-		Bills bills = findByPrimaryKey(billIndex);
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			Bills[] array = new BillsImpl[3];
-
-			array[0] = getByUnPaidAmount_PrevAndNext(
-				session, bills, userIndex, unpaidAmount, orderByComparator,
-				true);
-
-			array[1] = bills;
-
-			array[2] = getByUnPaidAmount_PrevAndNext(
-				session, bills, userIndex, unpaidAmount, orderByComparator,
-				false);
-
-			return array;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	protected Bills getByUnPaidAmount_PrevAndNext(
-		Session session, Bills bills, long userIndex, double unpaidAmount,
-		OrderByComparator<Bills> orderByComparator, boolean previous) {
-
-		StringBundler sb = null;
-
-		if (orderByComparator != null) {
-			sb = new StringBundler(
-				5 + (orderByComparator.getOrderByConditionFields().length * 3) +
-					(orderByComparator.getOrderByFields().length * 3));
-		}
-		else {
-			sb = new StringBundler(4);
-		}
-
-		sb.append(_SQL_SELECT_BILLS_WHERE);
-
-		sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_USERINDEX_2);
-
-		sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_UNPAIDAMOUNT_2);
-
-		if (orderByComparator != null) {
-			String[] orderByConditionFields =
-				orderByComparator.getOrderByConditionFields();
-
-			if (orderByConditionFields.length > 0) {
-				sb.append(WHERE_AND);
-			}
-
-			for (int i = 0; i < orderByConditionFields.length; i++) {
-				sb.append(_ORDER_BY_ENTITY_ALIAS);
-				sb.append(orderByConditionFields[i]);
-
-				if ((i + 1) < orderByConditionFields.length) {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(WHERE_GREATER_THAN_HAS_NEXT);
-					}
-					else {
-						sb.append(WHERE_LESSER_THAN_HAS_NEXT);
-					}
-				}
-				else {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(WHERE_GREATER_THAN);
-					}
-					else {
-						sb.append(WHERE_LESSER_THAN);
-					}
-				}
-			}
-
-			sb.append(ORDER_BY_CLAUSE);
-
-			String[] orderByFields = orderByComparator.getOrderByFields();
-
-			for (int i = 0; i < orderByFields.length; i++) {
-				sb.append(_ORDER_BY_ENTITY_ALIAS);
-				sb.append(orderByFields[i]);
-
-				if ((i + 1) < orderByFields.length) {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(ORDER_BY_ASC_HAS_NEXT);
-					}
-					else {
-						sb.append(ORDER_BY_DESC_HAS_NEXT);
-					}
-				}
-				else {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(ORDER_BY_ASC);
-					}
-					else {
-						sb.append(ORDER_BY_DESC);
-					}
-				}
-			}
-		}
-		else {
-			sb.append(BillsModelImpl.ORDER_BY_JPQL);
-		}
-
-		String sql = sb.toString();
-
-		Query query = session.createQuery(sql);
-
-		query.setFirstResult(0);
-		query.setMaxResults(2);
-
-		QueryPos queryPos = QueryPos.getInstance(query);
-
-		queryPos.add(userIndex);
-
-		queryPos.add(unpaidAmount);
-
-		if (orderByComparator != null) {
-			for (Object orderByConditionValue :
-					orderByComparator.getOrderByConditionValues(bills)) {
-
-				queryPos.add(orderByConditionValue);
-			}
-		}
-
-		List<Bills> list = query.list();
-
-		if (list.size() == 2) {
-			return list.get(1);
-		}
-		else {
-			return null;
-		}
-	}
-
-	/**
-	 * Removes all the billses where userIndex = &#63; and unpaidAmount &gt; &#63; from the database.
-	 *
-	 * @param userIndex the user index
-	 * @param unpaidAmount the unpaid amount
-	 */
-	@Override
-	public void removeByUnPaidAmount(long userIndex, double unpaidAmount) {
-		for (Bills bills :
-				findByUnPaidAmount(
-					userIndex, unpaidAmount, QueryUtil.ALL_POS,
-					QueryUtil.ALL_POS, null)) {
-
-			remove(bills);
-		}
-	}
-
-	/**
-	 * Returns the number of billses where userIndex = &#63; and unpaidAmount &gt; &#63;.
-	 *
-	 * @param userIndex the user index
-	 * @param unpaidAmount the unpaid amount
-	 * @return the number of matching billses
-	 */
-	@Override
-	public int countByUnPaidAmount(long userIndex, double unpaidAmount) {
-		FinderPath finderPath = _finderPathWithPaginationCountByUnPaidAmount;
-
-		Object[] finderArgs = new Object[] {userIndex, unpaidAmount};
-
-		Long count = (Long)dummyFinderCache.getResult(finderPath, finderArgs);
-
-		if (count == null) {
-			StringBundler sb = new StringBundler(3);
-
-			sb.append(_SQL_COUNT_BILLS_WHERE);
-
-			sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_USERINDEX_2);
-
-			sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_UNPAIDAMOUNT_2);
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				queryPos.add(userIndex);
-
-				queryPos.add(unpaidAmount);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(finderPath, finderArgs, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	private static final String _FINDER_COLUMN_UNPAIDAMOUNT_USERINDEX_2 =
-		"bills.userIndex = ? AND ";
-
-	private static final String _FINDER_COLUMN_UNPAIDAMOUNT_UNPAIDAMOUNT_2 =
-		"bills.unpaidAmount > ?";
-
-	public BillsPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("billIndex", "BillIndex");
-		dbColumnNames.put("billType", "BillType");
-		dbColumnNames.put("userIndex", "UserIndex");
-		dbColumnNames.put("paymentNumber", "PaymentNumber");
-		dbColumnNames.put("billStartDate", "BillStartDate");
-		dbColumnNames.put("billEndDate", "BillEndDate");
-		dbColumnNames.put("createDate", "CreateDate");
-		dbColumnNames.put("emailed", "Emailed");
-		dbColumnNames.put("charged", "Charged");
-		dbColumnNames.put("emailedSessions", "EmailedSessions");
-		dbColumnNames.put("exported1", "Exported1");
-		dbColumnNames.put("exported2", "Exported2");
-		dbColumnNames.put("paymentBalance", "PaymentBalance");
-		dbColumnNames.put("total", "Total");
-		dbColumnNames.put("subTotal", "SubTotal");
-		dbColumnNames.put("exported3", "Exported3");
-		dbColumnNames.put("dueDate", "DueDate");
-		dbColumnNames.put("invoicePath", "InvoicePath");
-		dbColumnNames.put("preferredCurrency", "PreferredCurrency");
-		dbColumnNames.put(
-			"totalForeignCurrencyCharge", "TotalForeignCurrencyCharge");
-		dbColumnNames.put(
-			"toForeignCurrencyExchRate", "ToForeignCurrencyExchRate");
-		dbColumnNames.put(
-			"fromForeignCurrencyExchRate", "FromForeignCurrencyExchRate");
-		dbColumnNames.put("foreignCurrencyTotal", "ForeignCurrencyTotal");
-		dbColumnNames.put("foreignCurrencySubTotal", "ForeignCurrencySubTotal");
-		dbColumnNames.put("unpaidAmount", "UnpaidAmount");
-		dbColumnNames.put("payBydate", "PayBydate");
-		dbColumnNames.put("sendForAllocation", "SendForAllocation");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(Bills.class);
-
-		setModelImplClass(BillsImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(BillsTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the bills in the entity cache if it is enabled.
-	 *
-	 * @param bills the bills
-	 */
-	@Override
-	public void cacheResult(Bills bills) {
-		dummyEntityCache.putResult(
-			BillsImpl.class, bills.getPrimaryKey(), bills);
-
-		dummyFinderCache.putResult(
-			_finderPathFetchByBills,
-			new Object[] {bills.getBillIndex(), bills.getUserIndex()}, bills);
-	}
-
-	/**
-	 * Caches the billses in the entity cache if it is enabled.
-	 *
-	 * @param billses the billses
-	 */
-	@Override
-	public void cacheResult(List<Bills> billses) {
-		for (Bills bills : billses) {
-			if (dummyEntityCache.getResult(
-					BillsImpl.class, bills.getPrimaryKey()) == null) {
-
-				cacheResult(bills);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all billses.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(BillsImpl.class);
-
-		dummyFinderCache.clearCache(BillsImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the bills.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(Bills bills) {
-		dummyEntityCache.removeResult(BillsImpl.class, bills);
-	}
-
-	@Override
-	public void clearCache(List<Bills> billses) {
-		for (Bills bills : billses) {
-			dummyEntityCache.removeResult(BillsImpl.class, bills);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(BillsImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(BillsImpl.class, primaryKey);
-		}
-	}
-
-	protected void cacheUniqueFindersCache(BillsModelImpl billsModelImpl) {
-		Object[] args = new Object[] {
-			billsModelImpl.getBillIndex(), billsModelImpl.getUserIndex()
-		};
-
-		dummyFinderCache.putResult(
-			_finderPathCountByBills, args, Long.valueOf(1));
-		dummyFinderCache.putResult(
-			_finderPathFetchByBills, args, billsModelImpl);
-	}
-
-	/**
-	 * Creates a new bills with the primary key. Does not add the bills to the database.
-	 *
-	 * @param billIndex the primary key for the new bills
-	 * @return the new bills
-	 */
-	@Override
-	public Bills create(long billIndex) {
-		Bills bills = new BillsImpl();
-
-		bills.setNew(true);
-		bills.setPrimaryKey(billIndex);
-
-		return bills;
-	}
-
-	/**
-	 * Removes the bills with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param billIndex the primary key of the bills
-	 * @return the bills that was removed
-	 * @throws NoSuchBillsException if a bills with the primary key could not be found
-	 */
-	@Override
-	public Bills remove(long billIndex) throws NoSuchBillsException {
-		return remove((Serializable)billIndex);
-	}
-
-	/**
-	 * Removes the bills with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the bills
-	 * @return the bills that was removed
-	 * @throws NoSuchBillsException if a bills with the primary key could not be found
-	 */
-	@Override
-	public Bills remove(Serializable primaryKey) throws NoSuchBillsException {
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			Bills bills = (Bills)session.get(BillsImpl.class, primaryKey);
-
-			if (bills == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchBillsException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(bills);
-		}
-		catch (NoSuchBillsException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected Bills removeImpl(Bills bills) {
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(bills)) {
-				bills = (Bills)session.get(
-					BillsImpl.class, bills.getPrimaryKeyObj());
-			}
-
-			if (bills != null) {
-				session.delete(bills);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (bills != null) {
-			clearCache(bills);
-		}
-
-		return bills;
-	}
-
-	@Override
-	public Bills updateImpl(Bills bills) {
-		boolean isNew = bills.isNew();
-
-		if (!(bills instanceof BillsModelImpl)) {
-			InvocationHandler invocationHandler = null;
-
-			if (ProxyUtil.isProxyClass(bills.getClass())) {
-				invocationHandler = ProxyUtil.getInvocationHandler(bills);
-
-				throw new IllegalArgumentException(
-					"Implement ModelWrapper in bills proxy " +
-						invocationHandler.getClass());
-			}
-
-			throw new IllegalArgumentException(
-				"Implement ModelWrapper in custom Bills implementation " +
-					bills.getClass());
-		}
-
-		BillsModelImpl billsModelImpl = (BillsModelImpl)bills;
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(bills);
-			}
-			else {
-				bills = (Bills)session.merge(bills);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			BillsImpl.class, billsModelImpl, false, true);
-
-		cacheUniqueFindersCache(billsModelImpl);
-
-		if (isNew) {
-			bills.setNew(false);
-		}
-
-		bills.resetOriginalValues();
-
-		return bills;
-	}
-
-	/**
-	 * Returns the bills with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the bills
-	 * @return the bills
-	 * @throws NoSuchBillsException if a bills with the primary key could not be found
-	 */
-	@Override
-	public Bills findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchBillsException {
-
-		Bills bills = fetchByPrimaryKey(primaryKey);
-
-		if (bills == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchBillsException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return bills;
-	}
-
-	/**
-	 * Returns the bills with the primary key or throws a <code>NoSuchBillsException</code> if it could not be found.
-	 *
-	 * @param billIndex the primary key of the bills
-	 * @return the bills
-	 * @throws NoSuchBillsException if a bills with the primary key could not be found
-	 */
-	@Override
-	public Bills findByPrimaryKey(long billIndex) throws NoSuchBillsException {
-		return findByPrimaryKey((Serializable)billIndex);
-	}
-
-	/**
-	 * Returns the bills with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param billIndex the primary key of the bills
-	 * @return the bills, or <code>null</code> if a bills with the primary key could not be found
-	 */
-	@Override
-	public Bills fetchByPrimaryKey(long billIndex) {
-		return fetchByPrimaryKey((Serializable)billIndex);
-	}
-
-	/**
-	 * Returns all the billses.
-	 *
-	 * @return the billses
-	 */
-	@Override
-	public List<Bills> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the billses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BillsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of billses
-	 * @param end the upper bound of the range of billses (not inclusive)
-	 * @return the range of billses
-	 */
-	@Override
-	public List<Bills> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the billses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BillsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of billses
-	 * @param end the upper bound of the range of billses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of billses
-	 */
-	@Override
-	public List<Bills> findAll(
-		int start, int end, OrderByComparator<Bills> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the billses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BillsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of billses
-	 * @param end the upper bound of the range of billses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of billses
-	 */
-	@Override
-	public List<Bills> findAll(
-		int start, int end, OrderByComparator<Bills> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<Bills> list = null;
-
-		if (useFinderCache) {
-			list = (List<Bills>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_BILLS);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_BILLS;
-
-				sql = sql.concat(BillsModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<Bills>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the billses from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (Bills bills : findAll()) {
-			remove(bills);
-		}
-	}
-
-	/**
-	 * Returns the number of billses.
-	 *
-	 * @return the number of billses
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_BILLS);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "BillIndex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_BILLS;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return BillsModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the bills persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class, new BillsModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-
-		_finderPathFetchByBills = new FinderPath(
-			FINDER_CLASS_NAME_ENTITY, "fetchByBills",
-			new String[] {Long.class.getName(), Long.class.getName()},
-			new String[] {"BillIndex", "UserIndex"}, true);
-
-		_finderPathCountByBills = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByBills",
-			new String[] {Long.class.getName(), Long.class.getName()},
-			new String[] {"BillIndex", "UserIndex"}, false);
-
-		_finderPathWithPaginationFindByBillsBySubscriberIndex = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-			"findByBillsBySubscriberIndex",
-			new String[] {
-				Long.class.getName(), Integer.class.getName(),
-				Integer.class.getName(), OrderByComparator.class.getName()
-			},
-			new String[] {"UserIndex"}, true);
-
-		_finderPathWithoutPaginationFindByBillsBySubscriberIndex =
-			new FinderPath(
-				FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-				"findByBillsBySubscriberIndex",
-				new String[] {Long.class.getName()}, new String[] {"UserIndex"},
-				true);
-
-		_finderPathCountByBillsBySubscriberIndex = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-			"countByBillsBySubscriberIndex",
-			new String[] {Long.class.getName()}, new String[] {"UserIndex"},
-			false);
-
-		_finderPathWithPaginationFindByUnPaidAmount = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByUnPaidAmount",
-			new String[] {
-				Long.class.getName(), Double.class.getName(),
-				Integer.class.getName(), Integer.class.getName(),
-				OrderByComparator.class.getName()
-			},
-			new String[] {"UserIndex", "UnpaidAmount"}, true);
-
-		_finderPathWithPaginationCountByUnPaidAmount = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "countByUnPaidAmount",
-			new String[] {Long.class.getName(), Double.class.getName()},
-			new String[] {"UserIndex", "UnpaidAmount"}, false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(BillsImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = billingPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = billingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = billingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_BILLS =
-		"SELECT bills FROM Bills bills";
-
-	private static final String _SQL_SELECT_BILLS_WHERE =
-		"SELECT bills FROM Bills bills WHERE ";
-
-	private static final String _SQL_COUNT_BILLS =
-		"SELECT COUNT(bills) FROM Bills bills";
-
-	private static final String _SQL_COUNT_BILLS_WHERE =
-		"SELECT COUNT(bills) FROM Bills bills WHERE ";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "bills.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No Bills exists with the primary key ";
-
-	private static final String _NO_SUCH_ENTITY_WITH_KEY =
-		"No Bills exists with the key {";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		BillsPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {
-			"billIndex", "billType", "userIndex", "paymentNumber",
-			"billStartDate", "billEndDate", "createDate", "emailed", "charged",
-			"emailedSessions", "exported1", "exported2", "paymentBalance",
-			"total", "subTotal", "exported3", "dueDate", "invoicePath",
-			"preferredCurrency", "totalForeignCurrencyCharge",
-			"toForeignCurrencyExchRate", "fromForeignCurrencyExchRate",
-			"foreignCurrencyTotal", "foreignCurrencySubTotal", "unpaidAmount",
-			"payBydate", "sendForAllocation"
-		});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class BillsModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			BillsModelImpl billsModelImpl = (BillsModelImpl)baseModel;
-
-			long columnBitmask = billsModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(billsModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |= billsModelImpl.getColumnBitmask(
-						columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(billsModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return BillsImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return BillsTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			BillsModelImpl billsModelImpl, String[] columnNames,
-			boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] = billsModelImpl.getColumnOriginalValue(
-						columnName);
-				}
-				else {
-					arguments[i] = billsModelImpl.getColumnValue(columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements BillsPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use <code>BillsUtil</code> to
+     * access the bills persistence. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = BillsImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+    private FinderPath _finderPathFetchByBills;
+    private FinderPath _finderPathCountByBills;
+
+    /**
+     * Returns the bills where billIndex = &#63; and userIndex = &#63; or throws a
+     * <code>NoSuchBillsException</code> if it could not be found.
+     *
+     * @param billIndex the bill index
+     * @param userIndex the user index
+     * @return the matching bills
+     * @throws NoSuchBillsException if a matching bills could not be found
+     */
+    @Override
+    public Bills findByBills(long billIndex, long userIndex) throws NoSuchBillsException
+    {
+        Bills bills = fetchByBills(billIndex, userIndex);
+        if (bills == null)
+        {
+            StringBundler sb = new StringBundler(6);
+            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+            sb.append("billIndex=");
+            sb.append(billIndex);
+            sb.append(", userIndex=");
+            sb.append(userIndex);
+            sb.append("}");
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(sb.toString());
+            }
+            throw new NoSuchBillsException(sb.toString());
+        }
+        return bills;
+    }
+
+
+    /**
+     * Returns the bills where billIndex = &#63; and userIndex = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param billIndex the bill index
+     * @param userIndex the user index
+     * @return the matching bills, or <code>null</code> if a matching bills could not be
+     *         found
+     */
+    @Override
+    public Bills fetchByBills(long billIndex, long userIndex)
+    {
+        return fetchByBills(billIndex, userIndex, true);
+    }
+
+
+    /**
+     * Returns the bills where billIndex = &#63; and userIndex = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param billIndex the bill index
+     * @param userIndex the user index
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching bills, or <code>null</code> if a matching bills could not be
+     *         found
+     */
+    @Override
+    public Bills fetchByBills(long billIndex, long userIndex, boolean useFinderCache)
+    {
+        Object[] finderArgs = null;
+        if (useFinderCache)
+        {
+            finderArgs = new Object[]{billIndex, userIndex};
+        }
+        Object result = null;
+        if (useFinderCache)
+        {
+            result = dummyFinderCache.getResult(_finderPathFetchByBills, finderArgs);
+        }
+        if (result instanceof Bills)
+        {
+            Bills bills = (Bills) result;
+            if ((billIndex != bills.getBillIndex()) || (userIndex != bills.getUserIndex()))
+            {
+                result = null;
+            }
+        }
+        if (result == null)
+        {
+            StringBundler sb = new StringBundler(4);
+            sb.append(_SQL_SELECT_BILLS_WHERE);
+            sb.append(_FINDER_COLUMN_BILLS_BILLINDEX_2);
+            sb.append(_FINDER_COLUMN_BILLS_USERINDEX_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(billIndex);
+                queryPos.add(userIndex);
+                List<Bills> list = query.list();
+                if (list.isEmpty())
+                {
+                    if (useFinderCache)
+                    {
+                        dummyFinderCache.putResult(_finderPathFetchByBills, finderArgs, list);
+                    }
+                }
+                else
+                {
+                    if (list.size() > 1)
+                    {
+                        Collections.sort(list, Collections.reverseOrder());
+                        if (_log.isWarnEnabled())
+                        {
+                            if (!useFinderCache)
+                            {
+                                finderArgs = new Object[]{billIndex, userIndex};
+                            }
+                            _log.warn("BillsPersistenceImpl.fetchByBills(long, long, boolean) with parameters (" + StringUtil.merge(finderArgs)
+                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                        }
+                    }
+                    Bills bills = list.get(0);
+                    result = bills;
+                    cacheResult(bills);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        if (result instanceof List<?>)
+        {
+            return null;
+        }
+        else
+        {
+            return (Bills) result;
+        }
+    }
+
+
+    /**
+     * Removes the bills where billIndex = &#63; and userIndex = &#63; from the database.
+     *
+     * @param billIndex the bill index
+     * @param userIndex the user index
+     * @return the bills that was removed
+     */
+    @Override
+    public Bills removeByBills(long billIndex, long userIndex) throws NoSuchBillsException
+    {
+        Bills bills = findByBills(billIndex, userIndex);
+        return remove(bills);
+    }
+
+
+    /**
+     * Returns the number of billses where billIndex = &#63; and userIndex = &#63;.
+     *
+     * @param billIndex the bill index
+     * @param userIndex the user index
+     * @return the number of matching billses
+     */
+    @Override
+    public int countByBills(long billIndex, long userIndex)
+    {
+        FinderPath finderPath = _finderPathCountByBills;
+        Object[] finderArgs = new Object[]{billIndex, userIndex};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(3);
+            sb.append(_SQL_COUNT_BILLS_WHERE);
+            sb.append(_FINDER_COLUMN_BILLS_BILLINDEX_2);
+            sb.append(_FINDER_COLUMN_BILLS_USERINDEX_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(billIndex);
+                queryPos.add(userIndex);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_BILLS_BILLINDEX_2 = "bills.billIndex = ? AND ";
+    private static final String _FINDER_COLUMN_BILLS_USERINDEX_2 = "bills.userIndex = ?";
+    private FinderPath _finderPathWithPaginationFindByBillsBySubscriberIndex;
+    private FinderPath _finderPathWithoutPaginationFindByBillsBySubscriberIndex;
+    private FinderPath _finderPathCountByBillsBySubscriberIndex;
+
+    /**
+     * Returns all the billses where userIndex = &#63;.
+     *
+     * @param userIndex the user index
+     * @return the matching billses
+     */
+    @Override
+    public List<Bills> findByBillsBySubscriberIndex(long userIndex)
+    {
+        return findByBillsBySubscriberIndex(userIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the billses where userIndex = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillsModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param start the lower bound of the range of billses
+     * @param end the upper bound of the range of billses (not inclusive)
+     * @return the range of matching billses
+     */
+    @Override
+    public List<Bills> findByBillsBySubscriberIndex(long userIndex, int start, int end)
+    {
+        return findByBillsBySubscriberIndex(userIndex, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the billses where userIndex = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillsModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param start the lower bound of the range of billses
+     * @param end the upper bound of the range of billses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching billses
+     */
+    @Override
+    public List<Bills> findByBillsBySubscriberIndex(long userIndex, int start, int end, OrderByComparator<Bills> orderByComparator)
+    {
+        return findByBillsBySubscriberIndex(userIndex, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the billses where userIndex = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillsModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param start the lower bound of the range of billses
+     * @param end the upper bound of the range of billses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching billses
+     */
+    @Override
+    public List<Bills> findByBillsBySubscriberIndex(long userIndex, int start, int end, OrderByComparator<Bills> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByBillsBySubscriberIndex;
+                finderArgs = new Object[]{userIndex};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByBillsBySubscriberIndex;
+            finderArgs = new Object[]{userIndex, start, end, orderByComparator};
+        }
+        List<Bills> list = null;
+        if (useFinderCache)
+        {
+            list = (List<Bills>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (Bills bills : list)
+                {
+                    if (userIndex != bills.getUserIndex())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_BILLS_WHERE);
+            sb.append(_FINDER_COLUMN_BILLSBYSUBSCRIBERINDEX_USERINDEX_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(BillsModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(userIndex);
+                list = (List<Bills>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first bills in the ordered set where userIndex = &#63;.
+     *
+     * @param userIndex the user index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bills
+     * @throws NoSuchBillsException if a matching bills could not be found
+     */
+    @Override
+    public Bills findByBillsBySubscriberIndex_First(long userIndex, OrderByComparator<Bills> orderByComparator) throws NoSuchBillsException
+    {
+        Bills bills = fetchByBillsBySubscriberIndex_First(userIndex, orderByComparator);
+        if (bills != null)
+        {
+            return bills;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("userIndex=");
+        sb.append(userIndex);
+        sb.append("}");
+        throw new NoSuchBillsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first bills in the ordered set where userIndex = &#63;.
+     *
+     * @param userIndex the user index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bills, or <code>null</code> if a matching bills could
+     *         not be found
+     */
+    @Override
+    public Bills fetchByBillsBySubscriberIndex_First(long userIndex, OrderByComparator<Bills> orderByComparator)
+    {
+        List<Bills> list = findByBillsBySubscriberIndex(userIndex, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last bills in the ordered set where userIndex = &#63;.
+     *
+     * @param userIndex the user index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bills
+     * @throws NoSuchBillsException if a matching bills could not be found
+     */
+    @Override
+    public Bills findByBillsBySubscriberIndex_Last(long userIndex, OrderByComparator<Bills> orderByComparator) throws NoSuchBillsException
+    {
+        Bills bills = fetchByBillsBySubscriberIndex_Last(userIndex, orderByComparator);
+        if (bills != null)
+        {
+            return bills;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("userIndex=");
+        sb.append(userIndex);
+        sb.append("}");
+        throw new NoSuchBillsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last bills in the ordered set where userIndex = &#63;.
+     *
+     * @param userIndex the user index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bills, or <code>null</code> if a matching bills could not
+     *         be found
+     */
+    @Override
+    public Bills fetchByBillsBySubscriberIndex_Last(long userIndex, OrderByComparator<Bills> orderByComparator)
+    {
+        int count = countByBillsBySubscriberIndex(userIndex);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<Bills> list = findByBillsBySubscriberIndex(userIndex, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the billses before and after the current bills in the ordered set where
+     * userIndex = &#63;.
+     *
+     * @param billIndex the primary key of the current bills
+     * @param userIndex the user index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next bills
+     * @throws NoSuchBillsException if a bills with the primary key could not be found
+     */
+    @Override
+    public Bills[] findByBillsBySubscriberIndex_PrevAndNext(long billIndex, long userIndex, OrderByComparator<Bills> orderByComparator)
+            throws NoSuchBillsException
+    {
+        Bills bills = findByPrimaryKey(billIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            Bills[] array = new BillsImpl[3];
+            array[0] = getByBillsBySubscriberIndex_PrevAndNext(session, bills, userIndex, orderByComparator, true);
+            array[1] = bills;
+            array[2] = getByBillsBySubscriberIndex_PrevAndNext(session, bills, userIndex, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected Bills getByBillsBySubscriberIndex_PrevAndNext(Session session, Bills bills, long userIndex, OrderByComparator<Bills> orderByComparator,
+            boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_BILLS_WHERE);
+        sb.append(_FINDER_COLUMN_BILLSBYSUBSCRIBERINDEX_USERINDEX_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(BillsModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(userIndex);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(bills))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<Bills> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the billses where userIndex = &#63; from the database.
+     *
+     * @param userIndex the user index
+     */
+    @Override
+    public void removeByBillsBySubscriberIndex(long userIndex)
+    {
+        for (Bills bills : findByBillsBySubscriberIndex(userIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(bills);
+        }
+    }
+
+
+    /**
+     * Returns the number of billses where userIndex = &#63;.
+     *
+     * @param userIndex the user index
+     * @return the number of matching billses
+     */
+    @Override
+    public int countByBillsBySubscriberIndex(long userIndex)
+    {
+        FinderPath finderPath = _finderPathCountByBillsBySubscriberIndex;
+        Object[] finderArgs = new Object[]{userIndex};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_BILLS_WHERE);
+            sb.append(_FINDER_COLUMN_BILLSBYSUBSCRIBERINDEX_USERINDEX_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(userIndex);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_BILLSBYSUBSCRIBERINDEX_USERINDEX_2 = "bills.userIndex = ?";
+    private FinderPath _finderPathWithPaginationFindByUnPaidAmount;
+    private FinderPath _finderPathWithPaginationCountByUnPaidAmount;
+
+    /**
+     * Returns all the billses where userIndex = &#63; and unpaidAmount &gt; &#63; and
+     * status = &#63;.
+     *
+     * @param userIndex the user index
+     * @param unpaidAmount the unpaid amount
+     * @param status the status
+     * @return the matching billses
+     */
+    @Override
+    public List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status)
+    {
+        return findByUnPaidAmount(userIndex, unpaidAmount, status, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the billses where userIndex = &#63; and unpaidAmount &gt;
+     * &#63; and status = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillsModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param unpaidAmount the unpaid amount
+     * @param status the status
+     * @param start the lower bound of the range of billses
+     * @param end the upper bound of the range of billses (not inclusive)
+     * @return the range of matching billses
+     */
+    @Override
+    public List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, int start, int end)
+    {
+        return findByUnPaidAmount(userIndex, unpaidAmount, status, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the billses where userIndex = &#63; and
+     * unpaidAmount &gt; &#63; and status = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillsModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param unpaidAmount the unpaid amount
+     * @param status the status
+     * @param start the lower bound of the range of billses
+     * @param end the upper bound of the range of billses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching billses
+     */
+    @Override
+    public List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, int start, int end,
+            OrderByComparator<Bills> orderByComparator)
+    {
+        return findByUnPaidAmount(userIndex, unpaidAmount, status, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the billses where userIndex = &#63; and
+     * unpaidAmount &gt; &#63; and status = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillsModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param unpaidAmount the unpaid amount
+     * @param status the status
+     * @param start the lower bound of the range of billses
+     * @param end the upper bound of the range of billses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching billses
+     */
+    @Override
+    public List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, int start, int end,
+            OrderByComparator<Bills> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        finderPath = _finderPathWithPaginationFindByUnPaidAmount;
+        finderArgs = new Object[]{userIndex, unpaidAmount, status, start, end, orderByComparator};
+        List<Bills> list = null;
+        if (useFinderCache)
+        {
+            list = (List<Bills>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (Bills bills : list)
+                {
+                    if ((userIndex != bills.getUserIndex()) || (unpaidAmount >= bills.getUnpaidAmount()) || (status != bills.getStatus()))
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(5);
+            }
+            sb.append(_SQL_SELECT_BILLS_WHERE);
+            sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_UNPAIDAMOUNT_2);
+            sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_STATUS_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(BillsModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(userIndex);
+                queryPos.add(unpaidAmount);
+                queryPos.add(status);
+                list = (List<Bills>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first bills in the ordered set where userIndex = &#63; and unpaidAmount
+     * &gt; &#63; and status = &#63;.
+     *
+     * @param userIndex the user index
+     * @param unpaidAmount the unpaid amount
+     * @param status the status
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bills
+     * @throws NoSuchBillsException if a matching bills could not be found
+     */
+    @Override
+    public Bills findByUnPaidAmount_First(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
+            throws NoSuchBillsException
+    {
+        Bills bills = fetchByUnPaidAmount_First(userIndex, unpaidAmount, status, orderByComparator);
+        if (bills != null)
+        {
+            return bills;
+        }
+        StringBundler sb = new StringBundler(8);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("userIndex=");
+        sb.append(userIndex);
+        sb.append(", unpaidAmount>");
+        sb.append(unpaidAmount);
+        sb.append(", status=");
+        sb.append(status);
+        sb.append("}");
+        throw new NoSuchBillsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first bills in the ordered set where userIndex = &#63; and unpaidAmount
+     * &gt; &#63; and status = &#63;.
+     *
+     * @param userIndex the user index
+     * @param unpaidAmount the unpaid amount
+     * @param status the status
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bills, or <code>null</code> if a matching bills could
+     *         not be found
+     */
+    @Override
+    public Bills fetchByUnPaidAmount_First(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
+    {
+        List<Bills> list = findByUnPaidAmount(userIndex, unpaidAmount, status, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last bills in the ordered set where userIndex = &#63; and unpaidAmount
+     * &gt; &#63; and status = &#63;.
+     *
+     * @param userIndex the user index
+     * @param unpaidAmount the unpaid amount
+     * @param status the status
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bills
+     * @throws NoSuchBillsException if a matching bills could not be found
+     */
+    @Override
+    public Bills findByUnPaidAmount_Last(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
+            throws NoSuchBillsException
+    {
+        Bills bills = fetchByUnPaidAmount_Last(userIndex, unpaidAmount, status, orderByComparator);
+        if (bills != null)
+        {
+            return bills;
+        }
+        StringBundler sb = new StringBundler(8);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("userIndex=");
+        sb.append(userIndex);
+        sb.append(", unpaidAmount>");
+        sb.append(unpaidAmount);
+        sb.append(", status=");
+        sb.append(status);
+        sb.append("}");
+        throw new NoSuchBillsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last bills in the ordered set where userIndex = &#63; and unpaidAmount
+     * &gt; &#63; and status = &#63;.
+     *
+     * @param userIndex the user index
+     * @param unpaidAmount the unpaid amount
+     * @param status the status
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bills, or <code>null</code> if a matching bills could not
+     *         be found
+     */
+    @Override
+    public Bills fetchByUnPaidAmount_Last(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
+    {
+        int count = countByUnPaidAmount(userIndex, unpaidAmount, status);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<Bills> list = findByUnPaidAmount(userIndex, unpaidAmount, status, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the billses before and after the current bills in the ordered set where
+     * userIndex = &#63; and unpaidAmount &gt; &#63; and status = &#63;.
+     *
+     * @param billIndex the primary key of the current bills
+     * @param userIndex the user index
+     * @param unpaidAmount the unpaid amount
+     * @param status the status
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next bills
+     * @throws NoSuchBillsException if a bills with the primary key could not be found
+     */
+    @Override
+    public Bills[] findByUnPaidAmount_PrevAndNext(long billIndex, long userIndex, double unpaidAmount, int status,
+            OrderByComparator<Bills> orderByComparator) throws NoSuchBillsException
+    {
+        Bills bills = findByPrimaryKey(billIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            Bills[] array = new BillsImpl[3];
+            array[0] = getByUnPaidAmount_PrevAndNext(session, bills, userIndex, unpaidAmount, status, orderByComparator, true);
+            array[1] = bills;
+            array[2] = getByUnPaidAmount_PrevAndNext(session, bills, userIndex, unpaidAmount, status, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected Bills getByUnPaidAmount_PrevAndNext(Session session, Bills bills, long userIndex, double unpaidAmount, int status,
+            OrderByComparator<Bills> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(5);
+        }
+        sb.append(_SQL_SELECT_BILLS_WHERE);
+        sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_USERINDEX_2);
+        sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_UNPAIDAMOUNT_2);
+        sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_STATUS_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(BillsModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(userIndex);
+        queryPos.add(unpaidAmount);
+        queryPos.add(status);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(bills))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<Bills> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the billses where userIndex = &#63; and unpaidAmount &gt; &#63; and
+     * status = &#63; from the database.
+     *
+     * @param userIndex the user index
+     * @param unpaidAmount the unpaid amount
+     * @param status the status
+     */
+    @Override
+    public void removeByUnPaidAmount(long userIndex, double unpaidAmount, int status)
+    {
+        for (Bills bills : findByUnPaidAmount(userIndex, unpaidAmount, status, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(bills);
+        }
+    }
+
+
+    /**
+     * Returns the number of billses where userIndex = &#63; and unpaidAmount &gt; &#63;
+     * and status = &#63;.
+     *
+     * @param userIndex the user index
+     * @param unpaidAmount the unpaid amount
+     * @param status the status
+     * @return the number of matching billses
+     */
+    @Override
+    public int countByUnPaidAmount(long userIndex, double unpaidAmount, int status)
+    {
+        FinderPath finderPath = _finderPathWithPaginationCountByUnPaidAmount;
+        Object[] finderArgs = new Object[]{userIndex, unpaidAmount, status};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(4);
+            sb.append(_SQL_COUNT_BILLS_WHERE);
+            sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_UNPAIDAMOUNT_2);
+            sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_STATUS_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(userIndex);
+                queryPos.add(unpaidAmount);
+                queryPos.add(status);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_UNPAIDAMOUNT_USERINDEX_2 = "bills.userIndex = ? AND ";
+    private static final String _FINDER_COLUMN_UNPAIDAMOUNT_UNPAIDAMOUNT_2 = "bills.unpaidAmount > ? AND ";
+    private static final String _FINDER_COLUMN_UNPAIDAMOUNT_STATUS_2 = "bills.status = ?";
+
+    public BillsPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("billIndex", "BillIndex");
+        dbColumnNames.put("billType", "BillType");
+        dbColumnNames.put("userIndex", "UserIndex");
+        dbColumnNames.put("paymentNumber", "PaymentNumber");
+        dbColumnNames.put("billStartDate", "BillStartDate");
+        dbColumnNames.put("billEndDate", "BillEndDate");
+        dbColumnNames.put("createDate", "CreateDate");
+        dbColumnNames.put("emailed", "Emailed");
+        dbColumnNames.put("charged", "Charged");
+        dbColumnNames.put("emailedSessions", "EmailedSessions");
+        dbColumnNames.put("exported1", "Exported1");
+        dbColumnNames.put("exported2", "Exported2");
+        dbColumnNames.put("paymentBalance", "PaymentBalance");
+        dbColumnNames.put("total", "Total");
+        dbColumnNames.put("subTotal", "SubTotal");
+        dbColumnNames.put("exported3", "Exported3");
+        dbColumnNames.put("dueDate", "DueDate");
+        dbColumnNames.put("invoicePath", "InvoicePath");
+        dbColumnNames.put("preferredCurrency", "PreferredCurrency");
+        dbColumnNames.put("totalForeignCurrencyCharge", "TotalForeignCurrencyCharge");
+        dbColumnNames.put("toForeignCurrencyExchRate", "ToForeignCurrencyExchRate");
+        dbColumnNames.put("fromForeignCurrencyExchRate", "FromForeignCurrencyExchRate");
+        dbColumnNames.put("foreignCurrencyTotal", "ForeignCurrencyTotal");
+        dbColumnNames.put("foreignCurrencySubTotal", "ForeignCurrencySubTotal");
+        dbColumnNames.put("unpaidAmount", "UnpaidAmount");
+        dbColumnNames.put("payBydate", "PayBydate");
+        dbColumnNames.put("sendForAllocation", "SendForAllocation");
+        dbColumnNames.put("status", "Status");
+        dbColumnNames.put("referenceBillIndex", "ReferenceBillIndex");
+        dbColumnNames.put("customField1", "CustomField1");
+        dbColumnNames.put("customField2", "CustomField2");
+        dbColumnNames.put("customField3", "CustomField3");
+        dbColumnNames.put("customField4", "CustomField4");
+        dbColumnNames.put("customField5", "CustomField5");
+        dbColumnNames.put("lastUpdateDate", "LastUpdateDate");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(Bills.class);
+        setModelImplClass(BillsImpl.class);
+        setModelPKClass(long.class);
+        setTable(BillsTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the bills in the entity cache if it is enabled.
+     *
+     * @param bills the bills
+     */
+    @Override
+    public void cacheResult(Bills bills)
+    {
+        dummyEntityCache.putResult(BillsImpl.class, bills.getPrimaryKey(), bills);
+        dummyFinderCache.putResult(_finderPathFetchByBills, new Object[]{bills.getBillIndex(), bills.getUserIndex()}, bills);
+    }
+
+
+    /**
+     * Caches the billses in the entity cache if it is enabled.
+     *
+     * @param billses the billses
+     */
+    @Override
+    public void cacheResult(List<Bills> billses)
+    {
+        for (Bills bills : billses)
+        {
+            if (dummyEntityCache.getResult(BillsImpl.class, bills.getPrimaryKey()) == null)
+            {
+                cacheResult(bills);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all billses.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(BillsImpl.class);
+        dummyFinderCache.clearCache(BillsImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the bills.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(Bills bills)
+    {
+        dummyEntityCache.removeResult(BillsImpl.class, bills);
+    }
+
+
+    @Override
+    public void clearCache(List<Bills> billses)
+    {
+        for (Bills bills : billses)
+        {
+            dummyEntityCache.removeResult(BillsImpl.class, bills);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(BillsImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(BillsImpl.class, primaryKey);
+        }
+    }
+
+
+    protected void cacheUniqueFindersCache(BillsModelImpl billsModelImpl)
+    {
+        Object[] args = new Object[]{billsModelImpl.getBillIndex(), billsModelImpl.getUserIndex()};
+        dummyFinderCache.putResult(_finderPathCountByBills, args, Long.valueOf(1));
+        dummyFinderCache.putResult(_finderPathFetchByBills, args, billsModelImpl);
+    }
+
+
+    /**
+     * Creates a new bills with the primary key. Does not add the bills to the database.
+     *
+     * @param billIndex the primary key for the new bills
+     * @return the new bills
+     */
+    @Override
+    public Bills create(long billIndex)
+    {
+        Bills bills = new BillsImpl();
+        bills.setNew(true);
+        bills.setPrimaryKey(billIndex);
+        return bills;
+    }
+
+
+    /**
+     * Removes the bills with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param billIndex the primary key of the bills
+     * @return the bills that was removed
+     * @throws NoSuchBillsException if a bills with the primary key could not be found
+     */
+    @Override
+    public Bills remove(long billIndex) throws NoSuchBillsException
+    {
+        return remove((Serializable) billIndex);
+    }
+
+
+    /**
+     * Removes the bills with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the bills
+     * @return the bills that was removed
+     * @throws NoSuchBillsException if a bills with the primary key could not be found
+     */
+    @Override
+    public Bills remove(Serializable primaryKey) throws NoSuchBillsException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            Bills bills = (Bills) session.get(BillsImpl.class, primaryKey);
+            if (bills == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchBillsException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(bills);
+        }
+        catch (NoSuchBillsException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected Bills removeImpl(Bills bills)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(bills))
+            {
+                bills = (Bills) session.get(BillsImpl.class, bills.getPrimaryKeyObj());
+            }
+            if (bills != null)
+            {
+                session.delete(bills);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (bills != null)
+        {
+            clearCache(bills);
+        }
+        return bills;
+    }
+
+
+    @Override
+    public Bills updateImpl(Bills bills)
+    {
+        boolean isNew = bills.isNew();
+        if (!(bills instanceof BillsModelImpl))
+        {
+            InvocationHandler invocationHandler = null;
+            if (ProxyUtil.isProxyClass(bills.getClass()))
+            {
+                invocationHandler = ProxyUtil.getInvocationHandler(bills);
+                throw new IllegalArgumentException("Implement ModelWrapper in bills proxy " + invocationHandler.getClass());
+            }
+            throw new IllegalArgumentException("Implement ModelWrapper in custom Bills implementation " + bills.getClass());
+        }
+        BillsModelImpl billsModelImpl = (BillsModelImpl) bills;
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(bills);
+            }
+            else
+            {
+                bills = (Bills) session.merge(bills);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(BillsImpl.class, billsModelImpl, false, true);
+        cacheUniqueFindersCache(billsModelImpl);
+        if (isNew)
+        {
+            bills.setNew(false);
+        }
+        bills.resetOriginalValues();
+        return bills;
+    }
+
+
+    /**
+     * Returns the bills with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the bills
+     * @return the bills
+     * @throws NoSuchBillsException if a bills with the primary key could not be found
+     */
+    @Override
+    public Bills findByPrimaryKey(Serializable primaryKey) throws NoSuchBillsException
+    {
+        Bills bills = fetchByPrimaryKey(primaryKey);
+        if (bills == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchBillsException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return bills;
+    }
+
+
+    /**
+     * Returns the bills with the primary key or throws a
+     * <code>NoSuchBillsException</code> if it could not be found.
+     *
+     * @param billIndex the primary key of the bills
+     * @return the bills
+     * @throws NoSuchBillsException if a bills with the primary key could not be found
+     */
+    @Override
+    public Bills findByPrimaryKey(long billIndex) throws NoSuchBillsException
+    {
+        return findByPrimaryKey((Serializable) billIndex);
+    }
+
+
+    /**
+     * Returns the bills with the primary key or returns <code>null</code> if it could not
+     * be found.
+     *
+     * @param billIndex the primary key of the bills
+     * @return the bills, or <code>null</code> if a bills with the primary key could not
+     *         be found
+     */
+    @Override
+    public Bills fetchByPrimaryKey(long billIndex)
+    {
+        return fetchByPrimaryKey((Serializable) billIndex);
+    }
+
+
+    /**
+     * Returns all the billses.
+     *
+     * @return the billses
+     */
+    @Override
+    public List<Bills> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the billses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of billses
+     * @param end the upper bound of the range of billses (not inclusive)
+     * @return the range of billses
+     */
+    @Override
+    public List<Bills> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the billses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of billses
+     * @param end the upper bound of the range of billses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of billses
+     */
+    @Override
+    public List<Bills> findAll(int start, int end, OrderByComparator<Bills> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the billses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of billses
+     * @param end the upper bound of the range of billses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of billses
+     */
+    @Override
+    public List<Bills> findAll(int start, int end, OrderByComparator<Bills> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<Bills> list = null;
+        if (useFinderCache)
+        {
+            list = (List<Bills>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_BILLS);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_BILLS;
+                sql = sql.concat(BillsModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<Bills>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the billses from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (Bills bills : findAll())
+        {
+            remove(bills);
+        }
+    }
+
+
+    /**
+     * Returns the number of billses.
+     *
+     * @return the number of billses
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_BILLS);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "BillIndex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_BILLS;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return BillsModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the bills persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new BillsModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+        _finderPathFetchByBills = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByBills", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"BillIndex", "UserIndex"}, true);
+        _finderPathCountByBills = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByBills",
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"BillIndex", "UserIndex"}, false);
+        _finderPathWithPaginationFindByBillsBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByBillsBySubscriberIndex",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"UserIndex"}, true);
+        _finderPathWithoutPaginationFindByBillsBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+                "findByBillsBySubscriberIndex", new String[]{Long.class.getName()}, new String[]{"UserIndex"}, true);
+        _finderPathCountByBillsBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByBillsBySubscriberIndex",
+                new String[]{Long.class.getName()}, new String[]{"UserIndex"}, false);
+        _finderPathWithPaginationFindByUnPaidAmount = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByUnPaidAmount", new String[]{Long.class.getName(), Double.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"UserIndex", "UnpaidAmount", "Status"}, true);
+        _finderPathWithPaginationCountByUnPaidAmount = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "countByUnPaidAmount",
+                new String[]{Long.class.getName(), Double.class.getName(), Integer.class.getName()},
+                new String[]{"UserIndex", "UnpaidAmount", "Status"}, false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(BillsImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = billingPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = billingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = billingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_BILLS = "SELECT bills FROM Bills bills";
+    private static final String _SQL_SELECT_BILLS_WHERE = "SELECT bills FROM Bills bills WHERE ";
+    private static final String _SQL_COUNT_BILLS = "SELECT COUNT(bills) FROM Bills bills";
+    private static final String _SQL_COUNT_BILLS_WHERE = "SELECT COUNT(bills) FROM Bills bills WHERE ";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "bills.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No Bills exists with the primary key ";
+    private static final String _NO_SUCH_ENTITY_WITH_KEY = "No Bills exists with the key {";
+    private static final Log _log = LogFactoryUtil.getLog(BillsPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil
+            .fromArray(new String[]{"billIndex", "billType", "userIndex", "paymentNumber", "billStartDate", "billEndDate", "createDate", "emailed",
+                    "charged", "emailedSessions", "exported1", "exported2", "paymentBalance", "total", "subTotal", "exported3", "dueDate",
+                    "invoicePath", "preferredCurrency", "totalForeignCurrencyCharge", "toForeignCurrencyExchRate", "fromForeignCurrencyExchRate",
+                    "foreignCurrencyTotal", "foreignCurrencySubTotal", "unpaidAmount", "payBydate", "sendForAllocation", "isActive",
+                    "referenceBillIndex", "customField1", "customField2", "customField3", "customField4", "customField5", "lastUpdateDate"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class BillsModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            BillsModelImpl billsModelImpl = (BillsModelImpl) baseModel;
+            long columnBitmask = billsModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(billsModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= billsModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(billsModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return BillsImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return BillsTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(BillsModelImpl billsModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = billsModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = billsModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }
