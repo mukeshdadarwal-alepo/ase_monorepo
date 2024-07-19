@@ -77,7 +77,7 @@
 				<input type="button" class="reset-button" onclick="reinitlizeAll();" value="<liferay-ui:message key="ACMQ_REINITIALIZE_ALL"/>" />
 			</div>
 			<br />
-	<div class="col-md-12">		
+	<div class="col-md-12 alptablewrapper">		
 	<table	id="versioninfo-table"	class="display">
 		<thead>
 			<tr class="portlet-section-header results-header">
