@@ -226,6 +226,7 @@
                                                 <alepo-core:input id="expireValueDataComission" type="text" name="dataCommission" class="form-control number dataCommissionPercentage prepend-left prepend-right" value="${creditTransferPolicy.dataCommission}"></alepo-core:input>
                                                    <div class="input-group-append">
                                                       <span class="input-group-text input-group-right my-0 mr-4" name="dataCommissionUnit">MB</span>
+                                                      <input type="hidden" value="MB" name="dataCommissionUnit"/>
                                                    </div>
                                           </alepo-core:div>
 									    </alepo-core:div >
