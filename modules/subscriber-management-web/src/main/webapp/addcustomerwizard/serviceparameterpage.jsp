@@ -2,6 +2,7 @@
 <%@page import="java.text.DecimalFormat"%>
 <%@page import="com.alepo.se.crm.pc.model.*"%>
 <%@page import="com.alepo.se.crm.pc.service.*"%>
+<%@page import="com.liferay.portal.kernel.model.Layout"%>
 <%@page import="com.alepo.se.crm.inventory.model.InventoryType"%>
 <%@page import="com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil"%>
 
@@ -19,14 +20,13 @@
 	Services service=ServicesLocalServiceUtil.getServices((long)serviceIndex);
 	ServiceOptions serviceOption=ServiceOptionsLocalServiceUtil.getServiceOptions((long)serviceOptionIndex);  
 	//
-	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement");
-	String pNameInv = "inventoryrepository_WAR_inventorymanagement";
-	PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pNameInv, plidValInv, PortletRequest.RENDER_PHASE);
-	pUsersURL.setWindowState(LiferayWindowState.POP_UP);
-	pUsersURL.setParameter("mvcPath","/inventoryrepository/inventory_popup.jsp");
-	pUsersURL.setParameter("CMD", "popup");
-	pUsersURL.setParameter("fromAddSubscriber", "true");
-	pUsersURL.setParameter("subscriberIndex", subscriberIndex+"");
+	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/inventory-repository");
+	PortletURL inventoryListURL = PortletURLFactoryUtil.create(request, "inventoryrepository_WAR_inventorymanagement", layout1.getPlid(), PortletRequest.RENDER_PHASE);
+	inventoryListURL.setWindowState(LiferayWindowState.POP_UP);
+	inventoryListURL.setParameter("mvcPath","/inventoryrepository/inventory_popup.jsp");
+	inventoryListURL.setParameter("CMD", "popup");
+	inventoryListURL.setParameter("fromAddSubscriber", "true");
+	inventoryListURL.setParameter("subscriberIndex", subscriberIndex+"");
 	
 	//	
 	List<ServiceParameters> allParametersList=(List<ServiceParameters>)request.getAttribute("allParametersList");	
@@ -63,12 +63,13 @@
 	getChannelListURL.setParameter("mvcPath","/serviceparameters/externalSystemList.jsp");
 	getChannelListURL.setParameter("CMD","channellist");
 %>
+
 <script type="text/javascript">
 
 		function renderURLInv(parameter, serviceOptionIndex, appendCounterId, inventoryTypeIndex,serviceOptionElementName)
 		{
 			var affName = $("[name=<portlet:namespace/>affiliateIndex] option:selected" ).text();
-			var url = '<%=pUsersURL%>' + 
+			var url = '<%=inventoryListURL%>' + 
 						'&inventoryTypeIndex=' + inventoryTypeIndex +
 						'&parameter=' + parameter + 
 						'&serviceOptionIndex=' + serviceOptionIndex + 
