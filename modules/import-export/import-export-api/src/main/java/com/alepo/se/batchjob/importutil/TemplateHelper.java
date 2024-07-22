@@ -221,7 +221,7 @@ public class TemplateHelper
 			customQuery = buildQuery(tableName, columnList, whereclause);
 		} else if (queryType == CUSTOM_QUERY) {
 			customQuery = SqlQueriesUtil.getInstance().getQuery(tableName) + " where " + whereclause;
-			String baseQuery = "SELECT %s FROM (%s) as subquery";
+			String baseQuery = "SELECT %s FROM (%s) subquery";
 			customQuery = String.format(baseQuery, columnList, customQuery);
 		}
 
