@@ -244,8 +244,8 @@
 <!-- 			</div> -->
 <!-- 		</alepo-core:div> -->
 <!-- 	</alepo-core:div> -->
-	<alepo-core:div class="col-lg  col-md col-sm">
-		<alepo-core:div class="customer360card usagebalanceCard pb-2" id="block4">
+	<alepo-core:div class="">
+		<alepo-core:div class="customer360card usagebalanceCard pb-2 mb-3" id="block4">
 			<div class="customer-card-header ">
 					<h4 ><liferay-ui:message key="SUBSCRIPTION"/> </h4>
 					<div id="usagebalancemenu" class="onclick-Menu" >
@@ -312,10 +312,10 @@
 			</div>
 			<div class="usage-card-body py-2">
 				<alepo-core:div class="row py-2 nowrap" dependson="subscriptionIdentifier" id="block3_subscriptionIdentifier">
-                            <div class="col-lg-4 col-md-4 col-xs-4 textWrap pt-3">
+                            <div class="col-lg-4 col-md-4 col-xs-4 pt-3">
                                 <label class="ml-3"><liferay-ui:message key="SUBSCRIPTION_IDENTIFIER" /></label>
                             </div>
-                                <div class="col-lg-4 col-md-4 col-xs-4 textWrap identifier">
+                                <div class="col-lg-4 col-md-4 col-xs-4 identifier">
                                     <select name="block3_identifier" id="block3_identifier" style="width:100%">
                                         <c:forEach items="${sInfo.blocks}" var="block">
                                             <option value="${block.indentifier}-${block.iType}">
