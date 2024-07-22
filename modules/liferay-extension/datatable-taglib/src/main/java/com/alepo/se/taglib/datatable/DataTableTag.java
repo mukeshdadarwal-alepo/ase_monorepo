@@ -1250,7 +1250,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         out.append(String.format("<form id=\"%s\" name=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getNamespace()
                 + "fm\" action=\"%s\" method=\"post\">", formId, deleteURL.toString()));
         out.append(String.format(
-                "<div class=\"alepo-list-header\"><div class=\"row\"><div class=\"col-4 generic-text-color list-header-align\">%s</div>",
+                "<div class=\"alepo-list-header\"><div class=\"row\"><div class=\"col-auto generic-text-color list-header-align\">%s</div>",
                 getLanguageValue(languageKeyPrefix + "_LIST")));
         String addButtonHTML = StringPool.BLANK;
         String deleteButtonHTML = StringPool.BLANK;
