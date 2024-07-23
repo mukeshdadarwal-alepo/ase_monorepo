@@ -125,7 +125,9 @@ function closeDialog(elem){
     <div>
 		<div   id="nfcontents" style="padding:10px"></div>		
 	</div>
-	<div class="actions alepo-card-footer p-3 mx-2"> 
-		 <alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);" iconClass="fa-solid fa-xmark btn-outline-icon"/>
-      </div>
+    <div class="actions alepo-card-footer p-3 mx-2 float-right">
+		<button type="button" onclick="return closeDialog(this)" class="btn btn-outline-secondary" id="cancel-button">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+		</button>
+	</div>
 </div>
