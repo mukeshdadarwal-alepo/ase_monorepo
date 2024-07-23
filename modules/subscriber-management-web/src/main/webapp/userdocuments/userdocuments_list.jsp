@@ -1,6 +1,13 @@
 <%@ include	file="../init.jsp"%>
 <!-- //TODO: List uplifiting required -->
 <%
+
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    addURL.setParameter("mvcPath", "/userdocuments/userdocuments_form.jsp");
+    addURL.setParameter("CMD", "form");
+    addURL.setWindowState(LiferayWindowState.POP_UP);
+    
     String pName = "userdocuments_WAR_subscribermanagement";
     long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
     actionURL2 = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.ACTION_PHASE);
@@ -23,7 +30,7 @@
 	renderURL.setParameter("ENTITY", UserDocuments.class.getName());
 	renderURL.setWindowState(LiferayWindowState.POP_UP);
 
-   Map<String,String> userDocumentsDocNames = ConfUtil.getConfiguration("admin","","UserDocuments_Names");
+   	Map<String,String> userDocumentsDocNames = ConfUtil.getConfiguration("admin","","UserDocuments_Names");
    	Map<String,String> userDocumentsDocTypes = ConfUtil.getConfiguration("admin","","UserDocuments_Types");
    	Map<String,String> userDocumentsVerificationStatus = ConfUtil.getConfiguration("admin","","UserDocuments_VerificationStatus");
 %>
@@ -111,6 +118,12 @@
     function deleteuserDocument()
     {
         javascript:confirmDelRecords('delmultiple', '<%=actionURL2.toString()%>', oTableUserDocuments,'','','json');
+    }
+    
+    function addDocuments()
+    {
+        modalPopup("Add Document",'<%=addURL%>&recId='+'<%=userIndex%>',900,450);
+        return false;
     }
 	
 </script>
@@ -204,7 +217,9 @@
         <rowGroupingJS columnName="userId">
                 return '<label>Customer ID :&nbsp;</label>' + group;
         </rowGroupingJS>
+        
         <actionHTML>
+        	<alepo-core:button id="add-button" class="add-button float-right" iconClass="fa-solid fa-plus btn-icon mr-1" languageKey="Add" onclick="addDocuments();" dependson="add"></alepo-core:button>
             <alepo-core:span dependson="deletecheckbox">
                 <alepo-core:button id="oTableUserDocuments_delete-button"  iconClass="fa-regular fa-trash-can btn-icon" languageKey="USERDOCUMENTS_DELETE" class="delete-button float-right" onClick="deleteuserDocument();" style="display: none;" />
             </alepo-core:span>
