@@ -14,11 +14,14 @@
 <script>
 	jQuery(document).ready(function() {
 		oTableImportTemplates = jQuery('#versioninfo-table').dataTable({
-			"bAutoWidth": false,
-			"aaSorting": [[ 0, "asc" ]],
-			"iDisplayLength": 1000,
-			"sDom": 'rRti'
-		});
+	        "bAutoWidth": false,
+	        "aaSorting": [[ 0, "asc" ]],
+	        "sDom": 'lCTrRtip', 
+	        "sPaginationType": "numbers"
+	    });
+		jQuery(".dataTables_paginate.paging_numbers").addClass("btn-group btn-group-toggle");
+		jQuery(".paginate_button").removeClass("paginate_button");
+        jQuery(".current").addClass("btn btn-sm btn-primary");
 	});
 	function reinitializeConsumer(consumerId){
 		$('.response').remove();
@@ -74,7 +77,10 @@
 		</div>
 		<div class="row px-2">
 			<div class="actions col-md-12" style="text-align:right;">
-				<input type="button" class="reset-button" onclick="reinitlizeAll();" value="<liferay-ui:message key="ACMQ_REINITIALIZE_ALL"/>" />
+			    <button type="button" class="btn btn-primary" onclick="reinitlizeAll();">
+			        <i class="fa-solid fa-rotate"></i> 
+			        <liferay-ui:message key="ACMQ_REINITIALIZE_ALL"/>
+			    </button>
 			</div>
 			<br />
 	<div class="col-md-12 alptablewrapper">		
