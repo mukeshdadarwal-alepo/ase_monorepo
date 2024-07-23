@@ -122,7 +122,7 @@ function closeDialog(elem){
 }
 </script>
 <div id="dialog" title="Notification Contents">	
-    <div style="background:#FFF;border:#ddd 1px solid;">
+    <div>
 		<div   id="nfcontents" style="padding:10px"></div>		
 	</div>
     <div class="actions alepo-card-footer p-3 mx-2 float-right">
