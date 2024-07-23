@@ -16,7 +16,7 @@
 	</alepo-core:div>
 		
 	<alepo-core:div class="col-md-12" dependson="addToList">
-			<alepo-core:div class="row float-right">
+			<alepo-core:div class="row pt-4 pl-5 ml-9">
 				<button type="button" id="addToList" class="btn btn-outline-secondary" onclick="addtext();"><i class="fa-solid fa-plus btn-outline-icon"></i><liferay-ui:message key='ADD_TO_LIST'/></button>
 			</alepo-core:div>
 	</alepo-core:div>
