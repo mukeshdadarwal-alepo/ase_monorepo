@@ -101,10 +101,12 @@ function hideOnlyMbrUserContainer() {
 	$('#index').val('');
 	$('#name').val('');
 	$('#parentBlock').hide();
+	$('#parentlabel').hide();
 	$('#paymentResponsibleBlock').show();
 	$('#payRes').hide();
 	$("#paymentResponsible").val('1');
 	$('#name').removeClass('required');
+	$("#smartwizard").smartWizard('fixHeight');
 }
 
 function showMbrUserContainer() {
@@ -113,6 +115,7 @@ function showMbrUserContainer() {
 	$("#paymentResponsible").val('0');
 	$('#name').addClass('required');
 	$('#payRes').hide();
+	$("#smartwizard").smartWizard('fixHeight');
 }
 
 function hideView(obj) {
