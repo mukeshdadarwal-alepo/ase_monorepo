@@ -99,7 +99,7 @@
 						<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
 							<c:set var="tierUnit" scope="request" value="${tieredTariff.tierUnit}"/>
 								<alepo-core:select name="tierUnit" id="tierUnit" class="w-100 append-right" >
-									<option value="">--Select--</option>
+									<option value="">Select</option>
 									<c:forEach items="${unitTypesMap}" var="entryunitTypes">
 									<option value="${entryunitTypes.key}" <c:out value="${tierUnit == entryunitTypes.key?'selected':''}" />>${entryunitTypes.value}</option>
 									</c:forEach>
