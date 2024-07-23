@@ -64,7 +64,7 @@ jQuery(document).ready(function() {
 					<alepo-core:div class="row">
 						<label><alepo-core:message key="billingPolicies_description"/></label>
 					</alepo-core:div>
-					<alepo-core:div class="row">
+					<alepo-core:div class="row pr-3">
 						<alepo-core:textarea name="description" id="billingPolicyDescription" style="height: 85px !important; width: 94% !important;" maxchars="255" class="">${accountType.description}</alepo-core:textarea>
 					</alepo-core:div>
 				</alepo-core:div>
