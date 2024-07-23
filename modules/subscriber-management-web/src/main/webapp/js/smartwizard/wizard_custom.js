@@ -101,7 +101,6 @@ function hideOnlyMbrUserContainer() {
 	$('#index').val('');
 	$('#name').val('');
 	$('#parentBlock').hide();
-	$('#parentlabel').hide();
 	$('#paymentResponsibleBlock').show();
 	$('#payRes').hide();
 	$("#paymentResponsible").val('1');
