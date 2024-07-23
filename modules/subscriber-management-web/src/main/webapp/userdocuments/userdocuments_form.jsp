@@ -130,19 +130,19 @@
 		
 	}
  }
-
- document.getElementById('uploadDocument').addEventListener('change', function(event) {
-     const file = event.target.files[0];
-     const fileNameDisplay = document.getElementById('fileName');
-     if (file) {
-  	   fileNameDisplay.textContent = file.name;
-     }
-     else{
-  	   fileNameDisplay.textContent = 'No file chosen';
-     }
- });
+ 
+ document.addEventListener('DOMContentLoaded', function() {
+	  document.getElementById('uploadDocument').addEventListener('change', function(event) {
+	    const file = event.target.files[0];
+	    const fileNameDisplay = document.getElementById('fileName');
+	    if (file) {
+	      fileNameDisplay.textContent = file.name;
+	    } else {
+	      fileNameDisplay.textContent = 'No file chosen';
+	    }
+	  });
+	});
 </script>
-<div class="card">
     <form id="alepo-userdocuments-fm" class="crudform" name="_<%= pName %>_fm" action="<%= actionURL %>" method="POST">
 		<div class='alepo-card-body'>
 			<div class="taglib-search-iterator row px-4">
@@ -291,4 +291,3 @@
 			
 		</div>
 	</form>
-</div>
