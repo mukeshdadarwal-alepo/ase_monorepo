@@ -120,50 +120,65 @@
 	window.onpopstate = function(event) {
 		navigateToListPage();
 	};
-		
-    jQuery(document).ready(function(){
-    	var name = '<%=StringEscapeUtils.escapeJavaScript(name)%>';
-		$("#lfr-tools-right ul li a:last").before('<span id="lfr-tools-name">'+name+'</span>').remove();
-		$('#lfr-tools-right ul li a').attr('href', 'javascript: void(0);');
-		//initializing Jquery UI Tabs
-		var loadedTabs = {};
-		jQuery( "#alepo-tabs" ).tabs({
-			beforeLoad: function(event, ui) {
-				checkUserLoggedStatus(); //checking login status before proceeding
-				var tabId = ui.tab.attr("id");
-				// Check if the tab content is already loaded
-		        if (loadedTabs[tabId]) {
-		        	return true; // Changed to true to make Datepicker work inside Tabs Page reloads everytime
-		        }
-		        else {
-		        	var panelId = ui.tab.attr("aria-controls");
-		        	$('#'+panelId).html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
-		        }
-			},
-			load: function(event, ui) {
-				var tabId = ui.tab.attr("id");
-				// Mark the tab content as loaded
-		        loadedTabs[tabId] = true;
-		        $('input.datepicker').datepicker('destroy').datepicker();
-                $('#ui-datepicker-div').remove();
-                $('.datepicker').datepicker(event,ui);
-                $('.lexicon-icon-shortcut').hide();               
-			}
-		});
-		var tabs = $("#alepo-tabs").tabs(); 
-		var tabUserIndex = <%=recId%>;
-		tabs.on("tabsactivate", function(event, ui) {
-			  var selectedTabIndex = ui.newTab.index();
-			  sessionStorage.setItem("selectedTabIndex", selectedTabIndex);
-			  sessionStorage.setItem("tabUserIndex", tabUserIndex);
+	
+	AUI().use('liferay-loader', function(A) {
+	    Liferay.Loader.require('frontend-js-tabs-support-web@2.0.0', function(TabsSupport) {
+	        console.log('TabsSupport module loaded successfully');
+	        var name = '<%=StringEscapeUtils.escapeJavaScript(name)%>';
+			$("#lfr-tools-right ul li a:last").before('<span id="lfr-tools-name">'+name+'</span>').remove();
+			$('#lfr-tools-right ul li a').attr('href', 'javascript: void(0);');
+			//initializing Jquery UI Tabs
+			var loadedTabs = {};
+			var tabs = jQuery( "#alepo-tabs" ).tabs({
+				beforeLoad: function(event, ui) {
+					checkUserLoggedStatus(); //checking login status before proceeding
+					var tabId = ui.tab.attr("id");
+					// Check if the tab content is already loaded
+			        if (loadedTabs[tabId]) {
+			        	return true; // Changed to true to make Datepicker work inside Tabs Page reloads everytime
+			        }
+			        else {
+			        	var panelId = ui.tab.attr("aria-controls");
+			        	$('#'+panelId).html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
+			        }
+				},
+				load: function(event, ui) {
+					var tabId = ui.tab.attr("id");
+					// Mark the tab content as loaded
+			        loadedTabs[tabId] = true;
+			        $('input.datepicker').datepicker('destroy').datepicker();
+	                $('#ui-datepicker-div').remove();
+	                $('.datepicker').datepicker(event,ui);
+	                $('.lexicon-icon-shortcut').hide();               
+				}
 			});
-			var storedTabIndex = sessionStorage.getItem("selectedTabIndex");
-			var storedUserIndex = sessionStorage.getItem("tabUserIndex");
-			if (storedTabIndex !== null && storedUserIndex == tabUserIndex) {
-			  tabs.tabs("option", "active", parseInt(storedTabIndex));
-		}
-			$('.portlet-topper').css('height', '0px');
+			var tabUserIndex = <%=recId%>;
+			tabs.on("tabsactivate", function(event, ui) {
+				  var selectedTabIndex = ui.newTab.index();
+				  sessionStorage.setItem("selectedTabIndex", selectedTabIndex);
+				  sessionStorage.setItem("tabUserIndex", tabUserIndex);
+				});
+				var storedTabIndex = sessionStorage.getItem("selectedTabIndex");
+				var storedUserIndex = sessionStorage.getItem("tabUserIndex");
+				if (storedTabIndex !== null && storedUserIndex == tabUserIndex) {
+				  tabs.tabs("option", "active", parseInt(storedTabIndex));
+			}
+				$('.portlet-topper').css('height', '0px');
+	        
+	        if (TabsSupport && TabsSupport.default) {
+	            var tabsSupport = new TabsSupport.default();
+	            tabsSupport.init('#alepo-tabs');
+	        }
+	    }, function(error) {
+	        console.error('Failed to load the TabsSupport module:', error);
+	        Liferay.fire('initFailure', {
+	            error: error,
+	            module: 'frontend-js-tabs-support-web@2.0.0'
+	        });
+	    });
 	});
+	
+	
 </script>
 
 <%}catch(Exception e){ %>
