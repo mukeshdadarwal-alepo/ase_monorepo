@@ -85,7 +85,7 @@
     </fnrender>	
 	
 	<fnrender columnIndex="5"> 
-    	return '<a href="javascript:;" onclick=\'getUrl("' + row['serviceIndex'] + '")\'><i class="fa-regular fa-clone gray-icon"></i></a>';
+    	return '<a href="javascript:;" onclick=\'getUrl("' + row['serviceIndex'] + '","clone")\'><i class="fa-regular fa-clone gray-icon"></i></a>';
     </fnrender>	
 	
 	<actionHTML>
