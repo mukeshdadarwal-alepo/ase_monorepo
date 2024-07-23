@@ -58,7 +58,38 @@
             console.log("The selected tab's content does not require reloading.");
         }
     }
+    $(document).ready(function() {
 
+        const $tabsNav = $("#alepo-tabs .ui-tabs-nav");
+        let isMouseDown = false;
+        let startX;
+        let scrollLeft;
+
+        $tabsNav.on('wheel', function(event) {
+            if (event.originalEvent.deltaY !== 0) {
+                event.preventDefault();
+                $(this).scrollLeft($(this).scrollLeft() + event.originalEvent.deltaY);
+            }
+        });
+
+        $tabsNav.on('mousedown', function(e) {
+            isMouseDown = true;
+            startX = e.pageX - $tabsNav.offset().left;
+            scrollLeft = $tabsNav.scrollLeft();
+        });
+
+        $(document).on('mouseup', function() {
+            isMouseDown = false;
+        });
+
+        $(document).on('mousemove', function(e) {
+            if (!isMouseDown) return;
+            e.preventDefault();
+            const x = e.pageX - $tabsNav.offset().left;
+            const walk = (x - startX) * 2;
+            $tabsNav.scrollLeft(scrollLeft - walk);
+        });
+    });
 	function openTab(index){
 		$( "#alepo-tabs" ).tabs();
 		$( "#alepo-tabs" ).tabs( "option", "active", index );

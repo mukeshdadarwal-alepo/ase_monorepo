@@ -29,22 +29,25 @@ function openDeletePopupLink() {
 <form id="alepo-acountSummary-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 
 
-	<alepo-core:div class="row" style="padding:5px">
-		
-  		<c:if test="${quickLinksEnabled}">
-			<alepo-core:div class="col-auto quicklink px-0 mx-2">
-					<%@ include file="accountsummary_includes/quickLink.jsp"%>
-			</alepo-core:div>
-  		</c:if>
-  		<alepo-core:div class="col-auto px-0 mx-2">
-                <%@ include file="accountsummary_includes/account.jsp"%>
+<alepo-core:div class="container-fluid">
+    <alepo-core:div class="row">
+        <!-- Quick Actions -->
+        <alepo-core:div class="col-12 col-md-3 col-lg-2 quicklink px-0 mb-3">
+                <%@ include file="accountsummary_includes/quickLink.jsp"%>
         </alepo-core:div>
-		<alepo-core:div class="col-lg  col-md col-sm">
-		        <alepo-core:div class="col-lg  col-md col-sm">
-                    <%@ include file="accountsummary_includes/billing.jsp"%>
-                </alepo-core:div>
-				<%@ include file="accountsummary_includes/subscription.jsp"%>
-<%-- 				<%@ include file="accountsummary_includes/offers_and_reports.jsp"%> --%>
-		</alepo-core:div>		
-	</alepo-core:div>	 
+
+        <!-- Account Information -->
+        <alepo-core:div class="col-12 col-md-4 col-lg-3 pl-md-3 px-0 mb-3">
+            <%@ include file="accountsummary_includes/account.jsp"%>
+        </alepo-core:div>
+
+        <!-- Billing and Subscription -->
+        <alepo-core:div class="col-12 col-md col-lg order-md-1 order-last pl-md-3 px-0">
+            <alepo-core:div class="mb-3">
+                <%@ include file="accountsummary_includes/billing.jsp"%>
+            </alepo-core:div>
+            <%@ include file="accountsummary_includes/subscription.jsp"%>
+        </alepo-core:div>
+    </alepo-core:div>
+</alepo-core:div>
 </form>
