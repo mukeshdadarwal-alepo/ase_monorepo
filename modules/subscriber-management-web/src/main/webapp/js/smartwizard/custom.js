@@ -324,6 +324,7 @@ $(document).ready(function () {
     //Adding validation for all form 
     $('#releaseId').validate();
     var totalSteps = $('#smartwizard').smartWizard('getTotalSteps');
+    var currentStepIndex = 0;
     $(".buttonFinish").click(function () {
         if (validator.valid()) {
             $("a", $('#releaseId').find('.toolbar')).hide();
@@ -348,7 +349,13 @@ $(document).ready(function () {
                 }
                 $('#smartwizard').smartWizard("unsetState", [currentStepIdx], 'error');
             }
+        }else if (stepDirection == 'backward') {
+            // Remove error state from the step we're leaving when moving backwards
+            $('#smartwizard').smartWizard("unsetState", [currentStepIdx], 'error');
         }
+
+        // Update current step index
+        currentStepIndex = nextStepIdx;
     });
 
     // Step show event
