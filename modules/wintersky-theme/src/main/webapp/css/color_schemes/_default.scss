@@ -1440,11 +1440,9 @@ input.dateTime  {
 }
 
 .customer-card-body{
-    padding: 15px 30px;
+    padding: 15px 25px;
 }
-.customer-card-body{
-    padding: 15px 30px;
-}
+
 .prov-card-body{
    padding: 15px 35px;
 }
@@ -3911,4 +3909,12 @@ margin-right:9px !important;
 }
 .mulsel-ht-100 {
     height: 100px !important;
+}
+.dt-width{
+    width:0px;
+    cursor: pointer;
+}
+
+.simple-tags:focus-within {
+	box-shadow: 0 0 5px var(--alepo-color400) !important;
 }
