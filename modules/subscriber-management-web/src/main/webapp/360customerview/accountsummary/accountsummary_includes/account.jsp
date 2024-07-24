@@ -187,9 +187,9 @@
 		    }else if($(this).parent().attr('class').indexOf('block')>-1){
 		    	confirmBlockDialog("Block",300,280);
 		    }else if($(this).parent().attr('class').indexOf('unFreeze')>-1){
-		    	confirmUnFreezeDialog("Unfreeze",400,390);
+		    	confirmUnFreezeDialog("Unfreeze",400,275);
 		    }else if($(this).parent().attr('class').indexOf('freeze')>-1){
-		    	confirmFreezeDialog("Freeze",400,390);
+		    	confirmFreezeDialog("Freeze",400,375);
 		    }else if($(this).parent().attr('class').indexOf('finalizeUserEop')>-1){
 		    	modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,245);
 		    }else if($(this).parent().attr('class').indexOf('finalize')>-1){
