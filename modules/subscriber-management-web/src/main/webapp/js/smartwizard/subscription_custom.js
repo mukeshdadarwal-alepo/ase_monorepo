@@ -45,44 +45,56 @@ function getPlanContractList(planName){
 }
 
 function showConfirm() {
-    var serviceHtml='<table class="taglib-search-iterator" width="100%" style="white-space: nowrap;">'+
-    '<tr>'+
-    '<td width="25%" style="padding-left: 8px;width=25%"><label>Plan</label></td>'+
-    '<td width="25%" style="width:25%"><span class="productName">'+$('#productName').val()+'</span></td>'+
-    '<td width="25%" style="width:25%">&nbsp;</td></tr>';
+    var planName = $('#productName').val();
+    var serviceHtml = `
+    <div class="card bg-card-shadow">
+        <h4 class="alepo-card-header generic-text-color card-header card-header-padding border-bottom card-border-color">Plan: ${planName}</h4>
+        <div class="alepo-card-body card-body card-border-color">`;
 
     $('#service-renderer [type=radio]').each(function(){
         if($(this).is(":checked")){
-            //console.log('Selected Service Option ',$(this).attr('optionname'));
-            var serviceName=$(this).attr('optionname').split('@')[0];
-            var optionName=$(this).attr('optionname').split('@')[1];
-            serviceHtml+='<tr><td colspan="4"></td></tr><tr class="border_top_btm">'+
-                            '<td><label>Service</label></td>'+
-                            '<td>'+serviceName+'</td>'+
-                            '<td><label>Option</label></td>'+
-                            '<td>'+optionName+'</td>'+
-                            '</tr>';
-            var optionElementName=$(this).attr('name');
-            
+            var serviceName = $(this).attr('optionname').split('@')[0];
+            var optionName = $(this).attr('optionname').split('@')[1];
+            serviceHtml += `
+            <div class="row mb-3 bg-thead bdr-rad py-2">
+                <div class="col-md-3"><strong>Service:</strong></div>
+                <div class="col-md-3">${serviceName}</div>
+                <div class="col-md-3"><strong>Option:</strong></div>
+                <div class="col-md-3">${optionName}</div>
+            </div>`;
+
+            var optionElementName = $(this).attr('name');
+
+            serviceHtml += '<div class="row">';
+            var parameterCount = 0;
+
             $('#service-renderer [name=parameterName_'+optionElementName+']').each(function(){
-                
-                //console.log('parameterName name',$(this).val() , ' displayType : ',$(this).attr('displayType'));
-                if($(this).attr('displayType')!=4){
-                    serviceHtml+='<tr>'+
-                                    '<td style="text-align:left;">'+$(this).val()+' </td>'+
-                                    '<td>'+$('[name=parameterValue_'+optionElementName+'_'+$(this).val()+']').val() +'</td>'+
-                                    '<td>&nbsp;</td></tr>';
+                if($(this).attr('displayType') != 4){
+                    if (parameterCount % 3 == 0 && parameterCount != 0) {
+                        serviceHtml += '</div><div class="row">';
+                    }
+                    serviceHtml += `
+                    <div class="col-md-4 mb-2">
+                        <strong>${$(this).val()}:</strong>
+                        ${$('[name=parameterValue_'+optionElementName+'_'+$(this).val()+']').val()}
+                    </div>`;
+                    parameterCount++;
                 }
             });
+
+            serviceHtml += '</div>';
         }
     });
-    serviceHtml +="<tr><td colspan='4'></td></tr></table>";
+
+    serviceHtml += `
+        </div>
+    </div>`;
+
     $("#serviceview").html(serviceHtml);
     setTimeout(function () {
         $('#smartwizard').smartWizard("fixHeight");
     }, 200);
 }
-
 
 $(document).ready(function () {
     $("#subscriptionTypeSelect").chosen({
@@ -135,15 +147,15 @@ $(document).ready(function () {
 
     // Step show event
     $("#smartwizard").on("showStep", function (e, anchorObject, stepIndex, stepDirection, stepPosition) {
-		$("#prev-btn").removeClass('disabled').prop('disabled', false);
-        $("#next-btn").removeClass('disabled').prop('disabled', false);
+	        $(".sw-btn-prev").removeClass('d-none');
+            $(".sw-btn-next").removeClass('d-none');
         if (stepPosition === 'first') {
-            $("#prev-btn").addClass('disabled').prop('disabled', true);
+            $(".sw-btn-prev").addClass('d-none');
         } else if (stepPosition === 'last') {
-            $("#next-btn").addClass('disabled').prop('disabled', true);
+            $(".sw-btn-next").addClass('d-none');
         } else {
-            $("#prev-btn").removeClass('disabled').prop('disabled', false);
-            $("#next-btn").removeClass('disabled').prop('disabled', false);
+           $(".sw-btn-prev").removeClass('d-none');
+           $(".sw-btn-next").removeClass('d-none');
         }
 
         // Get step info from Smart Wizard
@@ -178,8 +190,8 @@ $(document).ready(function () {
             showNextButton: true, // show/hide a Next button
             showPreviousButton: true, // show/hide a Previous button
             position: 'bottom', // none/ top/ both bottom
-            extraHtml: `<button class="btn btn-primary" type="submit" id="btnFinish" disabled onclick="onConfirm()" >Register</button>
-							<button type="button" class="btn btn-outline-secondary" id="buttonCancel" onclick="onCancel()">Cancel</button>`
+            extraHtml: `<button class="btn btn-primary" type="submit" id="btnFinish" disabled onclick="onConfirm()" ><i class="fa-solid fa-cart-shopping btn-icon"></i> Purchase</button>
+							<button type="button" class="btn btn-outline-secondary" id="buttonCancel" onclick="onCancel()"><i class="fa-solid fa-xmark btn-outline-icon"></i> Cancel</button>`
         },
         anchor: {
             enableNavigation: true, // Enable/Disable anchor navigation
@@ -193,5 +205,7 @@ $(document).ready(function () {
             keyNavigation: false, // Enable/Disable keyboard navigation(left and right keys are used if enabled)
         },
     });
-
+    setTimeout(function() {
+        $('#smartwizard').smartWizard("fixHeight");
+    }, 300);
 });

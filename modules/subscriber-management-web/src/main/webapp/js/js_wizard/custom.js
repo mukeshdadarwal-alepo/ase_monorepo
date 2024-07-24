@@ -18,8 +18,14 @@ $(document).ready(function() {
 	    $('.description-div').removeClass('d-none');
 		callServiceList();
 	});
-
-	$('.toggle-text').html('Hide Optional Services');
+    $('.cb-value').click(function() {
+        if ($('.cb-value').is(':checked')) {
+            //console.log('checked');
+            callServiceList();
+        } else {
+            callServiceList();
+        }
+    });
 });
 
 function callServiceList() {

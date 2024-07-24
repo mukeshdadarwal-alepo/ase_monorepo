@@ -1,4 +1,4 @@
-
+<%@ page import="org.apache.commons.lang3.StringEscapeUtils" %>
 <%
     FreezeAccountPolicy freezeAccountPolicy = null;
 	boolean isActive = false;
@@ -145,8 +145,13 @@
 	request.setAttribute("lastPaidAmountBasedOnPreferredCurrency", payment.getAmount()*exchangeRate1);
 %>
 <script type="text/javascript">
-    $(document).ready(function() {
-        $('[data-toggle="tooltip"]').tooltip();
+    $(function () {
+      $('[data-toggle="popover"]').popover({
+        container: 'body',
+        trigger: 'hover',
+        html: true,
+        delay: {show: 0, hide: 100}  // Optional: adds a small delay before hiding
+      });
     });
 
     function getURL(subscriberId, subscriberIndex) {
@@ -187,9 +192,9 @@
 		    }else if($(this).parent().attr('class').indexOf('block')>-1){
 		    	confirmBlockDialog("Block",300,280);
 		    }else if($(this).parent().attr('class').indexOf('unFreeze')>-1){
-		    	confirmUnFreezeDialog("Unfreeze",400,390);
+		    	confirmUnFreezeDialog("Unfreeze",400,275);
 		    }else if($(this).parent().attr('class').indexOf('freeze')>-1){
-		    	confirmFreezeDialog("Freeze",400,390);
+		    	confirmFreezeDialog("Freeze",400,375);
 		    }else if($(this).parent().attr('class').indexOf('finalizeUserEop')>-1){
 		    	modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,245);
 		    }else if($(this).parent().attr('class').indexOf('finalize')>-1){
@@ -539,13 +544,21 @@
 				</alepo-core:div>
                 <alepo-core:div dependson="subscription">
 					<alepo-core:div class="row nowrap pb-2 mb-1" dependson="planName" id="block3_planName">
-						<div class="col-lg-6 col-md-6 col-xs-6 ">
-							<label class="pull-text-right"><liferay-ui:message key="PLAN_NAME" /></label>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 planName">
-							${sInfo.planName}&nbsp;<i class="fa-solid fa-circle-info gray-icon" data-bs-toggle="tooltip" data-placement="right" title="${sInfo.planDescription}"></i>
-						</div>	
-					</alepo-core:div>	
+                        <div class="col-lg-6 col-md-6 col-xs-6 ">
+                           <label class="pull-text-right"><liferay-ui:message key="PLAN_NAME" /></label>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-xs-6 planName">
+                           ${sInfo.planName}
+                           <i class="fa-solid fa-circle-info gray-icon"
+                              data-toggle="popover"
+                              data-placement="right"
+                              data-content="${sInfo.planDescription}"
+                              data-trigger="hover"
+                              tabindex="0"
+                              role="button">
+                           </i>
+                        </div>
+                    </alepo-core:div>
 					<% if(subscriberDetail.getOnExpireAction()==1){ Plan plandetail=PlanLocalServiceUtil.getPlan(Long.parseLong(String.valueOf(subscriberDetail.getNewPlanIndex())));%>
 						<alepo-core:div class="row nowrap pb-2 mb-1" dependson="planChangeScheduled" id="block3_planScheduled">
 							<div class="col-lg-6 col-md-6 col-xs-6 ">
@@ -556,13 +569,27 @@
 							</div>	
 						</alepo-core:div>
 						<alepo-core:div class="row nowrap pb-2 mb-1" dependson="eopPlanName" id="block3_eopPlanName">
-							<div class="col-lg-6 col-md-6 col-xs-6 ">
-								<label class="pull-text-right"><liferay-ui:message key="NEW_PLAN_NAME" /></label>
-							</div>
-							<div class="col-lg-6 col-md-6 col-xs-6  NewPlan">   
-								<%=plandetail.getPlanName() %> &nbsp; <a href="javascript: void(0);" style="color:#0080C0" id="revokeChangePlanEOP" onClick="modalPopup('<liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />', '<%=revokechangePlanEOP_URL%>', 430, 350);"><liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" /></a>
-							</div>  
-						</alepo-core:div> 
+                            <div class="col-lg-6 col-md-6 col-xs-6 ">
+                               <label class="pull-text-right"><liferay-ui:message key="NEW_PLAN_NAME" /></label>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-xs-6 NewPlan">
+                               <%=plandetail.getPlanName() %>
+                               <i class="fa-solid fa-circle-info gray-icon ml-1"
+                                  data-toggle="popover"
+                                  data-placement="right"
+                                  data-content="<%=StringEscapeUtils.escapeHtml4(plandetail.getDescription())%>"
+                                  data-trigger="hover"
+                                  tabindex="0"
+                                  role="button">
+                               </i>
+							<br>
+                               <a href="javascript: void(0);"
+                                  id="revokeChangePlanEOP"
+                                  onClick="modalPopup('<liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />', '<%=revokechangePlanEOP_URL%>', 430, 350);">
+                                 <liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />
+                               </a>
+                            </div>
+                        </alepo-core:div>
 					<%} %> 	
                 </alepo-core:div>
 			<%	if(subscriberState == SubscriberState.FREEZE) {	%>

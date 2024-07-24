@@ -93,16 +93,22 @@ jQuery(document).ready(function() {
         dateFormat: "MM dd, yy",
         minDate: new Date(),
         buttonImageOnly: true,
-        onSelect: function(selectedDate) {
-        	 if(selectedDate != '') {
-        		 $(this).val(getDisplayDateFormat().format(new Date(selectedDate)));
-            	$("#"+$(this).attr("id")+"_Field").val(getSearchDateFormat().format(new Date(selectedDate)));
-        	 }
-        	 else
-        	 {
-        		 $("#"+$(this).attr("id")+"_Field").val("");
-        	 }
-         }
+        onSelect: function(selectedDate) 
+        {
+            if (selectedDate) 
+            { 
+                var isEndDate = $(this).hasClass('endDate');
+                var fullDateTime = selectedDate + (isEndDate ? " 23:59:59" : " 00:00:00");
+                var formattedDate = getSearchDateFormat().format(new Date(fullDateTime));
+               
+                $(this).val(formattedDate);
+                $("#" + $(this).attr("id") + "_Field").val(formattedDate);
+            } 
+            else 
+            {
+                $("#" + $(this).attr("id") + "_Field").val("");
+            }
+        }
 	});
 });
     
@@ -145,11 +151,11 @@ jQuery(document).ready(function() {
 								<alepo-core:div class="row">
 									<label class="mr-2"><alepo-core:message key="FREEZEACCOUNTPOLICY_FROMDATE" dependson="startFreezeDate"/></label>
 									<%if(subscriber.isPrepaid()){%>
-										<alepo-core:input name="startFreezeDate1" id="fromDate" readonly="readonly" class="datePicker"/>
+										<alepo-core:input name="startFreezeDate1" id="fromDate1" readonly="readonly" class="startDate datePicker"/>
 									<%}else{%>
 										<label id="fromDateField" ><%=freezeStartDate%></label>
 									<%}%>
-									<input type="hidden" name="<portlet:namespace/>startFreezeDate" id="fromDate_Field" readonly="readonly" />
+									<input type="hidden" name="<portlet:namespace/>startFreezeDate" id="fromDate1_Field" readonly="readonly" />
 								</alepo-core:div>
 							</alepo-core:div>
 							
@@ -158,24 +164,24 @@ jQuery(document).ready(function() {
 									<label><alepo-core:message key="FREEZEACCOUNTPOLICY_TODATE" dependson="endFreezeDate"/></label>
 								</alepo-core:div>
 								<alepo-core:div class="row">
-									<alepo-core:input name="endFreezeDate1" id="toDate" readonly="readonly" class="datePicker"/>
-									<input type="hidden" name="<portlet:namespace/>endFreezeDate" id="toDate_Field" readonly="readonly"/>
+									<alepo-core:input name="endFreezeDate1" id="toDate1" readonly="readonly" class="endDate datePicker"/>
+									<input type="hidden" name="<portlet:namespace/>endFreezeDate" id="toDate1_Field" readonly="readonly"/>
 								</alepo-core:div>
 							</alepo-core:div>
 							
-							<alepo-core:div class="col-md-12 pb-2 px-0" dependson="fixedFreezeFee">
-								<alepo-core:div class="row px-3">
-										<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FIXEDFREEZEFEE" dependson="fixedFreezeFee"/></label>
-									<alepo-core:div class="ml-8">
+							<alepo-core:div class="col-md-12 pb-2" dependson="fixedFreezeFee">
+								<alepo-core:div class="row">
+										<label class="mr-4"><alepo-core:message key="FREEZEACCOUNTPOLICY_FIXEDFREEZEFEE" dependson="fixedFreezeFee"/></label>
+									<alepo-core:div class="row">
 										<label id="fixedFreezeFee" for="fixedFreezeFee" >${currencySymbol} ${fixedFreezeFee}</label>
 									</alepo-core:div>
 								</alepo-core:div>
 							</alepo-core:div>
 							
-							<alepo-core:div class="col-md-12 pb-2 px-0" dependson="freezeFeePerBillingCycle">
-								<alepo-core:div class="row px-3">
-										<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FREEZEFEEPERBILLINGCYCLE" dependson="freezeFeePerBillingCycle"/></label>
-									<alepo-core:div class="ml-6 pl-2">
+							<alepo-core:div class="col-md-12 pb-2" dependson="freezeFeePerBillingCycle">
+								<alepo-core:div class="row">
+										<label class="mr-4"><alepo-core:message key="FREEZEACCOUNTPOLICY_FREEZEFEEPERBILLINGCYCLE" dependson="freezeFeePerBillingCycle"/></label>
+									<alepo-core:div class="row">
 										<label id="freezeFeePerBillingCycle" for="freezeFeePerBillingCycle" >${currencySymbol} ${freezeFeePerBillingCycle}</label>
 									</alepo-core:div>
 								</alepo-core:div>
