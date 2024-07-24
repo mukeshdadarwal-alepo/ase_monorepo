@@ -97,7 +97,7 @@ jQuery(document).ready(function() {
 					<alepo-core:div class="row">
 						<label><liferay-ui:message key="AUTO_DELETE_DAYS" /></label>
 					</alepo-core:div>
-					<div class="input-group row width500 mb-3">
+					<div class="input-group row inputgroupwidth mb-3">
                           <div class="input-group-prepend">
                             <span class="input-group-text input-group-left"><liferay-ui:message key="DAYS" /></span>
                           </div>
@@ -142,7 +142,7 @@ jQuery(document).ready(function() {
 					<alepo-core:div class="row">
 						<label><alepo-core:message key="DISCOUNT_POLICY" /></label>
 					</alepo-core:div>
-					<alepo-core:div class="row width550">
+					<alepo-core:div class="row roleIdWrapperwidth">
 					<alepo-core:div class="roleIdWrapper input-group">
 							<select name="discountPolicyIndexes" multiple="multiple" id="discountPolicy" class="">
 								<%
