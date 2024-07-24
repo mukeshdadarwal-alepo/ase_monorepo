@@ -135,7 +135,7 @@
         </scalar-parameter>
         <scalar-parameter name="airtimeReversalIndex" id="4535">
             <property name="valueType">static</property>
-            <property name="dataType">integer</property>
+            <property name="dataType">string</property>
             <property name="distinct">true</property>
             <simple-property-list name="defaultValue">
                 <value type="constant">1</value>
@@ -199,7 +199,7 @@
                 <structure>
                     <property name="name">param_1</property>
                     <property name="paramName">airtimeReversalIndex</property>
-                    <property name="dataType">integer</property>
+                    <property name="dataType">string</property>
                     <property name="position">1</property>
                     <property name="isInput">true</property>
                     <property name="isOutput">false</property>
