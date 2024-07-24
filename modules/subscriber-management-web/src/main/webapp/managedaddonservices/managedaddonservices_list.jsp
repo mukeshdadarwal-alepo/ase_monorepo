@@ -113,15 +113,17 @@
 		$('#oTableManageAddonServices-table tbody').on('click', 'td.dt-control', function() {
 			var tr = $(this).closest('tr');
 			var row = oTableManageAddonServices.row(tr);
-
+            var icon = $(this).find('i');
 			if (row.child.isShown()) {
 				// This row is already open - close it
 				row.child.hide();
 				tr.removeClass('shown');
+				icon.removeClass('fa-angle-up').addClass('fa-angle-down');
 			} else {
 				// Open this row
 				row.child(showServiceDetails(row.data())).show();
 				tr.addClass('shown');
+				icon.removeClass('fa-angle-down').addClass('fa-angle-up');
 			}
 		});
 	});
@@ -147,7 +149,7 @@
 		url=url.replace("serviceName",encodeURIComponent(serviceName));
 		url=url.replace("serviceOptionName",encodeURIComponent(serviceOptionName));
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
-		modalPopup('Cancel Services',url,"500","400");
+		modalPopup('Cancel Services',url,"500","280");
 		return url;
 	}
 
