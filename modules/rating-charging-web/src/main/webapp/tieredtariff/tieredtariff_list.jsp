@@ -73,7 +73,7 @@
 		var tieredTariffPolicyIndex = document.getElementById('tieredTariffPolicyIndex').value;
 		var url = "<%= addURL %>";
 		url = url +'&recordId=' +tieredTariffPolicyIndex;
-		modalPopup('<liferay-ui:message key="ADD_TIER"/>',url,'550','520');
+		modalPopup('<liferay-ui:message key="ADD_TIER"/>',url,'580','520');
 	}
 	
 	function getAppFilterForTieredTariff(formId, data){
