@@ -78,6 +78,8 @@
 }
     $(document).ready(function() {
     	var flag=true;
+    	$('.sw-btn-next').html('Next  <i class="fa-solid fa-angles-right btn-icon"></i>');
+        $('.sw-btn-prev').html('<i class="fa-solid fa-angles-left btn-icon"></i> Previous');
     	jQuery.validator.addMethod("waiverDepositAmount", function(value,element){
     		var items = document.getElementsByClassName("waiverDepositAmount");
     		for (var i=0; i<items.length; i++) 
@@ -149,9 +151,6 @@
 		               <jsp:include page="/addsubscriptionswizard/confirm_subscription_details.jsp" />
 		            </fieldset>
 		          </div>
-		        </div>
-		        <div class="progress">
-		          <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100"></div>
 		        </div>
 		    </div>
 	    </form>

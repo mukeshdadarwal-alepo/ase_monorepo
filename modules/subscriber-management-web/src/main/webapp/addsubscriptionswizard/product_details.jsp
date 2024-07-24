@@ -112,15 +112,15 @@
 	<br/>
 	<div>
 		<div style="col-12">
-
-			<div class="status statusvalue d-flex flex-row-reverse">
-				<div class="toggle-btn">
-                  <input type="checkbox" class="cb-value" />
-                  <span class="toggle-text"></span>
-                  <span class="round-btn"></span>
-                </div>
-			</div>
-
+			<div class="status statusvalue row d-flex flex-row-reverse pr-7 mb-3">
+               <label class="switch">
+                    <input type="checkbox" class="cb-value" >
+                    <div class="slider round"></div>
+                </label>
+                <label class="pt-2">
+                  <liferay-ui:message key="HIDE_OPTIONAL_SERVICES" />
+               </label>
+            </div>
 		</div>
 		<div id="ServiceViewer"></div>
 	</div>	 

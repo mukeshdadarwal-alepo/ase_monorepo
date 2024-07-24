@@ -405,10 +405,6 @@ $(document).ready(function () {
         transition: {
             animation: 'none'
         },
-        lang: {
-            next: '<i class="fas fa-chevron-right"></i> Next',
-            previous: '<i class="fas fa-chevron-left"></i> Previous'
-          },
         toolbar: {
             showNextButton: true, // show/hide a Next button
             showPreviousButton: true, // show/hide a Previous button$('.sw-btn-next')
