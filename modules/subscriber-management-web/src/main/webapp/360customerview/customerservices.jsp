@@ -20,6 +20,7 @@
 	    	subscriber =SubscriberLocalServiceUtil.getSubscriber(new Long(subscriberIndex));
 	    	subscriberId = subscriber.getSubscriberId();
 			logger.info("subscriberId : "+ subscriberId);
+			session.setAttribute("subscriberIndex", subscriberIndex);
 	}
 	
 	String strutsPath = "/ase/managedaddonservices_action";
@@ -29,12 +30,6 @@
 	treepaneURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	treepaneURL.setParameter("CMD", "subscriptiontreepane");
 	
-	PortletURL serviceListURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	serviceListURL.setWindowState(LiferayWindowState.POP_UP);
-	serviceListURL.setParameter("mvcPath", "/managedaddonservices/managedaddonservices_list.jsp");
-	serviceListURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
-	serviceListURL.setParameter("CMD", "list");   
-
 	PortletURL allowanceURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	allowanceURL.setWindowState(LiferayWindowState.POP_UP);
 	allowanceURL.setParameter("mvcPath", "/360customerview/subscriptions/subscriberallowances.jsp");
@@ -94,9 +89,16 @@
 		<div class="col-md-12" >
 		<%} %>
 			<alepo-core:div class="container-fluid">
-			    <alepo-core:div id="subscriberdservice" class="col-md-12 pb-2" >
-                </alepo-core:div>
 				<alepo-core:div class="accordion" id="alepo-users-accordion">
+					<alepo-core:div id="collapseOne" class="collapse show" data-parent="#alepo-users-accordion">
+							<alepo-core:div class="card-body">
+								<alepo-core:div class="row">
+									<alepo-core:div class="col-md-12 pb-2" id="subscriberdservice">
+										<jsp:include page="/managedaddonservices/managedaddonservices_list.jsp"></jsp:include>
+									</alepo-core:div>
+								</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>
 					<alepo-core:div class="card" >
 						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" id="AVAILABLE_SERVICES">     
 								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">
@@ -204,22 +206,6 @@
 		return false;
 	}
 	
-	function loadAllServices(){
-		$('.response').remove();
-		jQuery("#subscriberdservice").html(jQuery("#loadingDiv").html());
-		$.ajax({
-			   url: '<%=serviceListURL%>',
-			   success: function(data){
-				   $('#subscriberdservice').html(data);
-			   },
-			   error: function(data){
-				   $('#subscriberdservice').html('<span class="response portlet-msg-error"> Something went wrong please contact Administrator ! </span>'); 
-			   },
-			   timeout: 3000
-			});
-		return false;
-	}
-	
 	function loadLeftTreePane(){
 		//$('.response').remove();
 		jQuery("#scroll-pane").html(jQuery("#loadingDiv").html());
@@ -276,11 +262,8 @@
 			jQuery("#tree a").removeClass("treeselected");
 			jQuery(this).addClass("treeselected");
 		});
-		//
 		
-		loadAllServices();
 		renderAllowances();
-		//loadLeftTreePane();
 		
 		$('.cb-value').click(function() {
 			if ($('.cb-value').is(':checked')) {

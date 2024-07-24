@@ -10,6 +10,9 @@
 	String userId="";
 	Subscriber users = null;
 	long subscriberIndex = ParamUtil.getLong(request, "subscriberIndex", 0);
+	if(subscriberIndex==0 && null!=session.getAttribute("subscriberIndex")){
+		subscriberIndex=GetterUtil.getLong(session.getAttribute("subscriberIndex"));
+	}
 	String identifierIndex= ParamUtil.getString(request, "identifierIndex", "");
 	String subscriptionType= ParamUtil.getString(request, "subscriptionType", "");
 	if(userIndex!=null)
