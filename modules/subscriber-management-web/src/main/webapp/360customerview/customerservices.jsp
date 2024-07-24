@@ -30,6 +30,12 @@
 	treepaneURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	treepaneURL.setParameter("CMD", "subscriptiontreepane");
 	
+	PortletURL serviceListURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	serviceListURL.setWindowState(LiferayWindowState.POP_UP);
+	serviceListURL.setParameter("mvcPath", "/managedaddonservices/managedaddonservices_list.jsp");
+	serviceListURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
+	serviceListURL.setParameter("CMD", "list"); 
+	
 	PortletURL allowanceURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	allowanceURL.setWindowState(LiferayWindowState.POP_UP);
 	allowanceURL.setParameter("mvcPath", "/360customerview/subscriptions/subscriberallowances.jsp");
