@@ -151,11 +151,11 @@ jQuery(document).ready(function() {
 								<alepo-core:div class="row">
 									<label class="mr-2"><alepo-core:message key="FREEZEACCOUNTPOLICY_FROMDATE" dependson="startFreezeDate"/></label>
 									<%if(subscriber.isPrepaid()){%>
-										<alepo-core:input name="startFreezeDate1" id="fromDate" readonly="readonly" class="datePicker"/>
+										<alepo-core:input name="startFreezeDate1" id="fromDate1" readonly="readonly" class="startDate datePicker"/>
 									<%}else{%>
 										<label id="fromDateField" ><%=freezeStartDate%></label>
 									<%}%>
-									<input type="hidden" name="<portlet:namespace/>startFreezeDate" id="fromDate_Field" readonly="readonly" />
+									<input type="hidden" name="<portlet:namespace/>startFreezeDate" id="fromDate1_Field" readonly="readonly" />
 								</alepo-core:div>
 							</alepo-core:div>
 							
@@ -164,8 +164,8 @@ jQuery(document).ready(function() {
 									<label><alepo-core:message key="FREEZEACCOUNTPOLICY_TODATE" dependson="endFreezeDate"/></label>
 								</alepo-core:div>
 								<alepo-core:div class="row">
-									<alepo-core:input name="endFreezeDate1" id="toDate" readonly="readonly" class="datePicker"/>
-									<input type="hidden" name="<portlet:namespace/>endFreezeDate" id="toDate_Field" readonly="readonly"/>
+									<alepo-core:input name="endFreezeDate1" id="toDate1" readonly="readonly" class="endDate datePicker"/>
+									<input type="hidden" name="<portlet:namespace/>endFreezeDate" id="toDate1_Field" readonly="readonly"/>
 								</alepo-core:div>
 							</alepo-core:div>
 							
