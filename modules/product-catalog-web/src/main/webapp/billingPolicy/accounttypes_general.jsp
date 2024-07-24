@@ -142,7 +142,7 @@ jQuery(document).ready(function() {
 					<alepo-core:div class="row">
 						<label><alepo-core:message key="DISCOUNT_POLICY" /></label>
 					</alepo-core:div>
-					<alepo-core:div class="row roleIdWrapperwidth">
+					<alepo-core:div class="row inputgroupwidth">
 					<alepo-core:div class="roleIdWrapper input-group">
 							<select name="discountPolicyIndexes" multiple="multiple" id="discountPolicy" class="">
 								<%
