@@ -172,4 +172,18 @@ public class FreezeRequestsLocalServiceImpl extends FreezeRequestsLocalServiceBa
         freezeRequestsDB.setResponseMessage(responseMessage);
         return FreezeRequestsLocalServiceUtil.updateFreezeRequests(freezeRequestsDB);
     }
+
+
+    /**
+     * Reverts the effects of a previously executed freeze request.
+     *
+     * @param freezeRequests The freeze request object to be rolled back.
+     * @return The updated freeze request object reflecting the rollback.
+     *
+     * @AIGeneratedComment.
+     */
+    public FreezeRequests rollBackFreezeRequests(FreezeRequests freezeRequests)
+    {
+        return super.updateFreezeRequests(freezeRequests);
+    }
 }

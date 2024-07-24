@@ -340,6 +340,17 @@ public class FreezeRequestsLocalServiceWrapper implements FreezeRequestsLocalSer
     }
 
 
+    /**
+     * Obtains a list of active freeze requests for a subscriber that were initiated in
+     * the current year. This method is used to track and manage ongoing freeze requests
+     * that have not yet been resolved or closed.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the requests are being
+     *            retrieved.
+     * @return A list of active FreezeRequests objects from the current year.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.subscriber.model.FreezeRequests> getSubscriberCurrentYearActiveFreezeRequests(Long subscriberIndex)
             throws com.liferay.portal.kernel.exception.SystemException
@@ -348,6 +359,17 @@ public class FreezeRequestsLocalServiceWrapper implements FreezeRequestsLocalSer
     }
 
 
+    /**
+     * Retrieves a list of pending freeze requests for a subscriber made within the
+     * current year. This method is essential for identifying requests that have been
+     * initiated but not yet processed, allowing for follow-up actions to be taken.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the requests are being
+     *            retrieved.
+     * @return A list of pending FreezeRequests objects from the current year.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.subscriber.model.FreezeRequests> getSubscriberCurrentYearPendingFreezeRequests(Long subscriberIndex)
             throws com.liferay.portal.kernel.exception.SystemException
@@ -356,6 +378,17 @@ public class FreezeRequestsLocalServiceWrapper implements FreezeRequestsLocalSer
     }
 
 
+    /**
+     * Retrieves all unfreeze requests made by a subscriber in the current year. This
+     * method does not impose any limit on the number of requests returned and is used
+     * when all current year unfreeze requests need to be considered.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the requests are being
+     *            retrieved.
+     * @return A list of all FreezeRequests objects made in the current year.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.subscriber.model.FreezeRequests> getSubscriberCurrentYearUnFreezeRequests(Long subscriberIndex)
             throws com.liferay.portal.kernel.exception.SystemException
@@ -364,11 +397,37 @@ public class FreezeRequestsLocalServiceWrapper implements FreezeRequestsLocalSer
     }
 
 
+    /**
+     * Fetches a list of unfreeze requests for a subscriber made within the current year,
+     * limited to a specified maximum count. This method is used to ensure that the number
+     * of unfreeze requests does not exceed a predefined threshold.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the requests are being
+     *            retrieved.
+     * @param maxLimit The maximum number of unfreeze requests to retrieve.
+     * @return A list of FreezeRequests objects up to the specified maxLimit.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.subscriber.model.FreezeRequests> getSubscriberCurrentYearUnFreezeRequests(Long subscriberIndex,
             int maxLimit) throws com.liferay.portal.kernel.exception.SystemException
     {
         return _freezeRequestsLocalService.getSubscriberCurrentYearUnFreezeRequests(subscriberIndex, maxLimit);
+    }
+
+
+    /**
+     * Reverts the effects of a previously executed freeze request.
+     *
+     * @param freezeRequests The freeze request object to be rolled back.
+     * @return The updated freeze request object reflecting the
+     *         rollback. @AIGeneratedComment.
+     */
+    @Override
+    public com.alepo.se.crm.subscriber.model.FreezeRequests rollBackFreezeRequests(com.alepo.se.crm.subscriber.model.FreezeRequests freezeRequests)
+    {
+        return _freezeRequestsLocalService.rollBackFreezeRequests(freezeRequests);
     }
 
 
@@ -392,6 +451,20 @@ public class FreezeRequestsLocalServiceWrapper implements FreezeRequestsLocalSer
     }
 
 
+    /**
+     * Updates the status of a specific freeze request based on the provided response code
+     * and message. This method is typically called after receiving a response from an
+     * external service or process that determines the outcome of the freeze request.
+     *
+     * @param freezeRequestIndex The unique identifier of the freeze request to be
+     *            updated.
+     * @param responseCode The code indicating the result of the freeze request
+     *            processing.
+     * @param responseMessage A human-readable message providing additional information
+     *            about the response.
+     * @return The updated FreezeRequests object reflecting the new
+     *         status. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.subscriber.model.FreezeRequests updateFreezeRequestStatus(long freezeRequestIndex, long responseCode,
             String responseMessage) throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
