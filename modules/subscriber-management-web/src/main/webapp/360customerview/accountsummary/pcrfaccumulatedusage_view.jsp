@@ -680,7 +680,7 @@
 						<input type="checkbox"  id="DataGB" name="DataGB" checked="checked" > Used (GB)
 						<input type="checkbox" id="DataGB" name="DataGB" checked="checked" > Remaining (GB)-->
 					
-					<div>MB<label class="mr-1 ml-1 switch">
+					<div class="row px-3 ml-2">MB<label class="mr-1 ml-1 switch">
 						<input type="checkbox" name="DataType" id="DataType">
 						<div class="slider round"></div>
 					</label>GB</div>
@@ -711,7 +711,7 @@
 		
 					
 					
-					<hr>
+					
 				<!-- <div id="shoHideGraph" class="shoHideGraphTable ActiveTableView"><liferay-ui:message key="Graphical View"/></div>
 				<div class="ActiveMain">
 					
