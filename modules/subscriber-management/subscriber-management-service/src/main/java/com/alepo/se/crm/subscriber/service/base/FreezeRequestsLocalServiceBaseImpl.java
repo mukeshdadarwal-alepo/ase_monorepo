@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.subscriber.service.base;
 
+import com.alepo.se.crm.subscriber.exception.*;
 import com.alepo.se.crm.subscriber.model.FreezeRequests;
 import com.alepo.se.crm.subscriber.service.FreezeRequestsLocalService;
 import com.alepo.se.crm.subscriber.service.FreezeRequestsLocalServiceUtil;
