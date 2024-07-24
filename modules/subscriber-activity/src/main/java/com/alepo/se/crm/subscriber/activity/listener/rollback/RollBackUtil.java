@@ -4,13 +4,16 @@ import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
+
 import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.FreezeRequests;
 import com.alepo.se.crm.subscriber.model.ServiceTransactionsBankMapping;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.model.UserBankLog;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.FreezeRequestsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.ServiceTransactionsBankMappingLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -359,5 +362,30 @@ public class RollBackUtil
             }
         }
         logger.debug("Subscribers Bank log rolled back successfully.");
+    }
+
+
+    /**
+     * Reverses the freeze request operation within the given delegate context. This
+     * method is typically called during a rollback scenario where a freeze request needs
+     * to be undone to maintain system consistency.
+     *
+     * @param ctx The delegate context in which the rollback is to be performed.
+     *
+     * @AIGeneratedComment.
+     */
+    public void rollBackFreezeRequest(DelegateContext ctx)
+    {
+        OperationsEvent operationsEvent = ctx.getOperationEvent();
+        if (operationsEvent != null && operationsEvent.isRollBackSupported())
+        {
+            FreezeRequests freezeRequest = (FreezeRequests) ctx.getValue("rollbackFreezeRequests");
+            FreezeRequestsLocalServiceUtil.rollBackFreezeRequests(freezeRequest);
+            logger.debug("Rolled back freeze request for schedule unfreeze job.");
+        }
+        else
+        {
+            logger.debug("Skipped rollback for freeze request. A rollback is not supported");
+        }
     }
 }
