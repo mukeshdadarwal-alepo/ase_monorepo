@@ -320,6 +320,43 @@ if [ ! -f ${ASE_HOME}/bin/EmailAlert.pl ]; then
 fi
 
 }
+
+###########################################################################################
+### Function to configure reporting DB credentials
+###########################################################################################
+configure_reporting_db() {
+    local portal_ext_file="${LIFERAY_HOME}/portal-ext.properties"
+    
+    echo -en "Do you want to configure the reporting DB credentials? [y/n]: "
+    read configure_db
+
+    if [ "$configure_db" == "y" ]; then
+        echo -en "Please enter the DB Host address: "
+        read DB_HOST
+
+        echo -en "Please enter the DB Port: "
+        read DB_PORT
+
+        echo -en "Please enter the DB Name: "
+        read DB_NAME
+
+        echo -en "Please enter the DB Username: "
+        read DB_USER
+
+        echo -en "Please enter the DB Password: "
+        read -s DB_PASSWORD
+        echo ""
+
+        # Update the portal-ext.properties file
+        sed -i "s|jdbc:mariadb://<DB_HOST>:<DB_PORT>/<DB_NAME>|jdbc:mariadb://${DB_HOST}:${DB_PORT}/${DB_NAME}|g" "$portal_ext_file"
+        sed -i "s|jdbc.read.username=<DB_USER>|jdbc.read.username=${DB_USER}|g" "$portal_ext_file"
+        sed -i "s|jdbc.read.password=<DB_PASSWORD>|jdbc.read.password=${DB_PASSWORD}|g" "$portal_ext_file"
+
+        echo "Reporting DB credentials have been updated in portal-ext.properties."
+    else
+        echo "Skipping reporting DB configuration."
+    fi
+}
 #########################################
 ### MAIN
 ########################################
@@ -327,6 +364,7 @@ backup
 install
 preparedatabase
 configure
+configure_reporting_db
 
 ## Cleanup
 echo  -en "Cleaning up add-on liferay plugins..\n"
