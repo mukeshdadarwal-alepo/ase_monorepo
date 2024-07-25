@@ -177,6 +177,11 @@ public class AlepoRESTClient
                     {
                         return accessToken;
                     }
+                    accessToken = (String) serviceContext.getAttribute("accessToken");
+                    if (accessToken != null)
+                    {
+                        return accessToken;
+                    }
                 }
             }
         }
