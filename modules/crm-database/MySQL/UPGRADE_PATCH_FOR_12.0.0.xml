@@ -1801,4 +1801,34 @@
 	<changeSet author='shubham.mahajan' id='19July2024_16:00:00_tag'>
         <tagDatabase tag='12.3.0_19July2024_16:00:00' />
     </changeSet>
+    <changeSet author='lovish.kalra' id='25July2024_13:20:00'>
+    	<comment>CRMUP-1786: AffiliateManagement - Airtime sale transactions are showing in Return Inventory section on UI</comment>
+    	<sql>
+        	<![CDATA[
+	            UPDATE sqlquery SET QUERYID = 'reverseairtime.list.child', SQLQUERY = 'select dod.dispatchorderdetailindex, do.dispatchorderindex, ir.inventoryitem, it.inventorytypename, dod.serialnumber, dod.cost, dod.isReturned from dispatchorder do inner join dispatchorderdetail dod on do.dispatchorderindex = dod.dispatchorderindex inner join inventorytype it on dod.inventorytypeindex = it.inventorytypeindex inner join inventoryrepository ir on dod.serialnumber = ir.serialnumber where WHERE_CLAUSE', DESCRIPTION = 'This query retrieves details of individual airtime reversals for a specific airtime sale' WHERE QUERYID = 'airtimereversal.list.child';
+	            
+	            INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('reverseairtime.list', 'SELECT DISTINCT dod.dispatchorderindex, affiliates.affiliatename, user_.screenname, dor.customername, dor.customermobile, dor.taxtotal, dor.discounttotal, dor.costtotal, dor.totalpayable, dor.dispatchdate, dor.downloadfilepath FROM DISPATCHORDER DOR INNER JOIN DISPATCHORDERDETAIL DOD ON DOR.DISPATCHORDERINDEX = DOD.DISPATCHORDERINDEX LEFT JOIN AFFILIATES ON DOR.AFFILIATEINDEX = AFFILIATES.AFFILIATEINDEX LEFT JOIN USER_ ON DOR.SYSTEMUSERINDEX = USER_.USERID WHERE WHERE_CLAUSE', 'ALL', 'This query retrieves a list of airtime sales eligible for reversal, including customer and transaction details');
+	            
+	            UPDATE sqlquery SET SQLQUERY = 'SELECT DISTINCT dod.dispatchorderindex, affiliates.affiliatename, user_.screenname, dor.customername, dor.customermobile, dor.taxtotal, dor.discounttotal, dor.costtotal, dor.totalpayable, dor.dispatchdate, dor.downloadfilepath FROM DISPATCHORDER DOR INNER JOIN DISPATCHORDERDETAIL DOD ON DOR.DISPATCHORDERINDEX = DOD.DISPATCHORDERINDEX LEFT JOIN AFFILIATES ON DOR.AFFILIATEINDEX = AFFILIATES.AFFILIATEINDEX LEFT JOIN USER_ ON DOR.SYSTEMUSERINDEX = USER_.USERID WHERE NOT EXISTS (SELECT 1 FROM INVENTORYTYPE IT WHERE IT.INVENTORYTYPEINDEX = DOD.INVENTORYTYPEINDEX AND IT.INVENTORYSUBTYPE = 5 AND IT.INVENTORYTYPE = 7) AND WHERE_CLAUSE', DESCRIPTION = 'This query retrieves a list of non-airtime inventory sales, including customer and transaction details' WHERE QUERYID = 'returnInventory.list';
+	            
+	            UPDATE sqlquery SET DESCRIPTION = 'This query retrieves detailed information about inventory items sold in a specific non-airtime sale transaction' WHERE QUERYID = 'returnInventory.list.child';
+        	]]>
+    	</sql>
+    	<rollback>
+	        <sql>
+            	<![CDATA[
+                	UPDATE sqlquery SET QUERYID = 'airtimereversal.list.child', SQLQUERY = 'select dod.dispatchorderdetailindex, do.dispatchorderindex, ir.inventoryitem, it.inventorytypename,dod.serialnumber,dod.cost,dod.isReturned from dispatchorder do,dispatchorderdetail dod,inventorytype it,inventoryrepository ir where do.dispatchorderindex = dod.dispatchorderindex and dod.inventorytypeindex = it.inventorytypeindex and dod.serialnumber = ir.serialnumber and INVENTORYSUBTYPE = 5 and WHERE_CLAUSE', DESCRIPTION = 'List of airtime reversal' WHERE QUERYID = 'reverseairtime.list.child';
+                	
+                	DELETE FROM sqlquery WHERE queryid='reverseairtime.list';
+                	
+                	UPDATE sqlquery SET SQLQUERY = 'SELECT distinct dod.dispatchorderindex,affiliates.affiliatename,user_.screenname,dor.customername,dor.customermobile,dor.taxtotal,dor.discounttotal,dor.costtotal,dor.totalpayable,dor.dispatchdate,dor.downloadfilepath FROM DISPATCHORDER DOR JOIN DISPATCHORDERDETAIL DOD ON  DOR.DISPATCHORDERINDEX = DOD.DISPATCHORDERINDEX LEFT JOIN AFFILIATES ON DOR.AFFILIATEINDEX = AFFILIATES.AFFILIATEINDEX LEFT JOIN USER_ ON DOR.SYSTEMUSERINDEX = USER_.USERID WHERE WHERE_CLAUSE', DESCRIPTION = 'It popolates the dispatch orders'	WHERE QUERYID = 'returnInventory.list';
+                	
+                	UPDATE sqlquery SET DESCRIPTION = 'It popolates the order items under an order' WHERE QUERYID = 'returnInventory.list.child';
+            	]]>
+        	</sql>
+    	</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='25July2024_13:20:00_tag'>
+    	<tagDatabase tag='12.3.1_25July2024_13:20:00' />
+	</changeSet>
 </databaseChangeLog>
