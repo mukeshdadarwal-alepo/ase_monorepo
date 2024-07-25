@@ -49,7 +49,7 @@
                         </label>
                     </alepo-core:div>
                     <alepo-core:div class="row">
-                        <input type="text" name="<portlet:namespace/>address1" class="<%=getRequiredClass("address1")%>" value="<%=userDetailsHistoryObject.getAddress1()%>" />
+                        <input type="text" name="<portlet:namespace/>address1" class="<%=getRequiredClass("address1")%> multiSelect" value="<%=userDetailsHistoryObject.getAddress1()%>" />
                     </alepo-core:div>
              </alepo-core:div>
         	
@@ -60,7 +60,7 @@
                     	</label>
                     </alepo-core:div>
                     <alepo-core:div class="row">
-                        <input type="text" name="<portlet:namespace/>address2" class="<%=getRequiredClass("address2")%>" value="<%=userDetailsHistoryObject.getAddress2()%>" />
+                        <input type="text" name="<portlet:namespace/>address2" class="<%=getRequiredClass("address2")%> multiSelect" value="<%=userDetailsHistoryObject.getAddress2()%>" />
                     </alepo-core:div>
         	</alepo-core:div>
         	
@@ -71,7 +71,7 @@
                         </label>
                     </alepo-core:div>
                     <alepo-core:div class="row">
-                        <input type="text" name="<portlet:namespace/>city" class="<%=getRequiredClass("city")%>" value="<%=userDetailsHistoryObject.getCity()%>" />
+                        <input type="text" name="<portlet:namespace/>city" class="<%=getRequiredClass("city")%> multiSelect" value="<%=userDetailsHistoryObject.getCity()%>" />
                     </alepo-core:div>
         	</alepo-core:div>
         	
@@ -82,7 +82,7 @@
                         </label>
                     </alepo-core:div>
                     <alepo-core:div class="row">
-                        <select name="<portlet:namespace/>country" id="<portlet:namespace/>country" class="<%=getRequiredClass("country")%>" />
+                        <select name="<portlet:namespace/>country" id="<portlet:namespace/>country" class="<%=getRequiredClass("country")%> multiSelect" />
                     </alepo-core:div>
         	</alepo-core:div>
         	
@@ -93,7 +93,7 @@
                         </label>
                     </alepo-core:div>
                     <alepo-core:div class="row">
-                            <select id="<portlet:namespace/>state" name="<portlet:namespace/>state" class="<%=getRequiredClass("state")%>" />
+                            <select id="<portlet:namespace/>state" name="<portlet:namespace/>state" class="<%=getRequiredClass("state")%> multiSelect" />
                     </alepo-core:div>
         	</alepo-core:div>
         	
@@ -104,7 +104,7 @@
                         </label>
                     </alepo-core:div>
                     <alepo-core:div class="row">
-                        <input type="text" name="<portlet:namespace/>zip" class="<%=getRequiredClass("zip")%> digits" value="<%=userDetailsHistoryObject.getZip()%>" />
+                        <input type="text" name="<portlet:namespace/>zip" class="<%=getRequiredClass("zip")%> digits multiSelect" value="<%=userDetailsHistoryObject.getZip()%>" />
                     </alepo-core:div>
         	</alepo-core:div>
         	
