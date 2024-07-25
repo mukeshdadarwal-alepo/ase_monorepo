@@ -83,7 +83,7 @@
 jQuery(document).ready(function() {
  	makeAjaxSubmit('alepo-freezeunfreeze-fm', true, true);
  	<%if(!subscriber.isPrepaid()){%>
-		$("#fromDate_Field").val('<%=freezeStartDate %>');
+		$("#fromDate1_Field").val('<%=freezeStartDate %>');
 	<%}%>
  	$( ".datePicker" ).datepicker({
 		showButtonPanel: true,
