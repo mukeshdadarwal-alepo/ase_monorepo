@@ -847,9 +847,9 @@
                             <alepo-core:div class="row col-12 px-0 restrictionFilterRule" dependson="restrictionFilterRule">
                                 <alepo-core:div class="col-md-6 pb-2">
                                     <alepo-core:div class="mb-3">
-                                        <div class="form-check">
-                                            <input type="radio" name="restrictedaccess" class="form-check-input rRuleRBUpdate" onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" id="rRuleRB" />
-                                            <label class="form-check-label" for="rRuleRB"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERRULE" /></label>
+                                        <div class="form-check d-flex">
+                                            <input type="radio" name="restrictedaccess" class="form-check-input mt-2 rRuleRBUpdate" onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" id="rRuleRB" />
+                                            <label class="pt-2" for="rRuleRB"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERRULE" /></label>
                                         </div>
                                         <br>
                                         <textarea name="<portlet:namespace/>restrictionFilterRule" maxlength="4000" class="form-control rRuleUpdate" rows="3">
@@ -860,9 +860,9 @@
 
                                 <alepo-core:div class="col-md-6 pb-2" dependson="restrictionFilterID">
                                     <alepo-core:div class="mb-3">
-                                        <div class="form-check">
-                                            <input type="radio" name="restrictedaccess" class="form-check-input rIdRBUpdate" onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" id="rIdRB" />
-                                            <label class="form-check-label" for="rIdRB"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERID" /></label>
+                                        <div class="form-check d-flex">
+                                            <input type="radio" name="restrictedaccess" class="form-check-input mt-2 rIdRBUpdate" onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" id="rIdRB" />
+                                            <label class="pt-2" for="rIdRB"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERID" /></label>
                                         </div>
                                          <br>
                                         <input type="text" name="<portlet:namespace/>restrictionFilterID" value="${ratePlan.restrictionFilterID}" maxlength="255" class="form-control rIdUpdate">

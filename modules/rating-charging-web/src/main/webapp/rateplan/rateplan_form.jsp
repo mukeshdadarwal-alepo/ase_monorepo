@@ -629,9 +629,9 @@
                         <div class="row col-12">
                             <div class="col-md-6">
                                 <alepo-core:div dependson="restrictionFilterRule">
-                                    <div class="form-check">
-                                        <input type="radio" name="restrictedaccess" class="form-check-input rRuleRB" onclick="chkRuleID('rRuleRB', 'rIdRB', 'rRule', 'rId')" disabled="disabled"/>
-                                        <label class="form-check-label" for="rRule"><alepo-core:message key="RATEPLAN_RESTRICTIONFILTERRULE" /></label>
+                                    <div class="form-check d-flex">
+                                        <input type="radio" name="restrictedaccess" class="mt-2 form-check-input rRuleRB" onclick="chkRuleID('rRuleRB', 'rIdRB', 'rRule', 'rId')" disabled="disabled"/>
+                                        <label class="pt-2" for="rRule"><alepo-core:message key="RATEPLAN_RESTRICTIONFILTERRULE" /></label>
                                     </div>
                                     <br>
                                     <textarea name="<portlet:namespace/>restrictionFilterRule" value="" maxchars="4000" class="form-control rRule mt-2" disabled="disabled"></textarea>
@@ -639,9 +639,9 @@
                             </div>
                             <div class="col-md-6">
                                 <alepo-core:div dependson="restrictionFilterID">
-                                    <div class="form-check">
-                                        <input type="radio" name="restrictedaccess" class="form-check-input rIdRB" onclick="chkRuleID('rRuleRB', 'rIdRB', 'rRule', 'rId')" disabled="disabled"/>
-                                        <label class="form-check-label" for="rId"><alepo-core:message key="RATEPLAN_RESTRICTIONFILTERID" /></label>
+                                    <div class="form-check d-flex">
+                                        <input type="radio" name="restrictedaccess" class="mt-2 form-check-input rIdRB" onclick="chkRuleID('rRuleRB', 'rIdRB', 'rRule', 'rId')" disabled="disabled"/>
+                                        <label class="pt-2" for="rId"><alepo-core:message key="RATEPLAN_RESTRICTIONFILTERID" /></label>
                                     </div>
                                     <br>
                                     <input type="text" name="<portlet:namespace/>restrictionFilterID" value="" maxchars="255" class="form-control rId mt-2" disabled="disabled">
