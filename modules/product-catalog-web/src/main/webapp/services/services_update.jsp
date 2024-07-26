@@ -15,10 +15,12 @@
     updateURL.setParameter("recId",recId);
     updateURL.setParameter("ENTITY",Services.class.getName());
     
-	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     cloneURL.setParameter("CMD","cloneServiceDefinition");
+    cloneURL.setParameter("mvcPath","/services/services_clone.jsp");
 	cloneURL.setParameter("clone","cloned");
     cloneURL.setParameter("recId",recId);
+    cloneURL.setWindowState(LiferayWindowState.POP_UP);
     cloneURL.setParameter("ENTITY",Services.class.getName());
 	
   
@@ -115,6 +117,10 @@ function convertCommand(){
 		}
 		
 		return true;
+	}
+	function cloneServices()
+	{
+	 modalPopup('<liferay-ui:message key="CLONE" />', '<%=cloneURL%>', 440, 230);
 	}
 	
 </script>
@@ -272,11 +278,12 @@ function convertCommand(){
 				</fieldset>
 				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 				 <%if(request.getParameter("clone")!=null){%>
-				  <alepo-core:submit  class="save-button" iconClass="fa-solid fa-clone btn-icon"  languageKey="CLONE" onclick="return cloneTheService()"/>
+				  <alepo-core:submit  class="save-button" iconClass="fa-solid fa-clone btn-icon"  languageKey="CLONE" onclick="return cloneServices();"/>
 				  <button type="reset" class="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><alepo-core:message key="RESET"/>
 				  </button>
 				 <%}else{%>
 				<alepo-core:submit  class="update-button"  languageKey="UPDATE"  iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return convertCommand();return validateServicesForm();" dependson="update"/>
+				<alepo-core:button  class="save-button" iconClass="fa-solid fa-clone btn-icon"  languageKey="CLONE" onclick="return cloneServices();"/>
 					<%} %>
 				<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="closeService()"/>
 				</alepo-core:div>
