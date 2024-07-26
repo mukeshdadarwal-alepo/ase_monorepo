@@ -251,10 +251,11 @@ var titleLength = '';
 	}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableEvent"	
-	datatableColumns="table.event.eventname,
+	datatableColumns="checkbox,
+	table.event.eventname,
 	table.event.sentfrom,
 	table.eventtype.typeName,
-	checkbox"
+	"
 	searchColumns="
 		table.event.eventname,
 		table.eventtype.EVENTTYPEID"
@@ -271,11 +272,11 @@ var titleLength = '';
 			[multiselect]<%=SearchCriteriasHelper.getCriteriaByMap(eventTypeMap, true)%> 
 	</searchColumnValues>
 	
-	<fnrender columnIndex="0"> 
+	<fnrender columnIndex="1">
 			return '<a href=\'#\' onclick=\'return editEvent("'+row['eventname']+'")\' >'+row['eventname']+'</a>';
  	</fnrender>
  	
- 	<fnrender columnIndex="3">
+ 	<fnrender columnIndex="0">
  			var checkboxHtml ='-';
 			if(!($.inArray(row['eventname'],scheduledEvents) > -1)){						
 			 checkboxHtml ='<input type="checkbox" name="deleteItem" value="'+ row['eventname'] + '" onClick="checkAllRev(\'deleteItem\',\'check\',\'oTableEvent_delete-button\',\'oTableEvent-table\');" />';
@@ -285,9 +286,9 @@ var titleLength = '';
  	</fnrender>
 
 	<actionHTML>
-		<input id="deleteButton" type="Button" class="delete-button oTableEvent_delete-button float-right"
-			value="<liferay-ui:message key="EVENT_DELETE"/>"
-			onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableEvent,'oTableEvent-list','','json');"  style="display: none;"/>
+			<button id="deleteButton" class="btn btn-danger delete-button oTableEvent_delete-button float-right" onclick="confirmDelRecords('delmultiple', '<%=actionURL.toString()%>', oTableEvent, 'oTableEvent-list', '', 'json')" style="display: none;">
+            <i class="fa-regular fa-trash-can btn-icon" aria-hidden="true"></i><liferay-ui:message key="EVENT_DELETE"/>
+            </button>
 	</actionHTML> 
 	
 </alepo-datatable:datatable>	
