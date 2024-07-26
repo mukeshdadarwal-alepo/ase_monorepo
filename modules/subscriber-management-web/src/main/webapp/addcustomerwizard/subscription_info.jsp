@@ -45,7 +45,8 @@
 					enableSelfCareValue="true";
 				$("input[name=enableSelfCare]").val(enableSelfCareValue);
 			});
-			
+		$('#mbrUserName-error').remove();
+        $('<label id="mbrUserName-error" class="error" for="mbrUserName">Field is required.</label>').insertAfter('#search-container');	
 		$('#paymentResponsible').change(function() {
 			var paymentResponsibleValue=$("input[name=paymentResponsible]").val();
 				if(paymentResponsibleValue=="true")
@@ -266,9 +267,9 @@ $("input[name=searchCouponCodes]").show();
                     <label><alepo-core:message key="Select Parent" /></label>
                 </alepo-core:div>
                 <alepo-core:div class="row pb-2">
-                    <div class="search-input-container">
+                    <div class="search-input-container" id="search-container">
                         <input type="hidden" name="mbrUserIndex" id="mbrUserIndex" value="">
-                        <input type="text" name="mbrUserName" id="mbrUserName" readonly="readonly" class="form-control" value="">
+                        <input type="text" name="mbrUserName" id="mbrUserName" readonly="readonly" class="form-control required" value="">
                         <portlet:renderURL var="mbrSearchUrl" windowState="<%= LiferayWindowState.POP_UP.toString() %>">
                             <portlet:param name="mvcPath" value="/addcustomerwizard/user_popup.jsp" />
                             <portlet:param name="CMD" value="parent_popup" />
