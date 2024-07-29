@@ -1,10 +1,12 @@
 <%@ include file="../init.jsp"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
+<%@page import="com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException"%>
 <%@page import="com.liferay.portal.kernel.model.Layout"%>
 
 <%
 	Log logger=LogFactoryUtil.getLog("customer_view.jsp");
 	String recId = (String) request.getParameter("recId");
+	boolean isViewHierarchyShown = false;
 	try{
 		if(recId == null)
 		{
@@ -16,6 +18,25 @@
 		PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 		backURL.setParameter("mvcPath", "/subscriberdetails/view.jsp");
 		long plidsubscriberDetails=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"subscriberdetails_WAR_subscribermanagement");
+
+        SubscriberDetail parentDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(new Long(recId));
+        String rootId = parentDetails.getParentMbrSubscriberId();
+        long rootIndex = parentDetails.getMbrUserIndex();
+        if (parentDetails.getMbrUserIndex() > 0) {
+            SubscriberHierarchy subHierarchy = SubscriberHierarchyLocalServiceUtil.findBySubscriberIndex(new Long(recId));
+            if (subHierarchy != null) {
+                rootIndex = subHierarchy.getRootUserIndex();
+                try {
+                    Subscriber root = SubscriberLocalServiceUtil.getSubscriber(rootIndex);
+                    rootId = root.getSubscriberId();
+                    isViewHierarchyShown = true;
+                } catch (NoSuchSubscriberException e) {}
+            }
+        }
+        if (parentDetails.getIsMbr()) {
+            isViewHierarchyShown = true;
+        }
+
 %>
 
 <%!
@@ -112,6 +133,45 @@
 </alepo-core:div>
 
 <script type="text/javascript">
+    function initScrollableTabs(tabsSelector) {
+        const $tabsNav = $(`${tabsSelector} .ui-tabs-nav`);
+        let isMouseDown = false;
+        let startX;
+        let scrollLeft;
+
+        $tabsNav.on('wheel', function(event) {
+            if (event.originalEvent.deltaY !== 0) {
+                event.preventDefault();
+                $(this).scrollLeft($(this).scrollLeft() + event.originalEvent.deltaY);
+            }
+        });
+
+        $tabsNav.on('mousedown', function(e) {
+            isMouseDown = true;
+            startX = e.pageX - $tabsNav.offset().left;
+            scrollLeft = $tabsNav.scrollLeft();
+        });
+
+        $(document).on('mouseup', function() {
+            isMouseDown = false;
+        });
+
+        $(document).on('mousemove', function(e) {
+            if (!isMouseDown) return;
+            e.preventDefault();
+            const x = e.pageX - $tabsNav.offset().left;
+            const walk = (x - startX) * 2;
+            $tabsNav.scrollLeft(scrollLeft - walk);
+        });
+    }
+     initScrollableTabs("#alepo-tabs");
+jQuery(document).ready(function()
+	{
+	<%if (!isViewHierarchyShown) {%>
+        $('#tab-15').hide();
+    <%}%>
+     initScrollableTabs("#alepo-tabs");
+    });
 	function navigateToListPage()
 	{
 		location.href='<%=backURL.toString()%>'
@@ -143,6 +203,7 @@
 			        }
 				},
 				load: function(event, ui) {
+				     initScrollableTabs("#alepo-tabs");
 					var tabId = ui.tab.attr("id");
 					// Mark the tab content as loaded
 			        loadedTabs[tabId] = true;
