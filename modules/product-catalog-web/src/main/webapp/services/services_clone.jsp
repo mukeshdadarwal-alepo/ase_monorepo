@@ -22,6 +22,7 @@ jQuery(document).ready(function()
 </script>
 <alepo-core:div class="container-fluid">
 <form id="alepo-serviceClone-fm" name="fm" action="<%=actionURL2%>" method="POST">
+    <input type="hidden" name="<portlet:namespace/>serviceIndexForClone" id="serviceIndexForClone" value="<%=request.getParameter("serviceForClone") %>" />
 	<alepo-core:div class="row px-4 taglib-search-iterator">
 		<alepo-core:div class="col-sm-6 pb-2" dependson="serviceName">
 			<alepo-core:div class="row">
@@ -32,6 +33,14 @@ jQuery(document).ready(function()
 			<alepo-core:div class="row">
 				<alepo-core:input type="text"  maxchars="240" id='serviceName_to_display_on_tab' name="serviceName"> </alepo-core:input>
 			</alepo-core:div>
+			<alepo-core:div class="col-sm-6 pb-2" dependson="serviceTag" style="display: none;">
+            			<alepo-core:div class="row">
+            				<label><alepo-core:message key="SERVICES_TAGS" dependson="serviceTag"/></label>
+            			</alepo-core:div>
+            			<alepo-core:div class="row">
+            				<input name="serviceTag" id="serviceTag" type="text" placeholder="Enter tags" maxchars="720" class="serviceTag " value="${tags}">
+            			</alepo-core:div>
+            		</alepo-core:div>
 		</alepo-core:div>
 	</alepo-core:div>
 	<alepo-core:div class="actions alepo-card-footer pt-3 mr-0 pr-0">

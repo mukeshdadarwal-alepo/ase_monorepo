@@ -22,6 +22,7 @@
     cloneURL.setParameter("recId",recId);
     cloneURL.setWindowState(LiferayWindowState.POP_UP);
     cloneURL.setParameter("ENTITY",Services.class.getName());
+    cloneURL.setParameter("serviceIndexForClone", request.getParameter("recId"));
 	
   
 	
