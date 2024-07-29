@@ -177,11 +177,12 @@ function checkDriveAccountVisibility(){
 		if(days > 0 || hours >0)
 		{
 			$("#isDriveAccountValidityRow").attr("style","display:block");
+			$("input[name=_services_WAR_productcatalog_DriveAccountValidity]").val("true");
 		}
 		else
 		{
-       $("input[name=_services_WAR_productcatalog_DriveAccountValidity]").val("false");
-       $("#DriveAccountValidity").attr("checked","");
+			$("input[name=_services_WAR_productcatalog_DriveAccountValidity]").val("false");
+			$("#DriveAccountValidity").attr("checked","");
 			$("#isDriveAccountValidityRow").attr("style","display:none");
       
 		}
