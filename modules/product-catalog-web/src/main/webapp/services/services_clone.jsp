@@ -17,6 +17,7 @@ actionURL2.setParameter("generatePrimaryKey", String.valueOf(true));
 <script>
 jQuery(document).ready(function()
 {
+  document.getElementById("serviceTag_clone").value=parent.document.getElementById("serviceTag").value;
   makeAjaxSubmit('alepo-serviceClone-fm', false, true);
 });
 </script>
@@ -38,7 +39,7 @@ jQuery(document).ready(function()
             				<label><alepo-core:message key="SERVICES_TAGS" dependson="serviceTag"/></label>
             			</alepo-core:div>
             			<alepo-core:div class="row">
-            				<input name="serviceTag" id="serviceTag" type="text" placeholder="Enter tags" maxchars="720" class="serviceTag " value="${tags}">
+            				<input name="serviceTag" id="serviceTag_clone" type="text" placeholder="Enter tags" maxchars="720" class="serviceTag " value="${tags}">
             			</alepo-core:div>
             		</alepo-core:div>
 		</alepo-core:div>
