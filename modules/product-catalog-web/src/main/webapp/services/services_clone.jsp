@@ -23,7 +23,7 @@ jQuery(document).ready(function()
 </script>
 <alepo-core:div class="container-fluid">
 <form id="alepo-serviceClone-fm" name="fm" action="<%=actionURL2%>" method="POST">
-    <input type="hidden" name="<portlet:namespace/>serviceIndexForClone" id="serviceIndexForClone" value="<%=request.getParameter("serviceForClone") %>" />
+    <input type="hidden" name="<portlet:namespace/>serviceIndexForClone" id="serviceIndexForClone" value="<%=request.getParameter("serviceIndexForClone") %>" />
 	<alepo-core:div class="row px-4 taglib-search-iterator">
 		<alepo-core:div class="col-sm-6 pb-2" dependson="serviceName">
 			<alepo-core:div class="row">
