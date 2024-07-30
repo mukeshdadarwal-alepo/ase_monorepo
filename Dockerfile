@@ -12,7 +12,7 @@ RUN addgroup -g 1000 alepo && \
     chown -R alepo:alepo /home/alepo
 
 # Copy only necessary files
-COPY --chown=alepo:alepo ase/build/. $LIFERAY_HOME/
+COPY --chown=alepo:alepo build/. $LIFERAY_HOME/
 
 # Install minimal required dependencies, run log4j removal script, and clean up
 RUN apk add --no-cache ttf-dejavu && \
