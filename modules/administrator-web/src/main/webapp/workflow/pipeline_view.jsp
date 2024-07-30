@@ -30,7 +30,7 @@
 			importAction.setParameter("struts_action", "/ase/pipelineportlet_action");
 			importAction.setParameter("CMD", "importOperations");
 %>
-<div class="jiten aleposewrapper">
+<div class="pipeline jiten aleposewrapper">
 	  
 	<div id="pipeline-content">
 
@@ -114,14 +114,14 @@
 	
 			</div>
 			<div class="import_export_container" >
-			   <div> 
+			   <div class="pt-2"> 
 			      <a href="#" onclick="importOperations();return false;"> <img src="/o/administrator/images/Pipe-export.png"><br><br> <span style="margin-left: 16px;">Import</span> </a> 
 			   </div>
-			   <div> 
+			   <div class="pt-2"> 
 			      <a href="#" onclick="exportOperation();return false;"> <img src="/o/administrator/images/Pipe-import.png"> <br><br><span style="margin-left: 16px;">Export</span> </a> 
 			   </div>
 			   <div> 
-			      <a href="#" onclick="reinitializeOperation();return false;" style="padding-left: 0px;"> <img src="/o/administrator/images/Pipe-reinit.png"> <br> <span>Re-Initialize</span> </a> 
+			      <a href="#" onclick="reinitializeOperation();return false;" style="padding-left: 0px;"> <img src="/o/administrator/images/Pipe-reinit.png"> <br><br> <span>Re-Initialize</span> </a> 
 			   </div>
 			</div>
         </div>

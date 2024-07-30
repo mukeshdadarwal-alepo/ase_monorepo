@@ -11,7 +11,7 @@
 
 ;(function($){
     // Convenience vars for accessing elements
-    var $body = $('.jiten'),
+    var $body = $('.pipeline'),
         $pageslide = $('#pageslide');
     
     var _sliding = false,   // Mutex to assist closing only once
@@ -21,7 +21,7 @@
     if( $pageslide.length == 0 ) {
          $pageslide = $('<div />').attr( 'id', 'pageslide' )
                                   .css( 'display', 'none' )
-                                  .appendTo( $('.jiten') );
+                                  .appendTo( $('.pipeline') );
     }
     
     /*
