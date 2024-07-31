@@ -11,6 +11,8 @@
  */
 package com.alepo.se.crm.subscriber.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.subscriber.exception.*;
 import com.alepo.se.crm.subscriber.model.FreezeRequests;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +49,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface FreezeRequestsLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -301,20 +303,75 @@ public interface FreezeRequestsLocalService extends BaseLocalService, PersistedM
     public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
 
 
+    /**
+     * Obtains a list of active freeze requests for a subscriber that were initiated in
+     * the current year. This method is used to track and manage ongoing freeze requests
+     * that have not yet been resolved or closed.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the requests are being
+     *            retrieved.
+     * @return A list of active FreezeRequests objects from the current year.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<FreezeRequests> getSubscriberCurrentYearActiveFreezeRequests(Long subscriberIndex) throws SystemException;
 
 
+    /**
+     * Retrieves a list of pending freeze requests for a subscriber made within the
+     * current year. This method is essential for identifying requests that have been
+     * initiated but not yet processed, allowing for follow-up actions to be taken.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the requests are being
+     *            retrieved.
+     * @return A list of pending FreezeRequests objects from the current year.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<FreezeRequests> getSubscriberCurrentYearPendingFreezeRequests(Long subscriberIndex) throws SystemException;
 
 
+    /**
+     * Retrieves all unfreeze requests made by a subscriber in the current year. This
+     * method does not impose any limit on the number of requests returned and is used
+     * when all current year unfreeze requests need to be considered.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the requests are being
+     *            retrieved.
+     * @return A list of all FreezeRequests objects made in the current year.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<FreezeRequests> getSubscriberCurrentYearUnFreezeRequests(Long subscriberIndex) throws SystemException;
 
 
+    /**
+     * Fetches a list of unfreeze requests for a subscriber made within the current year,
+     * limited to a specified maximum count. This method is used to ensure that the number
+     * of unfreeze requests does not exceed a predefined threshold.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the requests are being
+     *            retrieved.
+     * @param maxLimit The maximum number of unfreeze requests to retrieve.
+     * @return A list of FreezeRequests objects up to the specified maxLimit.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<FreezeRequests> getSubscriberCurrentYearUnFreezeRequests(Long subscriberIndex, int maxLimit) throws SystemException;
+
+
+    /**
+     * Reverts the effects of a previously executed freeze request.
+     *
+     * @param freezeRequests The freeze request object to be rolled back.
+     * @return The updated freeze request object reflecting the
+     *         rollback. @AIGeneratedComment.
+     */
+    public FreezeRequests rollBackFreezeRequests(FreezeRequests freezeRequests);
 
 
     /**
@@ -334,6 +391,20 @@ public interface FreezeRequestsLocalService extends BaseLocalService, PersistedM
     public FreezeRequests updateFreezeRequests(FreezeRequests freezeRequests);
 
 
+    /**
+     * Updates the status of a specific freeze request based on the provided response code
+     * and message. This method is typically called after receiving a response from an
+     * external service or process that determines the outcome of the freeze request.
+     *
+     * @param freezeRequestIndex The unique identifier of the freeze request to be
+     *            updated.
+     * @param responseCode The code indicating the result of the freeze request
+     *            processing.
+     * @param responseMessage A human-readable message providing additional information
+     *            about the response.
+     * @return The updated FreezeRequests object reflecting the new
+     *         status. @AIGeneratedComment.
+     */
     public FreezeRequests updateFreezeRequestStatus(long freezeRequestIndex, long responseCode, String responseMessage)
             throws PortalException, SystemException;
 }
