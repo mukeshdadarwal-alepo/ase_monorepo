@@ -45,12 +45,12 @@
       <div class="row px-4">
          <div class="col-md-6 pb-2" >
            <div class="row">
-			  <label class="mr-2" for="fileInput"><liferay-ui:message key="TICKET_ATTACHMENT"/><font color="red">*</font></label>       
+			  <label class="mr-2 pt-1" for="fileInput"><liferay-ui:message key="TICKET_ATTACHMENT"/><font color="red">*</font></label>       
 			  <input style="display:none;" type="file" id="fileInput" name="<portlet:namespace/>dataFile" class="required" accept="text/plain">
 			  <button type="button" class="btn btn-primary required" onclick="document.getElementById('fileInput').click();" name="<portlet:namespace/>dataFile">
 			    <i class="fa-solid fa-file"></i> Choose File
 			  </button>
-			  <span class="file-name" id="fileName">No file chosen</span>
+			  <span class="file-name pt-1" id="fileName">No file chosen</span>
 			</div>
          </div>
          <div class="col-md-6 pb-2" >
@@ -72,7 +72,8 @@
        </button>
        <button class="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key='RESET'/>
        </button>
-       <button class="cancel-button" type="button" onclick="return validateOnSubmit();"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/>
+       <button type="button" class="cancel-button" id="cancel-button" onclick="Liferay.Popup.close(this);">
+          <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
        </button>
       </div>
    </form>

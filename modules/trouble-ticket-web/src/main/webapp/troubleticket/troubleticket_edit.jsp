@@ -502,7 +502,7 @@
 	<input type="hidden" name="IsMbr" id="IsMbr" value=""/>
  	<input type="hidden" name="<portlet:namespace/>ticketDueDateSecond" value="<%=createDate.getTime()%>" />
       <div class="alepo-card-body border-bottom card-border-color">
-         <div class="row px-4">
+         <div class="row px-0">
 			<div class="col-md-12 pb-2" <%=getDisplay("acquireLockButton")%>>
             	<div class="row">
 					<button type="button" class="lockButton btn btn-primary" onclick="getLockStatus('<%=lockDetailsURL%>')">
@@ -629,9 +629,9 @@
 					</div>
 				</div>
 			</div>
-			<div class="col-md-12">
-				<div class="row">
-					<hr class="line-seperator"><a class="seperator"  href="javascript: return false;"><label><liferay-ui:message key="TICKET_DETAILS" /></label></a>
+			<div class="col-md-12 pb-2 pt-1">
+				<div class="service-divider">
+				  <span><alepo-core:message key="TICKET_DETAILS"/></span>
 				</div>
 			</div>
 			<div class="col-6">
@@ -761,12 +761,12 @@
 					</div>
 				</div>	
 			</div>
-			<div class="col-md-12 pb-2">
-				<div class="row">
-					<hr class="line-seperator"><a class="seperator"  href="javascript: return false;"><label><liferay-ui:message key="ISSUE_SUMMARY" /></label></a>
+			<div class="col-md-12 pb-2 pt-1">
+				<div class="service-divider">
+				  <span><alepo-core:message key="ISSUE_SUMMARY"/></span>
 				</div>
             </div>
-            <div <%=getDisplay("synopsis")%> class="col-md-6 pb-2">
+            <div <%=getDisplay("synopsis")%> class="col-md-6 pb-2 px-4">
 				<div class="row">
 					<label><liferay-ui:message key="SYNOPSIS" /><%=getRequiredFont("synopsis")%></label>
 				</div>
@@ -774,7 +774,7 @@
 					<input name="<portlet:namespace/>synopsis" type="text" maxchars="255" value="<%=ticketObj.getSynopsis()%>" class="<%=getRequiredClass("synopsis")%>" <%=getDisabled("synopsis")%>/>
 				</div>
             </div>
-			<div <%=getDisplay("problemDescription")%> class="col-md-6 pb-2">
+			<div <%=getDisplay("problemDescription")%> class="col-md-6 pb-2 px-4">
 				<div class="row">
 					<label><liferay-ui:message key="PROBLEM_DESCRIPTION" /><%=getRequiredFont("problemDescription")%></label>
 				</div>
@@ -783,11 +783,11 @@
 				</div>
             </div>
 			<div class="col-md-12 pb-2">
-				<div class="row">
-					<hr class="line-seperator"><a class="seperator"  href="javascript: return false;"><label><liferay-ui:message key="TICKET_ACTION" /></label></a>
+				<div class="service-divider">
+				  <span><alepo-core:message key="TICKET_ACTION"/></span>
 				</div>
             </div>
-			<div <%=getDisplay("ttCategoryIndex")%> class="col-md-6 pb-2">
+			<div <%=getDisplay("ttCategoryIndex")%> class="col-md-6 px-4 pb-2">
 				<div class="row">
 					<label><liferay-ui:message key="CATEGORY_TTCATEGORYNAME" /><font style="color:red">*</font></label>
 				</div>
@@ -799,14 +799,14 @@
 					</div>
 				</div>
             </div>
-            <div class="col-md-6 pt-4" >
+            <div class="col-md-6 pt-4 px-4" >
            		<div class="row">
               		<div class="tooltipTT" onmouseover="showdata(this);"><liferay-ui:message key="_DEPARTMENT" />
 				 		<span class="tooltiptextTT"></span>
 					</div>
            		</div>
          	</div>
-			<div <%=getDisplay("ttSubCategoryIndex")%> class="col-md-6 pb-2">
+			<div <%=getDisplay("ttSubCategoryIndex")%> class="col-md-6 pb-2 px-4">
 				<div class="row">
 					<label><liferay-ui:message key="SUBCATEGORY_TTSUBCATEGORYNAME" /><font style="color:red">*</font></label>
 				</div>
@@ -816,7 +816,7 @@
 					</select>
 				</div>
 			</div>
-			<div <%=getDisplay("priority")%> class="col-md-6 pb-2">
+			<div <%=getDisplay("priority")%> class="col-md-6 pb-2 px-4">
 				<div class="row">
 					<label><liferay-ui:message key="PRIORITY_CONFIGVALUE" /><%=getRequiredFont("priority")%></label>	
 				</div>
@@ -837,7 +837,7 @@
 					</select>
 				</div>
 			</div>
-			<div <%=getDisplay("severity")%> class="col-md-6 pb-2">
+			<div <%=getDisplay("severity")%> class="col-md-6 pb-2 px-4">
 				<div class="row">
 					<label><liferay-ui:message key="SEVERITY_CONFIGVALUE" /><%=getRequiredFont("severity")%></label>
 				</div>
@@ -860,7 +860,7 @@
 					</select>
 				</div>
 			</div>
-			<div class="col-md-6 pt-4">
+			<div class="col-md-6 pt-4 px-4">
 				<div class="row">
 					<label class="mr-3"><liferay-ui:message key="TICKET_BELONG_TO"/></label>
 					<input <%=getDisplay("department")%> type="radio" class="mr-1" name="<portlet:namespace/>assignedTo" <%=ticketObj.getUserGroupIndex()!=0 ? "checked=checked" : "" %> value="Department">
@@ -869,7 +869,7 @@
 					<div <%=getDisplay("affiliates")%> class="mr-3"><liferay-ui:message key="Affiliate"/></div>
 				</div>
 			</div>
-			<div <%=getDisplay("department")%> class="col-md-6 pb-2">
+			<div <%=getDisplay("department")%> class="col-md-6 pb-2 px-4">
 				<div class="row">
 					<label><liferay-ui:message key="DEPARTMENT_NAME" /></label>
 				</div>
@@ -877,7 +877,7 @@
 					<select name="<portlet:namespace/>userGroupIndex" class="" <%=getDisabled("userGroupIndex")%>></select>
 				</div>
 			</div>
-			<div <%=getDisplay("affiliates")%> class="col-md-6 pb-2">
+			<div <%=getDisplay("affiliates")%> class="col-md-6 pb-2 px-4">
 				<div class="row">
 					<label><liferay-ui:message key="AFFILIATE" /><%=getRequiredFont("affiliates")%></label>
 				</div>
@@ -893,7 +893,7 @@
 					<input type="hidden" name="<portlet:namespace/>assignedAffiliateIndex" value="<%=ticketObj.getAssignedAffiliateIndex()%>">
 				</div>
 			</div>
-			<div <%=getDisplay("ticketOwner")%> class="col-md-6 pb-2">
+			<div <%=getDisplay("ticketOwner")%> class="col-md-6 pb-2 px-4">
 				<div class="row">
 					<label><liferay-ui:message key="ASSIGNEDUSER_SCREENNAME" /><%=getRequiredFont("ticketOwner")%></label>
 				</div>
@@ -901,7 +901,7 @@
 					<select name="<portlet:namespace/>ticketOwner" class="<%=getRequiredClass("ticketOwner")%>"></select>
 				</div>
 			</div>
-			<div <%=getDisplay("status")%> class="col-md-6 pb-2">
+			<div <%=getDisplay("status")%> class="col-md-6 pb-2 px-4">
 				<div class="row">
 					<label><liferay-ui:message key="STATUS_CONFIGVALUE" /><%=getRequiredFont("status")%></label>
 				</div>
@@ -922,9 +922,9 @@
 						</select>
 				</div>
 			</div>
-			<div class="col-md-12">
-				<div class="row">
-					<hr class="line-seperator"><a class="seperator"  href="javascript: return false;"><label><liferay-ui:message key="NOTES" /></label></a>
+			<div class="col-md-12 pb-2 pt-1">
+				<div class="service-divider">
+				  <span><alepo-core:message key="NOTES"/></span>
 				</div>
 			</div>
 			<div class="col-md-12">
@@ -932,13 +932,13 @@
 						<liferay-ui:tabs names="EXTERNAL_NOTES,INTERNAL_NOTES" value="<%=selectedTab%>" refresh="false">
 						 <div id="EXTERNAL_NOTES" <%=getDisplay("externalnotes")%>>
 							<liferay-ui:section>	
-								<div class="row px-4">
-            						<div class="col-md-6 pt-1 pl-0">
+								<div class="row px-3">
+            						<div class="col-md-12 pt-1 pl-0 pb-2">
                							<div class="row">
                								<div class="col-6">
                									<select id="selectExternal"></select>
                								</div>
-               								<div class="col-3 pt-2">
+               								<div class="col-2 pt-2 px-4 ml-1">
                									<input type="checkbox" checked="checked" id="appendExternal"><liferay-ui:message key="APPEND" />
                								</div>
                								<div class="col-3 pt-2">
@@ -946,23 +946,27 @@
                								</div>
                							</div>
             						</div>
-            						<div class="col-md-12 pb-2">
-               							<div class="row">
-               								<textarea name="<portlet:namespace/>externalComments" class="width100" value=""><%=ticketObj.getExternalComments()%></textarea>
+            						<div class="col-md-6 pb-3 pr-3">
+               							<div class="row mr-1">
+               								<textarea name="<portlet:namespace/>externalComments" class="" value=""><%=ticketObj.getExternalComments()%></textarea>
                							</div>
+            						</div>
+            						<div class="col-md-6 pb-2 pt-2 px-3">
+										<label><a href="javascript:;;" onclick="$('#collapseTTAttachment').collapse('show');">(<liferay-ui:message key="VIEW_ATTACHMENTS"/>)</a>
+										<a href="javascript:;;" onclick="addAttachments();oTableAttachments.draw(true);">(<liferay-ui:message key="ADD_ATTACHMENTS"/>)</a></label>
             						</div>
          						</div>
 							</liferay-ui:section>
 						</div>	
 						<div id="INTERNAL_NOTES" <%=getDisplay("internalnotes")%>>
 							<liferay-ui:section>
-								<div class="row px-4">
-            						<div class="col-md-6 pt-1 pl-0">
+								<div class="row px-3">
+            						<div class="col-md-12 pt-1 pl-0 pb-2">
                							<div class="row">
                								<div class="col-6">
                									<select id="selectInternal"></select>
                								</div>
-               								<div class="col-3 pt-2">
+               								<div class="col-2 pt-2 px-4 ml-1">
                									<input type="checkbox" id="appendInternal"><liferay-ui:message key="APPEND" />
                								</div>
                								<div class="col-3 pt-2">
@@ -970,25 +974,27 @@
                								</div>
                							</div>
             						</div>
-            						<div class="col-md-12 pb-2">
-               							<div class="row">
-											<textarea name="<portlet:namespace/>internalComments" class="width100" value=""><%=ticketObj.getInternalComments()%></textarea>	
+            						<div class="col-md-6 pb-3 pr-3">
+               							<div class="row mr-1">
+											<textarea name="<portlet:namespace/>internalComments" class="" value=""><%=ticketObj.getInternalComments()%></textarea>	
                							</div>
+            						</div>
+            						<div class="col-md-6 pb-2 pt-2 px-3">
+										<label><a href="javascript:;;" onclick="$('#collapseTTAttachment').collapse('show');">(<liferay-ui:message key="VIEW_ATTACHMENTS"/>)</a>
+										<a href="javascript:;;" onclick="addAttachments();oTableAttachments.draw(true);">(<liferay-ui:message key="ADD_ATTACHMENTS"/>)</a></label>
             						</div>
          						</div>
 							</liferay-ui:section>
 						  </div>		
 						</liferay-ui:tabs>
 					</div>
-					<div class="row float-right">
-						<label><a href="javascript:;;" onclick="$('#collapseTTAttachment').collapse('show');">(<liferay-ui:message key="VIEW_ATTACHMENTS"/>)</a>
-						<a href="javascript:;;" onclick="addAttachments();oTableAttachments.draw(true);">(<liferay-ui:message key="ADD_ATTACHMENTS"/>)</a></label>
-					</div>
 			</div>
-			<div class="col-md-12">
+			<div class="col-md-12 pb-2 pt-1 px-4">
          		<div class="row">
-            		<hr class="line-seperator subcategoryaddtionals"><a class="seperator subcategoryaddtionals" id="subcategoryaddtionals" href="javascript: return false;"  ><label><liferay-ui:message key="SUB_CATEGORY_ADDITIONAL_DETAILS"/></label></a>
-					<input name="<portlet:namespace/>additionalDetails"  type="hidden"  value="<%=ticketObj.getAdditionalDetails()%>"  />
+         			<div class="service-divider subcategoryaddtionals" id="subcategoryaddtionals">
+					  <span><alepo-core:message key="SUB_CATEGORY_ADDITIONAL_DETAILS"/></span>
+					  <input name="<portlet:namespace/>additionalDetails"  type="hidden"  value="<%=ticketObj.getAdditionalDetails()%>"  />
+					</div>					
             	</div>
          	</div>
          	<table class="taglib-search-iterator subcateoryfields">
@@ -1001,10 +1007,10 @@
 		    		<td>
 		    	</tr>
 			</table>
-         	<div class="col-md-12">
-         		<div class="row">
-            		<hr class="line-seperator"><a class="seperator"  href="javascript: return false;"  ><label><liferay-ui:message key="ADDITIONAL_DETAILS" /></label></a>
-           		 </div>
+         	<div class="col-md-12 pb-2 pt-1">
+         		<div class="service-divider">
+				  <span><alepo-core:message key="ADDITIONAL_DETAILS"/></span>
+				</div>
          	</div>
          	<div class="col-md-12 px-0">
          		<customfields:customfields entity="TroubleTickets" recordId="<%=String.valueOf(ticketObj.getTroubleTicketIndex())%>" />
@@ -1016,7 +1022,7 @@
 			<button class="save-button"  type="submit" onclick="subAdditonalFields()"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE" />
 			</button>
 		<% }%>
-		<button class="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key='RESET'/>
+		<button class="reset-button btn-icon" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon btn-icon"></i><liferay-ui:message key='RESET'/>
 		</button>
 		<button class="cancel-button" type="button" onclick="redirectToPage();"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/>
 		</button>
