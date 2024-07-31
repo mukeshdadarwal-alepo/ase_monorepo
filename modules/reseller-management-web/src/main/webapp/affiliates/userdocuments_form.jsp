@@ -127,12 +127,22 @@
 		
 	}
  }
+
+ document.addEventListener('DOMContentLoaded', function() {
+	  document.getElementById('uploadDocument').addEventListener('change', function(event) {
+	    const file = event.target.files[0];
+	    const fileNameDisplay = document.getElementById('fileName');
+	    if (file) {
+	      fileNameDisplay.textContent = file.name;
+	    } else {
+	      fileNameDisplay.textContent = 'No file chosen';
+	    }
+	  });
+	});
 </script>
 
 <br>
-<div class="card">
     <form id="alepo-userdocuments-fm" class="crudform" name="_<%= pName %>_fm"  action="<%= actionURL %>" method="POST">
-        <h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="USERDOCUMENTS_UPLOAD"/></h4>
         <div class="alepo-card-body">
             <div class="row px-4 taglib-search-iterator">
                             <alepo-core:div class="col-md-12 px-0" dependson="subscriberIndex">		
@@ -220,7 +230,9 @@
                                     <label><alepo-core:message key="USERDOCUMENTS_FILE" dependson="affiliateDataFile"/></label>
                                 </alepo-core:div>
                                 <alepo-core:div class="row">
-                                    <input type="file" name="_<%= pName %>_dataFile" class="documentFile required"/>	
+                                    <input type="file"  style="display:none;" name="_<%= pName %>_dataFile"  id="uploadDocument" class="documentFile required"/>	
+                                    <button type ="button" class="btn btn-primary documentFile required" onclick="document.getElementById('uploadDocument').click();" name="_<%= pName %>_dataFile"><i class="fa-solid fa-file"></i> Choose File</button>
+              						<span class="file-name pt-2" id="fileName">No file chosen</span>
                                 </alepo-core:div>
                                 <alepo-core:div class="row">
                                     <span class="imagefiles"> (Only <%=allowedImageExtensions%> file extensions allowed to upload)</span>
@@ -247,4 +259,3 @@
 			</button>
         </div>
     </form>
-</div>
