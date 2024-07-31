@@ -121,7 +121,7 @@ function closeDialog(elem){
 	$( "#dialog" ).dialog( "close" );
 }
 </script>
-<div id="dialog" title="Notification Contents">	
+<div id="dialog" title="Notification Contents" class="aleposewrapper">
     <div>
 		<div   id="nfcontents" style="padding:10px"></div>		
 	</div>

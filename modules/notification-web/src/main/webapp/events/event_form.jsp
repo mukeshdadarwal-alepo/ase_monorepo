@@ -377,14 +377,14 @@
 </form>
 </div>
 
-<div id="<portlet:namespace/>afterscdialog" title="Bean Shell Editor">
+<div id="<portlet:namespace/>afterscdialog" title="Bean Shell Editor" class="aleposewrapper">
 	<div class="codemirrdialog">
 		<textarea name="<portlet:namespace/>afterscdialog"  id="<portlet:namespace/>afterscdialog_field" style="width:100%;"></textarea>
 	</div>
 	<br />
-	<div class="dialogbutton">
-		<button type="button" class="float-right update-button btn btn-outline-primary" onClick="return updateData('aftersc')">
-			<i class="fa-solid fa-floppy-disk btn-outline-icon"></i> <alepo-core:message key='UPDATE' />
+	<div class="dialogbutton actions">
+		<button type="button" class="float-right update-button btn btn-primary" onClick="return updateData('aftersc')">
+			<i class="fa-solid fa-floppy-disk btn-icon"></i> <alepo-core:message key='UPDATE' />
 		</button> 
 		<button type="button" class="float-right cancel-button btn btn-outline-secondary" onClick="return closeDialog('<portlet:namespace/>afterscdialog')">
 			<i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key='CLOSE' />
@@ -392,15 +392,15 @@
 	</div>
 	<div style="clear:both"></div>
 </div>
-<div id="<portlet:namespace/>beforescdialog" title="Bean Shell Editor">
+<div id="<portlet:namespace/>beforescdialog" title="Bean Shell Editor" class="aleposewrapper">
 		<div class="codemirrdialog">
 		<textarea name="<portlet:namespace/>beforescdialog" id="<portlet:namespace/>beforescdialog_field" style="width:100%;"></textarea>		
 		
 		
 		</div>
 		<br />
-		<div class="dialogbutton">
-			<button type="button" onClick="return updateData('beforesc')" class="float-right update-button btn btn-outline-primary"><i class="fa-solid fa-floppy-disk btn-icon"></i> <alepo-core:message key='UPDATE' />
+		<div class="dialogbutton actions">
+			<button type="button" onClick="return updateData('beforesc')" class="float-right update-button btn btn-primary"><i class="fa-solid fa-floppy-disk btn-icon"></i> <alepo-core:message key='UPDATE' />
 			</button> 
 			<button type="button" class="float-right cancel-button btn btn-outline-secondary" onClick="return closeDialog('<portlet:namespace/>beforescdialog')"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key='CLOSE' />
 			</button>
