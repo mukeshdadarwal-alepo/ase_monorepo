@@ -214,8 +214,8 @@
 	<%	if(affiliateIndex == null || StringUtils.isEmpty(affiliateIndex)) { %>
 	    <alepo-core:button id="add-button"  iconClass="fa-solid fa-file-import btn-icon" languageKey="IMPORT_SYSTEM_USERS" onClick="openImportUsersPopup();"/>
 	<%}%>
-	<button id="oTableAgentDetails_delete-button" class="delete-button btn btn-primary" type="button" onclick="javascript:confirmDelRecords('delmultiple','<%=deleteURL.toString()%>',oTableAgentDetails,'#oTableAgentDetails-list','','json');" style="display: none;">
-    <i class="fa-regular fa-trash btn-icon"></i><liferay-ui:message key="DELETE_AGENT_DETAILS"/>
+	<button id="oTableAgentDetails_delete-button" class="delete-button btn btn-primary float-right" type="button" onclick="javascript:confirmDelRecords('delmultiple','<%=deleteURL.toString()%>',oTableAgentDetails,'#oTableAgentDetails-list','','json');" style="display: none;">
+    <i class="fa-regular fa-trash-can btn-icon"></i><liferay-ui:message key="DELETE_AGENT_DETAILS"/>
     </button>
 	</actionHTML>
 	
