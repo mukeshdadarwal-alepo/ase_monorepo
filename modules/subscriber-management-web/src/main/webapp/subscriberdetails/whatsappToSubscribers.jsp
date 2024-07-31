@@ -72,8 +72,8 @@
 		</div>
         <%if(mobileNOExist){%>
 		<div class="actions alepo-card-footer p-3 mx-2">
-			<button type="submit" class="sms-button btn btn-outline-primary">
-				<i class="fa-brands fa-whatsapp btn-outline-icon"></i> <liferay-ui:message key="SEND"/>
+			<button type="submit" class="sms-button btn btn-primary">
+				<i class="fa-brands fa-whatsapp btn-icon"></i> <liferay-ui:message key="SEND"/>
 			</button>			
 		</div>
 		<%}else{%>
