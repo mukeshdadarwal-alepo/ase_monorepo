@@ -512,7 +512,7 @@ $(document).ready(function() {
 			}
 			userIndex = selectedUsers.substring(1,selectedUsers.length);
 			var url = '<%= whatsappUrl %>' + '&' + 'userIndexes=' + userIndex + '&' + 'isFromCustomerList=true';		    
-			modalPopup('Send WhatsApp', url,'450','300');
+			modalPopup('Send WhatsApp', url,'450','310');
 		    
 	}
 	
