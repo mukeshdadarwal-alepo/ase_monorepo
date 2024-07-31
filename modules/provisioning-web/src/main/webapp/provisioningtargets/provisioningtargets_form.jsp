@@ -1,4 +1,5 @@
 <jsp:directive.include file="../init.jsp"/>
+<%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
 <%
 	String strutsPath = "/ase/provisioningtargets_action";
 	portlet:actionURL.setParameter("struts_action", strutsPath);
@@ -10,6 +11,7 @@
 	long tempParameterIndex = ProvisioningTargetParametersLocalServiceUtil.getMaxTargetParameterIndex();
 	Long provisioningTargetIndex = GetterUtil.getLong(request.getParameter("recId"), 0);
 	ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
+	String parameterDelete=LanguageUtil.get(locale, "DELETE_PARAMETER");
 	if(provisioningTargetIndex == 0L)
 	{
 	    portlet:actionURL.setParameter("CMD", "addProvisioningTarget");
@@ -32,7 +34,7 @@
 		    					"</td>" +
 								"<td align='center'>" +
 									"<button type='button' onclick='deleteParameterRow(" + parameters.getTargetParameterIndex() + ");' class='cancel-button'>" +
-										"<i class='fa-regular fa-trash-can btn-outline-icon'></i><liferay-ui:message key='DELETE_PARAMETER'/>" +
+										"<i class='fa-regular fa-trash-can btn-outline-icon'></i>"+parameterDelete+
 									  "</button>" +
 								"</td>" +
 							"</tr>";
