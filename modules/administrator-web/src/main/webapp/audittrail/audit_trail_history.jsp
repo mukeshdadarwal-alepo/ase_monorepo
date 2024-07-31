@@ -87,11 +87,11 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 		<table id="alepo-audittrail-table" class="display">
 			<thead>
 				<tr class="portlet-section-header results-header">
+				    <th><liferay-ui:message key="REVISION_SELECTED"/></th>
 					<th><liferay-ui:message key="ACTION"/></th>
 					<th><liferay-ui:message key="USER_ID"/></th>
 					<th><liferay-ui:message key="TIME"/></th>
 					<th><liferay-ui:message key="IP_ADDRESS"/></th>
-					<th><liferay-ui:message key="REVISION_SELECTED"/></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -104,11 +104,11 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 						auditIndex = auditTrailHistoryVO.getAuditLogIndex();
 				%>
 				<tr>
+				    <td><%= checkBox2 %></td>
 					<td><%=auditTrailHistoryVO.getAction() %></td>
 					<td><%=auditTrailHistoryVO.getUserId() %></td>
 					<td><%=auditTrailHistoryVO.getAuditLogTime() %></td>
 					<td><%=auditTrailHistoryVO.getIpAddress() %></td>
-					<td><%= checkBox2 %></td>
 				</tr>
 				<%
 					}
