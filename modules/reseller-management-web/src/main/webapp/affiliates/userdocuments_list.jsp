@@ -2,6 +2,14 @@
 <jsp:directive.page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"/>
 
 <%
+
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    addURL.setParameter("mvcPath", "/affiliates/userdocuments_form.jsp");
+    addURL.setParameter("CMD", "form");
+    addURL.setParameter("from360","true");
+    addURL.setWindowState(LiferayWindowState.POP_UP);
+
 	String pName = "userdocuments_WAR_subscribermanagement"; 
 	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
 	actionURL2 = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.ACTION_PHASE);	
@@ -52,37 +60,36 @@ $(document).ready(function() {
 			});
 			$("select[name='table.ud.document']").append('<option value=""><liferay-ui:message key="ALL"/></option>');
 			if(val!=""){
-			<%
-			if(userDocumentsDocNames!=null){
-				Iterator<String> iter = userDocumentsDocTypes.keySet().iterator();
-					while(iter.hasNext()){
-			    		String key = iter.next();
-			      		if(userDocumentsDocNames.containsKey(key)){
-			  				String values[] =userDocumentsDocNames.get(key).split(","); 
-							for(String value :values){
-							%>	
-							if(attrVal == '<%=key%>'){
-								$("select[name='table.ud.document']").append("<option value=<%=value%>><%=value%></option>");
+				<%
+				if(userDocumentsDocNames!=null){
+						Iterator<String> iter = userDocumentsDocTypes.keySet().iterator();
+							while(iter.hasNext()){
+								String key = iter.next();
+								if(userDocumentsDocNames.containsKey(key)){
+									String values[] =userDocumentsDocNames.get(key).split(","); 
+									for(String value :values){
+									%>	
+									if(attrVal == '<%=key%>'){
+										$("select[name='table.ud.document']").append("<option value=<%=value%>><%=value%></option>");
+								}
+								<%
+							}
 						}
-						<%
 					}
-			    }
+				}%>
 			}
+  		});
+	
+	
+		if(<%=request.getParameter("from360")%> == true)
+		{
+			$("[name='table.u.userId']").prop('readonly', true);
 		}
-		%>
-	}
-  	});
-	
-	
-	if(<%=request.getParameter("from360")%> == true)
-	{
-		$("[name='table.u.userId']").prop('readonly', true);
-	}
-	else
-	{
-		$("[name='table.u.userId']").prop('readonly', false);
-	}
-});
+		else
+		{
+			$("[name='table.u.userId']").prop('readonly', false);
+		}
+	});
 		function onSuccessExecute(data){		
 			oTableAffiliateDocument.draw(true);	
 			$('#reload-account-summary').click();		
@@ -90,7 +97,7 @@ $(document).ready(function() {
 		
 		
 		function createRenderUrl(documentId){
-			modalPopup("<liferay-ui:message key='USERDOCUMENTS_UPDATE' />",'<%=renderURL%>&documentIndex='+documentId,'400','500');
+			modalPopup("<liferay-ui:message key='USERDOCUMENTS_UPDATE' />",'<%=renderURL%>&documentIndex='+documentId,'900','480');
 			return false;
 		}
 		
@@ -120,6 +127,12 @@ $(document).ready(function() {
 		{
 			javascript:confirmDelRecords('delmultiple', '<%=actionURL2.toString()%>', oTableAffiliateDocument,'','','json');
 		}
+
+	function addDocuments()
+    {
+		modalPopup('Add Document', '<%= addURL %>&recId=' + '<%= userIndex %>', 900, 470);
+        return false;
+    }
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableAffiliateDocument"
@@ -209,6 +222,7 @@ $(document).ready(function() {
 	</fnrender>
 	
 	<actionHTML> 
+		<alepo-core:button id="add-button" class="add-button float-right" iconClass="fa-solid fa-plus btn-icon mr-1" languageKey="Add" onclick="addDocuments();" dependson="add"></alepo-core:button>
 		<alepo-core:span dependson="deletecheckbox">
 			<alepo-core:button id="oTableAffiliateDocument_delete-button" iconClass="fa-regular fa-trash-can btn-outline-icon"  languageKey="USERDOCUMENTS_DELETE" class="delete-button float-right" onClick="deleteuserDocument();" style="display: none;" />
 		</alepo-core:span>
