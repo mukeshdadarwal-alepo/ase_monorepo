@@ -1,5 +1,5 @@
 Bundle-Name: Alepo CRM Specific Artifacts Module
 Bundle-Description: This is a dummy bnd.bnd file , without it this module will not work
 Bundle-SymbolicName: com.alepo.crm.artifacts
-Bundle-Version: 12.3.0
+Bundle-Version: 12.3.1
 -sources: true
