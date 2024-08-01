@@ -1,6 +1,6 @@
 Bundle-Name: deleted-history-api
 Bundle-SymbolicName: com.alepo.se.crm.archive.api
-Bundle-Version: 12.3.0
+Bundle-Version: 12.3.1
 Export-Package:\
 	com.alepo.se.crm.archive.exception,\
 	com.alepo.se.crm.archive.model,\
