@@ -5,7 +5,7 @@
          <alepo-core:message key="TROUBLE_TICKET_INFORMATION"/>
       </h4>
       <alepo-core:div class="alepo-card-body">
-         <alepo-core:div class="container">
+         <alepo-core:div>
             <alepo-core:div class="accordion" id="tt-edit-accordion">
                <alepo-core:div class="card">
                   <alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTTEdit" aria-expanded="true">
