@@ -62,7 +62,7 @@ jQuery(document).ready(function()
             					<br/>
             					<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 	                				<div class="input-group-prepend">
-                    					<select id="userIdCheck" class="form-control">
+                    					<select id="userIdCheck" class="form-control append-right">
                         					<option value="eq">Is</option>
                         					<option value="sw">StartsWith</option>
                         					<option value="ew">EndsWith</option>
@@ -79,7 +79,7 @@ jQuery(document).ready(function()
             					<br/>
             					<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 	                				<div class="input-group-prepend">
-                    					<select id="firstNameCheck" class="form-control">
+                    					<select id="firstNameCheck" class="form-control append-right">
 	                        				<option value="eq">Is</option>
                         					<option value="sw">StartsWith</option>
                         					<option value="ew">EndsWith</option>
@@ -96,7 +96,7 @@ jQuery(document).ready(function()
             					<br/>
             					<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 	                				<div class="input-group-prepend">
-                    					<select id="lastNameCheck" class="form-control">
+                    					<select id="lastNameCheck" class="form-control append-right">
 	                        				<option value="eq">Is</option>
     	                    				<option value="sw">StartsWith</option>
                         					<option value="ew">EndsWith</option>
@@ -115,7 +115,7 @@ jQuery(document).ready(function()
 								<br/>
 								<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 									<div class="input-group-prepend">
-										<select id="emailCheck" class="form-control">
+										<select id="emailCheck" class="form-control append-right">
 											<option value="eq">Is</option>
 											<option value="sw">StartsWith</option>
 											<option value="ew">EndsWith</option>
@@ -132,7 +132,7 @@ jQuery(document).ready(function()
 								<br/>
 								<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 									<div class="input-group-prepend">
-										<select id="mobileCheck" class="form-control">
+										<select id="mobileCheck" class="form-control append-right">
 											<option value="eq">Is</option>
 											<option value="sw">StartsWith</option>
 											<option value="ew">EndsWith</option>
@@ -149,7 +149,7 @@ jQuery(document).ready(function()
 								<br/>
 								<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 									<div class="input-group-prepend">
-										<select  style="width: 125px;display: none;" id="userCategoryCheck">
+										<select  style="width: 125px;display: none;" id="userCategoryCheck" class="append-right">
 											<option value="in">Is</option>
 										</select>
 									</div>
@@ -178,7 +178,7 @@ jQuery(document).ready(function()
 								<br/>
 								<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 									<div class="input-group-prepend">
-										<select  style="width: 125px;display: none;" id="planIndexCheck">
+										<select  style="width: 125px;display: none;" id="planIndexCheck" class="append-right">
 											<option value="in">Is</option>
 										</select>
 									</div>
@@ -202,7 +202,7 @@ jQuery(document).ready(function()
 								<br/>
 								<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 									<div class="input-group-prepend">
-										<select  style="width: 125px;display: none;" id="billingPolicyIndexCheck">
+										<select  style="width: 125px;display: none;" id="billingPolicyIndexCheck" class="append-right">
 											<option value="in">Is</option>
 										</select>
 									</div>
@@ -226,7 +226,7 @@ jQuery(document).ready(function()
 								<br/>
 								<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 									<div class="input-group-prepend">
-										<select  style="width: 125px;display: none;" id="affiliateCheck">
+										<select  style="width: 125px;display: none;" id="affiliateCheck" class="append-right">
 											<option value="in">Is</option>
 										</select>
 									</div>

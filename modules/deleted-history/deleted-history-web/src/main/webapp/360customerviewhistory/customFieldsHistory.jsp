@@ -16,19 +16,17 @@
     </h4>
     <div class="alepo-card-body">
         <alepo-core:div class="row">
-            <alepo-core:div class="col-md-6 pb-2">
+            <alepo-core:div class="col-md-6 pb-2 px-3">
                 <%-- Loop for custom fields 1 to 15 --%>
                 <% for(int i = 1; i <= 15; i++) { %>
-                    <alepo-core:div class="row nowrap">
-                        <div class="col-lg-6 col-md-6 col-xs-6">
+                    	<alepo-core:div class="row nowrap">
                             <label>
                                 <liferay-ui:message key="360HISTORY_CUSTOMFIELDS_CUSTOMINFO" arguments="<%=i%>"/>
                             </label>
-                        </div>
-                        <div class="col-lg-6 col-md-6 col-xs-6">
-                            <input type="text" readonly="readonly" value="<%= userDetailsHistoryObject.getClass().getMethod("getCustomInfo" + i).invoke(userDetailsHistoryObject) %>">
-                        </div>
-                    </alepo-core:div>
+                  		</alepo-core:div>
+                   		<alepo-core:div class="row nowrap">    
+                            <input type="text" readonly="readonly" class="multiSelect" value="<%= userDetailsHistoryObject.getClass().getMethod("getCustomInfo" + i).invoke(userDetailsHistoryObject) %>">
+                    	</alepo-core:div>
                 <% } %>
             </alepo-core:div>
 
@@ -36,14 +34,12 @@
                 <%-- Loop for custom fields 16 to 30 --%>
                 <% for(int i = 16; i <= 30; i++) { %>
                     <alepo-core:div class="row nowrap">
-                        <div class="col-lg-6 col-md-6 col-xs-6">
                             <label>
                                 <liferay-ui:message key="360HISTORY_CUSTOMFIELDS_CUSTOMINFO" arguments="<%=i%>"/>
                             </label>
-                        </div>
-                        <div class="col-lg-6 col-md-6 col-xs-6">
-                            <input type="text" readonly="readonly" value="<%= userDetailsHistoryObject.getClass().getMethod("getCustomInfo" + i).invoke(userDetailsHistoryObject) %>">
-                        </div>
+                      </alepo-core:div>
+                      <alepo-core:div class="row nowrap">
+                            <input type="text" readonly="readonly" class="multiSelect" value="<%= userDetailsHistoryObject.getClass().getMethod("getCustomInfo" + i).invoke(userDetailsHistoryObject) %>">
                     </alepo-core:div>
                 <% } %>
             </alepo-core:div>

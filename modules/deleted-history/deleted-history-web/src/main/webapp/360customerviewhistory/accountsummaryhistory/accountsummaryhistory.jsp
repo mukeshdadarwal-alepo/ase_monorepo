@@ -26,10 +26,10 @@
 
 <div>
     <alepo-core:div class="row px-2">
-        <div class="col-md-6 pr-4 pb-2">
+        <div class="col-md-4 pb-2">
             <%@ include file="accountsummaryhistory_includes/accountInformationHistory.jsp" %>
         </div>
-        <div class="col-md-6 px-4 pb-2">
+        <div class="col-md-8 px-3 pb-2">
         	<div class="row">
             	<%@ include file="accountsummaryhistory_includes/banksAndBalances.jsp" %>
             	<div class="row">

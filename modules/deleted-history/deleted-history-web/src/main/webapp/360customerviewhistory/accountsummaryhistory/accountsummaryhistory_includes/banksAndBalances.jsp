@@ -44,8 +44,8 @@ function prepareBalanceForDisplay(bankCategory, balance, isUnlimited)
 }
 </script>
 
-<alepo-core:div class="card customer360card banksAndBalancesCard">
-    <div class="alepo-card-header rose-gradient-background generic-text-color">
+<alepo-core:div class="card customer360card banksAndBalancesCard col-md-12">
+    <div class="customer-card-header">
         <h4>
             <liferay-ui:message key="BILL_BALANCES_AND_BANK"/>
         </h4>
@@ -53,19 +53,20 @@ function prepareBalanceForDisplay(bankCategory, balance, isUnlimited)
     <br>
     <div class="alepo-card-body">
         <div class="row">
-            <div class="col-md-6 pb-2">
+            <div class="col-md-4 textWrap">
                 <label>
                     <liferay-ui:message key="TOTAL_BALANCE"/>
                 </label>
             </div>
-            <div class="col-md-6 pb-2">
+            <div class="col-md-8 textWrap">
                 <label for="userTotalBalance" style="display: block; text-align: left;">
                     <%= currencySymbol + " " + totalUserBalance %>
                 </label>
             </div>
         </div>
-        <br>
-        <alepo-datatable:datatable tableIdentifier="oTableBankInstancesHistory"
+     </div>
+     <div class="h-line"></div>
+     <alepo-datatable:datatable tableIdentifier="oTableBankInstancesHistory"
             datatableColumns="
                 table.BankInstancesHistory.BankInstanceIndex,
                 table.BankTypes.IsSharedBank,
@@ -88,6 +89,7 @@ function prepareBalanceForDisplay(bankCategory, balance, isUnlimited)
             addVisible="false"
             deleteVisible="false"
             showUpdateLink="false"
+            showListCard="false"
             addUpdateWithPopup="false"
             bAutoWidth="false">
 
@@ -103,6 +105,5 @@ function prepareBalanceForDisplay(bankCategory, balance, isUnlimited)
             <fnrender columnIndex="6">
                 return toDateTimeFormat(row['ValidityDate']);
             </fnrender>
-        </alepo-datatable:datatable>
-    </div>
+      </alepo-datatable:datatable>
 </alepo-core:div>
