@@ -40,64 +40,64 @@ jQuery(document).ready(function() {
 	<alepo-core:div class="taglib-search-iterator">
 			
 			<alepo-core:div class="row px-4">
-				<alepo-core:div class="col-sm-6 pb-2">
+				<alepo-core:div class="col-md-6 pb-2">
 					<alepo-core:div class="row">
 						<label><alepo-core:message key="billingPolicies_billingPolicyName" dependson="billingPolicyName"/></label>
 					</alepo-core:div>
 					<alepo-core:div class="row">
-						<alepo-core:input type="text" maxchars="64" id="billingPolicyname" style="width: 94% !important;" name="billingPolicyName" class="" value="${accountType.billingPolicyName}"></alepo-core:input>
+						<alepo-core:input type="text" maxchars="64" id="billingPolicyname" name="billingPolicyName" class="" value="${accountType.billingPolicyName}"></alepo-core:input>
 						<alepo-core:div id="accountName"></alepo-core:div>
 						<input type="hidden" name="billingPolicyindex" value="<%=accountType.getBillingPolicyIndex() %>"/>
 					</alepo-core:div>
 					<alepo-core:div class="row py-2" >
-                        <alepo-core:div class="col-sm-6 py-2 px-0" dependson="isActive" >
+                        <alepo-core:div class="col-md-6 py-2" dependson="isActive" >
                             <label><alepo-core:check id="isActive" dependson="isActive" checked="${accountType.isActive eq true}" name="isActive" />
                             <alepo-core:message key="billingPolicies_isActive" /></label>
                         </alepo-core:div>
-                        <alepo-core:div class="col-sm-6 py-2 px-0" dependson="isWithdrawn">
+                        <alepo-core:div class="col-md-6 py-2" dependson="isWithdrawn">
                             <label><alepo-core:check id="isWithdrawn" dependson="isWithdrawn" checked="${accountType.isWithdrawn eq true}" name="isWithdrawn" />
                             <alepo-core:message key="ISWITHDRAWON" /></label>
                         </alepo-core:div>
                     </alepo-core:div>
 				</alepo-core:div>
-				<alepo-core:div class="col-sm-6 pb-2" dependson="description">
+				<alepo-core:div class="col-md-6 pb-2" dependson="description">
 					<alepo-core:div class="row">
 						<label><alepo-core:message key="billingPolicies_description"/></label>
 					</alepo-core:div>
 					<alepo-core:div class="row">
-						<alepo-core:textarea name="description" id="billingPolicyDescription" style="height: 85px !important; width: 94% !important;" maxchars="255" class="">${accountType.description}</alepo-core:textarea>
+						<alepo-core:textarea name="description" id="billingPolicyDescription" style="height: 85px !important;" maxchars="255" class="">${accountType.description}</alepo-core:textarea>
 					</alepo-core:div>
 				</alepo-core:div>
-				<alepo-core:div class="col-sm-6 pb-2" dependson="maxPaymentDebt">
+				<alepo-core:div class="col-md-6 pb-2" dependson="maxPaymentDebt">
 					<alepo-core:div class="row">
 						<label><alepo-core:message key="MAX_PAYMENT_DEBT" /></label>
 					</alepo-core:div>
 					<alepo-core:div class="row">
-						<alepo-core:input type="text" name="maxPaymentDebt" id="maxPaymentDebt" style="width: 94% !important;" maxlength="11" class="" value="${accountType.maxPaymentDebt}"></alepo-core:input>
+						<alepo-core:input type="text" name="maxPaymentDebt" id="maxPaymentDebt"  maxlength="11" class="" value="${accountType.maxPaymentDebt}"></alepo-core:input>
 					</alepo-core:div>
 				</alepo-core:div>
 
-                <alepo-core:div class="col-sm-6 pb-2" dependson="startOnFirstConnect">
+                <alepo-core:div class="col-md-6 pb-2" dependson="startOnFirstConnect">
                     <alepo-core:div class="row pt-4">
                         <label><alepo-core:check id="startOnFirstConnect" dependson="startOnFirstConnect" checked="${accountType.startOnFirstConnect eq true}" name="startOnFirstConnect" />
                         <alepo-core:message key="START_ON_FIRST_CONNECT" /></label>
                     </alepo-core:div>
                 </alepo-core:div>
 				
-				<alepo-core:div class="col-sm-6 pb-2" dependson="gracePeriodDays">
+				<alepo-core:div class="col-md-6 pb-2" dependson="gracePeriodDays">
 					<alepo-core:div class="row">
 						<label><alepo-core:message key="GRACE_PERIOD_DAYS" /></label>
 					</alepo-core:div>
 					<alepo-core:div class="row">
-						<alepo-core:input type="text" maxlength="6" name="gracePeriodDays" style="width: 94% !important;" id="gracePeriodDays" value="${accountType.gracePeriodDays}"></alepo-core:input>
+						<alepo-core:input type="text" maxlength="6" name="gracePeriodDays" id="gracePeriodDays" value="${accountType.gracePeriodDays}"></alepo-core:input>
 					</alepo-core:div>
 				</alepo-core:div>
 				
-				<alepo-core:div class="col-sm-6 pb-2" dependson="autoDeleteDays">
+				<alepo-core:div class="col-md-6 pb-2" dependson="autoDeleteDays">
 					<alepo-core:div class="row">
 						<label><liferay-ui:message key="AUTO_DELETE_DAYS" /></label>
 					</alepo-core:div>
-					<div class="input-group row mb-3 pr-4">
+					<div class="input-group row inputgroupwidth mb-3">
                           <div class="input-group-prepend">
                             <span class="input-group-text input-group-left"><liferay-ui:message key="DAYS" /></span>
                           </div>
@@ -105,16 +105,16 @@ jQuery(document).ready(function() {
                     </div>
 				</alepo-core:div>
 			
-				<alepo-core:div class="col-sm-6 pb-2" dependson="gracePeriodDays">
+				<alepo-core:div class="col-md-6 pb-2" dependson="gracePeriodDays">
 						<alepo-core:div class="row">
 							<label><alepo-core:message key="INVOICE_TEMPLATE" /></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
-							<alepo-core:input type="text" name="invoiceTemplate" class="invoiceTemplate" style="width: 94% !important;" maxlength="200" value="${accountType.invoiceTemplate}" />
+							<alepo-core:input type="text" name="invoiceTemplate" class="invoiceTemplate" maxlength="200" value="${accountType.invoiceTemplate}" />
 						</alepo-core:div>
 				</alepo-core:div>
 				
-				<alepo-core:div class="col-sm-6 pb-2" dependson="billingThreshold">
+				<alepo-core:div class="col-md-6 pb-2" dependson="billingThreshold">
 					<alepo-core:div class="row">
 						<label><alepo-core:message key="BILLING_THRESHOLD" /></label>
 					</alepo-core:div>
@@ -123,12 +123,12 @@ jQuery(document).ready(function() {
 					</alepo-core:div>
 				</alepo-core:div>
 				
-				<alepo-core:div class="col-sm-6 pb-2" dependson="taxPolicyIndex">
+				<alepo-core:div class="col-md-6 pb-2" dependson="taxPolicyIndex">
 					<alepo-core:div class="row" dependson="taxType">
 						<label><alepo-core:message key="TAX_TYPE" /></label>
 					</alepo-core:div>
 					<alepo-core:div class="row">
-						<alepo-core:select name="taxPolicyIndex" id="taxType" style="width: 94% !important;">
+						<alepo-core:select name="taxPolicyIndex" id="taxType">
 							<option value="0" <%=0==accountType.getTaxPolicyIndex()? "selected" : "" %> >None</option>
 							<c:set var="taxType" scope="request" value="${accountType.taxPolicyIndex}"/>
 							<c:forEach var="taxTypes" items="${taxTypes}">
@@ -138,12 +138,12 @@ jQuery(document).ready(function() {
 					</alepo-core:div>
 				</alepo-core:div>
 				
-				<alepo-core:div class="col-sm-6 pb-2" dependson="discountPolicy">
+				<alepo-core:div class="col-md-6 pb-2" dependson="discountPolicy">
 					<alepo-core:div class="row">
 						<label><alepo-core:message key="DISCOUNT_POLICY" /></label>
 					</alepo-core:div>
-					<alepo-core:div class="row">
-					<alepo-core:div class="roleIdWrapper input-group mr-4 pr-4">
+					<alepo-core:div class="row inputgroupwidth">
+					<alepo-core:div class="roleIdWrapper input-group">
 							<select name="discountPolicyIndexes" multiple="multiple" id="discountPolicy" class="">
 								<%
 									String discountIndex = accountType.getDiscountPolicyIndexes();
@@ -169,12 +169,12 @@ jQuery(document).ready(function() {
 					</alepo-core:div>
 				</alepo-core:div>
 				
-				<alepo-core:div class="col-sm-6 pb-2" dependson="maxBalanceThenBill">
+				<alepo-core:div class="col-md-6 pb-2" dependson="maxBalanceThenBill">
 					<alepo-core:div class="row">
 						<label><liferay-ui:message key="MAX_BALANCE_THEN_BILL" /></label>
 					</alepo-core:div>
 					<alepo-core:div class="row">
-						<alepo-core:input type="text" name="maxBalanceThenBill" style="width: 94% !important;" maxlength="11" value="${accountType.maxBalanceThenBill}" />
+						<alepo-core:input type="text" name="maxBalanceThenBill" maxlength="11" value="${accountType.maxBalanceThenBill}" />
 					</alepo-core:div>
 				</alepo-core:div>
 				
