@@ -25,19 +25,14 @@ import com.alepo.se.workflow.handler.listener.ActivationListener;
 
 import org.osgi.service.component.annotations.Component;
 
-@Component(immediate = true, property = { "key=application.startup.events", "service.ranking:Integer=1000" },
-         service = {LifecycleAction.class, ActivationListener.class})
-public class PipelineWorkflowImportAction implements LifecycleAction, ActivationListener {
+@Component(property = { "key=application.startup.events", "service.ranking:Integer=0" },
+         service = ActivationListener.class )
+public class PipelineWorkflowImportAction implements ActivationListener {
 
 	private static Log _logger = LogFactoryUtil.getLog(PipelineWorkflowImportAction.class);
 	private boolean delegateHandlerActivated = false;
 
 	@Override
-	public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException {
-		_logger.debug("PipelineWorkflowImportAction called");	
-	}
-
-	 @Override
     public void onActivation() {
         _logger.info("DelegateHandler has been activated. Proceeding with pipeline import.");
         delegateHandlerActivated = true;
