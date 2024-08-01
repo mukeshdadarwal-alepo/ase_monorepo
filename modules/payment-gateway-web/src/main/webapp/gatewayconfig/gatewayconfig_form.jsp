@@ -342,7 +342,7 @@
                                                     <div id="hashBeanshellMethodPanel" style="display:none" class="hashMethodPanel">
                                                         <div>
                                                             <div>String hashValue = "";</div>
-                                                            <div style="border:#ddd 1px solid; width:450px">
+                                                            <div style="border:#ddd 1px solid; width:434px">
                                                                 <textarea id="hashBeanshellField" name="<portlet:namespace/>hashBeanShell"><%=GetterUtil.getString(pgconfig.getHashBeanShell()) %></textarea>
                                                             </div>
                                                             <div>return hashValue;</div>
