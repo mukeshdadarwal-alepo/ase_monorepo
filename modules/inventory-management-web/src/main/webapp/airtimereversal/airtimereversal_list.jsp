@@ -101,7 +101,7 @@
                 'data': function(data,callback) 
                 {
                     data['processorType'] = 'com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor';
-                    data['queryId'] = 'airtimereversal.list.child';
+                    data['queryId'] = 'reverseairtime.list.child';
                     data['appFilter'] = 'table.do.dispatchorderindex:' + row['dispatchorderindex'];
                     data['ADD_NO_SELECT'] = 'ADD_NO_SELECT';
                     return data;
@@ -235,7 +235,7 @@
 			[d]table.dor.dispatchdate,
 			table.dod.serialnumber
 			"
-		queryId="returnInventory.list"
+		queryId="reverseairtime.list"
 		aaSorting="[[ 9, 'desc' ]]" 
 		languageKeyPrefix="AIRTIMEREVERSAL"
 		sAjaxSource="<%=cleanResourceURL.toString() %>"
