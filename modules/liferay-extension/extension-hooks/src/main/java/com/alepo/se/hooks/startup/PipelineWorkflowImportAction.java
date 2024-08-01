@@ -43,8 +43,6 @@ public class PipelineWorkflowImportAction implements ActivationListener {
         if (delegateHandlerActivated) {
             PipelineImportHelper helper = new PipelineImportHelper();
             helper.importPipeline();
-        } else {
-            _logger.warn("Attempted to import pipeline before DelegateHandler activation.");
         }
     }
 
