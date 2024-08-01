@@ -106,6 +106,9 @@ public class UnFreezeSubscriberProcessor extends RequestProcessorAbstract
         {
             FreezeRequests freezeRequests = FreezeRequestsLocalServiceUtil.getFreezeRequests(GetterUtil.getLong(freezeRequestString));
             Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(freezeRequests.getSubscriberIndex());
+            FreezeRequests cloneFreezeRequests = (FreezeRequests) freezeRequests.clone();
+            ctx.setValue("rollbackFreezeRequests", cloneFreezeRequests);
+            cloneFreezeRequests = null;
             if (subscriber.isPrepaid())
             {
                 freezePeriod = GetterUtil.getLong(String.valueOf(ctx.getValue("freezePeriod")));

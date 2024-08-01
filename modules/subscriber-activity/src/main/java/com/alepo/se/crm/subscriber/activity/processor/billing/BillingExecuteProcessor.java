@@ -3,20 +3,20 @@ package com.alepo.se.crm.subscriber.activity.processor.billing;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.billing.BillingResponse;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.listener.rollback.RollBackUtil;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
 import com.alepo.se.crm.subscriber.model.Subscriber;
-
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -144,9 +144,13 @@ public class BillingExecuteProcessor extends RequestProcessorAbstract
             }
             else
             {
-                if ((ctx.getOperationCode().equals(PipelineOperationsConstants.GENERATEINVOICE)
-                        || ctx.getOperationCode().equals(PipelineOperationsConstants.CANCELINVOICE)
-                        || ctx.getOperationCode().equals(PipelineOperationsConstants.REGENERATEINVOICE))
+                if (PipelineOperationsConstants.SCHEDULEDUNFREEZEJOB.equals(ctx.getOperationCode()))
+                {
+                    new RollBackUtil().rollBackFreezeRequest(ctx);
+                }
+                if ((PipelineOperationsConstants.GENERATEINVOICE.equals(ctx.getOperationCode())
+                        || PipelineOperationsConstants.CANCELINVOICE.equals(ctx.getOperationCode())
+                        || PipelineOperationsConstants.REGENERATEINVOICE.equals(ctx.getOperationCode()))
                         && StringUtils.isNotBlank(billingReturnCode.getStatusMessage()))
                 {
                     response.setStatusKey(ctx.getOperationCode(), billingReturnCode.getStatusMessage());
