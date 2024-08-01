@@ -2,7 +2,6 @@ package com.alepo.se.rest.api.filter;
 
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
-import com.alepo.se.extension.keycloak.KeycloakUtil;
 
 public class AuthFilterFactory
 {
@@ -21,7 +20,7 @@ public class AuthFilterFactory
     public AuthFilter getAuthFilter(String authScheme)
     {
         boolean isKeycloakSSOEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.keycloak.sso.enabled"), false);
-        if (isKeycloakSSOEnabled && authScheme.equalsIgnoreCase("Bearer"))
+        if (isKeycloakSSOEnabled)
         {
             return new KeycloakAuthFilter();
         }

@@ -84,6 +84,7 @@ public class KeycloakAuthFilter implements AuthFilter
                 requestContext.abortWith(AuthFilter.getAuthError(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE));
             }
             ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+            serviceContext.setAttribute("accessToken", accessToken);
             serviceContext.setUserId(user.getUserId());
             return;
         }
