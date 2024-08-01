@@ -3,6 +3,7 @@
 	<%@include file="../init.jsp"%>
 	<%@page import="java.text.DecimalFormat"%>
 	<%@page import="com.liferay.portal.kernel.json.*"%>
+	<%@page import="com.liferay.portal.kernel.model.Layout"%>
 	
 	
 
@@ -150,7 +151,6 @@
 	String subscriberId = ParamUtil.getString(request, "subscriberId", null);
 	long subscriberIndex = ParamUtil.getLong(request, "subscriberIndex", 0);
 	String subscriptionType = ParamUtil.getString(request, "subscriptionType", "");
-    long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement");
     Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     String currencySymbol = constantsMap.get("CurrencySymbol");
     
@@ -208,18 +208,18 @@
 	<script type="text/javascript">
 		function renderURLInv(parameter, serviceOptionIndex, appendCounterId, inventoryTypeIndex)
 		{	
-		<%	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement");
-			String pNameInv = "inventoryrepository_WAR_inventorymanagement";
-			PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pNameInv, plidValInv, PortletRequest.RENDER_PHASE);
-			pUsersURL.setWindowState(LiferayWindowState.POP_UP);
-			pUsersURL.setParameter("mvcPath", "/inventoryrepository/inventory_popup.jsp");
-			pUsersURL.setParameter("CMD", "popup");
-			pUsersURL.setParameter("fromAddSubscriber", fromAddSubscriber);
-			pUsersURL.setParameter("subscriberIndex", ""+subscriberIndex);
+		<%	
+			Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/inventory-repository");
+			PortletURL inventoryListURL = PortletURLFactoryUtil.create(request, "inventoryrepository_WAR_inventorymanagement", layout1.getPlid(), PortletRequest.RENDER_PHASE);
+			inventoryListURL.setWindowState(LiferayWindowState.POP_UP);
+			inventoryListURL.setParameter("mvcPath", "/inventoryrepository/inventory_popup.jsp");
+			inventoryListURL.setParameter("CMD", "popup");
+			inventoryListURL.setParameter("fromAddSubscriber", fromAddSubscriber);
+			inventoryListURL.setParameter("subscriberIndex", ""+subscriberIndex);
 		%>
 			var affName = $("[name=<portlet:namespace/>affiliateIndex] option:selected" ).text();
 			
-			var url = '<%=pUsersURL%>' + 
+			var url = '<%=inventoryListURL%>' + 
 						'&inventoryTypeIndex=' + inventoryTypeIndex +
 						'&parameter=' + parameter + 
 						'&serviceOptionIndex=' + serviceOptionIndex + 

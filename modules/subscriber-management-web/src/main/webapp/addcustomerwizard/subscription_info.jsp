@@ -45,7 +45,8 @@
 					enableSelfCareValue="true";
 				$("input[name=enableSelfCare]").val(enableSelfCareValue);
 			});
-			
+		$('#mbrUserName-error').remove();
+        $('<label id="mbrUserName-error" class="error" for="mbrUserName">Field is required.</label>').insertAfter('#search-container');	
 		$('#paymentResponsible').change(function() {
 			var paymentResponsibleValue=$("input[name=paymentResponsible]").val();
 				if(paymentResponsibleValue=="true")
@@ -260,23 +261,26 @@ $("input[name=searchCouponCodes]").show();
                       <alepo-core:input maxlength="6" class="digits" name="gracePeriodDays" />
                  	</div>
 
-
-				<alepo-core:div class="pb-2" id="mbrUserContainer">
-				   <alepo-core:div class="row">
-	                       <label><alepo-core:message key="Select Parent" /></label>
-	               </alepo-core:div>
-				   <alepo-core:div id="parentBlock" class="row">
-						<div class="search-input-container">
-							<input type="hidden" name="mbrUserIndex" id="mbrUserIndex" value="">
-							<input type="text"  name="mbrUserName" id="mbrUserName" readonly="readonly" class="" value="">
-							<portlet:renderURL var="mbrSearchUrl" windowState="<%= LiferayWindowState.POP_UP.toString() %>">
-								<portlet:param name="mvcPath" value="/addcustomerwizard/user_popup.jsp" />
-								<portlet:param name="CMD" value="parent_popup" />
-							</portlet:renderURL>
-							<button type="button" name="search" class="search-icon-button " onclick="var acWindow = modalPopup('<liferay-ui:message key="PARENT_USER"/>','<%=mbrSearchUrl%>',700, 600); acWindow.focus();"><i class="fa-solid fa-magnifying-glass  gray-icon"></i></button>
-						</div>
-				    </alepo-core:div>
-				</alepo-core:div>
+                <div id="mbrUserContainer">
+                <div id="parentBlock">
+				<alepo-core:div class="row">
+                    <label><alepo-core:message key="Select Parent" /></label>
+                </alepo-core:div>
+                <alepo-core:div class="row pb-2">
+                    <div class="search-input-container" id="search-container">
+                        <input type="hidden" name="mbrUserIndex" id="mbrUserIndex" value="">
+                        <input type="text" name="mbrUserName" id="mbrUserName" readonly="readonly" class="form-control required" value="">
+                        <portlet:renderURL var="mbrSearchUrl" windowState="<%= LiferayWindowState.POP_UP.toString() %>">
+                            <portlet:param name="mvcPath" value="/addcustomerwizard/user_popup.jsp" />
+                            <portlet:param name="CMD" value="parent_popup" />
+                        </portlet:renderURL>
+                        <button type="button" name="search" class="search-icon-button" onclick="var acWindow = modalPopup('<liferay-ui:message key="PARENT_USER"/>','<%=mbrSearchUrl%>',700, 600); acWindow.focus();">
+                            <i class="fa-solid fa-magnifying-glass gray-icon"></i>
+                        </button>
+                    </div>
+                    </div>
+                </alepo-core:div>
+                </div>
 			</alepo-core:div>
 		</alepo-core:div>
 	</div>

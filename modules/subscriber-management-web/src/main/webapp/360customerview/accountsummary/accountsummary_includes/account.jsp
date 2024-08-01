@@ -1,4 +1,4 @@
-
+<%@ page import="org.apache.commons.lang3.StringEscapeUtils" %>
 <%
     FreezeAccountPolicy freezeAccountPolicy = null;
 	boolean isActive = false;
@@ -145,8 +145,13 @@
 	request.setAttribute("lastPaidAmountBasedOnPreferredCurrency", payment.getAmount()*exchangeRate1);
 %>
 <script type="text/javascript">
-    $(document).ready(function() {
-        $('[data-toggle="tooltip"]').tooltip();
+    $(function () {
+      $('[data-toggle="popover"]').popover({
+        container: 'body',
+        trigger: 'hover',
+        html: true,
+        delay: {show: 0, hide: 100}  // Optional: adds a small delay before hiding
+      });
     });
 
     function getURL(subscriberId, subscriberIndex) {
@@ -187,9 +192,9 @@
 		    }else if($(this).parent().attr('class').indexOf('block')>-1){
 		    	confirmBlockDialog("Block",300,280);
 		    }else if($(this).parent().attr('class').indexOf('unFreeze')>-1){
-		    	confirmUnFreezeDialog("Unfreeze",400,390);
+		    	confirmUnFreezeDialog("Unfreeze",400,275);
 		    }else if($(this).parent().attr('class').indexOf('freeze')>-1){
-		    	confirmFreezeDialog("Freeze",400,390);
+		    	confirmFreezeDialog("Freeze",400,375);
 		    }else if($(this).parent().attr('class').indexOf('finalizeUserEop')>-1){
 		    	modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,245);
 		    }else if($(this).parent().attr('class').indexOf('finalize')>-1){
@@ -500,10 +505,10 @@
 		<div class="customer-card-body">
 			<alepo-core:div dependson="accountInformation">
 				<alepo-core:div class="row nowrap pb-2 mb-1" dependson="subscriberId" id="block1_subscriberId">
-					<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+					<div class="col-lg-6 col-md-6 col-xs-6 ">
 						<label class="pull-text-right"><liferay-ui:message key="SUBSCRIBERID" /></label>
 					</div>
-					<div class="col-lg-6 col-md-6 col-xs-6 textWrap  userId">
+					<div class="col-lg-6 col-md-6 col-xs-6  userId">
 						${cusPojo.subscriber.subscriberId}
 						<input type="hidden" name='firstName' class='firstName' value="${cusPojo.subscriberDetail.firstName}">
 						<input type="hidden" name='lastName' class='lastName' value="${cusPojo.subscriberDetail.lastName}">
@@ -511,10 +516,10 @@
 				</alepo-core:div>
 
 				<alepo-core:div class="row nowrap pb-2 mb-1"  dependson="subscriberState" id="block1_subscriberState">
-					<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+					<div class="col-lg-6 col-md-6 col-xs-6 ">
 						<label class="pull-text-right"><liferay-ui:message key="DSL_STATE"/></label>
 					</div>
-					<div class="col-lg-6 col-md-6 col-xs-6 textWrap  <portlet:namespace/>userActive">
+					<div class="col-lg-6 col-md-6 col-xs-6  <portlet:namespace/>userActive">
 						<c:if test="${ _currentState eq 'ACTIVE'  }">
 							<span style="color:#31B404;font-weight:bold" class='userState'>
 								<liferay-ui:message key="${_currentState}"/>
@@ -539,16 +544,24 @@
 				</alepo-core:div>
                 <alepo-core:div dependson="subscription">
 					<alepo-core:div class="row nowrap pb-2 mb-1" dependson="planName" id="block3_planName">
-						<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
-							<label class="pull-text-right"><liferay-ui:message key="PLAN_NAME" /></label>
-						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 planName">
-							${sInfo.planName}&nbsp;<i class="fa-solid fa-circle-info gray-icon" data-bs-toggle="tooltip" data-placement="right" title="${sInfo.planDescription}"></i>
-						</div>	
-					</alepo-core:div>	
+                        <div class="col-lg-6 col-md-6 col-xs-6 ">
+                           <label class="pull-text-right"><liferay-ui:message key="PLAN_NAME" /></label>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-xs-6 planName">
+                           ${sInfo.planName}
+                           <i class="fa-solid fa-circle-info gray-icon"
+                              data-toggle="popover"
+                              data-placement="right"
+                              data-content="${sInfo.planDescription}"
+                              data-trigger="hover"
+                              tabindex="0"
+                              role="button">
+                           </i>
+                        </div>
+                    </alepo-core:div>
 					<% if(subscriberDetail.getOnExpireAction()==1){ Plan plandetail=PlanLocalServiceUtil.getPlan(Long.parseLong(String.valueOf(subscriberDetail.getNewPlanIndex())));%>
 						<alepo-core:div class="row nowrap pb-2 mb-1" dependson="planChangeScheduled" id="block3_planScheduled">
-							<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+							<div class="col-lg-6 col-md-6 col-xs-6 ">
 								<label class="pull-text-right"><liferay-ui:message key="PLAN_CHANGE_SCHEDULED" /></label>
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6  planChangeScheduled"> 
@@ -556,29 +569,43 @@
 							</div>	
 						</alepo-core:div>
 						<alepo-core:div class="row nowrap pb-2 mb-1" dependson="eopPlanName" id="block3_eopPlanName">
-							<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
-								<label class="pull-text-right"><liferay-ui:message key="NEW_PLAN_NAME" /></label>
-							</div>
-							<div class="col-lg-6 col-md-6 col-xs-6  NewPlan">   
-								<%=plandetail.getPlanName() %> &nbsp; <a href="javascript: void(0);" style="color:#0080C0" id="revokeChangePlanEOP" onClick="modalPopup('<liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />', '<%=revokechangePlanEOP_URL%>', 430, 350);"><liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" /></a>
-							</div>  
-						</alepo-core:div> 
+                            <div class="col-lg-6 col-md-6 col-xs-6 ">
+                               <label class="pull-text-right"><liferay-ui:message key="NEW_PLAN_NAME" /></label>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-xs-6 NewPlan">
+                               <%=plandetail.getPlanName() %>
+                               <i class="fa-solid fa-circle-info gray-icon ml-1"
+                                  data-toggle="popover"
+                                  data-placement="right"
+                                  data-content="<%=StringEscapeUtils.escapeHtml4(plandetail.getDescription())%>"
+                                  data-trigger="hover"
+                                  tabindex="0"
+                                  role="button">
+                               </i>
+							<br>
+                               <a href="javascript: void(0);"
+                                  id="revokeChangePlanEOP"
+                                  onClick="modalPopup('<liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />', '<%=revokechangePlanEOP_URL%>', 430, 350);">
+                                 <liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />
+                               </a>
+                            </div>
+                        </alepo-core:div>
 					<%} %> 	
                 </alepo-core:div>
 			<%	if(subscriberState == SubscriberState.FREEZE) {	%>
 					<alepo-core:div class="row nowrap pb-2 mb-1" dependson="subscriberState" id="block1_endFreezeDate">
-						<div class="col-lg-6 col-md-6 col-xs-6 textWrap">
+						<div class="col-lg-6 col-md-6 col-xs-6">
 							<label class="pull-text-right"><liferay-ui:message key="FREEZE_UPTO"/></label>
 						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 textWrap endFreezeDate">
+						<div class="col-lg-6 col-md-6 col-xs-6 endFreezeDate">
 							${startFreezeDate} To ${endFreezeDate}
 						</div>
 					</alepo-core:div>
 					<alepo-core:div class="row nowrap pb-2 mb-1" dependson="subscriberState" id="freezePolicy">
-						<div class="col-lg-6 col-md-6 col-xs-6 textWrap">
+						<div class="col-lg-6 col-md-6 col-xs-6">
 							<label class="pull-text-right"><liferay-ui:message key="FREEZE_POLICY"/></label>
 						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 textWrap endFreezeDate">
+						<div class="col-lg-6 col-md-6 col-xs-6 endFreezeDate">
 							${freezeAccountPolicyName}
 						</div>
 					</alepo-core:div>
@@ -587,10 +614,10 @@
 
 				<alepo-core:div dependson="userAccountType" id="block2_userAccountType">
 					<div class="row nowrap pb-2 mb-1"  id="block1_userAccountType">
-						<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+						<div class="col-lg-6 col-md-6 col-xs-6 ">
 							<label class="pull-text-right"><liferay-ui:message key="USER_ACCOUNT_TYPE"/></label>
 						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 textWrap accountType">
+						<div class="col-lg-6 col-md-6 col-xs-6 accountType">
 							${cusPojo.subscriberDetail.userAccountType}
 							<alepo-core:span dependson="userAccountType_edit" >
 							<c:choose>
@@ -616,10 +643,10 @@
 
 				<c:if test="${cusPojo.subscriberDetail.mbrUserIndex gt 0}">
 					<alepo-core:div class="row nowrap pb-2 mb-1" id="block1_paymentResponsible">
-						<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+						<div class="col-lg-6 col-md-6 col-xs-6 ">
 							<label class="pull-text-right"><liferay-ui:message key="PAYMENT_RESPONSIBLE"/></label>
 						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 textWrap  accountType">
+						<div class="col-lg-6 col-md-6 col-xs-6  accountType">
 							<c:if test="${cusPojo.subscriberDetail.paymentResponsible eq 'true'}">
 								True
 							</c:if>
@@ -631,20 +658,20 @@
 				</c:if>
 
 				<alepo-core:div class="row nowrap pb-2 mb-1"  dependson="customerType" id="block1_customerType">
-					<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+					<div class="col-lg-6 col-md-6 col-xs-6 ">
 						<label class="pull-text-right"><liferay-ui:message key="CUSTOMER_TYPE"/></label>
 					</div>
-					<div class="col-lg-6 col-md-6 col-xs-6 textWrap  customerType">
+					<div class="col-lg-6 col-md-6 col-xs-6  customerType">
 						${cusPojo.subscriberDetail.userCategoryName}
 					</div>
 				</alepo-core:div>
 
 				<alepo-core:div  dependson="enableSelfCareAccess" id="enableSelfCareAccess">
                     <div class="row nowrap pb-2 mb-1"  id="block1_enableSelfCareAccess">
-                        <div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+                        <div class="col-lg-6 col-md-6 col-xs-6 ">
                             <label class="pull-text-right"><liferay-ui:message key="ENABLE_SELF_CARE_ACCESS" /></label>
                         </div>
-                        <div class="col-lg-6 col-md-6 col-xs-6 textWrap  <portlet:namespace/>enableSelfCare">
+                        <div class="col-lg-6 col-md-6 col-xs-6  <portlet:namespace/>enableSelfCare">
                             <c:choose>
                                 <c:when test="${cusPojo.subscriber.enableSelfCare}">
                                     <liferay-ui:message key="Enabled"/>
@@ -663,20 +690,20 @@
                 </alepo-core:div>
                 <div class="h-line"></div>
                 <div class="row nowrap pb-2 mb-1" dependson="activationDate" id="block1_activationDate">
-                    <div class="col-lg-6 col-md-6 col-xs-6 textWrap">
+                    <div class="col-lg-6 col-md-6 col-xs-6">
                         <label class="pull-text-right"><liferay-ui:message key="ACTIVATION_DATE" /></label>
                     </div>
-                    <div class="col-lg-6 col-md-6 col-xs-6 textWrap activationDate">
+                    <div class="col-lg-6 col-md-6 col-xs-6 activationDate">
                         ${cusPojo.subscriberDetail.createDateString}
                     </div>
                 </div>
 
                 <alepo-core:div  dependson="startDate" id="startDate">
                     <div class="row nowrap pb-2 mb-1"  id="block1_StartDate">
-                        <div class="col-lg-6 col-md-6 col-xs-6 textWrap">
+                        <div class="col-lg-6 col-md-6 col-xs-6">
                             <label class="pull-text-right"><liferay-ui:message key="START_DATE" /></label>
                         </div>
-                        <div class="col-lg-6 col-md-6 col-xs-6 textWrap">
+                        <div class="col-lg-6 col-md-6 col-xs-6">
                         ${cusPojo.subscriber.startDateString}
                          <alepo-core:span  dependson="startDate_edit" >
                             <a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_STARTDATE"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=startDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 310);">
@@ -688,29 +715,29 @@
                 </alepo-core:div>
 
                 <div class="row nowrap pb-2 mb-1" dependson="firstLogon" id="block1_firstLogon">
-                    <div class="col-lg-6 col-md-6 col-xs-6 textWrap">
+                    <div class="col-lg-6 col-md-6 col-xs-6">
                         <label class="pull-text-right"><liferay-ui:message key="FIRST_LOGON" /></label>
                     </div>
-                    <div class="col-lg-6 col-md-6 col-xs-6 textWrap firstLogon">
+                    <div class="col-lg-6 col-md-6 col-xs-6 firstLogon">
                         ${cusPojo.subscriber.firstLogonString}
                     </div>
                 </div>
 
                 <div class="row nowrap pb-2 mb-1" dependson="lastModified" id="block1_lastModified">
-                    <div class="col-lg-6 col-md-6 col-xs-6 textWrap">
+                    <div class="col-lg-6 col-md-6 col-xs-6">
                         <label class="pull-text-right"><liferay-ui:message key="LAST_MODIFIED" /></label>
                     </div>
-                    <div class="col-lg-6 col-md-6 col-xs-6 textWrap lastModified">
+                    <div class="col-lg-6 col-md-6 col-xs-6 lastModified">
                         ${cusPojo.subscriber.lastModifyString}
                     </div>
                 </div>
                 
                 <alepo-core:div  dependson="hotlinestatus" id="hotlinestatus">
 					<div class="row nowrap"  id="block1_hotlineStatus">
-		    			<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+		    			<div class="col-lg-6 col-md-6 col-xs-6  ">
 		    				<label class="pull-text-right"><liferay-ui:message key="HOTLINESTATUS" /></label>
 		    			</div>
-		    			<div class="col-lg-6 col-md-6 col-xs-6 textWrap lastModified">
+		    			<div class="col-lg-6 col-md-6 col-xs-6 lastModified">
 							${cusPojo.subscriber.hotlineStatusText}
 							<c:choose>
 								<c:when test="${_currentState ne 'FINALIZED'}">
@@ -728,10 +755,10 @@
                 <div class="h-line"></div>
                 <alepo-core:div id="block2_affiliateId" dependson="updateAffiliateBlock">
                     <div class="row nowrap pb-2 mb-1"  id="block1_affiliateId">
-                        <div class="col-lg-6 col-md-6 col-xs-6 textWrap pt-1 ">
+                        <div class="col-lg-6 col-md-6 col-xs-6 pt-1 ">
                             <label class="pull-text-right"><liferay-ui:message key="AFFILIATE_ID"/></label>
                         </div>
-                        <div class="col-lg-6 col-md-6 col-xs-6 textWrap affiliateId">
+                        <div class="col-lg-6 col-md-6 col-xs-6 affiliateId">
                             <div class="row">
                                 <div class="col-auto">
                                     <c:choose>
@@ -755,19 +782,19 @@
                 </alepo-core:div>
 
                 <div class="row nowrap pb-2 mb-1" dependson="comments" id="block1_comments">
-                    <div class="col-lg-6 col-md-6 col-xs-6 textWrap">
+                    <div class="col-lg-6 col-md-6 col-xs-6">
                         <label class="pull-text-right"><liferay-ui:message key="NOTES" /></label>
                     </div>
-                    <div class="col-lg-6 col-md-6 col-xs-6 textWrap comments">
+                    <div class="col-lg-6 col-md-6 col-xs-6 comments">
                          ${(not empty cusPojo.subscriberDetail.comments) ? cusPojo.subscriberDetail.comments : '--'}
                     </div>
                 </div>
 
 				<alepo-core:div class="row nowrap pb-2 mb-1"  dependson="rewardpoints" id="block1_rewardpoints">
-					<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+					<div class="col-lg-6 col-md-6 col-xs-6 ">
 						<label class="pull-text-right"><liferay-ui:message key="REWARD_POINTS"/></label>
 					</div>
-					<div class="col-lg-6 col-md-6 col-xs-6 textWrap  rewardpoints">
+					<div class="col-lg-6 col-md-6 col-xs-6  rewardpoints">
 						 <c:forEach var="subscriberRewardPoint" items="${subscriberRewardPoints}">
 							<alepo-core:tr >
 								<alepo-core:td style="text-align: center">
@@ -782,26 +809,26 @@
                 <c:choose>
                     <c:when test="${cusPojo.subscriber.lockout=='true'}">
                         <div class="row nowrap pb-2 mb-1" dependson="lockoutTime">
-                            <div class="col-lg-6 col-md-6 col-xs-6 textWrap">
+                            <div class="col-lg-6 col-md-6 col-xs-6">
                                 <label class="pull-text-right"><liferay-ui:message key="LOCKOUT_TIME" /></label>
                             </div>
-                            <div class="col-lg-6 col-md-6 col-xs-6 textWrap lockoutTime">
+                            <div class="col-lg-6 col-md-6 col-xs-6 lockoutTime">
                                 ${cusPojo.subscriber.lockOutTimeString}
                             </div>
                         </div>
                         <div class="row nowrap pb-2 mb-1" dependson="lockoutCount">
-                            <div class="col-lg-6 col-md-6 col-xs-6 textWrap">
+                            <div class="col-lg-6 col-md-6 col-xs-6">
                                 <label class="pull-text-right"><liferay-ui:message key="LOCKOUT_COUNT" /></label>
                             </div>
-                            <div class="col-lg-6 col-md-6 col-xs-6 textWrap lockoutCount">
+                            <div class="col-lg-6 col-md-6 col-xs-6 lockoutCount">
                                 ${cusPojo.subscriber.lockoutCount}
                             </div>
                         </div>
                         <div class="row nowrap pb-2 mb-1" dependson="lockoutReason">
-                            <div class="col-lg-6 col-md-6 col-xs-6 textWrap">
+                            <div class="col-lg-6 col-md-6 col-xs-6">
                                 <label class="pull-text-right"><liferay-ui:message key="LOCKOUT_REASON" /></label>
                             </div>
-                            <div class="col-lg-6 col-md-6 col-xs-6 textWrap lockoutReason">
+                            <div class="col-lg-6 col-md-6 col-xs-6 lockoutReason">
                                 ${cusPojo.subscriber.lockOutReason}
                             </div>
                         </div>
@@ -809,10 +836,10 @@
                 </c:choose>
                 <alepo-core:div  dependson="addDataPass" id="block1_addDataPass">
                     <div class="row nowrap pb-2 mb-1 " dependson="addDataPass" id="block1_addDataPass">
-                        <div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+                        <div class="col-lg-6 col-md-6 col-xs-6 ">
                             <label class="pull-text-right"><liferay-ui:message key="ADDDATAPASS" /></label>
                         </div>
-                        <div class="col-lg-6 col-md-6 col-xs-6 textWrap  addDataPass" dependson="addDataPass_edit">
+                        <div class="col-lg-6 col-md-6 col-xs-6  addDataPass" dependson="addDataPass_edit">
                                 <c:choose>
                                     <c:when test="${_currentState ne 'FINALIZED'}">
                                         <a href="javascript: void(0);" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />', '${openPageUrl}&CMD=AddDataPass&mvcPath=/360customerview/accountsummary/accountsummary_includes/addDataPass.jsp', 500, 440);" >
@@ -825,10 +852,10 @@
                 </alepo-core:div>
 			<%	if(subscriberDetail.getOnExpireAction() == 2) { %>
 				<alepo-core:div class="row nowrap pb-2 mb-1"  dependson="finaliseaccount" id="block1_finalise_acc">
-					<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+					<div class="col-lg-6 col-md-6 col-xs-6 ">
 						<label class="pull-text-right"><liferay-ui:message key="FINALISE_ACC"/></label>
 					</div>
-					<div class="col-lg-6 col-md-6 col-xs-6 textWrap  finaliseaccount">
+					<div class="col-lg-6 col-md-6 col-xs-6  finaliseaccount">
 						<alepo-core:tr >
 							<alepo-core:td style="text-align: center">
 								${cusPojo.subscriber.expiryDateString}
@@ -845,10 +872,10 @@
 				<c:choose>
 					<c:when test="${cusPojo.subscriberDetail.mbrUserIndex gt 0}">
 						<alepo-core:div class="row nowrap pb-2 mb-1" dependson="parentMbrUser" id="block1_parentMbrUser">
-							<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+							<div class="col-lg-6 col-md-6 col-xs-6 ">
 								<label class="pull-text-right"><liferay-ui:message key="PARENT_MBR_USER"/></label>
 							</div>
-							<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+							<div class="col-lg-6 col-md-6 col-xs-6 ">
 								<a href="javascript: void(0);" style="float: left;" class="parentMbrUsers" onClick="getURL('${cusPojo.subscriberDetail.parentMbrSubscriberId}', '${cusPojo.subscriberDetail.mbrUserIndex}');">
 									${cusPojo.subscriberDetail.parentMbrSubscriberId}
 								</a>
@@ -860,10 +887,10 @@
 	      	<c:choose>
 					<c:when test="${cusPojo.subscriberDetail.mbrUserIndex gt 0}">
 						<alepo-core:div class="row nowrap pb-2 mb-1" dependson="parentMbrUser" id="block1_parentMbrUser">
-							<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+							<div class="col-lg-6 col-md-6 col-xs-6 ">
 								<label class="pull-text-right"><liferay-ui:message key="ROOT_MBR_USER"/></label>
 							</div>
-							<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+							<div class="col-lg-6 col-md-6 col-xs-6 ">
 								<a href="javascript: void(0);" style=";float: left;" class="parentMbrUsers" onClick="getURL('<%=rootId%>', '<%=rootIndex%>');">
 									<%=rootId%>
 								</a>
@@ -873,10 +900,10 @@
 				</c:choose>
 
 				<div class="row nowrap pb-2 mb-1" dependson="lockout" id="block1_lockout">
-	    			<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+	    			<div class="col-lg-6 col-md-6 col-xs-6 ">
 	    				<label class="pull-text-right"><liferay-ui:message key="LOCKOUT" /></label>
 	    			</div>
-	    			<div class="col-lg-6 col-md-6 col-xs-6 textWrap  lockout">
+	    			<div class="col-lg-6 col-md-6 col-xs-6   lockout">
 						<c:choose>
 							<c:when test="${cusPojo.subscriber.lockout}">
 								<liferay-ui:message key="YES"/>
@@ -892,10 +919,10 @@
 				<%if("1".equals(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","EnableNotificationPreferences"))){%>
 				<alepo-core:div dependson="notificationPreference" id="notificationPreference" >
 		    		<div class="row nowrap pb-2 mb-1" id="block1_notificationPreference" >
-						<div class="col-lg-6 col-md-6 col-xs-6 textWrap ">
+						<div class="col-lg-6 col-md-6 col-xs-6  ">
 							<label class="pull-text-right"><liferay-ui:message key="NOTIFICATION_PREFERENCE"/></label>
 						</div>
-						<div class="col-lg-6 col-md-6 col-xs-6 textWrap notificationPreference">
+						<div class="col-lg-6 col-md-6 col-xs-6  notificationPreference">
 							<liferay-ui:message key="VIEW_PREFERENCES"/>
 							<alepo-core:span>
 							   <a href="javascript: void(0);" class="editNotificationPreference" onClick="modalPopup('<liferay-ui:message key="NOTIFICATION_PREFERENCE" />', '${openPageUrl}&CMD=NotificationPreferencesView&userIndex=<%=recId%>&mvcPath=/notificationpreferences/notificationPreferences_view.jsp', 1000, 600);">

@@ -78,7 +78,7 @@ function getBanksByCategory(bankCategory) {
                         html += '</div>';
                         html += '</div>';
                         html += '<div class="row px-3 bankpercent">';
-                        html += '    <div class="col-md-3">';
+                        html += '    <div class="col-lg-3 col-6 mb-2">';
                         html += '        <div class="row">';
                         html += '            <label class="font-small gray-text">Remaining Data</label>';
                         html += '        </div>';
@@ -87,14 +87,12 @@ function getBanksByCategory(bankCategory) {
                         html += '        </div>';
                         html += '        <div class="row">';
                         html += '            <label class="gray-text  px-1">Expires On :</label> ';
-                        html += '        </div>';
-                        html += '        <div class="row">';
                         html += '        <div class="gray-text text-pad">';
                         html +=              validityDate;
                         html += '        </div>';
                         html += '        </div>';
                         html += '    </div>';
-                        html += '    <div class="col-md-3">';
+                        html += '    <div class="col-lg-3 col-6">';
                         html += '        <div class="row">';
                         html += '            <label class="font-small gray-text">Used Data</label>';
                         html += '        </div>';
@@ -102,7 +100,7 @@ function getBanksByCategory(bankCategory) {
                         html +=              usageWithUnit;
                         html += '        </div>';
                         html += '    </div>';
-                        html += '    <div class="col-md-3">';
+                        html += '    <div class="col-lg-3 col-6">';
                         html += '        <div class="row">';
                         html += '            <label class="font-small gray-text">Total Credit Limit</label>';
                         html += '        </div>';
@@ -111,15 +109,14 @@ function getBanksByCategory(bankCategory) {
                         html += '        </div>';
                         if (data.creditLimitString && data.creditLimitString !== '$0.00') {
                             html += '        <div class="row">';
-                            html += '            <label class="gray-text  px-1">Valid Up To :</label>';
-                            html += '        </div>';
-                            html += '        <div class="row">';
+                            html += '            <label class="gray-text  px-1">Valid Up to :</label>';
                             html += '        <div class="gray-text text-pad">';
                             html +=              data.creditLineValidity;
                             html += '        </div>';
+                            html += '        </div>';
                         }
                         html += '    </div>';
-                        html += '    <div class="col-md-3">';
+                        html += '    <div class="col-lg-3 col-6">';
                         html += '        <div class="row">';
                         html += '            <label class="font-small gray-text">Used Credit Limit</label>';
                         html += '        </div>';

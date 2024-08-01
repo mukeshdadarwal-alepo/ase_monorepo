@@ -31,10 +31,12 @@
             <alepo-core:div class="row">
                <label><alepo-core:message key="MAXDEBT"/></label>
             </alepo-core:div>
-            <alepo-core:div class="row">
-               <alepo-core:input name="maxDebt" id="maxDebt" class="digits" value="<%=subscriber.getMaxDebt()%>" dependson="maxDebt"/>
-               <label class="pt-2">${currencySymbol}</label>
-            </alepo-core:div>
+        	<alepo-core:div class="row input-group">
+				<alepo-core:div class="input-group-prepend">
+					<label class="input-group-text input-group-left">${currencySymbol}</label>
+				</alepo-core:div>
+				<alepo-core:input name="maxDebt" id="maxDebt" class="mx-0 prepend-left digits" value="<%=subscriber.getMaxDebt()%>" dependson="maxDebt"/>
+			</alepo-core:div>    
          </alepo-core:div>
          <alepo-core:div class="col-md-6 pb-2" dependson="operationcomment">
             <alepo-core:div class="row">

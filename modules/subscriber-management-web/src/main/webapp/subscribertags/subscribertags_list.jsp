@@ -48,7 +48,7 @@ function addSubscriberTags(){
 	hiddenColumnsIndex="0,1,4" 
 	addVisible="true" 
 	addUpdateWithPopup="true"
-	popupWidthHeight = "450,350">
+	popupWidthHeight = "450,345">
 	
 	<fnrender columnIndex="4"> 
         return '<a href="javascript:;;"  onclick=deleteSubscriberTag("'+row['configKey']+'","delete") ><liferay-ui:message key="DELETE" /></a>';

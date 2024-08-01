@@ -162,7 +162,7 @@ $(document).ready(function() {
 			'processing': true,
 	        'serverSide': true,
 	        'colReorder': true,
-	        'pagingType': 'full_numbers',
+	        'pagingType': 'numbers',
 	        'dom': '<"alptabletop">r<"alptablewrapper"t>ip<"alptablebottom">',
 	        'autoWidth': false,
 	        'sTaglibTable': 'true',
@@ -512,7 +512,7 @@ $(document).ready(function() {
 			}
 			userIndex = selectedUsers.substring(1,selectedUsers.length);
 			var url = '<%= whatsappUrl %>' + '&' + 'userIndexes=' + userIndex + '&' + 'isFromCustomerList=true';		    
-			modalPopup('Send WhatsApp', url,'450','300');
+			modalPopup('Send WhatsApp', url,'450','310');
 		    
 	}
 	
