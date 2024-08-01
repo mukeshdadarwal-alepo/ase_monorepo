@@ -19,17 +19,38 @@ import com.alepo.se.workflow.helper.PipelineImportHelper;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.alepo.se.workflow.handler.listener.ActivationListener;
 
 import org.osgi.service.component.annotations.Component;
 
-@Component(immediate = true, property = { "key=application.startup.events",
-		"service.ranking:Integer=1000" }, service = LifecycleAction.class)
-public class PipelineWorkflowImportAction implements LifecycleAction {
+@Component(immediate = true, property = { "key=application.startup.events", "service.ranking:Integer=1000" },
+         service = {LifecycleAction.class, ActivationListener.class})
+public class PipelineWorkflowImportAction implements LifecycleAction, ActivationListener {
+
+	private static Log _logger = LogFactoryUtil.getLog(PipelineWorkflowImportAction.class);
+	private boolean delegateHandlerActivated = false;
 
 	@Override
 	public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException {
-		PipelineImportHelper helper = new PipelineImportHelper();
-		helper.importPipeline();
+		_logger.debug("PipelineWorkflowImportAction called");	
 	}
+
+	 @Override
+    public void onActivation() {
+        _logger.info("DelegateHandler has been activated. Proceeding with pipeline import.");
+        delegateHandlerActivated = true;
+        importPipeline();
+    }
+
+    private void importPipeline() {
+        if (delegateHandlerActivated) {
+            PipelineImportHelper helper = new PipelineImportHelper();
+            helper.importPipeline();
+        } else {
+            _logger.warn("Attempted to import pipeline before DelegateHandler activation.");
+        }
+    }
 
 }
