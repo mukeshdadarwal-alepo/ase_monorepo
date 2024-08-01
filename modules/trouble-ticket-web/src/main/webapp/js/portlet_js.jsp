@@ -513,7 +513,7 @@
 		var attachmentUrl = "<%=attachmentURL%>";
 		attachmentUrl = attachmentUrl.replace("recIdVal", troubleTicketIndex);
 		var localizedLang = '<liferay-ui:message key="UPLOAD_ATTACHMENT" />';
-		modalPopup(localizedLang, attachmentUrl.toString(), '430', '340');
+		modalPopup(localizedLang, attachmentUrl.toString(), '430', '310');
 	}
 	function getLockStatus(lockDetailsURL){
 		$.ajax({

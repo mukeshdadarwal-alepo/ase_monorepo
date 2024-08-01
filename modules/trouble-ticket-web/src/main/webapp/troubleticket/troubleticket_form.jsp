@@ -448,17 +448,17 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
             	</div>
             	<div class="col-md-6"></div>
             	<div class="col-md-6 mb-2 pt-2">
-               		<div class="row">
+               		<div class="row px-1">
                			<input type=checkbox id="makeIndividualTicket" value =1 />
                			<label><alepo-core:message key="INDIVIDUAL_TICKET" /></label>
                		</div>
             	</div>
-            	<div class="col-md-12">
-               		<div class="row">
-               			<hr class="line-seperator"><a class="seperator"  href="javascript: return false;"  ><label><liferay-ui:message key="ISSUE_SUMMARY" /></label></a>
-               		</div>
+            	<div class="col-md-12 pb-2 pt-1">
+            		<div class="service-divider">
+					  <span><alepo-core:message key="ISSUE_SUMMARY"/></span>
+					</div>
             	</div>
-            	<div <%=getDisplay("synopsis")%> class="col-md-12 pb-2">
+            	<div <%=getDisplay("synopsis")%> class="col-md-6 pb-2">
                		<div class="row">
                			<label><liferay-ui:message key="SYNOPSIS" /><%=getRequiredFont("synopsis")%></label>
                		</div>
@@ -466,7 +466,7 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
                			<input name="<portlet:namespace/>synopsis" type="text" maxchars="255" value="" class="<%=getRequiredClass("synopsis")%>" <%=getDisabled("synopsis")%>/>
                		</div>
             	</div>
-            	<div <%=getDisplay("problemDescription")%> class="col-md-12 mb-3">
+            	<div <%=getDisplay("problemDescription")%> class="col-md-6 mb-3">
                		<div class="row">
                			<label><liferay-ui:message key="PROBLEM_DESCRIPTION" /><%=getRequiredFont("problemDescription")%></label>
                		</div>
@@ -474,10 +474,10 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
                			<textarea name="<portlet:namespace/>problemDescription" maxchars="3500" class="<%=getRequiredClass("problemDescription")%>" <%=getDisabled("problemDescription")%>></textarea>
                		</div>
             	</div>
-            	<div class="col-md-12">
-               		<div class="row">
-               			<hr class="line-seperator"><a class="seperator"  href="javascript: return false;"  ><label><liferay-ui:message key="TICKET_ACTION" /></label></a>
-               		</div>
+            	<div class="col-md-12 pb-2 pt-1">
+            		<div class="service-divider">
+					  <span><alepo-core:message key="TICKET_ACTION"/></span>
+					</div>
             	</div>
             	<div <%=getDisplay("ttCategoryIndex")%> class="col-md-6 pb-2">
                		<div class="row">
@@ -611,11 +611,10 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
                		</div>
             	</div>
          </div>
-         <div class="col-md-12">
-         	<div class="row">
-            	<hr class="line-seperator subcategoryaddtionals"><a class="seperator subcategoryaddtionals" id="subcategoryaddtionals" href="javascript: return false;"  ><label><liferay-ui:message key="SUB_CATEGORY_ADDITIONAL_DETAILS"/></label></a>
-                <input type="hidden" name="<portlet:namespace/>additionalDetails" value=""  />
-            </div>
+         <div class="col-md-12 pb-2 pt-1">
+         	<div class="service-divider subcategoryaddtionals" id="subcategoryaddtionals">
+				<span><alepo-core:message key="SUB_CATEGORY_ADDITIONAL_DETAILS"/></span>
+			</div>
          </div>
          <table class="taglib-search-iterator subcateoryfields">
 		    <tr>
@@ -627,10 +626,10 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
 		    	<td>
 		    </tr>
 		</table>
-         <div class="col-md-12">
-         	<div class="row">
-            	<hr class="line-seperator"><a class="seperator"  href="javascript: return false;"  ><label><liferay-ui:message key="ADDITIONAL_DETAILS" /></label></a>
-            </div>
+         <div class="col-md-12 pb-2 pt-1">
+         	<div class="service-divider">
+			  <span><alepo-core:message key="ADDITIONAL_DETAILS"/></span>
+			</div>
          </div>
          <div class="col-md-12">
          		<customfields:customfields entity="TroubleTickets" recordId="0" />
