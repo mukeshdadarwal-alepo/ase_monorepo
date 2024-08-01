@@ -1,0 +1,9 @@
+git pull origin $(git rev-parse --abbrev-ref HEAD)
+git fetch --tags
+git tag -d "v12.3.0" 2>/dev/null || true && git push origin :refs/tags/"v12.3.0" 2>/dev/null || true
+git reset --hard
+git pull origin $(git rev-parse --abbrev-ref HEAD)
+git tag -a v12.3.0 -m "Tag for CRM 12.3.0 Release"
+git push origin --tags
+git fetch --tags
+git show v12.3.0
