@@ -29,7 +29,6 @@ jQuery(document).ready(function()
 	function createTableName()
 	{
 		var newFile = $('.newFile').val();
-		console.log("dahhjf",newFile);
 		var existingFile = $('.existingFile').val();
 		if(newFile == '' && existingFile == '')
 		{
