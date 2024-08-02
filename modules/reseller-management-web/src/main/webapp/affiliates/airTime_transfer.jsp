@@ -69,7 +69,7 @@
 
 	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/inventory-repository");
 	String pName = "inventoryrepository_WAR_inventorymanagement";
-	PortletURL affListURL = PortletURLFactoryUtil.create(request,pName, layout1.getPlid(), PortletRequest.RENDER_PHASE);
+	PortletURL affListURL = PortletURLFactoryUtil.create(httpRequest,pName, layout1.getPlid(), PortletRequest.RENDER_PHASE);
 	affListURL.setParameter("mvcPath", "/inventoryrepository/transferTo_popup.jsp");
 	affListURL.setParameter("CMD", "transferToList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
