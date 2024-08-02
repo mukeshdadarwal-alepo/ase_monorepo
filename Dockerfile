@@ -1,4 +1,4 @@
-#Use multi-stage build
+# Use multi-stage build
 FROM adoptopenjdk/openjdk11:jdk-11.0.18_10-alpine 
 
 # Define build argument and set it as an environment variable
