@@ -1448,7 +1448,24 @@ function datepickerDestroyandRecreate(){
 	 $('input.datepicker').datepicker('destroy').datepicker();
     $('#ui-datepicker-div').remove();
 }
+document.addEventListener('DOMContentLoaded', function() {
+  const fileInputs = document.getElementsByClassName('dataInputTable');
+  const fileNameDisplays = $('#fileName');
 
+  // Convert HTMLCollection to Array for easier manipulation
+  Array.from(fileInputs).forEach((fileInput, index) => {
+    fileInput.addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      const fileNameDisplay = fileNameDisplays[index];
+
+      if (file) {
+        fileNameDisplay.textContent = file.name;
+      } else {
+        fileNameDisplay.textContent = 'No file chosen';
+      }
+    });
+  });
+});
 function checkUserLoggedStatus(){
 	Liferay.Service(
 			  '/user/get-current-user',
