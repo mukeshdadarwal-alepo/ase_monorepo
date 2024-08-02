@@ -218,8 +218,8 @@
                                     <label><alepo-core:message key="USERDOCUMENTS_FILE" dependson="affiliateDataFile"/></label>
                                 </alepo-core:div>
                                 <alepo-core:div class="row">
-                                    <input type="file"  style="display:none;" name="_<%= pName %>_dataFile"  id="uploadDocument" class="documentFile inputDataFile required"/>
-                                    <button type ="button" class="btn btn-primary documentFile required" onclick="document.getElementById('uploadDocument').click();" name="_<%= pName %>_dataFile"><i class="fa-solid fa-file btn-icon"></i><alepo-core:message key="CHOOSE_FILE"/></button>
+                                    <input type="file"  style="display:none;" name="_<%= pName %>_dataFile"  id="uploadDocument" class="documentFile dataInputFile required"/>
+                                    <button type ="button" class="btn btn-primary chooseButton documentFile required" onclick="document.getElementById('uploadDocument').click();" name="_<%= pName %>_dataFile"><i class="fa-solid fa-file btn-icon"></i><alepo-core:message key="CHOOSE_FILE"/></button>
               						<span class="file-name pt-2" id="fileName"><alepo-core:message key="NO_FILE_CHOSEN"/></span>
                                 </alepo-core:div>
                                 <alepo-core:div class="row">
