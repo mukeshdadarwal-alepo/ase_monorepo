@@ -1449,7 +1449,7 @@ function datepickerDestroyandRecreate(){
     $('#ui-datepicker-div').remove();
 }
 document.addEventListener('DOMContentLoaded', function() {
-  const fileInputs = document.getElementsByClassName('dataInputTable');
+  const fileInputs = document.getElementsByClassName('dataInputFile');
   const fileNameDisplays = $('#fileName');
 
   // Convert HTMLCollection to Array for easier manipulation
