@@ -1,4 +1,5 @@
 <%@ include file="../init.jsp"%>
+<%@page import="com.liferay.portal.kernel.model.Layout"%>
 
 <%
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
@@ -65,10 +66,10 @@
 	
 	Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "Message.properties");
 	String currencySymbol = constantsMap.get("currencySymbol");
-	 
+
+	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/inventory-repository");
 	String pName = "inventoryrepository_WAR_inventorymanagement";
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "inventoryrepository_WAR_inventorymanagement");
-	PortletURL affListURL = PortletURLFactoryUtil.create(httpRequest ,pName, plidVal ,PortletRequest.RENDER_PHASE);
+	PortletURL affListURL = PortletURLFactoryUtil.create(request,pName, layout1.getPlid(), PortletRequest.RENDER_PHASE);
 	affListURL.setParameter("mvcPath", "/inventoryrepository/transferTo_popup.jsp");
 	affListURL.setParameter("CMD", "transferToList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
@@ -106,7 +107,7 @@
                         <label><alepo-core:message key="TRANSFER_TO"></alepo-core:message></label>
                     </alepo-core:div>
                     <alepo-core:div class="row" >
-						<alepo-core:buttonsearch class="mr-3 required" id="affiliateIndex" buttonId="affiliate-assign-search" buttonClass="" iconClass="" name="transferTo" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="700" popupheight="800" popupId="affiliateListPopup" />
+						<alepo-core:buttonsearch class="required" id="affiliateIndex" buttonId="affiliate-assign-search" buttonClass="" iconClass="" name="transferTo" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="700" popupheight="800" popupId="affiliateListPopup" />
                     </alepo-core:div>
                 </alepo-core:div>
                 <alepo-core:div class="col-md-6 pb-2" dependson="tranferInventoryItem">
