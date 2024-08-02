@@ -10,7 +10,7 @@ WORKDIR ${LIFERAY_HOME}
 # Create necessary directories and user
 RUN addgroup -g 1000 alepo && \
     adduser -u 1000 -G alepo -h /home/alepo -s /sbin/nologin -D alepo && \
-    chown -R alepo:alepo ${LIFERAY_HOME}/
+    chown -R alepo:alepo /home/alepo
 
 # Copy only necessary files
 COPY --chown=alepo:alepo build/dist/. ${LIFERAY_HOME}/
