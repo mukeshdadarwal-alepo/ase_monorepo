@@ -116,8 +116,8 @@ jQuery(document).ready(function()
 					<label><alepo-core:message key="DATA_FILE" /> (Only *.txt file)</label>		
 				</alepo-core:div>
 				<alepo-core:div class="col-md-6">
-					<input style="display:none;" type="file" id="dataFile" name="<portlet:namespace/>existingDataFile" size="50" class="newFile importNewTable dataInputTable">
-                       <button type="button" class="btn btn-primary" onclick="chkFile2()" name="<portlet:namespace/>existingDataFile">
+					<input style="display:none;" type="file" id="dataFile" name="<portlet:namespace/>existingDataFile" size="50" class="newFile importNewTable dataInputFile">
+                       <button type="button" class="btn btn-primary chooseButton" onclick="chkFile2()" name="<portlet:namespace/>existingDataFile">
                        <i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" />
                        </button>
                        <span class="file-name" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
@@ -152,7 +152,7 @@ jQuery(document).ready(function()
 					<label><alepo-core:message key="DATA_FILE"/> (Only *.txt file)</label>
 				</alepo-core:div>
 				<alepo-core:div class="col-md-6">
-					<input style="display:none;" type="file" id="dataFile1" name="<portlet:namespace/>existingDataFile" size="50" class="existingFile importExistingTable dataInputTable">
+					<input style="display:none;" type="file" id="dataFile1" name="<portlet:namespace/>existingDataFile" size="50" class="existingFile importExistingTable dataInputFile">
                        <button type="button" class="btn btn-primary chooseButton" onclick="chkFile1()" name="<portlet:namespace/>existingDataFile">
                        <i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" />
                        </button>
