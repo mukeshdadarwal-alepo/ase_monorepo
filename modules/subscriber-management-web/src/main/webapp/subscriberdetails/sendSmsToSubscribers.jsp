@@ -207,8 +207,12 @@ function populateSearch(){
 			<alepo-core:div class="col-md-12 pb-2 filefield" >
 				<alepo-core:div class="row px-4"><label><liferay-ui:message key="UPLOAD" /> <font color="red">*</font></label>
 				</alepo-core:div>
-				<alepo-core:div class="row px-4"><input id="fileupload" type="file"
-					name="smsfile" size="65" maxlength="75" />
+				<alepo-core:div class="row px-4">
+				<input id="fileupload" style="display:none;" type="file" name="smsfile" class="dataInputFile" size="65" maxlength="75" />
+                 <button type="button" class="btn btn-primary chooseButton required" onclick="document.getElementById('fileupload').click();" name="smsfile">
+                 <i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" />
+                 </button>
+                <span class="file-name pt-1" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
 				</alepo-core:div>
 			</alepo-core:div>
 			
