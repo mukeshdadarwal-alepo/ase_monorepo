@@ -73,9 +73,9 @@ function htmlDecode(input){
 	<div class="row px-4 taglib-search-iterator">
 		<div class="col-sm-6 pb-2" >
 				<label><liferay-ui:message key="DATA_FILE"/><font color="red">*</font></label>
-		</div>
-		<div class="col-sm-6 pb-2" >
-				<input type="file" name="<portlet:namespace/>dataFile" class="required">
+				<input type="file" name="<portlet:namespace/>dataFile" id="importUser" style="display:none;" class="dataInputFile required">
+				<button type ="button" class="btn btn-primary chooseButton required" onclick="$('#importUser').click();" name="<portlet:namespace/>dataFile"><i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" /></button>
+                <span class="file-name" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
 		</div>
 	</div>
 	<br>
