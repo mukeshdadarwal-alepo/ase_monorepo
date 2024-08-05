@@ -306,12 +306,10 @@
 					<label><liferay-ui:message key="UPLOAD" />
 						<font color="red">*</font></label> <br />
 						<input class=" dataInputFile fileupload" style="display:none;" type="file" id="fileUpload" name="file" size="65" maxlength="75" /></alepo-core:div>
-						</div>
 						<button type="button" class="btn btn-primary chooseButton" onclick="$('#fileUpload').click();" name="file">
                         <i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" />
                         </button>
                         <span class="file-name pt-1" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
-                        </div>
 			</alepo-core:div>
 			<%
 			    if (!isIndividualEmail) {
