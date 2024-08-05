@@ -304,9 +304,14 @@
 			<alepo-core:div class="col-md-12 pb-2 filefield">
 				<alepo-core:div class="row px-4">
 					<label><liferay-ui:message key="UPLOAD" />
-						<font color="red">*</font></label> <br /> <input class="fileupload"
-					type="file" name="file"
-					size="65" maxlength="75" /></alepo-core:div>
+						<font color="red">*</font></label> <br />
+						<input class=" dataInputFile fileupload" style="display:none;" type="file" id="fileUpload" name="file" size="65" maxlength="75" /></alepo-core:div>
+						</div>
+						<button type="button" class="btn btn-primary chooseButton" onclick="$('#fileUpload').click();" name="file">
+                        <i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" />
+                        </button>
+                        <span class="file-name pt-1" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
+                        </div>
 			</alepo-core:div>
 			<%
 			    if (!isIndividualEmail) {
