@@ -247,28 +247,4 @@ gzip -v "$PATCH_FILE_NAME"
 echo "Patch created successfully: ${PATCH_FILE_NAME}.gz"
 echo "Patch size: $(du -h "${PATCH_FILE_NAME}.gz" | cut -f1)"
 
-# Check for LAR file changes and copy if necessary
-echo "Checking for LAR file changes..."
-LAR_CHANGES=$(grep -E "\.lar$" $PATCH_PATH/metadata/crm-artifacts.txt)
-
-if [ -n "$LAR_CHANGES" ]; then
-    echo "LAR file changes detected. Copying LAR files to patch folder..."
-    while IFS= read -r lar_file; do
-        lar_filename=$(basename "$lar_file")
-        source_path="$MODULES/crm-artifacts/tomcat/conf/ase/menu/$lar_filename"
-        destination_path="$WORKSPACE/build/patch/$lar_filename"
-        
-        if [ -f "$source_path" ]; then
-            cp "$source_path" "$destination_path"
-            echo "Copied $lar_filename to $destination_path"
-        else
-            echo "Warning: $lar_filename not found in source directory"
-        fi
-    done <<< "$LAR_CHANGES"
-    
-    echo "LAR files copied successfully."
-else
-    echo "No LAR file changes detected."
-fi
-
 echo "Patch creation process completed."
