@@ -85,9 +85,15 @@ function viewStatusInfo(entityData){
                 <alepo-core:div class="row px-4 taglib-search-iterator">
                     <alepo-core:div class="col-md-6 pb-2 pt-4">
                         <alepo-core:div class="row pb-2">
-                            <label><alepo-core:message key="INVENTORY_BULK_TRANSFER_FILE"/><font color="red">*</font></label>&nbsp;&nbsp;
-                            <input type="file"   accept="text/plain" id="myFile"  name="_<%=pName%>_dataFile" class="documentFile required"/>
-                            <a href="#" id="viewTemplate" onclick="return showTemplate();" >View Template</a>
+                            <label class="pt-1"><alepo-core:message key="INVENTORY_BULK_TRANSFER_FILE"/><font color="red">*</font></label>
+                            <input type="file" style="display:none;"  accept="text/plain" id="myFile"  name="_<%=pName%>_dataFile" class="documentFile required"/>
+                            <button type="button" class="btn btn-primary chooseButton" onclick="$('#myFile').click();" name="_<%=pName%>_dataFile">
+                            <i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" />
+                            </button>
+                            <span class="file-name pt-1" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
+                            <div class=" col-md-3 ml-10">
+                             <a href="#" id="viewTemplate" onclick="return showTemplate();" ><liferay-ui:message key="VIEW_TEMPLATE" /></a>
+                            </div>
                         </alepo-core:div>
                     </alepo-core:div>
 
