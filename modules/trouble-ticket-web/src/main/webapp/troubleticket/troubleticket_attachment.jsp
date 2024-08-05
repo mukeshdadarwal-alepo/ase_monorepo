@@ -26,18 +26,6 @@
  function onSuccessExecute(){
 	 parent.oTableAttachments.draw(true);
  }
-
- document.addEventListener('DOMContentLoaded', function() {
-	  document.getElementById('fileInput').addEventListener('change', function(event) {
-	    const file = event.target.files[0];
-	    const fileNameDisplay = document.getElementById('fileName');
-	    if (file) {
-	      fileNameDisplay.textContent = file.name;
-	    } else {
-	      fileNameDisplay.textContent = 'No file chosen';
-	    }
-	  });
-	});
 </script>
 
 <div class="container-fluid">
@@ -46,11 +34,11 @@
          <div class="col-md-6 pb-2" >
            <div class="row">
 			  <label class="mr-2 pt-1" for="fileInput"><liferay-ui:message key="TICKET_ATTACHMENT"/><font color="red">*</font></label>       
-			  <input style="display:none;" type="file" id="fileInput" name="<portlet:namespace/>dataFile" class="required" accept="text/plain">
-			  <button type="button" class="btn btn-primary required" onclick="document.getElementById('fileInput').click();" name="<portlet:namespace/>dataFile">
-			    <i class="fa-solid fa-file"></i> Choose File
+			  <input style="display:none;" type="file" id="fileInput" name="<portlet:namespace/>dataFile" class="dataInputFile required" accept="text/plain">
+			  <button type="button" class="btn btn-primary chooseButton required" onclick="document.getElementById('fileInput').click();" name="<portlet:namespace/>dataFile">
+			    <i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" />
 			  </button>
-			  <span class="file-name pt-1" id="fileName">No file chosen</span>
+			  <span class="file-name pt-1" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
 			</div>
          </div>
          <div class="col-md-6 pb-2" >
