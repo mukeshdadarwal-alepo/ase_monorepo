@@ -86,7 +86,7 @@ function viewStatusInfo(entityData){
                     <alepo-core:div class="col-md-6 pb-2 pt-4">
                         <alepo-core:div class="row pb-2">
                             <label class="pt-1"><alepo-core:message key="INVENTORY_BULK_TRANSFER_FILE"/><font color="red">*</font></label>
-                            <input type="file" style="display:none;"  accept="text/plain" id="myFile"  name="_<%=pName%>_dataFile" class="documentFile required"/>
+                            <input type="file" style="display:none;"  accept="text/plain" id="myFile"  name="_<%=pName%>_dataFile" class="documentFile  dataInputFile required"/>
                             <button type="button" class="btn btn-primary chooseButton" onclick="$('#myFile').click();" name="_<%=pName%>_dataFile">
                             <i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" />
                             </button>
