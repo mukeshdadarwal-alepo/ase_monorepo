@@ -56,7 +56,10 @@ licenceUrl.setParameter("nodeType", request.getParameter("nodeType"));
 	<table class="form-table-nostyle" width="66%" >
 		<tr>
 			<td ><label><liferay-ui:message key="NODETYPES_IMPORT_LICENSE" /></label> <font color="red">*</font></td>
-			<td><input type="file" name="<portlet:namespace/>dataFile" value="Upload" class="required"  size="35" />
+			<td>
+			<input type="file" name="<portlet:namespace/>dataFile" value="Upload" class=" dataInputFile required" style="display:none;" id="uploadFile"  size="35" />
+		     <button type ="button" class="btn btn-primary chooseButton required" onclick="$('#uploadFile').click();" name="<portlet:namespace/>dataFile"><i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" /></button>
+             <span class="file-name pt-1" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
 			</td>
 		</tr>
 	</table>

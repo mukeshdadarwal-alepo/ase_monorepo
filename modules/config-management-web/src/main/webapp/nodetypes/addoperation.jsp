@@ -97,7 +97,9 @@
 		<div class="col-sm-12 pb-2" >
 			<div class="row">
 				<label><liferay-ui:message key="NODETYPES_UPLOAD_FILE" /> <% if(record.getRecId()==0) {%><font color="red">*</font><%} %></label>
-				<input type="file" name="<portlet:namespace/>dataFile" value="Upload" class="<% if(record.getRecId()==0) {%>required<%} %>"  size="35" value="<%=record.getFilePath()%>"/>
+				<input type="file" name="<portlet:namespace/>dataFile" value="Upload" class="<% if(record.getRecId()==0) {%>required<%} %> dataInputFile" id="addoperations" style="display:none;"  size="35" value="<%=record.getFilePath()%>"/>
+				<button type ="button" class="btn btn-primary chooseButton required" onclick="$('#addoperations').click();" name="<portlet:namespace/>dataFile"><i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" /></button>
+                <span class="file-name pt-1" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
 			<% if(record.getRecId()!=0) {%><br /> <label><liferay-ui:message key="NODETYPES_UPLOAD" /></label><font color="green"><%=record.getFilePath() %></font> <%} %>	
 			</div>
 		</div>
