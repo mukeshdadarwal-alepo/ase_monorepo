@@ -64,7 +64,6 @@ function onSuccessExecute(data){
 </script>
 
 <div class="uploadContentsDiv">
-	<div class="container-fluid">
    		<form id="alepo-usersimport-form" class="crudform card" enctype="multipart/form-data" action="<%=importTargetURL %>" method="POST" onLoad="onLoad()">
       		<alepo-core:div class="row px-4 pt-2">
          		<alepo-core:div class="col-md-6 pb-2" >
@@ -72,8 +71,8 @@ function onSuccessExecute(data){
                			<label><alepo-core:message key="TEST_TARGET" /><font color="red">*</font> </label>
             		</alepo-core:div>
             		<alepo-core:div class="row">
-               			<input type="text" list="testTargetNameList" id="testTargetName" name="testTargetName" 
-               			onchange="showImportOptions()" class="required"></input> <datalist id="testTargetNameList"></datalist> 
+               			<input type="text" list="testTargetNameList" id="testTargetName" name="testTargetName"
+               			onchange="showImportOptions()" class="required"></input> <datalist id="testTargetNameList"></datalist>
             		</alepo-core:div>
          		</alepo-core:div>
          		<alepo-core:div class="col-md-6 pb-2" >
@@ -82,7 +81,10 @@ function onSuccessExecute(data){
            			 		<label> <liferay-ui:message key="DATA_FILE" /> <font color="red">*</font> <br> (Only *.txt file)</label>
            			 	</div>
               		 	<div class="col-9 pt-2">
-              		 		<input type="file" name="dataFile" class="required" accept="text/plain">
+              		 		<input type="file" name="dataFile" class="dataInputFile required" style="display:none;" id="fileInput" accept="text/plain">
+              		 		<button type ="button" class="btn btn-primary chooseButton required" onclick="$('#fileInput').click();" name="dataFile"><i class="fa-solid fa-file btn-icon"></i>
+              		 		<liferay-ui:message key="CHOOSE_FILE" /></button>
+                            <span class="file-name" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
               		 	</div>
             		</alepo-core:div>
          		</alepo-core:div>
@@ -122,5 +124,4 @@ function onSuccessExecute(data){
 				<alepo-core:button id="cancel-button" languageKey="Cancel" iconClass="fa-solid fa-xmark btn-outline-icon"  dependson="cancel" onclick="Liferay.Popup.close(this);" />
       		</div>
    		</form>
-	</div>
 </div>
