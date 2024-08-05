@@ -585,7 +585,7 @@
 							<br>
                                <a href="javascript: void(0);"
                                   id="revokeChangePlanEOP"
-                                  onClick="modalPopup('<liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />', '<%=revokechangePlanEOP_URL%>', 430, 350);">
+                                  onClick="modalPopup('<liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />', '<%=revokechangePlanEOP_URL%>', 430, 290);">
                                  <liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />
                                </a>
                             </div>
