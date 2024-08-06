@@ -54,7 +54,7 @@ public class AjaxHelper
     private static final Log LOGGER = LogFactoryUtil.getLog(AjaxHelper.class);
     /** The _config date format. This variable is used for db date date conversion */
     public static String DATABASE_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
-    public static String ORACLE_TO_JAVA_DATE_FORMAT = "dd-MMM-yyyy HH:mm:ss";
+    public static String ORACLE_DATE_FORMAT = "dd-MMM-yyyy HH:mm:ss";
     /** The service package. */
     public static final String SERVICE_PACKAGE = "com.alepo.se.administrator.service.";
     //
@@ -65,6 +65,7 @@ public class AjaxHelper
     private static final String ORACLE_DATE_FORMAT_TO_CONVERT_DATE_TO_STR = "dd-Mon-yyyy HH24:MI:SS";
     // TODO: this needs to be fixed by checking the commits in 11.3.6.10
     private static final DateFormat SQL_DABABASE_DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    public static String ORACLE_TO_JAVA_DATE_FORMAT = GetterUtil.getString(miscMap.get("oracle.date.format"), ORACLE_DATE_FORMAT);
 
 
     /**
