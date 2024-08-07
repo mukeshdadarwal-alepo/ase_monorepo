@@ -161,6 +161,10 @@ public class RefillFacade
             refillBank.setServiceIdentifierValue(subscriptionIdentifier.getIdentifierValue());
             Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriptionIdentifier.getSubscriberIndex());
             SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriptionIdentifier.getSubscriberIndex());
+            ctx.put("subscriberId", subscriber.getSubscriberId());
+            ctx.put("subscriberIndex", subscriber.getSubscriberIndex());
+            ctx.put("serviceIdentifierKey", subscriptionIdentifier.getIdentifierKey());
+            ctx.put("serviceIdentifierValue", subscriptionIdentifier.getIdentifierValue());
             ctx.put(Subscriber.class.getName(), subscriber);
             ctx.put(SubscriberDetail.class.getName(), subscriberDetail);
             return;
