@@ -64,4 +64,6 @@ public interface ProductCatalogErrorKeys extends BasicErrorCodes
     public static final String KEY_CANNOT_DELETE_ROLLOVERPOLICY = "CANNOT_DELETE_ROLLOVERPOLICY";
     public static final String KEY_DUPLICATE_ROLLOVER_POLICY_NAME = "DUPLICATE_ROLLOVER_POLICY_NAME";
     public static final String KEY_FAILED_TO_ASSOCIATE_DISCOUNT_POLICY = "FAILED_TO_ASSOCIATE_DISCOUNT_POLICY";
+    public static final String KEY_BILLING_POLICY_NOT_NULL = "BILLING_POLICY_NOT_NULL";
+    public static final String KEY_FAILED_TO_GET_BILLING_POLICY = "FAILED_TO_GET_BILLING_POLICY";
 }
