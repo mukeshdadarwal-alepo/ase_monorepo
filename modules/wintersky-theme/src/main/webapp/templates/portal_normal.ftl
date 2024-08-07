@@ -37,40 +37,55 @@
 	alepoColor950 = '${alepoColor950}';
 	alepoColorWhite='#ffffff';
 	alepoColorBlack='#1b1e21';
+	var logoLightPath = '${logo_light_path}';
+    var logoDarkPath = '${logo_dark_path}';
+    var defaultLightLogo = '${themeDisplay.getPathThemeImages()}/logo/logo-light.png';
+    var defaultDarkLogo = '${themeDisplay.getPathThemeImages()}/logo/logo-dark.png';
+    var initialIsDark = ${is_dark_theme?string};
+
 	<#if globalDateFormat??>
 		globalDateFormat = '${globalDateFormat}';
 		globalTimeFormat = '${globalTimeFormat}';
 		globalServerDateTime = '${globalServerDateTime}';
 		calendarDateFormat = '${calendarDateFormat}';
 	</#if>
-	$(document).ready(function(){
-	  	$('[data-toggle="popover"]').popover();
-		var isDarkTheme = localStorage.getItem('darkTheme');
-		var useElement = $("#toggle-color").find("use");
-		if (isDarkTheme === 'true') {
-			useElement.attr("href", "/o/wintersky-theme/images/clay/icons.svg#sun");
-			applyColor('moon'); // Apply dark theme
-		}else{
-			useElement.attr("href", "/o/wintersky-theme/images/clay/icons.svg#moon");
-			applyColor('sun');
+		function loadLogo(isDark) {
+		var logoPath = isDark ? logoDarkPath : logoLightPath;
+				var fallbackPath = isDark ? defaultDarkLogo : defaultLightLogo;
+
+				var img = new Image();
+				img.onload = function() {
+		$('#adminLogo').attr('src', logoPath);
+		};
+				img.onerror = function() {
+		$('#adminLogo').attr('src', fallbackPath);
+		};
+				img.src = logoPath;
+			}
+
+			function updateTheme(isDark) {
+		if (isDark) {
+		$("#toggle-color use").attr("href", "/o/wintersky-theme/images/clay/icons.svg#sun");
+		applyColor('moon');
+		} else {
+		$("#toggle-color use").attr("href", "/o/wintersky-theme/images/clay/icons.svg#moon");
+		applyColor('sun');
 		}
+				loadLogo(isDark);
+				document.cookie = "darkTheme=" + isDark + ";path=/;";
+			}
+
+	$(document).ready(function(){
+		$('[data-toggle="popover"]').popover();
+		var isDarkTheme = initialIsDark;
+
+		updateTheme(isDarkTheme);
 
 		$("#toggle-color").click(function() {
-			var useElement = this.querySelector("use");
-			if (useElement.getAttribute("href") === "/o/wintersky-theme/images/clay/icons.svg#sun") {
-				$('#adminLogo').attr('src', '/o/wintersky-theme/images/logo/logo-light.png');
-				useElement.setAttribute("href", "/o/wintersky-theme/images/clay/icons.svg#moon"); // Change #moon to the appropriate icon name
-				localStorage.setItem('darkTheme', 'false');
-				applyColor('sun');
-			} else {
-				$('#adminLogo').attr('src', '/o/wintersky-theme/images/logo/logo-dark.png');
-				useElement.setAttribute("href", "/o/wintersky-theme/images/clay/icons.svg#sun");
-				localStorage.setItem('darkTheme', 'true');
-				applyColor('moon');	
-			}
+		isDarkTheme = !isDarkTheme;
+		updateTheme(isDarkTheme);
 		});
-
-	});
+    });
 </script>
 
 <div class="d-flex flex-column min-vh-100">
@@ -85,7 +100,7 @@
 					<div class="container-fluid user-personal-bar nav_ht">
 						<div class="align-items-center autofit-row">
 							<a class="${logo_css_class} align-items-center d-md-inline-flex d-sm-none d-none logo-md" href="${themeDisplay.getPortalURL()}/group/admin" title="<@liferay.language_format arguments="" key="go-to-x" />">
-								<img id="adminLogo" alt="${logo_description}" class="mr-2" height="40" src="/o/wintersky-theme/images/logo/logo-light.png" />
+								<img id="adminLogo" alt="${logo_description}" class="mr-2" height="40" src="${initial_logo_path}" />
 
 								<#if show_site_name>
 									<h2 class="font-weight-bold h2 mb-0 text-dark" role="heading" aria-level="1">${site_name}</h2>
