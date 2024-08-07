@@ -69,13 +69,12 @@ public class CloneServiceDefination extends RequestProcessorAbstract
     {
         DelegateResponse response = getNewResponseObject();
         response.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_SUCCESS);
-        Services services = (Services) ctx.getValue("entity");
-        Long oldServiceIndex = Long.parseLong((String) ctx.getValue("serviceIndex"));
+        long serviceIndexForClone = Long.parseLong(ctx.getStringValue("serviceIndexForClone"));
+        Services services = (Services) ctx.getValue("ENTITY");
         try
         {
-            String oldServiceTags = TagsAndTokensLocalServiceUtil.getTag(oldServiceIndex, Services.class);
-            TagsAndTokensLocalServiceUtil.addTagsAndTokens(services.getServiceIndex(), Services.class, oldServiceTags);
-            List<ServiceParameters> oldServiceParameters = ServiceParametersLocalServiceUtil.getServiceParamters(oldServiceIndex.intValue());
+            TagsAndTokensLocalServiceUtil.addTagsAndTokens(services.getServiceIndex(), Services.class,ctx.getValue("serviceTag").toString());
+            List<ServiceParameters> oldServiceParameters = ServiceParametersLocalServiceUtil.getServiceParamters((int) serviceIndexForClone);
             if (!oldServiceParameters.isEmpty())
             {
                 ServiceParametersLocalServiceUtil.clonedServiceParameters(oldServiceParameters, services.getServiceIndex(), null);
