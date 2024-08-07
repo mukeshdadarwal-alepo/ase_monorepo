@@ -6,6 +6,9 @@ import com.alepo.se.rest.api.service.RestService;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.Consumes;
 import javax.ws.rs.HeaderParam;
@@ -14,14 +17,12 @@ import javax.ws.rs.Path;
 import javax.ws.rs.Produces;
 import javax.ws.rs.core.Context;
 import javax.ws.rs.core.MediaType;
-import javax.ws.rs.core.MultivaluedMap;
 import javax.ws.rs.core.Response;
-import javax.ws.rs.core.UriInfo;
 
 
 @Path("/subscription")
-@Produces({"application/xml", "application/json"})
-@Consumes({"multipart/form-data", "application/xml", "application/json", "application/x-www-form-urlencoded"})
+@Produces(MediaType.APPLICATION_JSON)
+@Consumes(MediaType.APPLICATION_JSON)
 public class SubscriptionResource extends RestResource
 {
 
@@ -31,24 +32,24 @@ public class SubscriptionResource extends RestResource
     }
 
 
-    /**
-     * Perform operation on subscriber.
-     * 
-     * @param authHeader the auth header
-     * @param subscriberId the subscriber id
-     * @param operationName the operation name
-     * @param ui the ui
-     * @return the response
-     */
     @POST
     @Path("topupBalance")
     @Produces(MediaType.APPLICATION_JSON)
-    @Consumes({"application/xml", "application/json", "application/x-www-form-urlencoded"})
-    public Response performOperation(@HeaderParam("Authorization") String authHeader, @Context UriInfo ui,
-            @Context HttpServletRequest httpServletRequest, MultivaluedMap<String, String> formParams)
+    @Consumes(MediaType.APPLICATION_JSON)
+    public Response topupBalance(@HeaderParam("Authorization") String authHeader, @Context HttpServletRequest httpServletRequest,
+            Map<String, Object> payload)
     {
-        formParams.add("operation", "topupBalance");
-        RestResponse restResponse = this.getRestLocalService().post(formParams, httpServletRequest);
+        _log.debug("Received topupBalance request with payload: " + payload);
+        // Prepare the request parameters
+        Map<String, Object> requestParams = new HashMap<>();
+        requestParams.put("operation", "topupBalance");
+        requestParams.put("subscriptionIdentiferIndex", payload.get("subscriptionIdentiferIndex"));
+        requestParams.put("bankName", payload.get("BankName"));
+        requestParams.put("balance", payload.get("Balance"));
+        requestParams.put("metaData", payload.get("metaData"));
+        // Call the REST service
+        RestResponse restResponse = this.getRestLocalService().post(requestParams, httpServletRequest);
+        // Return the response
         return restResponse.createResponse(true);
     }
 
