@@ -121,6 +121,7 @@ function goToReturn(){
             },
             'drawCallback': function(settings) {
                 var api = this.api();
+                loadInnerDatatableCss();
             },
             'columnDefs': [{
                     'targets': 0,

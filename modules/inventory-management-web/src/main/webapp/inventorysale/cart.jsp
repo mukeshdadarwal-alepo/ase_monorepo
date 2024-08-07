@@ -317,7 +317,7 @@
                                             <label style="margin-top: 6px;" class="selectpaymentdiv"><%=LanguageUtil.get(locale_, "TOTAL") %> :<span id="carttotal"><%=currencyName%><%=nFormat.format(orderTotal) %></span></label>
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 pl-1 nowrap">
-                                            <button class="btn btn-primary selectpaymentdiv" id="selectpaymentbtn" onclick="return goToPayment();"><span class="mx-5"><%=LanguageUtil.get(locale_, "CONTINUE") %></span></button>
+                                            <button class="btn btn-primary selectpaymentdiv" id="selectpaymentbtn" onclick="return goToPayment();"><span class="mx-2"><%=LanguageUtil.get(locale_, "CONTINUE") %></span></button>
                                         </div>
 
                                     </div>

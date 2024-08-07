@@ -110,6 +110,7 @@
             'drawCallback': function(settings) 
             {
                 var api = this.api();
+                loadInnerDatatableCss();
             },
             'columnDefs': [
             	{
