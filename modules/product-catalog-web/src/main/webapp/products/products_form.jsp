@@ -91,7 +91,7 @@
 <script type="text/javascript">
 	jQuery(document).ready(function() {
 		$('#alepo-products-fm-customfields .col-sm-6.pb-2').addClass('col-sm-12').removeClass('col-sm-6');
-		$('#alepo-products-fm-customfields .row.px-4').addClass('pl-2 pr-4').removeClass('px-4');
+		$('#alepo-products-fm-customfields .row.px-4').addClass('pl-2 pr-2').removeClass('px-4');
 		<%	if(clone != null) { %>
 			$("#planName_to_display_on_tab").val("");
 		<%	}	%>
@@ -278,22 +278,21 @@
 									</c:forEach>
 								</alepo-core:select>
 							</alepo-core:div>
-						</alepo-core:div>	
-						<alepo-core:div dependson="autoApprove" class="col-sm-12 pb-2">
+						</alepo-core:div>
+						<alepo-core:div dependson="active" class="col-sm-6 pb-2">
+                         <alepo-core:div class="row pt-2">
+                        		<% if (mode.equals("form") || mode.equals("360")) { %>
+                        			<alepo-core:check name="active" checked="true"/>
+                        	    <% } else { %>
+                        			<alepo-core:check name="active" checked="${autoregAccounts.active eq true}"/>
+                        	    <% } %>
+                        			<label><alepo-core:message key="ACTIVE"/></label>
+                         </alepo-core:div>
+                       </alepo-core:div>
+						<alepo-core:div dependson="autoApprove" class="col-sm-6 pb-2">
 								<alepo-core:div class="row pt-2">
 									<alepo-core:check  id="autoApprove" dependson="autoApprove" checked="${autoregAccounts.autoApprove eq true}" name="autoApprove" /><label><alepo-core:message key="PRODUCTS_AUTO_APPROVE" /></label>
 								</alepo-core:div>
-						</alepo-core:div>
-						
-						<alepo-core:div dependson="active" class="col-sm-12 pb-2">
-						   	<alepo-core:div class="row pt-2">
-					   	<% if (mode.equals("form") || mode.equals("360")) { %>
-					    		<alepo-core:check name="active" checked="true"/>
-					    <% } else { %>
-					    		<alepo-core:check name="active" checked="${autoregAccounts.active eq true}"/>
-					    <% } %>
-						<label><alepo-core:message key="ACTIVE"/></label>
-						   </alepo-core:div>
 						</alepo-core:div>
 						<alepo-core:div class="col-sm-12 pb-2 px-0">
 							<alepo-core:div id="alepo-products-fm-customfields">								
