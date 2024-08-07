@@ -66,6 +66,18 @@ public class SubscriberUtil
             return response;
         }
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+        // The following condition is added to avoid multiple read from database for
+        // subscriber and subscriberDetail object in case,
+        // 1. The operation support rollback (CloneUserStateListener) ,
+        // 2. The operation support subscriber database update lock
+        // (SubscriberLockStateListener)
+        // In above cases the context will already contain the subscriber &
+        // subscriberDetail as this
+        // method is called from CloneUserStateListener & SubscriberLockStateListener
+        if (ctx.getValue(Subscriber.class.getName()) != null && ctx.getValue(SubscriberDetail.class.getName()) != null)
+        {
+            return response;
+        }
         Subscriber subscriber = null;
         SubscriberDetail subscriberDetail = null;
         try
