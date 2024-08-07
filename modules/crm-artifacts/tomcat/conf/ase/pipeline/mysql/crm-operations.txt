@@ -2905,4 +2905,5 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 [topupBalance][This will provide the list of user who have recharged N time in last X days]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@bankName,subscriptionIdentiferIndex
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.refill.RefillSubscriberBankProcessor@|@
-JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@BankInstanceIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.AsyncRefillHistoryLogProcessor@|@
+JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@BankInstanceIndex|refillHistoryIndex
