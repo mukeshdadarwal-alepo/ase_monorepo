@@ -29,6 +29,8 @@
 			<setting configurable="true" key="wrap-widget-page-content"
 				type="checkbox" value="true" />
 			<setting configurable="true" key="rtl" type="checkbox" value="true" />
+			<setting key="light-logo" value="logo-light.png" />
+			<setting key="dark-logo" value="logo-dark.png" />
 		</settings>
 		<roles>
 			<role-name>User</role-name>
