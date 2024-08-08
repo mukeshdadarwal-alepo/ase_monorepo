@@ -7,6 +7,7 @@
 <%
     String mode = request.getParameter("CMD");   
     String recId = request.getParameter("recId");
+    String clone= request.getParameter("clone");
    
     Services entityImpl = ServicesLocalServiceUtil.getServices(Long.valueOf(recId)); 
     
@@ -23,6 +24,11 @@
     cloneURL.setWindowState(LiferayWindowState.POP_UP);
     cloneURL.setParameter("ENTITY",Services.class.getName());
     cloneURL.setParameter("serviceIndexForClone", request.getParameter("recId"));
+
+    actionURL.setParameter("ENTITY",Services.class.getName());
+    actionURL.setParameter("CMD","cloneServiceDefinition");
+    actionURL.setParameter("generatePrimaryKey", String.valueOf(true));
+    actionURL.setParameter("serviceIndexForClone", request.getParameter("recId"));
 	
   
 	
@@ -62,7 +68,9 @@ function onSuccessExecute(data)	{
 	makeAjaxSubmit('alepo-services-fm', false, true);
 	$('#serviceName').html($("[name='<portlet:namespace/>serviceName']").val());	
 	$('#serviceIndex').val($("[name='<portlet:namespace/>serviceIndex']").val());
-	
+	<%if(request.getParameter("clone")!=null){%>
+    	$('#servicename').val("");
+    <%}%>
 	$.validator.addMethod("serviceName", function(value, element) {
 		var patt1 = /_/g;
 		return this.optional(element) || (!value.match(patt1));				
@@ -122,6 +130,11 @@ function convertCommand(){
 	function cloneServices()
 	{
 	 modalPopup('<liferay-ui:message key="CLONE" />', '<%=cloneURL%>', 440, 230);
+	}
+	function clone(){
+    				var serviceName=$("#servicename").val();
+    				$("#alepo-services-fm").attr("action", '<%=actionURL%>');
+    				return true;
 	}
 	
 </script>
@@ -279,7 +292,7 @@ function convertCommand(){
 				</fieldset>
 				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 				 <%if(request.getParameter("clone")!=null){%>
-				  <alepo-core:submit  class="save-button" iconClass="fa-solid fa-clone btn-icon"  languageKey="CLONE" onclick="return cloneServices();"/>
+				  <alepo-core:submit  class="save-button" iconClass="fa-solid fa-clone btn-icon"  languageKey="CLONE" onclick="return clone();"/>
 				  <button type="reset" class="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><alepo-core:message key="RESET"/>
 				  </button>
 				 <%}else{%>
