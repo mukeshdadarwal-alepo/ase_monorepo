@@ -83,7 +83,6 @@ function applyColor(colorTheme) {
         // Apply specific styles
         doc.querySelector('.bg-whiteColor')?.style.setProperty('background-color', isLight ? 'var(--white)' : 'var(--dark)');
         doc.querySelector('.border-gray300Color')?.style.setProperty('border-color', isLight ? 'var(--gray-300)' : 'var(--gray-800)');
-        doc.getElementById('adminLogo')?.setAttribute('src', `/o/wintersky-theme/images/logo/logo-${isLight ? 'light' : 'dark'}.png`);
     }
 
     // Apply to main document

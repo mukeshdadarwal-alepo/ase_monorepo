@@ -4,14 +4,20 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.license.LicenseUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.liferay.document.library.kernel.exception.NoSuchFileEntryException;
+import com.liferay.document.library.kernel.model.DLFolderConstants;
+import com.liferay.document.library.kernel.service.DLAppLocalService;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.module.framework.ModuleServiceLifecycle;
+import com.liferay.portal.kernel.repository.model.FileEntry;
 import com.liferay.portal.kernel.template.TemplateContextContributor;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
+import com.liferay.portal.kernel.util.CookieKeys;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.util.PropsUtil;
@@ -49,6 +55,8 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
     SystemConfigurationsLocalService systemConfigurationsLocalService;
     private static final String DEFAULT_COLOR_SCHEME = "'crimson': {'50': '#fff0f1','100': '#ffe2e4','200': '#ffc9cf','300': '#ff9da9','400': '#ff667b','500': '#ff3152','600': '#f00e3c','700': '#e10538','800': '#aa0732','900': '#910a31','950': '#520016'}";
 
+    @Reference
+    private DLAppLocalService dlAppLocalService;
 
     @Activate
     public void activate()
@@ -71,6 +79,14 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         contextObjects.put("user_roles", getRoles(themeDisplay.getUser()));
         contextObjects.put("last_login_time", getLastLogin(themeDisplay.getUser()));
         contextObjects.put("toastTimeProperty", getToastTimeProperty());
+        contextObjects.put("logo_light_path", getLogoUrl(themeDisplay, "logo-light"));
+        contextObjects.put("logo_dark_path", getLogoUrl(themeDisplay, "logo-dark"));
+        boolean isDarkTheme = GetterUtil.getBoolean(
+                CookieKeys.getCookie(httpServletRequest, "darkTheme"), false);
+
+        contextObjects.put("initial_logo_path",
+                isDarkTheme ? getLogoUrl(themeDisplay, "logo-dark") : getLogoUrl(themeDisplay, "logo-light"));
+        contextObjects.put("is_dark_theme", isDarkTheme);
         // If the user is logged in , then read the session varible which was set in
         // LicenseInfoTrackerOnLoginEvent, else read it directly from LicenseUtil. As
         // LicenseUtil.getMessageToSend() is heavy operation to perform which adversaly
@@ -87,6 +103,42 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         assignColors(contextObjects);
     }
 
+    private String getLogoUrl(ThemeDisplay themeDisplay, String defaultFileName) {
+        String fileName = defaultFileName.replace(".png", "");
+
+        // Check theme settings for custom logo file names
+        if ("logo-light".equals(fileName)) {
+            String lightLogo = themeDisplay.getThemeSetting("light-logo");
+            fileName = (lightLogo != null && !lightLogo.isEmpty()) ? lightLogo : fileName;
+        } else if ("logo-dark".equals(fileName)) {
+            String darkLogo = themeDisplay.getThemeSetting("dark-logo");
+            fileName = (darkLogo != null && !darkLogo.isEmpty()) ? darkLogo : fileName;
+        }
+
+        try {
+            // Attempt to get the file from the Document Library root
+            FileEntry fileEntry = dlAppLocalService.getFileEntry(
+                    themeDisplay.getScopeGroupId(),
+                    DLFolderConstants.DEFAULT_PARENT_FOLDER_ID,
+                    fileName
+            );
+
+            // Generate the URL for the file
+            String url = "/documents/" + themeDisplay.getScopeGroupId() + "/" +
+                    fileEntry.getFolderId() + "/" + fileEntry.getTitle();
+
+            LOGGER.debug("Logo URL generated: " + url);
+            return url;
+        } catch (NoSuchFileEntryException e) {
+            // This is an expected scenario when the file doesn't exist, so we'll log it as INFO
+            LOGGER.info("Logo not found in Document Library. Using default path.");
+        } catch (PortalException e) {
+            LOGGER.warn("Unexpected error retrieving logo image from Document Library");
+        }
+
+        // Fallback to the default logo in the theme
+        return themeDisplay.getPathThemeImages() + "/logo/" + defaultFileName + ".png";
+    }
 
     private void assignColors(Map<String, Object> contextObjects)
     {
