@@ -7,8 +7,6 @@
 <%
     String mode = request.getParameter("CMD");   
     String recId = request.getParameter("recId");
-   
-   
     Services entityImpl = ServicesLocalServiceUtil.getServices(Long.valueOf(recId)); 
     
     PortletURL updateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
