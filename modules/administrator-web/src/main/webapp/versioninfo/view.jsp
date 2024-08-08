@@ -80,17 +80,30 @@
 				<H4><%=props.getProperty("git.build.time") %><H4>
 			</div>
 		</div>
+		<% 
+		String versionTag = props.getProperty("version_tag");
+		if (versionTag != null && !versionTag.trim().isEmpty()) {
+		%>
+		<div class="row px-4">
+            <div class="col-md-4 pb-2">
+                <label ><liferay-ui:message key="PATCH_VERSION"/></label>
+            </div>
+            <div class="col-md-4 pb-2">
+                <H4><%=versionTag %></H4>
+			</div>
+		</div>
+		<% } %>
 		<%} %>
 		<br />
 		<hr/>
 		<h3 class="px-2"><liferay-ui:message key="SUB_MODULES"/></h3>
+		<div class="alptablewrapper">
 		<table
 		id="versioninfo-table"
 		class="display">
 		<thead>
 			<tr class="portlet-section-header results-header">
 				<th><liferay-ui:message key="MODULE_NAME"/></th>
-				<th><liferay-ui:message key="VERSION"/></th>
 				<th><liferay-ui:message key="REVISION"/></th>
 				<th><liferay-ui:message key="PLUGIN_NAME"/></th>
 				<th><liferay-ui:message key="REPOSITORY_BRANCH"/></th>
@@ -110,7 +123,6 @@
 			%>
 			<tr>
 				<td><%= versionInfo.getModuleName()%></td>
-				<td><%=versionInfo.getVersion() %></td>
 				<td><%=versionInfo.getRevision()%></td>
 				<td><%=versionInfo.getPluginName()%></td>
 				<td><%=versionInfo.getBranch()%></td>
@@ -122,5 +134,6 @@
 			%>
 		</tbody>
 	</table>
+	</div>
 	</div>
 </div>	
