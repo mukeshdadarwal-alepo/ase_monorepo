@@ -89,7 +89,7 @@
                 <label ><liferay-ui:message key="PATCH_VERSION"/></label>
             </div>
             <div class="col-md-4 pb-2">
-                <H4><%=versionTag %><H4>
+                <H4><%=versionTag %></H4>
 			</div>
 		</div>
 		<% } %>
