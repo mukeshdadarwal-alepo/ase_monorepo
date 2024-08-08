@@ -7,7 +7,7 @@
 <%
     String mode = request.getParameter("CMD");   
     String recId = request.getParameter("recId");
-    String clone= request.getParameter("clone");
+   
    
     Services entityImpl = ServicesLocalServiceUtil.getServices(Long.valueOf(recId)); 
     
