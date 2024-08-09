@@ -124,8 +124,14 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
      *
      * @AIGeneratedComment.
      */
+    @SuppressWarnings("null")
     public BillingPolicy updateBillingPolicy(BillingPolicy billingPolicy) throws SystemException, AlepoRollBackException, NumberFormatException
     {
+        BillingPolicy existingBillingPolicy = null;
+        if (billingPolicy == null)
+        {
+            throw new IllegalArgumentException(ProductCatalogErrorKeys.KEY_BILLING_POLICY_NOT_NULL);
+        }
         if (!StringUtils.isEmpty(billingPolicy.getDiscountPolicyIndexes()))
         {
             boolean flag = DiscountPoliciesLocalServiceUtil.isDuplicateDiscoutType(billingPolicy.getDiscountPolicyIndexes());
@@ -134,7 +140,15 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
                 throw new AlepoRollBackException(ProductCatalogErrorKeys.KEY_DUPLIATE_DISCOUNT_TYPE);
             }
         }
-        if (!billingPolicy.isIsActive())
+        try
+        {
+            existingBillingPolicy = BillingPolicyLocalServiceUtil.getBillingPolicy(billingPolicy.getBillingPolicyIndex());
+        }
+        catch (PortalException e)
+        {
+            throw new AlepoRollBackException(ProductCatalogErrorKeys.KEY_FAILED_TO_GET_BILLING_POLICY);
+        }
+        if (existingBillingPolicy != null && existingBillingPolicy.getIsActive())
         {
             isBillingPolicyAssociateWithSubscriber(billingPolicy.getBillingPolicyIndex());
         }
