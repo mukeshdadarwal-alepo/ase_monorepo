@@ -1831,4 +1831,22 @@
 	<changeSet author='lovish.kalra' id='25July2024_13:20:00_tag'>
     	<tagDatabase tag='12.3.1_25July2024_13:20:00' />
 	</changeSet>
+	<changeSet author='mayur.jaware' id='08Aug2024_15:48:00'>
+    	<comment>SER-11411:updateTroubleTicket doesn't capture all the updated fields.</comment>
+    	<sql>
+        	<![CDATA[
+	            UPDATE operationsevent SET FIELDSUPDATED='troubleTicketIndex,troubleTicketType,severity,subscriberIndex,problemDescription,masterTicketId,STATUS' where COMMANDNAME='updateTroubleTicket';
+        	]]>
+    	</sql>
+    	<rollback>
+	        <sql>
+            	<![CDATA[
+                	UPDATE operationsevent SET FIELDSUPDATED='troubleTicketIndex,troubleTicketType,severity,subscriberIndex,problemDescription,masterTicketId' where COMMANDNAME='updateTroubleTicket';
+            	]]>
+        	</sql>
+    	</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='08Aug2024_15:48:00_tag'>
+    	<tagDatabase tag='12.3.1_08Aug2024_15:48:00' />
+	</changeSet>
 </databaseChangeLog>
