@@ -291,8 +291,6 @@ function convertCommand(){
 				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 				 <%if(request.getParameter("clone")!=null){%>
 				  <alepo-core:submit  class="save-button" iconClass="fa-solid fa-clone btn-icon"  languageKey="CLONE" onclick="return clone();"/>
-				  <button type="reset" class="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><alepo-core:message key="RESET"/>
-				  </button>
 				 <%}else{%>
 				<alepo-core:submit  class="update-button"  languageKey="UPDATE"  iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return convertCommand();return validateServicesForm();" dependson="update"/>
 				<alepo-core:button  class="save-button" iconClass="fa-solid fa-clone btn-icon"  languageKey="CLONE" onclick="return cloneServices();"/>
