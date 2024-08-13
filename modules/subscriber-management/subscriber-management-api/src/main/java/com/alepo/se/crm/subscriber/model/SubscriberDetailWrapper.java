@@ -194,7 +194,7 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
         {
             setState(state);
         }
-        String country = (String) attributes.get("country");
+        Long country = (Long) attributes.get("country");
         if (country != null)
         {
             setCountry(country);
@@ -802,7 +802,7 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
      * @return the country of this subscriber detail
      */
     @Override
-    public String getCountry()
+    public long getCountry()
     {
         return model.getCountry();
     }
@@ -2158,7 +2158,7 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
      * @param country the country of this subscriber detail
      */
     @Override
-    public void setCountry(String country)
+    public void setCountry(long country)
     {
         model.setCountry(country);
     }
