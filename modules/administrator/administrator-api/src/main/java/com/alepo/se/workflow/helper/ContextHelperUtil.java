@@ -48,9 +48,9 @@ public class ContextHelperUtil
      * @param mandatoryParameters A comma-separated string containing the names of the
      *            mandatory parameters.
      * @throws AlepoCustomException if any mandatory parameter is missing from the
-     *             context. 
- *
- * @AIGeneratedComment.
+     *             context.
+     *
+     * @AIGeneratedComment.
      */
     public static void checkMandatoryParam(DelegateContext ctx, String mandatoryParameters) throws AlepoCustomException
     {
@@ -83,9 +83,9 @@ public class ContextHelperUtil
      * @param ctx The delegate context in which the parameter should be validated.
      * @param mandatoryParamter The name of the mandatory parameter to validate.
      * @throws AlepoCustomException if the mandatory parameter is not accessible in the
-     *             context. 
- *
- * @AIGeneratedComment.
+     *             context.
+     *
+     * @AIGeneratedComment.
      */
     private static void validateManatoryParameterAccess(DelegateContext ctx, String mandatoryParamter) throws AlepoCustomException
     {
@@ -110,9 +110,9 @@ public class ContextHelperUtil
      *            parameter.
      * @param mandatoryParam The name of the mandatory parameter to check.
      * @throws AlepoCustomException if the mandatory parameter is not present in the
-     *             context. 
- *
- * @AIGeneratedComment.
+     *             context.
+     *
+     * @AIGeneratedComment.
      */
     public static void checkContains(DelegateContext ctx, String mandatoryParam) throws AlepoCustomException
     {
@@ -150,10 +150,9 @@ public class ContextHelperUtil
      *
      * @param ctx The delegate context containing the parameters of the current operation.
      * @param mandatoryParam The name of the mandatory parameter to validate.
-     * @throws AlepoCustomException if the mandatory parameter is
-     *             invalid. 
- *
- * @AIGeneratedComment.
+     * @throws AlepoCustomException if the mandatory parameter is invalid.
+     *
+     * @AIGeneratedComment.
      */
     public static void checkInvalidValue(DelegateContext ctx, String mandatoryParam) throws AlepoCustomException
     {
@@ -177,9 +176,9 @@ public class ContextHelperUtil
      *
      * @param obj The object to be converted to a string.
      * @return A string representation of the object or a default string if the object is
-     *         null. 
- *
- * @AIGeneratedComment.
+     *         null.
+     *
+     * @AIGeneratedComment.
      */
     public static String getString(Object obj)
     {
@@ -193,16 +192,34 @@ public class ContextHelperUtil
      * users or systems that initiate operations.
      *
      * @param subscriberIndex The index of the subscriber to check.
-     * @return An integer representing the type of actor. 
- *
- * @AIGeneratedComment.
+     * @return An integer representing the type of actor.
+     *
+     * @AIGeneratedComment.
      */
     @Deprecated
     public static int getOperationPerformedBy(Long subscriberIndex)
     {
         User user = DelegateHandlerThreadLocal.getThreadObect().getContext().getUser();
-        String source = GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), user.getScreenName());
+        String source = getSource(user);
         return StringPoolExt.WSRC_SUBSYSTEM.equalsIgnoreCase(source) ? subscriberIndex.intValue() : (int) user.getUserId();
+    }
+
+
+    /**
+     * Retrieves the source attribute for a given user.
+     * 
+     * @param user The User object from which to retrieve the source.
+     * @return A String representing the user's source. If the source attribute is not
+     *         set, returns the user's screen name. If the source attribute is set but
+     *         null, returns an empty string.
+     * 
+     * @AIGeneratedComment.
+     */
+    private static String getSource(User user)
+    {
+        return user.getExpandoBridge().getAttribute("source") == null
+                ? user.getScreenName()
+                : GetterUtil.getString(user.getExpandoBridge().getAttribute("source") == null, StringPool.BLANK);
     }
 
 
@@ -211,15 +228,15 @@ public class ContextHelperUtil
      * could be a user name, system account, or any other identifier used to track
      * operation sources.
      *
-     * @return The identifier of the actor as a string. 
- *
- * @AIGeneratedComment.
+     * @return The identifier of the actor as a string.
+     *
+     * @AIGeneratedComment.
      */
     public static String getActor()
     {
         DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
         User user = context.getUser();
-        String source = GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), user.getScreenName());
+        String source = getSource(user);
         return StringPoolExt.WSRC_SUBSYSTEM.equalsIgnoreCase(source) ? (String) context.getValue("subscriberId") : user.getScreenName();
     }
 
@@ -229,9 +246,9 @@ public class ContextHelperUtil
      * for security and auditing purposes to track who is performing operations within the
      * system.
      *
-     * @return A string containing the IP address of the actor. 
- *
- * @AIGeneratedComment.
+     * @return A string containing the IP address of the actor.
+     *
+     * @AIGeneratedComment.
      */
     public static String getActorIP()
     {
@@ -245,16 +262,16 @@ public class ContextHelperUtil
      * information is valuable for logging and to determine the source of the operation
      * within a complex system.
      *
-     * @return The name of the subsystem as a string. 
- *
- * @AIGeneratedComment.
+     * @return The name of the subsystem as a string.
+     *
+     * @AIGeneratedComment.
      */
     public static String getSubsystem()
     {
         if (DelegateHandlerThreadLocal.getThreadObect() != null && DelegateHandlerThreadLocal.getThreadObect().getContext() != null)
         {
             DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
-            return GetterUtil.getString(context.getUser().getExpandoBridge().getAttribute("source"), context.getUser().getScreenName());
+            return getSource(context.getUser());
         }
         return StringPoolExt.SOURCE_ADMIN;
     }
@@ -265,9 +282,9 @@ public class ContextHelperUtil
      * operations or records. This date may be used for validation, logging, or as a
      * reference point within the application.
      *
-     * @return The current context date as a Date object. 
- *
- * @AIGeneratedComment.
+     * @return The current context date as a Date object.
+     *
+     * @AIGeneratedComment.
      */
     public static Date getContextDate()
     {
@@ -279,9 +296,9 @@ public class ContextHelperUtil
      * Obtains the index associated with the current operation. This index serves as a
      * unique identifier for operations and is used to reference them in the system.
      *
-     * @return The operation index as a long value. 
- *
- * @AIGeneratedComment.
+     * @return The operation index as a long value.
+     *
+     * @AIGeneratedComment.
      */
     public static long getOpereationIndex()
     {
@@ -299,10 +316,9 @@ public class ContextHelperUtil
      * processed. This code is used for logging and auditing purposes to track the flow of
      * operations.
      *
-     * @return A string representing the operation code of the current
-     *         operation. 
- *
- * @AIGeneratedComment.
+     * @return A string representing the operation code of the current operation.
+     *
+     * @AIGeneratedComment.
      */
     public static String getOpereationCode()
     {
