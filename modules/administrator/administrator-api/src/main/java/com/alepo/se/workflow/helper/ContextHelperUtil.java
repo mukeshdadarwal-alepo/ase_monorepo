@@ -150,8 +150,7 @@ public class ContextHelperUtil
      *
      * @param ctx The delegate context containing the parameters of the current operation.
      * @param mandatoryParam The name of the mandatory parameter to validate.
-     * @throws AlepoCustomException if the mandatory parameter is
-     *             invalid. 
+     * @throws AlepoCustomException if the mandatory parameter is invalid.
      *
      * @AIGeneratedComment.
      */
@@ -212,7 +211,8 @@ public class ContextHelperUtil
      * @param user The User object from which to retrieve the source.
      * @return A String representing the user's source. If the source attribute is not
      *         set, returns the user's screen name. If the source attribute is set but
-     *         null, returns an empty string. 
+     *         null, returns an empty string.
+     * 
      * @AIGeneratedComment.
      */
     private static String getSource(User user)
@@ -316,8 +316,7 @@ public class ContextHelperUtil
      * processed. This code is used for logging and auditing purposes to track the flow of
      * operations.
      *
-     * @return A string representing the operation code of the current
-     *         operation. 
+     * @return A string representing the operation code of the current operation.
      *
      * @AIGeneratedComment.
      */
