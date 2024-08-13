@@ -280,6 +280,7 @@ public class PipelineOperationsConstants
     public static final String OVERRIDESERVICEPARAMATER = "overrideServiceParamater";
     public static final String POSTAMOUNT = "postAmount";
     public static final String POSTAMOUNTWSRC = "postAmountWsrc";
+    public static final String POSTAMOUNTFORAFFILIATE = "postAmountForAffiliate";
     public static final String POSTCHARGE = "postCharge";
     public static final String POSTCREDITLINE = "postCreditLine";
     public static final String PROCESSHOSTEDPAYMENT = "processHostedPayment";
