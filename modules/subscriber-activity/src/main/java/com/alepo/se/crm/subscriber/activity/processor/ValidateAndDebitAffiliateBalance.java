@@ -22,6 +22,7 @@ import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -60,6 +61,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
 
     boolean paymentResponsible = true;
     SubscriberDetail subscriberDetail = null;
+
 
     /**
      * Constructor for ValidateAndDebitAffiliateBalance that initializes with a
@@ -222,16 +224,11 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
                     ctxNew.setValue("transactionType", "Debit");
                     ctxNew.setValue(Subscriber.class.getName(), subscriber);
                     ctxNew.setValue("operationComment", ctx.getValue("operationComment"));
-                    if (ctxNew.getOperationCode() == "postAmount")
-                    {
-                        OperationsEvent operationsEvent = OperationsEventLocalServiceUtil.getOperationsEvent("postAmount");
-                        SubscriberOperationsHistoryUtil.writeOperationsHistory("postAmount", operationsEvent, ctxNew);
-                    }
-                    else
-                    {
-                        OperationsEvent operationsEvent = OperationsEventLocalServiceUtil.getOperationsEvent("postAmountForAffiliate");
-                        SubscriberOperationsHistoryUtil.writeOperationsHistory("postAmountForAffiliate", operationsEvent, ctxNew);
-                    }
+                    String postAmountEventCode = PipelineOperationsConstants.POSTAMOUNTFORAFFILIATE.equalsIgnoreCase(ctx.getOperationCode())
+                            ? PipelineOperationsConstants.POSTAMOUNTFORAFFILIATE
+                            : PipelineOperationsConstants.POSTAMOUNT;
+                    OperationsEvent operationsEvent = OperationsEventLocalServiceUtil.getOperationsEvent(postAmountEventCode);
+                    SubscriberOperationsHistoryUtil.writeOperationsHistory(postAmountEventCode, operationsEvent, ctxNew);
                 }
             }
             catch (Exception e)
