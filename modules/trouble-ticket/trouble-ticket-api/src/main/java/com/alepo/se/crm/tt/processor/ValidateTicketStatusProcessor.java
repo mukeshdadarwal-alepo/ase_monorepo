@@ -91,6 +91,7 @@ public class ValidateTicketStatusProcessor extends RequestProcessorAbstract
             TroubleTickets oldTObject = TroubleTicketsLocalServiceUtil.getTroubleTickets(ttindex);
             TroubleTickets cloneObject = (TroubleTickets) oldTObject.clone();
             ctx.setValue("oldTTObject", cloneObject);
+            ctx.overRideOldObjectValue("oldObject",oldTObject );            
         }
         catch (Exception e)
         {
