@@ -217,9 +217,14 @@ public class ContextHelperUtil
      */
     private static String getSource(User user)
     {
-        return user.getExpandoBridge().getAttribute("source") == null
-                ? user.getScreenName()
-                : GetterUtil.getString(user.getExpandoBridge().getAttribute("source") == null, StringPool.BLANK);
+        try
+        {
+            return GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), StringPool.BLANK);
+        }
+        catch (Exception e)
+        {
+            return user.getScreenName();
+        }
     }
 
 
