@@ -14,8 +14,10 @@ import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
@@ -84,16 +86,18 @@ public class AsyncRefillHistoryLogProcessor extends RequestProcessorAbstract
             // Generate the counter in the main thread
             long counter = CounterLocalServiceUtil.increment(RefillHistoryLog.class.getName());
             // Create copies of ctx and delegateResponse for thread safety
+            final Date currentDate = new Date();
+            String requestedDate = DateTimeFormatter.ISO_INSTANT.format(ctx.getDateStamp().toInstant());
+            String confirmationDate = DateTimeFormatter.ISO_INSTANT.format(currentDate.toInstant());
+            ctx.setValue("refillHistoryIndex", counter);
+            ctx.setValue("requestedDate", requestedDate);
+            ctx.setValue("confirmationDate", confirmationDate);
             final DelegateContext ctxCopy = ctx.deepClone();
             final DelegateResponse responseCopy = delegateResponse.deepClone();
-            final Date currentDate = new Date();
             // Submit the task to the executor service, passing the counter
             executorService.submit(() -> {
                 createRefillHistoryLog(ctxCopy, responseCopy, counter, currentDate);
             });
-            ctx.setValue("refillHistoryIndex", counter);
-            ctx.setValue("requestedDate", DateTimeFormatter.ISO_INSTANT.format(ctx.getDateStamp().toInstant()));
-            ctx.setValue("confirmationDate", DateTimeFormatter.ISO_INSTANT.format(currentDate.toInstant()));
             // Log that the async process has started
             logger.info("Async refill history log creation submitted for operation: " + ctx.getOperationCode() + " with counter: " + counter);
         }
@@ -128,8 +132,8 @@ public class AsyncRefillHistoryLogProcessor extends RequestProcessorAbstract
             refillHistoryLog.setRefilldate(currentDate);
             refillHistoryLog.setDispatchorderdetailindex(
                     ctx.containsKey("dispatchOrderDetailIndex") ? Long.valueOf(ctx.getStringValue("dispatchOrderDetailIndex")) : null);
-            refillHistoryLog.setPerformedby(ctx.containsKey("Actor") ? ctx.getStringValue("Actor") : null);
-            refillHistoryLog.setSources(ctx.getSource());
+            refillHistoryLog.setPerformedby(GetterUtil.getString(ctx.getValue("performedBy"), ctx.getUser().getScreenName()));
+            refillHistoryLog.setSources(GetterUtil.getString(ctx.getValue("channelId"), ctx.getSource()));
             refillHistoryLog.setRemark(getJsonString(ctx));
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
             refillHistoryLog.setUserid(ctx.getStringValue("subscriberId"));
@@ -137,7 +141,7 @@ public class AsyncRefillHistoryLogProcessor extends RequestProcessorAbstract
             if (ctx.containsKey("serviceIdentifierKey") && ctx.containsKey("serviceIdentifierValue"))
             {
                 refillHistoryLog
-                        .setSubscriptionidentifier(ctx.getStringValue("serviceIdentifierKey") + ";;" + ctx.getStringValue("serviceIdentifierValue"));
+                        .setSubscriptionidentifier(ctx.getStringValue("serviceIdentifierKey") + "=" + ctx.getStringValue("serviceIdentifierValue"));
             }
             if (ctx.containsKey("affiliateId"))
             {
@@ -157,7 +161,13 @@ public class AsyncRefillHistoryLogProcessor extends RequestProcessorAbstract
     {
         try
         {
-            return JSONFactoryUtil.createJSONObject((java.util.Map<?, ?>) ctx.getValue("metaData")).toJSONString();
+            JSONObject jSONObject = JSONFactoryUtil.createJSONObject((java.util.Map<?, ?>) ctx.getValue("metaData"));
+            JSONObject responseObject = JSONFactoryUtil.createJSONObject();
+            responseObject.put("requestedDate", ctx.getValue("requestedDate"));
+            responseObject.put("confirmationDate", ctx.getValue("confirmationDate"));
+            responseObject.put("refillHistoryIndex", ctx.getValue("refillHistoryIndex"));
+            jSONObject.put("response", responseObject);
+            return jSONObject.toString();
         }
         catch (Exception e)
         {
