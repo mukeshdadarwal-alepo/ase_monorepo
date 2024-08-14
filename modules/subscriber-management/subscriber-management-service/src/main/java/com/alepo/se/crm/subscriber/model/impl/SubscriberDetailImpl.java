@@ -255,15 +255,14 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
      */
     public String getCountryName()
     {
-        String sCountry = getCountry();
-        if (StringUtils.isEmpty(sCountry) || sCountry.equals("0"))
+        Long sCountry = getCountry();
+        if (sCountry == 0 )
         {
-            return "";
+            return 0L;
         }
         try
         {
-            long countryIndex = Long.parseLong(sCountry);
-            Country country = CountryServiceUtil.getCountry(countryIndex);
+            Country country = CountryServiceUtil.getCountry(sCountry);
             return country.getName();
         }
         catch (Exception e)

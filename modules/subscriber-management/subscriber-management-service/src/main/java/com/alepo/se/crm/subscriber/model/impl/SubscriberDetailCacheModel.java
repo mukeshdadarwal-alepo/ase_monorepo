@@ -341,14 +341,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         {
             subscriberDetailImpl.setState(state);
         }
-        if (country == null)
-        {
-            subscriberDetailImpl.setCountry("");
-        }
-        else
-        {
-            subscriberDetailImpl.setCountry(country);
-        }
+        subscriberDetailImpl.setCountry(country);
         if (zip == null)
         {
             subscriberDetailImpl.setZip("");
@@ -989,7 +982,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         address2 = objectInput.readUTF();
         city = objectInput.readUTF();
         state = objectInput.readUTF();
-        country = objectInput.readUTF();
+        country = objectInput.readLong();
         zip = objectInput.readUTF();
         shippingaddress1 = objectInput.readUTF();
         shippingaddress2 = objectInput.readUTF();
@@ -1152,14 +1145,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         {
             objectOutput.writeUTF(state);
         }
-        if (country == null)
-        {
-            objectOutput.writeUTF("");
-        }
-        else
-        {
-            objectOutput.writeUTF(country);
-        }
+        objectOutput.writeLong(country);
         if (zip == null)
         {
             objectOutput.writeUTF("");
@@ -1724,7 +1710,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
     public String address2;
     public String city;
     public String state;
-    public String country;
+    public long country;
     public String zip;
     public String shippingaddress1;
     public String shippingaddress2;
