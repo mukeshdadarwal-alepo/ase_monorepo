@@ -46,7 +46,7 @@ $(document).ready(function() {
 function goToReturn(){
 	console.log(orderItems.size);
 	if(orderItems.size==0){
-		alert("Please select 1 or more order item(s) to return");
+		alert("Please select 1 or more order item(s) to return or inventory is already returned");
 		return;
 	}
 	var url='<%=renderURL%>';
