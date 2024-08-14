@@ -42,7 +42,7 @@ public class AffiliatesTable extends BaseTable<AffiliatesTable>
     public final Column<AffiliatesTable, String> partnerSubType = createColumn("PartnerSubType", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<AffiliatesTable, String> zip = createColumn("Zip", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<AffiliatesTable, String> state = createColumn("State", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-    public final Column<AffiliatesTable, String> country = createColumn("Country", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<AffiliatesTable, Long> country = createColumn("Country", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<AffiliatesTable, String> email = createColumn("Email", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<AffiliatesTable, String> customField1 = createColumn("customField1", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<AffiliatesTable, String> customField2 = createColumn("customField2", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

@@ -49,7 +49,7 @@ create table affiliates (
 	PartnerSubType VARCHAR(75) null,
 	Zip VARCHAR(75) null,
 	State VARCHAR(75) null,
-	Country VARCHAR(75) null,
+	Country LONG,
 	Email VARCHAR(75) null,
 	customField1 VARCHAR(75) null,
 	customField2 VARCHAR(75) null,

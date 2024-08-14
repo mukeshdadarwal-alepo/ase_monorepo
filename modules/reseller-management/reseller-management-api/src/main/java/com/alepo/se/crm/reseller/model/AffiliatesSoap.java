@@ -264,13 +264,13 @@ public class AffiliatesSoap implements Serializable
     }
 
 
-    public String getCountry()
+    public long getCountry()
     {
         return _country;
     }
 
 
-    public void setCountry(String country)
+    public void setCountry(long country)
     {
         _country = country;
     }
@@ -586,7 +586,7 @@ public class AffiliatesSoap implements Serializable
     private String _partnerSubType;
     private String _zip;
     private String _state;
-    private String _country;
+    private long _country;
     private String _email;
     private String _customField1;
     private String _customField2;
