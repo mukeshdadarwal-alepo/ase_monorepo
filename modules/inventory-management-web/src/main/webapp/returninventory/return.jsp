@@ -49,6 +49,9 @@ function processRefund(){
 				if(data.statusCode == 0){												
 			            parent.oTableDispatchOrder.draw(true);
 						showSuccessAlert('#return-inventory-fm', data.statusText);
+						setTimeout(function() {
+                           parent.window.location.reload();
+                        }, 1000);
 				}
 				else{
 					showErrorAlert('#return-inventory-fm', data.statusText);
