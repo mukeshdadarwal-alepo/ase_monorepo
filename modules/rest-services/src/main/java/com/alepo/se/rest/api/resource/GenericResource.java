@@ -66,7 +66,7 @@ public class GenericResource extends RestResource
         MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
         queryParams.add("operation", operationName);
         RestResponse restResponse = this.getRestLocalService().get(queryParams, httpServletRequest);
-        return restResponse.createResponse(true);
+        return restResponse.createResponse(false);
     }
 
 
