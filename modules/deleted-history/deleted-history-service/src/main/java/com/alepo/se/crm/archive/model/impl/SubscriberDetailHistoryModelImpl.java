@@ -74,7 +74,7 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
     public static final String TABLE_NAME = "userdetailshistory";
     public static final Object[][] TABLE_COLUMNS = {{"HistoryDate", Types.TIMESTAMP}, {"UserIndex", Types.BIGINT}, {"Firstname", Types.VARCHAR},
             {"MiddleName", Types.VARCHAR}, {"LastName", Types.VARCHAR}, {"Company", Types.VARCHAR}, {"Address1", Types.VARCHAR},
-            {"Address2", Types.VARCHAR}, {"City", Types.VARCHAR}, {"State", Types.VARCHAR}, {"Country", Types.VARCHAR}, {"Zip", Types.VARCHAR},
+            {"Address2", Types.VARCHAR}, {"City", Types.VARCHAR}, {"State", Types.VARCHAR}, {"Country", Types.BIGINT}, {"Zip", Types.VARCHAR},
             {"PhoneHome", Types.VARCHAR}, {"PhoneWork", Types.VARCHAR}, {"PhoneFax", Types.VARCHAR}, {"Email", Types.VARCHAR},
             {"CreateDate", Types.TIMESTAMP}, {"LastModify", Types.TIMESTAMP}, {"NewUser", Types.INTEGER}, {"TaxType", Types.INTEGER},
             {"CreditCardType", Types.INTEGER}, {"CreditCardNumber", Types.VARCHAR}, {"CCEncryptionMethod", Types.VARCHAR},
@@ -114,7 +114,7 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
         TABLE_COLUMNS_MAP.put("Address2", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("City", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("State", Types.VARCHAR);
-        TABLE_COLUMNS_MAP.put("Country", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("Country", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("Zip", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("PhoneHome", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("PhoneWork", Types.VARCHAR);
@@ -208,7 +208,7 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
         TABLE_COLUMNS_MAP.put("ShippingZip", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("tags", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table userdetailshistory (HistoryDate DATE null,UserIndex LONG not null primary key,Firstname VARCHAR(75) null,MiddleName VARCHAR(75) null,LastName VARCHAR(75) null,Company VARCHAR(75) null,Address1 VARCHAR(75) null,Address2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,Country VARCHAR(75) null,Zip VARCHAR(75) null,PhoneHome VARCHAR(75) null,PhoneWork VARCHAR(75) null,PhoneFax VARCHAR(75) null,Email VARCHAR(75) null,CreateDate DATE null,LastModify DATE null,NewUser INTEGER,TaxType INTEGER,CreditCardType INTEGER,CreditCardNumber VARCHAR(75) null,CCEncryptionMethod VARCHAR(75) null,CreditExpiration INTEGER,CreditHolderName VARCHAR(75) null,CreditHolderAddress VARCHAR(75) null,CreditHolderCity VARCHAR(75) null,CreditHolderState VARCHAR(75) null,CreditHolderCountry VARCHAR(75) null,CreditHolderCityZip VARCHAR(75) null,CustomInfo1 VARCHAR(75) null,CustomInfo2 VARCHAR(75) null,CustomInfo3 VARCHAR(75) null,CustomInfo4 VARCHAR(75) null,CustomInfo5 VARCHAR(75) null,CustomInfo6 VARCHAR(75) null,CustomInfo7 VARCHAR(75) null,CustomInfo8 VARCHAR(75) null,CustomInfo9 VARCHAR(75) null,CustomInfo10 VARCHAR(75) null,CustomInfo11 VARCHAR(75) null,CustomInfo12 VARCHAR(75) null,CustomInfo13 VARCHAR(75) null,CustomInfo14 VARCHAR(75) null,CustomInfo15 VARCHAR(75) null,CustomInfo16 VARCHAR(75) null,CustomInfo17 VARCHAR(75) null,CustomInfo18 VARCHAR(75) null,CustomInfo19 VARCHAR(75) null,CustomInfo20 VARCHAR(75) null,CustomInfo21 VARCHAR(75) null,CustomInfo22 VARCHAR(75) null,CustomInfo23 VARCHAR(75) null,CustomInfo24 VARCHAR(75) null,CustomInfo25 VARCHAR(75) null,CustomInfo26 VARCHAR(75) null,CustomInfo27 VARCHAR(75) null,CustomInfo28 VARCHAR(75) null,CustomInfo29 VARCHAR(75) null,CustomInfo30 VARCHAR(75) null,Comments VARCHAR(75) null,OnExpireAction INTEGER,NewUserBill INTEGER,MbrUserindex INTEGER,IsMbr BOOLEAN,AffiliateIndex INTEGER,PaymentMethod INTEGER,Token VARCHAR(75) null,BankName VARCHAR(75) null,BankAddress VARCHAR(75) null,BankAccountName VARCHAR(75) null,BankAccountNumber VARCHAR(75) null,TransferCurrencyType VARCHAR(75) null,NewPlanIndex INTEGER,Language VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,UserCategory VARCHAR(75) null,UserSubCategory VARCHAR(75) null,UserIdentificationNo VARCHAR(75) null,Mobile VARCHAR(75) null,SecurityQuestion VARCHAR(75) null,SecurityAnswer VARCHAR(75) null,FaxHome VARCHAR(75) null,Salutation VARCHAR(75) null,DateOfBirth DATE null,Gender INTEGER,UserFieldsUpdateFor VARCHAR(75) null,lastselfcarelogin DATE null,paymentResponsible INTEGER,LastRenewalDate DATE null,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,invoicePreference INTEGER,ShippingAddress1 VARCHAR(75) null,ShippingAddress2 VARCHAR(75) null,ShippingCity VARCHAR(75) null,ShippingState VARCHAR(75) null,ShippingCountry VARCHAR(75) null,ShippingZip VARCHAR(75) null,tags VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table userdetailshistory (HistoryDate DATE null,UserIndex LONG not null primary key,Firstname VARCHAR(75) null,MiddleName VARCHAR(75) null,LastName VARCHAR(75) null,Company VARCHAR(75) null,Address1 VARCHAR(75) null,Address2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,Country LONG,Zip VARCHAR(75) null,PhoneHome VARCHAR(75) null,PhoneWork VARCHAR(75) null,PhoneFax VARCHAR(75) null,Email VARCHAR(75) null,CreateDate DATE null,LastModify DATE null,NewUser INTEGER,TaxType INTEGER,CreditCardType INTEGER,CreditCardNumber VARCHAR(75) null,CCEncryptionMethod VARCHAR(75) null,CreditExpiration INTEGER,CreditHolderName VARCHAR(75) null,CreditHolderAddress VARCHAR(75) null,CreditHolderCity VARCHAR(75) null,CreditHolderState VARCHAR(75) null,CreditHolderCountry VARCHAR(75) null,CreditHolderCityZip VARCHAR(75) null,CustomInfo1 VARCHAR(75) null,CustomInfo2 VARCHAR(75) null,CustomInfo3 VARCHAR(75) null,CustomInfo4 VARCHAR(75) null,CustomInfo5 VARCHAR(75) null,CustomInfo6 VARCHAR(75) null,CustomInfo7 VARCHAR(75) null,CustomInfo8 VARCHAR(75) null,CustomInfo9 VARCHAR(75) null,CustomInfo10 VARCHAR(75) null,CustomInfo11 VARCHAR(75) null,CustomInfo12 VARCHAR(75) null,CustomInfo13 VARCHAR(75) null,CustomInfo14 VARCHAR(75) null,CustomInfo15 VARCHAR(75) null,CustomInfo16 VARCHAR(75) null,CustomInfo17 VARCHAR(75) null,CustomInfo18 VARCHAR(75) null,CustomInfo19 VARCHAR(75) null,CustomInfo20 VARCHAR(75) null,CustomInfo21 VARCHAR(75) null,CustomInfo22 VARCHAR(75) null,CustomInfo23 VARCHAR(75) null,CustomInfo24 VARCHAR(75) null,CustomInfo25 VARCHAR(75) null,CustomInfo26 VARCHAR(75) null,CustomInfo27 VARCHAR(75) null,CustomInfo28 VARCHAR(75) null,CustomInfo29 VARCHAR(75) null,CustomInfo30 VARCHAR(75) null,Comments VARCHAR(75) null,OnExpireAction INTEGER,NewUserBill INTEGER,MbrUserindex INTEGER,IsMbr BOOLEAN,AffiliateIndex INTEGER,PaymentMethod INTEGER,Token VARCHAR(75) null,BankName VARCHAR(75) null,BankAddress VARCHAR(75) null,BankAccountName VARCHAR(75) null,BankAccountNumber VARCHAR(75) null,TransferCurrencyType VARCHAR(75) null,NewPlanIndex INTEGER,Language VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,UserCategory VARCHAR(75) null,UserSubCategory VARCHAR(75) null,UserIdentificationNo VARCHAR(75) null,Mobile VARCHAR(75) null,SecurityQuestion VARCHAR(75) null,SecurityAnswer VARCHAR(75) null,FaxHome VARCHAR(75) null,Salutation VARCHAR(75) null,DateOfBirth DATE null,Gender INTEGER,UserFieldsUpdateFor VARCHAR(75) null,lastselfcarelogin DATE null,paymentResponsible INTEGER,LastRenewalDate DATE null,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,invoicePreference INTEGER,ShippingAddress1 VARCHAR(75) null,ShippingAddress2 VARCHAR(75) null,ShippingCity VARCHAR(75) null,ShippingState VARCHAR(75) null,ShippingCountry VARCHAR(75) null,ShippingZip VARCHAR(75) null,tags VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table userdetailshistory";
     public static final String ORDER_BY_JPQL = " ORDER BY subscriberDetailHistory.userIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY userdetailshistory.UserIndex ASC";
@@ -522,7 +522,7 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
         attributeGetterFunctions.put("state", SubscriberDetailHistory::getState);
         attributeSetterBiConsumers.put("state", (BiConsumer<SubscriberDetailHistory, String>) SubscriberDetailHistory::setState);
         attributeGetterFunctions.put("country", SubscriberDetailHistory::getCountry);
-        attributeSetterBiConsumers.put("country", (BiConsumer<SubscriberDetailHistory, String>) SubscriberDetailHistory::setCountry);
+        attributeSetterBiConsumers.put("country", (BiConsumer<SubscriberDetailHistory, Long>) SubscriberDetailHistory::setCountry);
         attributeGetterFunctions.put("zip", SubscriberDetailHistory::getZip);
         attributeSetterBiConsumers.put("zip", (BiConsumer<SubscriberDetailHistory, String>) SubscriberDetailHistory::setZip);
         attributeGetterFunctions.put("phoneHome", SubscriberDetailHistory::getPhoneHome);
@@ -980,21 +980,14 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
 
     @JSON
     @Override
-    public String getCountry()
+    public long getCountry()
     {
-        if (_country == null)
-        {
-            return "";
-        }
-        else
-        {
-            return _country;
-        }
+        return _country;
     }
 
 
     @Override
-    public void setCountry(String country)
+    public void setCountry(long country)
     {
         if (_columnOriginalValues == Collections.EMPTY_MAP)
         {
@@ -3517,11 +3510,6 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
             subscriberDetailHistoryCacheModel.state = null;
         }
         subscriberDetailHistoryCacheModel.country = getCountry();
-        String country = subscriberDetailHistoryCacheModel.country;
-        if ((country != null) && (country.length() == 0))
-        {
-            subscriberDetailHistoryCacheModel.country = null;
-        }
         subscriberDetailHistoryCacheModel.zip = getZip();
         String zip = subscriberDetailHistoryCacheModel.zip;
         if ((zip != null) && (zip.length() == 0))
@@ -4104,7 +4092,7 @@ public class SubscriberDetailHistoryModelImpl extends BaseModelImpl<SubscriberDe
     private String _address2;
     private String _city;
     private String _state;
-    private String _country;
+    private long _country;
     private String _zip;
     private String _phoneHome;
     private String _phoneWork;

@@ -32,7 +32,7 @@
 		<field name="address2" type="String" />
 		<field name="city" type="String" />
 		<field name="state" type="String" />
-		<field name="country" type="String" />
+		<field name="country" type="long" />
 		<field name="zip" type="String" />
 		<field name="phoneHome" type="String" />
 		<field name="phoneWork" type="String" />

@@ -339,7 +339,7 @@ create table userdetailshistory (
 	Address2 VARCHAR(75) null,
 	City VARCHAR(75) null,
 	State VARCHAR(75) null,
-	Country VARCHAR(75) null,
+	Country LONG,
 	Zip VARCHAR(75) null,
 	PhoneHome VARCHAR(75) null,
 	PhoneWork VARCHAR(75) null,
