@@ -54,7 +54,7 @@
 		<column name="address2" type="String" db-name="Address2" />
 		<column name="city" type="String" db-name="City" />
 		<column name="state" type="String" db-name="State" />
-		<column name="country" type="String" db-name="Country" />
+		<column name="country" type="long" db-name="Country" />
 		<column name="zip" type="String" db-name="Zip" />
 		<column name="shippingaddress1" type="String" db-name="ShippingAddress1" />
 		<column name="shippingaddress2" type="String" db-name="ShippingAddress2" />

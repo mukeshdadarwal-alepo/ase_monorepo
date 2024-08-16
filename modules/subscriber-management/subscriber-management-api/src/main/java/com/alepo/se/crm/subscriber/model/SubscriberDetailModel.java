@@ -220,8 +220,7 @@ public interface SubscriberDetailModel extends BaseModel<SubscriberDetail>
      *
      * @return the country of this subscriber detail
      */
-    @AutoEscape
-    public String getCountry();
+    public long getCountry();
 
 
     /**
@@ -229,7 +228,7 @@ public interface SubscriberDetailModel extends BaseModel<SubscriberDetail>
      *
      * @param country the country of this subscriber detail
      */
-    public void setCountry(String country);
+    public void setCountry(long country);
 
 
     /**
