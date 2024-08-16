@@ -258,7 +258,7 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
         Long sCountry = getCountry();
         if (sCountry == 0 )
         {
-            return 0L;
+            return "";
         }
         try
         {
