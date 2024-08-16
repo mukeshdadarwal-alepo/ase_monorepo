@@ -633,6 +633,9 @@ public class InventoryTransferFacade
         {
             logger_.info(e.getMessage());
         }
+        if (!StockTransferPolicyLocalServiceUtil.isAllowedOutsideHierarchcy(transferFrom.getAffiliateIndex()) && StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex())) {
+            throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_UPWARDS_IN_HIERARCHY);
+        }
         if (transferFrom != null && transferTo != null)
         {
             if (!StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()))

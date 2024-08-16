@@ -81,7 +81,6 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     private static final String defaultIp = "0.0.0.0";
     private static final String localIP = "127.0.0.1";
 
-
     /**
      * Default constructor for SubscriberOperationsHistoryUtil. Initializes a new instance
      * of the utility class without any predefined context or response. This is typically
@@ -225,7 +224,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         invoiceOperationCodes.addAll(Arrays.asList(PipelineOperationsConstants.GENERATEINVOICE, PipelineOperationsConstants.CANCELINVOICE,
                 PipelineOperationsConstants.REGENERATEINVOICE));
         DelegateResponse response = new DelegateResponse();
-        response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
+        response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         String subscriberId = StringPool.BLANK;
         if (ctx.containsKey("skipHistoryLog"))
         {
@@ -258,7 +257,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         {
             if (operationsEvent == null)
             {
-                logger_.info("Skipping Operation History as Event is not configured for Command [" + ctx.getOperationCode() + "]");
+                logger_.info("Skipping Operation History as Event is not configured for Command [" + operation + "]");
                 return response;
             }
             if (!ctx.containsKey("isCustomHistoryLogging") && isAddDelete(ctx, operationsEvent, invoiceOperationCodes))
@@ -271,7 +270,8 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             SortedMap<String, Object> oldAttributes = new TreeMap<String, Object>();
             Map<String, Method> methods = null;
             // skipping the methods for invoice apis
-            if (!invoiceOperationCodes.contains(ctx.getOperationCode()) && newObject != null && !StringUtils.isEmpty(String.valueOf(newObject)))
+            if (!invoiceOperationCodes.contains(operationsEvent.getCommandName()) && newObject != null
+                    && !StringUtils.isEmpty(String.valueOf(newObject)))
                 methods = AjaxHelper.getGetterMethods(Class.forName(newObject.getClass().getName()));
             String fieldsUpdated = getObjectPropertiesAsFieldsToLog(operationsEvent, oldObject);
             if (!ctx.containsKey("isCustomHistoryLogging") && !StringUtils.isEmpty(fieldsUpdated))
@@ -682,7 +682,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         operationsHistory.setUserIndex(Long.parseLong(primaryKey));
         try
         {
-            if (invoiceOperationCodes.contains(ctx.getOperationCode()))
+            if (invoiceOperationCodes.contains(operationsEvent.getCommandName()))
             {
                 // it's not add or delete for the invoice apis
                 return false;
