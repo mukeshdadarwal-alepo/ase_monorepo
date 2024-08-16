@@ -74,7 +74,7 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
     public static final Object[][] TABLE_COLUMNS = {{"affiliateIndex", Types.BIGINT}, {"affiliateName", Types.VARCHAR}, {"address", Types.VARCHAR},
             {"city", Types.VARCHAR}, {"phone", Types.VARCHAR}, {"affiliateCommission", Types.FLOAT}, {"userIndex", Types.BIGINT},
             {"PartnerType", Types.INTEGER}, {"PartnerSubType", Types.VARCHAR}, {"Zip", Types.VARCHAR}, {"State", Types.VARCHAR},
-            {"Country", Types.VARCHAR}, {"Email", Types.VARCHAR}, {"customField1", Types.VARCHAR}, {"customField2", Types.VARCHAR},
+            {"Country", Types.BIGINT}, {"Email", Types.VARCHAR}, {"customField1", Types.VARCHAR}, {"customField2", Types.VARCHAR},
             {"customField3", Types.VARCHAR}, {"customField4", Types.VARCHAR}, {"customField5", Types.VARCHAR}, {"customNumField1", Types.BIGINT},
             {"customNumField2", Types.BIGINT}, {"customNumField3", Types.BIGINT}, {"customNumField4", Types.BIGINT},
             {"customNumField5", Types.BIGINT}, {"customDate1", Types.TIMESTAMP}, {"customDate2", Types.TIMESTAMP}, {"customDate3", Types.TIMESTAMP},
@@ -96,7 +96,7 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
         TABLE_COLUMNS_MAP.put("PartnerSubType", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Zip", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("State", Types.VARCHAR);
-        TABLE_COLUMNS_MAP.put("Country", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("Country", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("Email", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("customField1", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("customField2", Types.VARCHAR);
@@ -123,7 +123,7 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
         TABLE_COLUMNS_MAP.put("LastUpdateDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("AssignTicketOnEscalationTo", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table affiliates (affiliateIndex LONG not null primary key,affiliateName VARCHAR(75) null,address VARCHAR(75) null,city VARCHAR(75) null,phone VARCHAR(75) null,affiliateCommission DOUBLE,userIndex LONG,PartnerType INTEGER,PartnerSubType VARCHAR(75) null,Zip VARCHAR(75) null,State VARCHAR(75) null,Country VARCHAR(75) null,Email VARCHAR(75) null,customField1 VARCHAR(75) null,customField2 VARCHAR(75) null,customField3 VARCHAR(75) null,customField4 VARCHAR(75) null,customField5 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG,customNumField3 LONG,customNumField4 LONG,customNumField5 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,policyIndex LONG,accountStatus INTEGER,ServiceIdentifier VARCHAR(75) null,airtimereversalpolicyindex LONG,UserPaymentBalance DOUBLE,CreditLimit DOUBLE,CreationDate DATE null,LastUpdateDate DATE null,AssignTicketOnEscalationTo LONG)";
+    public static final String TABLE_SQL_CREATE = "create table affiliates (affiliateIndex LONG not null primary key,affiliateName VARCHAR(75) null,address VARCHAR(75) null,city VARCHAR(75) null,phone VARCHAR(75) null,affiliateCommission DOUBLE,userIndex LONG,PartnerType INTEGER,PartnerSubType VARCHAR(75) null,Zip VARCHAR(75) null,State VARCHAR(75) null,Country LONG,Email VARCHAR(75) null,customField1 VARCHAR(75) null,customField2 VARCHAR(75) null,customField3 VARCHAR(75) null,customField4 VARCHAR(75) null,customField5 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG,customNumField3 LONG,customNumField4 LONG,customNumField5 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,policyIndex LONG,accountStatus INTEGER,ServiceIdentifier VARCHAR(75) null,airtimereversalpolicyindex LONG,UserPaymentBalance DOUBLE,CreditLimit DOUBLE,CreationDate DATE null,LastUpdateDate DATE null,AssignTicketOnEscalationTo LONG)";
     public static final String TABLE_SQL_DROP = "drop table affiliates";
     public static final String ORDER_BY_JPQL = " ORDER BY affiliates.partnerType ASC, affiliates.affiliateName ASC";
     public static final String ORDER_BY_SQL = " ORDER BY affiliates.PartnerType ASC, affiliates.affiliateName ASC";
@@ -391,7 +391,7 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
         attributeGetterFunctions.put("state", Affiliates::getState);
         attributeSetterBiConsumers.put("state", (BiConsumer<Affiliates, String>) Affiliates::setState);
         attributeGetterFunctions.put("country", Affiliates::getCountry);
-        attributeSetterBiConsumers.put("country", (BiConsumer<Affiliates, String>) Affiliates::setCountry);
+        attributeSetterBiConsumers.put("country", (BiConsumer<Affiliates, Long>) Affiliates::setCountry);
         attributeGetterFunctions.put("email", Affiliates::getEmail);
         attributeSetterBiConsumers.put("email", (BiConsumer<Affiliates, String>) Affiliates::setEmail);
         attributeGetterFunctions.put("customField1", Affiliates::getCustomField1);
@@ -740,21 +740,14 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
 
     @JSON
     @Override
-    public String getCountry()
+    public long getCountry()
     {
-        if (_country == null)
-        {
-            return "";
-        }
-        else
-        {
-            return _country;
-        }
+        return _country;
     }
 
 
     @Override
-    public void setCountry(String country)
+    public void setCountry(long country)
     {
         if (_columnOriginalValues == Collections.EMPTY_MAP)
         {
@@ -1538,11 +1531,6 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
             affiliatesCacheModel.state = null;
         }
         affiliatesCacheModel.country = getCountry();
-        String country = affiliatesCacheModel.country;
-        if ((country != null) && (country.length() == 0))
-        {
-            affiliatesCacheModel.country = null;
-        }
         affiliatesCacheModel.email = getEmail();
         String email = affiliatesCacheModel.email;
         if ((email != null) && (email.length() == 0))
@@ -1754,7 +1742,7 @@ public class AffiliatesModelImpl extends BaseModelImpl<Affiliates> implements Af
     private String _partnerSubType;
     private String _zip;
     private String _state;
-    private String _country;
+    private long _country;
     private String _email;
     private String _customField1;
     private String _customField2;

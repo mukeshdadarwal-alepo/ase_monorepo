@@ -140,7 +140,7 @@ public class AffiliatesWrapper extends BaseModelWrapper<Affiliates> implements A
         {
             setState(state);
         }
-        String country = (String) attributes.get("country");
+        Long country = (Long) attributes.get("country");
         if (country != null)
         {
             setCountry(country);
@@ -398,7 +398,7 @@ public class AffiliatesWrapper extends BaseModelWrapper<Affiliates> implements A
      * @return the country of this affiliates
      */
     @Override
-    public String getCountry()
+    public long getCountry()
     {
         return model.getCountry();
     }
@@ -863,7 +863,7 @@ public class AffiliatesWrapper extends BaseModelWrapper<Affiliates> implements A
      * @param country the country of this affiliates
      */
     @Override
-    public void setCountry(String country)
+    public void setCountry(long country)
     {
         model.setCountry(country);
     }

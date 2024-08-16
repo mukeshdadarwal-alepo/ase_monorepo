@@ -18,7 +18,7 @@
 		<column name="partnerSubType" type="String" db-name="PartnerSubType" />
 		<column name="zip" type="String" db-name="Zip" />
 		<column name="state" type="String" db-name="State" />
-		<column name="country" type="String" db-name="Country" />
+		<column name="country" type="long" db-name="Country" />
 		<column name="email" type="String" db-name="Email" />
 		<column name="customField1" type="String" db-name="customField1" />
 		<column name="customField2" type="String" db-name="customField2" />       
