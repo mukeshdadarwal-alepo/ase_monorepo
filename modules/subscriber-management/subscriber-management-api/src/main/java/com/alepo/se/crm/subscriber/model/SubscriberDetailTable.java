@@ -39,7 +39,7 @@ public class SubscriberDetailTable extends BaseTable<SubscriberDetailTable>
     public final Column<SubscriberDetailTable, String> address2 = createColumn("Address2", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailTable, String> city = createColumn("City", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailTable, String> state = createColumn("State", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-    public final Column<SubscriberDetailTable, String> country = createColumn("Country", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailTable, Long> country = createColumn("Country", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailTable, String> zip = createColumn("Zip", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailTable, String> shippingaddress1 = createColumn("ShippingAddress1", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);

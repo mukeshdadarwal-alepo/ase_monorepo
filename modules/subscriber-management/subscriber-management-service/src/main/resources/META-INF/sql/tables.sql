@@ -566,7 +566,7 @@ create table userdetails (
 	Address2 VARCHAR(75) null,
 	City VARCHAR(75) null,
 	State VARCHAR(75) null,
-	Country VARCHAR(75) null,
+	Country LONG,
 	Zip VARCHAR(75) null,
 	ShippingAddress1 VARCHAR(75) null,
 	ShippingAddress2 VARCHAR(75) null,
