@@ -49,7 +49,7 @@
 		<field name="partnerSubType" type="String" />
 		<field name="zip" type="String" />
 		<field name="state" type="String" />
-		<field name="country" type="String" />
+		<field name="country" type="long" />
 		<field name="email" type="String" />
 		<field name="customField1" type="String" />
 		<field name="customField2" type="String" />

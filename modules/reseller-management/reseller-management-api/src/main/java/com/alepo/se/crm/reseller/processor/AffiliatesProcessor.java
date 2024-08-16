@@ -130,7 +130,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
                 userDetailsImpl.set_mobile(ctx.getStringValue("phone"));
                 userDetailsImpl.set_zip(ctx.getStringValue("zip"));
                 userDetailsImpl.set_city(ctx.getStringValue("city"));
-                userDetailsImpl.set_country(ctx.getStringValue("country"));
+                userDetailsImpl.set_country(Long.parseLong(ctx.getValue("country").toString()));
                 userDetailsImpl.set_email(ctx.getStringValue("email"));
             }
             else
@@ -258,7 +258,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
                 userDetailsImpl.set_mobile(ctx.getStringValue("phone"));
                 userDetailsImpl.set_zip(ctx.getStringValue("zip"));
                 userDetailsImpl.set_city(ctx.getStringValue("city"));
-                userDetailsImpl.set_country(ctx.getStringValue("country"));
+                userDetailsImpl.set_country(Long.parseLong(ctx.getValue("country").toString()));
                 userDetailsImpl.set_email(ctx.getStringValue("email"));
             }
             else
