@@ -236,8 +236,7 @@ public interface SubscriberDetailHistoryModel extends BaseModel<SubscriberDetail
      *
      * @return the country of this subscriber detail history
      */
-    @AutoEscape
-    public String getCountry();
+    public long getCountry();
 
 
     /**
@@ -245,7 +244,7 @@ public interface SubscriberDetailHistoryModel extends BaseModel<SubscriberDetail
      *
      * @param country the country of this subscriber detail history
      */
-    public void setCountry(String country);
+    public void setCountry(long country);
 
 
     /**
