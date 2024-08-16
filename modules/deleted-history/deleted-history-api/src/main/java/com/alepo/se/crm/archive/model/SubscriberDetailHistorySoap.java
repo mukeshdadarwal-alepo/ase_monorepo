@@ -318,13 +318,13 @@ public class SubscriberDetailHistorySoap implements Serializable
     }
 
 
-    public String getCountry()
+    public long getCountry()
     {
         return _country;
     }
 
 
-    public void setCountry(String country)
+    public void setCountry(long country)
     {
         _country = country;
     }
@@ -1449,7 +1449,7 @@ public class SubscriberDetailHistorySoap implements Serializable
     private String _address2;
     private String _city;
     private String _state;
-    private String _country;
+    private long _country;
     private String _zip;
     private String _phoneHome;
     private String _phoneWork;

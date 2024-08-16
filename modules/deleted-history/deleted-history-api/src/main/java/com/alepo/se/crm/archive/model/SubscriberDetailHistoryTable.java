@@ -42,7 +42,7 @@ public class SubscriberDetailHistoryTable extends BaseTable<SubscriberDetailHist
     public final Column<SubscriberDetailHistoryTable, String> address2 = createColumn("Address2", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailHistoryTable, String> city = createColumn("City", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailHistoryTable, String> state = createColumn("State", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-    public final Column<SubscriberDetailHistoryTable, String> country = createColumn("Country", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<SubscriberDetailHistoryTable, Long> country = createColumn("Country", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailHistoryTable, String> zip = createColumn("Zip", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailHistoryTable, String> phoneHome = createColumn("PhoneHome", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailHistoryTable, String> phoneWork = createColumn("PhoneWork", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
