@@ -621,77 +621,55 @@ public class InventoryTransferFacade
      *
      * @AIGeneratedComment.
      */
-    public void validateTransferAllowed(DelegateContext ctx) throws SystemException, AlepoCustomException
-    {
+    public void validateTransferAllowed(DelegateContext ctx) throws SystemException, AlepoCustomException {
         Affiliates transferFrom = null, transferTo = null;
-        try
-        {
-            transferFrom = AffiliatesLocalServiceUtil.getAffiliates(String.valueOf(ctx.getValue("transferFrom", "")));
-            transferTo = AffiliatesLocalServiceUtil.getAffiliates(String.valueOf(ctx.getValue("transferTo", "")));
+        try {
+            String transferFromValue = String.valueOf(ctx.getValue("transferFrom", ""));
+            String transferToValue = String.valueOf(ctx.getValue("transferTo", ""));
+            transferFrom = AffiliatesLocalServiceUtil.getAffiliates(transferFromValue);
+            transferTo = AffiliatesLocalServiceUtil.getAffiliates(transferToValue);
+        } catch (SystemException e) {
+            logger_.info("SystemException occurred while retrieving affiliates: " + e.getMessage());
         }
-        catch (SystemException e)
-        {
-            logger_.info(e.getMessage());
-        }
-        if (!StockTransferPolicyLocalServiceUtil.isAllowedOutsideHierarchcy(transferFrom.getAffiliateIndex()) && StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex())) {
-            throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_UPWARDS_IN_HIERARCHY);
-        }
-        if (transferFrom != null && transferTo != null)
-        {
-            if (!StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()))
-            {
-                Integer fromPartnerType = transferFrom.getPartnerType();
-                Integer toPartnerType = transferTo.getPartnerType();
-                fromPartnerType = fromPartnerType != null ? fromPartnerType : 0;
-                toPartnerType = toPartnerType != null ? toPartnerType : 0;
-                if (fromPartnerType.intValue() == 3 && toPartnerType.intValue() == 1)
-                {
-                    throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_EXTERNAL_TO_INTERNAL);
-                }
-            }
-            if (!StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex()))
-            {
-                List<Affiliates> upwardAffiliateList = new ArrayList<>();
-                upwardAffiliateList.addAll(AffiliateHierarchyLocalServiceUtil.getUpwardsAffiliateHierarchy(transferFrom.getAffiliateIndex()));
-                for (Affiliates aff : upwardAffiliateList)
-                {
-                    logger_.info(aff.getAffiliateIndex() + " aff upward list");
-                    if (aff.getAffiliateName().equals(transferTo.getAffiliateName()))
-                    {
-                        throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_UPWARDS_IN_HIERARCHY);
-                    }
-                }
-            }
-            if (transferFrom.getAffiliateName().equals(transferTo.getAffiliateName()))
-            {
+
+        if (transferFrom != null && transferTo != null) {
+            if (transferFrom.getAffiliateName().equals(transferTo.getAffiliateName())) {
                 throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_AIRTIME_TRANSFER_SAME_AFFILIATE);
             }
-            else if (!StockTransferPolicyLocalServiceUtil.isAllowedOutsideHierarchcy(transferFrom.getAffiliateIndex()))
-            {
-                try
-                {
-                    if (!AffiliatesLocalServiceUtil
-                            .getAllAffiliateMapByPartnerCategory(transferFrom.getAffiliateIndex(),
-                                    StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()),
-                                    transferFrom.getAffiliateIndex(),
-                                    StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex()))
-                            .containsKey((transferTo.getAffiliateName())))
-                    {
-                        throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_OUTSIDE_HIERARCHY);
-                    }
-                }
-                catch (AlepoRollBackException e)
-                {
-                    throw new AlepoCustomException(ctx.getOperationCode(), e);
-                }
+            boolean isExternalToInternal = transferFrom.getPartnerType() == 3 && transferTo.getPartnerType() == 1;
+            final Affiliates finalTransferTo = transferTo;
+            
+            List<Affiliates> upwardHierarchyList = AffiliateHierarchyLocalServiceUtil.getUpwardsAffiliateHierarchy(transferFrom.getAffiliateIndex());
+            logger_.info("Upward Hierarchy Affiliates for transferFrom (" + transferFrom.getAffiliateIndex() + "):");
+            
+            for (Affiliates affiliate : upwardHierarchyList) {
+                logger_.info("Affiliate in Upward Hierarchy: " + affiliate.getAffiliateName());
             }
+            
+            boolean isDestiniationInUpwardHierarchy = upwardHierarchyList.stream()
+                    .anyMatch(affiliate -> affiliate.getAffiliateName().equals(finalTransferTo.getAffiliateName()));
+            String childHierarchyData = AffiliateHierarchyLocalServiceUtil.getChildHierarchyData(transferFrom.getAffiliateIndex());
+            boolean isDestinationChildAffiliate = childHierarchyData.contains(finalTransferTo.getAffiliateName());
+
+            if (!isDestiniationInUpwardHierarchy && !isDestinationChildAffiliate
+                    && !StockTransferPolicyLocalServiceUtil.isAllowedOutsideHierarchcy(transferFrom.getAffiliateIndex())) {
+                throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_OUTSIDE_HIERARCHY);
+            }
+            
+            if (isDestiniationInUpwardHierarchy && !StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex())) {
+                throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_UPWARDS_IN_HIERARCHY);
+            }
+            
+            if (isExternalToInternal && !StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex())) {
+                throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_EXTERNAL_TO_INTERNAL);
+            }
+            
             ctx.setValue("subscriberId", ctx.getStringValue("transferTo"));
-        }
-        else
-        {
+        } else {
             throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_AFFILIATE_NOT_FOUND);
         }
     }
+
 
 
     /**
