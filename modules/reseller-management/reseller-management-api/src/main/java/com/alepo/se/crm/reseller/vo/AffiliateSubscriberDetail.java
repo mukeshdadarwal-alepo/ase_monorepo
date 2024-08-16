@@ -23,7 +23,7 @@ public class AffiliateSubscriberDetail
     private String _address2;
     private String _city;
     private String _state;
-    private String _country;
+    private long _country;
     private String _zip;
     private String _phoneHome;
     private String _phoneWork;
@@ -343,7 +343,7 @@ public class AffiliateSubscriberDetail
      *
      * @AIGeneratedComment.
      */
-    public String get_country()
+    public long get_country()
     {
         return _country;
     }
@@ -352,13 +352,13 @@ public class AffiliateSubscriberDetail
     /**
      * Sets the country for the current user's address.
      *
-     * @param _country The country to set.
+     * @param object The country to set.
      *
      * @AIGeneratedComment.
      */
-    public void set_country(String _country)
+    public void set_country(long object)
     {
-        this._country = _country;
+        this._country =  object;
     }
 
 

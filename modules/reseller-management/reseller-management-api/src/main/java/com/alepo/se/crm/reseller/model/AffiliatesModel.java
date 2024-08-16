@@ -250,8 +250,7 @@ public interface AffiliatesModel extends BaseModel<Affiliates>
      *
      * @return the country of this affiliates
      */
-    @AutoEscape
-    public String getCountry();
+    public long getCountry();
 
 
     /**
@@ -259,7 +258,7 @@ public interface AffiliatesModel extends BaseModel<Affiliates>
      *
      * @param country the country of this affiliates
      */
-    public void setCountry(String country);
+    public void setCountry(long country);
 
 
     /**

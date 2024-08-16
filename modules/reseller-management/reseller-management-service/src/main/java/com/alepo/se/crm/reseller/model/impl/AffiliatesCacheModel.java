@@ -208,14 +208,7 @@ public class AffiliatesCacheModel implements CacheModel<Affiliates>, Externaliza
         {
             affiliatesImpl.setState(state);
         }
-        if (country == null)
-        {
-            affiliatesImpl.setCountry("");
-        }
-        else
-        {
-            affiliatesImpl.setCountry(country);
-        }
+        affiliatesImpl.setCountry(country);
         if (email == null)
         {
             affiliatesImpl.setEmail("");
@@ -358,7 +351,7 @@ public class AffiliatesCacheModel implements CacheModel<Affiliates>, Externaliza
         partnerSubType = objectInput.readUTF();
         zip = objectInput.readUTF();
         state = objectInput.readUTF();
-        country = objectInput.readUTF();
+        country = objectInput.readLong();
         email = objectInput.readUTF();
         customField1 = objectInput.readUTF();
         customField2 = objectInput.readUTF();
@@ -450,14 +443,7 @@ public class AffiliatesCacheModel implements CacheModel<Affiliates>, Externaliza
         {
             objectOutput.writeUTF(state);
         }
-        if (country == null)
-        {
-            objectOutput.writeUTF("");
-        }
-        else
-        {
-            objectOutput.writeUTF(country);
-        }
+        objectOutput.writeLong(country);
         if (email == null)
         {
             objectOutput.writeUTF("");
@@ -545,7 +531,7 @@ public class AffiliatesCacheModel implements CacheModel<Affiliates>, Externaliza
     public String partnerSubType;
     public String zip;
     public String state;
-    public String country;
+    public long country;
     public String email;
     public String customField1;
     public String customField2;
