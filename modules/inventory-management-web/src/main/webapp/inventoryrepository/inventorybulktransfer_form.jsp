@@ -159,19 +159,7 @@
 			$('.transfer').attr("disabled", "disabled");
 		}
 	}
-	
-	 document.addEventListener('DOMContentLoaded', function() {
-	 	document.getElementById('myFile').addEventListener('change', function(event) {
-		     const file = event.target.files[0];
-		     const fileNameDisplay = document.getElementById('fileName');
-		     if (file) {
-		  	   fileNameDisplay.textContent = file.name;
-		     }
-		     else{
-		  	   fileNameDisplay.textContent = 'No file chosen';
-		     }
-	 	});
-	 });
+
 		
 </script>
 
@@ -198,10 +186,12 @@
                   
                     <alepo-core:div class="d-flex justify-content-center col-md-12 py-4">
                             <label><alepo-core:message key="INVENTORY_BULK_TRANSFER_FILE"/><font color="red">*</font></label> 
-                            <input style="display:none;" type="file" id="myFile" name="<portlet:namespace/>dataFile" class=" documentFile pl-4 required" accept="text/plain">
-				            <button type ="button" class="btn btn-primary required" onclick="document.getElementById('myFile').click();" name="<portlet:namespace/>dataFile"><i class="fa-solid fa-file"></i> Choose File</button>
-				            <span class="file-name pr-2" id="fileName">No file chosen</span>
-                            <a href="#" id="viewTemplate" onclick="return showTemplate();">View Template</a>
+                            <input style="display:none;" type="file" id="myFile" name="<portlet:namespace/>dataFile" class=" documentFile dataInputFile pl-4 required" accept="text/plain">
+				            <button type ="button" class="btn btn-primary chooseButton required" onclick="$('#myFile').click();" name="<portlet:namespace/>dataFile"><i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" /></button>
+				            <span class="file-name pr-2 pt-1" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
+				            <div class="ml-2">
+                            <a href="#" id="viewTemplate" onclick="return showTemplate();"><liferay-ui:message key="VIEW_TEMPLATE" /></a>
+                            </div>
                     </alepo-core:div>
                    
                     <alepo-core:div class="col-md-6 pb-2" style="display:none;">

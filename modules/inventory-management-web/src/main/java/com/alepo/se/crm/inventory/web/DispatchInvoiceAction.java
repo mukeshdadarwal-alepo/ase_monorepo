@@ -51,9 +51,11 @@ public class DispatchInvoiceAction extends GenericPortlet
             SalesOrderDetail salesOrderDetail = isRechargeCall(actionRequest);
             if (salesOrderDetail != null)
             {
+                String subscriberId = StringPool.BLANK;
                 String affiliateId = getAffiliateId(actionRequest);
                 DelegateContext context = createContext(actionRequest);
                 String mobileNumber = context.getStringValue("mobileNo");
+                subscriberId = context.getStringValue("customerName");
                 double rechargeAmount = salesOrderDetail.getCost();
                 // Validate recharge operation
                 DelegateContext rechargeValidationContext = new DelegateContext();
@@ -61,6 +63,7 @@ public class DispatchInvoiceAction extends GenericPortlet
                 rechargeValidationContext.setValue("identifierVal", mobileNumber);
                 rechargeValidationContext.setValue("transactionValue", rechargeAmount);
                 rechargeValidationContext.setValue("affiliateId", affiliateId);
+                rechargeValidationContext.setValue("subscriberId", subscriberId);
                 rechargeValidationContext.setOperationCode("validateRecharge");
                 logger.info("Calling Operation validateRecharge for mobileNumber: " + mobileNumber + ", rechargeAmount: " + rechargeAmount);
                 ActionResponseClass validationResponse = processOperation(rechargeValidationContext);
@@ -70,7 +73,6 @@ public class DispatchInvoiceAction extends GenericPortlet
                 }
                 // Get subscriber ID from validation response
                 JSONObject validationAttributes = validationResponse.getAdditionalAttributes();
-                String subscriberId = StringPool.BLANK;
                 if (validationAttributes != null)
                 {
                     subscriberId = validationAttributes.getString("subscriberId");
