@@ -224,7 +224,7 @@ $(document).ready(function() {
 	<actionHTML> 
 		<alepo-core:button id="add-button" class="add-button float-right" iconClass="fa-solid fa-plus btn-icon mr-1" languageKey="Add" onclick="addDocuments();" dependson="add"></alepo-core:button>
 		<alepo-core:span dependson="deletecheckbox">
-			<alepo-core:button id="oTableAffiliateDocument_delete-button" iconClass="fa-regular fa-trash-can btn-outline-icon"  languageKey="USERDOCUMENTS_DELETE" class="delete-button float-right" onClick="deleteuserDocument();" style="display: none;" />
+			<alepo-core:button id="oTableAffiliateDocument_delete-button" iconClass="fa-regular fa-trash-can btn-icon"  languageKey="USERDOCUMENTS_DELETE" class="delete-button float-right" onClick="deleteuserDocument();" style="display: none;" />
 		</alepo-core:span>
 	</actionHTML>
 </alepo-datatable:datatable>
