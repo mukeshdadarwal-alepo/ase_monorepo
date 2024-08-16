@@ -1,5 +1,5 @@
 Bundle-Name: Alepo Generic Artifacts Module
 Bundle-Description: This is a dummy bnd.bnd file.
 Bundle-SymbolicName: com.alepo.se.artifacts
-Bundle-Version: 12.3.0
+Bundle-Version: 12.3.1
 -sources: true

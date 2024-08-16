@@ -1,5 +1,5 @@
 Bundle-Name: Alepo Language Module
 Bundle-Description: Alepo way of sharing language keys through OSGI services. Resource files located at tomcat ROOT.
 Bundle-SymbolicName: com.alepo.se.language
-Bundle-Version: 12.3.0
+Bundle-Version: 12.3.1
 -sources: true
