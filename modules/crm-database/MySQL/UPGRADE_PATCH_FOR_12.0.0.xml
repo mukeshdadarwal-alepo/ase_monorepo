@@ -1831,4 +1831,62 @@
 	<changeSet author='lovish.kalra' id='25July2024_13:20:00_tag'>
     	<tagDatabase tag='12.3.1_25July2024_13:20:00' />
 	</changeSet>
+	<changeSet author='mayur.jaware' id='08Aug2024_15:48:00'>
+    	<comment>SER-11411:updateTroubleTicket doesn't capture all the updated fields.</comment>
+    	<sql>
+        	<![CDATA[
+	            UPDATE operationsevent SET FIELDSUPDATED='troubleTicketIndex,troubleTicketType,severity,subscriberIndex,problemDescription,masterTicketId,STATUS' where COMMANDNAME='updateTroubleTicket';
+        	]]>
+    	</sql>
+    	<rollback>
+	        <sql>
+            	<![CDATA[
+                	UPDATE operationsevent SET FIELDSUPDATED='troubleTicketIndex,troubleTicketType,severity,subscriberIndex,problemDescription,masterTicketId' where COMMANDNAME='updateTroubleTicket';
+            	]]>
+        	</sql>
+    	</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='08Aug2024_15:48:00_tag'>
+    	<tagDatabase tag='12.3.1_08Aug2024_15:48:00' />
+	</changeSet>
+	<changeSet author='ruhi.sharma' id='13Aug2024_11:00:00'>
+    	<comment>SER-11225: TT_ASSIGNED_TO_SYSTEMUSER_INAPP event in not getting triggered when trying to hit addTroubleTicket operation for affiliate</comment>
+    	<sql>
+        	<![CDATA[
+	            UPDATE event SET BEFORESC = NULL WHERE EVENTNAME = 'TT_ASSIGNED_TO_SYSTEMUSER';
+        	]]>
+    	</sql>
+    	<rollback>
+	        <sql>
+            	<![CDATA[
+                	UPDATE event SET BEFORESC = NULL WHERE EVENTNAME = 'TT_ASSIGNED_TO_SYSTEMUSER';
+            	]]>
+        	</sql>
+    	</rollback>
+	</changeSet>
+	<changeSet author='ruhi.sharma' id='13Aug2024_11:00:00_tag'>
+    	<tagDatabase tag='12.3.1_13Aug2024_11:00:00' />
+	</changeSet>
+	<changeSet author='mayur.jaware' id='16Aug2024_09:15:00'>
+    	<comment>SER-10932:getting error while fetching the country during switch plan EOP</comment>
+    	<sql>
+        	<![CDATA[
+	            ALTER TABLE userdetails MODIFY COLUMN COUNTRY BIGINT(20);
+				ALTER TABLE affiliates MODIFY COLUMN COUNTRY BIGINT(20);
+				ALTER TABLE userdetailshistory MODIFY COLUMN COUNTRY BIGINT(20);
+        	]]>
+    	</sql>
+    	<rollback>
+	        <sql>
+            	<![CDATA[
+                	ALTER TABLE userdetails MODIFY COLUMN COUNTRY varchar(600);
+					ALTER TABLE affiliates MODIFY COLUMN COUNTRY int(11);
+					ALTER TABLE userdetailshistory MODIFY COLUMN COUNTRY varchar(600);
+            	]]>
+        	</sql>
+    	</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='16Aug2024_09:15:00_tag'>
+    	<tagDatabase tag='12.3.1_16Aug2024_09:15:00' />
+	</changeSet>
 </databaseChangeLog>
