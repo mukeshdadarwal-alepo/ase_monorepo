@@ -646,17 +646,17 @@ public class InventoryTransferFacade
                 logger_.info("Affiliate in Upward Hierarchy: " + affiliate.getAffiliateName());
             }
             
-            boolean isDestiniationInUpwardHierarchy = upwardHierarchyList.stream()
+            boolean isDestinationInUpwardHierarchy = upwardHierarchyList.stream()
                     .anyMatch(affiliate -> affiliate.getAffiliateName().equals(finalTransferTo.getAffiliateName()));
             String childHierarchyData = AffiliateHierarchyLocalServiceUtil.getChildHierarchyData(transferFrom.getAffiliateIndex());
             boolean isDestinationChildAffiliate = childHierarchyData.contains(finalTransferTo.getAffiliateName());
 
-            if (!isDestiniationInUpwardHierarchy && !isDestinationChildAffiliate
+            if (!isDestinationInUpwardHierarchy && !isDestinationChildAffiliate
                     && !StockTransferPolicyLocalServiceUtil.isAllowedOutsideHierarchcy(transferFrom.getAffiliateIndex())) {
                 throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_OUTSIDE_HIERARCHY);
             }
             
-            if (isDestiniationInUpwardHierarchy && !StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex())) {
+            if (isDestinationInUpwardHierarchy && !StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex())) {
                 throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_UPWARDS_IN_HIERARCHY);
             }
             
