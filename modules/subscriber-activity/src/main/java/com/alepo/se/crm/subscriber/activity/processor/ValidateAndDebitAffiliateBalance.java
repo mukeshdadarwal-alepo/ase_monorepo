@@ -22,6 +22,7 @@ import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -214,22 +215,20 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
                     String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
                             "associateAffiliateWithPlan");
                     boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
-                    if (isAssociateAffiliateWithPlan)
-                    {
-                        Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(affiliate.getAffiliateName());
-                        ctxNew.setValue("userPaymentBalance", subscriber.getUserPaymentBalance());
-                    }
-                    else
-                    {
-                        ctxNew.setValue("userPaymentBalance", affiliate.getUserPaymentBalance());
-                    }
+                    Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(affiliate.getAffiliateName());
+                    ctxNew.setValue("userPaymentBalance",
+                            isAssociateAffiliateWithPlan ? subscriber.getUserPaymentBalance() : affiliate.getUserPaymentBalance());
                     ctxNew.setValue("affiliateIndex", ctx.getValue("affiliateIndex"));
                     ctxNew.setValue("subscriberId", affiliate.getAffiliateName());
                     ctxNew.setValue("Amount", ctx.getValue("amount"));
                     ctxNew.setValue("transactionType", "Debit");
+                    ctxNew.setValue(Subscriber.class.getName(), subscriber);
                     ctxNew.setValue("operationComment", ctx.getValue("operationComment"));
-                    OperationsEvent operationsEvent = OperationsEventLocalServiceUtil.getOperationsEvent("postAmount");
-                    SubscriberOperationsHistoryUtil.writeOperationsHistory("postAmount", operationsEvent, ctxNew);
+                    String postAmountEventCode = PipelineOperationsConstants.POSTAMOUNTFORAFFILIATE.equalsIgnoreCase(ctx.getOperationCode())
+                            ? PipelineOperationsConstants.POSTAMOUNTFORAFFILIATE
+                            : PipelineOperationsConstants.POSTAMOUNT;
+                    OperationsEvent operationsEvent = OperationsEventLocalServiceUtil.getOperationsEvent(postAmountEventCode);
+                    SubscriberOperationsHistoryUtil.writeOperationsHistory(postAmountEventCode, operationsEvent, ctxNew);
                 }
             }
             catch (Exception e)
