@@ -11,6 +11,8 @@
  */
 package com.alepo.se.crm.reseller.service;
 
+import com.alepo.se.crm.reseller.exception.*;
+
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.jsonwebservice.JSONWebService;

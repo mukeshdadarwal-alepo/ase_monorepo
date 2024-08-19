@@ -723,8 +723,7 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
      */
     public void getAllUpwardActiveAffiliates(Long parentAffiliateIndex, List<Affiliates> upwardAffiliateList)
     {
-        logger.debug("parentAffiliateIndex is ------------------------------------" + parentAffiliateIndex);
-        boolean isRootNotReached = true;
+        boolean isRootNotReached = parentAffiliateIndex != 0;
         try
         {
             while (isRootNotReached)
@@ -735,21 +734,32 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
                     Affiliates aff = AffiliatesLocalServiceUtil.getAffiliates(affiliate.getAffiliateIndex());
                     if (aff.getAccountStatus() == 0)
                     {
+                        logger.info("Adding active affiliate: " + aff.getAffiliateName() + " to upwardAffiliateList");
                         upwardAffiliateList.add(aff);
+                    }
+                    else
+                    {
+                        logger.info("Affiliate " + aff.getAffiliateName() + " is not active, skipping.");
                     }
                 }
                 AffiliateHierarchy affiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(parentAffiliateIndex);
+                logger.info("Retrieved AffiliateHierarchy with ParentAffiliateIndex: " + affiliateHierarchy.getParentAffiliateIndex() + ", IsRoot: "
+                        + affiliateHierarchy.getIsRoot());
                 if (affiliateHierarchy.getIsRoot())
                 {
                     isRootNotReached = false;
                 }
-                parentAffiliateIndex = affiliateHierarchy.getParentAffiliateIndex();
+                else
+                {
+                    parentAffiliateIndex = affiliateHierarchy.getParentAffiliateIndex();
+                }
             }
         }
         catch (PortalException | SystemException e)
         {
-            logger.debug("Exception ------------------------------------" + e.getMessage());
+            logger.info("Exception occurred during getAllUpwardActiveAffiliates: " + e.getMessage());
         }
+        logger.info("Completed getAllUpwardActiveAffiliates. Total active affiliates found: " + upwardAffiliateList.size());
     }
 
 
@@ -772,6 +782,7 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
             AffiliateHierarchy affiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(affiliateIndex);
             AffiliateHierarchy affiliateParentHierarchy = AffiliateHierarchyLocalServiceUtil
                     .getAffiliateHierarchy(affiliateHierarchy.getParentAffiliateIndex());
+            affiliateList.add(AffiliatesLocalServiceUtil.getAffiliates(affiliateParentHierarchy.getAffiliateIndex()));
             getAllUpwardActiveAffiliates(affiliateParentHierarchy.getParentAffiliateIndex(), affiliateList);
         }
         catch (PortalException | SystemException e)
