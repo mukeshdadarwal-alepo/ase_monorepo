@@ -28,20 +28,20 @@
 <div class="container-fluid">
    <form id="revoke-changeproduct-eop-fm" name="<portlet:namespace/>fm"  action="<%= actionURL %>" method="POST">
     <input type="hidden" id="operation" name="<portlet:namespace/>onExpireAction" value="0">
-      <alepo-core:div class="row px-4">
-         <alepo-core:div class="col-md-6 pb-2" >
-            <alepo-core:div class="row">
-               <label class="mr-3"><liferay-ui:message key="EFFECTIVE_PLAN_AFTER_REVOKE"/></label>
-               <%=subscriber.getProductName()%>
-            </alepo-core:div>
+      <alepo-core:div class="row">
+         <alepo-core:div class="col-6 pb-2" >
+         	<label><liferay-ui:message key="EFFECTIVE_PLAN_AFTER_REVOKE"/></label>
          </alepo-core:div>
-         <alepo-core:div class="col-md-6 pb-2" >
-            <alepo-core:div class="row">
-               <label class="mr-3"><liferay-ui:message key="PLAN_CHANGE_REQUESTED"/><input type="hidden" name="listType" value="cancelSwitchPlanEop"/></label>
-               <%=operationDate %>
-            </alepo-core:div>
+         <alepo-core:div class="col-6 pb-2" >
+         	<label><%=subscriber.getProductName()%></label>
          </alepo-core:div>
-         <alepo-core:div class="col-md-6 pb-2" >
+         <alepo-core:div class="col-6 pb-2" >
+         	<label><liferay-ui:message key="PLAN_CHANGE_REQUESTED"/><input type="hidden" name="listType" value="cancelSwitchPlanEop"/></label>
+         </alepo-core:div>
+         <alepo-core:div class="col-6 pb-2" >
+         	<label><%=operationDate %></label>
+         </alepo-core:div>
+         <alepo-core:div class="col-md-6 px-4 pb-2" >
             <alepo-core:div class="row">
                <label><liferay-ui:message key="COMMENTS"/><font color="red">*</font></label>
             </alepo-core:div>
