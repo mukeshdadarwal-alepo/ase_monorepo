@@ -88,6 +88,7 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessorAbstract
         try
         {
             String operationCode = ctx.getOperationCode();
+            ctx.setValue("newObject", ctx.getValue(TroubleTickets.class.getName()));
             boolean updateChildTicketStatus = ctx.containsKey("updateChildrenStatus") && "1".equals(ctx.getStringValue("updateChildrenStatus"))
                     && ctx.containsKey("status") && !StringUtils.isEmpty(ctx.getStringValue("status"));
             if (updateChildTicketStatus)
