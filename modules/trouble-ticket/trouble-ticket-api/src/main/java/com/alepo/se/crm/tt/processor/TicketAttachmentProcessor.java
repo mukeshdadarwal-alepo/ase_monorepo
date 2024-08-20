@@ -1,7 +1,6 @@
 package com.alepo.se.crm.tt.processor;
 
 import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
 import com.alepo.se.crm.tt.model.TicketAttachments;
@@ -15,13 +14,9 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.model.User;
-import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.File;
 import java.io.IOException;
@@ -159,64 +154,41 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
                 entityImpl = TroubleTicketsLocalServiceUtil.getTroubleTickets(troubleTicketIndex);
             }
             ctx.setValue("subscriberIndex", entityImpl.getSubscriberIndex());
-            String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "");
-            outputfilePath += "/Ticket_Attachments/" + tempUploadPath;
-            File folder = new File(outputfilePath);
-            File[] listOfFiles = folder.listFiles();
-            if (listOfFiles != null)
+            File file = new File(tempUploadPath);
+            // checkDuplicateFile(file.getName(), ticketIndex);
+            byte[] contents = FileUtils.readFileToByteArray(file);
+            TicketAttachments attachment = TicketAttachmentsLocalServiceUtil
+                    .createTicketAttachments(CounterLocalServiceUtil.increment(TicketAttachments.class.getName()));
+            attachment.setTicketIndex(entityImpl.getTroubleTicketIndex());
+            ctx.setValue("TICKETINDEX", attachment.getTicketIndex());
+            if (ctx.getSource().equalsIgnoreCase("Selfcare Portal"))
             {
-                for (int i = 0; i < listOfFiles.length; i++)
-                {
-                    File file = listOfFiles[i];
-                    if (file.isFile())
-                    {
-                        long ticketIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("troubleTicketIndex")));
-                        checkDuplicateFile(file.getName(), ticketIndex);
-                        byte[] contents = FileUtils.readFileToByteArray(file);
-                        TicketAttachments attachment = TicketAttachmentsLocalServiceUtil
-                                .createTicketAttachments(CounterLocalServiceUtil.increment(TicketAttachments.class.getName()));
-                        attachment.setTicketIndex(entityImpl.getTroubleTicketIndex());
-                        ctx.setValue("TICKETINDEX", attachment.getTicketIndex());
-                        User sysUser = ctx.containsKey("performBy")
-                                ? UserLocalServiceUtil.getUserByScreenName(PortalUtil.getDefaultCompanyId(), ctx.getValue("performBy").toString())
-                                : UserLocalServiceUtil.getUserByScreenName(PortalUtil.getDefaultCompanyId(), "wsrc");
-                        if (ctx.getSource().equalsIgnoreCase("Selfcare Portal") || ctx.containsKey("performBy"))
-                        {
-                            attachment.setCreatedBy(sysUser.getScreenName());
-                        }
-                        else
-                        {
-                            attachment.setCreatedBy(SubscriberLocalServiceUtil.getSubscriber(entityImpl.getSubscriberIndex()).getSubscriberId());
-                        }
-                        attachment.setCreatedDate(new Date());
-                        if (ctx.containsKey("attachmentDescription"))
-                        {
-                            attachment.setDescription(ctx.getValue("attachmentDescription").toString());
-                        }
-                        attachment.setContents(toHexString(contents));
-                        attachment.setFilename(file.getName());
-                        ctx.setValue("FILENAME", attachment.getFilename());
-                        if (ctx.containsKey("contentType"))
-                        {
-                            attachment.setContentType(ctx.getValue("contentType").toString());
-                        }
-                        attachment.setContentLength(contents.length);
-                        TicketAttachmentsLocalServiceUtil.addTicketAttachments(attachment);
-                        boolean isDeleted = file.delete();
-                        if (!isDeleted)
-                        {
-                            logger_.error("Failed to delete attachment file " + file.getAbsolutePath());
-                        }
-                    }
-                }
+                attachment.setCreatedBy(SubscriberLocalServiceUtil.getSubscriber(entityImpl.getSubscriberIndex()).getSubscriberId());
+            }
+            else
+            {
+                attachment.setCreatedBy(ctx.getValue("performBy").toString());
+            }
+            attachment.setCreatedDate(new Date());
+            if (ctx.containsKey("attachmentDescription"))
+            {
+                attachment.setDescription(ctx.getValue("attachmentDescription").toString());
+            }
+            attachment.setContents(toHexString(contents));
+            attachment.setFilename(file.getName());
+            ctx.setValue("FILENAME", attachment.getFilename());
+            if (ctx.containsKey("contentType"))
+            {
+                attachment.setContentType(ctx.getValue("contentType").toString());
+            }
+            attachment.setContentLength(contents.length);
+            TicketAttachmentsLocalServiceUtil.addTicketAttachments(attachment);
+            boolean isDeleted = file.delete();
+            if (!isDeleted)
+            {
+                logger_.error("Failed to delete attachment file " + file.getAbsolutePath());
             }
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
-        }
-        catch (AlepoCustomException e)
-        {
-            logger_.error(e.getMessage());
-            logger_.trace(e);
-            response.setStatusKey("TroubleTicketOperation", e.getErrorKey(), e.getArgs());
         }
         catch (IOException e)
         {
@@ -229,37 +201,6 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
             response.setStatusKey(ctx.getOperationCode(), TroubleTicketErrorKeys.KEY_FAILED_TO_ADD_ATTACHMENT);
         }
         return response;
-    }
-
-
-    /**
-     * Checks for the existence of a file with the same name in the context of a given
-     * ticket. Throws an exception if a duplicate file is found.
-     *
-     * @param fileName The name of the file to check for duplicates.
-     * @param ticketIndex The index of the ticket to check within.
-     * @throws AlepoCustomException If a duplicate file is found.
-     *
-     * @AIGeneratedComment.
-     */
-    // This method is used to check duplicate file name
-    private void checkDuplicateFile(String fileName, long ticketIndex) throws AlepoCustomException
-    {
-        try
-        {
-            List<TicketAttachments> ticketAttachmentList = TicketAttachmentsLocalServiceUtil.getTicketAttachmentsByTicketIndex(ticketIndex);
-            for (TicketAttachments ticketAttachment : ticketAttachmentList)
-            {
-                if (fileName.equalsIgnoreCase(ticketAttachment.getFilename()))
-                {
-                    throw new AlepoCustomException("TroubleTicketOperation", TroubleTicketErrorKeys.FILE_NAME_ALREADY_EXIST_WITH_GIVEN_NAME);
-                }
-            }
-        }
-        catch (SystemException e)
-        {
-            logger.warn("Error in checking duplicate file: " + e.getMessage());
-        }
     }
 
 
@@ -281,7 +222,7 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
             DynamicQuery deleteQuery = TicketAttachmentsLocalServiceUtil.dynamicQuery()
                     .add(PropertyFactoryUtil.forName("ticketIndex").eq(entityImpl.getTroubleTicketIndex()));
             List<Object> list = TicketAttachmentsLocalServiceUtil.dynamicQuery(deleteQuery);
-            for (Iterator iterator = list.iterator(); iterator.hasNext();)
+            for (Iterator<?> iterator = list.iterator(); iterator.hasNext();)
             {
                 TicketAttachments ticketAttachments = (TicketAttachments) iterator.next();
                 TicketAttachmentsLocalServiceUtil.deleteTicketAttachments(ticketAttachments);
