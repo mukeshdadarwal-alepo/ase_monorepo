@@ -27,9 +27,13 @@
 	{
 	    tableauUrl = (String) sessionForTableau.getAttribute("tabLeauURL");
 	}else{
-    Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[TableauSettings]", "admin.conf");
-    tableauUrl = GetterUtil.getString(configMap.get("internetProtocol"), "http") + "://" + GetterUtil.getString(configMap.get("serverIP")) + ":"
-            + GetterUtil.getString(configMap.get("serverPort"));
+    	Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[TableauSettings]", "admin.conf");
+	    if (StringUtils.isEmpty(GetterUtil.getString(configMap.get("serverPort")))){
+	        tableauUrl = GetterUtil.getString(configMap.get("internetProtocol"), "http") + "://" + GetterUtil.getString(configMap.get("serverIP"));
+	    }else{
+	    	tableauUrl = GetterUtil.getString(configMap.get("internetProtocol"), "http") + "://" + GetterUtil.getString(configMap.get("serverIP")) + ":"
+	            + GetterUtil.getString(configMap.get("serverPort"));
+	    }
 	}
 	
 	String tabLeauTrustedURL = tableauUrl + "/trusted/" + tableauAuthenticationCode + "/views";
