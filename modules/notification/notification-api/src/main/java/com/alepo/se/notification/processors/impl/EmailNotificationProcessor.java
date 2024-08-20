@@ -318,6 +318,19 @@ public class EmailNotificationProcessor extends Notification
     }
 
 
+    /**
+     * Processes the response after attempting to send an email with a MimeMessage. It
+     * updates the response based on the success or failure of the email sending.
+     *
+     * @param response The initial TriggerResponse object to be updated.
+     * @param message The MimeMessage used for sending the email.
+     * @param htmlContent The HTML content of the email that was sent.
+     * @param contentId The ID used for the inline content.
+     * @return The updated TriggerResponse object reflecting the result of the email
+     *         sending.
+     *
+     * @AIGeneratedComment.
+     */
     private TriggerResponse processResponse(TriggerResponse response, MimeMessage message, String htmlContent, String contentId)
             throws TriggerProcessException, MessagingException
     {
@@ -352,10 +365,12 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * Sends the email.
-     * 
-     * @param message the mime message
-     * @return true, if successful
+     * Sends an email using a MimeMessage object.
+     *
+     * @param message The MimeMessage containing the email content and configuration.
+     * @return True if the email was sent successfully, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean sendEmail(MimeMessage message)
     {
@@ -396,15 +411,16 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * Sends the email.
-     * 
-     * @param response the trigger response
-     * @param htmlContent the html body
-     * @param byteArray the array containing the bytes against the inline attachment
-     * @param attachmentMimeType the type of attachment like for .png file it would be
-     *            image/png
-     * @return the trigger response
-     * @throws TriggerProcessException the trigger process exception
+     * Sends an email with an inline attachment and updates the response accordingly.
+     *
+     * @param response The initial TriggerResponse object to be updated after sending the
+     *            email.
+     * @param htmlContent The HTML content of the email to be sent.
+     * @param byteArray The byte array representing the inline attachment.
+     * @param attachmentMimeType The MIME type of the attachment.
+     * @return The updated TriggerResponse object after attempting to send the email.
+     *
+     * @AIGeneratedComment.
      */
     private TriggerResponse sendEmailWithInlineAttachment(TriggerResponse response, String htmlContent, byte[] byteArray, String attachmentMimeType)
             throws AddressException
@@ -465,13 +481,15 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * add recipent for email
-     * 
-     * @param message the Mime Message
-     * @param htmlContent the html body
-     * @param recipientType the type of recipents like CC,BCC,TO
-     * @param recipents list of recipent.
-     * @throws MessagingException the trigger process exception
+     * Adds a list of recipients to the provided MimeMessage under a specific recipient
+     * type.
+     *
+     * @param message The MimeMessage object to which recipients are to be added.
+     * @param recipientType The type of recipients to add (e.g., TO, CC, BCC).
+     * @param recipients A list of InternetAddress objects representing the recipients.
+     * @throws MessagingException if there is an issue modifying the MimeMessage.
+     *
+     * @AIGeneratedComment.
      */
     private void addRecipients(MimeMessage message, Message.RecipientType recipientType, List<InternetAddress> recipients) throws MessagingException
     {
@@ -480,10 +498,15 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * createMessageBodyPart in the email
-     * 
-     * @param htmlContent the html body
-     * @throws MessagingException the trigger process exception
+     * Creates a MimeBodyPart for the email message body using the provided HTML content.
+     * This method encapsulates the HTML content in a format suitable for email
+     * transmission.
+     *
+     * @param htmlContent The HTML content to be included in the email message body.
+     * @return A MimeBodyPart that contains the HTML content.
+     * @throws MessagingException if there is an error creating the message body part.
+     *
+     * @AIGeneratedComment.
      */
     private MimeBodyPart createMessageBodyPart(String htmlContent) throws MessagingException
     {
@@ -494,12 +517,18 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * createMessageBodyPart in the email
-     * 
-     * @param contentId the content ID for attachement
-     * @param byteArray the array containing the bytes against the inline attachment
-     * @param attachmentMimeType the type of mime attachement
-     * @throws MessagingException the trigger process exception
+     * Creates an inline attachment MimeBodyPart from the given byte array and content ID.
+     * This method constructs a body part that can be used to embed an attachment directly
+     * within the email content.
+     *
+     * @param byteArray The byte array representing the attachment content.
+     * @param attachmentMimeType The MIME type of the attachment.
+     * @param contentId The content ID used to reference the attachment within the email.
+     * @return A MimeBodyPart representing the inline attachment.
+     * @throws MessagingException if there is an error during the creation of the inline
+     *             attachment.
+     *
+     * @AIGeneratedComment.
      */
     private MimeBodyPart createInlineAttachment(byte[] byteArray, String attachmentMimeType, String contentId) throws MessagingException
     {
@@ -514,11 +543,16 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * createMultipart for the email
-     * 
-     * @param messageBodyPart message body part for mail
-     * @param attachmentBodyPart the attachement body part for mail
-     * @throws MessagingException the trigger process exception
+     * Creates a new MimeMultipart object containing the provided message body and
+     * attachment parts. This method is responsible for combining the message content and
+     * attachment into a multipart email structure.
+     *
+     * @param messageBodyPart The body part of the email message.
+     * @param attachmentBodyPart The attachment part of the email.
+     * @return A MimeMultipart object containing both the message body and the attachment.
+     * @throws MessagingException if there is an error creating the multipart content.
+     *
+     * @AIGeneratedComment.
      */
     private MimeMultipart createMultipart(MimeBodyPart messageBodyPart, MimeBodyPart attachmentBodyPart) throws MessagingException
     {
@@ -622,9 +656,13 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * check whether there is an inline attachment or not.
+     * Checks if the provided HTML content contains an inline attachment. This static
+     * method parses the HTML content to determine the presence of inline attachments.
      *
-     * @param htmlContent the mail message
+     * @param htmlContent The HTML content to check for inline attachments.
+     * @return True if an inline attachment is found, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean hasInlineAttachment(String htmlContent)
     {
