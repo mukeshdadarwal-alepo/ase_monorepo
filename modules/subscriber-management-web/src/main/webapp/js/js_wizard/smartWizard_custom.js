@@ -139,7 +139,7 @@ function onfailureExecute(data){
 		   $('.userId').html($('[name='+nameSpaceExtract+'subscriberId]').val());
 		   $('.userIdentificationNo').html($('[name='+nameSpaceExtract+'userIdentificationNo]').val());
 		   $('.password').html($('[name=password]').val());
-		   var productName=$('[name='+nameSpaceExtract+'productName] option:selected').html();
+		   var productName = $('[name='+nameSpaceExtract+'productName]').val();
 		   $('.productName').html(productName);			
 		   
 			var customFieldsHtml='<div class="content-tab"><h2><label>Additional Details</label></h2><table class="taglib-search-iterator">';
