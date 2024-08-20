@@ -21,7 +21,7 @@ jQuery(document).ready(function() {
 		beforeSubmit: function(){
 			$('.response').remove();
 			if($('#alepo-usersimport-form').valid()){
-				$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/ajax-loader.gif?t=3" /><br/> Processing...</h3>' }); 
+				$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i><br/> Processing...</h3>' });
 				return true;
 			}
 			return false;
