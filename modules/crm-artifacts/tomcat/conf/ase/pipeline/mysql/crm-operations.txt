@@ -2902,3 +2902,42 @@ JavaProcessor@|@com.alepo.se.extension.processor.UpdateSystemUserPasswordProcess
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@childSubscriberId,parentSubscriberId
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.userhierarchy.ChildSubscriberHierarchyValidator@|@
 
+[eSimDownloadOrder]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@downloadOrder
+
+[eSimConfirmOrder]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@confirmOrder
+
+[eSimCancelOrder]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@cancelOrder
+
+[eSimReleaseProfile]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@releaseProfile
+
+[eSimProfileInfo]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@getProfileInfo
+
+[eSimHandleDownloadProgressInfo]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@handleDownloadProgressInfo
+
+[addQrCode][The Operation is used to add the QR code record for the subscriber]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@addQrCode
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@qrCodeEventParams|EMAIL_ESIM_QR_NOTIFICATION|true|false
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@getQrCodeDetails
+
+[updateQrCode][The Operation is used to update the QR code and maintain the history for the subscriber]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@updateQrCode
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@getQrCodeDetails
+
+[getQrCodeDetails][This API returns the QR code details of a subscriber.]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@getQrCodeDetails
+
+[sendQrEmail][This will send QR details notification on the customer email]
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@qrCodeEventParams|EMAIL_ESIM_QR_NOTIFICATION|true|false
+
+[deleteQrCode][This API deletes the QR code details of a subscriber.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@deleteQrCode
