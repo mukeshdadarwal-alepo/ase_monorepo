@@ -1,11 +1,31 @@
 package com.alepo.se.rest.api.resource;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.rest.api.service.RestResource;
 import com.alepo.se.rest.api.service.RestService;
+import com.alepo.se.rest.api.util.RestConverter;
+import com.alepo.se.rest.api.util.RestUtil;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.upload.UploadServletRequest;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
 
+import java.io.File;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import javax.servlet.http.HttpServletRequest;
@@ -26,9 +46,6 @@ import javax.ws.rs.core.MultivaluedMap;
 import javax.ws.rs.core.Response;
 import javax.ws.rs.core.UriInfo;
 
-import org.glassfish.jersey.media.multipart.FormDataContentDisposition;
-import org.glassfish.jersey.media.multipart.FormDataParam;
-
 
 @Path("/generic")
 @Produces({"application/xml", "application/json"})
@@ -36,8 +53,7 @@ import org.glassfish.jersey.media.multipart.FormDataParam;
 public class GenericResource extends RestResource
 {
 
-    // TODO: Remove authHeader parameter and test
-    private static final String FILE_FIELD = "file";
+    private static final Log _log = LogFactoryUtil.getLog(GenericResource.class);
 
 
     public GenericResource(RestService restLocalService)
@@ -66,7 +82,7 @@ public class GenericResource extends RestResource
         MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
         queryParams.add("operation", operationName);
         RestResponse restResponse = this.getRestLocalService().get(queryParams, httpServletRequest);
-        return restResponse.createResponse(false);
+        return restResponse.createResponse(true);
     }
 
 
@@ -143,13 +159,116 @@ public class GenericResource extends RestResource
 
     @POST
     @Path("{troubleTicketIndex}/troubleTicketAttachment")
-    @Produces({MediaType.APPLICATION_JSON})
-    @Consumes({MediaType.APPLICATION_JSON, MediaType.MULTIPART_FORM_DATA})
-    public Response uploadFile(@PathParam("troubleTicketIndex") String troubleTicketIndex, @FormDataParam(FILE_FIELD) final byte[] bytes,
-            @FormDataParam(FILE_FIELD) final FormDataContentDisposition disposition, @Context HttpServletRequest httpServletRequest)
+    @Consumes({MediaType.MULTIPART_FORM_DATA})
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response uploadFile(@PathParam("troubleTicketIndex") String troubleTicketIndex, @Context HttpServletRequest httpServletRequest)
     {
-        RestResponse restResponse = new RestResponse();
-        return restResponse.createResponse(true);
+        try
+        {
+            UploadServletRequest uploadServletRequest = PortalUtil.getUploadServletRequest(httpServletRequest);
+            String fileName = uploadServletRequest.getFileName("file");
+            InputStream inputStream = uploadServletRequest.getFileAsStream("file");
+            //
+            String attachmentDescription = uploadServletRequest.getParameter("attachmentDescription");
+            //
+            _log.info("filename:" + fileName + " description:" + attachmentDescription);
+            Map<String, String> userDocumentsConfig = ConfUtil.getConfiguration("admin", "", "TroubleTickets");
+            List<String> allowedFileExtensions = new ArrayList<String>();
+            if (userDocumentsConfig.containsKey("allowedFileExtensions"))
+            {
+                allowedFileExtensions = Arrays.asList(GetterUtil.getString(userDocumentsConfig.get("allowedFileExtensions")).split(","));
+            }
+            long allowedFileContentLength = 0;
+            if (userDocumentsConfig.containsKey("allowedFileContentLength"))
+            {
+                allowedFileContentLength = GetterUtil.getLong(userDocumentsConfig.get("allowedFileContentLength"));
+            }
+            //
+            String extension = fileName.substring(fileName.lastIndexOf('.') + 1);
+            String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "");
+            outputfilePath += "/Ticket_Attachments/" + troubleTicketIndex + File.separator;
+            //
+            File uploadDir = new File(outputfilePath);
+            if (!uploadDir.exists())
+            {
+                uploadDir.mkdirs();
+            }
+            //
+            File targetFile = new File(uploadDir + File.separator + fileName);
+            Files.copy(inputStream, Paths.get(targetFile.getAbsolutePath()), StandardCopyOption.REPLACE_EXISTING);
+            //
+            long actualFileContentLength = Long.parseLong(String.valueOf(targetFile.length()));
+            final String allowedLengthString = getByteCountToDisplaySize(allowedFileContentLength);
+            final String currentLengthString = getByteCountToDisplaySize(actualFileContentLength);
+            DelegateResponse delegateResponse = DelegateResponse.createResponse();
+            RestResponse restResponse = RestConverter.createRestResponse(delegateResponse);
+            if (actualFileContentLength > allowedFileContentLength)
+            {
+                _log.info("Allowed file size is more than expected::: Allowed " + allowedLengthString + " And current file size is "
+                        + currentLengthString);
+                delegateResponse.setStatusKey("troubleTicketAttachMent", "FILE_SIZE_BIGGER_THAN_ALLOWED", allowedLengthString, currentLengthString);
+                restResponse.setErrorMessage(delegateResponse.getStatusMessage());
+                if ("FILE_SIZE_BIGGER_THAN_ALLOWED".equals(delegateResponse.getStatusMessage()))
+                {
+                    final StringBuilder responseStringBuilder = new StringBuilder();
+                    responseStringBuilder.append("File size is bigger than allowed limit [Allowed = ");
+                    responseStringBuilder.append(allowedLengthString);
+                    responseStringBuilder.append(", Actual= ");
+                    responseStringBuilder.append(currentLengthString);
+                    responseStringBuilder.append("]");
+                    restResponse.setErrorMessage(responseStringBuilder.toString());
+                }
+                restResponse.setErrorCode(delegateResponse.getStatusCode().toString());
+                targetFile.delete();
+                RestUtil.clearAndInvalidateSession(httpServletRequest);
+                return restResponse.createResponse(true);
+            }
+            if (allowedFileExtensions.size() > 0 && !allowedFileExtensions.contains(extension))
+            {
+                delegateResponse.setStatusKey("troubleTicketAttachMent", "INVALID_FILE_TYPE", extension);
+                restResponse.setErrorCode(delegateResponse.getStatusCode().toString());
+                restResponse.setErrorMessage(delegateResponse.getStatusMessage());
+                targetFile.delete();
+                RestUtil.clearAndInvalidateSession(httpServletRequest);
+                return restResponse.createResponse(true);
+            }
+            User user = UserObjectThreadLocal.getObject().getUser();
+            // Creating parameter key/value map for pipeline operation
+            MultivaluedMap<String, String> formParams = new MultivaluedHashMap<>();
+            formParams.add("performBy", user.getScreenName());
+            formParams.add("troubleTicketIndex", troubleTicketIndex);
+            formParams.add("operation", "troubleTicketAttachment");
+            formParams.add("contentType", "application/octet-stream");
+            formParams.add("command", "add");
+            formParams.add("attachmentDescription", attachmentDescription);
+            formParams.add("tempUploadPath", targetFile.getAbsolutePath());
+            restResponse = this.getRestLocalService().post(formParams, httpServletRequest);
+            return restResponse.createResponse(true);
+        }
+        catch (NullPointerException e)
+        {
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
+                    .entity("{\"errorCode\": \"Invalid parameters passed\", errorMessage\":\" The input file is missing \"}").build();
+        }
+        catch (Exception e)
+        {
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
+                    .entity("{\"errorCode\": \"Invalid parameters passed\", errorMessage\":\" " + e.getMessage() + "\"}").build();
+        }
+    }
+
+
+    /**
+     * Method to get readable file size in KB from bytes.
+     *
+     * @param number the input number.
+     */
+    private String getByteCountToDisplaySize(final long bytes)
+    {
+        final double division = (double) bytes / 1024L;
+        final double roundedNumber = Math.round(division * 100) / 100.0;
+        final String formattedSize = String.valueOf(roundedNumber);
+        return formattedSize + " KB";
     }
 
 
