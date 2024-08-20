@@ -13,8 +13,6 @@
     Map<String, String> purchaseOptions = ConfUtil.getInstance().getKeyValues("[PurchaseOption]", "Message.properties");
 	String purchaseOptionsKeys  =  purchaseOptions.keySet().toString().replaceAll("\\[|\\]","");
 	String msisdnAsCustomerId= ConfUtil.getInstance().getKeyValue("Misc", "msisdnAsCustomerId", "Message.properties");
-	
-	long plidValProductBy = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"productPopup_WAR_subscribermanagement");
     
 %>
 <input id="purchaseOptionsKeys" type="hidden" value="<%=purchaseOptionsKeys%>"/>
@@ -49,26 +47,20 @@
               </alepo-core:div>
         </alepo-core:div>
      <alepo-core:div class="col-md-6 pb-2">
-       
        <alepo-core:div class="row">
            <label for="productIndex"><alepo-core:message key="PRODUCT_TYPE"  dependson="productName"/></label>
        </alepo-core:div>
-      <alepo-core:div>
-      <alepo-core:input type="text" readonly="readonly" id="productName" name="productName" value="" class=""/>
-		<liferay-portlet:renderURL  varImpl="productByUrl" windowState="normal" plid="<%=plidValProductBy%>" portletName="productPopup_WAR_subscribermanagement">
-			<liferay-portlet:param name="mvcPath" value="/addcustomerwizard/product_popup.jsp" />
-			<liferay-portlet:param name="CMD" value="productPopup"/>
-		</liferay-portlet:renderURL >
+       <alepo-core:div class="row pb-2">
+           <alepo-core:input type="hidden" readonly="readonly" id="productName" name="productName" value="" class=""/> 
+           <portlet:renderURL var="productByUrl" windowState="pop_up">
+                <portlet:param name="mvcPath" value="/addcustomerwizard/product_popup.jsp" />
+                <portlet:param name="CMD" value="product_popup" />
+            </portlet:renderURL>
+           <alepo-core:buttonsearch id="productsName" class="required" inputValue="" readOnly="readonly" buttonName="searchPlans" buttonClass="" iconClass="" name="productSearch" popuptitle="Select Plan" modalurl='${productByUrl}' popupwidth="850" popupheight="800" popupId="product_Popup" />
+           <br/>
+           <font color="red"><alepo-core:span id="msg_product"></alepo-core:span></font>
+       </alepo-core:div>
      </alepo-core:div>
-     </alepo-core:div>
-    <alepo-core:div class="col-md-6 pb-2">
-        <alepo-core:div class="row pb-2">
-            
-                <input type="button" name="searchProductName" id="search-button" onclick="var acWindow = modalPopup('Select Plan','${productByUrl}'); acWindow.focus();" class="hight22px"/>
-                
-            
-        </alepo-core:div>
-    </alepo-core:div>
 </div>
 	<br/>
 	<div>
