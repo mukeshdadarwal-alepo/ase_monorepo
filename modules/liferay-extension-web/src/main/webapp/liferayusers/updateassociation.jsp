@@ -11,7 +11,7 @@
 							$('.response').remove();
 							var cnf = confirm("Are you sure you want to update Admin Association?");
 							if (cnf){
-								$.blockUI({ message: '<h3><img src="<%=ctxPath%>/html/images/wait30trans.gif" /> Updating Association...</h3>' }); 
+								$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i> Updating Association...</h3>' });
 								return true;
 							}
 							return false;
