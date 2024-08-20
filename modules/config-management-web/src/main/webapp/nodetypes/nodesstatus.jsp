@@ -128,7 +128,7 @@ function fnShowNodeDetails(key){
 	return sOut;
 }
 function executeCommand(operationId,nodeId,asynch){
-	$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Executing Operation ...</h3>' });
+	$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i> Executing Operation ...</h3>' });
 	$.ajax({
 	  type: "POST",
 	  url: "<%=actionURL2%>",

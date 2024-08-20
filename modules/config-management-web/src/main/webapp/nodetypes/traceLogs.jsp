@@ -209,7 +209,7 @@ function Enabletrace(param,data, url, oTable, resultId, message, type,elementNam
 						data:postData,
 						beforeSend: function(){
 							$('.response').remove();
-							$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
+							$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i> Processing...</h3>' });
 							return true;
 						},
 						success: function(result) {
@@ -316,7 +316,7 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 						data:postData,
 						beforeSend: function(){
 							$('.response').remove();
-							$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
+							$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i> Processing...</h3>' });
 							return true;
 						},
 						success: function(result) {

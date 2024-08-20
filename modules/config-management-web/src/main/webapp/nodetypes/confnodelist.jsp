@@ -122,7 +122,7 @@ jQuery(document).ready(function() {
 			beforeSubmit: function(){		
 					$('.response').remove();
 					if($('#alepo-confnodes-fm').valid()){
-						$.blockUI({ message: '<h4><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Applying license on selected node.It might takes several minutes.Please Wait ...</h3>'});
+						$.blockUI({ message: '<h4><i class="fa fa-spinner fa-spin"></i> Applying license on selected node.It might takes several minutes.Please Wait ...</h3>'});
 						return true;
 					}
 						return false;
