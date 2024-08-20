@@ -7,16 +7,16 @@
 	int visitCount = 0; 
 	String metaDescription ="";
 	if(StringUtils.isEmpty(request.getParameter("tablueMetaDesc"))){
-	    metaDescription = layout.getTypeSettingsProperties().getProperty("meta-description_en_US");
+	    metaDescription = layout.getDescription(locale);
 	}else{
 	    metaDescription = ConfUtil.getInstance().getKeyValue("TableauSettings", request.getParameter("tablueMetaDesc"), "")  ;
 	}
 
-	if(StringUtils.isNotBlank(layout.getTypeSettingsProperties().getProperty("meta-keywords_en_US")))
+	if(StringUtils.isNotBlank(layout.getKeywords(locale)))
 	{
-	    String contextParameters = layout.getTypeSettingsProperties().getProperty("meta-keywords_en_US");
+	    String contextParameters = layout.getKeywords(locale);
 	    
-		
+	    logger.info("contextParameters are "+contextParameters);
 	    String[] parameters = contextParameters.split(",");
 	    String urlParameters = "";
 	    for(String param : parameters)
