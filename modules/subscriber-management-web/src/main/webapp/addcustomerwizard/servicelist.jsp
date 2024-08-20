@@ -252,7 +252,7 @@
  				if(productName != "")
  				{
  						$('.productDescription').html(planMap[productName]);
-						$.blockUI({ message: "<h2><img src='/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>" });
+						$.blockUI({ message: "<h2><i class='fa fa-spinner fa-spin'></i> Loading data, Please wait...</h2>" });
 						$("#avptreepane").html($("#loadingdivcontent").html());			
 						//call ajax to populate services...
 						if(previousrequest!=null)
