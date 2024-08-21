@@ -1889,4 +1889,200 @@
 	<changeSet author='mayur.jaware' id='16Aug2024_09:15:00_tag'>
     	<tagDatabase tag='12.3.1_16Aug2024_09:15:00' />
 	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:00:00'>
+		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP+ download order API</comment>
+		<sql>
+			<![CDATA[			
+				INSERT INTO provisioningtargets (PROVISIONINGTARGETINDEX, PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, ACTIVE, DATEFORMAT) VALUES (13,'smdpServer','smdpServer','SMDP Server API condiguration',13,'http://172.16.110.84:5000/gsma/rsp2/es2plus','admin@alepo.com','admin',7,0,0,'yyyyMMdd HH:mm:ss');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('releaseProfileApiURL','/releaseProfile','text',1,'esim','set path of SMDP server release order API url','',0,'0');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('profileInfoApiURL','/getProfileInfo','text',1,'esim','set path of SMDP server getProfileInfo API url','',0,'0');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('downloadOrderApiURL','/downloadOrder','text',1,'esim','set path of SMDP server download order API url','',0,'0');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('confirmOrderApiURL','/confirmOrder','text',1,'esim','set path of SMDP server confirm order API url','',0,'0');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('cancelOrderApiURL','/cancelOrder','text',1,'esim','set path of SMDP server cancel order API url','',0,'0');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('handleDownloadProgressInfoApiURL','/handleDownloadProgressInfo','text',1,'esim','set path of SMDP server handleDownloadProgressInfo API url','',0,'0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				delete from systemconfigurations where CONFIGGROUP='esim';
+				delete from provisioningtargets where PROVISIONINGTARGETNAME = 'smdpServer';	
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:00:00_tag'>
+		<tagDatabase tag='12.3.2_20August2024_16:00:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:05:00'>
+		<comment>SER-11499 :- SER-10731 : Track the previously done changes for the epic in the separate branch (development) for the P1 jiras as per the roadmap</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('8', 'eSIM:0', 1, 'InventoryCategories', 'Configured parameters for eSIM', '', 0, 'Authorized System User,SI');
+				INSERT INTO provisioningtargetparameters (TARGETPARAMETERNAME,PROVISIONINGTARGETINDEX,DESCRIPTION) VALUES ('subscriberId',13,'Subscriber Id'), ('ICCID',13,'ICCID'), ('IMSI',13,'IMSI'), ('subscriberIndex',13,'Subscriber Index'), ('EID',13,'EID'), ('MOBILE',13,'Mobile'), ('EMAIL',13,'Email'), ('DATEOFBIRTH',13,'Date Of Birth');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = '8' and CONFIGGROUP = 'InventoryCategories';
+				DELETE FROM provisioningtargetparameters where PROVISIONINGTARGETINDEX = 13;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:05:00_tag'>
+		<tagDatabase tag='12.3.2_20August2024_16:05:00' />
+	</changeSet>	
+	<changeSet author='lovish.kalra' id='20August2024_16:10:00'>
+		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP download order API for reserving the eSIM inventories</comment>
+		<sql>
+			<![CDATA[
+				CREATE TABLE smdprequestlogs (smdpRequestLogIndex BIGINT PRIMARY KEY AUTO_INCREMENT,subscriberId VARCHAR(255),subscriberIndex BIGINT,operationName VARCHAR(255),apiName VARCHAR(255),timestamp DATETIME,transactionId VARCHAR(255),status INT,request VARCHAR(4000),response VARCHAR(4000),retryCount INT);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DROP TABLE smdprequestlogs;			
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:10:00_tag'>
+		<tagDatabase tag='12.3.2_20August2024_16:10:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:15:00'>
+		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP download order API for reserving the eSIM inventories</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('esimAPIKeys','iccid,profileType,eid,matchingId,releaseFlag,finalProfileStatusIndicator,notificationPointId,notificationPointStatus','text',1,'esim','set path of SMDP server release order API url','',0,'0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'esimAPIKeys' and CONFIGGROUP = 'esim';	
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:15:00_tag'>
+		<tagDatabase tag='12.3.2_20August2024_16:15:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:20:00'>
+		<comment>SER-11499 :- SER-10347 : QR code generation from the input from context</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('QRFormat', 'LPA:1$[SM-DP+Address]$[MatchingId]', 'text', '1', 'QRCodePolicy', 'QRFormat is the pattern in which the QR Code String will get generated.', '', '0', '0');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('QRKeys', 'SM-DP+Address,MatchingId', 'text', '1', 'QRCodePolicy', 'only the configured keys in the QRKeys will be used in order to generate the QR Code String.', '', '0', '0');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('Separator', '$', 'text', '1', 'QRCodePolicy', 'Separator is used to identify the key values from the QRCode format String', '', '0', '0');
+				CREATE TABLE qrcode (QRCODEINDEX int(11) NOT NULL AUTO_INCREMENT,GENERATEDATE datetime DEFAULT NULL,EXPIRYDATE datetime DEFAULT NULL,SENTTIME datetime DEFAULT NULL,STATUS smallint(6) NOT NULL,QRCODESTRING varchar(4098) DEFAULT NULL,SUBSCRIBERINDEX int(11) NOT NULL,ENTITY varchar(128) DEFAULT NULL,ENTITYINDEX int(11) DEFAULT NULL,PRIMARY KEY (QRCODEINDEX));
+				CREATE TABLE qrcodehistory (QRCODEHISTORYINDEX int(11) NOT NULL AUTO_INCREMENT,HISTORYDATE DATETIME NOT NULL,QRCODEINDEX int(11) NOT NULL ,GENERATEDATE datetime DEFAULT NULL,EXPIRYDATE datetime DEFAULT NULL,SENTTIME datetime DEFAULT NULL,STATUS smallint(6) NOT NULL,QRCODESTRING varchar(4098) DEFAULT NULL,SUBSCRIBERINDEX int(11) NOT NULL,ENTITY varchar(128) DEFAULT NULL,ENTITYINDEX int(11) DEFAULT NULL,PRIMARY KEY (QRCODEHISTORYINDEX));
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGGROUP = 'QRCodePolicy';	
+				DROP TABLE qrcode;
+				DROP TABLE qrcodehistory;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:20:00_tag'>
+		<tagDatabase tag='12.3.2_20August2024_16:20:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:25:00'>
+		<comment>SER-11499 :- SER-10294 : As a Product owner, I want CRM to consume DownloadOrder APIs to reserve the inventories in SMDP -- adding operations history for all apis</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES
+				('eSimDownloadOrder', 'eSimDownloadOrder', 'subscriberId, subscriberIndex, Response Body', '', '0', '0', '1', '0'),
+				('eSimCancelOrder', 'eSimCancelOrder', 'subscriberId, subscriberIndex, Response Body', '', '0', '0', '1', '0'),
+				('eSimConfirmOrder', 'eSimConfirmOrder', 'subscriberId, subscriberIndex, Response Body', '', '0', '0', '1', '0'),
+				('eSimProfileInfo', 'eSimProfileInfo', 'subscriberId, subscriberIndex, Response Body', '', '0', '0', '1', '0'),
+				('eSimReleaseProfile', 'eSimReleaseProfile', 'subscriberId, subscriberIndex, Response Body', '', '0', '0', '1', '0'),
+				('eSimHandleDownloadProgressInfo', 'eSimHandleDownloadProgressInfo', 'subscriberId, subscriberIndex, Response Body', '', '0', '0', '1', '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM operationsevent WHERE COMMANDNAME IN ('eSimDownloadOrder', 'eSimCancelOrder', 'eSimConfirmOrder', 'eSimProfileInfo', 'eSimReleaseProfile', 'eSimHandleDownloadProgressInfo');			
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:25:00_tag'>
+		<tagDatabase tag='12.3.2_20August2024_16:25:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:30:00'>
+		<comment>SER-11499 :- SER-10347 : QR code generation from the input from context -- adding operations history for all the QR apis</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES 
+				('addQrCode', 'addQrCode', 'subscriberId,subscriberIndex,QrCodeString', 'com.alepo.product.ase.model.QrCode', '0', '0', '1', '0'), 
+				('updateQrCode', 'updateQrCode', 'subscriberId,subscriberIndex,QrCodeString', 'com.alepo.product.ase.model.QrCode', '0', '0', '1', '0'), 
+				('getQrCodeDetails', 'getQrCodeDetails', 'subscriberId,subscriberIndex,QrCodeString', 'com.alepo.product.ase.model.QrCode', '0', '0', '1', '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM operationsevent WHERE COMMANDNAME IN ('addQrCode', 'updateQrCode', 'getQrCodeDetails');			
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:30:00_tag'>
+		<tagDatabase tag='12.3.2_20August2024_16:30:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:35:00'>
+		<comment>SER-11499 :- SER-10234 : As a operator, I want the CRM shall have an email notification that will send the eSIM activation details like QR code, activation code and SMDP plus address to the customer whenever the profile is released by SMDP plus</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('qrCodeEventParams','firstName,lastName,activationCode,smdpPlusAddress,contentId','text',1,'PipelineConfig','QR code encoded string','0',0,'0');
+				INSERT INTO event (EVENTNAME,EVENTTYPE,SENTFROM,SUBJECT,CUSTOM1,CUSTOM2,CUSTOM3,CONTENTS,BEFORESC,AFTERSC,CUSTOM4,isUpdatableByCustomer,displayname,eventCategory) VALUES ('EMAIL_ESIM_QR_NOTIFICATION',1,'mail@alepo.com','Your eSIM Activation Details','[email]','','','<p data-renderer-start-pos=\"17628\">Dear [firstName] [lastName],</p>\n<p data-renderer-start-pos=\"17658\">We are delighted to inform you that your eSIM activation is now ready! As per your request, we have generated an eSIM profile for your device, and we are pleased to provide you with the details:</p>\n<p data-renderer-start-pos=\"17855\"><strong data-renderer-mark=\"true\">QR Code</strong></p>\n<p data-renderer-start-pos=\"17864\"><img [IMAGESOURCE]=\"cid:[contentId]\" alt=\"QR Code Image\" /></p>\n<p data-renderer-start-pos=\"17883\"><strong data-renderer-mark=\"true\">Activation Code: </strong>[activationCode]</p>\n<p data-renderer-start-pos=\"17957\"><strong data-renderer-mark=\"true\">SMDP+ Address:</strong> [smdpPlusAddress]</p>\n<p data-renderer-start-pos=\"18023\">To activate your eSIM profile and confirm the activation, please follow the steps below:</p>\n<ol class=\"ak-ol\" data-indent-level=\"1\">\n<li>\n<p data-renderer-start-pos=\"18115\">Ensure that your device is connected to the internet.</p>\n</li>\n<li>\n<p data-renderer-start-pos=\"18172\">Open the QR code scanning app on your device or use the built-in QR code scanner in your device\'s camera app.</p>\n</li>\n<li>\n<p data-renderer-start-pos=\"18285\">Scan the provided QR code using the scanning app or camera</p>\n</li>\n<li>\n<p data-renderer-start-pos=\"18347\">If you are unable to scan the QR code, you can manually enter the given details provided above</p>\n</li>\n<li>\n<p data-renderer-start-pos=\"18445\">Follow the on-screen instructions to complete the activation process.</p>\n</li>\n<li>\n<p data-renderer-start-pos=\"18518\">Once activated, you will be ready to enjoy the benefits of eSIM technology on our network.</p>\n</li>\n</ol>\n<p data-renderer-start-pos=\"18612\">If you encounter any issues during the activation process or have any questions, please contact the customer care.</p>','','','',0,'',0);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'qrCodeEventParams';
+				DELETE FROM event WHERE EVENTNAME = 'EMAIL_ESIM_QR_NOTIFICATION';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:35:00_tag'>
+		<tagDatabase tag='12.3.2_20August2024_16:35:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:40:00'>
+		<comment>SER-11499 :- SER-10814 : As an operator I want the CRM to log the eSIM operations in the operation history of the customer</comment>
+		<sql>
+			<![CDATA[
+				UPDATE operationsevent SET fieldsupdated = "subscriberId, ResponseBody, RequestBody" WHERE commandname IN ('eSimDownloadOrder', 'eSimCancelOrder', 'eSimConfirmOrder', 'eSimProfileInfo', 'eSimReleaseProfile', 'eSimHandleDownloadProgressInfo');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE operationsevent SET fieldsupdated = "subscriberId, subscriberIndex, ResponseBody" WHERE commandname IN ('eSimDownloadOrder', 'eSimCancelOrder', 'eSimConfirmOrder', 'eSimProfileInfo', 'eSimReleaseProfile', 'eSimHandleDownloadProgressInfo');	
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:40:00_tag'>
+		<tagDatabase tag='12.3.2_20August2024_16:40:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:45:00'>
+		<comment>SER-11499 :- SER-11037 : eSIM, Selfcare Portal, on eSIM to SIM swap case the QR code should be deleted from the qrcode tables</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('deleteQrCode', 'deleteQrCode', 'subscriberId,subscriberIndex,QrCodeString', 'com.alepo.product.ase.model.QrCode', '0', '0', '1', '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM operationsevent WHERE COMMANDNAME='deleteQrCode';		
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20August2024_16:45:00_tag'>
+		<tagDatabase tag='12.3.2_20August2024_16:45:00' />
+	</changeSet>
 </databaseChangeLog>
