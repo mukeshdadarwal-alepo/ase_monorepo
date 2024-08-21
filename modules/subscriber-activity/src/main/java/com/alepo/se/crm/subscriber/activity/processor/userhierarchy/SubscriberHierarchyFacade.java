@@ -138,6 +138,24 @@ public class SubscriberHierarchyFacade
         collectChildSubscriberIds(subscriberIndex, childSubscriberIds);
         return childSubscriberIds;
     }
+    
+    /**
+     * Finds and returns a Set of Indexes for all children subscribers of the given subscriber
+     * index. This method acts as a public interface to initiate the collection of child
+     * subscriber Indexes.
+     *
+     * @param subscriberIndex The index of the subscriber whose child Indexes are to be found.
+     * @return A Set containing the Indexes of all children subscribers.
+     *
+     * @AIGeneratedComment.
+     */
+    public static Set<String> findSubscriberChildrenIndexes(long subscriberIndex)
+    {
+        Set<String> childSubscriberIndexes = new HashSet<>();
+        // Populate the set with child Indexes using a recursive method to traverse the hierarchy
+        collectChildSubscriberIndexes(subscriberIndex, childSubscriberIndexes);
+        return childSubscriberIndexes;
+    }
 
 
     /**
@@ -174,6 +192,38 @@ public class SubscriberHierarchyFacade
         catch (PortalException | SystemException e)
         {
             // Handle and log any exceptions encountered during the process
+            LOGGER.error("Error retrieving subscriber child hierarchy for the parent index: " + parentIndex);
+            LOGGER.error("Error Message " + e.getMessage());
+        }
+    }
+    
+    /**
+     * Recursively collects the Indexes of all child subscribers given the parent subscriber's
+     * index. The method iterates through child elements and aggregates their Indexes into the
+     * provided Set.
+     *
+     * @param parentIndex The index of the parent subscriber.
+     * @param childIds The Set to which child subscriber Indexes are added.
+     *
+     * @AIGeneratedComment.
+     */
+    private static void collectChildSubscriberIndexes(long parentIndex, Set<String> childIndexes)
+    {
+        try
+        {
+            SubscriberHierarchy subscriberHierarchy = SubscriberHierarchyLocalServiceUtil.getSubscriberHierarchy(parentIndex);
+            if (subscriberHierarchy.getIsParent() == 1)
+            {
+                List<SubscriberHierarchy> childHierarchies = SubscriberHierarchyLocalServiceUtil.findByParentSubscriberIndex(parentIndex);
+                for (SubscriberHierarchy childHierarchy : childHierarchies)
+                {
+                    childIndexes.add(String.valueOf(childHierarchy.getSubscriberIndex()));
+                    collectChildSubscriberIndexes(childHierarchy.getSubscriberIndex(), childIndexes);
+                }
+            }
+        }
+        catch (PortalException | SystemException e)
+        {
             LOGGER.error("Error retrieving subscriber child hierarchy for the parent index: " + parentIndex);
             LOGGER.error("Error Message " + e.getMessage());
         }
