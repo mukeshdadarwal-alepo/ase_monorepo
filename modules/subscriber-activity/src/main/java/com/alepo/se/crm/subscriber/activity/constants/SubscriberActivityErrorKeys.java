@@ -127,6 +127,7 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_NOT_ALLOWED_TO_PURCHASE_CREDITLINE_PLEASE_SETTLED_OLD_ONE = "CREDITLINE_PURCHASE_NOT_ALLOWED_FIRST_SETTLED_OLD_ONE";
     public static final String KEY_INVALID_DURATION_OPTION = "INVALID_DURATION_OPTION";
     public static final String KEY_INVALID_DURATION = "INVALID_DURATION";
+    public static final String KEY_INVALID_VALIDITY_UNIT = "INVALID_VALIDITY_UNIT";
     public static final String KEY_INVALID_AMOUNT = "INVALID_AMOUNT";
     public static final String KEY_INVALID_SERVICEIDENTIFIER = "INVALID_SERVICEIDENTIFIER";
     public static final String KEY_HOTLINESTATUS_UPDATE_FAILED = "HOTLINESTATUS_UPDATE_FAILED";
