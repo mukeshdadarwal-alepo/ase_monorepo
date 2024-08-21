@@ -1889,4 +1889,20 @@
 	<changeSet author='mayur.jaware' id='16Aug2024_09:15:00_tag'>
     	<tagDatabase tag='12.3.1_16Aug2024_09:15:00' />
 	</changeSet>
+	<changeSet author='Adarsh.Kotian' id='21August2024_11:34:16'>
+        <comment>SER-11599 : Remove Keycloak configurations entry from SystemConfigurations table</comment>
+        <sql>
+            <![CDATA[DELETE FROM systemconfigurations WHERE CONFIGGROUP = 'keycloak';]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[INSERT INTO systemconfigurations  (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate, tags) VALUES 
+				('password', 'admin', 'text', 1, 'keycloak', 'This configuration used for keycloak admin authentication for managing system users from crm', '', 0, 'R&D,SI', NULL),
+				('username', 'admin', 'text', 1, 'keycloak', 'This configuration used for keycloak admin authentication for managing system users from crm', '', 0, 'R&D,SI', NULL);]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='Adarsh.Kotian' id='21August2024_11:34:16_tag'>
+        <tagDatabase tag='12.3.1_21August2024_11:34:16' />
+    </changeSet>
 </databaseChangeLog>
