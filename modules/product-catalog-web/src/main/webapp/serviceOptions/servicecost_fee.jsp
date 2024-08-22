@@ -580,7 +580,7 @@
 							<b><alepo-core:message key="RATE_PLAN"/></b>
 			    		</th>
 						<%if(isRatecutter){%>
-						<th colspan="3" style="text-align:center;" >
+						<th colspan="3" >
 							<b><alepo-core:message key="RATE_PLAN_PRIORITY"/></b>
 			    		</th>
 						<%}%>
@@ -617,7 +617,7 @@
 						</alepo-core:td>
 						<%if(isRatecutter){%>
 						<alepo-core:td>
-						 <input id="priority-<%=index %>"  type="Number" class="ratePlanPriority form-control" min="1" /> 
+						 <input id="priority-<%=index %>"  type="Number" style="width:65px;" class="ratePlanPriority form-control" min="1" />
 						</alepo-core:td>						
 				<%}	if(index == 8) { %>
 					<alepo-core:td>
