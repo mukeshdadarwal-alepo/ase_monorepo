@@ -263,10 +263,10 @@ public class RefillFacade
                 case "secs":
                     return Duration.ofSeconds(amount);
                 default:
-                    throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_VALIDITY_UNIT, unit);
+                    throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_DURATION_OPTION, unit);
             }
         } else {
-            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_VALIDITY_UNIT, validityStr);
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_DURATION_OPTION, validityStr);
         }
     }
 
