@@ -1,7 +1,9 @@
 <%@ include file="../../../init.jsp"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
+<%@page import="com.alepo.se.crm.subscriber.activity.processor.userhierarchy.SubscriberHierarchyFacade" %>
+<%@ page import="com.liferay.portal.kernel.json.JSONFactoryUtil" %>
+<%@ page import="com.liferay.portal.kernel.json.JSONArray" %>
 
-</script>
 <%
     String recId = (String) request.getParameter("recId");
 	Log logger = LogFactoryUtil.getLog("account type edit.jsp");
@@ -46,8 +48,12 @@
 	if(!userDetails.isIsMbr()&&userDetails.getMbrUserIndex()!=0){
 	    childToParentFlag=true;
 	}
+	Set<String> childSubscribers = SubscriberHierarchyFacade.findSubscriberChildrenIndexes(new Long(recId));
+    JSONArray jsonChildSubscribers = JSONFactoryUtil.createJSONArray();
+    for (String childSubscriber : childSubscribers) {
+        jsonChildSubscribers.put(childSubscriber);
+    }
 %>
-
 
 <script type="text/javascript">
 jQuery(document).ready(function() {
@@ -150,12 +156,20 @@ function hideView() {
 	
 function formValidation(){
   var idxchild=<%=userDetails.getUserIndex()%>
+  var subscriber=<%=childSubscribers%>
+  var childSubscribers = <%= jsonChildSubscribers.toJSONString() %>;
   var idxparent=$('#index').val();
   if(idxchild==idxparent){
       showErrorAlert('', '<liferay-ui:message key="CHILD_CANNOT_BE_PARENT_OF_ITSELF"/>');
 	  document.getElementById("updateAccountType").disabled = true;
 	  $('#updateAccountType').hide();
   } 
+  if (childSubscribers.indexOf(idxparent) !== -1) {
+      showErrorAlert('', '<liferay-ui:message key="PARENT_CANNOT_BE_CHILD_OF_SUBSCRIBER"/>');
+      document.getElementById("updateAccountType").disabled = true;
+      $('#updateAccountType').hide();
+      return;
+  }
 }
 	
 function activateSubmitButton(){
