@@ -64,7 +64,7 @@ $(document).ready(function()
             
             $("#contractDescription").html($("#"+contractIndex).val());
             $("#contractViewer").css("display","block"); 
-            $.blockUI({ message: "<h2><img src='/o/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>" });
+            $.blockUI({ message: "<h2><i class='fa fa-spinner fa-spin'></i> Loading data, Please wait...</h2>" });
             $("#avptreepane").html($("#loadingdivcontent").html());                
             
             

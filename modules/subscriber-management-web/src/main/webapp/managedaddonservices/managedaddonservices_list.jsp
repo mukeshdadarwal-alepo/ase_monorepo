@@ -303,7 +303,7 @@
 		var sOut = '';
 		sOut += '<table class="taglib-search-iterator" width="90%" id="detail'+serviceTransactionIndex+'">';
 		sOut += '<tr>';			
-		sOut += '<td width="5%" ><img class="expand" src="/o/alepo-theme/images/ase/ajax-loader-1.gif"></td>';
+		sOut += '<td width="5%" ><i class="fa fa-spinner fa-spin"></i></td>';
 		sOut += '</tr>';
 		sOut += '</table>';
 		return sOut;
