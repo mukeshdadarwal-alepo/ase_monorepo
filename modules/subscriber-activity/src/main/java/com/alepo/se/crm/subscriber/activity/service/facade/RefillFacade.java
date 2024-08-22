@@ -20,10 +20,13 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -183,13 +186,14 @@ public class RefillFacade
      *
      * @AIGeneratedComment.
      */
-    private void setDefaultValueInContex(DelegateContext ctx, RefillBank refillBank) throws AlepoRollBackException
-    {
+    private void setDefaultValueInContex(DelegateContext ctx, RefillBank refillBank) throws AlepoRollBackException {
         refillBank.setBalance(GetterUtil.getDouble(ctx.getValue("balance", "0").toString()));
         refillBank.setCreditLimit(GetterUtil.getDouble(ctx.getValue("CreditLimit", "0").toString()));
         refillBank.setIsUnlimited(GetterUtil.getInteger(ctx.getValue("IsUnlimited", "0").toString()));
-        refillBank.setValidityUnit(GetterUtil.getString(ctx.getValue("ValidityUnit", "seconds").toString()));
-        refillBank.setValidity(GetterUtil.getInteger(ctx.getValue("Validity", "0").toString()));
+        String validityStr = GetterUtil.getString(ctx.getValue("validity"), "0 seconds");
+        Duration validityDuration = parseValidityString(validityStr);
+        refillBank.setValidity(validityDuration.getSeconds());
+        refillBank.setValidityUnit("seconds");
         refillBank.setContexDate(ctx.getDateStamp());
         if (ctx.containsKey("maxValidity"))
         {
@@ -229,8 +233,42 @@ public class RefillFacade
                 throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_INVALID_DATE_FORMAT, fixedValidity);
             }
         }
+
+        refillBank.setFeatures(GetterUtil.getString(ctx.getValue("features", "").toString()));
     }
 
+    private Duration parseValidityString(String validityStr) throws AlepoRollBackException {
+        Pattern pattern = Pattern.compile("(\\d+)\\s*(day|days|hour|hours|minute|minutes|min|mins|second|seconds|sec|secs)");
+        Matcher matcher = pattern.matcher(validityStr.toLowerCase());
+
+        if (matcher.matches()) {
+            int amount = Integer.parseInt(matcher.group(1));
+            String unit = matcher.group(2);
+
+            switch (unit) {
+                case "day":
+                case "days":
+                    return Duration.ofDays(amount);
+                case "hour":
+                case "hours":
+                    return Duration.ofHours(amount);
+                case "minute":
+                case "minutes":
+                case "min":
+                case "mins":
+                    return Duration.ofMinutes(amount);
+                case "second":
+                case "seconds":
+                case "sec":
+                case "secs":
+                    return Duration.ofSeconds(amount);
+                default:
+                    throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_DURATION_OPTION, unit);
+            }
+        } else {
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_DURATION_OPTION, validityStr);
+        }
+    }
 
     /**
      * Validates the duration option against a set of predefined rules. Throws an
