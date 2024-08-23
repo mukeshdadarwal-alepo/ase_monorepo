@@ -817,12 +817,16 @@ public class SystemUserHelper
             }
         }
         else
-        {
+        {   
             user = UserLocalServiceUtil.addUser(creatorUser, companyId, false, password1, password2, autoScreenName, screenName, emailAddress,
                     Locale.getDefault(), firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear,
                     jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, null);
-            extendedUser.setUserId(user.getUserId());
+            extendedUser.setUserId(user.getUserId()); 
             SystemUserExtendedLocalServiceUtil.updateSystemUserExtended(extendedUser);
+            if(serviceContext == null) {
+                ServiceContext serviceContext1 = new ServiceContext();
+                SystemUserExtendedLocalServiceUtil.updatePhones(user.getUserId(), Contact.class.getName(), user.getContactId(),phones, serviceContext1);
+            }   
         }
         int status = userActiveFlag ? 0 : 5;
         user.setStatus(status);
