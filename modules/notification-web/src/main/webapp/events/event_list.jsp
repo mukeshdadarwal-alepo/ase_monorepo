@@ -286,8 +286,9 @@ var titleLength = '';
  	</fnrender>
 
 	<actionHTML>
-			<button id="deleteButton" class="btn btn-danger delete-button oTableEvent_delete-button float-right" onclick="confirmDelRecords('delmultiple', '<%=actionURL.toString()%>', oTableEvent, 'oTableEvent-list', '', 'json')" style="display: none;">
-            <i class="fa-regular fa-trash-can btn-icon" aria-hidden="true"></i><liferay-ui:message key="EVENT_DELETE"/>
+			<button id="deleteButton" type="button" class="delete-button oTableEvent_delete-button float-right" onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>', oTableEvent, 'oTableEvent-list', '', 'json');" style="display: none;">
+                <i class="fa-regular fa-trash-can btn-icon" aria-hidden="true"></i>
+                <liferay-ui:message key="EVENT_DELETE"/>
             </button>
 	</actionHTML> 
 	
