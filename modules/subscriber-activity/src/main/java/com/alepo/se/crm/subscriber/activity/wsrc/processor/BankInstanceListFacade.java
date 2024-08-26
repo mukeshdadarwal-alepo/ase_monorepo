@@ -1,6 +1,7 @@
 package com.alepo.se.crm.subscriber.activity.wsrc.processor;
 
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
 import com.alepo.se.crm.rc.utils.BankTypesHelper;
@@ -11,6 +12,7 @@ import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.DateParserHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -19,12 +21,10 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
@@ -537,12 +537,11 @@ public class BankInstanceListFacade
                 }
                 else
                 {
-                    validitydate = new SimpleDateFormat(AjaxHelper.getAlepoDateFormat() + " 00:00:00", Locale.getDefault())
-                            .format(AjaxHelper.parseDate(tempMap.get(VALIDITYDATE)));
+                    validitydate = DateParserHelper.getDateWithStartTime(tempMap.get(VALIDITYDATE));
                 }
             }
         }
-        catch (ParseException e)
+        catch (ParseException | AlepoCustomException e)
         {
             logger_.error("Could not parse the validityDate" + validitydate + e.getMessage());
             logger_.error(e);
