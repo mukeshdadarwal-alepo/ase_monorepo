@@ -14,6 +14,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.DateParserHelper;
 import com.alepo.se.workflow.utils.SQLQueryPlaceHolderUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
@@ -29,7 +30,6 @@ import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -469,8 +469,8 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
     {
         // Execute the parameterized query with filters
         logger_.info("filterParameters: " + filterParameters.toString());
-        List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(resultQuery, filterParameters.toArray(new String[0]), null,
-                null, startIndex, maxCount);
+        List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(resultQuery, filterParameters.toArray(new String[0]), null, null, startIndex,
+                maxCount);
         return items;
     }
 
@@ -529,12 +529,12 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                 if (inputMap.containsKey(inputEntry.getKey()))
                 {
                     TableData columnData = inputEntry.getValue();
-                    String columnName = columnData.getColumnName();
-                    String columnCondition = columnData.getCondition();
                     if (columnData == null)
                     {
                         continue;
                     }
+                    String columnName = columnData.getColumnName();
+                    String columnCondition = columnData.getCondition();
                     String actualValue = inputMap.get(inputEntry.getKey());
                     if (columnCondition.equals("like"))
                     {
@@ -546,10 +546,6 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                         if (columnName.contains("[d]"))
                         {
                             logger_.trace("date element appending to_date ");
-                            if (columnCondition.equalsIgnoreCase("le") && actualValue.split(StringPoolExt.SPACE).length == 1)
-                            {
-                                actualValue = actualValue + " 23:59:59";
-                            }
                             String dateFunction = StringPool.BLANK;
                             if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB)
                             {
@@ -565,8 +561,8 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                             }
                             whereClause.append(" AND ").append(columnName.replace("[d]", "")).append(" ")
                                     .append(AjaxHelper.getSQLOperator(columnCondition)).append(dateFunction);
-                            filterParametersList
-                                    .add(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT).format(AjaxHelper.convertStringToDate(actualValue)));
+                            filterParametersList.add(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT)
+                                    .format(DateParserHelper.parseDate(actualValue, columnCondition)));
                         }
                         else if (columnName.contains(IPSTRING))
                         {
@@ -928,7 +924,6 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                 .getLong(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ListDaysLimitRestriction", operation), -1);
         if (configuredRangeRestriction <= 0)
             return;
-        SimpleDateFormat sdf = new SimpleDateFormat(AjaxHelper.API_DATE_FORMAT);
         String startDateColumn = null;
         String endDateColumn = null;
         boolean datePresent = false;
@@ -947,34 +942,32 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             }
         }
         // Extract actual dates from inputMap using column names
-        String startDateString = GetterUtil.getString(inputMap.get(startDateColumn), StringPool.SPACE);
-        String endDateString = GetterUtil.getString(inputMap.get(endDateColumn), StringPool.SPACE);
-        //
+        String startDateString = GetterUtil.getString(inputMap.get(startDateColumn), StringPool.BLANK);
+        String endDateString = GetterUtil.getString(inputMap.get(endDateColumn), StringPool.BLANK);
         if (datePresent && (StringUtils.isBlank(startDateString) || StringUtils.isBlank(endDateString)))
         {
             throw new AlepoCustomException(operation, BasicErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION_ONE_OF_THE_DATE_IS_NOT_PROVIDED,
                     startDateColumn, startDateString, endDateColumn, endDateString);
         }
         // Check if both values are not null
-        if (startDateString != null && endDateString != null)
+        if (StringUtils.isNotBlank(startDateString) && StringUtils.isNotBlank(endDateString))
         {
-            Date startDate = null;
-            Date endDate = null;
+            Date startDate;
+            Date endDate;
             try
             {
-                startDate = sdf.parse(startDateString);
-                endDate = sdf.parse(endDateString);
+                startDate = DateParserHelper.parseDate(startDateString, StringPoolExt.GE);
+                endDate = DateParserHelper.parseDate(endDateString, StringPoolExt.LE);
             }
-            catch (ParseException e)
+            catch (AlepoCustomException e)
             {
                 throw new AlepoCustomException(operation, BasicErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION, e.getMessage());
             }
-            //
             // Convert java.util.Date to java.time.LocalDate
-            LocalDate localDate1 = startDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-            LocalDate localDate2 = endDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            LocalDate localStartDate = startDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            LocalDate localEndDate = endDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
             // Calculate difference in days
-            long daysBetween = ChronoUnit.DAYS.between(localDate1, localDate2);
+            long daysBetween = ChronoUnit.DAYS.between(localStartDate, localEndDate);
             if (daysBetween > configuredRangeRestriction)
                 throw new AlepoCustomException(operation, BasicErrorCodes.KEY_FAILED_DUE_TO_DAYS_LIMIT_RESTRICTION,
                         String.valueOf(configuredRangeRestriction));
