@@ -920,6 +920,7 @@ public class AjaxHelper
      *
      * @AIGeneratedComment.
      */
+    @Deprecated
     public static Date validateAndParseDate(String dateToValidate) throws AlepoCustomException
     {
         java.util.Date date = null;
