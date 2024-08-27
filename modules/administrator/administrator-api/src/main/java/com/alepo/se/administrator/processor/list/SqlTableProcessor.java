@@ -638,6 +638,11 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         }
         if (matcher.results().count() > 1)
         {
+            matcher.reset();  // Reset the matcher
+            if (filterParameters == null)
+            {
+                filterParameters = new ArrayList<>();
+            }
             while (matcher.find())
             {
                 filterParameters.addAll(filterParametersList);
