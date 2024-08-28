@@ -636,13 +636,13 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         {
             filterParameters.clear();
         }
+        else
+        {
+            filterParameters = new ArrayList<>();
+        }
         if (matcher.results().count() > 1)
         {
             matcher.reset();  // Reset the matcher
-            if (filterParameters == null)
-            {
-                filterParameters = new ArrayList<>();
-            }
             while (matcher.find())
             {
                 filterParameters.addAll(filterParametersList);
