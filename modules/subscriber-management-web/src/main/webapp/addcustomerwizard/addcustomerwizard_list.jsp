@@ -37,8 +37,9 @@ Date currentTime=new Date();
 			var postRequest="<%=postRequest%>";
 
 		jQuery(document).ready(function() {
+		    $('.toolbar-bottom').addClass('actions');
 			onRefresh();
-			makeAjaxSubmit('releaseId', false, true, false, false, true);
+			makeAjaxSubmit('releaseId', false, true, false, false, true, ['btnFinish']);
 		});
 
 		function onCancel() {
