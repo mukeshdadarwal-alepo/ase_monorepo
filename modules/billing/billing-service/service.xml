@@ -71,6 +71,7 @@
 		<column name="customDate2" type="Date" db-name="customDate2"></column>
 		<column name="transactionFee" type="double" db-name="Transactionfee"></column>
 		<column name="unAllocatedAmount" type="double" db-name="UnAllocatedAmount"></column>
+		<column name="reversalPaymentNumber" type="long" db-name="ReversalPaymentNumber"></column>
 		<finder return-type="Collection" name="UnAllocatedAmount">
 			<finder-column name="userIndex" />
 			<finder-column name="unAllocatedAmount" comparator="&gt;"/>
@@ -78,6 +79,9 @@
 		<finder return-type="Collection" name="debitedPayment">
 			<finder-column name="userIndex" />
 			<finder-column name="unAllocatedAmount" comparator="&lt;"/>
+		</finder>
+		<finder return-type="Collection" name="ReversalPaymentsList">
+			<finder-column name="reversalPaymentNumber" />
 		</finder>
 	</entity>
 	<entity name="Bills" table="bills" local-service="true" cache-enabled="false">
@@ -230,6 +234,9 @@
 		<column name="customDate3" type="Date" db-name="customDate3" />
 		<column name="customDate4" type="Date" db-name="customDate4" />
 		<column name="customDate5" type="Date" db-name="customDate5" />
+		<finder return-type="Collection" name="AllocatedPaymentDetails">
+			<finder-column name="paymentIndex" />
+		</finder>
 	</entity>
 	
 	<!-- Instalment Charge -->

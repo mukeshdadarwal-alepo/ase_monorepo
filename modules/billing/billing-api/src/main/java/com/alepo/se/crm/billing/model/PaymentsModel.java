@@ -507,4 +507,20 @@ public interface PaymentsModel extends BaseModel<Payments>
      * @param unAllocatedAmount the un allocated amount of this payments
      */
     public void setUnAllocatedAmount(double unAllocatedAmount);
+
+
+    /**
+     * Returns the reversal payment number of this payments.
+     *
+     * @return the reversal payment number of this payments
+     */
+    public long getReversalPaymentNumber();
+
+
+    /**
+     * Sets the reversal payment number of this payments.
+     *
+     * @param reversalPaymentNumber the reversal payment number of this payments
+     */
+    public void setReversalPaymentNumber(long reversalPaymentNumber);
 }

@@ -13,11 +13,13 @@ package com.alepo.se.crm.billing.service.persistence;
 
 import com.alepo.se.crm.billing.exception.NoSuchPaymentsException;
 import com.alepo.se.crm.billing.model.Payments;
+
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -570,6 +572,204 @@ public class PaymentsUtil
     public static int countBydebitedPayment(long userIndex, double unAllocatedAmount)
     {
         return getPersistence().countBydebitedPayment(userIndex, unAllocatedAmount);
+    }
+
+
+    /**
+     * Returns all the paymentses where reversalPaymentNumber = &#63;.
+     *
+     * @param reversalPaymentNumber the reversal payment number
+     * @return the matching paymentses
+     */
+    public static List<Payments> findByReversalPaymentsList(long reversalPaymentNumber)
+    {
+        return getPersistence().findByReversalPaymentsList(reversalPaymentNumber);
+    }
+
+
+    /**
+     * Returns a range of all the paymentses where reversalPaymentNumber = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PaymentsModelImpl</code>.
+     * </p>
+     *
+     * @param reversalPaymentNumber the reversal payment number
+     * @param start the lower bound of the range of paymentses
+     * @param end the upper bound of the range of paymentses (not inclusive)
+     * @return the range of matching paymentses
+     */
+    public static List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, int start, int end)
+    {
+        return getPersistence().findByReversalPaymentsList(reversalPaymentNumber, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the paymentses where reversalPaymentNumber = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PaymentsModelImpl</code>.
+     * </p>
+     *
+     * @param reversalPaymentNumber the reversal payment number
+     * @param start the lower bound of the range of paymentses
+     * @param end the upper bound of the range of paymentses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching paymentses
+     */
+    public static List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, int start, int end,
+            OrderByComparator<Payments> orderByComparator)
+    {
+        return getPersistence().findByReversalPaymentsList(reversalPaymentNumber, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the paymentses where reversalPaymentNumber = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PaymentsModelImpl</code>.
+     * </p>
+     *
+     * @param reversalPaymentNumber the reversal payment number
+     * @param start the lower bound of the range of paymentses
+     * @param end the upper bound of the range of paymentses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching paymentses
+     */
+    public static List<Payments> findByReversalPaymentsList(long reversalPaymentNumber, int start, int end,
+            OrderByComparator<Payments> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByReversalPaymentsList(reversalPaymentNumber, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first payments in the ordered set where reversalPaymentNumber = &#63;.
+     *
+     * @param reversalPaymentNumber the reversal payment number
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payments
+     * @throws NoSuchPaymentsException if a matching payments could not be found
+     */
+    public static Payments findByReversalPaymentsList_First(long reversalPaymentNumber, OrderByComparator<Payments> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
+    {
+        return getPersistence().findByReversalPaymentsList_First(reversalPaymentNumber, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first payments in the ordered set where reversalPaymentNumber = &#63;.
+     *
+     * @param reversalPaymentNumber the reversal payment number
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payments, or <code>null</code> if a matching payments
+     *         could not be found
+     */
+    public static Payments fetchByReversalPaymentsList_First(long reversalPaymentNumber, OrderByComparator<Payments> orderByComparator)
+    {
+        return getPersistence().fetchByReversalPaymentsList_First(reversalPaymentNumber, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last payments in the ordered set where reversalPaymentNumber = &#63;.
+     *
+     * @param reversalPaymentNumber the reversal payment number
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payments
+     * @throws NoSuchPaymentsException if a matching payments could not be found
+     */
+    public static Payments findByReversalPaymentsList_Last(long reversalPaymentNumber, OrderByComparator<Payments> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
+    {
+        return getPersistence().findByReversalPaymentsList_Last(reversalPaymentNumber, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last payments in the ordered set where reversalPaymentNumber = &#63;.
+     *
+     * @param reversalPaymentNumber the reversal payment number
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payments, or <code>null</code> if a matching payments
+     *         could not be found
+     */
+    public static Payments fetchByReversalPaymentsList_Last(long reversalPaymentNumber, OrderByComparator<Payments> orderByComparator)
+    {
+        return getPersistence().fetchByReversalPaymentsList_Last(reversalPaymentNumber, orderByComparator);
+    }
+
+
+    /**
+     * Returns the paymentses before and after the current payments in the ordered set
+     * where reversalPaymentNumber = &#63;.
+     *
+     * @param paymentNumber the primary key of the current payments
+     * @param reversalPaymentNumber the reversal payment number
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next payments
+     * @throws NoSuchPaymentsException if a payments with the primary key could not be
+     *             found
+     */
+    public static Payments[] findByReversalPaymentsList_PrevAndNext(long paymentNumber, long reversalPaymentNumber,
+            OrderByComparator<Payments> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchPaymentsException
+    {
+        return getPersistence().findByReversalPaymentsList_PrevAndNext(paymentNumber, reversalPaymentNumber, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the paymentses where reversalPaymentNumber = &#63; from the database.
+     *
+     * @param reversalPaymentNumber the reversal payment number
+     */
+    public static void removeByReversalPaymentsList(long reversalPaymentNumber)
+    {
+        getPersistence().removeByReversalPaymentsList(reversalPaymentNumber);
+    }
+
+
+    /**
+     * Returns the number of paymentses where reversalPaymentNumber = &#63;.
+     *
+     * @param reversalPaymentNumber the reversal payment number
+     * @return the number of matching paymentses
+     */
+    public static int countByReversalPaymentsList(long reversalPaymentNumber)
+    {
+        return getPersistence().countByReversalPaymentsList(reversalPaymentNumber);
     }
 
 

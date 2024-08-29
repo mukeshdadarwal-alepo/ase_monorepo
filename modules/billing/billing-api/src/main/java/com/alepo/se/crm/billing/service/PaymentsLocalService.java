@@ -394,4 +394,7 @@ public interface PaymentsLocalService extends BaseLocalService, PersistedModelLo
      */
     @Indexable(type = IndexableType.REINDEX)
     public Payments updatePayments(Payments payments);
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    List<Payments> getReversalPaymentsNumberList(long paymentNumber);
 }
