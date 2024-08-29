@@ -235,9 +235,9 @@ body {
 .notificationwrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item):disabled,.notificationwrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item).disabled,
 .login-container .btn-outline-secondary:not(.alert-btn):not(.dropdown-item):disabled,.login-container .btn-outline-secondary:not(.alert-btn):not(.dropdown-item).disabled
 {
-  color: var(--alepo-btn-outline-secondary-hover-color);
-  border-color: var(--alepo-btn-outline-secondary-hover-border-color);
-  background-color: var(--alepo-btn-outline-secondary-hover-background-color);
+  color: var(--alepo-color500);
+  border-color: var(--alepo-color500);
+  background-color: transparent;
 }
 
 //Secondary Outline button color
@@ -3182,7 +3182,16 @@ padding-right: 10px !important;
   padding-right: 3px;
 }
 
+.spin-icon,
+.moon .spin-icon {
+  font-size: 12px !important;
+}
+
 .btn-icon {
+  color: var(--alepo-color0) !important;
+}
+
+.spin-icon {
   color: var(--alepo-color0) !important;
 }
 
@@ -3201,6 +3210,11 @@ padding-right: 10px !important;
 .moon {
   .btn-icon,
   .btn-outline-icon {
+    color: var(--alepo-color1000) !important ;
+  }
+}
+.moon {
+  .spin-icon{
     color: var(--alepo-color1000) !important ;
   }
 }
