@@ -79,9 +79,16 @@ function getBanksByCategory(bankCategory) {
                         html += '</div>';
                         html += '<div class="row px-3 bankpercent">';
                         html += '    <div class="col-lg-3 col-6 mb-2">';
-                        html += '        <div class="row">';
-                        html += '            <label class="font-small gray-text">Remaining Data</label>';
-                        html += '        </div>';
+                        html += '<div class="row">';
+                        if(bankCategory == "Data Volume")
+                        {
+                        html += '<label class="font-small gray-text">Remaining Data</label>';
+                        }
+                        else
+                        {
+                        html += '<label class="font-small gray-text">Remaining Balance</label>';
+                        }
+                        html += '</div>';
                         html += '        <div class="row font-big">';
                         html +=              totalWithUnit;
                         html += '        </div>';
@@ -94,7 +101,14 @@ function getBanksByCategory(bankCategory) {
                         html += '    </div>';
                         html += '    <div class="col-lg-3 col-6">';
                         html += '        <div class="row">';
-                        html += '            <label class="font-small gray-text">Used Data</label>';
+                        if(bankCategory =="Data Volume")
+                        {
+                        html += '<label class="font-small gray-text">Used Data</label>';
+                        }
+                        else
+                        {
+                        html += '<label class="font-small gray-text">Used Balance</label>';
+                        }
                         html += '        </div>';
                         html += '        <div class="row font-big">';
                         html +=              usageWithUnit;
