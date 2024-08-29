@@ -68,6 +68,7 @@ public class PaymentsWrapper extends BaseModelWrapper<Payments> implements Model
         attributes.put("customDate2", getCustomDate2());
         attributes.put("transactionFee", getTransactionFee());
         attributes.put("unAllocatedAmount", getUnAllocatedAmount());
+        attributes.put("reversalPaymentNumber", getReversalPaymentNumber());
         return attributes;
     }
 
@@ -210,6 +211,11 @@ public class PaymentsWrapper extends BaseModelWrapper<Payments> implements Model
         {
             setUnAllocatedAmount(unAllocatedAmount);
         }
+        Long reversalPaymentNumber = (Long) attributes.get("reversalPaymentNumber");
+        if (reversalPaymentNumber != null)
+        {
+            setReversalPaymentNumber(reversalPaymentNumber);
+        }
     }
 
 
@@ -225,6 +231,13 @@ public class PaymentsWrapper extends BaseModelWrapper<Payments> implements Model
     }
 
 
+    /**
+     * Retrieves a string representation of the payment amount formatted according to the
+     * currency format. The actual number formatting is performed by the DecimalFormat
+     * instance 'df' which is initialized with a currency format pattern.
+     *
+     * @return The formatted amount string. @AIGeneratedComment.
+     */
     @Override
     public String getAmountString()
     {
@@ -244,6 +257,12 @@ public class PaymentsWrapper extends BaseModelWrapper<Payments> implements Model
     }
 
 
+    /**
+     * Retrieves the creation date of the payment as a formatted string. The formatting
+     * details are encapsulated within the method and depend on the implementation.
+     *
+     * @return The creation date of the payment in a String format. @AIGeneratedComment.
+     */
     @Override
     public String getCreateDateString()
     {
@@ -524,6 +543,18 @@ public class PaymentsWrapper extends BaseModelWrapper<Payments> implements Model
     public String getRemark()
     {
         return model.getRemark();
+    }
+
+
+    /**
+     * Returns the reversal payment number of this payments.
+     *
+     * @return the reversal payment number of this payments
+     */
+    @Override
+    public long getReversalPaymentNumber()
+    {
+        return model.getReversalPaymentNumber();
     }
 
 
@@ -867,6 +898,18 @@ public class PaymentsWrapper extends BaseModelWrapper<Payments> implements Model
     public void setRemark(String remark)
     {
         model.setRemark(remark);
+    }
+
+
+    /**
+     * Sets the reversal payment number of this payments.
+     *
+     * @param reversalPaymentNumber the reversal payment number of this payments
+     */
+    @Override
+    public void setReversalPaymentNumber(long reversalPaymentNumber)
+    {
+        model.setReversalPaymentNumber(reversalPaymentNumber);
     }
 
 

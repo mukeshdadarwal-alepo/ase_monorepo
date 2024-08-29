@@ -78,7 +78,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
             {"PaymentInfo2", Types.VARCHAR}, {"PaymentInfo3", Types.VARCHAR}, {"PaymentInfo4", Types.VARCHAR}, {"PaymentInfo5", Types.VARCHAR},
             {"PaymentInfo6", Types.VARCHAR}, {"PaymentInfo7", Types.VARCHAR}, {"PaymentInfo8", Types.VARCHAR}, {"PaymentInfo9", Types.VARCHAR},
             {"PaymentInfo10", Types.VARCHAR}, {"customDate1", Types.TIMESTAMP}, {"customDate2", Types.TIMESTAMP}, {"Transactionfee", Types.DOUBLE},
-            {"UnAllocatedAmount", Types.DOUBLE}};
+            {"UnAllocatedAmount", Types.DOUBLE}, {"ReversalPaymentNumber", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -109,8 +109,9 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
         TABLE_COLUMNS_MAP.put("customDate2", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("Transactionfee", Types.DOUBLE);
         TABLE_COLUMNS_MAP.put("UnAllocatedAmount", Types.DOUBLE);
+        TABLE_COLUMNS_MAP.put("ReversalPaymentNumber", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table payments (PaymentNumber LONG not null primary key,PaymentMethod INTEGER,CreateDate DATE null,UserIndex LONG,Amount DOUBLE,Remark VARCHAR(75) null,Exported1 INTEGER,PrepayCardId VARCHAR(75) null,PaymentId VARCHAR(75) null,PaymentReceiver VARCHAR(75) null,PaymentCurrency VARCHAR(75) null,PaymentAmount DOUBLE,PaymentCurrencyRate DOUBLE,PaymentInfo1 VARCHAR(75) null,PaymentInfo2 VARCHAR(75) null,PaymentInfo3 VARCHAR(75) null,PaymentInfo4 VARCHAR(75) null,PaymentInfo5 VARCHAR(75) null,PaymentInfo6 VARCHAR(75) null,PaymentInfo7 VARCHAR(75) null,PaymentInfo8 VARCHAR(75) null,PaymentInfo9 VARCHAR(75) null,PaymentInfo10 VARCHAR(75) null,customDate1 DATE null,customDate2 DATE null,Transactionfee DOUBLE,UnAllocatedAmount DOUBLE)";
+    public static final String TABLE_SQL_CREATE = "create table payments (PaymentNumber LONG not null primary key,PaymentMethod INTEGER,CreateDate DATE null,UserIndex LONG,Amount DOUBLE,Remark VARCHAR(75) null,Exported1 INTEGER,PrepayCardId VARCHAR(75) null,PaymentId VARCHAR(75) null,PaymentReceiver VARCHAR(75) null,PaymentCurrency VARCHAR(75) null,PaymentAmount DOUBLE,PaymentCurrencyRate DOUBLE,PaymentInfo1 VARCHAR(75) null,PaymentInfo2 VARCHAR(75) null,PaymentInfo3 VARCHAR(75) null,PaymentInfo4 VARCHAR(75) null,PaymentInfo5 VARCHAR(75) null,PaymentInfo6 VARCHAR(75) null,PaymentInfo7 VARCHAR(75) null,PaymentInfo8 VARCHAR(75) null,PaymentInfo9 VARCHAR(75) null,PaymentInfo10 VARCHAR(75) null,customDate1 DATE null,customDate2 DATE null,Transactionfee DOUBLE,UnAllocatedAmount DOUBLE,ReversalPaymentNumber LONG)";
     public static final String TABLE_SQL_DROP = "drop table payments";
     public static final String ORDER_BY_JPQL = " ORDER BY payments.paymentNumber ASC";
     public static final String ORDER_BY_SQL = " ORDER BY payments.PaymentNumber ASC";
@@ -194,6 +195,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
         model.setCustomDate2(soapModel.getCustomDate2());
         model.setTransactionFee(soapModel.getTransactionFee());
         model.setUnAllocatedAmount(soapModel.getUnAllocatedAmount());
+        model.setReversalPaymentNumber(soapModel.getReversalPaymentNumber());
         return model;
     }
 
@@ -394,6 +396,8 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
         attributeSetterBiConsumers.put("transactionFee", (BiConsumer<Payments, Double>) Payments::setTransactionFee);
         attributeGetterFunctions.put("unAllocatedAmount", Payments::getUnAllocatedAmount);
         attributeSetterBiConsumers.put("unAllocatedAmount", (BiConsumer<Payments, Double>) Payments::setUnAllocatedAmount);
+        attributeGetterFunctions.put("reversalPaymentNumber", Payments::getReversalPaymentNumber);
+        attributeSetterBiConsumers.put("reversalPaymentNumber", (BiConsumer<Payments, Long>) Payments::setReversalPaymentNumber);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -1039,6 +1043,25 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
     }
 
 
+    @JSON
+    @Override
+    public long getReversalPaymentNumber()
+    {
+        return _reversalPaymentNumber;
+    }
+
+
+    @Override
+    public void setReversalPaymentNumber(long reversalPaymentNumber)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _reversalPaymentNumber = reversalPaymentNumber;
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -1118,6 +1141,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
         paymentsImpl.setCustomDate2(getCustomDate2());
         paymentsImpl.setTransactionFee(getTransactionFee());
         paymentsImpl.setUnAllocatedAmount(getUnAllocatedAmount());
+        paymentsImpl.setReversalPaymentNumber(getReversalPaymentNumber());
         paymentsImpl.resetOriginalValues();
         return paymentsImpl;
     }
@@ -1333,6 +1357,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
         }
         paymentsCacheModel.transactionFee = getTransactionFee();
         paymentsCacheModel.unAllocatedAmount = getUnAllocatedAmount();
+        paymentsCacheModel.reversalPaymentNumber = getReversalPaymentNumber();
         return paymentsCacheModel;
     }
 
@@ -1416,6 +1441,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
     private Date _customDate2;
     private double _transactionFee;
     private double _unAllocatedAmount;
+    private long _reversalPaymentNumber;
 
 
     public <T> T getColumnValue(String columnName)
@@ -1474,6 +1500,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
         _columnOriginalValues.put("customDate2", _customDate2);
         _columnOriginalValues.put("Transactionfee", _transactionFee);
         _columnOriginalValues.put("UnAllocatedAmount", _unAllocatedAmount);
+        _columnOriginalValues.put("ReversalPaymentNumber", _reversalPaymentNumber);
     }
 
     private static final Map<String, String> _attributeNames;
@@ -1505,6 +1532,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
         attributeNames.put("PaymentInfo10", "paymentInfo10");
         attributeNames.put("Transactionfee", "transactionFee");
         attributeNames.put("UnAllocatedAmount", "unAllocatedAmount");
+        attributeNames.put("ReversalPaymentNumber", "reversalPaymentNumber");
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
@@ -1546,6 +1574,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
         columnBitmasks.put("customDate2", 16777216L);
         columnBitmasks.put("Transactionfee", 33554432L);
         columnBitmasks.put("UnAllocatedAmount", 67108864L);
+        columnBitmasks.put("ReversalPaymentNumber", 134217728L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

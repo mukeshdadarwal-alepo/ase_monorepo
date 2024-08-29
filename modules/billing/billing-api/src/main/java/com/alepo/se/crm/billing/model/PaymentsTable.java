@@ -15,6 +15,7 @@ import com.liferay.petra.sql.dsl.Column;
 import com.liferay.petra.sql.dsl.base.BaseTable;
 
 import java.sql.Types;
+
 import java.util.Date;
 
 
@@ -57,6 +58,8 @@ public class PaymentsTable extends BaseTable<PaymentsTable>
     public final Column<PaymentsTable, Date> customDate2 = createColumn("customDate2", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<PaymentsTable, Double> transactionFee = createColumn("Transactionfee", Double.class, Types.DOUBLE, Column.FLAG_DEFAULT);
     public final Column<PaymentsTable, Double> unAllocatedAmount = createColumn("UnAllocatedAmount", Double.class, Types.DOUBLE, Column.FLAG_DEFAULT);
+    public final Column<PaymentsTable, Long> reversalPaymentNumber = createColumn("ReversalPaymentNumber", Long.class, Types.BIGINT,
+            Column.FLAG_DEFAULT);
 
 
     private PaymentsTable()

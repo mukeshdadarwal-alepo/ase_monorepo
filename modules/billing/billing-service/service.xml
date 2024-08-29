@@ -71,6 +71,7 @@
 		<column name="customDate2" type="Date" db-name="customDate2"></column>
 		<column name="transactionFee" type="double" db-name="Transactionfee"></column>
 		<column name="unAllocatedAmount" type="double" db-name="UnAllocatedAmount"></column>
+		<column name="reversalPaymentNumber" type="long" db-name="ReversalPaymentNumber"></column>
 		<finder return-type="Collection" name="UnAllocatedAmount">
 			<finder-column name="userIndex" />
 			<finder-column name="unAllocatedAmount" comparator="&gt;"/>

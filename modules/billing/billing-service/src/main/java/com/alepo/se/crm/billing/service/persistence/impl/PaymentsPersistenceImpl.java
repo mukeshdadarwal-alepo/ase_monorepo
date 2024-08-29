@@ -1118,6 +1118,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
         dbColumnNames.put("paymentInfo10", "PaymentInfo10");
         dbColumnNames.put("transactionFee", "Transactionfee");
         dbColumnNames.put("unAllocatedAmount", "UnAllocatedAmount");
+        dbColumnNames.put("reversalPaymentNumber", "ReversalPaymentNumber");
         setDBColumnNames(dbColumnNames);
         setModelClass(Payments.class);
         setModelImplClass(PaymentsImpl.class);
@@ -1707,7 +1708,7 @@ public class PaymentsPersistenceImpl extends BasePersistenceImpl<Payments> imple
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"paymentNumber", "paymentMethod", "createDate", "userIndex",
             "amount", "remark", "exported1", "prepayCardId", "paymentId", "paymentReceiver", "paymentCurrency", "paymentAmount",
             "paymentCurrencyRate", "paymentInfo1", "paymentInfo2", "paymentInfo3", "paymentInfo4", "paymentInfo5", "paymentInfo6", "paymentInfo7",
-            "paymentInfo8", "paymentInfo9", "paymentInfo10", "transactionFee", "unAllocatedAmount"});
+            "paymentInfo8", "paymentInfo9", "paymentInfo10", "transactionFee", "unAllocatedAmount", "reversalPaymentNumber"});
 
 
     @Override
