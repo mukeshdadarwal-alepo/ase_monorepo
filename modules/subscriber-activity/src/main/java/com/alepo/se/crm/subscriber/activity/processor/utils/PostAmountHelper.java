@@ -5,6 +5,7 @@ import com.alepo.se.crm.billing.model.PaymentAllocation;
 import com.alepo.se.crm.billing.model.Payments;
 import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
 import com.alepo.se.crm.billing.service.PaymentAllocationLocalServiceUtil;
+import com.alepo.se.crm.billing.service.PaymentsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.stateful.context.StateFullContext;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -169,5 +170,16 @@ public final class PostAmountHelper
             paymentReversalAmountMap.put("unAllocatedAmount", -(amount - totalInvoiceAmount));
         }
         return paymentReversalAmountMap;
+    }
+
+
+    public long isPaymentAlreadyReversed(long paymentNumber)
+    {
+        List<Payments> reversalPaymentsList = PaymentsLocalServiceUtil.getReversalPaymentsNumberList(paymentNumber);
+        if (reversalPaymentsList.size() > 0)
+        {
+            return reversalPaymentsList.get(0).getPaymentNumber();
+        }
+        return 0;
     }
 }

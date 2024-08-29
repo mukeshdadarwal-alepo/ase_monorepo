@@ -4,6 +4,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.billing.constants.BillingErrorKeys;
 import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.model.Payments;
 import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
@@ -144,15 +145,19 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
             payment.setPaymentCurrencyRate(exchangeRate);
             if (ctx.containsKey("reversePayment") && ctx.containsKey("reversePaymentNumber"))
             {
+                long paymentNumber = GetterUtil.getLong(ctx.getStringValue("reversePaymentNumber"), 0);
                 isAgingFeatureEnabled = GetterUtil
                         .getBoolean(ConfUtil.getInstance().getKeyValue("Constants", "isAgingFeatureEnabled", StringPool.BLANK), false);
-                int paymentNumber = GetterUtil.getInteger(ctx.getStringValue("reversePaymentNumber"), 0);
                 logger.info("Reversing payment against payment no " + paymentNumber);
                 Payments reversalPayment = PaymentsLocalServiceUtil.getPayments(paymentNumber);
+                if (reversalPayment.getReversalPaymentNumber() != 0)
+                {
+                    throw new AlepoCustomException(ctx.getOperationCode(), BillingErrorKeys.KEY_INVALID_PAYMENTNO, String.valueOf(paymentNumber));
+                }
                 amount = -reversalPayment.getAmount();
                 payment.setAmount(amount);
+                payment.setReversalPaymentNumber(paymentNumber);
                 allocateedInvoiceAmountMap = PostAmountHelper.getInstance().getReversalAmountList(reversalPayment, subscriber);
-                ctx.setValue("description", "Reversing payment against payment no " + paymentNumber);
             }
             else if (transactionType.equalsIgnoreCase("Credit"))
             {
