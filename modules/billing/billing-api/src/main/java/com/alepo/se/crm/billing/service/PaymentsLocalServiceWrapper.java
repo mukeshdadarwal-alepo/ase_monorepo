@@ -12,9 +12,12 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.billing.model.Payments;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
+import java.util.List;
 
 
 /**
@@ -490,6 +493,12 @@ public class PaymentsLocalServiceWrapper implements PaymentsLocalService, Servic
     public PaymentsLocalService getWrappedService()
     {
         return _paymentsLocalService;
+    }
+    
+    @Override
+    public List<Payments> getReversalPaymentsNumberList(long paymentNumber)
+    {
+        return _paymentsLocalService.getReversalPaymentsNumberList(paymentNumber);
     }
 
 

@@ -461,4 +461,9 @@ public class PaymentsLocalServiceUtil
     }
 
     private static volatile PaymentsLocalService _service;
+    
+    public static List<Payments> getReversalPaymentsNumberList(long l)
+    {
+        return _service.getReversalPaymentsNumberList(l);
+    }
 }

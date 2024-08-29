@@ -80,6 +80,9 @@
 			<finder-column name="userIndex" />
 			<finder-column name="unAllocatedAmount" comparator="&lt;"/>
 		</finder>
+		<finder return-type="Collection" name="ReversalPaymentsList">
+			<finder-column name="reversalPaymentNumber" />
+		</finder>
 	</entity>
 	<entity name="Bills" table="bills" local-service="true" cache-enabled="false">
 		<column name="billIndex" type="long" primary="true" db-name="BillIndex" />

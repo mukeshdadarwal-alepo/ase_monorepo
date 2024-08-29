@@ -237,6 +237,7 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="customDate2" type="org.hibernate.type.TimestampType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="Transactionfee" name="transactionFee" type="com.liferay.portal.dao.orm.hibernate.DoubleType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="UnAllocatedAmount" name="unAllocatedAmount" type="com.liferay.portal.dao.orm.hibernate.DoubleType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="ReversalPaymentNumber" name="reversalPaymentNumber" type="com.liferay.portal.dao.orm.hibernate.LongType" />
 	</class>
 	<class name="com.alepo.se.crm.billing.model.impl.ProvisioningTransactionImpl" table="provisioningtransactions">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="provisioningTransactionIndex" type="long">

@@ -414,4 +414,8 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
         }
         return amount;
     }
+    
+    public List<Payments> getReversalPaymentsNumberList(long reversalPaymentNumber) {
+        return paymentsPersistence.findByReversalPaymentsList(reversalPaymentNumber);
+    }
 }
