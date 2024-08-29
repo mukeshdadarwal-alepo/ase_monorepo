@@ -413,4 +413,8 @@ public class PaymentAllocationLocalServiceImpl extends PaymentAllocationLocalSer
         logger.trace("paymentAllocation" + paymentAllocation);
         return PaymentAllocationLocalServiceUtil.addPaymentAllocation(paymentAllocation);
     }
+    
+    public List<PaymentAllocation> getAllocatedPaymentsDetails(long paymentNumber) {
+        return this.paymentAllocationPersistence.findByAllocatedPaymentDetails(paymentNumber);
+    }
 }

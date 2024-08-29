@@ -230,6 +230,9 @@
 		<column name="customDate3" type="Date" db-name="customDate3" />
 		<column name="customDate4" type="Date" db-name="customDate4" />
 		<column name="customDate5" type="Date" db-name="customDate5" />
+		<finder return-type="Collection" name="AllocatedPaymentDetails">
+			<finder-column name="paymentIndex" />
+		</finder>
 	</entity>
 	
 	<!-- Instalment Charge -->

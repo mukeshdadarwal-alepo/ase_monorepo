@@ -13,11 +13,13 @@ package com.alepo.se.crm.billing.service.persistence;
 
 import com.alepo.se.crm.billing.exception.NoSuchPaymentAllocationException;
 import com.alepo.se.crm.billing.model.PaymentAllocation;
+
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -133,6 +135,206 @@ public class PaymentAllocationUtil
     public static PaymentAllocation update(PaymentAllocation paymentAllocation, ServiceContext serviceContext)
     {
         return getPersistence().update(paymentAllocation, serviceContext);
+    }
+
+
+    /**
+     * Returns all the payment allocations where paymentIndex = &#63;.
+     *
+     * @param paymentIndex the payment index
+     * @return the matching payment allocations
+     */
+    public static List<PaymentAllocation> findByAllocatedPaymentDetails(long paymentIndex)
+    {
+        return getPersistence().findByAllocatedPaymentDetails(paymentIndex);
+    }
+
+
+    /**
+     * Returns a range of all the payment allocations where paymentIndex = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PaymentAllocationModelImpl</code>.
+     * </p>
+     *
+     * @param paymentIndex the payment index
+     * @param start the lower bound of the range of payment allocations
+     * @param end the upper bound of the range of payment allocations (not inclusive)
+     * @return the range of matching payment allocations
+     */
+    public static List<PaymentAllocation> findByAllocatedPaymentDetails(long paymentIndex, int start, int end)
+    {
+        return getPersistence().findByAllocatedPaymentDetails(paymentIndex, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the payment allocations where paymentIndex = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PaymentAllocationModelImpl</code>.
+     * </p>
+     *
+     * @param paymentIndex the payment index
+     * @param start the lower bound of the range of payment allocations
+     * @param end the upper bound of the range of payment allocations (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching payment allocations
+     */
+    public static List<PaymentAllocation> findByAllocatedPaymentDetails(long paymentIndex, int start, int end,
+            OrderByComparator<PaymentAllocation> orderByComparator)
+    {
+        return getPersistence().findByAllocatedPaymentDetails(paymentIndex, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the payment allocations where paymentIndex = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PaymentAllocationModelImpl</code>.
+     * </p>
+     *
+     * @param paymentIndex the payment index
+     * @param start the lower bound of the range of payment allocations
+     * @param end the upper bound of the range of payment allocations (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching payment allocations
+     */
+    public static List<PaymentAllocation> findByAllocatedPaymentDetails(long paymentIndex, int start, int end,
+            OrderByComparator<PaymentAllocation> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByAllocatedPaymentDetails(paymentIndex, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first payment allocation in the ordered set where paymentIndex = &#63;.
+     *
+     * @param paymentIndex the payment index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payment allocation
+     * @throws NoSuchPaymentAllocationException if a matching payment allocation could not
+     *             be found
+     */
+    public static PaymentAllocation findByAllocatedPaymentDetails_First(long paymentIndex, OrderByComparator<PaymentAllocation> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchPaymentAllocationException
+    {
+        return getPersistence().findByAllocatedPaymentDetails_First(paymentIndex, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first payment allocation in the ordered set where paymentIndex = &#63;.
+     *
+     * @param paymentIndex the payment index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payment allocation, or <code>null</code> if a matching
+     *         payment allocation could not be found
+     */
+    public static PaymentAllocation fetchByAllocatedPaymentDetails_First(long paymentIndex, OrderByComparator<PaymentAllocation> orderByComparator)
+    {
+        return getPersistence().fetchByAllocatedPaymentDetails_First(paymentIndex, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last payment allocation in the ordered set where paymentIndex = &#63;.
+     *
+     * @param paymentIndex the payment index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payment allocation
+     * @throws NoSuchPaymentAllocationException if a matching payment allocation could not
+     *             be found
+     */
+    public static PaymentAllocation findByAllocatedPaymentDetails_Last(long paymentIndex, OrderByComparator<PaymentAllocation> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchPaymentAllocationException
+    {
+        return getPersistence().findByAllocatedPaymentDetails_Last(paymentIndex, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last payment allocation in the ordered set where paymentIndex = &#63;.
+     *
+     * @param paymentIndex the payment index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payment allocation, or <code>null</code> if a matching
+     *         payment allocation could not be found
+     */
+    public static PaymentAllocation fetchByAllocatedPaymentDetails_Last(long paymentIndex, OrderByComparator<PaymentAllocation> orderByComparator)
+    {
+        return getPersistence().fetchByAllocatedPaymentDetails_Last(paymentIndex, orderByComparator);
+    }
+
+
+    /**
+     * Returns the payment allocations before and after the current payment allocation in
+     * the ordered set where paymentIndex = &#63;.
+     *
+     * @param paymentAllocationIndex the primary key of the current payment allocation
+     * @param paymentIndex the payment index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next payment allocation
+     * @throws NoSuchPaymentAllocationException if a payment allocation with the primary
+     *             key could not be found
+     */
+    public static PaymentAllocation[] findByAllocatedPaymentDetails_PrevAndNext(long paymentAllocationIndex, long paymentIndex,
+            OrderByComparator<PaymentAllocation> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchPaymentAllocationException
+    {
+        return getPersistence().findByAllocatedPaymentDetails_PrevAndNext(paymentAllocationIndex, paymentIndex, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the payment allocations where paymentIndex = &#63; from the database.
+     *
+     * @param paymentIndex the payment index
+     */
+    public static void removeByAllocatedPaymentDetails(long paymentIndex)
+    {
+        getPersistence().removeByAllocatedPaymentDetails(paymentIndex);
+    }
+
+
+    /**
+     * Returns the number of payment allocations where paymentIndex = &#63;.
+     *
+     * @param paymentIndex the payment index
+     * @return the number of matching payment allocations
+     */
+    public static int countByAllocatedPaymentDetails(long paymentIndex)
+    {
+        return getPersistence().countByAllocatedPaymentDetails(paymentIndex);
     }
 
 
