@@ -1,12 +1,16 @@
 package com.alepo.se.crm.subscriber.activity.processor.utils;
 
 import com.alepo.se.crm.billing.model.Bills;
+import com.alepo.se.crm.billing.model.PaymentAllocation;
+import com.alepo.se.crm.billing.model.Payments;
 import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
+import com.alepo.se.crm.billing.service.PaymentAllocationLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.stateful.context.StateFullContext;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashMap;
 import java.util.List;
@@ -143,5 +147,27 @@ public final class PostAmountHelper
             logger.debug(e.getCause());
         }
         return invoicesAmountMap;
+    }
+
+
+    public Map<String, Double> getReversalAmountList(Payments payment, Subscriber subscriber)
+    {
+        Map<String, Double> paymentReversalAmountMap = new HashMap<String, Double>();
+        Double amount = payment.getAmount();
+        List<PaymentAllocation> allocation = PaymentAllocationLocalServiceUtil.getAllocatedPaymentsDetails(payment.getPaymentNumber());
+        Double totalInvoiceAmount = 0.0;
+        for (PaymentAllocation paymentAllocation : allocation)
+        {
+            totalInvoiceAmount = totalInvoiceAmount + paymentAllocation.getAllocatedAmount();
+            if (paymentAllocation.getBillIndex() != -1)
+            {
+                paymentReversalAmountMap.put(String.valueOf(paymentAllocation.getBillIndex()), -paymentAllocation.getAllocatedAmount());
+            }
+        }
+        if (amount != totalInvoiceAmount)
+        {
+            paymentReversalAmountMap.put("unAllocatedAmount", -(amount - totalInvoiceAmount));
+        }
+        return paymentReversalAmountMap;
     }
 }

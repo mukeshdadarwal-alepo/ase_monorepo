@@ -142,7 +142,19 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
             payment.setAmount(amountToPost);
             payment.setPaymentCurrency(paymentCurrency);
             payment.setPaymentCurrencyRate(exchangeRate);
-            if (transactionType.equalsIgnoreCase("Credit"))
+            if (ctx.containsKey("reversePayment") && ctx.containsKey("reversePaymentNumber"))
+            {
+                isAgingFeatureEnabled = GetterUtil
+                        .getBoolean(ConfUtil.getInstance().getKeyValue("Constants", "isAgingFeatureEnabled", StringPool.BLANK), false);
+                int paymentNumber = GetterUtil.getInteger(ctx.getStringValue("reversePaymentNumber"), 0);
+                logger.info("Reversing payment against payment no " + paymentNumber);
+                Payments reversalPayment = PaymentsLocalServiceUtil.getPayments(paymentNumber);
+                amount = -reversalPayment.getAmount();
+                payment.setAmount(amount);
+                allocateedInvoiceAmountMap = PostAmountHelper.getInstance().getReversalAmountList(reversalPayment, subscriber);
+                ctx.setValue("description", "Reversing payment against payment no " + paymentNumber);
+            }
+            else if (transactionType.equalsIgnoreCase("Credit"))
             {
                 logger.info("Cyclic user found. Get all unpaied invoices.");
                 isAgingFeatureEnabled = GetterUtil
