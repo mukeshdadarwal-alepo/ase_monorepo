@@ -199,6 +199,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
      */
     private String getDataTableString()
     {
+        logger.info("########Inside getDataTableString");
         String AccordionId = tableIdentifier + "-Acc-searchtab";
         StringBuilder out = new StringBuilder();
         out.append("<div id=\"search-list-panel\">");
@@ -708,6 +709,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
     @SuppressWarnings("deprecation")
     private void getSearchTableJavaScript(StringBuilder out)
     {
+        logger.info("#####Inside getSearchTableJavaScript");
         ThemeDisplay themeDisplay = serviceContext.getThemeDisplay();
         String nameSpace = themeDisplay.getPortletDisplay().getNamespace();
         String portletId = nameSpace.substring(1, nameSpace.length() - 1);
@@ -728,11 +730,43 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         out.append(String.format(" %s = jQuery('#%s').DataTable({ ", tableIdentifier, tableId));
         out.append(String.format("'processing': %s , ", bProcessing));
         out.append(String.format("'serverSide': %s ,", bServerSide));
+        logger.info("####Serverside = " + bServerSide);
         out.append("'lengthMenu': [[10, 50, 100, 1000, 5000], [10, 50, 100, 1000, 5000]],");
         out.append("'fnFormatNumber': function ( iIn ) {return iIn + '';},");
         // Buttons can be added here, as per requirement in futture
         // out.append("'buttons': [ 'copy', 'excel', 'pdf', 'colvis'],");
-        out.append("'buttons': [" + "{extend:'excel',text:'Excel',titleAttr:'Excel'}");
+        out.append("'buttons': [" +
+        "{" +
+        "    extend: 'excel'," +
+        "    text: 'Excel'," +
+        "    action: function (e, dt, button, config) {" +
+        "        var self = this;" +
+        "        var oldStart = dt.settings()[0]._iDisplayStart;" +
+        "        var oldLength = dt.settings()[0]._iDisplayLength;" +
+        "        dt.one('preXhr', function (e, s, data) {" +
+        "            data.start = 0;" +
+        "            data.length = -1;" +
+        "            dt.one('preDraw', function (e, settings) {" +
+        "                if (button[0].className.indexOf('buttons-excel') >= 0) {" +
+        "                    $.fn.dataTable.ext.buttons.excelHtml5.action.call(self, e, dt, button, config);" +
+        "                }" +
+        "                dt.one('preXhr', function (e, s, data) {" +
+        "                    settings._iDisplayStart = oldStart;" +
+        "                    data.start = oldStart;" +
+        "                    data.length = oldLength;" +
+        "                });" +
+        "                setTimeout(dt.ajax.reload, 0);" +
+        "                return false;" +
+        "            });" +
+        "        });" +
+        "        dt.ajax.reload();" +
+        "    }," +
+        "    exportOptions: {" +
+        "        columns: ':visible'" +
+        "    }," +
+        "    title: 'Data Export'," +
+        "    titleAttr: 'Excel'" +
+        "}");
         if(showSearchColumnPreferences() == true)
         {
         	out.append(",{extend:'colvis',text:'Columns',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"
