@@ -17,6 +17,7 @@ import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.affiliate.AffiliateManageBalanceFacade;
 import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.processor.utils.PostAmountHelper;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
@@ -175,7 +176,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         catch (AlepoRollBackException e)
         {
             logger_.error(e.getMessage());
-            response.setStatus(e);
+            response.setStatusKey(ctx.getOperationCode(), e.getErrorKey(), e.getArgs());
         }
         catch (PortalException e)
         {
@@ -308,6 +309,24 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
                 && NumberUtils.isDigits(ctx.getStringValue("amount")))
         {
             throw new AlepoRollBackException(BillingErrorKeys.KEY_PASS_ONLY_AMOUNT_OR_INVOICENUMBER);
+        }
+        if (ctx.containsKey("reversePayment") && ctx.containsKey("reversePaymentNumber")
+                && StringUtils.isNotBlank(ctx.getStringValue("reversePaymentNumber")))
+        {
+            String paymentNumber = ctx.getStringValue("reversePaymentNumber");
+            long reversePaymentNo = PostAmountHelper.getInstance().isPaymentAlreadyReversed(GetterUtil.getLong(paymentNumber));
+            if (reversePaymentNo != 0)
+            {
+                throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_ALREADY_REVERSED_AGAINST_PAYMENTNO, paymentNumber,
+                        String.valueOf(reversePaymentNo));
+            }
+            ctx.setValue("transactionType", "Debit");
+            if (!ctx.containsKey("operationComment") && !StringUtils.isNotBlank(ctx.getStringValue("operationComment")))
+            {
+                String message = LanguageUtil.get(LocaleUtil.getDefault(), BillingErrorKeys.KEY_PAYMENT_REVERSED_AGAINST_PAYMENTNO) + paymentNumber;
+                ctx.setValue("operationComment", message);
+                ctx.setValue("description", message);
+            }
         }
         DelegateResponse response = SubscriberUtil.addSubscriberInContext(ctx);
         if (response.getStatusCode() != 0l)
