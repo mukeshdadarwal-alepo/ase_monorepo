@@ -1,6 +1,8 @@
 <jsp:directive.include file="../init.jsp" />
 <%@page import="com.alepo.se.crm.reseller.model.Affiliates"%>
 <%@page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
+<%@page import="com.alepo.se.taglib.util.RoleBasedAccessUtility"%>
+<%@page import="com.alepo.se.crm.pg.model.PaymentGatewayConfig"%>
 <%
 	boolean isFromAff360 = GetterUtil.getBoolean(ParamUtil.getString(request, "from360"),false);
 	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "isFromCust360"),false);
@@ -31,6 +33,11 @@
 		 	}   
 		}catch(Exception e){}
   	}
+
+  	RoleBasedAccessUtility rbaUtility = RoleBasedAccessUtility.getInstance();
+    actionURL.setParameter("ENTITY",PaymentGatewayConfig.class.getName());
+    actionURL.setParameter("CMD", "postAmount");
+
 %>
 <script type="text/javascript">
 	var paymentMethodMap = new Map();
@@ -231,7 +238,7 @@
 		return tempArray;
 	}
   	
-	function returnMenu(index,language) {
+	function returnMenu(index,language,reversalPaymentNumber, paymentMethod ,amount) {
 		var str='';
 		str += '<div class="ml-3" onclick="toggleDropdown(this);">';
         str += '<i id="paymentActionmenu" class="fa-solid fa-bars"></i>';
@@ -244,11 +251,47 @@
 		str=str+'<a href="javascript:;;" id="sendPaymentReceipt" onclick="return sendEmail('+index+',this);"><liferay-ui:message key="SEND_EMAIL" /></a>';
 		str=str+'</li>';
 		<%}%>
+		<%if(rbaUtility.hasRole("Co-Admin", user.getUserId()) || rbaUtility.hasRole("Administrator", user.getUserId())){%>
+		if (reversalPaymentNumber == 0 && amount > 0) {
+		var selectedUserIndex=<%=userIndex%>;
+        str=str+'<li class="pb-1">';
+        str += '<a href="javascript:;;" id="reversePayment" onclick="reversePayment('+selectedUserIndex+','+index+','+paymentMethod+'); return false;"><liferay-ui:message key="REVERSE_PAYMENT" /></a>';
+        str=str+'</li>';
+        }
+        <%}%>
 		str=str+'</ul>';
 		str=str+'</div>';
 	    return str;
 	}
-  	
+
+    function reversePayment(subscriberIndex, paymentIndex, paymentMethod) {
+        if (confirm("Are you sure you want to reverse this payment?")) {
+            $.ajax({
+                type: "POST",
+                url: "<%=actionURL%>",
+                dataType: "json",
+                data: {
+                    "subscriberIndex": subscriberIndex,
+                    "reversePaymentNumber": paymentIndex,
+                    "PaymentReceiver": "master",
+                    "TransactionType": "Debit",
+                    "PaymentMethod": paymentMethod
+                },
+                success: function(jsonResult) {
+                    if (jsonResult.statusCode == "0") {
+                        showSuccessAlert($("#oPayments-list"), "Request Processed Successfully.")
+                        oPayments.draw(false); // Refresh the datatable
+                    } else {
+                        showErrorAlert($('#oPayments-list'), jsonResult.statusText);
+                    }
+                },
+                error: function(jsonResult) {
+                    showErrorAlert($('#oPayments-list'), jsonResult.statusText);
+                }
+            });
+        }
+    }
+
 	function pushFunctionPaymentsLogs(formId, data){
 	<%if(isFromCust360){%>
 		data['appFilter']= "table.users.userIndex:<%=userIndex%>";
@@ -282,6 +325,7 @@
 		table.Payments.paymentInfo10,
 		table.Payments.customDate1,
 		table.Payments.customDate2,
+		table.Payments.reversalPaymentNumber,
 		ACTIONS,
 		table.UserDetails.language"
 	searchColumns="<%=searchColumns %>"
@@ -289,7 +333,7 @@
 	languageKeyPrefix="PaymentLogs"
 	entityClass="<%= Payments.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hiddenColumnsIndex="5,10,11,12,14,15,16,17,18,19,20,21,22,23,24,26"
+	hiddenColumnsIndex="5,10,11,12,14,15,16,17,18,19,20,21,22,23,24,25,27"
 	sortedColumnIndex="1"
 	addVisible="false"
 	deleteVisible="false"
@@ -305,9 +349,9 @@
         <%= SearchCriteriasHelper.getCriteriaByMap(paymentMethodMap, true)%>
 	</searchColumnValues>
 	
-	<fnrender columnIndex="25">
+	<fnrender columnIndex="26">
 		var language="'" + row['language'] + "'";
-		return returnMenu(row['paymentNumber'],language);
+		return returnMenu(row['paymentNumber'],language,row['reversalPaymentNumber'],row['paymentMethod'],row['amount']);
 	</fnrender>
 	<fnrender columnIndex="2"> 
 		   return getPaymentMethod(row['paymentMethod']);
