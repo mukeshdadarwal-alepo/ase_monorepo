@@ -143,7 +143,7 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
             payment.setAmount(amountToPost);
             payment.setPaymentCurrency(paymentCurrency);
             payment.setPaymentCurrencyRate(exchangeRate);
-            if (ctx.containsKey("reversePayment") && ctx.containsKey("reversePaymentNumber"))
+            if (ctx.containsKey("reversePaymentNumber"))
             {
                 long paymentNumber = GetterUtil.getLong(ctx.getStringValue("reversePaymentNumber"), 0);
                 isAgingFeatureEnabled = GetterUtil

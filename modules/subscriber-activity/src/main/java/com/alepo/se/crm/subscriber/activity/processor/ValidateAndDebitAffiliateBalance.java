@@ -310,8 +310,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         {
             throw new AlepoRollBackException(BillingErrorKeys.KEY_PASS_ONLY_AMOUNT_OR_INVOICENUMBER);
         }
-        if (ctx.containsKey("reversePayment") && ctx.containsKey("reversePaymentNumber")
-                && StringUtils.isNotBlank(ctx.getStringValue("reversePaymentNumber")))
+        if (ctx.containsKey("reversePaymentNumber") && StringUtils.isNotBlank(ctx.getStringValue("reversePaymentNumber")))
         {
             String paymentNumber = ctx.getStringValue("reversePaymentNumber");
             long reversePaymentNo = PostAmountHelper.getInstance().isPaymentAlreadyReversed(GetterUtil.getLong(paymentNumber));
