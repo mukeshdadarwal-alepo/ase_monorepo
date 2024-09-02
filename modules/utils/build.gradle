@@ -2,11 +2,13 @@ plugins {
     id 'pmd'
 	id 'checkstyle'
     id "org.sonarqube" version "3.4.0.2513"
+    id 'jacoco'
 }
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
         property "sonar.exclusions", "**/*UserObjectThreadLocal.java"
+        property "sonar.coverage.jacoco.xmlReportPaths", "${buildDir}/reports/jacoco/test/jacocoTestReport.xml"
     }
 }
 pmd {
@@ -40,5 +42,32 @@ dependencies {
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly group: 'commons-beanutils', name: 'commons-beanutils', version: '1.9.4'
     compileOnly 'commons-io:commons-io:2.8.0'
-	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
+    //
+    testCompile group: "junit", name: "junit", version: "4.13"
+    // https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-api
+    testImplementation('org.junit.jupiter:junit-jupiter-api:5.7.0')
+    testRuntimeOnly('org.junit.jupiter:junit-jupiter-engine:5.7.0')
+    // Add Mockito for mocking in tests
+    testCompile 'org.mockito:mockito-core:5.10.0'
+    testCompile group: "com.liferay.portal", name: "release.portal.api"
+}
+test {
+    useJUnitPlatform()
+}
+jacocoTestReport {
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: [
+                    // List of patterns to exclude
+                    'com/alepo/se/utils/constants/**',
+                    'com/alepo/se/utils/user/**',
+                    'com/alepo/se/utils/MD5.class'
+            ])
+        }))
+    }
+    reports {
+        xml.enabled true
+        html.enabled true
+        csv.enabled false
+    }
 }
