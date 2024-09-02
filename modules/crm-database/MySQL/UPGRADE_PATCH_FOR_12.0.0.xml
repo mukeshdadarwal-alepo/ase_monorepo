@@ -1923,4 +1923,34 @@
     <changeSet author='ratnesh.sachan' id='29Aug2024_14:45:30_tag'>
         <tagDatabase tag='12.3.2_29Aug2024_14:45:30' />
     </changeSet>
+	<changeSet author="Adarsh.Kotian" id="2Sept2024_12:30:00">
+    	<comment>SER-11743 :Users not visible after delete in archieved payment list </comment>
+		<sql>
+			<![CDATA[
+			ALTER TABLE `paymentshistory` 
+			MODIFY COLUMN `PAYMENTMETHOD` smallint(6) NOT NULL DEFAULT 0 COMMENT 'The Payment Method referred from PaymentMethod Table.',
+			MODIFY COLUMN `CREATEDATE` datetime NOT NULL COMMENT 'The Date on which the payment was made.',
+			MODIFY COLUMN `REMARK` varchar(1024) DEFAULT NULL COMMENT 'The Remark or description of payment.',
+			MODIFY COLUMN `EXPORTED1` int(11) NOT NULL DEFAULT 0 COMMENT 'If set to 1, the payment is exported.',
+			MODIFY COLUMN `PAYMENTCURRENCY` varchar(500) DEFAULT NULL COMMENT 'Currency in which the payment is made',
+			ADD COLUMN `REVERSALPAYMENTNUMBER` int(11) NOT NULL DEFAULT 0 AFTER `UNALLOCATEDAMOUNT`;
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+			ALTER TABLE `paymentshistory`
+			MODIFY COLUMN `PAYMENTMETHOD` smallint(6) DEFAULT 0 COMMENT 'The Payment Method referred from PaymentMethod Table.',
+			MODIFY COLUMN `CREATEDATE` datetime DEFAULT NULL COMMENT 'The Date on which the payment was made.',
+			MODIFY COLUMN `REMARK` varchar(128) DEFAULT NULL COMMENT 'The Remark or description of payment.',
+			MODIFY COLUMN `EXPORTED1` int(11) DEFAULT 0 COMMENT 'If set to 1, the payment is exported.',
+			MODIFY COLUMN `PAYMENTCURRENCY` varchar(20) DEFAULT NULL COMMENT 'Currency in which the payment is made',
+			DROP COLUMN `REVERSALPAYMENTNUMBER`;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="Adarsh.Kotian" id="2Sept2024_12:30:00_tag">
+		<tagDatabase tag="12.3.2_2Sept2024_12:30:00" />
+	</changeSet>
 </databaseChangeLog>
