@@ -732,7 +732,34 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         out.append("'fnFormatNumber': function ( iIn ) {return iIn + '';},");
         // Buttons can be added here, as per requirement in futture
         // out.append("'buttons': [ 'copy', 'excel', 'pdf', 'colvis'],");
-        out.append("'buttons': [" + "{extend:'excel',text:'Excel',titleAttr:'Excel'}");
+        out.append("'buttons': [" +
+        "{" +
+        "    extend: 'excel'," +
+        "    text: 'Excel'," +
+        "    action: function (e, dt, button, config) {" +
+        "        var datatb = this;" +
+        "        var oldStart = dt.settings()[0]._iDisplayStart;" +
+        "        var oldLength = dt.settings()[0]._iDisplayLength;" +
+        "        dt.one('preXhr', function (e, s, data) {" +
+        "            data.start = 0;" +
+        "            data.length = -1;" +
+        "            dt.one('preDraw', function (e, settings) {" +
+        "                if (button[0].className.indexOf('buttons-excel') >= 0) {" +
+        "                    $.fn.dataTable.ext.buttons.excelHtml5.action.call(datatb, e, dt, button, config);" +
+        "                }" +
+        "                dt.one('preXhr', function (e, s, data) {" +
+        "                    settings._iDisplayStart = oldStart;" +
+        "                    data.start = oldStart;" +
+        "                    data.length = oldLength;" +
+        "                });" +
+        "                setTimeout(dt.ajax.reload, 0);" +
+        "                return false;" +
+        "            });" +
+        "        });" +
+        "        dt.ajax.reload();" +
+        "    }," +
+        "    titleAttr: 'Excel'" +
+        "}");
         if(showSearchColumnPreferences() == true)
         {
         	out.append(",{extend:'colvis',text:'Columns',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"
