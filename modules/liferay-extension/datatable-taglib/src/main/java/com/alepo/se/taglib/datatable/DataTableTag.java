@@ -737,7 +737,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         "    extend: 'excel'," +
         "    text: 'Excel'," +
         "    action: function (e, dt, button, config) {" +
-        "        var self = this;" +
+        "        var datatb = this;" +
         "        var oldStart = dt.settings()[0]._iDisplayStart;" +
         "        var oldLength = dt.settings()[0]._iDisplayLength;" +
         "        dt.one('preXhr', function (e, s, data) {" +
@@ -745,7 +745,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         "            data.length = -1;" +
         "            dt.one('preDraw', function (e, settings) {" +
         "                if (button[0].className.indexOf('buttons-excel') >= 0) {" +
-        "                    $.fn.dataTable.ext.buttons.excelHtml5.action.call(self, e, dt, button, config);" +
+        "                    $.fn.dataTable.ext.buttons.excelHtml5.action.call(datatb, e, dt, button, config);" +
         "                }" +
         "                dt.one('preXhr', function (e, s, data) {" +
         "                    settings._iDisplayStart = oldStart;" +
