@@ -199,7 +199,6 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
      */
     private String getDataTableString()
     {
-        logger.info("########Inside getDataTableString");
         String AccordionId = tableIdentifier + "-Acc-searchtab";
         StringBuilder out = new StringBuilder();
         out.append("<div id=\"search-list-panel\">");
@@ -709,7 +708,6 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
     @SuppressWarnings("deprecation")
     private void getSearchTableJavaScript(StringBuilder out)
     {
-        logger.info("#####Inside getSearchTableJavaScript");
         ThemeDisplay themeDisplay = serviceContext.getThemeDisplay();
         String nameSpace = themeDisplay.getPortletDisplay().getNamespace();
         String portletId = nameSpace.substring(1, nameSpace.length() - 1);
@@ -730,7 +728,6 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         out.append(String.format(" %s = jQuery('#%s').DataTable({ ", tableIdentifier, tableId));
         out.append(String.format("'processing': %s , ", bProcessing));
         out.append(String.format("'serverSide': %s ,", bServerSide));
-        logger.info("####Serverside = " + bServerSide);
         out.append("'lengthMenu': [[10, 50, 100, 1000, 5000], [10, 50, 100, 1000, 5000]],");
         out.append("'fnFormatNumber': function ( iIn ) {return iIn + '';},");
         // Buttons can be added here, as per requirement in futture
@@ -761,10 +758,6 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         "        });" +
         "        dt.ajax.reload();" +
         "    }," +
-        "    exportOptions: {" +
-        "        columns: ':visible'" +
-        "    }," +
-        "    title: 'Data Export'," +
         "    titleAttr: 'Excel'" +
         "}");
         if(showSearchColumnPreferences() == true)
