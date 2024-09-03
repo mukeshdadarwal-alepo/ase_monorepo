@@ -80,8 +80,10 @@ public class ActivateServiceProcessor extends RequestProcessorAbstract
             {
 
                 String serviceTransactionIndexes = ctx.getStringValue("serviceTransactionIndex");
-                ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(Long.parseLong(serviceTransactionIndexes));
-                if(serviceTransaction.getState() == ServiceState.ACTIVE.getIntValue()) {
+                ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil
+                        .getServicesTransactions(Long.parseLong(serviceTransactionIndexes));
+                if (serviceTransaction.getState() == ServiceState.ACTIVE.getIntValue())
+                {
                     response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_ALREADY_ACTIVE_SERVICE);
                     return response;
                 }
