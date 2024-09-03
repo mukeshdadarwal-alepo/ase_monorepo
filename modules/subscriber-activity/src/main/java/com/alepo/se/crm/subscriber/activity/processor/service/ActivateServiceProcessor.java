@@ -5,6 +5,9 @@ import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
+import com.alepo.se.crm.subscriber.enums.ServiceState;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -75,7 +78,15 @@ public class ActivateServiceProcessor extends RequestProcessorAbstract
             // Get the serviceTransactionIndex from the context
             if (!ctx.containsKey("subscriptionIdentifierIndex") && ctx.containsKey("serviceTransactionIndex"))
             {
+
                 String serviceTransactionIndexes = ctx.getStringValue("serviceTransactionIndex");
+                if(serviceTransactionIndexes != null) {
+                    ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(Long.parseLong(serviceTransactionIndexes));
+                    if(serviceTransaction.getState() == ServiceState.ACTIVE.getIntValue()) {
+                        response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_ALREADY_ACTIVE_SERVICE);
+                        return response;
+                    }
+                }
                 long[] serviceTransactionIndexArray = Arrays.stream(serviceTransactionIndexes.split(",")).mapToLong(Long::parseLong).toArray();
                 int maxActivateServiceAllowed = Integer
                         .parseInt(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "maxModifyServiceAllowed"));
