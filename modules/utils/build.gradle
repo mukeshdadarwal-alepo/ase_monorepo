@@ -55,16 +55,6 @@ test {
     useJUnitPlatform()
 }
 jacocoTestReport {
-    afterEvaluate {
-        classDirectories.setFrom(files(classDirectories.files.collect {
-            fileTree(dir: it, exclude: [
-                    // List of patterns to exclude
-                    'com/alepo/se/utils/constants/**',
-                    'com/alepo/se/utils/user/**',
-                    'com/alepo/se/utils/MD5.class'
-            ])
-        }))
-    }
     reports {
         xml.enabled true
         html.enabled true
