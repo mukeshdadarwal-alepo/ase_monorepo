@@ -3,24 +3,27 @@ import java.text.SimpleDateFormat
 sourceCompatibility = '11.0'
 targetCompatibility = '11.0'
 buildscript {
-	repositories {
-		mavenLocal()
-		mavenCentral()
-		maven {
-		  url "https://plugins.gradle.org/m2/"
-		}
-	}
-	dependencies {
-		classpath "com.gorylenko.gradle-git-properties:gradle-git-properties:2.4.1"
-		classpath "nu.studer:gradle-credentials-plugin:3.0"
-		classpath "org.ajoberstar.grgit:grgit-gradle:3.0.0"
-	}
+    repositories {
+        mavenLocal()
+        mavenCentral()
+        maven {
+          url "https://plugins.gradle.org/m2/"
+        }
+    }
+    dependencies {
+        classpath "com.gorylenko.gradle-git-properties:gradle-git-properties:2.4.1"
+        classpath "nu.studer:gradle-credentials-plugin:3.0"
+        classpath "org.ajoberstar.grgit:grgit-gradle:3.0.0"
+    }
 }
 apply from: "gradle/nexus.gradle"
 apply from: "gradle/dist.gradle"
 project.ext.set("tomcatPath", "${project.property('rootDir')}/configs/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'local'}/${project.property('liferay.workspace.product.tomcat')}")
 project.ext.set("bundlePath", "${project.property('rootDir')}/bundles/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'local'}/${project.property('liferay.workspace.product.tomcat')}")
 project.ext.set("dbvendor", "${project.hasProperty('dbvendor') ? project.property('dbvendor') : 'MySQL'}")
+
+// Define the path to the common test.exec file
+def commonTestExecFile = "${rootDir}/test.exec"
 
 allprojects {
     apply plugin: 'java'
@@ -52,13 +55,41 @@ allprojects {
     }
 }
 
+// Add this new task to run jacocoTestReport for all subprojects
+task jacocoTestReportAll {
+    group = 'Reporting'
+    description = 'Generates JaCoCo test reports for all subprojects that support it'
+}
+
+// Configure the new task for each subproject
+subprojects {
+    afterEvaluate {
+        if (project.plugins.hasPlugin('jacoco')) {
+            // Task to copy the common test.exec file to the subproject
+            task copyTestExec(type: Copy) {
+                from commonTestExecFile
+                into "${buildDir}/jacoco"
+                rename { String fileName ->
+                    'test.exec'
+                }
+            }
+
+            // Make jacocoTestReport depend on copyTestExec
+            jacocoTestReport.dependsOn copyTestExec
+
+            // Add the subproject's jacocoTestReport task as a dependency of the root jacocoTestReportAll task
+            jacocoTestReportAll.dependsOn project.tasks.jacocoTestReport
+        }
+    }
+}
+
 task copyDatabase(type: Copy) {
-	from "modules/database/${project.dbvendor}"
-	into "${project.tomcatPath}/conf/ase/database"
+    from "modules/database/${project.dbvendor}"
+    into "${project.tomcatPath}/conf/ase/database"
 }
 task copyRootGitProperties(type: Copy) {
-	doFirst {
-		 def dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
+    doFirst {
+         def dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
         def currentDate = dateFormat.format(new Date())
 
         def propertiesFile = file("${project.buildDir}/resources/main/git.properties")
@@ -68,17 +99,17 @@ task copyRootGitProperties(type: Copy) {
             propertiesFile.text = "git.build.time=${currentDate}\n"
         }
     }
-	from ('build/resources/main') {
-	include '**/*.properties'
-	}
- 	into "build/dist"
+    from ('build/resources/main') {
+    include '**/*.properties'
+    }
+     into "build/dist"
 }
 
 task copyWSDD(type: Copy) {
-	from ('modules/generic-webservice/generic-webservice-service/build/libs') {
-	include '*wsdd*.jar'
-	}
- 	into "build/dist/osgi/modules/"
+    from ('modules/generic-webservice/generic-webservice-service/build/libs') {
+    include '*wsdd*.jar'
+    }
+     into "build/dist/osgi/modules/"
 }
 distBundle.finalizedBy copyWSDD
 distBundle.dependsOn(copyDatabase)
