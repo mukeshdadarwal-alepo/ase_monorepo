@@ -2,11 +2,13 @@ plugins {
     id 'pmd'
 	id 'checkstyle'
     id "org.sonarqube" version "3.4.0.2513"
+	id 'jacoco'
 }
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
 		property "sonar.inclusions", ["src/main/java/com/alepo/se/crm/subscriber/model/impl/BankInstancesImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/PasswordHistoryImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/PinHistoryImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/ServicesTransactionsImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/ServicesTransactionsUpdateHistoryImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/SubscriberAccountImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/SubscriberDetailImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/SubscriberImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/SubscriberRewardPointImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/SubscriptionIdentifierImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/UserDocumentsImpl.java"]
+		property "sonar.coverage.jacoco.xmlReportPaths", "${buildDir}/reports/jacoco/test/jacocoTestReport.xml"
     }
 }
 pmd {
@@ -93,6 +95,14 @@ jar {
 buildService {
 	apiDir = "../subscriber-management-api/src/main/java"
 	buildNumberIncrement=false
+}
+
+jacocoTestReport {
+    reports {
+        xml.enabled true
+        html.enabled true
+        csv.enabled false
+    }
 }
 
 group = "com.alepo.se.crm.subscriber"
