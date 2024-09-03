@@ -80,12 +80,10 @@ public class ActivateServiceProcessor extends RequestProcessorAbstract
             {
 
                 String serviceTransactionIndexes = ctx.getStringValue("serviceTransactionIndex");
-                if(serviceTransactionIndexes != null) {
-                    ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(Long.parseLong(serviceTransactionIndexes));
-                    if(serviceTransaction.getState() == ServiceState.ACTIVE.getIntValue()) {
-                        response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_ALREADY_ACTIVE_SERVICE);
-                        return response;
-                    }
+                ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(Long.parseLong(serviceTransactionIndexes));
+                if(serviceTransaction.getState() == ServiceState.ACTIVE.getIntValue()) {
+                    response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_ALREADY_ACTIVE_SERVICE);
+                    return response;
                 }
                 long[] serviceTransactionIndexArray = Arrays.stream(serviceTransactionIndexes.split(",")).mapToLong(Long::parseLong).toArray();
                 int maxActivateServiceAllowed = Integer
