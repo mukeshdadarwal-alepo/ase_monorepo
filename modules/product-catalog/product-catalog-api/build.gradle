@@ -2,11 +2,13 @@ plugins {
     id 'pmd'
 	id 'checkstyle'
     id "org.sonarqube" version "3.4.0.2513"
+    id 'jacoco'
 }
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
         property "sonar.exclusions", ["src/main/java/com/alepo/se/crm/*/exception/**", "src/main/java/com/alepo/crm/se/*/model/**", "src/main/java/com/alepo/se/crm/*/service/**"]
+        property "sonar.coverage.jacoco.xmlReportPaths", "${buildDir}/reports/jacoco/test/jacocoTestReport.xml"
     }
 }
 pmd {
@@ -43,4 +45,12 @@ dependencies {
 	compileOnly 'commons-collections:commons-collections:3.2.2'
 	compileOnly group: 'org.springframework', name: 'spring-core', version: '5.2.10.RELEASE'
 	compileOnly group: 'org.springframework', name: 'spring-context', version: '5.2.10.RELEASE'
+}
+
+jacocoTestReport {
+    reports {
+        xml.enabled true
+        html.enabled true
+        csv.enabled false
+    }
 }
