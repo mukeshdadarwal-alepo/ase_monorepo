@@ -99,7 +99,6 @@
 	        $('#user_document').val('');
 	        $('#uploadDocument').val('');
 	        $('#description').val('');
-	        $('#fileName').val('');
  }
  
  function populateDocument(field){
