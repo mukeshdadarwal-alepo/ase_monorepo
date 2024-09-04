@@ -251,7 +251,7 @@
 		str=str+'<a href="javascript:;;" id="sendPaymentReceipt" onclick="return sendEmail('+index+',this);"><liferay-ui:message key="SEND_EMAIL" /></a>';
 		str=str+'</li>';
 		<%}%>
-		<%if(rbaUtility.hasRole("Co-Admin", user.getUserId()) || rbaUtility.hasRole("Administrator", user.getUserId())){%>
+		<%if((rbaUtility.hasRole("Co-Admin", user.getUserId()) || rbaUtility.hasRole("Administrator", user.getUserId())) && isFromCust360){%>
 		if (reversalPaymentNumber == 0 && amount > 0) {
 		var selectedUserIndex=<%=userIndex%>;
         str=str+'<li class="pb-1">';
