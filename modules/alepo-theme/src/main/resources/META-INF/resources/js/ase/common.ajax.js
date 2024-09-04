@@ -1465,6 +1465,10 @@ function getQueryParameters() {
   
   return queryParams;
 }
+function removeFile()
+ {
+   $('#fileName').text('');
+ }
 
 // Function to Destroy and Recreate datePicker
 function datepickerDestroyandRecreate(){
