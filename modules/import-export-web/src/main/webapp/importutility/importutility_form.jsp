@@ -31,6 +31,10 @@
    			$(".importOperations").hide();
    		}
    	});
+    $('#fileInput').change(function() {
+            var fileName = $(this).val().split('\\').pop();
+            $('#fileName').text(fileName || '<liferay-ui:message key="NO_FILE_CHOSEN" />');
+        });
    });
    function showTemplate(){
    	var templateId = $("[name=<portlet:namespace/>commandName]").val();
