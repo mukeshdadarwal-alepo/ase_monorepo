@@ -186,12 +186,15 @@ public class RestResponse
         }
         if (getKeyParam() != null && getKeyParam().length() > 0)
         {
-            Iterator<String> iterator = getKeyParam().keySet().iterator();
-            while (iterator.hasNext())
-            {
-                String key = (String) iterator.next();
-                repObjKeyParam.put(key, tryToParseJSON(getKeyParam().get(key)));
-            }
+            repObjKeyParam.put(arrayResponseKey, getKeyParam());
+            // Commented following code for backward compatible response
+            // NWEB-1934 : generateInvoiceEstimate should return the response wrapped in
+            // response object
+            /*
+             * Iterator<String> iterator = getKeyParam().keySet().iterator(); while
+             * (iterator.hasNext()) { String key = (String) iterator.next();
+             * repObjKeyParam.put(key, tryToParseJSON(getKeyParam().get(key))); }
+             */
         }
         if (getKeyParamArray() != null && getKeyParamArray().length() > 0)
         {
