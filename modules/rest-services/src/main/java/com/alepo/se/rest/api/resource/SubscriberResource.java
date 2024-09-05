@@ -30,6 +30,7 @@ import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.MultivaluedHashMap;
 import javax.ws.rs.core.MultivaluedMap;
 import javax.ws.rs.core.Response;
+import javax.ws.rs.core.Response.ResponseBuilder;
 import javax.ws.rs.core.UriInfo;
 
 
@@ -585,7 +586,7 @@ public class SubscriberResource extends RestResource
     @POST
     @Path("{subscriberId}/uploadDocument")
     @Consumes({MediaType.MULTIPART_FORM_DATA})
-    @Produces(MediaType.APPLICATION_JSON)
+    @Produces("application/pdf")
     public Response uploadFile(@PathParam("subscriberId") String subscriberId, @Context HttpServletRequest httpServletRequest)
     {
         try
@@ -634,6 +635,64 @@ public class SubscriberResource extends RestResource
             return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
                     .entity("{\"errorCode\": \"Invalid parameters passed\", errorMessage\":\" " + e.getMessage() + "\"}").build();
         }
+    }
+
+
+    @GET
+    @Path("{subscriberId}/downloadInvoice/{invoiceNumber}")
+    @Produces("application/pdf")
+    @Consumes({"application/xml", "application/json", "application/x-www-form-urlencoded"})
+    public Response downloadFileWithGet(@HeaderParam("Authorization") String authHeader, @PathParam("subscriberId") String subscriberId,
+            @PathParam("invoiceNumber") String invoiceNumber, @Context UriInfo ui, @Context HttpServletRequest httpServletRequest)
+    {
+        MultivaluedMap<String, String> formParams = ui.getQueryParameters();
+        formParams.add("operation", "downloadInvoice");
+        formParams.add("subscriberId", subscriberId);
+        formParams.add("billIndex", invoiceNumber);
+        RestResponse restResponse = this.getRestLocalService().post(formParams, httpServletRequest);
+        if ("0".equalsIgnoreCase(restResponse.getErrorCode()))
+        {
+            _log.debug("getKeyParam : " + restResponse.getKeyParam());
+            String pdfFiles = restResponse.getKeyParam().getString("pdfFile");
+            File fileDownload = new File(pdfFiles);
+            String invoiceName = "invoice-" + invoiceNumber + ".pdf";
+            File downLoadFile = new File(invoiceName);
+            fileDownload.renameTo(downLoadFile);
+            ResponseBuilder responseObj = Response.ok((Object) downLoadFile);
+            responseObj.header("Content-Disposition", "attachment;filename=" + downLoadFile);
+            return responseObj.build();
+        }
+        return restResponse.createResponse(false);
+    }
+
+
+    @GET
+    @Path("{subscriberId}/downloadPayment/{paymentnumber}")
+    @Produces("application/pdf")
+    @Consumes({"application/xml", "application/json", "application/x-www-form-urlencoded"})
+    public Response downloadPaymentFileWithGet(@HeaderParam("Authorization") String authHeader, @PathParam("subscriberId") String subscriberId,
+            @PathParam("paymentnumber") String paymentnumber, @Context UriInfo ui, @Context HttpServletRequest httpServletRequest)
+    {
+        MultivaluedMap<String, String> formParams = ui.getQueryParameters();
+        formParams.add("operation", "downloadPayment");
+        formParams.add("subscriberId", subscriberId);
+        formParams.add("paymentnumber", paymentnumber);
+        RestResponse restResponse = this.getRestLocalService().post(formParams, httpServletRequest);
+        // com.alepo.product.api.pojo.Response response =
+        // RequestProcessor.getInstance().processRequest(authHeader, formParams);
+        if ("0".equals(restResponse.getErrorCode()))
+        {
+            _log.debug("getKeyParam : " + restResponse.getKeyParam());
+            String pdfFiles = restResponse.getKeyParam().getString("pdfFile");
+            File fileDownload = new File(pdfFiles);
+            String paymentReciept = "paymentReceipt" + paymentnumber + ".pdf";
+            File downLoadFile = new File(paymentReciept);
+            fileDownload.renameTo(downLoadFile);
+            ResponseBuilder responseObj = Response.ok((Object) downLoadFile);
+            responseObj.header("Content-Disposition", "attachment;filename=" + downLoadFile);
+            return responseObj.build();
+        }
+        return restResponse.createResponse(false);
     }
 
     private static final Log _log = LogFactoryUtil.getLog(SubscriberResource.class);
