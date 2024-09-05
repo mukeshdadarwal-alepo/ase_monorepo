@@ -10,7 +10,6 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.model.BaseModel;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
@@ -27,6 +26,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
@@ -845,17 +845,31 @@ public final class UIHelper
      */
     public static Map<String, Object> getObjectPropertiesAsMap(Object o) throws Exception
     {
+        Map<String, Method> methodMap = UIHelper.getGetterMethodsFromObject(o);
+        _log.trace("method Map: " + methodMap);
         Map<String, Object> modelMap = new TreeMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
-        try
+        if (o != null)
         {
-            BaseModel<?> model = (BaseModel<?>) o;
-            modelMap.putAll(model.getModelAttributes());
-            return modelMap;
+            for (Entry<String, Method> e : methodMap.entrySet())
+            {
+                try
+                {
+                    _log.trace("columnName: " + e.getKey() + " value: " + e.getValue());
+                    String fieldName = UIHelper.firstCharectorToLower(e.getValue().getName().replaceFirst(StringPoolExt.GET, StringPool.BLANK));
+                    Object fieldvalue = e.getValue().invoke(o);
+                    if (fieldvalue == null)
+                    {
+                        fieldvalue = StringPool.BLANK;
+                    }
+                    modelMap.put(fieldName, fieldvalue);
+                }
+                catch (Throwable th)
+                {
+                    _log.error("value fetch failed for: " + e.getKey());
+                }
+            }
         }
-        catch (Exception e)
-        {
-            return null;
-        }
+        return modelMap;
     }
 
 
