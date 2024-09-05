@@ -187,7 +187,7 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
                     {
                         Calendar calendar = Calendar.getInstance();
                         calendar.setTime(lastBill.getDueDate());
-                        response.setValue("billsPaymentDueDate", calendar.getTime());
+                        response.setValue("billsPaymentDueDate", AjaxHelper.formatDate(calendar.getTime()));
                     }
                     else
                     {
