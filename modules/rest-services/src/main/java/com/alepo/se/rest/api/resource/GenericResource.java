@@ -169,7 +169,7 @@ public class GenericResource extends RestResource
             String fileName = uploadServletRequest.getFileName("file");
             InputStream inputStream = uploadServletRequest.getFileAsStream("file");
             //
-            String attachmentDescription = uploadServletRequest.getParameter("attachmentDescription");
+            String attachmentDescription = GetterUtil.getString(uploadServletRequest.getParameter("attachmentDescription"));
             //
             _log.info("filename:" + fileName + " description:" + attachmentDescription);
             Map<String, String> userDocumentsConfig = ConfUtil.getConfiguration("admin", "", "TroubleTickets");
