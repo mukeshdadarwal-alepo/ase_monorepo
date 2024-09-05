@@ -186,6 +186,9 @@ public class RestResponse
         }
         if (getKeyParam() != null && getKeyParam().length() > 0)
         {
+            
+            repObjKeyParam.put(arrayResponseKey, getKeyParam());
+            
             Iterator<String> iterator = getKeyParam().keySet().iterator();
             while (iterator.hasNext())
             {
