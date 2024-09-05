@@ -125,10 +125,10 @@ public class RequiredParameterForEmailInvoiceProcessor extends RequestProcessorA
      */
     private String getDesignFile(Bills bills) throws PortalException, SystemException, AlepoCustomException
     {
-        String designFile = "";
+        String designFile = "invoice.rptdesign";
         try
         {
-            InvoiceTemplateInf invoiceTemplateObj = (InvoiceTemplateInf) Class.forName("com.alepo.product.invoice.InvoiceTemplate").newInstance();
+            InvoiceTemplateInf invoiceTemplateObj = (InvoiceTemplateInf) Class.forName("com.alepo.se.crm.subscriber.invoice.InvoiceTemplate").newInstance();
             designFile = invoiceTemplateObj.getDesignFile(bills);
         }
         catch (InstantiationException e)
