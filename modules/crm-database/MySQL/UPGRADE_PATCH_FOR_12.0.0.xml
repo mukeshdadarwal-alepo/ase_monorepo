@@ -1953,4 +1953,22 @@
 	<changeSet author="Adarsh.Kotian" id="2Sept2024_12:30:00_tag">
 		<tagDatabase tag="12.3.2_2Sept2024_12:30:00" />
 	</changeSet>
+	<changeSet author="Ruhi.Sharma" id="5Sept2024_17:30:00">
+    	<comment>SER-11779 :Updating REFILL.LIST.WSRC sqlquery with commandname= refill,refillByOffer and RefillByVoucher</comment>
+		<sql>
+			<![CDATA[
+			 UPDATE `sqlquery` SET `SQLQUERY`='SELECT [SELECT_CLAUSE] FROM operationshistory join operationsevent on operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  and operationsevent.commandname in ( \'refill\', \'refillByOffer\', \'RefillByVoucher\')  join users on operationshistory.userIndex = users.userIndex join userdetails on operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE  queryid = 'REFILL.LIST.WSRC';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				UPDATE `sqlquery` SET `SQLQUERY`='SELECT [SELECT_CLAUSE] FROM operationshistory join operationsevent on operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  and operationsevent.commandname ='refill' join users on operationshistory.userIndex = users.userIndex join userdetails on operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE  queryid = 'REFILL.LIST.WSRC';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="Ruhi.Sharma" id="5Sept2024_17:30:00_tag">
+		<tagDatabase tag="12.3.3_5Sept2024_17:30:00" />
+	</changeSet>
 </databaseChangeLog>
