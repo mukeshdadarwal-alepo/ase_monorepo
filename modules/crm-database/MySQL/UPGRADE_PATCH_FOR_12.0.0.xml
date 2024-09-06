@@ -1969,6 +1969,51 @@
 		</rollback>
 	</changeSet>
 	<changeSet author="Ruhi.Sharma" id="5Sept2024_17:30:00_tag">
-		<tagDatabase tag="12.3.3_5Sept2024_17:30:00" />
+		<tagDatabase tag="12.3.2_5Sept2024_17:30:00" />
+	</changeSet>
+	<changeSet author='mayur.jaware' id='6Sept2024_17:30:00'>
+	    <comment>SER-11736:Getting error in Rateplan creation in CRM 12.3.1</comment>
+	    <sql endDelimiter="GO" stripComments="true">
+	        <![CDATA[
+	            GO
+	            CREATE TRIGGER BEFORE_INSERT_RATEPLAN BEFORE INSERT ON RATEPLAN
+	            FOR EACH ROW
+	            BEGIN
+	                IF @DISABLE_TRIGGERS IS NULL THEN
+	                    IF NEW.RATINGGROUPIDENTIFIER = 0 THEN
+	                        SET NEW.RATINGGROUPIDENTIFIER = NULL;
+	                    END IF;
+	                    IF NEW.SERVICEIDENTIFIER = 0 THEN
+	                        SET NEW.SERVICEIDENTIFIER = NULL;
+	                    END IF;
+	                END IF;
+	            END
+	            GO
+	            CREATE TRIGGER BEFORE_UPDATE_RATEPLAN BEFORE UPDATE ON RATEPLAN
+	            FOR EACH ROW
+	            BEGIN
+	                IF @DISABLE_TRIGGERS IS NULL THEN
+	                    IF NEW.RATINGGROUPIDENTIFIER = 0 THEN
+	                        SET NEW.RATINGGROUPIDENTIFIER = NULL;
+	                    END IF;
+	                    IF NEW.SERVICEIDENTIFIER = 0 THEN
+	                        SET NEW.SERVICEIDENTIFIER = NULL;
+	                    END IF;
+	                END IF;
+	            END
+	            GO
+	        ]]>
+	    </sql>
+	    <rollback>
+	        <sql>
+	            <![CDATA[
+	                DROP TRIGGER IF EXISTS BEFORE_INSERT_RATEPLAN;
+	                DROP TRIGGER IF EXISTS BEFORE_UPDATE_RATEPLAN;
+	            ]]>
+	        </sql>
+	    </rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='6Sept2024_17:30:00_tag'>
+	    <tagDatabase tag='12.3.2_6Sept2024_17:30:00' />
 	</changeSet>
 </databaseChangeLog>
