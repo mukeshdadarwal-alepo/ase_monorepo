@@ -137,7 +137,8 @@ public class BlockUnblockSubscriberProcessor extends RequestProcessorAbstract
             }
             catch (NoSuchOperationsEventException e)
             {
-                            }
+                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PRINTMESSAGE, e.getMessage());
+            }
             if (mbrResponse.getStatusCode() == 0)
             {
                 successCount++;
