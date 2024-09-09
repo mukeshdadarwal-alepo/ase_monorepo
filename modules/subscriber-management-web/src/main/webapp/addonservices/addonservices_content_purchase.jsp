@@ -235,10 +235,10 @@
     </div>
 </div>
 <%
-	String pName = "services_WAR_ocsbusinessconfig";
+	String pName = "services_WAR_productcatalog";
 	//long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_ocsbusinessconfig");
 	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true,
-			"services_WAR_ocsbusinessconfig");
+			"services_WAR_productcatalog");
 	PortletURL externalSystemList = PortletURLFactoryUtil.create(request, pName, plidServiceVal,
 			PortletRequest.RENDER_PHASE);
 	externalSystemList.setWindowState(LiferayWindowState.POP_UP);
@@ -260,7 +260,7 @@
 	PortletURL channelListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal,
 			PortletRequest.RENDER_PHASE);
 	channelListURL.setWindowState(LiferayWindowState.POP_UP);
-	channelListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
+	channelListURL.setParameter("mvcPath", "/serviceparameters/selectchannellist_popup.jsp");
 	channelListURL.setParameter("CMD", "selectchannellist");
 
 	String pChannelNames = "services_WAR_productcatalog";
@@ -269,41 +269,50 @@
 	PortletURL getChannelListURL = PortletURLFactoryUtil.create(request, pChannelNames, plidchannelsVals,
 			PortletRequest.RENDER_PHASE);
 	getChannelListURL.setWindowState(LiferayWindowState.POP_UP);
-	getChannelListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
+	getChannelListURL.setParameter("mvcPath", "/serviceparameters/channelList_popup.jsp");
 	getChannelListURL.setParameter("CMD", "channellist");
 %>
 
 <script type="text/javascript">
-			function openExternalPopup(eleID){
-				var externalProcessor='listAccessProfileTemplate';
-				if(externalProcessor!=''){
-					var url='<%=externalSystemList.toString()%>&operation='+externalProcessor+'&eleID=outputDataId'+eleID;
-					var popupWindowTitle='External System List';
-					modalPopup(popupWindowTitle,url);	
-				}
-			}
-			
-			function openCUGLISTPopup(eleID){
-				//var externalProcessor=$('#externalProcessor').val();
-				//if(externalProcessor!=''){
-					var url='<%=cugListURL.toString()%>&eleID=outputDataId'+eleID;
-					console.log('url:',url);
-					var popupWindowTitle='CUG List';
-					modalPopup(popupWindowTitle,url);	
-				//}
-			}
-			function showChannels(packageName,appendCounterId,serviceOptionIndex,userIndex){
-					var channelNames = jQuery('#service-renderer #outputDataId'+appendCounterId).val();
-					var url='<%=channelListURL.toString()%>&packageName='+packageName+'&counter=' + appendCounterId+'&previousChannel=' + channelNames+'&serviceOptionIndex='+serviceOptionIndex+'&userIndex='+userIndex;
-					var popupWindowTitle='Select Channel';
-					modalPopup(popupWindowTitle,url);	
-			}
+// Ensure jQuery is loaded before executing this code
+(function($) {
 
-			function viewDetailsChannelList(packageName){
-				var popupWindowTitle='Item List';
-				url = '<%=getChannelListURL%>
-	&packageName=' + packageName;
-		modalPopup(popupWindowTitle, url);
-	}
+    function setDefaultValue(value,eleID){
+        jQuery('#'+eleID).val(value);
+    }
+    window.ServiceFunctions = {
+        openExternalPopup: function(eleID) {
+            var externalProcessor = 'listAccessProfileTemplate';
+            if (externalProcessor !== '') {
+                var url = '<%=externalSystemList.toString()%>&operation=' + externalProcessor + '&eleID=outputDataId' + eleID;
+                var popupWindowTitle = 'External System List';
+                modalPopup(popupWindowTitle, url,700, 500,'listsPopup');
+            }
+        },
+
+        openCUGLISTPopup: function(eleID) {
+            var url = '<%=cugListURL.toString()%>&eleID=outputDataId' + eleID;
+            console.log('url:', url);
+            var popupWindowTitle = 'CUG List';
+             modalPopup(popupWindowTitle, url, 800, 600, 'listsPopup');
+        },
+
+        showChannels: function(packageName, appendCounterId, serviceOptionIndex, userIndex) {
+            var channelNames = $('#service-renderer #outputDataId' + appendCounterId).val();
+			var url='<%=channelListURL.toString()%>&packageName='+packageName+'&counter=' + appendCounterId+'&previousChannel=' + channelNames+'&serviceOptionIndex='+serviceOptionIndex+'&userIndex='+userIndex;
+            var popupWindowTitle='Select Channel';
+            modalPopup(popupWindowTitle, url,700, 500,'listsPopup');
+        },
+
+        viewDetailsChannelList: function(packageName) {
+            var popupWindowTitle = 'Item List';
+            var url = '<%=getChannelListURL%>&packageName=' + encodeURIComponent(packageName);
+            modalPopup(popupWindowTitle, url,700, 500,'listsPopup');
+        }
+    };
+    window.ServiceFunctions = ServiceFunctions;
+
+})(jQuery);
+
 </script>
 
