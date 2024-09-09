@@ -32,9 +32,6 @@ import org.json.JSONException;
  *
  * @author jitendra.jaware
  */
-
-
-
 @Component(service = Notification.class)
 public class InAppNotificationProcessor extends Notification
 {
