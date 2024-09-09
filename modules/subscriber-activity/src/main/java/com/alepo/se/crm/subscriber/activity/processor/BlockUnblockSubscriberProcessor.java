@@ -1,7 +1,11 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
+import com.alepo.se.administrator.model.OperationsEvent;
+import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
@@ -126,6 +130,14 @@ public class BlockUnblockSubscriberProcessor extends RequestProcessorAbstract
             mbrUserCtx.setValue("subscriberIndex", childSubscriber.getUserIndex() + "");
             DelegateResponse mbrResponse = DelegateHandler.getInstance().process(mbrUserCtx);
             logger_.debug(" Child subscriber operation response " + mbrResponse.getStatusMessage());
+            try
+            {
+                OperationsEvent operationsEvent = OperationsEventLocalServiceUtil.getOperationsEvent(operationCode);
+                SubscriberOperationsHistoryUtil.writeOperationsHistory(operationCode, operationsEvent, mbrUserCtx);
+            }
+            catch (NoSuchOperationsEventException e)
+            {
+                            }
             if (mbrResponse.getStatusCode() == 0)
             {
                 successCount++;
