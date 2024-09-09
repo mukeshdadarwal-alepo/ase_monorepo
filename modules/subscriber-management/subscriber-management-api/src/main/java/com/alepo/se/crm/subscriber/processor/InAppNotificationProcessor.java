@@ -13,6 +13,7 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import org.osgi.service.component.annotations.Component;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -31,6 +32,10 @@ import org.json.JSONException;
  *
  * @author jitendra.jaware
  */
+
+
+
+@Component(service = Notification.class)
 public class InAppNotificationProcessor extends Notification
 {
 
