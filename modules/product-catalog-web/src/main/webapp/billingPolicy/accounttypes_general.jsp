@@ -35,7 +35,12 @@ jQuery(document).ready(function() {
 		invoiceTemplate: true
 	});
 });
-</script>	
+</script>
+<style>
+.multiSelectOptions{
+max-height:110px !important;
+}
+</style>
 <alepo-core:div class="container-fluid">
 	<alepo-core:div class="taglib-search-iterator">
 			
