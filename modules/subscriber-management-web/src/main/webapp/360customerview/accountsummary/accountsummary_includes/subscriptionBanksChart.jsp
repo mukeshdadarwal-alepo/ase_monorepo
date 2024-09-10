@@ -44,11 +44,25 @@ function getBanksByCategory(bankCategory) {
                         var data = dataObject[index];
                         var usedPercentage = data.usagePercentage;
                         var total = 100 - usedPercentage;
-                        var totalWithUnit = addSpaceToCurrency(data.totalWithUnit);
-                        var usageWithUnit = addSpaceToCurrency(data.usageWithUnit);
                         var validityDate = '' + data.validityDate;
-                        var creditLimitStringWithSpace = addSpaceToCurrency(data.creditLimitString);
-                        var creditLimitUsedWithSpace = addSpaceToCurrency(data.creditLimitUsed);
+                        var totalWithUnit = data.totalWithUnit;
+                        var usageWithUnit = data.usageWithUnit;
+                        var creditLimitStringWithSpace =data.creditLimitString;
+                        var creditLimitUsedWithSpace = data.creditLimitUsed;
+                        if(bankCategory == "Time")
+                        {
+                        totalWithUnit = convertToLargestTimeUnit(data.totalWithUnit);
+                        usageWithUnit = convertToLargestTimeUnit(data.usageWithUnit);
+                        creditLimitStringWithSpace =convertToLargestTimeUnit(data.creditLimitString);
+                        creditLimitUsedWithSpace = convertToLargestTimeUnit(data.creditLimitUsed);
+                        }
+                        else if(bankCategory=="Data Volume")
+                        {
+                        totalWithUnit = convertToLargestUnit(data.totalWithUnit);
+                        usageWithUnit = convertToLargestUnit(data.usageWithUnit);
+                        creditLimitStringWithSpace =convertToLargestUnit(data.creditLimitString);
+                        creditLimitUsedWithSpace = convertToLargestUnit(data.creditLimitUsed);
+                        }
                         html += '<div class="banks"><div class="row pb-2">';
                         html += '<div class="col-md-12 main-text">';
                         html += '' + data.bankName + '';
@@ -180,8 +194,70 @@ function getBanksByCategory(bankCategory) {
         }
     });
 }
+function convertToLargestUnit(value) {
+    if (typeof value !== 'string' || $.trim(value) === '') {
+        return '0 KB';
+    }
+    var parts = value.toLowerCase().replace(/,/g, '').split(/\s+|:/);
+    var totalBytes = 0;
+
+    var units = {
+        'kb': 1,
+        'mb': 1024,
+        'gb': 1024 * 1024
+    };
+
+    for (var i = 0; i < parts.length; i += 2) {
+        var num = parseFloat(parts[i]);
+        var unit = parts[i + 1] || 'kb';
+
+        if (!isNaN(num) && units.hasOwnProperty(unit)) {
+            totalBytes += num * units[unit] * 1024;
+        }
+    }
+
+    var gb = totalBytes / (1024 * 1024 * 1024);
+    var mb = totalBytes / (1024 * 1024);
+    var kb = totalBytes / 1024;
+
+    if (gb >= 1) {
+        return gb.toFixed(2).replace(/\.00$/, '') + ' GB';
+    } else if (mb >= 1) {
+        return mb.toFixed(2).replace(/\.00$/, '') + ' MB';
+    } else {
+        return Math.round(kb) + ' KB';
+    }
+}
+function convertToLargestTimeUnit(value) {
+    if (typeof value !== 'string' || $.trim(value) === '') {
+        return '0 S'; // Return a default value for invalid input
+    }
+
+    var parts = value.match(/(\d+)\s*([dhms])/gi) || [];
+    var result = [];
+
+    var unitMap = {
+        'd': 'D',
+        'h': 'HRS',
+        'm': 'MIN',
+        's': 'S'
+    };
+
+    for (var i = 0; i < parts.length; i++) {
+        var match = parts[i].match(/(\d+)\s*([dhms])/i);
+        if (match) {
+            var num = parseInt(match[1], 10);
+            var unit = match[2].toLowerCase();
+            if (unitMap.hasOwnProperty(unit)) {
+                result.push(num + ' ' + unitMap[unit]);
+            }
+        }
+    }
+    return result.join(' ');
+}
 
 function addSpaceToCurrency(value) {
+    console.log("value...",value);
     var currencySymbol = value.match(/[^\d.]/g)?.join('') || '';
     var numericValue = value.replace(/[^\d.]/g, '');
     return currencySymbol + ' ' + numericValue;
