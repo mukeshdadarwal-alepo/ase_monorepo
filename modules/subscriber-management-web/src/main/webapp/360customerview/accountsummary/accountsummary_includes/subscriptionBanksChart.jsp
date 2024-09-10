@@ -257,7 +257,6 @@ function convertToLargestTimeUnit(value) {
 }
 
 function addSpaceToCurrency(value) {
-    console.log("value...",value);
     var currencySymbol = value.match(/[^\d.]/g)?.join('') || '';
     var numericValue = value.replace(/[^\d.]/g, '');
     return currencySymbol + ' ' + numericValue;
