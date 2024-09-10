@@ -239,7 +239,7 @@ function convertToLargestTimeUnit(value) {
     var unitMap = {
         'd': 'D',
         'h': 'HRS',
-        'm': 'MIN',
+        'm': 'MINS',
         's': 'S'
     };
 
