@@ -103,7 +103,7 @@ function getBanksByCategory(bankCategory) {
                         html += '<label class="font-small gray-text">Remaining Balance</label>';
                         }
                         html += '</div>';
-                        html += '        <div class="row font-big">';
+                        html += '        <div class="row font-medium">';
                         html +=              totalWithUnit;
                         html += '        </div>';
                         html += '        <div class="row">';
@@ -124,7 +124,7 @@ function getBanksByCategory(bankCategory) {
                         html += '<label class="font-small gray-text">Used Balance</label>';
                         }
                         html += '        </div>';
-                        html += '        <div class="row font-big">';
+                        html += '        <div class="row font-medium">';
                         html +=              usageWithUnit;
                         html += '        </div>';
                         html += '    </div>';
@@ -132,7 +132,7 @@ function getBanksByCategory(bankCategory) {
                         html += '        <div class="row">';
                         html += '            <label class="font-small gray-text">Total Credit Limit</label>';
                         html += '        </div>';
-                        html += '        <div class="row font-big">';
+                        html += '        <div class="row font-medium">';
                         html +=              creditLimitStringWithSpace;
                         html += '        </div>';
                         if (data.creditLimitString && data.creditLimitString !== '$0.00') {
@@ -148,7 +148,7 @@ function getBanksByCategory(bankCategory) {
                         html += '        <div class="row">';
                         html += '            <label class="font-small gray-text">Used Credit Limit</label>';
                         html += '        </div>';
-                        html += '        <div class="row font-big">';
+                        html += '        <div class="row font-medium">';
                         html +=              creditLimitUsedWithSpace;
                         html += '        </div>';
                         html += '    </div>';
