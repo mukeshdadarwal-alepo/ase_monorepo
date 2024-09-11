@@ -40,8 +40,6 @@
 	});
 
 	jQuery(document).ready(function() {
-	    $('.sw-btn-next').html('Next  <i class="fa-solid fa-angles-right btn-icon"></i>');
-        $('.sw-btn-prev').html('<i class="fa-solid fa-angles-left btn-icon"></i> Previous');
         $('.sw-btn-next, .sw-btn-prev').on('click', function(e) {
             if ($(e.target).hasClass('btn-icon')) {
                 e.stopPropagation();
