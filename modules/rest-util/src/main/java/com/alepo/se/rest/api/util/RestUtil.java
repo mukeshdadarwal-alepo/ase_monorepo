@@ -44,6 +44,12 @@ public class RestUtil
     }
 
 
+    /**
+     * Clears and invalidates the HTTP session associated with the given request. This
+     * method performs thorough cleanup of session-related data and contexts.
+     *
+     * @param httpServletRequest The HTTP servlet request object
+     */
     public static void clearAndInvalidateSession(HttpServletRequest httpServletRequest)
     {
         logger_.trace("trying to clear and invalidate the session ");
