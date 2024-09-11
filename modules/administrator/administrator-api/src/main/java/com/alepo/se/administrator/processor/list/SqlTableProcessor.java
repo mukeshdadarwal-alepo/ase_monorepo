@@ -562,7 +562,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                             whereClause.append(" AND ").append(columnName.replace("[d]", "")).append(" ")
                                     .append(AjaxHelper.getSQLOperator(columnCondition)).append(dateFunction);
                             filterParametersList.add(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT)
-                                    .format(DateParserHelper.parseDate(actualValue, columnCondition)));
+                                    .format(DateParserHelper.getInstance().parseDate(actualValue, columnCondition)));
                         }
                         else if (columnName.contains(IPSTRING))
                         {
@@ -961,8 +961,8 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             Date endDate;
             try
             {
-                startDate = DateParserHelper.parseDate(startDateString, StringPoolExt.GE);
-                endDate = DateParserHelper.parseDate(endDateString, StringPoolExt.LE);
+                startDate = DateParserHelper.getInstance().parseDate(startDateString, StringPoolExt.GE);
+                endDate = DateParserHelper.getInstance().parseDate(endDateString, StringPoolExt.LE);
             }
             catch (AlepoCustomException e)
             {
