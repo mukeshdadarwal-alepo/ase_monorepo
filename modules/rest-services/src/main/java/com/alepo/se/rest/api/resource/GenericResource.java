@@ -15,6 +15,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.upload.UploadServletRequest;
+import com.liferay.portal.kernel.util.FileUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
@@ -197,14 +198,14 @@ public class GenericResource extends RestResource
             //
             File targetFile = new File(uploadDir + File.separator + fileName);
             Files.copy(inputStream, Paths.get(targetFile.getAbsolutePath()), StandardCopyOption.REPLACE_EXISTING);
-            File targetFile1 = null;
             if (Base64FileHandler.isBase64Encoded(targetFile))
             {
-                targetFile1 = new File(uploadDir + File.separator + "test-" + fileName);
-                Base64FileHandler.decodeAndWriteFile(targetFile, targetFile1);
+                File decodedFile = new File(uploadDir + File.separator + "test-" + fileName);
+                Base64FileHandler.decodeAndWriteFile(targetFile, decodedFile);
+                FileUtil.move(decodedFile, targetFile);
             }
             //
-            long actualFileContentLength = Long.parseLong(String.valueOf(targetFile1 != null ? targetFile1.length() : targetFile.length()));
+            long actualFileContentLength = Long.parseLong(String.valueOf(targetFile.length()));
             final String allowedLengthString = getByteCountToDisplaySize(allowedFileContentLength);
             final String currentLengthString = getByteCountToDisplaySize(actualFileContentLength);
             DelegateResponse delegateResponse = DelegateResponse.createResponse();
@@ -248,7 +249,7 @@ public class GenericResource extends RestResource
             formParams.add("contentType", "application/octet-stream");
             formParams.add("command", "add");
             formParams.add("attachmentDescription", attachmentDescription);
-            formParams.add("tempUploadPath", (targetFile1 != null ? targetFile1.getAbsolutePath() : targetFile.getAbsolutePath()));
+            formParams.add("tempUploadPath", targetFile.getAbsolutePath());
             restResponse = this.getRestLocalService().post(formParams, httpServletRequest);
             return restResponse.createResponse(true);
         }

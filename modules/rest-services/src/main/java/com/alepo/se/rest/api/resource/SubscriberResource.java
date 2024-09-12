@@ -1,12 +1,14 @@
 package com.alepo.se.rest.api.resource;
 
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.rest.api.helper.Base64FileHandler;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.rest.api.service.RestResource;
 import com.alepo.se.rest.api.service.RestService;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.upload.UploadServletRequest;
+import com.liferay.portal.kernel.util.FileUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
@@ -611,6 +613,12 @@ public class SubscriberResource extends RestResource
             //
             File targetFile = new File(uploadDir + File.separator + fileName);
             Files.copy(inputStream, Paths.get(targetFile.getAbsolutePath()), StandardCopyOption.REPLACE_EXISTING);
+            if (Base64FileHandler.isBase64Encoded(targetFile))
+            {
+                File decodedFile = new File(uploadDir + File.separator + "test-" + fileName);
+                Base64FileHandler.decodeAndWriteFile(targetFile, decodedFile);
+                FileUtil.move(decodedFile, targetFile);
+            }
             //
             MultivaluedMap<String, String> formParams = new MultivaluedHashMap<>();
             formParams.add("subscriberId", subscriberId);
