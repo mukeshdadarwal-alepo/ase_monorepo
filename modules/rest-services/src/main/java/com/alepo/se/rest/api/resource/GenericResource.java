@@ -1,6 +1,7 @@
 package com.alepo.se.rest.api.resource;
 
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.rest.api.helper.Base64FileHandler;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.rest.api.service.RestResource;
 import com.alepo.se.rest.api.service.RestService;
@@ -196,8 +197,14 @@ public class GenericResource extends RestResource
             //
             File targetFile = new File(uploadDir + File.separator + fileName);
             Files.copy(inputStream, Paths.get(targetFile.getAbsolutePath()), StandardCopyOption.REPLACE_EXISTING);
+            File targetFile1 = null;
+            if (Base64FileHandler.isBase64Encoded(targetFile))
+            {
+                targetFile1 = new File(uploadDir + File.separator + "test-" + fileName);
+                Base64FileHandler.decodeAndWriteFile(targetFile, targetFile1);
+            }
             //
-            long actualFileContentLength = Long.parseLong(String.valueOf(targetFile.length()));
+            long actualFileContentLength = Long.parseLong(String.valueOf(targetFile1 != null ? targetFile1.length() : targetFile.length()));
             final String allowedLengthString = getByteCountToDisplaySize(allowedFileContentLength);
             final String currentLengthString = getByteCountToDisplaySize(actualFileContentLength);
             DelegateResponse delegateResponse = DelegateResponse.createResponse();
@@ -241,7 +248,7 @@ public class GenericResource extends RestResource
             formParams.add("contentType", "application/octet-stream");
             formParams.add("command", "add");
             formParams.add("attachmentDescription", attachmentDescription);
-            formParams.add("tempUploadPath", targetFile.getAbsolutePath());
+            formParams.add("tempUploadPath", (targetFile1 != null ? targetFile1.getAbsolutePath() : targetFile.getAbsolutePath()));
             restResponse = this.getRestLocalService().post(formParams, httpServletRequest);
             return restResponse.createResponse(true);
         }
