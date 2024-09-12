@@ -2016,4 +2016,22 @@
 	<changeSet author='mayur.jaware' id='6Sept2024_17:30:00_tag'>
 	    <tagDatabase tag='12.3.2_6Sept2024_17:30:00' />
 	</changeSet>
+	<changeSet author="Ruhi.Sharma" id="11Sept2024_17:30:00">
+    <comment>SER-11708: Erefill - Notification text is incorrect on success of offer purchase</comment>
+    <sql>
+        <![CDATA[
+        UPDATE `event` SET `CUSTOM1` = '[email]' WHERE `EVENTNAME` = 'EREFILL_SUCCESS_NOTIFICATION_EMAIL';
+        ]]>
+    </sql>
+    <rollback>
+        <sql>
+        <![CDATA[
+        UPDATE `event` SET `CUSTOM1` = '[subscriberEmail]' WHERE `EVENTNAME` = 'EREFILL_SUCCESS_NOTIFICATION_EMAIL';
+        ]]>
+        </sql>
+    </rollback>
+</changeSet>
+<changeSet author="Ruhi.Sharma" id="11Sept2024_17:30:00_tag">
+    <tagDatabase tag="12.3.2_11Sept2024_17:30:00" />
+</changeSet>
 </databaseChangeLog>
