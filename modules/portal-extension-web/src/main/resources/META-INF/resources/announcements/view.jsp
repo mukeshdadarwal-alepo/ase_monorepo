@@ -24,6 +24,7 @@ PortletURL portletURL = PortletURLBuilder.createRenderURL(
 ).setTabs1(
 	announcementsRequestHelper.getTabs1()
 ).build();
+boolean isCoAdmin = UserLocalServiceUtil.hasRoleUser(themeDisplay.getCompanyId(), "Co-Admin", themeDisplay.getUserId(), false);
 %>
 <div class="card">
       <div class="alepo-list-header card-header list-header-padding border-bottom card-border-color">
@@ -32,7 +33,7 @@ PortletURL portletURL = PortletURLBuilder.createRenderURL(
                         <liferay-ui:message key="ANNOUNCEMENTS" />
                   </div>
                   <div class="col actions list-button-padding">
-                        <c:if test="<%= PortletPermissionUtil.hasControlPanelAccessPermission(permissionChecker, scopeGroupId, AnnouncementsPortletKeys.ANNOUNCEMENTS_ADMIN) %>">
+                        <c:if test="<%= PortletPermissionUtil.hasControlPanelAccessPermission(permissionChecker, scopeGroupId, AnnouncementsPortletKeys.ANNOUNCEMENTS_ADMIN) || isCoAdmin %>">
                         	<div class="btn-group float-right">
                         		<portlet:renderURL var="addEntryURL">
                         			<portlet:param name="mvcRenderCommandName" value="/announcements/edit_entry" />
