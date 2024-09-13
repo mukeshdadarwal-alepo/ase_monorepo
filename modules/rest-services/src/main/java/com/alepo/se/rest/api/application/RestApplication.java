@@ -1,5 +1,7 @@
 package com.alepo.se.rest.api.application;
 
+import com.alepo.se.rest.api.filter.SessionClearingFilter;
+import com.alepo.se.rest.api.mapper.CustomExceptionMapper;
 import com.alepo.se.rest.api.resource.ApplicationResource;
 import com.alepo.se.rest.api.resource.GenericResource;
 import com.alepo.se.rest.api.resource.SubscriberResource;
@@ -64,6 +66,8 @@ public class RestApplication extends Application
         singletons.add(new GenericResource(this._restLocalService));
         singletons.add(new ApplicationResource(this._restLocalService));
         singletons.add(new WhatsAppSubscriberResource(this._restLocalService));
+        singletons.add(new CustomExceptionMapper());
+        singletons.add(new SessionClearingFilter());
         return singletons;
     }
 
