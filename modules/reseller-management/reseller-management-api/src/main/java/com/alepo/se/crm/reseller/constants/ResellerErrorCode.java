@@ -64,4 +64,5 @@ public interface ResellerErrorCode extends BasicErrorCodes
     public static final String KEY_POST_PAYMENT_TO_AFFILIATE_FAILED = "POST_PAYMENT_TO_AFFILIATE_FAILED";
     public static final String KEY_POST_PAYMENT_TO_AFFILIATE_SUCCESS = "postPaymentAffiliate_keySuccess";
     public static final String KEY_FAILED_TO_GET_CHILD_AFFILIATE = "FAILED_TO_GET_CHILD_AFFILIATE";
+    public static final String KEY_INTERNAL_AFFILIATE_CANNOT_BE_CHILD_OF_EXTERNAL_AFFILIATE = "INTERNAL_AFFILIATE_CANNOT_BE_CHILD_OF_EXTERNAL_AFFILIATE";
 }
