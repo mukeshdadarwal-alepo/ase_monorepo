@@ -14,6 +14,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -429,6 +430,11 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
             if (parentAffiliateIndex > 0)
             {
                 parentAffiliateHierarchy = validateParent(parentAffiliateIndex);
+                Affiliates parentAffiliates=AffiliatesLocalServiceUtil.getAffiliates(parentAffiliateIndex);
+                if(parentAffiliates.getPartnerType() == 3 && affiliate.getPartnerType() == 1)
+                {
+                    throw new AlepoCustomException(operation, ResellerErrorCode.KEY_INTERNAL_AFFILIATE_CANNOT_BE_CHILD_OF_EXTERNAL_AFFILIATE);
+                }
             }
             AffiliateHierarchy affiliateHierarchy = AffiliateHierarchyLocalServiceUtil.createAffiliateHierarchy(0L);
             affiliateHierarchy.setAffiliateIndex(affiliate.getAffiliateIndex());

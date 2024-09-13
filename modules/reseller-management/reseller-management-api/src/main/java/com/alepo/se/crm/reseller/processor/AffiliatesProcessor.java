@@ -52,7 +52,6 @@ public class AffiliatesProcessor extends GenericEntityProcessor
 
     private static Log logger = LogFactoryUtil.getLog(AffiliatesProcessor.class);
 
-
     /**
      * Constructs a new AffiliatesProcessor with the specified configuration parameter.
      * This constructor initializes the processor with necessary configurations that
@@ -269,6 +268,15 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             int noOfChildAllowed = GetterUtil.getInteger(ctx.getStringValue("noOfChildAllowed"), 0);
             long affiliateIndex = affiliates.getAffiliateIndex();
             AffiliateHierarchy affiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(affiliateIndex);
+            if (affiliateHierarchy.getParentAffiliateIndex() > 0)
+            {
+                Affiliates parentAffiliate = AffiliatesLocalServiceUtil.getAffiliates(affiliateHierarchy.getParentAffiliateIndex());
+                if (affiliates.getPartnerType() == 1 && parentAffiliate.getPartnerType() == 3)
+                {
+                    throw new AlepoCustomException(ctx.getOperationCode(),
+                            ResellerErrorCode.KEY_INTERNAL_AFFILIATE_CANNOT_BE_CHILD_OF_EXTERNAL_AFFILIATE);
+                }
+            }
             if (ctx.containsKey("noOfChildAllowed"))
             {
                 long currentChildCount = AffiliateHierarchyLocalServiceUtil.getImmediateChildAffiliate(affiliateIndex).size();
