@@ -103,11 +103,12 @@
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
 	long callRatePLID = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), callRatePortlet);
 	
-	PortletURL callRateURL = PortletURLFactoryUtil.create(httpRequest, callRatePortlet, callRatePLID, PortletRequest.RENDER_PHASE);
+	PortletURL callRateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	callRateURL.setParameter("CMD", "form");
 	callRateURL.setParameter("mode", "fromRatePlan");
 	callRateURL.setParameter("recId", "recIdValue");
-	callRateURL.setParameter("struts_action","/ase/voiceratenames_action");
+	callRateURL.setParameter("mvcPath","/voiceratenames/voiceratenames_form.jsp");
 	callRateURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 
