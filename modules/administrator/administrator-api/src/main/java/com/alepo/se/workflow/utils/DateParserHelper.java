@@ -2,6 +2,7 @@ package com.alepo.se.workflow.utils;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -13,6 +14,7 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.Date;
 import java.util.Locale;
+import java.util.Map;
 import java.util.TreeMap;
 
 
@@ -32,20 +34,35 @@ import java.util.TreeMap;
 public class DateParserHelper
 {
 
-    private static TreeMap<String, String> miscMap = (TreeMap<String, String>) ConfUtil.getConfiguration("admin", StringPoolExt.BLANK, "Misc");
-    public static String GLOBAL_DATE_FORMAT = GetterUtil.getString(miscMap.get("admin.date.format")).trim();
-    public static String GLOBAL_TIME_FORMAT = GetterUtil.getString(miscMap.get("admin.time.format")).trim();
-    public static final String API_DATE_FORMAT = GetterUtil.getString(miscMap.get("api.date.format"), GLOBAL_DATE_FORMAT);
-    public static final String API_TIME_FORMAT = GetterUtil.getString(miscMap.get("api.time.format"), GLOBAL_TIME_FORMAT);
-    //
-    private static final SimpleDateFormat GLOBAL_DATE_TIME_FORMAT = new SimpleDateFormat(
-            GLOBAL_DATE_FORMAT + StringPoolExt.SPACE + GLOBAL_TIME_FORMAT, Locale.ENGLISH);
-    private static final SimpleDateFormat API_DATE_TIME_FORMAT = new SimpleDateFormat(API_DATE_FORMAT + StringPoolExt.SPACE + API_TIME_FORMAT,
-            Locale.ENGLISH);
-    private static final SimpleDateFormat GLOBAL_DATE_ONLY_FORMAT = new SimpleDateFormat(GLOBAL_DATE_FORMAT, Locale.ENGLISH);
-    private static final SimpleDateFormat API_DATE_ONLY_FORMAT = new SimpleDateFormat(
-            API_DATE_FORMAT.replace(StringPoolExt.COMMA, StringPoolExt.BLANK), Locale.ENGLISH);
+    private String globalDateFormat;
+    private String globalTimeFormat;
+    private String apiDateFormat;
+    private String apiTimeFormat;
+    private SimpleDateFormat globalDateTimeFormat;
+    private SimpleDateFormat apiDateTimeFormat;
+    private SimpleDateFormat globalDateOnlyFormat;
+    private SimpleDateFormat apiDateOnlyFormat;
 
+    private DateParserHelper() {
+        initialize();
+    }
+
+    public static DateParserHelper getInstance() {
+        return new DateParserHelper();
+    }
+
+    private void initialize() {
+        Map<String, String> miscMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "Misc");
+        globalDateFormat = GetterUtil.getString(miscMap.get("admin.date.format")).trim();
+        globalTimeFormat = GetterUtil.getString(miscMap.get("admin.time.format")).trim();
+        apiDateFormat = GetterUtil.getString(miscMap.get("api.date.format"), globalDateFormat);
+        apiTimeFormat = GetterUtil.getString(miscMap.get("api.time.format"), globalTimeFormat);
+
+        globalDateTimeFormat = new SimpleDateFormat(globalDateFormat + StringPoolExt.SPACE + globalTimeFormat, Locale.ENGLISH);
+        apiDateTimeFormat = new SimpleDateFormat(apiDateFormat + StringPoolExt.SPACE + apiTimeFormat, Locale.ENGLISH);
+        globalDateOnlyFormat = new SimpleDateFormat(globalDateFormat.replace(StringPoolExt.COMMA, StringPoolExt.BLANK), Locale.ENGLISH);
+        apiDateOnlyFormat = new SimpleDateFormat(apiDateFormat.replace(StringPoolExt.COMMA, StringPoolExt.BLANK), Locale.ENGLISH);
+    }
 
     /**
      * Parses a date string according to pre-defined global or API date and time formats.
@@ -66,7 +83,7 @@ public class DateParserHelper
      * 
      * @AIGeneratedComment.
      */
-    public static Date parseDate(String actualValue, String columnCondition) throws AlepoCustomException
+    public Date parseDate(String actualValue, String columnCondition) throws AlepoCustomException
     {
         Date dateValue;
         // Remove any leading or trailing whitespace
@@ -76,11 +93,11 @@ public class DateParserHelper
         {
             if (actualValue.contains(":"))
             {
-                dateValue = parseWithFormat(actualValue, GLOBAL_DATE_TIME_FORMAT);
+                dateValue = parseWithFormat(actualValue, globalDateTimeFormat);
             }
             else
             {
-                dateValue = parseWithFormat(actualValue, GLOBAL_DATE_ONLY_FORMAT);
+                dateValue = parseWithFormat(actualValue, globalDateOnlyFormat);
                 dateValue = adjustTimeBasedOnCondition(dateValue, columnCondition);
             }
         }
@@ -90,11 +107,11 @@ public class DateParserHelper
             {
                 if (actualValue.contains(":"))
                 {
-                    dateValue = parseWithFormat(actualValue, API_DATE_TIME_FORMAT);
+                    dateValue = parseWithFormat(actualValue, apiDateTimeFormat);
                 }
                 else
                 {
-                    dateValue = parseWithFormat(actualValue, API_DATE_ONLY_FORMAT);
+                    dateValue = parseWithFormat(actualValue, apiDateOnlyFormat);
                     dateValue = adjustTimeBasedOnCondition(dateValue, columnCondition);
                 }
             }
@@ -106,6 +123,45 @@ public class DateParserHelper
         return dateValue;
     }
 
+    
+    /**
+     * Formats a given Date object into a date string using the globalDateOnlyFormat.
+     * If formatting with globalDateOnlyFormat fails, it falls back to apiDateOnlyFormat.
+     *
+     * @param date The Date object to format.
+     * @return A formatted date string.
+     */
+    public String getFormattedDateOnly(Date date) {
+        if (date == null) {
+            return "";
+        }
+        String formattedDate;
+        try {
+            formattedDate = globalDateOnlyFormat.format(date);
+        } catch (Exception e) {
+            formattedDate = apiDateOnlyFormat.format(date);
+        }
+        return formattedDate;
+    }
+
+
+    /**
+     * Formats a given Date object into a date string using the globalDateTimeFormat.
+     * If formatting with globalDateTimeFormat fails, it falls back to apiDateTimeFormat.
+     *
+     * @param date The Date object to format.
+     * @return A formatted date string.
+     */
+    public String getFormattedDateTime(Date date) {
+        if (date == null) {
+            return "";
+        }
+        try {
+            return globalDateTimeFormat.format(date);
+        } catch (Exception e) {
+            return apiDateTimeFormat.format(date);
+        }
+    }
 
     /**
      * Attempts to parse a date string using the provided SimpleDateFormat. This method is
@@ -121,7 +177,7 @@ public class DateParserHelper
      * 
      * @AIGeneratedComment.
      */
-    private static Date parseWithFormat(String value, SimpleDateFormat format) throws ParseException
+    private Date parseWithFormat(String value, SimpleDateFormat format) throws ParseException
     {
         synchronized (format)
         {
@@ -144,7 +200,7 @@ public class DateParserHelper
      * 
      * @AIGeneratedComment.
      */
-    private static Date adjustTimeBasedOnCondition(Date date, String columnCondition)
+    private Date adjustTimeBasedOnCondition(Date date, String columnCondition)
     {
         long time = date.getTime();
         if (columnCondition.equalsIgnoreCase(StringPoolExt.GE) || columnCondition.equalsIgnoreCase(StringPoolExt.GT))
@@ -175,7 +231,7 @@ public class DateParserHelper
      * 
      * @AIGeneratedComment.
      */
-    public static String getDateWithStartTime(String dateString) throws AlepoCustomException
+    public String getDateWithStartTime(String dateString) throws AlepoCustomException
     {
         Date date = parseDate(dateString, StringPoolExt.GE);
         return formatDateWithTime(date, "00:00:00");
@@ -195,7 +251,7 @@ public class DateParserHelper
      * 
      * @AIGeneratedComment.
      */
-    public static String getDateWithEndTime(String dateString) throws AlepoCustomException
+    public String getDateWithEndTime(String dateString) throws AlepoCustomException
     {
         Date date = parseDate(dateString, StringPoolExt.LE);
         return formatDateWithTime(date, "23:59:59");
@@ -213,9 +269,9 @@ public class DateParserHelper
      * 
      * @AIGeneratedComment.
      */
-    private static String formatDateWithTime(Date date, String time)
+    private String formatDateWithTime(Date date, String time)
     {
-        SimpleDateFormat sdf = new SimpleDateFormat(GLOBAL_DATE_FORMAT + " HH:mm:ss");
+        SimpleDateFormat sdf = new SimpleDateFormat(globalDateFormat + " HH:mm:ss");
         return sdf.format(date).substring(0, sdf.format(date).length() - 8) + time;
     }
 }
