@@ -537,7 +537,7 @@ public class BankInstanceListFacade
                 }
                 else
                 {
-                    validitydate = DateParserHelper.getDateWithStartTime(tempMap.get(VALIDITYDATE));
+                    validitydate = DateParserHelper.getInstance().getDateWithStartTime(tempMap.get(VALIDITYDATE));
                 }
             }
         }
