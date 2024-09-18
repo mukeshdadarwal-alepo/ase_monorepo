@@ -2,6 +2,7 @@ package com.alepo.se.crm.billing.model.impl;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.DateParserHelper;
 
 import java.text.DecimalFormat;
 import java.util.Map;
@@ -43,7 +44,7 @@ public class PaymentsImpl extends PaymentsBaseImpl
     {
         if (getCreateDate() != null)
         {
-            return AjaxHelper.formatDate(getCreateDate());
+            return DateParserHelper.getInstance().getFormattedDateTime(getCreateDate());
         }
         return "";
     }
