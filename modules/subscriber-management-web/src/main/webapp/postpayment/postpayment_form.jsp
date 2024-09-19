@@ -50,7 +50,6 @@
 	boolean isBackDatedUserExpiry = false;
 	boolean isPrepaidUser = false;
     ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-  	downloadResource.setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
   	downloadResource.setParameter("CMD", "generateReport");
   	downloadResource.setParameter("dir", "payment_receipt");
   	downloadResource.setParameter("group", "Misc");
