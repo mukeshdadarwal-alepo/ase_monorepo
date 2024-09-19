@@ -23,7 +23,6 @@ import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -188,10 +187,17 @@ public class RestConverter
     public static DelegateContext convertRequestToDelegateContext(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
             throws AlepoCustomException
     {
-        DelegateContext context = new DelegateContext();
         Map<String, Object> keyparamMap = formParams.entrySet().stream().filter(entry -> {
             return !StringPool.BLANK.equalsIgnoreCase(entry.getKey()) && entry.getValue().size() >= 0 && entry.getValue().get(0) != null;
         }).collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
+        return convertRequestToDelegateContext(keyparamMap, httpServletRequest);
+    }
+
+
+    public static DelegateContext convertRequestToDelegateContext(Map<String, Object> keyparamMap, HttpServletRequest httpServletRequest)
+            throws AlepoCustomException
+    {
+        DelegateContext context = new DelegateContext();
         String operation = getOperationNameOrThrowError(keyparamMap);
         keyparamMap.entrySet().removeIf(entry -> "operation".equalsIgnoreCase(entry.getKey()));
         try
