@@ -2902,3 +2902,20 @@ JavaProcessor@|@com.alepo.se.extension.processor.UpdateSystemUserPasswordProcess
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@childSubscriberId,parentSubscriberId
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.userhierarchy.ChildSubscriberHierarchyValidator@|@
 
+[listSubscriptionIdentifier][This will give the list of users who had recharged N time with at sum of at least X amount]
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberId:u.userId:eq;subscriberIndex:u.userIndex:eq;","response":"si.subscriptionIdentifierIndex:subscriptionIdentifierIndex;si.subscriberIndex:subscriberIndex;si.identifierKey:identifierKey;si.identifierValue:identifierValue;si.subscriptionType:subscriptionType","query":"SELECT [SELECT_CLAUSE] FROM users u, subscriptionidentifier si WHERE 1=1 [WHERE_CLAUSE] order by si.subscriptionIdentifierIndex [ORDERBY_CLAUSE]","maxresultset":"10","orderby":"ASC"}
+
+[topupBalance][This will provide the list of user who have recharged N time in last X days]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@bankName,subscriptionIdentiferIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.refill.RefillSubscriberBankProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.AsyncRefillHistoryLogProcessor@|@
+JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@bankInstanceIndex|refillHistoryIndex|subscriberId|requestedDate|confirmationDate|balance
+
+[listTopupBalanceHistory][This will give the list of users who had recharged N time with at sum of at least X amount]
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberId:u.userId:eq;subscriberIndex:u.userIndex:eq;","response":"si.refillhistoryIndex:refillhistoryIndex;si.userIndex:subscriberIndex;si.remark:log","query":"SELECT [SELECT_CLAUSE] FROM users u, refillhistorylog si WHERE 1=1 [WHERE_CLAUSE] order by si.refillhistoryIndex [ORDERBY_CLAUSE]","maxresultset":"3","orderby":"ASC"}
+
+[getTopupBalanceHistory][This will give the list of users who had recharged N time with at sum of at least X amount]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.GetRefillHistoryLogProcessor@|@
+
+[getTopupBalanceHistory][This will give the list of users who had recharged N time with at sum of at least X amount]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.GetRefillHistoryLogProcessor@|@
