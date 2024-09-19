@@ -11,6 +11,25 @@
     logger.debug("loginuserid : "+sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
     
 %>
+<style>
+.table-striped tbody tr:nth-of-type(odd) td {
+    border-left-width: 0rem !important;
+    border-right-width: 0rem !important;
+    border-top-width: 0rem !important;
+}
+
+.table-striped tbody tr:nth-of-type(even) td {
+    border-left-width: 0rem !important;
+    border-right-width: 0rem !important;
+    border-top-width: 0rem !important;
+}
+table.dataTable thead th, table.dataTable thead td
+{
+padding-top:0px !important;
+padding-bottom:7px !important;
+}
+
+</style>
 <script type="text/javascript">
 	var oPcPackageTable;
 	function setPackage(offerName)
@@ -94,9 +113,6 @@
 		listAllPackages();
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*', showTooltip: true });
 		var pcPackageTableAlign = document.getElementsByClassName("ui-dialog")[1];
-		pcPackageTableAlign.style.left = "50%";
-		pcPackageTableAlign.style.transform = "translateX(-50%)";
-		pcPackageTableAlign.style.top = "0px";
 	});
 	
 	function listAllPackages() {
@@ -135,7 +151,7 @@
 					});
 	
 					oPcPackageTable = $('#pcPackageTable').dataTable({
-						"sPaginationType": "full_numbers",
+						"sPaginationType": "numbers",
 						"bAutoWidth": false,
 						"aaSorting": [[0, "asc"]],
 						"aoColumns": [
@@ -144,15 +160,17 @@
 							{ "bVisible": true },
 							{ "bVisible": true }
 						],
-						"bSort": false,
-						"bDestroy": true
+						"bSort": true,
+						"bDestroy": true,
+						'drawCallback': function(settings) {
+                                        var api = this.api();
+                                        loadInnerDatatableCss();
+                                    }
 					});
 	
 					oPcPackageTable.fnAddData(rowsData);
 					oPcPackageTable.fnDraw();
 					$("#pcPackageTable_filter").css("display", "none");
-					$("#pcPackageTable_paginate").css("padding-bottom", "50px");
-					$("#pcPackageTable").css("width","500px");
 				} else {
 					$('.error').show();
 				}
@@ -171,7 +189,7 @@
 <input type="hidden" id ="index" name="indexData">
 		<jsp:include page="/serviceparameters/packagelist_search.jsp" />		
 <div class="table-responsive alptablewrapper">
-    <table class="table table-striped table-bordered table-hover" id="pcPackageTable alepo-table">
+    <table class="table table-striped table-bordered table-hover" id="pcPackageTable">
         <thead>
             <tr>
                 <th><liferay-ui:message key="PACKAGE_NAME" /></th>
