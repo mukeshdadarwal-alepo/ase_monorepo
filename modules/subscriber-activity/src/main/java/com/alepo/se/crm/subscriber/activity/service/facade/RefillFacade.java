@@ -8,7 +8,12 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
 import com.alepo.se.crm.subscriber.helper.RefillSubscriberMultipleBankUtil;
 import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 import com.alepo.se.crm.subscriber.pojo.RefillBank;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
@@ -151,6 +156,22 @@ public class RefillFacade
     public void setAndValidateServiceIdentifier(Map<String, Object> ctx, RefillBank refillBank)
             throws SystemException, AlepoRollBackException, PortalException
     {
+        if (ctx.containsKey("subscriptionIdentiferIndex") && ctx.get("subscriptionIdentiferIndex") != null)
+        {
+            SubscriptionIdentifier subscriptionIdentifier = SubscriptionIdentifierLocalServiceUtil
+                    .getSubscriptionIdentifier(GetterUtil.getLong(ctx.get("subscriptionIdentiferIndex")));
+            refillBank.setServiceIdentifierName(subscriptionIdentifier.getIdentifierKey());
+            refillBank.setServiceIdentifierValue(subscriptionIdentifier.getIdentifierValue());
+            Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriptionIdentifier.getSubscriberIndex());
+            SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriptionIdentifier.getSubscriberIndex());
+            ctx.put("subscriberId", subscriber.getSubscriberId());
+            ctx.put("subscriberIndex", subscriber.getSubscriberIndex());
+            ctx.put("serviceIdentifierKey", subscriptionIdentifier.getIdentifierKey());
+            ctx.put("serviceIdentifierValue", subscriptionIdentifier.getIdentifierValue());
+            ctx.put(Subscriber.class.getName(), subscriber);
+            ctx.put(SubscriberDetail.class.getName(), subscriberDetail);
+            return;
+        }
         List<ServiceParameters> serviceIdentifiers = ServiceParametersLocalServiceUtil.getSubscriptionIdentifierParameters();
         for (ServiceParameters serviceIdentifier : serviceIdentifiers)
         {
