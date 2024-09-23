@@ -30,7 +30,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Map;
 
-import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MultivaluedMap;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -87,22 +86,6 @@ public interface RestService
         try
         {
             DelegateContext context = RestConverter.convertRequestToDelegateContext(operation, formParams);
-            delegateResponse = this.getDelegateHandlerService().process(context);
-        }
-        catch (AlepoCustomException ae)
-        {
-            delegateResponse.setStatus(ae);
-        }
-        return RestConverter.createRestResponse(delegateResponse);
-    }
-    
-    public default RestResponse post(Map<String, Object> formParams, HttpServletRequest httpServletRequest)
-    {
-        _logger.debug("POST request started, returning response !");
-        DelegateResponse delegateResponse = new DelegateResponse();
-        try
-        {
-            DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
             delegateResponse = this.getDelegateHandlerService().process(context);
         }
         catch (AlepoCustomException ae)

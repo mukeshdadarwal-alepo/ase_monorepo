@@ -189,15 +189,22 @@ public class RestConverter
         Map<String, Object> keyparamMap = formParams.entrySet().stream().filter(entry -> {
             return !StringPool.BLANK.equalsIgnoreCase(entry.getKey()) && entry.getValue().size() >= 0 && entry.getValue().get(0) != null;
         }).collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
-        return convertRequestToDelegateContext(keyparamMap, httpServletRequest);
+        return convertContextToDelegateContextFromMap(operation, keyparamMap);
     }
 
 
-    public static DelegateContext convertRequestToDelegateContext(Map<String, Object> keyparamMap, HttpServletRequest httpServletRequest)
+    public static DelegateContext convertRequestToDelegateContext(String operation, Map<String, String[]> parameterMap) throws AlepoCustomException
+    {
+        Map<String, Object> keyparamMap = parameterMap.entrySet().stream()
+                .filter(entry -> !StringPool.BLANK.equalsIgnoreCase(entry.getKey()) && entry.getValue().length > 0 && entry.getValue()[0] != null)
+                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue()[0]));
+        return convertContextToDelegateContextFromMap(operation, keyparamMap);
+    }
+
+
+    private static DelegateContext convertContextToDelegateContextFromMap(String operation, Map<String, Object> keyparamMap)
             throws AlepoCustomException
     {
-        DelegateContext context = new DelegateContext();
-        String operation = getOperationNameOrThrowError(keyparamMap);
         keyparamMap.entrySet().removeIf(entry -> "operation".equalsIgnoreCase(entry.getKey()));
         DelegateContext context = new DelegateContext();
         try
