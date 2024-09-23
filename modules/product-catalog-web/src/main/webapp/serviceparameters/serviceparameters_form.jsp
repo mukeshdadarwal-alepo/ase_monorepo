@@ -258,7 +258,7 @@ function openChannelList(){
 	var packageName=$('#alepo-serviceparameters-fm #packageName').val();
 	popupWindowTitle='Items List';
 	url = '<%=getChannelListURL%>&packageName='+packageName;	
-	modalPopup(popupWindowTitle,url,'800','620');	
+	modalPopup(popupWindowTitle,url,'950','650');
 }
 
 function openPackageList(){
@@ -266,7 +266,7 @@ function openPackageList(){
 	var popupWindowTitle='';
 	popupWindowTitle='Package List';
 	url = '<%=getPackageListURL%>';	
-	modalPopup(popupWindowTitle,url,'1200','800');
+	modalPopup(popupWindowTitle,url,'1200','800','listsPopup');
 }
 
 
@@ -494,9 +494,9 @@ function setDefaultValue(defaultValue,eleID){
                            <alepo-core:message key="PACKAGE_DEFAULTVALUE" />
                         </label>
                      </alepo-core:div>
-                     <alepo-core:div class="row">
-                            <input readonly type="text" id="packageName" name="packageName" class="form-control" size="20" maxchars="50" value="${serviceParametersEntity.packageName}" style="width:63%"/>
-                            <button name="search" id="viewItemDetails" type="button" onclick="openChannelList();" class="btn btn-outline-primary"><alepo-core:message key="BROWSE_CHANNELS"/></button>
+                     <alepo-core:div class="row actions">
+                           <input type="text" id="packageName" name="packageName" class="form-control" size="20" maxchars="50" value="${serviceParametersEntity.packageName}" style="width:63%" readonly />
+                            <button name="search" id="viewItemDetails" type="button" onclick="openChannelList();" class="btn btn-primary"><i class="fa-solid fa-eye btn-icon"></i><alepo-core:message key="BROWSE_CHANNELS"/></button>
                      </alepo-core:div>
                   </alepo-core:div>
                   <alepo-core:div dependson="defaultValue" class="col-md-6 pb-2">
@@ -724,7 +724,7 @@ function setDefaultValue(defaultValue,eleID){
       
       <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 	<%if(serviceParameterIndex==0){ %>
-		<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" iconClass="fa-solid fa-plus btn-icon" onclick="setActionLinkAndValdiationText();" dependson="saveServiceParameter"/>
+		<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="setActionLinkAndValdiationText();" dependson="saveServiceParameter"/>
 		<button type="reset" class="reset-button">
          <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET"/>
      </button>

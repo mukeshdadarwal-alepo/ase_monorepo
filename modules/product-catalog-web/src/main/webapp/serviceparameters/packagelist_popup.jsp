@@ -11,38 +11,21 @@
     logger.debug("loginuserid : "+sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
     
 %>
-<style>
-.table-striped tbody tr:nth-of-type(odd) td {
-    border-left-width: 0rem !important;
-    border-right-width: 0rem !important;
-    border-top-width: 0rem !important;
-}
-
-.table-striped tbody tr:nth-of-type(even) td {
-    border-left-width: 0rem !important;
-    border-right-width: 0rem !important;
-    border-top-width: 0rem !important;
-}
-table.dataTable thead th, table.dataTable thead td
-{
-padding-top:0px !important;
-padding-bottom:7px !important;
-}
-
-</style>
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/service_parameter.js"></script>
 <script type="text/javascript">
 	var oPcPackageTable;
 	function setPackage(offerName)
 	{
-		offerName=decodeURIComponent(offerName)
+		offerName=decodeURIComponent(offerName);
 		if(offerName != null)
 		{
-			jQuery('#alepo-serviceparameters-fm #packageName').val(offerName);
+	        var parentWindow = Liferay.Util.getOpener();
+            parentWindow.$('#packageName').val(offerName);
 			showchannelList();
 		}
-		$('#packageList .cancel-button').click();
+	    closePopup('listsPopup');
 	}
-	
+
 	function doSearch() {
 		$('.error').hide();
 		var ele = '#packageMessage';
@@ -189,7 +172,7 @@ padding-bottom:7px !important;
 <input type="hidden" id ="index" name="indexData">
 		<jsp:include page="/serviceparameters/packagelist_search.jsp" />		
 <div class="table-responsive alptablewrapper">
-    <table class="table table-striped table-bordered table-hover" id="pcPackageTable">
+    <table class="display" id="pcPackageTable">
         <thead>
             <tr>
                 <th><liferay-ui:message key="PACKAGE_NAME" /></th>
