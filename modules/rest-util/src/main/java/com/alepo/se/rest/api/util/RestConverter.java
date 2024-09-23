@@ -23,7 +23,6 @@ import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +30,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
-import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MultivaluedMap;
 
 
@@ -185,15 +183,30 @@ public class RestConverter
     }
 
 
-    public static DelegateContext convertRequestToDelegateContext(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    public static DelegateContext convertRequestToDelegateContext(String operation, MultivaluedMap<String, String> formParams)
             throws AlepoCustomException
     {
-        DelegateContext context = new DelegateContext();
         Map<String, Object> keyparamMap = formParams.entrySet().stream().filter(entry -> {
             return !StringPool.BLANK.equalsIgnoreCase(entry.getKey()) && entry.getValue().size() >= 0 && entry.getValue().get(0) != null;
         }).collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
-        String operation = getOperationNameOrThrowError(keyparamMap);
+        return convertContextToDelegateContextFromMap(operation, keyparamMap);
+    }
+
+
+    public static DelegateContext convertRequestToDelegateContext(String operation, Map<String, String[]> parameterMap) throws AlepoCustomException
+    {
+        Map<String, Object> keyparamMap = parameterMap.entrySet().stream()
+                .filter(entry -> !StringPool.BLANK.equalsIgnoreCase(entry.getKey()) && entry.getValue().length > 0 && entry.getValue()[0] != null)
+                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue()[0]));
+        return convertContextToDelegateContextFromMap(operation, keyparamMap);
+    }
+
+
+    private static DelegateContext convertContextToDelegateContextFromMap(String operation, Map<String, Object> keyparamMap)
+            throws AlepoCustomException
+    {
         keyparamMap.entrySet().removeIf(entry -> "operation".equalsIgnoreCase(entry.getKey()));
+        DelegateContext context = new DelegateContext();
         try
         {
             ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
