@@ -20,6 +20,7 @@ import javax.ws.rs.PathParam;
 import javax.ws.rs.Produces;
 import javax.ws.rs.core.Context;
 import javax.ws.rs.core.MediaType;
+import javax.ws.rs.core.MultivaluedHashMap;
 import javax.ws.rs.core.MultivaluedMap;
 import javax.ws.rs.core.Response;
 import javax.ws.rs.core.UriInfo;
@@ -42,13 +43,11 @@ public class SubscriptionResource extends RestResource
     @Produces(MediaType.APPLICATION_JSON)
     @Consumes(MediaType.APPLICATION_JSON)
     public Response topupBalance(@HeaderParam("Authorization") String authHeader, @Context HttpServletRequest httpServletRequest,
-            Map<String, Object> payload)
+            MultivaluedMap<String, String> payload)
     {
         _log.debug("Received topupBalance request with payload: " + payload);
-        // Prepare the request parameters
-        payload.put("operation", "topupBalance");
         // Call the REST service
-        RestResponse restResponse = this.getRestLocalService().post(payload, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().post("topupBalance", payload);
         // Return the response
         return restResponse.createResponse(true);
     }
@@ -64,8 +63,7 @@ public class SubscriptionResource extends RestResource
         _log.debug("Received topupBalance get request ");
         // Prepare the request parameters
         MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
-        queryParams.add("operation", "listTopupBalanceHistory");
-        RestResponse restResponse = this.getRestLocalService().post(queryParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().post("listTopupBalanceHistory", queryParams);
         // Return the response
         return restResponse.createResponse(true);
     }
@@ -80,11 +78,10 @@ public class SubscriptionResource extends RestResource
     {
         _log.debug("Received topupBalance request with payload: " + id);
         // Prepare the request parameters
-        Map<String, Object> requestParams = new HashMap<>();
-        requestParams.put("operation", "getTopupBalanceHistory");
-        requestParams.put("refillHistoryIndex", id);
+        MultivaluedMap<String, String> requestParams = new MultivaluedHashMap<>();
+        requestParams.add("refillHistoryIndex", id);
         // Call the REST service
-        RestResponse restResponse = this.getRestLocalService().post(requestParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().post("getTopupBalanceHistory", requestParams);
         return restResponse.createResponse(false);
     }
 
