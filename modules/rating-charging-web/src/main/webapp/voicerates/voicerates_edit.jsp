@@ -65,6 +65,7 @@
 	function onSuccessExecute(data) 
 	{
 		parent.oTableZoneRates.draw(true);
+	    showSuccessAlert('', data.statusText);
 	}
 </script>
 <div class="container-fluid">
@@ -215,7 +216,7 @@
                         </div>
                     </alepo-core:div>
                      <alepo-core:div class="col-sm-2 pb-2">
-                        <div class="row pt-4">
+                        <div class="row pt-4 actions">
                            <input type="hidden" name="defaultValue" id="defaultValue" />
                            <input type="hidden" name="dataTypes" id="dataTypes" />
                            <br/>
@@ -223,8 +224,8 @@
                                <i class="fa-solid fa-plus btn-icon"></i><liferay-ui:message key="ADD_SELECTED" />
                            </button>
                         </div>
-                        <div class="row pt-4">
-                            <button type="button" class="btn-remove delete-button w-75" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
+                        <div class="row pt-4 actions">
+                            <button type="button" class="btn-remove delete-button w-85" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
                                 <i class="fa-solid fa-minus btn-icon"></i><liferay-ui:message key="REMOVE_DATA"/>
                             </button>
                         </div>
@@ -256,10 +257,12 @@
                     </alepo-core:div>
                     <alepo-core:div class="col-sm-2 pb-2">
                         <div class="row pt-3">
-                            <img src="<%=ctxPath%>/images/Up.png" class="btn-up" to="<portlet:namespace/>destinationBanks" />
+                            <img src="<%=ctxPath %>/images/Up.png" class="btn-up" to="<portlet:namespace/>destinationBanks"/> --%>
+                            <i class="btn-up fa-regular fa-circle-up iconssize" to="<portlet:namespace/>destinationBanks"></i>
                         </div>
                         <div class="row pt-3">
-                            <img src="<%=ctxPath%>/images/Down.png" class="btn-down" to="<portlet:namespace/>destinationBanks" />
+                            <img src="<%=ctxPath %>/images/Down.png" class="btn-down" to="<portlet:namespace/>destinationBanks"/>			 --%>
+                            <i class="btn-down fa-regular fa-circle-down iconssize" to="<portlet:namespace/>destinationBanks"></i>
                         </div>
                     </alepo-core:div>
             </alepo-core:div>
