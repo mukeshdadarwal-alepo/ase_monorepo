@@ -387,6 +387,7 @@ $(document).ready(function () {
             $("#btnFinish").removeClass('disabled').prop('disabled', false);
             enableAdd=true;
         } else if(enableAdd) {
+        	$(".finishbtn").removeClass('d-none');
         	$("#btnFinish").removeClass('disabled').prop('disabled', false);
     	}
         else{
