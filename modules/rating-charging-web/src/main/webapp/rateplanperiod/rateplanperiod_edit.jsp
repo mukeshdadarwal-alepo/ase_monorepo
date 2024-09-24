@@ -836,7 +836,7 @@
                         </button>
                         <br/>
                         <button type="button" class="btn-remove delete-button" data-to="<portlet:namespace/>banksToDeduct" data-from="<portlet:namespace/>fieldList">
-                        <i class="fa-solid fa-remove btn-icon"><liferay-ui:message key="REMOVE_DATA" />
+                        <i class="fa-solid fa-remove btn-icon"></i><liferay-ui:message key="REMOVE_DATA" />
                         </button>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-4 pb-2" dependson="banksToDeduct">
