@@ -828,14 +828,14 @@
 							}	%>
 						</select>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-3 px-5 pt-2 actions">
+					<alepo-core:div class="col-md-3 px-5 actions">
 						<input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/>
 						<br/>
 						<button id="add-button" type="button" class="btn-add" data-to="<portlet:namespace/>banksToDeduct" data-from="<portlet:namespace/>fieldList">
                         <i class="fa-solid fa-add btn-icon"></i><liferay-ui:message key="ADD_SELECTED" />
                         </button>
                         <br/>
-                        <button type="button" class="btn-remove delete-button" data-to="<portlet:namespace/>banksToDeduct" data-from="<portlet:namespace/>fieldList">
+                        <button type="button" class="btn-remove delete-button pt-1" data-to="<portlet:namespace/>banksToDeduct" data-from="<portlet:namespace/>fieldList">
                         <i class="fa-solid fa-remove btn-icon"></i><liferay-ui:message key="REMOVE_DATA" />
                         </button>
 					</alepo-core:div>
