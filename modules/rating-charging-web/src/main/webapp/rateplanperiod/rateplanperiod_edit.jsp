@@ -828,7 +828,7 @@
 							}	%>
 						</select>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-3 px-5 pt-3">
+					<alepo-core:div class="col-md-3 px-5 pt-2 actions">
 						<input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/>
 						<br/>
 						<button id="add-button" type="button" class="btn-add" data-to="<portlet:namespace/>banksToDeduct" data-from="<portlet:namespace/>fieldList">
@@ -861,7 +861,7 @@
 							}	%>
 						</select>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-1 pt-5">
+					<alepo-core:div class="col-md-1 pt-4">
 <%-- 						<img src="<%=ctxPath %>/images/Up.png" class="btn-up" to="<portlet:namespace/>banksToDeduct"/> --%>
 						<i class="btn-up fa-regular fa-circle-up iconssize" to="<portlet:namespace/>banksToDeduct"></i>
 						<br/>
