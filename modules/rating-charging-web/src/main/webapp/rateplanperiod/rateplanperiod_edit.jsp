@@ -769,7 +769,7 @@
 												<input type="checkbox" id="sunday" name="<portlet:namespace/>sunday" value="0" <%=(sunday == 1) ? "checked" : ""%> onclick="frmSubmit();"/>
 												<alepo-core:message key="RATEPLANPERIOD_SUNDAY" />
 										</alepo-core:div>
-										<alepo-core:div class="row pt-2">
+										<alepo-core:div class="row pt-2 actions">
 											<alepo-core:div class="col-md-2 pb-2">
 												<input type="Button" name="selectall" class="btn-add btn btn-primary" value="<alepo-core:message key="ALL" />" onclick="javascript:funselectall();" id="buttonSelectAll"/>
 											</alepo-core:div>
@@ -977,7 +977,7 @@
 									<%	} %>	
 										<option <%=(zoneRateValRPP == 0 ) ? "selected": ""%> value="0">None </option>											
 									</select>
-									<span id="callRateV1iewLink">
+									<span id="callRateV1iewLink" class="pl-1">
 											<a href="#" onClick="javascript:getCallRateUrl();" ><liferay-ui:message key="VIEW"/></a>
 										</span>
 								</alepo-core:div>
