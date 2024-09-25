@@ -384,7 +384,6 @@ $(document).ready(function () {
         if (stepIndex >= 2) {
             $(".finishbtn").removeClass('d-none');
             showConfirm();
-            $(".finishbtn").removeClass('d-none');
             enableAdd=true;
         } else if(enableAdd) {
         	$(".finishbtn").removeClass('d-none');
