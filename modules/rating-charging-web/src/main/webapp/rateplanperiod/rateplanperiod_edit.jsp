@@ -835,7 +835,7 @@
                         <i class="fa-solid fa-add btn-icon"></i><liferay-ui:message key="ADD_SELECTED" />
                         </button>
                         <br/>
-                        <button type="button" class="btn-remove delete-button pt-1" data-to="<portlet:namespace/>banksToDeduct" data-from="<portlet:namespace/>fieldList">
+                        <button type="button" class="btn-remove delete-button mt-1" data-to="<portlet:namespace/>banksToDeduct" data-from="<portlet:namespace/>fieldList">
                         <i class="fa-solid fa-remove btn-icon"></i><liferay-ui:message key="REMOVE_DATA" />
                         </button>
 					</alepo-core:div>
