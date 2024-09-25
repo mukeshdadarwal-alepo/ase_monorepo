@@ -831,9 +831,13 @@
 					<alepo-core:div class="col-md-3 px-5 pt-3">
 						<input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/>
 						<br/>
-						<input id="add-button" type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><br/>
-						<br/>
-						<input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove delete-button" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
+						<button id="add-button" type="button" class="btn-add" data-to="<portlet:namespace/>banksToDeduct" data-from="<portlet:namespace/>fieldList">
+                        <i class="fa-solid fa-add btn-icon"></i><liferay-ui:message key="ADD_SELECTED" />
+                        </button>
+                        <br/>
+                        <button type="button" class="btn-remove delete-button" data-to="<portlet:namespace/>banksToDeduct" data-from="<portlet:namespace/>fieldList">
+                        <i class="fa-solid fa-remove btn-icon"></i><liferay-ui:message key="REMOVE_DATA" />
+                        </button>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-4 pb-2" dependson="banksToDeduct">
 						<b><alepo-core:message key="Selected Banks"/></b>

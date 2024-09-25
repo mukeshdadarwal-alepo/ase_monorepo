@@ -63,7 +63,6 @@
             </alepo-core:div>
         </form>
 </div>
-<h4 class="generic-text-color"><alepo-core:message key="ZONERATE_ZONE_RATELIST"/></h4>
 <alepo-core:div>
 	<input type="hidden" id="zoneRateIdAdded" value="${zoneRateNames.zoneRateName}" />
 	<jsp:include page="/voicerates/voiceratenames_voicerates_list.jsp"></jsp:include>

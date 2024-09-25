@@ -583,7 +583,7 @@
 						<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" class="bankstodeduct mulsel-ht" style="width: 280px;" multiple="multiple">		
 						</select>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-3 px-5 pt-3">
+					<alepo-core:div class="col-md-3 px-5 pt-3 actions">
                      <button id="add-button" type="button" class="btn-add" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
                      <i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ADD_SELECTED" />
                      </button><br/>
