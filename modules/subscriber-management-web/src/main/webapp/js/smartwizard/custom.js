@@ -382,16 +382,14 @@ $(document).ready(function () {
         	$(".finishbtn").addClass('d-none');
         }
         if (stepIndex >= 2) {
-        	 $(".finishbtn").removeClass('d-none');
+        	$(".finishbtn").removeClass('d-none');
             showConfirm();
-            $("#btnFinish").removeClass('disabled').prop('disabled', false);
             enableAdd=true;
         } else if(enableAdd) {
         	$(".finishbtn").removeClass('d-none');
-        	$("#btnFinish").removeClass('disabled').prop('disabled', false);
     	}
         else{
-            $("#btnFinish").addClass('disabled').prop('disabled', true);
+            $(".finishbtn").addClass('d-none');
         }
 
         // Focus first name
@@ -415,7 +413,7 @@ $(document).ready(function () {
             showNextButton: true, // show/hide a Next button
             showPreviousButton: true, // show/hide a Previous button$('.sw-btn-next')
             position: 'bottom', // none/ top/ both bottom
-            extraHtml: `<button class="btn btn-primary finishbtn" type="submit" id="btnFinish" disabled onclick="onConfirm()" ><i class="fa-regular fa-address-card btn-icon"></i> Add</button>
+            extraHtml: `<button class="btn btn-primary finishbtn" type="submit" id="btnFinish" onclick="onConfirm()" ><i class="fa-regular fa-address-card btn-icon"></i> Add</button>
 							<button class="btn btn-outline-secondary" id="btnCancel" onclick="onCancel()"><i class="fa-solid fa-xmark btn-outline-icon"></i> Cancel</button>`
         },
         anchor: {
