@@ -195,11 +195,11 @@ if (hasCustomInfo || hasCustomField || hasCustomNumField) {
 }
 
     $("#customInfo").html(customFieldsHtml);
-    var currency = document.getElementById("currency").value;
+    var currency = $("#currency").val();
     var totalPeriodFees = 0.0;
     var totalSetupFees = 0.0;
    	var totalDepositFees = 0.0;
-   	var decimalPlaces = document.getElementById("decimalPlaces").value;
+   	var decimalPlaces =$("#decimalPlaces").val();
     var serviceHtml='<style>.note ul li, .note ol ul li {list-style: disc;}</style>'+
     							'<div class=""><table class="subscriptioninfo" style="width:100%;border-collapse: collapse;" name="subscriptionInfoTable">'+
     							'<caption class="px-5 py-4"><b>Plan : </b><p id="productName" class="productName" style="display:inline;">'+productName+'</p></caption>'+
@@ -382,8 +382,9 @@ $(document).ready(function () {
         	$(".finishbtn").addClass('d-none');
         }
         if (stepIndex >= 2) {
-        	$(".finishbtn").removeClass('d-none');
+            $(".finishbtn").removeClass('d-none');
             showConfirm();
+            $(".finishbtn").removeClass('d-none');
             enableAdd=true;
         } else if(enableAdd) {
         	$(".finishbtn").removeClass('d-none');
