@@ -9,6 +9,8 @@ import com.alepo.se.rest.api.util.RestConverter;
 import com.alepo.se.rest.api.util.RestUtil;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -413,6 +415,39 @@ public class GenericResource extends RestResource
         }
     }
 
+    @GET
+    @Path("getJSON/GetSubscriberEOPRequestDetails")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Consumes({"application/xml", "application/json", "application/x-www-form-urlencoded"})
+    public Response getResponsesInJSON(@HeaderParam("Authorization") String authHeader, @Context UriInfo ui, @Context HttpServletRequest httpServletRequest)
+    {
+        MultivaluedMap<String, String> formParams = ui.getQueryParameters();
+        formParams.add("operation", "GetSubscriberEOPRequestDetails");
+        RestResponse response = this.getRestLocalService().get(formParams, httpServletRequest);
+        JSONArray jsonArrayResponse = JSONFactoryUtil.createJSONArray();
+        try
+        {
+            if (!Objects.isNull(response.getKeyParam()))
+            {
+                jsonArrayResponse = JSONFactoryUtil.createJSONArray(response.getKeyParam().getString("eopRequestDetails"));
+            }
+            if (Integer.parseInt(response.getErrorCode()) == 0)
+            {
+                return javax.ws.rs.core.Response.status(200).entity(jsonArrayResponse.toString()).build();
+            }
+            else
+            {
+                jsonArrayResponse.put(
+                        JSONFactoryUtil.createJSONObject().put("errorCode", response.getErrorCode()).put("errorMessage", response.getErrorMessage()));
+                return javax.ws.rs.core.Response.status(400).entity(jsonArrayResponse.toString()).build();
+            }
+        }
+        catch (Exception e)
+        {
+            jsonArrayResponse.put(JSONFactoryUtil.createJSONObject().put("errorCode", 400).put("errorMessage", e.getMessage()));
+            return javax.ws.rs.core.Response.status(400).entity(jsonArrayResponse.toString()).build();
+        }
+    }
 
     /**
      * Perform operation where JSON Response is required in case of cancel, generate and
