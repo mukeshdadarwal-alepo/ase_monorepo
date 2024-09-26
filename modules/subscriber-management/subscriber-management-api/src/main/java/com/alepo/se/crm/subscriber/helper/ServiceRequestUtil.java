@@ -28,6 +28,7 @@ import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.alepo.se.utils.PipelineOperationsConstants;
 
 import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
@@ -437,7 +438,7 @@ public final class ServiceRequestUtil
         }
         else if (opearationName.equalsIgnoreCase(PURCHASE_SERVICE) || opearationName.equalsIgnoreCase(PURCHASE_SERVICE_EOP)
                 || opearationName.equalsIgnoreCase(SWITCH_PRODUCT) || opearationName.equalsIgnoreCase(ADD_SUBSCRIPTION_SERVICE)
-                || opearationName.equalsIgnoreCase(ADD_AFFILIATE_SERVICE) || opearationName.equalsIgnoreCase(ADD_AFFILIATE_WITH_PLAN_SERVICE))
+                || opearationName.equalsIgnoreCase(ADD_AFFILIATE_SERVICE) || opearationName.equalsIgnoreCase(ADD_AFFILIATE_WITH_PLAN_SERVICE) || PipelineOperationsConstants.SWITCHPRODUCTCONFIGEOP.equalsIgnoreCase(opearationName))
         {
             return 3;
         }

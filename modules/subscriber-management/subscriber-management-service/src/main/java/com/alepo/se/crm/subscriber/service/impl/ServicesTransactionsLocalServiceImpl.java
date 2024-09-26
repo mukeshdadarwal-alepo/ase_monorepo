@@ -307,27 +307,41 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
      */
     private void setRenewalOptions(ServicesTransactions serviceTransaction, ServiceOptions serviceOption)
     {
+        int renewalOptionValue = determineRenewalOptionValue(serviceOption);
+        if (renewalOptionValue != 0)
+        {
+            serviceTransaction.setRenewalOptions(renewalOptionValue);
+            logger.info("Renewal option set to: " + renewalOptionValue);
+        }
+        else
+        {
+            logger.warn("No valid renewal option identified for the given service option");
+        }
+    }
+
+
+    public int determineRenewalOptionValue(ServiceOptions serviceOption)
+    {
         if (serviceOption.getExpiresAfterCycles() > 0)
         {
-            serviceTransaction.setRenewalOptions(RenewalOptions.EXPIRES_AFTER_N_CYCLE.getIntValue());
+            return RenewalOptions.EXPIRES_AFTER_N_CYCLE.getIntValue();
         }
         else if (serviceOption.isPerpetual())
         {
-            serviceTransaction.setRenewalOptions(RenewalOptions.PERPETUAL.getIntValue());
+            return RenewalOptions.PERPETUAL.getIntValue();
         }
         else if (serviceOption.getValidityDays() > 0 || serviceOption.getValidityHours() > 0)
         {
-            serviceTransaction.setRenewalOptions(RenewalOptions.FIX_VALIDITY.getIntValue());
+            return RenewalOptions.FIX_VALIDITY.getIntValue();
         }
-        else if (serviceOption.isAutoRenew() && serviceOption.getRecurringFeeCycle() == 1)
+        else if (serviceOption.isAutoRenew())
         {
-            serviceTransaction.setRenewalOptions(RenewalOptions.AUTO_RENEW_EVERY_CYCLE.getIntValue());
+            if (serviceOption.getRecurringFeeCycle() == 1)
+                return RenewalOptions.AUTO_RENEW_EVERY_CYCLE.getIntValue();
+            if (serviceOption.getRecurringFeeCycle() > 1)
+                return RenewalOptions.RENEW_FOR_RECURRING_CYCLE_MORE_THAN_ONE.getIntValue();
         }
-        else if (serviceOption.isAutoRenew() && serviceOption.getRecurringFeeCycle() > 1)
-        {
-            serviceTransaction.setRenewalOptions(RenewalOptions.RENEW_FOR_RECURRING_CYCLE_MORE_THAN_ONE.getIntValue());
-        }
-        logger.info("RenewalOption set to :" + serviceTransaction.getRenewalOptions());
+        return 0;
     }
 
 
