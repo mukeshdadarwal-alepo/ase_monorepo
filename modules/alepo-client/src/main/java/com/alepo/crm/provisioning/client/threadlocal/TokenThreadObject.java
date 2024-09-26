@@ -1,8 +1,5 @@
 package com.alepo.crm.provisioning.client.threadlocal;
 
-import org.keycloak.representations.AccessTokenResponse;
-
-
 /**
  * The TokenThreadObject class encapsulates the details of an access token response within
  * a thread-safe object. It provides methods to set and retrieve the access token, and the
@@ -16,7 +13,7 @@ import org.keycloak.representations.AccessTokenResponse;
 public class TokenThreadObject
 {
 
-    private AccessTokenResponse accessTokenResponse;
+    private String accessToken;
     private String sourceAuthScheme;
 
 
@@ -25,14 +22,14 @@ public class TokenThreadObject
      * constructor initializes the object with token information that will be managed by
      * this thread object.
      *
-     * @param _accessTokenResponse The initial access token response to be associated with
-     *            this object.
+     * @param _accessToken The initial access token response to be associated with this
+     *            object.
      *
      * @AIGeneratedComment.
      */
-    public TokenThreadObject(AccessTokenResponse _accessTokenResponse)
+    public TokenThreadObject(String _accessToken)
     {
-        this.accessTokenResponse = _accessTokenResponse;
+        this.accessToken = _accessToken;
     }
 
 
@@ -45,9 +42,9 @@ public class TokenThreadObject
      *
      * @AIGeneratedComment.
      */
-    public AccessTokenResponse getAccessTokenResponse()
+    public String getAccessTokenResponse()
     {
-        return accessTokenResponse;
+        return accessToken;
     }
 
 
@@ -93,6 +90,6 @@ public class TokenThreadObject
     @Override
     public String toString()
     {
-        return "{ accessToken:" + accessTokenResponse.getToken() + ", sourceAuthScheme:" + sourceAuthScheme + "}";
+        return "{ accessToken:" + accessToken + ", sourceAuthScheme:" + sourceAuthScheme + "}";
     }
 }
