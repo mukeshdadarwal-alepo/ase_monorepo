@@ -1,0 +1,12 @@
+import com.alepo.se.crm.subscriber.activity.service.facade.PostSwitchPlanConfigEOPRequests;
+try
+{
+	PostSwitchPlanConfigEOPRequests configSwitchPlanInstance = PostSwitchPlanConfigEOPRequests.getInstance();
+	configSwitchPlanInstance.initiateEOPRequests("GETUSERSFORCONFIGSWITCHPLAN.LIST",50);
+	resultMap.put("returnCode","102");
+}
+catch (Exception e)
+{
+	logger.error(e.getMessage());
+	resultMap.put("returnCode","100");
+}
