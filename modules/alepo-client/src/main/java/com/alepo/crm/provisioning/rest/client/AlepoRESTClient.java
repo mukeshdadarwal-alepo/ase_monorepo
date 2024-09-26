@@ -1,5 +1,6 @@
 package com.alepo.crm.provisioning.rest.client;
 
+import com.alepo.crm.provisioning.client.threadlocal.TokenObjectThreadLocal;
 import com.alepo.websevice.generic.KeyParam;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
@@ -130,8 +131,11 @@ public class AlepoRESTClient
             }
             else
             {
-                // TODO: need to handle bearer token case in more optimal way
-                String accessToken = getBearerToken();
+                String accessToken = TokenObjectThreadLocal.getObject().getAccessTokenResponse();
+                if (StringUtils.isEmpty(accessToken))
+                {
+                    accessToken = getBearerToken();
+                }
                 if (accessToken != null)
                 {
                     authorizationHeader = "Bearer " + accessToken;
