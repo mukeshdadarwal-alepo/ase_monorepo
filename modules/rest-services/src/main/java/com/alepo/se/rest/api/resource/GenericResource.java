@@ -415,6 +415,14 @@ public class GenericResource extends RestResource
         }
     }
 
+    /**
+     * Perform operation where JSON Response is required.
+     *
+     * @param authHeader the auth header
+     * @param ui the ui context
+     * @param httpServletRequest the servlet request
+     * @return the response
+     */
     @GET
     @Path("getJSON/GetSubscriberEOPRequestDetails")
     @Produces(MediaType.APPLICATION_JSON)
