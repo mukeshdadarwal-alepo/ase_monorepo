@@ -10,12 +10,16 @@ import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+import com.liferay.portal.kernel.service.ServiceContextUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import com.alepo.se.extension.keycloak.KeycloakUtil;
 
 
 /**
@@ -111,19 +115,16 @@ public class ProvisioningHelper
             logger.info("verifying token status " + tokenThreadObject);
             if (tokenThreadObject == null)
             {
-                // TODO : Change the code for the latest keycloak packages and code
-                // Ratnesh Sachan please check and make necessary changes if any
-                //
-                // try
-                // {
-                // AccessTokenResponse token =
-                // KeyCloakUtil.directAuth(provisioningTargets.getWebServiceEndPointUser(),provisioningTargets.getWebServiceEndPointPassword());
-                // TokenObjectThreadLocal.setObject(new TokenThreadObject(token));
-                // }
-                // catch (IOException | VerificationException e)
-                // {
-                // logger.debug("unable to generate token" + e.getMessage());
-                // }
+                try
+                {
+                    String tokenString = KeycloakUtil.getInstance().directGrantAuth(provisioningTargets.getWebServiceEndPointUser(),
+                            provisioningTargets.getWebServiceEndPointPassword());
+                    TokenObjectThreadLocal.setObject(new TokenThreadObject(tokenString));
+                }
+                catch (Exception e)
+                {
+                    logger.debug("unable to generate token" + e.getMessage());
+                }
             }
             alepoRest = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(),
                     provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName());
