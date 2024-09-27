@@ -215,9 +215,9 @@ requirement and rerun the task.
 ### Custom gradle tasks for EMS
 distBundle task depends on copyPipelineFile, copyLanguageAndErrorCodeFile, copyDatabase
 
-gradlew sonarqube -Dsonar.login=squ_9e44ee8d7e44da779e586f47a2d04b679c364db2
-gradlew :modules:utils:sonarqube -Dsonar.login=squ_9e44ee8d7e44da779e586f47a2d04b679c364db2
-gradlew :modules:aaaems:sonarqube -Dsonar.login=squ_9e44ee8d7e44da779e586f47a2d04b679c364db2
+gradlew sonarqube -Dsonar.login=squ_085c8fc4006b96e16377297fc304c9bbd2016a76
+gradlew :modules:utils:sonarqube -Dsonar.login=squ_085c8fc4006b96e16377297fc304c9bbd2016a76
+gradlew :modules:aaaems:sonarqube -Dsonar.login=squ_085c8fc4006b96e16377297fc304c9bbd2016a76
 #### Following will work incase the quth key is provided in gradale.properties 
 gradlew sonarqube
 

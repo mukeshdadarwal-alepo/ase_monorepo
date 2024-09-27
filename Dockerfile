@@ -22,9 +22,6 @@ RUN apk add --no-cache ttf-dejavu && \
     /bin/sh ${LIFERAY_HOME}/scripts/remove_commerce_bundle_and_clean_osgi_state.sh && \
     rm -rf /var/cache/apk/*
 
-# Switch to the alepo user
-USER alepo
-
 # Expose necessary port
 EXPOSE 8080
 
