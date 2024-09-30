@@ -197,6 +197,10 @@ public class ExternalAPIMethodCallFacade
         {
             jsonObject = this.executeCMPolicy();
         }
+        else if ("reverseDunning".equalsIgnoreCase(callMethod))
+        {
+            jsonObject = this.reverseDunning(ctx);
+        }
         else if ("simulateRadius".equalsIgnoreCase(callMethod))
         {
             jsonObject = this.simulateRadius(ctx, provisioningTargets);
@@ -208,6 +212,28 @@ public class ExternalAPIMethodCallFacade
         json = (JSONObject) jsonObject;
         delegateResponse.setValue("operationSuccess", json);
         return delegateResponse;
+    }
+
+
+    public JSONObject reverseDunning(DelegateContext ctx)
+    {
+        JSONObject json = JSONFactoryUtil.createJSONObject();
+        String subscriberId = (String) ctx.getValue("subscriberId");
+        String url = getProvisioningTargets().getWebServiceEndPoint() + "subscriber/" + subscriberId + "/reverseDunning";
+        logger.info("Updated Rest CM URL : " + url);
+        RestResponse response = alepoRest.put(url);
+        alepoRest.addParameter("paymentAmount", ctx.getValue("amount").toString());
+        if (response.getStatusCode() == 200)
+        {
+            response.setStatusCode(0);
+            json.put("ReverseDunning", response.getResponseObject().toString());
+            logger.debug(json.toString());
+        }
+        else
+        {
+            json.put("ReverseDunning", StringPool.BLANK);
+        }
+        return json;
     }
 
 
