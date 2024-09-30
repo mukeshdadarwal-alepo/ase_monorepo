@@ -1,6 +1,7 @@
 package com.alepo.se.crm.subscriber.aspect;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.billing.model.CashRegister;
 import com.alepo.se.crm.billing.model.Payments;
 import com.alepo.se.crm.billing.service.CashRegisterLedgerLocalServiceUtil;
@@ -15,11 +16,14 @@ import com.alepo.se.taglib.util.LiferayExtensionHelper;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.List;
 
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.AfterReturning;
@@ -105,6 +109,9 @@ public class PostPaymentAdvice
                     throw e;
                 }
             }
+            if(ctx.containsKey("reversePayment") && ctx.getStringValue("transactionType").equalsIgnoreCase("Debit")) {
+                callCM(ctx);
+            }
             Affiliates postPaymentForAffiliates = AffiliatesLocalServiceUtil.getAffiliates(subscriber.getSubscriberId());
             // cash Register not for postPayment done for affiliate.
             long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
@@ -147,8 +154,23 @@ public class PostPaymentAdvice
             {
                 try
                 {
-                    methodCall.postPayment(ctx);
-                    logger.info("CM called.");
+                    if(ctx.containsKey("reversePayment")) 
+                    
+                        String queryId = "DUNNING_EXTRACTION.LIST";
+                        String queryStr = SqlQueriesUtil.getInstance().getQuery(queryId);
+                        List<Object[]> extractedList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, null, null, null, 0, 1000000);
+                        logger.info("extractedList List"+extractedList);
+                        Long subscriberId = Long.parseLong(ctx.getStringValue("subscriberId"));
+                        if(isSubscriberIdPresent(extractedList,subscriberId)) {
+                            methodCall.reverseDunning(ctx);
+                            logger.info("CM called.");
+                        }  
+                    }
+                    else 
+                    {                        
+                        methodCall.postPayment(ctx);
+                        logger.info("CM called."); 
+                    }  
                 }
                 catch (Exception e)
                 {
@@ -157,6 +179,17 @@ public class PostPaymentAdvice
             }
         }).start();
     }
+    
+    
+    public boolean isSubscriberIdPresent(List<Object[]> extractedList, Long subscriberId) {
+        for (Object[] record : extractedList) {
+            if (record != null && record[0] != null && record[0].equals(subscriberId)) {
+                return true; 
+            }
+        }
+        return false;
+    }
+
 
 
     /**
