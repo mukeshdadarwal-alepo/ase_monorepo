@@ -19,6 +19,7 @@ import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.struts.model.ActionForward;
+import com.alepo.se.utils.PipelineOperationsConstants;
 
 import java.io.IOException;
 
@@ -45,9 +46,10 @@ public class RevokeEOPAction extends GenericPortlet
 {
 
     protected final Log log = LogFactoryUtil.getLog(this.getClass());
-    public static final String operationProductEOPName = "SwitchProductEOP";
+    public static final String operationProductEOPName = "SwitchProductConfigEOP";
     public static final String operationFinalizeEOPName = "setForfinalizeSubscriberEOP";
 
+    private static final String operationRevokeConfigEOP = PipelineOperationsConstants.REVOKESWITCHPRODUCTCONFIGEOP;
 
     /**
      * Constructor for RevokeEOPAction. Initializes a new instance of the action
@@ -90,6 +92,10 @@ public class RevokeEOPAction extends GenericPortlet
             // ServiceUtil.convertServiceParameters(ctx);
             return super.processOperation(ctx);
         }
+        else if (operationRevokeConfigEOP.equalsIgnoreCase(ctx.getOperationCode()))
+        {
+            return super.processOperation(ctx);
+        }
         else
         {
             return super.processSpecific(actionRequest, url, entity);
@@ -115,7 +121,7 @@ public class RevokeEOPAction extends GenericPortlet
     public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws IOException, PortletException
     {
         String cmd = renderRequest.getParameter(StringPoolExt.CMD);
-        String operation = operationProductEOPName;
+        String operation = "";
         if (cmd.equalsIgnoreCase("revokeplaneopform"))
         {
             operation = operationProductEOPName;
@@ -146,7 +152,7 @@ public class RevokeEOPAction extends GenericPortlet
             try
             {
                 OperationsEvent operationEvent = OperationsEventLocalServiceUtil.getOperationsEvent(operation);
-                log.error("Fetching for operation:" + operation);
+                log.debug("Fetching for operation:" + operation);
                 if (operationEvent == null)
                 {
                     renderRequest.setAttribute("operationDate", "");
@@ -154,9 +160,9 @@ public class RevokeEOPAction extends GenericPortlet
                 }
                 else
                 {
-                    String switchEOPIndex = String.valueOf(operationEvent.getOperationsEventIndex());
+                    String operationEventIndex = String.valueOf(operationEvent.getOperationsEventIndex());
                     OperationsHistory operationhistory = OperationsHistoryLocalServiceUtil.getByUserAndEventIndex(UserIndex,
-                            Long.parseLong(switchEOPIndex));
+                            Long.parseLong(operationEventIndex));
                     renderRequest.setAttribute("operationDate", operationhistory.getEventDate());
                 }
             }

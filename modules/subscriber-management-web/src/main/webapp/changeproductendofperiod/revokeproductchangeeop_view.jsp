@@ -6,7 +6,7 @@
 	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userIndex));
 	String productIndex = String.valueOf(subscriber.getProductIndex());
 	
-	actionURL.setParameter("CMD", "revokeSwitchProductEOP");
+	actionURL.setParameter("CMD", "RevokeSwitchProductConfigEOP");
 	actionURL.setParameter("subscriberIndex", userIndex);
 	
 	OperationsEvent operationEvent = OperationsEventLocalServiceUtil.getOperationsEvent("SwitchProductEOP");

@@ -7,6 +7,7 @@
 <%@page import="com.alepo.se.crm.subscriber.model.SubscriberDetail"%>
 <%@page import="com.alepo.se.crm.subscriber.model.Subscriber"%>
 <%@page import="com.liferay.portal.kernel.exception.SystemException"%>
+<%@page import="com.alepo.se.crm.subscriber.model.SwitchProductConfigEOP"%>
 <%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
 <%@page import="javax.portlet.PortletRequest"%>
@@ -15,6 +16,7 @@
 <%@page import="com.alepo.se.crm.subscriber.service.*"%>
 <%@page import="com.liferay.portal.kernel.log.*"%>
 <%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState" %>
+<%@page import="com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPLocalServiceUtil"%>
 <%@page import="com.alepo.se.workflow.handler.*"%>
 <%@page import="java.text.*"%>
 <%@page import="java.util.*"%>
@@ -42,6 +44,7 @@
 	String userId = subscriber.getSubscriberId();
 	long subscriberIndex = subscriber.getSubscriberIndex();
 	long productIndex = subscriber.getProductIndex();
+	long newproductIndex = subscriberDetail.getNewPlanIndex();
 	
 	PortletURL renderURL1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderURL1.setParameter("mvcPath", "/ase/manualexpiration_view");
@@ -272,6 +275,8 @@
 	request.setAttribute("isAlepoPCRFDeployed", isAlepoPCRFDeployed);
 	request.setAttribute("advancePayment", advancePayment);
 	
+	List<SwitchProductConfigEOP> recordList = SwitchProductConfigEOPLocalServiceUtil.getSwitchProductConfigEOPsByUserIndexAndOperationType(Long.parseLong(recId), "SWITCHPRODUCT_EOP");
+	
 	// View Transactions URL
 	String pNameViewTrans = "viewFinancialStatements_WAR_billing"; 
     long plidValViewTrans=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pNameViewTrans);
@@ -386,6 +391,15 @@
 	changeEOP_URL.setParameter("productIndex", String.valueOf(productIndex));
 	changeEOP_URL.setParameter("CMD", "eopform");
 	changeEOP_URL.setWindowState(LiferayWindowState.POP_UP);
+	
+	// Change End of Period Detail (EOP) URL
+	PortletURL changePlanEOPInfo_URL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	changePlanEOPInfo_URL.setParameter("mvcPath", "/changeproductendofperiod/changeproductEOPdetails.jsp");
+	changePlanEOPInfo_URL.setParameter("userIndex", String.valueOf(subscriberIndex));
+	changePlanEOPInfo_URL.setParameter("productIndex", String.valueOf(newproductIndex));
+	changePlanEOPInfo_URL.setParameter("CMD", "changeproducteopdetails");
+	changePlanEOPInfo_URL.setWindowState(LiferayWindowState.POP_UP);
+
 
 	// Revoke Change Plan EOP URL
 	PortletURL revokechangePlanEOP_URL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);

@@ -5,6 +5,8 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.crm.subscriber.action.utils.ServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.utils.PipelineOperationsConstants;
+
 
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
@@ -56,6 +58,11 @@ public class SubscriberAction extends GenericPortlet
             return super.processOperation(ctx);
         }
         else if ("SwitchProduct".equalsIgnoreCase(ctx.getOperationCode()))
+        {
+            ServiceUtil.convertServiceParameters(ctx);
+            return super.processOperation(ctx);
+        }
+        else if (PipelineOperationsConstants.SWITCHPRODUCTCONFIGEOP.equalsIgnoreCase(ctx.getOperationCode()))
         {
             ServiceUtil.convertServiceParameters(ctx);
             return super.processOperation(ctx);

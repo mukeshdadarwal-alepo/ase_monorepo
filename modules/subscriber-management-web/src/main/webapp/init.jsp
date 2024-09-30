@@ -50,6 +50,7 @@
 <%@page import="com.alepo.se.crm.reseller.service.*"%>
 <%@page import="com.alepo.se.crm.billing.model.*"%>
 <%@page import="com.alepo.se.crm.pc.service.*"%>
+<%@page import="com.alepo.se.crm.subscriber.activity.processor.switchproduct.*" %>
 <%@page import="com.alepo.stateful.context.StateFullContext"%>
 <%@page import="com.alepo.se.crm.pc.model.*"%>
 <%@page import="com.alepo.se.workflow.handler.*"%>
