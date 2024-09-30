@@ -155,13 +155,14 @@ public class PostPaymentAdvice
                 try
                 {
                     if(ctx.containsKey("reversePayment")) 
-                    
+                    {
                         String queryId = "DUNNING_EXTRACTION.LIST";
                         String queryStr = SqlQueriesUtil.getInstance().getQuery(queryId);
                         List<Object[]> extractedList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, null, null, null, 0, 1000000);
                         logger.info("extractedList List"+extractedList);
                         Long subscriberId = Long.parseLong(ctx.getStringValue("subscriberId"));
                         if(isSubscriberIdPresent(extractedList,subscriberId)) {
+                            ctx.setValue("callMethod","reverseDunning");
                             methodCall.reverseDunning(ctx);
                             logger.info("CM called.");
                         }  
