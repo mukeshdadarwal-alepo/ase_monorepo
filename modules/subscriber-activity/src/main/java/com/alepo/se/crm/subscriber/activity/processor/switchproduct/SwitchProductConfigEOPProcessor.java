@@ -79,6 +79,12 @@ public class SwitchProductConfigEOPProcessor extends RequestProcessor
             subscriberDetail = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
             destinationPlanIndex = Long.valueOf(ctx.getStringValue(PRODUCT_INDEX_KEY));
             // Check if any switch product EOP is already scheduled for this subscriber
+            if (isSwitchProductEopAlreadyScheduled(subscriber.getSubscriberIndex()))
+            {
+                response.setStatusKey(ctx.getOperationCode(), "KEY_SWITCH_PRODUCT_EOP_ALREADY_SCHEDULED",
+                        "A switch product EOP request is already scheduled for this subscriber.");
+                return response;
+            }
             // then revoke it
             isSwitchProductEopAlreadyScheduledThenRevoke(subscriber.getSubscriberIndex());
             // Process the EOP switch
@@ -97,7 +103,23 @@ public class SwitchProductConfigEOPProcessor extends RequestProcessor
         return response;
     }
 
-
+    private boolean isSwitchProductEopAlreadyScheduled(long subscriberIndex)
+    {
+        try
+        {
+            // Fetch existing EOPs for the subscriber with switch product operation type
+            List<SwitchProductConfigEOP> existingEops = SwitchProductConfigEOPLocalServiceUtil.getSwitchProductConfigEOPsByUserIndexAndOperationType(
+                    subscriberIndex, SwitchProductConfigEOPConstants.switchProductOperationType);
+            // Check if any switch plan EOP exists for this subscriber
+            return !existingEops.isEmpty();
+        }
+        catch (SystemException e)
+        {
+            logger.error("Error checking if switch product EOP is already scheduled", e);
+            return false; // Assume not scheduled in case of error
+        }
+    }
+    
     private void isSwitchProductEopAlreadyScheduledThenRevoke(long subscriberIndex)
     {
         try
