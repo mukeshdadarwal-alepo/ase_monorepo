@@ -396,6 +396,8 @@
 	PortletURL changePlanEOPInfo_URL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	changePlanEOPInfo_URL.setParameter("mvcPath", "/changeproductendofperiod/changeproductEOPdetails.jsp");
 	changePlanEOPInfo_URL.setParameter("userIndex", String.valueOf(subscriberIndex));
+	changePlanEOPInfo_URL.setParameter("userId", userId);
+	changePlanEOPInfo_URL.setParameter("recId", recId);
 	changePlanEOPInfo_URL.setParameter("productIndex", String.valueOf(newproductIndex));
 	changePlanEOPInfo_URL.setParameter("CMD", "changeproducteopdetails");
 	changePlanEOPInfo_URL.setWindowState(LiferayWindowState.POP_UP);

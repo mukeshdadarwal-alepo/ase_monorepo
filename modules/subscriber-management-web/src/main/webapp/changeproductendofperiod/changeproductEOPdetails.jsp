@@ -91,11 +91,11 @@
 		<alepo-core:div class="col-md-12 pb-2 px-4 mx-2">
 			<alepo-core:div class="row">
 				<liferay-ui:message key="PRODUCTS_PRODUCT_NAME" />
-				<label for="destinationPlanName">: <%=plandetail.getPlanName() %></label>
+				<label for="destinationPlanName"> :  <%=plandetail.getPlanName() %></label>
 			</alepo-core:div>
 			<alepo-core:div class="row">
 				<liferay-ui:message key="NEW_PLAN_DESCRIPTION" />
-				<label for="description">: <%=plandetail.getDescription()%></label>
+				<label for="description"> :  <%=plandetail.getDescription()%></label>
 			</alepo-core:div>
 		</alepo-core:div>
 	</alepo-core:div>

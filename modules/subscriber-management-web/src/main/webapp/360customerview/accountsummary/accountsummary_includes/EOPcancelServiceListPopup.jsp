@@ -55,7 +55,7 @@
     aaSorting='[[ 1, "dsc" ]]'
     queryId="EOPPENDINGCANCELSERVICES.QUERY"
     entityClass="<%=Services.class.getName()%>"
-    hidddenColumnsIndex="0,2,4,5,9"
+    hiddenColumnsIndex="0,2,4,5,9"
     addVisible="false"
     beforecallbackfunction="getUserIndex"
     deleteVisible="false">
