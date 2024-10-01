@@ -635,7 +635,7 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
          		<customfields:customfields entity="TroubleTickets" recordId="0" />
          </div>
       </div>
-      <div class="actions alepo-card-footer p-3 mx-2">
+      <div class="actions alepo-card-footer mx-2">
             <%if(isShowable("save")){ %>
                 <button class="save-button"  type="submit" onclick="subAdditonalFields()"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
                 </button>
