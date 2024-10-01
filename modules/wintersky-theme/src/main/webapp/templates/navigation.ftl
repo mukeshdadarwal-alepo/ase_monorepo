@@ -183,8 +183,8 @@
                 <@liferay.user_personal_bar />
             </div>
             <div class="nav-item user-info">
-                <a class="nav-link" title="${user_name}<br><br><h6>${user_roles}</h6>" data-toggle="popover" data-html="true" data-trigger="hover" data-placement="bottom" data-content="<b><@liferay.language key="last.login.time" /> : </b><br> ${last_login_time}">
-                    ${user_name}
+                <a class="nav-link" title="${user_first_name+' '+user_last_name}<br><br><h6>${user_roles}</h6>" data-toggle="popover" data-html="true" data-trigger="hover" data-placement="bottom" data-content="<b><@liferay.language key="last.login.time" /> : </b><br> ${last_login_time}">
+                    ${user_first_name+' '+user_last_name}
                 </a>
             </div>
         </div>
