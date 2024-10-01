@@ -273,7 +273,7 @@ System.out.println("mode---" + mode);
 			</div>
 		</div>
 	</div>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+	<div class="actions alepo-card-footer mr-0 pr-4">
 		<input type="submit"  id="save-button"  value="<liferay-ui:message key="SAVE"/>" onclick="return saveMappingForm()" />
 		<button type="button" class="cancel-button" onclick="closePopup();"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL"/>
 		</button>
