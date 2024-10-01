@@ -205,7 +205,7 @@ $('#verifiedBy1').show();
 							</alepo-core:div>
 		</div>					
 
-		<div class="actions alepo-card-footer p-3 mx-2">
+		<div class="actions alepo-card-footer mx-2">
 			<alepo-core:submit class="updateDocument" id="update-button" iconClass="fa-solid fa-floppy-disk btn-icon" languageKey="UPDATE" dependson="update"/> 
 			<button class="reset-button" type="button" onclick="resetEditForm()"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
 			</button>
