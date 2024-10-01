@@ -1,5 +1,5 @@
 <#if has_navigation && is_setup_complete>
-<div class="container-fluid px-0 position-relative">
+<div class="container-fluid px-0 sticky-nav-wrapper">
     <!-- First div: Navbar -->
     <div class="navbar-wrapper">
         <nav class="navbar navbar-expand-lg flex-nowrap navbar-dark" id="main_navbar">
@@ -33,11 +33,14 @@
                                 item_dropdown_css = ""
                             />
                         </#if>
-
-                        <li class="nav-item ${item_dropdown_css} ${nav_item_css_class}" id="layout_${nav_item.getLayoutId()}">
+                        <#if nav_URL?contains("/home")>
+                            <li class="home-logo" id="layout_${nav_item.getLayoutId()}">
+                        <#else>
+                            <li class="nav-item ${item_dropdown_css} ${nav_item_css_class}" id="layout_${nav_item.getLayoutId()}">
+                        </#if>
                             <#if nav_URL?contains("/home")>
                                 <a class="${logo_css_class} align-items-center d-md-inline-flex d-sm-none d-none logo-md" href="${themeDisplay.getPortalURL()}/group/admin" title="<@liferay.language_format arguments="" key="go-to-x" />">
-                                    <img id="adminLogo" alt="${logo_description}" class="mr-2" height="40" src="${initial_logo_path}" />
+                                    <img id="adminLogo" alt="${logo_description}" class="logo-margin" height="40" src="${initial_logo_path}" />
 
                                     <#if show_site_name>
                                         <h2 class="font-weight-bold h2 mb-0 text-dark" role="heading" aria-level="1">${site_name}</h2>
