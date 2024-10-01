@@ -86,44 +86,52 @@
 	}
 </script>
 
-<alepo-core:div class="card">
-<liferay-ui:message key="PRODUCTS_PRODUCT_NAME" />
-<label for="destinationPlanName">: <%=plandetail.getPlanName() %></label><br><br>
-<liferay-ui:message key="NEW_PLAN_DESCRIPTION" />
-<label for="description">: <%=plandetail.getDescription()%></label>
-
-
-<alepo-datatable:datatable tableIdentifier="oTableSwitchEopDetails"
-    datatableColumns=
-        "table.services.SERVICENAME,
-        table.serviceoptions.SERVICEOPTIONNAME,
-		table.switchproductconfigeopdetails.commandState,
-		table.switchproductconfigeopdetails.PlanChangeDetailsIndex,
-		table.switchproductconfigeopdetails.PlanChangeRequestIndex,
-        Service Parameters"
-    queryId="EOPPRODUCTDETAILS.QUERY"
-    pushVariables="<%=pushVariables%>"
-    deleteVisible="false"
-    languageKeyPrefix="switchproductconfigeopdetails"
-    entityClass="<%=SwitchProductConfigEOP.class.getName()%>"
-    processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-    hiddenColumnsIndex="3,4"
-	addVisible="false">
-<fnrender columnIndex="2">
-	if(row['commandState']==0){
-		return 'Purchase';
-	}
-	else if(row['commandState']==1){
-		return 'Cancel';
-	}
-	else if(row['commandState']==2){
-		return 'Carry Forward'
-	}
-</fnrender>
-<fnrender columnIndex="5">
-    return '<img class="expand" src="/o/wintersky-theme/images/ase/plus.png" onclick="showDetails(this)">';
-</fnrender>
-</alepo-datatable:datatable>
-<button type="button" class="cancel-button cancel-button-userpopu float-right" onclick="Liferay.Popup.close(this);" name="popup-close"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
-</button>
+<alepo-core:div class="container-fluid">
+	<alepo-core:div class="row px-4">
+		<alepo-core:div class="col-md-12 pb-2 px-4 mx-2">
+			<alepo-core:div class="row">
+				<liferay-ui:message key="PRODUCTS_PRODUCT_NAME" />
+				<label for="destinationPlanName">: <%=plandetail.getPlanName() %></label>
+			</alepo-core:div>
+			<alepo-core:div class="row">
+				<liferay-ui:message key="NEW_PLAN_DESCRIPTION" />
+				<label for="description">: <%=plandetail.getDescription()%></label>
+			</alepo-core:div>
+		</alepo-core:div>
+	</alepo-core:div>
+	<alepo-core:div>
+		<alepo-datatable:datatable tableIdentifier="oTableSwitchEopDetails"
+		    datatableColumns=
+		        "table.services.SERVICENAME,
+		        table.serviceoptions.SERVICEOPTIONNAME,
+				table.switchproductconfigeopdetails.commandState,
+				table.switchproductconfigeopdetails.PlanChangeDetailsIndex,
+				table.switchproductconfigeopdetails.PlanChangeRequestIndex,
+		        Service Parameters"
+		    queryId="EOPPRODUCTDETAILS.QUERY"
+		    pushVariables="<%=pushVariables%>"
+		    deleteVisible="false"
+		    languageKeyPrefix="switchproductconfigeopdetails"
+		    entityClass="<%=SwitchProductConfigEOP.class.getName()%>"
+		    processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+		    hiddenColumnsIndex="3,4"
+			addVisible="false">
+		<fnrender columnIndex="2">
+			if(row['commandState']==0){
+				return 'Purchase';
+			}
+			else if(row['commandState']==1){
+				return 'Cancel';
+			}
+			else if(row['commandState']==2){
+				return 'Carry Forward'
+			}
+		</fnrender>
+		<fnrender columnIndex="5">
+		    return '<img class="expand" src="/o/wintersky-theme/images/ase/plus.png" onclick="showDetails(this)">';
+		</fnrender>
+		</alepo-datatable:datatable>
+		<button type="button" class="cancel-button cancel-button-userpopu float-right" onclick="Liferay.Popup.close(this);" name="popup-close"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+		</button>
+	</alepo-core:div>
 </alepo-core:div>

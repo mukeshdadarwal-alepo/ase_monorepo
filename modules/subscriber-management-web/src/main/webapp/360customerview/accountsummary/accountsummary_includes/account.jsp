@@ -578,7 +578,7 @@
 							<br>
 							<a href="javascript: void(0);" 
 							   id="destPlan" 
-							   onClick="modalPopup('<liferay-ui:message key="DESTINATION_PLAN_DETAILS" />','<%=changePlanEOPInfo_URL%>',430,290);">
+							   onClick="modalPopup('<liferay-ui:message key="DESTINATION_PLAN_DETAILS" />','<%=changePlanEOPInfo_URL%>',800,600);">
 							   <liferay-ui:message key="VIEW_DETAILS" />
 							</a>
 							</div>
