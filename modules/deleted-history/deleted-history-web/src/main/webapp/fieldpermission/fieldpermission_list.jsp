@@ -266,7 +266,7 @@
 				<%	} %>
 			</div> 
 		</div>
-		<div class="actions alepo-card-footer p-3 mx-2">
+		<div class="actions alepo-card-footer mx-2">
 			<input type="submit" value="<liferay-ui:message key="UPDATE" />" onclick="return checkmandatoryfields();">
 		</div>
 	</form>
