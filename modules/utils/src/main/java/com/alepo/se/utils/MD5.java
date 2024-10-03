@@ -1,34 +1,32 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.utils;
+
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.security.MessageDigest;
 import java.security.SecureRandom;
 
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-
 
 /**
- * The class MD5 groups the utility methods for MD5 computation.
- * <p>
+ * The MD5 class provides utilities for generating MD5 message digests. MD5 is a widely
+ * used cryptographic hash function that produces a 128-bit (16-byte) hash value. It is
+ * commonly used to verify data integrity. This class is final to prevent subclassing.
+ *
+ * @AIGeneratedComment.
  * 
- * NOTE: When this class is first loaded, it creates and initializes a random generator that can be used to create random keys. We create and
- * initialize the generator once because it can be a time consuming process. Better policies might be implemented in the future.
- * 
- * @version $Id: MD5.java,v 1.4 2007-06-19 08:16:16 luigiafassina Exp $
+ * @author jitendra.jaware
  */
 public final class MD5
 {
 
-    /** The random. */
     private static SecureRandom random;
-    /** The md. */
     private static MessageDigest md;
 
 
     /**
-     * Creates a new instance of MD5.
+     * Private constructor to prevent instantiation of the utility class. The MD5 class
+     * provides static methods and should not be instantiated.
+     *
+     * @AIGeneratedComment.
      */
     private MD5()
     {
@@ -36,9 +34,13 @@ public final class MD5
 
 
     /**
-     * Returns a new nonce to be used for MD5 authentication. The nonce bytes are guaranteed to be in the printable range from ascii 32 to 128.
-     * 
-     * @return a new 16 bytes long nonce
+     * Generates a new cryptographic nonce (number used once) using MD5 hash function.
+     * Nonces are used to ensure security during data exchange, particularly to prevent
+     * replay attacks.
+     *
+     * @return A new nonce as a byte array.
+     *
+     * @AIGeneratedComment.
      */
     public static byte[] getNextNonce()
     {
@@ -60,10 +62,13 @@ public final class MD5
 
 
     /**
-     * Returns the MD5 data.
+     * Computes the MD5 digest for the given byte array data and returns the hash value.
+     * This method is used to generate a consistent and unique identifier for data blocks.
      *
-     * @param data the data to be digested
-     * @return the byte[]
+     * @param data The input byte array for which the MD5 hash is to be computed.
+     * @return The computed MD5 hash as a byte array.
+     *
+     * @AIGeneratedComment.
      */
     public static byte[] digest(byte[] data)
     {
@@ -72,16 +77,10 @@ public final class MD5
     }
 
 
-    /**
-     * Creates and initializes the random generator. 
-     *
-     * @throws NoSuchAlgorithmException the no such algorithm exception
-     */
     private static void randomGeneratorInit() throws java.security.NoSuchAlgorithmException
     {
         random = SecureRandom.getInstance("SHA1PRNG");
     }
-
 
     static
     {

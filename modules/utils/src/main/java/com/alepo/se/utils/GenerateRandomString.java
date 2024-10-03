@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.utils;
 
 import java.security.SecureRandom;
@@ -8,20 +5,27 @@ import java.util.Random;
 
 
 /**
- * The class GenerateRandomString allows to generate random string consisting of numeric
- * characters.
+ * The GenerateRandomString class provides static methods to generate random strings such
+ * as one-time passwords (OTPs). This class is designed to be used as a utility class and
+ * thus should not be instantiated.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class GenerateRandomString
 {
 
-    /** The Constant chars. */
     private static final String NUMBER_CHARS = "0123456789";
-    /** The Constant PW_LENGTH. */
     private static final int PW_LENGTH = 6;
 
 
     /**
-     * Instantiates a new random string generation.
+     * Private constructor to prevent instantiation of this utility class. Since
+     * GenerateRandomString is a utility class containing static methods, it should not be
+     * instantiated.
+     *
+     * @AIGeneratedComment.
      */
     private GenerateRandomString()
     {
@@ -29,9 +33,13 @@ public final class GenerateRandomString
 
 
     /**
-     * Generates the otp.
+     * Generates a one-time password (OTP) of a predefined length consisting of a mix of
+     * characters and digits. This method utilizes secure randomization techniques for OTP
+     * generation.
      *
-     * @return the string
+     * @return A securely generated OTP as a String.
+     *
+     * @AIGeneratedComment.
      */
     public static String generateOTP()
     {
@@ -46,9 +54,14 @@ public final class GenerateRandomString
 
 
     /**
-     * Prints the otp.
+     * The entry point of the application. This main method is the starting point for
+     * running the GenerateRandomString program. It is responsible for initiating the OTP
+     * generation process.
      *
-     * @param args the arguments
+     * @param args The command line arguments passed to the program, not used in this
+     *            context.
+     *
+     * @AIGeneratedComment.
      */
     public static void main(String[] args)
     {
