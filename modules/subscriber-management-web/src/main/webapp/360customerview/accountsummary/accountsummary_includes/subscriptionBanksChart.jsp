@@ -103,12 +103,12 @@ function getBanksByCategory(bankCategory) {
                         html += '<label class="font-small gray-text">Remaining Balance</label>';
                         }
                         html += '</div>';
-                        html += '        <div class="row font-medium">';
+                        html += '        <div class="row font-small pl-1">';
                         html +=              totalWithUnit;
                         html += '        </div>';
                         html += '        <div class="row">';
-                        html += '            <label class="gray-text  px-1">Expires On :</label> ';
-                        html += '        <div class="gray-text text-pad">';
+                        html += '            <label class="gray-text">Expires On :</label> ';
+                        html += '        <div class="gray-text text-pad pl-1">';
                         html +=              validityDate;
                         html += '        </div>';
                         html += '        </div>';
@@ -124,7 +124,7 @@ function getBanksByCategory(bankCategory) {
                         html += '<label class="font-small gray-text">Used Balance</label>';
                         }
                         html += '        </div>';
-                        html += '        <div class="row font-medium">';
+                        html += '        <div class="row font-small pl-1">';
                         html +=              usageWithUnit;
                         html += '        </div>';
                         html += '    </div>';
@@ -132,13 +132,13 @@ function getBanksByCategory(bankCategory) {
                         html += '        <div class="row">';
                         html += '            <label class="font-small gray-text">Total Credit Limit</label>';
                         html += '        </div>';
-                        html += '        <div class="row font-medium">';
+                        html += '        <div class="row font-small pl-1">';
                         html +=              creditLimitStringWithSpace;
                         html += '        </div>';
                         if (data.creditLimitString && data.creditLimitString !== '$0.00') {
                             html += '        <div class="row">';
-                            html += '            <label class="gray-text  px-1">Valid Up to :</label>';
-                            html += '        <div class="gray-text text-pad">';
+                            html += '            <label class="gray-text">Valid Up to :</label>';
+                            html += '        <div class="gray-text text-pad pl-1">';
                             html +=              data.creditLineValidity;
                             html += '        </div>';
                             html += '        </div>';
@@ -148,7 +148,7 @@ function getBanksByCategory(bankCategory) {
                         html += '        <div class="row">';
                         html += '            <label class="font-small gray-text">Used Credit Limit</label>';
                         html += '        </div>';
-                        html += '        <div class="row font-medium">';
+                        html += '        <div class="row font-small pl-1">';
                         html +=              creditLimitUsedWithSpace;
                         html += '        </div>';
                         html += '    </div>';
@@ -230,17 +230,17 @@ function convertToLargestUnit(value) {
 }
 function convertToLargestTimeUnit(value) {
     if (typeof value !== 'string' || $.trim(value) === '') {
-        return '0 S'; // Return a default value for invalid input
+        return '0s'; // Return a default value for invalid input
     }
 
     var parts = value.match(/(\d+)\s*([dhms])/gi) || [];
     var result = [];
 
     var unitMap = {
-        'd': 'D',
-        'h': 'HRS',
-        'm': 'MINS',
-        's': 'S'
+        'd': 'd',
+        'h': 'hrs',
+        'm': 'mins',
+        's': 's'
     };
 
     for (var i = 0; i < parts.length; i++) {
@@ -249,7 +249,7 @@ function convertToLargestTimeUnit(value) {
             var num = parseInt(match[1], 10);
             var unit = match[2].toLowerCase();
             if (unitMap.hasOwnProperty(unit)) {
-                result.push(num + ' ' + unitMap[unit]);
+                result.push(num + unitMap[unit]);
             }
         }
     }
