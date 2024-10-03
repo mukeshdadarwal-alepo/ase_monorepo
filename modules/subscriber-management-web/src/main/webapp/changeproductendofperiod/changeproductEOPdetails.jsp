@@ -47,6 +47,31 @@
 %>
 
 <script type="text/javascript">
+
+$(document).ready(function() {
+	// Add event listener for opening and closing details
+	$('#oTableSwitchEopDetails-table tbody').on('click', 'td.dt-control', function() {
+		var tr = $(this).closest('tr');
+		var row = oTableSwitchEopDetails.row(tr);
+         var icon = $(this).find('i');
+		if (row.child.isShown()) {
+			// This row is already open - close it
+			row.child.hide();
+			tr.removeClass('shown');
+			icon.removeClass('fa-angle-up').addClass('fa-angle-down');
+		} else {
+			// Open this row
+			row.child(getTable(row.data())).show();
+			tr.addClass('shown');
+			icon.removeClass('fa-angle-down').addClass('fa-angle-up');
+		}
+	});
+});
+	function onSuccessExecute(data){		
+		oTableSwitchEopDetails.draw(true);	
+		$('#reload-account-summary').click();		
+	}
+
     var oTableSwitchEopDetails;
 	var extractedParameters = <%= jsonArray.toString() %>;
 	function showDetails(id) 
@@ -64,9 +89,9 @@
 		   oTableSwitchEopDetails.fnOpen(nTr, showServiceDetails(aData), 'details');
 		}
 	}
-	function showServiceDetails(aData )
+	function getTable(row)
 	{
-        var planChangeDetailsIndex = aData[3]; 
+        var planChangeDetailsIndex = row['PlanChangeDetailsIndex']; 
 		
         var sOut = '<table class="taglib-search-iterator" width="100%">';
         extractedParameters.forEach(function(params) {
@@ -87,18 +112,20 @@
 </script>
 
 <alepo-core:div class="container-fluid">
-	<alepo-core:div class="row px-4">
-		<alepo-core:div class="col-md-12 pb-2 px-4 mx-2">
-			<alepo-core:div class="row">
-				<liferay-ui:message key="PRODUCTS_PRODUCT_NAME" />
-				<label for="destinationPlanName"> :  <%=plandetail.getPlanName() %></label>
-			</alepo-core:div>
-			<alepo-core:div class="row">
-				<liferay-ui:message key="NEW_PLAN_DESCRIPTION" />
-				<label for="description"> :  <%=plandetail.getDescription()%></label>
+	<form id="changeproduct-eopdetails-fm" name="<portlet:namespace/>fm"  action="<%= actionURL %>" method="POST">
+		<alepo-core:div class="row px-4">
+			<alepo-core:div class="col-md-12 pb-2 px-4 mx-2">
+				<alepo-core:div class="row">
+					<liferay-ui:message key="PRODUCTS_PRODUCT_NAME" />
+					<label for="destinationPlanName"> :  <%=plandetail.getPlanName() %></label>
+				</alepo-core:div>
+				<alepo-core:div class="row">
+					<liferay-ui:message key="NEW_PLAN_DESCRIPTION" />
+					<label for="description"> :  <%=plandetail.getDescription()%></label>
+				</alepo-core:div>
 			</alepo-core:div>
 		</alepo-core:div>
-	</alepo-core:div>
+	</form>
 	<alepo-core:div>
 		<alepo-datatable:datatable tableIdentifier="oTableSwitchEopDetails"
 		    datatableColumns=
@@ -107,7 +134,7 @@
 				table.switchproductconfigeopdetails.commandState,
 				table.switchproductconfigeopdetails.PlanChangeDetailsIndex,
 				table.switchproductconfigeopdetails.PlanChangeRequestIndex,
-		        Service Parameters"
+		        details"
 		    queryId="EOPPRODUCTDETAILS.QUERY"
 		    pushVariables="<%=pushVariables%>"
 		    deleteVisible="false"
@@ -127,9 +154,7 @@
 				return 'Carry Forward'
 			}
 		</fnrender>
-		<fnrender columnIndex="5">
-		    return '<img class="expand" src="/o/wintersky-theme/images/ase/plus.png" onclick="showDetails(this)">';
-		</fnrender>
+		
 		</alepo-datatable:datatable>
 		<button type="button" class="cancel-button cancel-button-userpopu float-right" onclick="Liferay.Popup.close(this);" name="popup-close"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
 		</button>

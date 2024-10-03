@@ -560,7 +560,9 @@
                            </i>
                         </div>
                     </alepo-core:div>
-					<% if(!recordList.isEmpty() && subscriberDetail.getNewPlanIndex()!=0){ Plan plandetail=PlanLocalServiceUtil.getPlan(Long.parseLong(String.valueOf(subscriberDetail.getNewPlanIndex())));%>
+					<% if(!recordList.isEmpty() && subscriberDetail.getNewPlanIndex()!=0)
+					{ 
+					    Plan plandetail=PlanLocalServiceUtil.getPlan(Long.parseLong(String.valueOf(subscriberDetail.getNewPlanIndex())));%>
 						<alepo-core:div class="row nowrap pb-2 mb-1" dependson="eopPlanName" id="block3_eopPlanName">
                             <div class="col-lg-6 col-md-6 col-xs-6 ">
                                <label class="pull-text-right"><liferay-ui:message key="NEW_PLAN_NAME" /></label>
