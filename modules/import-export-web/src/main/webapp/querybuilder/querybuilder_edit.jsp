@@ -163,7 +163,7 @@ function changeUrlToExport(){
 			</div>
 		</div>
 	</div>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+	<div class="actions alepo-card-footer mr-0 pr-4">
 		<button id="export-button" onclick="changeUrlToExport()" class="btn btn-primary" type="submit"><i class="fa-solid fa-file-export btn-icon"></i> <liferay-ui:message key="EXPORT" />
 		</button>
 		<button id="update-button" type="submit"><i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE" />
