@@ -49,11 +49,12 @@ public final class ServiceConfigEOPConversionUtil
         SwitchProductConfigEOPDetails eopDetails = SwitchProductConfigEOPDetailsLocalServiceUtil.createSwitchProductConfigEOPDetails(0);
         try
         {
-            BeanUtils.copyProperties(transaction, eopDetails);
             eopDetails.setPlanChangeDetailsIndex(CounterLocalServiceUtil.increment(SwitchProductConfigEOPDetails.class.getName()));
             eopDetails.setPlanChangeRequestIndex(planChangeRequestIndex);
             eopDetails.setCommandState(commandState);
             eopDetails.setServiceTransactionIndex(transaction.getServiceTransactionIndex());
+            eopDetails.setServiceIndex(transaction.getServiceIndex());
+            eopDetails.setServiceOptionIndex(transaction.getServiceOptionIndex());
             LOGGER.info("Successfully converted ServicesTransactions to SwitchProductConfigEOPDetails. ServiceTransactionIndex: "
                     + transaction.getServiceTransactionIndex() + ", PlanChangeDetailIndex: " + eopDetails.getPlanChangeDetailsIndex());
         }
