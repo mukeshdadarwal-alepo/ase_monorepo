@@ -1,7 +1,7 @@
 function doSearch(datatableName, formId){
 	var actionHTML;
 	actionHTML = $('.actions', '#' + formId).html();
-	$('.actions', '#' + formId).html('<span class="processing">&nbsp;</span>');
+	$('.actions', '#' + formId).html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 	getSearchCriteria(formId)
 	call_ajax_search(datatableName);
 	$('.actions', '#' + formId).html(actionHTML);
@@ -97,22 +97,39 @@ function resetForm(formId){
 	}catch(e){
 		
 	}
+	excludeReset();
     /*setTimeout(function(){
 			$("select").each(function(){$(this).trigger("liszt:updated");});	
 	},100);*/
 }
-
+function excludeReset()
+{}
 function hideSearch(searchForm, listForm){
-	$(searchForm).parent('fieldset').hide();
 	$('.search-button', listForm).show();
-	if($('.alepo-card-header').attr('aria-expanded')=='true'){
-		$('.alepo-card-header').click();
+	$(searchForm).parent().parent().removeClass('show');
+	if($('.alepo-list-search').attr('aria-expanded')=='true')
+	{
+		$('.alepo-list-search').addClass("collapsed");
 	}
+	else
+	{
+	  $('.alepo-list-search').removeClass("collapsed");
+	}
+	$('[name="check"]').show();
 }
 
 function showSearch(searchForm, listForm){
-	$(searchForm).parent('fieldset').show();
+	$(searchForm).parent().parent().addClass('show');
 	$('.search-button', listForm).hide();
+	if($('.alepo-list-search').attr('aria-expanded')=='true')
+	{
+       $('.alepo-list-search').addClass("collapsed");
+    }
+    else
+    {
+      $('.alepo-list-search').removeClass("collapsed");
+    }
+	$('[name="check"]').hide();
 }
 
 function toggleSearch(searchForm, listForm){

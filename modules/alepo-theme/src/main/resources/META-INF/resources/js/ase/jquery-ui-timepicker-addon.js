@@ -18,9 +18,37 @@
 		bottomLayer.append(html3);
 
 		$.datetimepicker.setTime(val, inst.input);
-		
 		setTimeout(() => {
 			$('[data-handler="today"]').removeClass('ui-priority-secondary').addClass('ui-priority-primary');	
+			var buttonPane = $(".ui-datepicker-buttonpane", inst.dpDiv);
+			$("<button type='button' class='ui-datepicker-clean ui-state-default ui-priority-primary ui-corner-all'>Clear</button>").appendTo(buttonPane).click(function(ev) {
+				$.datepicker._clearDate(inst.input);
+			});
+			
+			$(".ui-datepicker-close").click(function() {
+	            // Get the selected date directly from the datepicker instance
+	            var selectedDate = $.datepicker._getDate(inst);
+	            
+	            if(selectedDate)
+	            {
+	            	var selectedHour = $('.dateimepicker-hour').val();
+		            var selectedMinute = $('.dateimepicker-minuts').val();
+		            var selectedSecond = $('.dateimepicker-second').val();
+		            
+		            // Format the date and time as needed
+		            var dateTimeStr = $.datepicker.formatDate(inst.settings.dateFormat, selectedDate) + 
+	                ' ' + [selectedHour, selectedMinute, selectedSecond].join(':');
+
+		            // Set the formatted date and time to the input
+		            inst.input.val(dateTimeStr);
+
+		            // Trigger change event
+		            inst.input.trigger('change');
+	            }
+	            // Close the datepicker
+	            $.datepicker._hideDatepicker();
+	        });
+			
 		}, 0);
 	};
 
