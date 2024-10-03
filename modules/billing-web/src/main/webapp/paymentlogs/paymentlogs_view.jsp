@@ -206,9 +206,12 @@
 		  return false;
     }
     function toggleDropdown(element) {
-            var dropdown = element.querySelector('ul');
-            dropdown.style.display = (dropdown.style.display === 'none' || dropdown.style.display === '') ? 'block' : 'none';
-        }
+       var dropdown = element.querySelector('ul');
+       document.querySelectorAll('.context-menu').forEach(function(dropdown) {
+         dropdown.style.display = 'none';
+       });
+       dropdown.style.display = (dropdown.style.display === 'none' || dropdown.style.display === '') ? 'block' : 'none';
+    }
     
 	function getPaymentIdList()
 	{
