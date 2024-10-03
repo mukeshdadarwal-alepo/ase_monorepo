@@ -163,7 +163,7 @@
             </alepo-core:div>
          </alepo-core:div>
       </alepo-core:div>
-      <div class="actions alepo-card-footer p-3 mx-2"> 
+      <div class="actions alepo-card-footer mx-2">
          <alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' iconClass="fa-solid fa-floppy-disk btn-icon"/>
 		 <alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);" iconClass="fa-solid fa-xmark btn-outline-icon"/> 
       </div>

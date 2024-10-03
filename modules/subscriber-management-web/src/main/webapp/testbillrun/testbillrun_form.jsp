@@ -81,7 +81,7 @@ function onFocus(){
                             </alepo-core:div>
                         </alepo-core:div>
                     </div>
-                    <div class="actions alepo-card-footer p-3 mx-2">
+                    <div class="actions alepo-card-footer mx-2">
                         <alepo-core:submit class="btn btn-primary" id="run-button" iconClass ="fa-solid fa-play btn-icon" languageKey="RUN_TEST_BILL" />
                     </div>
                 </div>

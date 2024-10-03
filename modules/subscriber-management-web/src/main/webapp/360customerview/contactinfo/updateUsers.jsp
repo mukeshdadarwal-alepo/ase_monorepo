@@ -44,7 +44,7 @@ String operationComment=request.getParameter("operationComment");
 		</alepo-core:div>
 	</alepo-core:div>
 
-	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+	<alepo-core:div class="actions alepo-card-footer mx-2">
 		<button id="u1" type="button" class="save-button">
 			<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/>
 		</button>

@@ -42,7 +42,7 @@
     </div>
   </div>
   <%}%>
-  <div class="actions alepo-card-footer p-3 mx-2"> 
+  <div class="actions alepo-card-footer mx-2">
   	<alepo-core:button class="cancel-button"  languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onClick="Liferay.Popup.close(this);"/> 
   </div>
 </div>

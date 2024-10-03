@@ -180,7 +180,7 @@ $(document).ready(function()
 </alepo-core:div>
 </alepo-core:div>
  </alepo-core:div>
- <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+ <alepo-core:div class="actions alepo-card-footer mx-2">
     <button type="submit" class="save-button" id="purchaseContractSubmitBTN"><i class="fa-solid fa-circle-check btn-icon"></i><liferay-ui:message key="SUBMIT"/>
     </button>
     <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>

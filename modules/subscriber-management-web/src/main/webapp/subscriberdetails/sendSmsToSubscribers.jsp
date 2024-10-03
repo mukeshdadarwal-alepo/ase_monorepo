@@ -258,7 +258,7 @@ function populateSearch(){
 			</alepo-core:div>
 		</alepo-core:div>
 		
-		<div class="actions alepo-card-footer p-3 mx-2">
+		<div class="actions alepo-card-footer mx-2">
 			<%
 	   		 if (!isIndividualSMS)
 		    {

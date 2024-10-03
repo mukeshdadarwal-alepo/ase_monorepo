@@ -82,7 +82,7 @@
             </alepo-core:div>
          </alepo-core:div>
       </alepo-core:div>
-      <div class="actions alepo-card-footer p-3 mx-2"> 
+      <div class="actions alepo-card-footer mx-2">
 		<button type="submit" id="update-button" class="submitbutton">
 			<liferay-ui:message key="REVOKE_FINAL"/>
 		</button>

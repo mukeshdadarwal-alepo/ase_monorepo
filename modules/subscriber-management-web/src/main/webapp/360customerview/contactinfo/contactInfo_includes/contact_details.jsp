@@ -67,7 +67,7 @@
                 </alepo-core:div>
             </div>
         </div>
-        <div class="actions alepo-card-footer p-3 mx-2">
+        <div class="actions alepo-card-footer mx-2">
             <br/>
             <br/>  
             <%if(currentState != SubscriberState.FINALIZED){%>    

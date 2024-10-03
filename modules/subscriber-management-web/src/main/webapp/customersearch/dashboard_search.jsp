@@ -85,7 +85,7 @@ function createUserSearchURL(formId) {
 	                  </div>
 	        </div>
 		</div>
-        <div class="alepo-card-body">
+        <div class="card-body">
             <div class="row px-4">
                 <div class="col-md-6 pb-2" >
                     <div class="row">
@@ -121,7 +121,7 @@ function createUserSearchURL(formId) {
                 </div>
             </div>
         </div>
-        <div class="actions alepo-card-footer p-3 mx-2">
+        <div class="actions alepo-card-footer mx-2">
             <button type="submit" id="search-button" class="search-button" onclick="createUserSearchURL('alepo-searchUserAccounts-fm');"><i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/></button>
 			<button type="button" class="reset-button btn btn-outline-secondary" onclick="resetForm('alepo-searchUserAccounts-fm');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/></button>
         </div>

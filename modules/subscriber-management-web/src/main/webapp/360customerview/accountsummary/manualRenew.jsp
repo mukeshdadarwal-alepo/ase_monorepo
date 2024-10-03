@@ -61,7 +61,7 @@
 			</alepo-core:div>
 		</alepo-core:div>
 		
-		<alepo-core:div class="actions alepo-card-footer p-3 mx-2"> 
+		<alepo-core:div class="actions alepo-card-footer mx-2">
 		<%	if (mode.equals("manualrenew")) { %>
 			<button id="update-button" type="submit">
 				<liferay-ui:message key="RENEW" />
