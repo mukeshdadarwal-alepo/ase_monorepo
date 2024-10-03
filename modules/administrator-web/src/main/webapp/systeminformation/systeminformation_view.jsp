@@ -256,7 +256,7 @@
 </div>
 
 <%}else{%>
-<div class="container-fluid mb-2">
+<div class="container-fluid">
     <div class="row">
 
         <!-- Card for Customers Currently Active -->
