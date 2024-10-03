@@ -296,6 +296,10 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         {
             logger_.error(e.getMessage());
         }
+        if(!ctx.containsKey("subscriberId"))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "(SubscriberID)");
+        }
         if (!ctx.containsKey("transactionType") && (!ctx.containsKey("amount") || !ctx.containsKey("invoiceNumber")))
         {
             throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "(amount,transactionType)");
