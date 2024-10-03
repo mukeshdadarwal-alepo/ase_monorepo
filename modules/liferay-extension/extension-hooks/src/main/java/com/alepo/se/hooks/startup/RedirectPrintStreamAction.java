@@ -1,16 +1,3 @@
-/**
- * Copyright 2000-present Liferay, Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
- * file except in compliance with the License. You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
- * KIND, either express or implied. See the License for the specific language governing
- * permissions and limitations under the License.
- */
 package com.alepo.se.hooks.startup;
 
 import com.alepo.se.utils.logger.LogOutputStream;
@@ -28,10 +15,30 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The RedirectPrintStreamAction class implements the LifecycleAction interface to
+ * redirect print stream output as part of a lifecycle event processing.
+ *
+ * This class is designed to capture the standard output or error stream during the
+ * execution of a lifecycle event and redirect it to a designated location, such as a log
+ * file. It is often used in scenarios where console output needs to be monitored or
+ * recorded.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, property = {"key=application.startup.events", "service.ranking:Integer=1000"}, service = LifecycleAction.class)
 public class RedirectPrintStreamAction implements LifecycleAction
 {
 
+    /**
+     * Activates the current action, setting it to a ready state to process events. This
+     * method typically involves initializing resources or performing preliminary checks
+     * before the action can handle lifecycle events.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     public void activate()
     {
@@ -42,6 +49,18 @@ public class RedirectPrintStreamAction implements LifecycleAction
     }
 
 
+    /**
+     * Processes a lifecycle event by performing a series of actions based on the event
+     * type. This method is a central part of the lifecycle management system, where it
+     * interprets the event and triggers the appropriate response in the system.
+     *
+     * @param lifecycleEvent The event object containing details about the lifecycle
+     *            event.
+     * @throws ActionException If an error occurs during the processing of the lifecycle
+     *             event.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {

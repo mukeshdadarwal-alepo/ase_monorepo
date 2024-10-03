@@ -1,16 +1,3 @@
-/**
- * Copyright 2000-present Liferay, Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
- * file except in compliance with the License. You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
- * KIND, either express or implied. See the License for the specific language governing
- * permissions and limitations under the License.
- */
 package com.alepo.se.hooks.login;
 
 import com.liferay.portal.kernel.log.Log;
@@ -28,10 +15,26 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The RestrictLoginSystemUser class implements the Authenticator interface to provide a
+ * mechanism for restricting system user logins based on specific criteria. This class is
+ * responsible for verifying user credentials and applying additional checks that may
+ * prevent a user from logging in, such as checking for affiliate restrictions.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, property = {"key=auth.pipeline.pre", "service.ranking:Integer=1000"}, service = Authenticator.class)
 public class RestrictLoginSystemUser implements Authenticator
 {
 
+    /**
+     * Activates the authentication module. This method is typically called to initialize
+     * or reinitialize the module, preparing it for handling authentication requests.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     public void activate()
     {
@@ -42,11 +45,20 @@ public class RestrictLoginSystemUser implements Authenticator
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.liferay.portal.security.auth.Authenticator#authenticateByEmailAddress(
-     * long, java.lang.String, java.lang.String, java.util.Map, java.util.Map)
+    /**
+     * Authenticates a user by their email address. This method validates the user's email
+     * address and password against the stored credentials. It throws an AuthException if
+     * the authentication process fails.
+     *
+     * @param companyId The ID of the company to which the user belongs.
+     * @param emailAddress The email address of the user to authenticate.
+     * @param password The password of the user.
+     * @param headerMap A map of request headers for additional context.
+     * @param parameterMap A map of request parameters for additional context.
+     * @return An integer representing the authentication status.
+     * @throws AuthException If an authentication error occurs.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public int authenticateByEmailAddress(long companyId, String emailAddress, String password, Map<String, String[]> headerMap,
@@ -67,11 +79,20 @@ public class RestrictLoginSystemUser implements Authenticator
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.liferay.portal.security.auth.Authenticator#authenticateByScreenName(long,
-     * java.lang.String, java.lang.String, java.util.Map, java.util.Map)
+    /**
+     * Authenticates a user by their screen name. Similar to authenticateByUserId, but
+     * uses the user's screen name as the identifier. It throws an AuthException if the
+     * authentication process encounters a severe error.
+     *
+     * @param companyId The ID of the company to which the user belongs.
+     * @param screenName The screen name of the user to authenticate.
+     * @param password The password of the user.
+     * @param headerMap A map of request headers for additional context.
+     * @param parameterMap A map of request parameters for additional context.
+     * @return An integer representing the authentication status.
+     * @throws AuthException If an authentication error occurs.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public int authenticateByScreenName(long companyId, String screenName, String password, Map<String, String[]> headerMap,
@@ -92,11 +113,20 @@ public class RestrictLoginSystemUser implements Authenticator
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.liferay.portal.security.auth.Authenticator#authenticateByUserId(long,
-     * long, java.lang.String, java.util.Map, java.util.Map)
+    /**
+     * Authenticates a user based on their user ID. This method checks the provided user
+     * ID and password against the stored credentials. If the authentication is
+     * successful, it returns a positive integer representing the user's status. If
+     * authentication fails, it returns a negative integer.
+     *
+     * @param companyId The ID of the company to which the user belongs.
+     * @param userId The ID of the user to authenticate.
+     * @param password The password of the user.
+     * @param headerMap A map of request headers for additional context.
+     * @param parameterMap A map of request parameters for additional context.
+     * @return An integer representing the authentication status.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public int authenticateByUserId(long companyId, long userId, String password, Map<String, String[]> headerMap, Map<String, String[]> parameterMap)
@@ -118,10 +148,16 @@ public class RestrictLoginSystemUser implements Authenticator
 
 
     /**
-     * Checks the restriction for affiliate.
+     * Checks if the given user is restricted from performing affiliate-related actions.
+     * This method examines the user's roles and permissions to determine if they are
+     * allowed to engage in affiliate activities. A return value of 0 indicates no
+     * restrictions, while any other value may represent a specific restriction code
+     * associated with the user's profile.
      *
-     * @param user the user
-     * @return the int
+     * @param user The user object to check for restrictions.
+     * @return An integer code representing the restriction status; 0 for no restrictions.
+     *
+     * @AIGeneratedComment.
      */
     private int checkRestrictionForAffiliate(User user)
     {

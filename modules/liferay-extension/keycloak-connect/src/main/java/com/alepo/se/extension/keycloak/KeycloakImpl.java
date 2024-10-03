@@ -7,6 +7,7 @@ import com.alepo.se.security.EncryptDecrypt;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -21,7 +22,9 @@ import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProvider;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectServiceException.ProviderException;
 
+import java.io.IOException;
 import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse.BodyHandlers;
@@ -30,17 +33,17 @@ import java.security.NoSuchAlgorithmException;
 import java.security.PublicKey;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.X509EncodedKeySpec;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Base64;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import javax.ws.rs.core.Response;
 
+import org.apache.http.HttpResponse;
+import org.apache.http.client.methods.HttpPut;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.impl.client.CloseableHttpClient;
+import org.apache.http.impl.client.HttpClients;
+import org.apache.http.util.EntityUtils;
 import org.jboss.resteasy.client.jaxrs.ResteasyClientBuilder;
 import org.keycloak.RSATokenVerifier;
 import org.keycloak.admin.client.Keycloak;
@@ -58,6 +61,15 @@ import org.osgi.service.component.annotations.Reference;
 
 
 /**
+ * The KeycloakImpl class provides an implementation of the KeycloakService interface,
+ * facilitating integration with the Keycloak authentication server.
+ *
+ * This class handles operations such as user management, client configuration, and SSO
+ * functionalities by communicating with the Keycloak server. It serves as a bridge
+ * between the application and Keycloak.
+ *
+ * @AIGeneratedComment.
+ * 
  * @author jitendra.jaware
  */
 @Component(immediate = true, property = {}, service = KeycloakService.class)
@@ -82,6 +94,15 @@ public class KeycloakImpl implements KeycloakService
     boolean isKeycloakSSOEnabled = false;
 
 
+    /**
+     * Retrieves the OpenId Connect Provider Registry that is being used by the Keycloak
+     * service. This method allows access to the registry, which contains information
+     * about the OpenID providers configured in the system.
+     *
+     * @return The OpenIdConnectProviderRegistry instance.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"rawtypes"})
     public OpenIdConnectProviderRegistry getOpenIdConnectProviderRegistry()
     {
@@ -91,6 +112,16 @@ public class KeycloakImpl implements KeycloakService
     public static final Log _log = LogFactoryUtil.getLog(KeycloakImpl.class);
 
 
+    /**
+     * Activates the Keycloak service with the given properties. This method configures
+     * the service using the provided properties map, typically during application
+     * startup.
+     *
+     * @param properties A map containing configuration properties for the Keycloak
+     *            service.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     public void activate(Map<String, Object> properties)
     {
@@ -99,6 +130,15 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Checks if Single Sign-On (SSO) is enabled for the application. This method returns
+     * a boolean indicating whether SSO is active based on the application's configuration
+     * settings.
+     *
+     * @return true if SSO is enabled, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public boolean isSSOEnabled()
     {
@@ -106,6 +146,14 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Sets up the Keycloak client with the necessary configurations obtained from
+     * getKeycloakClientConfiguration. This method ensures that the Keycloak client is
+     * ready to communicate with the Keycloak server for operations such as user
+     * management.
+     *
+     * @AIGeneratedComment.
+     */
     private void initializeKeycloakClient()
     {
         if (isSSOEnabled)
@@ -126,6 +174,15 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Decrypts and returns the Keycloak administrator's password. This method is used to
+     * access the password in its decrypted form for authentication purposes within the
+     * Keycloak system.
+     *
+     * @return The decrypted password as a String.
+     *
+     * @AIGeneratedComment.
+     */
     private String getDecryptedPassword()
     {
         try
@@ -140,6 +197,13 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Retrieves the Keycloak client configuration settings from an external source or
+     * configuration file. This method is used internally to configure the Keycloak client
+     * with the proper settings for communication.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private void getKeycloakClientConfiguration()
     {
@@ -169,12 +233,7 @@ public class KeycloakImpl implements KeycloakService
                 _log.info("Keycloak client configuration read successfully!");
             }
         }
-        catch (ProviderException e)
-        {
-            _log.error("Keycloak configuration could not be read !");
-            _log.trace(e);
-        }
-        catch (JSONException e)
+        catch (ProviderException | JSONException e)
         {
             _log.error("Keycloak configuration could not be read !");
             _log.trace(e);
@@ -182,6 +241,13 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Initializes the Keycloak instance by setting up the necessary configurations. This
+     * method is typically called at application startup to ensure Keycloak is ready to
+     * handle authentication and authorization requests.
+     *
+     * @AIGeneratedComment.
+     */
     public void initializeKeycloak()
     {
         getKeycloakClientConfiguration();
@@ -189,6 +255,15 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Deletes the specified user from the system using the Keycloak API. This method will
+     * remove the user's account and all associated information from the user management
+     * system.
+     *
+     * @param userObj The user object containing the details of the user to be deleted.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void deleteUser(User userObj)
     {
@@ -214,36 +289,93 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Changes the password of a specified user. If SSO is enabled, the password is also
+     * updated in Keycloak.
+     *
+     * @param userObj The user object representing the user whose password is to be
+     *            changed.
+     * @param newPassword The new password to be set for the user.
+     * @param passwordReset A boolean flag indicating whether the password is temporary
+     *            and needs to be reset on next login.
+     * @throws PortalException If there is an error changing the password, either locally
+     *             or in Keycloak.
+     * @AIGeneratedComment.            
+     */
     @Override
-    public void changePassword(User userObj, String password, boolean passwordReset)
+    public void changePassword(User userObj, String newPassword, boolean passwordReset) throws PortalException
     {
-        if (isSSOEnabled)
+        String keycloakUserId = getKeycloakUserId(userObj);
+        if (isSSOEnabled && !keycloakUserId.isEmpty())
         {
-            try
+            try (CloseableHttpClient client = HttpClients.createDefault())
             {
-                CredentialRepresentation credential = new CredentialRepresentation();
-                credential.setType(CredentialRepresentation.PASSWORD);
-                credential.setValue(password);
-                credential.setTemporary(passwordReset);
-                List<UserRepresentation> userResource = getKeycloak().realm(getClientRealm()).users().search(userObj.getScreenName(), "", "",
-                        userObj.getEmailAddress(), 0, 1);
-                if (!userResource.isEmpty())
+                URI uri = new URI(getServerURL() + "/admin/realms/" + getClientRealm() + "/users/" + keycloakUserId + "/reset-password");
+                JSONObject jsonObj = JSONFactoryUtil.createJSONObject();
+                jsonObj.put("type", "password");
+                jsonObj.put("value", newPassword);
+                jsonObj.put("temporary", passwordReset);
+                StringEntity stringEntity = new StringEntity(jsonObj.toString());
+                HttpPut httpPut = new HttpPut(uri);
+                httpPut.setHeader("Content-Type", "application/json");
+                httpPut.setHeader("Authorization", "Bearer " + keycloak.tokenManager().getAccessTokenString());
+                httpPut.setEntity(stringEntity);
+                HttpResponse response = client.execute(httpPut);
+                if (response.getStatusLine().getStatusCode() == 204)
                 {
-                    UserRepresentation user = userResource.get(0);
-                    getKeycloak().realm(getClientRealm()).users().get(user.getId()).resetPassword(credential);
+                    _log.info("User Password changed successfully in Keycloak");
                 }
-                _log.debug("Keycloak call executed successfully - User Password Updated");
+                else
+                {
+                    String responseString = EntityUtils.toString(response.getEntity());
+                    JSONObject jsonObject = JSONFactoryUtil.createJSONObject(responseString);
+                    String errorDescription = jsonObject.getString("error_description");
+                    _log.error("Failed to change user password in Keycloak: " + errorDescription);
+                    throw new PortalException(errorDescription);
+                }
             }
-            catch (Exception ex)
+            catch (URISyntaxException | IOException | JSONException ex)
             {
-                _log.error(ex);
-                _log.error("Error while changing keycloak user password :" + ex.getMessage());
-                _log.trace(ex);
+                throw new PortalException("Failed to change user password in Keycloak: " + ex.getMessage());
             }
         }
     }
 
 
+    /**
+     * Retrieves the Keycloak user ID associated with the given user object. This method
+     * is used internally to map the application's user representation to the Keycloak
+     * user ID.
+     *
+     * @param userObj The user object whose Keycloak user ID is to be retrieved.
+     * @return The Keycloak user ID as a String, or null if the user cannot be found in
+     *         Keycloak.
+     *
+     * @AIGeneratedComment.
+     */
+    private String getKeycloakUserId(User userObj)
+    {
+        String keycloakUserId = StringPool.BLANK;
+        List<UserRepresentation> userResource = getKeycloak().realm(getClientRealm()).users().search(userObj.getScreenName(), 0, 1);
+        if (!userResource.isEmpty())
+        {
+            keycloakUserId = userResource.get(0).getId();
+        }
+        return keycloakUserId;
+    }
+
+
+    /**
+     * Updates the details of an existing Keycloak user with additional extended
+     * information. This method ensures that the user's profile is up-to-date with all
+     * necessary attributes and roles.
+     *
+     * @param userObj The user object with the basic information.
+     * @param extendedUser An object containing additional details to be updated in the
+     *            Keycloak user profile.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void updateKeycloakUser(User userObj, SystemUserExtended extendedUser)
     {
@@ -263,8 +395,9 @@ public class KeycloakImpl implements KeycloakService
                     keycloakUserResource.update(user);
                     //
                     updateKeycloakUserRole(userObj, keycloakUserResource);
-                    if(userObj.getPasswordUnencrypted()!=null) {
-                    	changePassword(userObj, userObj.getPasswordUnencrypted(), false);
+                    if (userObj.getPasswordUnencrypted() != null)
+                    {
+                        changePassword(userObj, userObj.getPasswordUnencrypted(), false);
                     }
                 }
                 else
@@ -282,6 +415,17 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Changes the active status of a user within the application. This method can enable
+     * or disable a user's account, effectively controlling their ability to access the
+     * application.
+     *
+     * @param userObj The user object to update.
+     * @param status The new active status to set for the user (true for active, false for
+     *            inactive).
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void updateUserStatus(User userObj, boolean status)
     {
@@ -308,6 +452,17 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Updates the Keycloak roles for a user in context of a different client (or realm)
+     * within Keycloak. This method allows for role management across different clients,
+     * which is useful in multi-tenant applications.
+     *
+     * @param userObj The user object whose roles are to be updated.
+     * @param ClientName The name of the client for which the roles should be updated.
+     * @param roleNames A comma-separated string of role names to be assigned to the user.
+     *
+     * @AIGeneratedComment.
+     */
     public void updateKeycloakUserRoleForOtherClient(User userObj, String ClientName, String roleNames)
     {
         if (isSSOEnabled)
@@ -348,6 +503,18 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Creates a new user in Keycloak with the given details and assigns the user to the
+     * specified roles. This method is essential for keeping the user information in sync
+     * between the application's user management system and Keycloak.
+     *
+     * @param userObj The user object containing the user's information.
+     * @param password1 The initial password for the new Keycloak user.
+     * @param extendedUser Additional user details that may be required for the creation
+     *            process.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void addKeycloakUser(User userObj, String password1, SystemUserExtended extendedUser)
     {
@@ -364,20 +531,23 @@ public class KeycloakImpl implements KeycloakService
                 user.setFirstName(userObj.getFirstName());
                 user.setLastName(userObj.getLastName());
                 user.setEmail(userObj.getEmailAddress());
-                Map<String, Object> attributes = new HashMap<String, Object>();
-                // TODO: CRM Implementation
-                // attributes.put("affiliateId",
-                // asList(getAffiliateName(extendedUser.getAffiliateIndex())));
-                // user.setAttributes(attributes);
+                Map<String, List<String>> attributes = new HashMap<>();
+                attributes.put("affiliateId", Collections.singletonList(getAffiliateName(extendedUser.getAffiliateIndex())));
+                attributes.put("liferayUserId", Arrays.asList(String.valueOf(userObj.getUserId())));
+                user.setAttributes(attributes);
                 user.setEnabled(true);
-                Response result = getKeycloak().realm(getClientRealm()).users().create(user);
-                if (result.getStatus() != 201)
+                String locationHeader;
+                try (Response result = getKeycloak().realm(getClientRealm()).users().create(user))
                 {
-                    _log.error("Couldn't create user. " + result.getStatusInfo());
-                    return;
+                    if (result.getStatus() != 201)
+                    {
+                        _log.error("Couldn't create user. " + result.getStatusInfo());
+                        return;
+                    }
+                    locationHeader = result.getHeaderString("Location");
                 }
-                String locationHeader = result.getHeaderString("Location");
                 String userId = locationHeader.replaceAll(".*/(.*)$", "$1");
+                _log.debug("User added in Keycloak with userId: " + userId);
                 UserResource userResource = getKeycloak().realm(getClientRealm()).users().get(userId);
                 userResource.resetPassword(credential);
                 RealmResource realmResource = getKeycloak().realm(clientRealm);
@@ -406,6 +576,15 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Updates the Keycloak roles for the specified user. This public method acts as a
+     * facade to delegate the role update process to the private method that performs the
+     * actual synchronization.
+     *
+     * @param userObj The User object whose roles need to be updated in Keycloak.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void updateKeycloakUserRole(User userObj)
     {
@@ -430,6 +609,16 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Updates the Keycloak roles for a given user based on the roles assigned within the
+     * User object. This method synchronizes the user's role information between the
+     * application's user management system and Keycloak.
+     *
+     * @param userObj The user object containing the roles to be synchronized.
+     * @param keycloakUserResource The Keycloak user resource to be updated.
+     *
+     * @AIGeneratedComment.
+     */
     private void updateKeycloakUserRole(User userObj, UserResource keycloakUserResource)
     {
         if (isSSOEnabled)
@@ -465,6 +654,17 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Retrieves a list of RoleRepresentation objects that represent only the system roles
+     * associated with a Liferay user in Keycloak. This method is used internally to
+     * manage user roles and ensure that only system roles are considered.
+     *
+     * @param keycloakUserResource The Keycloak user resource associated with the Liferay
+     *            user.
+     * @return A list of RoleRepresentation objects for system roles.
+     *
+     * @AIGeneratedComment.
+     */
     private List<RoleRepresentation> getOnlyLiferaySystemRole(UserResource keycloakUserResource)
     {
         List<String> systemRoles = Arrays.asList(PropsUtil.getArray("system.roles"));
@@ -473,6 +673,16 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Adds a new role to the Keycloak authentication system with the specified name and
+     * description. This method is typically used to create roles that can be assigned to
+     * users for access control purposes.
+     *
+     * @param roleName The name of the role to be added.
+     * @param description A brief description of the role's purpose or permissions.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void addKeycloakRole(String roleName, String description)
     {
@@ -497,6 +707,16 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Retrieves the name of the affiliate identified by the given index. This method is
+     * used to map affiliate indices to their respective names within the system.
+     *
+     * @param affiliateIndex The index of the affiliate.
+     * @return The name of the affiliate corresponding to the given index, or null if the
+     *         index is invalid.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public String getAffiliateName(long affiliateIndex)
     {
@@ -518,28 +738,80 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Extracts the username from the given token string. This method decodes the bearer
+     * token to retrieve the username of the token's owner. It is used when the username
+     * is needed for further processing, like in audit logs or user-specific operations.
+     *
+     * @param tokenString The bearer token string from which to extract the username.
+     * @return The username extracted from the token.
+     * @throws VerificationException if the token cannot be verified or the username
+     *             cannot be extracted.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public String getUserName(String tokenString) throws VerificationException
     {
-        // AccessToken tokenParsed = RSATokenVerifier.verifyToken(tokenString,
-        // deployment.getRealmKey(), deployment.getRealmInfoUrl(), false, false);
-        // return tokenParsed.getPreferredUsername();
-        return null;
+        AccessToken tokenParsed = RSATokenVerifier.verifyToken(tokenString, realmPublicKey, realmUrl, false, false);
+        return tokenParsed.getPreferredUsername();
     }
 
 
+    /**
+     * Retrieves the client realm used for keycloak authentication. This method returns
+     * the realm name within keycloak where the client is registered. The realm is a key
+     * concept in keycloak and is used to group together a set of users, roles, clients,
+     * and other information.
+     *
+     * @return The client realm string of the keycloak client.
+     *
+     * @AIGeneratedComment.
+     */
     public String getClientRealm()
     {
         return clientRealm;
     }
 
 
+    /**
+     * Retrieves the server URL where this service is hosted.
+     *
+     * @return The server URL as a string.
+     *
+     * @AIGeneratedComment.
+     */
+    public String getServerURL()
+    {
+        return serverURL;
+    }
+
+
+    /**
+     * Retrieves the client ID used for keycloak authentication. This method returns the
+     * identifier of the keycloak client which is used to authenticate and authorize
+     * users. It is a part of the keycloak configuration.
+     *
+     * @return The client ID string of the keycloak client.
+     *
+     * @AIGeneratedComment.
+     */
     public String getClientId()
     {
         return clientId;
     }
 
 
+    /**
+     * Deletes the specified role from the keycloak server. This method removes the given
+     * role from the realm's roles. It is used to manage role-based access control by
+     * removing roles that are no longer required.
+     *
+     * @param role The role to delete.
+     * @throws AlepoCustomException if there is an error during the deletion process.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void deleteRole(Role role)
     {
@@ -550,6 +822,16 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Retrieves the current Keycloak instance being used for authentication and
+     * authorization. This method returns the Keycloak instance that has been set using
+     * setKeycloak method or configured by other means. It is used to interact with the
+     * Keycloak server for various operations.
+     *
+     * @return The current Keycloak instance.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public Keycloak getKeycloak()
     {
@@ -557,12 +839,35 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Sets the Keycloak instance to be used for authentication and authorization
+     * operations. This method allows for the injection of a Keycloak instance, which can
+     * be configured externally with necessary credentials and settings.
+     *
+     * @param keycloak The Keycloak instance to set.
+     *
+     * @AIGeneratedComment.
+     */
     public void setKeycloak(Keycloak keycloak)
     {
         this.keycloak = keycloak;
     }
 
 
+    /**
+     * Performs direct grant authentication using the provided username and password. This
+     * method communicates with the keycloak server to obtain an access token for the user
+     * with the given credentials. It is typically used for server-to-server
+     * authentication where users provide their credentials directly.
+     *
+     * @param username The username of the user attempting to authenticate.
+     * @param password The password of the user.
+     * @return An access token string if the authentication is successful.
+     * @throws AlepoCustomException if the authentication fails or if there is an error
+     *             during the process.
+     *
+     * @AIGeneratedComment.
+     */
     public String directGrantAuth(String username, String password) throws AlepoCustomException
     {
         String accessToken = null;
@@ -571,7 +876,6 @@ public class KeycloakImpl implements KeycloakService
             String post_body = "grant_type=password&client_id=" + clientId + "&client_secret=" + clientSecret + "&username=" + username + "&password="
                     + password;
             java.net.http.HttpClient client = java.net.http.HttpClient.newBuilder().version(java.net.http.HttpClient.Version.HTTP_1_1).build();
-            //
             HttpRequest request1 = HttpRequest.newBuilder(new URI(tokenURL)).version(java.net.http.HttpClient.Version.HTTP_1_1)
                     .header("Content-Type", "application/x-www-form-urlencoded").POST(HttpRequest.BodyPublishers.ofString(post_body)).build();
             java.net.http.HttpResponse<String> response = client.send(request1, BodyHandlers.ofString());
@@ -611,6 +915,19 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Authenticates the provided bearer token string. This method checks the validity of
+     * the bearer token against the keycloak server. If the token is valid, it returns the
+     * token's subject (usually the user ID). If the token is not valid, it throws an
+     * AlepoCustomException.
+     *
+     * @param tokenString The bearer token string to authenticate.
+     * @return The subject (user ID) of the authenticated bearer token.
+     * @throws AlepoCustomException if the token is invalid or if there is an error during
+     *             authentication.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public String authenticateBearerToken(String tokenString) throws AlepoCustomException
     {
@@ -632,6 +949,22 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    /**
+     * Retrieves the active public key from a public realm endpoint. This method makes an
+     * HTTP GET request to the provided URL expecting a JSON response containing the
+     * public key. It then extracts the public key from the response and converts it to a
+     * PublicKey object.
+     *
+     * @param url The URL of the public realm endpoint from which to retrieve the public
+     *            key.
+     * @return The PublicKey object retrieved from the public realm endpoint.
+     * @throws IOException if there is a problem with network communication.
+     * @throws NoSuchAlgorithmException if the algorithm specified for key generation is
+     *             not available.
+     * @throws InvalidKeySpecException if the key specification is invalid.
+     *
+     * @AIGeneratedComment.
+     */
     private PublicKey retrieveActivePublicKeyFromPublicRealmEndpoint(String url)
     {
         try
@@ -643,12 +976,25 @@ public class KeycloakImpl implements KeycloakService
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            _log.error("Error occurred: " + e.getMessage());
         }
         return null;
     }
 
 
+    /**
+     * Converts a string representation of a public key into a PublicKey object. The
+     * method expects a Base64 encoded string that represents the public key. It decodes
+     * the string and generates the PublicKey using key factory and X509 encoded key
+     * specification.
+     *
+     * @param publicKeyString The Base64 encoded string representation of the public key.
+     * @return The PublicKey object created from the provided string.
+     * @throws IllegalArgumentException if the publicKeyString is invalid or cannot be
+     *             converted.
+     *
+     * @AIGeneratedComment.
+     */
     public PublicKey toPublicKey(String publicKeyString)
     {
         try

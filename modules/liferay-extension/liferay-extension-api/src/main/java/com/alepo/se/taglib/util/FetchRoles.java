@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.taglib.util;
 
 import com.alepo.se.extension.model.PortletFieldsPermission;
@@ -27,7 +24,16 @@ import javax.servlet.http.HttpSession;
 
 
 /**
- * The class FetchRoles is used to fetch roles depending on the input parameters.
+ * The FetchRoles class is responsible for obtaining and managing user roles within the
+ * application.
+ *
+ * It provides mechanisms to retrieve role information based on various criteria such as
+ * user details and context of the request. This class is essential in enforcing
+ * role-based access control within the application.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class FetchRoles
 {
@@ -36,13 +42,18 @@ public class FetchRoles
 
 
     /**
-     * Returns the portlet map class based on plan, http servlet request and user.
-     * 
-     * @param plns1 the plns1
-     * @param request the request
-     * @param user the user
-     * @return the portlet map class
-     * @throws Exception the exception
+     * Retrieves an instance of PortletMapClass for a given portlet namespace and request
+     * context. This method throws an exception if the PortletMapClass cannot be
+     * retrieved.
+     *
+     * @param portletNameSpace The namespace of the portlet to be mapped.
+     * @param request The HttpServletRequest providing the request context.
+     * @param user The User object representing the user making the request.
+     * @return An instance of PortletMapClass corresponding to the given namespace and
+     *         request context.
+     * @throws Exception if the PortletMapClass cannot be retrieved.
+     *
+     * @AIGeneratedComment.
      */
     public static PortletMapClass getPortletMapClass(String portletNameSpace, HttpServletRequest request, User user) throws Exception
     {
@@ -62,15 +73,18 @@ public class FetchRoles
 
 
     /**
-     * Returns the portlet map class based on plan, http servlet request, user and from
-     * edit permission page.
-     * 
-     * @param portletNameSpace the plns1
-     * @param request the request
-     * @param user the user
-     * @param fromEditPermissionPage the from edit permission page
-     * @return the portlet map class
-     * @throws Exception the exception
+     * Retrieves an instance of PortletMapClass based on the provided namespace, request
+     * context, and user information. This method variant also considers whether the
+     * request originates from an edit permission page.
+     *
+     * @param portletNameSpace The namespace of the portlet to be mapped.
+     * @param request The HttpServletRequest providing the request context.
+     * @param user The User object representing the user making the request.
+     * @param fromEditPermissionPage A boolean flag indicating if the request comes from
+     *            an edit permission page.
+     * @return An instance of PortletMapClass corresponding to the given parameters.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("unchecked")
     public static PortletMapClass getPortletMapClass(String portletNameSpace, HttpServletRequest request, User user, boolean fromEditPermissionPage)

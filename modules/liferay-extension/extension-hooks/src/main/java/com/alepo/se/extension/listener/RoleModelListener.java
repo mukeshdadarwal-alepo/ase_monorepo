@@ -14,19 +14,36 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The RoleModelListener class extends the BaseModelListener and is designed to listen for
+ * events in the lifecycle of role objects within the system. This class can intercept
+ * role creation, update, and deletion events, allowing for custom logic to be executed
+ * during these stages. It is typically used to enforce business rules, maintain data
+ * integrity, and perform additional processing associated with role management.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, service = ModelListener.class)
 public class RoleModelListener extends BaseModelListener<Role>
 {
 
-    /** The logger_. */
     private static Log logger_ = LogFactoryUtil.getLog(RoleModelListener.class);
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.liferay.portal.model.BaseModelListener#onBeforeCreate(com.liferay.portal.
-     * model.BaseModel)
+    /**
+     * The method onBeforeCreate is invoked before a new user role is created in the
+     * system. This method can perform various pre-processing tasks such as validation of
+     * role properties, checking for duplicate role names, or setting default values for
+     * certain role attributes. If any validation fails or an error occurs, a
+     * ModelListenerException is thrown to prevent the creation of the role.
+     *
+     * @param userRole The user role object that is about to be created.
+     * @throws ModelListenerException if there is an issue during the pre-creation
+     *             validation process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void onBeforeCreate(Role userRole) throws ModelListenerException

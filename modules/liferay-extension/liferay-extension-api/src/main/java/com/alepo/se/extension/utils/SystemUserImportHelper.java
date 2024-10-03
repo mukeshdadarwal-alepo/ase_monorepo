@@ -4,30 +4,51 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.utils.io.FileUtils;
 import com.alepo.se.utils.pojo.LogWriterVO;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.LocaleUtil;
-import com.liferay.portal.kernel.util.PropsUtil;
+import com.liferay.portal.kernel.util.*;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Set;
-import java.util.TreeSet;
+import java.io.IOException;
+import java.util.*;
 
 import org.apache.commons.lang.StringEscapeUtils;
 
 
+/**
+ * The SystemUserImportHelper class, assists with the import of system user data from
+ * external sources.
+ *
+ * This class provides methods to validate and process the data contained in import files,
+ * ensuring that system users are created and updated according to the data provided. It
+ * is typically used in scenarios where bulk user data needs to be onboarded into the
+ * system from spreadsheets or other structured data files.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public class SystemUserImportHelper
 {
 
-    public ActionResponseClass importSystemUser(String fileLocation) throws Exception
+    /**
+     * Imports system users from a specified file location into the system. This method
+     * reads the file, validates the data format, and creates system user records. It
+     * returns a response object containing the result of the import operation.
+     *
+     * @param fileLocation The file path where the system user data is located.
+     * @return An instance of ActionResponseClass containing the details of the import
+     *         operation's success or failure.
+     *
+     * @AIGeneratedComment.
+     */
+    public ActionResponseClass importSystemUser(String fileLocation)
     {
         logger.info("SystemUserImportHelper.importSystemUser()");
         try
@@ -36,6 +57,12 @@ public class SystemUserImportHelper
             // code added to fetch compulsory services
             logger.debug("File Location defined in catalina.base : " + fileLocation);
             File f = new File(fileLocation);
+            File importedFile = new File(f.getParentFile() + File.separator + "imported" + File.separator + f.getName());
+            boolean isCreated = importedFile.getParentFile().mkdirs();
+            if (!isCreated)
+            {
+                logger.warn("Imported directory is not present , it will create" + importedFile.getParentFile().getAbsolutePath());
+            }
             if (f.exists())
             {
                 List<String> dataFileContent = FileUtils.readContents(f);
@@ -44,9 +71,9 @@ public class SystemUserImportHelper
                 if (dataSize > 1)
                 {
                     String columnListString = dataFileContent.get(0);
-                    String columnsNames[] = columnListString.split("\\|", -1);
+                    String[] columnsNames = columnListString.split("\\|", -1);
                     List<String> columnList = new ArrayList<String>();
-                    String columnsNamesArray[] = new String[columnsNames.length];
+                    String[] columnsNamesArray = new String[columnsNames.length];
                     int j = 0;
                     for (String str : columnsNames)
                     {
@@ -62,7 +89,7 @@ public class SystemUserImportHelper
                     {
                         if (!columnsSet.contains(mandatoryColumn))
                         {
-                            throw new Exception("Missing mandatory field [" + mandatoryColumn + "] for user import.");
+                            throw new RuntimeException("Missing mandatory field [" + mandatoryColumn + "] for user import.");
                         }
                     }
                     // start import here
@@ -100,13 +127,9 @@ public class SystemUserImportHelper
                             }
                         }
                     }
-                    if (f.delete())
+                    if (FileUtil.move(f, importedFile))
                     {
-                        logger.debug("File deleted successfully");
-                    }
-                    else
-                    {
-                        logger.debug("File deletion failed. Please delete manually.");
+                        logger.debug("File moved successfully");
                     }
                     if (returnCode != 0 && returnCode == dataSize)
                     {
@@ -147,16 +170,29 @@ public class SystemUserImportHelper
                 return new ActionResponseClass(99999, "Nothing to import");
             }
         }
-        catch (Exception e)
+        catch (SystemException e)
         {
             logger.error(e.getMessage());
-            logger.debug(e);
             return new ActionResponseClass(99999, "Import Failed " + e.getMessage());
+        }
+        catch (PortalException | IOException e)
+        {
+            throw new RuntimeException(e);
         }
         return new ActionResponseClass(99999, "Unknown Error");
     }
 
 
+    /**
+     * Retrieves an array of strings representing the column headers for system user
+     * import. This array is used to validate and map the incoming data from the import
+     * file to the system user's attributes.
+     *
+     * @return An array of strings corresponding to the expected column headers for system
+     *         user import.
+     *
+     * @AIGeneratedComment.
+     */
     private String[] getSystemUserImportColumnArray()
     {
         try
@@ -165,16 +201,16 @@ public class SystemUserImportHelper
             String columnConfig = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PipelineConfig",
                     "addSystemUserMandatoryCheck");
             String[] array = columnConfig.split(",");
-            logger.debug("System user columns : " + array);
+            logger.debug("System user columns : " + Arrays.toString(array));
             return array;
         }
-        catch (Exception e)
+        catch (RuntimeException e)
         {
             logger.warn("Failed to get system user column");
             String columnConfig = GetterUtil.getString(PropsUtil.get("system.user.import.column"),
                     "screenname,password,rolename,firstname,lastname,email,userActive,mobile");
             String[] array = columnConfig.split(",");
-            logger.debug("System user columns : " + array);
+            logger.debug("System user columns : " + Arrays.toString(array));
             return array;
         }
     }

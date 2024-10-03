@@ -1,33 +1,29 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.extension.constants;
 
 /**
- * This is RoleBasedAccessConstants interface.
+ * The RoleBasedAccessConstants interface defines a set of constants used to manage
+ * role-based access control (RBAC).
+ *
+ * This interface contains constants that represent various roles, permissions, and other
+ * identifiers required for enforcing access control within an application. It serves as a
+ * central point of reference for role and permission strings, ensuring consistency across
+ * the codebase.
+ *
+ * @AIGeneratedComment.
  * 
+ * @author jitendra.jaware
  */
 public interface RoleBasedAccessConstants
 {
 
-    /** The endcustomer. */
     String ENDCUSTOMER = "endcustomer";
-    /** The systemadmin. */
     String SYSTEMADMIN = "systemadmin";
-    /** The affiliateadmin. */
     String AFFILIATEADMIN = "affiliateadmin";
-    /** The admintype. */
     String ADMINTYPE = "adminType";
-    /** The affiliateindex. */
     String AFFILIATEINDEX = "affiliateIndex";
-    /** The loggedinuserid. */
     String LOGGEDINUSERID = "loggedInUserId";
-    /** The affiliateuserid. */
     String AFFILIATEUSERID = "affiliateUserId";
-    /** The userid. */
     String USERID = "userid";
-    /** The loggedinuser. */
     String LOGGEDINUSER = "loggedInUser";
-    /** The loggedinuserindex. */
     String LOGGEDINUSERINDEX = "loggedInUserIndex";
 }

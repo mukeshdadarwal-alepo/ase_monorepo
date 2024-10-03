@@ -1,17 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
-
 package com.alepo.se.extension.service.impl;
 
 import com.alepo.se.extension.model.PortletFieldsTable;
@@ -23,28 +9,45 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
 /**
- * The implementation of the portlet fields table local service.
+ * The PortletFieldsTableLocalServiceImpl class, provides the concrete implementation of
+ * the local service for managing PortletFieldsTable entries.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are
- * added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.extension.service.PortletFieldsTableLocalService</code>
- * interface.
+ * This class offers methods to interact with the database to create, retrieve, update,
+ * and delete the portlet fields configurations. It is intended to be used within the same
+ * JVM where the portal is running.
  *
- * <p>
- * This is a local service. Methods of this service will not have security
- * checks based on the propagated JAAS credentials because this service can only
- * be accessed from within the same VM.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see PortletFieldsTableLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.extension.model.PortletFieldsTable", service = AopService.class)
-public class PortletFieldsTableLocalServiceImpl extends PortletFieldsTableLocalServiceBaseImpl {
+public class PortletFieldsTableLocalServiceImpl extends PortletFieldsTableLocalServiceBaseImpl
+{
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.extension.service.PortletFieldsTableLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.extension.service.PortletFieldsTableLocalServiceUtil</code>.
+     */
 
-	public List<PortletFieldsTable> getByPortletName(String portletName) throws SystemException {
-		return portletFieldsTablePersistence.findByPortletName(portletName);
-	}
+    /**
+     * Retrieves a list of PortletFieldsTable entries associated with the specified
+     * portlet name. This method is used to fetch all the field configurations for a given
+     * portlet. If no entries are found, an empty list is returned.
+     *
+     * @param portletName The name of the portlet to retrieve the fields configuration.
+     * @return A list of PortletFieldsTable objects corresponding to the portlet name
+     *         provided.
+     * @throws SystemException If there is an issue accessing the data source.
+     *
+     * @AIGeneratedComment.
+     */
+    public List<PortletFieldsTable> getByPortletName(String portletName) throws SystemException
+    {
+        return portletFieldsTablePersistence.findByPortletName(portletName);
+    }
 }

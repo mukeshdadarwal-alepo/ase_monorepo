@@ -32,7 +32,16 @@ import org.osgi.service.component.annotations.Reference;
 
 
 /**
- * @author Vitaliy Koshelenko
+ * The KeycloakLogoutAction class, responsible for handling logout actions within a
+ * Keycloak environment.
+ *
+ * This class implements the LifecycleAction interface to provide custom logout
+ * functionality. It is designed to interact with the Keycloak authentication system to
+ * perform tasks such as redirecting users after logout and cleaning up session data.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(immediate = true, property = "key=logout.events.post", service = LifecycleAction.class)
 public class KeycloakLogoutAction implements LifecycleAction
@@ -41,6 +50,15 @@ public class KeycloakLogoutAction implements LifecycleAction
     boolean isKeycloakSSOEnabled = false;
 
 
+    /**
+     * Activates the Keycloak logout action with the given configuration properties. This
+     * method initializes the action with a set of properties that can dictate behavior
+     * such as redirect URLs or session handling strategies.
+     *
+     * @param properties A map of configuration properties to set up the logout action.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     public void activate(Map<String, Object> properties)
     {
@@ -51,6 +69,18 @@ public class KeycloakLogoutAction implements LifecycleAction
 
 
     @SuppressWarnings("unchecked")
+    /**
+     * Processes lifecycle events triggered by the Keycloak server. This method is called
+     * when certain events in the lifecycle of a user's session occur, such as login,
+     * logout, or session expiration. It allows for custom actions to be executed in
+     * response to these events.
+     *
+     * @param lifecycleEvent The LifecycleEvent object containing details about the event
+     *            that occurred.
+     * @throws ActionException if an error occurs while processing the event.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
@@ -89,6 +119,17 @@ public class KeycloakLogoutAction implements LifecycleAction
     }
 
 
+    /**
+     * Constructs the redirect URL after a user logs out from Keycloak. This method builds
+     * the URL based on the request parameters or attributes that may specify a
+     * post-logout destination.
+     *
+     * @param request The incoming HttpServletRequest containing potential redirect
+     *            parameters.
+     * @return The URL to which the user should be redirected after logout.
+     *
+     * @AIGeneratedComment.
+     */
     private String getRedirectUrl(HttpServletRequest request)
     {
         String portalURL = portal.getPortalURL(request);

@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.extension.model;
 
 import com.liferay.portal.kernel.model.ModelWrapper;
@@ -19,6 +16,7 @@ import com.liferay.portal.kernel.model.wrapper.BaseModelWrapper;
 
 import java.util.HashMap;
 import java.util.Map;
+
 
 /**
  * <p>
@@ -29,306 +27,346 @@ import java.util.Map;
  * @see RoleMapping
  * @generated
  */
-public class RoleMappingWrapper
-	extends BaseModelWrapper<RoleMapping>
-	implements ModelWrapper<RoleMapping>, RoleMapping {
+public class RoleMappingWrapper extends BaseModelWrapper<RoleMapping> implements ModelWrapper<RoleMapping>, RoleMapping
+{
 
-	public RoleMappingWrapper(RoleMapping roleMapping) {
-		super(roleMapping);
-	}
+    public RoleMappingWrapper(RoleMapping roleMapping)
+    {
+        super(roleMapping);
+    }
 
-	@Override
-	public Map<String, Object> getModelAttributes() {
-		Map<String, Object> attributes = new HashMap<String, Object>();
 
-		attributes.put("mappingIndex", getMappingIndex());
-		attributes.put("parentRole", getParentRole());
-		attributes.put("childRole", getChildRole());
-		attributes.put("otpEnabled", isOtpEnabled());
-		attributes.put("otpMethod", getOtpMethod());
-		attributes.put("ipBindingType", getIpBindingType());
-		attributes.put("ipBindingFrom", getIpBindingFrom());
-		attributes.put("ipBindingTo", getIpBindingTo());
-		attributes.put("staticIps", getStaticIps());
+    @Override
+    public Map<String, Object> getModelAttributes()
+    {
+        Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("mappingIndex", getMappingIndex());
+        attributes.put("parentRole", getParentRole());
+        attributes.put("childRole", getChildRole());
+        attributes.put("otpEnabled", isOtpEnabled());
+        attributes.put("otpMethod", getOtpMethod());
+        attributes.put("ipBindingType", getIpBindingType());
+        attributes.put("ipBindingFrom", getIpBindingFrom());
+        attributes.put("ipBindingTo", getIpBindingTo());
+        attributes.put("staticIps", getStaticIps());
+        return attributes;
+    }
 
-		return attributes;
-	}
 
-	@Override
-	public void setModelAttributes(Map<String, Object> attributes) {
-		Long mappingIndex = (Long)attributes.get("mappingIndex");
+    @Override
+    public void setModelAttributes(Map<String, Object> attributes)
+    {
+        Long mappingIndex = (Long) attributes.get("mappingIndex");
+        if (mappingIndex != null)
+        {
+            setMappingIndex(mappingIndex);
+        }
+        String parentRole = (String) attributes.get("parentRole");
+        if (parentRole != null)
+        {
+            setParentRole(parentRole);
+        }
+        String childRole = (String) attributes.get("childRole");
+        if (childRole != null)
+        {
+            setChildRole(childRole);
+        }
+        Boolean otpEnabled = (Boolean) attributes.get("otpEnabled");
+        if (otpEnabled != null)
+        {
+            setOtpEnabled(otpEnabled);
+        }
+        String otpMethod = (String) attributes.get("otpMethod");
+        if (otpMethod != null)
+        {
+            setOtpMethod(otpMethod);
+        }
+        String ipBindingType = (String) attributes.get("ipBindingType");
+        if (ipBindingType != null)
+        {
+            setIpBindingType(ipBindingType);
+        }
+        Long ipBindingFrom = (Long) attributes.get("ipBindingFrom");
+        if (ipBindingFrom != null)
+        {
+            setIpBindingFrom(ipBindingFrom);
+        }
+        Long ipBindingTo = (Long) attributes.get("ipBindingTo");
+        if (ipBindingTo != null)
+        {
+            setIpBindingTo(ipBindingTo);
+        }
+        String staticIps = (String) attributes.get("staticIps");
+        if (staticIps != null)
+        {
+            setStaticIps(staticIps);
+        }
+    }
 
-		if (mappingIndex != null) {
-			setMappingIndex(mappingIndex);
-		}
 
-		String parentRole = (String)attributes.get("parentRole");
+    /**
+     * Returns the child role of this role mapping.
+     *
+     * @return the child role of this role mapping
+     */
+    @Override
+    public String getChildRole()
+    {
+        return model.getChildRole();
+    }
 
-		if (parentRole != null) {
-			setParentRole(parentRole);
-		}
 
-		String childRole = (String)attributes.get("childRole");
+    /**
+     * Returns the ip binding from of this role mapping.
+     *
+     * @return the ip binding from of this role mapping
+     */
+    @Override
+    public long getIpBindingFrom()
+    {
+        return model.getIpBindingFrom();
+    }
 
-		if (childRole != null) {
-			setChildRole(childRole);
-		}
 
-		Boolean otpEnabled = (Boolean)attributes.get("otpEnabled");
+    /**
+     * Returns the ip binding to of this role mapping.
+     *
+     * @return the ip binding to of this role mapping
+     */
+    @Override
+    public long getIpBindingTo()
+    {
+        return model.getIpBindingTo();
+    }
 
-		if (otpEnabled != null) {
-			setOtpEnabled(otpEnabled);
-		}
 
-		String otpMethod = (String)attributes.get("otpMethod");
+    /**
+     * Returns the ip binding type of this role mapping.
+     *
+     * @return the ip binding type of this role mapping
+     */
+    @Override
+    public String getIpBindingType()
+    {
+        return model.getIpBindingType();
+    }
 
-		if (otpMethod != null) {
-			setOtpMethod(otpMethod);
-		}
 
-		String ipBindingType = (String)attributes.get("ipBindingType");
+    /**
+     * Returns the mapping index of this role mapping.
+     *
+     * @return the mapping index of this role mapping
+     */
+    @Override
+    public long getMappingIndex()
+    {
+        return model.getMappingIndex();
+    }
 
-		if (ipBindingType != null) {
-			setIpBindingType(ipBindingType);
-		}
 
-		Long ipBindingFrom = (Long)attributes.get("ipBindingFrom");
+    /**
+     * Returns the otp enabled of this role mapping.
+     *
+     * @return the otp enabled of this role mapping
+     */
+    @Override
+    public boolean getOtpEnabled()
+    {
+        return model.getOtpEnabled();
+    }
 
-		if (ipBindingFrom != null) {
-			setIpBindingFrom(ipBindingFrom);
-		}
 
-		Long ipBindingTo = (Long)attributes.get("ipBindingTo");
+    /**
+     * Returns the otp method of this role mapping.
+     *
+     * @return the otp method of this role mapping
+     */
+    @Override
+    public String getOtpMethod()
+    {
+        return model.getOtpMethod();
+    }
 
-		if (ipBindingTo != null) {
-			setIpBindingTo(ipBindingTo);
-		}
 
-		String staticIps = (String)attributes.get("staticIps");
+    /**
+     * Returns the parent role of this role mapping.
+     *
+     * @return the parent role of this role mapping
+     */
+    @Override
+    public String getParentRole()
+    {
+        return model.getParentRole();
+    }
 
-		if (staticIps != null) {
-			setStaticIps(staticIps);
-		}
-	}
 
-	/**
-	 * Returns the child role of this role mapping.
-	 *
-	 * @return the child role of this role mapping
-	 */
-	@Override
-	public String getChildRole() {
-		return model.getChildRole();
-	}
+    /**
+     * Returns the primary key of this role mapping.
+     *
+     * @return the primary key of this role mapping
+     */
+    @Override
+    public long getPrimaryKey()
+    {
+        return model.getPrimaryKey();
+    }
 
-	/**
-	 * Returns the ip binding from of this role mapping.
-	 *
-	 * @return the ip binding from of this role mapping
-	 */
-	@Override
-	public long getIpBindingFrom() {
-		return model.getIpBindingFrom();
-	}
 
-	/**
-	 * Returns the ip binding to of this role mapping.
-	 *
-	 * @return the ip binding to of this role mapping
-	 */
-	@Override
-	public long getIpBindingTo() {
-		return model.getIpBindingTo();
-	}
+    /**
+     * Returns the static ips of this role mapping.
+     *
+     * @return the static ips of this role mapping
+     */
+    @Override
+    public String getStaticIps()
+    {
+        return model.getStaticIps();
+    }
 
-	/**
-	 * Returns the ip binding type of this role mapping.
-	 *
-	 * @return the ip binding type of this role mapping
-	 */
-	@Override
-	public String getIpBindingType() {
-		return model.getIpBindingType();
-	}
 
-	/**
-	 * Returns the mapping index of this role mapping.
-	 *
-	 * @return the mapping index of this role mapping
-	 */
-	@Override
-	public long getMappingIndex() {
-		return model.getMappingIndex();
-	}
+    /**
+     * Returns <code>true</code> if this role mapping is otp enabled.
+     *
+     * @return <code>true</code> if this role mapping is otp enabled; <code>false</code>
+     *         otherwise
+     */
+    @Override
+    public boolean isOtpEnabled()
+    {
+        return model.isOtpEnabled();
+    }
 
-	/**
-	 * Returns the otp enabled of this role mapping.
-	 *
-	 * @return the otp enabled of this role mapping
-	 */
-	@Override
-	public boolean getOtpEnabled() {
-		return model.getOtpEnabled();
-	}
 
-	/**
-	 * Returns the otp method of this role mapping.
-	 *
-	 * @return the otp method of this role mapping
-	 */
-	@Override
-	public String getOtpMethod() {
-		return model.getOtpMethod();
-	}
+    @Override
+    public void persist()
+    {
+        model.persist();
+    }
 
-	/**
-	 * Returns the parent role of this role mapping.
-	 *
-	 * @return the parent role of this role mapping
-	 */
-	@Override
-	public String getParentRole() {
-		return model.getParentRole();
-	}
 
-	/**
-	 * Returns the primary key of this role mapping.
-	 *
-	 * @return the primary key of this role mapping
-	 */
-	@Override
-	public long getPrimaryKey() {
-		return model.getPrimaryKey();
-	}
+    /**
+     * Sets the child role of this role mapping.
+     *
+     * @param childRole the child role of this role mapping
+     */
+    @Override
+    public void setChildRole(String childRole)
+    {
+        model.setChildRole(childRole);
+    }
 
-	/**
-	 * Returns the static ips of this role mapping.
-	 *
-	 * @return the static ips of this role mapping
-	 */
-	@Override
-	public String getStaticIps() {
-		return model.getStaticIps();
-	}
 
-	/**
-	 * Returns <code>true</code> if this role mapping is otp enabled.
-	 *
-	 * @return <code>true</code> if this role mapping is otp enabled; <code>false</code> otherwise
-	 */
-	@Override
-	public boolean isOtpEnabled() {
-		return model.isOtpEnabled();
-	}
+    /**
+     * Sets the ip binding from of this role mapping.
+     *
+     * @param ipBindingFrom the ip binding from of this role mapping
+     */
+    @Override
+    public void setIpBindingFrom(long ipBindingFrom)
+    {
+        model.setIpBindingFrom(ipBindingFrom);
+    }
 
-	@Override
-	public void persist() {
-		model.persist();
-	}
 
-	/**
-	 * Sets the child role of this role mapping.
-	 *
-	 * @param childRole the child role of this role mapping
-	 */
-	@Override
-	public void setChildRole(String childRole) {
-		model.setChildRole(childRole);
-	}
+    /**
+     * Sets the ip binding to of this role mapping.
+     *
+     * @param ipBindingTo the ip binding to of this role mapping
+     */
+    @Override
+    public void setIpBindingTo(long ipBindingTo)
+    {
+        model.setIpBindingTo(ipBindingTo);
+    }
 
-	/**
-	 * Sets the ip binding from of this role mapping.
-	 *
-	 * @param ipBindingFrom the ip binding from of this role mapping
-	 */
-	@Override
-	public void setIpBindingFrom(long ipBindingFrom) {
-		model.setIpBindingFrom(ipBindingFrom);
-	}
 
-	/**
-	 * Sets the ip binding to of this role mapping.
-	 *
-	 * @param ipBindingTo the ip binding to of this role mapping
-	 */
-	@Override
-	public void setIpBindingTo(long ipBindingTo) {
-		model.setIpBindingTo(ipBindingTo);
-	}
+    /**
+     * Sets the ip binding type of this role mapping.
+     *
+     * @param ipBindingType the ip binding type of this role mapping
+     */
+    @Override
+    public void setIpBindingType(String ipBindingType)
+    {
+        model.setIpBindingType(ipBindingType);
+    }
 
-	/**
-	 * Sets the ip binding type of this role mapping.
-	 *
-	 * @param ipBindingType the ip binding type of this role mapping
-	 */
-	@Override
-	public void setIpBindingType(String ipBindingType) {
-		model.setIpBindingType(ipBindingType);
-	}
 
-	/**
-	 * Sets the mapping index of this role mapping.
-	 *
-	 * @param mappingIndex the mapping index of this role mapping
-	 */
-	@Override
-	public void setMappingIndex(long mappingIndex) {
-		model.setMappingIndex(mappingIndex);
-	}
+    /**
+     * Sets the mapping index of this role mapping.
+     *
+     * @param mappingIndex the mapping index of this role mapping
+     */
+    @Override
+    public void setMappingIndex(long mappingIndex)
+    {
+        model.setMappingIndex(mappingIndex);
+    }
 
-	/**
-	 * Sets whether this role mapping is otp enabled.
-	 *
-	 * @param otpEnabled the otp enabled of this role mapping
-	 */
-	@Override
-	public void setOtpEnabled(boolean otpEnabled) {
-		model.setOtpEnabled(otpEnabled);
-	}
 
-	/**
-	 * Sets the otp method of this role mapping.
-	 *
-	 * @param otpMethod the otp method of this role mapping
-	 */
-	@Override
-	public void setOtpMethod(String otpMethod) {
-		model.setOtpMethod(otpMethod);
-	}
+    /**
+     * Sets whether this role mapping is otp enabled.
+     *
+     * @param otpEnabled the otp enabled of this role mapping
+     */
+    @Override
+    public void setOtpEnabled(boolean otpEnabled)
+    {
+        model.setOtpEnabled(otpEnabled);
+    }
 
-	/**
-	 * Sets the parent role of this role mapping.
-	 *
-	 * @param parentRole the parent role of this role mapping
-	 */
-	@Override
-	public void setParentRole(String parentRole) {
-		model.setParentRole(parentRole);
-	}
 
-	/**
-	 * Sets the primary key of this role mapping.
-	 *
-	 * @param primaryKey the primary key of this role mapping
-	 */
-	@Override
-	public void setPrimaryKey(long primaryKey) {
-		model.setPrimaryKey(primaryKey);
-	}
+    /**
+     * Sets the otp method of this role mapping.
+     *
+     * @param otpMethod the otp method of this role mapping
+     */
+    @Override
+    public void setOtpMethod(String otpMethod)
+    {
+        model.setOtpMethod(otpMethod);
+    }
 
-	/**
-	 * Sets the static ips of this role mapping.
-	 *
-	 * @param staticIps the static ips of this role mapping
-	 */
-	@Override
-	public void setStaticIps(String staticIps) {
-		model.setStaticIps(staticIps);
-	}
 
-	@Override
-	protected RoleMappingWrapper wrap(RoleMapping roleMapping) {
-		return new RoleMappingWrapper(roleMapping);
-	}
+    /**
+     * Sets the parent role of this role mapping.
+     *
+     * @param parentRole the parent role of this role mapping
+     */
+    @Override
+    public void setParentRole(String parentRole)
+    {
+        model.setParentRole(parentRole);
+    }
 
+
+    /**
+     * Sets the primary key of this role mapping.
+     *
+     * @param primaryKey the primary key of this role mapping
+     */
+    @Override
+    public void setPrimaryKey(long primaryKey)
+    {
+        model.setPrimaryKey(primaryKey);
+    }
+
+
+    /**
+     * Sets the static ips of this role mapping.
+     *
+     * @param staticIps the static ips of this role mapping
+     */
+    @Override
+    public void setStaticIps(String staticIps)
+    {
+        model.setStaticIps(staticIps);
+    }
+
+
+    @Override
+    protected RoleMappingWrapper wrap(RoleMapping roleMapping)
+    {
+        return new RoleMappingWrapper(roleMapping);
+    }
 }

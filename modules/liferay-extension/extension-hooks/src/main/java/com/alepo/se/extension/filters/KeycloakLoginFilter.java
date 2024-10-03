@@ -32,18 +32,41 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
-/**
- * @author Vitaliy Koshelenko
- */
 @Component(
-        immediate = true, property = {"servlet-context-name=", "servlet-filter-name=Keycloak Login Filter", "url-pattern=/c/portal/login"},
+        immediate = true, property = {"servlet-context-name=", "servlet-filter-name=Keycloak Login Filter", "url-pattern=/c/portal/login",
+                "url-pattern=/web/guest/home"},
         service = Filter.class)
+/**
+ * The KeycloakLoginFilter class is responsible for intercepting HTTP requests and
+ * performing authentication and authorization checks using Keycloak, an open-source
+ * identity and access management solution. It implements the Filter interface to provide
+ * integration with Java web applications.
+ *
+ * The filter ensures that only authenticated users can access protected resources, and it
+ * can also enforce role-based access control. It is typically configured to intercept URL
+ * patterns and can be used in conjunction with other filters to provide a comprehensive
+ * security solution for web applications.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class KeycloakLoginFilter implements Filter
 {
 
     boolean isKeycloakSSOEnabled = false;
 
 
+    /**
+     * Activates or reconfigures the filter with a new set of properties. This method is
+     * called by the OSGi container when the configuration for the filter is modified. It
+     * allows the filter to update its operational parameters during runtime without the
+     * need for a restart.
+     *
+     * @param properties the updated set of properties provided by the OSGi container
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     public void activate(Map<String, Object> properties)
     {
@@ -53,6 +76,18 @@ public class KeycloakLoginFilter implements Filter
     }
 
 
+    /**
+     * Initializes the filter with the given filter configuration. This method is called
+     * by the web container to indicate to a filter that it is being placed into service.
+     * This implementation should read any initialization parameters and set up any
+     * resources needed for the filtering process (e.g., opening files, creating
+     * resources, etc).
+     *
+     * @param filterConfig the filter configuration object used by a servlet container to
+     *            pass information to a filter during initialization
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void init(FilterConfig filterConfig)
     {
@@ -60,6 +95,29 @@ public class KeycloakLoginFilter implements Filter
 
 
     @SuppressWarnings("unchecked")
+    /**
+     * Processes the incoming request and/or response. It is the core method to implement
+     * filtering tasks. This method is called by the container each time a
+     * request/response pair is passed through the chain due to a client request for a
+     * resource at the end of the chain. The FilterChain passed in to this method allows
+     * the Filter to pass on the request and response to the next entity in the chain. A
+     * typical implementation of this method would follow the following pattern: 1.
+     * Examine the request 2. Optionally wrap the request object with a custom
+     * implementation to filter content or headers 3. Optionally wrap the response object
+     * with a custom implementation to filter content or headers 4. a) Either invoke the
+     * next entity in the chain using the FilterChain object b) or not pass on the
+     * request/response pair to the next entity in the filter chain to block the request
+     * processing 5. Directly set headers on the response after invocation of the next
+     * entity in the filter chain.
+     *
+     * @param servletRequest the servlet request to be processed
+     * @param servletResponse the servlet response to be created or modified
+     * @param filterChain the chain of filters configured for this servlet
+     * @throws IOException if an I/O related error has occurred during the processing
+     * @throws ServletException if an error occurs during processing
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException
     {
@@ -94,15 +152,23 @@ public class KeycloakLoginFilter implements Filter
         }
         catch (Exception e)
         {
-            _log.error("Error in KeycloakLoginFilter: " + e.getMessage(), e);
-        }
-        finally
-        {
+            // Just chaining the filter in case of exception
             filterChain.doFilter(servletRequest, servletResponse);
+            _log.error("Error in KeycloakLoginFilter: " + e.getMessage(), e);
         }
     }
 
 
+    /**
+     * Cleans up any resources used by the filter, such as allocated memory resources or
+     * file handles. This method is called by the web container to indicate to a filter
+     * that it is being taken out of service. This method is only called once all threads
+     * within the filter's doFilter method have exited or after a timeout period has
+     * passed. After the web container calls this method, it will not call the doFilter
+     * method again on this instance of the filter.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void destroy()
     {

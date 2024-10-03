@@ -1,16 +1,3 @@
-/**
- * Copyright 2000-present Liferay, Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
- * file except in compliance with the License. You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
- * KIND, either express or implied. See the License for the specific language governing
- * permissions and limitations under the License.
- */
 package com.alepo.se.hooks.login;
 
 import com.alepo.se.extension.model.LoginTracker;
@@ -35,15 +22,37 @@ import java.util.Map;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The LoginFailureEventTracker class is responsible for tracking and logging login
+ * failure events.
+ *
+ * This class implements the AuthFailure interface and provides methods to log different
+ * types of login failures such as by user ID, screen name, or email address. It is used
+ * to enhance security by monitoring unauthorized access attempts and to perform analysis
+ * on login failure patterns.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, property = {"key=auth.failure", "service.ranking:Integer=1000"}, service = AuthFailure.class)
 public class LoginFailureEventTracker implements AuthFailure
 {
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.liferay.portal.security.auth.AuthFailure#onFailureByEmailAddress(long,
-     * java.lang.String, java.util.Map, java.util.Map)
+    /**
+     * Handles the event of a login failure by a user's email address. This method is
+     * responsible for recording the details of the login attempt that failed, aiding in
+     * security audits and analysis.
+     *
+     * @param companyId The ID of the company associated with the user account.
+     * @param emailAddress The email address of the user who experienced the login
+     *            failure.
+     * @param headerMap A map containing the headers of the request, which could include
+     *            the user's IP address.
+     * @param parameterMap A map containing the parameters of the request, detailing the
+     *            login failure circumstances.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void onFailureByEmailAddress(long companyId, String emailAddress, Map<String, String[]> headerMap, Map<String, String[]> parameterMap)
@@ -61,11 +70,20 @@ public class LoginFailureEventTracker implements AuthFailure
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.liferay.portal.security.auth.AuthFailure#onFailureByScreenName(long,
-     * java.lang.String, java.util.Map, java.util.Map)
+    /**
+     * Logs a login failure event for a user identified by their screen name. This method
+     * is invoked upon a failed login attempt to record the event, which can be used for
+     * monitoring and analyzing login patterns.
+     *
+     * @param companyId The ID of the company to which the user belongs.
+     * @param screenName The screen name of the user for whom the login failure is being
+     *            logged.
+     * @param headerMap A map of request headers, which may include data such as the IP
+     *            address of the user.
+     * @param parameterMap A map of request parameters that might contain login attempt
+     *            specifics.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void onFailureByScreenName(long companyId, String screenName, Map<String, String[]> headerMap, Map<String, String[]> parameterMap)
@@ -83,11 +101,19 @@ public class LoginFailureEventTracker implements AuthFailure
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.liferay.portal.security.auth.AuthFailure#onFailureByUserId(long, long,
-     * java.util.Map, java.util.Map)
+    /**
+     * Logs a login failure event for a user identified by their user ID. This method is
+     * called when a login attempt fails, and it captures the failure details for security
+     * and auditing purposes.
+     *
+     * @param companyId The ID of the company to which the user belongs.
+     * @param userId The ID of the user for whom the login failure is being recorded.
+     * @param headerMap A map of request headers, potentially containing information like
+     *            the source IP address.
+     * @param parameterMap A map of request parameters that may include details of the
+     *            login attempt.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void onFailureByUserId(long companyId, long userId, Map<String, String[]> headerMap, Map<String, String[]> parameterMap)
@@ -106,10 +132,16 @@ public class LoginFailureEventTracker implements AuthFailure
 
 
     /**
-     * Adds the user login history.
+     * Records the login history for a given user by capturing relevant information from
+     * the request headers. This method is typically called after a successful login
+     * attempt to track user login activities.
      *
-     * @param user the user
-     * @param headerMap the header map
+     * @param user The user object representing the individual whose login history is
+     *            being recorded.
+     * @param headerMap A map containing the request headers which may include details
+     *            such as IP address, User-Agent, etc.
+     *
+     * @AIGeneratedComment.
      */
     public void addLoginHistory(User user, Map<String, String[]> headerMap)
     {

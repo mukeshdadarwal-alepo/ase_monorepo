@@ -1,23 +1,21 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.extension.model;
 
 import java.io.Serializable;
 
 import java.util.ArrayList;
 import java.util.List;
+
 
 /**
  * This class is used by SOAP remote services.
@@ -27,126 +25,141 @@ import java.util.List;
  * @generated
  */
 @Deprecated
-public class PortletFieldsPermissionSoap implements Serializable {
+public class PortletFieldsPermissionSoap implements Serializable
+{
 
-	public static PortletFieldsPermissionSoap toSoapModel(
-		PortletFieldsPermission model) {
+    public static PortletFieldsPermissionSoap toSoapModel(PortletFieldsPermission model)
+    {
+        PortletFieldsPermissionSoap soapModel = new PortletFieldsPermissionSoap();
+        soapModel.setId(model.getId());
+        soapModel.setPortletFieldId(model.getPortletFieldId());
+        soapModel.setRoleName(model.getRoleName());
+        soapModel.setPermission(model.getPermission());
+        soapModel.setPortletName(model.getPortletName());
+        return soapModel;
+    }
 
-		PortletFieldsPermissionSoap soapModel =
-			new PortletFieldsPermissionSoap();
 
-		soapModel.setId(model.getId());
-		soapModel.setPortletFieldId(model.getPortletFieldId());
-		soapModel.setRoleName(model.getRoleName());
-		soapModel.setPermission(model.getPermission());
-		soapModel.setPortletName(model.getPortletName());
+    public static PortletFieldsPermissionSoap[] toSoapModels(PortletFieldsPermission[] models)
+    {
+        PortletFieldsPermissionSoap[] soapModels = new PortletFieldsPermissionSoap[models.length];
+        for (int i = 0; i < models.length; i++)
+        {
+            soapModels[i] = toSoapModel(models[i]);
+        }
+        return soapModels;
+    }
 
-		return soapModel;
-	}
 
-	public static PortletFieldsPermissionSoap[] toSoapModels(
-		PortletFieldsPermission[] models) {
+    public static PortletFieldsPermissionSoap[][] toSoapModels(PortletFieldsPermission[][] models)
+    {
+        PortletFieldsPermissionSoap[][] soapModels = null;
+        if (models.length > 0)
+        {
+            soapModels = new PortletFieldsPermissionSoap[models.length][models[0].length];
+        }
+        else
+        {
+            soapModels = new PortletFieldsPermissionSoap[0][0];
+        }
+        for (int i = 0; i < models.length; i++)
+        {
+            soapModels[i] = toSoapModels(models[i]);
+        }
+        return soapModels;
+    }
 
-		PortletFieldsPermissionSoap[] soapModels =
-			new PortletFieldsPermissionSoap[models.length];
 
-		for (int i = 0; i < models.length; i++) {
-			soapModels[i] = toSoapModel(models[i]);
-		}
+    public static PortletFieldsPermissionSoap[] toSoapModels(List<PortletFieldsPermission> models)
+    {
+        List<PortletFieldsPermissionSoap> soapModels = new ArrayList<PortletFieldsPermissionSoap>(models.size());
+        for (PortletFieldsPermission model : models)
+        {
+            soapModels.add(toSoapModel(model));
+        }
+        return soapModels.toArray(new PortletFieldsPermissionSoap[soapModels.size()]);
+    }
 
-		return soapModels;
-	}
 
-	public static PortletFieldsPermissionSoap[][] toSoapModels(
-		PortletFieldsPermission[][] models) {
+    public PortletFieldsPermissionSoap()
+    {
+    }
 
-		PortletFieldsPermissionSoap[][] soapModels = null;
 
-		if (models.length > 0) {
-			soapModels =
-				new PortletFieldsPermissionSoap
-					[models.length][models[0].length];
-		}
-		else {
-			soapModels = new PortletFieldsPermissionSoap[0][0];
-		}
+    public long getPrimaryKey()
+    {
+        return _id;
+    }
 
-		for (int i = 0; i < models.length; i++) {
-			soapModels[i] = toSoapModels(models[i]);
-		}
 
-		return soapModels;
-	}
+    public void setPrimaryKey(long pk)
+    {
+        setId(pk);
+    }
 
-	public static PortletFieldsPermissionSoap[] toSoapModels(
-		List<PortletFieldsPermission> models) {
 
-		List<PortletFieldsPermissionSoap> soapModels =
-			new ArrayList<PortletFieldsPermissionSoap>(models.size());
+    public long getId()
+    {
+        return _id;
+    }
 
-		for (PortletFieldsPermission model : models) {
-			soapModels.add(toSoapModel(model));
-		}
 
-		return soapModels.toArray(
-			new PortletFieldsPermissionSoap[soapModels.size()]);
-	}
+    public void setId(long id)
+    {
+        _id = id;
+    }
 
-	public PortletFieldsPermissionSoap() {
-	}
 
-	public long getPrimaryKey() {
-		return _id;
-	}
+    public long getPortletFieldId()
+    {
+        return _portletFieldId;
+    }
 
-	public void setPrimaryKey(long pk) {
-		setId(pk);
-	}
 
-	public long getId() {
-		return _id;
-	}
+    public void setPortletFieldId(long portletFieldId)
+    {
+        _portletFieldId = portletFieldId;
+    }
 
-	public void setId(long id) {
-		_id = id;
-	}
 
-	public long getPortletFieldId() {
-		return _portletFieldId;
-	}
+    public String getRoleName()
+    {
+        return _roleName;
+    }
 
-	public void setPortletFieldId(long portletFieldId) {
-		_portletFieldId = portletFieldId;
-	}
 
-	public String getRoleName() {
-		return _roleName;
-	}
+    public void setRoleName(String roleName)
+    {
+        _roleName = roleName;
+    }
 
-	public void setRoleName(String roleName) {
-		_roleName = roleName;
-	}
 
-	public String getPermission() {
-		return _permission;
-	}
+    public String getPermission()
+    {
+        return _permission;
+    }
 
-	public void setPermission(String permission) {
-		_permission = permission;
-	}
 
-	public String getPortletName() {
-		return _portletName;
-	}
+    public void setPermission(String permission)
+    {
+        _permission = permission;
+    }
 
-	public void setPortletName(String portletName) {
-		_portletName = portletName;
-	}
 
-	private long _id;
-	private long _portletFieldId;
-	private String _roleName;
-	private String _permission;
-	private String _portletName;
+    public String getPortletName()
+    {
+        return _portletName;
+    }
 
+
+    public void setPortletName(String portletName)
+    {
+        _portletName = portletName;
+    }
+
+    private long _id;
+    private long _portletFieldId;
+    private String _roleName;
+    private String _permission;
+    private String _portletName;
 }

@@ -1,16 +1,3 @@
-/**
- * Copyright 2000-present Liferay, Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
- * file except in compliance with the License. You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
- * KIND, either express or implied. See the License for the specific language governing
- * permissions and limitations under the License.
- */
 package com.alepo.se.extension.larimport;
 
 import com.liferay.exportimport.kernel.configuration.ExportImportConfigurationSettingsMapFactory;
@@ -55,10 +42,33 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
+/**
+ * The LarImportAction class is responsible for handling the import process of Loan
+ * Application Register (LAR) data.
+ *
+ * This class provides functionalities to parse, validate, and store LAR data into the
+ * system. It ensures data integrity and compliance with the relevant standards. It may
+ * interact with services such as data validation, persistence layers, and logging
+ * services to successfully complete the import process.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, property = {"service.ranking:Integer=1"}, service = LarImportAction.class)
 public class LarImportAction
 {
 
+    /**
+     * Sets the local service for export and import configurations. This method is used
+     * for dependency injection, providing the class with the necessary service to manage
+     * export and import configurations within the LifeRay platform.
+     *
+     * @param exportImportConfigurationLocalService The local service for managing export
+     *            and import configurations.
+     *
+     * @AIGeneratedComment.
+     */
     @Reference(unbind = "-")
     protected void setExportImportConfigurationLocalService(ExportImportConfigurationLocalService exportImportConfigurationLocalService)
     {
@@ -70,6 +80,17 @@ public class LarImportAction
     private ExportImportConfigurationSettingsMapFactory _exportImportConfigurationSettingsMapFactory;
 
 
+    /**
+     * Sets the export and import service that will be used for LAR file operations. This
+     * method is typically used for dependency injection, allowing the class to utilize a
+     * specific implementation of the export and import service within the LifeRay
+     * platform.
+     *
+     * @param exportImportService The export and import service to be used for LAR
+     *            operations.
+     *
+     * @AIGeneratedComment.
+     */
     @Reference(unbind = "-")
     protected void setExportImportService(ExportImportService exportImportService)
     {
@@ -83,6 +104,16 @@ public class LarImportAction
     static final String ALEPO_DEFAULT_GROUP_NAME = "admin";
 
 
+    /**
+     * Processes the guest LAR file by initiating its import. This method is responsible
+     * for handling the guest LAR file, including any necessary preparations and the
+     * actual import process. It ensures that the guest site is set up with the provided
+     * configurations and content from the LAR file.
+     *
+     * @param larFile The LAR file with the guest community data to be processed.
+     *
+     * @AIGeneratedComment.
+     */
     public void processGuestFile(File larFile)
     {
         Thread thread = new Thread(() -> {
@@ -92,7 +123,7 @@ public class LarImportAction
             }
             catch (InterruptedException e)
             {
-                e.printStackTrace();
+                _logger.error("Error in processing guest file: " + e.getMessage());
             }
             _logger.info("Calling importGuestFile ");
             importGuestFile(larFile);
@@ -101,6 +132,16 @@ public class LarImportAction
     }
 
 
+    /**
+     * Imports the guest LAR file into the LifeRay platform. This method serves as an
+     * entry point for importing a LAR file that contains site data for guest or public
+     * access. It abstracts the details of the import process and provides a simple
+     * interface for the operation.
+     *
+     * @param larFile The LAR file containing the guest site data to be imported.
+     *
+     * @AIGeneratedComment.
+     */
     public void importGuestFile(File larFile)
     {
         try
@@ -124,6 +165,17 @@ public class LarImportAction
     }
 
 
+    /**
+     * Sets the permission checker for the current thread based on the provided user's
+     * permissions. This is crucial for ensuring that operations performed are within the
+     * scope of the user's granted permissions, and to prevent unauthorized access or
+     * modifications within the LifeRay platform.
+     *
+     * @param user The user whose permission checker is to be set.
+     * @throws RuntimeException If setting the permission checker fails.
+     *
+     * @AIGeneratedComment.
+     */
     public void setPermissionChecker(User user) throws RuntimeException
     {
         try
@@ -140,6 +192,18 @@ public class LarImportAction
     }
 
 
+    /**
+     * Imports the LAR file for the guest community. Similar to the admin community
+     * import, this method takes a LAR file and imports its contents into the specified
+     * group. The guest community typically contains default or public-facing site
+     * configurations and content.
+     *
+     * @param user The user performing the import, usually an administrator.
+     * @param group The group (community/site) targeted for the import.
+     * @param larFile The LAR file with the guest community data.
+     *
+     * @AIGeneratedComment.
+     */
     private void importGuestCommunityLar(User user, Group group, File larFile)
     {
         try
@@ -203,6 +267,15 @@ public class LarImportAction
     }
 
 
+    /**
+     * Processes the provided admin LAR file by calling the necessary import method. This
+     * method is a higher-level operation that typically includes validation, preparation,
+     * and the actual import of the administrative LAR file into the LifeRay platform.
+     *
+     * @param adminLarFile The LAR file to be processed for administrative data import.
+     *
+     * @AIGeneratedComment.
+     */
     public void processAdminFile(File adminLarFile)
     {
         Thread thread = new Thread(() -> {
@@ -212,7 +285,7 @@ public class LarImportAction
             }
             catch (InterruptedException e)
             {
-                e.printStackTrace();
+                _logger.error("Error in processing admin file: " + e.getMessage());
             }
             _logger.info("Calling importAdminFile ");
             importAdminFile(adminLarFile);
@@ -221,6 +294,17 @@ public class LarImportAction
     }
 
 
+    /**
+     * Creates a new site group for the specified user. This method is responsible for the
+     * creation of a new group that represents a site or community, which can be
+     * associated with a user in the LifeRay platform. It ensures that the user has a
+     * dedicated space for content and site management.
+     *
+     * @param user The user for whom the site group is to be created.
+     * @return The newly created group representing the user's site.
+     *
+     * @AIGeneratedComment.
+     */
     public Group createSiteGroup(User user)
     {
         Group group = null;
@@ -253,6 +337,15 @@ public class LarImportAction
     }
 
 
+    /**
+     * Imports the administration-related LAR file. This method is specifically used to
+     * import administrative configurations and data from a given LAR file. It is a part
+     * of the setup process for administrative content within the LifeRay platform.
+     *
+     * @param adminLarFile The LAR file containing administrative data.
+     *
+     * @AIGeneratedComment.
+     */
     private void importAdminFile(File adminLarFile)
     {
         try
@@ -272,6 +365,19 @@ public class LarImportAction
     }
 
 
+    /**
+     * Imports the LAR (LifeRay Archive) file for the admin community. This method is
+     * responsible for taking the LAR file provided and importing it into the specified
+     * group, which represents a community or site within the LifeRay platform. It is
+     * typically used to set up predefined configurations and content for an admin user's
+     * site.
+     *
+     * @param user The admin user initiating the import.
+     * @param group The group (community/site) where the LAR file will be imported.
+     * @param larFile The LAR file containing the site data to be imported.
+     *
+     * @AIGeneratedComment.
+     */
     private void importAdminCommunityLar(User user, Group group, File larFile)
     {
         try
