@@ -24,6 +24,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPDetailsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPLocalServiceUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -212,15 +213,11 @@ public class ManageServiceEOPRequestProcessor extends RequestProcessor
     {
         ctx.setValue("planChangeRequestIndex", configEOP.getPlanChangeRequestIndex());
         ctx.setValue(SwitchProductConfigEOP.class.getName(), configEOP);
-        ctx.overRideOldObjectValue("oldObject", isNew ? null : configEOP);
-        ctx.overRideOldObjectValue("newObject", isNew ? configEOP : null);
+        ctx.overRideOldObjectValue("oldObject", isNew ? StringPool.BLANK : configEOP);
+        ctx.overRideOldObjectValue("newObject", isNew ? configEOP : StringPool.BLANK);
         LOGGER.debug("Updated context with the SwitchProductConfigEOP Information");
     }
-    private void updateContext(DelegateContext ctx, long planChangeRequestIndex, boolean isNew) throws PortalException, SystemException
-    {
-        SwitchProductConfigEOP configEOP = SwitchProductConfigEOPLocalServiceUtil.getSwitchProductConfigEOP(planChangeRequestIndex);
-        updateContext(ctx, configEOP, isNew);
-    }
+
     private SwitchProductConfigEOPDetails createSwitchProductConfigEOPDetails(DelegateContext context, ServicesTransactions serviceTransaction,
             long planChangeRequestIndex) throws SystemException, AlepoCustomException
     {
@@ -241,11 +238,13 @@ public class ManageServiceEOPRequestProcessor extends RequestProcessor
             if (!detailsList.isEmpty())
             {
                 long planChangeRequestIndex = detailsList.get(0).getPlanChangeRequestIndex();
+                SwitchProductConfigEOP configEOP = SwitchProductConfigEOPLocalServiceUtil.getSwitchProductConfigEOP(planChangeRequestIndex);
+                ctx.setValue("oldObject",configEOP);
                 // Delete the details and associated config
                 deleteDetailsAndConfig(detailsList, planChangeRequestIndex);
                 LOGGER.info("Revoked specific service EOP for subscriberIndex: " + subscriberIndex + ", serviceTransactionIndex: "
                         + serviceTransactionIndex);
-                updateContext(ctx, planChangeRequestIndex, false);
+                updateContext(ctx, configEOP, false);
             }
         }
         catch (SystemException | PortalException e)
