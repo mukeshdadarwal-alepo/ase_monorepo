@@ -155,6 +155,7 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
                     throw new AlepoCustomException(ctx.getOperationCode(), BillingErrorKeys.KEY_INVALID_PAYMENTNO, String.valueOf(paymentNumber));
                 }
                 amount = -reversalPayment.getAmount();
+                ctx.setValue("amount", amount);
                 payment.setAmount(amount);
                 payment.setReversalPaymentNumber(paymentNumber);
                 allocateedInvoiceAmountMap = PostAmountHelper.getInstance().getReversalAmountList(reversalPayment, subscriber);
