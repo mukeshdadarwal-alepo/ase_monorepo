@@ -4089,3 +4089,6 @@ nav.quick-access-nav ~ div:not(.d-flex) .sticky-nav-wrapper {
     background-color: var(--alepo-dark950);
 }
 
+body.guest-site.signed-out .flex-fill {
+   margin-top: 0px;
+}
