@@ -32,12 +32,12 @@
     }
     
     function getUserIndex(formId, data){
-		data['appFilter']="table.switchproductconfigeop.UserIndex:" + userIndex;
+    	var uIndex=<%=userIndex%>;
+		data['appFilter']="table.switchproductconfigeop.UserIndex:" + uIndex;
 	}
 
 </script>
-<alepo-datatable:datatable 
-    tableIdentifier="oTableCancelServiceEOP" 
+<alepo-datatable:datatable tableIdentifier="oTableCancelServiceEOP" 
     datatableColumns="
         table.services.ServiceIndex,
         table.services.ServiceName,
@@ -49,18 +49,20 @@
         table.switchproductconfigeop.createDate,
         table.switchproductconfigeop.effectiveDate,
         table.switchproductconfigeopdetails.serviceTransactionIndex,
-        test@Action
-        "
+        test@Action"
     languageKeyPrefix=""
-    aaSorting='[[ 1, "dsc" ]]'
+    aaSorting="[[ 1, 'desc' ]]"
     queryId="EOPPENDINGCANCELSERVICES.QUERY"
     entityClass="<%=Services.class.getName()%>"
+    processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+   	sAjaxSource="<%=cleanResourceURL.toString() %>"
+	usePostMethod="true"
     hiddenColumnsIndex="0,2,4,5,9"
     addVisible="false"
     beforecallbackfunction="getUserIndex"
     deleteVisible="false">
     <fnrender columnIndex="7">
-		return toDateTimeFormat(row['createDate']));
+		return toDateTimeFormat(row['createDate']);
 	</fnrender>
 	<fnrender columnIndex="8"> 
 		return toDateTimeFormat(row['effectiveDate']);
