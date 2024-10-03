@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.administrator.portlet;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -38,23 +35,46 @@ import javax.portlet.PortletURL;
 import org.apache.commons.io.FileUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class GenericCRUDAction executes the generic action class to process the action
- * request and get the desired result.
+ * The GenericCRUDPortlet class extends the GenericPortlet to provide a customizable
+ * framework for creating portlets that require CRUD operations. This class serves as a
+ * base for developers to implement specific business logic for managing data entities in
+ * a portal environment.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class GenericCRUDPortlet extends GenericPortlet
 {
 
-    /** The crud util. */
+    /**
+     * The CRUDUtil object provides a set of utilities to perform Create, Read, Update,
+     * and Delete (CRUD) operations. This instance is marked as final to ensure it is not
+     * modified after instantiation, guaranteeing the consistency of utility operations
+     * throughout the lifecycle of the class.
+     *
+     * @AIGeneratedComment.
+     */
     private final CRUDUtil crudUtil = new CRUDUtil();
 
 
-    /*
-     * Processes the specific action request.
+    /**
+     * This method processes a specific type of action request that requires handling
+     * beyond the standard create, update, or delete operations. It may involve additional
+     * processing such as redirection to different URLs or interacting with external
+     * systems.
      * 
-     * @see com.alepo.action.GenericAction#processSpecific(javax.portlet.ActionRequest,
-     * javax.portlet.PortletURL, java.lang.Class)
+     * @param req The action request with the specific details to be processed.
+     * @param url The PortletURL to which the user may be redirected as part of the
+     *            process.
+     * @param entityClass The class of the entity related to the request.
+     * @return An instance of ActionResponseClass encapsulating the outcome of the
+     *         specific action.
+     * @throws Exception If an error occurs that is not covered by other specific custom
+     *             exceptions.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entityClass) throws Exception
@@ -89,12 +109,18 @@ public class GenericCRUDPortlet extends GenericPortlet
 
 
     /**
-     * Processes the dependent delete request.
+     * The method processDependentDelete handles the deletion of an entity that has other
+     * dependent entities. It ensures that the deletion does not violate any referential
+     * integrity constraints and that all dependencies are properly managed.
+     * 
+     * @param req The action request containing the information of the entity to be
+     *            deleted along with its dependencies.
+     * @param entity The class of the entity whose deletion is to be processed.
+     * @return An instance of ActionResponseClass with the result of the deletion process.
+     * @throws AlepoCustomException If the deletion is not possible due to existing
+     *             dependencies or an error occurs during the process.
      *
-     * @param req the req
-     * @param entity the entity
-     * @return the action response class
-     * @throws AlepoCustomException the alepo custom exception
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processDependentDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
@@ -169,18 +195,20 @@ public class GenericCRUDPortlet extends GenericPortlet
 
 
     /**
-     * Checks the delete flag.
+     * This private method checks if the delete flag is set for any of the dependent
+     * entities. It iterates over the provided method mappings and determines if deletion
+     * is permissible based on the business logic.
+     * 
+     * @param methods A map of method names to Method objects that represent the business
+     *            logic to check.
+     * @param actualImplObj The actual implementation object on which the methods will be
+     *            invoked.
+     * @param dependentEntities An array of dependent entity names to be checked.
+     * @return true if the delete flag is set for all dependent entities; false otherwise.
+     * @throws IllegalArgumentException If the arguments provided are not valid or an
+     *             error occurs during method invocation.
      *
-     * @param methods the methods
-     * @param actualImplObj the actual impl obj
-     * @param dependentEntities the dependent entities
-     * @return true, if successful
-     * @throws IllegalArgumentException the illegal argument exception
-     * @throws IllegalAccessException the illegal access exception
-     * @throws InvocationTargetException the invocation target exception
-     * @throws ClassNotFoundException the class not found exception
-     * @throws SecurityException the security exception
-     * @throws NoSuchMethodException the no such method exception
+     * @AIGeneratedComment.
      */
     private boolean checkDeleteFlag(Map<String, Method> methods, Object actualImplObj, String[] dependentEntities) throws IllegalArgumentException,
             IllegalAccessException, InvocationTargetException, ClassNotFoundException, SecurityException, NoSuchMethodException
@@ -215,10 +243,16 @@ public class GenericCRUDPortlet extends GenericPortlet
 
 
     /**
-     * Files the delete request.
+     * The method fileDelete manages the deletion of files from the server. It examines
+     * the request for file identifiers and ensures the secure and complete removal of the
+     * specified files.
      * 
-     * @param req the req
-     * @return the action response class
+     * @param req The action request that includes the details of the file(s) to be
+     *            deleted.
+     * @return An instance of ActionResponseClass indicating the success or failure of the
+     *         file deletion.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass fileDelete(ActionRequest req)
     {
@@ -242,10 +276,15 @@ public class GenericCRUDPortlet extends GenericPortlet
 
 
     /**
-     * Files the upload request.
+     * The method fileUpload handles the uploading of files to the server. It processes
+     * the incoming request, saves the file to the appropriate location, and returns a
+     * response with the upload details.
      * 
-     * @param req the req
-     * @return the action response class
+     * @param req The action request containing the file data and upload parameters.
+     * @return An instance of ActionResponseClass with information about the upload status
+     *         and file details.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass fileUpload(ActionRequest req)
     {
@@ -300,12 +339,18 @@ public class GenericCRUDPortlet extends GenericPortlet
 
 
     /**
-     * Processes the create request.
+     * This method facilitates the creation of a new entity in the system using the data
+     * provided in the action request. It performs all necessary validations and business
+     * logic checks before persisting the new entity.
+     * 
+     * @param req The action request containing the data for the new entity.
+     * @param entity The class of the entity to be created.
+     * @return An instance of ActionResponseClass containing the details of the creation
+     *         process.
+     * @throws AlepoCustomException If a validation fails or an unforeseen error occurs
+     *             during the creation.
      *
-     * @param req the req
-     * @param entity the entity
-     * @return the action response class
-     * @throws AlepoCustomException the alepo custom exception
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processCreate(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
@@ -339,12 +384,19 @@ public class GenericCRUDPortlet extends GenericPortlet
 
 
     /**
-     * Processes the delete request.
+     * The method processDelete removes an entity from the system based on the information
+     * provided in the request. It ensures that all related dependencies are checked and
+     * handled properly before performing the deletion.
+     * 
+     * @param req The action request containing the identifier of the entity to be
+     *            deleted.
+     * @param entity The class of the entity to be removed.
+     * @return An instance of ActionResponseClass reflecting the result of the deletion
+     *         process.
+     * @throws AlepoCustomException If dependencies exist that prevent deletion or an
+     *             error occurs during the process.
      *
-     * @param req the req
-     * @param entity the entity
-     * @return the action response class
-     * @throws AlepoCustomException the alepo custom exception
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
@@ -376,12 +428,19 @@ public class GenericCRUDPortlet extends GenericPortlet
 
 
     /**
-     * Processes the update request.
+     * This method processes an update request for a given entity. It applies the changes
+     * specified in the request to the entity. The method ensures that all business rules
+     * and validations are satisfied before persisting the changes.
+     * 
+     * @param req The action request containing the updated data and the target entity
+     *            information.
+     * @param entity The class of the entity to be updated.
+     * @return An instance of ActionResponseClass containing the outcome of the update
+     *         operation.
+     * @throws AlepoCustomException If any business rule validation fails or an error
+     *             occurs during the update process.
      *
-     * @param req the req
-     * @param entity the entity
-     * @return the action response class
-     * @throws AlepoCustomException the alepo custom exception
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processUpdate(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
@@ -422,11 +481,16 @@ public class GenericCRUDPortlet extends GenericPortlet
 
 
     /**
-     * Processes the unique check request.
+     * The method processUniqueCheck verifies that a given entity's data does not violate
+     * any uniqueness constraints. It is used to ensure that data integrity is maintained
+     * before performing create or update operations.
+     * 
+     * @param req The action request containing the data to be checked for uniqueness.
+     * @param entity The class of the entity to be checked.
+     * @throws AlepoCustomException If a uniqueness constraint is violated or an error
+     *             occurs during the check.
      *
-     * @param req the req
-     * @param entity the entity
-     * @throws AlepoCustomException the alepo custom exception
+     * @AIGeneratedComment.
      */
     public void processUniqueCheck(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
@@ -461,5 +525,100 @@ public class GenericCRUDPortlet extends GenericPortlet
         {
             throw new AlepoCustomException("ProcessUniqueCheck", AdminErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION, exception, exception.getMessage());
         }
-    }  
+    }
+
+
+    /**
+     * This method handles the deletion of multiple dependent entities in a single
+     * transaction. It ensures that all dependencies are resolved before proceeding with
+     * the deletion to maintain data integrity.
+     * 
+     * @param req The action request containing necessary information for processing.
+     * @param entity The class of the entity on which the operation is to be performed.
+     * @return An instance of ActionResponseClass containing the result of the operation.
+     * @throws AlepoCustomException If an error occurs during the process that prevents
+     *             successful completion.
+     *
+     * @AIGeneratedComment.
+     */
+    public ActionResponseClass processMultipleDependentDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
+    {
+        int deleteCount = 0;
+        int noofentities = 0;
+        String[] dependentEntities = req.getParameterValues("MULTIPLEDEPENDENTENTITIES");
+        String[] pKeys = UIHelper.getStringValues(req, StringPoolExt.DELETEITEM);
+        Map<String, String[]> parameterMap = new HashMap<String, String[]>();
+        try
+        {
+            Map<String, Method> methods = AjaxHelper.getGetterMethods(entity);
+            parameterMap.put("pKeys", pKeys);
+            for (int i = 0; i < pKeys.length; i++)
+            {
+                int count = 0;
+                Class<?> entityUtilClass = UIHelper.returnEntityUTIL(entity);
+                if (methods.containsKey(StringPoolExt.PRIMARYKEY))
+                {
+                    boolean delete = true;
+                    Method getMethod = entityUtilClass.getMethod(StringPoolExt.GET + entity.getSimpleName(),
+                            methods.get(StringPoolExt.PRIMARYKEY).getReturnType());
+                    Object actualImplObj = getMethod.invoke(null,
+                            AjaxHelper.getValueByType(methods.get(StringPoolExt.PRIMARYKEY).getReturnType(), pKeys[i]));
+                    if (dependentEntities != null && dependentEntities.length > 0)
+                    {
+                        for (String entityVal : dependentEntities)
+                        {
+                            if (delete == true)
+                            {
+                                String[] tempData = entityVal.split(",");
+                                noofentities = tempData.length;
+                                for (int j = 0; j < tempData.length; j++)
+                                {
+                                    String[] eachData = tempData[j].split(":");
+                                    String entityName = eachData[0];
+                                    String columnName = eachData[1];
+                                    Object columnValue = methods.get(columnName).invoke(actualImplObj);
+                                    Class<?> entityClass = Class.forName(entityName);
+                                    Class<?> entityDependentUtilClass = UIHelper.returnEntityUTIL(entityClass);
+                                    DynamicQuery query = DynamicQueryFactoryUtil.forClass(entityClass, entityDependentUtilClass.getClassLoader())
+                                            .add(PropertyFactoryUtil.forName(columnName).eq(columnValue))
+                                            .setProjection(ProjectionFactoryUtil.max(columnName));
+                                    Method queryMethod = entityDependentUtilClass.getMethod("dynamicQuery", DynamicQuery.class);
+                                    Object list = queryMethod.invoke(null, query);
+                                    List listObj = (List) list;
+                                    logger.debug("Value = " + GetterUtil.getInteger(String.valueOf(listObj.get(0))));
+                                    if (listObj.size() > 0 && (listObj.get(0) != null))
+                                    {
+                                        delete = false;
+                                    }
+                                    else
+                                    {
+                                        count++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (count == noofentities)
+                    {
+                        Method delMethod = entityUtilClass.getMethod(StringPoolExt.DELETE + entity.getSimpleName(),
+                                methods.get(StringPoolExt.PRIMARYKEY).getReturnType());
+                        logger.debug("Deleting " + pKeys[i]);
+                        delMethod.invoke(null, AjaxHelper.getValueByType(methods.get(StringPoolExt.PRIMARYKEY).getReturnType(), pKeys[i]));
+                        deleteCount++;
+                    }
+                }
+            }
+            // chenge response here...
+            if (deleteCount != pKeys.length)
+            {
+                return new ActionResponseClass(1,
+                        deleteCount + " Record(s) deleted successfully, " + (pKeys.length - deleteCount) + " Dependent record(s) can't be deleted");
+            }
+        }
+        catch (Exception e)
+        {
+            throw new AlepoCustomException("DEPENDANT_DELETE_" + entity.getSimpleName(), AdminErrorCodes.KEY_FAILED, e, e.getMessage());
+        }
+        return new ActionResponseClass(0, deleteCount + " Record(s) deleted successfully");
+    }
 }

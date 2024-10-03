@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.administrator.service.impl;
 
 import com.alepo.se.administrator.cache.ClusteredCacheManager;
@@ -39,40 +28,46 @@ import org.osgi.service.component.annotations.Reference;
 
 
 /**
- * The implementation of the pipeline operations local service.
+ * The PipelineOperationsLocalServiceImpl class provides a concrete implementation for the
+ * operations related to managing pipeline operations within the system. This class
+ * includes methods to save, update, delete, and retrieve pipeline operation records. It
+ * serves as a local service layer that interacts with the underlying data storage
+ * mechanism.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.product.ase.service.PipelineOperationsLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see PipelineOperationsLocalServiceBaseImpl
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.administrator.model.PipelineOperations", service = AopService.class)
 public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.administrator.service.PipelineOperationsLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.administrator.service.PipelineOperationsLocalServiceUtil</code>.
+     */
 
-    /** The logger. */
     protected static final Log logger = LogFactoryUtil.getLog(PipelineOperationsLocalServiceImpl.class);
     @Reference
     ClusteredCacheManager clusteredCacheManager;
 
 
     /**
-     * Saves the pipeline operation.
-     * 
-     * @param pipelineOperations the pipeline operations
-     * @param addMode the add mode
-     * @param processorData the processor data
-     * @return the pipeline operations
-     * @throws SystemException the system exception
+     * Overloaded method to save or update a PipelineOperations object without the need to
+     * specify export mode, as it defaults to a non-export operation. This method will
+     * either create a new entry or update an existing entry for a pipeline operation
+     * based on the addMode flag.
+     *
+     * @param pipelineOperations The PipelineOperations object to save or update.
+     * @param addMode True to add a new operation, false to update an existing one.
+     * @param processorData Additional data for the operation in JSON format.
+     * @return The saved or updated PipelineOperations object.
+     * @throws SystemException If there is an error during the save or update process.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineOperations savePipelineOperations(PipelineOperations pipelineOperations, boolean addMode, JSONObject processorData)
             throws SystemException
@@ -82,14 +77,21 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
 
 
     /**
-     * Saves the pipeline operation.
-     * 
-     * @param pipelineOperations the pipeline operations
-     * @param addMode the add mode
-     * @param processorData the processor data
-     * @param exportMode the export mode
-     * @return the pipeline operations
-     * @throws SystemException the system exception
+     * Saves or updates a PipelineOperations object in the system. The behavior of the
+     * method changes based on the addMode flag, which determines whether to add a new
+     * operation or update an existing one. The processorData JSONObject contains
+     * additional data required for the operation, and the exportMode flag indicates if
+     * this is part of an export process.
+     *
+     * @param pipelineOperations The PipelineOperations object to save or update.
+     * @param addMode True to add a new operation, false to update an existing one.
+     * @param processorData Additional data for the operation in JSON format.
+     * @param exportMode True if the operation is being saved as part of an export
+     *            process.
+     * @return The saved or updated PipelineOperations object.
+     * @throws SystemException If there is an error during the save or update process.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineOperations savePipelineOperations(PipelineOperations pipelineOperations, boolean addMode, JSONObject processorData,
             boolean exportMode) throws SystemException
@@ -111,11 +113,16 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
 
 
     /**
-     * Deletes the pipeline operation.
-     * 
-     * @param operationIndex the operation index
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * Deletes a pipeline operation based on its index. Throws exceptions if the operation
+     * cannot be found or if there are issues during the deletion process.
+     *
+     * @param operationIndex The index of the pipeline operation to delete.
+     * @return The PipelineOperations object that was deleted.
+     * @throws PortalException If the specified operation index does not correspond to a
+     *             valid operation.
+     * @throws SystemException If there is an error during the deletion process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public PipelineOperations deletePipelineOperations(long operationIndex) throws PortalException, SystemException
@@ -128,10 +135,15 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
 
 
     /**
-     * Deletes the pipeline operation.
-     * 
-     * @param pipelineOperations the pipeline operations
-     * @throws SystemException the system exception
+     * Deletes the provided PipelineOperations object from the system. If the operation
+     * cannot be deleted due to system constraints or dependencies, a SystemException is
+     * thrown.
+     *
+     * @param pipelineOperations The PipelineOperations object to be deleted.
+     * @return The deleted PipelineOperations object.
+     * @throws SystemException If there is an error during the deletion process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public PipelineOperations deletePipelineOperations(PipelineOperations pipelineOperations) throws SystemException
@@ -163,10 +175,13 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
 
 
     /**
-     * Cleans the pipeline operation data.
-     * 
-     * @param operationIndex the operation index
-     * @throws SystemException the system exception
+     * Clears all data related to a specific pipeline operation. This is typically used to
+     * remove obsolete or redundant information from the system.
+     *
+     * @param operationIndex The index of the operation for which data should be cleared.
+     * @throws SystemException If there is an error during the cleaning process.
+     *
+     * @AIGeneratedComment.
      */
     public void cleanPipelineOperationsData(long operationIndex) throws SystemException
     {
@@ -197,12 +212,17 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
 
 
     /**
-     * Saves the processor data.
-     * 
-     * @param processorArrays the processor arrays
-     * @param operationIndex the operation index
-     * @param parentProcessorIndex the parent processor index
-     * @throws SystemException the system exception
+     * Persists processor data from a JSONArray into the system. This method is used
+     * internally to save the details of processors associated with a particular pipeline
+     * operation.
+     *
+     * @param processorArrays The JSONArray containing processor data to be saved.
+     * @param operationIndex The index of the operation to which the processor data
+     *            belongs.
+     * @param parentProcessorIndex The index of the parent processor, if any.
+     * @throws SystemException If there is an error while saving the processor data.
+     *
+     * @AIGeneratedComment.
      */
     private void saveProcessorData(JSONArray processorArrays, long operationIndex, long parentProcessorIndex) throws SystemException
     {
@@ -251,11 +271,16 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
 
 
     /**
-     * Returns the pipeline operation.
-     * 
-     * @param operationName the operation name
-     * @return the pipeline operation
-     * @throws SystemException the system exception
+     * Retrieves a PipelineOperations object based on the operation name provided. If the
+     * operation name does not correspond to an existing PipelineOperations, a
+     * SystemException is thrown.
+     *
+     * @param operationName The name of the operation to retrieve.
+     * @return The PipelineOperations object associated with the given operation name.
+     * @throws SystemException If no operation is found with the given name or if there is
+     *             an issue accessing the data.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineOperations getPipelineOperation(String operationName) throws SystemException
     {

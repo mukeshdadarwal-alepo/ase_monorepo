@@ -2,29 +2,21 @@ package com.alepo.se.administrator.service.persistence.impl;
 
 import com.alepo.se.administrator.service.persistence.CustomQueryFinder;
 import com.alepo.se.administrator.specs.QueryContext;
-import com.liferay.portal.dao.orm.hibernate.SessionFactoryImpl;
-import com.liferay.portal.dao.orm.hibernate.VerifySessionFactoryWrapper;
-import com.liferay.portal.kernel.dao.jdbc.DataSourceFactoryUtil;
+import com.alepo.se.administrator.utils.CustomQueryHelper;
 import com.liferay.portal.kernel.dao.orm.ORMException;
 import com.liferay.portal.kernel.dao.orm.QueryPos;
 import com.liferay.portal.kernel.dao.orm.SQLQuery;
 import com.liferay.portal.kernel.dao.orm.Session;
-import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.PropsUtil;
-import com.liferay.portal.spring.hibernate.PortletHibernateConfiguration;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import javax.sql.DataSource;
-
 import org.apache.commons.lang.StringUtils;
-import org.hibernate.engine.SessionFactoryImplementor;
 import org.osgi.service.component.annotations.Component;
 
 
@@ -52,49 +44,12 @@ public class CustomQueryFinderImpl extends CustomQueryFinderBaseImpl implements 
             int startCount, int maxCount) throws SystemException
     {
         Session session = null;
-        StringBuilder queryString = new StringBuilder(customQuery);
         List<Object> queryList = new ArrayList<Object>();
+        StringBuilder queryString = new StringBuilder(customQuery);
         try
         {
             session = openSession();
-            if (filterClause != null && !filterClause.isEmpty())
-            {
-                for (Iterator iterator = filterClause.keySet().iterator(); iterator.hasNext();)
-                {
-                    String columnName = (String) iterator.next();
-                    Object columnValue = filterClause.get(columnName);
-                    queryString.append(" AND " + columnName + "=" + "'" + String.valueOf(columnValue) + "'");
-                }
-            }
-            SQLQuery query = session.createSQLQuery(queryString.toString());
-            if (entityMap != null && !entityMap.isEmpty())
-            {
-                Iterator<Map.Entry<String, Class<?>>> itr = entityMap.entrySet().iterator();
-                while (itr.hasNext())
-                {
-                    Map.Entry<String, Class<?>> entity = itr.next();
-                    query.addEntity(entity.getKey(), entity.getValue());
-                }
-            }
-            QueryPos qPos = QueryPos.getInstance(query);
-            if (filters != null)
-            {
-                for (int i = 0; i < filters.length; i++)
-                {
-                    qPos.add(filters[i]);
-                }
-            }
-            query.setFirstResult(startCount);
-            query.setMaxResults(maxCount);
-            long startTime = System.currentTimeMillis();
-            queryList = query.list();
-            if (logger.isDebugEnabled())
-            {
-                StringBuffer buff = new StringBuffer("Executing Query [\n\t" + queryString.toString() + "\n]");
-                buff.append(" - Total Time to execute Query [" + (System.currentTimeMillis() - startTime) + " (mills)], Total Records Fetched ["
-                        + queryList.size() + "]");
-                logger.trace(buff.toString());
-            }
+            queryList = CustomQueryHelper.getInstance().queryResultSet(queryString, filters, entityMap, filterClause, startCount, maxCount, session);
         }
         catch (Exception e)
         {
@@ -131,7 +86,7 @@ public class CustomQueryFinderImpl extends CustomQueryFinderBaseImpl implements 
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            logger.error("Error occured " + e.getMessage());
         }
         return openSession;
     }

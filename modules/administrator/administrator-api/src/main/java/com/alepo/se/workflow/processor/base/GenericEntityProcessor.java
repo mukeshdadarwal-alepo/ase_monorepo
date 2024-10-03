@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.processor.base;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -13,19 +10,33 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class GenericEntityProcessor instantiate a new generic entity processor and
- * performs add, update and delete operation.
+ * The GenericEntityProcessor class, responsible for processing entity-related requests.
+ *
+ * This class serves as a base processor for handling generic entity operations. It
+ * extends the GenericEntityRequest class to utilize shared request handling mechanisms
+ * and provides specialized business logic for entity processing. The class is designed to
+ * be extended by more specific entity processors.
+ *
+ * @AIGeneratedComment.
  * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class GenericEntityProcessor extends GenericEntityRequest
 {
 
     /**
-     * Instantiates a new generic entity processor.
+     * Constructs a new GenericEntityProcessor with the specified configuration parameter.
+     * This constructor initializes the processor with necessary configurations that are
+     * required to process the entities. It may throw an exception if the configuration
+     * parameter is invalid or if there is an issue with the processor initialization.
      *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * @param configurationParam The configuration parameter required for processor
+     *            initialization.
+     * @throws AlepoCustomException If there is an error during the processor
+     *             initialization.
+     *
+     * @AIGeneratedComment.
      */
     public GenericEntityProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -34,10 +45,14 @@ public class GenericEntityProcessor extends GenericEntityRequest
 
 
     /**
-     * Returns the operation command.
-     * 
-     * @param ctx the ctx
-     * @return the operation command
+     * Retrieves the operation command string from the DelegateContext. This method is
+     * used to extract the specific command that needs to be executed as part of the
+     * request processing. The command is determined based on the context of the request.
+     *
+     * @param ctx The DelegateContext from which to extract the operation command.
+     * @return A string representing the operation command to be executed.
+     *
+     * @AIGeneratedComment.
      */
     protected String getOperationCommand(DelegateContext ctx)
     {
@@ -50,12 +65,18 @@ public class GenericEntityProcessor extends GenericEntityRequest
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
-     * alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes a delegate request based on the provided DelegateContext. This method
+     * handles the request workflow, including validation, execution of business logic,
+     * and preparation of the response. It serves as an entry point for the request
+     * processing.
+     *
+     * @param ctx The DelegateContext containing all necessary information for request
+     *            processing.
+     * @return A DelegateResponse object encapsulating the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

@@ -6,7 +6,6 @@ package com.alepo.se.administrator.custom.exception;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class NoRecordFoundException instantiates a new no record found exception.
  */

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.administrator.processor.list;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -13,36 +10,44 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.TreeMap;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class SqlTableConfigProcessor processes the Sql table configuration parameter and
- * fetches the response.
+ * The SqlTableConfigProcessor class extends the functionality of SqlTableProcessor to
+ * handle specific configuration-related processing.
+ *
+ * This class provides methods to manage and process configuration data for SQL tables. It
+ * includes functionality to set instance values, retrieve request maps, add orders, and
+ * manage response mappings, all with respect to the SQL table configurations.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public final class SqlTableConfigProcessor extends SqlTableProcessor
 {
 
-    /** The request str. */
     private String requestStr;
-    /** The max result set_. */
     private String maxResultSet_;
-    /** The response str. */
     private String responseStr;
-    /** The order_. */
     private String order_;
 
 
     /**
-     * Instantiates a new Sql table config processor.
+     * Constructs a new SqlTableConfigProcessor instance using the provided property name
+     * to initialize configuration. The constructor may throw an AlepoCustomException if
+     * there is an issue with the provided property name or during the initialization
+     * process.
      *
-     * @param propertyName the property name
-     * @throws AlepoCustomException the alepo custom exception
+     * @param propertyName The name of the property to initialize the processor with.
+     * @throws AlepoCustomException If the initialization fails due to an invalid property
+     *             name or other issues.
+     *
+     * @AIGeneratedComment.
      */
     public SqlTableConfigProcessor(String propertyName) throws AlepoCustomException
     {
@@ -52,10 +57,17 @@ public final class SqlTableConfigProcessor extends SqlTableProcessor
 
 
     /**
-     * Sets the processor's instance value.
+     * Sets the processor instance values based on the provided property name. The method
+     * updates internal configuration based on the property value retrieved from a
+     * configuration source. It may throw an AlepoCustomException if the property name is
+     * invalid or if there is an error setting the instance values.
      *
-     * @param propertyName the new processor instance values
-     * @throws AlepoCustomException the alepo custom exception
+     * @param propertyName The name of the property to retrieve the configuration value
+     *            for.
+     * @throws AlepoCustomException If the property name is invalid or an error occurs
+     *             during the setting of instance values.
+     *
+     * @AIGeneratedComment.
      */
     private void setProcessorInstanceValues(String propertyName) throws AlepoCustomException
     {
@@ -78,15 +90,21 @@ public final class SqlTableConfigProcessor extends SqlTableProcessor
     }
 
 
-    /*
-     * Returns the request map.
-     * 
-     * @see com.alepo.delegate.processor.list.SqlTableProcessor#getRequestMap()
+    /**
+     * Fetches and returns the current request map that contains mappings between request
+     * identifiers and their corresponding TableData objects. The method may throw an
+     * AlepoCustomException if an error occurs during the retrieval process.
+     *
+     * @return A map where keys are request identifiers and values are TableData objects
+     *         representing the request data.
+     * @throws AlepoCustomException If there is an issue retrieving the request map.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public Map<String, TableData> getRequestMap() throws AlepoCustomException
     {
-        Map<String, TableData> map = new TreeMap<String, TableData>(String.CASE_INSENSITIVE_ORDER);
+        Map<String, TableData> map = new HashMap<String, TableData>();
         if (!_withoutWhereAllowed)
         {
             if (StringUtils.isEmpty(requestStr))
@@ -112,11 +130,18 @@ public final class SqlTableConfigProcessor extends SqlTableProcessor
     }
 
 
-    /*
-     * Adds the order.
-     * 
-     * @see com.alepo.delegate.processor.list.SqlTableProcessor#addOrder(java.lang.
-     * String, java.lang.String)
+    /**
+     * Adds a new order into the system based on the provided query and order parameters.
+     * The method processes the query and integrates the forcedOrder into the system's
+     * order management. It returns a confirmation string that includes the result of the
+     * operation.
+     *
+     * @param query The query string that defines the order to be added.
+     * @param forcedOrder A string indicating any specific order constraints or
+     *            requirements.
+     * @return A confirmation string indicating the success or failure of the operation.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String addOrder(String query, String forcedOrder)
@@ -135,10 +160,16 @@ public final class SqlTableConfigProcessor extends SqlTableProcessor
     }
 
 
-    /*
-     * Returns the response map.
-     * 
-     * @see com.alepo.delegate.processor.list.SqlTableProcessor#getResponsetMap()
+    /**
+     * Constructs and returns a map of response strings based on the current state of the
+     * processor. The method may throw an AlepoCustomException if an error occurs while
+     * constructing the map.
+     *
+     * @return A map where keys are response identifiers and values are the corresponding
+     *         response strings.
+     * @throws AlepoCustomException If there is an issue generating the response map.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public Map<String, String> getResponsetMap() throws AlepoCustomException
@@ -170,11 +201,17 @@ public final class SqlTableConfigProcessor extends SqlTableProcessor
     }
 
 
-    /*
-     * Returns the maximum fetch size.
-     * 
-     * @see com.alepo.delegate.processor.list.SqlTableProcessor#getMaxFetchSize(java.util
-     * .Map)
+    /**
+     * Retrieves the maximum number of records that can be fetched from the database, as
+     * specified in the inputMap. The method looks for a specific key within the inputMap
+     * that defines the fetch size limit. If the key is not present, a default value is
+     * used.
+     *
+     * @param inputMap A map containing configuration parameters, including the max fetch
+     *            size key.
+     * @return The maximum fetch size as an integer value.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public int getMaxFetchSize(Map<String, String> inputMap)

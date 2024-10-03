@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.helper;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -24,20 +21,36 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class CRUDUtil.
+ * The CRUDUtil class provides utility functions for Create, Read, Update, and Delete
+ * (CRUD) operations.
+ *
+ * It encapsulates common logic and utility methods that are used across various points in
+ * the application to perform standard database operations. The class aims to reduce code
+ * redundancy and promote reusability of CRUD operation logic.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class CRUDUtil
 {
 
-    /** The logger. */
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
 
 
     /**
-     * Processes the unique check.
+     * The method processUniqueCheck ensures that the operation specified in the
+     * CRUDOperationVO object is unique across the system. It throws an exception if the
+     * uniqueness constraint is violated. This method is critical in maintaining data
+     * integrity and avoiding duplicate records.
      *
-     * @param operationVO the operation vo
-     * @throws Exception the exception
+     * @param operationVO The CRUD operation value object containing the details of the
+     *            operation to be checked.
+     * @return void
+     * @throws Exception if the uniqueness check fails or any other issue occurs during
+     *             processing. 
+ *
+ * @AIGeneratedComment.
      */
     public void processUniqueCheck(CRUDOperationVO operationVO) throws Exception
     {
@@ -117,13 +130,13 @@ public class CRUDUtil
                         String primaryKey = methods.get(StringPoolExt.PRIMARYKEY).invoke(entityImplObj).toString();
                         if (!objVal.equals(primaryKey))
                         {
-                        	throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                            throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
                                     GetterUtil.getString(columnValue, StringPoolExt.NULL));
                         }
                     }
                     else if (listObj.size() > 1)
                     {
-                    	throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                        throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
                                 GetterUtil.getString(columnValue, StringPoolExt.NULL));
                     }
                 }
@@ -131,7 +144,7 @@ public class CRUDUtil
                 {
                     if (!listObj.isEmpty())
                     {
-                    	throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                        throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
                                 GetterUtil.getString(columnValue, StringPoolExt.NULL));
                     }
                 }

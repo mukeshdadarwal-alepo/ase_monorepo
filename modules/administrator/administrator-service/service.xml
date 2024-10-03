@@ -32,6 +32,8 @@
 		<column name="comments" type="String" db-name="comments" />
 		<column name="actionLogData" type="String"
 			db-name="actionLogData" />
+		<column name="reason" type="String" db-name="Reason" />
+		<column name="sourceIp" type="String" db-name="SourceIp" />
 	</entity>
 	<!-- OperationsEvent -->
 	<entity name="OperationsEvent" table="operationsevent"
@@ -215,6 +217,7 @@
 		<column name="enabled" type="boolean" db-name="enabled" />
 		<column name="readonly" type="boolean" db-name="readonly" />
 		<column name="fieldLength" type="int" db-name="fieldLength" />
+		<column name="orderNumber" type="int" db-name="OrderNumber" />
 		<finder name="EntityName" return-type="Collection">
 			<finder-column name="entityName" />
 		</finder>

@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.administrator.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -44,37 +33,43 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the transaction handler local service.
+ * The TransactionHandlerLocalServiceImpl class extends the base implementation for the
+ * transaction handler local service.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.product.ase.service.TransactionHandlerLocalService</code> interface.
+ * This class is responsible for providing a concrete implementation of the local
+ * transaction handling services. It typically interacts with the data access layer to
+ * manage transactions, ensuring consistency and integrity of the data throughout the
+ * transaction lifecycle.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see TransactionHandlerLocalServiceBaseImpl
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.administrator.model.TransactionHandler", service = AopService.class)
 public class TransactionHandlerLocalServiceImpl extends TransactionHandlerLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.administrator.service.TransactionHandlerLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.administrator.service.TransactionHandlerLocalServiceUtil</code>.
+     */
 
-    /** The _logger. */
     private static final Log _logger = LogFactoryUtil.getLog(TransactionHandlerLocalServiceImpl.class);
 
 
     /**
-     * Processes the request.
-     * 
-     * @param handlerObject the handler object
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws TransactionCommitExeception the transaction commit exeception
-     * @throws ErrorCodeProcessorException the error code processor exception
+     * Processes the given transaction commit handler object. This method is responsible
+     * for executing the business logic associated with the transaction commit. It may
+     * involve committing a transaction, performing cleanup, or triggering further actions
+     * based on the transaction's outcome.
+     *
+     * @param handlerObject The transaction commit handler value object containing the
+     *            necessary data to process the transaction.
+     *
+     * @AIGeneratedComment.
      */
     public void process(TransactionCommitHandlerVO handlerObject)
             throws AlepoRollBackException, TransactionCommitExeception, ErrorCodeProcessorException
@@ -267,6 +262,15 @@ public class TransactionHandlerLocalServiceImpl extends TransactionHandlerLocalS
     }
 
 
+    /**
+     * Retrieves the current session associated with the transaction handler. This session
+     * is used to interact with the persistent store (e.g., database). If no session is
+     * available, a new one is created.
+     *
+     * @return The current session object.
+     *
+     * @AIGeneratedComment.
+     */
     public Session getSession()
     {
         return transactionHandlerPersistence.openSession();

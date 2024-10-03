@@ -1,35 +1,26 @@
 package com.alepo.se.administrator.datatable.list;
 
 /**
- * The Enum SortOrder.
+ * The SortOrder enum defines the possible orderings (e.g., ascending, descending) that
+ * can be applied to a collection of items when sorting. It provides a standardized way to
+ * specify the sort direction in sorting algorithms and database queries.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public enum SortOrder {
-    /** The asc. */
-    ASC("asc"),
-    /** The desc. */
-    DESC("desc");
+    ASC("asc"), DESC("desc");
 
-    /** The value. */
     private final String value;
 
 
-    /**
-     * Instantiates a new sort order.
-     * 
-     * @param v the v
-     */
     SortOrder(String v)
     {
         value = v;
     }
 
 
-    /**
-     * From value.
-     * 
-     * @param v the v
-     * @return the sort order
-     */
     public static SortOrder fromValue(String v)
     {
         for (SortOrder c : SortOrder.values())
@@ -43,11 +34,6 @@ public enum SortOrder {
     }
 
 
-    /**
-     * Value.
-     * 
-     * @return the string
-     */
     public String value()
     {
         return value;

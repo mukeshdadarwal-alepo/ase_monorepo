@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.administrator.utils;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -14,15 +11,26 @@ import java.util.GregorianCalendar;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class DateUtil acts as a suite of utility surrounding the use of date object.
+ * Provides utility methods for date calculations and manipulations. This class contains
+ * static methods that perform various operations on dates such as calculating the number
+ * of days between dates, determining expiration dates, and adjusting validity dates.
+ * These methods are commonly used throughout the application wherever date-related
+ * operations are required.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class DateUtil
 {
 
     /**
-     * Instantiates a new date util.
+     * Private constructor to prevent instantiation of the utility class. Since DateUtil
+     * is a utility class containing static methods, it should not be instantiated. This
+     * constructor is private to enforce the utility class pattern.
+     *
+     * @AIGeneratedComment.
      */
     private DateUtil()
     {
@@ -30,16 +38,19 @@ public final class DateUtil
 
 
     /**
-     * This function return date if calculated validity date which is after the cutrrent date. If not then it will throw an exception
-     * CAN_NOT_ADJUST_DAYS.
-     * 
-     * 
-     * @param currentValidityDate the current validity date
-     * @param transactionType the transaction type will be Credit/Debit
-     * @param durationOption the duration option
-     * @param duration the duration
-     * @return the date
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Determines the new validity date for a transaction based on the current validity
+     * date, transaction type, and duration. This method is used to extend or modify the
+     * validity period of a transaction, subscription, or similar entity.
+     *
+     * @param currentValidityDate The current validity date that needs to be adjusted.
+     * @param transactionType The type of transaction that influences how the validity
+     *            date should be adjusted.
+     * @param durationOption The unit of time (e.g., days, months, years) for the
+     *            duration.
+     * @param duration The amount of time to adjust the validity date by.
+     * @return The adjusted validity date based on the given parameters.
+     *
+     * @AIGeneratedComment.
      */
     public static Date calculateValidityDate(Date currentValidityDate, String transactionType, String durationOption, String duration)
             throws AlepoRollBackException
@@ -58,23 +69,24 @@ public final class DateUtil
 
 
     /**
-     * Return the calculated date which is based on the validity date, duration option and transaction type.
-     * 
-     * <pre>
-     *      Transaction Type : Will be Credit/Debit
-     *      
-     *      Duration Option : SECOND, MINUTES, DAYS, MONTHS
-     * </pre>
-     * 
-     * @param currentValidityDate the current validity date
-     * @param transactionType the transaction type
-     * @param durationOption the duration option
-     * @param duration the duration
-     * @return the date
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Calculates a new date based on the specified transaction type, duration option, and
+     * duration. This method is typically used for adjusting dates in financial or
+     * subscription-based transactions. It throws an exception if the calculation cannot
+     * be performed due to invalid parameters or other issues.
+     *
+     * @param date The initial date to use for calculation.
+     * @param transactionType The type of transaction which dictates how the date should
+     *            be adjusted.
+     * @param durationOption The unit of time (e.g., days, months, years) to be used for
+     *            the duration.
+     * @param duration The amount of time to adjust the date by.
+     * @return The newly calculated date after applying the transaction type and duration.
+     * @throws AlepoRollBackException If the date calculation fails due to invalid input
+     *             or other internal issues.
+     *
+     * @AIGeneratedComment.
      */
-    public static Date calculateDate(Date date, String transactionType, String durationOption, String duration)
-            throws AlepoRollBackException
+    public static Date calculateDate(Date date, String transactionType, String durationOption, String duration) throws AlepoRollBackException
     {
         int durationDays = 0, durationMonths = 0, durationMinutes = 0, durationSecond = 0;
         if (StringUtils.isNotBlank(duration))
@@ -122,11 +134,15 @@ public final class DateUtil
 
 
     /**
-     * Calculates and returns the difference in days based on service start date and end date.
-     * 
-     * @param serviceStartDate
-     * @param serviceEndDate
-     * @return
+     * Computes the number of days between two dates. This method is useful for
+     * calculating the duration of a service or a subscription. It takes into account the
+     * possibility of leap years when computing the days.
+     *
+     * @param serviceStartDate The start date of the service or subscription.
+     * @param serviceEndDate The end date of the service or subscription.
+     * @return The total number of days between the start and end dates.
+     *
+     * @AIGeneratedComment.
      */
     public static int daysBetween(Date serviceStartDate, Date serviceEndDate)
     {
@@ -161,10 +177,16 @@ public final class DateUtil
 
 
     /**
-     * Calculate reward point expire date
-     * 
-     * @param contextDate
-     * @return
+     * Calculates the expiration date for reward points based on a given context date. The
+     * business logic for the calculation of the expiration date is encapsulated within
+     * this method. The method uses the context date as a reference point to determine the
+     * expiration date for the reward points.
+     *
+     * @param contextDate The reference date from which the reward points expiration date
+     *            is calculated.
+     * @return The calculated expiration date for the reward points.
+     *
+     * @AIGeneratedComment.
      */
     public static Date calculateRewordPointExpireDate(Date contextDate)
     {

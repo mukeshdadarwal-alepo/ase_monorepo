@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -63,22 +60,40 @@ import org.hibernate.exception.ConstraintViolationException;
 
 
 /**
- * The class PipelineWorkflowUtil contains the utility methods to perform and manage the
- * pipeline work flow operation.
+ * The PipelineWorkflowUtil class, a utility class to manage workflow operations in a
+ * pipeline processing system.
+ *
+ * This class provides methods to manage and track the status of various workflow steps
+ * within a pipeline. It ensures that the state of the workflow is maintained consistently
+ * across different stages of the pipeline. It might offer functionalities like counters
+ * management, state tracking, and singleton access to the utility instance.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class PipelineWorkflowUtil
 {
 
-    /** The logger. */
     protected Log logger = LogFactoryUtil.getLog(PipelineWorkflowUtil.class);
-    /** The instance. */
+    /**
+     * The singleton instance of the PipelineWorkflowUtil class. This static field holds
+     * the single instance of the PipelineWorkflowUtil that is accessed by the
+     * getInstance() method. The instance is created when the class is loaded into memory.
+     *
+     * @AIGeneratedComment.
+     */
     private static PipelineWorkflowUtil instance = new PipelineWorkflowUtil();
 
 
     /**
-     * Resets the counter val.
-     * 
-     * @param cls the cls
+     * Resets the internal counter for the specified class type in the workflow utility.
+     * This method is typically used to reset the state of the utility when the workflow
+     * begins anew or when counters need to be reinitialized to their default state.
+     *
+     * @param cls The class type for which the counter should be reset.
+     *
+     * @AIGeneratedComment.
      */
     public void resetCounterVal(Class<?> cls)
     {
@@ -124,9 +139,14 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Returns the single instance of pipeline workflow util.
-     * 
-     * @return single instance of PipelineWorkflowUtil
+     * Provides a global point of access to the singleton instance of the
+     * PipelineWorkflowUtil class. This method ensures that only one instance of the
+     * PipelineWorkflowUtil is created and provides a global point of access to that
+     * instance.
+     *
+     * @return The single, static instance of the PipelineWorkflowUtil class.
+     *
+     * @AIGeneratedComment.
      */
     public static PipelineWorkflowUtil getInstance()
     {
@@ -135,11 +155,15 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Returns the operation.
-     * 
-     * @param operationIndex the operation index
-     * @return the operation
-     * @throws Exception the exception
+     * Retrieves the PipelineOperationVO object for a given operation index. Similar to
+     * the method that retrieves operations by name, this method allows retrieval by
+     * operation index, which can be more efficient in scenarios where the index is
+     * already known.
+     *
+     * @param operationIndex The index of the operation to retrieve.
+     * @return The PipelineOperationVO object representing the operation.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineOperationVO getOperation(long operationIndex)
     {
@@ -160,20 +184,20 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Returns the operation.
-     * 
-     * @param operationName the operation name
-     * @return the operation
-     * @throws Exception the exception
+     * Retrieves the PipelineOperationVO object for a given operation name. This method is
+     * used to obtain the operation value object which contains all the details about a
+     * specific operation, including its configuration and current state.
+     *
+     * @param operationName The name of the operation to retrieve.
+     * @return The PipelineOperationVO object representing the operation.
+     * @throws Exception If the operation cannot be found or an error occurs during
+     *             retrieval.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineOperationVO getOperation(String operationName) throws Exception
     {
         PipelineOperations operation = PipelineOperationsLocalServiceUtil.getPipelineOperation(operationName);
-        /*
-         * (PipelineOperations)
-         * DynamicQueryHelper.getObjectByColumnFilter("operationName", operationName,
-         * PipelineOperations.class);
-         */
         // get all processors
         if (operation != null)
         {
@@ -186,11 +210,17 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Returns the delegates.
-     * 
-     * @param operationIndex the operation index
-     * @return the delegates
-     * @throws Exception the exception
+     * Retrieves the PipelineOperationExecutor responsible for executing delegates of a
+     * specific operation. This method provides access to the executor that can run the
+     * set of delegates associated with an operation identified by the operationIndex.
+     *
+     * @param operationIndex The index of the operation whose delegates are to be
+     *            retrieved.
+     * @return The PipelineOperationExecutor that manages the delegates for the specified
+     *         operation.
+     * @throws Exception If any error occurs while retrieving the executor.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineOperationExecutor getDelegates(long operationIndex) throws Exception
     {
@@ -201,11 +231,16 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Reloads the operation.
-     * 
-     * @param operationIndex the operation index
-     * @param command the command
-     * @throws SystemException the system exception
+     * Reloads an operation in the pipeline based on the specified index and command. This
+     * method is used to refresh or update an operation's configuration without restarting
+     * the entire pipeline. It can handle different commands such as start, stop, or
+     * restart the operation.
+     *
+     * @param operationIndex The index of the operation to reload.
+     * @param command The command to apply to the operation (start, stop, restart, etc.).
+     * @throws SystemException If there is an issue reloading the operation.
+     *
+     * @AIGeneratedComment.
      */
     public void reloadOperation(long operationIndex, PipelineWorkflowComnands command) throws SystemException
     {
@@ -251,10 +286,15 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Returns all the operation.
-     * 
-     * @return the all operations
-     * @throws Exception the exception
+     * Retrieves a map of all operations available in the pipeline. This method returns a
+     * map where the key is the operation name and the value is the PipelineOperationVO
+     * object representing the operation. It is used to get an overview of all the
+     * operations that can be performed.
+     *
+     * @return A Map with operation names as keys and PipelineOperationVO objects as
+     *         values.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, PipelineOperationVO> getAllOperations()
     {
@@ -285,12 +325,16 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Populates the processor vo.
-     * 
-     * @param operationIndex the operation index
-     * @param parentProcessorIndex the parent processor index
-     * @return the linked list
-     * @throws Exception the exception
+     * Populates a list of PipelineProcessorVO objects for a given operation and parent
+     * processor. This method is used to create a linked list of processor value objects
+     * that represent the processing pipeline for a particular operation.
+     *
+     * @param operationIndex The index of the operation to populate processors for.
+     * @param parentProcessorIndex The index of the parent processor.
+     * @return A LinkedList of PipelineProcessorVO objects representing the processors for
+     *         the operation.
+     *
+     * @AIGeneratedComment.
      */
     private LinkedList<PipelineProcessorVO> populateProcessorVO(long operationIndex, long parentProcessorIndex)
     {
@@ -355,13 +399,17 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Tests the delegate operation.
-     * 
-     * @param operationName the operation name
-     * @param processorData the processor data
-     * @param keyParamData the key param data
-     * @return the action response class
-     * @throws Exception the exception
+     * Tests a delegate operation by name with the provided processor and parameter data.
+     * This method is designed to facilitate the testing of delegate operations in
+     * isolation, by passing in mock data and evaluating the response.
+     *
+     * @param operationName The name of the delegate operation to test.
+     * @param processorData The mock data to be used by the processor.
+     * @param keyParamData The mock key parameters to be used during the operation.
+     * @return The response from the delegate operation.
+     * @throws Exception If any error occurs during the operation testing.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass testDelegateOperation(String operationName, JSONObject processorData, JSONObject keyParamData) throws Exception
     {
@@ -439,10 +487,14 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Sets the context parameter.
+     * Populates the DelegateContext with parameters specified in the JSONArray. This
+     * method iterates over the keyParamArray and sets each parameter in the context,
+     * allowing for dynamic parameter passing during delegate operations.
      *
-     * @param ctx the ctx
-     * @param keyParamArray the key param array
+     * @param ctx The DelegateContext to update with parameters.
+     * @param keyParamArray The array of parameters to set in the context.
+     *
+     * @AIGeneratedComment.
      */
     private void setContextParmaeter(DelegateContext ctx, JSONArray keyParamArray)
     {
@@ -467,11 +519,15 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Sets the context user.
+     * Sets the user information in the DelegateContext based on the current user session.
+     * This method throws exceptions if there is an issue accessing the user information
+     * from the portal or system.
      *
-     * @param ctx the new context user
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param ctx The DelegateContext instance to update with the user information.
+     * @throws PortalException If there is a portal-related issue accessing the user data.
+     * @throws SystemException If there is a system-level issue accessing the user data.
+     *
+     * @AIGeneratedComment.
      */
     // TODO : Duplicate method in DelegateHandler
     private void setContextUser(DelegateContext ctx) throws PortalException, SystemException
@@ -492,9 +548,13 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Sets the context process date stamp.
+     * Sets the processing date stamp in the provided DelegateContext object. This method
+     * is used internally to mark the context with the current date and time, indicating
+     * when the processing began.
      *
-     * @param ctx the new context process date stamp
+     * @param ctx The DelegateContext instance to update with the processing date stamp.
+     *
+     * @AIGeneratedComment.
      */
     private void setContextProcessDateStamp(DelegateContext ctx)
     {
@@ -511,11 +571,18 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Returns the operation data.
-     * 
-     * @param processorArrays the processor arrays
-     * @return the operation data
-     * @throws Exception the exception
+     * Extracts operation data from a JSONArray of processor configurations. This method
+     * takes a JSONArray containing JSONObjects, each representing a processor's
+     * configuration, and converts it into a LinkedList of PipelineProcessorVO objects
+     * that hold the operation data.
+     *
+     * @param processorArrays A JSONArray of processor configuration JSONObjects.
+     * @return A LinkedList of PipelineProcessorVO objects containing the operation data
+     *         extracted from the processor configurations.
+     * @throws Exception if there is a problem converting the JSONArray to a LinkedList of
+     *             PipelineProcessorVO objects.
+     *
+     * @AIGeneratedComment.
      */
     private LinkedList<PipelineProcessorVO> getOperationData(JSONArray processorArrays) throws Exception
     {
@@ -559,11 +626,19 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Imports the operation.
-     * 
-     * @param dataFileContent the data file content
-     * @return the action response class
-     * @throws Exception the exception
+     * Imports operations from a list of data file content strings into the system. This
+     * method takes a list of strings, each representing a line from a data file, and
+     * processes them to import operation definitions into the system's configuration. It
+     * returns an instance of ActionResponseClass indicating the success or failure of the
+     * import process.
+     *
+     * @param dataFileContent A list of strings representing the content of a data file.
+     * @return An instance of ActionResponseClass reflecting the outcome of the import
+     *         operation.
+     * @throws Exception if there is an issue processing the data file content or
+     *             importing the operations.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass importOperations(List<String> dataFileContent) throws Exception
     {
@@ -628,11 +703,16 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Returns the processor.
-     * 
-     * @param contentIter the content iter
-     * @return the processors
-     * @throws Exception the exception
+     * Retrieves an array of processors from the content iterator. This method iterates
+     * through the content data and constructs a JSONArray of processors, each represented
+     * as a JSONObject with their respective configurations and details.
+     *
+     * @param contentIter An iterator over the content data.
+     * @return A JSONArray of processor JSONObjects.
+     * @throws Exception if there is an error during the iteration or JSONArray
+     *             construction.
+     *
+     * @AIGeneratedComment.
      */
     private JSONArray getProcessors(Iterator<String> contentIter) throws Exception
     {
@@ -667,11 +747,16 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Returns the import bean shell.
-     * 
-     * @param contentIter the content iter
-     * @return the import bean shell
-     * @throws Exception the exception
+     * Retrieves the import statements for a BeanShell script from the content iterator.
+     * This method parses through the content provided by the iterator to extract the
+     * necessary import statements required by a BeanShell script and returns them as a
+     * single string.
+     *
+     * @param contentIter An iterator over the content data.
+     * @return A string containing all the import statements for the BeanShell script.
+     * @throws Exception if there is an issue extracting the import statements.
+     *
+     * @AIGeneratedComment.
      */
     private String getImportBeanShell(Iterator<String> contentIter) throws Exception
     {
@@ -705,13 +790,20 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Stores the processor.
-     * 
-     * @param contentIter the content iter
-     * @param seperator the seperator
-     * @param processors the processors
-     * @param contentString the content string
-     * @throws Exception the exception
+     * Stores processor information from the content iterator into the provided JSONArray.
+     * This method reads the content using the iterator and separates entries using the
+     * provided separator. It then adds the processed content to the JSONArray of
+     * processors.
+     *
+     * @param contentIter An iterator over the content data.
+     * @param separator A string used to separate the content data into individual
+     *            processor information.
+     * @param processors The JSONArray to which the processor information will be added.
+     * @param contentString A string representation of the content to be processed.
+     * @throws Exception if there is an issue processing the content or updating the
+     *             JSONArray.
+     *
+     * @AIGeneratedComment.
      */
     private void storeProcessor(Iterator<String> contentIter, String seperator, JSONArray processors, String contentString) throws Exception
     {
@@ -745,12 +837,18 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Returns the loop processor J object.
+     * Constructs a JSONObject for a loop processor using the data array and content
+     * iterator. This method assembles a JSON object that details the configuration of a
+     * loop processor, which is used to iterate over a set of data within a processing
+     * pipeline.
      *
-     * @param pData the data
-     * @param contentIter the content iter
-     * @return the loop processor j object
-     * @throws Exception the exception
+     * @param pData An array of strings containing loop processor data.
+     * @param contentIter An iterator for additional content data.
+     * @return A JSONObject representing the loop processor's configuration.
+     * @throws Exception if parsing the data or constructing the JSONObject encounters
+     *             issues.
+     *
+     * @AIGeneratedComment.
      */
     private JSONObject getLoopProcessorJObject(String[] pData, Iterator<String> contentIter) throws Exception
     {
@@ -772,11 +870,17 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Returns the Java processor J object.
+     * Generates a JSONObject for a Java processor based on the provided data array. This
+     * method interprets the pData array to create a structured JSON object that defines a
+     * Java processor, which is a component responsible for executing custom Java code in
+     * the workflow.
      *
-     * @param pData the data
-     * @return the java processor j object
-     * @throws Exception the exception
+     * @param pData An array of strings containing the Java processor configuration.
+     * @return A JSONObject detailing the Java processor configuration.
+     * @throws Exception if there are difficulties in interpreting the pData or in
+     *             creating the JSONObject.
+     *
+     * @AIGeneratedComment.
      */
     private JSONObject getJavaProcessorJObject(String[] pData) throws Exception
     {
@@ -796,11 +900,16 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Returns the operation J object.
+     * Creates a JSONObject for an operation using the provided data array. This method
+     * takes an array of strings containing operation details and constructs a JSONObject
+     * that represents the operation within a processing pipeline.
      *
-     * @param pData the data
-     * @return the operation j object
-     * @throws Exception the exception
+     * @param pData An array of strings containing operation data.
+     * @return A JSONObject representing the operation with the included details.
+     * @throws Exception if there is a problem parsing the pData or constructing the
+     *             JSONObject.
+     *
+     * @AIGeneratedComment.
      */
     private JSONObject getOperationJObject(String[] pData) throws Exception
     {
@@ -816,11 +925,16 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Returns the bean shell J object.
+     * Extracts a JSONObject representing a BeanShell script from the content iterator.
+     * This method reads through the content provided by the iterator and constructs a
+     * JSON object that represents a BeanShell script used for custom logic in the
+     * processing workflow.
      *
-     * @param contentIter the content iter
-     * @return the bean shell j object
-     * @throws Exception the exception
+     * @param contentIter An iterator over the content data.
+     * @return A JSONObject encapsulating the BeanShell script information.
+     * @throws Exception if there is an error during parsing or JSONObject creation.
+     *
+     * @AIGeneratedComment.
      */
     private JSONObject getBeanShellJObject(Iterator<String> contentIter) throws Exception
     {
@@ -837,12 +951,18 @@ public class PipelineWorkflowUtil
 
 
     /**
-     * Returns the error condition J object.
+     * Constructs a JSON object representing an error condition based on provided data and
+     * content iterator. This method parses the pData array and content iterator to create
+     * a structured JSON object that encapsulates the necessary information for an error
+     * condition in the processing pipeline.
      *
-     * @param pData the data
-     * @param contentIter the content iter
-     * @return the error condition j object
-     * @throws Exception the exception
+     * @param pData An array of strings containing error condition data.
+     * @param contentIter An iterator over the content data.
+     * @return A JSONObject representing the error condition with the structured data.
+     * @throws Exception if there is an issue parsing the data or constructing the
+     *             JSONObject.
+     *
+     * @AIGeneratedComment.
      */
     private JSONObject getErrorConditionJObject(String[] pData, Iterator<String> contentIter) throws Exception
     {

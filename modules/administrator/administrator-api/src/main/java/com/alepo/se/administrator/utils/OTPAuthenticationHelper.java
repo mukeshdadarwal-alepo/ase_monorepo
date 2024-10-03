@@ -3,13 +3,43 @@ package com.alepo.se.administrator.utils;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.time.LocalDateTime;
 import java.util.StringTokenizer;
 
+
+/**
+ * The OTPAuthenticationHelper class provides utility methods to assist in the process of
+ * OTP (One-Time Password) authentication. It includes functionalities to decrypt user
+ * input, validate it against the stored data, and generate responses based on the outcome
+ * of the authentication process.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class OTPAuthenticationHelper
 {
 
+    private static final Log logger = LogFactoryUtil.getLog(OTPAuthenticationHelper.class);
+
+
+    /**
+     * Authenticates the provided one-time password (OTP) against the expected value
+     * stored in the context. This method checks if the decryptedOTP matches the OTP
+     * within the DelegateContext. If the authentication is successful, it returns a
+     * DelegateResponse with a success status; otherwise, it returns a response indicating
+     * failure.
+     *
+     * @param ctx The DelegateContext containing the expected OTP and other relevant data.
+     * @param decryptedOTP The user-provided OTP that has been decrypted and needs to be
+     *            authenticated.
+     * @return A DelegateResponse indicating the result of the authentication process.
+     *
+     * @AIGeneratedComment.
+     */
     public static DelegateResponse authenticateOTP(DelegateContext ctx, String decryptedOTP)
     {
         DelegateResponse response = new DelegateResponse();
@@ -43,7 +73,7 @@ public class OTPAuthenticationHelper
         catch (Exception e)
         {
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_VALIDATE_OTP, e.getMessage());
-            e.printStackTrace();
+            logger.error("Error occurred: " + e.getMessage());
         }
         return response;
     }

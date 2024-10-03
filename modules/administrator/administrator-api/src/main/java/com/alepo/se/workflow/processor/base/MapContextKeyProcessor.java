@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.processor.base;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -18,25 +15,35 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class ConvertContextKeyProcessor converts the source column value to destination
- * column value for a particular entity. For e.g. If InventoryTypeName value is set in the
- * context it will give the corresponding value of the primary key of inventory type
- * entity. This processor can be used for import operation where system user is not aware
- * about the primary key.
+ * The MapContextKeyProcessor class, extends the RequestProcessorAbstract to provide
+ * functionality for processing requests by mapping context keys to destination keys. This
+ * class is responsible for translating keys as per the configuration provided to it, and
+ * ensuring that the requests are processed in accordance with the mapped keys. It serves
+ * as a critical component in systems where context key translation is necessary for
+ * interoperability between different services or applications.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class MapContextKeyProcessor extends RequestProcessorAbstract
 {
 
-    /** The configuration param. */
     JSONObject jsonObject = null;
 
 
     /**
-     * Instantiates a new generic entity processor.
-     * 
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for MapContextKeyProcessor, initializes the processor with the given
+     * configuration parameter. The configuration parameter typically contains settings
+     * and rules required for context key mapping. The constructor ensures that the
+     * processor is ready to handle requests with the provided configuration.
+     *
+     * @param configurationParam The configuration parameter string used to set up the key
+     *            processor.
+     * @throws AlepoCustomException if there is an issue with the configuration parameter.
+     *
+     * @AIGeneratedComment.
      */
     public MapContextKeyProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -46,10 +53,14 @@ public class MapContextKeyProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Returns the JSON object list to convert keys.
+     * The method getJSONobjectListToConvertKeys, retrieves a list of JSON objects that
+     * represent the key conversion rules. These rules are used to convert context keys to
+     * their respective destination keys. The method ensures that all necessary conversion
+     * rules are available for the key mapping process.
      *
-     * @return the JSO nobject list to convert keys
-     * @throws AlepoCustomException the alepo custom exception
+     * @throws AlepoCustomException if the JSON object list cannot be retrieved or parsed.
+     *
+     * @AIGeneratedComment.
      */
     private void getJSONobjectListToConvertKeys() throws AlepoCustomException
     {
@@ -64,11 +75,16 @@ public class MapContextKeyProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(
-     * com.alepo .delegate.handler.DelegateContext)
+    /**
+     * The method processRequest, processes a delegate request using the context provided.
+     * It handles the business logic required to process the request and prepare a
+     * response. This may involve operations such as context key mapping, validation, and
+     * interaction with other system components.
+     *
+     * @param ctx The DelegateContext containing the request data and context.
+     * @return DelegateResponse representing the outcome of the request processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -88,10 +104,15 @@ public class MapContextKeyProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Converts the context key for entity.
+     * The method mapContextKeyToDestKey, maps keys from the context to destination keys
+     * as specified in the system configuration. This process involves translating context
+     * keys to a set of destination keys that can be understood by downstream systems or
+     * services.
      *
-     * @param ctx the ctx
-     * @throws AlepoCustomException the alepo custom exception
+     * @param ctx The DelegateContext containing the keys to be mapped.
+     * @throws AlepoCustomException if any error occurs during the key mapping process.
+     *
+     * @AIGeneratedComment.
      */
     private void mapContextKeyToDestKey(DelegateContext ctx) throws AlepoCustomException
     {

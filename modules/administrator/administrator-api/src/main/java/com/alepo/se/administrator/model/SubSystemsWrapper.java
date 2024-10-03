@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.administrator.model;
 
 import com.liferay.portal.kernel.model.ModelWrapper;
@@ -19,6 +16,7 @@ import com.liferay.portal.kernel.model.wrapper.BaseModelWrapper;
 
 import java.util.HashMap;
 import java.util.Map;
+
 
 /**
  * <p>
@@ -29,134 +27,153 @@ import java.util.Map;
  * @see SubSystems
  * @generated
  */
-public class SubSystemsWrapper
-	extends BaseModelWrapper<SubSystems>
-	implements ModelWrapper<SubSystems>, SubSystems {
+public class SubSystemsWrapper extends BaseModelWrapper<SubSystems> implements ModelWrapper<SubSystems>, SubSystems
+{
 
-	public SubSystemsWrapper(SubSystems subSystems) {
-		super(subSystems);
-	}
+    public SubSystemsWrapper(SubSystems subSystems)
+    {
+        super(subSystems);
+    }
 
-	@Override
-	public Map<String, Object> getModelAttributes() {
-		Map<String, Object> attributes = new HashMap<String, Object>();
 
-		attributes.put("subSystemIndex", getSubSystemIndex());
-		attributes.put("subSystemId", getSubSystemId());
-		attributes.put("subSystemType", getSubSystemType());
+    @Override
+    public Map<String, Object> getModelAttributes()
+    {
+        Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("subSystemIndex", getSubSystemIndex());
+        attributes.put("subSystemId", getSubSystemId());
+        attributes.put("subSystemType", getSubSystemType());
+        return attributes;
+    }
 
-		return attributes;
-	}
 
-	@Override
-	public void setModelAttributes(Map<String, Object> attributes) {
-		Long subSystemIndex = (Long)attributes.get("subSystemIndex");
+    @Override
+    public void setModelAttributes(Map<String, Object> attributes)
+    {
+        Long subSystemIndex = (Long) attributes.get("subSystemIndex");
+        if (subSystemIndex != null)
+        {
+            setSubSystemIndex(subSystemIndex);
+        }
+        String subSystemId = (String) attributes.get("subSystemId");
+        if (subSystemId != null)
+        {
+            setSubSystemId(subSystemId);
+        }
+        String subSystemType = (String) attributes.get("subSystemType");
+        if (subSystemType != null)
+        {
+            setSubSystemType(subSystemType);
+        }
+    }
 
-		if (subSystemIndex != null) {
-			setSubSystemIndex(subSystemIndex);
-		}
 
-		String subSystemId = (String)attributes.get("subSystemId");
+    /**
+     * Returns the primary key of this sub systems.
+     *
+     * @return the primary key of this sub systems
+     */
+    @Override
+    public long getPrimaryKey()
+    {
+        return model.getPrimaryKey();
+    }
 
-		if (subSystemId != null) {
-			setSubSystemId(subSystemId);
-		}
 
-		String subSystemType = (String)attributes.get("subSystemType");
+    /**
+     * Returns the sub system ID of this sub systems.
+     *
+     * @return the sub system ID of this sub systems
+     */
+    @Override
+    public String getSubSystemId()
+    {
+        return model.getSubSystemId();
+    }
 
-		if (subSystemType != null) {
-			setSubSystemType(subSystemType);
-		}
-	}
 
-	/**
-	 * Returns the primary key of this sub systems.
-	 *
-	 * @return the primary key of this sub systems
-	 */
-	@Override
-	public long getPrimaryKey() {
-		return model.getPrimaryKey();
-	}
+    /**
+     * Returns the sub system index of this sub systems.
+     *
+     * @return the sub system index of this sub systems
+     */
+    @Override
+    public long getSubSystemIndex()
+    {
+        return model.getSubSystemIndex();
+    }
 
-	/**
-	 * Returns the sub system ID of this sub systems.
-	 *
-	 * @return the sub system ID of this sub systems
-	 */
-	@Override
-	public String getSubSystemId() {
-		return model.getSubSystemId();
-	}
 
-	/**
-	 * Returns the sub system index of this sub systems.
-	 *
-	 * @return the sub system index of this sub systems
-	 */
-	@Override
-	public long getSubSystemIndex() {
-		return model.getSubSystemIndex();
-	}
+    /**
+     * Returns the sub system type of this sub systems.
+     *
+     * @return the sub system type of this sub systems
+     */
+    @Override
+    public String getSubSystemType()
+    {
+        return model.getSubSystemType();
+    }
 
-	/**
-	 * Returns the sub system type of this sub systems.
-	 *
-	 * @return the sub system type of this sub systems
-	 */
-	@Override
-	public String getSubSystemType() {
-		return model.getSubSystemType();
-	}
 
-	@Override
-	public void persist() {
-		model.persist();
-	}
+    @Override
+    public void persist()
+    {
+        model.persist();
+    }
 
-	/**
-	 * Sets the primary key of this sub systems.
-	 *
-	 * @param primaryKey the primary key of this sub systems
-	 */
-	@Override
-	public void setPrimaryKey(long primaryKey) {
-		model.setPrimaryKey(primaryKey);
-	}
 
-	/**
-	 * Sets the sub system ID of this sub systems.
-	 *
-	 * @param subSystemId the sub system ID of this sub systems
-	 */
-	@Override
-	public void setSubSystemId(String subSystemId) {
-		model.setSubSystemId(subSystemId);
-	}
+    /**
+     * Sets the primary key of this sub systems.
+     *
+     * @param primaryKey the primary key of this sub systems
+     */
+    @Override
+    public void setPrimaryKey(long primaryKey)
+    {
+        model.setPrimaryKey(primaryKey);
+    }
 
-	/**
-	 * Sets the sub system index of this sub systems.
-	 *
-	 * @param subSystemIndex the sub system index of this sub systems
-	 */
-	@Override
-	public void setSubSystemIndex(long subSystemIndex) {
-		model.setSubSystemIndex(subSystemIndex);
-	}
 
-	/**
-	 * Sets the sub system type of this sub systems.
-	 *
-	 * @param subSystemType the sub system type of this sub systems
-	 */
-	@Override
-	public void setSubSystemType(String subSystemType) {
-		model.setSubSystemType(subSystemType);
-	}
+    /**
+     * Sets the sub system ID of this sub systems.
+     *
+     * @param subSystemId the sub system ID of this sub systems
+     */
+    @Override
+    public void setSubSystemId(String subSystemId)
+    {
+        model.setSubSystemId(subSystemId);
+    }
 
-	@Override
-	protected SubSystemsWrapper wrap(SubSystems subSystems) {
-		return new SubSystemsWrapper(subSystems);
-	}
 
+    /**
+     * Sets the sub system index of this sub systems.
+     *
+     * @param subSystemIndex the sub system index of this sub systems
+     */
+    @Override
+    public void setSubSystemIndex(long subSystemIndex)
+    {
+        model.setSubSystemIndex(subSystemIndex);
+    }
+
+
+    /**
+     * Sets the sub system type of this sub systems.
+     *
+     * @param subSystemType the sub system type of this sub systems
+     */
+    @Override
+    public void setSubSystemType(String subSystemType)
+    {
+        model.setSubSystemType(subSystemType);
+    }
+
+
+    @Override
+    protected SubSystemsWrapper wrap(SubSystems subSystems)
+    {
+        return new SubSystemsWrapper(subSystems);
+    }
 }

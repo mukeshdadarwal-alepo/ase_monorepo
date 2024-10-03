@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.administrator.service.persistence;
 
 import com.alepo.se.administrator.model.SqlQuery;
@@ -30,8 +27,13 @@ import org.osgi.framework.Bundle;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.util.tracker.ServiceTracker;
 
+
 /**
- * The persistence utility for the sql query service. This utility wraps <code>com.alepo.se.administrator.service.persistence.impl.SqlQueryPersistenceImpl</code> and provides direct access to the database for CRUD operations. This utility should only be used by the service layer, as it must operate within a transaction. Never access this utility in a JSP, controller, model, or other front-end class.
+ * The persistence utility for the sql query service. This utility wraps
+ * <code>com.alepo.se.administrator.service.persistence.impl.SqlQueryPersistenceImpl</code>
+ * and provides direct access to the database for CRUD operations. This utility should
+ * only be used by the service layer, as it must operate within a transaction. Never
+ * access this utility in a JSP, controller, model, or other front-end class.
  *
  * <p>
  * Caching information and settings can be found in <code>portal.properties</code>
@@ -41,422 +43,501 @@ import org.osgi.util.tracker.ServiceTracker;
  * @see SqlQueryPersistence
  * @generated
  */
-public class SqlQueryUtil {
+public class SqlQueryUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
+     */
+    public static void clearCache()
+    {
+        getPersistence().clearCache();
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
-	 */
-	public static void clearCache() {
-		getPersistence().clearCache();
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static void clearCache(SqlQuery sqlQuery) {
-		getPersistence().clearCache(sqlQuery);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static void clearCache(SqlQuery sqlQuery)
+    {
+        getPersistence().clearCache(sqlQuery);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
-	 */
-	public static long countWithDynamicQuery(DynamicQuery dynamicQuery) {
-		return getPersistence().countWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
-	 */
-	public static Map<Serializable, SqlQuery> fetchByPrimaryKeys(
-		Set<Serializable> primaryKeys) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
+     */
+    public static long countWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().countWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().fetchByPrimaryKeys(primaryKeys);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
-	 */
-	public static List<SqlQuery> findWithDynamicQuery(
-		DynamicQuery dynamicQuery) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
+     */
+    public static Map<Serializable, SqlQuery> fetchByPrimaryKeys(Set<Serializable> primaryKeys)
+    {
+        return getPersistence().fetchByPrimaryKeys(primaryKeys);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int)
-	 */
-	public static List<SqlQuery> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
+     */
+    public static List<SqlQuery> findWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int, OrderByComparator)
-	 */
-	public static List<SqlQuery> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<SqlQuery> orderByComparator) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int)
+     */
+    public static List<SqlQuery> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getPersistence().findWithDynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static SqlQuery update(SqlQuery sqlQuery) {
-		return getPersistence().update(sqlQuery);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int, OrderByComparator)
+     */
+    public static List<SqlQuery> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<SqlQuery> orderByComparator)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel, ServiceContext)
-	 */
-	public static SqlQuery update(
-		SqlQuery sqlQuery, ServiceContext serviceContext) {
 
-		return getPersistence().update(sqlQuery, serviceContext);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static SqlQuery update(SqlQuery sqlQuery)
+    {
+        return getPersistence().update(sqlQuery);
+    }
 
-	/**
-	 * Returns all the sql queries where databasetype = &#63;.
-	 *
-	 * @param databasetype the databasetype
-	 * @return the matching sql queries
-	 */
-	public static List<SqlQuery> findByDatabaseType(String databasetype) {
-		return getPersistence().findByDatabaseType(databasetype);
-	}
 
-	/**
-	 * Returns a range of all the sql queries where databasetype = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param databasetype the databasetype
-	 * @param start the lower bound of the range of sql queries
-	 * @param end the upper bound of the range of sql queries (not inclusive)
-	 * @return the range of matching sql queries
-	 */
-	public static List<SqlQuery> findByDatabaseType(
-		String databasetype, int start, int end) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel,
+     *      ServiceContext)
+     */
+    public static SqlQuery update(SqlQuery sqlQuery, ServiceContext serviceContext)
+    {
+        return getPersistence().update(sqlQuery, serviceContext);
+    }
 
-		return getPersistence().findByDatabaseType(databasetype, start, end);
-	}
 
-	/**
-	 * Returns an ordered range of all the sql queries where databasetype = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param databasetype the databasetype
-	 * @param start the lower bound of the range of sql queries
-	 * @param end the upper bound of the range of sql queries (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching sql queries
-	 */
-	public static List<SqlQuery> findByDatabaseType(
-		String databasetype, int start, int end,
-		OrderByComparator<SqlQuery> orderByComparator) {
+    /**
+     * Returns all the sql queries where databasetype = &#63;.
+     *
+     * @param databasetype the databasetype
+     * @return the matching sql queries
+     */
+    public static List<SqlQuery> findByDatabaseType(String databasetype)
+    {
+        return getPersistence().findByDatabaseType(databasetype);
+    }
 
-		return getPersistence().findByDatabaseType(
-			databasetype, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns an ordered range of all the sql queries where databasetype = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param databasetype the databasetype
-	 * @param start the lower bound of the range of sql queries
-	 * @param end the upper bound of the range of sql queries (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of matching sql queries
-	 */
-	public static List<SqlQuery> findByDatabaseType(
-		String databasetype, int start, int end,
-		OrderByComparator<SqlQuery> orderByComparator, boolean useFinderCache) {
+    /**
+     * Returns a range of all the sql queries where databasetype = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param databasetype the databasetype
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @return the range of matching sql queries
+     */
+    public static List<SqlQuery> findByDatabaseType(String databasetype, int start, int end)
+    {
+        return getPersistence().findByDatabaseType(databasetype, start, end);
+    }
 
-		return getPersistence().findByDatabaseType(
-			databasetype, start, end, orderByComparator, useFinderCache);
-	}
 
-	/**
-	 * Returns the first sql query in the ordered set where databasetype = &#63;.
-	 *
-	 * @param databasetype the databasetype
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the first matching sql query
-	 * @throws NoSuchSqlQueryException if a matching sql query could not be found
-	 */
-	public static SqlQuery findByDatabaseType_First(
-			String databasetype, OrderByComparator<SqlQuery> orderByComparator)
-		throws com.alepo.se.administrator.exception.NoSuchSqlQueryException {
+    /**
+     * Returns an ordered range of all the sql queries where databasetype = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param databasetype the databasetype
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching sql queries
+     */
+    public static List<SqlQuery> findByDatabaseType(String databasetype, int start, int end, OrderByComparator<SqlQuery> orderByComparator)
+    {
+        return getPersistence().findByDatabaseType(databasetype, start, end, orderByComparator);
+    }
 
-		return getPersistence().findByDatabaseType_First(
-			databasetype, orderByComparator);
-	}
 
-	/**
-	 * Returns the first sql query in the ordered set where databasetype = &#63;.
-	 *
-	 * @param databasetype the databasetype
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the first matching sql query, or <code>null</code> if a matching sql query could not be found
-	 */
-	public static SqlQuery fetchByDatabaseType_First(
-		String databasetype, OrderByComparator<SqlQuery> orderByComparator) {
+    /**
+     * Returns an ordered range of all the sql queries where databasetype = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param databasetype the databasetype
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching sql queries
+     */
+    public static List<SqlQuery> findByDatabaseType(String databasetype, int start, int end, OrderByComparator<SqlQuery> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByDatabaseType(databasetype, start, end, orderByComparator, useFinderCache);
+    }
 
-		return getPersistence().fetchByDatabaseType_First(
-			databasetype, orderByComparator);
-	}
 
-	/**
-	 * Returns the last sql query in the ordered set where databasetype = &#63;.
-	 *
-	 * @param databasetype the databasetype
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the last matching sql query
-	 * @throws NoSuchSqlQueryException if a matching sql query could not be found
-	 */
-	public static SqlQuery findByDatabaseType_Last(
-			String databasetype, OrderByComparator<SqlQuery> orderByComparator)
-		throws com.alepo.se.administrator.exception.NoSuchSqlQueryException {
+    /**
+     * Returns the first sql query in the ordered set where databasetype = &#63;.
+     *
+     * @param databasetype the databasetype
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sql query
+     * @throws NoSuchSqlQueryException if a matching sql query could not be found
+     */
+    public static SqlQuery findByDatabaseType_First(String databasetype, OrderByComparator<SqlQuery> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchSqlQueryException
+    {
+        return getPersistence().findByDatabaseType_First(databasetype, orderByComparator);
+    }
 
-		return getPersistence().findByDatabaseType_Last(
-			databasetype, orderByComparator);
-	}
 
-	/**
-	 * Returns the last sql query in the ordered set where databasetype = &#63;.
-	 *
-	 * @param databasetype the databasetype
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the last matching sql query, or <code>null</code> if a matching sql query could not be found
-	 */
-	public static SqlQuery fetchByDatabaseType_Last(
-		String databasetype, OrderByComparator<SqlQuery> orderByComparator) {
+    /**
+     * Returns the first sql query in the ordered set where databasetype = &#63;.
+     *
+     * @param databasetype the databasetype
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sql query, or <code>null</code> if a matching sql query
+     *         could not be found
+     */
+    public static SqlQuery fetchByDatabaseType_First(String databasetype, OrderByComparator<SqlQuery> orderByComparator)
+    {
+        return getPersistence().fetchByDatabaseType_First(databasetype, orderByComparator);
+    }
 
-		return getPersistence().fetchByDatabaseType_Last(
-			databasetype, orderByComparator);
-	}
 
-	/**
-	 * Returns the sql queries before and after the current sql query in the ordered set where databasetype = &#63;.
-	 *
-	 * @param sqlid the primary key of the current sql query
-	 * @param databasetype the databasetype
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the previous, current, and next sql query
-	 * @throws NoSuchSqlQueryException if a sql query with the primary key could not be found
-	 */
-	public static SqlQuery[] findByDatabaseType_PrevAndNext(
-			long sqlid, String databasetype,
-			OrderByComparator<SqlQuery> orderByComparator)
-		throws com.alepo.se.administrator.exception.NoSuchSqlQueryException {
+    /**
+     * Returns the last sql query in the ordered set where databasetype = &#63;.
+     *
+     * @param databasetype the databasetype
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sql query
+     * @throws NoSuchSqlQueryException if a matching sql query could not be found
+     */
+    public static SqlQuery findByDatabaseType_Last(String databasetype, OrderByComparator<SqlQuery> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchSqlQueryException
+    {
+        return getPersistence().findByDatabaseType_Last(databasetype, orderByComparator);
+    }
 
-		return getPersistence().findByDatabaseType_PrevAndNext(
-			sqlid, databasetype, orderByComparator);
-	}
 
-	/**
-	 * Removes all the sql queries where databasetype = &#63; from the database.
-	 *
-	 * @param databasetype the databasetype
-	 */
-	public static void removeByDatabaseType(String databasetype) {
-		getPersistence().removeByDatabaseType(databasetype);
-	}
+    /**
+     * Returns the last sql query in the ordered set where databasetype = &#63;.
+     *
+     * @param databasetype the databasetype
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sql query, or <code>null</code> if a matching sql query
+     *         could not be found
+     */
+    public static SqlQuery fetchByDatabaseType_Last(String databasetype, OrderByComparator<SqlQuery> orderByComparator)
+    {
+        return getPersistence().fetchByDatabaseType_Last(databasetype, orderByComparator);
+    }
 
-	/**
-	 * Returns the number of sql queries where databasetype = &#63;.
-	 *
-	 * @param databasetype the databasetype
-	 * @return the number of matching sql queries
-	 */
-	public static int countByDatabaseType(String databasetype) {
-		return getPersistence().countByDatabaseType(databasetype);
-	}
 
-	/**
-	 * Caches the sql query in the entity cache if it is enabled.
-	 *
-	 * @param sqlQuery the sql query
-	 */
-	public static void cacheResult(SqlQuery sqlQuery) {
-		getPersistence().cacheResult(sqlQuery);
-	}
+    /**
+     * Returns the sql queries before and after the current sql query in the ordered set
+     * where databasetype = &#63;.
+     *
+     * @param sqlid the primary key of the current sql query
+     * @param databasetype the databasetype
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next sql query
+     * @throws NoSuchSqlQueryException if a sql query with the primary key could not be
+     *             found
+     */
+    public static SqlQuery[] findByDatabaseType_PrevAndNext(long sqlid, String databasetype, OrderByComparator<SqlQuery> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchSqlQueryException
+    {
+        return getPersistence().findByDatabaseType_PrevAndNext(sqlid, databasetype, orderByComparator);
+    }
 
-	/**
-	 * Caches the sql queries in the entity cache if it is enabled.
-	 *
-	 * @param sqlQueries the sql queries
-	 */
-	public static void cacheResult(List<SqlQuery> sqlQueries) {
-		getPersistence().cacheResult(sqlQueries);
-	}
 
-	/**
-	 * Creates a new sql query with the primary key. Does not add the sql query to the database.
-	 *
-	 * @param sqlid the primary key for the new sql query
-	 * @return the new sql query
-	 */
-	public static SqlQuery create(long sqlid) {
-		return getPersistence().create(sqlid);
-	}
+    /**
+     * Removes all the sql queries where databasetype = &#63; from the database.
+     *
+     * @param databasetype the databasetype
+     */
+    public static void removeByDatabaseType(String databasetype)
+    {
+        getPersistence().removeByDatabaseType(databasetype);
+    }
 
-	/**
-	 * Removes the sql query with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param sqlid the primary key of the sql query
-	 * @return the sql query that was removed
-	 * @throws NoSuchSqlQueryException if a sql query with the primary key could not be found
-	 */
-	public static SqlQuery remove(long sqlid)
-		throws com.alepo.se.administrator.exception.NoSuchSqlQueryException {
 
-		return getPersistence().remove(sqlid);
-	}
+    /**
+     * Returns the number of sql queries where databasetype = &#63;.
+     *
+     * @param databasetype the databasetype
+     * @return the number of matching sql queries
+     */
+    public static int countByDatabaseType(String databasetype)
+    {
+        return getPersistence().countByDatabaseType(databasetype);
+    }
 
-	public static SqlQuery updateImpl(SqlQuery sqlQuery) {
-		return getPersistence().updateImpl(sqlQuery);
-	}
 
-	/**
-	 * Returns the sql query with the primary key or throws a <code>NoSuchSqlQueryException</code> if it could not be found.
-	 *
-	 * @param sqlid the primary key of the sql query
-	 * @return the sql query
-	 * @throws NoSuchSqlQueryException if a sql query with the primary key could not be found
-	 */
-	public static SqlQuery findByPrimaryKey(long sqlid)
-		throws com.alepo.se.administrator.exception.NoSuchSqlQueryException {
+    /**
+     * Caches the sql query in the entity cache if it is enabled.
+     *
+     * @param sqlQuery the sql query
+     */
+    public static void cacheResult(SqlQuery sqlQuery)
+    {
+        getPersistence().cacheResult(sqlQuery);
+    }
 
-		return getPersistence().findByPrimaryKey(sqlid);
-	}
 
-	/**
-	 * Returns the sql query with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param sqlid the primary key of the sql query
-	 * @return the sql query, or <code>null</code> if a sql query with the primary key could not be found
-	 */
-	public static SqlQuery fetchByPrimaryKey(long sqlid) {
-		return getPersistence().fetchByPrimaryKey(sqlid);
-	}
+    /**
+     * Caches the sql queries in the entity cache if it is enabled.
+     *
+     * @param sqlQueries the sql queries
+     */
+    public static void cacheResult(List<SqlQuery> sqlQueries)
+    {
+        getPersistence().cacheResult(sqlQueries);
+    }
 
-	/**
-	 * Returns all the sql queries.
-	 *
-	 * @return the sql queries
-	 */
-	public static List<SqlQuery> findAll() {
-		return getPersistence().findAll();
-	}
 
-	/**
-	 * Returns a range of all the sql queries.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sql queries
-	 * @param end the upper bound of the range of sql queries (not inclusive)
-	 * @return the range of sql queries
-	 */
-	public static List<SqlQuery> findAll(int start, int end) {
-		return getPersistence().findAll(start, end);
-	}
+    /**
+     * Creates a new sql query with the primary key. Does not add the sql query to the
+     * database.
+     *
+     * @param sqlid the primary key for the new sql query
+     * @return the new sql query
+     */
+    public static SqlQuery create(long sqlid)
+    {
+        return getPersistence().create(sqlid);
+    }
 
-	/**
-	 * Returns an ordered range of all the sql queries.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sql queries
-	 * @param end the upper bound of the range of sql queries (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of sql queries
-	 */
-	public static List<SqlQuery> findAll(
-		int start, int end, OrderByComparator<SqlQuery> orderByComparator) {
 
-		return getPersistence().findAll(start, end, orderByComparator);
-	}
+    /**
+     * Removes the sql query with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param sqlid the primary key of the sql query
+     * @return the sql query that was removed
+     * @throws NoSuchSqlQueryException if a sql query with the primary key could not be
+     *             found
+     */
+    public static SqlQuery remove(long sqlid) throws com.alepo.se.administrator.exception.NoSuchSqlQueryException
+    {
+        return getPersistence().remove(sqlid);
+    }
 
-	/**
-	 * Returns an ordered range of all the sql queries.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sql queries
-	 * @param end the upper bound of the range of sql queries (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of sql queries
-	 */
-	public static List<SqlQuery> findAll(
-		int start, int end, OrderByComparator<SqlQuery> orderByComparator,
-		boolean useFinderCache) {
 
-		return getPersistence().findAll(
-			start, end, orderByComparator, useFinderCache);
-	}
+    public static SqlQuery updateImpl(SqlQuery sqlQuery)
+    {
+        return getPersistence().updateImpl(sqlQuery);
+    }
 
-	/**
-	 * Removes all the sql queries from the database.
-	 */
-	public static void removeAll() {
-		getPersistence().removeAll();
-	}
 
-	/**
-	 * Returns the number of sql queries.
-	 *
-	 * @return the number of sql queries
-	 */
-	public static int countAll() {
-		return getPersistence().countAll();
-	}
+    /**
+     * Returns the sql query with the primary key or throws a
+     * <code>NoSuchSqlQueryException</code> if it could not be found.
+     *
+     * @param sqlid the primary key of the sql query
+     * @return the sql query
+     * @throws NoSuchSqlQueryException if a sql query with the primary key could not be
+     *             found
+     */
+    public static SqlQuery findByPrimaryKey(long sqlid) throws com.alepo.se.administrator.exception.NoSuchSqlQueryException
+    {
+        return getPersistence().findByPrimaryKey(sqlid);
+    }
 
-	public static SqlQueryPersistence getPersistence() {
-		return _serviceTracker.getService();
-	}
 
-	private static ServiceTracker<SqlQueryPersistence, SqlQueryPersistence>
-		_serviceTracker;
+    /**
+     * Returns the sql query with the primary key or returns <code>null</code> if it could
+     * not be found.
+     *
+     * @param sqlid the primary key of the sql query
+     * @return the sql query, or <code>null</code> if a sql query with the primary key
+     *         could not be found
+     */
+    public static SqlQuery fetchByPrimaryKey(long sqlid)
+    {
+        return getPersistence().fetchByPrimaryKey(sqlid);
+    }
 
-	static {
-		Bundle bundle = FrameworkUtil.getBundle(SqlQueryPersistence.class);
 
-		ServiceTracker<SqlQueryPersistence, SqlQueryPersistence>
-			serviceTracker =
-				new ServiceTracker<SqlQueryPersistence, SqlQueryPersistence>(
-					bundle.getBundleContext(), SqlQueryPersistence.class, null);
+    /**
+     * Returns all the sql queries.
+     *
+     * @return the sql queries
+     */
+    public static List<SqlQuery> findAll()
+    {
+        return getPersistence().findAll();
+    }
 
-		serviceTracker.open();
 
-		_serviceTracker = serviceTracker;
-	}
+    /**
+     * Returns a range of all the sql queries.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @return the range of sql queries
+     */
+    public static List<SqlQuery> findAll(int start, int end)
+    {
+        return getPersistence().findAll(start, end);
+    }
 
+
+    /**
+     * Returns an ordered range of all the sql queries.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of sql queries
+     */
+    public static List<SqlQuery> findAll(int start, int end, OrderByComparator<SqlQuery> orderByComparator)
+    {
+        return getPersistence().findAll(start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the sql queries.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of sql queries
+     */
+    public static List<SqlQuery> findAll(int start, int end, OrderByComparator<SqlQuery> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findAll(start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Removes all the sql queries from the database.
+     */
+    public static void removeAll()
+    {
+        getPersistence().removeAll();
+    }
+
+
+    /**
+     * Returns the number of sql queries.
+     *
+     * @return the number of sql queries
+     */
+    public static int countAll()
+    {
+        return getPersistence().countAll();
+    }
+
+
+    public static SqlQueryPersistence getPersistence()
+    {
+        return _serviceTracker.getService();
+    }
+
+    private static ServiceTracker<SqlQueryPersistence, SqlQueryPersistence> _serviceTracker;
+    static
+    {
+        Bundle bundle = FrameworkUtil.getBundle(SqlQueryPersistence.class);
+        ServiceTracker<SqlQueryPersistence, SqlQueryPersistence> serviceTracker = new ServiceTracker<SqlQueryPersistence, SqlQueryPersistence>(
+                bundle.getBundleContext(), SqlQueryPersistence.class, null);
+        serviceTracker.open();
+        _serviceTracker = serviceTracker;
+    }
 }

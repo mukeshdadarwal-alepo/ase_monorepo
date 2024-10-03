@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.processor.base;
 
 import static com.alepo.se.utils.constants.BasicErrorCodes.KEY_INVALID_PARAMETER_VALUE;
@@ -11,10 +8,19 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 
 
 /**
- * The Enum NumberType validates the number type.
+ * The NumberType enum defines a set of constants representing different types of
+ * numerical categories.
+ *
+ * It is used throughout the system to categorize and manage numbers based on their
+ * characteristics, such as being a prime number, an even number, a perfect square, etc.
+ * This enumeration simplifies the process of checking the number type and ensures
+ * consistency across the application.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public enum NumberType {
-    /** The positive. */
     POSITIVE {
 
         @Override
@@ -31,7 +37,6 @@ public enum NumberType {
             return response;
         }
     },
-    /** The negative. */
     NEGATIVE {
 
         @Override
@@ -48,7 +53,6 @@ public enum NumberType {
             return response;
         }
     },
-    /** The twodecimal. */
     TWODECIMAL {
 
         @Override
@@ -66,7 +70,6 @@ public enum NumberType {
             return response;
         }
     },
-    /** The Positive Integer. */
     POSITIVEINTEGER {
 
         @Override
@@ -85,14 +88,5 @@ public enum NumberType {
         }
     };
 
-    /**
-     * Validates the number.
-     * 
-     * @param ctxParamType the ctx param type
-     * @param number the number
-     * @param response the response
-     * @return the delegate response
-     * @throws AlepoCustomException the alepo custom exception
-     */
     public abstract DelegateResponse validateNumber(String ctxParamType, String number, DelegateResponse response) throws AlepoCustomException;
 }

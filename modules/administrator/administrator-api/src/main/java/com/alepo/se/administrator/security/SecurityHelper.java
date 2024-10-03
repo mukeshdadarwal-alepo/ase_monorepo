@@ -32,18 +32,57 @@ import org.bouncycastle.util.io.pem.PemObject;
 import org.bouncycastle.util.io.pem.PemReader;
 
 
+/**
+ * The SecurityHelper class provides utilities for managing security aspects such as key
+ * and trust managers.
+ *
+ * This class includes methods for creating and configuring security-related components
+ * like SSLContext, SSLSocketFactory, and KeyManagerFactory. It is designed to centralize
+ * and simplify the handling of security configurations required for SSL/TLS connections.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class SecurityHelper
 {
 
     private final static String TLS_VERSION = "TLSv1.2";
 
 
+    /**
+     * Retrieves an instance of the KeyFactory for the default algorithm. This method is a
+     * utility to obtain a KeyFactory which is a factory for converting keys into their
+     * corresponding key specifications. It is used internally when working with key
+     * conversions.
+     *
+     * @return An instance of KeyFactory.
+     * @throws NoSuchAlgorithmException If no Provider supports a KeyFactorySpi
+     *             implementation for the default algorithm.
+     *
+     * @AIGeneratedComment.
+     */
     private static KeyFactory getKeyFactoryInstance() throws NoSuchAlgorithmException
     {
         return KeyFactory.getInstance("RSA");
     }
 
 
+    /**
+     * Generates a PrivateKey object from a PEM file. This method reads a PEM file,
+     * extracts the private key information, and generates a PrivateKey object that can be
+     * used in cryptographic operations. It is typically used to load a private key from
+     * disk for use in establishing SSL/TLS connections.
+     *
+     * @return A PrivateKey object generated from the PEM file content.
+     * @throws IOException If there is an I/O error reading the PEM file.
+     * @throws InvalidKeySpecException If the specified key specification is inappropriate
+     *             for this key factory to produce a private key.
+     * @throws NoSuchAlgorithmException If no Provider supports a KeyFactorySpi
+     *             implementation for the specified algorithm.
+     *
+     * @AIGeneratedComment.
+     */
     private static PrivateKey createPrivateKeyFromPemFile() throws IOException, InvalidKeySpecException, NoSuchAlgorithmException
     {
         String exampleString1 = "-----BEGIN CERTIFICATE-----\r\n" + "MIICXwIBAAKBgQC+IDKp/FX41kh+eG4ij6TVn2ZFJ4OJtIUcpafM1bJN1WalkNWv\r\n"
@@ -60,11 +99,26 @@ public class SecurityHelper
                 + "X1U4izobMa/lW5KZh0bDFwJBAJIr5yAFyv6E1/zTBnpO3L7rdAwLBb4sw5LgmA0J\r\n" + "C7l5mnGLGiekmjlUsAH6W2lAuXvdJ4kUcbX5NX5jw17xTpg=\r\n"
                 + "-----END CERTIFICATE-----\r\n" + "";
         InputStream in = new ByteArrayInputStream(exampleString1.getBytes(StandardCharsets.UTF_8));
+        /**
+         * Initializes a PemReader to read PEM encoded data from an InputStream. This
+         * reader is used to parse PEM formatted data such as private keys and
+         * certificates from an input stream, which is often used when reading from files
+         * or network sources.
+         *
+         * @AIGeneratedComment.
+         */
         // Loads a privte key from the specified key file name
         final PemReader pemReader = new PemReader(new InputStreamReader(in));
         // Loads a privte key from the specified key file name
         final PemObject pemObject = pemReader.readPemObject();
         final byte[] pemContent = pemObject.getContent();
+        /**
+         * Creates an instance of PKCS8EncodedKeySpec with the provided PEM content. This
+         * encoded key specification is used to reconstruct a private key from its PEM
+         * encoded form which is typically read from a file or other external source.
+         *
+         * @AIGeneratedComment.
+         */
         pemReader.close();
         final PKCS8EncodedKeySpec encodedKeySpec = new PKCS8EncodedKeySpec(pemContent);
         final KeyFactory keyFactory = getKeyFactoryInstance();
@@ -73,6 +127,16 @@ public class SecurityHelper
     }
 
 
+    /**
+     * Initializes a KeyManagerFactory with a client key password. This method is
+     * responsible for setting up a KeyManagerFactory that will manage the key material
+     * used in authenticating the client during SSL/TLS connections.
+     *
+     * @param clientKeyPassword The password used to access the client's key material.
+     * @return A KeyManagerFactory initialized with the client's key material.
+     *
+     * @AIGeneratedComment.
+     */
     private static KeyManagerFactory createKeyManagerFactory(final String clientKeyPassword)
             throws InvalidKeySpecException, NoSuchAlgorithmException, KeyStoreException, IOException, CertificateException, UnrecoverableKeyException
     {
@@ -110,6 +174,15 @@ public class SecurityHelper
     }
 
 
+    /**
+     * Initializes and returns a TrustManagerFactory. This method is used internally to
+     * create a TrustManagerFactory that will be used to manage the trust material when
+     * setting up secure connections.
+     *
+     * @return A TrustManagerFactory initialized with the application's trust material.
+     *
+     * @AIGeneratedComment.
+     */
     private static TrustManagerFactory createTrustManagerFactory()
             throws CertificateException, NoSuchAlgorithmException, IOException, KeyStoreException
     {
@@ -142,6 +215,16 @@ public class SecurityHelper
     }
 
 
+    /**
+     * Constructs an SSLSocketFactory for use in creating SSL sockets. This factory
+     * encapsulates the creation of SSL sockets with the necessary security configurations
+     * and can be used throughout the application to ensure consistent security practices.
+     *
+     * @return An SSLSocketFactory that can be used to create SSL sockets.
+     * @throws Exception If an error occurs during the creation of the socket factory.
+     *
+     * @AIGeneratedComment.
+     */
     public static SSLSocketFactory createSocketFactory() throws Exception
     {
         // Creates a TLS socket factory with the given
@@ -166,6 +249,16 @@ public class SecurityHelper
     }
 
 
+    /**
+     * Creates an SSLContext that can be used to secure socket communication. This method
+     * encapsulates the process of initializing an SSLContext with key and trust managers
+     * that are required for establishing a secure connection.
+     *
+     * @return An initialized SSLContext ready for use.
+     * @throws Exception If there is an error creating the SSLContext.
+     *
+     * @AIGeneratedComment.
+     */
     public static SSLContext createSSLContext() throws Exception
     {
         // Creates a TLS socket factory with the given

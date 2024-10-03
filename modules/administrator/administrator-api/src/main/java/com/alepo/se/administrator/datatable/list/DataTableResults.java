@@ -6,20 +6,40 @@ import com.google.gson.annotations.SerializedName;
 import java.util.List;
 
 
+/**
+ * Represents the results of a query in a format suitable for data tables.
+ *
+ * This class is designed to hold the results of a database query, including information
+ * such as the total number of records, the number of records after filtering, and the
+ * actual list of data objects to be displayed. It is typically used in server-side
+ * processing for data tables that require pagination, sorting, and filtering
+ * functionalities.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class DataTableResults
 {
 
-    /** The draw. */
     private String draw;
-    /** The records filtered. */
     private String recordsFiltered;
-    /** The records total. */
     private String recordsTotal;
-    /** The list of data objects. */
     @SerializedName("data")
     List listOfDataObjects;
 
 
+    /**
+     * Converts the data table results to a JSON string.
+     *
+     * This method serializes the DataTableResults object into a JSON formatted string.
+     * This is typically used to send the data table's state to the client-side for
+     * rendering or further processing.
+     *
+     * @return The JSON representation of the data table results.
+     *
+     * @AIGeneratedComment.
+     */
     public String getJson()
     {
         return new Gson().toJson(this);
@@ -27,9 +47,14 @@ public class DataTableResults
 
 
     /**
-     * Gets the draw.
+     * Retrieves the draw counter of the data table.
      *
-     * @return the draw
+     * This method returns the draw counter value as a string, which is used by
+     * client-side data tables to sync Ajax requests for server-side processing.
+     *
+     * @return The draw counter as a string.
+     *
+     * @AIGeneratedComment.
      */
     public String getDraw()
     {
@@ -38,9 +63,15 @@ public class DataTableResults
 
 
     /**
-     * Sets the draw.
+     * Sets the draw counter for the data table.
      *
-     * @param draw the draw to set
+     * This method is used to set the draw counter which is typically used by data tables
+     * to ensure that the Ajax returns from server-side processing requests are drawn in
+     * sequence and not out of order.
+     *
+     * @param draw The string representing the draw counter.
+     *
+     * @AIGeneratedComment.
      */
     public void setDraw(String draw)
     {
@@ -49,9 +80,15 @@ public class DataTableResults
 
 
     /**
-     * Gets the records filtered.
+     * Retrieves the number of records after filtering.
      *
-     * @return the recordsFiltered
+     * This method returns the number of records that are available after filters have
+     * been applied, as a string. It is useful for letting the user know how many records
+     * are being displayed after their filters have been taken into account.
+     *
+     * @return The number of filtered records as a string.
+     *
+     * @AIGeneratedComment.
      */
     public String getRecordsFiltered()
     {
@@ -60,9 +97,15 @@ public class DataTableResults
 
 
     /**
-     * Sets the records filtered.
+     * Sets the number of records after filtering.
      *
-     * @param recordsFiltered the recordsFiltered to set
+     * This method is used to set the count of records that are available after any
+     * filters have been applied. This count is used to inform the user of the number of
+     * records that match their filtering criteria.
+     *
+     * @param recordsFiltered The string representing the number of filtered records.
+     *
+     * @AIGeneratedComment.
      */
     public void setRecordsFiltered(String recordsFiltered)
     {
@@ -71,9 +114,15 @@ public class DataTableResults
 
 
     /**
-     * Gets the records total.
+     * Retrieves the total number of records.
      *
-     * @return the recordsTotal
+     * This method returns the total number of records that the data table can display, as
+     * a string. It is typically used in conjunction with pagination features to indicate
+     * to the user how many total entries are available.
+     *
+     * @return The total number of records as a string.
+     *
+     * @AIGeneratedComment.
      */
     public String getRecordsTotal()
     {
@@ -82,9 +131,15 @@ public class DataTableResults
 
 
     /**
-     * Sets the records total.
+     * Sets the total number of records for the data table.
      *
-     * @param recordsTotal the recordsTotal to set
+     * This method updates the total record count which represents the total number of
+     * entries that can be displayed in the data table. This is often used for pagination
+     * purposes to inform the user of the total available records.
+     *
+     * @param recordsTotal The string representing the total number of records.
+     *
+     * @AIGeneratedComment.
      */
     public void setRecordsTotal(String recordsTotal)
     {
@@ -93,9 +148,15 @@ public class DataTableResults
 
 
     /**
-     * Gets the list of data objects.
+     * Retrieves the list of data objects managed by this data table.
      *
-     * @return the listOfDataObjects
+     * This method returns the current list of data objects that have been set for this
+     * instance of the DataTableResults. It is useful for accessing the data after it has
+     * been set, for example, when rendering the data table.
+     *
+     * @return The list of data objects.
+     *
+     * @AIGeneratedComment.
      */
     public List getListOfDataObjects()
     {
@@ -104,9 +165,15 @@ public class DataTableResults
 
 
     /**
-     * Sets the list of data objects.
+     * Sets the list of data objects to be used in the data table.
      *
-     * @param listOfDataObjects the listOfDataObjects to set
+     * This method is used to update the internal list of data objects that the
+     * DataTableResults object will manage. These data objects are typically the results
+     * retrieved from a database query, ready to be displayed or processed.
+     *
+     * @param listOfDataObjects The list of data objects to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setListOfDataObjects(List listOfDataObjects)
     {

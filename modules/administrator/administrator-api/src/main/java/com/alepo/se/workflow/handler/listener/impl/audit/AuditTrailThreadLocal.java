@@ -1,19 +1,29 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.handler.listener.impl.audit;
 
 /**
- * The class AuditTrailHandlerThreadLocal is used to handle the AuditTrail thread objects.
+ * Manages thread-local storage for audit trail objects.
+ *
+ * The AuditTrailThreadLocal class provides static methods to manage a ThreadLocal
+ * variable that stores AuditTrailThreadObject instances. These instances contain
+ * audit-related data that is specific to each thread, allowing for thread-safe audit
+ * logging in a multi-threaded environment.
+ *
+ * @AIGeneratedComment.
  * 
+ * @author jitendra.jaware
  */
 public class AuditTrailThreadLocal
 {
 
     /**
-     * Returns the thread object.
+     * Retrieves the AuditTrailThreadObject associated with the current thread. This
+     * method provides access to the thread-specific audit information stored in the
+     * ThreadLocal variable.
      *
-     * @return the thread obect
+     * @return The AuditTrailThreadObject associated with the current thread, or null if
+     *         no object has been set. 
+ *
+ * @AIGeneratedComment.
      */
     public static AuditTrailThreadObject getThreadObect()
     {
@@ -26,6 +36,13 @@ public class AuditTrailThreadLocal
     }
 
 
+    /**
+     * Removes the AuditTrailThreadObject associated with the current thread. This method
+     * is typically called when the processing for the current thread is complete, to
+     * clear the audit information and prevent memory leaks.
+ *
+ * @AIGeneratedComment.
+     */
     public static void remove()
     {
         if (_threadLocal != null && _threadLocal.get() != null)
@@ -37,15 +54,26 @@ public class AuditTrailThreadLocal
 
 
     /**
-     * Sets the object.
+     * Sets the AuditTrailThreadObject for the current thread. This method is used to
+     * initialize the thread-local variable with the audit information for the current
+     * thread.
      *
-     * @param threadObject the new object
+     * @param threadObject The AuditTrailThreadObject to be associated with the current
+     *            thread. 
+ *
+ * @AIGeneratedComment.
      */
     public static void setObject(AuditTrailThreadObject threadObject)
     {
         _threadLocal.set(threadObject);
     }
 
-    /** The _thread local. */
+    /**
+     * ThreadLocal storage for AuditTrailThreadObject to keep track of audit information
+     * specific to the current thread. This ensures that the audit trail is maintained
+     * separately for each thread in a multi-threaded environment.
+ *
+ * @AIGeneratedComment.
+     */
     private static ThreadLocal<AuditTrailThreadObject> _threadLocal = new ThreadLocal<AuditTrailThreadObject>();
 }

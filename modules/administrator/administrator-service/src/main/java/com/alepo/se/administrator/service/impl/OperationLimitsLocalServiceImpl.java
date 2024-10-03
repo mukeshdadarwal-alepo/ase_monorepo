@@ -1,17 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
-
 package com.alepo.se.administrator.service.impl;
 
 import com.alepo.se.administrator.model.OperationLimits;
@@ -29,115 +15,158 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
 /**
- * The implementation of the operation limits local service.
+ * Provides local service implementation for managing operation limits. This class extends
+ * the base service implementation, adding business logic for handling the operation
+ * limits that are enforced on different events and roles within the system. It serves as
+ * a bridge between the raw data and the higher-level business logic that dictates how
+ * operation limits are applied and managed.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are
- * added, rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.product.ase.service.OperationLimitsLocalService</code>
- * interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security
- * checks based on the propagated JAAS credentials because this service can only
- * be accessed from within the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see OperationLimitsLocalServiceBaseImpl
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.administrator.model.OperationLimits", service = AopService.class)
-public class OperationLimitsLocalServiceImpl extends OperationLimitsLocalServiceBaseImpl {
+public class OperationLimitsLocalServiceImpl extends OperationLimitsLocalServiceBaseImpl
+{
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.administrator.service.OperationLimitsLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.administrator.service.OperationLimitsLocalServiceUtil</code>.
+     */
 
-	private static final Log logger = LogFactoryUtil.getLog(OperationLimitsLocalServiceImpl.class);
+    private static final Log logger = LogFactoryUtil.getLog(OperationLimitsLocalServiceImpl.class);
 
-	/**
-	 * It will return TRUE, if operation limit configuration is present for
-	 * operation event otherwise return FALSE.
-	 * 
-	 * @param operationsEventIndex
-	 * @return
-	 */
-	public boolean isOperationExist(long operationsEventIndex) {
-		try {
-			List<OperationLimits> listObj = operationLimitsPersistence.findByOperationsEvent(operationsEventIndex);
-			if (listObj != null && listObj.size() > 0)
-				return true;
-		} catch (SystemException e) {
-			logger.trace(e.getMessage());
-		}
-		return false;
-	}
 
-	/**
-	 * It will return TRUE, if operation limit configuration is present based on
-	 * operation event and role otherwise return FALSE.
-	 * 
-	 * @param operationsEventIndex
-	 * @return
-	 */
-	public boolean isConfigurationExistForEventAndRoleId(long operationsEventIndex, long roleId) {
-		try {
-			List<OperationLimits> listObj = getListByEventAndRoleId(operationsEventIndex, roleId);
-			if (listObj != null && listObj.size() > 0)
-				return true;
-		} catch (SystemException e) {
-			logger.trace(e.getMessage());
-		}
-		return false;
-	}
+    /**
+     * Determines if an operation exists for a given operations event index. This method
+     * is a fundamental check used to confirm the presence of an operation within the
+     * system's event index, which is a precursor to many operation-related tasks.
+     *
+     * @param operationsEventIndex The index of the operations event to check.
+     * @return true if the operation exists, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
+    public boolean isOperationExist(long operationsEventIndex)
+    {
+        try
+        {
+            List<OperationLimits> listObj = operationLimitsPersistence.findByOperationsEvent(operationsEventIndex);
+            if (listObj != null && listObj.size() > 0)
+                return true;
+        }
+        catch (SystemException e)
+        {
+            logger.trace(e.getMessage());
+        }
+        return false;
+    }
 
-	/**
-	 * It will return TRUE, if operation limit configuration is present based on
-	 * operation event and limit type otherwise return FALSE.
-	 * 
-	 * @param applyLimitFor
-	 * @param operationsEventIndex
-	 * @return
-	 */
-	public boolean isConfigurationExistForLimitTypeAndEvent(long operationsEventIndex, int applyLimitFor) {
-		try {
-			List<OperationLimits> listObj = getListByEventAndLimitType(operationsEventIndex, applyLimitFor);
-			if (listObj != null && listObj.size() > 0)
-				return true;
-		} catch (SystemException e) {
-			logger.trace(e.getMessage());
-		}
-		return false;
-	}
 
-	/**
-	 * Return the OperationLimits object list by Limit type and operation event.
-	 * 
-	 * @param applyLimitFor
-	 * @param operationsEventIndex
-	 * @return
-	 * @throws SystemException
-	 */
-	public List<OperationLimits> getListByEventAndLimitType(long operationsEventIndex, int applyLimitFor)
-			throws SystemException {
-		DynamicQuery dynamicQuery = OperationLimitsLocalServiceUtil.dynamicQuery();
-		dynamicQuery.add(PropertyFactoryUtil.forName("operationsEventIndex").eq(operationsEventIndex));
-		dynamicQuery.add(PropertyFactoryUtil.forName("applyLimitFor").eq(applyLimitFor));
-		List list = OperationsHistoryLocalServiceUtil.dynamicQuery(dynamicQuery);
-		return list;
-	}
+    /**
+     * Checks if a configuration exists for a given event and role ID. This method is used
+     * to verify the existence of operation limit configurations tied to a specific event
+     * and role, which is critical for enforcing access controls and operational
+     * constraints.
+     *
+     * @param operationsEventIndex The index of the operations event.
+     * @param roleId The role ID to check the configuration against.
+     * @return true if a matching configuration exists, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
+    public boolean isConfigurationExistForEventAndRoleId(long operationsEventIndex, long roleId)
+    {
+        try
+        {
+            List<OperationLimits> listObj = getListByEventAndRoleId(operationsEventIndex, roleId);
+            if (listObj != null && listObj.size() > 0)
+                return true;
+        }
+        catch (SystemException e)
+        {
+            logger.trace(e.getMessage());
+        }
+        return false;
+    }
 
-	/**
-	 * Return the OperationLimits object list by role id and operation event.
-	 * 
-	 * @param operationsEventIndex
-	 * @param roleId
-	 * @return
-	 * @throws SystemException
-	 */
-	public List<OperationLimits> getListByEventAndRoleId(long operationsEventIndex, long roleId)
-			throws SystemException {
-		DynamicQuery dynamicQuery = OperationLimitsLocalServiceUtil.dynamicQuery();
-		dynamicQuery.add(PropertyFactoryUtil.forName("operationsEventIndex").eq(operationsEventIndex));
-		dynamicQuery.add(PropertyFactoryUtil.forName("roleId").eq(roleId));
-		List list = OperationsHistoryLocalServiceUtil.dynamicQuery(dynamicQuery);
-		return list;
-	}
+
+    /**
+     * Checks if a configuration exists for a given limit type and event. This method
+     * serves as a boolean check to quickly ascertain the presence of operation limit
+     * configurations that match a specific event and limit type, which is essential for
+     * validation before performing certain operations.
+     *
+     * @param operationsEventIndex The index of the operations event.
+     * @param applyLimitFor The limit type to check for.
+     * @return true if a matching configuration exists, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
+    public boolean isConfigurationExistForLimitTypeAndEvent(long operationsEventIndex, int applyLimitFor)
+    {
+        try
+        {
+            List<OperationLimits> listObj = getListByEventAndLimitType(operationsEventIndex, applyLimitFor);
+            if (listObj != null && listObj.size() > 0)
+                return true;
+        }
+        catch (SystemException e)
+        {
+            logger.trace(e.getMessage());
+        }
+        return false;
+    }
+
+
+    /**
+     * Retrieves a list of OperationLimits based on a specific event and limit type. This
+     * method is crucial for determining the limitations that are applied to certain
+     * operations based on their event index and the type of limit that is being enforced.
+     *
+     * @param operationsEventIndex The index of the operations event.
+     * @param applyLimitFor The type of limit to apply, often represented as an integer
+     *            constant.
+     * @return A list of OperationLimits objects that match the event index and limit
+     *         type.
+     * @throws SystemException If there's an issue accessing the data source.
+     *
+     * @AIGeneratedComment.
+     */
+    public List<OperationLimits> getListByEventAndLimitType(long operationsEventIndex, int applyLimitFor) throws SystemException
+    {
+        DynamicQuery dynamicQuery = OperationLimitsLocalServiceUtil.dynamicQuery();
+        dynamicQuery.add(PropertyFactoryUtil.forName("operationsEventIndex").eq(operationsEventIndex));
+        dynamicQuery.add(PropertyFactoryUtil.forName("applyLimitFor").eq(applyLimitFor));
+        List list = OperationsHistoryLocalServiceUtil.dynamicQuery(dynamicQuery);
+        return list;
+    }
+
+
+    /**
+     * Retrieves a list of OperationLimits based on a specific event and role ID. This
+     * method is used to fetch all operation limits that are associated with a given event
+     * and are applicable to a specific role, aiding in permission and restriction
+     * management.
+     *
+     * @param operationsEventIndex The index of the operations event.
+     * @param roleId The ID of the role to filter the operation limits by.
+     * @return A list of OperationLimits objects that match the event index and role ID.
+     * @throws SystemException If there's an issue accessing the data source.
+     *
+     * @AIGeneratedComment.
+     */
+    public List<OperationLimits> getListByEventAndRoleId(long operationsEventIndex, long roleId) throws SystemException
+    {
+        DynamicQuery dynamicQuery = OperationLimitsLocalServiceUtil.dynamicQuery();
+        dynamicQuery.add(PropertyFactoryUtil.forName("operationsEventIndex").eq(operationsEventIndex));
+        dynamicQuery.add(PropertyFactoryUtil.forName("roleId").eq(roleId));
+        List list = OperationsHistoryLocalServiceUtil.dynamicQuery(dynamicQuery);
+        return list;
+    }
 }

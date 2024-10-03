@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.utils;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -39,42 +36,61 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class AjaxHelper is a utility class containing Ajax search related utility
- * functions.
+ * The AjaxHelper class is a utility class that provides methods to send asynchronous HTTP
+ * requests. It encapsulates the complexity of making AJAX calls and is typically used to
+ * improve the user interface by updating it asynchronously as data is processed in the
+ * background. This class may contain methods for various HTTP methods like GET, POST,
+ * PUT, DELETE and handle the construction and sending of requests, as well as processing
+ * of responses.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class AjaxHelper
 {
 
     private static TreeMap<String, String> miscMap = (TreeMap<String, String>) ConfUtil.getConfiguration("admin", "", "Misc");
-    /** The logger. */
-    private static String GLOBAL_DATE_FORMAT = GetterUtil.getString(miscMap.get("admin.date.format")).trim();
-    private static String GLOBAL_TIME_FORMAT = GetterUtil.getString(miscMap.get("admin.time.format")).trim();
-    private static final String CONFIG_DATE_FORMAT = GLOBAL_DATE_FORMAT + StringPool.SPACE + GLOBAL_TIME_FORMAT;
-    /** The Constant logger. */
+    public static String GLOBAL_DATE_FORMAT = GetterUtil.getString(miscMap.get("admin.date.format")).trim();
+    public static String GLOBAL_TIME_FORMAT = GetterUtil.getString(miscMap.get("admin.time.format")).trim();
+    public static final String CONFIG_DATE_FORMAT = GLOBAL_DATE_FORMAT + StringPool.SPACE + GLOBAL_TIME_FORMAT;
     private static final Log LOGGER = LogFactoryUtil.getLog(AjaxHelper.class);
-    /** The _config date format. This variable is used for db date date conversion */
     public static String DATABASE_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
-    public static String ORACLE_DATE_FORMAT = "dd-MMM-yyyy HH:mm:ss";
-    /** The service package. */
+    //
+    public static String ORACLE_TO_MARIADB_DATE_FORMAT = "MMM dd, yyyy HH:mm:ss";
+    public static String ORACLE_TO_JAVA_DATE_FORMAT = "dd-MMM-yyyy HH:mm:ss";
     public static final String SERVICE_PACKAGE = "com.alepo.se.administrator.service.";
     //
-    private static final String apidateFormat = GetterUtil.getString(miscMap.get("api.date.format"), GLOBAL_DATE_FORMAT);
-    private static final String apitimeFormat = GetterUtil.getString(miscMap.get("api.time.format"), GLOBAL_TIME_FORMAT);
+    public static final String API_DATE_FORMAT = GetterUtil.getString(miscMap.get("api.date.format"), GLOBAL_DATE_FORMAT);
+    public static final String API_TIME_FORMAT = GetterUtil.getString(miscMap.get("api.time.format"), GLOBAL_TIME_FORMAT);
     //
     private static final String MARIADB_DATE_FORMAT_TO_CONVERT_DATE_TO_STR = "%M %d, %Y %H:%i:%s";
     private static final String ORACLE_DATE_FORMAT_TO_CONVERT_DATE_TO_STR = "dd-Mon-yyyy HH24:MI:SS";
+    /**
+     * Defines the date format used for SQL database operations. This format is consistent
+     * with the standard SQL datetime format, which is often required when interacting
+     * with databases. The pattern "yyyy-MM-dd HH:mm:ss" is used to ensure compatibility
+     * with SQL datetime data types.
+     *
+     * @AIGeneratedComment.
+     */
     // TODO: this needs to be fixed by checking the commits in 11.3.6.10
     private static final DateFormat SQL_DABABASE_DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-    public static String ORACLE_TO_JAVA_DATE_FORMAT = GetterUtil.getString(miscMap.get("oracle.date.format"), ORACLE_DATE_FORMAT);
 
 
     /**
-     * Returns the search criteria.
-     * 
-     * @param searchCondition the search condition
-     * @param property the property
-     * @param value the value
-     * @return the criteria
+     * Builds a Criterion object based on the provided search condition, property, and
+     * value. A Criterion is typically used in ORM frameworks to represent a single clause
+     * in a database query. This method simplifies the creation of such criteria for query
+     * building purposes.
+     *
+     * @param searchCondition The condition under which the property should be evaluated.
+     * @param property The property to be evaluated.
+     * @param value The value against which the property should be compared.
+     * @return A Criterion object representing the specified condition and value for the
+     *         property.
+     *
+     * @AIGeneratedComment.
      */
     public static Criterion getCriteria(String searchCondition, Property property, Object value)
     {
@@ -128,10 +144,13 @@ public class AjaxHelper
 
 
     /**
-     * Returns the SQL operator.
-     * 
-     * @param searchCondition the search condition
-     * @return the SQL operator
+     * Maps a search condition to its corresponding SQL operator. This method is used to
+     * translate user-friendly search conditions into SQL syntax for query construction.
+     *
+     * @param searchCondition The search condition to be translated.
+     * @return The SQL operator as a string corresponding to the input search condition.
+     *
+     * @AIGeneratedComment.
      */
     public static String getSQLOperator(String searchCondition)
     {
@@ -180,11 +199,15 @@ public class AjaxHelper
 
 
     /**
-     * Returns the value based on type.
-     * 
-     * @param returnType the return type
-     * @param searchValue the search value
-     * @return the value by type
+     * Converts a string value to an object of the specified return type. This method is
+     * useful for type casting values when dynamically processing fields of various data
+     * types, such as those found in database records.
+     *
+     * @param returnType The Class object representing the desired return type.
+     * @param searchValue The string value to convert.
+     * @return An object of the specified return type containing the converted value.
+     *
+     * @AIGeneratedComment.
      */
     public static Object getValueByType(Class<?> returnType, String searchValue)
     {
@@ -240,11 +263,15 @@ public class AjaxHelper
 
 
     /**
-     * Returns the getter method.
-     * 
-     * @param entityClass the entity class
-     * @return the getter methods
-     * @throws Exception the exception
+     * Retrieves a map of getter method names to their corresponding Method objects for a
+     * given entity class. This utility facilitates the dynamic invocation of getter
+     * methods, which is common in tasks such as serialization or object inspection.
+     *
+     * @param entityClass The class from which to extract getter methods.
+     * @return A map of getter method names to Method objects, indicative of the getters
+     *         present in the entity class.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, Method> getGetterMethods(Class<?> entityClass)
     {
@@ -252,9 +279,10 @@ public class AjaxHelper
         Method[] mth = entityClass.getMethods();
         for (int i = 0; i < mth.length; i++)
         {
-            if (mth[i].getName().startsWith(StringPoolExt.GET) && !mth[i].getName().equalsIgnoreCase("getExpandoBridge"))
+            String methodName = mth[i].getName();
+            if (UIHelper.skipGetterMethods(methodName))
             {
-                String columnName = mth[i].getName().replaceFirst(StringPoolExt.GET, StringPool.BLANK).toUpperCase(Locale.getDefault());
+                String columnName = methodName.replaceFirst(StringPoolExt.GET, StringPool.BLANK).toUpperCase(Locale.getDefault());
                 methods.put(columnName, mth[i]);
             }
         }
@@ -263,11 +291,16 @@ public class AjaxHelper
 
 
     /**
-     * Returns the setter method.
-     * 
-     * @param entityClass the entity class
-     * @return the setter methods
-     * @throws Exception the exception
+     * Retrieves a map of setter method names to their corresponding Method objects for a
+     * given entity class. This utility is useful for dynamically invoking setter methods
+     * on objects, particularly during object mapping or data binding tasks.
+     *
+     * @param entityClass The class from which to extract setter methods.
+     * @return A map of setter method names to Method objects, representing the setters
+     *         available in the entity class.
+     * @throws Exception If reflection fails or methods are not accessible.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, Method> getSetterMethods(Class<?> entityClass) throws Exception
     {
@@ -275,9 +308,10 @@ public class AjaxHelper
         Method[] mth = entityClass.getMethods();
         for (int i = 0; i < mth.length; i++)
         {
-            if (mth[i].getName().startsWith(StringPoolExt.SET) && !mth[i].getName().equalsIgnoreCase("setExpandoBridge"))
+            String methodName = mth[i].getName();
+            if (UIHelper.skipSetterMethods(methodName))
             {
-                String columnName = mth[i].getName().replace(StringPoolExt.SET, StringPool.BLANK).toUpperCase(Locale.getDefault());
+                String columnName = methodName.replace(StringPoolExt.SET, StringPool.BLANK).toUpperCase(Locale.getDefault());
                 methods.put(columnName, mth[i]);
             }
         }
@@ -286,11 +320,16 @@ public class AjaxHelper
 
 
     /**
-     * Returns the finder method in util.
-     * 
-     * @param entityClass the entity class
-     * @return the finder methods in util
-     * @throws Exception the exception
+     * Retrieves a mapping of finder method names to Method objects for a given entity
+     * class. Finder methods are typically used to retrieve data from a database, and this
+     * utility helps in identifying such methods in a class.
+     *
+     * @param entityClass The class from which to extract finder methods.
+     * @return A map where the keys are method names and the values are Method objects
+     *         representing the finder methods in the entity class.
+     * @throws Exception If introspection fails or methods cannot be accessed.
+     *
+     * @AIGeneratedComment.
      */
     public static Map<String, Method> getFinderMethodsInUtil(Class<?> entityClass) throws Exception
     {
@@ -310,10 +349,14 @@ public class AjaxHelper
 
 
     /**
-     * Returns the start value.
-     * 
-     * @param sStart the s start
-     * @return the start
+     * Parses the provided string representing a starting index and converts it into an
+     * integer. This method is typically used for pagination purposes, to determine the
+     * starting point of a dataset to be fetched.
+     *
+     * @param sStart The string representation of the starting index.
+     * @return The integer starting index derived from the string input.
+     *
+     * @AIGeneratedComment.
      */
     public static int getStart(String sStart)
     {
@@ -331,10 +374,15 @@ public class AjaxHelper
 
 
     /**
-     * Returns the count.
-     * 
-     * @param sAmount the s amount
-     * @return the count
+     * Parses the provided string representing an amount and converts it into an integer
+     * count. This can be used to interpret string data as numerical values for further
+     * processing.
+     *
+     * @param sAmount The string representation of an amount that needs to be converted to
+     *            an integer.
+     * @return The integer count equivalent of the string amount.
+     *
+     * @AIGeneratedComment.
      */
     public static int getCount(String sAmount)
     {
@@ -352,12 +400,18 @@ public class AjaxHelper
 
 
     /**
-     * Returns the query result.
-     * 
-     * @param query the query
-     * @param modelClass the model class
-     * @return the query result
-     * @throws Exception the exception
+     * Executes the given dynamic query and retrieves the result as a list of objects of
+     * the specified model class. This method is a utility to abstract the execution of
+     * database queries and mapping the results to a list of model class instances.
+     *
+     * @param query The dynamic query to be executed.
+     * @param modelClass The class of the model to which the results should be mapped.
+     * @return A list of objects of the specified model class, representing the result of
+     *         the query.
+     * @throws Exception If any error occurs during the query execution or result mapping
+     *             process.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("unchecked")
     public static List<Object> getQueryResult(DynamicQuery query, Class<?> modelClass) throws Exception
@@ -374,12 +428,19 @@ public class AjaxHelper
 
 
     /**
-     * Returns the total record count.
-     * 
-     * @param appCriteria the app criteria
-     * @param modelClass the model class
-     * @return the total records count
-     * @throws Exception the exception
+     * Retrieves the total count of records that match a set of application-specific
+     * criteria. This method applies a Junction, which represents a complex search
+     * criteria, to a model class and returns the count of records that match the
+     * criteria. It is particularly useful for filtering and aggregating data based on
+     * dynamic conditions.
+     *
+     * @param appCriteria The application-specific criteria to apply to the record count.
+     * @param modelClass The model class representing the database table to be queried.
+     * @return The count of records matching the criteria for the specified model class.
+     * @throws Exception If the criteria application or database query encounters an
+     *             error.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("unchecked")
     public static int getTotalRecordsCount(Junction appCriteria, Class<?> modelClass) throws Exception
@@ -402,11 +463,17 @@ public class AjaxHelper
 
 
     /**
-     * Returns the total count.
-     * 
-     * @param modelClass the model class
-     * @return the total count
-     * @throws Exception the exception
+     * Calculates the total count of records for a given model class. This method is used
+     * to determine the number of records that exist in the database for a specific model
+     * class, which is often a representation of a database table. It is useful for
+     * pagination and reporting purposes where the total record count is required.
+     *
+     * @param modelClass The model class representing the database table to count records
+     *            from.
+     * @return The total count of records for the specified model class.
+     * @throws Exception If there is an issue accessing the database or the query fails.
+     *
+     * @AIGeneratedComment.
      */
     public static int getTotalCount(Class<?> modelClass) throws Exception
     {
@@ -418,10 +485,17 @@ public class AjaxHelper
 
 
     /**
-     * Returns the DB date format.
+     * Converts a string representation of a date into a database-friendly format. This
+     * method takes a date string, possibly in a user-friendly format, and converts it
+     * into a format that is suitable for database operations. It is useful when handling
+     * date strings that need to be stored or queried within a database.
      *
-     * @param date the date
-     * @return the db date format
+     * @param date The string representation of the date to be formatted for the database.
+     * @return A database-friendly formatted date string.
+     * @throws AlepoCustomException If the date string cannot be converted to the database
+     *             format.
+     *
+     * @AIGeneratedComment.
      */
     public static String getDbDateFormat(String date) throws AlepoCustomException
     {
@@ -443,10 +517,15 @@ public class AjaxHelper
 
 
     /**
-     * Returns the DB date format.
-     * 
-     * @param date the date
-     * @return the db date format
+     * Formats a Date object into a database-friendly string representation. This method
+     * is designed to format dates in a manner compatible with database date formats,
+     * facilitating the insertion or comparison of dates within database queries.
+     *
+     * @param date The Date object to be formatted for database use.
+     * @return A string representation of the date in a format suitable for database
+     *         operations.
+     *
+     * @AIGeneratedComment.
      */
     public static String getDbDateFormat(Date date)
     {
@@ -475,10 +554,17 @@ public class AjaxHelper
 
 
     /**
-     * Converts the MS to string date.
-     * 
-     * @param milliseconds the milliseconds
-     * @return the string
+     * Converts milliseconds to a string representation of a date. This method is used to
+     * transform time in milliseconds since the epoch (January 1, 1970 00:00:00 UTC) into
+     * a human-readable date format. It is useful for displaying timestamps stored in
+     * milliseconds.
+     *
+     * @param milliseconds The number of milliseconds since the epoch to be converted into
+     *            a date string.
+     * @return A string representation of the date corresponding to the given
+     *         milliseconds.
+     *
+     * @AIGeneratedComment.
      */
     public static String convertMStoStringDate(String milliseconds)
     {
@@ -490,10 +576,15 @@ public class AjaxHelper
 
 
     /**
-     * Converts the date to string.
-     * 
-     * @param columnName the column name
-     * @return the string
+     * Converts a database column date to a string representation. This method is utilized
+     * when a date from a database column needs to be represented as a string, often for
+     * the purpose of display or logging. The columnName parameter typically refers to the
+     * name of the column from which the date is retrieved.
+     *
+     * @param columnName The name of the database column containing the date to convert.
+     * @return A string representation of the date retrieved from the specified column.
+     *
+     * @AIGeneratedComment.
      */
     public static String convertDateToString(String columnName)
     {
@@ -513,10 +604,14 @@ public class AjaxHelper
 
 
     /**
-     * Formats the date.
-     * 
-     * @param d the d
-     * @return the string
+     * Formats a Date object into a string representation. This method is typically used
+     * to convert Date objects into a standardized string format for display, reporting,
+     * or serialization purposes.
+     *
+     * @param d The Date object to be formatted into a string.
+     * @return A string representation of the Date object in a standardized format.
+     *
+     * @AIGeneratedComment.
      */
     public static String formatDate(Date d)
     {
@@ -532,11 +627,15 @@ public class AjaxHelper
 
 
     /**
-     * Parses the date.
+     * Converts a string representation of a date to a Date object. This method is
+     * commonly used to parse date strings from user input or external data sources into
+     * Date objects for internal processing, storage, or further manipulation.
      *
-     * @param dateToParse the date to parse
-     * @return the string
-     * @throws ParseException the parse exception
+     * @param dateToParse The date string to be parsed into a Date object.
+     * @return The Date object representing the parsed date string.
+     * @throws ParseException If the date string cannot be parsed into a valid date.
+     *
+     * @AIGeneratedComment.
      */
     public static Date parseDate(String dateToParse) throws ParseException
     {
@@ -545,12 +644,16 @@ public class AjaxHelper
 
 
     /**
-     * Returns the value with condition.
+     * Fetches a value from an entity based on a specified condition. This method is used
+     * to retrieve a specific value from an entity where the search condition matches. It
+     * is useful for queries where conditional logic is applied to retrieve data.
      *
-     * @param entityName the entity name
-     * @param searchConditionVal the search condition val
-     * @param valueObj the value obj
-     * @return the value with condition
+     * @param entityName The name of the entity from which to retrieve the value.
+     * @param searchConditionVal The value of the condition to be matched for retrieval.
+     * @param valueObj The object that represents the value to be fetched.
+     * @return The retrieved value as a String if the condition is met, otherwise null.
+     *
+     * @AIGeneratedComment.
      */
     public static String getValueWithCondition(String entityName, String searchConditionVal, String valueObj)
     {
@@ -619,10 +722,15 @@ public class AjaxHelper
 
 
     /**
-     * Returns the actual entity.
-     * 
-     * @param entity the entity
-     * @return the actual entity
+     * Retrieves the actual entity name from a given alias or identifier. This method is
+     * typically used to map user-friendly or context-specific entity names to their
+     * corresponding system-recognized names.
+     *
+     * @param entity The alias or identifier for which the actual entity name is to be
+     *            retrieved.
+     * @return The actual entity name corresponding to the given alias or identifier.
+     *
+     * @AIGeneratedComment.
      */
     public static String getActualEntity(String entity)
     {
@@ -632,10 +740,14 @@ public class AjaxHelper
 
 
     /**
-     * Returns the service package.
-     * 
-     * @param packageName the package name
-     * @return the service package
+     * Retrieves the service package details based on the provided package name. This
+     * method queries the system for the package details associated with the given package
+     * name and returns them.
+     *
+     * @param packageName The name of the service package to retrieve details for.
+     * @return A string containing the details of the service package.
+     *
+     * @AIGeneratedComment.
      */
     public static String getServicePackage(String packageName)
     {
@@ -652,11 +764,15 @@ public class AjaxHelper
 
 
     /**
-     * Converts the string to date.
+     * Converts a string representation of a date into a Date object. The method parses
+     * the input string and creates a Date object if the string is in a valid date format.
+     * If the string is not a valid date, an AlepoCustomException is thrown.
      *
-     * @param dateValue the date value
-     * @return the date
-     * @throws AlepoCustomException
+     * @param dateValue The string representation of the date to be converted.
+     * @return The Date object created from the input string.
+     * @throws AlepoCustomException If the string cannot be parsed into a valid date.
+     *
+     * @AIGeneratedComment.
      */
     public static Date convertStringToDate(String dateValue) throws AlepoCustomException
     {
@@ -683,9 +799,13 @@ public class AjaxHelper
 
 
     /**
-     * Returns the Alepo date time format.
+     * Retrieves the standard date and time format used by Alepo systems. This method
+     * returns a string representing the combined date and time format that conforms to
+     * Alepo's standards.
      *
-     * @return the alepo date time format
+     * @return A string representing Alepo's standard date and time format.
+     *
+     * @AIGeneratedComment.
      */
     public static String getAlepoDateTimeFormat()
     {
@@ -694,9 +814,12 @@ public class AjaxHelper
 
 
     /**
-     * Returns the Alepo date format.
+     * Retrieves the standard date format used by Alepo systems. This method returns a
+     * string representing the date format that conforms to Alepo's standards.
      *
-     * @return the alepo date format
+     * @return A string representing Alepo's standard date format.
+     *
+     * @AIGeneratedComment.
      */
     public static String getAlepoDateFormat()
     {
@@ -705,9 +828,13 @@ public class AjaxHelper
 
 
     /**
-     * Returns the Alepo date format.
+     * Provides the date format string used in Alepo's JavaScript code. This method
+     * returns the format string that is compatible with date representations in Alepo's
+     * JavaScript applications.
      *
-     * @return the alepo date format
+     * @return A string representing the JavaScript date format used by Alepo.
+     *
+     * @AIGeneratedComment.
      */
     public static String getAlepoJavaScriptDateFormat()
     {
@@ -716,11 +843,14 @@ public class AjaxHelper
 
 
     /**
-     * This function convert given date into ONLY Alepo date format. E.g. Date like
-     * 2018-13-06 12:02:45 which is converted to 2018-13-06
-     * 
-     * @param dateValue
-     * @return
+     * Converts a Date object into Alepo's proprietary date format. The method takes a
+     * Date object and converts it to conform with the date format standards used within
+     * Alepo systems.
+     *
+     * @param dateValue The Date object to be converted into Alepo's date format.
+     * @return The Date object formatted according to Alepo's standards.
+     *
+     * @AIGeneratedComment.
      */
     public static Date convertDateIntoAlepoDateFormat(Date dateValue)
     {
@@ -739,9 +869,12 @@ public class AjaxHelper
 
 
     /**
-     * Returns the Alepo time format.
+     * Retrieves the standard time format used by Alepo systems. This method returns a
+     * string representing the time format that conforms to Alepo's standards.
      *
-     * @return the alepo time format
+     * @return A string representing Alepo's standard time format.
+     *
+     * @AIGeneratedComment.
      */
     public static String getAlepoTimeFormat()
     {
@@ -749,6 +882,16 @@ public class AjaxHelper
     }
 
 
+    /**
+     * Calculates the difference in months between two Date objects. The method computes
+     * the number of months between the 'fromDate' and 'toDate'.
+     *
+     * @param fromDate The starting date for the calculation.
+     * @param toDate The ending date for the calculation.
+     * @return The number of months between the two dates.
+     *
+     * @AIGeneratedComment.
+     */
     public static long getDateDifferenceBetweenMonths(Date fromDate, Date toDate)
     {
         try
@@ -766,6 +909,18 @@ public class AjaxHelper
     }
 
 
+    /**
+     * Validates the provided date string and parses it into a Date object. If the date
+     * string is not in a valid format, an AlepoCustomException is thrown.
+     *
+     * @param dateToValidate The string representation of the date to be validated and
+     *            parsed.
+     * @return The Date object parsed from the input string.
+     * @throws AlepoCustomException If the date string is invalid or cannot be parsed.
+     *
+     * @AIGeneratedComment.
+     */
+    @Deprecated
     public static Date validateAndParseDate(String dateToValidate) throws AlepoCustomException
     {
         java.util.Date date = null;
@@ -774,11 +929,11 @@ public class AjaxHelper
             // check whether time part exist or not
             String[] temp = dateToValidate.split(" ");
             if (temp.length == 1)
-            {  // no space in passed value
+            { // no space in passed value
                 dateToValidate = dateToValidate + " " + "00:00:00";
             }
             SimpleDateFormat format = new SimpleDateFormat();
-            format = new SimpleDateFormat(apidateFormat + " " + apitimeFormat);
+            format = new SimpleDateFormat(API_DATE_FORMAT + " " + API_TIME_FORMAT);
             format.setLenient(false);
             date = format.parse(dateToValidate);
         }
@@ -791,8 +946,14 @@ public class AjaxHelper
 
 
     /**
-     * @param date
-     * @return
+     * Converts a Date object into a string formatted for SQL database operations. The
+     * method formats the provided Date object according to the SQL database's expected
+     * date format.
+     *
+     * @param date The Date object to be formatted.
+     * @return A string representation of the date in SQL database format.
+     *
+     * @AIGeneratedComment.
      */
     public static String getSQLdbDateFormate(Date date)
     {

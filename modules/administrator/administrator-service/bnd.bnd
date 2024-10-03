@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Administrator DB Service
 Bundle-SymbolicName: com.alepo.se.administrator.service
-Bundle-Version: 12.2.5
+Bundle-Version: 12.3.1
 Revision: HEAD
 Branch: main
 Liferay-Require-SchemaVersion: 1.0.0
@@ -10,6 +10,7 @@ Export-Package:\
 	com.alepo.se.administrator.model.impl
 Import-Package:\
 	!org.aspectj.runtime.internal,\
+	com.alepo.se.administrator.utils*,\
 	\
 	!groovyjarjarantlr
 	*

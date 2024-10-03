@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.helper;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -28,21 +25,34 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class RestrictionUtil exposes functions to check the allowed limit for a process
- * based on role.
+ * The RestrictionUtil class provides methods to check and enforce access restrictions
+ * within the application.
+ *
+ * This class includes methods to validate user roles, check for limit configurations, and
+ * ensure that operations are allowed based on the context. It serves as a utility class
+ * to centralize the logic related to access control and restrictions.
+ *
+ * @AIGeneratedComment.
  * 
+ * @author jitendra.jaware
  */
 public class RestrictionUtil
 {
 
-    /** The Constant RESTRICTIONUTIL. */
     public static final String RESTRICTIONUTIL = "RestictionUtil";
-    /** The LOGGER. */
     private static Log logger = LogFactoryUtil.getLog(RestrictionUtil.class);
-    /** For end subscriber limit type value */
     private static int FOR_SUBSCRIBER = 1;
 
 
+    /**
+     * Provides a singleton instance of the RestrictionUtil class. This method ensures
+     * that only one instance of RestrictionUtil is used throughout the application,
+     * following the singleton design pattern.
+     *
+     * @return The singleton instance of the RestrictionUtil class. 
+ *
+ * @AIGeneratedComment.
+     */
     public static RestrictionUtil getInstance()
     {
         return new RestrictionUtil();
@@ -50,17 +60,15 @@ public class RestrictionUtil
 
 
     /**
-     * Returns check if system user/customer is allowed to proceed for given operation
-     * name. Throws AlepoCustomException for known cases.
-     * 
-     * Exceptions thrown are: <br/>
-     * AdminErrorCodes.DAYS_LIMIT_EXHAUSTED, <br/>
-     * AdminErrorCodes.WEEKS_LIMIT_EXHAUSTED, <br/>
-     * AdminErrorCodes.MONTHS_LIMIT_EXHAUSTED, <br/>
-     * AdminErrorCodes.YEAR_LIMIT_EXHAUSTED, <br/>
-     * 
-     * @param ctx the ctx
-     * @throws AlepoCustomException the alepo custom exception
+     * Validates whether the operation within the given delegate context is permitted.
+     * This method checks the context against predefined rules and restrictions to ensure
+     * the operation is allowed.
+     *
+     * @param ctx The delegate context containing the operation details to validate.
+     * @throws AlepoCustomException if the operation is not allowed or if there is an
+     *             issue during validation. 
+ *
+ * @AIGeneratedComment.
      */
     public void isAllowed(DelegateContext ctx) throws AlepoCustomException
     {
@@ -122,10 +130,15 @@ public class RestrictionUtil
 
 
     /**
-     * This method will check given system user is configured in restricted list.
-     * 
-     * @param user
-     * @return
+     * Verifies if the given user has the necessary configurations set up in the system.
+     * This method checks various system-defined configurations that should be associated
+     * with the user.
+     *
+     * @param user The user to verify configurations for.
+     * @return true if the user is properly configured; false if any configuration is
+     *         missing or incorrect. 
+ *
+ * @AIGeneratedComment.
      */
     private boolean checkUserIsConfigured(User user)
     {
@@ -140,11 +153,16 @@ public class RestrictionUtil
 
 
     /**
-     * It will return TRUE if operation limit configuration is exist for customer
-     * otherwise return FALSE.
-     * 
-     * @param operationsEvent
-     * @return
+     * Checks if a limit configuration exists for a customer related to a given operations
+     * event. This method determines the presence of a limit configuration tailored to the
+     * customer's profile within the context of the specified event.
+     *
+     * @param operationsEvent The operations event to check for associated limit
+     *            configurations.
+     * @return true if a limit configuration exists for the customer; false
+     *         otherwise. 
+ *
+ * @AIGeneratedComment.
      */
     private boolean isLimitConfigExistForCustomer(OperationsEvent operationsEvent)
     {
@@ -153,11 +171,17 @@ public class RestrictionUtil
 
 
     /**
-     * Return the list of role id which is configured in operation limit.
-     * 
-     * @param operationsEvent
-     * @param user
-     * @return
+     * Retrieves a list of limit configuration identifiers that exist for a given role
+     * associated with an operations event. This method queries the limit configurations
+     * based on the role of the user and the specific operations event.
+     *
+     * @param operationsEvent The operations event associated with the limit
+     *            configurations.
+     * @param user The user whose role is to be checked for limit configurations.
+     * @return A List of Long values representing the identifiers of the limit
+     *         configurations. 
+ *
+ * @AIGeneratedComment.
      */
     private List<Long> getLimitConfigExistForRole(OperationsEvent operationsEvent, User user)
     {
@@ -196,12 +220,16 @@ public class RestrictionUtil
 
 
     /**
-     * Checks for role.
+     * Determines if the specified Liferay user has the role with the given name. This
+     * method checks the user's roles to see if the specified role is assigned.
      *
-     * @param roleName the role name
-     * @param liferayUserId the liferay user id
-     * @return true, if successful
-     * @throws Exception the exception
+     * @param roleName The name of the role to check against the user's roles.
+     * @param liferayUserId The unique identifier of the Liferay user.
+     * @return true if the user has the specified role; false otherwise.
+     * @throws Exception if there is an error accessing the user's role
+     *             information. 
+ *
+ * @AIGeneratedComment.
      */
     protected boolean hasRole(String roleName, long liferayUserId) throws Exception
     {

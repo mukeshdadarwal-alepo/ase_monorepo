@@ -1,17 +1,4 @@
 package com.alepo.se.administrator.rba.config;
-/**
- * Copyright 2000-present Liferay, Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
- * file except in compliance with the License. You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
- * KIND, either express or implied. See the License for the specific language governing
- * permissions and limitations under the License.
- */
 
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -26,11 +13,35 @@ import javax.portlet.PortletConfig;
 
 
 /**
- * @author Liferay
+ * The RBAConfigurationAction class extends the DefaultConfigurationAction to provide
+ * custom action processing logic specific to Role-Based Access (RBA) portlet
+ * configurations.
+ *
+ * This class is responsible for handling configuration actions related to RBA settings
+ * within a portlet environment. It overrides necessary methods to implement the business
+ * logic for processing configuration updates, validation, and other RBA-specific
+ * behaviors.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class RBAConfigurationAction extends DefaultConfigurationAction
 {
 
+    /**
+     * Processes the action request for portlet configuration changes. This method is
+     * invoked when a user interacts with the portlet's configuration page, typically to
+     * update settings. It handles the business logic for updating portlet configuration
+     * settings and may trigger further actions based on those changes.
+     * 
+     * @param portletConfig The configuration of the current portlet.
+     * @param actionRequest The action request object containing the submitted data.
+     * @param actionResponse The action response object to send a reply to the client.
+     * @throws Exception If there is an issue processing the action request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processAction(PortletConfig portletConfig, ActionRequest actionRequest, ActionResponse actionResponse) throws Exception
     {
