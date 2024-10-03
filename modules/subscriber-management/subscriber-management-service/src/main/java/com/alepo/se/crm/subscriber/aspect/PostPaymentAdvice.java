@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 
 import java.util.List;
 
@@ -109,8 +110,17 @@ public class PostPaymentAdvice
                     throw e;
                 }
             }
-            if(ctx.containsKey("reversePayment") && ctx.getStringValue("transactionType").equalsIgnoreCase("Debit")) {
-                callCM(ctx);
+            if (ctx.containsKey("reversePaymentNumber") && ctx.getStringValue("transactionType").equalsIgnoreCase("Debit"))
+            {
+                String subscriberId = ctx.getStringValue("subscriberId");
+                String queryId = "DunningList.query";
+                String queryStr = SqlQueriesUtil.getInstance().getQuery(queryId) + " AND u.USERID = '" + subscriberId + "'";
+                List<Object[]> extractedList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, null, null, null, 0, 100);
+                if (!extractedList.isEmpty())
+                {
+                    ctx.setValue("isDunningCalled", true);
+                    callCM(ctx);
+                }
             }
             Affiliates postPaymentForAffiliates = AffiliatesLocalServiceUtil.getAffiliates(subscriber.getSubscriberId());
             // cash Register not for postPayment done for affiliate.
@@ -154,24 +164,17 @@ public class PostPaymentAdvice
             {
                 try
                 {
-                    if(ctx.containsKey("reversePayment")) 
+                    if (ctx.containsKey("reversePaymentNumber") && ctx.containsKey("isDunningCalled"))
                     {
-                        String queryId = "DUNNING_EXTRACTION.LIST";
-                        String queryStr = SqlQueriesUtil.getInstance().getQuery(queryId);
-                        List<Object[]> extractedList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, null, null, null, 0, 1000000);
-                        logger.info("extractedList List"+extractedList);
-                        Long subscriberId = Long.parseLong(ctx.getStringValue("subscriberId"));
-                        if(isSubscriberIdPresent(extractedList,subscriberId)) {
-                            ctx.setValue("callMethod","reverseDunning");
-                            methodCall.reverseDunning(ctx);
-                            logger.info("CM called.");
-                        }  
+                        ctx.setValue("callMethod", "reverseDunning");
+                        methodCall.reverseDunning(ctx);
+                        logger.info("CM called.");
                     }
-                    else 
-                    {                        
+                    else
+                    {
                         methodCall.postPayment(ctx);
-                        logger.info("CM called."); 
-                    }  
+                        logger.info("CM called.");
+                    }
                 }
                 catch (Exception e)
                 {
@@ -180,17 +183,6 @@ public class PostPaymentAdvice
             }
         }).start();
     }
-    
-    
-    public boolean isSubscriberIdPresent(List<Object[]> extractedList, Long subscriberId) {
-        for (Object[] record : extractedList) {
-            if (record != null && record[0] != null && record[0].equals(subscriberId)) {
-                return true; 
-            }
-        }
-        return false;
-    }
-
 
 
     /**
