@@ -288,7 +288,7 @@ function convertCommand(){
 				    <%} %>
 					</div>
 				</fieldset>
-				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+				<alepo-core:div class="actions alepo-card-footer mx-2">
 				 <%if(request.getParameter("clone")!=null){%>
 				  <alepo-core:submit  class="save-button" iconClass="fa-solid fa-clone btn-icon"  languageKey="CLONE" onclick="return clone();"/>
 				 <%}else{%>

@@ -85,7 +85,7 @@
 				<br/>
 			</alepo-core:div>
 </fieldset>			
-<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+<alepo-core:div class="actions alepo-card-footer mx-2">
 <%	if(request.getParameter("mode") == null) { %>
 		<alepo-core:submit id="contractfee-add" class="save-button" languageKey="SAVE"  iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return validateOptionContractFee();" />
 <%	} else {  %>		

@@ -643,7 +643,7 @@
  	</alepo-core:tr>
 </table>
 </div>
-<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+<alepo-core:div class="actions alepo-card-footer mx-2">
 	<%  if(request.getParameter("mode") == null) { %>
         <button id="fee-add" type="submit" class="save-button" languageKey="SAVE" onclick="validateCheckbox(); return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');"><i class="fa-solid fa-floppy-disk btn-icon"></i> <alepo-core:message key="SAVE" />
         </button>

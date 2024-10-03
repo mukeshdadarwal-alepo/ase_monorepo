@@ -90,7 +90,7 @@
 			</alepo-core:div>
 		</alepo-core:div>
 	
-		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+		<alepo-core:div class="actions alepo-card-footer mx-2">
 			<alepo-core:submit id="update-button" languageKey="UPDATE" onclick="return validateRewardPointPolicy();" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 			<button type="button" class="cancel-button" onclick="navigateToList();">
                 <i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />

@@ -169,7 +169,7 @@
 			</alepo-core:div>
 		</fieldset>
 
-		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+		<alepo-core:div class="actions alepo-card-footer mx-2">
 		<%if(accountSwitchFeesIndex == 0L){%>
 			<alepo-core:submit id="save-button"  languageKey='SAVE' class="save-button" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 			<button type="button" id="reset-button" onclick="resetForm('alepo-accountswitchfees-fm');setDefaultValues()">
