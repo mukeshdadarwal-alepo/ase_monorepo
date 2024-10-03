@@ -706,7 +706,7 @@
 			</alepo-core:div>
 		</fieldset>
 
-	    <div class="actions alepo-card-footer p-3 mx-2">
+	    <div class="actions alepo-card-footer mx-2">
 			<button id="save-button" type="submit" onclick="return frmSubmitCheck(); chkSelectedBanksRPP();"><i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="SAVE" />
 			</button>
 	 		<alepo-core:button id="reset-button" languageKey="RESET" onclick="resetForm('alepo-rateplanperiod-fm');" iconClass="fa-solid fa-arrows-rotate btn-outline-icon" />

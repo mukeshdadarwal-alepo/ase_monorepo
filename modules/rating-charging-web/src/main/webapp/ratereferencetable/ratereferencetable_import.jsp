@@ -163,7 +163,7 @@ jQuery(document).ready(function()
 	</fieldset>
 	</alepo-core:div>
 	
-	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+	<alepo-core:div class="actions alepo-card-footer mx-2">
 		<alepo-core:submit id="import-records" class="save-button" languageKey='IMPORT_RECORDS' onclick="return createTableName()" dependson="import-records" iconClass="fa-solid fa-file-import btn-icon"/>
 		<button type="reset" class="reset-button">
           <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>

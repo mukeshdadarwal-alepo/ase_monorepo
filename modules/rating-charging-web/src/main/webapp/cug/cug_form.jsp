@@ -68,7 +68,7 @@
                     </alepo-core:div>
                 </div>
             </div>
-            <div class="actions alepo-card-footer p-3 mx-2">
+            <div class="actions alepo-card-footer mx-2">
                 <%if(recId == null){%>
                     <alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-cug-button" iconClass="fa-solid fa-floppy-disk btn-icon"/>
                     <button type="button" id="reset-button" onclick="resetForm('alepo-cug-fm');">
