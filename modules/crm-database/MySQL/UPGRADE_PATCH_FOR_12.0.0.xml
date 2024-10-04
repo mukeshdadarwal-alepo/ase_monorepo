@@ -2017,21 +2017,39 @@
 	    <tagDatabase tag='12.3.2_6Sept2024_17:30:00' />
 	</changeSet>
 	<changeSet author="Ruhi.Sharma" id="11Sept2024_17:30:00">
-    <comment>SER-11708: Erefill - Notification text is incorrect on success of offer purchase</comment>
-    <sql>
-        <![CDATA[
-        UPDATE `event` SET `CUSTOM1` = '[email]' WHERE `EVENTNAME` = 'EREFILL_SUCCESS_NOTIFICATION_EMAIL';
-        ]]>
-    </sql>
-    <rollback>
-        <sql>
-        <![CDATA[
-        UPDATE `event` SET `CUSTOM1` = '[subscriberEmail]' WHERE `EVENTNAME` = 'EREFILL_SUCCESS_NOTIFICATION_EMAIL';
-        ]]>
-        </sql>
-    </rollback>
-</changeSet>
-<changeSet author="Ruhi.Sharma" id="11Sept2024_17:30:00_tag">
-    <tagDatabase tag="12.3.2_11Sept2024_17:30:00" />
-</changeSet>
+		<comment>SER-11708: Erefill - Notification text is incorrect on success of offer purchase</comment>
+		<sql>
+			<![CDATA[
+				UPDATE `event` SET `CUSTOM1` = '[email]' WHERE `EVENTNAME` = 'EREFILL_SUCCESS_NOTIFICATION_EMAIL';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				UPDATE `event` SET `CUSTOM1` = '[subscriberEmail]' WHERE `EVENTNAME` = 'EREFILL_SUCCESS_NOTIFICATION_EMAIL';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="Ruhi.Sharma" id="11Sept2024_17:30:00_tag">
+		<tagDatabase tag="12.3.2_11Sept2024_17:30:00" />
+	</changeSet>
+	<changeSet author="mayur.jaware" id="03Oct2024_16:20:00">
+		<comment>SER-11712: As a CRM I want to automatically update a customer's status in the dunning system after a payment reversal</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('DunningList.query', 'SELECT CONCAT(u.userId) as subscriberID FROM users u JOIN bills b ON u.userindex = b.userindex JOIN billingpolicies bp ON u.billingpolicyindex = bp.billingpolicyindex WHERE bp.isprepaid <> 1 AND (b.duedate <= NOW() OR ((b.duedate IS NULL OR b.duedate = '') AND b.createdate <= NOW())) AND ROUND(b.unpaidamount, 2) > 0 AND u.DUNNINGACTIONSTATUS <> 1 AND u.AccountStatus IN (0,9) ', 'ALL', 'This query check for dunning user');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				DELETE FROM sqlquery WHERE QUERYID = 'DunningList.query';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="mayur.jaware" id="03Oct2024_16:20:00_tag">
+		<tagDatabase tag="12.3.2_03Oct2024_16:20:00" />
+	</changeSet>
 </databaseChangeLog>
