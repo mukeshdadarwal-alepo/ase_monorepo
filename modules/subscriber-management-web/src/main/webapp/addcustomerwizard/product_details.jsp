@@ -1,37 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 <%
     PortletURL renderServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
@@ -82,52 +48,19 @@
         </alepo-core:div>
      <alepo-core:div class="col-md-6 pb-2">
        <alepo-core:div class="row">
-         <label><alepo-core:message key="PRODUCT_LOCATION"/></label>
-       </alepo-core:div>
-       <alepo-core:div class="row pb-2">
-           <alepo-core:select id="location"  name="location" onchange="loadProducts();">
-                 <option selected value="All"> All</option>
-              <% Map<String ,String> allowedLocations =ConfUtil.getInstance().getKeyValues("allowedplanlocations",""); 
-                    allowedLocations.remove("All", "All");
-              for(Map.Entry<String,String> entry : allowedLocations.entrySet()){
-             %>
-              <option value="<%=entry.getValue()%>"> <%=entry.getKey() %> </option>
-        <% } %>
-           </alepo-core:select>
-       </alepo-core:div>
-       <alepo-core:div class="row">
            <label for="productIndex"><alepo-core:message key="PRODUCT_TYPE"  dependson="productName"/></label>
        </alepo-core:div>
        <alepo-core:div class="row pb-2">
-           <alepo-core:select id="productName"  name="productName" class="" >
-               <option value="">--select plan--</option>
-           </alepo-core:select>
+           <alepo-core:input type="hidden" readonly="readonly" id="productName" name="productName" value="" class=""/> 
+           <portlet:renderURL var="productByUrl" windowState="pop_up">
+                <portlet:param name="mvcPath" value="/addcustomerwizard/product_popup.jsp" />
+                <portlet:param name="CMD" value="product_popup" />
+            </portlet:renderURL>
+           <alepo-core:buttonsearch id="productsName" class="required" inputValue="" readOnly="readonly" buttonName="searchPlans" buttonClass="" iconClass="" name="productSearch" popuptitle="Select Plan" modalurl='${productByUrl}' popupwidth="850" popupheight="800" popupId="product_Popup" />
            <br/>
            <font color="red"><alepo-core:span id="msg_product"></alepo-core:span></font>
        </alepo-core:div>
-
      </alepo-core:div>
-    <alepo-core:div class="col-md-6 pb-2">
-        <alepo-core:div class="row">
-             <label><alepo-core:message key="PLAN_TYPE"/></label>
-           </alepo-core:div>
-           <alepo-core:div class="row pb-2">
-               <alepo-core:select id="contractType"  name="contractType" onchange="loadProducts();">
-                  <option value="">Both</option>
-                  <option value="1"><alepo-core:message key="PREPAID"/></option>
-                   <option value="0"><alepo-core:message key="POSTPAID"/></option>
-               </alepo-core:select>
-           </alepo-core:div>
-        <alepo-core:div class="row description-div d-none pb-2 ">
-            <label><alepo-core:message key="DESCRIPTION" /></label>
-        </alepo-core:div>
-        <alepo-core:div class="row pb-2">
-            <div class="description-container">
-                <p name="textarea" class="productDescription gray-text" readonly></p>
-                <div class="description-popover"></div>
-            </div>
-        </alepo-core:div>
-    </alepo-core:div>
 </div>
 	<br/>
 	<div>

@@ -184,7 +184,7 @@
                     <alepo-core:div class="col-md-6 pb-2">
                         <alepo-core:div class="row">
                             <label>
-                                <alepo-core:message key="EMAIL" /></label>
+                                <alepo-core:message key="EMAIL" dependson="EMAIL" /></label>
                         </alepo-core:div>
                         <alepo-core:div class="row">
                             <alepo-core:input type="text" name="email"
