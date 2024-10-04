@@ -27,11 +27,17 @@
 	LinkedHashMap<Long, long[]> scopes = announcementsDisplayContext.getAnnouncementScopes();
 
 	try {
+	    List<Role> roles = RoleLocalServiceUtil.getRoles(1, "System Admin");
 	    List<Long> roleIdList = LongStream.of(themeDisplay.getUser().getRoleIds()).boxed().collect(Collectors.toList());
-        boolean hasRoleUser = UserLocalServiceUtil.hasRoleUser(themeDisplay.getCompanyId(), "Administrator", themeDisplay.getUserId(), false);
-        if (hasRoleUser)
+        boolean hasAdminRole = UserLocalServiceUtil.hasRoleUser(themeDisplay.getCompanyId(), "Administrator", themeDisplay.getUserId(), false);
+        boolean hasCoAdminRole = UserLocalServiceUtil.hasRoleUser(themeDisplay.getCompanyId(), "Co-Admin", themeDisplay.getUserId(), false);
+        if (hasAdminRole || hasCoAdminRole )
         {
             roleIdList.add(RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), "Administrator").getRoleId());
+            roleIdList.add(RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), "Co-Admin").getRoleId());
+            for (Role role : roles) {
+                roleIdList.add(role.getRoleId());
+            }
         }
         long[] roleIds = roleIdList.stream().mapToLong(l -> l).toArray();
 	    ClassName clazzName = ClassNameLocalServiceUtil.getClassName("com.liferay.portal.kernel.model.Role");
@@ -56,7 +62,12 @@
 
 	<%
 	}
+	if (entriesCount == 0) {
 	%>
+	<div class="pt-6 text-center">
+	    <label><liferay-ui:message key="NO_ENTRIES" /></label>
+	</div>
+	<% } %>
 
 </div>
 
@@ -69,6 +80,11 @@
 
 <%
 if ((entriesCount == 0) && portletName.equals(AnnouncementsPortletKeys.ALERTS) && !AnnouncementsEntryPermission.contains(permissionChecker, layout, AnnouncementsPortletKeys.ANNOUNCEMENTS_ADMIN, ActionKeys.VIEW)) {
+%>
+<div class="c-mb-4">
+    <liferay-ui:message key="ANNOUNCEMENTS" />
+</div>
+<%
 	renderRequest.setAttribute(WebKeys.PORTLET_CONFIGURATOR_VISIBILITY, Boolean.TRUE);
 }
 %>
@@ -110,7 +126,6 @@ if ((entriesCount == 0) && portletName.equals(AnnouncementsPortletKeys.ALERTS) &
 		);
 	}
 </aui:script>
-
 <script type="text/javascript">
 $(function () {
     if ($('#p_p_id_com_liferay_announcements_web_portlet_AnnouncementsPortlet_').length > 0) {
