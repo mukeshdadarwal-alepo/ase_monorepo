@@ -42,7 +42,7 @@
 				<% } %>
 			</ul>
 			</div>
-			<div class="actions alepo-card-footer p-3 mx-2">
+			<div class="actions alepo-card-footer mx-2">
 				<button type="button" class="cancel-button cancel btn btn-outline-secondary" onClick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-arrow-left btn-outline-icon"></i><liferay-ui:message key="BACK" />
 				</button>
 			</div>
@@ -60,7 +60,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="actions alepo-card-footer p-3 mx-2">
+					<div class="actions alepo-card-footer mx-2">
 						<button type="button" class="cancel-button cancel btn btn-outline-secondary" onClick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-arrow-left btn-outline-icon"></i><liferay-ui:message key="BACK" />
 						</button>
 					</div>
