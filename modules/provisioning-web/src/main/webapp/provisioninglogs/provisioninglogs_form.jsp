@@ -149,7 +149,7 @@ var keyfieldindex = 0;
 			   </alepo-core:div>
 		</alepo-core:div>
 	</alepo-core:div>
-	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+	<alepo-core:div class="actions alepo-card-footer mx-2">
 			<button class="save-button" type="submit"><i class="fa-solid fa-play btn-icon"></i><alepo-core:message key="EXECUTE"/>
 			</button>	
 			<button class="cancel-button" type="button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL"/>
