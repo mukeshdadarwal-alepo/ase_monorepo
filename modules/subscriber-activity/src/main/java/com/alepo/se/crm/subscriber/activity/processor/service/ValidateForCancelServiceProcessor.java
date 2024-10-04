@@ -70,17 +70,7 @@ public class ValidateForCancelServiceProcessor extends RequestProcessorAbstract
             logger_.error(e);
             response.setStatus(e);
         }
-        catch (SystemException e)
-        {
-            logger_.error(e);
-            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_CANCEL_SERVICE, e.getMessage());
-        }
-        catch (NoSuchServiceOptionsException e)
-        {
-            logger_.error(e);
-            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_CANCEL_SERVICE, e.getMessage());
-        }
-        catch (PortalException e)
+        catch (NumberFormatException | AlepoCustomException | SystemException | PortalException e)
         {
             logger_.error(e);
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_CANCEL_SERVICE, e.getMessage());
