@@ -80,7 +80,7 @@ jQuery(document).ready(function() {
 		beforeSubmit: function(){
 			$('.response').remove();
 			if($('#alepo-managetemplates-form').valid()){
-				$.blockUI({ message: '<h3><img src="<%=ctxPath%>/html/images/ajax-loader.gif?t=3" /><br/> Processing...</h3>' }); 
+				$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i><br/> Processing...</h3>' });
 				return true;
 			}
 			return false;
@@ -747,9 +747,12 @@ function onSuccessExecute(data){
 		</fieldset>	
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-4 pb-4">
-		<input type="submit" id="save-button" value="<liferay-ui:message key="SAVE" />" />
-		<input type="submit" id="export-button" value="<liferay-ui:message key="EXPORT" />" />
-		<input type="button" id="cancel-button"  value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'"/> 	
+		<button type="submit" id="save-button"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE"/>
+		</button>
+		<button type="submit" id="export-button" class="btn btn-primary"><i class="fa-solid fa-file-export btn-icon"></i><liferay-ui:message key="EXPORT"/>
+		</button>
+		<button type="button" id="cancel-button" onClick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+		</button>
 	</div>
 </form>
 </div>

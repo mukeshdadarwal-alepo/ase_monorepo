@@ -17,7 +17,7 @@
 
 <script>
     jQuery(document).ready(function(){
-    	jQuery( "#tabs" ).tabs({
+    	jQuery( "#alepo-tabs" ).tabs({
 			cache: true,
 			ajaxOptions: {
 				error: function( xhr, status, index, anchor ) {
@@ -33,7 +33,7 @@
 <div class="card">
   	<div class="alepo-card-body">
 		<div class="row px-4">
-			<div id="tabs" class="col-md-12 pb-2">
+			<div id="alepo-tabs" class="col-md-12 pb-2">
 			<ul>
 				<%	
 				for (Map.Entry<Long, ImportFileProcessor> entry : runningJobs.entrySet())
@@ -43,7 +43,8 @@
 			</ul>
 			</div>
 			<div class="actions alepo-card-footer p-3 mx-2">
-				<input class="cancel-button" class="cancel btn btn-outline-secondary" type="button" value="<liferay-ui:message key="BACK" />" onClick="location.href='<%=renderURL.toString()%>'"/>
+				<button type="button" class="cancel-button cancel btn btn-outline-secondary" onClick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-arrow-left btn-outline-icon"></i><liferay-ui:message key="BACK" />
+				</button>
 			</div>
 		</div>
 	</div>
@@ -60,7 +61,8 @@
 						</div>
 					</div>
 					<div class="actions alepo-card-footer p-3 mx-2">
-						<input class="cancel-button" class="cancel btn btn-outline-secondary" type="button" value="<liferay-ui:message key="BACK" />" onClick="location.href='<%=renderURL.toString()%>'"/>
+						<button type="button" class="cancel-button cancel btn btn-outline-secondary" onClick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-arrow-left btn-outline-icon"></i><liferay-ui:message key="BACK" />
+						</button>
 					</div>
 				</div>
 				<% 
