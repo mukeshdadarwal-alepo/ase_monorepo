@@ -150,15 +150,15 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
                         .getBoolean(ConfUtil.getInstance().getKeyValue("Constants", "isAgingFeatureEnabled", StringPool.BLANK), false);
                 logger.info("Reversing payment against payment no " + paymentNumber);
                 Payments reversalPayment = PaymentsLocalServiceUtil.getPayments(paymentNumber);
-                if (reversalPayment.getReversalPaymentNumber() != 0)
+                if (reversalPayment.getReversalPaymentNumber() != 0 || reversalPayment.getAmount() < 0)
                 {
                     throw new AlepoCustomException(ctx.getOperationCode(), BillingErrorKeys.KEY_INVALID_PAYMENTNO, String.valueOf(paymentNumber));
                 }
-                amount = -reversalPayment.getAmount();
-                ctx.setValue("amount", amount);
-                payment.setAmount(amount);
+                payment.setAmount(reversalPayment.getAmount()); 
                 payment.setReversalPaymentNumber(paymentNumber);
                 allocateedInvoiceAmountMap = PostAmountHelper.getInstance().getReversalAmountList(reversalPayment, subscriber);
+                amount = -reversalPayment.getAmount();
+                ctx.setValue("amount", amount);
             }
             else if (transactionType.equalsIgnoreCase("Credit"))
             {
