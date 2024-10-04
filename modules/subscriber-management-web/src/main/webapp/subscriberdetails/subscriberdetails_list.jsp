@@ -698,8 +698,7 @@ $(document).ready(function() {
 		addUpdateWithPopup="false"
 		usePostMethod="true"
 		showListCard="false"
-		beforecallbackfunction="getAppFilter"
-		pushVariables="DISPLAY_ALL=false">
+		beforecallbackfunction="getAppFilter">
 
 		<fnrender columnIndex="0">
         	return '<input type="checkbox" name="<portlet:namespace/>deleteItem"' +  ' value="'+ row['userIndex'] + '"' + ' onClick="checkAllRev();" />';

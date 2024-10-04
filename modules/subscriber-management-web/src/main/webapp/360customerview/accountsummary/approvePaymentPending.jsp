@@ -34,7 +34,7 @@
                </div>
             </div>
          </div>
-         <div class="actions alepo-card-footer p-3 mx-2"> 
+         <div class="actions alepo-card-footer mx-2">
             <button id="update-button" type="submit"><i class="fa-solid fa-check btn-icon"></i><liferay-ui:message key="APPROVE"/>
            </button>           
            <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);">

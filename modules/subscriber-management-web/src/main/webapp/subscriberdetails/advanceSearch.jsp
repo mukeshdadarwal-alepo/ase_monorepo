@@ -420,7 +420,7 @@
 			
 			<liferay-ui:tabs names="<%=tabsNameString %>" refresh="false">
 				<liferay-ui:section>
-					<alepo-core:div class="taglib-search-iterator">						
+					<alepo-core:div class="taglib-search-iterator mt-2">
 						<alepo-core:div class="row">
 							<alepo-core:div class="col-md-4 pb-2" style="padding-left: 2em;">
 								<label><liferay-ui:message key="COUNTRY" /></label><br/>
