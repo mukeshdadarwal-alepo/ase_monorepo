@@ -271,7 +271,7 @@
 			</alepo-core:div>
 			</alepo-core:div>
 			</alepo-core:div>
-			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+			<alepo-core:div class="actions alepo-card-footer mx-2">
 			<%if(isInsert){ %>
 				<alepo-core:submit id="save-button" class="submitbutton" languageKey='SAVE' dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 				<button id="reset-button" type="button" onclick="resetForm('cashRegister-general-fm');setDefaultValues()"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
