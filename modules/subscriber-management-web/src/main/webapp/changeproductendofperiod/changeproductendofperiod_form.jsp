@@ -128,6 +128,11 @@
 </script>
 <alepo-core:div class="container-fluid">
 <form id="changeproduct-eop-fm" name="<portlet:namespace/>fm"  action="<%= actionURL %>" method="POST">
+	<%if (!existingEOPConfig.isEmpty()){%>
+		<div class="note-message">
+			<liferay-ui:message key="REPLACE_EXISTING_SWITCH_EOP"/>
+		</div>
+	<%}%>
 	<alepo-core:div class="taglib-search-iterator row px-4" >
 		<%
 			    long planIndex = subscriber.getProductIndex();
@@ -251,7 +256,8 @@
 	</div>
 </div>
 
-<style type="text/css">    
+<style type="text/css"> 
+	@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css";   
 	#ServiceViewer{
 		
 	}

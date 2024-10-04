@@ -1,4 +1,4 @@
-<jsp:directive.include file="../../../init.jsp" />
+<%@ include file="../../../init.jsp"%>
 <%
     String userIndex = (String) request.getParameter("recId");
     
@@ -15,9 +15,10 @@
     }
 </style>
 <script type="text/javascript">
-     function returnMenu(row){
+     function returnOneMenu(row){
+    	 console.log('row value:',row);
         var actionString = '';
-        actionString = '<a href="javascript:void(0)" id="revoke	-'+row['ServiceName']+'" onclick="addParametersToUpdateLink(\''+row['ServiceName']+'\',\''+row['ServiceOptionName']+'\',\''+row['serviceTransactionIndex']+'\');">Revoke</a>';
+        actionString = '<a href="javascript:void(0)" id="revoke	-'+row['ServiceName']+'" onclick="addParametersToUpdateLink(\''+row['ServiceName']+'\',\''+row['serviceOptionName']+'\',\''+row['ServiceTransactionIndex']+'\');">Revoke</a>';
         return actionString;
     }
 
@@ -32,8 +33,8 @@
     }
     
     function getUserIndex(formId, data){
-    	var uIndex=<%=userIndex%>;
-		data['appFilter']="table.switchproductconfigeop.UserIndex:" + uIndex;
+    	var userIndex=<%=userIndex%>;
+		data['appFilter']="table.switchproductconfigeop.UserIndex:" + userIndex;
 	}
 
 </script>
@@ -68,6 +69,6 @@
 		return toDateTimeFormat(row['effectiveDate']);
     </fnrender>	
     <fnrender columnIndex="10"> 
-		return returnMenu(row);
+		return returnOneMenu(row);
 	</fnrender>
 </alepo-datatable:datatable>

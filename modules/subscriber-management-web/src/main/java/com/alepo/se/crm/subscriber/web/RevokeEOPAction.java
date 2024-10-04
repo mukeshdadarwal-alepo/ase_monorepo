@@ -48,6 +48,7 @@ public class RevokeEOPAction extends GenericPortlet
     protected final Log log = LogFactoryUtil.getLog(this.getClass());
     public static final String operationProductEOPName = "SwitchProductConfigEOP";
     public static final String operationFinalizeEOPName = "setForfinalizeSubscriberEOP";
+    public static final String operationRevokeCancelServiceEOP="revokeCancelServiceEOP";
 
     private static final String operationRevokeConfigEOP = PipelineOperationsConstants.REVOKESWITCHPRODUCTCONFIGEOP;
 
@@ -126,6 +127,10 @@ public class RevokeEOPAction extends GenericPortlet
         {
             operation = operationProductEOPName;
         }
+        else if(cmd.equalsIgnoreCase("revokeCancelServiceEOP")){
+            operation = operationRevokeCancelServiceEOP;
+        }
+
         else
         {
             operation = operationFinalizeEOPName;
