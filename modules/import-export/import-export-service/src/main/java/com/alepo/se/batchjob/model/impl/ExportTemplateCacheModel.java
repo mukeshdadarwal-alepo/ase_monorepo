@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.batchjob.model.impl;
 
 import com.alepo.se.batchjob.model.ExportTemplate;
@@ -27,39 +24,42 @@ import java.io.ObjectOutput;
 
 import java.util.Date;
 
+
 /**
  * The cache model class for representing ExportTemplate in entity cache.
  *
  * @author Jitendra Jaware
  * @generated
  */
-public class ExportTemplateCacheModel
-	implements CacheModel<ExportTemplate>, Externalizable {
+public class ExportTemplateCacheModel implements CacheModel<ExportTemplate>, Externalizable
+{
 
-	@Override
-	public boolean equals(Object object) {
-		if (this == object) {
-			return true;
-		}
+    @Override
+    public boolean equals(Object object)
+    {
+        if (this == object)
+        {
+            return true;
+        }
+        if (!(object instanceof ExportTemplateCacheModel))
+        {
+            return false;
+        }
+        ExportTemplateCacheModel exportTemplateCacheModel = (ExportTemplateCacheModel) object;
+        if (templateIndex == exportTemplateCacheModel.templateIndex)
+        {
+            return true;
+        }
+        return false;
+    }
 
-		if (!(object instanceof ExportTemplateCacheModel)) {
-			return false;
-		}
 
-		ExportTemplateCacheModel exportTemplateCacheModel =
-			(ExportTemplateCacheModel)object;
+    @Override
+    public int hashCode()
+    {
+        return HashUtil.hash(0, templateIndex);
+    }
 
-		if (templateIndex == exportTemplateCacheModel.templateIndex) {
-			return true;
-		}
-
-		return false;
-	}
-
-	@Override
-	public int hashCode() {
-		return HashUtil.hash(0, templateIndex);
-	}
 
 	@Override
 	public String toString() {

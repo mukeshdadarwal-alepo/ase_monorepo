@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.batchjob.service;
 
 import com.alepo.se.batchjob.model.ExportTemplate;
@@ -26,278 +23,333 @@ import java.io.Serializable;
 
 import java.util.List;
 
+
 /**
  * Provides the local service utility for ExportTemplate. This utility wraps
- * <code>com.alepo.se.batchjob.service.impl.ExportTemplateLocalServiceImpl</code> and
- * is an access point for service operations in application layer code running
- * on the local server. Methods of this service will not have security checks
- * based on the propagated JAAS credentials because this service can only be
- * accessed from within the same VM.
+ * <code>com.alepo.se.batchjob.service.impl.ExportTemplateLocalServiceImpl</code> and is
+ * an access point for service operations in application layer code running on the local
+ * server. Methods of this service will not have security checks based on the propagated
+ * JAAS credentials because this service can only be accessed from within the same VM.
  *
  * @author Jitendra Jaware
  * @see ExportTemplateLocalService
  * @generated
  */
-public class ExportTemplateLocalServiceUtil {
+public class ExportTemplateLocalServiceUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Add custom service methods to <code>com.alepo.se.batchjob.service.impl.ExportTemplateLocalServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Add custom service methods to
+     * <code>com.alepo.se.batchjob.service.impl.ExportTemplateLocalServiceImpl</code> and
+     * rerun ServiceBuilder to regenerate this class.
+     */
+    /**
+     * Adds the export template to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ExportTemplateLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param exportTemplate the export template
+     * @return the export template that was added
+     */
+    public static ExportTemplate addExportTemplate(ExportTemplate exportTemplate)
+    {
+        return getService().addExportTemplate(exportTemplate);
+    }
 
-	/**
-	 * Adds the export template to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ExportTemplateLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param exportTemplate the export template
-	 * @return the export template that was added
-	 */
-	public static ExportTemplate addExportTemplate(
-		ExportTemplate exportTemplate) {
 
-		return getService().addExportTemplate(exportTemplate);
-	}
+    /**
+     * Creates a new export template with the primary key. Does not add the export
+     * template to the database.
+     *
+     * @param templateIndex the primary key for the new export template
+     * @return the new export template
+     */
+    public static ExportTemplate createExportTemplate(long templateIndex)
+    {
+        return getService().createExportTemplate(templateIndex);
+    }
 
-	/**
-	 * Creates a new export template with the primary key. Does not add the export template to the database.
-	 *
-	 * @param templateIndex the primary key for the new export template
-	 * @return the new export template
-	 */
-	public static ExportTemplate createExportTemplate(long templateIndex) {
-		return getService().createExportTemplate(templateIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel createPersistedModel(
-			Serializable primaryKeyObj)
-		throws PortalException {
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().createPersistedModel(primaryKeyObj);
+    }
 
-		return getService().createPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Deletes the export template from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ExportTemplateLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param exportTemplate the export template
-	 * @return the export template that was removed
-	 */
-	public static ExportTemplate deleteExportTemplate(
-		ExportTemplate exportTemplate) {
+    /**
+     * Deletes the export template from the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ExportTemplateLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param exportTemplate the export template
+     * @return the export template that was removed
+     */
+    public static ExportTemplate deleteExportTemplate(ExportTemplate exportTemplate)
+    {
+        return getService().deleteExportTemplate(exportTemplate);
+    }
 
-		return getService().deleteExportTemplate(exportTemplate);
-	}
 
-	/**
-	 * Deletes the export template with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ExportTemplateLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param templateIndex the primary key of the export template
-	 * @return the export template that was removed
-	 * @throws PortalException if a export template with the primary key could not be found
-	 */
-	public static ExportTemplate deleteExportTemplate(long templateIndex)
-		throws PortalException {
+    /**
+     * Deletes the export template with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ExportTemplateLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param templateIndex the primary key of the export template
+     * @return the export template that was removed
+     * @throws PortalException if a export template with the primary key could not be
+     *             found
+     */
+    public static ExportTemplate deleteExportTemplate(long templateIndex) throws PortalException
+    {
+        return getService().deleteExportTemplate(templateIndex);
+    }
 
-		return getService().deleteExportTemplate(templateIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel deletePersistedModel(
-			PersistedModel persistedModel)
-		throws PortalException {
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException
+    {
+        return getService().deletePersistedModel(persistedModel);
+    }
 
-		return getService().deletePersistedModel(persistedModel);
-	}
 
-	public static <T> T dslQuery(DSLQuery dslQuery) {
-		return getService().dslQuery(dslQuery);
-	}
+    public static <T> T dslQuery(DSLQuery dslQuery)
+    {
+        return getService().dslQuery(dslQuery);
+    }
 
-	public static DynamicQuery dynamicQuery() {
-		return getService().dynamicQuery();
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery) {
-		return getService().dynamicQuery(dynamicQuery);
-	}
+    public static DynamicQuery dynamicQuery()
+    {
+        return getService().dynamicQuery();
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.batchjob.model.impl.ExportTemplateModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
 
-		return getService().dynamicQuery(dynamicQuery, start, end);
-	}
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQuery(dynamicQuery);
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.batchjob.model.impl.ExportTemplateModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator) {
 
-		return getService().dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.batchjob.model.impl.ExportTemplateModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end);
+    }
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(DynamicQuery dynamicQuery) {
-		return getService().dynamicQueryCount(dynamicQuery);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(
-		DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.batchjob.model.impl.ExportTemplateModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return getService().dynamicQueryCount(dynamicQuery, projection);
-	}
 
-	public static ExportTemplate fetchExportTemplate(long templateIndex) {
-		return getService().fetchExportTemplate(templateIndex);
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQueryCount(dynamicQuery);
+    }
 
-	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
 
-		return getService().getActionableDynamicQuery();
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery, com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return getService().dynamicQueryCount(dynamicQuery, projection);
+    }
 
-	/**
-	 * Returns the export template with the primary key.
-	 *
-	 * @param templateIndex the primary key of the export template
-	 * @return the export template
-	 * @throws PortalException if a export template with the primary key could not be found
-	 */
-	public static ExportTemplate getExportTemplate(long templateIndex)
-		throws PortalException {
 
-		return getService().getExportTemplate(templateIndex);
-	}
+    public static ExportTemplate fetchExportTemplate(long templateIndex)
+    {
+        return getService().fetchExportTemplate(templateIndex);
+    }
 
-	/**
-	 * Returns a range of all the export templates.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.batchjob.model.impl.ExportTemplateModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of export templates
-	 * @param end the upper bound of the range of export templates (not inclusive)
-	 * @return the range of export templates
-	 */
-	public static List<ExportTemplate> getExportTemplates(int start, int end) {
-		return getService().getExportTemplates(start, end);
-	}
 
-	/**
-	 * Returns the number of export templates.
-	 *
-	 * @return the number of export templates
-	 */
-	public static int getExportTemplatesCount() {
-		return getService().getExportTemplatesCount();
-	}
+    public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return getService().getActionableDynamicQuery();
+    }
 
-	public static
-		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-			getIndexableActionableDynamicQuery() {
 
-		return getService().getIndexableActionableDynamicQuery();
-	}
+    /**
+     * Returns the export template with the primary key.
+     *
+     * @param templateIndex the primary key of the export template
+     * @return the export template
+     * @throws PortalException if a export template with the primary key could not be
+     *             found
+     */
+    public static ExportTemplate getExportTemplate(long templateIndex) throws PortalException
+    {
+        return getService().getExportTemplate(templateIndex);
+    }
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public static String getOSGiServiceIdentifier() {
-		return getService().getOSGiServiceIdentifier();
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException {
+    /**
+     * Returns a range of all the export templates.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.batchjob.model.impl.ExportTemplateModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of export templates
+     * @param end the upper bound of the range of export templates (not inclusive)
+     * @return the range of export templates
+     */
+    public static List<ExportTemplate> getExportTemplates(int start, int end)
+    {
+        return getService().getExportTemplates(start, end);
+    }
 
-		return getService().getPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Updates the export template in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ExportTemplateLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param exportTemplate the export template
-	 * @return the export template that was updated
-	 */
-	public static ExportTemplate updateExportTemplate(
-		ExportTemplate exportTemplate) {
+    /**
+     * Returns the number of export templates.
+     *
+     * @return the number of export templates
+     */
+    public static int getExportTemplatesCount()
+    {
+        return getService().getExportTemplatesCount();
+    }
 
-		return getService().updateExportTemplate(exportTemplate);
-	}
 
-	public static ExportTemplateLocalService getService() {
-		return _service;
-	}
+    public static com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return getService().getIndexableActionableDynamicQuery();
+    }
 
-	private static volatile ExportTemplateLocalService _service;
 
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public static String getOSGiServiceIdentifier()
+    {
+        return getService().getOSGiServiceIdentifier();
+    }
+
+
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().getPersistedModel(primaryKeyObj);
+    }
+
+
+    /**
+     * Updates the export template in the database or adds it if it does not yet exist.
+     * Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ExportTemplateLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param exportTemplate the export template
+     * @return the export template that was updated
+     */
+    public static ExportTemplate updateExportTemplate(ExportTemplate exportTemplate)
+    {
+        return getService().updateExportTemplate(exportTemplate);
+    }
+
+
+    public static ExportTemplateLocalService getService()
+    {
+        return _service;
+    }
+
+    private static volatile ExportTemplateLocalService _service;
 }

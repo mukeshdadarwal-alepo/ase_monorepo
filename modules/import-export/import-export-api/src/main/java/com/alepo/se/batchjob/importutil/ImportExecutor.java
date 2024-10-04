@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.batchjob.importutil;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -21,18 +18,21 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class ImportExecutor runs the executor in order to perform data import.
+ * The ImportExecutor class is responsible for executing import tasks. It implements the
+ * Runnable interface, allowing instances of this class to be executed by a thread. The
+ * class handles the logic of importing data from files and applying business rules during
+ * the import.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ImportExecutor implements Runnable
 {
 
-    /** The import data_. */
     private final String[] importData_;
-    /** The command_. */
     private final String command_;
-    /** The import processor_. */
     private final ImportFileProcessor importProcessor_;
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(ImportExecutor.class);
     //
     UserThreadObject userThreadObject;
@@ -40,13 +40,15 @@ public class ImportExecutor implements Runnable
 
 
     /**
-     * Instantiates a new import executor.
+     * Constructor for ImportExecutor. Initializes the executor with the given parameters
+     * necessary for the import operation.
      *
-     * @param columns the columns
-     * @param command the command
-     * @param importFileProcessor the import file processor
-     * @param userThreadObject the company id
-     * @throws Exception the exception
+     * @param columns The columns to be used during the import process.
+     * @param command The command that dictates the import operation.
+     * @param importFileProcessor The processor responsible for handling the import file.
+     * @param userThreadObject An object containing user and thread information.
+     *
+     * @AIGeneratedComment.
      */
     public ImportExecutor(String[] columns, String command, ImportFileProcessor importFileProcessor, UserThreadObject userThreadObject)
             throws Exception
@@ -59,14 +61,17 @@ public class ImportExecutor implements Runnable
 
 
     /**
-     * Creates the import executor.
+     * Factory method to create an instance of ImportExecutor. It sets up the executor
+     * with the necessary parameters to process the import.
      *
-     * @param columns the columns
-     * @param command the command
-     * @param importFileProcessor the import file processor
-     * @param companyId the company id
-     * @return the import executor
-     * @throws Exception the exception
+     * @param columns The columns to be used during the import process.
+     * @param command The command that dictates how the import should be handled.
+     * @param importFileProcessor The processor responsible for handling the import file.
+     * @param userThreadObject An object containing user and thread information.
+     * @return An instance of ImportExecutor configured with the provided parameters.
+     * @throws Exception if there is an error during the creation of the executor.
+     *
+     * @AIGeneratedComment.
      */
     public static ImportExecutor createExcecutor(String[] columns, String command, ImportFileProcessor importFileProcessor,
             UserThreadObject userThreadObject) throws Exception
@@ -75,10 +80,12 @@ public class ImportExecutor implements Runnable
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Runnable#run()
+    /**
+     * Triggers the execution of the import process. This method is the entry point when
+     * the executor is run as a thread. It usually involves reading data, processing it,
+     * and handling the import logic.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void run()
@@ -87,7 +94,7 @@ public class ImportExecutor implements Runnable
         {
             CompanyThreadLocal.setCompanyId(userThreadObject.getUser().getCompanyId());
             UserObjectThreadLocal.setObject(userThreadObject);
-            String IsOperationLimitNotConsider =  GetterUtil.getString(ConfUtil.get("SkipLimitRestrictionForBatchImport"), "true");
+            String IsOperationLimitNotConsider = GetterUtil.getString(ConfUtil.get("SkipLimitRestrictionForBatchImport"), "true");
             DelegateContext ctx = new DelegateContext(StringPoolExt.SOURCE_IMPORT);
             ctx.setOperationCode(command_);
             // Sets the context value to indicate that the import operation is in progress.
@@ -129,13 +136,17 @@ public class ImportExecutor implements Runnable
 
 
     /**
-     * Sets the context according to import header.
+     * Prepares the context for delegate execution by setting up the necessary attributes.
+     * It processes the import headers and the current value to update the context at the
+     * given index.
      *
-     * @param importHeader the import header
-     * @param value the value
-     * @param ctx the ctx
-     * @param index the index
-     * @return DelegateContext
+     * @param importHeader The list of import headers to be processed.
+     * @param value The current value to be set in the context.
+     * @param ctx The existing delegate context to be updated.
+     * @param index The index at which the context should be updated.
+     * @return The updated delegate context.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateContext prepareContext(List<String> importHeader, String value, DelegateContext ctx, int index)
     {
