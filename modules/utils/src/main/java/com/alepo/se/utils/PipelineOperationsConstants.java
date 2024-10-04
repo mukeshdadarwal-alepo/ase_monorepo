@@ -431,4 +431,14 @@ public class PipelineOperationsConstants
     public static final String CANCELINVOICE = "cancelInvoice";
     public static final String REGENERATEINVOICE = "regenerateInvoice";
     public static final String LISTALLSERVICESOFSUBSCRIBER = "listAllServicesOfSubscriber";
+    public static final String ESIMDOWNLOADORDER = "eSimDownloadOrder";
+    public static final String ESIMCANCELORDER = "eSimCancelOrder";
+    public static final String ESIMCONFIRMORDER = "eSimConfirmOrder";
+    public static final String ESIMPROFILEINFO = "eSimProfileInfo";
+    public static final String ESIMRELEASEPROFILE = "eSimReleaseProfile";
+    public static final String ESIMHANDLEDOWNLOADPROGRESSINFO = "eSimHandleDownloadProgressInfo";
+    public static final String ESIMUPDATEQRCODE = "updateQrCode";
+    public static final String ESIMADDQRCODE = "addQrCode";
+    public static final String ESIMGETQRCODEDETAILS = "getQrCodeDetails";
+    public static final String ESIMDELETEQRCODE = "deleteQrCode";
 }
