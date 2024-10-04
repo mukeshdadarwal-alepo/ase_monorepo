@@ -2,6 +2,9 @@
 <%@page import="com.alepo.se.crm.subscriber.pojo.ServiceRequest" %>
 <%@page import="com.alepo.se.crm.subscriber.helper.ServiceRequestUtil" %>
 <%@page import="com.alepo.se.crm.subscriber.enums.*" %>
+<%@ page import="com.alepo.se.crm.subscriber.activity.processor.utils.SubscriberConfigEOPUtil" %>
+<%@ page import="java.util.Set" %>
+
 
 <%
 	Log logger=LogFactoryUtil.getLog("managedaddonservices_list_jsp");
@@ -71,6 +74,7 @@
 	updateURL.setParameter("Name","serviceName");
 	updateURL.setParameter("OptionName","serviceOptionName");
 	updateURL.setParameter("serviceTransactionIndex","SERVICETRANSACTION_INDEX");
+	updateURL.setParameter("cancellationDate",users.getExpiryDateString());
 	updateURL.setParameter("Operation","Update");
 	
 	PortletURL cancelURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
@@ -84,11 +88,28 @@
 	cancelURL.setParameter("serviceTransactionIndex","SERVICETRANSACTION_INDEX");
 	cancelURL.setParameter("Operation","Cancel");
 	
+	SubscriberConfigEOPUtil eopUtil = SubscriberConfigEOPUtil.getInstance();
+	Set<Long> scheduledCancelEOPServiceTransactions = eopUtil.getCancelEopServiceTransactions(Long.valueOf(userIndex));
+	boolean isSwitchProductScheduled = eopUtil.isSwitchProductEopConfiguredForSubscriber(Long.parseLong(userIndex));
+	
+	PortletURL cancelEopURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	cancelEopURL.setWindowState(LiferayWindowState.POP_UP);
+	cancelEopURL.setParameter("userIndex",userIndex);
+	cancelEopURL.setParameter("subscriberId",userId);
+	cancelEopURL.setParameter("mvcPath","/managedaddonservices/canceladdonserviceseop_form.jsp");
+	cancelEopURL.setParameter("CMD","cancelServiceEop");
+	cancelEopURL.setParameter("serviceName","SERVICE_NAME");
+	cancelEopURL.setParameter("serviceOptionName","SERVICE_OPTION_NAME");
+	cancelEopURL.setParameter("serviceTransactionIndex","SERVICE_TRANSACTION_INDEX");
+	cancelEopURL.setParameter("serviceOptionName","SERVICE_OPTION_NAME");
+	cancelEopURL.setParameter("cancellationDate",users.getExpiryDateString());
+	cancelEopURL.setParameter("Operation","CancelEop");
+	
 	PortletURL subscriptionURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	subscriptionURL.setWindowState(LiferayWindowState.POP_UP);
 	subscriptionURL.setParameter("subscriberIndex",userIndex);
 	subscriptionURL.setParameter("subscriberId",userId);
-	subscriptionURL.setParameter("mvcPath",strutsPath);
+	subscriptionURL.setParameter("mvcPath","/managedaddonservices/cancelsubscription_form.jsp");
 	subscriptionURL.setParameter("CMD","RENDER_CMD");
 	subscriptionURL.setParameter("subscriptionIdentifierIndex","SUBSCRIPTION_IDENTIFIER_INDEX");
 	subscriptionURL.setParameter("subscriptionType","SUBSCRIPTION_TYPE");
@@ -136,23 +157,52 @@
        serviceStateMap.set('<%=state.getIntValue()%>','<%=state.toString()%>'); 
    <%}%>
    
+   var scheduledCancelEOPServiceTransactions = new Set([
+	    <% for (Long stIndex : scheduledCancelEOPServiceTransactions) { %>
+	         <%= stIndex %>,
+	    <% } %>
+	]);
+
+	function isServiceScheduledForCancelEOP(serviceTransactionIndex) 
+	{
+	    return scheduledCancelEOPServiceTransactions.has(parseInt(serviceTransactionIndex));
+	}
+
 	function addParamToUpdateLink(serviceName,serviceOptionName,stIndex)
 	{
+		var isAlreadyScheduled = isServiceScheduledForCancelEOP(stIndex); 
 		var url='<%=updateURL%>';
 		url=url.replace("serviceName",encodeURIComponent(serviceName));
 		url=url.replace("serviceOptionName",encodeURIComponent(serviceOptionName));
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
+		url += '&isAlreadyScheduled=' + isAlreadyScheduled;
 		modalPopup('Update Services',url,"500","300");
 		return url;
 	}
 	
 	function addParamToCancelLink(serviceName,serviceOptionName,stIndex)
 	{
+		var isAlreadyScheduled = isServiceScheduledForCancelEOP(stIndex); 
 		var url='<%=cancelURL%>';
 		url=url.replace("serviceName",encodeURIComponent(serviceName));
 		url=url.replace("serviceOptionName",encodeURIComponent(serviceOptionName));
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
+		url += '&isAlreadyScheduled=' + isAlreadyScheduled;
 		modalPopup('Cancel Services',url,"500","280");
+		return url;
+	}
+	
+	function addParamToCancelEopLink(serviceName,serviceOptionName,serviceTransactionIndex)
+	{
+		var isAlreadyScheduled = isServiceScheduledForCancelEOP(serviceTransactionIndex); 
+		var isSwitchProductScheduled = <%= isSwitchProductScheduled %>;
+		var url='<%=cancelEopURL%>';
+		url=url.replace("SERVICE_NAME",encodeURIComponent(serviceName));
+		url=url.replace("SERVICE_OPTION_NAME",encodeURIComponent(serviceOptionName));
+		url=url.replace("SERVICE_TRANSACTION_INDEX",serviceTransactionIndex);
+		url += '&isAlreadyScheduled=' + isAlreadyScheduled;
+		url += '&isSwitchProductScheduled=' + isSwitchProductScheduled;
+		popup('Cancel Service at EOP',url,"500","400");
 		return url;
 	}
 
@@ -200,6 +250,12 @@
 				{
 					actionString=actionString+'<li class="pb-1">';
 					actionString += '<a href="javascript:;;" id="cancel-'+oObj["ServiceOptionIndex"]+'" onclick="addParamToCancelLink(\''+oObj["ServiceName"]+'\',\''+oObj["serviceOptionName"]+'\',\''+oObj["ServiceTransactionIndex"]+'\');"><liferay-ui:message key="CANCEL" /></a>';
+					actionString=actionString+'</li>';
+				}
+				if(oObj['purchaseOption'] != 0 && oObj['autorenew'] == 1)
+				{
+					actionString=actionString+'<li>';
+					actionString += '<a href="javascript:;;" id="cancel-eop-'+oObj['ServiceOptionIndex']+'" onclick="addParamToCancelEopLink(\''+oObj['ServiceName']+'\',\''+oObj['serviceOptionName']+'\',\''+oObj['ServiceTransactionIndex']+'\');">Cancel at EOP</a>';
 					actionString=actionString+'</li>';
 				}
 		 <%	} %>
@@ -329,6 +385,7 @@
 	table.services.serviceType,
 	table.servicestransactions.state,
 	table.serviceoptions.cancelAllowed,
+	table.serviceoptions.autorenew,
 	table.serviceoptions.blockAllowed,
 	table.serviceoptions.updateAllowed,
 	table.subscriptionidentifier.subscriptionIdentifierIndex,
@@ -372,7 +429,7 @@
 		  var state = toCamelCase(serviceStateMap.get(row['state']));
 		  return '<span class='+serviceStateMap.get(row['state'])+' >'+ state +'</span>';
 	  </fnrender>
-	  <fnrender columnIndex="22"> 
+	  <fnrender columnIndex="23"> 
 		  return returnMenu(row);
 	  </fnrender>
 </alepo-datatable:datatable>	
