@@ -8,6 +8,9 @@ import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsExceptio
 import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.enums.SubscriberState;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.taglib.util.LiferayExtensionHelper;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
@@ -197,6 +200,10 @@ public class ExternalAPIMethodCallFacade
         {
             jsonObject = this.executeCMPolicy();
         }
+        else if ("reverseDunning".equalsIgnoreCase(callMethod))
+        {
+            jsonObject = this.reverseDunning(ctx);
+        }
         else if ("simulateRadius".equalsIgnoreCase(callMethod))
         {
             jsonObject = this.simulateRadius(ctx, provisioningTargets);
@@ -208,6 +215,33 @@ public class ExternalAPIMethodCallFacade
         json = (JSONObject) jsonObject;
         delegateResponse.setValue("operationSuccess", json);
         return delegateResponse;
+    }
+
+
+    public JSONObject reverseDunning(DelegateContext ctx)
+    {
+        logger.info("reverseDunning called");
+        JSONObject json = JSONFactoryUtil.createJSONObject();
+        String subscriberId = (String) ctx.getValue("subscriberId");
+        String url = getProvisioningTargets().getWebServiceEndPoint() + "subscriber/" + subscriberId + "/reverseDunning";
+        logger.info("Updated Rest CM URL : " + url);
+        alepoRest.addParameter("paymentAmount", ctx.getValue("amount").toString());
+        alepoRest.addParameter("paymentID", ctx.getValue("paymentNumber").toString());
+        RestResponse response = alepoRest.put(url);
+        if (response.getStatusCode() == 200)
+        {
+            response.setStatusCode(0);
+            json.put("ReverseDunning", response.getResponseObject().toString());
+            logger.debug(json.toString());
+        }
+        else
+        {
+            json.put("ReverseDunning", StringPool.BLANK);
+        }
+        Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
+        subscriber.setAccountStatus(SubscriberState.DUNNING.getIntValue());
+        SubscriberLocalServiceUtil.updateSubscriber(subscriber);
+        return json;
     }
 
 
