@@ -2493,10 +2493,10 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@d
 JavaProcessor@|@com.alepo.se.crm.inventory.processor.AirtimeReversalProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateRemarksProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.paymentpromotion.PostPaymentCashRegisterProcessor@|@
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@successfulAirtimeReversalNotificationParam|SUBSCRIBER_SUCCESS_AIRTIME_REVERSAL_EMAIL|false|false
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@successfulAirtimeReversalNotificationParam|SUBSCRIBER_SUCCESS_AIRTIME_REVERSAL_SMS|true|true
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MapContextKeyProcessor@|@{"affiliateUserIndex":"subscriberIndex"}
-JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@successfulAirtimeReversalNotificationParam|AFFILIATE_SUCCESS_AIRTIME_REVERSAL_EMAIL|false|false
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@successfulAirtimeReversalNotificationParam|SUBSCRIBER_SUCCESS_AIRTIME_REVERSAL_EMAIL|false|true
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@successfulAirtimeReversalNotificationParam|SUBSCRIBER_SUCCESS_AIRTIME_REVERSAL_SMS|true|false
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@successfulAirtimeReversalNotificationParam|AFFILIATE_SUCCESS_AIRTIME_REVERSAL_EMAIL|false|true
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@successfulAirtimeReversalNotificationParam|AFFILIATE_SUCCESS_AIRTIME_REVERSAL_SMS|true|true
 
 [getRefillLogHistory]
