@@ -28,7 +28,8 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
-import javax.servlet.http.HttpServletRequest;
+import java.util.Map;
+
 import javax.ws.rs.core.MultivaluedMap;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -44,13 +45,13 @@ public interface RestService
     public DelegateHandlerService getDelegateHandlerService();
 
 
-    public default RestResponse get(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest)
+    public default RestResponse get(String operation, MultivaluedMap<String, String> queryParams)
     {
         _logger.debug("GET request started, returning response !");
         DelegateResponse delegateResponse = new DelegateResponse();
         try
         {
-            DelegateContext context = RestConverter.convertRequestToDelegateContext(queryParams, httpServletRequest);
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(operation, queryParams);
             delegateResponse = this.getDelegateHandlerService().process(context);
         }
         catch (AlepoCustomException ae)
@@ -61,13 +62,30 @@ public interface RestService
     }
 
 
-    public default RestResponse post(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    public default RestResponse get(String operation, Map<String, String[]> parameterMap)
+    {
+        _logger.debug("GET request started, returning response !");
+        DelegateResponse delegateResponse = new DelegateResponse();
+        try
+        {
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(operation, parameterMap);
+            delegateResponse = this.getDelegateHandlerService().process(context);
+        }
+        catch (AlepoCustomException ae)
+        {
+            delegateResponse.setStatus(ae);
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
+
+
+    public default RestResponse post(String operation, MultivaluedMap<String, String> formParams)
     {
         _logger.debug("POST request started, returning response !");
         DelegateResponse delegateResponse = new DelegateResponse();
         try
         {
-            DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(operation, formParams);
             delegateResponse = this.getDelegateHandlerService().process(context);
         }
         catch (AlepoCustomException ae)
@@ -78,13 +96,30 @@ public interface RestService
     }
 
 
-    public default RestResponse put(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    public default RestResponse post(String operation, Map<String, String[]> parameterMap)
+    {
+        _logger.debug("POST request started, returning response !");
+        DelegateResponse delegateResponse = new DelegateResponse();
+        try
+        {
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(operation, parameterMap);
+            delegateResponse = this.getDelegateHandlerService().process(context);
+        }
+        catch (AlepoCustomException ae)
+        {
+            delegateResponse.setStatus(ae);
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
+
+
+    public default RestResponse put(String operation, MultivaluedMap<String, String> formParams)
     {
         _logger.debug("PUT request started, returning response !");
         DelegateResponse delegateResponse = new DelegateResponse();
         try
         {
-            DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(operation, formParams);
             delegateResponse = this.getDelegateHandlerService().process(context);
         }
         catch (AlepoCustomException ae)
@@ -95,13 +130,47 @@ public interface RestService
     }
 
 
-    public default RestResponse delete(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    public default RestResponse put(String operation, Map<String, String[]> parameterMap)
+    {
+        _logger.debug("PUT request started, returning response !");
+        DelegateResponse delegateResponse = new DelegateResponse();
+        try
+        {
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(operation, parameterMap);
+            delegateResponse = this.getDelegateHandlerService().process(context);
+        }
+        catch (AlepoCustomException ae)
+        {
+            delegateResponse.setStatus(ae);
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
+
+
+    public default RestResponse delete(String operation, MultivaluedMap<String, String> formParams)
     {
         _logger.debug("DELETE request started, returning response !");
         DelegateResponse delegateResponse = new DelegateResponse();
         try
         {
-            DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(operation, formParams);
+            delegateResponse = this.getDelegateHandlerService().process(context);
+        }
+        catch (AlepoCustomException ae)
+        {
+            delegateResponse.setStatus(ae);
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
+
+
+    public default RestResponse delete(String operation, Map<String, String[]> parameterMap)
+    {
+        _logger.debug("DELETE request started, returning response !");
+        DelegateResponse delegateResponse = new DelegateResponse();
+        try
+        {
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(operation, parameterMap);
             delegateResponse = this.getDelegateHandlerService().process(context);
         }
         catch (AlepoCustomException ae)
@@ -156,7 +225,7 @@ public interface RestService
     }
 
 
-    public default RestResponse notFound(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    public default RestResponse notFound(MultivaluedMap<String, String> formParams)
     {
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
         delegateResponse.setStatusKey(GetterUtil.getString(formParams.getFirst(StringPoolExt.OPERATION), StringPool.BLANK),
@@ -165,7 +234,7 @@ public interface RestService
     }
 
 
-    public default RestResponse resourceNotFound(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    public default RestResponse resourceNotFound(MultivaluedMap<String, String> formParams)
     {
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
         delegateResponse.setStatusKey(GetterUtil.getString(formParams.getFirst(StringPoolExt.OPERATION), StringPool.BLANK),
