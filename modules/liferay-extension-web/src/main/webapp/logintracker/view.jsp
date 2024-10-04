@@ -42,19 +42,22 @@
 		$('#oTableLoginTrackers-table tbody').on('click', 'td.dt-control', function() {
 			var tr = $(this).closest('tr');
 			var row = oTableLoginTrackers.row(tr);
+			var icon = $(this).find('i');
 			if (row.child.isShown()) {
 				// This row is already open - close it
 				row.child.hide();
+				icon.removeClass('fa-angle-up').addClass('fa-angle-down');
 				tr.removeClass('shown');
 			} else {
 				// Open this row
 				row.child(fnFormatLoginTrackersDetails(row.data())).show();
+				icon.removeClass('fa-angle-down').addClass('fa-angle-up');
 				tr.addClass('shown');
 			}
 		});
 	});
 </script>
-<div class="container-fluid container-fluid-max-xl">
+<div class="container-fluid">
 <alepo-datatable:datatable tableIdentifier="oTableLoginTrackers"
 	datatableColumns="
 		table.LOGINTRACKER.LOGINTRACKERINDEX,
@@ -75,8 +78,8 @@
 					table.LOGINTRACKER.HOST,
 					table.LOGINTRACKER.STATUS,
 					[d]table.LOGINTRACKER.EVENTDATE"
-	hidddenColumnsIndex="0,5,6,7"
-	defaultDate="0" dataColumnToAddDefaultDateSerach="table.LOGINTRACKER.EVENTDATE"
+	hiddenColumnsIndex="0,5,6,7"
+	defaultDate="0" dataColumnToAddDefaultDateSearch="table.LOGINTRACKER.EVENTDATE"
 	aaSorting="[[ 4, 'desc' ]]"
 	sortedColumnIndex="0,1,2,3,4">
 	<searchColumnCriterias columnName="table.LOGINTRACKER.STATUS">

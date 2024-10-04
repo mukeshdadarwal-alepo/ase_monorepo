@@ -21,7 +21,7 @@ jQuery(document).ready(function() {
 		beforeSubmit: function(){
 			$('.response').remove();
 			if($('#alepo-usersimport-form').valid()){
-				$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/ajax-loader.gif?t=3" /><br/> Processing...</h3>' }); 
+				$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i><br/> Processing...</h3>' });
 				return true;
 			}
 			return false;
@@ -73,15 +73,17 @@ function htmlDecode(input){
 	<div class="row px-4 taglib-search-iterator">
 		<div class="col-sm-6 pb-2" >
 				<label><liferay-ui:message key="DATA_FILE"/><font color="red">*</font></label>
-		</div>
-		<div class="col-sm-6 pb-2" >
-				<input type="file" name="<portlet:namespace/>dataFile" class="required">
+				<input type="file" name="<portlet:namespace/>dataFile" id="importUser" style="display:none;" class="dataInputFile required">
+				<button type ="button" class="btn btn-primary chooseButton required" onclick="$('#importUser').click();" name="<portlet:namespace/>dataFile"><i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" /></button>
+                <span class="file-name" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
 		</div>
 	</div>
 	<br>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
-		 <input type="submit" class="save-button" value=<liferay-ui:message key="IMPORT_RECORDS"/> />    
-         <input type="button" class="cancel-button" value=<liferay-ui:message key="CANCEL"/> onclick="Liferay.Popup.close(this);"/>
+	<div class="actions alepo-card-footer pt-2 mr-0 pr-4">
+		 <button type="submit" class="save-button"><i class="fa-solid fa-file-import btn-icon"></i><liferay-ui:message key="IMPORT_RECORDS"/>
+		  </button>     
+		  <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+		  </button>
 	</div>
 </form>
 </div>

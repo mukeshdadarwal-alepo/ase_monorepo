@@ -3,7 +3,6 @@
 <jsp:directive.include file="../init.jsp"/>
 
 <%
-	actionURL.setParameter("struts_action", "/ase/imposerestriction_view");
 	
 	String roleRequestName = GetterUtil.getString(request.getParameter("roleName"));
 	Map<Long, String> applicationRoleMap = RoleBasedAccessUtility.getInstance().getRoleMap();
@@ -21,16 +20,11 @@
 	}
 	
 	request.setAttribute("event", event);
-	
-	PortletURL renderManageRBA2 = PortalUtil.getControlPanelPortletURL(request, "rolelimits_WAR_liferayextension", PortletRequest.RENDER_PHASE);
-	renderManageRBA2.setWindowState(LiferayWindowState.EXCLUSIVE);
-	renderManageRBA2.setParameter("recId",String.valueOf(recId));
 %>
  
 <script type="text/javascript">
 	jQuery(document).ready(function() {	
 		makeAjaxSubmit('roleconfig', <%= (recId == 0) %>, true);	
-		displayPage('<%=renderManageRBA2%>','role-limits-panel');
 	});
 </script>
 
@@ -98,11 +92,16 @@
 		</div>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
-		<input type="submit" class="save-button" value="<alepo-core:message key="UPDATE" />" /> 		
-		<input type="button" class="cancel-button"  value="<alepo-core:message key="CANCEL" />" onclick="oTableOperationEvents_cancelPage()">
+		<button type="submit" class="save-button">
+			<i class="fa-solid fa-floppy-disk btn-icon"></i> 
+			<alepo-core:message key="UPDATE"/>
+		</button>
+		<button type="button" class="cancel-button" onclick="closeForm('<%=renderURL.toString()%>')">
+			<i class="fa-solid fa-xmark btn-outiline-icon"></i> 
+			<alepo-core:message key="CANCEL"/>
+		</button>
 	</div>
 </form>
 </div>
-</div>
 
-<div id="role-limits-panel"></div>
+<jsp:include page="imposerestriction_rolelimit.jsp"></jsp:include>

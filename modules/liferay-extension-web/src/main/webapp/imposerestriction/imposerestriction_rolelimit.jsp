@@ -84,11 +84,12 @@
 	languageKeyPrefix="OperationLimits"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="${entityClassName}"
-	hidddenColumnsIndex="1,2,3,6" 
+	hiddenColumnsIndex="1,2,3,6" 
 	addVisible="false" 
 	deleteVisible="true"
 	deleteCMD="deleteRoleLimit"
 	deleteKeyColumnIndex="1"
+	pushVariables="<%=pushVariables%>"
 	showUpdateLink="true" addUpdateWithPopup="true">
 	<fnrender columnIndex="4">
 		return createCustomerUpdateLink(row['operationLimitIndex'], row['applyLimitFor@UserType']);
@@ -157,6 +158,6 @@
 		}
 	</fnrender>
 	<actionHTML>
-    	<alepo-core:button id="addLimit-button" class="add-button float-right" languageKey="ADD_CONFIGURATIONS" onClick="addOperationLimit();"/>
+    	<alepo-core:button id="addLimit-button" class="add-button float-right" iconClass="fa-solid fa-plus btn-icon" languageKey="ADD_CONFIGURATIONS" onClick="addOperationLimit();"/>
     </actionHTML>
 </alepo-datatable:datatable>

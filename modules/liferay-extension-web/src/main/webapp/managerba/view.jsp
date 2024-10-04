@@ -333,7 +333,8 @@ var oTableImportTemplates;
 			<input type="submit" class="save-button btn btn-outline-primary" value="<liferay-ui:message key="UPDATE" />" class="btn btn-outline-primary"
 				onclick="return checkmandatoryfields();">
 				<%if("ajax".equalsIgnoreCase(renderType)){%>
-					<input type="button" class="cancel-button btn btn-outline-danger" value="<liferay-ui:message key="CLOSE" />" class="btn btn-outline-secondary" onClick="location.href='<%=returnURL.toString()%>'"/>			    
+					<input type="button" class="cancel-button btn btn-outline-danger" value="<liferay-ui:message key="CLOSE" />" class="btn btn-outline-secondary" onClick="location.href='<%=returnURL.toString()%>'"/>	
+							    
 				<%}else{%>
 				    <input type="button" class="cancel-button btn btn-outline-danger" value="<liferay-ui:message key="CLOSE" />" class="btn btn-outline-secondary" onclick="closePopup();"/>
 				<%} %>

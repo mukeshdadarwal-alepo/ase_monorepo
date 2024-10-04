@@ -9,7 +9,8 @@
 
 			PortletURL cancelURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
 					themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-			//cancelURL.setParameter("mvcPath", "/usergroup/usergroup_list.jsp");
+			cancelURL.setParameter("mvcPath", "/usergroup/usergroup_list.jsp");
+			cancelURL.setWindowState(LiferayWindowState.NORMAL);
 			cancelURL.setParameter("CMD", "view");
 
 			PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
@@ -117,21 +118,27 @@
 		</div>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
-	<input type="submit" id="save-button"
-		value="<liferay-ui:message key="SAVE"/>" /> <input type="button"
-		class="cancel-button "
-		onClick="location.href='<%=renderURL.toString()%>'"
-		value="<liferay-ui:message key="CANCEL"/>" />
-	<%
-		if (recId != 0)
-		{
-	%>
-	<input type="button" class="btn btn-outline-danger"
-		value="<liferay-ui:message key="DELETE"/>"
-		onclick="javascript: if(confirm('Are you sure you want to delete this record?')){submitAjaxAction('<%=deleteUrl%>','alepo-usergroup-fm',true);}" />
-	<%
-		}
-	%>
+		<button type="submit" id="save-button">
+			<i class="fa-solid fa-floppy-disk btn-icon"></i>
+			<liferay-ui:message key="SAVE"/>
+		  </button>
+		  
+		  <button type="button" class="cancel-button" onClick="location.href='<%=cancelURL.toString()%>'">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i>
+			<liferay-ui:message key="CANCEL"/>
+		  </button>
+		  
+		  <%
+			if (recId != 0)
+			{
+		  %>
+		  <button type="button" class="btn btn-outline-danger" onclick="javascript: if(confirm('Are you sure you want to delete this record?')){submitAjaxAction('<%=deleteUrl%>','alepo-usergroup-fm',true);}">
+			<i class="fa-regular fa-trash-can btn-icon"></i>
+			<liferay-ui:message key="DELETE"/>
+		  </button>
+		  <%
+			}
+		  %>
 	</div>
 </form>
 </div>

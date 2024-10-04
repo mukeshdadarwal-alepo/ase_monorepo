@@ -41,7 +41,7 @@ function getEditUrl(pKey)
 {
 	var url="<%= editURL %>";
 	url=url.replace('recId_value',pKey);
-	z=modalPopup('Edit Role',url,'720','430');
+	z=modalPopup('Edit Role',url,'720','350');
 	return z;
 }
 
@@ -78,7 +78,7 @@ function filterRoles(formId, data)
 	languageKeyPrefix= "APPLICATION_ROLE"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=RoleMapping.class.getName()%>"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	sortedColumnIndex="2,3"
 	addVisible="true"
 	deleteKeyColumnIndex="1"
@@ -86,7 +86,7 @@ function filterRoles(formId, data)
 	aaSorting="[[ 1, 'asc' ]]"
 	deleteVisible="true" showUpdateLink="false" addUpdateWithPopup="true"	
 	deleteCMD ="deleteRole" 
-	popupWidthHeight = "720,430"
+	popupWidthHeight = "720,350"
 	beforecallbackfunction="filterRoles">
 	<fnrender columnIndex="2">
 		return '<a href="javascript: ;;" onclick=getEditUrl("'+row['roleid']+'") >'+row['name']+'</a>';
