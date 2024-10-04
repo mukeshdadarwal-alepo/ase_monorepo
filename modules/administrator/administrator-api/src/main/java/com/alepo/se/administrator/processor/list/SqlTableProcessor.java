@@ -961,8 +961,8 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             Date endDate;
             try
             {
-                startDate = DateParserHelper.parseDate(startDateString, StringPoolExt.GE);
-                endDate = DateParserHelper.parseDate(endDateString, StringPoolExt.LE);
+                startDate = DateParserHelper.getInstance().parseDate(startDateString, StringPoolExt.GE);
+                endDate = DateParserHelper.getInstance().parseDate(endDateString, StringPoolExt.LE);
             }
             catch (AlepoCustomException e)
             {

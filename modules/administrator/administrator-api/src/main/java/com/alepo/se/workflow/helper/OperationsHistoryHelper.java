@@ -283,8 +283,8 @@ public final class OperationsHistoryHelper
             SimpleDateFormat simpleDateFormat = new SimpleDateFormat(CONFIG_DATE_FORMAT);
             String startdate = simpleDateFormat.format(startRange);
             String enddate = simpleDateFormat.format(endRange);
-            startRange = DateParserHelper.parseDate(startdate, StringPoolExt.GE);
-            endRange = DateParserHelper.parseDate(enddate, StringPoolExt.LE);
+            startRange = DateParserHelper.getInstance().parseDate(startdate, StringPoolExt.GE);
+            endRange = DateParserHelper.getInstance().parseDate(enddate, StringPoolExt.LE);
             Object object = getCountOnDateRange(startRange, endRange, operationsEvent, ctx, APPLY_FOR);
             return ((Integer) object);
         }
@@ -383,8 +383,8 @@ public final class OperationsHistoryHelper
             SimpleDateFormat simpleDateFormat = new SimpleDateFormat(CONFIG_DATE_FORMAT);
             String startdate = simpleDateFormat.format(startRange);
             String enddate = simpleDateFormat.format(endRange);
-            startRange = DateParserHelper.parseDate(startdate, StringPoolExt.GE);
-            endRange = DateParserHelper.parseDate(enddate, StringPoolExt.LE);
+            startRange = DateParserHelper.getInstance().parseDate(startdate, StringPoolExt.GE);
+            endRange = DateParserHelper.getInstance().parseDate(enddate, StringPoolExt.LE);
             Object object = getCountOnDateRange(startRange, endRange, operationsEvent, ctx, APPLY_FOR);
             return ((Integer) object);
         }
@@ -483,8 +483,8 @@ public final class OperationsHistoryHelper
             SimpleDateFormat simpleDateFormat = new SimpleDateFormat(CONFIG_DATE_FORMAT);
             String startdate = simpleDateFormat.format(startRange);
             String enddate = simpleDateFormat.format(endRange);
-            startRange = DateParserHelper.parseDate(startdate, StringPoolExt.GE);
-            endRange = DateParserHelper.parseDate(enddate, StringPoolExt.LE);
+            startRange = DateParserHelper.getInstance().parseDate(startdate, StringPoolExt.GE);
+            endRange = DateParserHelper.getInstance().parseDate(enddate, StringPoolExt.LE);
             Object object = getCountOnDateRange(startRange, endRange, operationsEvent, ctx, APPLY_FOR);
             return ((Integer) object);
         }
