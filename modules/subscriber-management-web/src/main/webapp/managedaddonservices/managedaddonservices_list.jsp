@@ -93,12 +93,6 @@
 	subscriptionURL.setParameter("subscriptionIdentifierIndex","SUBSCRIPTION_IDENTIFIER_INDEX");
 	subscriptionURL.setParameter("subscriptionType","SUBSCRIPTION_TYPE");
 	
-	PortletURL viewQRDetails = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	viewQRDetails.setWindowState(LiferayWindowState.POP_UP);
-	viewQRDetails.setParameter("mvcPath","/managedaddonservices/viewqrdetails.jsp");
-	viewQRDetails.setParameter("CMD","viewqrdetails");
-	viewQRDetails.setParameter("subscriberIndex",userIndex);
-	
 		
 	SubscriberState currentState = users.getState();
 	ServiceState[] values = ServiceState.values();
@@ -289,13 +283,6 @@
 				if(data.statusCode==0 && data.additional){
 					var obj=data.additional;
 					var keys=Object.keys(data.additional);
-					
-					if(keys.includes("EID"))
-					{
-						rowOut += '<tr>';
-						rowOut += '<td width="5%" ><label><liferay-ui:message key="esim_activation" /></td><td class="viewQRClass" onclick="viewQRCode()"><liferay-ui:message key="esim_view_details" /></td>';	
-						rowOut += '</tr>';
-					}
 					for(var index=0;index<keys.length;index++){
 						 	rowOut += '<tr>';			
 						 	rowOut += '<td width="5%" ><label><liferay-ui:message key="'+keys[index]+'" /></label></td><td >' + obj[keys[index]] + '</td>';
@@ -317,22 +304,8 @@
 		sOut += '</tr>';
 		sOut += '</table>';
 		return sOut;
-	}
-	
-	function viewQRCode()
-	{
-		var url = '<%=viewQRDetails%>';
-		modalPopup('eSim Activation Details',url,"500","400");
-		return true;
 	}	
 </script>
-
-<style>
-	.viewQRClass:hover
-	{
-		cursor: pointer;
-	}
-</style>
 
 <alepo-datatable:datatable tableIdentifier="oTableManageAddonServices"
 	datatableColumns="null,

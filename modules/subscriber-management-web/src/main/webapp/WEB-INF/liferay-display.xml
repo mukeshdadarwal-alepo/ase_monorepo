@@ -26,8 +26,6 @@
         <portlet id="changeproductnow"/>
         <portlet id="addonservices"/>
         <portlet id="dashboardsearch"/>
-        <portlet id="productPopup"/>
-        <portlet id="viewQrDetails"/>
     </category>
     <category name="TABLEAU">
 		<portlet id="tableauportlet" />
