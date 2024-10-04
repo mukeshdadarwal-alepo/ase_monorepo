@@ -327,13 +327,6 @@
 	}	
 </script>
 
-<style>
-	.viewQRClass:hover
-	{
-		cursor: pointer;
-	}
-</style>
-
 <alepo-datatable:datatable tableIdentifier="oTableManageAddonServices"
 	datatableColumns="null,
 	table.servicesTransactions.ServiceTransactionIndex,
