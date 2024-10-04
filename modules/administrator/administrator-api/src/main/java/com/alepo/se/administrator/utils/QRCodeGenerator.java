@@ -17,15 +17,6 @@ import java.util.Map;
 import javax.imageio.ImageIO;
 
 
-/**
- * The QRCodeGenerator class provides methods to generate QR codes and retrieve them in
- * various formats. It encapsulates the data and the logic required to create QR codes
- * from provided data strings.
- *
- * @AIGeneratedComment.
- *
- * @author lovish.kalra
- */
 public class QRCodeGenerator
 {
 
@@ -33,32 +24,12 @@ public class QRCodeGenerator
     private static Log logger = LogFactoryUtil.getLog(QRCodeGenerator.class);
 
 
-    /**
-     * Constructs a QRCodeGenerator instance with the specified data to be encoded in the
-     * QR code.
-     *
-     * @param qrData The string data to be encoded into the QR code.
-     *
-     * @AIGeneratedComment.
-     */
     public QRCodeGenerator(String qrData)
     {
         this.data = qrData;
     }
 
 
-    /**
-     * Generates a QR code with the specified dimensions and format, then returns it as a
-     * ByteArrayOutputStream.
-     *
-     * @param width The width of the QR code in pixels.
-     * @param height The height of the QR code in pixels.
-     * @param format The image format for the QR code (e.g., 'PNG', 'JPG').
-     * @return The ByteArrayOutputStream containing the generated QR code.
-     * @throws IOException If an I/O error occurs during QR code generation.
-     *
-     * @AIGeneratedComment.
-     */
     public ByteArrayOutputStream generateQRCodeBuffer(int width, int height, String format) throws IOException
     {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -90,14 +61,6 @@ public class QRCodeGenerator
     }
 
 
-    /**
-     * Converts the ByteArrayOutputStream to a byte array that represents a QR code.
-     *
-     * @param baos The ByteArrayOutputStream containing QR code data.
-     * @return A byte array representing the QR code.
-     *
-     * @AIGeneratedComment.
-     */
     public byte[] getQrByteArray(ByteArrayOutputStream baos)
     {
         return baos.toByteArray();
