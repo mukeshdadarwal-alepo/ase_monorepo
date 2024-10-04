@@ -122,7 +122,7 @@ jQuery(document).ready(function() {
 			beforeSubmit: function(){		
 					$('.response').remove();
 					if($('#alepo-confnodes-fm').valid()){
-						$.blockUI({ message: '<h4><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Applying license on selected node.It might takes several minutes.Please Wait ...</h3>'});
+						$.blockUI({ message: '<h4><i class="fa fa-spinner fa-spin"></i> Applying license on selected node.It might takes several minutes.Please Wait ...</h4>'});
 						return true;
 					}
 						return false;
@@ -203,8 +203,11 @@ jQuery(document).ready(function() {
 					<label><liferay-ui:message key="UPLOAD_LICENCE_FILE"/><font color="red">*</font></label>
 				</td>
 				<td>
-					<input type="file" name="licensefile"  size="35" value="upload" class="configFile"/>
-					<input  class="delete-button" type="submit" value="Apply license" id="save-button" onclick="return checkExtension();" style="display:none" />
+					<input type="file" name="licensefile"  size="35" value="upload" id="uploadFile" style="display:none;" class=" dataInputFile configFile"/>
+				     <button type ="button" class="btn btn-primary chooseButton required" onclick="$('#uploadFile').click();" name="licensefile"><i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" /></button>
+                     <span class="file-name pt-1" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
+					<button class="delete-button" type="submit" id="save-button" onclick="return checkExtension();" style="display:none"><i class="fa-solid fa-check btn-outline-icon"></i><liferay-ui:message key="APPLY_LICENSE"/>
+					</button>
 					<%	if(isShowable("delete")){%>	
 					<%} %>
 				</td>

@@ -156,7 +156,7 @@ function Enabletrace(param,data, url, oTable, resultId, message, type,elementNam
 						beforeSend: function(){
 							$('.response').remove();
 							actionHTML = $(boundary).find('.actions').html();
-							$(boundary).find('.actions').html('<span class="processing">&nbsp;</span>');
+							$(boundary).find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 							
 							return true;
 						},
@@ -209,7 +209,7 @@ function Enabletrace(param,data, url, oTable, resultId, message, type,elementNam
 						data:postData,
 						beforeSend: function(){
 							$('.response').remove();
-							$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
+							$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i> Processing...</h3>' });
 							return true;
 						},
 						success: function(result) {
@@ -263,7 +263,7 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 						beforeSend: function(){
 							$('.response').remove();
 							actionHTML = $(boundary).find('.actions').html();
-							$(boundary).find('.actions').html('<span class="processing">&nbsp;</span>');
+							$(boundary).find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 							
 							return true;
 						},
@@ -316,7 +316,7 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 						data:postData,
 						beforeSend: function(){
 							$('.response').remove();
-							$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
+							$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i> Processing...</h3>' });
 							return true;
 						},
 						success: function(result) {
@@ -369,7 +369,7 @@ function editURL(row){
 	queryId="TraceConfigurations.list"
 	languageKeyPrefix="NODETYPES_TRACE_LOGS"
 	entityClass="<%=TraceConfigurations.class.getName() %>"
-	hidddenColumnsIndex="5,7,8"
+	hiddenColumnsIndex="5,7,8"
 	addVisible="false"
 	addMvcPath="/nodetypes/addtrace.jsp"
 	updateMvcPath="/nodetypes/addtrace.jsp"
@@ -388,25 +388,31 @@ function editURL(row){
 	
 	<fnrender columnIndex="4">
 		<%if(request.getParameter("global").equals("1")){ %>
-			var checkboxHtml =  '<input type="button" class="clone-button btn btn-outline-primary" value="View Logs" onClick=\'return loadClusterLogs("'+row['fileName']+'")\'>';
+			var checkboxHtml =  '<button type="button" class="clone-button btn btn-outline-primary" onClick='return loadClusterLogs("'+row['fileName']+'")'><i class="fa-solid fa-eye btn-icon"></i><liferay-ui:message key="VIEW_LOGS"/>
+			</button>';
 		<%}else{ %>
-			var checkboxHtml =  '<input type="button" class="clone-button btn btn-outline-primary" value="View Logs" onClick=\'return loadLogs("'+row['fileName']+'")\'>';	
+			var checkboxHtml =  '<button type="button" class="clone-button btn btn-outline-primary" onClick='return loadLogs("'+row['fileName']+'")'><i class="fa-solid fa-eye btn-icon"></i><liferay-ui:message key="VIEW_LOGS"/>
+			</button>';	
 		<%} %>
 		return checkboxHtml;
 	</fnrender>
 	<fnrender columnIndex="6">
 	
-		if(row['TraceFlag']=="false" || row['TraceFlag']=="0"){
-			var checkboxHtml =  '<input type="button" class="clone-button btn btn-outline-primary" name="Tracecmd" value="EnableTrace" onClick=\'Trace("'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row['fileName'])+':'+row['TraceFlag']+':'+row['attributeName1']+'")\'>';
+		if(row['TraceFlag'] == "false" || row['TraceFlag'] == "0") {
+			var checkboxHtml = `<button type="button" class="clone-button btn btn-outline-primary" name="Tracecmd" onClick='Trace("${row['recId']}:${escape(row['attributeValue'])}:${escape(row['fileName'])}:${row['TraceFlag']}:${row['attributeName1']}")'>
+				<i class="fa-solid fa-play btn-icon"></i><liferay-ui:message key="ENABLE_TRACE"/>
+			</button>`;
 		}
-		else{
-			var checkboxHtml =  '<input type="button" class="clone-button btn btn-outline-primary" name="Tracecmd" value="DisableTrace" onClick=\'Trace("'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row['fileName'])+':'+row['TraceFlag']+':'+row['attributeName1']+'")\'>';	
+		else {
+			var checkboxHtml = `<button type="button" class="clone-button btn btn-outline-primary" name="Tracecmd" onClick='Trace("${row['recId']}:${escape(row['attributeValue'])}:${escape(row['fileName'])}:${row['TraceFlag']}:${row['attributeName1']}")'>
+				<i class="fa-solid fa-stop btn-icon"></i><liferay-ui:message key="DISABLE_TRACE"/>
+			</button>`;
 		}
 	    return checkboxHtml;
 										
 	</fnrender>	
 	<actionHTML>
-        <alepo-core:button id="add-button" class="add-button float-right" languageKey="Add Trace" onClick="openAddButton();"/>
+        <alepo-core:button id="add-button" class="add-button float-right" iconClass="fa-solid fa-plus btn-icon" languageKey="Add Trace" onClick="openAddButton();"/>
     </actionHTML>
 	
 	  

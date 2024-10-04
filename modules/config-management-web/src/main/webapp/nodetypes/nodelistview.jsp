@@ -80,8 +80,8 @@ function showEditPopup(id){
 	</fnrender>
 	
      <actionHTML>
-        <alepo-core:button id="add-button" class="add-button float-right" languageKey="Add Node" onClick="openAddButton();"/>
-        <input type="button" class="delete-button float-right" id="oTableNodeList_delete-button" style="display: none"
-			value='Delete' onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableNodeList,'oTableNodeList-list','','json');loadTreeView();"/>
+        <alepo-core:button id="add-button" class="add-button float-right" languageKey="Add Node"  iconClass="fa-solid fa-plus btn-icon" onClick="openAddButton();"/>
+        <button type="button" class="delete-button float-right" id="oTableNodeList_delete-button" style="display: none"onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableNodeList,'oTableNodeList-list','','json');loadTreeView();">
+        <i class="fa-regular fa-trash-can btn-icon"></i><liferay-ui:message key="DELETE"/></button>
     </actionHTML>
 	</alepo-datatable:datatable>

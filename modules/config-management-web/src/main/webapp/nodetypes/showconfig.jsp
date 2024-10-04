@@ -64,15 +64,23 @@
 	<input type="hidden" id="recid" name="<portlet:namespace/>recId" value="<%=record.getRecId() %>" />
 	<% if(request.getParameter("global").equals("1")){ %>
 	<input type="hidden" name="<portlet:namespace/>nodeTypeId" value="<%=request.getParameter("nodeTypeId") %>" />
-	<input id="save-button" style="display:none" type="submit" onclick="loadContentsInTextArea()" value="Update On Cluster" />
+	<button id="save-button" style="display:none" type="submit" onclick="loadContentsInTextArea()">
+		<i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE_ON_CLUSTER"/>
+	</button>
 	<% }else{ %>
 	<input type="hidden" name="<portlet:namespace/>nodeId" value="<%=request.getParameter("nodeId") %>" />	
-	<input id="save-button" type="submit" style="display:none" onclick="loadContentsInTextArea()"  value="Update On Node" />
+	<button id="save-button" style="display:none" type="submit" onclick="loadContentsInTextArea()">
+		<i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE_ON_NODE"/>
+	</button>
 	<% } %>
 	<input type="hidden" name="<portlet:namespace/>global" value="<%=request.getParameter("global") %>" />
-	<input id="reset-button" type="reset" value="Reload from Server" onClick="return loadLog()">		
+	<button id="reset-button" type="reset" onclick="loadLog()">
+		<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RELOAD_FROM_SERVER"/>
+	</button>		
 	<% if(SVNHelper.getInstance().isSvnEnabled()){%>
-	<input id="save-button" type="button" value="View Change Details" onClick="return showsvnlogs();">	
+	<button id="save-button" type="button" onclick="return showsvnlogs();">
+		<i class="fa-solid fa-eye btn-icon"></i><liferay-ui:message key="VIEW_CHANGE_DETAILS"/>
+	</button>
 	<%} %>
 	
 </form>
@@ -101,7 +109,7 @@ var editor ;
 			beforeSubmit: function(){		
 				if($('#node-fm').valid()){
 					$('[type=submit]').hide();
-					$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Saving Configuration, Please Wait ...</h3>' });
+					$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i> Saving Configuration, Please Wait ...</h3>' });
 					return true;
 				}
 				return false;

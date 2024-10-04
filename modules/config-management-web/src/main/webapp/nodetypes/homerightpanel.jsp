@@ -22,14 +22,18 @@
 	    
 	}
 %>
-<div class="container-fluid">
+<div class="container-fluid px-0">
 	<div class="px-0" id="treecontents">
 		<div class="addButton col-md-12">	
 			<div style="display:none">							
-				<input type="button" id="add-button" onclick="return loadContents('<%=manageLicense%>')" value="Manage License"/>
+				<button type="button" id="manage-license-button" class="btn btn-outline-secondary" onclick="return loadContents('<%=manageLicense%>')">
+				<liferay-ui:message key="MANAGE_LICENSE"/>
+				</button>
 			</div>
 			<div>							
-				<input type="button" id="add-button" onclick="return loadContents('<%=manageNode%>')" value="Manage Clusters"/>
+				<button type="button" id="manage-clusters-button" class="btn btn-outline-secondary" onclick="return loadContents('<%=manageNode%>')">
+			    <liferay-ui:message key="MANAGE_CLUSTER"/>
+				</button>
 			</div>
 		</div>
 		<div style="clear:both;"></div>
@@ -69,9 +73,9 @@
 								</script>
 							</div>
 							<% } }else{ %>
-								<label><liferay-ui:message key="NODETYPES_NO_NODE" /></label>
-							<% } %>
-							<div style="clear:both"></div>
+                             <label><liferay-ui:message key="NODETYPES_NO_NODE" /></label>
+                             <% } %>
+                             <div style="clear:both"></div>
 						</div>
 					</div>
 				</div>
