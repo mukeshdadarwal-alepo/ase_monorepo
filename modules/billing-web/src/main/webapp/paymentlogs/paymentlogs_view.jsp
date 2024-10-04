@@ -244,7 +244,7 @@
 		return tempArray;
 	}
   	
-	function returnMenu(index,language,reversalPaymentNumber, paymentMethod ,amount) {
+	function returnMenu(index,language,reversalPaymentNumber, paymentMethod ,amount,userIndex) {
 		var str='';
 		str += '<div class="ml-3" onclick="toggleDropdown(this);">';
         str += '<i id="paymentActionmenu" class="fa-solid fa-bars"></i>';
@@ -257,9 +257,9 @@
 		str=str+'<a href="javascript:;;" id="sendPaymentReceipt" onclick="return sendEmail('+index+',this);"><liferay-ui:message key="SEND_EMAIL" /></a>';
 		str=str+'</li>';
 		<%}%>
-		<%if((rbaUtility.hasRole("Co-Admin", user.getUserId()) || rbaUtility.hasRole("Administrator", user.getUserId())) && isFromCust360){%>
+		<%if((rbaUtility.hasRole("Co-Admin", user.getUserId()) || rbaUtility.hasRole("Administrator", user.getUserId()))){%>
 		if (reversalPaymentNumber == 0 && amount > 0) {
-		var selectedUserIndex=<%=userIndex%>;
+		var selectedUserIndex=userIndex;
         str=str+'<li class="pb-1">';
         str += '<a href="javascript:;;" id="reversePayment" onclick="reversePayment('+selectedUserIndex+','+index+','+paymentMethod+'); return false;"><liferay-ui:message key="REVERSE_PAYMENT" /></a>';
         str=str+'</li>';
@@ -333,13 +333,14 @@
 		table.Payments.customDate2,
 		table.Payments.reversalPaymentNumber,
 		ACTIONS,
-		table.UserDetails.language"
+		table.UserDetails.language,
+		table.users.userIndex"
 	searchColumns="<%=searchColumns %>"
 	queryId="paymentLogs.list" 	
 	languageKeyPrefix="PaymentLogs"
 	entityClass="<%= Payments.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hiddenColumnsIndex="5,10,11,12,14,15,16,17,18,19,20,21,22,23,24,25,27"
+	hiddenColumnsIndex="5,10,11,12,14,15,16,17,18,19,20,21,22,23,24,25,27,28"
 	sortedColumnIndex="1"
 	addVisible="false"
 	deleteVisible="false"
@@ -357,7 +358,7 @@
 	
 	<fnrender columnIndex="26">
 		var language="'" + row['language'] + "'";
-		return returnMenu(row['paymentNumber'],language,row['reversalPaymentNumber'],row['paymentMethod'],row['amount']);
+		return returnMenu(row['paymentNumber'],language,row['reversalPaymentNumber'],row['paymentMethod'],row['amount'],row['userIndex']);
 	</fnrender>
 	<fnrender columnIndex="2"> 
 		   return getPaymentMethod(row['paymentMethod']);
