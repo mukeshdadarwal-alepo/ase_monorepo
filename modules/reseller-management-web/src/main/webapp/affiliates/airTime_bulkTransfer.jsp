@@ -141,7 +141,7 @@ function viewStatusInfo(entityData){
                     </alepo-core:div>
                 </alepo-core:div>
                 <br/>
-                <div class="actions alepo-card-footer p-3 mx-2">
+                <div class="actions alepo-card-footer mx-2">
                     <button id="bulk-transfer-submit" type="submit" class="submitbutton btn btn-primary"><i class="fa-solid fa-exchange-alt btn-icon"></i><liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER" />
                     </button>
                     <button id="cancel-button" type="button" class="cancel"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>

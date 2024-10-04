@@ -16,7 +16,7 @@
 	}
 </script>	
 	
-<div class="card">
+<div class="card py-2">
 	<div class="alepo-card-body card-border-color card-body">
 		<div>
 				<div class="row">

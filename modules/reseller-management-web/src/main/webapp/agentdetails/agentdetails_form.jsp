@@ -675,7 +675,7 @@
 		</div>
         <customfields:customfields entity="SystemUserExtended" recordId="<%=String.valueOf(extendedUser.getUserId())%>" />
 	</div>
-	<div class="actions alepo-card-footer p-3 mx-2">
+	<div class="actions alepo-card-footer mx-2">
 			<%if(createUser){ %>
 	        <alepo-core:submit class="save-button" languageKey="SAVE" iconClass="fa-solid fa-floppy-disk btn-icon"  onclick="return saveCustomerForm();" dependson="save"/>
 	     <!--    <input class="reset-button" onclick="resetFormLater()" type="reset" value="<liferay-ui:message key="RESET" />">  -->

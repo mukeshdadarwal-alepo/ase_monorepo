@@ -112,7 +112,7 @@
             <hr>
             <br/>
         </div>
-        <div class="actions alepo-card-footer p-3 mx-2">
+        <div class="actions alepo-card-footer mx-2">
             <button id="search-button" type="button" onclick="oTableAgentDetails.draw(true); return false;"><i class="fa-solid fa-magnifying-glass btn-icon"></i>
             <liferay-ui:message key="SEARCH_BUTTON"/>
             </button>

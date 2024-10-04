@@ -31,7 +31,7 @@
                 <customfields:customfields entity="Affiliates" recordId="<%=String.valueOf(affiliates.getAffiliateIndex())%>" />
             </div>
 
-        <div class="actions alepo-card-footer p-3 mx-2">
+        <div class="actions alepo-card-footer mx-2">
             <input type="hidden" name="<portlet:namespace/>affiliateIndex" value="<%=affiliates.getAffiliateIndex() %>" />
             <input type="hidden" name="<portlet:namespace/>firstName" class="firstName"/>
             <input type="hidden" name="<portlet:namespace/>lastName" class="lastName" />
