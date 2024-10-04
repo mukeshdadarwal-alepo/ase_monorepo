@@ -219,7 +219,7 @@ jQuery(document).ready(function() {
 						</c:if>
         </alepo-core:div>
 
-        <alepo-core:div class="actions alepo-card-footer p-2 mx-2">
+        <alepo-core:div class="actions alepo-card-footer mx-2">
         	<c:choose>
 				<c:when test="${mode eq 'Freeze'}">
         			<alepo-core:submit id="freeze-button" class="freeze-button btn btn-primary" languageKey="FREEZE_BUTTON" dependson="freeze" onclick="return checkConfirmation()"/>

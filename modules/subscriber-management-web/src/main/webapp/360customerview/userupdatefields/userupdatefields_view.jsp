@@ -80,7 +80,7 @@
 	<br/>
 	<hr/>
 	<br/>
-	<div class="actions alepo-card-footer p-3 mx-2">
+	<div class="actions alepo-card-footer mx-2">
 		<button type="submit" class="save-button">
 			<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="SAVE"/>
 		</button>		
