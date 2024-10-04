@@ -83,6 +83,8 @@ dependencies {
 	compileInclude group: 'org.bouncycastle', name: 'bcprov-jdk15on', version: '1.68'
 	compileOnly 'javax.xml:jaxrpc-api:1.1'
 	//
+	implementation 'com.google.zxing:core:3.5.1'
+	//
 	ajc group: "org.aspectj", name: "aspectjtools", version: "1.9.5"
 	compile group: "org.aspectj", name: "aspectjrt", version: "1.9.5"
 	compile group: "org.aspectj", name: "aspectjweaver", version: "1.9.5"
