@@ -137,49 +137,6 @@ public interface ExportTemplateModel extends BaseModel<ExportTemplate>
     @AutoEscape
     public String getLastUpdatedBy();
 
-	/**
-	 * Returns the output format of this export template.
-	 *
-	 * @return the output format of this export template
-	 */
-	public int getOutputFormat();
-
-	/**
-	 * Sets the output format of this export template.
-	 *
-	 * @param outputFormat the output format of this export template
-	 */
-	public void setOutputFormat(int outputFormat);
-
-	/**
-	 * Returns the query type of this export template.
-	 *
-	 * @return the query type of this export template
-	 */
-	public int getQueryType();
-
-	/**
-	 * Sets the query type of this export template.
-	 *
-	 * @param queryType the query type of this export template
-	 */
-	public void setQueryType(int queryType);
-
-	/**
-	 * Returns the query ID of this export template.
-	 *
-	 * @return the query ID of this export template
-	 */
-	@AutoEscape
-	public String getQueryId();
-
-	/**
-	 * Sets the query ID of this export template.
-	 *
-	 * @param queryId the query ID of this export template
-	 */
-	public void setQueryId(String queryId);
-
 
     /**
      * Sets the last updated by of this export template.
@@ -254,47 +211,53 @@ public interface ExportTemplateModel extends BaseModel<ExportTemplate>
      * @param whereClause the where clause of this export template
      */
     public void setWhereClause(String whereClause);
-	/**
-	 * Returns the output format of this export template.
-	 *
-	 * @return the output format of this export template
-	 */
-	public int getOutputFormat();
 
-	/**
-	 * Sets the output format of this export template.
-	 *
-	 * @param outputFormat the output format of this export template
-	 */
-	public void setOutputFormat(int outputFormat);
 
-	/**
-	 * Returns the query type of this export template.
-	 *
-	 * @return the query type of this export template
-	 */
-	public int getQueryType();
+    /**
+     * Returns the output format of this export template.
+     *
+     * @return the output format of this export template
+     */
+    public int getOutputFormat();
 
-	/**
-	 * Sets the query type of this export template.
-	 *
-	 * @param queryType the query type of this export template
-	 */
-	public void setQueryType(int queryType);
 
-	/**
-	 * Returns the query ID of this export template.
-	 *
-	 * @return the query ID of this export template
-	 */
-	@AutoEscape
-	public String getQueryId();
+    /**
+     * Sets the output format of this export template.
+     *
+     * @param outputFormat the output format of this export template
+     */
+    public void setOutputFormat(int outputFormat);
 
-	/**
-	 * Sets the query ID of this export template.
-	 *
-	 * @param queryId the query ID of this export template
-	 */
-	public void setQueryId(String queryId);
 
+    /**
+     * Returns the query type of this export template.
+     *
+     * @return the query type of this export template
+     */
+    public int getQueryType();
+
+
+    /**
+     * Sets the query type of this export template.
+     *
+     * @param queryType the query type of this export template
+     */
+    public void setQueryType(int queryType);
+
+
+    /**
+     * Returns the query ID of this export template.
+     *
+     * @return the query ID of this export template
+     */
+    @AutoEscape
+    public String getQueryId();
+
+
+    /**
+     * Sets the query ID of this export template.
+     *
+     * @param queryId the query ID of this export template
+     */
+    public void setQueryId(String queryId);
 }

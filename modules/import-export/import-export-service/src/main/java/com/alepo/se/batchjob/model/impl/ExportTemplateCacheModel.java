@@ -61,212 +61,224 @@ public class ExportTemplateCacheModel implements CacheModel<ExportTemplate>, Ext
     }
 
 
-	@Override
-	public String toString() {
-		StringBundler sb = new StringBundler(25);
+    @Override
+    public String toString()
+    {
+        StringBundler sb = new StringBundler(25);
+        sb.append("{templateIndex=");
+        sb.append(templateIndex);
+        sb.append(", templateName=");
+        sb.append(templateName);
+        sb.append(", templateDescription=");
+        sb.append(templateDescription);
+        sb.append(", createdBy=");
+        sb.append(createdBy);
+        sb.append(", lastUpdatedBy=");
+        sb.append(lastUpdatedBy);
+        sb.append(", lastUpdatedOn=");
+        sb.append(lastUpdatedOn);
+        sb.append(", tplTables=");
+        sb.append(tplTables);
+        sb.append(", selectedFields=");
+        sb.append(selectedFields);
+        sb.append(", whereClause=");
+        sb.append(whereClause);
+        sb.append(", outputFormat=");
+        sb.append(outputFormat);
+        sb.append(", queryType=");
+        sb.append(queryType);
+        sb.append(", queryId=");
+        sb.append(queryId);
+        sb.append("}");
+        return sb.toString();
+    }
 
-		sb.append("{templateIndex=");
-		sb.append(templateIndex);
-		sb.append(", templateName=");
-		sb.append(templateName);
-		sb.append(", templateDescription=");
-		sb.append(templateDescription);
-		sb.append(", createdBy=");
-		sb.append(createdBy);
-		sb.append(", lastUpdatedBy=");
-		sb.append(lastUpdatedBy);
-		sb.append(", lastUpdatedOn=");
-		sb.append(lastUpdatedOn);
-		sb.append(", tplTables=");
-		sb.append(tplTables);
-		sb.append(", selectedFields=");
-		sb.append(selectedFields);
-		sb.append(", whereClause=");
-		sb.append(whereClause);
-		sb.append(", outputFormat=");
-		sb.append(outputFormat);
-		sb.append(", queryType=");
-		sb.append(queryType);
-		sb.append(", queryId=");
-		sb.append(queryId);
-		sb.append("}");
 
-		return sb.toString();
-	}
+    @Override
+    public ExportTemplate toEntityModel()
+    {
+        ExportTemplateImpl exportTemplateImpl = new ExportTemplateImpl();
+        exportTemplateImpl.setTemplateIndex(templateIndex);
+        if (templateName == null)
+        {
+            exportTemplateImpl.setTemplateName("");
+        }
+        else
+        {
+            exportTemplateImpl.setTemplateName(templateName);
+        }
+        if (templateDescription == null)
+        {
+            exportTemplateImpl.setTemplateDescription("");
+        }
+        else
+        {
+            exportTemplateImpl.setTemplateDescription(templateDescription);
+        }
+        if (createdBy == null)
+        {
+            exportTemplateImpl.setCreatedBy("");
+        }
+        else
+        {
+            exportTemplateImpl.setCreatedBy(createdBy);
+        }
+        if (lastUpdatedBy == null)
+        {
+            exportTemplateImpl.setLastUpdatedBy("");
+        }
+        else
+        {
+            exportTemplateImpl.setLastUpdatedBy(lastUpdatedBy);
+        }
+        if (lastUpdatedOn == Long.MIN_VALUE)
+        {
+            exportTemplateImpl.setLastUpdatedOn(null);
+        }
+        else
+        {
+            exportTemplateImpl.setLastUpdatedOn(new Date(lastUpdatedOn));
+        }
+        if (tplTables == null)
+        {
+            exportTemplateImpl.setTplTables("");
+        }
+        else
+        {
+            exportTemplateImpl.setTplTables(tplTables);
+        }
+        if (selectedFields == null)
+        {
+            exportTemplateImpl.setSelectedFields("");
+        }
+        else
+        {
+            exportTemplateImpl.setSelectedFields(selectedFields);
+        }
+        if (whereClause == null)
+        {
+            exportTemplateImpl.setWhereClause("");
+        }
+        else
+        {
+            exportTemplateImpl.setWhereClause(whereClause);
+        }
+        exportTemplateImpl.setOutputFormat(outputFormat);
+        exportTemplateImpl.setQueryType(queryType);
+        if (queryId == null)
+        {
+            exportTemplateImpl.setQueryId("");
+        }
+        else
+        {
+            exportTemplateImpl.setQueryId(queryId);
+        }
+        exportTemplateImpl.resetOriginalValues();
+        return exportTemplateImpl;
+    }
 
-	@Override
-	public ExportTemplate toEntityModel() {
-		ExportTemplateImpl exportTemplateImpl = new ExportTemplateImpl();
 
-		exportTemplateImpl.setTemplateIndex(templateIndex);
+    @Override
+    public void readExternal(ObjectInput objectInput) throws IOException
+    {
+        templateIndex = objectInput.readLong();
+        templateName = objectInput.readUTF();
+        templateDescription = objectInput.readUTF();
+        createdBy = objectInput.readUTF();
+        lastUpdatedBy = objectInput.readUTF();
+        lastUpdatedOn = objectInput.readLong();
+        tplTables = objectInput.readUTF();
+        selectedFields = objectInput.readUTF();
+        whereClause = objectInput.readUTF();
+        outputFormat = objectInput.readInt();
+        queryType = objectInput.readInt();
+        queryId = objectInput.readUTF();
+    }
 
-		if (templateName == null) {
-			exportTemplateImpl.setTemplateName("");
-		}
-		else {
-			exportTemplateImpl.setTemplateName(templateName);
-		}
 
-		if (templateDescription == null) {
-			exportTemplateImpl.setTemplateDescription("");
-		}
-		else {
-			exportTemplateImpl.setTemplateDescription(templateDescription);
-		}
+    @Override
+    public void writeExternal(ObjectOutput objectOutput) throws IOException
+    {
+        objectOutput.writeLong(templateIndex);
+        if (templateName == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(templateName);
+        }
+        if (templateDescription == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(templateDescription);
+        }
+        if (createdBy == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(createdBy);
+        }
+        if (lastUpdatedBy == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(lastUpdatedBy);
+        }
+        objectOutput.writeLong(lastUpdatedOn);
+        if (tplTables == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(tplTables);
+        }
+        if (selectedFields == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(selectedFields);
+        }
+        if (whereClause == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(whereClause);
+        }
+        objectOutput.writeInt(outputFormat);
+        objectOutput.writeInt(queryType);
+        if (queryId == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(queryId);
+        }
+    }
 
-		if (createdBy == null) {
-			exportTemplateImpl.setCreatedBy("");
-		}
-		else {
-			exportTemplateImpl.setCreatedBy(createdBy);
-		}
-
-		if (lastUpdatedBy == null) {
-			exportTemplateImpl.setLastUpdatedBy("");
-		}
-		else {
-			exportTemplateImpl.setLastUpdatedBy(lastUpdatedBy);
-		}
-
-		if (lastUpdatedOn == Long.MIN_VALUE) {
-			exportTemplateImpl.setLastUpdatedOn(null);
-		}
-		else {
-			exportTemplateImpl.setLastUpdatedOn(new Date(lastUpdatedOn));
-		}
-
-		if (tplTables == null) {
-			exportTemplateImpl.setTplTables("");
-		}
-		else {
-			exportTemplateImpl.setTplTables(tplTables);
-		}
-
-		if (selectedFields == null) {
-			exportTemplateImpl.setSelectedFields("");
-		}
-		else {
-			exportTemplateImpl.setSelectedFields(selectedFields);
-		}
-
-		if (whereClause == null) {
-			exportTemplateImpl.setWhereClause("");
-		}
-		else {
-			exportTemplateImpl.setWhereClause(whereClause);
-		}
-
-		exportTemplateImpl.setOutputFormat(outputFormat);
-		exportTemplateImpl.setQueryType(queryType);
-
-		if (queryId == null) {
-			exportTemplateImpl.setQueryId("");
-		}
-		else {
-			exportTemplateImpl.setQueryId(queryId);
-		}
-
-		exportTemplateImpl.resetOriginalValues();
-
-		return exportTemplateImpl;
-	}
-
-	@Override
-	public void readExternal(ObjectInput objectInput) throws IOException {
-		templateIndex = objectInput.readLong();
-		templateName = objectInput.readUTF();
-		templateDescription = objectInput.readUTF();
-		createdBy = objectInput.readUTF();
-		lastUpdatedBy = objectInput.readUTF();
-		lastUpdatedOn = objectInput.readLong();
-		tplTables = objectInput.readUTF();
-		selectedFields = objectInput.readUTF();
-		whereClause = objectInput.readUTF();
-
-		outputFormat = objectInput.readInt();
-
-		queryType = objectInput.readInt();
-		queryId = objectInput.readUTF();
-	}
-
-	@Override
-	public void writeExternal(ObjectOutput objectOutput) throws IOException {
-		objectOutput.writeLong(templateIndex);
-
-		if (templateName == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(templateName);
-		}
-
-		if (templateDescription == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(templateDescription);
-		}
-
-		if (createdBy == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(createdBy);
-		}
-
-		if (lastUpdatedBy == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(lastUpdatedBy);
-		}
-
-		objectOutput.writeLong(lastUpdatedOn);
-
-		if (tplTables == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(tplTables);
-		}
-
-		if (selectedFields == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(selectedFields);
-		}
-
-		if (whereClause == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(whereClause);
-		}
-
-		objectOutput.writeInt(outputFormat);
-
-		objectOutput.writeInt(queryType);
-
-		if (queryId == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(queryId);
-		}
-	}
-
-	public long templateIndex;
-	public String templateName;
-	public String templateDescription;
-	public String createdBy;
-	public String lastUpdatedBy;
-	public long lastUpdatedOn;
-	public String tplTables;
-	public String selectedFields;
-	public String whereClause;
-	public int outputFormat;
-	public int queryType;
-	public String queryId;
-
+    public long templateIndex;
+    public String templateName;
+    public String templateDescription;
+    public String createdBy;
+    public String lastUpdatedBy;
+    public long lastUpdatedOn;
+    public String tplTables;
+    public String selectedFields;
+    public String whereClause;
+    public int outputFormat;
+    public int queryType;
+    public String queryId;
 }

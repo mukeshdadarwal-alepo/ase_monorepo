@@ -30,8 +30,7 @@ public class ExportTemplateTable extends BaseTable<ExportTemplateTable>
 {
 
     public static final ExportTemplateTable INSTANCE = new ExportTemplateTable();
-    
-	public final Column<ExportTemplateTable, Long> templateIndex = createColumn("templateIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
+    public final Column<ExportTemplateTable, Long> templateIndex = createColumn("templateIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ExportTemplateTable, String> templateName = createColumn("templateName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<ExportTemplateTable, String> templateDescription = createColumn("templateDescription", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);
@@ -42,13 +41,10 @@ public class ExportTemplateTable extends BaseTable<ExportTemplateTable>
     public final Column<ExportTemplateTable, String> selectedFields = createColumn("selectedFields", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);
     public final Column<ExportTemplateTable, String> whereClause = createColumn("whereClause", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<ExportTemplateTable, Integer> outputFormat =
-		createColumn(
-			"outputFormat", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
-	public final Column<ExportTemplateTable, Integer> queryType = createColumn(
-		"queryType", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
-	public final Column<ExportTemplateTable, String> queryId = createColumn(
-		"queryId", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<ExportTemplateTable, Integer> outputFormat = createColumn("outputFormat", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+    public final Column<ExportTemplateTable, Integer> queryType = createColumn("queryType", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+    public final Column<ExportTemplateTable, String> queryId = createColumn("queryId", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+
 
     private ExportTemplateTable()
     {

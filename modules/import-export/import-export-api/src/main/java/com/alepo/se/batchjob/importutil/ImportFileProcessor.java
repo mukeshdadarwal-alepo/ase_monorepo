@@ -1,5 +1,7 @@
 package com.alepo.se.batchjob.importutil;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.batchjob.importutil.vo.BatchImportData;
 import com.alepo.se.batchjob.model.BatchImportLogs;
 import com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil;
@@ -9,8 +11,6 @@ import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.administrator.utils.CommonUtils;
 
 import java.io.BufferedReader;
 import java.io.DataInputStream;
@@ -143,8 +143,9 @@ public class ImportFileProcessor implements Runnable
                             for (String str : columns)
                             {
                                 String item = str.replace("@", "").trim();
-                                if (START_IP.equalsIgnoreCase(item) || END_IP.equalsIgnoreCase(item)
-                                        || IP.equalsIgnoreCase(item) || DEFAULT_GATEWAY.equalsIgnoreCase(item)) {
+                                if (START_IP.equalsIgnoreCase(item) || END_IP.equalsIgnoreCase(item) || IP.equalsIgnoreCase(item)
+                                        || DEFAULT_GATEWAY.equalsIgnoreCase(item))
+                                {
                                     ipColumnIndices.add(index);
                                 }
                                 if (isOverrideAllowed && item.equals(keyToOverride[0]))
@@ -186,8 +187,10 @@ public class ImportFileProcessor implements Runnable
                                 {
                                     throw new Exception("Template column size does not match with template data size.");
                                 }
-                                if (!ipColumnIndices.isEmpty()) {
-                                    for (Integer columnIndex : ipColumnIndices) {
+                                if (!ipColumnIndices.isEmpty())
+                                {
+                                    for (Integer columnIndex : ipColumnIndices)
+                                    {
                                         columns[columnIndex] = convertIpAddressToString(columns[columnIndex]);
                                     }
                                 }
@@ -385,52 +388,64 @@ public class ImportFileProcessor implements Runnable
         statusReporter_.logStatus();
     }
 
+
     /**
      * Triggers post-import operations specified in the BatchImportData object.
      *
-     * This method initializes a DelegateContext, sets the command name, and processes each post-import operation
-     * listed in the import data. The operations are executed by the DelegateHandler, and any exceptions
-     * encountered during the process are logged.
+     * This method initializes a DelegateContext, sets the command name, and processes
+     * each post-import operation listed in the import data. The operations are executed
+     * by the DelegateHandler, and any exceptions encountered during the process are
+     * logged.
      *
-     * @param importData The data object containing details about the import, including the command name and post-import operations.
-     * @AIGeneratedComment.
+     * @param importData The data object containing details about the import, including
+     *            the command name and post-import operations. @AIGeneratedComment.
      */
-	private void triggerPostImportOperation(BatchImportData importData) {
-		try {
-			DelegateContext ctx = new DelegateContext();
-			ctx.setValue("commandName", importData.getCommandName());
-			String postImportOperationsRaw = importData.getPostImportOperation();
+    private void triggerPostImportOperation(BatchImportData importData)
+    {
+        try
+        {
+            DelegateContext ctx = new DelegateContext();
+            ctx.setValue("commandName", importData.getCommandName());
+            String postImportOperationsRaw = importData.getPostImportOperation();
+            if (postImportOperationsRaw != null && !postImportOperationsRaw.isEmpty())
+            {
+                String[] postImportOperations = postImportOperationsRaw.split(",");
+                for (String operation : postImportOperations)
+                {
+                    ctx.setOperationCode(operation);
+                    DelegateResponse response = DelegateHandler.getInstance().process(ctx);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            logger_.error("An error occurred during post-import operation: " + e.getMessage());
+        }
+    }
 
-			if (postImportOperationsRaw != null && !postImportOperationsRaw.isEmpty()) {
-				String[] postImportOperations = postImportOperationsRaw.split(",");
-
-				for (String operation : postImportOperations) {
-					ctx.setOperationCode(operation);
-					DelegateResponse response = DelegateHandler.getInstance().process(ctx);
-				}
-			}
-		} catch (Exception e) {
-			logger_.error("An error occurred during post-import operation: " + e.getMessage());
-		}
-	}
 
     /**
      * Converts the provided IP address string to its numerical representation.
      *
-     * This method utilizes a utility method to convert the given IP address string into a numerical format. 
-     * It catches any exceptions during the conversion process, logs an error message, and returns null if the conversion fails.
+     * This method utilizes a utility method to convert the given IP address string into a
+     * numerical format. It catches any exceptions during the conversion process, logs an
+     * error message, and returns null if the conversion fails.
      *
      * @param ipAddress The IP address string to be converted.
-     * @return The numerical representation of the IP address as a string, or null if the conversion fails.
-     * @AIGeneratedComment.
+     * @return The numerical representation of the IP address as a string, or null if the
+     *         conversion fails. @AIGeneratedComment.
      */
-	private String convertIpAddressToString(String ipAddress) {
-		try {
-			String convertedIpAddress = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(ipAddress));
-			return convertedIpAddress;
-		} catch (Exception e) {
-			logger_.error("Failed to convert IP address to long: " + e.getMessage());
-			return null;
-		}
-	}
+    private String convertIpAddressToString(String ipAddress)
+    {
+        try
+        {
+            String convertedIpAddress = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(ipAddress));
+            return convertedIpAddress;
+        }
+        catch (Exception e)
+        {
+            logger_.error("Failed to convert IP address to long: " + e.getMessage());
+            return null;
+        }
+    }
 }
