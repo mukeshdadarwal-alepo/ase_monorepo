@@ -48,7 +48,7 @@ function onSuccessExecute(data){
             <input type="hidden" name="subscriberIndex" value="<%=subscriberIndex%>"/>
             <input type="hidden" name="serviceTransactionIndex" value="<%=serviceTransactionIndex%>">
             <div class="note-message px-3">
-    			<label>
+    			<label style="text-wrap: balance;">
     				<%=LanguageUtil.format(Locale.getDefault(), "ACTIVE_UNTIL_EOP_CANCELLATION_DATE", cancellationDate) %>
     			</label>
     		</div>
