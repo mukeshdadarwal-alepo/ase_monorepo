@@ -55,6 +55,7 @@ public final class ServiceConfigEOPConversionUtil
             eopDetails.setServiceTransactionIndex(transaction.getServiceTransactionIndex());
             eopDetails.setServiceIndex(transaction.getServiceIndex());
             eopDetails.setServiceOptionIndex(transaction.getServiceOptionIndex());
+            eopDetails.setUserIndex(transaction.getUserIndex());
             eopDetails.setStartDate(transaction.getStartDate());
             eopDetails.setEndDate(transaction.getEndDate());
             eopDetails.setPlanIndex(transaction.getPlanIndex());
