@@ -291,7 +291,7 @@
 						</alepo-core:div>
 			</alepo-core:div>
 	</alepo-core:div>
-		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+		<alepo-core:div class="actions alepo-card-footer mx-2">
 			<input id="cancel-button" type="button" value="Cancel"  onclick="location.href='<%=renderURL.toString()%>'" />
 		</alepo-core:div>					
 </form>
