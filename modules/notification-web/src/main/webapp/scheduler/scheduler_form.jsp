@@ -131,7 +131,7 @@
 			</div>
 		</div>
 	</div>
-	<div class="actions alepo-card-footer p-3 mx-2">
+	<div class="actions alepo-card-footer mx-2">
 		<button class="save-button" type="submit" onclick="return validateDate('scheduler-fm');"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
 		</button>
 		<input type="hidden" id="eventtypeid" name="<portlet:namespace/>jobName" value="" />
