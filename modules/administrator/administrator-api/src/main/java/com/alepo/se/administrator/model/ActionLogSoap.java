@@ -41,6 +41,8 @@ public class ActionLogSoap implements Serializable
         soapModel.setIPAddress(model.getIPAddress());
         soapModel.setComments(model.getComments());
         soapModel.setActionLogData(model.getActionLogData());
+        soapModel.setReason(model.getReason());
+        soapModel.setSourceIp(model.getSourceIp());
         return soapModel;
     }
 
@@ -210,6 +212,30 @@ public class ActionLogSoap implements Serializable
         _actionLogData = actionLogData;
     }
 
+
+    public String getReason()
+    {
+        return _reason;
+    }
+
+
+    public void setReason(String reason)
+    {
+        _reason = reason;
+    }
+
+
+    public String getSourceIp()
+    {
+        return _sourceIp;
+    }
+
+
+    public void setSourceIp(String sourceIp)
+    {
+        _sourceIp = sourceIp;
+    }
+
     private long _actionLogIndex;
     private Date _actionTime;
     private String _userId;
@@ -219,4 +245,6 @@ public class ActionLogSoap implements Serializable
     private long _IPAddress;
     private String _comments;
     private String _actionLogData;
+    private String _reason;
+    private String _sourceIp;
 }

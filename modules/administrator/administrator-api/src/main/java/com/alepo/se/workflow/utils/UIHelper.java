@@ -797,10 +797,11 @@ public final class UIHelper
             if (returnType.equals(Date.class.getName()))
             {
                 returnVal = AjaxHelper.formatDate((Date) returnVal);
-            } 
-            else if (returnType.equals("double") || returnType.equals(Double.class.getName())) {
+            }
+            else if (returnType.equals("double") || returnType.equals(Double.class.getName()))
+            {
                 DecimalFormat formatter = new DecimalFormat("#.####");
-                returnVal =  formatter.format(returnVal);
+                returnVal = formatter.format(returnVal);
             }
             if (returnVal == null)
             {

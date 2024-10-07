@@ -70,7 +70,7 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
      */
     public static final String TABLE_NAME = "sqlquery";
     public static final Object[][] TABLE_COLUMNS = {{"sqlid", Types.BIGINT}, {"queryid", Types.VARCHAR}, {"sqlquery", Types.VARCHAR},
-            {"databasetype", Types.VARCHAR}, {"description", Types.VARCHAR}};
+            {"databasetype", Types.VARCHAR}, {"description", Types.VARCHAR}, {"exportEnabled", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -79,8 +79,9 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
         TABLE_COLUMNS_MAP.put("sqlquery", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("databasetype", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("description", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("exportEnabled", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table sqlquery (sqlid LONG not null primary key,queryid VARCHAR(75) null,sqlquery VARCHAR(75) null,databasetype VARCHAR(75) null,description VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table sqlquery (sqlid LONG not null primary key,queryid VARCHAR(75) null,sqlquery VARCHAR(75) null,databasetype VARCHAR(75) null,description VARCHAR(75) null,exportEnabled BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table sqlquery";
     public static final String ORDER_BY_JPQL = " ORDER BY sqlQuery.sqlid ASC";
     public static final String ORDER_BY_SQL = " ORDER BY sqlquery.sqlid ASC";
@@ -137,6 +138,7 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
         model.setSqlquery(soapModel.getSqlquery());
         model.setDatabasetype(soapModel.getDatabasetype());
         model.setDescription(soapModel.getDescription());
+        model.setExportEnabled(soapModel.isExportEnabled());
         return model;
     }
 
@@ -293,6 +295,8 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
         attributeSetterBiConsumers.put("databasetype", (BiConsumer<SqlQuery, String>) SqlQuery::setDatabasetype);
         attributeGetterFunctions.put("description", SqlQuery::getDescription);
         attributeSetterBiConsumers.put("description", (BiConsumer<SqlQuery, String>) SqlQuery::setDescription);
+        attributeGetterFunctions.put("exportEnabled", SqlQuery::getExportEnabled);
+        attributeSetterBiConsumers.put("exportEnabled", (BiConsumer<SqlQuery, Boolean>) SqlQuery::setExportEnabled);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -432,6 +436,33 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
     }
 
 
+    @JSON
+    @Override
+    public boolean getExportEnabled()
+    {
+        return _exportEnabled;
+    }
+
+
+    @JSON
+    @Override
+    public boolean isExportEnabled()
+    {
+        return _exportEnabled;
+    }
+
+
+    @Override
+    public void setExportEnabled(boolean exportEnabled)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _exportEnabled = exportEnabled;
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -489,6 +520,7 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
         sqlQueryImpl.setSqlquery(getSqlquery());
         sqlQueryImpl.setDatabasetype(getDatabasetype());
         sqlQueryImpl.setDescription(getDescription());
+        sqlQueryImpl.setExportEnabled(isExportEnabled());
         sqlQueryImpl.resetOriginalValues();
         return sqlQueryImpl;
     }
@@ -603,6 +635,7 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
         {
             sqlQueryCacheModel.description = null;
         }
+        sqlQueryCacheModel.exportEnabled = isExportEnabled();
         return sqlQueryCacheModel;
     }
 
@@ -664,6 +697,7 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
     private String _sqlquery;
     private String _databasetype;
     private String _description;
+    private boolean _exportEnabled;
 
 
     public <T> T getColumnValue(String columnName)
@@ -699,6 +733,7 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
         _columnOriginalValues.put("sqlquery", _sqlquery);
         _columnOriginalValues.put("databasetype", _databasetype);
         _columnOriginalValues.put("description", _description);
+        _columnOriginalValues.put("exportEnabled", _exportEnabled);
     }
 
     private transient Map<String, Object> _columnOriginalValues;
@@ -718,6 +753,7 @@ public class SqlQueryModelImpl extends BaseModelImpl<SqlQuery> implements SqlQue
         columnBitmasks.put("sqlquery", 4L);
         columnBitmasks.put("databasetype", 8L);
         columnBitmasks.put("description", 16L);
+        columnBitmasks.put("exportEnabled", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

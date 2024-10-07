@@ -49,9 +49,9 @@ public class RestrictionUtil
      * that only one instance of RestrictionUtil is used throughout the application,
      * following the singleton design pattern.
      *
-     * @return The singleton instance of the RestrictionUtil class. 
- *
- * @AIGeneratedComment.
+     * @return The singleton instance of the RestrictionUtil class.
+     *
+     * @AIGeneratedComment.
      */
     public static RestrictionUtil getInstance()
     {
@@ -66,9 +66,9 @@ public class RestrictionUtil
      *
      * @param ctx The delegate context containing the operation details to validate.
      * @throws AlepoCustomException if the operation is not allowed or if there is an
-     *             issue during validation. 
- *
- * @AIGeneratedComment.
+     *             issue during validation.
+     *
+     * @AIGeneratedComment.
      */
     public void isAllowed(DelegateContext ctx) throws AlepoCustomException
     {
@@ -136,9 +136,9 @@ public class RestrictionUtil
      *
      * @param user The user to verify configurations for.
      * @return true if the user is properly configured; false if any configuration is
-     *         missing or incorrect. 
- *
- * @AIGeneratedComment.
+     *         missing or incorrect.
+     *
+     * @AIGeneratedComment.
      */
     private boolean checkUserIsConfigured(User user)
     {
@@ -159,10 +159,9 @@ public class RestrictionUtil
      *
      * @param operationsEvent The operations event to check for associated limit
      *            configurations.
-     * @return true if a limit configuration exists for the customer; false
-     *         otherwise. 
- *
- * @AIGeneratedComment.
+     * @return true if a limit configuration exists for the customer; false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean isLimitConfigExistForCustomer(OperationsEvent operationsEvent)
     {
@@ -179,9 +178,9 @@ public class RestrictionUtil
      *            configurations.
      * @param user The user whose role is to be checked for limit configurations.
      * @return A List of Long values representing the identifiers of the limit
-     *         configurations. 
- *
- * @AIGeneratedComment.
+     *         configurations.
+     *
+     * @AIGeneratedComment.
      */
     private List<Long> getLimitConfigExistForRole(OperationsEvent operationsEvent, User user)
     {
@@ -226,10 +225,9 @@ public class RestrictionUtil
      * @param roleName The name of the role to check against the user's roles.
      * @param liferayUserId The unique identifier of the Liferay user.
      * @return true if the user has the specified role; false otherwise.
-     * @throws Exception if there is an error accessing the user's role
-     *             information. 
- *
- * @AIGeneratedComment.
+     * @throws Exception if there is an error accessing the user's role information.
+     *
+     * @AIGeneratedComment.
      */
     protected boolean hasRole(String roleName, long liferayUserId) throws Exception
     {

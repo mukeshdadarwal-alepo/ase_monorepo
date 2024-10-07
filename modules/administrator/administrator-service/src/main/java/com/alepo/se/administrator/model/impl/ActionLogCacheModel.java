@@ -64,7 +64,7 @@ public class ActionLogCacheModel implements CacheModel<ActionLog>, Externalizabl
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(19);
+        StringBundler sb = new StringBundler(23);
         sb.append("{actionLogIndex=");
         sb.append(actionLogIndex);
         sb.append(", actionTime=");
@@ -83,6 +83,10 @@ public class ActionLogCacheModel implements CacheModel<ActionLog>, Externalizabl
         sb.append(comments);
         sb.append(", actionLogData=");
         sb.append(actionLogData);
+        sb.append(", reason=");
+        sb.append(reason);
+        sb.append(", sourceIp=");
+        sb.append(sourceIp);
         sb.append("}");
         return sb.toString();
     }
@@ -143,6 +147,22 @@ public class ActionLogCacheModel implements CacheModel<ActionLog>, Externalizabl
         {
             actionLogImpl.setActionLogData(actionLogData);
         }
+        if (reason == null)
+        {
+            actionLogImpl.setReason("");
+        }
+        else
+        {
+            actionLogImpl.setReason(reason);
+        }
+        if (sourceIp == null)
+        {
+            actionLogImpl.setSourceIp("");
+        }
+        else
+        {
+            actionLogImpl.setSourceIp(sourceIp);
+        }
         actionLogImpl.resetOriginalValues();
         return actionLogImpl;
     }
@@ -160,6 +180,8 @@ public class ActionLogCacheModel implements CacheModel<ActionLog>, Externalizabl
         IPAddress = objectInput.readLong();
         comments = objectInput.readUTF();
         actionLogData = objectInput.readUTF();
+        reason = objectInput.readUTF();
+        sourceIp = objectInput.readUTF();
     }
 
 
@@ -210,6 +232,22 @@ public class ActionLogCacheModel implements CacheModel<ActionLog>, Externalizabl
         {
             objectOutput.writeUTF(actionLogData);
         }
+        if (reason == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(reason);
+        }
+        if (sourceIp == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(sourceIp);
+        }
     }
 
     public long actionLogIndex;
@@ -221,4 +259,6 @@ public class ActionLogCacheModel implements CacheModel<ActionLog>, Externalizabl
     public long IPAddress;
     public String comments;
     public String actionLogData;
+    public String reason;
+    public String sourceIp;
 }

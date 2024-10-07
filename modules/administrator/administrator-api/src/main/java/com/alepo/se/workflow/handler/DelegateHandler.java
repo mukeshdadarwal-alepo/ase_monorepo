@@ -75,7 +75,7 @@ import org.osgi.service.component.annotations.Reference;
  * within the system.
  *
  * @AIGeneratedComment.
- * 
+ *
  * @author jitendra.jaware
  */
 @Component(property = {"service.ranking:Integer=10"}, service = DelegateHandlerService.class)
@@ -123,19 +123,18 @@ public class DelegateHandler implements DelegateHandlerService
     private static final Map<String, String> BACKWORD_COMPATIBILITY_KEYMAPPING = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
     //
     private static boolean PROCESS_BACKWARD_COMPATIBILITY = false;
-
     private final List<ActivationListener> listeners = new CopyOnWriteArrayList<>();
 
-    @Reference(
-        cardinality = ReferenceCardinality.MULTIPLE,
-        policy = ReferencePolicy.DYNAMIC,
-        unbind = "removeActivationListener"
-    )
-    public void addActivationListener(ActivationListener listener) {
+
+    @Reference(cardinality = ReferenceCardinality.MULTIPLE, policy = ReferencePolicy.DYNAMIC, unbind = "removeActivationListener")
+    public void addActivationListener(ActivationListener listener)
+    {
         listeners.add(listener);
     }
 
-    public void removeActivationListener(ActivationListener listener) {
+
+    public void removeActivationListener(ActivationListener listener)
+    {
         listeners.remove(listener);
     }
 
@@ -174,8 +173,8 @@ public class DelegateHandler implements DelegateHandlerService
     {
         _logger.info("DelegateHandler initialized!" + _transactionHandlerLocalService);
         DelegateHandler.getInstance();
-
-        for (ActivationListener listener : listeners) {
+        for (ActivationListener listener : listeners)
+        {
             listener.onActivation();
         }
     }

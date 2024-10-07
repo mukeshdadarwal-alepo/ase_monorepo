@@ -260,12 +260,17 @@ public class OperationLimitsLocalServiceUtil
 
 
     /**
-     * Return the OperationLimits object list by Limit type and operation event.
+     * Retrieves a list of OperationLimits based on a specific event and limit type. This
+     * method is crucial for determining the limitations that are applied to certain
+     * operations based on their event index and the type of limit that is being enforced.
      *
-     * @param applyLimitFor
-     * @param operationsEventIndex
-     * @return
-     * @throws SystemException
+     * @param operationsEventIndex The index of the operations event.
+     * @param applyLimitFor The type of limit to apply, often represented as an integer
+     *            constant.
+     * @return A list of OperationLimits objects that match the event index and limit
+     *         type.
+     * @throws SystemException If there's an issue accessing the data
+     *             source. @AIGeneratedComment.
      */
     public static List<OperationLimits> getListByEventAndLimitType(long operationsEventIndex, int applyLimitFor) throws SystemException
     {
@@ -274,12 +279,16 @@ public class OperationLimitsLocalServiceUtil
 
 
     /**
-     * Return the OperationLimits object list by role id and operation event.
+     * Retrieves a list of OperationLimits based on a specific event and role ID. This
+     * method is used to fetch all operation limits that are associated with a given event
+     * and are applicable to a specific role, aiding in permission and restriction
+     * management.
      *
-     * @param operationsEventIndex
-     * @param roleId
-     * @return
-     * @throws SystemException
+     * @param operationsEventIndex The index of the operations event.
+     * @param roleId The ID of the role to filter the operation limits by.
+     * @return A list of OperationLimits objects that match the event index and role ID.
+     * @throws SystemException If there's an issue accessing the data
+     *             source. @AIGeneratedComment.
      */
     public static List<OperationLimits> getListByEventAndRoleId(long operationsEventIndex, long roleId) throws SystemException
     {
@@ -358,11 +367,15 @@ public class OperationLimitsLocalServiceUtil
 
 
     /**
-     * It will return TRUE, if operation limit configuration is present based on operation
-     * event and role otherwise return FALSE.
+     * Checks if a configuration exists for a given event and role ID. This method is used
+     * to verify the existence of operation limit configurations tied to a specific event
+     * and role, which is critical for enforcing access controls and operational
+     * constraints.
      *
-     * @param operationsEventIndex
-     * @return
+     * @param operationsEventIndex The index of the operations event.
+     * @param roleId The role ID to check the configuration against.
+     * @return true if a matching configuration exists, false
+     *         otherwise. @AIGeneratedComment.
      */
     public static boolean isConfigurationExistForEventAndRoleId(long operationsEventIndex, long roleId)
     {
@@ -371,12 +384,15 @@ public class OperationLimitsLocalServiceUtil
 
 
     /**
-     * It will return TRUE, if operation limit configuration is present based on operation
-     * event and limit type otherwise return FALSE.
+     * Checks if a configuration exists for a given limit type and event. This method
+     * serves as a boolean check to quickly ascertain the presence of operation limit
+     * configurations that match a specific event and limit type, which is essential for
+     * validation before performing certain operations.
      *
-     * @param applyLimitFor
-     * @param operationsEventIndex
-     * @return
+     * @param operationsEventIndex The index of the operations event.
+     * @param applyLimitFor The limit type to check for.
+     * @return true if a matching configuration exists, false
+     *         otherwise. @AIGeneratedComment.
      */
     public static boolean isConfigurationExistForLimitTypeAndEvent(long operationsEventIndex, int applyLimitFor)
     {
@@ -385,11 +401,12 @@ public class OperationLimitsLocalServiceUtil
 
 
     /**
-     * It will return TRUE, if operation limit configuration is present for operation
-     * event otherwise return FALSE.
+     * Determines if an operation exists for a given operations event index. This method
+     * is a fundamental check used to confirm the presence of an operation within the
+     * system's event index, which is a precursor to many operation-related tasks.
      *
-     * @param operationsEventIndex
-     * @return
+     * @param operationsEventIndex The index of the operations event to check.
+     * @return true if the operation exists, false otherwise. @AIGeneratedComment.
      */
     public static boolean isOperationExist(long operationsEventIndex)
     {

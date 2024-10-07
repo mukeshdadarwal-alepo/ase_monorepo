@@ -90,6 +90,8 @@ public class ActionLogPersistenceImpl extends BasePersistenceImpl<ActionLog> imp
         Map<String, String> dbColumnNames = new HashMap<String, String>();
         dbColumnNames.put("actionLogIndex", "ActionLogIndex");
         dbColumnNames.put("actionTime", "ActionTime");
+        dbColumnNames.put("reason", "Reason");
+        dbColumnNames.put("sourceIp", "SourceIp");
         setDBColumnNames(dbColumnNames);
         setModelClass(ActionLog.class);
         setModelImplClass(ActionLogImpl.class);
@@ -661,7 +663,7 @@ public class ActionLogPersistenceImpl extends BasePersistenceImpl<ActionLog> imp
     private static final String _ORDER_BY_ENTITY_ALIAS = "actionLog.";
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No ActionLog exists with the primary key ";
     private static final Log _log = LogFactoryUtil.getLog(ActionLogPersistenceImpl.class);
-    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"actionLogIndex", "actionTime"});
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"actionLogIndex", "actionTime", "reason", "sourceIp"});
 
 
     @Override

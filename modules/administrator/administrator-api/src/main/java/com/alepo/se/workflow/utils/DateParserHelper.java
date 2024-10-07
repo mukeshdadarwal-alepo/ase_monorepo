@@ -43,26 +43,32 @@ public class DateParserHelper
     private SimpleDateFormat globalDateOnlyFormat;
     private SimpleDateFormat apiDateOnlyFormat;
 
-    private DateParserHelper() {
+
+    private DateParserHelper()
+    {
         initialize();
     }
 
-    public static DateParserHelper getInstance() {
+
+    public static DateParserHelper getInstance()
+    {
         return new DateParserHelper();
     }
 
-    private void initialize() {
+
+    private void initialize()
+    {
         Map<String, String> miscMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "Misc");
         globalDateFormat = GetterUtil.getString(miscMap.get("admin.date.format")).trim();
         globalTimeFormat = GetterUtil.getString(miscMap.get("admin.time.format")).trim();
         apiDateFormat = GetterUtil.getString(miscMap.get("api.date.format"), globalDateFormat);
         apiTimeFormat = GetterUtil.getString(miscMap.get("api.time.format"), globalTimeFormat);
-
         globalDateTimeFormat = new SimpleDateFormat(globalDateFormat + StringPoolExt.SPACE + globalTimeFormat, Locale.ENGLISH);
         apiDateTimeFormat = new SimpleDateFormat(apiDateFormat + StringPoolExt.SPACE + apiTimeFormat, Locale.ENGLISH);
         globalDateOnlyFormat = new SimpleDateFormat(globalDateFormat.replace(StringPoolExt.COMMA, StringPoolExt.BLANK), Locale.ENGLISH);
         apiDateOnlyFormat = new SimpleDateFormat(apiDateFormat.replace(StringPoolExt.COMMA, StringPoolExt.BLANK), Locale.ENGLISH);
     }
+
 
     /**
      * Parses a date string according to pre-defined global or API date and time formats.
@@ -123,22 +129,27 @@ public class DateParserHelper
         return dateValue;
     }
 
-    
+
     /**
-     * Formats a given Date object into a date string using the globalDateOnlyFormat.
-     * If formatting with globalDateOnlyFormat fails, it falls back to apiDateOnlyFormat.
+     * Formats a given Date object into a date string using the globalDateOnlyFormat. If
+     * formatting with globalDateOnlyFormat fails, it falls back to apiDateOnlyFormat.
      *
      * @param date The Date object to format.
      * @return A formatted date string.
      */
-    public String getFormattedDateOnly(Date date) {
-        if (date == null) {
+    public String getFormattedDateOnly(Date date)
+    {
+        if (date == null)
+        {
             return "";
         }
         String formattedDate;
-        try {
+        try
+        {
             formattedDate = globalDateOnlyFormat.format(date);
-        } catch (Exception e) {
+        }
+        catch (Exception e)
+        {
             formattedDate = apiDateOnlyFormat.format(date);
         }
         return formattedDate;
@@ -146,22 +157,28 @@ public class DateParserHelper
 
 
     /**
-     * Formats a given Date object into a date string using the globalDateTimeFormat.
-     * If formatting with globalDateTimeFormat fails, it falls back to apiDateTimeFormat.
+     * Formats a given Date object into a date string using the globalDateTimeFormat. If
+     * formatting with globalDateTimeFormat fails, it falls back to apiDateTimeFormat.
      *
      * @param date The Date object to format.
      * @return A formatted date string.
      */
-    public String getFormattedDateTime(Date date) {
-        if (date == null) {
+    public String getFormattedDateTime(Date date)
+    {
+        if (date == null)
+        {
             return "";
         }
-        try {
+        try
+        {
             return globalDateTimeFormat.format(date);
-        } catch (Exception e) {
+        }
+        catch (Exception e)
+        {
             return apiDateTimeFormat.format(date);
         }
     }
+
 
     /**
      * Attempts to parse a date string using the provided SimpleDateFormat. This method is

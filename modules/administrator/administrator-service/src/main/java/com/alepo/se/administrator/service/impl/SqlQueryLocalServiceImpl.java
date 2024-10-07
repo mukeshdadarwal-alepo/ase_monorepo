@@ -60,12 +60,11 @@ public class SqlQueryLocalServiceImpl extends SqlQueryLocalServiceBaseImpl
     public List<SqlQuery> findByDatabaseType(String databaseType) throws SystemException
     {
         List<SqlQuery> allSqlQueries = new ArrayList<SqlQuery>();
-
         /**
          * While inserting SQL queries via Liquibase tool using SQLQueries.sql,
-         * DatabaseType is going in lowercase, whereas it is mentioned in uppercase in the schema.
-         * When any insertion is done via changeset through .xml files, it is preserving the case
-         * and going as 'ALL'.
+         * DatabaseType is going in lowercase, whereas it is mentioned in uppercase in the
+         * schema. When any insertion is done via changeset through .xml files, it is
+         * preserving the case and going as 'ALL'.
          *
          * To handle both types of data, the code has been modified to get all the queries
          * having Database type as both "all" and "ALL".
@@ -73,7 +72,6 @@ public class SqlQueryLocalServiceImpl extends SqlQueryLocalServiceBaseImpl
         List<SqlQuery> queriesListAll = new ArrayList<SqlQuery>();
         queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("all"));
         queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("ALL"));
-
         List<SqlQuery> queriesListDatabaseSpecific = SqlQueryUtil.findByDatabaseType(databaseType);
         allSqlQueries.addAll(queriesListAll);
         allSqlQueries.addAll(queriesListDatabaseSpecific);

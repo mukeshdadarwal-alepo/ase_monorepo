@@ -74,8 +74,8 @@ public final class LicenseValidator implements Runnable
      * static field is used to control the thread-safe creation and access to the
      * singleton instance of LicenseValidator, preventing race conditions during
      * instantiation.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     private final static Object MUTEX = new Object();
     private static final String trialPublicKey = "bdc83eb9d160ead62344ae95197ac984d64ad3153ef3177790eddddbb491"
@@ -101,8 +101,8 @@ public final class LicenseValidator implements Runnable
      * Enumerates the actions that are not permitted by the license. This enum is used to
      * define a set of actions that are restricted based on the license terms. It is
      * utilized by the LicenseValidator to determine if an attempted action is disallowed.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     // Set of action not allowed in Grace period
     enum NotAllowedAction {
@@ -114,9 +114,9 @@ public final class LicenseValidator implements Runnable
          * license constraints. It is used to enforce feature-level access control.
          *
          * @param operation The name of the operation to check.
-         * @return true if the operation is allowed; false otherwise. 
- *
- * @AIGeneratedComment.
+         * @return true if the operation is allowed; false otherwise.
+         *
+         * @AIGeneratedComment.
          */
         public static boolean contains(String operation)
         {
@@ -137,9 +137,9 @@ public final class LicenseValidator implements Runnable
      * exists, one is created and initialized. This method ensures that the same
      * LicenseValidator instance is used throughout the application.
      *
-     * @return The singleton instance of the LicenseValidator. 
- *
- * @AIGeneratedComment.
+     * @return The singleton instance of the LicenseValidator.
+     *
+     * @AIGeneratedComment.
      */
     public static LicenseValidator getInstance()
     {
@@ -159,8 +159,8 @@ public final class LicenseValidator implements Runnable
      * sets up necessary state for subsequent license validation operations. This
      * constructor is private to enforce the singleton pattern, ensuring that only one
      * instance of LicenseValidator exists.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     private LicenseValidator()
     {
@@ -176,8 +176,8 @@ public final class LicenseValidator implements Runnable
      * as a Runnable. This method is intended to be called periodically or when triggered
      * by specific events to ensure continuous license compliance. It checks the license
      * validity and performs necessary actions if the license is found to be invalid.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void run()
@@ -210,8 +210,8 @@ public final class LicenseValidator implements Runnable
      * license details in memory, typically after a change in the license file or
      * configuration. It ensures that the most up-to-date license information is used for
      * validation.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     private void reload()
     {
@@ -243,9 +243,9 @@ public final class LicenseValidator implements Runnable
      * license details cannot be accessed or are invalid, a default value is returned.
      *
      * @return The maximum number of users permitted, or a default value if license is
-     *         invalid. 
- *
- * @AIGeneratedComment.
+     *         invalid.
+     *
+     * @AIGeneratedComment.
      */
     private long getMaxUsers()
     {
@@ -285,10 +285,9 @@ public final class LicenseValidator implements Runnable
      * import exceptions that may occur during the loading process.
      *
      * @throws ImportException if there is a problem importing the license data.
-     * @throws IOException if there is an I/O error while reading the license
-     *             file. 
- *
- * @AIGeneratedComment.
+     * @throws IOException if there is an I/O error while reading the license file.
+     *
+     * @AIGeneratedComment.
      */
     private void loadLocalLicense() throws ImportException, IOException
     {
@@ -308,10 +307,9 @@ public final class LicenseValidator implements Runnable
      * reading the license information from an external file or service. It throws a
      * generic Exception if the loading process encounters any issues.
      *
-     * @throws Exception if the external license data cannot be loaded
-     *             successfully. 
- *
- * @AIGeneratedComment.
+     * @throws Exception if the external license data cannot be loaded successfully.
+     *
+     * @AIGeneratedComment.
      */
     private void loadExternalLicense() throws Exception
     {
@@ -412,9 +410,9 @@ public final class LicenseValidator implements Runnable
      * generates the SQL query string that will be used to count the number of users
      * currently registered in the system's database.
      *
-     * @return A String containing the SQL query to count users. 
- *
- * @AIGeneratedComment.
+     * @return A String containing the SQL query to count users.
+     *
+     * @AIGeneratedComment.
      */
     private String getUsersCountQuery()
     {
@@ -435,8 +433,8 @@ public final class LicenseValidator implements Runnable
      * enabled. This method checks the system settings to identify whether the system
      * should operate in a mode that is compatible with older versions of the software or
      * licensing schema.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     public void readDownwardCompatibilityMode()
     {
@@ -457,9 +455,9 @@ public final class LicenseValidator implements Runnable
      * determine the number of active sessions currently in use, returning the count as a
      * long value.
      *
-     * @return The number of active sessions as a long value. 
- *
- * @AIGeneratedComment.
+     * @return The number of active sessions as a long value.
+     *
+     * @AIGeneratedComment.
      */
     private long getActiveSessionCount()
     {
@@ -496,10 +494,9 @@ public final class LicenseValidator implements Runnable
      * Long value that represents the result of the validation process.
      *
      * @return A Long value representing the result of the license validation.
-     * @throws LicenseValidationException if the validation process
-     *             fails. 
- *
- * @AIGeneratedComment.
+     * @throws LicenseValidationException if the validation process fails.
+     *
+     * @AIGeneratedComment.
      */
     public Long validateLicense() throws LicenseValidationException
     {
@@ -641,9 +638,9 @@ public final class LicenseValidator implements Runnable
      *
      * @return The status of the license check as a Long value.
      * @throws LicenseValidationException if the license is not valid or the check cannot
-     *             be performed. 
- *
- * @AIGeneratedComment.
+     *             be performed.
+     *
+     * @AIGeneratedComment.
      */
     public Long checkLicense() throws LicenseValidationException
     {
@@ -688,9 +685,9 @@ public final class LicenseValidator implements Runnable
      * LicenseValidationException if the license is expired.
      *
      * @throws LicenseValidationException if the current date is past the license expiry
-     *             date. 
- *
- * @AIGeneratedComment.
+     *             date.
+     *
+     * @AIGeneratedComment.
      */
     public void validateExpiryDate() throws LicenseValidationException
     {
@@ -716,9 +713,9 @@ public final class LicenseValidator implements Runnable
      * milliseconds.
      *
      * @return The frequency in milliseconds at which the license requirements are to be
-     *         checked. 
- *
- * @AIGeneratedComment.
+     *         checked.
+     *
+     * @AIGeneratedComment.
      */
     private long getLicenseReqFreq()
     {
@@ -738,9 +735,9 @@ public final class LicenseValidator implements Runnable
      * LicenseValidationException if the validation fails.
      *
      * @throws LicenseValidationException if the license is expired or validation cannot
-     *             be completed. 
- *
- * @AIGeneratedComment.
+     *             be completed.
+     *
+     * @AIGeneratedComment.
      */
     private void validateExpiryDateWithFrequency() throws LicenseValidationException
     {
@@ -791,9 +788,9 @@ public final class LicenseValidator implements Runnable
      * expiry.
      * 
      * @throws LicenseValidationException if no operations are allowed after the license
-     *             has expired. 
- *
- * @AIGeneratedComment.
+     *             has expired.
+     *
+     * @AIGeneratedComment.
      */
     public void checklicenseForAfterExpirey() throws LicenseValidationException
     {
@@ -822,10 +819,9 @@ public final class LicenseValidator implements Runnable
      * the license being expired.
      * 
      * @param operation The name of the operation to check.
-     * @return true if the operation is allowed after license expiry, false
-     *         otherwise. 
- *
- * @AIGeneratedComment.
+     * @return true if the operation is allowed after license expiry, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean checklicenseForAfterExpirey(String operation)
     {
@@ -852,9 +848,9 @@ public final class LicenseValidator implements Runnable
      * Calculates a date based on specific criteria. This private method computes a date
      * value that is used internally for various license-related operations.
      * 
-     * @return The calculated Date object. 
- *
- * @AIGeneratedComment.
+     * @return The calculated Date object.
+     *
+     * @AIGeneratedComment.
      */
     private Date calaculateDate()
     {
@@ -874,10 +870,9 @@ public final class LicenseValidator implements Runnable
      * 
      * @return A Validator object representing the validity status of the license.
      * @throws ValidatorException if there is an error in validation process.
-     * @throws LicenseValidationException if the license is not
-     *             valid. 
- *
- * @AIGeneratedComment.
+     * @throws LicenseValidationException if the license is not valid.
+     *
+     * @AIGeneratedComment.
      */
     private Validator getValidityStatus() throws ValidatorException, LicenseValidationException
     {
@@ -917,9 +912,9 @@ public final class LicenseValidator implements Runnable
      * 
      * @param licenseProperty The license property to validate.
      * @return true if the property is valid, false otherwise.
-     * @throws ValidatorException if the validation fails. 
- *
- * @AIGeneratedComment.
+     * @throws ValidatorException if the validation fails.
+     *
+     * @AIGeneratedComment.
      */
     // This method is not used
     public boolean validateLicense(String licenseProperty) throws ValidatorException
@@ -967,9 +962,9 @@ public final class LicenseValidator implements Runnable
      * Gets the License object representing the current license. This method returns a
      * License object that encapsulates the details of the current license.
      * 
-     * @return The License object representing the current license. 
- *
- * @AIGeneratedComment.
+     * @return The License object representing the current license.
+     *
+     * @AIGeneratedComment.
      */
     public License getLicenseObject()
     {
@@ -981,9 +976,9 @@ public final class LicenseValidator implements Runnable
      * Retrieves the external license data as a JSONObject. This method is used to obtain
      * the license data that is stored in an external system in JSON format.
      * 
-     * @return A JSONObject representing the external license data. 
- *
- * @AIGeneratedComment.
+     * @return A JSONObject representing the external license data.
+     *
+     * @AIGeneratedComment.
      */
     public JSONObject getExternalLicenseObject()
     {
@@ -995,9 +990,9 @@ public final class LicenseValidator implements Runnable
      * Obtains the current state of the license. This method returns a string representing
      * the state of the license, such as 'active', 'expired', or 'invalid'.
      * 
-     * @return The current state of the license as a String. 
- *
- * @AIGeneratedComment.
+     * @return The current state of the license as a String.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("finally")
     public String getLicenseState()
@@ -1045,9 +1040,9 @@ public final class LicenseValidator implements Runnable
      * 
      * @param property The name of the license property to retrieve.
      * @return The value of the specified license property, or null if the property does
-     *         not exist. 
- *
- * @AIGeneratedComment.
+     *         not exist.
+     *
+     * @AIGeneratedComment.
      */
     public String getLicenseProperty(String property)
     {
@@ -1062,9 +1057,9 @@ public final class LicenseValidator implements Runnable
      * Retrieves the expiration date of the license. This method returns the date when the
      * current license is set to expire.
      * 
-     * @return The expiration date of the license. 
- *
- * @AIGeneratedComment.
+     * @return The expiration date of the license.
+     *
+     * @AIGeneratedComment.
      */
     public Date getExpirationDate()
     {

@@ -209,4 +209,38 @@ public interface ActionLogModel extends BaseModel<ActionLog>
      * @param actionLogData the action log data of this action log
      */
     public void setActionLogData(String actionLogData);
+
+
+    /**
+     * Returns the reason of this action log.
+     *
+     * @return the reason of this action log
+     */
+    @AutoEscape
+    public String getReason();
+
+
+    /**
+     * Sets the reason of this action log.
+     *
+     * @param reason the reason of this action log
+     */
+    public void setReason(String reason);
+
+
+    /**
+     * Returns the source ip of this action log.
+     *
+     * @return the source ip of this action log
+     */
+    @AutoEscape
+    public String getSourceIp();
+
+
+    /**
+     * Sets the source ip of this action log.
+     *
+     * @param sourceIp the source ip of this action log
+     */
+    public void setSourceIp(String sourceIp);
 }

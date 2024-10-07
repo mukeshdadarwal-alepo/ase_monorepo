@@ -25,8 +25,8 @@ public class OperationLimitVO
     /**
      * A list to store non-zero operation limit values as strings. This list is used to
      * keep track of which operation limits have been set to non-zero values.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     private List<String> nonZeroList = new ArrayList<String>();
 
@@ -34,8 +34,8 @@ public class OperationLimitVO
     /**
      * Default constructor for OperationLimitVO. Initializes a new instance with default
      * values for operation limits. Typically, further initialization is required.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     public OperationLimitVO()
     {
@@ -50,10 +50,9 @@ public class OperationLimitVO
      *
      * @param limitPerDay The maximum number of operations allowed per day.
      * @param limitPerWeek The maximum number of operations allowed per week.
-     * @param limitPerMonth The maximum number of operations allowed per
-     *            month. 
- *
- * @AIGeneratedComment.
+     * @param limitPerMonth The maximum number of operations allowed per month.
+     *
+     * @AIGeneratedComment.
      */
     public OperationLimitVO(int limitPerDay, int limitPerWeek, int limitPerMonth)
     {
@@ -72,10 +71,9 @@ public class OperationLimitVO
      * @param limitPerDay The maximum number of operations allowed per day.
      * @param limitPerWeek The maximum number of operations allowed per week.
      * @param limitPerMonth The maximum number of operations allowed per month.
-     * @param limitPerYear The maximum number of operations allowed per
-     *            year. 
- *
- * @AIGeneratedComment.
+     * @param limitPerYear The maximum number of operations allowed per year.
+     *
+     * @AIGeneratedComment.
      */
     public OperationLimitVO(int limitPerDay, int limitPerWeek, int limitPerMonth, int limitPerYear)
     {
@@ -91,9 +89,9 @@ public class OperationLimitVO
      * Retrieves the daily operation limit. This method returns the maximum number of
      * operations that can be performed in a single day.
      *
-     * @return The daily operation limit as an integer. 
- *
- * @AIGeneratedComment.
+     * @return The daily operation limit as an integer.
+     *
+     * @AIGeneratedComment.
      */
     public int getLimitPerDay()
     {
@@ -105,9 +103,9 @@ public class OperationLimitVO
      * Sets the daily limit for a particular metric or resource. This daily cap is
      * utilized to regulate daily operations and prevent overuse within a 24-hour period.
      * 
-     * @param limitPerDay The maximum allowable amount for the day. 
- *
- * @AIGeneratedComment.
+     * @param limitPerDay The maximum allowable amount for the day.
+     *
+     * @AIGeneratedComment.
      */
     public void setLimitPerDay(int limitPerDay)
     {
@@ -119,9 +117,9 @@ public class OperationLimitVO
      * Fetches the currently set weekly limit for a metric or resource. This limit is used
      * to guide operational decisions and maintain adherence to weekly constraints.
      * 
-     * @return The weekly limit currently in effect. 
- *
- * @AIGeneratedComment.
+     * @return The weekly limit currently in effect.
+     *
+     * @AIGeneratedComment.
      */
     public int getLimitPerWeek()
     {
@@ -134,10 +132,9 @@ public class OperationLimitVO
      * important for managing short-term usage and ensuring weekly quotas are not
      * exceeded.
      * 
-     * @param limitPerWeek The limit to be enforced on a weekly
-     *            basis. 
- *
- * @AIGeneratedComment.
+     * @param limitPerWeek The limit to be enforced on a weekly basis.
+     *
+     * @AIGeneratedComment.
      */
     public void setLimitPerWeek(int limitPerWeek)
     {
@@ -149,9 +146,9 @@ public class OperationLimitVO
      * Obtains the set monthly limit for a metric or resource. This value is crucial for
      * monitoring and enforcing monthly usage caps.
      * 
-     * @return The monthly limit that has been established. 
- *
- * @AIGeneratedComment.
+     * @return The monthly limit that has been established.
+     *
+     * @AIGeneratedComment.
      */
     public int getLimitPerMonth()
     {
@@ -163,9 +160,9 @@ public class OperationLimitVO
      * Assigns the monthly limit for a certain metric or resource. This value is typically
      * used to control usage or access within a monthly period.
      * 
-     * @param limitPerMonth The monthly limit to set. 
- *
- * @AIGeneratedComment.
+     * @param limitPerMonth The monthly limit to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setLimitPerMonth(int limitPerMonth)
     {
@@ -177,9 +174,9 @@ public class OperationLimitVO
      * Retrieves the currently set annual limit for a metric or resource. This limit is
      * checked against during processing to ensure compliance with defined thresholds.
      * 
-     * @return The set annual limit. 
- *
- * @AIGeneratedComment.
+     * @return The set annual limit.
+     *
+     * @AIGeneratedComment.
      */
     public int getLimitPerYear()
     {
@@ -191,9 +188,9 @@ public class OperationLimitVO
      * Sets the annual limit for a particular metric or resource. This value is used to
      * enforce caps or thresholds on a yearly basis.
      * 
-     * @param limitPerYear The maximum allowable limit for the year. 
- *
- * @AIGeneratedComment.
+     * @param limitPerYear The maximum allowable limit for the year.
+     *
+     * @AIGeneratedComment.
      */
     public void setLimitPerYear(int limitPerYear)
     {
@@ -206,9 +203,9 @@ public class OperationLimitVO
      * can be used for validation or other business logic that requires a collection of
      * non-zero elements.
      * 
-     * @return The list of non-zero representation strings. 
- *
- * @AIGeneratedComment.
+     * @return The list of non-zero representation strings.
+     *
+     * @AIGeneratedComment.
      */
     public List<String> getNonZeroList()
     {
@@ -222,9 +219,9 @@ public class OperationLimitVO
      * before processing.
      * 
      * @param nonZeroList The list of strings to be set, with the expectation that none of
-     *            the strings represent a zero value. 
- *
- * @AIGeneratedComment.
+     *            the strings represent a zero value.
+     *
+     * @AIGeneratedComment.
      */
     public void setNonZeroList(List<String> nonZeroList)
     {
@@ -237,9 +234,9 @@ public class OperationLimitVO
      * typically includes the values of its properties for easier debugging and logging
      * purposes.
      * 
-     * @return A string that textually represents the object. 
- *
- * @AIGeneratedComment.
+     * @return A string that textually represents the object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String toString()

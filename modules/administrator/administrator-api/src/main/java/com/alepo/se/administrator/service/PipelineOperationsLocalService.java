@@ -12,7 +12,6 @@
 package com.alepo.se.administrator.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.PipelineOperations;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -83,10 +82,12 @@ public interface PipelineOperationsLocalService extends BaseLocalService, Persis
 
 
     /**
-     * Cleans the pipeline operation data.
+     * Clears all data related to a specific pipeline operation. This is typically used to
+     * remove obsolete or redundant information from the system.
      *
-     * @param operationIndex the operation index
-     * @throws SystemException the system exception
+     * @param operationIndex The index of the operation for which data should be cleared.
+     * @throws SystemException If there is an error during the cleaning
+     *             process. @AIGeneratedComment.
      */
     public void cleanPipelineOperationsData(long operationIndex) throws SystemException;
 
@@ -272,11 +273,14 @@ public interface PipelineOperationsLocalService extends BaseLocalService, Persis
 
 
     /**
-     * Returns the pipeline operation.
+     * Retrieves a PipelineOperations object based on the operation name provided. If the
+     * operation name does not correspond to an existing PipelineOperations, a
+     * SystemException is thrown.
      *
-     * @param operationName the operation name
-     * @return the pipeline operation
-     * @throws SystemException the system exception
+     * @param operationName The name of the operation to retrieve.
+     * @return The PipelineOperations object associated with the given operation name.
+     * @throws SystemException If no operation is found with the given name or if there is
+     *             an issue accessing the data. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public PipelineOperations getPipelineOperation(String operationName) throws SystemException;
@@ -327,27 +331,37 @@ public interface PipelineOperationsLocalService extends BaseLocalService, Persis
 
 
     /**
-     * Saves the pipeline operation.
+     * Overloaded method to save or update a PipelineOperations object without the need to
+     * specify export mode, as it defaults to a non-export operation. This method will
+     * either create a new entry or update an existing entry for a pipeline operation
+     * based on the addMode flag.
      *
-     * @param pipelineOperations the pipeline operations
-     * @param addMode the add mode
-     * @param processorData the processor data
-     * @return the pipeline operations
-     * @throws SystemException the system exception
+     * @param pipelineOperations The PipelineOperations object to save or update.
+     * @param addMode True to add a new operation, false to update an existing one.
+     * @param processorData Additional data for the operation in JSON format.
+     * @return The saved or updated PipelineOperations object.
+     * @throws SystemException If there is an error during the save or update
+     *             process. @AIGeneratedComment.
      */
     public PipelineOperations savePipelineOperations(PipelineOperations pipelineOperations, boolean addMode, JSONObject processorData)
             throws SystemException;
 
 
     /**
-     * Saves the pipeline operation.
+     * Saves or updates a PipelineOperations object in the system. The behavior of the
+     * method changes based on the addMode flag, which determines whether to add a new
+     * operation or update an existing one. The processorData JSONObject contains
+     * additional data required for the operation, and the exportMode flag indicates if
+     * this is part of an export process.
      *
-     * @param pipelineOperations the pipeline operations
-     * @param addMode the add mode
-     * @param processorData the processor data
-     * @param exportMode the export mode
-     * @return the pipeline operations
-     * @throws SystemException the system exception
+     * @param pipelineOperations The PipelineOperations object to save or update.
+     * @param addMode True to add a new operation, false to update an existing one.
+     * @param processorData Additional data for the operation in JSON format.
+     * @param exportMode True if the operation is being saved as part of an export
+     *            process.
+     * @return The saved or updated PipelineOperations object.
+     * @throws SystemException If there is an error during the save or update
+     *             process. @AIGeneratedComment.
      */
     public PipelineOperations savePipelineOperations(PipelineOperations pipelineOperations, boolean addMode, JSONObject processorData,
             boolean exportMode) throws SystemException;
