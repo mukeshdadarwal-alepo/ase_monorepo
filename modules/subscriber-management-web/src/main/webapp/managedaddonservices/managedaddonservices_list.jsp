@@ -200,7 +200,7 @@
 		url=url.replace("SERVICE_TRANSACTION_INDEX",serviceTransactionIndex);
 		url += '&isAlreadyScheduled=' + isAlreadyScheduled;
 		url += '&isSwitchProductScheduled=' + isSwitchProductScheduled;
-		popup('Cancel Service at EOP',url,"500","400");
+		modalPopup('Cancel Service at EOP',url,"500","400");
 		return url;
 	}
 
