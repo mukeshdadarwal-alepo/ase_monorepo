@@ -55,6 +55,13 @@ public final class ServiceConfigEOPConversionUtil
             eopDetails.setServiceTransactionIndex(transaction.getServiceTransactionIndex());
             eopDetails.setServiceIndex(transaction.getServiceIndex());
             eopDetails.setServiceOptionIndex(transaction.getServiceOptionIndex());
+            eopDetails.setStartDate(transaction.getStartDate());
+            eopDetails.setEndDate(transaction.getEndDate());
+            eopDetails.setPlanIndex(transaction.getPlanIndex());
+            eopDetails.setServiceTokens(transaction.getServiceTokens());
+            eopDetails.setRatingTokens(transaction.getRatingTokens());
+            eopDetails.setSubscriptionIdentifierIndex(transaction.getSubscriptionIdentifierIndex());
+            
             LOGGER.info("Successfully converted ServicesTransactions to SwitchProductConfigEOPDetails. ServiceTransactionIndex: "
                     + transaction.getServiceTransactionIndex() + ", PlanChangeDetailIndex: " + eopDetails.getPlanChangeDetailsIndex());
         }

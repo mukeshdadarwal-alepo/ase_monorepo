@@ -1972,7 +1972,14 @@ public final class ServiceFacade
             else
             {
                 // Cancel a single service
-                cancelSingleService(serviceTransaction, subscriber, ctx);
+                try
+                {
+                    cancelSingleService(serviceTransaction, subscriber, ctx);
+                }
+                catch (AlepoCustomException e)
+                {
+                    
+                }
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
             }
         }

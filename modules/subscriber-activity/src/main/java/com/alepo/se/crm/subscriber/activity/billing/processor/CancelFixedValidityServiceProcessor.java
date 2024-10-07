@@ -76,12 +76,7 @@ public class CancelFixedValidityServiceProcessor extends RequestProcessorAbstrac
                 }
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
             }
-            catch (SystemException se)
-            {
-                logger_.error(se);
-                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAIL_TO_CANCEL_FIXED_VALITIDY_SERVICE);
-            }
-            catch (PortalException e)
+            catch (PortalException | AlepoCustomException | SystemException e)
             {
                 logger_.error(e);
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAIL_TO_CANCEL_FIXED_VALITIDY_SERVICE);
