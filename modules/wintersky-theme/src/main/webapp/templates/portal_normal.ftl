@@ -96,43 +96,6 @@
 	<div class="d-flex flex-column flex-fill" id="wrapper">
 		<#if show_header>
 			<header id="banner">
-				<div class="navbar navbar-classic navbar-top py-3 px-0" id="header-wrapper">
-					<div class="container-fluid user-personal-bar nav_ht">
-						<div class="align-items-center autofit-row">
-							<a class="${logo_css_class} align-items-center d-md-inline-flex d-sm-none d-none logo-md" href="${themeDisplay.getPortalURL()}/group/admin" title="<@liferay.language_format arguments="" key="go-to-x" />">
-								<img id="adminLogo" alt="${logo_description}" class="mr-2" height="40" src="${initial_logo_path}" />
-
-								<#if show_site_name>
-									<h2 class="font-weight-bold h2 mb-0 text-dark" role="heading" aria-level="1">${site_name}</h2>
-								</#if>
-							</a>
-
-							<#assign preferences = freeMarkerPortletPreferences.getPreferences({"portletSetupPortletDecoratorId": "barebone", "destination": "/search"}) />
-
-							<div class="autofit-col autofit-col-expand">
-								
-							</div>
-							<div class="autofit-col pl-2 mr-2 lang_ht">
-								<a><svg class="lexicon-icon lexicon-icon-moon" role="presentation" id="toggle-color"><use href="/o/wintersky-theme/images/clay/icons.svg#moon"></use></svg></a>
-							</div>
-							<div class="autofit-col pl-2 mr-2 vertical-bar ">
-								<@liferay_portlet["runtime"]
-												defaultPreferences=default_preferences
-												portletProviderAction=portletProviderAction.VIEW
-												portletProviderClassName="com.liferay.portal.kernel.servlet.taglib.ui.LanguageEntry"/>
-							</div>
-							<div class="autofit-col pl-1">
-								<@liferay.user_personal_bar />
-							</div>
-							<div class="autofit-col pl-1">
-								<a title="${user_first_name+' '+user_last_name}<br><br><h6>${user_roles}</h6>" data-toggle="popover" data-html="true" data-trigger="hover" data-placement="bottom" data-content="<b><@liferay.language key="last.login.time" /> : </b><br> ${last_login_time}">
-								<label>${user_first_name+' '+user_last_name}</label>
-								</a>
-							</div>
-						</div>
-					</div>
-				</div>
-
 				<div class="navbar navbar-classic navbar-expand-md navbar-light pb-3 px-0" id="navbar-wrapper" >
 					<div class="container-fluid px-0">
 						<a class="${logo_css_class} align-items-center d-inline-flex d-md-none logo-xs" href="${site_default_url}" rel="nofollow">

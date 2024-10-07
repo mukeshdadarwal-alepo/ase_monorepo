@@ -512,7 +512,7 @@ body {
 }
 
 #alepo-tabs .ui-tabs-nav .ui-tabs-tab .ui-tabs-anchor {
-    padding: 15px 15px !important;
+    padding: 12px 12px !important;
 }
 
 // Tabs related code ends here //
@@ -550,10 +550,11 @@ body {
 .card{
     background-color: var(--alepo-btn-primary-color);
     border-radius: 15px;
+    margin-bottom: 0.7rem;
 }
 
 .card-header-padding{
-	padding: 20px 25px 20px 35px;
+	padding: 12px 25px 12px 35px;
 	font-weight: 500;
     font-size: medium;
     max-height: 65px;
@@ -561,7 +562,7 @@ body {
 }
 
 .list-header-padding{
-	padding: 10px 15px 10px 35px;
+	padding: 5px 15px 5px 35px;
 	font-weight: 500;
     font-size: medium;
     cursor: pointer;
@@ -580,11 +581,11 @@ body {
 	padding: 15px 25px 30px 35px;
 }
 .alepo-card-body.card-body{
-	padding: 15px 25px 30px 25px;
+	padding: 5px 25px 0px 25px;
 }
 
 .alepo-list-body{
-	padding: 15px 30px;
+	padding: 5px 30px;
 }
 
 .alepo-card-header .accordion-toggle:after {
@@ -659,7 +660,7 @@ padding-top: 20px;
 /**  Code to override white background on all pages  */
 
 .flex-fill {
-  margin-top: -3px;
+  margin-top: 25px;
 }
 
 .navbar-classic {
@@ -973,7 +974,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-link{
-	padding: 20px !important;
+	padding: 15px !important;
 	color: var(--alepo-color1000) !important;
 }
 
@@ -1457,7 +1458,7 @@ input.dateTime  {
     text-align: left;
     border-radius: 1rem 1rem 0rem 0rem;
     background-color: var(--alepo-color0);
-    padding: 15px 10px 10px 25px;
+    padding: 8px 10px 5px 25px;
     font-size: 1.1rem;
     color: var(--alepo-color1000);
     font-weight: 600;
@@ -1521,7 +1522,7 @@ input.dateTime  {
 }
 
 .portlet-borderless .portlet-content {
-    padding: 5px !important;
+    padding: 0px !important;
 }
 .fieldsetbox{
     width: 96%;
@@ -1535,16 +1536,16 @@ input.dateTime  {
 .aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link.active {
     border-bottom: 2px solid var(--alepo-color500);
     color: var(--alepo-color1000) !important;
-    padding-bottom: 20px !important;
-    padding-top: 20px !important;
+    padding-bottom: 15px !important;
+    padding-top: 15px !important;
     border-top-left-radius: 15px;
 }
 
 .aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link {
     background-color: var(--alepo-color0) !important;
     color: var(--alepo-color1000) !important;
-    padding-bottom: 20px !important;
-    padding-top: 20px !important;
+    padding-bottom: 15px !important;
+    padding-top: 15px !important;
     border-top-left-radius: 15px;
 }
 .moon .aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link {
@@ -1555,6 +1556,7 @@ input.dateTime  {
     background-color: var(--alepo-color0) !important;
     border-top-right-radius: 15px;
     border-top-left-radius: 15px;
+    margin-bottom: 0px !important;
 }
 
 .moon .aleposewrapper #alepo-liferay-tabs .lfr-nav.mb-3.mb-lg-4.nav.nav-underline {
@@ -1706,11 +1708,12 @@ label {
 .form-control {
     font-size: 0.75rem !important;
     font-weight: 400 !important;
-    padding-bottom: 0.41rem !important;
+    padding-bottom: 0.2rem !important;
     padding-left: 0.7rem !important;
     padding-right: 0.7rem !important;
-    padding-top: 0.41em !important;
-    border: 2px solid var(--alepo-nav200);
+    padding-top: 0.2em !important;
+    height:2rem;
+    border: 1.5px solid var(--alepo-nav200);
      .moon & {
         border: 2px solid var(--alepo-dark950);
      }
@@ -1721,7 +1724,7 @@ label {
 }
 
 table.dataTable tbody th, table.dataTable tbody td {
-    padding: 10px 10px !important;
+    padding: 8px 10px !important;
 }
 
 .odd td ,.even td{
@@ -1749,7 +1752,7 @@ table.dataTable tbody th, table.dataTable tbody td {
 }
 
 table.dataTable thead th, table.dataTable thead td {
-    padding: 12px 10px !important;
+    padding: 8px 10px !important;
 }
 
 .navbar-nav .nav-link {
@@ -1888,7 +1891,7 @@ table.dataTable tbody tr{
     margin: 5px; /* Space between cards */
     padding: 15px 10px 10px 15px; /* Padding inside card */
     text-align: center; /* Center the text */
-    min-height: 155px;
+    min-height: 140px;
 }
 
 .moon .data-card {
@@ -2060,8 +2063,8 @@ table.dataTable.row-border tbody th, table.dataTable.row-border tbody td, table.
 
 .moon #portlet_com_liferay_site_navigation_language_web_portlet_SiteNavigationLanguagePortlet .btn-secondary:not(.alert-btn):not(.dropdown-item) {
     color: var(--alepo-color-black);
-    border-color: var(--alepo-dark500) !important;
-    background-color: var(--alepo-dark500) !important;
+    border-color: var(--alepo-dark700) !important;
+    background-color: var(--alepo-dark700) !important;
 }
 
 .moon .dropdown-menu.dropdown-menu-left-side{
@@ -2221,7 +2224,7 @@ table.dataTable.no-footer {
     text-align: left;
     border-radius: 1rem 1rem 0rem 0rem;
     background-color: var(--alepo-color0);
-    padding: 20px 10px 10px 25px;
+    padding: 12px 10px 5px 25px;
     font-size: 1.1rem;
     color: var(--alepo-color1000);
     font-weight: 600;
@@ -3086,61 +3089,61 @@ padding-right: 10px !important;
 }
 
 .moon .user-icon-color-0 {
-  background-color: var(--alepo-gray-dark-icon);
-  box-shadow: 0 0 0 1px var(--alepo-dark500);
+  background-color: var(--alepo-dark800);
+  box-shadow: 0 0 0 1px var(--alepo-dark900);
   color: var(--alepo-color1000);
 }
 .moon .user-icon-color-1 {
-  background-color: var(--alepo-gray-dark-icon);
-  box-shadow: 0 0 0 1px var(--alepo-dark500);
+  background-color: var(--alepo-dark800);
+  box-shadow: 0 0 0 1px var(--alepo-dark900);
   color: var(--alepo-color1000);
 }
 
 .moon .user-icon-color-2 {
-  background-color: var(--alepo-gray-dark-icon);
-  box-shadow: 0 0 0 1px var(--alepo-dark500);
+  background-color: var(--alepo-dark800);
+  box-shadow: 0 0 0 1px var(--alepo-dark900);
   color: var(--alepo-color1000);
 }
 
 .moon .user-icon-color-3 {
-  background-color: var(--alepo-gray-dark-icon);
-  box-shadow: 0 0 0 1px var(--alepo-dark500);
+  background-color: var(--alepo-dark800);
+  box-shadow: 0 0 0 1px var(--alepo-dark900);
   color: var(--alepo-color1000);
 }
 
 .moon .user-icon-color-4 {
-  background-color:var(--alepo-gray-dark-icon);
-  box-shadow: 0 0 0 1px var(--alepo-dark500);
+  background-color: var(--alepo-dark800);
+  box-shadow: 0 0 0 1px var(--alepo-dark900);
   color: var(--alepo-color1000);
 }
 
 .moon .user-icon-color-5 {
-  background-color: var(--alepo-gray-dark-icon);
-  box-shadow: 0 0 0 1px var(--alepo-dark500);
+  background-color: var(--alepo-dark800);
+  box-shadow: 0 0 0 1px var(--alepo-dark900);
   color: var(--alepo-color1000);
 }
 
 .moon .user-icon-color-6 {
-  background-color: var(--alepo-gray-dark-icon);
-  box-shadow: 0 0 0 1px var(--alepo-dark500);
+  background-color: var(--alepo-dark800);
+  box-shadow: 0 0 0 1px var(--alepo-dark900);
   color: var(--alepo-color1000);
 }
 
 .moon .user-icon-color-7 {
-  background-color: var(--alepo-gray-dark-icon);
-  box-shadow: 0 0 0 1px var(--alepo-dark500);
+  background-color: var(--alepo-dark800);
+  box-shadow: 0 0 0 1px var(--alepo-dark900);
   color: var(--alepo-color1000);
 }
 
 .moon .user-icon-color-8 {
-  background-color: var(--alepo-gray-dark-icon);
-  box-shadow: 0 0 0 1px var(--alepo-dark500);
+  background-color: var(--alepo-dark800);
+  box-shadow: 0 0 0 1px var(--alepo-dark900);
   color: var(--alepo-color1000);
 }
 
 .moon .user-icon-color-9 {
-  background-color: var(--alepo-gray-dark-icon);
-  box-shadow: 0 0 0 1px var(--alepo-dark500);
+  background-color: var(--alepo-dark800);
+  box-shadow: 0 0 0 1px var(--alepo-dark900);
   color: var(--alepo-color1000);
 }
 
@@ -3257,10 +3260,6 @@ padding-right: 10px !important;
   padding: 4px;
 }
 
-.card-body {
-    padding-top: 1.5rem;
-}
-
 tr.dt-hasChild.shown + tr {
   background-color: var(--alepo-gray-thead) !important;
   .moon & {
@@ -3348,6 +3347,7 @@ span.cke_skin_kama {
 
 .moon .dataTables_paginate.paging_numbers.btn-group.btn-group-toggle .btn.btn-outline-primary.btn-sm:hover{
     background-color: var(--alepo-dark950);
+    color: var(--alepo-color1000) !important;
 }
 
 .dataTables_paginate.paging_numbers.btn-group.btn-group-toggle > span > a:only-child {
@@ -3387,8 +3387,8 @@ span.cke_skin_kama {
     margin-left: 0px !important;
 }
 .entries {
-    height: 202px;
-    max-height: 202px;
+    height: 164px;
+    max-height: 164px;
     overflow-x: auto;
 }
 
@@ -3448,6 +3448,7 @@ span.cke_skin_kama {
     border-bottom-right-radius: 15px;
     border-bottom-left-radius: 15px;
     border-top: 0.2px solid var(--alepo-gray-light);
+    padding: 10px 15px 5px 35px !important;
     .moon & {
            background-color: var(--alepo-dark700) ;
            border-top: 0.2px solid var(--alepo-dark800);
@@ -3967,4 +3968,127 @@ button.btn.btn-primary.chooseButton {
 }
 .aleposewrapper #alepo-liferay-tabs a:hover, .notificationwrapper a:hover, .login-container a:hover {
     color: var(--link-hover) !important;
+}
+
+#main_navbar .navbar-collapse {
+    display: flex;
+    justify-content: space-between;
+}
+
+#main_navbar .user-actions {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+#main_navbar .user-actions .nav-item {
+    margin-left: 15px;
+}
+
+@media (max-width: 991.98px) {
+    #main_navbar .navbar-collapse {
+        flex-direction: column;
+    }
+
+    #main_navbar .user-actions {
+        display: flex !important;
+        align-items: center !important;
+        margin-left: auto !important;
+    }
+
+    #main_navbar .user-actions .nav-item {
+        margin: 5px 0 5px 10px;
+    }
+}
+
+.user-actions-wrapper {
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+}
+
+.moon .navbar-light .navbar-nav .nav-link {
+    color: var(--alepo-color1000);
+}
+.moon  .navbar-light .navbar-nav .nav-link:hover,.moon  .navbar-light .navbar-nav .nav-link:focus {
+    color: var(--alepo-white50);
+}
+
+.popover{
+   border-radius: 0.7rem;
+}
+
+.moon .popover{
+   background-color: var(--alepo-dark700);
+   border-radius: 0.7rem;
+   border: 0.0625rem solid var(--alepo-dark200);
+}
+
+.moon .popover-header {
+    color: var(--alepo-color1000);;
+    background-color: var(--alepo-dark700);
+    border-color: var(--alepo-gray-text);
+}
+
+.moon .popover-body {
+    color: var(--alepo-color1000);
+}
+
+.moon .bs-popover-bottom > .arrow::after,.moon .bs-popover-auto[x-placement^=bottom] > .arrow::after {
+    border-bottom-color: var(--alepo-dark900);
+}
+
+.moon .bs-popover-bottom .popover-header::before,.moon .bs-popover-auto[x-placement^=bottom] .popover-header::before {
+    border-bottom: 0.0625rem solid var(--alepo-dark900);
+}
+
+.pipe-separator {
+    width: 0.2px;
+    height: 35px;
+    background-color: var(--alepo-color1000);
+    margin: 0 15px 0 5px;
+}
+.card-footer-padding{
+    padding: 10px 15px 5px 35px;
+}
+
+.sticky-nav-wrapper {
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    background-color: var(--alepo-color0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.moon .sticky-nav-wrapper {
+    background-color: var(--alepo-dark700);
+}
+
+@media (max-width: 991.98px) {
+
+    .navbar-wrapper {
+        max-height: calc(100vh - 60px);
+        overflow-y: auto;
+    }
+}
+
+.logo-margin{
+    margin: 5px 60px 5px 30px;
+}
+nav.quick-access-nav ~ div:not(.d-flex) .sticky-nav-wrapper {
+    top: 55px;
+}
+
+.moon .dataTables_paginate.paging_numbers .btn-outline-primary.btn-sm {
+    background-color: var(--alepo-dark800) !important;
+    border-color: var(--alepo-dark950) !important;
+}
+
+.moon .context-menu {
+    background-color: var(--alepo-dark950);
+}
+
+body.guest-site.signed-out .flex-fill {
+   margin-top: 0px;
 }
