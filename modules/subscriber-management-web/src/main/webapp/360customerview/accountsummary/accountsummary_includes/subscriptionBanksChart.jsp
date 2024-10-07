@@ -202,30 +202,36 @@ function convertToLargestUnit(value) {
     var totalBytes = 0;
 
     var units = {
-        'kb': 1,
-        'mb': 1024,
-        'gb': 1024 * 1024
+        'b': 1,
+        'kb': 1024,
+        'mb': 1024 * 1024,
+        'gb': 1024 * 1024 * 1024,
+        'tb': 1024 * 1024 * 1024 * 1024
     };
 
     for (var i = 0; i < parts.length; i += 2) {
         var num = parseFloat(parts[i]);
-        var unit = parts[i + 1] || 'kb';
+        var unit = parts[i + 1] || 'kb';  // Default to KB if no unit is specified
 
         if (!isNaN(num) && units.hasOwnProperty(unit)) {
-            totalBytes += num * units[unit] * 1024;
+            totalBytes += num * units[unit];
         }
     }
 
+    var tb = totalBytes / (1024 * 1024 * 1024 * 1024);
     var gb = totalBytes / (1024 * 1024 * 1024);
     var mb = totalBytes / (1024 * 1024);
     var kb = totalBytes / 1024;
 
-    if (gb >= 1) {
-        return gb.toFixed(2).replace(/\.00$/, '') + ' GB';
+    if (tb >= 1) {
+        return tb.toFixed(3).replace(/\.?0+$/, '') + ' TB';
+    } else if (gb >= 1) {
+        return gb.toFixed(3).replace(/\.?0+$/, '') + ' GB';
     } else if (mb >= 1) {
-        return mb.toFixed(2).replace(/\.00$/, '') + ' MB';
+        return mb.toFixed(3).replace(/\.?0+$/, '') + ' MB';
     } else {
-        return Math.round(kb) + ' KB';
+        // Ensure we don't lose precision for small KB values
+        return (Math.round(kb * 1000) / 1000).toFixed(3).replace(/\.?0+$/, '') + ' KB';
     }
 }
 function convertToLargestTimeUnit(value) {
