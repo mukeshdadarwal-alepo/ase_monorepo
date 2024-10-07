@@ -111,22 +111,60 @@ $(document).ready(function() {
 	}
 </script>
 
+
+<style>
+	.tooltip-container {
+		display: flex;
+		align-items: center;
+	}
+	.tooltip-text {
+		margin-top: 0.5rem;
+		margin-left: 0.3rem;
+		max-width: 53rem;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.tooltip {
+		visibility: hidden;
+		width: 300px;
+		background-color: #555;
+		color: #fff;
+		text-align: center;
+		border-radius: 6px;
+		padding: 5px;
+		position: absolute !important;
+		z-index: 1;
+		top: 7rem;
+ 	    left: 30rem;
+		opacity: 0;
+		transition: opacity 0.3s;
+	}
+	.tooltip-container:hover .tooltip {
+		visibility: visible;
+		opacity: 1;
+	}
+</style>
+
 <alepo-core:div class="container-fluid">
 	<form id="changeproduct-eopdetails-fm" name="<portlet:namespace/>fm"  action="<%= actionURL %>" method="POST">
 		<alepo-core:div class="row px-4">
 			<alepo-core:div class="col-md-12 pb-2 px-4 mx-2">
 				<alepo-core:div class="row">
 					<liferay-ui:message key="PRODUCTS_PRODUCT_NAME" />
-					<label for="destinationPlanName"> :  <%=plandetail.getPlanName() %></label>
+					<label for="destinationPlanName">: <%=plandetail.getPlanName() %></label>
 				</alepo-core:div>
-				<alepo-core:div class="row">
+				<alepo-core:div class="tooltip-container">
 					<liferay-ui:message key="NEW_PLAN_DESCRIPTION" />
-					<label for="description"> :  <%=plandetail.getDescription()%></label>
+					<label for="description" class="tooltip-text">
+						: <%=plandetail.getDescription()%>
+					</label>
+					<span class="tooltip"><%=plandetail.getDescription()%></span>
 				</alepo-core:div>
 			</alepo-core:div>
 		</alepo-core:div>
 	</form>
-	<alepo-core:div>
+<alepo-core:div>
 		<alepo-datatable:datatable tableIdentifier="oTableSwitchEopDetails"
 		    datatableColumns=
 		        "table.services.SERVICENAME,
