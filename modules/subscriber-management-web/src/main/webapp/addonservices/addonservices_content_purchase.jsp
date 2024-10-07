@@ -1,5 +1,9 @@
 <%@page import="java.text.DecimalFormat"%>
 <%@page import="com.liferay.portal.kernel.json.*"%>	
+<%@page import="com.alepo.se.crm.subscriber.activity.processor.utils.SubscriberConfigEOPUtil"%>
+<%@page import="com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil"%>
+
+
 <%
 	DecimalFormat decimalFormat = new DecimalFormat("0.00");
 	double setupFeeInEachInstalmet = 0d;
@@ -7,8 +11,36 @@
 	int setupFeeInstallmentPeriod = 1;
 	Map<String, String> currencyOptionList = ConfUtil.getInstance().getKeyValues("[Supported_Currencies]",
 			"admin.conf");
+
+int serviceIndex = ParamUtil.getInteger(request, "serviceIndex");
+int serviceOptionsIndex = ParamUtil.getInteger(request, "serviceOptionIndex");
+SubscriberConfigEOPUtil eopUtil = SubscriberConfigEOPUtil.getInstance();
+boolean hasScheduledEopCancellation = false;
+int oldServiceOptionIndex = 0;
+String oldServiceOptionName = "";
+try {
+    if (subscriberIndex > 0) {
+        hasScheduledEopCancellation = eopUtil.hasScheduledEopCancellationForExistingService(subscriberIndex, serviceIndex, serviceOptionsIndex);
+        if (hasScheduledEopCancellation) {
+            oldServiceOptionIndex = eopUtil.getScheduledEopServiceOptionIndex(subscriberIndex, serviceIndex, serviceOptionsIndex);
+        }
+    } else if (!subscriberId.isEmpty()) {
+        hasScheduledEopCancellation = eopUtil.hasScheduledEopCancellationForExistingService(subscriberId, serviceIndex, serviceOptionsIndex);
+        if (hasScheduledEopCancellation) {
+            oldServiceOptionIndex = eopUtil.getScheduledEopServiceOptionIndex(subscriberId, serviceIndex, serviceOptionsIndex);
+        }
+    }
+    if (oldServiceOptionIndex>0) {
+        oldServiceOptionName = ServiceOptionsLocalServiceUtil.getServiceOptions((long) oldServiceOptionIndex).getServiceOptionName();
+    }
+} catch (Exception e) {
+    logger.error("An error occurred while fetching the existing scheduled service EOP cancellation details for subscriber ID " + subscriberId + " and subscriber index " + subscriberIndex + ".", e);
+}
+
 %>
 <style>
+	@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css";
+	
 	#ServiceViewer table th,#ServiceViewer table td{
 		padding:4px;	
 	}
@@ -39,6 +71,14 @@
 <div class="container-fluid">
     <div class="">
         <input type="hidden" name="subscriberId" value="<%=subscriberId%>" />
+        	<%if (hasScheduledEopCancellation){%>
+				<div class="note-message">
+					<label><liferay-ui:message key="EXISTING_OPTION_EOP_CANCELLATION_CONFLICT"/></label>
+				</div>
+				<br/>
+				<br/>
+			<% } %>
+		        
 <div id="Wrappertable-ServiceViewer">
 			<div id="ServiceViewer">
 				<div id="service-renderer alptablewrapper">

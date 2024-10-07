@@ -15,10 +15,9 @@
     }
 </style>
 <script type="text/javascript">
-     function returnOneMenu(row){
-    	 console.log('row value:',row);
+     function returnOneMenu(oObj){
         var actionString = '';
-        actionString = '<a href="javascript:void(0)" id="revoke	-'+row['ServiceName']+'" onclick="addParametersToUpdateLink(\''+row['ServiceName']+'\',\''+row['serviceOptionName']+'\',\''+row['ServiceTransactionIndex']+'\');">Revoke</a>';
+        actionString = '<a href="javascript:void(0)" id="revoke	-'+oObj['ServiceName']+'" onclick="addParametersToUpdateLink(\''+oObj["ServiceName"]+'\',\''+oObj["ServiceOptionName"]+'\',\''+oObj["serviceTransactionIndex"]+'\');">Revoke</a>';
         return actionString;
     }
 
@@ -28,7 +27,7 @@
         url += '&serviceName=' + encodeURIComponent(serviceName);
         url += '&serviceOptionName=' + encodeURIComponent(serviceOptionName);
         url += '&serviceTransactionIndex='+ stIndex;
-        popup('<liferay-ui:message key="REVOKE_CANCEL_SERVICE_EOP"/>',url,"500","400");
+        modalPopup('<liferay-ui:message key="REVOKE_CANCEL_SERVICE_EOP"/>',url,"500","300");
         return url;
     }
     
@@ -36,7 +35,11 @@
     	var userIndex=<%=userIndex%>;
 		data['appFilter']="table.switchproductconfigeop.UserIndex:" + userIndex;
 	}
-
+	
+    function onSuccessExecute(data){
+        oTableCancelServiceEOP.draw(true);
+        $('#reload-account-summary').click();
+    }
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableCancelServiceEOP" 
     datatableColumns="
