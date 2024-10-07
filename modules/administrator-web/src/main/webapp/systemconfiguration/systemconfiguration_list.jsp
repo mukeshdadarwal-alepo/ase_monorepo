@@ -49,22 +49,21 @@
 	<%}	%>
 
 	var aoData = {};
-	function returnRenderURL(dataValue, displayValue)
-	{
-		var renderURL = '<%=editURL.toString()%>';
-		renderURL.replace("recId_value", dataValue);
-		var popup_url=renderURL.replace("recId_value", dataValue);
-		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url + '\',650,550)"';
-		return "<a href='javascript:;;' "+return_url +">"+ displayValue + "</a>";
-	}
+    function returnRenderURL(dataValue, displayValue) {
+        var renderURL = '<%=editURL.toString()%>';
+        renderURL = renderURL.replace("recId_value", dataValue);
+        var popup_url = renderURL;
+        var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url + '\',650,560,\'systemConfigPopup\')"';
+        return "<a href='javascript:;;' " + return_url + ">" + displayValue + "</a>";
+    }
 	function returnCloneURL(dataValue, displayValue)
 	{
 		var renderURL = '<%=cloneURL.toString()%>';
 		renderURL.replace("recId_value", dataValue);
 		var popup_url = renderURL.replace("recId_value", dataValue);
 		var return_url = 'onclick="modalPopup(\'Clone\',\'' + popup_url
-				+ '\' ,650,550)"';
-		return "<a href='javascript:;;' "+return_url +"><i class='fa-regular fa-clone'></i>"
+				+ '\' ,650,560)"';
+		return "<a href='javascript:;;' "+return_url +"><i class='fa-regular fa-clone gray-icon'></i>"
 				+ "</a>";
 	}
 	$(document).ready(function() {
@@ -72,15 +71,18 @@
 		$('#oTableSystemConfiguration-table tbody').on('click', 'td.dt-control', function() {
 			var tr = $(this).closest('tr');
 			var row = oTableSystemConfiguration.row(tr);
+            var icon = $(this).find('i');
 
 			if (row.child.isShown()) {
 				// This row is already open - close it
 				row.child.hide();
 				tr.removeClass('shown');
+                icon.removeClass('fa-angle-up').addClass('fa-angle-down'); // Change icon back to down
 			} else {
 				// Open this row
 				row.child(fnFormatSystemConfigurationDetails(row.data())).show();
 				tr.addClass('shown');
+                icon.removeClass('fa-angle-down').addClass('fa-angle-up'); // Change icon to up
 			}
 		});
 	});
@@ -99,14 +101,14 @@
 		}		
 	}
 	function updateGroup(elem){
-		modalPopup('Update','<%=groupURL%>&configGroup='+elem,500,570);
+		modalPopup('Update','<%=groupURL%>&configGroup='+elem,500,525);
 		event.stopPropagation();
 		return false;
 	}
 
 	function fnFormatSystemConfigurationDetails(row) {
 		// `d` is the original data object for the row
-		return '<table cellpadding="5" cellspacing="0" border="0" style="padding-left:50px;">'
+		return '<table class="w-100" cellpadding="5" cellspacing="0" border="0" style="padding-left:50px;">'
 				+ '<tr>'
 				+ '<td nowrap><label><liferay-ui:message key="SUBSYSTEM_TYPE" /></label>:</td>'
 				+ '<td> '+ row['configGroup']+' </td>'
@@ -118,7 +120,6 @@
 				+ '<tr>'
 				+ '<td><label><liferay-ui:message key="b_listValue" /></label>:</td>'
 				+ '<td> '+ row['listValue']+' </td>'
-				+ '</tr>'
 				+ '<tr>'
 				+ '<td><label><liferay-ui:message key="b_description" /></label>:</td>'
 				+ '<td> '+row['description']+'</td>'
@@ -141,7 +142,6 @@
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableSystemConfiguration"	
 	datatableColumns="
-		checkbox,
 		table.b.subSystemIndex,
 		table.b.configGroup,
 		table.b.configKey,
@@ -162,14 +162,14 @@
 	languageKeyPrefix="SYSTEM_CONFIGURATION"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=SystemConfigurations.class.getName()%>"
-	hidddenColumnsIndex="2,5,6,7,8"
-	sortedColumnIndex="2,3,8" 
+	hiddenColumnsIndex="1,4,5,6,7"
+	sortedColumnIndex="1,2,7"
 	addVisible="true"
 	addMvcPath="/systemconfiguration/systemconfiguration_form.jsp"
 	updateMvcPath="/systemconfiguration/systemconfiguration_form.jsp"
-	aaSorting="[[ 2, 'asc' ],[ 3, 'asc' ],[ 8, 'asc' ]]"
+	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ],[ 7, 'asc' ]]"
 	deleteVisible="false" showUpdateLink="true" 
-	popupWidthHeight = "650,550">
+	popupWidthHeight = "650,560">
 	<searchColumnValues columnName="table.b.subSystemIndex">
           <%=SearchCriteriasHelper.getCriteriaByList(subSystemsList, "subSystemIndex", "subSystemId")%>
 	 </searchColumnValues>
@@ -182,26 +182,31 @@
     <searchColumnCriterias columnName="table.b.configGroup">
             [hidden]eq=Equals
     </searchColumnCriterias>
-	<fnrender columnIndex="1">
+	<fnrender columnIndex="0">
 		return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],subSystemsMap.get(data));
 	</fnrender>
-	<fnrender columnIndex="4">
+	<fnrender columnIndex="3">
 		return wrapAndShrinkWord(data);
 	</fnrender>
-	<fnrender columnIndex="7">
+	<fnrender columnIndex="6">
 		return '<div style="max-width:300px; word-wrap: break-word;">' + data + '</div>';
 	</fnrender>
-	<fnrender columnIndex="8">
+	<fnrender columnIndex="7">
 		if(data == '1'){
 			return 'Yes';
 		}else{
 			return 'No';
 		}
 	</fnrender>
-	<fnrender columnIndex="9">
+	<fnrender columnIndex="8">
 		return returnCloneURL(row['subSystemIndex'] + ','+ row['configGroup'] + ','+ row['configKey'],'Clone');
 	</fnrender>
 	<rowGroupingJS columnName="configGroup">
-			return group +' ('+rows.count()+')' + '<a href="javascript:;;" class="edit-icon" style="float: right;" onclick="return updateGroup('+"'"+group+"'"+')"><i class="fa-regular fa-pen-to-square"></i></a>' ;
+			return group +' ('+rows.count()+')' + '<a href="javascript:;;" class="edit-icon" style="float: right;" onclick="return updateGroup('+"'"+group+"'"+')"><i class="fa-solid fa-pen gray-icon"></i></a>' ;
 	</rowGroupingJS>
 </alepo-datatable:datatable>	
+<style>
+    tr.dtrg-group.dtrg-start.dtrg-level-0 > td {
+        width: 100% !important;
+    }
+</style>

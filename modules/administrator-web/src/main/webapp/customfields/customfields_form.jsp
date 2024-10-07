@@ -176,8 +176,10 @@ function showHideValidations(val){
 		<div style="font-weight:bold"><liferay-ui:message key="CUSTOMFIELDS_VALUESMESSAGE" /></div>
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
-		<input class="save-button" type="submit" value="Save" onclick="return populateCheckboxs()"/>	
-		<input class="cancel-button" type="button" value="Cancel"  onclick="Liferay.Popup.close(this);" />
+		<button type="submit" class="save-button" onclick="return populateCheckboxs()"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
+		</button>
+		<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+		</button>
 	</div>
 </form>
 </div>

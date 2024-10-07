@@ -13,6 +13,7 @@
 <script>
 jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-systemconfiguration-form', false, true);
+	$('.lexicon-icon-question-circle-full').addClass('mt-3 ml-2');
 });
 function onSuccessExecute(data){
 	parent.oTableSystemConfiguration.draw(false);
@@ -62,7 +63,7 @@ function onSuccessExecute(data){
 						<%} else{ %>
 						<input type="text" name="configValue" value="<%=systemConfiguration.getConfigValue() %>" style="width:90%;float: left">
 						<%} if(!StringUtils.isEmpty(systemConfiguration.getDescription())){%>
-						<liferay-ui:icon-help message="<%=StringEscapeUtils.escapeJavaScript(systemConfiguration.getDescription()) %>" />
+							<liferay-ui:icon-help message="<%=StringEscapeUtils.escapeJavaScript(systemConfiguration.getDescription()) %>" />
 						<%} %>
 			</div>
 		</div>
@@ -75,8 +76,10 @@ function onSuccessExecute(data){
 		%>
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
-		<input type="submit" class="update-button" value="<liferay-ui:message key="UPDATE" />">
-		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup()"/>
+		<button type="submit" class="update-button"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE" />
+		</button>
+		<button type="button" class="cancel-button" onclick="closePopup()"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+		</button>
 	</div>
 </form>
 </div>

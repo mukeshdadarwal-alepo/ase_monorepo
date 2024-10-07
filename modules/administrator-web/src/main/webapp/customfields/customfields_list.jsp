@@ -37,8 +37,9 @@
 	{
 		var url='<%=editURL%>';
 		url = url.replace("recIdValue", recordId);
-		modalPopup('Update Custom Field',url,'845','435');
+		modalPopup('Update Custom Field',url,'850','520');
 	}
+
 
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableCustomFields"	
@@ -57,7 +58,7 @@
 	languageKeyPrefix="CUSTOMFIELDS"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=CustomFieldsEntity.class.getName()%>"
-	hidddenColumnsIndex="0"
+	hiddenColumnsIndex="0"
 	sortedColumnIndex="0,1,2,3" 
 	aaSorting="[[ 0, 'asc' ],[ 1, 'asc' ]]"
 	addVisible="false"
@@ -68,6 +69,21 @@
 	<searchColumnCriterias columnName="table.customFieldsEntity.entityName">
             [hidden]eq=Equals
     </searchColumnCriterias>
+    <searchColumnCriterias columnName="table.customFieldsEntity.required">
+     </searchColumnCriterias>
+    <searchColumnCriterias columnName="table.customFieldsEntity.enabled">
+    </searchColumnCriterias>
+    <searchColumnValues columnName="table.customFieldsEntity.required">
+     =All,1=Yes,0=No
+    </searchColumnValues>
+     <searchColumnValues columnName="table.customFieldsEntity.enabled">
+       =All,1=Yes,0=No
+     </searchColumnValues>
+     <searchColumnCriterias columnName="table.customFieldsEntity.fieldtype">
+     </searchColumnCriterias>
+     <searchColumnValues columnName="table.customFieldsEntity.fieldtype">
+          =All,text=Text Field,textarea=TextArea,select=Dropdown,date=Date & Time
+     </searchColumnValues>
 	<fnrender columnIndex="1">
 		return '<a href="javascript:;;" onclick="return editURL('+"'"+row['entityName']+','+row['fieldName']+"'"+')">'+row['fieldName']+'</a>';
 	</fnrender>
@@ -99,4 +115,9 @@
 	<rowGroupingJS columnName="entityName">
 			return group +' ('+rows.count()+')';
 	</rowGroupingJS>
-</alepo-datatable:datatable>	
+</alepo-datatable:datatable>
+<style>
+    tr.dtrg-group.dtrg-start.dtrg-level-0 > td {
+        width: 100% !important;
+    }
+</style>	

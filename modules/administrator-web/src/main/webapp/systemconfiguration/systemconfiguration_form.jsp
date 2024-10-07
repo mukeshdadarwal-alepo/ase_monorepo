@@ -1,11 +1,8 @@
 <%@ include file="../init.jsp" %>
+
 <%
-	//Log logger = LogFactoryUtil.getLog(SystemConfigurations.class);
 	SystemConfigurations systemConfigurations=null;
-	String struts_path = "/ase/systemconfiguration_action";
-	actionURL.setParameter("mvcPath", "/systemconfiguration/view.jsp");
 	String mode = request.getParameter("CMD");
-	//logger.info("mode=========="+mode);
 	long subSystemIndex=0;
 	String configGroup="";
 	String configKey="";
@@ -14,7 +11,18 @@
 	String listValue="";
 	String description="";
 	String readonly="";
+	String tags="";
 	boolean disabled=false;
+	List<SubSystems> subSystemsList = SubSystemsLocalServiceUtil.getSubSystemses(0,SubSystemsLocalServiceUtil.getSubSystemsesCount());StringBuilder sb = new StringBuilder();
+	for (SubSystems subSystem : subSystemsList) {
+		sb.append(subSystem.getSubSystemId()).append(",");
+	}
+	// Remove the trailing comma if there is at least one subSystemId
+	if (sb.length() > 0) {
+		sb.deleteCharAt(sb.length() - 1);
+	}
+	String availableGlobalTags= sb.toString();
+	String availableSelectedTags="";
 	if (mode.equals("form"))
     {
 		actionURL.setParameter("CMD","addSystemConfiguration");
@@ -23,12 +31,11 @@
     {
 	    readonly="readonly=\"readonly\"";
 	    String recId = (String) request.getParameter("recId");
-	    //logger.info("recId=========="+recId);
 	    String[] pks=  recId.split(",",-1);
 	    subSystemIndex=Long.parseLong(pks[0]);
 	    configGroup=pks[1];
 	    configKey = pks[2];
-	    
+
 	    SystemConfigurationsPK systemConfigurationsPK=new SystemConfigurationsPK(subSystemIndex, configGroup, configKey);
 	    systemConfigurations=SystemConfigurationsLocalServiceUtil.getSystemConfigurations(systemConfigurationsPK);
 	    configValue=systemConfigurations.getConfigValue();
@@ -36,6 +43,7 @@
 		 listValue=systemConfigurations.getListValue();
 		 description=systemConfigurations.getDescription();
 		 disabled=systemConfigurations.getDisabled();
+		 tags=systemConfigurations.getTags();
 		 if (mode.equals("clone")){
 		 	actionURL.setParameter("CMD","addSystemConfiguration");
 		 }else{
@@ -50,27 +58,38 @@
  	renderEdit.setParameter("mvcPath", "/systemconfiguration/view.jsp");
  	renderEdit.setParameter("CMD", "view");
  	renderEdit.setWindowState(LiferayWindowState.NORMAL);
+	Date currentTime=new Date();
 %>
+<script type="text/javascript" src="<%=ctxPath%>/js/tagsinput/tagsinput.js?t=<%=currentTime%>"></script>
+<link rel="stylesheet" type="text/css"  href="<%=ctxPath%>/js/tagsinput/tagsinput.css?t=<%=currentTime%>"/>
+
 <script type="text/javascript">
 	jQuery(document).ready(function() {
 		makeAjaxSubmit('alepo-systemconfiguration-form', false, true);
 		
 	});
 	function onSuccessExecute(data){
-		console.log('onSuccessExecute form:',onSuccessExecute);
+		if(data.statusCode == 0){
+			parent.oTableSystemConfiguration.draw(true);
+			parent.showSuccessAlert('', data.statusText);
+			closePopup('systemConfigPopup');
+		}
+		else{
+			showErrorAlert('', data.statusText);
+		}
 	}
 </script>
 
 <div class="container-fluid">
 <form id="alepo-systemconfiguration-form" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-	<div class="row px-4 taglib-search-iterator">
+	<div class="row pl-4 taglib-search-iterator">
 		<div class="col-sm-6 pb-2">
 			<div class="row">
 				<label>	<liferay-ui:message key="SUBSYSTEM_ID"/><font color="red">*</font></label>
 			</div>
 			<div class="row">
 				<%
-					List<SubSystems> subSystemsList = SubSystemsLocalServiceUtil.getSubSystemses(0,SubSystemsLocalServiceUtil.getSubSystemsesCount());
+
 					if (mode.equals("form") || mode.equals("clone")){
 							
 				%>
@@ -108,22 +127,12 @@
 			<div class="row">
 				<input type="text" name="<portlet:namespace/>configKey" value="<%=configKey %>" <%=readonly%> class="required" maxchars="75"/>
 			</div>
-		</div>
-		<div class="col-sm-6 pb-2">
-			<div class="row">
-				<label>	<liferay-ui:message key="CONGURATION_VALUE"/><font color="red">*</font></label>
-			</div>
-			<div class="row">
-				<textarea name="<portlet:namespace/>configValue"><%=configValue %></textarea>
-			</div>
-		</div>
-		<div class="col-sm-6 pb-2">
 			<div class="row">
 				<label>	<liferay-ui:message key="CONGURATION_VALUE_TYPE"/></label>
 			</div>
 			<div class="row">
 				<select name="<portlet:namespace/>valueType">
-					<option value="text" <%=("text".equalsIgnoreCase(valueType))?"selected" :"" %>>Text</option>	
+					<option value="text" <%=("text".equalsIgnoreCase(valueType))?"selected" :"" %>>Text</option>
 					<option value="list" <%=("list".equalsIgnoreCase(valueType))?"selected" :"" %>>Select Option</option>
 					<option value="textarea" <%=("textarea".equalsIgnoreCase(valueType))?"selected" :"" %>>Large Text</option>
 				</select>
@@ -131,10 +140,10 @@
 		</div>
 		<div class="col-sm-6 pb-2">
 			<div class="row">
-				<label>	<liferay-ui:message key="CONGURATION_LIST_VALUE"/></label>
+				<label>	<liferay-ui:message key="CONGURATION_VALUE"/><font color="red">*</font></label>
 			</div>
 			<div class="row">
-				<input type="text" name="<portlet:namespace/>listValue" value="<%=listValue %>" maxchars="1024"/>
+				<textarea class="mh-90pixel" name="<portlet:namespace/>configValue"><%=configValue %></textarea>
 			</div>
 		</div>
 		<div class="col-sm-6 pb-2">
@@ -151,10 +160,31 @@
 		</div>
 		<div class="col-sm-6 pb-2">
 			<div class="row">
-				<label>	<liferay-ui:message key="CONGURATION_DESCRIPTION"/></label>
+				<label>	<liferay-ui:message key="CONGURATION_LIST_VALUE"/></label>
 			</div>
 			<div class="row">
-				<textarea class="mulsel-ht" name="<portlet:namespace/>description"><%=description %> </textarea>
+				<input type="text" name="<portlet:namespace/>listValue" value="<%=listValue %>" maxchars="1024"/>
+			</div>
+		</div>
+		<div class="col-sm-12 pb-2">
+			<div class="row" dependson="tags">
+				<label><liferay-ui:message key="CONGURATION_TAGS"/></label>
+			</div>
+			<div class="row" dependson="tags">
+				<div class="scrollContainer">
+					<div class="tagContainer w-100">
+						<div id="myTags" class="simple-tags autocomplete"><%=tags%></div>
+					</div>
+				</div>
+				<input type="hidden" id="tags" name="<portlet:namespace/>tags" value=""/>
+			</div>
+		</div>
+		<div class="col-sm-12 pb-2">
+			<div class="row">
+				<label>	<liferay-ui:message key="CONGURATION_DESCRIPTION"/></label>
+			</div>
+			<div class="row" >
+				<textarea class="w-96" name="<portlet:namespace/>description"><%=description %> </textarea>
 			</div>
 		</div>
 	</div>
@@ -163,20 +193,53 @@
 		if (mode.equals("form"))
     	{
 		%>
-		<input type="submit" class="save-button" value="<liferay-ui:message key="SAVE_BUTTON"/>" >
-		<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('alepo-systemconfiguration-form');">
-		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
+		<button type="submit" class="save-button"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE_BUTTON"/>
+		</button>
+		<button type="reset" class="reset-button" onclick="resetForm('alepo-systemconfiguration-form');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+		</button> 
+		<button type="button" class="cancel-button" onclick="closePopup();"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+		</button>
 		<%}else if (mode.equals("edit"))
 		{ %>
-		<input type="submit" class="save-button" value="<liferay-ui:message key="UPDATE"/>" >
-		<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('alepo-systemconfiguration-form');">
-		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
+		<button type="submit" class="save-button"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE"/>
+		</button>
+		<button type="reset" class="reset-button" onclick="resetForm('alepo-systemconfiguration-form');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+		</button> 
+		<button type="button" class="cancel-button" onclick="closePopup();"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+		</button>
 		<%}else if (mode.equals("clone")){%>
-		<input type="submit" class="save-button" value="<liferay-ui:message key="CLONE"/>" >
-		<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('alepo-systemconfiguration-form');">
-		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
-		<br/><br/><font color="black">Note: Please select different Sub System Id to Clone.</font>
+			<button type="submit" class="save-button"><i class="fa-solid fa-clone btn-icon"></i><liferay-ui:message key="CLONE"/>
+			</button>
+			<button type="reset" class="reset-button" onclick="resetForm('alepo-systemconfiguration-form');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+			</button> 
+			<button type="button" class="cancel-button" onclick="closePopup();"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+			</button>
+		<div class="d-flex flex-row mr-auto ml-4">
+            <font>Note: Please select different Sub System Id to Clone.</font>
+        </div>
 		<%}%>
 	</div>
 </form>
 </div>
+<script type="text/javascript">
+	var availableGlobalTagsArray = [];
+	var alreadySelectedTagsArray = [];
+	<%
+     for(String availableTag: availableGlobalTags.split(",")){
+         if(!availableTag.equalsIgnoreCase("")){
+             %>
+	availableGlobalTagsArray.push('<%=availableTag.trim()%>');
+	<%
+}
+}
+
+for(String selectedTag: availableSelectedTags.split(",")){
+if(!selectedTag.equalsIgnoreCase("")){
+   %>
+	alreadySelectedTagsArray.push('<%=selectedTag.trim()%>');
+	<%
+}
+}
+%>
+	new Tags('#myTags', alreadySelectedTagsArray, availableGlobalTagsArray,'tags');
+</script>

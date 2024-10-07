@@ -36,22 +36,38 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
+ * The AuditTrailPortlet class, extends the GenericPortlet and provides functionality for
+ * tracking and displaying audit trails within a portal environment.
+ *
+ * This class defines the behavior of the portlet for handling render and action requests,
+ * managing audit trail data, and providing user interfaces for audit history and details.
+ * It serves as the primary entry point for the audit trail functionality in the portal.
+ *
+ * @AIGeneratedComment.
+ * 
  * @author jitendra.jaware
  */
 @SuppressWarnings("deprecation")
 public class AuditTrailPortlet extends GenericPortlet
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(AuditTrailPortlet.class);
 
 
-    /*
-     * Processes the action request.
-     * 
-     * @see com.alepo.action.GenericAction#processAction(org.apache.struts.action.
-     * ActionMapping, org.apache.struts.action.ActionForm, javax.portlet.PortletConfig,
-     * javax.portlet.ActionRequest, javax.portlet.ActionResponse)
+    /**
+     * Processes action requests sent to the portlet, such as form submissions or AJAX
+     * calls. This method coordinates the handling of action requests, updating state or
+     * storing information as needed, and triggering any follow-up actions such as sending
+     * notifications or redirecting to different views.
+     *
+     * @param actionRequest The ActionRequest object representing the client's request for
+     *            action.
+     * @param actionResponse The ActionResponse object representing the portlet's response
+     *            to the action request.
+     * @throws IOException If an input or output exception occurs.
+     * @throws PortletException If a portlet-specific exception occurs.
+     *
+     * @AIGeneratedComment.
      */
     public void processAction(ActionRequest actionRequest, ActionResponse actionResponse) throws IOException, PortletException
     {
@@ -95,12 +111,20 @@ public class AuditTrailPortlet extends GenericPortlet
     }
 
 
-    /*
-     * Renders the action forward request.
-     * 
-     * @see com.alepo.action.GenericAction#renderSpecific(org.apache.struts.action.
-     * ActionMapping, org.apache.struts.action.ActionForm, javax.portlet.PortletConfig,
-     * javax.portlet.RenderRequest, javax.portlet.RenderResponse)
+    /**
+     * Handles the rendering of specific views in the portlet based on the request
+     * parameters. This method determines which view to render and prepares any necessary
+     * data by delegating to more specific handler methods like getAuditHistory or
+     * getAuditDetails.
+     *
+     * @param request The RenderRequest object representing the client's request for
+     *            rendering.
+     * @param response The RenderResponse object representing the portlet's response to
+     *            the render request.
+     * @throws IOException If an input or output exception occurs.
+     * @throws PortletException If a portlet-specific exception occurs.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void renderSpecific(RenderRequest request, RenderResponse response) throws IOException, PortletException
@@ -136,11 +160,15 @@ public class AuditTrailPortlet extends GenericPortlet
 
 
     /**
-     * Compares the revision.
+     * Compares different revisions of an audited item to highlight changes. This method
+     * is used in the audit review process to compare two versions of an item, typically
+     * to identify what has changed between them. The results are used to generate a
+     * comparison view for the end user.
      *
-     * @param session the session
-     * @param mapping the mapping
-     * @return the action forward
+     * @param request The RenderRequest containing parameters specifying the revisions to
+     *            compare.
+     *
+     * @AIGeneratedComment.
      */
     private void compareRevision(RenderRequest request)
     {
@@ -150,14 +178,17 @@ public class AuditTrailPortlet extends GenericPortlet
 
 
     /**
-     * Returns the audit detail.
+     * Retrieves detailed information about a specific audit event based on the request
+     * parameters. This method is responsible for obtaining the details of an audit event,
+     * such as user actions and changes, and making them available for display in the
+     * audit details view.
      *
-     * @param req the req
-     * @param session the session
-     * @param mapping the mapping
-     * @return the audit details
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param request The RenderRequest containing parameters identifying the specific
+     *            audit event to detail.
+     * @throws PortalException If a portal-specific exception occurs.
+     * @throws SystemException If a system-level error occurs during the operation.
+     *
+     * @AIGeneratedComment.
      */
     private void getAuditDetails(RenderRequest request) throws PortalException, SystemException
     {
@@ -174,14 +205,16 @@ public class AuditTrailPortlet extends GenericPortlet
 
 
     /**
-     * Returns the audit history.
+     * Retrieves the audit history for a given request and populates relevant data
+     * structures for rendering. This method extracts parameters from the request, queries
+     * the audit history, and prepares the data for presentation in the user interface.
      *
-     * @param req the req
-     * @param request the session
-     * @param mapping the mapping
-     * @return the audit history
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
+     * @param request The RenderRequest containing parameters used to query the audit
+     *            history.
+     * @throws SystemException If a system-level error occurs during the operation.
+     * @throws PortalException If a portal-specific exception occurs.
+     *
+     * @AIGeneratedComment.
      */
     private void getAuditHistory(RenderRequest request) throws SystemException, PortalException
     {
@@ -212,10 +245,14 @@ public class AuditTrailPortlet extends GenericPortlet
 
 
     /**
-     * Returns the operation.
-     * 
-     * @param opration the opration
-     * @return the operation
+     * Retrieves the textual representation of an operation code. This method maps an
+     * integer operation code to its corresponding string description, which is used for
+     * display or logging purposes.
+     *
+     * @param opration The integer code of the operation.
+     * @return The string description of the operation.
+     *
+     * @AIGeneratedComment.
      */
     private String getOperation(int opration)
     {
@@ -243,10 +280,16 @@ public class AuditTrailPortlet extends GenericPortlet
 
 
     /**
-     * Creates the audit trail list.
+     * Creates a list of AuditTrailDetailVO objects from a given string containing action
+     * log data. This method is a general-purpose creator that is agnostic of the data
+     * format, and it delegates the actual parsing to specific converter methods based on
+     * the data format.
      *
-     * @param actionLogData the action log data
-     * @return the list
+     * @param actionLogData The string containing the action log data.
+     * @return A list of AuditTrailDetailVO objects representing the parsed action log
+     *         data.
+     *
+     * @AIGeneratedComment.
      */
     private List<AuditTrailDetailVO> createAuditTrailList(String actionLogData)
     {
@@ -263,6 +306,17 @@ public class AuditTrailPortlet extends GenericPortlet
     }
 
 
+    /**
+     * Converts legacy formatted string data of audit trail into a list of
+     * AuditTrailDetailVO objects. This method is used for handling data in an older
+     * format, ensuring backward compatibility.
+     *
+     * @param actionLogData The string containing the legacy formatted audit trail data.
+     * @return A list of AuditTrailDetailVO objects that are created from the legacy data
+     *         format.
+     *
+     * @AIGeneratedComment.
+     */
     private List<AuditTrailDetailVO> convertLegacyDataToList(String actionLogData)
     {
         List<AuditTrailDetailVO> list = new ArrayList<AuditTrailDetailVO>();
@@ -322,6 +376,17 @@ public class AuditTrailPortlet extends GenericPortlet
     }
 
 
+    /**
+     * Converts a JSON string representation of audit trail data into a list of
+     * AuditTrailDetailVO objects. This method parses the JSON data and creates a list of
+     * AuditTrailDetailVO objects that represent the action log details.
+     *
+     * @param actionLogData The JSON string containing the audit trail data.
+     * @return A list of AuditTrailDetailVO objects representing the action log details.
+     * @throws JSONException If there is an error in parsing the JSON data.
+     *
+     * @AIGeneratedComment.
+     */
     private List<AuditTrailDetailVO> convertJSONToList(String actionLogData) throws JSONException
     {
         List<AuditTrailDetailVO> list = new ArrayList<AuditTrailDetailVO>();

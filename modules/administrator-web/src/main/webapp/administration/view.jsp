@@ -20,6 +20,8 @@
 	}
 </script>
 <form id="administration-form" name="administration-form">
-<input type="button" class="save-button" onclick="return clearQueries()" value="Clear Queries" />
-<input type="button" class="save-button" onclick="return reloadLicense()" value="Reload License" />
+<button type="button" class="save-button" onclick="return clearQueries()"><i class="fa-regular fa-trash-can btn-icon"></i><liferay-ui:message key="CLEAR_QUERIES" />
+</button> 
+<button type="button" class="save-button" onclick="return reloadLicense()"><i class="fa-solid fa-arrows-rotate btn-icon"></i><liferay-ui:message key="RELOAD_LICENSE" />
+</button>
 </form>

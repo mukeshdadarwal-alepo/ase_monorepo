@@ -662,7 +662,7 @@ function getOperations(operationName,start,end){
 			{ "name": "searchConditions", 	"value": "like"}
 		);	
 	}
-	$(".operationsSearchPanel").html('<span class="processing">&nbsp;</span>');
+	$(".operationsSearchPanel").html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 	$.ajax({
 		url:  operationsUrl,
 		type: 'POST', 

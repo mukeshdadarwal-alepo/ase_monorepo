@@ -30,7 +30,7 @@
 			importAction.setParameter("struts_action", "/ase/pipelineportlet_action");
 			importAction.setParameter("CMD", "importOperations");
 %>
-<div class="jiten">
+<div class="pipeline jiten aleposewrapper">
 	  
 	<div id="pipeline-content">
 
@@ -45,13 +45,13 @@
 						<div style="display: flex;"> 
 						    <label>Operation</label> 
 						    <input type="text" class="form-control" style="width: 60%" name="operationName" placeholder="Enter Operation Name"> 
-						    <button class="descriptionButton ui-button ui-corner-all ui-widget ui-button-icon-only" title="Button with icon only"><span class="ui-button-icon ui-icon ui-icon-minusthick"></span><span class="ui-button-icon-space"> </span>Button with icon only</button> 
+						    <button class="px-4 mt-1 btn btn-outline-secondary descriptionButton ui-button ui-corner-all ui-widget ui-button-icon-only" title="Button with icon only"><span class="ui-button-icon ui-icon ui-icon-minusthick"></span><span class="ui-button-icon-space"> </span>Button with icon only</button> 
 						    <input type="hidden" name="operationCommand" value="add"> 
 						    <input type="hidden" name="operationIndex" value="0"> 
 						    <div style="padding:5px;display: flex;">
-						    	<button type="button" class="testOperation btn btn-secondary"><span class="ui-icon ui-icon-flag"></span> Test</button>
-						    	<button type="button" class="saveOperation btn btn-secondary"><span class="ui-icon ui-icon-circle-plus"></span>Save</button>
-						    	<button type="button" class="cancelOperation btn btn-secondary"><span class="ui-icon ui-icon-closethick"></span>Cancel</button>
+						    	<button type="button" class="mx-1 testOperation  btn-outline-secondary"><i class="ui-icon ui-icon-flag btn-icon"></i> Test</button>
+						    	<button type="button" class="mx-1 saveOperation btn-outline-secondary"><i class="ui-icon ui-icon-circle-plus btn-icon"></i>Save</button>
+						    	<button type="button" class="mx-1 cancelOperation btn-outline-secondary"><i class="ui-icon ui-icon-closethick btn-icon"></i>Cancel</button>
 						    </div>
 						   </div>
 						<div class="descriptionPanel">
@@ -114,14 +114,14 @@
 	
 			</div>
 			<div class="import_export_container" >
-			   <div> 
+			   <div class="pt-2"> 
 			      <a href="#" onclick="importOperations();return false;"> <img src="/o/administrator/images/Pipe-export.png"><br><br> <span style="margin-left: 16px;">Import</span> </a> 
 			   </div>
-			   <div> 
+			   <div class="pt-2"> 
 			      <a href="#" onclick="exportOperation();return false;"> <img src="/o/administrator/images/Pipe-import.png"> <br><br><span style="margin-left: 16px;">Export</span> </a> 
 			   </div>
 			   <div> 
-			      <a href="#" onclick="reinitializeOperation();return false;" style="padding-left: 0px;"> <img src="/o/administrator/images/Pipe-reinit.png"> <br> <span>Re-Initialize</span> </a> 
+			      <a href="#" onclick="reinitializeOperation();return false;" style="padding-left: 0px;"> <img src="/o/administrator/images/Pipe-reinit.png"> <br><br> <span>Re-Initialize</span> </a> 
 			   </div>
 			</div>
         </div>
@@ -237,7 +237,7 @@
 	
 	<div id="loading-div-background">
 		<div id="loading-div" class="ui-corner-all">
-			<span class="processing">&nbsp;</span><br>PROCESSING. PLEASE
+			<span class="processing"><i class="fa fa-spinner fa-spin"></i></span><br>PROCESSING. PLEASE
 			WAIT...
 		</div>
 	</div>

@@ -35,8 +35,10 @@
 <%@page import="com.alepo.se.administrator.processor.list.*"%>
 <%@page import="com.alepo.se.administrator.datatable.list.*"%>
 <%@page import="com.alepo.se.taglib.datatable.*"%>
+<%@page import="com.alepo.se.taglib.util.*"%>
 <%@page import="com.alepo.se.extension.service.*"%>
 <%@page import="com.alepo.se.extension.model.*"%>
+<%@page import="com.alepo.se.administrator.utils.*"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
 <%
 	String ctxPath = request.getContextPath();
@@ -59,5 +61,11 @@
 	String plns = "";
 	if (renderRequest != null) {
 		plns = renderResponse.getNamespace();
+	}
+	
+	CustomSession sessionInstance = SessionManager.getInstance().getSession();
+	if(sessionInstance == null)
+	{
+	    sessionInstance = LiferayExtensionHelper.restoreSession();  
 	}
 %>
