@@ -60,7 +60,7 @@ input[type=text] {
                 </div>
             </div>
         </div>
-        <div class="actions alepo-card-footer p-3 mx-2">
+        <div class="actions alepo-card-footer mx-2">
             <br/>
             <hr>
             <br/>

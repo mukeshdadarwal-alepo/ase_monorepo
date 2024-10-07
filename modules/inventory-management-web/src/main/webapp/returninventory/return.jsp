@@ -183,7 +183,7 @@ try{
                 	<b id="remarkError" class="error" style="display: none;"><br>Field is required.</b></div>
                 </div>
 			</div>
-            <div class="actions alepo-card-footer p-3 mx-2">
+            <div class="actions alepo-card-footer mx-2">
                 <alepo-core:submit class="return-button btn btn-primary" languageKey="PROCESS_REFUND" onClick="return validateTheForm();" />
                 <alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="Liferay.Popup.close(this);" />
             </div>

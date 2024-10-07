@@ -254,7 +254,7 @@
                 <span id="processing">&nbsp;</span>
               
                 <br/>
-                <div class="actions alepo-card-footer p-3 mx-2">
+                <div class="actions alepo-card-footer mx-2">
                     <button id="bulk-transfer-submit" class="btn btn-primary" type="submit"><i class="fa-solid fa-exchange-alt btn-icon"></i><liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER" />
                     </button>
                     <button id="cancel-button" type="button" onClick="Liferay.Popup.close(this);" class="cancel"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>

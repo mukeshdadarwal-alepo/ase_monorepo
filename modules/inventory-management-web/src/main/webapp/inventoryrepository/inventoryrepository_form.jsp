@@ -556,7 +556,7 @@
           <br />
  
         </div>
-                      <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+                      <alepo-core:div class="actions alepo-card-footer mx-2">
                 <alepo-core:submit id="save-button" languageKey="SAVE" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon" />
                 <alepo-core:button id="reset-button" languageKey="RESET" iconClass="fa-solid fa-arrows-rotate btn-outline-icon" />
                 <alepo-core:button id="cancel-button" onclick="cancelPage()" iconClass="fa-solid fa-xmark btn-outline-icon" languageKey="CANCEL" />

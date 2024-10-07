@@ -618,7 +618,7 @@
 								</alepo-core:div>  
                         </alepo-core:div>
                         
-                    <alepo-core:div class="actions alepo-card-footer p-3 mx-2"><%if(recordId == 0L){ %>
+                    <alepo-core:div class="actions alepo-card-footer mx-2"><%if(recordId == 0L){ %>
                         <alepo-core:submit id="save-button" languageKey="Save" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
                         <button name="reset-button" id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i>
                           <liferay-ui:message key="RESET" />
