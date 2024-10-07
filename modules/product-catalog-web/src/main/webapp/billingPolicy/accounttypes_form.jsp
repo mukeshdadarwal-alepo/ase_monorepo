@@ -93,7 +93,7 @@
 		</alepo-core:div>
 	</alepo-core:div>
 </alepo-core:div>
-<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+<alepo-core:div class="actions alepo-card-footer mx-2">
     	<%if(clone.equalsIgnoreCase("clone")){%>	
 			<alepo-core:submit id="clone-button" class="save-button" languageKey="CLONE"  iconClass="fa-solid fa-clone btn-icon" onclick="return clone();" dependson="save-button"/>
 		<%}else{%>

@@ -500,7 +500,7 @@ function renewalPointOnExpiresAfterCycles(){
       </alepo-core:div>
    </alepo-core:div>
 </alepo-core:div>
-<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+<alepo-core:div class="actions alepo-card-footer mx-2">
    <%if (mode.equals("clone")){%>
       <button id="general-update" class="save-button" type="submit" onclick="return OptionvalidateFields();">
           <i class="fa-solid fa-clone btn-icon"></i> <alepo-core:message key="CLONE" />
