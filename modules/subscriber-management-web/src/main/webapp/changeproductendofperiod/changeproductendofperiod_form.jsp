@@ -235,7 +235,7 @@
 		</div>
 	
 		<alepo-core:div class="col-md-12 pb-2">
-			<alepo-core:div class="row"><label><liferay-ui:message key="Comments"/></label> 
+			<alepo-core:div class="row"><label><liferay-ui:message key="Comments"/><font color="red">*</font></label> 
 			</alepo-core:div>
 			<alepo-core:div class="row">
 				 <textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="50" rows="5" class="required"></textarea>
