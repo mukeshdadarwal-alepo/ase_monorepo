@@ -149,17 +149,24 @@ $(document).ready(function() {
 <alepo-core:div class="container-fluid">
 	<form id="changeproduct-eopdetails-fm" name="<portlet:namespace/>fm"  action="<%= actionURL %>" method="POST">
 		<alepo-core:div class="row px-4">
-			<alepo-core:div class="col-md-12 pb-2 px-4 mx-2">
+			<alepo-core:div class="col-md-12 pb-2 mx-2">
 				<alepo-core:div class="row">
-					<liferay-ui:message key="PRODUCTS_PRODUCT_NAME" />
-					<label for="destinationPlanName">: <%=plandetail.getPlanName() %></label>
+					<alepo-core:div class="col-6 pb-2">
+						<liferay-ui:message key="PRODUCTS_PRODUCT_NAME" />
+					</alepo-core:div>
+					<alepo-core:div class="col-6 pb-2">
+						<label for="destinationPlanName"><%=plandetail.getPlanName() %></label>
+					</alepo-core:div>
 				</alepo-core:div>
-				<alepo-core:div class="tooltip-container">
+				<alepo-core:div class="row tooltip-container">
+				<alepo-core:div class="col-6 pb-2">
 					<liferay-ui:message key="NEW_PLAN_DESCRIPTION" />
-					<label for="description" class="tooltip-text">
-						: <%=plandetail.getDescription()%>
+				</alepo-core:div>
+				<alepo-core:div class="col-6 pb-2">	
+					<label for="description" style="text-wrap: balance;"><%=plandetail.getDescription()%></
 					</label>
 					<span class="tooltip"><%=plandetail.getDescription()%></span>
+				</alepo-core:div>	
 				</alepo-core:div>
 			</alepo-core:div>
 		</alepo-core:div>
