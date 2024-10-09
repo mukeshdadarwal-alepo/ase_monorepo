@@ -1,13 +1,16 @@
 package com.alepo.se.crm.subscriber.activity.processor.utils;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.apache.commons.beanutils.BeanUtils;
-
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
@@ -59,9 +62,27 @@ public final class ServiceConfigEOPConversionUtil
             eopDetails.setStartDate(transaction.getStartDate());
             eopDetails.setEndDate(transaction.getEndDate());
             eopDetails.setPlanIndex(transaction.getPlanIndex());
+            eopDetails.setBarringStatus(transaction.getBarringStatus());
             eopDetails.setServiceTokens(transaction.getServiceTokens());
             eopDetails.setRatingTokens(transaction.getRatingTokens());
             eopDetails.setSubscriptionIdentifierIndex(transaction.getSubscriptionIdentifierIndex());
+            eopDetails.setLastModify(transaction.getLastModify());
+            eopDetails.setProvisioningStatus(transaction.getProvisioningStatus());
+            eopDetails.setState(transaction.getState());
+            eopDetails.setServiceBillState(transaction.getServiceBillState());
+            eopDetails.setPriorityTokens(transaction.getPriorityTokens());
+         // Copy inputData1 to inputData25
+            for (int i = 1; i <= 25; i++) {
+                String methodName = "setInputData" + i;
+                String getterName = "getInputData" + i;
+                try {
+                    java.lang.reflect.Method setter = eopDetails.getClass().getMethod(methodName, String.class);
+                    java.lang.reflect.Method getter = transaction.getClass().getMethod(getterName);
+                    setter.invoke(eopDetails, getter.invoke(transaction));
+                } catch (Exception e) {
+                    LOGGER.info("Failed to copy inputData" + i, e);
+                }
+            }
             
             LOGGER.info("Successfully converted ServicesTransactions to SwitchProductConfigEOPDetails. ServiceTransactionIndex: "
                     + transaction.getServiceTransactionIndex() + ", PlanChangeDetailIndex: " + eopDetails.getPlanChangeDetailsIndex());
