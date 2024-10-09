@@ -11,15 +11,19 @@
     Plan plandetail=PlanLocalServiceUtil.getPlan(productIndex);
     StringJoiner appFilter = new StringJoiner(",");
     String pushVariables="";
+    
     pushVariables="appFilter=table.switchproductconfigeop.userIndex:" + subscriberIndex;
     if(productIndex != 0){
         pushVariables +=",table.switchproductconfigeop.OperationType:SWITCHPRODUCT_EOP";
     }
         
 	try {
-		DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(SwitchProductConfigEOPDetails.class);
-		dynamicQuery.add(PropertyFactoryUtil.forName("userIndex").eq(subscriberIndex));
-		dynamicQuery.add(PropertyFactoryUtil.forName("planIndex").eq(productIndex));
+// 		DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(SwitchProductConfigEOPDetails.class);
+// 		dynamicQuery.add(PropertyFactoryUtil.forName("userIndex").eq(subscriberIndex));
+// 		dynamicQuery.add(PropertyFactoryUtil.forName("planIndex").eq(productIndex));
+		
+		DynamicQuery dynamicQuery = SwitchProductConfigEOPDetailsLocalServiceUtil.dynamicQuery().add(
+	            PropertyFactoryUtil.forName("userIndex").eq(subscriberIndex)).add(PropertyFactoryUtil.forName("planIndex").eq(productIndex));
 		
 		List<Object> queryResults = SwitchProductConfigEOPDetailsLocalServiceUtil.dynamicQuery(dynamicQuery);
 		SubscriberEOPRequestDetailsProcessor processor = new SubscriberEOPRequestDetailsProcessor();
@@ -74,6 +78,7 @@ $(document).ready(function() {
 
     var oTableSwitchEopDetails;
 	var extractedParameters = <%= jsonArray.toString() %>;
+	console.log('extractedParameters', extractedParameters);
 	function showDetails(id) 
 	{
 		var nTr = id.parentNode.parentNode;
