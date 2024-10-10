@@ -35,8 +35,10 @@
   	}
 
   	RoleBasedAccessUtility rbaUtility = RoleBasedAccessUtility.getInstance();
-    actionURL.setParameter("ENTITY",PaymentGatewayConfig.class.getName());
-    actionURL.setParameter("CMD", "postAmount");
+
+	PortletURL openReversePaymentPopup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	openReversePaymentPopup.setParameter("mvcPath", "/paymentlogs/reversePayment_popup.jsp");
+	openReversePaymentPopup.setWindowState(LiferayWindowState.POP_UP);
 
 %>
 <script type="text/javascript">
@@ -244,7 +246,7 @@
 		return tempArray;
 	}
   	
-	function returnMenu(index,language,reversalPaymentNumber, paymentMethod ,amount,userIndex) {
+	function returnMenu(index,language,reversalPaymentNumber, paymentMethod ,amount,userIndex,userId) {
 		var str='';
 		str += '<div class="ml-3" onclick="toggleDropdown(this);">';
         str += '<i id="paymentActionmenu" class="fa-solid fa-bars"></i>';
@@ -261,7 +263,7 @@
 		if (reversalPaymentNumber == 0 && amount > 0) {
 		var selectedUserIndex=userIndex;
         str=str+'<li class="pb-1">';
-        str += '<a href="javascript:;;" id="reversePayment" onclick="reversePayment('+selectedUserIndex+','+index+','+paymentMethod+'); return false;"><liferay-ui:message key="REVERSE_PAYMENT" /></a>';
+        str += '<a href="javascript:;;" id="reversePayment" onclick="reversePayment('+selectedUserIndex+','+index+','+paymentMethod+','+amount+','+userId+'); return false;"><liferay-ui:message key="REVERSE_PAYMENT" /></a>';
         str=str+'</li>';
         }
         <%}%>
@@ -270,33 +272,13 @@
 	    return str;
 	}
 
-    function reversePayment(subscriberIndex, paymentIndex, paymentMethod) {
-        if (confirm("Are you sure you want to reverse this payment?")) {
-            $.ajax({
-                type: "POST",
-                url: "<%=actionURL%>",
-                dataType: "json",
-                data: {
-                    "subscriberIndex": subscriberIndex,
-                    "reversePaymentNumber": paymentIndex,
-                    "PaymentReceiver": "master",
-                    "TransactionType": "Debit",
-                    "PaymentMethod": paymentMethod
-                },
-                success: function(jsonResult) {
-                    if (jsonResult.statusCode == "0") {
-                        showSuccessAlert($("#oPayments-list"), "Request Processed Successfully.")
-                        oPayments.draw(false); // Refresh the datatable
-                    } else {
-                        showErrorAlert($('#oPayments-list'), jsonResult.statusText);
-                    }
-                },
-                error: function(jsonResult) {
-                    showErrorAlert($('#oPayments-list'), jsonResult.statusText);
-                }
-            });
-        }
+    function reversePayment(subscriberIndex, paymentIndex, paymentMethod,amount,userId) {
+		var reversePaymentUrl = '<%=openReversePaymentPopup%>' +
+		        '&subscriberIndex=' + subscriberIndex+'&reversePaymentNumber='+paymentIndex+'&paymentMethod='+paymentMethod+'&amount='+amount+'&userId='+userId;
+		modalPopup('Reverse Payment',reversePaymentUrl,'500','350',"reversePaymentPopup");
     }
+    
+    
 
 	function pushFunctionPaymentsLogs(formId, data){
 	<%if(isFromCust360){%>
@@ -357,8 +339,8 @@
 	</searchColumnValues>
 	
 	<fnrender columnIndex="26">
-		var language="'" + row['language'] + "'";
-		return returnMenu(row['paymentNumber'],language,row['reversalPaymentNumber'],row['paymentMethod'],row['amount'],row['userIndex']);
+	    var language = "'" + row['language'] + "'";
+	    return returnMenu(row['paymentNumber'], language, row['reversalPaymentNumber'],row['paymentMethod'],row['amount'], row['userIndex'],row['userId']);
 	</fnrender>
 	<fnrender columnIndex="2"> 
 		   return getPaymentMethod(row['paymentMethod']);
