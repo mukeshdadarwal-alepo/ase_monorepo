@@ -41,14 +41,14 @@
 </script>
 <form id="alepo-postpayments-fm" name="<portlet:namespace/>fm">
     <alepo-core:div class="pb-2 px-4">
-        <alepo-core:div class="row mx-1">
-            <label>Customer ID  </label><span class="mx-2 pl-1"><b>:</b> <%=userId%></span>
+        <alepo-core:div class="row col-md-12 pb-2">
+            <label><liferay-ui:message key="CUSTOMER_ID" /></label><span class="mx-2 pl-1"><b>:</b> <%=userId%></span>
         </alepo-core:div>
-        <alepo-core:div class="row mx-1">
-            <label>Payment ID   </label><span class="mx-3"><b>:</b><%= reversePaymentNumber%></span>
+        <alepo-core:div class="row col-md-12 pb-2">
+            <label><liferay-ui:message key="PAYMENT_ID" /></label><span class="mx-3"><b>:</b> <%=reversePaymentNumber%></span>
         </alepo-core:div>
-        <alepo-core:div class="row mx-1">
-            <label>Total Amount </label><span class="mx-1"><b>:</b><%= amount%></span> 
+        <alepo-core:div class="row col-md-12 pb-2">
+            <label><liferay-ui:message key="TOTAL_AMOUNT" /></label><span class="mx-1"><b>:</b> <%= amount%></span> 
         </alepo-core:div> 
         <alepo-core:div class="col-md-12 pb-2" dependson="operationcomment">
             <alepo-core:div class="row"><label><alepo-core:message key="Comments"/></label>
