@@ -2,6 +2,7 @@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateAndDebitAffiliateBalance@|@Active,Inactive
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.SubscriberActivityProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ApprovePaymentPendingProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.paymentpromotion.PostPaymentPromotionProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@paymentNumber
 
 [updateSubscriberDetailAdditionalInformation][This operation is used to update Subscriber Detail's custom fields]
