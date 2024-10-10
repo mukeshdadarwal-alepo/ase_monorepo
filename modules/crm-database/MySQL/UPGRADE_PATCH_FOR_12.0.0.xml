@@ -2038,7 +2038,7 @@
 		<comment>SER-11712: As a CRM I want to automatically update a customer's status in the dunning system after a payment reversal</comment>
 		<sql>
 			<![CDATA[
-				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('DunningList.query', 'SELECT CONCAT(u.userId) as subscriberID FROM users u JOIN bills b ON u.userindex = b.userindex JOIN billingpolicies bp ON u.billingpolicyindex = bp.billingpolicyindex WHERE bp.isprepaid <> 1 AND (b.duedate <= NOW() OR ((b.duedate IS NULL OR b.duedate = '') AND b.createdate <= NOW())) AND ROUND(b.unpaidamount, 2) > 0 AND u.DUNNINGACTIONSTATUS <> 1 AND u.AccountStatus IN (0,9) ', 'ALL', 'This query check for dunning user');
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('DunningList.query', "SELECT CONCAT(u.userId) as subscriberID FROM users u JOIN bills b ON u.userindex = b.userindex JOIN billingpolicies bp ON u.billingpolicyindex = bp.billingpolicyindex WHERE bp.isprepaid <> 1 AND (b.duedate <= NOW() OR ((b.duedate IS NULL OR b.duedate = '') AND b.createdate <= NOW())) AND ROUND(b.unpaidamount, 2) > 0 AND u.DUNNINGACTIONSTATUS <> 1 AND u.AccountStatus IN (0,9) ", 'ALL', 'This query check for dunning user');
 			]]>
 		</sql>
 		<rollback>
