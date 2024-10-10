@@ -275,7 +275,7 @@
     function reversePayment(subscriberIndex, paymentIndex, paymentMethod,amount,userId) {
 		var reversePaymentUrl = '<%=openReversePaymentPopup%>' +
 		        '&subscriberIndex=' + subscriberIndex+'&reversePaymentNumber='+paymentIndex+'&paymentMethod='+paymentMethod+'&amount='+amount+'&userId='+userId;
-		modalPopup('<liferay-ui:message key="REVERSE_PAYMENT" />',reversePaymentUrl,'500','350',"reversePaymentPopup");
+		modalPopup('<liferay-ui:message key="REVERSE_PAYMENT" />',reversePaymentUrl,'500','400',"reversePaymentPopup");
     }
     
     

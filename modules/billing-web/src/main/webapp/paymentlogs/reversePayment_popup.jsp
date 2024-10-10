@@ -11,6 +11,9 @@
     
     actionURL.setParameter("ENTITY",PaymentGatewayConfig.class.getName());
     actionURL.setParameter("CMD", "postAmount");
+    
+	Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
+	String currencySymbol = constantsMap.get("CurrencySymbol");
 %>
 <script type="text/javascript">
     function reverseAmount(subscriberIndex, paymentIndex, paymentMethod) {
@@ -48,7 +51,7 @@
             <label><liferay-ui:message key="PAYMENT_ID" /></label><span class="mx-3"><b>:</b> <%=reversePaymentNumber%></span>
         </alepo-core:div>
         <alepo-core:div class="row col-md-12 pb-2">
-            <label><liferay-ui:message key="TOTAL_AMOUNT" /></label><span class="mx-1"><b>:</b> <%= amount%></span> 
+            <label><liferay-ui:message key="TOTAL_AMOUNT" /></label><span class="mx-1"><b>:</b> <%=currencySymbol%> <%= amount%></span> 
         </alepo-core:div> 
         <alepo-core:div class="col-md-12 pb-2" dependson="operationcomment">
             <alepo-core:div class="row"><label><alepo-core:message key="Comments"/></label>
