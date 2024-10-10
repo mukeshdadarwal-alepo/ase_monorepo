@@ -57,6 +57,7 @@ $(document).ready(function() {
 	$('#oTableSwitchEopDetails-table tbody').on('click', 'td.dt-control', function() {
 		var tr = $(this).closest('tr');
 		var row = oTableSwitchEopDetails.row(tr);
+		console.log('row: ',row)
          var icon = $(this).find('i');
 		if (row.child.isShown()) {
 			// This row is already open - close it

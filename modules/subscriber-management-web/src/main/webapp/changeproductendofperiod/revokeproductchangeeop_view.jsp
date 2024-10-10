@@ -48,7 +48,7 @@
          	<label><liferay-ui:message key="EFFECTIVE_PLAN_AFTER_REVOKE"/></label>
          </alepo-core:div>
          <alepo-core:div class="col-6 pb-2" >
-         	<label><%=subscriber.getProductName()%></label>
+         	<label style="text-wrap: balance;"><%=subscriber.getProductName()%></label>
          </alepo-core:div>
          <alepo-core:div class="col-6 pb-2" >
          	<label><liferay-ui:message key="PLAN_CHANGE_REQUESTED"/><input type="hidden" name="listType" value="cancelSwitchPlanEop"/></label>
