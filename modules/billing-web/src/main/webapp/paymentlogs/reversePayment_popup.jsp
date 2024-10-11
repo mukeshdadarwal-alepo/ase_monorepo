@@ -17,7 +17,6 @@
 <script type="text/javascript">
     function reverseAmount(subscriberIndex, paymentIndex, paymentMethod) {
     	var comment = document.querySelector('textarea[name="operationcomment"]').value;
-    	console.log("comment...",comment);
         $.ajax({
             type: "POST",
             url: "<%=actionURL%>",
