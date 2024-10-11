@@ -26,12 +26,14 @@ import org.osgi.service.component.annotations.Component;
     service = Filter.class
 )
 public class LDAPSaveButtonHiderFilter implements Filter {
-    private static Log logger = LogFactoryUtil.getLog(LDAPSaveButtonHiderFilter.class);
+    private static Log log = LogFactoryUtil.getLog(LDAPSaveButtonHiderFilter.class);
+    private static final String LDAP_ADD_BUTTON_ID = "_com_liferay_configuration_admin_web_portlet_InstanceSettingsPortlet_addButton";
+    private static final String INSTANCE_SETTINGS_PORTLET_PREFIX = "_com_liferay_configuration_admin_web_portlet_InstanceSettingsPortlet_";
 
     @Activate
     public void activate(Map<String, Object> properties)
     {
-        logger.info("activate");
+        log.info("activate");
     }
 
 
@@ -48,7 +50,7 @@ public class LDAPSaveButtonHiderFilter implements Filter {
         String content = bufferCacheServletResponse.getString();
 
         // Add script to hide the save button based on URL conditions
-        if (content.contains("_com_liferay_configuration_admin_web_portlet_InstanceSettingsPortlet_")) {
+        if (content.contains(INSTANCE_SETTINGS_PORTLET_PREFIX)) {
             content = content.replace("</body>",
                 "<script>" +
                 "var currentURL = window.location.href;" +
@@ -60,11 +62,11 @@ public class LDAPSaveButtonHiderFilter implements Filter {
                 "    if (saveLDAPServers) {" +
                 "        saveLDAPServers.style.display = 'none';" +
                 "    }" +
-                "    var cancelButton = document.getElementById('_com_liferay_configuration_admin_web_portlet_InstanceSettingsPortlet_cancel');" +
+                "    var cancelButton = document.getElementById('" + INSTANCE_SETTINGS_PORTLET_PREFIX + "cancel');" +
                 "    if (cancelButton) {" +
                 "       cancelButton.style.display = 'none';" +
                 "    } " +
-                "    var saveLDAP = document.getElementById('_com_liferay_configuration_admin_web_portlet_InstanceSettingsPortlet_saveButton');" +
+                "    var saveLDAP = document.getElementById('" + INSTANCE_SETTINGS_PORTLET_PREFIX + "saveButton');" +
                 "    if (saveLDAP) {" +
                 "       saveLDAP.style.display = 'none';" +
                 "    } " +
@@ -74,11 +76,11 @@ public class LDAPSaveButtonHiderFilter implements Filter {
 
         
         // Change Add button label
-        if (content.contains("_com_liferay_configuration_admin_web_portlet_InstanceSettingsPortlet_addButton")) {
+        if (content.contains(LDAP_ADD_BUTTON_ID)) {
             content = content.replace("</body>",
                 "<script>" +
                 "function changeLdapAddButtonLabel() {" +
-                "  var addButton = document.getElementById('_com_liferay_configuration_admin_web_portlet_InstanceSettingsPortlet_addButton');" +
+                "  var addButton = document.getElementById('" + LDAP_ADD_BUTTON_ID + "');" +
                 "  if (addButton) {" +
                 "    addButton.textContent = 'Test LDAP';" +
                 "  } " +
@@ -90,7 +92,6 @@ public class LDAPSaveButtonHiderFilter implements Filter {
                 "}" +
                 "</script></body>");
         } 
-
         ServletResponseUtil.write((HttpServletResponse) response, content);
     }
 
