@@ -80,14 +80,19 @@
 				<H4><%=props.getProperty("git.build.time") %><H4>
 			</div>
 		</div>
+		<%
+		String versionTag = props.getProperty("version_tag");
+		if (versionTag != null && !versionTag.trim().isEmpty()) {
+		%>
 		<div class="row px-4">
             <div class="col-md-4 pb-2">
                 <label ><liferay-ui:message key="PATCH_VERSION"/></label>
             </div>
             <div class="col-md-4 pb-2">
-                <H4><%=props.getProperty("version_tag") %><H4>
+                <H4><%=versionTag %><H4>
             </div>
         </div>
+		<% } %>
 		<%} %>
 		<br />
 		<hr/>
