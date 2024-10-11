@@ -224,14 +224,14 @@ function convertToLargestUnit(value) {
     var kb = totalBytes / 1024;
 
     if (tb >= 1) {
-        return tb.toFixed(3).replace(/\.?0+$/, '') + ' TB';
+        return tb.toFixed(2).replace(/\.?0+$/, '') + ' TB';
     } else if (gb >= 1) {
-        return gb.toFixed(3).replace(/\.?0+$/, '') + ' GB';
+        return gb.toFixed(2).replace(/\.?0+$/, '') + ' GB';
     } else if (mb >= 1) {
-        return mb.toFixed(3).replace(/\.?0+$/, '') + ' MB';
+        return mb.toFixed(2).replace(/\.?0+$/, '') + ' MB';
     } else {
         // Ensure we don't lose precision for small KB values
-        return (Math.round(kb * 1000) / 1000).toFixed(3).replace(/\.?0+$/, '') + ' KB';
+        return (Math.round(kb * 1000) / 1000).toFixed(2).replace(/\.?0+$/, '') + ' KB';
     }
 }
 function convertToLargestTimeUnit(value) {
