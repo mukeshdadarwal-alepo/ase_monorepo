@@ -7,7 +7,6 @@
     String reversePaymentNumber = ParamUtil.getString(request,"reversePaymentNumber");
     String paymentMethod = ParamUtil.getString(request,"paymentMethod");
     String amount = ParamUtil.getString(request,"amount");
-    String oPaymentsIdentifier = request.getParameter("oPaymentsIdentifier");
     
     actionURL.setParameter("ENTITY",PaymentGatewayConfig.class.getName());
     actionURL.setParameter("CMD", "postAmount");
@@ -17,6 +16,8 @@
 %>
 <script type="text/javascript">
     function reverseAmount(subscriberIndex, paymentIndex, paymentMethod) {
+    	var comment = document.querySelector('textarea[name="operationcomment"]').value;
+    	console.log("comment...",comment);
         $.ajax({
             type: "POST",
             url: "<%=actionURL%>",
@@ -26,7 +27,8 @@
                 "reversePaymentNumber": paymentIndex,
                 "PaymentReceiver": "master",
                 "TransactionType": "Debit",
-                "PaymentMethod": paymentMethod
+                "PaymentMethod": paymentMethod,
+                "Comment":comment
             },
             success: function(jsonResult) {
                 if (jsonResult.statusCode == "0") {
