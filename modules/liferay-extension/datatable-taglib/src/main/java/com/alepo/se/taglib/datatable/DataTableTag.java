@@ -202,7 +202,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 || (prefString != null && !prefString.equals(StringPool.BLANK)))
         {
             out.append(String.format(
-                    "<div class=\"accordion\" id=\"alepo-search-accordion-%s\"><div class=\"card\"><div class=\"alepo-list-search alepo-card-header card-header\" data-toggle=\"collapse\" data-target=\"#collapse-%s\" aria-expanded=\"true\"><a class=\"accordion-toggle generic-text-color\" data-toggle=\"collapse\" data-parent=\"#accordion\" href=\"#collapse-%s\">%s</a></div><div id=\"collapse-%s\" class=\"collapse \" data-parent=\"#alepo-search-accordion-%s\"><div class=\"card-body\">",
+                    "<div class=\"accordion\" id=\"alepo-search-accordion-%s\"><div class=\"card\"><div class=\"alepo-list-search alepo-card-header card-header\" data-toggle=\"collapse\" data-target=\"#collapse-%s\" aria-expanded=\"true\"><a class=\"accordion-toggle generic-text-color\" data-toggle=\"collapse\" data-parent=\"#accordion\" href=\"#collapse-%s\">%s</a></div><div id=\"collapse-%s\" class=\"collapse \" data-parent=\"#alepo-search-accordion-%s\">",
                     AccordionId, AccordionId, AccordionId, getLanguageValue("SEARCH"), AccordionId, AccordionId));
             getSearchTableHTMLForm(out, prefString);
             out.append("</div></div></div></div>");
@@ -259,7 +259,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
     private void getSearchTableHTMLForm(StringBuilder out, String prefString)
     {
         String searchFormId = tableIdentifier + "-search";
-        out.append(String.format("<form id=\"%s\" class=\"searchForm\"> <div class=\"form-group\">  <div class=\"row px-4\">", searchFormId));
+        out.append(String.format("<form id=\"%s\" class=\"searchForm\"> <div class=\"card-body\"> <div class=\"form-group\">  <div class=\"row px-4\">", searchFormId));
         String searchColumnArray[] = StringUtils.split(getSearchColumns(), ",");
         searchColumnArray = mergeSearchConditions(searchColumnArray, prefString);
         String searchColumns = StringUtils.join(searchColumnArray, ",");
@@ -544,8 +544,8 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
             }
             out.append("</div></div></div>");
         }
-        out.append("</div><br/>");
-        out.append("<div class=\"alepo-card-footer px-3 pt-3\">");
+        out.append("</div></div></div>");
+        out.append("<div class=\"alepo-card-footer \">");
         out.append(String.format("<button type='submit' id='search-button' class='search-button' onclick='%s.draw(true);return false;'><i class=\"fa-solid fa-magnifying-glass btn-icon\"></i> " + getLanguageValue("SEARCH_BUTTON") + "</button>", tableIdentifier));
         out.append(
                 String.format("<button type='button' class='reset-button' onclick='doReset(%s,\"%s\");'><i class=\"fa-solid fa-arrows-rotate btn-outline-icon\"></i> " + getLanguageValue("RESET") + "</button>",
