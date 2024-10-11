@@ -112,7 +112,7 @@ $(document).ready(function() {
 			</a>
 		</div>
 		<div id="collapse-oTableCustomerDetails-Acc-searchtab" class="collapse" data-parent="#alepo-search-accordion-oTableCustomerDetails-Acc-searchtab" style="">
-			<div class="card-body">
+			<div class="alepo-card-body">
 				<alepo-core:div class="taglib-search-iterator">
 					<jsp:include page="advanceSearch.jsp"></jsp:include>					
 				</alepo-core:div>
