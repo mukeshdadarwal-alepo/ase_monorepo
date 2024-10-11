@@ -73,7 +73,7 @@ $(document).ready(function() {
         e.preventDefault();
         toggleAccordion();
         callSearch();
-        toggleSearch('#oTableCustomerDetails-search', '#oTableCustomerDetails-list'); // Assuming this function exists
+        toggleSearch('#oTableCustomerDetails-search', '#oTableCustomerDetails-list');
     });
 
     $('.reset-button').on('click', function() {
