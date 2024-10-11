@@ -286,6 +286,12 @@
 	<%}%>
 	}
 </script>
+<style type="text/css">
+     .context-menu {
+         margin: -45px 5px 0px 0px !important;
+         right: 40px !important;
+     }
+</style>
 <alepo-datatable:datatable tableIdentifier="oPayments"
 	datatableColumns="
 		checkBox,
