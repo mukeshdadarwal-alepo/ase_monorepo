@@ -15,20 +15,17 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
 
-
 @Component(
-    immediate = true,
-    property = {
-        "servlet-context-name=",
-        "servlet-filter-name=LDAP Save Button Hider Filter",
-        "url-pattern=/group/control_panel/manage"
-    },
-    service = Filter.class
-)
-public class LDAPSaveButtonHiderFilter implements Filter {
+        immediate = true,
+        property = {"servlet-context-name=", "servlet-filter-name=LDAP Save Button Hider Filter", "url-pattern=/group/control_panel/manage"},
+        service = Filter.class)
+public class LDAPSaveButtonHiderFilter implements Filter
+{
+
     private static Log log = LogFactoryUtil.getLog(LDAPSaveButtonHiderFilter.class);
     private static final String LDAP_ADD_BUTTON_ID = "_com_liferay_configuration_admin_web_portlet_InstanceSettingsPortlet_addButton";
     private static final String INSTANCE_SETTINGS_PORTLET_PREFIX = "_com_liferay_configuration_admin_web_portlet_InstanceSettingsPortlet_";
+
 
     @Activate
     public void activate(Map<String, Object> properties)
@@ -38,19 +35,20 @@ public class LDAPSaveButtonHiderFilter implements Filter {
 
 
     @Override
-    public void init(FilterConfig filterConfig) throws ServletException {
+    public void init(FilterConfig filterConfig) throws ServletException
+    {
     }
 
+
     @Override
-    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException
+    {
         BufferCacheServletResponse bufferCacheServletResponse = new BufferCacheServletResponse((HttpServletResponse) response);
-
         chain.doFilter(request, bufferCacheServletResponse);
-
         String content = bufferCacheServletResponse.getString();
-
         // Add script to hide the save button based on URL conditions
-        if (content.contains(INSTANCE_SETTINGS_PORTLET_PREFIX)) {
+        if (content.contains(INSTANCE_SETTINGS_PORTLET_PREFIX))
+        {
             content = content.replace("</body>",
                 "<script>" +
                 "var currentURL = window.location.href;" +
@@ -76,7 +74,8 @@ public class LDAPSaveButtonHiderFilter implements Filter {
 
         
         // Change Add button label
-        if (content.contains(LDAP_ADD_BUTTON_ID)) {
+        if (content.contains(LDAP_ADD_BUTTON_ID))
+        {
             content = content.replace("</body>",
                 "<script>" +
                 "function changeLdapAddButtonLabel() {" +
@@ -91,11 +90,13 @@ public class LDAPSaveButtonHiderFilter implements Filter {
                 "  changeLdapAddButtonLabel();" +
                 "}" +
                 "</script></body>");
-        } 
+        }
         ServletResponseUtil.write((HttpServletResponse) response, content);
     }
 
+
     @Override
-    public void destroy() {
+    public void destroy()
+    {
     }
 }
