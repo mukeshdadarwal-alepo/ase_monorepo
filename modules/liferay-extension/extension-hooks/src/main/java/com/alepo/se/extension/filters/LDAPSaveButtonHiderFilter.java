@@ -14,7 +14,18 @@ import java.util.Map;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
-
+/**
+ * The LDAPSaveButtonHiderFilter class is a servlet filter designed to hide the save button 
+ * on specific LDAP configuration pages within the Liferay instance settings UI.
+ *
+ * This filter checks for the presence of buttons with IDs that match the LDAP save button pattern and
+ * ensures that they are not visible in the UI. It is dynamically injected during the servlet filter lifecycle 
+ * and applies JavaScript logic to hide the specified elements on the page. 
+ *
+ * @AIGeneratedComment.
+ * @deprecated This class should be removed after upgraded to latest Liferay version
+ */
+@Deprecated
 @Component(
         immediate = true,
         property = {"servlet-context-name=", "servlet-filter-name=LDAP Save Button Hider Filter", "url-pattern=/group/control_panel/manage"},
@@ -26,20 +37,29 @@ public class LDAPSaveButtonHiderFilter implements Filter
     private static final String LDAP_ADD_BUTTON_ID = "_com_liferay_configuration_admin_web_portlet_InstanceSettingsPortlet_addButton";
     private static final String INSTANCE_SETTINGS_PORTLET_PREFIX = "_com_liferay_configuration_admin_web_portlet_InstanceSettingsPortlet_";
 
-
+	/**
+	 * @deprecated This method should be removed after upgraded to latest Liferay version
+	 */
+	@Deprecated
     @Activate
     public void activate(Map<String, Object> properties)
     {
         log.info("activate");
     }
 
-
+	/**
+	 * @deprecated This method should be removed after upgraded to latest Liferay version
+	 */
+	@Deprecated
     @Override
     public void init(FilterConfig filterConfig) throws ServletException
     {
     }
 
-
+	/**
+	 * @deprecated This method should be removed after upgraded to latest Liferay version
+	 */
+	@Deprecated
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException
     {
@@ -94,7 +114,10 @@ public class LDAPSaveButtonHiderFilter implements Filter
         ServletResponseUtil.write((HttpServletResponse) response, content);
     }
 
-
+	/**
+	 * @deprecated This method should be removed after upgraded to latest Liferay version
+	 */
+	@Deprecated
     @Override
     public void destroy()
     {
