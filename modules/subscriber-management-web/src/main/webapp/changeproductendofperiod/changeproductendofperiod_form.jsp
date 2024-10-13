@@ -2,6 +2,8 @@
 <%@page import="com.alepo.se.crm.billing.service.InstalmentChargeLocalServiceUtil"%>
 <%@page import="com.liferay.portal.kernel.util.DateUtil"%>
 <%@page import="com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPLocalServiceUtil" %>
+<%@page import="com.alepo.se.crm.subscriber.activity.processor.utils.ServiceConfigEOPConversionUtil"%>
+
 
 <%
 	int SETUP_FEE_CHARGE_TYPE = 11;
@@ -23,19 +25,7 @@
     // Check for existing Cancel Service EOP configuration
     List<SwitchProductConfigEOP> existingCancelServiceEOPConfig = SwitchProductConfigEOPLocalServiceUtil.getSwitchProductConfigEOPsByUserIndexAndOperationType(subscriber.getSubscriberIndex(), "CANCELSERVICE_EOP");
 	
-    if (!existingEOPConfig.isEmpty()) {%>
-	    <alepo-core:div class="card">
-	    	<alepo-core:div class="col-md-12 pb-2">
-				<alepo-core:div class="row">
-					<label><liferay-ui:message key="EOP_SWITCH_ALREADY_CONFIGURED"/> </label>
-				</alepo-core:div>	
-			</alepo-core:div>
-			<alepo-core:div class="actions alepo-card-footer p-3 mx-2"> 
-                <alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="Liferay.Popup.close(this);"/>
-            </alepo-core:div>
-	    </alepo-core:div>
-    
-	<%} else if (!existingCancelServiceEOPConfig.isEmpty()) {%>
+   if (!existingCancelServiceEOPConfig.isEmpty()) {%>
 	   <alepo-core:div class="card">
 	    	<alepo-core:div class="col-md-12 pb-2">
 				<alepo-core:div class="row">
@@ -189,7 +179,7 @@
 			 	</alepo-core:div>
 				<alepo-core:div class="row">
 					<select id="productIndex" class="required sort"  name="<portlet:namespace/>productIndex"> 
-					<option value=""></option>
+					<option value="">---Select---</option>
 					<%
 					for (int index = 0; (rowMap!=null && index < rowMap.length); index++)
 					{
@@ -205,7 +195,7 @@
 						        continue;
 						    }
 					%>			
-						<option value="<%=objMap.get("planIndex")%>"  <%= (objUserDetails.getNewPlanIndex()!=0 && (objUserDetails.getNewPlanIndex()== Integer.parseInt(objMap.get("planIndex")))) ?"selected":""  %> ><%=objMap.get("planName")%></option>
+						<option value="<%=objMap.get("planIndex")%>"  ><%=objMap.get("planName")%></option>
 					<%
 					}else if(affIndex == null){	
 							//logger.info("in else block");
@@ -213,7 +203,7 @@
 						        continue;
 						    }
 					%>
-						<option value="<%=objMap.get("planIndex")%>"  <%= (objUserDetails.getNewPlanIndex()!=0 && (objUserDetails.getNewPlanIndex()== Integer.parseInt(objMap.get("planIndex")))) ?"selected":""  %> ><%=objMap.get("planName")%></option>
+						<option value="<%=objMap.get("planIndex")%>"  ><%=objMap.get("planName")%></option>
 					<%}}%>
 				</select>
 			</alepo-core:div>

@@ -12,22 +12,24 @@
 	Map<String, String> currencyOptionList = ConfUtil.getInstance().getKeyValues("[Supported_Currencies]",
 			"admin.conf");
 
-int serviceIndex = ParamUtil.getInteger(request, "serviceIndex");
-int serviceOptionsIndex = ParamUtil.getInteger(request, "serviceOptionIndex");
+subscriberIndex = ParamUtil.getLong(request, "subscriberIndex", 0L);
+subscriberId = ParamUtil.getString(request, "subscriberId", "");
+int serviceNumber = ParamUtil.getInteger(request, "serviceIndex");
+int serviceOptionNumber = ParamUtil.getInteger(request, "serviceOptionIndex");
 SubscriberConfigEOPUtil eopUtil = SubscriberConfigEOPUtil.getInstance();
 boolean hasScheduledEopCancellation = false;
 int oldServiceOptionIndex = 0;
 String oldServiceOptionName = "";
 try {
     if (subscriberIndex > 0) {
-        hasScheduledEopCancellation = eopUtil.hasScheduledEopCancellationForExistingService(subscriberIndex, serviceIndex, serviceOptionsIndex);
+        hasScheduledEopCancellation = eopUtil.hasScheduledEopCancellationForExistingService(subscriberIndex, serviceNumber, serviceOptionNumber);
         if (hasScheduledEopCancellation) {
-            oldServiceOptionIndex = eopUtil.getScheduledEopServiceOptionIndex(subscriberIndex, serviceIndex, serviceOptionsIndex);
+            oldServiceOptionIndex = eopUtil.getScheduledEopServiceOptionIndex(subscriberIndex, serviceNumber, serviceOptionNumber);
         }
     } else if (!subscriberId.isEmpty()) {
-        hasScheduledEopCancellation = eopUtil.hasScheduledEopCancellationForExistingService(subscriberId, serviceIndex, serviceOptionsIndex);
+        hasScheduledEopCancellation = eopUtil.hasScheduledEopCancellationForExistingService(subscriberId, serviceNumber, serviceOptionNumber);
         if (hasScheduledEopCancellation) {
-            oldServiceOptionIndex = eopUtil.getScheduledEopServiceOptionIndex(subscriberId, serviceIndex, serviceOptionsIndex);
+            oldServiceOptionIndex = eopUtil.getScheduledEopServiceOptionIndex(subscriberId, serviceNumber, serviceOptionNumber);
         }
     }
     if (oldServiceOptionIndex>0) {
