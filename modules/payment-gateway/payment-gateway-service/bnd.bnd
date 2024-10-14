@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Payment Gateway Service
 Bundle-SymbolicName: com.alepo.se.crm.pg.service
-Bundle-Version: 12.3.0
+Bundle-Version: 12.3.1
 Liferay-Require-SchemaVersion: 1.0.0
 Liferay-Service: true
 -dsannotations-options: inherit
