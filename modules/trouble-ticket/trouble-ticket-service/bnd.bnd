@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Trouble Ticket Service
 Bundle-SymbolicName: com.alepo.se.crm.tt.service
-Bundle-Version: 12.3.1
+Bundle-Version: 12.3.2
 Liferay-Require-SchemaVersion: 1.0.0
 Liferay-Service: true
 -dsannotations-options: inherit
