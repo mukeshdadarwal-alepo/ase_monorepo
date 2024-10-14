@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Liferay Extension API
 Bundle-SymbolicName: com.alepo.se.extension.api
-Bundle-Version: 12.3.1
+Bundle-Version: 12.3.2
 Revision: HEAD
 Branch: main
 Export-Package: \
