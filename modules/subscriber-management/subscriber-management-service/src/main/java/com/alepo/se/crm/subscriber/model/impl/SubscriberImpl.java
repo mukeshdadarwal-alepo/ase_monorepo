@@ -31,6 +31,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.stateful.definer.SubscriberExtendedStateDefiner;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.DateParserHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.stateful.StateFul;
 import com.alepo.stateful.context.StateFullContext;
@@ -44,6 +45,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.DecimalFormat;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.ZoneId;
@@ -1609,7 +1611,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getLockoutTime() != null)
         {
-            return AjaxHelper.formatDate(getLockoutTime());
+            return DateParserHelper.getInstance().getFormattedDateTime(getLockoutTime());
         }
         return "";
     }
@@ -1628,7 +1630,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getFirstLogon() != null)
         {
-            return AjaxHelper.formatDate(getFirstLogon());
+            return DateParserHelper.getInstance().getFormattedDateTime(getFirstLogon());
         }
         return "";
     }
@@ -1661,17 +1663,17 @@ public class SubscriberImpl extends SubscriberBaseImpl
             }
             if (usersTime >= usersDetailTime)
             {
-                displayDate = AjaxHelper.formatDate(getLastModify());
+                displayDate = DateParserHelper.getInstance().getFormattedDateTime(getLastModify());
             }
             else if (usersDetailTime >= usersTime)
             {
-                displayDate = AjaxHelper.formatDate(getLastModify());
+                displayDate = DateParserHelper.getInstance().getFormattedDateTime(getLastModify());
             }
         }
         catch (Exception ex)
         {
             log_.error("This seems to be deleteSubscriber operation , returning currentdate " + ex.getMessage());
-            displayDate = AjaxHelper.formatDate(new Date());
+            displayDate = DateParserHelper.getInstance().getFormattedDateTime(new Date());
         }
         return displayDate;
     }
@@ -1712,7 +1714,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getExpiryDate() != null)
         {
-            return AjaxHelper.formatDate(super.getExpiryDate());
+            return DateParserHelper.getInstance().getFormattedDateTime(super.getExpiryDate());
         }
         return "";
     }
@@ -1731,7 +1733,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getGracePeriodExpiration() != null)
         {
-            return AjaxHelper.formatDate(getGracePeriodExpiration());
+            return DateParserHelper.getInstance().getFormattedDateTime(getGracePeriodExpiration());
         }
         return "";
     }
@@ -1750,7 +1752,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getAccountStatusDate() != null)
         {
-            return AjaxHelper.formatDate(getAccountStatusDate());
+            return DateParserHelper.getInstance().getFormattedDateTime(getAccountStatusDate());
         }
         return "";
     }
@@ -1769,7 +1771,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getSuspendDate() != null)
         {
-            return AjaxHelper.formatDate(getSuspendDate());
+            return DateParserHelper.getInstance().getFormattedDateTime(getSuspendDate());
         }
         return "";
     }
@@ -1861,7 +1863,11 @@ public class SubscriberImpl extends SubscriberBaseImpl
      */
     public String getStartDateString()
     {
-        return AjaxHelper.formatDate(getStartDate()).split(" ")[0];
+        if (getStartDate() != null) {
+            DateParserHelper dateParserHelper = DateParserHelper.getInstance();
+            return dateParserHelper.getFormattedDateOnly(getStartDate());
+        }
+        return "";
     }
 
 
@@ -2088,7 +2094,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
         {
             try
             {
-                setPurchaseContractDate(AjaxHelper.convertStringToDate(AjaxHelper.formatDate(new Date())));
+                setPurchaseContractDate(AjaxHelper.convertStringToDate(DateParserHelper.getInstance().getFormattedDateTime(new Date())));
             }
             catch (AlepoCustomException e)
             {

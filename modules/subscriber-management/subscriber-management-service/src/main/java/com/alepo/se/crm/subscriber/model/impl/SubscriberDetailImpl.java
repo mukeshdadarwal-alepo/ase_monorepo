@@ -8,6 +8,7 @@ import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.DateParserHelper;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.language.LanguageUtil;
@@ -47,7 +48,6 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
     private String _parentUserID;
     private String _affiliateName = "";
     private static Log log = LogFactoryUtil.getLog(SubscriberDetailImpl.class);
-
 
     /**
      * Retrieves the affiliate name of the current subscriber. This method gets the name
@@ -240,7 +240,8 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
      */
     public String getCreateDateString()
     {
-        return AjaxHelper.formatDate(getCreateDate());
+        DateParserHelper dateParserHelper = DateParserHelper.getInstance();
+        return dateParserHelper.getFormattedDateTime(getCreateDate());
     }
 
 
@@ -376,7 +377,8 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
     {
         if (super.getDateOfBirth() != null)
         {
-            return AjaxHelper.formatDate(super.getDateOfBirth()).split(" ")[0];
+            DateParserHelper dateParserHelper = DateParserHelper.getInstance();
+            return dateParserHelper.getFormattedDateOnly(super.getDateOfBirth()).split(" ")[0];
         }
         return "";
     }
