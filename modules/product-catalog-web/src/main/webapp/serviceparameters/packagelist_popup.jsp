@@ -11,19 +11,21 @@
     logger.debug("loginuserid : "+sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
     
 %>
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/service_parameter.js"></script>
 <script type="text/javascript">
 	var oPcPackageTable;
 	function setPackage(offerName)
 	{
-		offerName=decodeURIComponent(offerName)
+		offerName=decodeURIComponent(offerName);
 		if(offerName != null)
 		{
-			jQuery('#alepo-serviceparameters-fm #packageName').val(offerName);
+	        var parentWindow = Liferay.Util.getOpener();
+            parentWindow.$('#packageName').val(offerName);
 			showchannelList();
 		}
-		$('#packageList .cancel-button').click();
+	    closePopup('listsPopup');
 	}
-	
+
 	function doSearch() {
 		$('.error').hide();
 		var ele = '#packageMessage';
@@ -94,9 +96,6 @@
 		listAllPackages();
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*', showTooltip: true });
 		var pcPackageTableAlign = document.getElementsByClassName("ui-dialog")[1];
-		pcPackageTableAlign.style.left = "50%";
-		pcPackageTableAlign.style.transform = "translateX(-50%)";
-		pcPackageTableAlign.style.top = "0px";
 	});
 	
 	function listAllPackages() {
@@ -135,7 +134,7 @@
 					});
 	
 					oPcPackageTable = $('#pcPackageTable').dataTable({
-						"sPaginationType": "full_numbers",
+						"sPaginationType": "numbers",
 						"bAutoWidth": false,
 						"aaSorting": [[0, "asc"]],
 						"aoColumns": [
@@ -144,15 +143,17 @@
 							{ "bVisible": true },
 							{ "bVisible": true }
 						],
-						"bSort": false,
-						"bDestroy": true
+						"bSort": true,
+						"bDestroy": true,
+						'drawCallback': function(settings) {
+                                        var api = this.api();
+                                        loadInnerDatatableCss();
+                                    }
 					});
 	
 					oPcPackageTable.fnAddData(rowsData);
 					oPcPackageTable.fnDraw();
 					$("#pcPackageTable_filter").css("display", "none");
-					$("#pcPackageTable_paginate").css("padding-bottom", "50px");
-					$("#pcPackageTable").css("width","500px");
 				} else {
 					$('.error').show();
 				}
@@ -171,7 +172,7 @@
 <input type="hidden" id ="index" name="indexData">
 		<jsp:include page="/serviceparameters/packagelist_search.jsp" />		
 <div class="table-responsive alptablewrapper">
-    <table class="table table-striped table-bordered table-hover" id="pcPackageTable alepo-table">
+    <table class="display" id="pcPackageTable">
         <thead>
             <tr>
                 <th><liferay-ui:message key="PACKAGE_NAME" /></th>
@@ -187,6 +188,6 @@
 </div>
 
 <br>
-<alepo-core:div class="actions alepo-card-footer p-3 mx-2 d-flex flex-row-reverse row border-top pt-2" id="packageList">
+<alepo-core:div class="actions alepo-card-footer mx-2 d-flex flex-row-reverse row border-top" id="packageList">
 		<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Liferay.Popup.close(this);"/>
 </alepo-core:div>	

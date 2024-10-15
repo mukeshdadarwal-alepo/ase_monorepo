@@ -208,7 +208,7 @@
 				</div>
 			</div>
 			</div>
-			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+			<alepo-core:div class="actions alepo-card-footer mx-2">
 			<% 	if(requestFromPlanContractAsssoication != null && StringUtils.isNotBlank(requestFromPlanContractAsssoication))
 				{	%>
 					<input type="hidden" name="<portlet:namespace/>pIndex" value="<%=planIndex%>"/>

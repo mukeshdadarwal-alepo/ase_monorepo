@@ -290,7 +290,9 @@ function hidePackageList(){
 	hidechannelList();
 }
 function showchannelList(){
-	$('#packageListTR').removeClass('d-none').addClass('d-block');
+    var parentWindow = Liferay.Util.getOpener();
+    parentWindow.$('#packageListTR').removeClass('d-none').addClass('d-block');
+
 }
 function hidechannelList(){
 	$('#packageListTR').removeClass('d-block').addClass('d-none')
@@ -404,6 +406,7 @@ function setValuesInUpdate(serviceParametersEntity){
 			}	
 		}
 		else if(jsonObject.ExternalProcessor && jsonObject.ExternalProcessor=='PackageList'){
+		    console.log("callled in the else ifservice");
 			$('#packageName').val(jsonObject.packageName);
 			showPackageList();
 		}

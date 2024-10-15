@@ -11,18 +11,28 @@
 %>
 <script type="text/javascript">
 		
-	function selectDefaultValue(value)
-	{
-	   var elemId = '<%=eleID%>';
-       parent.jQuery('#'+elemId).val(value);
-		try{
-			parent.window[0].setDefaultValue(value,'<%=eleID%>');
-		}catch(e){}
-		try{
-			parent.setDefaultValue(value,'<%=eleID%>');
-		}catch(e){}
-		closePopup('listsPopup');
-	}
+	function selectDefaultValue(value) {
+        var elemId = '<%=eleID%>';
+        var parentWindow = Liferay.Util.getOpener();
+
+        if (parentWindow) {
+            try {
+                parentWindow.$('#' + elemId).val(value);
+
+                if (typeof parentWindow.setDefaultValue === 'function') {
+                    parentWindow.setDefaultValue(value, '<%=eleID%>');
+                } else if (parentWindow.window && typeof parentWindow.window[0].setDefaultValue === 'function') {
+                    parentWindow.window[0].setDefaultValue(value, '<%=eleID%>');
+                }
+            } catch (e) {
+                console.error("Error setting default value:", e);
+            }
+        } else {
+            console.error("Parent window not accessible");
+        }
+
+        closePopup('listsPopup');
+    }
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableExternalServiceList"	

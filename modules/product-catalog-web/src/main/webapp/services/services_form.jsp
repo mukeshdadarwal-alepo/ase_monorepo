@@ -306,7 +306,7 @@
 				    <%} %>
 					   </div>
 					   </fieldset>
-				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+				<alepo-core:div class="actions alepo-card-footer mx-2">
 					<alepo-core:submit class="save-button" languageKey="SAVE" onclick="return convertCommand();" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="save"/>
 					<button type="reset" class="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET"/>
 					</button>

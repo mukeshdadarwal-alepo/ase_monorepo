@@ -8,8 +8,8 @@
 	if(packageName == null)
 		packageName = "";
 
-	try{
-	    DelegateContext ctx=new DelegateContext();
+    try {
+        DelegateContext ctx = new DelegateContext();
 	    ctx.setOperationCode("getPCChannelList");
 	    ctx.setValue("offerName", packageName);
         ListChannelFacade facade=new ListChannelFacade(ctx.getOperationCode());
@@ -25,6 +25,7 @@
 	var opcchannels;
 	jQuery(document).ready(function() {
 		loadDataTable();
+        $("#pcChannelTable_filter").css("display", "none");
 	});
 
     function doSearch(table, formId) {
@@ -63,45 +64,78 @@
 			loadDataTable();
 	}
 
-	function loadDataTable()
-	{
-			opcchannels=jQuery('#pcChannelTable').dataTable({
-				"sPaginationType": "full_numbers",
+    function loadDataTable() {
+        opcchannels = jQuery('#pcChannelTable').dataTable({
+            "sPaginationType": "numbers",
 				"bAutoWidth": false,
-				"aoColumns": [{ "bSortable": false },{ "bSortable": false }],
-				"bDestroy" :true
-			});
-			$("#pcChannelTable_filter").css("display","none");	
-			$("#pcChannelTable_paginate").css("padding-bottom","50px");
-			$("#pcChannelTable").css("width","500px");
+            "aaSorting": [[0, "asc"]],
+            "aoColumns": [{ "bVisible": true },{ "bVisible": true },{ "bVisible": true },{ "bVisible": true }],
+            "bSort": true,
+            "bDestroy": true,
+            'drawCallback': function(settings) {
+                var api = this.api();
+                loadInnerDatatableCss();
+            }
+        });
 	}
 </script>
-<input type="hidden" id ="index" name="indexData">
-<fieldset style="overflow:auto;height:500px">            
- <form id="searchpcChannels">
-    <table class="taglib-search-iterator">
-        <tr>
-            <td>
-                <label><liferay-ui:message key="ITEM_NAME" /></label><br/>
+<style>
+select#CONTENTLABELCHECK
+{
+border-top-right-radius:0px;
+border-top-bottom-radius:0px;
+}
+</style>
+
+<form id="searchpcChannels" class="searchForm">
+    <div class="accordion" id="alepo-search-accordion-PCPackage-Acc-searchtab">
+        <div class="card">
+            <div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color collapsed" data-toggle="collapse"
+                data-target="#collapse-PCPackage-Acc-searchtab" aria-expanded="false">
+                <a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse-PCPackage-Acc-searchtab"
+                    aria-expanded="false">
+                    <liferay-ui:message key="SEARCH" />
+                </a>
+            </div>
+            <div id="collapse-PCPackage-Acc-searchtab" class="collapse" data-parent="#alepo-search-accordion-PCPackage-Acc-searchtab"
+                style="">
+                <div class="card-body">
+                    <alepo-core:div class="taglib-search-iterator">
+                        <alepo-core:div class="row px-4">
+                            <alepo-core:div class="col-md-4 pb-2">
+                                <label>
+                                    <liferay-ui:message key="ITEM_NAME" />
+                                </label>
+                                <br />
+                                <div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
+                                    <div class="input-group-prepend">
                 <select id="CONTENTLABELCHECK">
                     <option value="eq">Is</option>
                     <option value="like">Contains</option>
                 </select>
-                <input class="search" type="text" maxlength="50" name="ITEM_NAME"  id="ITEM_NAME"  size="18" searchCondition="CONTENTLABELCHECK"/>
-            </td>
-        </tr>
-    </table>
-    <br>
-    <hr>
-    <br>
-	<button id="search-button" class="search-button" type="submit" onclick="doSearch(opcchannels,'searchpcChannels');">
-		<i class="fa-solid fa-magnifying-glass btn-icon"></i><liferay-ui:message key="SEARCH" />
+                                    </div>
+                                    <input class="search" type="text" size="20" name="ITEM_NAME" id="ITEM_NAME" searchCondition="CONTENTLABELCHECK">
+                                </div>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                    </alepo-core:div>
+                    <alepo-core:div class="alepo-card-footer">
+                        <br />
+                        <button class="search-button" type="submit">
+                            <i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH"/>
 	</button>
-	<button class="reset-button" type="button" onClick="resetClicked();">
-		<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+                        <button class="reset-button" type="button" onclick="resetClicked();">
+                            <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key='RESET'/>
 	</button>
+                    </alepo-core:div>
+                </div>
+            </div>
+        </div>
+    </div>
 </form>
-<table class="display" id="pcChannelTable" >
+
+<div class="table-responsive alptablewrapper">
+    <table class="display" id="pcChannelTable">
 	<thead>
 		<tr class="portlet-section-header results-header">		
 				<th><liferay-ui:message key="" /><br></th>
@@ -121,6 +155,4 @@
 		</c:forEach>
 	</tbody>
 </table>
-
-<br>								
-</fieldset>
+</div>

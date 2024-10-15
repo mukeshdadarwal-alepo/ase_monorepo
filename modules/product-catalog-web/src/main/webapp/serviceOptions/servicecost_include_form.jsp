@@ -500,7 +500,7 @@ function renewalPointOnExpiresAfterCycles(){
       </alepo-core:div>
    </alepo-core:div>
 </alepo-core:div>
-<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+<alepo-core:div class="actions alepo-card-footer mx-2">
    <%if (mode.equals("clone")){%>
       <button id="general-update" class="save-button" type="submit" onclick="return OptionvalidateFields();">
           <i class="fa-solid fa-clone btn-icon"></i> <alepo-core:message key="CLONE" />
@@ -511,7 +511,7 @@ function renewalPointOnExpiresAfterCycles(){
    <%}else{ %>
       <alepo-core:submit class="update-button" languageKey="UPDATE" onclick="return OptionvalidateFields();" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="updateServiceOptions"><alepo-core:message key="UPDATE" />
       </alepo-core:submit>
-      <button id="clone-button" class="save-button" type="button" onclick="return cloneServiceOptions('<liferay-ui:message key="SERVICE_OPTION_CLONE" />','<%=cloneServiceOption%>');">
+      <button id="clone-button" class="save-button" type="button" onclick="return modalPopup('<liferay-ui:message key="SERVICE_OPTION_CLONE" />','<%=cloneServiceOption%>',400,270);">
           <i class="fa-solid fa-clone  btn-icon"></i> <alepo-core:message key="CLONE" />
       </button>	
       <button id="cancel-button" type="button" class="cancel" dependson="cancel" onClick="location.href='<%=backURL.toString()%>'">

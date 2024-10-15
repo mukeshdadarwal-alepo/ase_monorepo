@@ -447,7 +447,7 @@
 		</alepo-core:div>
 		<input type="hidden" id='planIndex' name="planIndex" value="<%=autoregAccounts.getPlanIndex()%>"/>
 		</alepo-core:div>
-		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+		<alepo-core:div class="actions alepo-card-footer mx-2">
 	<%	if (mode.equals("form")) { %>
 		<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return check();" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 			<button type="button" id="reset-button" onclick="resetProductAddForm();">

@@ -12,6 +12,9 @@
 
 
 <%@ include file="../init.jsp" %>
+<%@page import="com.alepo.se.crm.subscriber.model.ServicesTransactions"%>
+<%@page import="com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil"%>
+
 <head>
 	<meta http-equiv="X-UA-Compatible" content="IE=8">
 </head>
@@ -23,7 +26,6 @@
 	if(packageName == null)
 		packageName = "";
 	PortletURL fetchChannel = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	fetchChannel.setParameter("mvcPath", "/ase/servicesparameters_action");
 	fetchChannel.setParameter("CMD", "getPCChannelList");
 
 	Long userIndex = 0L;
