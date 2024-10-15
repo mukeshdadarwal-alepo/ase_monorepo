@@ -5,6 +5,9 @@ import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
+import com.alepo.se.crm.subscriber.enums.ServiceState;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -13,7 +16,10 @@ import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 
 /**
@@ -81,12 +87,31 @@ public class ActivateServiceProcessor extends RequestProcessorAbstract
                         .parseInt(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "maxModifyServiceAllowed"));
                 if (serviceTransactionIndexArray.length > maxActivateServiceAllowed)
                 {
-                    // Set error in response maxActivateServiceAllowed is exceeded
                     logger_.info("Maximum limit of service activation allowed exceeded.");
                     response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_MAX_MODIFY_SERVICE_ALLOWED,
                             String.valueOf(maxActivateServiceAllowed));
                     return response;
                 }
+                List<Long> servicesToActivate = new ArrayList<>();
+                List<Long> skippedServices = new ArrayList<>();
+                for (long serviceTransactionIndex : serviceTransactionIndexArray)
+                {
+                    ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+                    if (serviceTransaction.getState() == ServiceState.ACTIVE.getIntValue())
+                    {
+                        skippedServices.add(serviceTransactionIndex);
+                    }
+                    else
+                    {
+                        servicesToActivate.add(serviceTransactionIndex);
+                    }
+                }
+                if (servicesToActivate.isEmpty())
+                {
+                    response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_ALREADY_ACTIVE_SERVICE);
+                    return response;
+                }
+                ctx.setValue("serviceTransactionIndex", servicesToActivate.stream().map(String::valueOf).collect(Collectors.joining(",")));
             }
             // Activate the services
             serviceFacade.activateService(ctx);

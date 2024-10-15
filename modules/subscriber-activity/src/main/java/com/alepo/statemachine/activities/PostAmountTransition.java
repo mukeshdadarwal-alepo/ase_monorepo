@@ -4,6 +4,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.billing.constants.BillingErrorKeys;
 import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.model.Payments;
 import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
@@ -142,7 +143,28 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
             payment.setAmount(amountToPost);
             payment.setPaymentCurrency(paymentCurrency);
             payment.setPaymentCurrencyRate(exchangeRate);
-            if (transactionType.equalsIgnoreCase("Credit"))
+            if (ctx.containsKey("reversePaymentNumber"))
+            {
+                long paymentNumber = GetterUtil.getLong(ctx.getStringValue("reversePaymentNumber"), 0);
+                isAgingFeatureEnabled = GetterUtil
+                        .getBoolean(ConfUtil.getInstance().getKeyValue("Constants", "isAgingFeatureEnabled", StringPool.BLANK), false);
+                logger.info("Reversing payment against payment no " + paymentNumber);
+                Payments reversalPayment = PaymentsLocalServiceUtil.getPayments(paymentNumber);
+                if (reversalPayment.getReversalPaymentNumber() != 0 || reversalPayment.getAmount() < 0)
+                {
+                    throw new AlepoCustomException(ctx.getOperationCode(), BillingErrorKeys.KEY_INVALID_PAYMENTNO, String.valueOf(paymentNumber));
+                }
+                payment.setAmount(reversalPayment.getAmount());
+                payment.setReversalPaymentNumber(paymentNumber);
+                allocateedInvoiceAmountMap = PostAmountHelper.getInstance().getReversalAmountList(reversalPayment, subscriber);
+                amount = reversalPayment.getAmount();
+                if (!isPrepaidUser)
+                {
+                    amount = -amount;
+                    ctx.setValue("amount", amount);
+                }
+            }
+            else if (transactionType.equalsIgnoreCase("Credit"))
             {
                 logger.info("Cyclic user found. Get all unpaied invoices.");
                 isAgingFeatureEnabled = GetterUtil

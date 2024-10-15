@@ -125,10 +125,13 @@ public class CheckAndValidateValuesProcessor extends RequestProcessorAbstract
                 }
             }
         }
-        if (!ctx.getStringValue("Password").equals(ctx.getStringValue("ConfirmPassword")))
+        if(!StringUtils.isEmpty(ctx.getStringValue("ConfirmPassword")))
         {
-            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PASSWORD_AND_CONFIRM_PASSWORD_DOESNOT_MATCH);
-            return response;
+            if (!ctx.getStringValue("Password").equals(ctx.getStringValue("ConfirmPassword")))
+            {
+                response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PASSWORD_AND_CONFIRM_PASSWORD_DOESNOT_MATCH);
+                return response;
+            }
         }
         validateCategoryAndSubCategory(response, ctx);
         return response;
