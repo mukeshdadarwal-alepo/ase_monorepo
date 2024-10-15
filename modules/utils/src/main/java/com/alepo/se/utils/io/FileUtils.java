@@ -6,6 +6,8 @@ import com.liferay.portal.kernel.upload.UploadPortletRequest;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.util.FileImpl;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.DataInputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -90,7 +92,7 @@ public final class FileUtils
     {
         try
         {
-            for (Iterator iterator = writeContent.iterator(); iterator.hasNext();)
+            for (Iterator<String> iterator = writeContent.iterator(); iterator.hasNext();)
             {
                 String content = (String) iterator.next();
                 FileImpl.getInstance().write(file, content, false, append);
@@ -132,12 +134,8 @@ public final class FileUtils
         }
         FileImpl.getInstance().copyFile(source, destination);
     }
-    // TODO:
-    // TODO: resolve compilation error
-    // TODO: resolve compilation error
 
 
-    // TODO: resolve compilation error
     /**
      * Writes the contents of an InputStream to a file located at the specified path. This
      * method is typically used to save uploaded files to the server's local file system.
@@ -152,32 +150,30 @@ public final class FileUtils
     // save uploaded file to new location
     public static File writeToFile(InputStream uploadedInputStream, String uploadedFileLocation)
     {
-        File file = null;
-        try
+        File file = new File(uploadedFileLocation);
+        File directory = file.getParentFile();
+        if (!directory.exists() && !directory.mkdirs())
         {
-            file = new File(uploadedFileLocation);
-            File directory = new File(file.getParent());
-            if (!directory.exists())
+            logger.error("Failed to create directory: " + directory.getAbsolutePath());
+            return null;
+        }
+        try (InputStream input = new BufferedInputStream(uploadedInputStream);
+                OutputStream output = new BufferedOutputStream(new FileOutputStream(file)))
+        {
+            byte[] buffer = new byte[8192]; // Increased buffer size for better
+                                            // performance
+            int bytesRead;
+            while ((bytesRead = input.read(buffer)) != -1)
             {
-                directory.mkdirs();
+                output.write(buffer, 0, bytesRead);
             }
-            OutputStream out = new FileOutputStream(file);
-            int read = 0;
-            byte[] bytes = new byte[1024];
-            out = new FileOutputStream(new File(uploadedFileLocation));
-            while ((read = uploadedInputStream.read(bytes)) != -1)
-            {
-                out.write(bytes, 0, read);
-            }
-            out.flush();
-            out.close();
+            return file;
         }
         catch (IOException e)
         {
-            logger.error("Error while writing Expoert file: " + e.getMessage());
-            logger.error(e.getMessage());
+            logger.error("Error while writing Export file: " + e.getMessage(), e);
+            return null;
         }
-        return file;
     }
 
 
@@ -195,19 +191,15 @@ public final class FileUtils
     // Deletes the given folder and its all files
     public static boolean deleteDirectory(File folder)
     {
-        try
-        {
             File[] allFiles = folder.listFiles();
             for (File f : allFiles)
             {
-                f.delete();
+                if (!f.delete())
+                {
+                    logger.warn("File not deleted :" + f.getAbsolutePath());
+                }
             }
             return folder.delete();
-        }
-        catch (Exception e)
-        {
-            logger.error("Error " + e);
-        }
-        return false;
+       
     }
 }
