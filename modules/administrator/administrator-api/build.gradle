@@ -2,11 +2,13 @@ plugins {
     id 'pmd'
 	id 'checkstyle'
     id "org.sonarqube" version "3.4.0.2513"
+	id 'jacoco'
 }
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
         property "sonar.exclusions", ["src/main/java/com/alepo/se/*/exception/**", "src/main/java/com/alepo/se/*/model/**", "src/main/java/com/alepo/se/*/service/**"]
+		property "sonar.coverage.jacoco.xmlReportPaths", "${buildDir}/reports/jacoco/test/jacocoTestReport.xml"
     }
 }
 pmd {
@@ -81,6 +83,8 @@ dependencies {
 	compileInclude group: 'org.bouncycastle', name: 'bcprov-jdk15on', version: '1.68'
 	compileOnly 'javax.xml:jaxrpc-api:1.1'
 	//
+	
+	//
 	ajc group: "org.aspectj", name: "aspectjtools", version: "1.9.5"
 	compile group: "org.aspectj", name: "aspectjrt", version: "1.9.5"
 	compile group: "org.aspectj", name: "aspectjweaver", version: "1.9.5"
@@ -111,3 +115,11 @@ task copyAdminLanguageAndErrorCodeFile(type: Copy) {
 
 deploy.dependsOn(clean)
 build.dependsOn(copyAdminPipelineFile).dependsOn(copyAdminLanguageAndErrorCodeFile)
+
+jacocoTestReport {
+    reports {
+        xml.enabled true
+        html.enabled true
+        csv.enabled false
+    }
+}
