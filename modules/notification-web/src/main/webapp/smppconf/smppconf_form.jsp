@@ -194,7 +194,7 @@ select {
 			</div>
 		</div>
 	</div>
-	<div class="actions alepo-card-footer p-3 mx-2">
+	<div class="actions alepo-card-footer mx-2">
 			<button class="update-button" type="submit"><i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/>
 			</button>	
 			<input type="hidden" name="<portlet:namespace/>recId" value="1" />

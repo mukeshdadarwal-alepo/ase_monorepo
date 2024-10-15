@@ -367,7 +367,7 @@
 		</div>
 		</fieldset>
 	</div>
-	<div class="actions alepo-card-footer p-3 mx-2">
+	<div class="actions alepo-card-footer mx-2">
 			<button id="save-button" type="submit"  onclick="CopyHTML();"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
 			</button>
 			<button class="reset-button" type="reset" onclick="resetEventForm()"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
