@@ -223,40 +223,9 @@
 </script>
 
 <%if(RoleBasedAccessUtility.getInstance().hasRole("POS Admin",user.getUserId())){%>
-	<div class="container card p-4 mb-3">
-	<div class="row">
-		<alepo-core:div dependson="nasConfigured" class="col pr-1 pl-0">
-			<div class="row min-height-row">
-				<div class="col-md-10 col-sm-12">
-					<label class="text-font-a2a2a2"><liferay-ui:message key="Configured_Location"/></label>
-				</div>
-				<div class="col-md-2 col-sm-12" id="nasConfigured-refresh">
-					<a href="javascript:;;" onclick="getNasConfigured();">
-          				<span class="glyphicon glyphicon-repeat alepo-theme-color"></span>
-        			</a>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-md-12 col-sm-12">
-					<div class="row">
-						<div class="col-md-12 col-sm-12">
-							<div id="nasConfigured"><img src="/o/wintersky-theme/images/ajax/loading.gif"> </div>
-						</div>
-					</div>
-					
-					<div class="row">
-						<div class="col-md-12 col-sm-12">
-							<div id="nasConfigured-show" class="view-show-text" style="visibility: hidden"></div>
-						</div>
-					</div>
-				</div>	
-			</div>
-		</alepo-core:div>
-	</div>
-</div>
-
+<!-- //TODO : Add Cards relevant to Affiliate -->
 <%}else{%>
-<div class="container-fluid mb-2">
+<div class="container-fluid">
     <div class="row">
 
         <!-- Card for Customers Currently Active -->

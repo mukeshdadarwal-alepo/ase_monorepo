@@ -88,7 +88,7 @@ if (isExternalLicenseServer) {
 			<%=LicenseValidator.getInstance().getLicenseState() %>
 		</div>
 	</div>
-	<div id="actions alepo-card-footer pt-3 mr-0 pr-0 d-flex flex-row-reverse row border-top pt-2">
+	<div id="actions alepo-card-footer mr-0 pr-0 d-flex flex-row-reverse row border-top">
 		<button class="cancel-button float-right" type="button" onclick="closePopup();"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE"/>
 		</button>
 	</div>

@@ -14,11 +14,13 @@ plugins {
     id 'pmd'
 	id 'checkstyle'
     id "org.sonarqube" version "3.4.0.2513"
+	id 'jacoco'
 }
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
         //property "sonar.exclusions", "**/*UserObjectThreadLocal.java"
+		property "sonar.coverage.jacoco.xmlReportPaths", "${buildDir}/reports/jacoco/test/jacocoTestReport.xml"
     }
 }
 pmd {
@@ -67,4 +69,12 @@ dependencies {
 	compileOnly group: "org.osgi", name: "org.osgi.service.component.annotations"
 	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
 	portalCommonCSS group: "com.liferay", name: "com.liferay.frontend.css.common"
+}
+
+jacocoTestReport {
+    reports {
+        xml.enabled true
+        html.enabled true
+        csv.enabled false
+    }
 }
