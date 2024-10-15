@@ -115,67 +115,71 @@
 		// Replacing specific values within the data object
 		data['replaceValues'] = '<%=queryUserFilter%>';
 	}
-	
-	function setInventory(inventoryRespositoryIndex)
-	{
-		var obj;
-		var columns = '<%=columns%>'.split('%2C');
-		var inventoryParamURL = '<%=inventoryParamURL%>';
-		inventoryParamURL = inventoryParamURL.replace("invRepoIndex",inventoryRespositoryIndex);
-		<%if(!fromServParam){%>
-		$.ajax({
-			  url: inventoryParamURL,
-			  type: 'GET',
-			  dataType: 'json',
-			  success: function(data) {
+
+	function setInventory(inventoryRepositoryIndex) {
+        var columns = '<%=columns%>'.split('%2C');
+        var inventoryParamURL = '<%=inventoryParamURL%>';
+        inventoryParamURL = inventoryParamURL.replace("invRepoIndex", inventoryRepositoryIndex);
+
+        <%if(!fromServParam){%>
+        $.ajax({
+            url: inventoryParamURL,
+            type: 'GET',
+            dataType: 'json',
+            success: function(data) {
                 if(data.aaData && data.aaData.length > 0) {
-				obj = data.aaData[0];
-				for(var i = 0; i<columns.length; i++)
-				{
-					var id;
-					var columnName = columns[i];
-					var columnValue = obj[i];
-					<% 
-						Iterator<String> iterator = keyValueMap.keySet().iterator();
-						while(iterator.hasNext()) {
-						String key = iterator.next();
-					%>
-					var objMapKey = '<%=key%>';
-					var objMapValue = "<%=keyValueMap.get(key)%>";
-					if(objMapKey == columnName)
-					{
-						id = "<%=keyValueMap.get(key)%>";
-						if(columnValue != undefined && columnValue != '' && columnValue != null && columnValue.length>0)
-						{
-                        try {
-							parent.window.$("#outputDataId<%=serviceOptionElementName%>_" +id).val(columnValue);
-							parent.window[0].$('#'+id+"_"+<%=serviceOptionIndex%>).val(columnValue);
-                            } catch (error)
-							{
-                                console.error("An error occurred while setting inventory values:", error);
+                    var obj = data.aaData[0];
+                    var parentWindow = Liferay.Util.getOpener();
+                    if (parentWindow) {
+                        for(var i = 0; i < columns.length; i++) {
+                            var columnName = columns[i];
+                            var columnValue = obj[i];
+                            <%
+                            Iterator<String> iterator = keyValueMap.keySet().iterator();
+                            while(iterator.hasNext()) {
+                                String key = iterator.next();
+                            %>
+                            var objMapKey = '<%=key%>';
+                            var objMapValue = "<%=keyValueMap.get(key)%>";
+                            if(objMapKey == columnName) {
+                                var id = "<%=keyValueMap.get(key)%>";
+                                if(columnValue != undefined && columnValue != '' && columnValue != null && columnValue.length > 0) {
+                                    try {
+                                        parentWindow.$('#outputDataId<%=serviceOptionElementName%>_' + id).val(columnValue);
+                                        parentWindow.$('#' + id + "_" + <%=serviceOptionIndex%>).val(columnValue);
+                                    } catch (error) {
+                                        console.error("An error occurred while setting inventory values:", error);
+                                    }
+                                }
                             }
-						}
-					}
-					<%  } %>
-				}
-				closePopup('listsPopup');
-                  } else {
-                      closePopup('listsPopup');
-                  }
-			  },
-			  error: function(xhr, status, error) {
-			    console.error("Error: " + error);
-			    closePopup('listsPopup');
-			  }
-		});
-		<%}%>
-		parent.window.$('#outputDataId<%=counter%>').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
-		parent.window[0].$('#outputDataId<%=counter%>').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
-		parent.window[0].$('#defaultValue').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
-		<%if(fromServParam){%>
-			closePopup('listsPopup');
-		<%}%>
-	}
+                            <%  } %>
+                        }
+                    }
+                    updateParentWindow(inventoryRepositoryIndex);
+                    closePopup('listsPopup');
+                } else {
+                    closePopup('listsPopup');
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error("Error: " + error);
+                closePopup('listsPopup');
+            }
+        });
+        <%} else {%>
+        updateParentWindow(inventoryRepositoryIndex);
+        closePopup('listsPopup');
+        <%}%>
+    }
+
+    function updateParentWindow(inventoryRepositoryIndex) {
+        var parentWindow = Liferay.Util.getOpener();
+        if (parentWindow) {
+            var inventoryItem = $("#" + inventoryRepositoryIndex + "-inventoryItem").html();
+            parentWindow.$('#outputDataId<%=counter%>').val(inventoryItem);
+            parentWindow.$('#defaultValue').val(inventoryItem);
+        }
+    }
 	
 	function getTableData()
 	{

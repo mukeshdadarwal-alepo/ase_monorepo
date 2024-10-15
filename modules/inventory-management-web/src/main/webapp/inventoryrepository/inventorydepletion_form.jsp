@@ -141,7 +141,7 @@
 
 						</div>
 						<br/>
-						<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+						<alepo-core:div class="actions alepo-card-footer mx-2">
 							<alepo-core:submit id="save-button" languageKey="Save" dependson="save"  iconClass="fa-solid fa-floppy-disk btn-icon"/>
 							<input type="button" class="cancel-button" value="<liferay-ui:message key='CANCEL'/>"  onClick="Liferay.Popup.close();" >
 						</alepo-core:div>

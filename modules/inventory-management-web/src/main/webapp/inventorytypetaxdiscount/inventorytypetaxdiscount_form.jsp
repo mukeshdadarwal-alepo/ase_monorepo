@@ -213,7 +213,7 @@
                 <input type="hidden" name="configIndex" value="${inventoryTypeConfig.configIndex}"/>
                 <input type="hidden" name="uniqueCheckColumns" value="inventoryTypeIndex"/>
             </div>
-            <alepo-core:div class="actions alepo-card-footer p-3 mx-2"><%if(recordId == 0L){ %>
+            <alepo-core:div class="actions alepo-card-footer mx-2"><%if(recordId == 0L){ %>
                 <alepo-core:submit id="save-button" languageKey="Save" dependson="invSalesConfigSaveButton"  iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return validateUniqueLocation()"/>
                 <input name="reset-button" id="reset-button" type="reset" /><%}else{ %>
                 <alepo-core:submit id="save-button" languageKey="UPDATE" dependson="invSalesConfigUpdateButton" iconClass="fa-solid fa-floppy-disk btn-outline-icon" onclick="return validateUniqueLocation()"/><%} %>

@@ -390,7 +390,7 @@ optionMap['<%=key%>'] = optionArray;
 					</div>
 					
 
-					<alepo-core:div class="alepo-card-footer p-3">
+					<alepo-core:div class="alepo-card-footer ">
 						<br />
 						<button id="search-button" class="search-button btn btn-primary" type="submit" onclick="oTableInventory.draw(true);return false;"><i class="fa-solid fa-magnifying-glass btn-icon"></i><liferay-ui:message key="SEARCH"/>
                         </button>

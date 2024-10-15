@@ -336,7 +336,7 @@ var  autoAcceptSet = new Set();
 				 </div>
 				
 			  </div>
-			  <div class="actions alepo-card-footer p-3 mx-2">
+			  <div class="actions alepo-card-footer mx-2">
 				<button id="QuantityBased-transfer-button" class="btn btn-outline-secondary" type="submit"><i class="fa-solid fa-arrow-right btn-outline-icon"></i><liferay-ui:message key="PROCEED"/>
                 </button>
 			  </div>

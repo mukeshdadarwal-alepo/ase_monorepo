@@ -674,7 +674,7 @@
                 </div>
 
 
-                <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+                <alepo-core:div class="actions alepo-card-footer mx-2">
                     <c:if test="${(inventoryRepository.status !='1')}">
                         <alepo-core:submit  id="update-button" languageKey="UPDATE"  iconClass="fa-solid fa-floppy-disk btn-icon" dependson="update"/>
                     </c:if>
