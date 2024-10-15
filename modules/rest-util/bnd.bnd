@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Rest Util
 Bundle-SymbolicName: com.alepo.se.rest.util
-Bundle-Version: 12.3.0
+Bundle-Version: 12.3.1
 Export-Package: \
 	com.alepo.se.rest.api.pojo,\
 	com.alepo.se.rest.api.service,\

@@ -2,11 +2,13 @@ plugins {
     id 'pmd'
 	id 'checkstyle'
     id "org.sonarqube" version "3.4.0.2513"
+    id 'jacoco'
 }
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
         //property "sonar.exclusions", "**/*UserObjectThreadLocal.java"
+        property "sonar.coverage.jacoco.xmlReportPaths", "${buildDir}/reports/jacoco/test/jacocoTestReport.xml"
     }
 }
 pmd {
@@ -42,4 +44,12 @@ dependencies {
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly project(":modules:utils")
     compileOnly project(":modules:administrator:administrator-api")
+}
+
+jacocoTestReport {
+    reports {
+        xml.enabled true
+        html.enabled true
+        csv.enabled false
+    }
 }
