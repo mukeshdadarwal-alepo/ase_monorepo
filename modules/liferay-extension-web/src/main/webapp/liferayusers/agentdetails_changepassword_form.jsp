@@ -55,7 +55,7 @@
 		</div>
 		<% } %>
 	</div>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-1">
+	<div class="actions alepo-card-footer mr-0">
 		<button type="submit" id="update-button"><i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/></button>
 			<button type="button" class="cancel-button" onclick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL"/>
 			</button>	

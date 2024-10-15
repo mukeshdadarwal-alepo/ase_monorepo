@@ -91,7 +91,7 @@
 			</div>
 		</div>
 	</div>
-	<div class="actions alepo-card-footer p-3 mx-2">
+	<div class="actions alepo-card-footer mx-2">
 		<button type="submit" class="save-button">
 			<i class="fa-solid fa-floppy-disk btn-icon"></i> 
 			<alepo-core:message key="UPDATE"/>
