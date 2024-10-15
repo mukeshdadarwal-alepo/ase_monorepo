@@ -298,7 +298,7 @@
 			   </alepo-core:div> 
 			   
 		    	
-				   		 <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+				   		 <alepo-core:div class="actions alepo-card-footer mx-2">
 				                <% if (provisioningTargetIndex == 0L) { %>
 				                    <alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validate();" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon" />
 				                <% } else { %>
