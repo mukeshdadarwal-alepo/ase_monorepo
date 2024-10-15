@@ -318,7 +318,7 @@ function fetchApplicableFor(categoryIndex){
 			</table>
          </div>
       </div>
-      <div class="actions alepo-card-footer p-3 mx-2"> 
+      <div class="actions alepo-card-footer mx-2">
 		 <button class="save-button" type="submit" onclick="showContent()"><i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE" />
 		</button>
 		<button class="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key='RESET'/>
