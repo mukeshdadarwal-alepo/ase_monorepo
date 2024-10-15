@@ -188,7 +188,7 @@
 		<input type="hidden" id="generatedScriptUpdated" name="generatedScriptUpdated" value="0"/>
 		
 		</div>
-		<div class="actions alepo-card-footer p-3 mx-2">
+		<div class="actions alepo-card-footer mx-2">
 			<alepo-core:submit languageKey="SAVE" id="save-button" onclick="preSubmitActions()" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"></alepo-core:submit>
 			<button type="button" id="reset-button" onclick="resetForm('alepo-chargeableevent-fm');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" /></button>
 			<button type="button" id="cancel-button" onclick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" /></button>

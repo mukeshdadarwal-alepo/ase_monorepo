@@ -875,7 +875,7 @@
 			</div>
 			</div>
 	
-		<div class="actions alepo-card-footer p-3 mx-2">
+		<div class="actions alepo-card-footer mx-2">
 			<%if (mode.equals("clone")){%>
 				<alepo-core:submit id="update-button" onclick="return chkSelectedBanks();" languageKey="CLONE" iconClass="fa-solid fa-clone btn-icon" dependson="update"/>	
 				<alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="goRatePlanListPage()" />

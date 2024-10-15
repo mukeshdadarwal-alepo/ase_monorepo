@@ -5,7 +5,7 @@
 		checkbox,
 	    table.plpmember.plpmember,
 		table.plpmember.subscriptionIndex,
-		table.plpmember.ExpiryDate"	
+		[d]table.plpmember.ExpiryDate"	
 	searchColumns="
 		table.plpmember.plpmember,
 		table.plpmember.subscriptionIndex"

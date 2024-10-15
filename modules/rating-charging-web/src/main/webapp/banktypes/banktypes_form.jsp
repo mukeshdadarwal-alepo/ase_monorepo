@@ -223,7 +223,7 @@ jQuery(document).ready(function() {
                     </alepo-core:div>
                 </div>
             </div>
-            <div class="actions alepo-card-footer p-3 mx-2">
+            <div class="actions alepo-card-footer mx-2">
                 <%if(recordId == 0L){ %>
 					<alepo-core:submit id="save-button" onclick="setCrLimitToken_GlCode()" class="submitbutton" languageKey='SAVE' dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 					<button type="button" id="reset-button" onclick="resetForm('bankTypes-general-fm');setDefaultValues()"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" /></button>
