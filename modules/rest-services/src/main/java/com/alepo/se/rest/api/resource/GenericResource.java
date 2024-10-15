@@ -1,6 +1,7 @@
 package com.alepo.se.rest.api.resource;
 
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.rest.api.helper.Base64FileHandler;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.rest.api.service.RestResource;
 import com.alepo.se.rest.api.service.RestService;
@@ -14,6 +15,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.upload.UploadServletRequest;
+import com.liferay.portal.kernel.util.FileUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
@@ -80,8 +82,7 @@ public class GenericResource extends RestResource
             @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
-        queryParams.add("operation", operationName);
-        RestResponse restResponse = this.getRestLocalService().get(queryParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().get(operationName, queryParams);
         return restResponse.createResponse(false);
     }
 
@@ -104,9 +105,8 @@ public class GenericResource extends RestResource
             @PathParam("param") String param, @Context UriInfo ui, @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
-        queryParams.add("operation", operationName);
         queryParams.add("MSISDN", param);
-        RestResponse restResponse = this.getRestLocalService().get(queryParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().get(operationName, queryParams);
         return restResponse.createResponse(false);
     }
 
@@ -128,8 +128,7 @@ public class GenericResource extends RestResource
     public Response performOperation(@HeaderParam("Authorization") String authHeader, @PathParam("operationName") String operationName,
             MultivaluedMap<String, String> formParams, @Context HttpServletRequest httpServletRequest)
     {
-        formParams.add("operation", operationName);
-        RestResponse restResponse = this.getRestLocalService().post(formParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().post(operationName, formParams);
         return restResponse.createResponse(true);
     }
 
@@ -151,8 +150,7 @@ public class GenericResource extends RestResource
     public Response performDeleteOperation(@HeaderParam("Authorization") String authHeader, @PathParam("operationName") String operationName,
             MultivaluedMap<String, String> formParams, @Context HttpServletRequest httpServletRequest)
     {
-        formParams.add("operation", operationName);
-        RestResponse restResponse = this.getRestLocalService().delete(formParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().delete(operationName, formParams);
         return restResponse.createResponse(true);
     }
 
@@ -169,7 +167,7 @@ public class GenericResource extends RestResource
             String fileName = uploadServletRequest.getFileName("file");
             InputStream inputStream = uploadServletRequest.getFileAsStream("file");
             //
-            String attachmentDescription = uploadServletRequest.getParameter("attachmentDescription");
+            String attachmentDescription = GetterUtil.getString(uploadServletRequest.getParameter("attachmentDescription"));
             //
             _log.info("filename:" + fileName + " description:" + attachmentDescription);
             Map<String, String> userDocumentsConfig = ConfUtil.getConfiguration("admin", "", "TroubleTickets");
@@ -196,6 +194,12 @@ public class GenericResource extends RestResource
             //
             File targetFile = new File(uploadDir + File.separator + fileName);
             Files.copy(inputStream, Paths.get(targetFile.getAbsolutePath()), StandardCopyOption.REPLACE_EXISTING);
+            if (Base64FileHandler.isBase64Encoded(targetFile))
+            {
+                File decodedFile = new File(uploadDir + File.separator + "test-" + fileName);
+                Base64FileHandler.decodeAndWriteFile(targetFile, decodedFile);
+                FileUtil.move(decodedFile, targetFile);
+            }
             //
             long actualFileContentLength = Long.parseLong(String.valueOf(targetFile.length()));
             final String allowedLengthString = getByteCountToDisplaySize(allowedFileContentLength);
@@ -237,12 +241,11 @@ public class GenericResource extends RestResource
             MultivaluedMap<String, String> formParams = new MultivaluedHashMap<>();
             formParams.add("performBy", user.getScreenName());
             formParams.add("troubleTicketIndex", troubleTicketIndex);
-            formParams.add("operation", "troubleTicketAttachment");
             formParams.add("contentType", "application/octet-stream");
             formParams.add("command", "add");
             formParams.add("attachmentDescription", attachmentDescription);
             formParams.add("tempUploadPath", targetFile.getAbsolutePath());
-            restResponse = this.getRestLocalService().post(formParams, httpServletRequest);
+            restResponse = this.getRestLocalService().post("troubleTicketAttachment", formParams);
             return restResponse.createResponse(true);
         }
         catch (NullPointerException e)
@@ -289,7 +292,6 @@ public class GenericResource extends RestResource
     public Response initializePipeline(@HeaderParam("Authorization") String authHeader, @PathParam("operationName") String operationName,
             MultivaluedMap<String, String> formParams, @Context HttpServletRequest httpServletRequest)
     {
-        formParams.add("operation", operationName);
         RestResponse restResponse = this.getRestLocalService().initializePipeline();
         return restResponse.createResponse(true);
     }
@@ -331,8 +333,7 @@ public class GenericResource extends RestResource
             @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> formParams = ui.getQueryParameters();
-        formParams.add("operation", "getItemsfromPackage");
-        RestResponse restResponse = this.getRestLocalService().get(formParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().get("getItemsfromPackage", formParams);
         JSONObject jsonResponse = JSONFactoryUtil.createJSONObject();
         try
         {
@@ -377,8 +378,7 @@ public class GenericResource extends RestResource
             @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> formParams = ui.getQueryParameters();
-        formParams.add("operation", "GetInvoiceDetails");
-        RestResponse restResponse = this.getRestLocalService().get(formParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().get("GetInvoiceDetails", formParams);
         JSONObject jsonResponse = JSONFactoryUtil.createJSONObject();
         try
         {
@@ -424,7 +424,6 @@ public class GenericResource extends RestResource
             @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> formParams = new MultivaluedHashMap<>();
-        formParams.add("operation", operationName);
         formParams.add("subscriberId", subscriberId);
         if ("cancelInvoice".equals(operationName))
         {
@@ -434,7 +433,7 @@ public class GenericResource extends RestResource
         {
             formParams.add("invoiceData", invoiceData);
         }
-        RestResponse restResponse = this.getRestLocalService().get(formParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().get(operationName, formParams);
         JSONObject jsonResponse = JSONFactoryUtil.createJSONObject();
         try
         {
