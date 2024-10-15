@@ -87,7 +87,7 @@
 			</div>
 		</div>
 	</div>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
+	<div class="actions alepo-card-footer mr-0 pr-0">
 		<button id="save-button" type="submit"><i class="fa-solid fa-floppy-disk btn-icon"></i> <alepo-core:message key="SAVE" />
 		</button>
 		<button id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><alepo-core:message key="RESET" />
