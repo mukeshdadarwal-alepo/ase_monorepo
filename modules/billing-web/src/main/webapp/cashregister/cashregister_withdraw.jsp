@@ -115,7 +115,7 @@
 			</alepo-core:div>
 		</alepo-core:div>
 
-		<alepo-core:div class="actions alepo-card-footer p-3 ml-4">
+		<alepo-core:div class="actions alepo-card-footer ml-4">
 			<alepo-core:submit id="update-button" class="submitbutton" languageKey='SUBMIT' dependson="withdraw" iconClass="fa-solid fa-circle-check btn-icon" />
 			<alepo-core:button class="cancel-button" iconClass="fa-solid fa-xmark btn-outline-icon" languageKey="CANCEL" onClick="popupClose(this);" />
 		</alepo-core:div>

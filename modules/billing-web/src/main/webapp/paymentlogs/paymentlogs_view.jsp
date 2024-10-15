@@ -1,6 +1,8 @@
 <jsp:directive.include file="../init.jsp" />
 <%@page import="com.alepo.se.crm.reseller.model.Affiliates"%>
 <%@page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
+<%@page import="com.alepo.se.taglib.util.RoleBasedAccessUtility"%>
+<%@page import="com.alepo.se.crm.pg.model.PaymentGatewayConfig"%>
 <%
 	boolean isFromAff360 = GetterUtil.getBoolean(ParamUtil.getString(request, "from360"),false);
 	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "isFromCust360"),false);
@@ -31,6 +33,13 @@
 		 	}   
 		}catch(Exception e){}
   	}
+
+  	RoleBasedAccessUtility rbaUtility = RoleBasedAccessUtility.getInstance();
+
+	PortletURL openReversePaymentPopup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	openReversePaymentPopup.setParameter("mvcPath", "/paymentlogs/reversePayment_popup.jsp");
+	openReversePaymentPopup.setWindowState(LiferayWindowState.POP_UP);
+
 %>
 <script type="text/javascript">
 	var paymentMethodMap = new Map();
@@ -199,9 +208,15 @@
 		  return false;
     }
     function toggleDropdown(element) {
-            var dropdown = element.querySelector('ul');
-            dropdown.style.display = (dropdown.style.display === 'none' || dropdown.style.display === '') ? 'block' : 'none';
-        }
+        var dropdown = element.querySelector('ul');
+        document.querySelectorAll('.context-menu').forEach(function (menu) {
+            if (menu !== dropdown) {
+                menu.style.display = 'none';
+            }
+        });
+        dropdown.style.display = (dropdown.style.display === 'none' || dropdown.style.display === '') ? 'block' : 'none';
+    }
+
     
 	function getPaymentIdList()
 	{
@@ -231,7 +246,7 @@
 		return tempArray;
 	}
   	
-	function returnMenu(index,language) {
+	function returnMenu(index,language,reversalPaymentNumber, paymentMethod ,amount,userIndex,userId) {
 		var str='';
 		str += '<div class="ml-3" onclick="toggleDropdown(this);">';
         str += '<i id="paymentActionmenu" class="fa-solid fa-bars"></i>';
@@ -244,17 +259,39 @@
 		str=str+'<a href="javascript:;;" id="sendPaymentReceipt" onclick="return sendEmail('+index+',this);"><liferay-ui:message key="SEND_EMAIL" /></a>';
 		str=str+'</li>';
 		<%}%>
+		<%if((rbaUtility.hasRole("Co-Admin", user.getUserId()) || rbaUtility.hasRole("Administrator", user.getUserId()))){%>
+		if (reversalPaymentNumber == 0 && amount > 0) {
+		var selectedUserIndex=userIndex;
+        str=str+'<li class="pb-1">';
+        str += '<a href="javascript:;;" id="reversePayment" onclick="reversePayment('+selectedUserIndex+','+index+','+paymentMethod+','+amount+','+userId+'); return false;"><liferay-ui:message key="REVERSE_PAYMENT" /></a>';
+        str=str+'</li>';
+        }
+        <%}%>
 		str=str+'</ul>';
 		str=str+'</div>';
 	    return str;
 	}
-  	
+
+    function reversePayment(subscriberIndex, paymentIndex, paymentMethod,amount,userId) {
+		var reversePaymentUrl = '<%=openReversePaymentPopup%>' +
+		        '&subscriberIndex=' + subscriberIndex+'&reversePaymentNumber='+paymentIndex+'&paymentMethod='+paymentMethod+'&amount='+amount+'&userId='+userId;
+		modalPopup('<liferay-ui:message key="REVERSE_PAYMENT" />',reversePaymentUrl,'500','400',"reversePaymentPopup");
+    }
+    
+    
+
 	function pushFunctionPaymentsLogs(formId, data){
 	<%if(isFromCust360){%>
 		data['appFilter']= "table.users.userIndex:<%=userIndex%>";
 	<%}%>
 	}
 </script>
+<style type="text/css">
+     .context-menu {
+         margin: -45px 5px 0px 0px !important;
+         right: 40px !important;
+     }
+</style>
 <alepo-datatable:datatable tableIdentifier="oPayments"
 	datatableColumns="
 		checkBox,
@@ -282,14 +319,16 @@
 		table.Payments.paymentInfo10,
 		table.Payments.customDate1,
 		table.Payments.customDate2,
+		table.Payments.reversalPaymentNumber,
 		ACTIONS,
-		table.UserDetails.language"
+		table.UserDetails.language,
+		table.users.userIndex"
 	searchColumns="<%=searchColumns %>"
 	queryId="paymentLogs.list" 	
 	languageKeyPrefix="PaymentLogs"
 	entityClass="<%= Payments.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hiddenColumnsIndex="5,10,11,12,14,15,16,17,18,19,20,21,22,23,24,26"
+	hiddenColumnsIndex="5,10,11,12,14,15,16,17,18,19,20,21,22,23,24,25,27,28"
 	sortedColumnIndex="1"
 	addVisible="false"
 	deleteVisible="false"
@@ -305,9 +344,9 @@
         <%= SearchCriteriasHelper.getCriteriaByMap(paymentMethodMap, true)%>
 	</searchColumnValues>
 	
-	<fnrender columnIndex="25">
-		var language="'" + row['language'] + "'";
-		return returnMenu(row['paymentNumber'],language);
+	<fnrender columnIndex="26">
+	    var language = "'" + row['language'] + "'";
+	    return returnMenu(row['paymentNumber'], language, row['reversalPaymentNumber'],row['paymentMethod'],row['amount'], row['userIndex'],row['userId']);
 	</fnrender>
 	<fnrender columnIndex="2"> 
 		   return getPaymentMethod(row['paymentMethod']);
