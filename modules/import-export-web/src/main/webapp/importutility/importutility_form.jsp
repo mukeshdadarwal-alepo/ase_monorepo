@@ -31,6 +31,10 @@
    			$(".importOperations").hide();
    		}
    	});
+    $('#fileInput').change(function() {
+            var fileName = $(this).val().split('\\').pop();
+            $('#fileName').text(fileName || '<liferay-ui:message key="NO_FILE_CHOSEN" />');
+        });
    });
    function showTemplate(){
    	var templateId = $("[name=<portlet:namespace/>commandName]").val();
@@ -106,7 +110,7 @@
             </div>
           </div>
       </div>
-      <div class="actions alepo-card-footer p-3 mx-2">
+      <div class="actions alepo-card-footer mx-2">
       	<div id="importStatusDiv"></div>
         <button type="submit" class="btn btn-primary" id="import-button"> <i class="fa-solid fa-upload btn-icon"></i><liferay-ui:message key="UPLOAD_AND_IMPORT"/>
         </button>    
