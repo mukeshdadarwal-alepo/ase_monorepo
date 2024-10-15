@@ -161,9 +161,7 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
     {
         logger.trace("Start handling fee types processing for service option: " + serviceOption.getServiceOptionIndex());
         boolean isFeeFormulaBased = GetterUtil.getBoolean(ctx.getStringValue("formulateFee"), false);
-        List<Long> defaultFeeTypeIndices = Arrays.asList(FeeCategoryConstants.FeeCategory.SERVICE_PERIOD_FEE.getDefaultTypeIndex(),
-                FeeCategoryConstants.FeeCategory.SERVICE_SETUP_FEE.getDefaultTypeIndex(),
-                FeeCategoryConstants.FeeCategory.DEPOSIT_FEE.getDefaultTypeIndex());
+        List<Long> defaultFeeTypeIndices = List.of();
         HashSet<Long> feeTypeIndicesFromInput = getfeeTypeIndicesFromInput(optionFeeTypeIndexMap);
         addDefaultServiceOptionFees(ctx, optionFeeTypeIndexMap, isFeeFormulaBased, defaultFeeTypeIndices, feeTypeIndicesFromInput);
         updateServiceOptionFees(ctx, serviceOption, optionFeeTypeIndexMap, isFeeFormulaBased);
