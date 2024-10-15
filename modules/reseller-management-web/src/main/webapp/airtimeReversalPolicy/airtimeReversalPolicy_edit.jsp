@@ -144,7 +144,7 @@
 					 </alepo-core:div>          
 				</alepo-core:div>
 	
-				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+				<alepo-core:div class="actions alepo-card-footer mx-2">
 					<%if(isOverride){%>
 					<alepo-core:submit id="update-button" languageKey="Override" dependson="save" onclick="return checkFieldValue();"/>
 					<%}else{%>
