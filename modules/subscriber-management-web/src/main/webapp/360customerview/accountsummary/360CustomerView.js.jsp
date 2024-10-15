@@ -75,7 +75,7 @@
 			beforeSubmit: function(){
 				$('.response').remove();
 				if($('#alepo-acountSummary-fm').valid()){
-					$.blockUI({ message: '<h3><img src="/wintersky-theme/javascript/ase/images/wait30trans.gif" /> Processing...</h3>' });
+					$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i> Processing...</h3>' });
 					return true;
 				}
 				return false;

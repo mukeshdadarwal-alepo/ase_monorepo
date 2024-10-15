@@ -477,7 +477,7 @@ $(document).ready(function() {
 					url : '<%=reindexUrl%>',
 					data : {"primaryKeyIndexes":userIndex},
 					beforeSubmit:function() {
-						$.blockUI({ message: '<h4><img src="/wintersky-theme/images/ase/wait30trans.gif" /> Applying reindex on selected elements. It might takes several minutes.Please Wait ...</h3>'});
+						$.blockUI({ message: '<h4><i class="fa fa-spinner fa-spin"></i> Applying reindex on selected elements. It might takes several minutes.Please Wait ...</h3>'});
 					},
 					success: function(json){
 						if(json.statusCode == "0")
@@ -698,8 +698,7 @@ $(document).ready(function() {
 		addUpdateWithPopup="false"
 		usePostMethod="true"
 		showListCard="false"
-		beforecallbackfunction="getAppFilter"
-		pushVariables="DISPLAY_ALL=false">
+		beforecallbackfunction="getAppFilter">
 
 		<fnrender columnIndex="0">
         	return '<input type="checkbox" name="<portlet:namespace/>deleteItem"' +  ' value="'+ row['userIndex'] + '"' + ' onClick="checkAllRev();" />';

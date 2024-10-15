@@ -143,7 +143,7 @@ function addHierarchyRowData(user_id, user_index, first_name, last_name)
 							</div>
 						</div>
 					</alepo-core:div>
-					<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+					<alepo-core:div class="actions alepo-card-footer mx-2">
 						<button id="search-button" class="search-button" type="submit" onclick="addSearchValues(); toggleSearch('#viewUserHierarchySearch','#alepo-viewUserHierarchy-table-list'); return false;">
 							<i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/>
 						</button>

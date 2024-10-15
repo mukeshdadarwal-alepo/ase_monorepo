@@ -195,11 +195,11 @@ if (hasCustomInfo || hasCustomField || hasCustomNumField) {
 }
 
     $("#customInfo").html(customFieldsHtml);
-    var currency = document.getElementById("currency").value;
+    var currency = $("#currency").val();
     var totalPeriodFees = 0.0;
     var totalSetupFees = 0.0;
    	var totalDepositFees = 0.0;
-   	var decimalPlaces = document.getElementById("decimalPlaces").value;
+   	var decimalPlaces =$("#decimalPlaces").val();
     var serviceHtml='<style>.note ul li, .note ol ul li {list-style: disc;}</style>'+
     							'<div class=""><table class="subscriptioninfo" style="width:100%;border-collapse: collapse;" name="subscriptionInfoTable">'+
     							'<caption class="px-5 py-4"><b>Plan : </b><p id="productName" class="productName" style="display:inline;">'+productName+'</p></caption>'+
@@ -363,8 +363,10 @@ $(document).ready(function () {
     $("#smartwizard").on("showStep", function (e, anchorObject, stepIndex, stepDirection, stepPosition) {
     	$(".sw-btn-prev").removeClass('d-none');
         $(".sw-btn-next").removeClass('d-none');
+        $(".finishbtn").removeClass('d-none');
         if (stepPosition === 'first') {
             $(".sw-btn-prev").addClass('d-none');
+            $(".finishbtn").addClass('d-none');
         } else if (stepPosition === 'last') {
             $(".sw-btn-next").addClass('d-none');
         } else {
@@ -376,16 +378,18 @@ $(document).ready(function () {
         let stepInfo = $('#smartwizard').smartWizard("getStepInfo");
         $("#sw-current-step").text(stepInfo.currentStep + 1);
         $("#sw-total-step").text(stepInfo.totalSteps);
-        
+        if (stepIndex == 1) {
+        	$(".finishbtn").addClass('d-none');
+        }
         if (stepIndex >= 2) {
+            $(".finishbtn").removeClass('d-none');
             showConfirm();
-            $("#btnFinish").removeClass('disabled').prop('disabled', false);
             enableAdd=true;
         } else if(enableAdd) {
-        	$("#btnFinish").removeClass('disabled').prop('disabled', false);
+        	$(".finishbtn").removeClass('d-none');
     	}
         else{
-            $("#btnFinish").addClass('disabled').prop('disabled', true);
+            $(".finishbtn").addClass('d-none');
         }
 
         // Focus first name
@@ -409,7 +413,7 @@ $(document).ready(function () {
             showNextButton: true, // show/hide a Next button
             showPreviousButton: true, // show/hide a Previous button$('.sw-btn-next')
             position: 'bottom', // none/ top/ both bottom
-            extraHtml: `<button class="btn btn-primary" type="submit" id="btnFinish" disabled onclick="onConfirm()" ><i class="fa-regular fa-address-card btn-icon"></i> Add</button>
+            extraHtml: `<button class="btn btn-primary finishbtn" type="submit" id="btnFinish" onclick="onConfirm()" ><i class="fa-regular fa-address-card btn-icon"></i> Add</button>
 							<button class="btn btn-outline-secondary" id="btnCancel" onclick="onCancel()"><i class="fa-solid fa-xmark btn-outline-icon"></i> Cancel</button>`
         },
         anchor: {

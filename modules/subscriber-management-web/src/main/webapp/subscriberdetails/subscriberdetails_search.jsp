@@ -50,6 +50,38 @@ function clearErrorMessage()
 {
 	$("#oTableCustomerDetails-search").validate().resetForm();
 }
+
+$(document).ready(function() {
+    function toggleAccordion() {
+        var $accordionToggle = $('.accordion-toggle.generic-text-color');
+        var $accordionContent = $('#collapse-oTableCustomerDetails-Acc-searchtab');
+        
+        var isExpanded = $accordionContent.hasClass('show');
+        
+        if (isExpanded) {
+            $accordionToggle.addClass('collapsed');
+            $accordionToggle.attr('aria-expanded', 'false');
+            $accordionContent.collapse('hide');
+        } else {
+            $accordionToggle.removeClass('collapsed');
+            $accordionToggle.attr('aria-expanded', 'true');
+            $accordionContent.collapse('show');
+        }
+    }
+
+    $('#search-button').on('click', function(e) {
+        e.preventDefault();
+        toggleAccordion();
+        callSearch();
+        toggleSearch('#oTableCustomerDetails-search', '#oTableCustomerDetails-list');
+    });
+
+    $('.reset-button').on('click', function() {
+        resetForm('oTableCustomerDetails-search');
+        oTableCustomerDetails.draw(true);
+        toggleAccordion();
+    });
+});
 </script>
 <%-- TODO: Review the usage of isGlobalSearchEnabled
 <table class="taglib-search-iterator">
@@ -80,13 +112,13 @@ function clearErrorMessage()
 			</a>
 		</div>
 		<div id="collapse-oTableCustomerDetails-Acc-searchtab" class="collapse" data-parent="#alepo-search-accordion-oTableCustomerDetails-Acc-searchtab" style="">
-			<div class="card-body">
+			<div class="alepo-card-body">
 				<alepo-core:div class="taglib-search-iterator">
 					<jsp:include page="advanceSearch.jsp"></jsp:include>					
 				</alepo-core:div>
 				<alepo-core:div class="actions alepo-card-footer p-3">
-					<button type="submit" id="search-button" class="search-button list-button-search" onclick="callSearch(); toggleSearch('#oTableCustomerDetails-search','#oTableCustomerDetails-list'); return false;"><i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/></button>
-					<button type="button" class="reset-button" onclick="resetForm('oTableCustomerDetails-search');oTableCustomerDetails.draw(true);"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/></button>
+					<button type="submit" id="search-button" class="search-button list-button-search"><i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/></button>
+					<button type="button" class="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/></button>
 				</alepo-core:div>
 				</div>
 			</div>	

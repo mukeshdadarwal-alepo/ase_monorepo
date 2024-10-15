@@ -118,7 +118,7 @@
 					<br/>
 					<hr>
 					<br/>
-					<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+					<alepo-core:div class="actions alepo-card-footer mx-2">
 						<button id="search-button" type="button" onclick="oTableCustomerDetails.draw(true);">
 							<i class="fa-solid fa-magnifying-glass btn-icon"></i> 
 							<liferay-ui:message key="SEARCH"/>

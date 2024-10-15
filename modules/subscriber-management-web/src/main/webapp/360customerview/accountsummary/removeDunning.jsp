@@ -54,7 +54,7 @@
 
 	<alepo-core:div class="alepo-card-body">
 		<h4 class="alepo-card-header generic-text-color"></h4>
-		<alepo-core:div class="actions alepo-card-footer p-3 mx-2"> 
+		<alepo-core:div class="actions alepo-card-footer mx-2">
 			<button id="update-button" type="submit"  onclick="return validateForm();">
 				<i class="fa-solid fa-circle-check btn-icon"></i> <liferay-ui:message key="SUBMIT"/>
 			</button>

@@ -50,7 +50,6 @@
 	boolean isBackDatedUserExpiry = false;
 	boolean isPrepaidUser = false;
     ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-  	downloadResource.setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
   	downloadResource.setParameter("CMD", "generateReport");
   	downloadResource.setParameter("dir", "payment_receipt");
   	downloadResource.setParameter("group", "Misc");
@@ -839,7 +838,7 @@
          
       </alepo-core:div>
       
-      <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+      <alepo-core:div class="actions alepo-card-footer mx-2">
 		<button type="submit" class="save-button" id="postPaymentSubmitBTN" onclick="addBanks(0,'bankName','chequeNumber','chequeDate');"><i class="fa-solid fa-circle-check btn-icon"></i> <liferay-ui:message key='SUBMIT'/>
 		</button>		
 		<button type="reset" class="reset-button" id="postPaymentResetBTN">

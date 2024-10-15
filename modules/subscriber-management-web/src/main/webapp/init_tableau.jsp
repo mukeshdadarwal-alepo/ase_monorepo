@@ -22,9 +22,18 @@
 	catch(Exception ex){}
 	
 	String tableauUrl = "";
+
 	if(sessionForTableau.getAttribute("tabLeauURL") != null)
 	{
 	    tableauUrl = (String) sessionForTableau.getAttribute("tabLeauURL");
+	}else{
+    	Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[TableauSettings]", "admin.conf");
+	    if (StringUtils.isEmpty(GetterUtil.getString(configMap.get("serverPort")))){
+	        tableauUrl = GetterUtil.getString(configMap.get("internetProtocol"), "http") + "://" + GetterUtil.getString(configMap.get("serverIP"));
+	    }else{
+	    	tableauUrl = GetterUtil.getString(configMap.get("internetProtocol"), "http") + "://" + GetterUtil.getString(configMap.get("serverIP")) + ":"
+	            + GetterUtil.getString(configMap.get("serverPort"));
+	    }
 	}
 	
 	String tabLeauTrustedURL = tableauUrl + "/trusted/" + tableauAuthenticationCode + "/views";
@@ -38,6 +47,9 @@
 		var checkAuthenticationURLStatus = authenticationURL.search("trusted/-1/");
 		if(checkStatus == -1 && checkAuthenticationURLStatus == -1) {
 			iframeURL = iframeURL.replace("views", authenticationURL);
+			if (iframeURL.startsWith('/')) {
+				  iframeURL = iframeURL.substring(1);
+				}
 			$("#"+iframeId).attr('src', iframeURL);
 			return true;
 		} 

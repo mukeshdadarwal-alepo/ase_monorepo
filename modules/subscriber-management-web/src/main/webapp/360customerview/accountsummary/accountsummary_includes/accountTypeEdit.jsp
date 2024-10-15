@@ -1,7 +1,9 @@
 <%@ include file="../../../init.jsp"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
+<%@page import="com.alepo.se.crm.subscriber.activity.processor.userhierarchy.SubscriberHierarchyFacade" %>
+<%@ page import="com.liferay.portal.kernel.json.JSONFactoryUtil" %>
+<%@ page import="com.liferay.portal.kernel.json.JSONArray" %>
 
-</script>
 <%
     String recId = (String) request.getParameter("recId");
 	Log logger = LogFactoryUtil.getLog("account type edit.jsp");
@@ -46,8 +48,12 @@
 	if(!userDetails.isIsMbr()&&userDetails.getMbrUserIndex()!=0){
 	    childToParentFlag=true;
 	}
+	Set<String> childSubscribers = SubscriberHierarchyFacade.findSubscriberChildrenIndexes(new Long(recId));
+    JSONArray jsonChildSubscribers = JSONFactoryUtil.createJSONArray();
+    for (String childSubscriber : childSubscribers) {
+        jsonChildSubscribers.put(childSubscriber);
+    }
 %>
-
 
 <script type="text/javascript">
 jQuery(document).ready(function() {
@@ -150,12 +156,20 @@ function hideView() {
 	
 function formValidation(){
   var idxchild=<%=userDetails.getUserIndex()%>
+  var subscriber=<%=childSubscribers%>
+  var childSubscribers = <%= jsonChildSubscribers.toJSONString() %>;
   var idxparent=$('#index').val();
   if(idxchild==idxparent){
       showErrorAlert('', '<liferay-ui:message key="CHILD_CANNOT_BE_PARENT_OF_ITSELF"/>');
 	  document.getElementById("updateAccountType").disabled = true;
 	  $('#updateAccountType').hide();
   } 
+  if (childSubscribers.indexOf(idxparent) !== -1) {
+      showErrorAlert('', '<liferay-ui:message key="PARENT_CANNOT_BE_CHILD_OF_SUBSCRIBER"/>');
+      document.getElementById("updateAccountType").disabled = true;
+      $('#updateAccountType').hide();
+      return;
+  }
 }
 	
 function activateSubmitButton(){
@@ -219,7 +233,7 @@ function activateSubmitButton(){
             </div>
          </alepo-core:div>
       </alepo-core:div>
-      <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+      <alepo-core:div class="actions alepo-card-footer mx-2">
 		 <button type="submit" id="updateAccountType" class="update-button" onclick="formValidation()"><i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE"/>
 		</button>
 		<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>

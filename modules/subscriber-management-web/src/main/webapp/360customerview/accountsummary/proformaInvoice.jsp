@@ -274,7 +274,7 @@
 				</tbody>
 			</table>
 			
-		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+		<alepo-core:div class="actions alepo-card-footer mx-2">
 			<button type="button" class="save-button" id="terminateContractSubmitBTN" onclick="return openInvoicePopUp()">
 				<i class="fa-solid fa-download btn-icon"></i> 
 				<liferay-ui:message key="DOWNLOAD"/>

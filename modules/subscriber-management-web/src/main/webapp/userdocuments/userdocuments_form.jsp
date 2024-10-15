@@ -278,11 +278,11 @@
 				</alepo-core:div>
 			</div>
 		</div>
-		<div class='actions alepo-card-footer p-3 mx-2'>
+		<div class='actions alepo-card-footer mx-2'>
 			<button class="save-button" type="submit">
 				<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="SAVE" />
 			</button>	
-			<button class="reset-button" type="reset" onclick="removeLabels()">
+			<button class="reset-button" type="reset" onclick="removeFile()">
 				<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
 			</button>
 			<button class="cancel-button" type="button" onclick="Liferay.Popup.close(this);">

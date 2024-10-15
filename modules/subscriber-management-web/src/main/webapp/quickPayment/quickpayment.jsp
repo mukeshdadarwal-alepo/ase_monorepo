@@ -128,7 +128,7 @@ function onfailureExecute(){
 				</alepo-core:div>
 				</div>
 		</div>	
-		<div class="alepo-card-footer p-3 mx-2">
+		<div class="alepo-card-footer mx-2">
 			<button type="submit" class="search-button" onclick="$('.search-button').hide();"><i class="fa-solid fa-magnifying--glass btn-icon"></i> <alepo-core:message key='SEARCH'/></button>
             <button type="reset" class="reset-button" onclick="onfailureExecute();$('.response').remove();"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key='RESET'/></button>
 		</div>

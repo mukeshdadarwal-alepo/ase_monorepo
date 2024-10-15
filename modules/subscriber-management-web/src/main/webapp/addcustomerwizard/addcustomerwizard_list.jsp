@@ -37,8 +37,11 @@ Date currentTime=new Date();
 			var postRequest="<%=postRequest%>";
 
 		jQuery(document).ready(function() {
+		    $('.toolbar-bottom').addClass('actions');
+		    $('.sw-btn-next').html('Next  <i class="fa-solid fa-angles-right btn-icon"></i>');
+            $('.sw-btn-prev').html('<i class="fa-solid fa-angles-left btn-icon"></i> Previous');
 			onRefresh();
-			makeAjaxSubmit('releaseId', false, true, false, false, true);
+			makeAjaxSubmit('releaseId', false, true, false, false, true, ['btnFinish']);
 		});
 
 		function onCancel() {
@@ -47,6 +50,8 @@ Date currentTime=new Date();
             $('#smartwizard').smartWizard("reset");
             document.getElementById("releaseId").reset();
             $('#smartwizard').smartWizard("goToStep", 1);
+            $('.sw-btn-next').html('Next  <i class="fa-solid fa-angles-right btn-icon"></i>');
+            $('.sw-btn-prev').html('<i class="fa-solid fa-angles-left btn-icon"></i> Previous');
             }else{
                 location.href='<%=backURL.toString()%>';
             }
