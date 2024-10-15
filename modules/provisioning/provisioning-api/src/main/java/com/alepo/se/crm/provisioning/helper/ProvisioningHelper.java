@@ -7,6 +7,7 @@ import com.alepo.crm.provisioning.rest.client.AlepoRestClientFactory;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
+import com.alepo.se.extension.keycloak.KeycloakUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -111,19 +112,16 @@ public class ProvisioningHelper
             logger.info("verifying token status " + tokenThreadObject);
             if (tokenThreadObject == null)
             {
-                // TODO : Change the code for the latest keycloak packages and code
-                // Ratnesh Sachan please check and make necessary changes if any
-                //
-                // try
-                // {
-                // AccessTokenResponse token =
-                // KeyCloakUtil.directAuth(provisioningTargets.getWebServiceEndPointUser(),provisioningTargets.getWebServiceEndPointPassword());
-                // TokenObjectThreadLocal.setObject(new TokenThreadObject(token));
-                // }
-                // catch (IOException | VerificationException e)
-                // {
-                // logger.debug("unable to generate token" + e.getMessage());
-                // }
+                try
+                {
+                    String tokenString = KeycloakUtil.getInstance().directGrantAuth(provisioningTargets.getWebServiceEndPointUser(),
+                            provisioningTargets.getWebServiceEndPointPassword());
+                    TokenObjectThreadLocal.setObject(new TokenThreadObject(tokenString));
+                }
+                catch (Exception e)
+                {
+                    logger.debug("unable to generate token" + e.getMessage());
+                }
             }
             alepoRest = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(),
                     provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName());

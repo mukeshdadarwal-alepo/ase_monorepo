@@ -218,8 +218,7 @@ else
 					logger.info("startDateTime ; " + startDateTime + " CycleDate " + policy.getCycleDate());
 					if (startDateTime.getDayOfMonth() > policy.getCycleDate())
 					{
-						logger.info("In If Condition");
-						startDateTime = startDateTime.withDayOfMonth(policy.getCycleDate());
+						logger.info("In If Condition Start date after cycle date - billing starts from actual start date: " + startDateTime.format(formatter));
 					}
 					else
 					{
