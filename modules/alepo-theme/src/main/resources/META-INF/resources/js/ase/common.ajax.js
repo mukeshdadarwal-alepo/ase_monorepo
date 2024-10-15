@@ -294,7 +294,7 @@ function closeForm(url) {
 	location.href=url;
 }
 
-function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack, customMsgFlag) {
+function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack, customMsgFlag ,buttonsToDisable) {
 	var actionHTML;
 	clearAlert();
 	jQuery('#' + formId).addClass('crudform error');
@@ -303,8 +303,23 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 		beforeSubmit : function() {
 			clearAlert();
 			if ($('#' + formId).valid()) {
-				//actionHTML = $('#' + formId).find('.actions').html();
+                if (buttonsToDisable && Array.isArray(buttonsToDisable)) {
+                    buttonsToDisable.forEach(function(buttonId) {
+                        var $button = $('#' + buttonId);
+                        $button.prop('disabled', true);
+                        // Find existing icon and replace with spinner
+                        var $icon = $button.find('i');
+                        if ($icon.length > 0) {
+                            $icon.data('original-class', $icon.attr('class'));
+                            $icon.attr('class', 'spin-icon fa fa-spinner fa-spin');
+                        } else {
+                            // If no icon exists, prepend spinner
+                            $button.prepend('<i class="spin-icon fa fa-spinner fa-spin"></i> ');
+                        }
+                    });
+                }else {
 				showProgressAlert($('#' + formId), "Processing request!");
+                }
 				return true;
 			}
 			return false;
@@ -331,29 +346,15 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 				} else {
 					showErrorAlert($('#' + formId), data.statusText);
 				}
-				
-				//$('#' + formId).find('.actions').html(actionHTML);
 				resetProgressAlert($('#' + formId));
-				/**
-				 * onsuccess attribute of the form is deprecated , as there are less usage of it and can be 
-				 * easily replaced with onSuccessExecute. Handling this attribute is making the factionality 
-				 * redundant is not supported henceforth 
-				 */
-				/*var onsuccess = $('#' + formId).attr("onsuccess");
-				try{
-	    			if(onsuccess!=null && onsuccess!=undefined && onsuccess!=""){
-	    				parent[onsuccess](data);
-	    			}
-	    			
-	    		}catch(err){
-	    			console.log('err',err);
-	    			try{
-	    				window[onsuccess](data);
-	    			}catch(e){}
-	    		}*/
-	    		
 			}catch(err){
 				console.error('Error occurred ',err);
+			} finally {
+                 // Re-enable specified buttons
+                 restoreButtons(buttonsToDisable);
+				 if (!buttonsToDisable || !Array.isArray(buttonsToDisable)) {
+					resetProgressAlert($('#' + formId));
+				}
 			}
 		},
 		error : function(error) {
@@ -369,11 +370,34 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
     		}
     		catch(err){
     			console.error('Error occurred ',err);
+    		} finally {
+                  // Re-enable specified buttons
+                  restoreButtons(buttonsToDisable);
+				  if (!buttonsToDisable || !Array.isArray(buttonsToDisable)) {
+					resetProgressAlert($('#' + formId));
+				}
     		}
 		}
 	});
 	$('#' + formId).validate();
 }
+
+function restoreButtons(buttonsToDisable) {
+    if (buttonsToDisable && Array.isArray(buttonsToDisable)) {
+        buttonsToDisable.forEach(function(buttonId) {
+            var $button = $('#' + buttonId);
+            $button.prop('disabled', false);
+            // Restore original icon or remove spinner
+            var $icon = $button.find('i.fa-spinner');
+            if ($icon.data('original-class')) {
+                $icon.attr('class', $icon.data('original-class'));
+            } else {
+                $icon.remove();
+            }
+        });
+    }
+}
+
 function extendSuccessActionCall(data,extendSuccessAction,onSuccessCallBack){
 	try
 	{
@@ -1441,6 +1465,10 @@ function getQueryParameters() {
   
   return queryParams;
 }
+function removeFile()
+ {
+   $('#fileName').text('');
+ }
 
 // Function to Destroy and Recreate datePicker
 function datepickerDestroyandRecreate(){

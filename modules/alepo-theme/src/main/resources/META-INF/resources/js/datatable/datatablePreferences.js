@@ -99,7 +99,7 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 			
 			for(var i=0; i<aoColumns.length; i++){
 				var column = aoColumns[i];
-				if(column.sName){
+				if(column.sName && column.title.trim() !== ''){
 					var visibleCheck = column.bVisible ? 'checked': '';
 					var searchableCheck = (mergedColumns.toLowerCase().includes(column.sName.toLowerCase()) || column.sName.toLowerCase().indexOf('group_concat') > 0) ? 'checked' : '';
                     var disableSearchCheck = (searchColumns.toLowerCase().includes(column.sName.toLowerCase()) || column.sName.toLowerCase().indexOf('group_concat') > 0) ? 'disabled' : '';
