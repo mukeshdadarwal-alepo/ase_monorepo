@@ -11,9 +11,12 @@
  */
 package com.alepo.se.crm.billing.service;
 
+import com.alepo.se.crm.billing.model.PaymentAllocation;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
+import java.util.List;
 
 
 /**
@@ -416,7 +419,12 @@ public class PaymentAllocationLocalServiceWrapper implements PaymentAllocationLo
     {
         return _paymentAllocationLocalService;
     }
-
+    
+    @Override
+    public List<PaymentAllocation> getAllocatedPaymentsDetails(long paymentNumber)
+    {
+        return _paymentAllocationLocalService.getAllocatedPaymentsDetails(paymentNumber);
+    }
 
     @Override
     public void setWrappedService(PaymentAllocationLocalService paymentAllocationLocalService)

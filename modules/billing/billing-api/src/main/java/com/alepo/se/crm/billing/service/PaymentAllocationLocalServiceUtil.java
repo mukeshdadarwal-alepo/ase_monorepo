@@ -394,4 +394,9 @@ public class PaymentAllocationLocalServiceUtil
     }
 
     private static volatile PaymentAllocationLocalService _service;
+
+    public static List<PaymentAllocation> getAllocatedPaymentsDetails(long l)
+    {
+        return _service.getAllocatedPaymentsDetails(l);
+    }
 }

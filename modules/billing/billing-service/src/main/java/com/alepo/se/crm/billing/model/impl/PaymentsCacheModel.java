@@ -64,7 +64,7 @@ public class PaymentsCacheModel implements CacheModel<Payments>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(55);
+        StringBundler sb = new StringBundler(57);
         sb.append("{paymentNumber=");
         sb.append(paymentNumber);
         sb.append(", paymentMethod=");
@@ -119,6 +119,8 @@ public class PaymentsCacheModel implements CacheModel<Payments>, Externalizable
         sb.append(transactionFee);
         sb.append(", unAllocatedAmount=");
         sb.append(unAllocatedAmount);
+        sb.append(", reversalPaymentNumber=");
+        sb.append(reversalPaymentNumber);
         sb.append("}");
         return sb.toString();
     }
@@ -281,6 +283,7 @@ public class PaymentsCacheModel implements CacheModel<Payments>, Externalizable
         }
         paymentsImpl.setTransactionFee(transactionFee);
         paymentsImpl.setUnAllocatedAmount(unAllocatedAmount);
+        paymentsImpl.setReversalPaymentNumber(reversalPaymentNumber);
         paymentsImpl.resetOriginalValues();
         return paymentsImpl;
     }
@@ -316,6 +319,7 @@ public class PaymentsCacheModel implements CacheModel<Payments>, Externalizable
         customDate2 = objectInput.readLong();
         transactionFee = objectInput.readDouble();
         unAllocatedAmount = objectInput.readDouble();
+        reversalPaymentNumber = objectInput.readLong();
     }
 
 
@@ -454,6 +458,7 @@ public class PaymentsCacheModel implements CacheModel<Payments>, Externalizable
         objectOutput.writeLong(customDate2);
         objectOutput.writeDouble(transactionFee);
         objectOutput.writeDouble(unAllocatedAmount);
+        objectOutput.writeLong(reversalPaymentNumber);
     }
 
     public long paymentNumber;
@@ -483,4 +488,5 @@ public class PaymentsCacheModel implements CacheModel<Payments>, Externalizable
     public long customDate2;
     public double transactionFee;
     public double unAllocatedAmount;
+    public long reversalPaymentNumber;
 }

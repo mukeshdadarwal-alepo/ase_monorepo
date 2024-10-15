@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.model;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -59,6 +60,7 @@ public class PaymentsSoap implements Serializable
         soapModel.setCustomDate2(model.getCustomDate2());
         soapModel.setTransactionFee(model.getTransactionFee());
         soapModel.setUnAllocatedAmount(model.getUnAllocatedAmount());
+        soapModel.setReversalPaymentNumber(model.getReversalPaymentNumber());
         return soapModel;
     }
 
@@ -444,6 +446,18 @@ public class PaymentsSoap implements Serializable
         _unAllocatedAmount = unAllocatedAmount;
     }
 
+
+    public long getReversalPaymentNumber()
+    {
+        return _reversalPaymentNumber;
+    }
+
+
+    public void setReversalPaymentNumber(long reversalPaymentNumber)
+    {
+        _reversalPaymentNumber = reversalPaymentNumber;
+    }
+
     private long _paymentNumber;
     private int _paymentMethod;
     private Date _createDate;
@@ -471,4 +485,5 @@ public class PaymentsSoap implements Serializable
     private Date _customDate2;
     private double _transactionFee;
     private double _unAllocatedAmount;
+    private long _reversalPaymentNumber;
 }
