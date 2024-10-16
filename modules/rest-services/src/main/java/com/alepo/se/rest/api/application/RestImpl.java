@@ -8,7 +8,6 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
 
-import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MultivaluedMap;
 
 import org.osgi.service.component.annotations.Component;
@@ -20,12 +19,12 @@ public class RestImpl implements RestService
 {
 
     @Override
-    public RestResponse get(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest)
+    public RestResponse get(String operationName, MultivaluedMap<String, String> queryParams)
     {
         DelegateResponse delegateResponse = new DelegateResponse();
         try
         {
-            DelegateContext context = RestConverter.convertRequestToDelegateContext(queryParams, httpServletRequest);
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(operationName, queryParams);
             delegateResponse = _delegateHandlerService.process(context);
         }
         catch (AlepoCustomException ae)
@@ -41,12 +40,12 @@ public class RestImpl implements RestService
 
 
     @Override
-    public RestResponse post(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    public RestResponse post(String operationName, MultivaluedMap<String, String> formParams)
     {
         DelegateResponse delegateResponse = new DelegateResponse();
         try
         {
-            DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(operationName, formParams);
             delegateResponse = _delegateHandlerService.process(context);
         }
         catch (AlepoCustomException ae)
@@ -58,12 +57,12 @@ public class RestImpl implements RestService
 
 
     @Override
-    public RestResponse put(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    public RestResponse put(String operationName, MultivaluedMap<String, String> formParams)
     {
         DelegateResponse delegateResponse = new DelegateResponse();
         try
         {
-            DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(operationName, formParams);
             delegateResponse = _delegateHandlerService.process(context);
         }
         catch (AlepoCustomException ae)
