@@ -26,12 +26,12 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 		<table class="taglib-search-iterator">
 			<tr>
 				<td width="40%"><label><liferay-ui:message key="SERVICE_NAME" /></label></td>
-				<td width="60%"><b class="ml-1"><%=serviceName%></b>
+				<td width="60%"><b class="ml-2"><%=serviceName%></b>
 								<input type="hidden" name="<portlet:namespace/>serviceName" value="<%=serviceName%>"> </td>	
 			</tr>
 			<tr>
 				<td width="40%"><label><liferay-ui:message key="Service Option Name" /></label></td>
-				<td width="60%"><b class="ml-1"><%=serviceOptionName%></b>
+				<td width="60%"><b class="ml-2"><%=serviceOptionName%></b>
 								<input type="hidden"  name="<portlet:namespace/>serviceOptionName" value="<%=serviceOptionName%>"> </td>		
 			</tr>
 		<%
@@ -116,7 +116,7 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 												<%}else if(valueInputControl.equals("0")){										
 											%>
 
-										<select id="outputDataId<%=counter%>" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" style="width: 230px;" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
+										<select id="outputDataId<%=counter%>" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>"  optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
 													<option value="">None</option>
 													<%
 														Map<String, String> parameterValueList = ConfUtil.getInstance()
@@ -185,7 +185,7 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 												counter++;						
 												url.setParameter("counter", counter+"");%>							
 												<%if(!inventorytypeIndex.equals("0")){%>
-													<table width="88%"><tr><td>
+													<table class="w-100"><tr><td class="pr-0">
 												    <div class="search-input-container">
 													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %>  maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %>' >
 													<button type="button" class="search-icon-button"  onclick="modalPopup('<liferay-ui:message key="SELECT_INVENTORY_"/>', '<%=url.toString()%>',800,600,'listsPopup');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
@@ -255,9 +255,9 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 		<tr>
 			<td><label><liferay-ui:message key="Comments"/><font color="red">*</font></label>
 			</td>
-			<td>
+			<td class="pl-2 mr-2">
 			<textarea name="<portlet:namespace/>operationComment" 
-				class="required" maxchars="750" style="width: 230px;"></textarea>
+				class="w-85 required" maxchars="750"></textarea>
 			</td>
 		</tr>
 		</table>

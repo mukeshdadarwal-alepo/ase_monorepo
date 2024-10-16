@@ -32,7 +32,7 @@
 		url=url.replace("serviceName",serviceName);
 		url=url.replace("serviceOptionName",serviceOptionName);
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
-		modalPopup('<liferay-ui:message key="UPDATE_SERVICE" />',url,"500","200");
+		modalPopup('<liferay-ui:message key="UPDATE_SERVICE" />',url,"500","300");
 		return url;
 	}
 
