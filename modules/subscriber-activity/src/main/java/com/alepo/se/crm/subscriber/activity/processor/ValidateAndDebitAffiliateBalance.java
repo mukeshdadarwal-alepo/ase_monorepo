@@ -296,6 +296,10 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         {
             logger_.error(e.getMessage());
         }
+        if(!ctx.containsKey("subscriberId"))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "(subscriberId)");
+        }
         if (!ctx.containsKey("transactionType") && (!ctx.containsKey("amount") || !ctx.containsKey("invoiceNumber")))
         {
             throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "(amount,transactionType)");
@@ -322,7 +326,11 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
             ctx.setValue("transactionType", "Debit");
             if (!ctx.containsKey("operationComment") && !StringUtils.isNotBlank(ctx.getStringValue("operationComment")))
             {
+            	
                 String message = LanguageUtil.get(LocaleUtil.getDefault(), BillingErrorKeys.KEY_PAYMENT_REVERSED_AGAINST_PAYMENTNO) + paymentNumber;
+                if(ctx.containsKey("Comment") && StringUtils.isNotBlank("Comment")){
+                	message = message +'.' +" "+ctx.getStringValue("Comment");
+                }
                 ctx.setValue("operationComment", message);
                 ctx.setValue("description", message);
             }
