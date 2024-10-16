@@ -247,12 +247,12 @@ public class SwitchProductConfigEOPProcessor extends RequestProcessor
                 SwitchProductConfigEOPDetails switchPlanEop = SwitchProductConfigEOPDetailsLocalServiceUtil
                         .createSwitchProductConfigEOPDetails(subscriber, subscriberDetail, serviceOption, serviceRequest.getInputDataParameters());
                 // Process deposit amount
-                float waiverDepositAmount = Float.parseFloat(ServiceFacade.getInstance(ctx.getOperationCode())
-                        .getWaiverDepositAmount(serviceTransaction, serviceRequest, ctx));
-
+                String waiverDepositAmount = ServiceFacade.getInstance(ctx.getOperationCode())
+                        .getWaiverDepositAmount(serviceTransaction, serviceRequest, ctx);
+                String depositObjString = serviceTransaction.getDeposit();
                 long contractIndex = ctx.containsKey("contractIndex") ? GetterUtil.getLong(String.valueOf(ctx.getValue("contractIndex"))) : 0;
                 SwitchProductConfigEOPDetailsLocalServiceUtil.processSwitchProductDepositAmount(switchPlanEop, serviceOption, waiverDepositAmount,
-                        contractIndex);
+                        contractIndex,depositObjString);
                 // Set additional details and persist
                 switchPlanEop.setPlanChangeRequestIndex(eopRequestIndex);
                 switchPlanEop.setCommandState(SwitchProductConfigEOPConstants.CommandType.PURCHASE.getState());

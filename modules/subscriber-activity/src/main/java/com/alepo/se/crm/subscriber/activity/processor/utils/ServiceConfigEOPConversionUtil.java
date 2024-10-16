@@ -52,38 +52,11 @@ public final class ServiceConfigEOPConversionUtil
         SwitchProductConfigEOPDetails eopDetails = SwitchProductConfigEOPDetailsLocalServiceUtil.createSwitchProductConfigEOPDetails(0);
         try
         {
+            BeanUtils.copyProperties(eopDetails, transaction);
             eopDetails.setPlanChangeDetailsIndex(CounterLocalServiceUtil.increment(SwitchProductConfigEOPDetails.class.getName()));
             eopDetails.setPlanChangeRequestIndex(planChangeRequestIndex);
             eopDetails.setCommandState(commandState);
             eopDetails.setServiceTransactionIndex(transaction.getServiceTransactionIndex());
-            eopDetails.setServiceIndex(transaction.getServiceIndex());
-            eopDetails.setServiceOptionIndex(transaction.getServiceOptionIndex());
-            eopDetails.setUserIndex(transaction.getUserIndex());
-            eopDetails.setStartDate(transaction.getStartDate());
-            eopDetails.setEndDate(transaction.getEndDate());
-            eopDetails.setPlanIndex(transaction.getPlanIndex());
-            eopDetails.setBarringStatus(transaction.getBarringStatus());
-            eopDetails.setServiceTokens(transaction.getServiceTokens());
-            eopDetails.setRatingTokens(transaction.getRatingTokens());
-            eopDetails.setSubscriptionIdentifierIndex(transaction.getSubscriptionIdentifierIndex());
-            eopDetails.setLastModify(transaction.getLastModify());
-            eopDetails.setProvisioningStatus(transaction.getProvisioningStatus());
-            eopDetails.setState(transaction.getState());
-            eopDetails.setServiceBillState(transaction.getServiceBillState());
-            eopDetails.setPriorityTokens(transaction.getPriorityTokens());
-         // Copy inputData1 to inputData25
-            for (int i = 1; i <= 25; i++) {
-                String methodName = "setInputData" + i;
-                String getterName = "getInputData" + i;
-                try {
-                    java.lang.reflect.Method setter = eopDetails.getClass().getMethod(methodName, String.class);
-                    java.lang.reflect.Method getter = transaction.getClass().getMethod(getterName);
-                    setter.invoke(eopDetails, getter.invoke(transaction));
-                } catch (Exception e) {
-                    LOGGER.info("Failed to copy inputData" + i, e);
-                }
-            }
-            
             LOGGER.info("Successfully converted ServicesTransactions to SwitchProductConfigEOPDetails. ServiceTransactionIndex: "
                     + transaction.getServiceTransactionIndex() + ", PlanChangeDetailIndex: " + eopDetails.getPlanChangeDetailsIndex());
         }
