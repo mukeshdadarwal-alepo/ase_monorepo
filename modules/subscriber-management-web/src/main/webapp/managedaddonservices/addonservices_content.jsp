@@ -26,12 +26,12 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 		<table class="taglib-search-iterator">
 			<tr>
 				<td width="40%"><label><liferay-ui:message key="SERVICE_NAME" /></label></td>
-				<td width="60%"><b><%=serviceName%></b>
+				<td width="60%"><b class="ml-1"><%=serviceName%></b>
 								<input type="hidden" name="<portlet:namespace/>serviceName" value="<%=serviceName%>"> </td>	
 			</tr>
 			<tr>
 				<td width="40%"><label><liferay-ui:message key="Service Option Name" /></label></td>
-				<td width="60%"><b><%=serviceOptionName%></b>
+				<td width="60%"><b class="ml-1"><%=serviceOptionName%></b>
 								<input type="hidden"  name="<portlet:namespace/>serviceOptionName" value="<%=serviceOptionName%>"> </td>		
 			</tr>
 		<%
@@ -185,7 +185,7 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 												counter++;						
 												url.setParameter("counter", counter+"");%>							
 												<%if(!inventorytypeIndex.equals("0")){%>
-													<table width="88%"><tr><td>
+													<table width="47%"><tr><td>
 												    <div class="search-input-container">
 													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %>  maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %>' >
 													<button type="button" class="search-icon-button"  onclick="modalPopup('<liferay-ui:message key="SELECT_INVENTORY_"/>', '<%=url.toString()%>',800,600,'listsPopup');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>

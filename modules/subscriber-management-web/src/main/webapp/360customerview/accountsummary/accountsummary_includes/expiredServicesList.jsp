@@ -12,27 +12,27 @@
 			userId = users.getSubscriberId();
 			logger.info("UserId : "+ userId);
 	}
-	PortletURL updateURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	updateURL.setParameter("userIndex",userIndex);
-	updateURL.setParameter("subscriberId",userId);
-	updateURL.setWindowState(LiferayWindowState.POP_UP);
-	updateURL.setParameter("mvcPath","/managedaddonservices/managedaddonservices_form.jsp");
-	updateURL.setParameter("CMD","form");
-	updateURL.setParameter("Name","serviceName");
-	updateURL.setParameter("OptionName","serviceOptionName");
-	updateURL.setParameter("serviceTransactionIndex","SERVICETRANSACTION_INDEX");
-	updateURL.setParameter("expiredServiceCall","true");
-	updateURL.setParameter("Operation","Update");
+	PortletURL expiredURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	expiredURL.setParameter("userIndex",userIndex);
+	expiredURL.setParameter("subscriberId",userId);
+	expiredURL.setWindowState(LiferayWindowState.POP_UP);
+	expiredURL.setParameter("mvcPath","/managedaddonservices/managedaddonservices_form.jsp");
+	expiredURL.setParameter("CMD","form");
+	expiredURL.setParameter("Name","serviceName");
+	expiredURL.setParameter("OptionName","serviceOptionName");
+	expiredURL.setParameter("serviceTransactionIndex","SERVICETRANSACTION_INDEX");
+	expiredURL.setParameter("expiredServiceCall","true");
+	expiredURL.setParameter("Operation","Update");
 	SubscriberState currentState = users.getState();
 %>
 <script type="text/javascript">
-	function addParamToUpdateLink(serviceName,serviceOptionName,stIndex)
+	function addParameterToUpdateLink(serviceName,serviceOptionName,stIndex)
 	{
-		var url='<%=updateURL.toString()%>';
+		var url='<%=expiredURL.toString()%>';
 		url=url.replace("serviceName",serviceName);
 		url=url.replace("serviceOptionName",serviceOptionName);
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
-		modalPopup('<liferay-ui:message key="UPDATE_SERVICE" />',url,"","");
+		modalPopup('<liferay-ui:message key="UPDATE_SERVICE" />',url,"500","200");
 		return url;
 	}
 
@@ -85,7 +85,7 @@
 					if(row["purchaseOption"] != 3)
 					{
 						
-						actionString+= "<a onclick=\"addParamToUpdateLink('"+row["ServiceName"]+"','"+row["serviceOptionName"]+"','"+row["ServiceTransactionIndex"]+"');\"><liferay-ui:message key="UPDATE" /></a>";
+						actionString+= "<a onclick=\"addParameterToUpdateLink('"+row["ServiceName"]+"','"+row["serviceOptionName"]+"','"+row["ServiceTransactionIndex"]+"');\"><liferay-ui:message key="UPDATE" /></a>";
 						
 					}
 				<%	} %>
