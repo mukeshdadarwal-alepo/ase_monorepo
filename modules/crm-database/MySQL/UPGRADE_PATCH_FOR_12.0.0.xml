@@ -1963,7 +1963,7 @@
 		<rollback>
 			<sql>
 			<![CDATA[
-				UPDATE `sqlquery` SET `SQLQUERY`='SELECT [SELECT_CLAUSE] FROM operationshistory join operationsevent on operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  and operationsevent.commandname ='refill' join users on operationshistory.userIndex = users.userIndex join userdetails on operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE  queryid = 'REFILL.LIST.WSRC';
+				UPDATE `sqlquery` SET `SQLQUERY`='SELECT [SELECT_CLAUSE] FROM operationshistory join operationsevent on operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  and operationsevent.commandname =\'refill\' join users on operationshistory.userIndex = users.userIndex join userdetails on operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE  queryid = 'REFILL.LIST.WSRC';
 			]]>
 			</sql>
 		</rollback>
