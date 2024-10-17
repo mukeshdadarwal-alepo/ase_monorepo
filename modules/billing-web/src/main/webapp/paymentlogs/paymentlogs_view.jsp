@@ -263,7 +263,7 @@
 		if (reversalPaymentNumber == 0 && amount > 0) {
 		var selectedUserIndex=userIndex;
         str=str+'<li class="pb-1">';
-        str += '<a href="javascript:;;" id="reversePayment" onclick="reversePayment('+selectedUserIndex+','+index+','+paymentMethod+','+amount+','+userId+'); return false;"><liferay-ui:message key="REVERSE_PAYMENT" /></a>';
+        str += '<a href="javascript:;;" id="reversePayment" onclick="reversePayment('+selectedUserIndex+','+index+','+paymentMethod+','+amount+',\'' + userId + '\'); return false;"><liferay-ui:message key="REVERSE_PAYMENT" /></a>';
         str=str+'</li>';
         }
         <%}%>
