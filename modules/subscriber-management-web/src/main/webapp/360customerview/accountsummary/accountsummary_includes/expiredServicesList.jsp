@@ -12,23 +12,23 @@
 			userId = users.getSubscriberId();
 			logger.info("UserId : "+ userId);
 	}
-	PortletURL expiredURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	expiredURL.setParameter("userIndex",userIndex);
-	expiredURL.setParameter("subscriberId",userId);
-	expiredURL.setWindowState(LiferayWindowState.POP_UP);
-	expiredURL.setParameter("mvcPath","/managedaddonservices/managedaddonservices_form.jsp");
-	expiredURL.setParameter("CMD","form");
-	expiredURL.setParameter("Name","serviceName");
-	expiredURL.setParameter("OptionName","serviceOptionName");
-	expiredURL.setParameter("serviceTransactionIndex","SERVICETRANSACTION_INDEX");
-	expiredURL.setParameter("expiredServiceCall","true");
-	expiredURL.setParameter("Operation","Update");
+	PortletURL updateURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	updateURL.setParameter("userIndex",userIndex);
+	updateURL.setParameter("subscriberId",userId);
+	updateURL.setWindowState(LiferayWindowState.POP_UP);
+	updateURL.setParameter("mvcPath","/managedaddonservices/managedaddonservices_form.jsp");
+	updateURL.setParameter("CMD","form");
+	updateURL.setParameter("Name","serviceName");
+	updateURL.setParameter("OptionName","serviceOptionName");
+	updateURL.setParameter("serviceTransactionIndex","SERVICETRANSACTION_INDEX");
+	updateURL.setParameter("expiredServiceCall","true");
+	updateURL.setParameter("Operation","Update");
 	SubscriberState currentState = users.getState();
 %>
 <script type="text/javascript">
 	function addParameterToUpdateLink(serviceName,serviceOptionName,stIndex)
 	{
-		var url='<%=expiredURL.toString()%>';
+		var url='<%=updateURL.toString()%>';
 		url=url.replace("serviceName",serviceName);
 		url=url.replace("serviceOptionName",serviceOptionName);
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
