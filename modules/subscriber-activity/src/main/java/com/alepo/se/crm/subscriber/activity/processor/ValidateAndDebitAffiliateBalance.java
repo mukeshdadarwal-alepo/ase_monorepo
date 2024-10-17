@@ -326,7 +326,11 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
             ctx.setValue("transactionType", "Debit");
             if (!ctx.containsKey("operationComment") && !StringUtils.isNotBlank(ctx.getStringValue("operationComment")))
             {
+            	
                 String message = LanguageUtil.get(LocaleUtil.getDefault(), BillingErrorKeys.KEY_PAYMENT_REVERSED_AGAINST_PAYMENTNO) + paymentNumber;
+                if(ctx.containsKey("Comment") && StringUtils.isNotBlank("Comment")){
+                	message = message +'.' +" "+ctx.getStringValue("Comment");
+                }
                 ctx.setValue("operationComment", message);
                 ctx.setValue("description", message);
             }

@@ -206,46 +206,54 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
     private void processCashback(DelegateContext ctx, JSONObject json)
             throws AlepoCustomException, NumberFormatException, AlepoRollBackException, PortalException, SystemException
     {
-        Map<String, Double> allocateedInvoiceAmountMap = null;
-        boolean isPrepaidUser;
-        int parentPaymentNumber = GetterUtil.getInteger((String) ctx.getStringValue("paymentNumber"));
-        Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), Payments.class);
-        Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-        isPrepaidUser = subscriber.isPrepaid();
-        payment.setUserIndex(subscriber.getSubscriberIndex());
-        Double value = Double.parseDouble(json.getString("value"));
-        logger.info("Process cashback " + value + " for subscriber : " + subscriber.getSubscriberId());
-        payment.setAmount(value);
-        payment.setPaymentCurrency(defaultCurrency);
-        payment.setRemark("Cashback");
-        payment.setPaymentMethod(10);   // For Cashback payment method value is 10
-        boolean isAgingFeatureEnabled = GetterUtil
-                .getBoolean(ConfUtil.getInstance().getKeyValue("Constants", "isAgingFeatureEnabled", StringPool.BLANK), false);
-        if (!isPrepaidUser && isAgingFeatureEnabled)
+        try
         {
-            allocateedInvoiceAmountMap = PostAmountHelper.getInstance().getAllocatedInvoiceAmountList(value, subscriber);
+            Map<String, Double> allocateedInvoiceAmountMap = null;
+            boolean isPrepaidUser;
+            int parentPaymentNumber = GetterUtil.getInteger((String) ctx.getStringValue("paymentNumber"));
+            Payments payment = null;
+            payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(Payments.class));
+            Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
+            isPrepaidUser = subscriber.isPrepaid();
+            payment.setUserIndex(subscriber.getSubscriberIndex());
+            Double value = Double.parseDouble(json.getString("value"));
+            logger.info("Process cashback " + value + " for subscriber : " + subscriber.getSubscriberId());
+            payment.setAmount(value);
+            payment.setPaymentCurrency(defaultCurrency);
+            payment.setRemark("Cashback");
+            payment.setPaymentMethod(10);   // For Cashback payment method value is 10
+            boolean isAgingFeatureEnabled = GetterUtil
+                    .getBoolean(ConfUtil.getInstance().getKeyValue("Constants", "isAgingFeatureEnabled", StringPool.BLANK), false);
+            if (!isPrepaidUser && isAgingFeatureEnabled)
+            {
+                allocateedInvoiceAmountMap = PostAmountHelper.getInstance().getAllocatedInvoiceAmountList(value, subscriber);
+            }
+            if (!isPrepaidUser && isAgingFeatureEnabled && MapUtils.isNotEmpty(allocateedInvoiceAmountMap))
+            {
+                logger.info("Cyclic user found. Aging is TRUE and Start automatic payment allocation against unpaid invoice");
+                logger.debug("Allocateed Invoice Amount Map : " + allocateedInvoiceAmountMap);
+                payment = PaymentsLocalServiceUtil.agingPostPayment(payment, allocateedInvoiceAmountMap, ctx.getUser().getScreenName(),
+                        GetterUtil.getString((String) ctx.getValue("description")), ctx.getValue("transactionType").toString());
+            }
+            else
+            {
+                payment = PaymentsLocalServiceUtil.postPayment(payment, ctx.getUser().getScreenName(), "Cashback", null,
+                        ctx.getValue("transactionType").toString());
+            }
+            // BillingTransactions billingTransactionObj =
+            // BillingTransactionsLocalServiceUtil.addBillingTransaction(payment, 3,
+            // parentPaymentNumber);
+            // logger.debug("Billing transaction added with payment referance no : " +
+            // billingTransactionObj.getReference());
+            SubscriberLocalServiceUtil.updateSubscriberPaymentBalance(subscriber, payment.getAmount());
+            logger.info("Cashback post successfully in subscriber payment balance.");
+            ctx.setValue("paymentPromotionType", "Cashback");
+            ctx.setValue("valueString", json.getString("valueString"));
         }
-        if (!isPrepaidUser && isAgingFeatureEnabled && MapUtils.isNotEmpty(allocateedInvoiceAmountMap))
+        catch (ClassNotFoundException e)
         {
-            logger.info("Cyclic user found. Aging is TRUE and Start automatic payment allocation against unpaid invoice");
-            logger.debug("Allocateed Invoice Amount Map : " + allocateedInvoiceAmountMap);
-            payment = PaymentsLocalServiceUtil.agingPostPayment(payment, allocateedInvoiceAmountMap, ctx.getUser().getScreenName(),
-                    GetterUtil.getString((String) ctx.getValue("description")), ctx.getValue("transactionType").toString());
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_FAILED_TO_PROCESS_PAYMENT_PROMOTION);
         }
-        else
-        {
-            payment = PaymentsLocalServiceUtil.postPayment(payment, ctx.getUser().getScreenName(), "Cashback", null,
-                    ctx.getValue("transactionType").toString());
-        }
-        // BillingTransactions billingTransactionObj =
-        // BillingTransactionsLocalServiceUtil.addBillingTransaction(payment, 3,
-        // parentPaymentNumber);
-        // logger.debug("Billing transaction added with payment referance no : " +
-        // billingTransactionObj.getReference());
-        SubscriberLocalServiceUtil.updateSubscriberPaymentBalance(subscriber, payment.getAmount());
-        logger.info("Cashback post successfully in subscriber payment balance.");
-        ctx.setValue("paymentPromotionType", "Cashback");
-        ctx.setValue("valueString", json.getString("valueString"));
     }
 
 
