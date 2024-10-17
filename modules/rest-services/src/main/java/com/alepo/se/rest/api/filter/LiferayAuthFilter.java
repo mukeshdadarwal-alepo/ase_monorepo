@@ -1,5 +1,6 @@
 package com.alepo.se.rest.api.filter;
 
+import com.alepo.se.rest.api.util.RestUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
@@ -11,8 +12,6 @@ import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.Base64;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.util.List;
 import java.util.StringTokenizer;
@@ -24,7 +23,6 @@ public class LiferayAuthFilter implements AuthFilter
 {
 
     private Log _log = LogFactoryUtil.getLog(LiferayAuthFilter.class.getName());
-    private String ALLOWED_API_ROLES_FOR_API = GetterUtil.get(PortalUtil.getPortalProperties().getProperty("allowedRolesForApi"), "API");
 
 
     @Override
@@ -66,16 +64,7 @@ public class LiferayAuthFilter implements AuthFilter
                 requestContext.abortWith(AuthFilter.getAuthError(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE));
                 return;
             }
-            String[] allowedRoles = ALLOWED_API_ROLES_FOR_API.split(",");
-            boolean isUserHasAllowedApiRoles = false;
-            for (String allowedRole : allowedRoles)
-            {
-                if (UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), allowedRole, user.getUserId(), true))
-                {
-                    isUserHasAllowedApiRoles = true;
-                    break;
-                }
-            }
+            boolean isUserHasAllowedApiRoles = RestUtil.hasAllowedApiRole(user.getCompanyId(), user.getUserId());
             if (!isUserHasAllowedApiRoles)
             {
                 requestContext.abortWith(AuthFilter.getAuthError(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE));
