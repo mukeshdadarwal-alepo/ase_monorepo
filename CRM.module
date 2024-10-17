@@ -25,6 +25,7 @@ portal-extension-web:portal-extension-web:com.alepo.se.liferay.jsp.override*.jar
 import-export/import-export-api:import-export-api:com.alepo.se.batchjob.api*.jar:v12.3.0:v12.3.1
 import-export/import-export-service:import-export-service:com.alepo.se.batchjob.service*.jar:v12.3.0:v12.3.1
 import-export-web:import-export-web:import-export-web.war:v12.3.1:v12.3.2
+generic-webservice/generic-webservice-api:generic-webservice-api:com.alepo.product.ase.api*.jar:v12.3.0:v12.3.1
 rest-services:rest-services:com.alepo.se.rest.api*.jar:v12.3.1:v12.3.2
 alepo-client:alepo-client:com.alepo.se.crm.web.client*.jar:v12.3.1:v12.3.2
 alepo-fsm-library:alepo-fsm-library:com.alepo.stateful.api*.jar:v12.3.0:v12.3.1
