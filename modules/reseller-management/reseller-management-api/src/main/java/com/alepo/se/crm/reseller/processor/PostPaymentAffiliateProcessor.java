@@ -51,7 +51,7 @@ public class PostPaymentAffiliateProcessor extends RequestProcessorAbstract
      *
      * @AIGeneratedComment.
      */
-    protected DecimalFormat df = new DecimalFormat(ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf").get("currencyFormat"));
+    protected DecimalFormat df = new DecimalFormat(ConfUtil.getInstance().getKeyValues("[Constants]", "admin.conf").get("currencyFormat"));
 
 
     /**
