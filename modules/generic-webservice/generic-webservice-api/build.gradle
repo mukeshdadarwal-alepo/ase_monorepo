@@ -41,6 +41,7 @@ dependencies {
 	compileOnly project(":modules:notification:notification-api")
 	compileOnly project(":modules:liferay-extension:liferay-extension-api")
 	compileOnly project(":modules:liferay-extension:keycloak-connect")
+	compileOnly project(":modules:rest-util")
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly 'org.apache.axis:axis:1.4'
 	compileOnly 'jakarta.xml.ws:jakarta.xml.ws-api:2.3.3'
