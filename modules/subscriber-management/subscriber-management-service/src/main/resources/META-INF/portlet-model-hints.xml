@@ -242,6 +242,30 @@
 		<field name="pin" type="String" />
 		<field name="updatedTimeStamp" type="Date" />
 	</model>
+	<model name="com.alepo.se.crm.subscriber.model.QrCode">
+		<field name="qrCodeIndex" type="long" />
+		<field name="generateDate" type="Date" />
+		<field name="expiryDate" type="Date" />
+		<field name="sentTime" type="Date" />
+		<field name="status" type="int" />
+		<field name="qrcodeString" type="String" />
+		<field name="subscriberIndex" type="Long" />
+		<field name="entity" type="String" />
+		<field name="entityIndex" type="Long" />
+	</model>
+	<model name="com.alepo.se.crm.subscriber.model.QrCodeHistory">
+		<field name="qrCodeHistoryIndex" type="long" />
+		<field name="historyDate" type="Date" />
+		<field name="qrCodeIndex" type="long" />
+		<field name="generateDate" type="Date" />
+		<field name="expiryDate" type="Date" />
+		<field name="sentTime" type="Date" />
+		<field name="status" type="int" />
+		<field name="qrcodeString" type="String" />
+		<field name="subscriberIndex" type="Long" />
+		<field name="entity" type="String" />
+		<field name="entityIndex" type="Long" />
+	</model>
 	<model name="com.alepo.se.crm.subscriber.model.RecurringGiftTransfer">
 		<field name="recurringGiftTransferIndex" type="long" />
 		<field name="gifterSubscriptionIdentifier" type="String" />
@@ -440,6 +464,19 @@
 		<field name="serviceTransactionBankIndex" type="long" />
 		<field name="serviceTransactionIndex" type="Long" />
 		<field name="bankInstanceIndex" type="Long" />
+	</model>
+	<model name="com.alepo.se.crm.subscriber.model.SMDPRequestLogs">
+		<field name="smdpRequestLogIndex" type="long" />
+		<field name="subscriberId" type="String" />
+		<field name="subscriberIndex" type="long" />
+		<field name="operationName" type="String" />
+		<field name="apiName" type="String" />
+		<field name="timestamp" type="Date" />
+		<field name="transactionId" type="String" />
+		<field name="status" type="int" />
+		<field name="request" type="String" />
+		<field name="response" type="String" />
+		<field name="retryCount" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.Subscriber">
 		<field name="subscriberIndex" type="long" />
