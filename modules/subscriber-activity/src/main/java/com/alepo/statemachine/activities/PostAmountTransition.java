@@ -1,5 +1,8 @@
 package com.alepo.statemachine.activities;
 
+import com.alepo.notification.processors.vo.DataItem;
+import com.alepo.notification.processors.vo.TriggerRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -17,9 +20,11 @@ import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.model.BankInstances;
 import com.alepo.se.crm.subscriber.model.CreditLineStatement;
 import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.CreditLineStatementLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.notification.service.NotificationServiceUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.alepo.stateful.Guard;
 import com.alepo.stateful.TransitionAction;
@@ -34,6 +39,9 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.SortedMap;
@@ -163,6 +171,7 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
                     amount = -amount;
                     ctx.setValue("amount", amount);
                 }
+                notificationEvent(ctx,amount);
             }
             else if (transactionType.equalsIgnoreCase("Credit"))
             {
@@ -274,6 +283,73 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
             changedAttributes.put("Main Wallet Balance", balance);
             logger.info("new main balance " + balance);
             ctx.setValue("changedAttributes", changedAttributes);
+        }
+    }
+
+
+    private void notificationEvent(StateFullContext ctx, double amount)
+    {
+        List<String> eventList = new ArrayList<String>();
+        Map<String, String> keyparamMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
+        try
+        {
+            SubscriberDetail subscriberDetailObj = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
+            if (!StringUtils.isEmpty(subscriberDetailObj.getEmail()))
+            {
+                eventList.add("PAYMENT_REVERSAL_EMAIL_UPDATE");
+                keyparamMap.put("EMAIL", subscriberDetailObj.getEmail());
+            }
+            if (!StringUtils.isEmpty(subscriberDetailObj.getMobile()))
+            {
+                eventList.add("PAYMENT_REVERSAL_SMS_UPDATE");
+                keyparamMap.put("MOBILE", subscriberDetailObj.getMobile());
+            }
+            keyparamMap.put("FIRSTNAME", subscriberDetailObj.getFirstName());
+            keyparamMap.put("LASTNAME", subscriberDetailObj.getLastName());
+            keyparamMap.put("REVERSALPAYMENTNUMBER", ctx.getStringValue("reversePaymentNumber"));
+            keyparamMap.put("REMARK", "remark");
+            keyparamMap.put("AMOUNT", String.valueOf(amount));
+            keyparamMap.put("CREATEDATE", ctx.getStringValue("createdate"));
+            List<DataItem> dataItemsList = new ArrayList<DataItem>();
+            for (Map.Entry<String, String> entry : keyparamMap.entrySet())
+            {
+                DataItem item = new DataItem();
+                item.setKey(entry.getKey());
+                item.setValue(String.valueOf(entry.getValue()));
+                dataItemsList.add(item);
+            }
+            for (String eventName : eventList)
+            {
+                logger.info("Triggering event : " + eventName);
+                TriggerRequest request = new TriggerRequest();
+                request.setEventName(eventName);
+                request.setSync(false);
+                request.setPriority(4);;
+                request.setDataItems(dataItemsList.toArray(new DataItem[dataItemsList.size()]));
+                TriggerRequest[] requestArr = new TriggerRequest[1];
+                requestArr[0] = request;
+                TriggerResponse[] responseArray = NotificationServiceUtil.trigger(requestArr);
+                if (responseArray != null)
+                {
+                    logger.info("Response array is: " + Arrays.toString(responseArray));
+                    if (responseArray.length > 0)
+                    {
+                        if (responseArray[0].getStatusCode() == 102)
+                        {
+                            logger.info("Event [" + eventName + "] successfully queued with following parametes [" + keyparamMap + "]");
+                        }
+                        else
+                        {
+                            logger.info("Event [" + eventName + "] failed. Parametes passed [" + keyparamMap + "]");
+                        }
+                    }
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error("Error occured while sending notification" + e.getMessage());
+            logger.error(e);
         }
     }
 
