@@ -5,6 +5,7 @@ Revision: HEAD
 Branch: main
 Export-Package: \
 	org.json.*,\
+	com.google.zxing.*,\
 	com.google.gson.*,\
 	com.google.common.base,\
 	com.google.common.collect,\
@@ -43,6 +44,7 @@ Import-Package: \
 	!org.aspectj.runtime.internal,\
 	!org.apache.avalon.*,\
 	!org.apache.log.*,\
+	com.google.zxing.*,\
 	\
 	*
 DynamicImport-Package: *
