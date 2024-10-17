@@ -2052,7 +2052,6 @@
 	<changeSet author="mayur.jaware" id="03Oct2024_16:20:00_tag">
 		<tagDatabase tag="12.3.2_03Oct2024_16:20:00" />
 	</changeSet>
-
 	<changeSet author="ruhi.sharma" id="17Oct2024_13:20:00">
 		<comment>SER-11968: As a customer, I want to be notified when my payment reversal has been processed</comment>
 		<sql>
@@ -2073,5 +2072,4 @@
 	<changeSet author="ruhi.sharma" id="17Oct2024_13:20:00_tag">
 		<tagDatabase tag="12.3.2_17Oct2024_13:20:00" />
 	</changeSet>
-
 </databaseChangeLog>
