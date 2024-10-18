@@ -335,7 +335,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
                 ctx.setValue("description", message);
             }
         }
-        if (ctx.getStringValue("PaymentMethod").equalsIgnoreCase("10"))
+        if (ctx.getStringValue("PaymentMethod").equalsIgnoreCase("10") && ctx.containsKey("reversePaymentNumber"))
         {
             throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_REVERSE_AGAINST_INVALID_PAYMENT_METHOD);
         }
