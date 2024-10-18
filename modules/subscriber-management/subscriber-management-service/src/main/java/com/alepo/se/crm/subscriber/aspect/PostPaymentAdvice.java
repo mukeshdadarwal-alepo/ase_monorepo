@@ -1,5 +1,6 @@
 package com.alepo.se.crm.subscriber.aspect;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.billing.model.CashRegister;
@@ -22,7 +23,6 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 
 import java.util.List;
 
@@ -110,7 +110,9 @@ public class PostPaymentAdvice
                     throw e;
                 }
             }
-            if (ctx.containsKey("reversePaymentNumber") && ctx.getStringValue("transactionType").equalsIgnoreCase("Debit"))
+            boolean isAlepoCMDeployed = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("[AlepoDeployedSystems]", "CM", "admin.conf"),
+                    false);
+            if (isAlepoCMDeployed && ctx.containsKey("reversePaymentNumber") && ctx.getStringValue("transactionType").equalsIgnoreCase("Debit"))
             {
                 String subscriberId = ctx.getStringValue("subscriberId");
                 String queryId = "DunningList.query";
