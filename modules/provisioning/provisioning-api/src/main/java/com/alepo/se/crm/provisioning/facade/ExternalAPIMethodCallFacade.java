@@ -233,14 +233,15 @@ public class ExternalAPIMethodCallFacade
             response.setStatusCode(0);
             json.put("ReverseDunning", response.getResponseObject().toString());
             logger.debug(json.toString());
+            Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
+            subscriber.setAccountStatus(SubscriberState.DUNNING.getIntValue());
+            subscriber.setAccountStatusDate(ctx.getDateStamp());
+            SubscriberLocalServiceUtil.updateSubscriber(subscriber);
         }
         else
         {
             json.put("ReverseDunning", StringPool.BLANK);
         }
-        Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-        subscriber.setAccountStatus(SubscriberState.DUNNING.getIntValue());
-        SubscriberLocalServiceUtil.updateSubscriber(subscriber);
         return json;
     }
 
