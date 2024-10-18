@@ -1,5 +1,6 @@
 package com.alepo.se.crm.subscriber.aspect;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.billing.model.CashRegister;
@@ -116,7 +117,9 @@ public class PostPaymentAdvice
                 String queryId = "DunningList.query";
                 String queryStr = SqlQueriesUtil.getInstance().getQuery(queryId) + " AND u.USERID = '" + subscriberId + "'";
                 List<Object[]> extractedList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, null, null, null, 0, 100);
-                if (!extractedList.isEmpty())
+                boolean isAlepoCMDeployed = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("[AlepoDeployedSystems]", "CM", "admin.conf"),
+                        false);
+                if (!extractedList.isEmpty() && isAlepoCMDeployed)
                 {
                     ctx.setValue("isDunningCalled", true);
                     callCM(ctx);
