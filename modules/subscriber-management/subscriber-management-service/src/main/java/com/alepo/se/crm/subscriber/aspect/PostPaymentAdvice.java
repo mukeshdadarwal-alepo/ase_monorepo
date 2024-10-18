@@ -23,7 +23,6 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 
 import java.util.List;
 
@@ -111,15 +110,15 @@ public class PostPaymentAdvice
                     throw e;
                 }
             }
-            if (ctx.containsKey("reversePaymentNumber") && ctx.getStringValue("transactionType").equalsIgnoreCase("Debit"))
+            boolean isAlepoCMDeployed = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("[AlepoDeployedSystems]", "CM", "admin.conf"),
+                    false);
+            if (isAlepoCMDeployed && ctx.containsKey("reversePaymentNumber") && ctx.getStringValue("transactionType").equalsIgnoreCase("Debit"))
             {
                 String subscriberId = ctx.getStringValue("subscriberId");
                 String queryId = "DunningList.query";
                 String queryStr = SqlQueriesUtil.getInstance().getQuery(queryId) + " AND u.USERID = '" + subscriberId + "'";
                 List<Object[]> extractedList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, null, null, null, 0, 100);
-                boolean isAlepoCMDeployed = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("[AlepoDeployedSystems]", "CM", "admin.conf"),
-                        false);
-                if (!extractedList.isEmpty() && isAlepoCMDeployed)
+                if (!extractedList.isEmpty())
                 {
                     ctx.setValue("isDunningCalled", true);
                     callCM(ctx);
