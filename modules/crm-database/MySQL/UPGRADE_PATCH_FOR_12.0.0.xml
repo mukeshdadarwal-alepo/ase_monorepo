@@ -2052,4 +2052,22 @@
 	<changeSet author="mayur.jaware" id="03Oct2024_16:20:00_tag">
 		<tagDatabase tag="12.3.2_03Oct2024_16:20:00" />
 	</changeSet>
+	<changeSet author="mayur.jaware" id="18Oct2024_17:00:00">
+		<comment>SER-11987: Payment Reversal - Payment reversal is failing and subscriber is moved to Dunning abruptly without any import to CM</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('CM', 'false', 'text', '1', 'AlepoDeployedSystems', 'AlepoDeployedSystems group is used for to get alepo other component is deployed or not. CM component is deployed then it is true', '', '0', '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'CM' and CONFIGGROUP = 'AlepoDeployedSystems';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="mayur.jaware" id="18Oct2024_17:00:00_tag">
+		<tagDatabase tag="12.3.2_18Oct2024_17:00:00" />
+	</changeSet>
 </databaseChangeLog>
