@@ -2052,13 +2052,31 @@
 	<changeSet author="mayur.jaware" id="03Oct2024_16:20:00_tag">
 		<tagDatabase tag="12.3.2_03Oct2024_16:20:00" />
 	</changeSet>
+	<changeSet author="mayur.jaware" id="18Oct2024_17:00:00">
+		<comment>SER-11987: Payment Reversal - Payment reversal is failing and subscriber is moved to Dunning abruptly without any import to CM</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('CM', 'false', 'text', '1', 'AlepoDeployedSystems', 'AlepoDeployedSystems group is used for to get alepo other component is deployed or not. CM component is deployed then it is true', '', '0', '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'CM' and CONFIGGROUP = 'AlepoDeployedSystems';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="mayur.jaware" id="18Oct2024_17:00:00_tag">
+		<tagDatabase tag="12.3.2_18Oct2024_17:00:00" />
+	</changeSet>
 	<changeSet author="ruhi.sharma" id="17Oct2024_13:20:00">
 		<comment>SER-11968: As a customer, I want to be notified when my payment reversal has been processed</comment>
 		<sql>
 			<![CDATA[
 				INSERT INTO event (EVENTNAME, EVENTTYPE, SENTFROM, SUBJECT, CUSTOM1, CUSTOM2, CUSTOM3, CONTENTS, BEFORESC, AFTERSC, CUSTOM4, isUpdatableByCustomer, displayname, eventCategory) VALUES ('PAYMENT_REVERSAL_SMS_UPDATE', 17, '1234567890', '', '[MOBILE]', '', '', '<p>Dear [FIRSTNAME] [LASTNAME],</p><p>Your payment of [AMOUNT] has been successfully reversed on [CREATEDATE].</p><p>Reversal ID: [REVERSALPAYMENTNUMBER]</p><p>Reason: [REMARK]</p><p>If you have any questions, feel free to contact us.</p>', '', '', '', 0, 'PAYMENT_REVERSAL_SMS_UPDATE', 0);
 				INSERT INTO event (EVENTNAME, EVENTTYPE, SENTFROM, SUBJECT, CUSTOM1, CUSTOM2, CUSTOM3, CONTENTS, BEFORESC, AFTERSC, CUSTOM4, isUpdatableByCustomer, displayname, eventCategory) VALUES ('PAYMENT_REVERSAL_EMAIL_UPDATE', 1, 'alepotechnologies@gmail.com', 'Payment Reversal Confirmation – ID: [REVERSALPAYMENTNUMBER]', '[EMAIL]', '', '', '<p>Dear [FIRSTNAME] [LASTNAME],</p><p>Your payment of [AMOUNT] has been successfully reversed on [CREATEDATE].</P><P>Reversal ID: [REVERSALPAYMENTNUMBER]</P><P>Reason: [REMARK]</P><P>If you have any questions, feel free to contact us.</p>', '', '', '', 0, 'PAYMENT_REVERSAL_EMAIL_UPDATE', 0);
-			]]>
+						]]>
 		</sql>
 		<rollback>
 			<sql>
@@ -2072,4 +2090,25 @@
 	<changeSet author="ruhi.sharma" id="17Oct2024_13:20:00_tag">
 		<tagDatabase tag="12.3.3_17Oct2024_13:20:00" />
 	</changeSet>
+	<changeSet author="ruhi.sharma" id="21Oct2024_10:15:00">
+    <comment>SER-11713: As a system administrator, I want to configure limits related to payment reversal in the system</comment>
+    <sql>
+        <![CDATA[
+            INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('Daily_Amount_Limit', '100', 'text', '1', 'Payment_Reversal', 'Daily amount limit for Payment Reversal', '', '0', '0');
+            INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('Daily_Limit', '3', 'text', '1', 'Payment_Reversal', 'Daily count limit for Payment Reversal', '', '0', '0');
+            INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('Per_Transaction_Limit', '50', 'text', '1', 'Payment_Reversal', 'Per transaction limit for payment reversal', '', '0', '0');
+            INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('Reversal_Time_Window', '30', 'text', '1', 'Payment_Reversal', 'Payment Reversal time limit configuration for required days', '', '0', '0');
+        ]]>
+    </sql>
+    <rollback>
+        <sql>
+            <![CDATA[
+                DELETE FROM systemconfigurations WHERE CONFIGKEY IN ('Daily_Amount_Limit', 'Daily_Limit', 'Per_Transaction_Limit', 'Reversal_Time_Window') AND CONFIGGROUP = 'Payment_Reversal';
+            ]]>
+        </sql>
+    </rollback>
+</changeSet>
+<changeSet author="ruhi.sharma" id="21Oct2024_10:15:00_tag">
+    <tagDatabase tag="12.3.3_21Oct2024_10:15:00" />
+</changeSet>	
 </databaseChangeLog>
