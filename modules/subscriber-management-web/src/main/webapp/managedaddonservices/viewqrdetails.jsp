@@ -10,7 +10,7 @@
     QrCode QRDetails = QrCodeLocalServiceUtil.getQrCodeBySubscriberIndex(subscriberIndex); 
     String finalQRCodeString = QRCodeHelper.createQRCode(QRDetails.getQrcodeString());
     String seperator = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "QRCodePolicy", "Separator"); 
-     actionURL.setParameter("CMD", "sendQrEmail");
+    actionURL.setParameter("CMD", "sendQrEmail");
 %>
 
 <script type="text/javascript">
@@ -20,10 +20,6 @@
         var splitedString = codeString.split(seperator);
         var activationCode = splitedString[2]; // Assuming the activation code is at index 2
         var smdpAddress = splitedString[1];
-
-        console.log("splitedString", splitedString);
-        console.log("activationCode", activationCode);
-        console.log("smdpAddress", smdpAddress);
 
         if (document.getElementById("code")) {
             document.getElementById("code").innerHTML = activationCode;
@@ -54,8 +50,9 @@
                     }
                 },
                 error: function(jqXHR, textStatus, errorThrown) {
-                    showErrorAlert($('#' + response), '<liferay-ui:message key="resend_activation_link_esim_failure"/>');
+                    $('#response').html('<div class="response portlet-msg-error"><liferay-ui:message key="resend_activation_link_esim_failure"/></div>');
                     console.error("AJAX error: " + textStatus + ' : ' + errorThrown);
+                    return;
                 }
             });
     }
