@@ -107,7 +107,7 @@
                         <label><alepo-core:message key="TRANSFER_TO"></alepo-core:message></label>
                     </alepo-core:div>
                     <alepo-core:div class="row" >
-						<alepo-core:buttonsearch class="mr-3 required" id="affiliateIndex" buttonId="affiliate-assign-search" buttonClass="" iconClass="" name="transferTo" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="700" popupheight="800" popupId="affiliateListPopup" />
+						<alepo-core:buttonsearch class="required" id="affiliateIndex" buttonId="affiliate-assign-search" buttonClass="" iconClass="" name="transferTo" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="700" popupheight="800" popupId="affiliateListPopup" />
                     </alepo-core:div>
                 </alepo-core:div>
                 <alepo-core:div class="col-md-6 pb-2" dependson="tranferInventoryItem">
