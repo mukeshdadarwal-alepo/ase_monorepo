@@ -99,7 +99,7 @@ Liferay.on('allPortletsReady', function() {
 	
 	
 	//Generic Card classes
-	jQuery('.aleposewrapper .alepo-card-footer').addClass('d-flex flex-row-reverse row border-top pt-2');
+	jQuery('.aleposewrapper .alepo-card-footer').addClass('card-footer-padding d-flex flex-row-reverse row border-top');
 	jQuery('.aleposewrapper .alepo-card-header').addClass('card-header card-header-padding border-bottom card-border-color');
 	jQuery('.aleposewrapper .alepo-list-header').addClass('card-header list-header-padding border-bottom card-border-color');
 	jQuery('.aleposewrapper .alepo-accordion-header').addClass('card-header card-header-padding bg-gray border-bottom card-border-color');
