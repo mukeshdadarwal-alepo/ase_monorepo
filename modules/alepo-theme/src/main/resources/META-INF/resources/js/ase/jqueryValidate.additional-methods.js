@@ -1515,7 +1515,7 @@ $.validator.addMethod( "mobile", function( value, element ) {
 
 $.validator.addMethod( "ipAddress", function( value, element ) {
 	return this.optional( element ) || /^(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$/i.test( value );
-}, "Invalid IP address." );
+}, "Please enter a valid IP v4 address." );
 
 $.validator.addMethod("notPastDate", function(value, element) {	
 	 if(value!=""){
