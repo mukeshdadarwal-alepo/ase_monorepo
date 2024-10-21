@@ -1,6 +1,13 @@
 <jsp:directive.include file="../init.jsp"/>
 <%@page import="com.liferay.portal.kernel.plugin.PluginPackage" %>
 <%@page import="com.liferay.portal.plugin.PluginPackageUtil" %>
+<%@page import="java.text.SimpleDateFormat"%>
+<%@page import="java.time.format.DateTimeFormatter"%>
+<%@page import="java.time.format.DateTimeParseException"%>
+<%@page import="com.alepo.se.workflow.utils.AjaxHelper"%>
+<%@page import="com.alepo.se.workflow.utils.DateParserHelper"%>
+<%@page import="com.alepo.se.utils.constants.StringPoolExt"%>
+<%@page import="java.util.Calendar"%>;
 
 <%
 	Log logger=LogFactoryUtil.getLog(BillingPolicy.class.getName());
@@ -162,13 +169,44 @@ max-height:110px !important;
 									for (DiscountPolicies rowObj : discountPoliciesList) {
 										String name = rowObj.getDiscountPolicyName();
 										Long index = rowObj.getDiscountPolicyIndex();
-								%>
-									<% if (discountIndex != null) { %>
-										<option value="<%=index.intValue()%>" <% if (discList.contains(index + "")) { %> selected="selected" <% } %> ><%=name%></option>
-									<% } else { %>
-										<option value="<%=index.intValue()%>"><%=name%></option>
-									<% } %>
-								<% } %>
+                                        Date currentDate = new Date();
+                                        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.S");
+                                        Date startDate=rowObj.getStartDate();
+                                        Date endDate=rowObj.getEndDate();
+                                        Date newStartDate = null;
+                                        Date newEndDate = null;
+
+                                        if (startDate != null)
+                                        {
+                                               newStartDate = sdf.parse(startDate.toString());
+
+                                        }
+                                        if (endDate != null)
+                                        {
+                                               newEndDate = sdf.parse(endDate.toString());
+                                        }
+								       boolean showPolicy = false;
+
+                                       if (startDate == null && endDate == null) {
+                                           showPolicy = true;
+                                       } else if (startDate != null && endDate == null) {
+                                           showPolicy = currentDate.after(newStartDate) || currentDate==newStartDate;
+                                       } else if (startDate == null && endDate != null) {
+                                           showPolicy = currentDate.before(newEndDate) || currentDate==newEndDate;
+                                       } else {
+                                           showPolicy = currentDate.after(newStartDate) && currentDate.before(newEndDate) || currentDate==newStartDate ||currentDate==newEndDate;
+                                       }
+                                       if (showPolicy) {
+                                       %>
+                                        <% if (discountIndex != null) { %>
+                                            <option value="<%=index.intValue()%>" <% if (discList.contains(index + "")) { %> selected="selected" <% } %> ><%=name%></option>
+                                        <% } else { %>
+                                            <option value="<%=index.intValue()%>"><%=name%></option>
+                                        <% } %>
+                                <%
+                                    }
+                                %>
+                                <% } %>
 							</select>
 					</alepo-core:div>
 					</alepo-core:div>
