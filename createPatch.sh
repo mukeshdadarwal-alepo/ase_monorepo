@@ -75,11 +75,11 @@ copy_artifacts_files() {
         printf "Copying file $MODULES/$modulePath/$changedFile to ${GREEN}$targetDir${NC}\n"
         cp "$MODULES/$modulePath/$changedFile" "$targetDir/"
         echo "$TOMCAT_VERSION/conf/ase/templates/$(basename $changedFile)" >> $PATCH_PATH/backup-file-list.txt
-    elif [[ $changedFile == *content/Language.properties ]]; then
+    elif [[ $changedFile == *content/*.properties ]]; then
         mkdir -p $PATCH_CONTENT
         printf "Copying file $MODULES/$modulePath/$changedFile to ${GREEN}$PATCH_CONTENT/${NC}\n"
         cp "$MODULES/$modulePath/$changedFile" "$PATCH_CONTENT/"
-        echo "$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content/Language.properties" >> $PATCH_PATH/backup-file-list.txt
+        echo "$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content/$changedFile" >> $PATCH_PATH/backup-file-list.txt
     else
         printf "${ORANGE}Unhandled file type for $moduleName: ${GREEN}$changedFile${NC}\n"
     fi
