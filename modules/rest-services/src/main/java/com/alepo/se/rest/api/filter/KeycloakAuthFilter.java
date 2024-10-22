@@ -81,7 +81,8 @@ public class KeycloakAuthFilter implements AuthFilter
                 requestContext.abortWith(AuthFilter.getAuthError(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INACTIVE_USER));
                 return;
             }
-            if (!UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "API", user.getUserId(), true))
+            boolean isUserHasAllowedApiRoles = RestUtil.hasAllowedApiRole(user.getCompanyId(), user.getUserId());
+            if (!isUserHasAllowedApiRoles)
             {
                 requestContext.abortWith(AuthFilter.getAuthError(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE));
             }
