@@ -2,12 +2,6 @@
 <%@page import="com.liferay.portal.kernel.plugin.PluginPackage" %>
 <%@page import="com.liferay.portal.plugin.PluginPackageUtil" %>
 <%@page import="java.text.SimpleDateFormat"%>
-<%@page import="java.time.format.DateTimeFormatter"%>
-<%@page import="java.time.format.DateTimeParseException"%>
-<%@page import="com.alepo.se.workflow.utils.AjaxHelper"%>
-<%@page import="com.alepo.se.workflow.utils.DateParserHelper"%>
-<%@page import="com.alepo.se.utils.constants.StringPoolExt"%>
-<%@page import="java.util.Calendar"%>;
 
 <%
 	Log logger=LogFactoryUtil.getLog(BillingPolicy.class.getName());
