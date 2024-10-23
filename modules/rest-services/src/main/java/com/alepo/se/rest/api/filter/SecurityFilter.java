@@ -29,7 +29,7 @@ public class SecurityFilter implements ContainerRequestFilter
         }
         final StringTokenizer authHeaderToken = new StringTokenizer(authorization.get(0), " ");
         String authScheme = authHeaderToken.nextToken();
-        AuthFilter authFilter = AuthFilterFactory.getInstance().getAuthFilter(authScheme);
+        AuthFilter authFilter = AuthFilterFactory.getInstance().getAuthFilter();
         authFilter.authenticate(requestContext, authorization, authScheme);
     }
 }

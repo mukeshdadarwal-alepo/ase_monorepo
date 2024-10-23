@@ -17,7 +17,7 @@ public class AuthFilterFactory
     }
 
 
-    public AuthFilter getAuthFilter(String authScheme)
+    public AuthFilter getAuthFilter()
     {
         boolean isKeycloakSSOEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.keycloak.sso.enabled"), false);
         if (isKeycloakSSOEnabled)
