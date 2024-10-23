@@ -1,5 +1,8 @@
 <jsp:directive.include file="../../../init.jsp"/>
-
+<%@page import="java.text.SimpleDateFormat"%>
+<%@page import="com.alepo.se.workflow.utils.DateParserHelper"%>;
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>;
+<%@page import="com.alepo.se.utils.constants.StringPoolExt"%>;
 <% if(request.getParameter("conditional")!=null && request.getParameter("conditional").equals("true") ){ %>
 	<style>
 		.cDisplay{
@@ -114,19 +117,48 @@
 								
 						        String name = rowObj.getDiscountPolicyName();
 						        Long index = rowObj.getDiscountPolicyIndex();
-						%>
-						<%
-						if(rowObj.getType()!=3)//this condition will not list out 'Advance Payment Promotion' at the time of updating.
-						{
-						if(!StringUtils.isEmpty(discountPolicyIndex) &&  discountPolicyIndex != null ){
-							%>
-							<option <%=(discountPolicyIndex.contains(String.valueOf(index.intValue())))? "selected" : "" %> value="<%=index.intValue() %>"><%=name %></option>
-						<%}else{%>
-							<option value="<%=index.intValue() %>"><%=name %></option>
-							<%} %>
-						<%}
-							}
-						%>
+						        Date currentDate = new Date();
+                                SimpleDateFormat simpleDateFormat = new SimpleDateFormat(ConfUtil.get("admin.date.format")+ " " + ConfUtil.get("admin.time.format"));
+                                Date startDate=rowObj.getStartDate();
+                                Date endDate=rowObj.getEndDate();
+                                String startDateRange ="";
+                                String endDateRange ="";
+                                Date newStartDate = null;
+                                Date newEndDate = null;
+                                if (startDate != null) {
+                                   startDateRange = simpleDateFormat.format(startDate);
+                                   newStartDate = DateParserHelper.getInstance().parseDate(startDateRange, StringPoolExt.EQ);
+                                }
+                                if (endDate != null)
+                                {
+                                  endDateRange = simpleDateFormat.format(endDate);
+                                  newEndDate =  DateParserHelper.getInstance().parseDate(endDateRange, StringPoolExt.EQ);
+                                }
+                                boolean showPolicy = false;
+                                if (startDate == null && endDate == null)
+                                {
+                                  showPolicy = true;
+                                } else if (startDate != null && endDate == null) {
+                                   showPolicy = currentDate.after(newStartDate) || currentDate.equals(newStartDate);
+                                } else if (startDate == null && endDate != null) {
+                                  showPolicy = currentDate.before(newEndDate) || currentDate.equals(newEndDate);
+                                } else {
+                                  showPolicy = currentDate.after(newStartDate) && currentDate.before(newEndDate) || currentDate.equals(newEndDate) || currentDate.equals(newStartDate);
+                                }
+                                if (showPolicy) {
+						        %>
+						        <%
+						       if(rowObj.getType()!=3)//this condition will not list out 'Advance Payment Promotion' at the time of updating.
+						       {
+						       if(!StringUtils.isEmpty(discountPolicyIndex) &&  discountPolicyIndex != null ){
+							   %>
+							   <option <%=(discountPolicyIndex.contains(String.valueOf(index.intValue())))? "selected" : "" %> value="<%=index.intValue() %>"><%=name %></option>
+						       <%}else{%>
+							   <option value="<%=index.intValue() %>"><%=name %></option>
+							   <%} %>
+						       <%}
+							   } }
+						    %>
 					</select>
             </alepo-core:div>
          </alepo-core:div>
