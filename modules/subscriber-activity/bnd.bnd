@@ -27,6 +27,7 @@ Export-Package: \
     com.alepo.se.crm.subscriber.activity.processor.chatbotlog,\
     com.alepo.se.crm.subscriber.activity.processor.credittransfer,\
     com.alepo.se.crm.subscriber.activity.processor.dunning,\
+    com.alepo.se.crm.subscriber.activity.processor.esim,\
     com.alepo.se.crm.subscriber.activity.processor.freeze,\
     com.alepo.se.crm.subscriber.activity.processor.history,\
     com.alepo.se.crm.subscriber.activity.processor.inventory,\
@@ -40,6 +41,7 @@ Export-Package: \
     com.alepo.se.crm.subscriber.activity.processor.paymentpromotion,\
     com.alepo.se.crm.subscriber.activity.processor.pin,\
     com.alepo.se.crm.subscriber.activity.processor.promotionoffer,\
+    com.alepo.se.crm.subscriber.activity.processor.qrcode,\
     com.alepo.se.crm.subscriber.activity.processor.refill,\
     com.alepo.se.crm.subscriber.activity.processor.service,\
     com.alepo.se.crm.subscriber.activity.processor.service.cancel,\
