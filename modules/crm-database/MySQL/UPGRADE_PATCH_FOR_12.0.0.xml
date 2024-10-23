@@ -2344,5 +2344,23 @@
     </changeSet>
     <changeSet author='adarsh.kotian' id='23October2024_14:45:30_tag'>
         <tagDatabase tag='12.3.2_23October2024_14:45:30' />
-    </changeSet>	
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='23October2024_15:45:00'>
+       <comment>SER-11968: As a customer, I want to be notified when my payment reversal has been processed</comment>
+       <sql>
+           <![CDATA[
+   			INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('paymentReversalParam','EMAIL,MOBILE,FIRSTNAME,LASTNAME,REVERSALPAYMENTNUMBER,REMARK,AMOUNT,CREATEDATE','text',1,'PipelineConfig','Notification params for payment reversal','',0,'0');
+   		]]>
+       </sql>
+       <rollback>
+           <sql>
+               <![CDATA[
+   				DELETE FROM systemconfigurations WHERE CONFIGKEY='paymentReversalParam' AND CONFIGGROUP='PipelineConfig';
+   			]]>
+           </sql>
+       </rollback>
+   </changeSet>
+   <changeSet author='ruhi.sharma' id='23October2024_15:45:00_tag'>
+       <tagDatabase tag='12.3.3_23October2024_15:45:00' />
+   </changeSet>	
 </databaseChangeLog>
