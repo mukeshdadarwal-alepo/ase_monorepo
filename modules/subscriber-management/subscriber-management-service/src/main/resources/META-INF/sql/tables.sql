@@ -320,6 +320,32 @@ create table pinhistory (
 	updatedtimestamp DATE null
 );
 
+create table qrcode (
+	QrCodeIndex LONG not null primary key,
+	GenerateDate DATE null,
+	ExpiryDate DATE null,
+	SentTime DATE null,
+	Status INTEGER,
+	QrCodeString VARCHAR(75) null,
+	SubscriberIndex LONG,
+	Entity VARCHAR(75) null,
+	EntityIndex LONG
+);
+
+create table qrcodehistory (
+	QrCodeHistoryIndex LONG not null primary key,
+	HistoryDate DATE null,
+	QrCodeIndex LONG,
+	GenerateDate DATE null,
+	ExpiryDate DATE null,
+	SentTime DATE null,
+	Status INTEGER,
+	QrCodeString VARCHAR(75) null,
+	SubscriberIndex LONG,
+	Entity VARCHAR(75) null,
+	EntityIndex LONG
+);
+
 create table recurringgifttransfer (
 	recurringGiftTransferIndex LONG not null primary key,
 	GifterSubscriptionIdentifier VARCHAR(75) null,
@@ -501,6 +527,20 @@ create table servicestransupdatehistory (
 	LastModify DATE null,
 	SubscriptionIndex INTEGER,
 	LasthistoryIndex INTEGER
+);
+
+create table smdprequestlogs (
+	smdpRequestLogIndex LONG not null primary key,
+	subscriberid VARCHAR(75) null,
+	subscriberindex LONG,
+	operationname VARCHAR(75) null,
+	apiName VARCHAR(75) null,
+	timestamp DATE null,
+	transactionid VARCHAR(75) null,
+	status INTEGER,
+	request VARCHAR(75) null,
+	response VARCHAR(75) null,
+	retryCount INTEGER
 );
 
 create table subscriberRewardPoints (

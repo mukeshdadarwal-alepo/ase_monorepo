@@ -20,6 +20,8 @@
 	<import class="com.alepo.se.crm.subscriber.model.ManualPromotion" />
 	<import class="com.alepo.se.crm.subscriber.model.PasswordHistory" />
 	<import class="com.alepo.se.crm.subscriber.model.PinHistory" />
+	<import class="com.alepo.se.crm.subscriber.model.QrCode" />
+	<import class="com.alepo.se.crm.subscriber.model.QrCodeHistory" />
 	<import class="com.alepo.se.crm.subscriber.model.RecurringGiftTransfer" />
 	<import class="com.alepo.se.crm.subscriber.model.RefillHistoryAllowance" />
 	<import class="com.alepo.se.crm.subscriber.model.RefillHistoryLog" />
@@ -28,6 +30,7 @@
 	<import class="com.alepo.se.crm.subscriber.model.ServicesTransactions" />
 	<import class="com.alepo.se.crm.subscriber.model.ServicesTransactionsUpdateHistory" />
 	<import class="com.alepo.se.crm.subscriber.model.ServiceTransactionsBankMapping" />
+	<import class="com.alepo.se.crm.subscriber.model.SMDPRequestLogs" />
 	<import class="com.alepo.se.crm.subscriber.model.Subscriber" />
 	<import class="com.alepo.se.crm.subscriber.model.SubscriberAccount" />
 	<import class="com.alepo.se.crm.subscriber.model.SubscriberDetail" />
@@ -317,6 +320,34 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="pin" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="updatedtimestamp" name="updatedTimeStamp" type="org.hibernate.type.TimestampType" />
 	</class>
+	<class name="com.alepo.se.crm.subscriber.model.impl.QrCodeImpl" table="qrcode">
+		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="QrCodeIndex" name="qrCodeIndex" type="long">
+			<generator class="assigned" />
+		</id>
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="GenerateDate" name="generateDate" type="org.hibernate.type.TimestampType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="ExpiryDate" name="expiryDate" type="org.hibernate.type.TimestampType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="SentTime" name="sentTime" type="org.hibernate.type.TimestampType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="Status" name="status" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="QrCodeString" name="qrcodeString" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="SubscriberIndex" name="subscriberIndex" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="Entity" name="entity" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="EntityIndex" name="entityIndex" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+	</class>
+	<class name="com.alepo.se.crm.subscriber.model.impl.QrCodeHistoryImpl" table="qrcodehistory">
+		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="QrCodeHistoryIndex" name="qrCodeHistoryIndex" type="long">
+			<generator class="assigned" />
+		</id>
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="HistoryDate" name="historyDate" type="org.hibernate.type.TimestampType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="QrCodeIndex" name="qrCodeIndex" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="GenerateDate" name="generateDate" type="org.hibernate.type.TimestampType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="ExpiryDate" name="expiryDate" type="org.hibernate.type.TimestampType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="SentTime" name="sentTime" type="org.hibernate.type.TimestampType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="Status" name="status" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="QrCodeString" name="qrcodeString" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="SubscriberIndex" name="subscriberIndex" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="Entity" name="entity" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="EntityIndex" name="entityIndex" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+	</class>
 	<class name="com.alepo.se.crm.subscriber.model.impl.RecurringGiftTransferImpl" table="recurringgifttransfer">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="recurringGiftTransferIndex" type="long">
 			<generator class="assigned" />
@@ -531,6 +562,21 @@
 		</id>
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="serviceTransactionIndex" type="com.liferay.portal.dao.orm.hibernate.LongType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="bankInstanceIndex" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+	</class>
+	<class name="com.alepo.se.crm.subscriber.model.impl.SMDPRequestLogsImpl" table="smdprequestlogs">
+		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="smdpRequestLogIndex" type="long">
+			<generator class="assigned" />
+		</id>
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="subscriberid" name="subscriberId" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="subscriberindex" name="subscriberIndex" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="operationname" name="operationName" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="apiName" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="timestamp" type="org.hibernate.type.TimestampType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="transactionid" name="transactionId" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="status" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="request" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="response" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="retryCount" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
 	</class>
 	<class name="com.alepo.se.crm.subscriber.model.impl.SubscriberImpl" table="users">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="UserIndex" name="subscriberIndex" type="long">
