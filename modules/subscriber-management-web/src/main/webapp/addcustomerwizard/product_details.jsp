@@ -1,37 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 <%
     PortletURL renderServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
@@ -81,33 +47,32 @@
               </alepo-core:div>
         </alepo-core:div>
      <alepo-core:div class="col-md-6 pb-2">
-       <alepo-core:div class="row">
-         <label><alepo-core:message key="PRODUCT_LOCATION"/></label>
-       </alepo-core:div>
-       <alepo-core:div class="row pb-2">
-           <alepo-core:select id="location"  name="location" onchange="loadProducts();">
-                 <option selected value="All"> All</option>
-              <% Map<String ,String> allowedLocations =ConfUtil.getInstance().getKeyValues("allowedplanlocations",""); 
-                    allowedLocations.remove("All", "All");
-              for(Map.Entry<String,String> entry : allowedLocations.entrySet()){
-             %>
-              <option value="<%=entry.getValue()%>"> <%=entry.getKey() %> </option>
-        <% } %>
-           </alepo-core:select>
-       </alepo-core:div>
+        <alepo-core:div class="row">
+            <label><alepo-core:message key="PRODUCT_LOCATION"/></label>
+          </alepo-core:div>
+          <alepo-core:div class="row pb-2">
+              <alepo-core:select id="location"  name="location" onchange="loadProducts();">
+                    <option selected value="All"> All</option>
+                 <% Map<String ,String> allowedLocations =ConfUtil.getInstance().getKeyValues("allowedplanlocations",""); 
+                       allowedLocations.remove("All", "All");
+                 for(Map.Entry<String,String> entry : allowedLocations.entrySet()){
+                %>
+                 <option value="<%=entry.getValue()%>"> <%=entry.getKey() %> </option>
+           <% } %>
+              </alepo-core:select>
+          </alepo-core:div>
        <alepo-core:div class="row">
            <label for="productIndex"><alepo-core:message key="PRODUCT_TYPE"  dependson="productName"/></label>
        </alepo-core:div>
        <alepo-core:div class="row pb-2">
-           <alepo-core:select id="productName"  name="productName" class="" >
-               <option value="">--select plan--</option>
-           </alepo-core:select>
+        <alepo-core:select id="productName"  name="productName" class="" >
+            <option value="">--select plan--</option>
+        </alepo-core:select>
            <br/>
            <font color="red"><alepo-core:span id="msg_product"></alepo-core:span></font>
        </alepo-core:div>
-
      </alepo-core:div>
-    <alepo-core:div class="col-md-6 pb-2">
+     <alepo-core:div class="col-md-6 pb-2">
         <alepo-core:div class="row">
              <label><alepo-core:message key="PLAN_TYPE"/></label>
            </alepo-core:div>

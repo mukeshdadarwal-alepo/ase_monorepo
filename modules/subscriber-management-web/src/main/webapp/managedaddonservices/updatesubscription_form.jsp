@@ -157,7 +157,7 @@ function onSuccessExecute(data){
 				</alepo-core:div>
 			</div>
 	<%} %>
-	<div class="actions alepo-card-footer p-3 mx-2">
+	<div class="actions alepo-card-footer mx-2">
 			<%if(!serviceList.isEmpty() && !requestAlreadyRaised){%>
 			<button type="submit" class="save-button">
              <i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key="UPDATE_SUBSCRIPTION" />

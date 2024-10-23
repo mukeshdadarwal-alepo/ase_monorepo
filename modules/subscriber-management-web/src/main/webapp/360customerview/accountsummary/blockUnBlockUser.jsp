@@ -47,7 +47,7 @@
 					</alepo-core:div>
 	</alepo-core:div>
 
-	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">	
+	<alepo-core:div class="actions alepo-card-footer mx-2">
 			
 	<button id="update-button" type="submit"><i class="fa-solid fa-ban btn-icon"></i> 
 		<%=mode%>

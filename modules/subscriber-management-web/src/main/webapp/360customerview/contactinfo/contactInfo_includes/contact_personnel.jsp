@@ -331,7 +331,7 @@ function dobValidate()
 	</div>
 	<br/>
 	<br/>
-	<div class="actions alepo-card-footer p-3 mx-2">
+	<div class="actions alepo-card-footer mx-2">
 		<%if(currentState != SubscriberState.FINALIZED){%>
 			<alepo-core:button class="update-button" id="update-button" languageKey="UPDATE" onclick="return dobValidate();" iconClass="fa-solid fa-floppy-disk btn-icon" dependson="updatePersonalDetails"/>
 		<%}%>

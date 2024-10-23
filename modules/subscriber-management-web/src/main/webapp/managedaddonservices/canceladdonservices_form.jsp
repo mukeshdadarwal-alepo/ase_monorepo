@@ -63,7 +63,7 @@ function onSuccessExecute(data){
 				</div>
 			</div>
 		</div>
-	<div class="actions alepo-card-footer  mr-0 pr-0 alepo-card-footer p-2 mx-2">
+	<div class="actions alepo-card-footer  mr-0 pr-0 alepo-card-footer mx-2">
 		<button type="submit" class="save-button"><i class="fa-solid fa-xmark btn-icon"></i><liferay-ui:message key="Cancel"/>
 		</button>
 		<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE"/>

@@ -144,7 +144,7 @@ td b {
                 </alepo-core:div>
             </div>
 
-	    <div class="actions alepo-card-footer p-3 mx-2">
+	    <div class="actions alepo-card-footer mx-2">
 		    <button id="update-button" class="update-button" type="submit" onclick="return onChangeBigUnitToSmallUnit()"><i class="fa-solid fa-floppy-disk btn-icon"></i> 
 				<liferay-ui:message key="UPDATE" />
 			</button>

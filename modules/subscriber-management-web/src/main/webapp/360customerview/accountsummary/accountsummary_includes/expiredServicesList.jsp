@@ -26,13 +26,13 @@
 	SubscriberState currentState = users.getState();
 %>
 <script type="text/javascript">
-	function addParamToUpdateLink(serviceName,serviceOptionName,stIndex)
+	function addParameterToUpdateLink(serviceName,serviceOptionName,stIndex)
 	{
 		var url='<%=updateURL.toString()%>';
 		url=url.replace("serviceName",serviceName);
 		url=url.replace("serviceOptionName",serviceOptionName);
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
-		modalPopup('<liferay-ui:message key="UPDATE_SERVICE" />',url,"","");
+		modalPopup('<liferay-ui:message key="UPDATE_SERVICE" />',url,"500","300");
 		return url;
 	}
 
@@ -85,7 +85,7 @@
 					if(row["purchaseOption"] != 3)
 					{
 						
-						actionString+= "<a onclick=\"addParamToUpdateLink('"+row["ServiceName"]+"','"+row["serviceOptionName"]+"','"+row["ServiceTransactionIndex"]+"');\"><liferay-ui:message key="UPDATE" /></a>";
+						actionString+= "<a onclick=\"addParameterToUpdateLink('"+row["ServiceName"]+"','"+row["serviceOptionName"]+"','"+row["ServiceTransactionIndex"]+"');\"><liferay-ui:message key="UPDATE" /></a>";
 						
 					}
 				<%	} %>
