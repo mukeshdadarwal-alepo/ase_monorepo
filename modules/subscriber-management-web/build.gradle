@@ -15,10 +15,12 @@ plugins {
     id 'pmd'
 	id 'checkstyle'
     id "org.sonarqube" version "3.4.0.2513"
+	id 'jacoco'
 }
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
+		property "sonar.coverage.jacoco.xmlReportPaths", "${buildDir}/reports/jacoco/test/jacocoTestReport.xml"
     }
 }
 pmd {
@@ -78,4 +80,12 @@ dependencies {
 	compileOnly 'javax.xml:jaxrpc-api:1.1'
 	compileOnly group: "javax.servlet", name: "javax.servlet-api", version: "3.0.1"
 	compileOnly group: 'org.json', name: 'json', version: '20210307'
+}
+
+jacocoTestReport {
+    reports {
+        xml.enabled true
+        html.enabled true
+        csv.enabled false
+    }
 }

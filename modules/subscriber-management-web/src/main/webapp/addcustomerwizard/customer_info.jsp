@@ -40,8 +40,6 @@
 	});
 
 	jQuery(document).ready(function() {
-	    $('.sw-btn-next').html('Next  <i class="fa-solid fa-angles-right btn-icon"></i>');
-        $('.sw-btn-prev').html('<i class="fa-solid fa-angles-left btn-icon"></i> Previous');
         $('.sw-btn-next, .sw-btn-prev').on('click', function(e) {
             if ($(e.target).hasClass('btn-icon')) {
                 e.stopPropagation();
@@ -186,7 +184,7 @@
                     <alepo-core:div class="col-md-6 pb-2">
                         <alepo-core:div class="row">
                             <label>
-                                <alepo-core:message key="EMAIL" dependson="EMAIL" /></label>
+								<alepo-core:message key="EMAIL" /></label>
                         </alepo-core:div>
                         <alepo-core:div class="row">
                             <alepo-core:input type="text" name="email"

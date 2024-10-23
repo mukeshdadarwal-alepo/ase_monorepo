@@ -154,9 +154,16 @@
       });
     });
 
-    function getURL(subscriberId, subscriberIndex) {
-        var url = '${openPageUrl}&subscriberId=' + subscriberId + '&subscriberIndex=' + subscriberIndex + '&mvcPath=/360customerview/view.jsp';
-        window.location.href = url;
+    function getURL(userId, userIndex){
+        <%
+            String userpName = "customerview_WAR_subscribermanagement";
+            PortletURL userURL = renderResponse.createRenderURL();
+            userURL.setWindowState(WindowState.NORMAL);
+            userURL.setParameter("mvc_Path", "/360customerview/view.jsp");
+            userURL.setParameter("CMD", "view");
+            %>
+            var url = '<%=pURL%>'+ '&userIndex=' +  userIndex + '&_' + '<%=userpName%>' + '_recId=' + userIndex + '&userId=' + userId ;
+            window.location=url;
     }
 
     function openTab(tabIndex) {

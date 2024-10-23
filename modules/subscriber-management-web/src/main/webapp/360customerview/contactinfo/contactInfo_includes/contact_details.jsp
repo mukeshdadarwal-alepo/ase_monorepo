@@ -13,7 +13,7 @@
 	openPup.setParameter("mvcPath", "/360customerview/contactinfo/updateUsers.jsp");
 	openPup.setParameter("CMD", "OpenUpdatePopup"); 
 	openPup.setParameter("formId", "contactdetails-fm");
-	openPup.setParameter("operationComment", "operationComment2");
+	openPup.setParameter("operationComment", "operationComment3");
     SubscriberState currentState = subscriberOj.getState();
     openPup.setParameter("functionId", "contactdetails");
 	
@@ -67,7 +67,7 @@
                 </alepo-core:div>
             </div>
         </div>
-        <div class="actions alepo-card-footer p-3 mx-2">
+        <div class="actions alepo-card-footer mx-2">
             <br/>
             <br/>  
             <%if(currentState != SubscriberState.FINALIZED){%>    
@@ -76,6 +76,6 @@
                     <alepo-core:message key='UPDATE'/>
                 </button>
              <%}%>      
-            <input type="hidden" name="<portlet:namespace/>operationComment" id="operationComment2" />
+            <input type="hidden" name="<portlet:namespace/>operationComment" id="operationComment3" />
         </div>
     </form>

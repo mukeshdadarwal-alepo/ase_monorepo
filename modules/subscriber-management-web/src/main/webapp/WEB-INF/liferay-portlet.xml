@@ -215,22 +215,6 @@
         <header-portal-css>/css/main.css</header-portal-css>
         <css-class-wrapper>dashboardsearch aleposewrapper</css-class-wrapper>
     </portlet>
-     <portlet>
-        <portlet-name>productPopup</portlet-name>
-        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
-        <instanceable>false</instanceable>
-        <requires-namespaced-parameters>false</requires-namespaced-parameters>
-        <header-portal-css>/css/main.css</header-portal-css>
-        <css-class-wrapper>productPopup aleposewrapper</css-class-wrapper>
-    </portlet>
-    <portlet>
-        <portlet-name>viewQrDetails</portlet-name>
-        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
-        <instanceable>false</instanceable>
-        <requires-namespaced-parameters>false</requires-namespaced-parameters>
-        <header-portal-css>/css/main.css</header-portal-css>
-        <css-class-wrapper>viewQrDetails aleposewrapper</css-class-wrapper>
-    </portlet>
     <role-mapper>
         <role-name>administrator</role-name>
         <role-link>Administrator</role-link>

@@ -195,12 +195,12 @@
 	long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalogweb");
 	PortletURL channelListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
 	channelListURL.setWindowState(LiferayWindowState.POP_UP);
-	channelListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
+	channelListURL.setParameter("mvcPath", "/serviceparameters/selectchannellist_popup.jsp");
 	channelListURL.setParameter("CMD","selectchannellist");
 	
 	PortletURL packageListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
 	packageListURL.setWindowState(LiferayWindowState.POP_UP);
-	packageListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
+	packageListURL.setParameter("mvcPath", "/serviceparameters/channelList_popup.jsp");
 	packageListURL.setParameter("CMD","channellist");
 	
 %>
@@ -252,7 +252,7 @@
  				if(productName != "")
  				{
  						$('.productDescription').html(planMap[productName]);
-						$.blockUI({ message: "<h2><img src='/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>" });
+						$.blockUI({ message: "<h2><i class='fa fa-spinner fa-spin'></i> Loading data, Please wait...</h2>" });
 						$("#avptreepane").html($("#loadingdivcontent").html());			
 						//call ajax to populate services...
 						if(previousrequest!=null)

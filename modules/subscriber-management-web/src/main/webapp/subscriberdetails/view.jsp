@@ -3,7 +3,6 @@
 	/* TODO: Review the usage of isGlobalSearchEnabled */
 	/* boolean isGlobalSearchEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.globalsearch.enabled"), false); */
 %>
-<br/>
 <script type="text/javascript">
 var oTableCustomerDetails;
 function callSearch()

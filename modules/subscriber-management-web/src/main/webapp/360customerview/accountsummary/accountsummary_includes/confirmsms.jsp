@@ -68,7 +68,7 @@ jQuery(document).ready(function() {
 		<%}}%>
 		</alepo-core:div>
 
-		<alepo-core:div class="actions alepo-card-footer p-2 mx-2">
+		<alepo-core:div class="actions alepo-card-footer mx-2">
 			<%if(send) {%>
 				<button type="submit" class="update-button">
 					<i class="fa-solid fa-comment-sms btn-icon"></i> 

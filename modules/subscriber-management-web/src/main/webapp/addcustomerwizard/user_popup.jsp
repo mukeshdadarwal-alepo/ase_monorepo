@@ -37,6 +37,8 @@
 			 parent.$("#paymentResponsible").prop('checked', true);
 			 parent.$("#paymentResponsible").prop('disabled', true);
 			 parent.$("[name=paymentResponsible]").val('true');
+		} else if(paymentresponsible==1 && <%=customerHierarchyControlValue%> == "1") {
+             parent.$("#paymentResponsible").prop('disabled', false);
 		} else {
 			 parent.$("#paymentResponsible").prop('checked', false);
 			 parent.$("#paymentResponsible").prop('disabled', false);

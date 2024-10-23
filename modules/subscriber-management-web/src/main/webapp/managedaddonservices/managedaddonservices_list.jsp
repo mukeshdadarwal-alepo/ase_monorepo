@@ -247,6 +247,11 @@
 
 	function toggleDropdown(element) {
             var dropdown = element.querySelector('ul');
+            document.querySelectorAll('.context-menu').forEach(function (menu) {
+                if (menu !== dropdown) {
+                    menu.style.display = 'none';
+                }
+            });
             dropdown.style.display = (dropdown.style.display === 'none' || dropdown.style.display === '') ? 'block' : 'none';
     }
 
@@ -314,17 +319,10 @@
 		var sOut = '';
 		sOut += '<table class="taglib-search-iterator" width="90%" id="detail'+serviceTransactionIndex+'">';
 		sOut += '<tr>';			
-		sOut += '<td width="5%" ><img class="expand" src="/o/alepo-theme/images/ase/ajax-loader-1.gif"></td>';
+		sOut += '<td width="5%" ><i class="fa fa-spinner fa-spin"></i></td>';
 		sOut += '</tr>';
 		sOut += '</table>';
 		return sOut;
-	}
-	
-	function viewQRCode()
-	{
-		var url = '<%=viewQRDetails%>';
-		modalPopup('eSim Activation Details',url,"500","400");
-		return true;
 	}	
 </script>
 

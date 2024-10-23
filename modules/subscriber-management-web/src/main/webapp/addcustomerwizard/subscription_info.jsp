@@ -7,6 +7,8 @@
 
 
 <%@ include file="../init.jsp"%>
+<%@page import="java.util.Date"%>
+
 <%
 	String passwordPattern = null;
 	
@@ -29,6 +31,8 @@
 	request.setAttribute("invoicePreferences", ConfUtil.getInstance().getConfiguration("admin"," ","invoicePreference"));
 	request.setAttribute("preferedCurrencyMap", ConfUtil.getInstance().getConfiguration("admin", "", "PreferredCurrency"));
 	request.setAttribute("discountPoliciesList", DiscountPoliciesLocalServiceUtil.getActiveDiscountPolicies());
+	Date date=new Date();
+	request.setAttribute("currentDate",date);
 	//	 request.setAttribute("", ConfUtil.getInstance().getConfiguration(subSystemId, subSystemType, configGroup))
 
 %>
@@ -151,16 +155,40 @@ $("input[name=searchCouponCodes]").show();
 				<alepo-core:div class="row">
 					<label><alepo-core:message key="DISCOUNT_POLICY_INDEX" /></label>
 				</alepo-core:div>
-				<alepo-core:div class="row pb-2">
-					<alepo-core:select name="discountPolicyIndex" multiple="multiple" id="selMulti"  class="">
-						<c:forEach items="${discountPoliciesList}" var="discountPolicies">
-									<!-- The below condition is added to not list out 'Advance Payment Promotion' at the time of user registration. -->
-							<c:if test = "${discountPolicies.type!='3'}">
-							<option value="${discountPolicies.discountPolicyIndex}">${discountPolicies.discountPolicyName}</option>
-							</c:if>
-						</c:forEach>
-					</alepo-core:select>
-				</alepo-core:div>
+                <alepo-core:div class="row pb-2">
+                    <alepo-core:select name="discountPolicyIndex" multiple="multiple" id="selMulti" class="">
+                        <c:forEach items="${discountPoliciesList}" var="discountPolicy">
+                            <c:if test="${discountPolicy.type != '3'}">
+                                <c:set var="showPolicy" value="false" />
+
+                                <c:choose>
+                                    <c:when test="${empty discountPolicy.startDate and empty discountPolicy.endDate}">
+                                        <c:set var="showPolicy" value="true" />
+                                    </c:when>
+                                    <c:when test="${not empty discountPolicy.startDate and empty discountPolicy.endDate}">
+                                        <c:if test="${currentDate.after(discountPolicy.startDate)}">
+                                            <c:set var="showPolicy" value="true" />
+                                        </c:if>
+                                    </c:when>
+                                    <c:when test="${empty discountPolicy.startDate and not empty discountPolicy.endDate}">
+                                        <c:if test="${currentDate.before(discountPolicy.endDate)}">
+                                            <c:set var="showPolicy" value="true" />
+                                        </c:if>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <c:if test="${currentDate.after(discountPolicy.startDate) and currentDate.before(discountPolicy.endDate)}">
+                                            <c:set var="showPolicy" value="true" />
+                                        </c:if>
+                                    </c:otherwise>
+                                </c:choose>
+
+                                <c:if test="${showPolicy}">
+                                    <option value="${discountPolicy.discountPolicyIndex}">${discountPolicy.discountPolicyName}</option>
+                                </c:if>
+                            </c:if>
+                        </c:forEach>
+                    </alepo-core:select>
+                </alepo-core:div>
 
 				<alepo-core:div class="row">
 					<label for="isMBR"><alepo-core:message key="Account Type" /></label>

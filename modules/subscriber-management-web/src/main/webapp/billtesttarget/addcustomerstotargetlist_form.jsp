@@ -71,7 +71,7 @@
             </alepo-core:div>
          </alepo-core:div>
       </alepo-core:div>
-      <div class="actions alepo-card-footer p-3 mx-2"> 
+      <div class="actions alepo-card-footer mx-2">
 		<alepo-core:submit class="save-button" id="save-button" value="Save" languageKey="Add" iconClass="fa-solid fa-plus btn-icon"  />	
 		<button type="reset" class="reset-button" id="reset-button"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
 		</button>
