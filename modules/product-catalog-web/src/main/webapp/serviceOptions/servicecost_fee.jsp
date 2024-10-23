@@ -1,11 +1,6 @@
 
 <%@include file="../init.jsp" %>
-
-
-
-
-
-
+<jsp:directive.include file="/compareDate/date_comparsion.jsp"/>
 <%
 	Log logger = LogFactoryUtil.getLog("servicecost_fee.jsp");
 	Map<String, String> GLCodes = ConfUtil.getInstance().getKeyValues( "GLCode","Message.properties");
@@ -526,12 +521,20 @@
 										
 									String name = rowObj.getDiscountPolicyName();
 									Long index = rowObj.getDiscountPolicyIndex();
-									%>
-									<%if(discountIndex != null){ %>
-										<option value="<%=index.intValue()%>" <%if(discList.contains(index+"")){%> selected="selected" <%} %> ><%=name%></option>
-									<%}else{%>
-										<option value="<%=index.intValue()%>"><%=name%></option>
-									<%}} %>
+									Date startDate=rowObj.getStartDate();
+									Date endDate=rowObj.getEndDate();
+									boolean showActivePolicy = showActiveDiscountPolicy(startDate, endDate);
+									if (showActivePolicy) {
+                                    %>
+                                    <% if (discountIndex != null) { %>
+                                      <option value="<%=index.intValue()%>" <% if (discList.contains(index + "")) { %> selected="selected" <% } %> ><%=name%></option>
+                                    <% } else { %>
+                                      <option value="<%=index.intValue()%>"><%=name%></option>
+                                    <% } %>
+                                    <%
+                                     }
+                                     %>
+                                     <% } %>
 								</select>	
 						</alepo-core:div>		
 					</aalepo-core:div>
