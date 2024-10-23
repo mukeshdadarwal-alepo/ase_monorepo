@@ -3,10 +3,12 @@
 <%@ page import="com.alepo.se.workflow.utils.DateParserHelper" %>
 <%@ page import="com.alepo.se.administrator.conf.ConfUtil" %>
 <%@ page import="com.alepo.se.utils.constants.StringPoolExt" %>
+<%@ page import="com.liferay.portal.kernel.log.Log" %>
+<%@ page import="com.liferay.portal.kernel.log.LogFactoryUtil" %>
 
 
 <%!
-
+private static final Log _log = LogFactoryUtil.getLog("date_comparsion.jsp");
 public boolean showActiveDiscountPolicy(Date startDate, Date endDate) {
     if (startDate == null && endDate == null) {
         return true;
