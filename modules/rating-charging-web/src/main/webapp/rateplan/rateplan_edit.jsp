@@ -849,7 +849,7 @@
                                     <alepo-core:div class="mb-3">
                                         <div class="form-check d-flex">
                                             <input type="radio" name="restrictedaccess" class="form-check-input mt-2 rRuleRBUpdate" onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" id="rRuleRB" />
-                                            <label class="pt-2" for="rRuleRB"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERRULE" /></label>
+                                            <label class="pt-2" for="rRuleUpdate"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERRULE" /></label>
                                         </div>
                                         <br>
                                         <textarea name="<portlet:namespace/>restrictionFilterRule" maxlength="4000" class="form-control rRuleUpdate" rows="3">
@@ -862,7 +862,7 @@
                                     <alepo-core:div class="mb-3">
                                         <div class="form-check d-flex">
                                             <input type="radio" name="restrictedaccess" class="form-check-input mt-2 rIdRBUpdate" onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" id="rIdRB" />
-                                            <label class="pt-2" for="rIdRB"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERID" /></label>
+                                            <label class="pt-2" for="rIdUpdate"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERID" /></label>
                                         </div>
                                          <br>
                                         <input type="text" name="<portlet:namespace/>restrictionFilterID" value="${ratePlan.restrictionFilterID}" maxlength="255" class="form-control rIdUpdate">
