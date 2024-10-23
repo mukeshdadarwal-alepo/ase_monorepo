@@ -13,8 +13,8 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.Date;
-import java.util.Locale;
 import java.util.Map;
+import java.util.Locale;
 import java.util.TreeMap;
 
 
@@ -46,23 +46,21 @@ public class DateParserHelper
     private DateParserHelper() {
         initialize();
     }
-
     public static DateParserHelper getInstance() {
         return new DateParserHelper();
     }
-
     private void initialize() {
         Map<String, String> miscMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "Misc");
         globalDateFormat = GetterUtil.getString(miscMap.get("admin.date.format")).trim();
         globalTimeFormat = GetterUtil.getString(miscMap.get("admin.time.format")).trim();
         apiDateFormat = GetterUtil.getString(miscMap.get("api.date.format"), globalDateFormat);
         apiTimeFormat = GetterUtil.getString(miscMap.get("api.time.format"), globalTimeFormat);
-
         globalDateTimeFormat = new SimpleDateFormat(globalDateFormat + StringPoolExt.SPACE + globalTimeFormat, Locale.ENGLISH);
         apiDateTimeFormat = new SimpleDateFormat(apiDateFormat + StringPoolExt.SPACE + apiTimeFormat, Locale.ENGLISH);
         globalDateOnlyFormat = new SimpleDateFormat(globalDateFormat.replace(StringPoolExt.COMMA, StringPoolExt.BLANK), Locale.ENGLISH);
         apiDateOnlyFormat = new SimpleDateFormat(apiDateFormat.replace(StringPoolExt.COMMA, StringPoolExt.BLANK), Locale.ENGLISH);
     }
+
 
     /**
      * Parses a date string according to pre-defined global or API date and time formats.
@@ -108,6 +106,7 @@ public class DateParserHelper
                 if (actualValue.contains(":"))
                 {
                     dateValue = parseWithFormat(actualValue, apiDateTimeFormat);
+
                 }
                 else
                 {
@@ -123,8 +122,7 @@ public class DateParserHelper
         return dateValue;
     }
 
-    
-    /**
+     /**
      * Formats a given Date object into a date string using the globalDateOnlyFormat.
      * If formatting with globalDateOnlyFormat fails, it falls back to apiDateOnlyFormat.
      *
@@ -143,7 +141,6 @@ public class DateParserHelper
         }
         return formattedDate;
     }
-
 
     /**
      * Formats a given Date object into a date string using the globalDateTimeFormat.
@@ -177,7 +174,7 @@ public class DateParserHelper
      * 
      * @AIGeneratedComment.
      */
-    private Date parseWithFormat(String value, SimpleDateFormat format) throws ParseException
+     private Date parseWithFormat(String value, SimpleDateFormat format) throws ParseException
     {
         synchronized (format)
         {

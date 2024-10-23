@@ -9,6 +9,8 @@ import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 
+import java.math.RoundingMode;
+import java.text.DecimalFormat;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -405,26 +407,19 @@ public final class CommonUtils
      */
     public String convertBytesToGB_MB_KB(double total)
     {
-        StringBuffer strBuffer = new StringBuffer();
-        if (total >= 1024 * 1024 * 1024)
-        {
-            strBuffer.append((int) (total / (1024 * 1024 * 1024)) + " GB ");
-            total = total % (1024 * 1024 * 1024);
+        StringBuilder strBuilder = new StringBuilder();
+        DecimalFormat df = new DecimalFormat("#.###");
+        df.setRoundingMode(RoundingMode.HALF_UP);
+
+        if (total >= 1024 * 1024 * 1024) {
+            strBuilder.append(df.format(total / (1024 * 1024 * 1024))).append(" GB");
+        } else if (total >= 1024 * 1024) {
+            strBuilder.append(df.format(total / (1024 * 1024))).append(" MB");
+        } else {
+            // Always display in KB, even for values less than 1 KB
+            strBuilder.append(df.format(total / 1024)).append(" KB");
         }
-        if (total > 0)
-        {
-            strBuffer.append((int) (total / (1024 * 1024)) + " MB ");
-            total = total % (1024 * 1024);
-        }
-        if (total > 0)
-        {
-            strBuffer.append((int) (total / (1024)) + " KB ");
-        }
-        if (strBuffer.toString().equals(""))
-        {
-            return "0 KB";
-        }
-        return strBuffer.toString();
+        return strBuilder.toString();
     }
 
 
