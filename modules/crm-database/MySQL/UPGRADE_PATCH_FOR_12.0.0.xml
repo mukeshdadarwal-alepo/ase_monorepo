@@ -1889,6 +1889,228 @@
 	<changeSet author='mayur.jaware' id='16Aug2024_09:15:00_tag'>
     	<tagDatabase tag='12.3.1_16Aug2024_09:15:00' />
 	</changeSet>
+	<changeSet author='Adarsh.Kotian' id='21August2024_11:34:16'>
+        <comment>SER-11599 : Remove Keycloak configurations entry from SystemConfigurations table</comment>
+        <sql>
+            <![CDATA[DELETE FROM systemconfigurations WHERE CONFIGGROUP = 'keycloak';]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[INSERT INTO systemconfigurations  (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate, tags) VALUES 
+				('password', 'admin', 'text', 1, 'keycloak', 'This configuration used for keycloak admin authentication for managing system users from crm', '', 0, 'R&D,SI', NULL),
+				('username', 'admin', 'text', 1, 'keycloak', 'This configuration used for keycloak admin authentication for managing system users from crm', '', 0, 'R&D,SI', NULL);]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='Adarsh.Kotian' id='21August2024_11:34:16_tag'>
+        <tagDatabase tag='12.3.1_21August2024_11:34:16' />
+    </changeSet>
+	<changeSet author='ratnesh.sachan' id='29Aug2024_14:45:30'>
+        <comment>SER-11732:Payment reversal | schema changes</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE PAYMENTS ADD COLUMN REVERSALPAYMENTNUMBER INT(11) NOT NULL DEFAULT 0;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE PAYMENTS DROP COLUMN REVERSALPAYMENTNUMBER;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ratnesh.sachan' id='29Aug2024_14:45:30_tag'>
+        <tagDatabase tag='12.3.2_29Aug2024_14:45:30' />
+    </changeSet>
+	<changeSet author="Adarsh.Kotian" id="2Sept2024_12:30:00">
+    	<comment>SER-11743 :Users not visible after delete in archieved payment list </comment>
+		<sql>
+			<![CDATA[
+			ALTER TABLE `paymentshistory` 
+			MODIFY COLUMN `PAYMENTMETHOD` smallint(6) NOT NULL DEFAULT 0 COMMENT 'The Payment Method referred from PaymentMethod Table.',
+			MODIFY COLUMN `CREATEDATE` datetime NOT NULL COMMENT 'The Date on which the payment was made.',
+			MODIFY COLUMN `REMARK` varchar(1024) DEFAULT NULL COMMENT 'The Remark or description of payment.',
+			MODIFY COLUMN `EXPORTED1` int(11) NOT NULL DEFAULT 0 COMMENT 'If set to 1, the payment is exported.',
+			MODIFY COLUMN `PAYMENTCURRENCY` varchar(500) DEFAULT NULL COMMENT 'Currency in which the payment is made',
+			ADD COLUMN `REVERSALPAYMENTNUMBER` int(11) NOT NULL DEFAULT 0 AFTER `UNALLOCATEDAMOUNT`;
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+			ALTER TABLE `paymentshistory`
+			MODIFY COLUMN `PAYMENTMETHOD` smallint(6) DEFAULT 0 COMMENT 'The Payment Method referred from PaymentMethod Table.',
+			MODIFY COLUMN `CREATEDATE` datetime DEFAULT NULL COMMENT 'The Date on which the payment was made.',
+			MODIFY COLUMN `REMARK` varchar(128) DEFAULT NULL COMMENT 'The Remark or description of payment.',
+			MODIFY COLUMN `EXPORTED1` int(11) DEFAULT 0 COMMENT 'If set to 1, the payment is exported.',
+			MODIFY COLUMN `PAYMENTCURRENCY` varchar(20) DEFAULT NULL COMMENT 'Currency in which the payment is made',
+			DROP COLUMN `REVERSALPAYMENTNUMBER`;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="Adarsh.Kotian" id="2Sept2024_12:30:00_tag">
+		<tagDatabase tag="12.3.2_2Sept2024_12:30:00" />
+	</changeSet>
+	<changeSet author="Ruhi.Sharma" id="5Sept2024_17:30:00">
+    	<comment>SER-11779 :Updating REFILL.LIST.WSRC sqlquery with commandname= refill,refillByOffer and RefillByVoucher</comment>
+		<sql>
+			<![CDATA[
+			 UPDATE `sqlquery` SET `SQLQUERY`='SELECT [SELECT_CLAUSE] FROM operationshistory join operationsevent on operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  and operationsevent.commandname in ( \'refill\', \'refillByOffer\', \'RefillByVoucher\')  join users on operationshistory.userIndex = users.userIndex join userdetails on operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE  queryid = 'REFILL.LIST.WSRC';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				UPDATE `sqlquery` SET `SQLQUERY`='SELECT [SELECT_CLAUSE] FROM operationshistory join operationsevent on operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  and operationsevent.commandname =\'refill\' join users on operationshistory.userIndex = users.userIndex join userdetails on operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE  queryid = 'REFILL.LIST.WSRC';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="Ruhi.Sharma" id="5Sept2024_17:30:00_tag">
+		<tagDatabase tag="12.3.2_5Sept2024_17:30:00" />
+	</changeSet>
+	<changeSet author='mayur.jaware' id='6Sept2024_17:30:00'>
+	    <comment>SER-11736:Getting error in Rateplan creation in CRM 12.3.1</comment>
+	    <sql endDelimiter="GO" stripComments="true">
+	        <![CDATA[
+	            GO
+	            CREATE TRIGGER BEFORE_INSERT_RATEPLAN BEFORE INSERT ON RATEPLAN
+	            FOR EACH ROW
+	            BEGIN
+	                IF @DISABLE_TRIGGERS IS NULL THEN
+	                    IF NEW.RATINGGROUPIDENTIFIER = 0 THEN
+	                        SET NEW.RATINGGROUPIDENTIFIER = NULL;
+	                    END IF;
+	                    IF NEW.SERVICEIDENTIFIER = 0 THEN
+	                        SET NEW.SERVICEIDENTIFIER = NULL;
+	                    END IF;
+	                END IF;
+	            END
+	            GO
+	            CREATE TRIGGER BEFORE_UPDATE_RATEPLAN BEFORE UPDATE ON RATEPLAN
+	            FOR EACH ROW
+	            BEGIN
+	                IF @DISABLE_TRIGGERS IS NULL THEN
+	                    IF NEW.RATINGGROUPIDENTIFIER = 0 THEN
+	                        SET NEW.RATINGGROUPIDENTIFIER = NULL;
+	                    END IF;
+	                    IF NEW.SERVICEIDENTIFIER = 0 THEN
+	                        SET NEW.SERVICEIDENTIFIER = NULL;
+	                    END IF;
+	                END IF;
+	            END
+	            GO
+	        ]]>
+	    </sql>
+	    <rollback>
+	        <sql>
+	            <![CDATA[
+	                DROP TRIGGER IF EXISTS BEFORE_INSERT_RATEPLAN;
+	                DROP TRIGGER IF EXISTS BEFORE_UPDATE_RATEPLAN;
+	            ]]>
+	        </sql>
+	    </rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='6Sept2024_17:30:00_tag'>
+	    <tagDatabase tag='12.3.2_6Sept2024_17:30:00' />
+	</changeSet>
+	<changeSet author="Ruhi.Sharma" id="11Sept2024_17:30:00">
+		<comment>SER-11708: Erefill - Notification text is incorrect on success of offer purchase</comment>
+		<sql>
+			<![CDATA[
+				UPDATE `event` SET `CUSTOM1` = '[email]' WHERE `EVENTNAME` = 'EREFILL_SUCCESS_NOTIFICATION_EMAIL';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				UPDATE `event` SET `CUSTOM1` = '[subscriberEmail]' WHERE `EVENTNAME` = 'EREFILL_SUCCESS_NOTIFICATION_EMAIL';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="Ruhi.Sharma" id="11Sept2024_17:30:00_tag">
+		<tagDatabase tag="12.3.2_11Sept2024_17:30:00" />
+	</changeSet>
+	<changeSet author="mayur.jaware" id="03Oct2024_16:20:00">
+		<comment>SER-11712: As a CRM I want to automatically update a customer's status in the dunning system after a payment reversal</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('DunningList.query', "SELECT CONCAT(u.userId) as subscriberID FROM users u JOIN bills b ON u.userindex = b.userindex JOIN billingpolicies bp ON u.billingpolicyindex = bp.billingpolicyindex WHERE bp.isprepaid <> 1 AND (b.duedate <= NOW() OR ((b.duedate IS NULL OR b.duedate = '') AND b.createdate <= NOW())) AND ROUND(b.unpaidamount, 2) > 0 AND u.DUNNINGACTIONSTATUS <> 1 AND u.AccountStatus IN (0,9) ", 'ALL', 'This query check for dunning user');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				DELETE FROM sqlquery WHERE QUERYID = 'DunningList.query';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="mayur.jaware" id="03Oct2024_16:20:00_tag">
+		<tagDatabase tag="12.3.2_03Oct2024_16:20:00" />
+	</changeSet>
+	<changeSet author="mayur.jaware" id="18Oct2024_17:00:00">
+		<comment>SER-11987: Payment Reversal - Payment reversal is failing and subscriber is moved to Dunning abruptly without any import to CM</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('CM', 'false', 'text', '1', 'AlepoDeployedSystems', 'AlepoDeployedSystems group is used for to get alepo other component is deployed or not. CM component is deployed then it is true', '', '0', '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'CM' and CONFIGGROUP = 'AlepoDeployedSystems';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="mayur.jaware" id="18Oct2024_17:00:00_tag">
+		<tagDatabase tag="12.3.2_18Oct2024_17:00:00" />
+	</changeSet>
+	<changeSet author="ruhi.sharma" id="17Oct2024_13:20:00">
+		<comment>SER-11968: As a customer, I want to be notified when my payment reversal has been processed</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO event (EVENTNAME, EVENTTYPE, SENTFROM, SUBJECT, CUSTOM1, CUSTOM2, CUSTOM3, CONTENTS, BEFORESC, AFTERSC, CUSTOM4, isUpdatableByCustomer, displayname, eventCategory) VALUES ('PAYMENT_REVERSAL_SMS_UPDATE', 17, '1234567890', '', '[MOBILE]', '', '', '<p>Dear [FIRSTNAME] [LASTNAME],</p><p>Your payment of [AMOUNT] has been successfully reversed on [CREATEDATE].</p><p>Reversal ID: [REVERSALPAYMENTNUMBER]</p><p>Reason: [REMARK]</p><p>If you have any questions, feel free to contact us.</p>', '', '', '', 0, 'PAYMENT_REVERSAL_SMS_UPDATE', 0);
+				INSERT INTO event (EVENTNAME, EVENTTYPE, SENTFROM, SUBJECT, CUSTOM1, CUSTOM2, CUSTOM3, CONTENTS, BEFORESC, AFTERSC, CUSTOM4, isUpdatableByCustomer, displayname, eventCategory) VALUES ('PAYMENT_REVERSAL_EMAIL_UPDATE', 1, 'alepotechnologies@gmail.com', 'Payment Reversal Confirmation – ID: [REVERSALPAYMENTNUMBER]', '[EMAIL]', '', '', '<p>Dear [FIRSTNAME] [LASTNAME],</p><p>Your payment of [AMOUNT] has been successfully reversed on [CREATEDATE].</P><P>Reversal ID: [REVERSALPAYMENTNUMBER]</P><P>Reason: [REMARK]</P><P>If you have any questions, feel free to contact us.</p>', '', '', '', 0, 'PAYMENT_REVERSAL_EMAIL_UPDATE', 0);
+						]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+					 DELETE FROM event WHERE EVENTNAME = 'PAYMENT_REVERSAL_SMS_UPDATE';
+					 DELETE FROM event WHERE EVENTNAME = 'PAYMENT_REVERSAL_EMAIL_UPDATE';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="ruhi.sharma" id="17Oct2024_13:20:00_tag">
+		<tagDatabase tag="12.3.3_17Oct2024_13:20:00" />
+	</changeSet>
+	<changeSet author="ruhi.sharma" id="21Oct2024_10:15:00">
+    <comment>SER-11713: As a system administrator, I want to configure limits related to payment reversal in the system</comment>
+    <sql>
+        <![CDATA[
+            INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('Daily_Amount_Limit', '100', 'text', '1', 'Payment_Reversal', 'Daily amount limit for Payment Reversal', '', '0', '0');
+            INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('Daily_Limit', '3', 'text', '1', 'Payment_Reversal', 'Daily count limit for Payment Reversal', '', '0', '0');
+            INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('Per_Transaction_Limit', '50', 'text', '1', 'Payment_Reversal', 'Per transaction limit for payment reversal', '', '0', '0');
+            INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('Reversal_Time_Window', '30', 'text', '1', 'Payment_Reversal', 'Payment Reversal time limit configuration for required days', '', '0', '0');
+        ]]>
+    </sql>
+    <rollback>
+        <sql>
+            <![CDATA[
+                DELETE FROM systemconfigurations WHERE CONFIGKEY IN ('Daily_Amount_Limit', 'Daily_Limit', 'Per_Transaction_Limit', 'Reversal_Time_Window') AND CONFIGGROUP = 'Payment_Reversal';
+            ]]>
+        </sql>
+    </rollback>
+</changeSet>
+<changeSet author="ruhi.sharma" id="21Oct2024_10:15:00_tag">
+    <tagDatabase tag="12.3.3_21Oct2024_10:15:00" />
+</changeSet>
 	<changeSet author='lovish.kalra' id='20August2024_16:00:00'>
 		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP+ download order API</comment>
 		<sql>
@@ -2122,5 +2344,5 @@
     </changeSet>
     <changeSet author='adarsh.kotian' id='23October2024_14:45:30_tag'>
         <tagDatabase tag='12.3.2_23October2024_14:45:30' />
-    </changeSet>
+    </changeSet>	
 </databaseChangeLog>
