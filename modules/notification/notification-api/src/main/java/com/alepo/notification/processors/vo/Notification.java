@@ -180,6 +180,7 @@ public abstract class Notification
         operationsHistory.setChannelId(caller);
         operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(InetAddress.getLocalHost().getHostAddress()));
         operationsHistory.setInstanceId(MDCHelper.getInstanceId());
+        operationsHistory.setTransactionID(MDCHelper.get("RequestId"));
         logger.debug("operationsHistory:" + operationsHistory);
         OperationsHistoryLocalServiceUtil.addOperationsHistory(operationsHistory);
     }
