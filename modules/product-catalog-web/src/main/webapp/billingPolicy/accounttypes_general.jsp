@@ -1,6 +1,8 @@
 <jsp:directive.include file="../init.jsp"/>
+<jsp:directive.include file="/compareDate/date_comparsion.jsp"/>
 <%@page import="com.liferay.portal.kernel.plugin.PluginPackage" %>
 <%@page import="com.liferay.portal.plugin.PluginPackageUtil" %>
+<%@page import="com.alepo.se.administrator.utils.CommonUtils" %>
 <%@page import="java.text.SimpleDateFormat"%>
 <%@page import="com.alepo.se.workflow.utils.DateParserHelper"%>;
 <%@page import="com.alepo.se.administrator.conf.ConfUtil"%>;
@@ -165,37 +167,10 @@ max-height:110px !important;
 									for (DiscountPolicies rowObj : discountPoliciesList) {
 										String name = rowObj.getDiscountPolicyName();
 										Long index = rowObj.getDiscountPolicyIndex();
-                                        Date currentDate = new Date();
-                                        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(ConfUtil.get("admin.date.format")+ " " + ConfUtil.get("admin.time.format"));
 										Date startDate=rowObj.getStartDate();
-                                        String startDateRange ="";
-										String endDateRange ="";
-                                        Date endDate=rowObj.getEndDate();
-                                        Date newStartDate = null;
-                                        Date newEndDate = null;
-                                        if (startDate != null)
-                                        {
-											   startDateRange = simpleDateFormat.format(startDate);
-                                               newStartDate = DateParserHelper.getInstance().parseDate(startDateRange, StringPoolExt.EQ);
-
-                                        }
-                                        if (endDate != null)
-                                        {
-											   endDateRange = simpleDateFormat.format(endDate);
-                                               newEndDate =  DateParserHelper.getInstance().parseDate(endDateRange, StringPoolExt.EQ);
-                                        }
-								       boolean showPolicy = false;
-
-                                       if (startDate == null && endDate == null) {
-                                           showPolicy = true;
-                                       } else if (startDate != null && endDate == null) {
-                                           showPolicy = currentDate.after(newStartDate) || currentDate==newStartDate;
-                                       } else if (startDate == null && endDate != null) {
-                                           showPolicy = currentDate.before(newEndDate) || currentDate==newEndDate;
-                                       } else {
-                                           showPolicy = currentDate.after(newStartDate) && currentDate.before(newEndDate) || currentDate==newStartDate ||currentDate==newEndDate;
-                                       }
-                                       if (showPolicy) {
+										Date endDate=rowObj.getEndDate();
+                                        boolean showActivePolicy = showActiveDiscountPolicy(startDate, endDate);
+                                       if (showActivePolicy) {
                                        %>
                                         <% if (discountIndex != null) { %>
                                             <option value="<%=index.intValue()%>" <% if (discList.contains(index + "")) { %> selected="selected" <% } %> ><%=name%></option>
