@@ -1,10 +1,6 @@
 
 <%@include file="../init.jsp" %>
 <jsp:directive.include file="/compareDate/date_comparsion.jsp"/>
-<%@page import="java.text.SimpleDateFormat"%>
-<%@page import="com.alepo.se.workflow.utils.DateParserHelper"%>;
-<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>;
-<%@page import="com.alepo.se.utils.constants.StringPoolExt"%>;
 <%
 	Log logger = LogFactoryUtil.getLog("servicecost_fee.jsp");
 	Map<String, String> GLCodes = ConfUtil.getInstance().getKeyValues( "GLCode","Message.properties");

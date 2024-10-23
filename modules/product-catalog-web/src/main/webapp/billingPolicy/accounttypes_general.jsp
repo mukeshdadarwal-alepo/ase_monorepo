@@ -2,11 +2,6 @@
 <jsp:directive.include file="/compareDate/date_comparsion.jsp"/>
 <%@page import="com.liferay.portal.kernel.plugin.PluginPackage" %>
 <%@page import="com.liferay.portal.plugin.PluginPackageUtil" %>
-<%@page import="com.alepo.se.administrator.utils.CommonUtils" %>
-<%@page import="java.text.SimpleDateFormat"%>
-<%@page import="com.alepo.se.workflow.utils.DateParserHelper"%>;
-<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>;
-<%@page import="com.alepo.se.utils.constants.StringPoolExt"%>;
 <%
 	Log logger=LogFactoryUtil.getLog(BillingPolicy.class.getName());
 	
