@@ -2111,7 +2111,7 @@
 <changeSet author="ruhi.sharma" id="21Oct2024_10:15:00_tag">
     <tagDatabase tag="12.3.3_21Oct2024_10:15:00" />
 </changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:00:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:00:00'>
 		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP+ download order API</comment>
 		<sql>
 			<![CDATA[			
@@ -2132,10 +2132,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:00:00_tag'>
-		<tagDatabase tag='12.3.3_20August2024_16:00:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:00:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:00:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:05:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:05:00'>
 		<comment>SER-11499 :- SER-10731 : Track the previously done changes for the epic in the separate branch (development) for the P1 jiras as per the roadmap</comment>
 		<sql>
 			<![CDATA[
@@ -2151,10 +2151,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:05:00_tag'>
-		<tagDatabase tag='12.3.3_20August2024_16:05:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:05:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:05:00' />
 	</changeSet>	
-	<changeSet author='lovish.kalra' id='20August2024_16:10:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:10:00'>
 		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP download order API for reserving the eSIM inventories</comment>
 		<sql>
 			<![CDATA[
@@ -2168,10 +2168,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:10:00_tag'>
-		<tagDatabase tag='12.3.3_20August2024_16:10:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:10:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:10:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:15:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:15:00'>
 		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP download order API for reserving the eSIM inventories</comment>
 		<sql>
 			<![CDATA[
@@ -2185,10 +2185,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:15:00_tag'>
-		<tagDatabase tag='12.3.3_20August2024_16:15:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:15:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:15:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:20:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:20:00'>
 		<comment>SER-11499 :- SER-10347 : QR code generation from the input from context</comment>
 		<sql>
 			<![CDATA[
@@ -2208,10 +2208,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:20:00_tag'>
-		<tagDatabase tag='12.3.3_20August2024_16:20:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:20:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:20:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:25:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:25:00'>
 		<comment>SER-11499 :- SER-10294 : As a Product owner, I want CRM to consume DownloadOrder APIs to reserve the inventories in SMDP -- adding operations history for all apis</comment>
 		<sql>
 			<![CDATA[
@@ -2231,10 +2231,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:25:00_tag'>
-		<tagDatabase tag='12.3.3_20August2024_16:25:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:25:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:25:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:30:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:30:00'>
 		<comment>SER-11499 :- SER-10347 : QR code generation from the input from context -- adding operations history for all the QR apis</comment>
 		<sql>
 			<![CDATA[
@@ -2251,10 +2251,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:30:00_tag'>
-		<tagDatabase tag='12.3.3_20August2024_16:30:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:30:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:30:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:35:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:35:00'>
 		<comment>SER-11499 :- SER-10234 : As a operator, I want the CRM shall have an email notification that will send the eSIM activation details like QR code, activation code and SMDP plus address to the customer whenever the profile is released by SMDP plus</comment>
 		<sql>
 			<![CDATA[
@@ -2270,10 +2270,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:35:00_tag'>
-		<tagDatabase tag='12.3.3_20August2024_16:35:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:35:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:35:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:40:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:40:00'>
 		<comment>SER-11499 :- SER-10814 : As an operator I want the CRM to log the eSIM operations in the operation history of the customer</comment>
 		<sql>
 			<![CDATA[
@@ -2287,10 +2287,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:40:00_tag'>
-		<tagDatabase tag='12.3.3_20August2024_16:40:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:40:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:40:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:45:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:45:00'>
 		<comment>SER-11499 :- SER-11037 : eSIM, Selfcare Portal, on eSIM to SIM swap case the QR code should be deleted from the qrcode tables</comment>
 		<sql>
 			<![CDATA[
@@ -2304,8 +2304,8 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:45:00_tag'>
-		<tagDatabase tag='12.3.3_20August2024_16:45:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:45:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:45:00' />
 	</changeSet>
 	<changeSet author='adarsh.kotian' id='23October2024_14:45:00'>
         <comment>SER-11499 :- SER-10247 : As a Product owner, I want that there shall be a system parameter to enable QR code generation from SMDP+ or from Alepo SE</comment>
