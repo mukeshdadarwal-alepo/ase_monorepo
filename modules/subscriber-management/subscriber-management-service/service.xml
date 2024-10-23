@@ -1082,6 +1082,66 @@
 		<column name="notificationPeriod" type="int" db-name="notificationperiod" />
 		<column name="notificationPeriodUnit" type="int" db-name="notificationperiodunit" />
 	</entity>
+	
+	<entity name="SMDPRequestLogs" table="smdprequestlogs" local-service="true" cache-enabled="false">
+		<column name="smdpRequestLogIndex" type="long" primary="true" db-name="smdpRequestLogIndex"></column>
+		<column name="subscriberId" type="String" db-name="subscriberid"></column>
+		<column name="subscriberIndex" type="long" db-name="subscriberindex"></column>
+		<column name="operationName" type="String" db-name="operationname"></column>
+		<column name="apiName" type="String" db-name="apiName"></column>
+		<column name="timestamp" type="Date" db-name="timestamp"></column>
+		<column name="transactionId" type="String" db-name="transactionid"></column>
+		<column name="status" type="int" db-name="status"></column>
+		<column name="request" type="String" db-name="request"></column>
+		<column name="response" type="String" db-name="response"></column>
+		<column name="retryCount" type="int" db-name="retryCount"></column>
+		<finder return-type="Collection" name="SMDPSubscriberLogs">
+			<finder-column name="subscriberId"/>
+			<finder-column name="apiName"/>
+		</finder>
+		<finder return-type="SMDPRequestLogs" name="transactionId">
+			<finder-column name="transactionId"/>
+		</finder>
+		<finder return-type="Collection" name="SubscriberId">
+			<finder-column name="subscriberId"/>
+		</finder>
+		<finder return-type="Collection" name="SubscriberIndex">
+			<finder-column name="subscriberIndex"/>
+		</finder>
+	</entity>
+	
+	<entity name="QrCode" table="qrcode" local-service="true" cache-enabled="false">
+    	<column name="qrCodeIndex" type="long" primary="true" db-name="QrCodeIndex"></column>
+        <column name="generateDate" type="Date" db-name="GenerateDate"></column>
+        <column name="expiryDate" type="Date" db-name="ExpiryDate"></column>
+        <column name="sentTime" type="Date" db-name="SentTime"></column>
+        <column name="status" type="int" db-name="Status"></column>
+        <column name="qrcodeString" type="String" db-name="QrCodeString"></column>
+        <column name="subscriberIndex" type="Long" db-name="SubscriberIndex"></column>
+        <column name="entity" type="String" db-name="Entity"></column>
+        <column name="entityIndex" type="Long" db-name="EntityIndex"></column>
+        <finder return-type="QrCode" name="SubscriberIndex">
+        	<finder-column name="subscriberIndex"/>
+        </finder>
+    </entity>
+    
+    <entity name="QrCodeHistory" table="qrcodehistory" local-service="true" cache-enabled="false">
+    	<column name="qrCodeHistoryIndex" type="long" primary="true" db-name="QrCodeHistoryIndex"></column>
+    	<column name="historyDate" type="Date" db-name="HistoryDate"></column>
+    	<column name="qrCodeIndex" type="long" db-name="QrCodeIndex"></column>
+        <column name="generateDate" type="Date" db-name="GenerateDate"></column>
+        <column name="expiryDate" type="Date" db-name="ExpiryDate"></column>
+        <column name="sentTime" type="Date" db-name="SentTime"></column>
+        <column name="status" type="int" db-name="Status"></column>
+        <column name="qrcodeString" type="String" db-name="QrCodeString"></column>
+        <column name="subscriberIndex" type="Long" db-name="SubscriberIndex"></column>
+        <column name="entity" type="String" db-name="Entity"></column>
+        <column name="entityIndex" type="Long" db-name="EntityIndex"></column>
+        <finder return-type="Collection" name="SubscriberIndex">
+        	<finder-column name="subscriberIndex"/>
+        </finder>
+    </entity>
+	
 	<!-- CustomQuery -->
 	<entity name="CustomQuery" table="QustomQuery"
 		local-service="true" remote-service="false">

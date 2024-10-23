@@ -1865,7 +1865,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getStartDate() != null) {
             DateParserHelper dateParserHelper = DateParserHelper.getInstance();
-            return dateParserHelper.getFormattedDateOnly(getStartDate()).split(" ")[0];
+            return dateParserHelper.getFormattedDateOnly(getStartDate());
         }
         return "";
     }
