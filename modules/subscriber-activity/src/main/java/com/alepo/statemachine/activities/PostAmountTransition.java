@@ -1,5 +1,8 @@
 package com.alepo.statemachine.activities;
 
+import com.alepo.notification.processors.vo.DataItem;
+import com.alepo.notification.processors.vo.TriggerRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -17,9 +20,14 @@ import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.model.BankInstances;
 import com.alepo.se.crm.subscriber.model.CreditLineStatement;
 import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.CreditLineStatementLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.notification.service.NotificationServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.alepo.stateful.Guard;
 import com.alepo.stateful.TransitionAction;
@@ -34,6 +42,9 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.SortedMap;
@@ -47,7 +58,7 @@ import org.apache.commons.lang.StringUtils;
 /**
  * The PostAmountTransition class implements the TransitionAction interface to handle
  * state transitions for Subscriber objects.
- * 
+ *
  * This class is responsible for defining the actions to be taken when a Subscriber's
  * state changes. It is used within the context of a state machine that manages
  * SubscriberStates and SubscriberEvents, ensuring that the correct business logic is
@@ -163,6 +174,20 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
                     amount = -amount;
                     ctx.setValue("amount", amount);
                 }
+                SubscriberDetail subscriberDetailObj = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
+                DelegateContext notificationEventPaymentReversal = new DelegateContext();
+                notificationEventPaymentReversal.setOperationCode("notificationEventPaymentReversal");
+                notificationEventPaymentReversal.setValue("EMAIL", subscriberDetailObj.getEmail());
+                notificationEventPaymentReversal.setValue("MOBILE", subscriberDetailObj.getMobile());
+                notificationEventPaymentReversal.setValue("FIRSTNAME", subscriberDetailObj.getFirstName());
+                notificationEventPaymentReversal.setValue("LASTNAME", subscriberDetailObj.getLastName());
+                notificationEventPaymentReversal.setValue("REVERSALPAYMENTNUMBER", ctx.getStringValue("reversePaymentNumber"));
+                notificationEventPaymentReversal.setValue("REMARK",ctx.getValue("Comment"));
+                notificationEventPaymentReversal.setValue("AMOUNT", String.valueOf(amount));
+                notificationEventPaymentReversal.setValue("CREATEDATE", ctx.getStringValue("createdate"));
+                DelegateResponse response = DelegateHandler.getInstance().process(notificationEventPaymentReversal);
+                logger.debug("Response:" + response.getStatusCode() + ":" + response.getStatusMessage());
+                
             }
             else if (transactionType.equalsIgnoreCase("Credit"))
             {
@@ -276,7 +301,6 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
             ctx.setValue("changedAttributes", changedAttributes);
         }
     }
-
 
     /**
      * Fetches the credit line statement for a given subscriber. This private method is
