@@ -10,32 +10,51 @@
     QrCode QRDetails = QrCodeLocalServiceUtil.getQrCodeBySubscriberIndex(subscriberIndex); 
     String finalQRCodeString = QRCodeHelper.createQRCode(QRDetails.getQrcodeString());
     String seperator = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "QRCodePolicy", "Separator"); 
+    actionURL.setParameter("CMD", "sendQrEmail");
 %>
 
 <script type="text/javascript">
-    var codeString = '<%=finalQRCodeString%>';
-    var splitedString =  codeString.split('<%=seperator%>');
-    var activationCode = splitedString[3];
-    var smdpAddress = splitedString[1];
-    document.getElementById("code").innerHTML = activationCode;
-    document.getElementById("smdpAddress").innerHTML = smdpAddress;
+    document.addEventListener('DOMContentLoaded', function() {
+        var codeString = '<%=finalQRCodeString%>';
+        var seperator = '<%=seperator%>';
+        var splitedString = codeString.split(seperator);
+        var activationCode = splitedString[2]; // Assuming the activation code is at index 2
+        var smdpAddress = splitedString[1];
+
+        if (document.getElementById("code")) {
+            document.getElementById("code").innerHTML = activationCode;
+        }
+        if (document.getElementById("smdpAddress")) {
+            document.getElementById("smdpAddress").innerHTML = smdpAddress;
+        }
+    });
 
     function resendCode()
     {
-    	var postData={
-                "CMD":"sendQrEmail",
-                "SUBSCRIBERINDEX":'<%=subscriberIndex%>'
-            }
-    	processAjaxPostRequest(postRequest, postData, function(err,data){
-    		if(err){
-    			$('#response').html('<div class="response portlet-msg-error"><liferay-ui:message key="resend_activation_link_esim_failure"/></div>');
-				return;
-			}
-    		if(data.statusCode==0){
-				$('#response').html('<div class="response portlet-msg-success"><liferay-ui:message key="resend_activation_link_esim_success"/></div>');	
-                return true;
-			}
-		});
+    	var postData = {
+                "CMD": "sendQrEmail",
+                "SUBSCRIBERINDEX": '<%=subscriberIndex%>'
+            };
+            $.ajax({
+                type: "POST",
+                url: "<%=actionURL%>",
+                data: postData,
+                dataType: "json",
+                success: function(data) {
+                    if (data.statusCode == 0) {
+                        $('#response').html('<div class="response portlet-msg-success"><liferay-ui:message key="resend_activation_link_esim_success"/></div>');
+                        return true;
+                    } else {
+                        $('#response').html('<div class="response portlet-msg-error"><liferay-ui:message key="resend_activation_link_esim_failure"/></div>');
+                        return;
+                    }
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                    $('#response').html('<div class="response portlet-msg-error"><liferay-ui:message key="resend_activation_link_esim_failure"/></div>');
+                    console.error("AJAX error: " + textStatus + ' : ' + errorThrown);
+                    return;
+                }
+            });
     }
 </script>
 

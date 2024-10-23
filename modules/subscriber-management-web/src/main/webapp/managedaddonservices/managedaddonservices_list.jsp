@@ -98,6 +98,7 @@
 	viewQRDetails.setParameter("mvcPath","/managedaddonservices/viewqrdetails.jsp");
 	viewQRDetails.setParameter("CMD","viewqrdetails");
 	viewQRDetails.setParameter("subscriberIndex",userIndex);
+	viewQRDetails.setParameter("recId",userIndex);
 	
 		
 	SubscriberState currentState = users.getState();
@@ -293,12 +294,12 @@
 					if(keys.includes("EID"))
 					{
 						rowOut += '<tr>';
-						rowOut += '<td width="5%" ><label><liferay-ui:message key="esim_activation" /></td><td class="viewQRClass" onclick="viewQRCode()"><liferay-ui:message key="esim_view_details" /></td>';	
+						rowOut += '<td width="10%" ><label><liferay-ui:message key="esim_activation" /></td><td><a class="viewQRClass" onclick="viewQRCode()"><liferay-ui:message key="esim_view_detail" /></a></td>';
 						rowOut += '</tr>';
 					}
 					for(var index=0;index<keys.length;index++){
 						 	rowOut += '<tr>';			
-						 	rowOut += '<td width="5%" ><label><liferay-ui:message key="'+keys[index]+'" /></label></td><td >' + obj[keys[index]] + '</td>';
+						 	rowOut += '<td width="10%" ><label><liferay-ui:message key="'+keys[index]+'" /></label></td><td >' + obj[keys[index]] + '</td>';
 						 	rowOut += '</tr>';
 					 }
 				}
@@ -328,9 +329,15 @@
 </script>
 
 <style>
+    .viewQRClass
+    {
+        color: var(--alepo-color500) !important;
+        font-weight: 500;
+    }
 	.viewQRClass:hover
 	{
 		cursor: pointer;
+		color: var(--link-hover);
 	}
 </style>
 
