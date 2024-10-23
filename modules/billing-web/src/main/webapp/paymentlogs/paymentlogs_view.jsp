@@ -260,7 +260,7 @@
 		str=str+'</li>';
 		<%}%>
 		<%if((rbaUtility.hasRole("Co-Admin", user.getUserId()) || rbaUtility.hasRole("Administrator", user.getUserId()))){%>
-		if (reversalPaymentNumber == 0 && amount > 0) {
+		if (reversalPaymentNumber == 0 && amount > 0 && paymentMethod != 10) {
 		var selectedUserIndex=userIndex;
         str=str+'<li class="pb-1">';
         str += '<a href="javascript:;;" id="reversePayment" onclick="reversePayment('+selectedUserIndex+','+index+','+paymentMethod+','+amount+',\'' + userId + '\'); return false;"><liferay-ui:message key="REVERSE_PAYMENT" /></a>';
