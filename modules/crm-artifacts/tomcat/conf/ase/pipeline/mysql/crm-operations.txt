@@ -2956,3 +2956,7 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 [deleteQrCode][This API deletes the QR code details of a subscriber.]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@deleteQrCode
+
+[notificationEventPaymentReversal][Notification for Payment Reversal]
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@paymentReversalParam|PAYMENT_REVERSAL_EMAIL_UPDATE|true|false
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@paymentReversalParam|PAYMENT_REVERSAL_SMS_UPDATE|true|false
