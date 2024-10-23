@@ -1,11 +1,9 @@
 
 <%@include file="../init.jsp" %>
 <%@page import="java.text.SimpleDateFormat"%>
-
-
-
-
-
+<%@page import="com.alepo.se.workflow.utils.DateParserHelper"%>;
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>;
+<%@page import="com.alepo.se.utils.constants.StringPoolExt"%>;
 <%
 	Log logger = LogFactoryUtil.getLog("servicecost_fee.jsp");
 	Map<String, String> GLCodes = ConfUtil.getInstance().getKeyValues( "GLCode","Message.properties");
@@ -527,27 +525,32 @@
 									String name = rowObj.getDiscountPolicyName();
 									Long index = rowObj.getDiscountPolicyIndex();
 									Date currentDate = new Date();
-                                    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.S");
-                                    Date startDate=rowObj.getStartDate();
-                                    Date endDate=rowObj.getEndDate();
+                                    SimpleDateFormat simpleDateFormat = new SimpleDateFormat(ConfUtil.get("admin.date.format")+ " " + ConfUtil.get("admin.time.format"));
+									Date startDate=rowObj.getStartDate();
+									Date endDate=rowObj.getEndDate();
+                                    String startDateRange ="";
+									String endDateRange ="";
                                     Date newStartDate = null;
                                     Date newEndDate = null;
-                                    if (startDate != null) {
-                                    newStartDate = sdf.parse(startDate.toString());
+                                    if (startDate != null) 
+									{
+										startDateRange = simpleDateFormat.format(startDate);
+										newStartDate = DateParserHelper.getInstance().parseDate(startDateRange, StringPoolExt.EQ);
                                     }
                                     if (endDate != null)
                                     {
-                                      newEndDate = sdf.parse(endDate.toString());
+										endDateRange = simpleDateFormat.format(endDate);
+										newEndDate =  DateParserHelper.getInstance().parseDate(endDateRange, StringPoolExt.EQ);
                                     }
                                     boolean showPolicy = false;
                                     if (startDate == null && endDate == null) {
                                        showPolicy = true;
                                     } else if (startDate != null && endDate == null) {
-                                       showPolicy = currentDate.after(newStartDate) || currentDate==newStartDate;
+                                       showPolicy = currentDate.after(newStartDate) || currentDate.equals(newStartDate);
                                     } else if (startDate == null && endDate != null) {
-                                       showPolicy = currentDate.before(newEndDate) || currentDate==newEndDate;
+                                       showPolicy = currentDate.before(newEndDate) || currentDate.equals(newEndDate);
                                     } else {
-                                       showPolicy = currentDate.after(newStartDate) && currentDate.before(newEndDate) || currentDate==newStartDate || currentDate==newEndDate;
+                                       showPolicy = currentDate.after(newStartDate) && currentDate.before(newEndDate) || currentDate.equals(newStartDate) || currentDate.equals(newEndDate);
                                     }
 
                                     if (showPolicy) {
