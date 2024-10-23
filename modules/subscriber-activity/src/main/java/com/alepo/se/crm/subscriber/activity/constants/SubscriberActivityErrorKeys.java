@@ -256,6 +256,8 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_FAILED_TO_VALIDATE_CHILD_SUBSCRIBER_IN_PARENT_HIERARCHY = "FAILED_TO_VALIDATE_CHILD_SUBSCRIBER_IN_PARENT_HIERARCHY";
     public static final String KEY_FAILED_TO_VALIDATE_THE_CREDITLINE_RECOVERY = "FAILED_TO_VALIDATE_THE_CREDITLINE_RECOVERY";
     public static final String KEY_ALREADY_ACTIVE_SERVICE = "ALREADY_ACTIVE_SERVICE";
+    public static final String KEY_QR_CODE_ALREADY_CREATED = "QR_CODE_ALREADY_CREATED";
+    public static final String KEY_QR_CODE_NOT_CREATED = "QR_CODE_NOT_CREATED";
     public static final String KEY_SUCCESS = "SUCCESS";
     public static final String KEY_FAILED_TO_CANCEL_SERVICE = "FAILED_TO_CANCEL_SERVICE";
     public static final String KEY_INVALID_INPUT_EOP_CONVERSION = "INVALID_INPUT_EOP_CONVERSION";

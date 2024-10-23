@@ -16,7 +16,9 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.se.crm.subscriber.activity.processor.utils.PostAmountHelper;
 import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.RewardPointsStatementLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberRewardPointLocalServiceUtil;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
@@ -39,13 +41,10 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * Handles the processing of post-payment promotions.
- *
- * This class extends RequestProcessorAbstract to implement the specific logic for
- * applying promotions after a payment has been made. It deals with various types of
- * promotions such as cashback and reward points.
- *
- * @AIGeneratedComment.
+ * Handles the processing of post-payment promotions. This class extends
+ * RequestProcessorAbstract to implement the specific logic for applying promotions after
+ * a payment has been made. It deals with various types of promotions such as cashback and
+ * reward points. @AIGeneratedComment.
  *
  * @author jitendra.jaware
  */
@@ -62,9 +61,8 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
      * handling post-payment promotions. It may perform necessary setup and checks
      * required before processing promotions.
      *
-     * @throws AlepoCustomException If there is an error during initialization.
-     *
-     * @AIGeneratedComment.
+     * @throws AlepoCustomException If there is an error during
+     *             initialization. @AIGeneratedComment.
      */
     public PostPaymentPromotionProcessor() throws AlepoCustomException
     {
@@ -79,9 +77,8 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
      *
      * @param ctx The delegate context containing all necessary data to process the
      *            promotion.
-     * @return A DelegateResponse indicating the outcome of the promotion processing.
-     *
-     * @AIGeneratedComment.
+     * @return A DelegateResponse indicating the outcome of the promotion
+     *         processing. @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -90,8 +87,7 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
         response.setStatusKey(ctx.getOperationCode(), AdminErrorCodes.KEY_SUCCESS);
         PaymentPromotionHelper ppHelper = new PaymentPromotionHelper();
         int paymentMethod = Integer.parseInt((String) ctx.getValue("paymentMethod"));
-        if (ppHelper.isPaymentPromotionExist(paymentMethod) && ppHelper.isPaymentPromotionAvailable(paymentMethod)
-                && (ctx.getValue("transactionType").toString().equals("Credit")))
+        if (ppHelper.isPaymentPromotionExist(paymentMethod) && ppHelper.isPaymentPromotionAvailable(paymentMethod))
         {
             try
             {
@@ -155,9 +151,7 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
      * @param ctx The delegate context with user and transaction context.
      * @param json The JSONObject detailing the promotion rules for reward points.
      * @return A DelegateResponse indicating the success or failure of the reward points
-     *         processing.
-     *
-     * @AIGeneratedComment.
+     *         processing. @AIGeneratedComment.
      */
     private DelegateResponse processRewardPoints(DelegateContext ctx, JSONObject json)
             throws NumberFormatException, NoSuchOperationsEventException, SystemException, AlepoRollBackException
@@ -170,23 +164,35 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
         if (value > 0)
         {
             DelegateContext ctxForReward = new DelegateContext();
-            ctxForReward.setValue(Subscriber.class.getName(), subscriber);
-            ctxForReward.setValue("subscriberId", subscriber.getSubscriberId());
-            ctxForReward.setValue("bonusPoint", String.valueOf(value.longValue()));
-            ctxForReward.setValue("paymentNumber", String.valueOf(ctx.getValue("paymentNumber")));
-            ctxForReward.setOperationCode("refillBonusPoint");
-            response = DelegateHandler.getInstance().process(ctxForReward, "refillBonusPoint");
-            if (response.getStatusCode() == 0)
+            if (ctx.getStringValue("transactionType").equalsIgnoreCase("Debit"))
             {
-                logger.info(value.longValue() + " reward points successfully credited for subscriber : " + subscriber.getSubscriberId());
-                OperationsEvent operationsEvent = OperationsEventLocalServiceUtil.getOperationsEvent("refillBonusPoint");
-                SubscriberOperationsHistoryUtil.writeOperationsHistory("refillBonusPoint", operationsEvent, ctxForReward);
-                ctx.setValue("paymentPromotionType", "RewardPoints");
-                ctx.setValue("valueString", String.valueOf(value.longValue()));
+                long subscriberIndex = Long.parseLong(ctx.getStringValue("subscriberIndex"));
+                long rewardPoint = Math.round(value);
+                SubscriberRewardPointLocalServiceUtil.redeemSubscriberPoint(subscriberIndex, rewardPoint);
+                RewardPointsStatementLocalServiceUtil.createRewardPointHistory(rewardPoint, subscriberIndex, "Reward point Reversed", "Reversed",
+                        null, Long.parseLong(ctx.getStringValue("reversePaymentNumber")));
+                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
             }
             else
             {
-                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_FAILED_TO_PROCESS_PAYMENT_PROMOTION);
+                ctxForReward.setValue(Subscriber.class.getName(), subscriber);
+                ctxForReward.setValue("subscriberId", subscriber.getSubscriberId());
+                ctxForReward.setValue("bonusPoint", String.valueOf(value.longValue()));
+                ctxForReward.setValue("paymentNumber", String.valueOf(ctx.getValue("paymentNumber")));
+                ctxForReward.setOperationCode("refillBonusPoint");
+                response = DelegateHandler.getInstance().process(ctxForReward, "refillBonusPoint");
+                if (response.getStatusCode() == 0)
+                {
+                    logger.info(value.longValue() + " reward points successfully credited for subscriber : " + subscriber.getSubscriberId());
+                    OperationsEvent operationsEvent = OperationsEventLocalServiceUtil.getOperationsEvent("refillBonusPoint");
+                    SubscriberOperationsHistoryUtil.writeOperationsHistory("refillBonusPoint", operationsEvent, ctxForReward);
+                    ctx.setValue("paymentPromotionType", "RewardPoints");
+                    ctx.setValue("valueString", String.valueOf(value.longValue()));
+                }
+                else
+                {
+                    throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_FAILED_TO_PROCESS_PAYMENT_PROMOTION);
+                }
             }
         }
         return response;
@@ -199,9 +205,8 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
      * specified in the promotion rules.
      *
      * @param ctx The delegate context containing user and transaction information.
-     * @param json The JSONObject containing the promotion details for cashback.
-     *
-     * @AIGeneratedComment.
+     * @param json The JSONObject containing the promotion details for
+     *            cashback. @AIGeneratedComment.
      */
     private void processCashback(DelegateContext ctx, JSONObject json)
             throws AlepoCustomException, NumberFormatException, AlepoRollBackException, PortalException, SystemException
@@ -220,8 +225,13 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
             logger.info("Process cashback " + value + " for subscriber : " + subscriber.getSubscriberId());
             payment.setAmount(value);
             payment.setPaymentCurrency(defaultCurrency);
-            payment.setRemark("Cashback");
-            payment.setPaymentMethod(10);   // For Cashback payment method value is 10
+            String remark = "Cashback";
+            if (ctx.getStringValue("transactionType").equalsIgnoreCase("Debit"))
+            {
+                remark = "Cashback Reversed";
+            }
+            payment.setPaymentMethod(10); // For Cashback payment method value
+                                          // is 10
             boolean isAgingFeatureEnabled = GetterUtil
                     .getBoolean(ConfUtil.getInstance().getKeyValue("Constants", "isAgingFeatureEnabled", StringPool.BLANK), false);
             if (!isPrepaidUser && isAgingFeatureEnabled)
@@ -237,13 +247,15 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
             }
             else
             {
-                payment = PaymentsLocalServiceUtil.postPayment(payment, ctx.getUser().getScreenName(), "Cashback", null,
+                payment = PaymentsLocalServiceUtil.postPayment(payment, ctx.getUser().getScreenName(), remark, null,
                         ctx.getValue("transactionType").toString());
             }
             // BillingTransactions billingTransactionObj =
-            // BillingTransactionsLocalServiceUtil.addBillingTransaction(payment, 3,
+            // BillingTransactionsLocalServiceUtil.addBillingTransaction(payment,
+            // 3,
             // parentPaymentNumber);
-            // logger.debug("Billing transaction added with payment referance no : " +
+            // logger.debug("Billing transaction added with payment referance no
+            // : " +
             // billingTransactionObj.getReference());
             SubscriberLocalServiceUtil.updateSubscriberPaymentBalance(subscriber, payment.getAmount());
             logger.info("Cashback post successfully in subscriber payment balance.");
@@ -263,15 +275,23 @@ public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
      * further processing.
      *
      * @param ctx The delegate context containing the promotion and other related data.
-     * @return A JSONObject representing the promotion details extracted from the context.
-     *
-     * @AIGeneratedComment.
+     * @return A JSONObject representing the promotion details extracted from the
+     *         context. @AIGeneratedComment.
      */
     private JSONObject getPromotionJSON(DelegateContext ctx)
             throws NoSuchPaymentPromotionPolicyException, SystemException, PortalException, AlepoRollBackException
     {
         PaymentPromotionHelper helper = new PaymentPromotionHelper();
-        double amount = GetterUtil.getDouble((String) ctx.getValue("amount"));
+        double amount;
+        if (ctx.containsKey("transactionType") && ctx.getStringValue("transactionType").equalsIgnoreCase("Debit"))
+        {
+            double amountValue = GetterUtil.getDouble(ctx.getStringValue("amount"));
+            amount = Math.abs(amountValue);
+        }
+        else
+        {
+            amount = GetterUtil.getDouble((String) ctx.getValue("amount"));
+        }
         PaymentPromotionPolicy paymentPromotion = PaymentPromotionPolicyLocalServiceUtil
                 .getPaymentPromotionPolicyByPaymentMethod(Integer.parseInt((String) ctx.getValue("paymentMethod")));
         logger.debug("Payment promotional policy exist for " + ctx.getValue("paymentMethod") + " payment Method.");
