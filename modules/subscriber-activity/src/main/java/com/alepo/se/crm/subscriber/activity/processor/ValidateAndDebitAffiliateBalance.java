@@ -44,6 +44,7 @@ import java.text.DecimalFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
@@ -303,7 +304,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         {
             logger_.error(e.getMessage());
         }
-        if (!ctx.containsKey("subscriberId"))
+        if(!ctx.containsKey("subscriberId"))
         {
             throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "(subscriberId)");
         }
@@ -334,18 +335,14 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
             ctx.setValue("transactionType", "Debit");
             if (!ctx.containsKey("operationComment") && !StringUtils.isNotBlank(ctx.getStringValue("operationComment")))
             {
+            	
                 String message = LanguageUtil.get(LocaleUtil.getDefault(), BillingErrorKeys.KEY_PAYMENT_REVERSED_AGAINST_PAYMENTNO) + paymentNumber;
-                if (ctx.containsKey("Comment") && StringUtils.isNotBlank("Comment"))
-                {
-                    message = message + '.' + " " + ctx.getStringValue("Comment");
+                if(ctx.containsKey("Comment") && StringUtils.isNotBlank("Comment")){
+                	message = message +'.' +" "+ctx.getStringValue("Comment");
                 }
                 ctx.setValue("operationComment", message);
                 ctx.setValue("description", message);
             }
-        }
-        if (ctx.getStringValue("PaymentMethod").equalsIgnoreCase("10") && ctx.containsKey("reversePaymentNumber"))
-        {
-            throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_REVERSE_AGAINST_INVALID_PAYMENT_METHOD);
         }
         DelegateResponse response = SubscriberUtil.addSubscriberInContext(ctx);
         if (response.getStatusCode() != 0l)
@@ -373,7 +370,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
 
     private void validatePaymentReversalLimits(DelegateContext ctx) throws AlepoRollBackException {
         long subscriberIndex = GetterUtil.getLong(ctx.getValue("subscriberIndex"));
-
+        Map<String,String> paymentReversalConfig = ConfUtil.getConfiguration("admin","","payment_reversal");
         Calendar calendar = Calendar.getInstance();
         calendar.set(Calendar.HOUR_OF_DAY, 0);
         calendar.set(Calendar.MINUTE, 0);
@@ -401,7 +398,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(customQuery, 0, 10000);
         for(Object obj: items) {
             Date originalPaymentDate = (Date) obj;
-            int reversalWindowDays = Integer.parseInt(ConfUtil.getInstance().getKeyValue("Payment_Reversal","Reversal_Time_Window",""));
+            int reversalWindowDays = Integer.parseInt(paymentReversalConfig.get("Reversal_Time_Window"));
             Calendar calendarReversal = Calendar.getInstance();
             calendarReversal.setTime(originalPaymentDate);
             calendarReversal.add(Calendar.DAY_OF_MONTH, reversalWindowDays);
@@ -412,12 +409,12 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
             }
         }
 
-        if (queryResults.size() >= Integer.parseInt(ConfUtil.getInstance().getKeyValue("Payment_Reversal","Daily_Limit",""))) {
+        if (queryResults.size() >= Integer.parseInt(paymentReversalConfig.get("Daily_Limit"))) {
             throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_REVERSAL_DAILY_COUNT_LIMIT);
         }
 
         float reversalAmount = GetterUtil.getFloat(ctx.getStringValue("Amount"), 0.0f);
-        if (reversalAmount > Float.parseFloat(ConfUtil.getInstance().getKeyValue("Payment_Reversal","Per_Transaction_Limit",""))) {
+        if (reversalAmount > Float.parseFloat(paymentReversalConfig.get("Per_Transaction_Limit"))) {
             throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_REVERSAL_PER_TRANSACTION_LIMIT);
         }
 
@@ -427,7 +424,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
             totalDailyReversalAmount += amount;
         }
         totalDailyReversalAmount += reversalAmount;
-        if (totalDailyReversalAmount > Float.parseFloat(ConfUtil.getInstance().getKeyValue("Payment_Reversal","Daily_Amount_Limit",""))) {
+        if (totalDailyReversalAmount > Float.parseFloat(paymentReversalConfig.get("Daily_Amount_Limit"))) {
             throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_REVERSAL_DAILY_AMOUNT_LIMIT);
         }
     }
