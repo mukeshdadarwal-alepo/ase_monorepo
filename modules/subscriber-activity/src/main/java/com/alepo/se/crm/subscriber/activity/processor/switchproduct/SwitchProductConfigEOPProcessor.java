@@ -241,15 +241,13 @@ public class SwitchProductConfigEOPProcessor extends RequestProcessor
                 // Fetch and validate the service option
                 ServiceOptions serviceOption = ServiceOptionsLocalServiceUtil.getServiceOptions(serviceRequest.getServiceOptionName());
                 serviceOption.validate();
-                ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.addServicesTransactions(subscriber, subscriberDetail,
-                        serviceOption, serviceRequest.getInputDataParameters(), null);
                 // Create EOP details for the new service purchase
                 SwitchProductConfigEOPDetails switchPlanEop = SwitchProductConfigEOPDetailsLocalServiceUtil
                         .createSwitchProductConfigEOPDetails(subscriber, subscriberDetail, serviceOption, serviceRequest.getInputDataParameters());
                 // Process deposit amount
                 String waiverDepositAmount = ServiceFacade.getInstance(ctx.getOperationCode())
-                        .getWaiverDepositAmount(serviceTransaction, serviceRequest, ctx);
-                String depositObjString = serviceTransaction.getDeposit();
+                        .getWaiverDepositAmount(null, serviceRequest, ctx);
+                String depositObjString = ctx.getStringValue("depositObjectString");
                 long contractIndex = ctx.containsKey("contractIndex") ? GetterUtil.getLong(String.valueOf(ctx.getValue("contractIndex"))) : 0;
                 SwitchProductConfigEOPDetailsLocalServiceUtil.processSwitchProductDepositAmount(switchPlanEop, serviceOption, waiverDepositAmount,
                         contractIndex,depositObjString);

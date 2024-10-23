@@ -649,10 +649,19 @@ public final class ServiceFacade
     public String getWaiverDepositAmount(ServicesTransactions serviceTransaction, ServiceRequest serviceRequest, DelegateContext ctx)
             throws AlepoRollBackException, SystemException
     {
-        logger.info("Fetching deposit service options fees for service option index: " + serviceTransaction.getServiceOptionIndex());
         // Retrieve deposit service options fees list
-        List<ServiceOptionsFees> depositServiceOptionsFeesList = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeCategory(
-                serviceTransaction.getServiceOptionIndex(), FeeCategoryConstants.FeeCategory.DEPOSIT_FEE.getCategory());
+        List<ServiceOptionsFees> depositServiceOptionsFeesList = new ArrayList<>();
+        String serviceNameKey = serviceRequest.getServiceName().concat("_serviceOptionIndex");
+        if(serviceTransaction == null){
+            if(ctx.containsKey(serviceNameKey)){
+                 depositServiceOptionsFeesList = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeCategory(
+                        Long.parseLong(ctx.getStringValue(serviceNameKey)), FeeCategoryConstants.FeeCategory.DEPOSIT_FEE.getCategory());
+            }
+        }else{
+            depositServiceOptionsFeesList = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeCategory(
+                    serviceTransaction.getServiceOptionIndex(), FeeCategoryConstants.FeeCategory.DEPOSIT_FEE.getCategory());
+            logger.info("Fetching deposit service options fees for service option index: " + serviceTransaction.getServiceOptionIndex());
+        }
         // If no deposit service options fees found, return an empty string
         if (depositServiceOptionsFeesList.isEmpty())
         {
@@ -698,13 +707,19 @@ public final class ServiceFacade
             }
         }
         // Set deposit fee details to the service transaction
-        serviceTransaction.setDeposit(depositFeeArray.toString());
+        if (serviceTransaction!=null) {
+            serviceTransaction.setDeposit(depositFeeArray.toString());
+        } else {
+            ctx.setValue("depositObjectString", depositFeeArray.toString());
+        }
+
         // If no deposit waiver fees are applicable, return an empty string
         if (depositWaiverFeeArray.length() == 0)
         {
             logger.info("No deposit waiver fees found.");
             return "";
         }
+
         logger.debug("Deposit Waiver fees processed successfully.");
         // Return deposit waiver fees as a JSON string
         return depositWaiverFeeArray.toString();
