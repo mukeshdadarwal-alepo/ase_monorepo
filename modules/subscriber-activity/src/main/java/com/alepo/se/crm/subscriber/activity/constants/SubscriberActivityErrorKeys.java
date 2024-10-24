@@ -258,4 +258,12 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_ALREADY_ACTIVE_SERVICE = "ALREADY_ACTIVE_SERVICE";
     public static final String KEY_QR_CODE_ALREADY_CREATED = "QR_CODE_ALREADY_CREATED";
     public static final String KEY_QR_CODE_NOT_CREATED = "QR_CODE_NOT_CREATED";
+    public static final String KEY_SUCCESS = "SUCCESS";
+    public static final String KEY_FAILED_TO_CANCEL_SERVICE = "FAILED_TO_CANCEL_SERVICE";
+    public static final String KEY_INVALID_INPUT_EOP_CONVERSION = "INVALID_INPUT_EOP_CONVERSION";
+    public static final String KEY_FAILED_EOP_CONVERSION = "FAILED_EOP_CONVERSION";
+    public static final String KEY_FAILED_SCHEDULE_CANCEL_SERVICE_EOP = "FAILED_SCHEDULE_CANCEL_SERVICE_EOP";
+    public static final String KEY_FAILED_REVOKE_CANCEL_SERVICE_EOP = "FAILED_REVOKE_CANCEL_SERVICE_EOP";
+
+
 }

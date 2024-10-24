@@ -1,6 +1,7 @@
 package com.alepo.se.crm.subscriber.activity.service.facade;
 
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
@@ -45,6 +46,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.se.crm.subscriber.threadlocal.CanceledServiceOptionThreadLocal;
+import com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop.ManageServiceEOPRequestProcessor;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -647,10 +649,19 @@ public final class ServiceFacade
     public String getWaiverDepositAmount(ServicesTransactions serviceTransaction, ServiceRequest serviceRequest, DelegateContext ctx)
             throws AlepoRollBackException, SystemException
     {
-        logger.info("Fetching deposit service options fees for service option index: " + serviceTransaction.getServiceOptionIndex());
         // Retrieve deposit service options fees list
-        List<ServiceOptionsFees> depositServiceOptionsFeesList = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeCategory(
-                serviceTransaction.getServiceOptionIndex(), FeeCategoryConstants.FeeCategory.DEPOSIT_FEE.getCategory());
+        List<ServiceOptionsFees> depositServiceOptionsFeesList = new ArrayList<>();
+        String serviceNameKey = serviceRequest.getServiceName().concat("_serviceOptionIndex");
+        if(serviceTransaction == null){
+            if(ctx.containsKey(serviceNameKey)){
+                 depositServiceOptionsFeesList = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeCategory(
+                        Long.parseLong(ctx.getStringValue(serviceNameKey)), FeeCategoryConstants.FeeCategory.DEPOSIT_FEE.getCategory());
+            }
+        }else{
+            depositServiceOptionsFeesList = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeCategory(
+                    serviceTransaction.getServiceOptionIndex(), FeeCategoryConstants.FeeCategory.DEPOSIT_FEE.getCategory());
+            logger.info("Fetching deposit service options fees for service option index: " + serviceTransaction.getServiceOptionIndex());
+        }
         // If no deposit service options fees found, return an empty string
         if (depositServiceOptionsFeesList.isEmpty())
         {
@@ -696,13 +707,19 @@ public final class ServiceFacade
             }
         }
         // Set deposit fee details to the service transaction
-        serviceTransaction.setDeposit(depositFeeArray.toString());
+        if (serviceTransaction!=null) {
+            serviceTransaction.setDeposit(depositFeeArray.toString());
+        } else {
+            ctx.setValue("depositObjectString", depositFeeArray.toString());
+        }
+
         // If no deposit waiver fees are applicable, return an empty string
         if (depositWaiverFeeArray.length() == 0)
         {
             logger.info("No deposit waiver fees found.");
             return "";
         }
+
         logger.debug("Deposit Waiver fees processed successfully.");
         // Return deposit waiver fees as a JSON string
         return depositWaiverFeeArray.toString();
@@ -1217,7 +1234,7 @@ public final class ServiceFacade
      * @AIGeneratedComment.
      */
     public void cancelFixedValidityService(long serviceTransactionIndex, Date requestDateTime)
-            throws PortalException, SystemException, AlepoRollBackException
+            throws PortalException, SystemException, AlepoRollBackException, AlepoCustomException
     {
         ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
         ServiceOptionType serviceOptionType = serviceTransaction.fetchServiceOption().getServiceOptionType();
@@ -1245,7 +1262,7 @@ public final class ServiceFacade
      * @AIGeneratedComment.
      */
     protected void cancelServiceAndExpireSubscriber(ServicesTransactions serviceTransaction, Date requestDateTime)
-            throws PortalException, SystemException, AlepoRollBackException
+            throws PortalException, SystemException, AlepoRollBackException, AlepoCustomException
     {
         cancelService(serviceTransaction, requestDateTime);
         SubscriberLocalServiceUtil.expireSubscriber(serviceTransaction.fetchSubscriber(), serviceTransaction.fetchServiceOption());
@@ -1267,7 +1284,7 @@ public final class ServiceFacade
      *
      * @AIGeneratedComment.
      */
-    public void processForCancelOldService(DelegateContext ctx) throws AlepoRollBackException, SystemException, NumberFormatException, PortalException
+    public void processForCancelOldService(DelegateContext ctx) throws AlepoRollBackException, SystemException, NumberFormatException, PortalException, AlepoCustomException
     {
         List<ServiceRequest> serviceRequests = ServiceRequestUtil.processContextAndValidate(ctx);
         // there is will be one service to purchase one time
@@ -1333,7 +1350,7 @@ public final class ServiceFacade
      * @AIGeneratedComment.
      */
     protected void invokeCancelService(ServicesTransactions servicesTransactions, ServiceOptions optionToPurchase)
-            throws NumberFormatException, PortalException, SystemException, AlepoRollBackException
+            throws NumberFormatException, PortalException, SystemException, AlepoRollBackException, AlepoCustomException
     {
         invokeCancelService(servicesTransactions, optionToPurchase, false);
     }
@@ -1352,7 +1369,7 @@ public final class ServiceFacade
      * @AIGeneratedComment.
      */
     protected void invokeCancelService(ServicesTransactions servicesTransactions, ServiceOptions optionToCancel, boolean skipSettingTokens)
-            throws NumberFormatException, PortalException, SystemException, AlepoRollBackException
+            throws NumberFormatException, PortalException, SystemException, AlepoRollBackException, AlepoCustomException
     {
         ServiceOptions serviceOption = ServiceOptionsLocalServiceUtil
                 .getServiceOptions(Long.parseLong(servicesTransactions.getServiceOptionIndex() + ""));
@@ -1384,11 +1401,29 @@ public final class ServiceFacade
         }
         ServiceFacade servicefacade = ServiceFacade.getInstance(cancelServiceContext.getOperationCode());
         DelegateResponse delegateResponse = servicefacade.cancelSubscriberService(cancelServiceContext);
+        revokeScheduledEopCancellation(servicesTransactions);
         if (delegateResponse.getStatusCode() != 0)
         {
             throw new AlepoRollBackException(delegateResponse);
         }
     }
+    
+    /**
+     * Revokes any scheduled End of Period (EOP) service cancellation for the given
+     * service transaction. This ensures that no lingering cancellation requests remain
+     * after a service has been cancelled.
+     *
+     * @param servicesTransaction The service transaction to check for EOP cancellation
+     * @throws AlepoCustomException if there's an error during the revocation process
+     */
+    private void revokeScheduledEopCancellation(ServicesTransactions servicesTransaction) throws AlepoCustomException
+    {
+        DelegateContext revocationContext = new DelegateContext();
+        revocationContext.setValue("subscriberIndex", servicesTransaction.getUserIndex());
+        revocationContext.setValue("serviceTransactionIndex", servicesTransaction.getServiceTransactionIndex());
+        new ManageServiceEOPRequestProcessor("revoke").process(revocationContext);
+    }
+
 
 
     /**
@@ -1402,10 +1437,11 @@ public final class ServiceFacade
      * @AIGeneratedComment.
      */
     public void cancelService(ServicesTransactions serviceTransaction, Date requestDateTime)
-            throws PortalException, SystemException, AlepoRollBackException
+            throws PortalException, SystemException, AlepoRollBackException,AlepoCustomException
     {
         ServicesTransactionsLocalServiceUtil.cancelServiceTransaction(serviceTransaction, serviceTransaction.fetchSubscriber(),
                 serviceTransaction.fetchServiceOption(), requestDateTime);
+        revokeScheduledEopCancellation(serviceTransaction);
         ServiceBankFacade.getInstance().cancelBank(serviceTransaction);
     }
 
@@ -1951,7 +1987,14 @@ public final class ServiceFacade
             else
             {
                 // Cancel a single service
-                cancelSingleService(serviceTransaction, subscriber, ctx);
+                try
+                {
+                    cancelSingleService(serviceTransaction, subscriber, ctx);
+                }
+                catch (AlepoCustomException e)
+                {
+                    
+                }
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
             }
         }
@@ -2000,7 +2043,7 @@ public final class ServiceFacade
      * @AIGeneratedComment.
      */
     private void cancelSingleService(ServicesTransactions serviceTransaction, Subscriber subscriber, DelegateContext ctx)
-            throws PortalException, SystemException, AlepoRollBackException
+            throws PortalException, SystemException, AlepoRollBackException, AlepoCustomException
     {
         boolean isPurchaseOperation = GetterUtil.getBoolean((String) ctx.getValue("isPurchaseRequest", "false"), false);
         SortedMap<String, Object> parameterAttributesBeforeCancel = new TreeMap<String, Object>();
