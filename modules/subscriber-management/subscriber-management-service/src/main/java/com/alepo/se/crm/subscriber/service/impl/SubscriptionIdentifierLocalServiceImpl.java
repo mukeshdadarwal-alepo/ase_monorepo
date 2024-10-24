@@ -8,11 +8,14 @@ import com.alepo.se.crm.subscriber.exception.NoSuchServicesTransactionsException
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
+import com.alepo.se.crm.subscriber.model.SwitchProductConfigEOPDetails;
+import com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPDetailsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.base.SubscriptionIdentifierLocalServiceBaseImpl;
 import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.crm.subscriber.enums.ServiceState;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
@@ -112,6 +115,79 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
             ServicesTransactions servicesTransaction) throws PortalException, SystemException, AlepoRollBackException
     {
         return manageSubscriptionIdentifierEntity(serviceParameter, identifierValue, servicesTransaction, true);
+    }
+    
+    public SubscriptionIdentifier manageSubscriptionIdentifierEntity(ServiceParameters addonParams, String identifierValue,
+            SwitchProductConfigEOPDetails switchTransaction, boolean isDependentRequest)
+            throws PortalException, SystemException, AlepoRollBackException
+    {
+        String identifierKey = addonParams.getParameterName();
+        Services service = switchTransaction.fetchService();
+        SubscriptionIdentifier subscriptionId = getSubscriberIdentifierByIDKeyAndType(switchTransaction.getUserIndex(), identifierKey,
+                identifierValue, service.getSubscriptionType());
+        DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
+        if (subscriptionId == null || addonParams.getServiceIdentifier())
+        {
+            if (switchTransaction.getSubscriptionIdentifierIndex() > 0)
+            {
+                subscriptionId = getSubscriptionIdentifier(switchTransaction.getSubscriptionIdentifierIndex());
+                subscriptionId.setIdentifierKey(identifierKey);
+                subscriptionId.setIdentifierValue(identifierValue);
+                SubscriptionIdentifierLocalServiceUtil.updateSubscriptionIdentifier(subscriptionId);
+                SwitchProductConfigEOPDetailsLocalServiceUtil.setParameterValueInColumn(subscriptionId.getIdentifierValue(),
+                        addonParams.getStoreValueIn(), switchTransaction);
+                if (isDependentRequest)
+                {
+                    updateDependantServicesTransaction(identifierKey, identifierValue, switchTransaction, addonParams,
+                            subscriptionId.getSubscriptionIdentifierIndex());
+                }
+            }
+            else if (switchTransaction.getSubscriptionIdentifierIndex() == 0 && subscriptionId != null
+                    && (PipelineOperationsConstants.SWITCHPRODUCT.equalsIgnoreCase(ctx.getOperationCode())
+                            || PipelineOperationsConstants.SWITCHPRODUCTENDOFPERIOD.equalsIgnoreCase(ctx.getOperationCode())
+                            || PipelineOperationsConstants.SWITCHPRODUCTCONFIGEOP.equalsIgnoreCase(ctx.getOperationCode())
+                            || ctx.containsKey("skipResettingIdentifier")))
+            {
+                switchTransaction.setSubscriptionIdentifierIndex(subscriptionId.getSubscriptionIdentifierIndex());
+            }
+            else
+            {
+                subscriptionId = SubscriptionIdentifierLocalServiceUtil
+                        .createSubscriptionIdentifier(CounterLocalServiceUtil.increment(SubscriptionIdentifier.class.getName()));
+                subscriptionId.setSubscriberIndex(switchTransaction.getUserIndex());
+                subscriptionId.setSubscriptionType(service.getSubscriptionType());
+                subscriptionId.setIdentifierKey(identifierKey);
+                subscriptionId.setIdentifierValue(identifierValue);
+                SubscriptionIdentifierLocalServiceUtil.addSubscriptionIdentifier(subscriptionId);
+                SwitchProductConfigEOPDetailsLocalServiceUtil.setParameterValueInColumn(subscriptionId.getIdentifierValue(),
+                        addonParams.getStoreValueIn(), switchTransaction);
+                switchTransaction.setSubscriptionIdentifierIndex(subscriptionId.getPrimaryKey());
+            }
+        }
+        else
+        {
+            switchTransaction.setSubscriptionIdentifierIndex(subscriptionId.getSubscriptionIdentifierIndex());
+        }
+        return subscriptionId;
+    }
+
+
+    public SubscriptionIdentifier manageSubscriptionIdentifierForAddon(ServiceParameters addonParams, String requestedIdentifier,
+            SwitchProductConfigEOPDetails productSwitch) throws PortalException, SystemException, AlepoRollBackException
+    {
+        if (!addonParams.isIdentifierForAddon())
+        {
+            return null;
+        }
+        SubscriptionIdentifier addonIdentifier = getAnySubscriberIdentifierIfNotPresentAndSubscriptionType(productSwitch.getUserIndex(),
+                addonParams.getParameterName(), requestedIdentifier, productSwitch.fetchService().getSubscriptionType());
+        if (addonIdentifier != null)
+        {
+            SwitchProductConfigEOPDetailsLocalServiceUtil.setParameterValueInColumn(addonIdentifier.getIdentifierValue(),
+                    addonParams.getStoreValueIn(), productSwitch);
+            productSwitch.setSubscriptionIdentifierIndex(addonIdentifier.getSubscriptionIdentifierIndex());
+        }
+        return addonIdentifier;
     }
 
 
@@ -263,6 +339,47 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
         }
     }
 
+    private void updateDependantServicesTransaction(String identifierKey, String newIdentifierValue, SwitchProductConfigEOPDetails primaryTransaction,
+            ServiceParameters serviceParams, long newSubscriptionIdentifierIndex)
+    {
+        long primarySubscriptionId = primaryTransaction.getSubscriptionIdentifierIndex();
+        long primaryTransactionId = primaryTransaction.getServiceTransactionIndex();
+        try
+        {
+            List<SwitchProductConfigEOPDetails> dependantTransactions = SwitchProductConfigEOPDetailsLocalServiceUtil
+                    .getBySubscriptionIdAndState(primarySubscriptionId, ServiceState.CANCELLED.getIntValue());
+            for (SwitchProductConfigEOPDetails dependantTx : dependantTransactions)
+            {
+                if (dependantTx.getServiceTransactionIndex() != primaryTransactionId)
+                {
+                    updateSingleDependantTransaction(dependantTx, newSubscriptionIdentifierIndex, newIdentifierValue,
+                            serviceParams.getServiceTransactionColumn());
+                }
+            }
+        }
+        catch (SystemException | AlepoRollBackException e)
+        {
+            logger.error("Error updating dependant services transactions for SubscriptionIdentifierIndex: " + primarySubscriptionId, e);
+        }
+    }
+
+
+    private void updateSingleDependantTransaction(SwitchProductConfigEOPDetails dependantTx, long newSubscriptionId, String newIdentifierValue,
+            String serviceTransactionColumn) throws SystemException, AlepoRollBackException
+    {
+        dependantTx.setSubscriptionIdentifierIndex(newSubscriptionId);
+        updateStoreInValueColumn(newIdentifierValue, serviceTransactionColumn, dependantTx);
+        SwitchProductConfigEOPDetailsLocalServiceUtil.updateSwitchProductConfigEOPDetails(dependantTx);
+        logger.debug("Updated dependant services transaction: " + dependantTx.getServiceTransactionIndex());
+    }
+
+
+    private void updateStoreInValueColumn(String identifierValue, String serviceTransactionColumn, SwitchProductConfigEOPDetails switchTransaction)
+            throws AlepoRollBackException, SystemException
+    {
+        SwitchProductConfigEOPDetailsLocalServiceUtil.storeParameterValue(identifierValue, serviceTransactionColumn, "SwitchProductConfigEOPDetails",
+                switchTransaction);
+    }
 
     /**
      * Updates the store with the given identifier value in the specified service

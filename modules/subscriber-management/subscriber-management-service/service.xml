@@ -1147,4 +1147,112 @@
 		local-service="true" remote-service="false">
 		<column name="queryId" type="long" primary="true" />
 	</entity>
+	
+	
+    <entity name="SwitchProductConfigEOP" table="switchproductconfigeop" local-service="true" cache-enabled="false">
+		<column name="planChangeRequestIndex" type="long" primary="true" db-name="PlanChangeRequestIndex" />
+		<column name="userIndex" type="long" db-name="UserIndex" />
+		<column name="planIndex" type="long" db-name="PlanIndex" />
+		<column name="createDate" type="Date" db-name="CreateDate" />
+		<column name="effectiveDate" type="Date" db-name="EffectiveDate" />
+		<column name="operationType" type="String" db-name="OperationType" />
+		<finder name="UserIndex" return-type="Collection">
+			<finder-column name="userIndex" />
+		</finder>
+		<finder name="EffectiveDate" return-type="Collection">
+			<finder-column name="effectiveDate" />
+		</finder>
+		<finder name="PlanIndex" return-type="Collection">
+			<finder-column name="planIndex" />
+		</finder>
+		<finder name="UserIndexAndOperationType" return-type="Collection">
+			<finder-column name="userIndex" />
+			<finder-column name="operationType" />
+		</finder>
+	</entity>
+	
+	<entity name="SwitchProductConfigEOPDetails" table="switchproductconfigeopdetails" local-service="true" cache-enabled="false">
+		<column name="planChangeDetailsIndex" type="long" primary="true" db-name="PlanChangeDetailsIndex" />
+		<column name="planChangeRequestIndex" type="long" db-name="PlanChangeRequestIndex" />
+		<column name="serviceTransactionIndex" type="long" db-name="ServiceTransactionIndex" />
+		<column name="subscriptionIndex" type="int" db-name="SubscriptionIndex" />
+		<column name="serviceIndex" type="int" db-name="ServiceIndex" />
+		<column name="userIndex" type="long" db-name="UserIndex" />
+		<column name="startDate" type="Date" db-name="StartDate" />
+		<column name="endDate" type="Date" db-name="EndDate" />
+		<column name="lastModify" type="Date" db-name="LastModify" />
+		<column name="inputData1" type="String" db-name="InputData1" />
+		<column name="inputData2" type="String" db-name="InputData2" />
+		<column name="inputData3" type="String" db-name="InputData3" />
+		<column name="inputData4" type="String" db-name="InputData4" />
+		<column name="inputData5" type="String" db-name="InputData5" />
+		<column name="inputData6" type="String" db-name="InputData6" />
+		<column name="inputData7" type="String" db-name="InputData7" />
+		<column name="inputData8" type="String" db-name="InputData8" />
+		<column name="inputData9" type="String" db-name="InputData9" />
+		<column name="inputData10" type="String" db-name="InputData10" />
+		<column name="provisioningStatus" type="int" db-name="ProvisioningStatus" />
+		<column name="state" type="int" db-name="State" />
+		<column name="serviceBillState" type="int" db-name="ServiceBillState" />
+		<column name="serviceCycleCount" type="int" db-name="ServiceCycleCount" />
+		<column name="alertsCount" type="int" db-name="AlertsCount" />
+		<column name="serviceOptionIndex" type="int" db-name="ServiceOptionIndex" />
+		<column name="inputData11" type="String" db-name="InputData11" />
+		<column name="inputData12" type="String" db-name="InputData12" />
+		<column name="inputData13" type="String" db-name="InputData13" />
+		<column name="inputData14" type="String" db-name="InputData14" />
+		<column name="inputData15" type="String" db-name="InputData15" />
+		<column name="inputData16" type="String" db-name="InputData16" />
+		<column name="inputData17" type="String" db-name="InputData17" />
+		<column name="inputData18" type="String" db-name="InputData18" />
+		<column name="inputData19" type="String" db-name="InputData19" />
+		<column name="inputData20" type="String" db-name="InputData20" />
+		<column name="inputData21" type="String" db-name="InputData21" />
+		<column name="inputData22" type="String" db-name="InputData22" />
+		<column name="inputData23" type="String" db-name="InputData23" />
+		<column name="inputData24" type="String" db-name="InputData24" />
+		<column name="inputData25" type="String" db-name="InputData25" />
+		<column name="planIndex" type="long" db-name="PlanIndex" />
+		<column name="serviceTokens" type="String" db-name="ServiceTokens" />
+		<column name="ratingTokens" type="String" db-name="RatingTokens" />
+		<column name="priorityTokens" type="String" db-name="PriorityTokens" />
+		<column name="suspendDate" type="Date" db-name="SuspendDate" />
+		<column name="barringStatus" type="int" db-name="BarringStatus" />
+		<column name="lastHistoryIndex" type="long" db-name="LastHistoryIndex" />
+		<column name="deposit" type="float" db-name="Deposit" />
+		<column name="depositWaiverAmount" type="float" db-name="DepositWaiverAmount" />
+		<column name="prorateCoefficient" type="Double" db-name="ProrateCoefficient" />
+		<column name="subscriptionIdentifierIndex" type="long" db-name="SubscriptionIdentifierIndex" />
+		<column name="setupFeeWaiverAmount" type="float" db-name="SetupFeeWaiverAmount" />
+		<column name="item" type="String" db-name="Item" />
+		<column name="renewalOptions" type="int" db-name="RenewalOptions" />
+		<column name="billingActionCode" type="int" db-name="BillingActionPerformed" />
+		<column name="commandState" type="int" db-name="CommandState" />
+		<finder name="PlanChangeRequest" return-type="Collection">
+			<finder-column name="planChangeRequestIndex" />
+		</finder>
+		<finder name="PlanChangeRequestIndexAndServiceTransactionIndex" return-type="SwitchProductConfigEOPDetails">
+			<finder-column name="planChangeRequestIndex" />
+			<finder-column name="serviceTransactionIndex" />
+		</finder>
+		<finder name="ServiceTransactionIndex" return-type="SwitchProductConfigEOPDetails">
+			<finder-column name="serviceTransactionIndex" />
+		</finder>
+		<finder name="UserIndex" return-type="Collection">
+			<finder-column name="userIndex" />
+		</finder>
+		<finder name="UserIndexAndCommandState" return-type="Collection">
+			<finder-column name="userIndex" />
+			<finder-column name="commandState" />
+		</finder>
+		<finder name="UserIndexAndServiceTransactionIndex" return-type="Collection">
+			<finder-column name="userIndex" />
+			<finder-column name="serviceTransactionIndex" />
+		</finder>
+		<finder name="SubscriptionIdentifierIndexAndState" return-type="Collection">
+			<finder-column name="subscriptionIdentifierIndex" />
+			<finder-column name="state" comparator="!=" />
+		</finder>
+	</entity>
+	
 </service-builder>
