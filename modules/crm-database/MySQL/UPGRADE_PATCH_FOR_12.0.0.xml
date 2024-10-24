@@ -2111,7 +2111,7 @@
 <changeSet author="ruhi.sharma" id="21Oct2024_10:15:00_tag">
     <tagDatabase tag="12.3.3_21Oct2024_10:15:00" />
 </changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:00:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:00:00'>
 		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP+ download order API</comment>
 		<sql>
 			<![CDATA[			
@@ -2132,10 +2132,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:00:00_tag'>
-		<tagDatabase tag='12.3.2_20August2024_16:00:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:00:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:00:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:05:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:05:00'>
 		<comment>SER-11499 :- SER-10731 : Track the previously done changes for the epic in the separate branch (development) for the P1 jiras as per the roadmap</comment>
 		<sql>
 			<![CDATA[
@@ -2151,10 +2151,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:05:00_tag'>
-		<tagDatabase tag='12.3.2_20August2024_16:05:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:05:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:05:00' />
 	</changeSet>	
-	<changeSet author='lovish.kalra' id='20August2024_16:10:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:10:00'>
 		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP download order API for reserving the eSIM inventories</comment>
 		<sql>
 			<![CDATA[
@@ -2168,10 +2168,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:10:00_tag'>
-		<tagDatabase tag='12.3.2_20August2024_16:10:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:10:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:10:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:15:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:15:00'>
 		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP download order API for reserving the eSIM inventories</comment>
 		<sql>
 			<![CDATA[
@@ -2185,10 +2185,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:15:00_tag'>
-		<tagDatabase tag='12.3.2_20August2024_16:15:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:15:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:15:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:20:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:20:00'>
 		<comment>SER-11499 :- SER-10347 : QR code generation from the input from context</comment>
 		<sql>
 			<![CDATA[
@@ -2208,10 +2208,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:20:00_tag'>
-		<tagDatabase tag='12.3.2_20August2024_16:20:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:20:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:20:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:25:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:25:00'>
 		<comment>SER-11499 :- SER-10294 : As a Product owner, I want CRM to consume DownloadOrder APIs to reserve the inventories in SMDP -- adding operations history for all apis</comment>
 		<sql>
 			<![CDATA[
@@ -2231,10 +2231,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:25:00_tag'>
-		<tagDatabase tag='12.3.2_20August2024_16:25:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:25:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:25:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:30:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:30:00'>
 		<comment>SER-11499 :- SER-10347 : QR code generation from the input from context -- adding operations history for all the QR apis</comment>
 		<sql>
 			<![CDATA[
@@ -2251,10 +2251,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:30:00_tag'>
-		<tagDatabase tag='12.3.2_20August2024_16:30:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:30:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:30:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:35:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:35:00'>
 		<comment>SER-11499 :- SER-10234 : As a operator, I want the CRM shall have an email notification that will send the eSIM activation details like QR code, activation code and SMDP plus address to the customer whenever the profile is released by SMDP plus</comment>
 		<sql>
 			<![CDATA[
@@ -2270,10 +2270,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:35:00_tag'>
-		<tagDatabase tag='12.3.2_20August2024_16:35:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:35:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:35:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:40:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:40:00'>
 		<comment>SER-11499 :- SER-10814 : As an operator I want the CRM to log the eSIM operations in the operation history of the customer</comment>
 		<sql>
 			<![CDATA[
@@ -2287,10 +2287,10 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:40:00_tag'>
-		<tagDatabase tag='12.3.2_20August2024_16:40:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:40:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:40:00' />
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:45:00'>
+	<changeSet author='lovish.kalra' id='22October2024_16:45:00'>
 		<comment>SER-11499 :- SER-11037 : eSIM, Selfcare Portal, on eSIM to SIM swap case the QR code should be deleted from the qrcode tables</comment>
 		<sql>
 			<![CDATA[
@@ -2304,8 +2304,8 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='20August2024_16:45:00_tag'>
-		<tagDatabase tag='12.3.2_20August2024_16:45:00' />
+	<changeSet author='lovish.kalra' id='22October2024_16:45:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:45:00' />
 	</changeSet>
 	<changeSet author='adarsh.kotian' id='23October2024_14:45:00'>
         <comment>SER-11499 :- SER-10247 : As a Product owner, I want that there shall be a system parameter to enable QR code generation from SMDP+ or from Alepo SE</comment>
@@ -2325,7 +2325,7 @@
         </rollback>
     </changeSet>
     <changeSet author='adarsh.kotian' id='23October2024_14:45:00_tag'>
-        <tagDatabase tag='12.3.2_23October2024_14:45:00' />
+        <tagDatabase tag='12.3.3_23October2024_14:45:00' />
     </changeSet>
 	<changeSet author='adarsh.kotian' id='23October2024_14:45:30'>
         <comment>SER-11499 :- SER-10226:eSIM Inventory Type added</comment>
@@ -2343,6 +2343,284 @@
         </rollback>
     </changeSet>
     <changeSet author='adarsh.kotian' id='23October2024_14:45:30_tag'>
-        <tagDatabase tag='12.3.2_23October2024_14:45:30' />
-    </changeSet>	
+        <tagDatabase tag='12.3.3_23October2024_14:45:30' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='23October2024_15:45:00'>
+       <comment>SER-11968: As a customer, I want to be notified when my payment reversal has been processed</comment>
+       <sql>
+           <![CDATA[
+   			INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('paymentReversalParam','EMAIL,MOBILE,FIRSTNAME,LASTNAME,REVERSALPAYMENTNUMBER,REMARK,AMOUNT,CREATEDATE','text',1,'PipelineConfig','Notification params for payment reversal','',0,'0');
+   		]]>
+       </sql>
+       <rollback>
+           <sql>
+               <![CDATA[
+   				DELETE FROM systemconfigurations WHERE CONFIGKEY='paymentReversalParam' AND CONFIGGROUP='PipelineConfig';
+   			]]>
+           </sql>
+       </rollback>
+   </changeSet>
+   <changeSet author='ruhi.sharma' id='23October2024_15:45:00_tag'>
+       <tagDatabase tag='12.3.3_23October2024_15:45:00' />
+   </changeSet>
+   <changeSet author='rimjhim.agarwal' id='24October2024_13:30:00'>
+		<comment> SER-11673 : As a CSR agent, I want to view pending EOP service cancellation requests in the CRM 360 view</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES('EOPPENDINGCANCELSERVICES.QUERY','SELECT SELECT_CLAUSE FROM switchproductconfigeop JOIN switchproductconfigeopdetails ON switchproductconfigeop.PlanChangeRequestIndex = switchproductconfigeopdetails.PlanChangeRequestIndex JOIN Services ON switchproductconfigeopdetails.ServiceIndex = services.ServiceIndex
+                JOIN ServiceOptions ON switchproductconfigeopdetails.ServiceOptionIndex = serviceoptions.ServiceOptionIndex JOIN  plans ON switchproductconfigeop.planindex = plans.planindex
+                WHERE  switchproductconfigeop.OperationType = "CANCELSERVICE_EOP" AND WHERE_CLAUSE','ALL','Query to Fetch EOP Pending Cancelled Services');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM sqlquery WHERE QUERYID='EOPPENDINGCANCELSERVICES.QUERY';		
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='rimjhim.agarwal' id='24October2024_13:30:00_tag'>
+		<tagDatabase tag='12.3.3_24October2024_13:30:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='24October2024_14:00:00'>
+		<comment> SER-11618 : As a system administrator, I want a new EOP Change Table to store end-of-period plan change requests</comment>
+		<sql>
+			<![CDATA[
+				CREATE TABLE switchproductconfigeop (
+  					PlanChangeRequestIndex bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'Primary key for the plan change request',
+  					UserIndex bigint(20) NOT NULL COMMENT 'Index of the user requesting the plan change',
+  					PlanIndex bigint(20) NOT NULL COMMENT 'Index of the new plan being switched to',
+  					CreateDate datetime DEFAULT NULL COMMENT 'Date when the plan change request was created',
+  					EffectiveDate datetime DEFAULT NULL COMMENT 'Date when the plan change is set to take effect',
+  					OperationType varchar(20) DEFAULT NULL COMMENT 'Type of operation for the plan change',
+  					PRIMARY KEY (PlanChangeRequestIndex),
+  					KEY IX_UserIndex (UserIndex),
+  					KEY IX_EffectiveDate (EffectiveDate)
+				) COMMENT 'Stores plan change requests for End of Period (EOP) switch product configurations';
+				
+				CREATE TABLE switchproductconfigeopdetails (
+  					PlanChangeDetailsIndex bigint(20) NOT NULL AUTO_INCREMENT,
+  					PlanChangeRequestIndex bigint(20) NOT NULL COMMENT 'Foreign key to SwitchProductConfigEOP table.',
+  					ServiceTransactionIndex bigint(20) NOT NULL COMMENT 'Index of the Switch Product Config EOP Details.',
+  					SubscriptionIndex int(11) DEFAULT NULL COMMENT 'Index of Subscription Record',
+  					ServiceIndex int(11) DEFAULT NULL COMMENT 'Index of the Service used by the user.',
+  					UserIndex bigint(20) NOT NULL COMMENT 'Index of the user associated with the service transaction.',
+  					StartDate datetime DEFAULT NULL COMMENT 'Date on which the user has purchased the Service.',
+  					EndDate datetime DEFAULT NULL COMMENT 'Date on which the user has cancelled the Service.',
+  					LastModify datetime DEFAULT NULL COMMENT 'Last modification date.',
+  					InputData1 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData2 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData3 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData4 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData5 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData6 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData7 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData8 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData9 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData10 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					ProvisioningStatus int(11) DEFAULT 0 COMMENT 'If set to 1 or -1, purchase of the Service was successful, if set to 0, Service was not successfully purchased.',
+  					State int(11) DEFAULT -1 COMMENT 'State of the Service.',
+  					ServiceBillState int(11) DEFAULT 0 COMMENT 'Value is 1 when service state is 2 (cancelled) and service has been charged by billing. Value will be 0 service is cancelled but not billed.',
+  					ServiceCycleCount int(11) DEFAULT 0 COMMENT 'Count of the billing cycle for the Service.',
+  					AlertsCount int(11) DEFAULT 0 COMMENT 'Count of the email alert for the Service.',
+  					ServiceOptionIndex int(11) DEFAULT NULL COMMENT 'Index of the Service option.',
+  					InputData11 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData12 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData13 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData14 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData15 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData16 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData17 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData18 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData19 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData20 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData21 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData22 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData23 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData24 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData25 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+					InputData26 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+					InputData27 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+					InputData28 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+					InputData29 text DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+					InputData30 text DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					PlanIndex bigint(20) DEFAULT NULL COMMENT 'Index of the plan',
+  					ServiceTokens varchar(1024) DEFAULT NULL,
+  					RatingTokens text DEFAULT NULL,
+  					PriorityTokens text DEFAULT NULL,
+  					SuspendDate datetime DEFAULT NULL COMMENT 'The date of suspension of services transaction',
+  					BarringStatus tinyint(4) DEFAULT 0 COMMENT 'BARRING STATUS OF SERVICE',
+  					LastHistoryIndex bigint(20) DEFAULT NULL COMMENT 'last update history index',
+  					Deposit text DEFAULT NULL COMMENT 'Represents the deposit amount required during service registration.',
+  					DepositWaiverAmount text DEFAULT NULL COMMENT 'Stores the amount waived for the service deposit fee.',
+  					ProrateCoefficient decimal(10,6) DEFAULT '1.000000' COMMENT 'Value store by the Billing when prorate first period is true in accounttype i.e billing policy associate with users',
+  					SubscriptionIdentifierIndex bigint(20) DEFAULT 0 COMMENT 'SERVICE IDENTIFIER',
+  					SetupFeeWaiverAmount text DEFAULT NULL COMMENT 'Stores the amount waived for the service setup fee.',
+  					Item varchar(512) DEFAULT NULL COMMENT 'Purchased Item name ',
+  					RenewalOptions int(11) DEFAULT 1,
+  					BillingActionPerformed int(4) DEFAULT 0,
+  					CommandState int(11) DEFAULT 0 COMMENT 'State of the command (0: Purchase, 1: Cancel, 2: Carryforward)',
+  					PRIMARY KEY (PlanChangeDetailsIndex),
+  					KEY IX_UserIndex (UserIndex),
+  					CONSTRAINT FK_SwitchProductConfigEOPDetails_SwitchProductConfigEOP FOREIGN KEY (PlanChangeRequestIndex) REFERENCES switchproductconfigeop (PlanChangeRequestIndex)
+				) COMMENT 'Maintains record of all Switch Product Config EOP Details';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DROP TABLE switchproductconfigeopdetails;
+				DROP TABLE switchproductconfigeop;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='24October2024_14:00:00_tag'>
+		<tagDatabase tag='12.3.3_24October2024_14:00:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='24October2024_14:30:00'>
+		<comment> SER-8744 : Adding Operation Event to log OH for config, revoke, execution, fetch EOP </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO OPERATIONSEVENT (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLESLIMIT, ROLLBACKSUPPORTED, FIELDPERMISSIONKEY, OPERATIONHISTORYSUPPORTED, RELATIVE)
+				VALUES 
+				('SwitchProductConfigEOP', 'Schedule Plan Switch with Configurable Services (EOP)', 'planChangeRequestIndex,operationType,subscriberIndex', 'com.alepo.product.ase.model.SwitchProductConfigEOP', 0, NULL, 0, NULL, 1, 0),
+				('RevokeSwitchProductConfigEOP', 'Cancel Scheduled Plan Switch (EOP)', 'planChangeRequestIndex,operationType,subscriberIndex', 'com.alepo.product.ase.model.SwitchProductConfigEOP', 0, NULL, 0, NULL, 1, 0),
+				('SwitchProductConfigEndOfPeriod', 'Execute Scheduled Plan Switch with Service Updates', 'planChangeRequestIndex,operationType,subscriberIndex', 'com.alepo.product.ase.model.SwitchProductConfigEOP', 0, NULL, 0, NULL, 1, 0),
+				('GetSubscriberEOPRequestDetails', 'Retrieve Subscriber Scheduled EOP Details', 'planChangeRequestIndex,operationType,subscriberIndex', 'com.alepo.product.ase.model.SwitchProductConfigEOP', 0, NULL, 0, NULL, 1, 0);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM OPERATIONSEVENT WHERE COMMANDNAME IN ('SwitchProductConfigEOP', 'RevokeSwitchProductConfigEOP', 'SwitchProductConfigEndOfPeriod', 'GetSubscriberEOPRequestDetails');
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='24October2024_14:30:00_tag'>
+		<tagDatabase tag='12.3.3_24October2024_14:30:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='24October2024_15:00:00'>
+		<comment> SER-8749 : Adding queries for the execution and the scheduler event </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) 
+				VALUES 
+				('GETUSERSFORCONFIGSWITCHPLAN.LIST','Select SwitchProductConfigEOP.UserIndex, SwitchProductConfigEOP.PlanChangeRequestIndex from SwitchProductConfigEOP where DATE_FORMAT(SwitchProductConfigEOP.EffectiveDate, ''%d/%m/%Y'') = DATE_FORMAT(NOW(), ''%d/%m/%Y'')','ALL','This query retrieves the UserIndex and PlanChangeRequestIndex for users scheduled for a plan switch on the current date'),
+				('SWITCHPLANCONFIGEOP_SUBSCRIBER.COUNT','Select count(SwitchProductConfigEOP.UserIndex) from SwitchProductConfigEOP where DATE_FORMAT(SwitchProductConfigEOP.EffectiveDate, ''%d/%m/%Y'') = DATE_FORMAT(NOW(), ''%d/%m/%Y'')','ALL','This query counts the number of subscribers scheduled for a plan switch on the current date');
+				
+				INSERT INTO event (EVENTNAME, EVENTTYPE, SENTFROM, SUBJECT, CUSTOM1, CUSTOM2, CUSTOM3, CONTENTS, BEFORESC, AFTERSC, CUSTOM4, isUpdatableByCustomer, displayname, eventCategory) VALUES ('SWITCHPLANCONFIGEOP', 19, '', '', '', '', '', '', '', '', '', 0, 'Switch_Plan_Config_EOP', 1);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM sqlquery WHERE queryid IN ('GETUSERSFORCONFIGSWITCHPLAN.LIST', 'SWITCHPLANCONFIGEOP_SUBSCRIBER.COUNT');
+				
+				DELETE FROM event WHERE EVENTNAME = 'SWITCHPLANCONFIGEOP';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='24October2024_15:00:00_tag'>
+		<tagDatabase tag='12.3.3_24October2024_15:00:00' />
+	</changeSet>
+
+	<changeSet author='lovish.kalra' id='24October2024_15:30:00'>
+		<comment> SER-11594 : Adding the query for fetching the scheduled eop details of the subscriber </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('GetSubscriberEOPRequestDetails.List','Select [SELECT_CLAUSE] from SwitchProductConfigEOP summary inner join SwitchProductConfigEOPDetails details on summary.planchangerequestindex=details.planchangerequestindex where 1=1 [WHERE_CLAUSE]','ALL','This query retrieves detailed information about subscriber EOP (End of Period) request details by joining the SwitchProductConfigEOP and SwitchProductConfigEOPDetails tables');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM sqlquery WHERE QUERYID = 'GetSubscriberEOPRequestDetails.List';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='24October2024_15:30:00_tag'>
+		<tagDatabase tag='12.3.3_24October2024_15:30:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='24October2024_16:00:00'>
+		<comment>SER-8746:As an operator I want that services selected at the time of change plan EOP shall be shown at customer 360</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) 
+				VALUES 
+				('EOPPRODUCTDETAILS.QUERY', 'SELECT SELECT_CLAUSE FROM switchproductconfigeop switchproductconfigeop JOIN switchproductconfigeopdetails switchproductconfigeopdetails ON switchproductconfigeop.PlanChangeRequestIndex = switchproductconfigeopdetails.PlanChangeRequestIndex JOIN Services services ON switchproductconfigeopdetails.ServiceIndex = services.ServiceIndex JOIN ServiceOptions serviceoptions ON switchproductconfigeopdetails.ServiceOptionIndex = serviceoptions.ServiceOptionIndex WHERE WHERE_CLAUSE', 'ALL', 'This query retrieves product details for EOP (End of Period) configuration switches');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM sqlquery WHERE queryid = 'EOPPRODUCTDETAILS.QUERY';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='24October2024_16:00:00_tag'>
+		<tagDatabase tag='12.3.3_24October2024_16:00:00' />
+	</changeSet>
+	
+	<changeSet author="lovish.kalra" id="24October2024_16:30:00">
+		<comment> SER-11681 : Adding Operation Event to log OH for schedule, revoke cancel service EOP </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO OPERATIONSEVENT (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLESLIMIT, ROLLBACKSUPPORTED, FIELDPERMISSIONKEY, OPERATIONHISTORYSUPPORTED, RELATIVE)
+				VALUES
+				('ScheduleCancelServiceEOP', 'Schedule Cancel Service (EOP)', 'planChangeRequestIndex,operationType,subscriberIndex,serviceTransactionIndex', 'com.alepo.product.ase.model.SwitchProductConfigEOP', 0, NULL, 0, NULL, 1, 0),
+				('RevokeCancelServiceEOP', 'Revoke Cancel Service (EOP)', 'planChangeRequestIndex,operationType,subscriberIndex,serviceTransactionIndex', 'com.alepo.product.ase.model.SwitchProductConfigEOP', 0, NULL, 0, NULL, 1, 0);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM OPERATIONSEVENT WHERE COMMANDNAME IN ('ScheduleCancelServiceEOP', 'RevokeCancelServiceEOP');
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="lovish.kalra" id="24October2024_16:30:00_tag">
+		<tagDatabase tag="12.3.3_24October2024_16:30:00" />
+	</changeSet>
+	<changeSet author='ratnesh.sachan' id='24October2024_16:45:00'>
+        <comment>SER-11672:As a system administrator I want an automated scheduler to process EOP service cancellation requests at the appropriate time</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO event (EVENTNAME, EVENTTYPE, SENTFROM, SUBJECT, CUSTOM1, CUSTOM2, CUSTOM3, CONTENTS, BEFORESC, AFTERSC, CUSTOM4, isUpdatableByCustomer, displayname, eventCategory) VALUES ('CANCELEOPSERVICES', 19, '', '', '', '', '', '', '', '', '', 0, 'Cancel_EOP_SERVICES', 1);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM event WHERE EVENTNAME = 'CANCELEOPSERVICES';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ratnesh.sachan' id='24October2024_16:45:00_tag'>
+        <tagDatabase tag='12.3.3_24October2024_16:45:00' />
+    </changeSet>
+	<changeSet author='ratnesh.sachan' id='24October2024_17:00:00'>
+        <comment>SER-11672:Cancel service to process EOP service cancellation requests at the appropriate time</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) 
+				VALUES 
+				('CANCEL_EOP_SERVICE_UPDATE', 'update servicesTransactions set state=2 where serviceTransactionindex=', 'ALL', 'This query update the services state to skip billing');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM sqlquery WHERE queryid = 'CANCEL_EOP_SERVICE_UPDATE';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ratnesh.sachan' id='24October2024_17:00:00_tag'>
+        <tagDatabase tag='12.3.3_24October2024_17:00:00' />
+    </changeSet>
 </databaseChangeLog>
