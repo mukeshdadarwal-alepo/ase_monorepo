@@ -15,7 +15,7 @@
 	String currencySymbol = constantsMap.get("CurrencySymbol");
 %>
 <script type="text/javascript">
-    function reverseAmount(subscriberIndex, paymentIndex, paymentMethod) {
+    function reverseAmount(subscriberIndex, paymentIndex, paymentMethod,amount) {
     	var comment = document.querySelector('textarea[name="operationcomment"]').value;
         $.ajax({
             type: "POST",
@@ -27,6 +27,7 @@
                 "PaymentReceiver": "master",
                 "TransactionType": "Debit",
                 "PaymentMethod": paymentMethod,
+                "amount": amount,
                 "Comment":comment
             },
             success: function(jsonResult) {
@@ -63,7 +64,7 @@
         </alepo-core:div>
     </alepo-core:div>
     <alepo-core:div class="actions alepo-card-footer mx-2">
-        <button type="button" class="save-button" id="postPaymentSubmitBTN" onclick="reverseAmount(<%=subscriberIndex%>, <%=reversePaymentNumber%>, <%=paymentMethod%>);">
+        <button type="button" class="save-button" id="postPaymentSubmitBTN" onclick="reverseAmount(<%=subscriberIndex%>, <%=reversePaymentNumber%>, <%=paymentMethod%>,<%= amount%>);">
             <i class="fa-solid fa-circle-check btn-icon"></i> <liferay-ui:message key='SUBMIT'/>
         </button>                
         <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);">
