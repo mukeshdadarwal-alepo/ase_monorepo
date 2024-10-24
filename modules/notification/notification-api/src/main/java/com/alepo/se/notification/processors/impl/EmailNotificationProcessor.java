@@ -442,7 +442,7 @@ public class EmailNotificationProcessor extends Notification
             addRecipients(message, Message.RecipientType.BCC, bccAdresses);
             MimeBodyPart messageBodyPart = createMessageBodyPart(htmlContent);
             String contentId = "<" + (String) resultMap.get("contentId") + ">";
-            if (contentId == "")
+            if (StringUtils.isEmpty(contentId))
             {
                 logger.info("Content-Id should not be NULL for an inline attachment");
             }
