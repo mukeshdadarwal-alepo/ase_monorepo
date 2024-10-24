@@ -1212,6 +1212,11 @@
 		<column name="inputData23" type="String" db-name="InputData23" />
 		<column name="inputData24" type="String" db-name="InputData24" />
 		<column name="inputData25" type="String" db-name="InputData25" />
+		<column name="inputData26" type="String" db-name="InputData26" />
+		<column name="inputData27" type="String" db-name="InputData27" />
+		<column name="inputData28" type="String" db-name="InputData28" />
+		<column name="inputData29" type="String" db-name="InputData29" />
+		<column name="inputData30" type="String" db-name="InputData30" />
 		<column name="planIndex" type="long" db-name="PlanIndex" />
 		<column name="serviceTokens" type="String" db-name="ServiceTokens" />
 		<column name="ratingTokens" type="String" db-name="RatingTokens" />
@@ -1219,11 +1224,11 @@
 		<column name="suspendDate" type="Date" db-name="SuspendDate" />
 		<column name="barringStatus" type="int" db-name="BarringStatus" />
 		<column name="lastHistoryIndex" type="long" db-name="LastHistoryIndex" />
-		<column name="deposit" type="float" db-name="Deposit" />
-		<column name="depositWaiverAmount" type="float" db-name="DepositWaiverAmount" />
+		<column name="deposit" type="String" db-name="Deposit" />
+		<column name="depositWaiverAmount" type="String" db-name="DepositWaiverAmount" />
 		<column name="prorateCoefficient" type="Double" db-name="ProrateCoefficient" />
 		<column name="subscriptionIdentifierIndex" type="long" db-name="SubscriptionIdentifierIndex" />
-		<column name="setupFeeWaiverAmount" type="float" db-name="SetupFeeWaiverAmount" />
+		<column name="setupFeeWaiverAmount" type="String" db-name="SetupFeeWaiverAmount" />
 		<column name="item" type="String" db-name="Item" />
 		<column name="renewalOptions" type="int" db-name="RenewalOptions" />
 		<column name="billingActionCode" type="int" db-name="BillingActionPerformed" />

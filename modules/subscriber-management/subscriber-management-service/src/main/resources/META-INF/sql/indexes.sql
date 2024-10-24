@@ -62,6 +62,16 @@ create index IX_E3EAD8CB on subscriptionIdentifier (subscriberIndex, identifierK
 create index IX_6774D403 on subscriptionIdentifier (subscriberIndex, identifierKey[$COLUMN_LENGTH:75$], subscriptionType[$COLUMN_LENGTH:75$]);
 create index IX_F2AFEB39 on subscriptionIdentifier (subscriberIndex, subscriptionType[$COLUMN_LENGTH:75$]);
 
+create index IX_7D908236 on switchproductconfigeop (EffectiveDate);
+create index IX_BE9061EA on switchproductconfigeop (PlanIndex);
+create index IX_51F1989 on switchproductconfigeop (UserIndex, OperationType[$COLUMN_LENGTH:75$]);
+
+create index IX_DCE57D2A on switchproductconfigeopdetails (PlanChangeRequestIndex, ServiceTransactionIndex);
+create index IX_2FB4951A on switchproductconfigeopdetails (ServiceTransactionIndex);
+create index IX_13D8C604 on switchproductconfigeopdetails (SubscriptionIdentifierIndex, State);
+create index IX_545868D2 on switchproductconfigeopdetails (UserIndex, CommandState);
+create index IX_868F7B01 on switchproductconfigeopdetails (UserIndex, ServiceTransactionIndex);
+
 create index IX_4B7F70AF on userNotificationPreferences (USERINDEX);
 
 create index IX_612B6FF6 on userdetails (AffiliateIndex);
