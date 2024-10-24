@@ -441,4 +441,10 @@ public class PipelineOperationsConstants
     public static final String ESIMADDQRCODE = "addQrCode";
     public static final String ESIMGETQRCODEDETAILS = "getQrCodeDetails";
     public static final String ESIMDELETEQRCODE = "deleteQrCode";
+    public static final String SWITCHPRODUCTCONFIGEOP = "SwitchProductConfigEOP";
+    public static final String REVOKESWITCHPRODUCTCONFIGEOP = "RevokeSwitchProductConfigEOP";
+    public static final String SWITCHPRODUCTCONFIGENDOFPERIOD = "SwitchProductConfigEndOfPeriod";
+    public static final String GETSUBSCRIBEREOPREQUESTDETAILS = "GetSubscriberEOPRequestDetails";
+    public static final String SCHEDULECANCELSERVICEEOP = "ScheduleCancelServiceEOP";
+    public static final String REVOKECANCELSERVICEEOP = "RevokeCancelServiceEOP";
 }
