@@ -2960,3 +2960,33 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProc
 [notificationEventPaymentReversal][Notification for Payment Reversal]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@paymentReversalParam|PAYMENT_REVERSAL_EMAIL_UPDATE|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@paymentReversalParam|PAYMENT_REVERSAL_SMS_UPDATE|true|false
+
+[SwitchProductConfigEOP][This operation is used to schedule the switch product config eop for a subscriber]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,FINALIZED,NOT_STARTED,BLOCKED
+JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.product.ase.model.Plan","sourceColumn":"planName","destinationColumn":"planIndex","sourceKey":"nextPlanName","destinationKey":"productIndex"}
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@productIndex
+JavaProcessor@|@com.alepo.se.workflow.processor.base.CheckDBCountProcessor@|@query=productValidation;failure.count=0;sucessMessage=success!!;failureMessage=No such product exists with given parameters;contextKeys=productIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.CheckSwitchingPolicyProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.SwitchProductConfigEOPProcessor@|@
+
+[SwitchProductConfigEndOfPeriod][This operation is used to execute the switch product config eop requests]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.SwitchProductConfigEndOfPeriodProcessor@|@
+
+[RevokeSwitchProductConfigEOP][This operation is used to revoke the scheduled switch product config eop requests]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop.RevokeRequestEOPProcessor@|@
+
+[GetSubscriberEOPRequestDetails][The API will return the list of scheduled eop request's for the subscriber]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberIndex:summary.userIndex:eq;operationType:summary.operationType:eq;serviceAction:details.commandState:eq;","response":"summary.PlanChangeRequestIndex:PlanChangeRequestIndex;summary.UserIndex:UserIndex;summary.PlanIndex:PlanIndex;summary.CreateDate[d]:CreateDate;summary.EffectiveDate[d]:EffectiveDate;summary.OperationType:OperationType;details.PlanChangeDetailsIndex:PlanChangeDetailsIndex;","query":"GetSubscriberEOPRequestDetails.List","maxresultset":"99","orderby":"ASC"}
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.SubscriberEOPRequestDetailsProcessor@|@
+
+[ScheduleCancelServiceEOP][Will schedule the cancel of the service at eop]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex,serviceTransactionIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop.ManageServiceEOPRequestProcessor@|@cancel
+
+[RevokeCancelServiceEOP][Will revoke the scheduled cancel service eop(s)]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop.ManageServiceEOPRequestProcessor@|@revoke
+
