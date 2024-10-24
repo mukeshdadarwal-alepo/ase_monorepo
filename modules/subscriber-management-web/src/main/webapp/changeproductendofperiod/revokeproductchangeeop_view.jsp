@@ -3,11 +3,26 @@
 
 <%
 	String userIndex=String.valueOf(request.getParameter("userIndex"));
+	final Log logger = LogFactoryUtil.getLog("revokeproductchangeeop_view.jsp");
 	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userIndex));
 	String productIndex = String.valueOf(subscriber.getProductIndex());
 	
-	actionURL.setParameter("CMD", "revokeSwitchProductEOP");
+	actionURL.setParameter("CMD", "RevokeSwitchProductConfigEOP");
 	actionURL.setParameter("subscriberIndex", userIndex);
+	
+	List<SwitchProductConfigEOP> switchProductConfigEOP = SwitchProductConfigEOPLocalServiceUtil.getSwitchProductConfigEOPsByUserIndexAndOperationType(Long.parseLong(userIndex), "SWITCHPRODUCT_EOP");
+	Date createDate = null;
+	if (!switchProductConfigEOP.isEmpty()) {
+		SwitchProductConfigEOP firstItem = switchProductConfigEOP.get(0);
+		createDate = firstItem.getCreateDate();
+	} else {
+		logger.info("No SwitchProductConfigEOP items found for the user.");
+	}
+	String formattedDate = "";
+	if (createDate != null) {
+		formattedDate = DateUtil.getDate(createDate, AjaxHelper.getAlepoDateTimeFormat(), Locale.getDefault());
+	}
+
 	
 	OperationsEvent operationEvent = OperationsEventLocalServiceUtil.getOperationsEvent("SwitchProductEOP");
 	String switchEOPIndex = String.valueOf(operationEvent.getOperationsEventIndex());
@@ -33,13 +48,13 @@
          	<label><liferay-ui:message key="EFFECTIVE_PLAN_AFTER_REVOKE"/></label>
          </alepo-core:div>
          <alepo-core:div class="col-6 pb-2" >
-         	<label><%=subscriber.getProductName()%></label>
+         	<label style="text-wrap: balance;"><%=subscriber.getProductName()%></label>
          </alepo-core:div>
          <alepo-core:div class="col-6 pb-2" >
          	<label><liferay-ui:message key="PLAN_CHANGE_REQUESTED"/><input type="hidden" name="listType" value="cancelSwitchPlanEop"/></label>
          </alepo-core:div>
          <alepo-core:div class="col-6 pb-2" >
-         	<label><%=operationDate %></label>
+         	<label><%=formattedDate %></label>
          </alepo-core:div>
          <alepo-core:div class="col-md-6 px-4 pb-2" >
             <alepo-core:div class="row">

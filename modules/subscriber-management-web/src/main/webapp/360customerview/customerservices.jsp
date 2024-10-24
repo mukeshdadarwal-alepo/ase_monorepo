@@ -171,6 +171,23 @@
 							</alepo-core:div>
 						</alepo-core:div>
 					</alepo-core:div>
+					
+					<alepo-core:div class="card" >
+                        <alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseFive" aria-expanded="true" id="EOP_CANCELLED_SERVICES">
+                                <a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseFive">
+                                    <liferay-ui:message key="EOP_CANCELLED_SERVICES"/>
+                                </a>
+                        </alepo-core:div>
+                        <alepo-core:div id="collapseFive" class="collapse" data-parent="#alepo-users-accordion">
+                            <alepo-core:div class="card-body">
+                                <alepo-core:div class="row">
+                                    <alepo-core:div class="col-md-12 pb-2" >
+                                        <jsp:include page="/360customerview/accountsummary/accountsummary_includes/EOPcancelServiceListPopup.jsp"></jsp:include>
+                                    </alepo-core:div>
+                                </alepo-core:div>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                    </alepo-core:div>
 				</alepo-core:div>
 			</alepo-core:div> 
 		</div>

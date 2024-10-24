@@ -1,6 +1,8 @@
 
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.product.ase.util.Operations"%>
+<%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
+<%@page import="com.alepo.se.workflow.constants.Operations"%>
+
 <%
     Log logger = LogFactoryUtil.getLog("managedaddonservices_form_jsp");
     PortletURL updateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
@@ -9,6 +11,8 @@
     String serviceOptionName = request.getParameter("OptionName");
     String userIndex = (String) request.getParameter("userIndex");
     String serviceTransactionIndex =  request.getParameter("serviceTransactionIndex");
+    boolean isAlreadyScheduled = ParamUtil.getBoolean(request, "isAlreadyScheduled");
+    String cancellationDate = ParamUtil.getString(request, "cancellationDate");
     System.out.println("userIndex : " + userIndex);
     String userIdd = (String) request.getParameter("subscriberId");
     String expiredServiceCall =  (String) request.getParameter("expiredServiceCall");
@@ -78,6 +82,20 @@ function onSuccessExecute(data){
 }
 
 </script>
+<style type="text/css">		
+@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css";
+</style>
+
+<% if (isAlreadyScheduled) { %>
+        <div class="note-message">
+        	<label>
+        		<%=LanguageUtil.format(Locale.getDefault(), "SERVICE_UPDATE_WITH_PENDING_EOP_CANCELLATION", cancellationDate) %>
+    		</label>
+        </div>
+        <br/>
+        <br/>
+<% } %>
+
 <form id="alepo-manageservice-fm" name="<portlet:namespace/>mangeservice-fm" action="<%=updateURL%>" method="POST">
 	
 	<%@ include file="addonservices_content.jsp"%>

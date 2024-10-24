@@ -8,9 +8,13 @@
     String serviceTransactionIndex = ParamUtil.getString(request, "serviceTransactionIndex");
     String userIndex = ParamUtil.getString(request,"userIndex");
     String subscriberId = ParamUtil.getString(request,"subscriberId");
+    boolean isAlreadyScheduled = ParamUtil.getBoolean(request, "isAlreadyScheduled");
 	Services service=ServicesLocalServiceUtil.getServices(serviceName);
     boolean omsFlag = service.isExternalCancellationRequired();
    %>
+   <style type="text/css">		
+		@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css";
+	</style>
 <script type="text/javascript">
 jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-manageservice-fm', false, true);
@@ -26,7 +30,14 @@ function onSuccessExecute(data){
 
 </script>
 	
-
+	<% if (isAlreadyScheduled) { %>
+    	<br/>  
+	    <div class="note-message">
+	        <liferay-ui:message key="IMMEDIATE_CANCEL_REVOKES_EOP"/>
+	    </div>
+	    <br/>
+	<% } %>
+	
      
     <div>
     <form id="alepo-manageservice-fm" name="<portlet:namespace/>mangeservice-fm" action="<%=cancelURL%>" method="POST">
