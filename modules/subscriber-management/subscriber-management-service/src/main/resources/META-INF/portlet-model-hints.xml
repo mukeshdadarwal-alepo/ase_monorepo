@@ -731,6 +731,77 @@
 		<field name="identifierValue" type="String" />
 		<field name="subscriptionType" type="String" />
 	</model>
+	<model name="com.alepo.se.crm.subscriber.model.SwitchProductConfigEOP">
+		<field name="planChangeRequestIndex" type="long" />
+		<field name="userIndex" type="long" />
+		<field name="planIndex" type="long" />
+		<field name="createDate" type="Date" />
+		<field name="effectiveDate" type="Date" />
+		<field name="operationType" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.subscriber.model.SwitchProductConfigEOPDetails">
+		<field name="planChangeDetailsIndex" type="long" />
+		<field name="planChangeRequestIndex" type="long" />
+		<field name="serviceTransactionIndex" type="long" />
+		<field name="subscriptionIndex" type="int" />
+		<field name="serviceIndex" type="int" />
+		<field name="userIndex" type="long" />
+		<field name="startDate" type="Date" />
+		<field name="endDate" type="Date" />
+		<field name="lastModify" type="Date" />
+		<field name="inputData1" type="String" />
+		<field name="inputData2" type="String" />
+		<field name="inputData3" type="String" />
+		<field name="inputData4" type="String" />
+		<field name="inputData5" type="String" />
+		<field name="inputData6" type="String" />
+		<field name="inputData7" type="String" />
+		<field name="inputData8" type="String" />
+		<field name="inputData9" type="String" />
+		<field name="inputData10" type="String" />
+		<field name="provisioningStatus" type="int" />
+		<field name="state" type="int" />
+		<field name="serviceBillState" type="int" />
+		<field name="serviceCycleCount" type="int" />
+		<field name="alertsCount" type="int" />
+		<field name="serviceOptionIndex" type="int" />
+		<field name="inputData11" type="String" />
+		<field name="inputData12" type="String" />
+		<field name="inputData13" type="String" />
+		<field name="inputData14" type="String" />
+		<field name="inputData15" type="String" />
+		<field name="inputData16" type="String" />
+		<field name="inputData17" type="String" />
+		<field name="inputData18" type="String" />
+		<field name="inputData19" type="String" />
+		<field name="inputData20" type="String" />
+		<field name="inputData21" type="String" />
+		<field name="inputData22" type="String" />
+		<field name="inputData23" type="String" />
+		<field name="inputData24" type="String" />
+		<field name="inputData25" type="String" />
+		<field name="inputData26" type="String" />
+		<field name="inputData27" type="String" />
+		<field name="inputData28" type="String" />
+		<field name="inputData29" type="String" />
+		<field name="inputData30" type="String" />
+		<field name="planIndex" type="long" />
+		<field name="serviceTokens" type="String" />
+		<field name="ratingTokens" type="String" />
+		<field name="priorityTokens" type="String" />
+		<field name="suspendDate" type="Date" />
+		<field name="barringStatus" type="int" />
+		<field name="lastHistoryIndex" type="long" />
+		<field name="deposit" type="String" />
+		<field name="depositWaiverAmount" type="String" />
+		<field name="prorateCoefficient" type="Double" />
+		<field name="subscriptionIdentifierIndex" type="long" />
+		<field name="setupFeeWaiverAmount" type="String" />
+		<field name="item" type="String" />
+		<field name="renewalOptions" type="int" />
+		<field name="billingActionCode" type="int" />
+		<field name="commandState" type="int" />
+	</model>
 	<model name="com.alepo.se.crm.subscriber.model.UserBankLog">
 		<field name="userBanklogIndex" type="long" />
 		<field name="createDate" type="Date" />
