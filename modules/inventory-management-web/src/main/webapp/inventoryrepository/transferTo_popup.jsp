@@ -30,13 +30,14 @@
                 
             }
             else if (!allowoutsideHierarchy && allowTransfersUpwardsInHierarchy)
-            {                
-                appFilter.add("table.affiliates.affiliateIndex:" + className +  "@fetchChildAndSiblings@"+affiliateIndex+ "&true:customFilter$not in");                
-            }
+            {
+				appFilter.add("table.affiliates.affiliateIndex:" + className + "@fetchAllParentAffiliates@"+affiliateIndex+":customFilter$in");
+			}
             else if (!allowoutsideHierarchy && !allowTransfersUpwardsInHierarchy)
-            {                
-                appFilter.add("table.affiliates.affiliateIndex:" + className + "@fetchAllActiveChildsAndCoAff@"+affiliateIndex+":customFilter$in");        
-            }			
+            {
+                appFilter.add("table.affiliates.affiliateIndex:" + className + "@extractChilds@"+affiliateIndex+":customFilter$in");
+            }
+
 		}			
 			
 			String affiliateQuery = "select SELECT_CLAUSE from affiliates where  WHERE_CLAUSE";	
