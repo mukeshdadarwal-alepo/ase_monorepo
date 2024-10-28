@@ -437,4 +437,118 @@ public class AffiliateHierarchyCollaborator
         }
         return childAffiliateIndexSet.toString();
     }
+
+    /**
+     * Fetches all parent affiliates from the selected affiliate up to the root user.
+     * This method traverses the hierarchy upward, collecting all parent affiliates
+     * along the path to the root user.
+     *
+     * @param affiliateIndex The affiliate index for which to fetch parent affiliates
+     * @return A string representation of parent affiliate indexes in parentheses
+     */
+    public static String fetchAllParentAffiliates(String affiliateIndex) {
+        try {
+            logger.info("Fetching parent affiliates for index: " + affiliateIndex);
+            StringBuffer parentAffiliateIndexSet = new StringBuffer();
+
+            AffiliateHierarchy hierarchy = AffiliateHierarchyLocalServiceUtil
+                    .getAffiliateHierarchy(Long.parseLong(affiliateIndex));
+
+            getParentsFromHierarchy(hierarchy, parentAffiliateIndexSet);
+
+            if (parentAffiliateIndexSet.length() > 0) {
+                // Remove the trailing comma and wrap in parentheses
+                return "(" + parentAffiliateIndexSet.substring(0, parentAffiliateIndexSet.length() - 1) + ")";
+            }
+            return new StringBuffer().toString();
+
+        } catch (PortalException | SystemException e) {
+            logger.debug("Error fetching parent affiliates: " + e.getMessage());
+            return new StringBuffer().toString();
+        }
+    }
+
+    /**
+     * Recursively collects parent affiliate indexes from the hierarchy.
+     *
+     * @param hierarchy The current affiliate hierarchy
+     * @param parentAffiliateIndexSet StringBuffer to collect parent affiliate indexes
+     */
+    private static void getParentsFromHierarchy(AffiliateHierarchy hierarchy, StringBuffer parentAffiliateIndexSet) {
+        try {
+            if (hierarchy.getParentAffiliateIndex() == 0) {
+                return;
+            }
+
+            // Add the parent index
+            parentAffiliateIndexSet.append(hierarchy.getParentAffiliateIndex());
+            parentAffiliateIndexSet.append(",");
+
+            // Get the parent hierarchy and continue recursively
+            AffiliateHierarchy parentHierarchy = AffiliateHierarchyLocalServiceUtil
+                    .getAffiliateHierarchy(hierarchy.getParentAffiliateIndex());
+
+            getParentsFromHierarchy(parentHierarchy, parentAffiliateIndexSet);
+
+        } catch (PortalException | SystemException e) {
+            logger.debug("Error in getParentsFromHierarchy: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Fetches parent affiliates using parallel processing for better performance.
+     *
+     * @param affiliateIndex The affiliate index for which to fetch parent affiliates
+     * @return A string representation of parent affiliate indexes in parentheses
+     */
+    public static String fetchAllParentAffiliatesParallel(String affiliateIndex) {
+        try {
+            logger.info("Fetching parent affiliates in parallel for index: " + affiliateIndex);
+            StringBuffer parentAffiliateIndexSet = new StringBuffer();
+
+            ExecutorService executor = getExecutor("fetchAllParentAffiliatesParallel");
+            ArrayList<CompletableFuture<String>> futures = new ArrayList<>();
+
+            AffiliateHierarchy hierarchy = AffiliateHierarchyLocalServiceUtil
+                    .getAffiliateHierarchy(Long.parseLong(affiliateIndex));
+
+            while (hierarchy.getParentAffiliateIndex() != 0) {
+                final long parentIndex = hierarchy.getParentAffiliateIndex();
+
+                CompletableFuture<String> future = CompletableFuture.supplyAsync(() -> {
+                    try {
+                        return String.valueOf(parentIndex);
+                    } catch (Exception e) {
+                        logger.debug("Error processing parent index: " + e.getMessage());
+                        return null;
+                    }
+                }, executor);
+
+                futures.add(future);
+
+                // Get next parent hierarchy
+                hierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(parentIndex);
+            }
+
+            CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])).join();
+
+            for (CompletableFuture<String> future : futures) {
+                String parentIndex = future.get();
+                if (parentIndex != null) {
+                    parentAffiliateIndexSet.append(parentIndex).append(",");
+                }
+            }
+
+            destroyExecutor(executor);
+
+            if (parentAffiliateIndexSet.length() > 0) {
+                return "(" + parentAffiliateIndexSet.substring(0, parentAffiliateIndexSet.length() - 1) + ")";
+            }
+            return new StringBuffer().toString();
+
+        } catch (Exception e) {
+            logger.debug("Error in parallel parent affiliate fetch: " + e.getMessage());
+            return new StringBuffer().toString();
+        }
+    }
 }
