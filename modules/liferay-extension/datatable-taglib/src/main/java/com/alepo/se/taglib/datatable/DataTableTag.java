@@ -746,7 +746,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         out.append("'buttons': [" +
         "{" +
         "    extend: 'excel'," +
-        "    text: 'Excel'," +
+        "    text: '<i class=\"fa-solid fa-file-excel gear-icon\"></i>'," +
         "    action: function (e, dt, button, config) {" +
         "        var datatb = this;" +
         "        var oldStart = dt.settings()[0]._iDisplayStart;" +
