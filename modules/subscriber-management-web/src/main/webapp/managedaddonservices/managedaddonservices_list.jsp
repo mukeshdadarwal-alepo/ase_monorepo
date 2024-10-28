@@ -461,3 +461,8 @@
 		  return returnMenu(row);
 	  </fnrender>
 </alepo-datatable:datatable>	
+<style>
+.alepo-list-body {
+    padding: 45px 30px;
+}
+</style>
