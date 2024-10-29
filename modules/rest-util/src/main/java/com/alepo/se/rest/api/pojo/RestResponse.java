@@ -47,7 +47,7 @@ public class RestResponse
 
     /**
      * Gets the key param array.
-     * 
+     *
      * @return the keyParamArray
      */
     public JSONArray getKeyParamArray()
@@ -62,7 +62,7 @@ public class RestResponse
 
     /**
      * Sets the key param array.
-     * 
+     *
      * @param keyParamArray the keyParamArray to set
      */
     public void setKeyParamArray(JSONArray keyParamArray)
@@ -76,7 +76,7 @@ public class RestResponse
 
     /**
      * Gets the error code.
-     * 
+     *
      * @return the errorCode
      */
     public String getErrorCode()
@@ -87,7 +87,7 @@ public class RestResponse
 
     /**
      * Sets the error code.
-     * 
+     *
      * @param errorCode the errorCode to set
      */
     public void setErrorCode(String errorCode)
@@ -98,7 +98,7 @@ public class RestResponse
 
     /**
      * Gets the error message.
-     * 
+     *
      * @return the errorMessage
      */
     public String getErrorMessage()
@@ -109,7 +109,7 @@ public class RestResponse
 
     /**
      * Sets the error message.
-     * 
+     *
      * @param errorMessage the errorMessage to set
      */
     public void setErrorMessage(String errorMessage)
@@ -120,7 +120,7 @@ public class RestResponse
 
     /**
      * Gets the key param.
-     * 
+     *
      * @return the key param
      */
     public JSONObject getKeyParam()
@@ -135,7 +135,7 @@ public class RestResponse
 
     /**
      * Sets the key param.
-     * 
+     *
      * @param keyParams the new key param
      */
     public void setKeyParam(JSONObject keyParams)
@@ -149,7 +149,7 @@ public class RestResponse
 
     /*
      * (non-Javadoc)
-     * 
+     *
      * @see java.lang.Object#toString()
      */
     public String toString()
@@ -186,15 +186,13 @@ public class RestResponse
         }
         if (getKeyParam() != null && getKeyParam().length() > 0)
         {
-            repObjKeyParam.put(arrayResponseKey, getKeyParam());
-            // Commented following code for backward compatible response
-            // NWEB-1934 : generateInvoiceEstimate should return the response wrapped in
-            // response object
-            /*
-             * Iterator<String> iterator = getKeyParam().keySet().iterator(); while
-             * (iterator.hasNext()) { String key = (String) iterator.next();
-             * repObjKeyParam.put(key, tryToParseJSON(getKeyParam().get(key))); }
-             */
+            //repObjKeyParam.put(arrayResponseKey, getKeyParam());
+            Iterator<String> iterator = getKeyParam().keySet().iterator();
+            while (iterator.hasNext())
+            {
+                String key = (String) iterator.next();
+                repObjKeyParam.put(key, tryToParseJSON(getKeyParam().get(key)));
+            }
         }
         if (getKeyParamArray() != null && getKeyParamArray().length() > 0)
         {
@@ -240,7 +238,7 @@ public class RestResponse
      * For inventory missing while adding subscriber, it should be
      * MESSAGE_MANDATORY_PARAMETER_MISSING=422100002 -
      * ([http_status_Unprocessable_entiry]-[subscriber_module_id]-[subscriber_error_id])
-     * 
+     *
      * @param withErrorCode
      * @return
      */
