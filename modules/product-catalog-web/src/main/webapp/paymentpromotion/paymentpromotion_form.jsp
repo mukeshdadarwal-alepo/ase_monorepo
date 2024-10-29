@@ -225,7 +225,7 @@ var cashBackEle;
 		
 		$('[name=minAmount]').bind('blur', function() { 
 			if($(this).val()){
-				$(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>Field is required</label>');
+				$(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>This field is required.</label>');
 				return false;
 			}
 			else if(!pattern.test($(this).val())) {
@@ -235,7 +235,7 @@ var cashBackEle;
 		});
 		$('[name=maxAmount]').bind('blur', function() { 
 			if(isEmpty($(this).val())){
-				$(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>Field is required</label>');
+				$(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>This field is required.</label>');
 				return false;
 			}
 			else if(!pattern.test($(this).val())) {
@@ -245,7 +245,7 @@ var cashBackEle;
 		});
 		$('[name=cashbackAmount]').bind('blur', function() { 
 			if(isEmpty($(this).val())){
-				$(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>Field is required</label>');
+				$(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>This field is required.</label>');
 				return false;
 			}
 			else if(!pattern.test($(this).val())) {
@@ -255,7 +255,7 @@ var cashBackEle;
 		});
 		$('[name=amountForReawardPoint]').bind('blur', function() { 
 			if(isEmpty($(this).val())){
-		            $(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>Field is required</label>');
+		            $(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>This field is required.</label>');
 				return false;
 			}
 			else if(!pattern.test($(this).val())) {
@@ -265,7 +265,7 @@ var cashBackEle;
 		});
 		$('[name=rewardPoint]').bind('blur', function() { 
 			if(isEmpty($(this).val())){
-		            $(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>Field is required</label>');
+		            $(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>This field is required.</label>');
 				return false;
 			}
 			else if (!rewardsPointPattern.test($(this).val())) {
@@ -299,7 +299,7 @@ var cashBackEle;
 	    		console.log('cashbackAmt:',cashbackAmt);
 	    		console.log('test:',pattern.test(cashbackAmt),pattern);
 	    		if(isEmpty(cashbackAmt)){
-					$(cashBackEle).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>Field is required</label>');
+					$(cashBackEle).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>This field is required.</label>');
 					returnVal = false;
 				}
 				else if(!pattern.test(cashbackAmt)){
@@ -307,7 +307,7 @@ var cashBackEle;
 		            returnVal = false;
 	    		}
 		        if(isEmpty(minAmt)){
-					$(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>Field is required</label>');
+					$(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>This field is required.</label>');
 					returnVal = false;
 				}
 				else if (!pattern.test(minAmt)) {
@@ -315,7 +315,7 @@ var cashBackEle;
 		            returnVal = false;
 		        }
 		        if(isEmpty(maxAmt)){
-					$(maxAmtEle).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>Field is required</label>');
+					$(maxAmtEle).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>This field is required.</label>');
 					returnVal = false;
 				}
 				else if (!pattern.test(maxAmt)) {
@@ -333,7 +333,7 @@ var cashBackEle;
 	    		var rewardPointEle=$(this).parent().parent().find('[name=rewardPoint]');
 	    		var rewardPoint=rewardPointEle.val();
 				if(isEmpty(rewardPoint)){
-					$(rewardPointEle).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>Field is required</label>');
+					$(rewardPointEle).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>This field is required.</label>');
 					returnVal = false;
 				}
 	    		else if(!rewardsPointPattern.test(rewardPoint)){
@@ -341,7 +341,7 @@ var cashBackEle;
 		            returnVal = false;
 	    		}
 	    		if(isEmpty(amountForReawardPoint)){
-					$(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>Field is required</label>');
+					$(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>This field is required.</label>');
 					returnVal = false;
 				}
 	    		else if(!pattern.test(amountForReawardPoint)){
