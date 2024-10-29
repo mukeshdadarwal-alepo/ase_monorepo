@@ -1,6 +1,7 @@
 package com.alepo.se.crm.subscriber.activity.processor.switchproduct;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
@@ -8,6 +9,7 @@ import org.osgi.service.component.annotations.Component;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.crm.subscriber.enums.SwitchProductConfigEOPConstants;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
@@ -22,11 +24,13 @@ import com.alepo.se.crm.pc.model.ServiceOptions;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.SwitchProductConfigEOP;
 import com.alepo.se.crm.subscriber.model.SwitchProductConfigEOPDetails;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.pc.service.PlanServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPDetailsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.threadlocal.CanceledBankInstancesThreadLocal;
 import com.alepo.se.crm.inventory.threadlocal.CanceledInventoriesThreadLocal;
@@ -39,11 +43,13 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class SwitchProductConfigEndOfPeriodProcessor extends RequestProcessor
 {
 
     private static final Log LOGGER = LogFactoryUtil.getLog(SwitchProductConfigEndOfPeriodProcessor.class);
+
 
     public SwitchProductConfigEndOfPeriodProcessor() throws AlepoCustomException
     {
@@ -66,7 +72,7 @@ public class SwitchProductConfigEndOfPeriodProcessor extends RequestProcessor
     {
         SubscriberUtil.addSubscriberInContext(ctx);
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-        initializeThreadLocals((long)subscriber.getSubscriberIndex());
+        initializeThreadLocals((long) subscriber.getSubscriberIndex());
         SubscriberDetail subscriberDetail = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
         long newProductIndex = subscriberDetail.getNewPlanIndex();
         if (!ctx.containsKey("newProductIndex"))
@@ -85,17 +91,36 @@ public class SwitchProductConfigEndOfPeriodProcessor extends RequestProcessor
         DelegateResponse delegateResponse = new DelegateResponse();
         try
         {
+            HashSet<Long> switchProductConfigSet = new HashSet<Long>();
             long subscriberIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("subscriberIndex")));
+            List<SwitchProductConfigEOP> cancelServiceTxns = SwitchProductConfigEOPLocalServiceUtil
+                    .getSwitchProductConfigEOPsByUserIndexAndOperationType(subscriberIndex, SwitchProductConfigEOPConstants.cancelOperationType);
+            SwitchProductOnExpiryUtil switchProductOnExpiryUtil = SwitchProductOnExpiryUtil.getInstance();
+            for (SwitchProductConfigEOP cancelServiceTxn : cancelServiceTxns)
+            {
+                List<SwitchProductConfigEOPDetails> serviceTxns = SwitchProductConfigEOPDetailsLocalServiceUtil
+                        .getByPlanChangeRequest(cancelServiceTxn.getPlanChangeRequestIndex());
+                switchProductConfigSet.add(cancelServiceTxn.getPlanChangeRequestIndex());
+                for (SwitchProductConfigEOPDetails serviceTxn : serviceTxns)
+                {
+                    LOGGER.info(" services transactions found for cancelation" + serviceTxn.getServiceTransactionIndex());
+                    delegateResponse = switchProductOnExpiryUtil.cancelService(getServicesTransactions(serviceTxn), ctx);
+                }
+                deleteSwitchProductConfigRecords(delegateResponse, ctx, serviceTxns);
+            }
             List<SwitchProductConfigEOPDetails> serviceTxns = SwitchProductConfigEOPDetailsLocalServiceUtil
                     .getByUserIndexAndCommandState(subscriberIndex, 1);
             LOGGER.info(serviceTxns.size() + " services transactions found for cancelation");
             for (SwitchProductConfigEOPDetails serviceTxn : serviceTxns)
             {
-                String query = SqlQueriesUtil.getInstance().getQuery("CANCEL_EOP_SERVICE_UPDATE");
-                query = query + serviceTxn.getServiceTransactionIndex();
-                LOGGER.info("Query to cancel service transaction: " + query);
-                CustomQueryLocalServiceUtil.queryExecute(query, null);
-                LOGGER.debug("serviceTransaction with serviceoptionIndex " + serviceTxn.getServiceOptionIndex() + " will get cancelled");
+                if (!switchProductConfigSet.contains(serviceTxn.getPlanChangeRequestIndex()))
+                {
+                    String query = SqlQueriesUtil.getInstance().getQuery("CANCEL_EOP_SERVICE_UPDATE");
+                    query = query + serviceTxn.getServiceTransactionIndex();
+                    LOGGER.info("Query to cancel service transaction: " + query);
+                    CustomQueryLocalServiceUtil.queryExecute(query, null);
+                    LOGGER.debug("serviceTransaction with serviceoptionIndex " + serviceTxn.getServiceOptionIndex() + " will get cancelled");
+                }
             }
             delegateResponse.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         }
@@ -240,4 +265,3 @@ public class SwitchProductConfigEndOfPeriodProcessor extends RequestProcessor
         return response;
     }
 }
-
