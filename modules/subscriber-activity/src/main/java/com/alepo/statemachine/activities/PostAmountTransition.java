@@ -184,7 +184,7 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
                 notificationEventPaymentReversal.setValue("REVERSALPAYMENTNUMBER", ctx.getStringValue("reversePaymentNumber"));
                 notificationEventPaymentReversal.setValue("REMARK",ctx.getValue("Comment"));
                 notificationEventPaymentReversal.setValue("AMOUNT", String.valueOf(amount));
-                notificationEventPaymentReversal.setValue("CREATEDATE", ctx.getStringValue("createdate"));
+                notificationEventPaymentReversal.setValue("CREATEDATE", ctx.getStringValue("process_dateStamp"));
                 DelegateResponse response = DelegateHandler.getInstance().process(notificationEventPaymentReversal);
                 logger.debug("Response:" + response.getStatusCode() + ":" + response.getStatusMessage());
                 
