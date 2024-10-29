@@ -280,7 +280,7 @@ public class AjaxHelper
         for (int i = 0; i < mth.length; i++)
         {
             String methodName = mth[i].getName();
-            if (UIHelper.skipGetterMethods(methodName))
+            if (UIHelper.isValidGetterMethod(methodName))
             {
                 String columnName = methodName.replaceFirst(StringPoolExt.GET, StringPool.BLANK).toUpperCase(Locale.getDefault());
                 methods.put(columnName, mth[i]);
@@ -309,7 +309,7 @@ public class AjaxHelper
         for (int i = 0; i < mth.length; i++)
         {
             String methodName = mth[i].getName();
-            if (UIHelper.skipSetterMethods(methodName))
+            if (UIHelper.isValidSetterMethod(methodName))
             {
                 String columnName = methodName.replace(StringPoolExt.SET, StringPool.BLANK).toUpperCase(Locale.getDefault());
                 methods.put(columnName, mth[i]);

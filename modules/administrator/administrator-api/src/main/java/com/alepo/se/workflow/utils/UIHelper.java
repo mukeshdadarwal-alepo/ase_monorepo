@@ -58,6 +58,14 @@ public final class UIHelper
 
     private static final String PROBLE_SETTING_THE_PROPERTY = "problem setting the property ";
     private static Log _log = LogFactoryUtil.getLog(UIHelper.class);
+    //
+    private static final List<String> EXCLUDED_METHODS = Arrays.asList("getAttributeGetterFunctions", "getAttributeSetterBiConsumers",
+            "getModelAttributes", "getModelClass", "getModelClassName", "getExpandoBridge", "getModelAttributes", "getPrimaryKeyObj", "getClass",
+            "getColumnOriginalValue", "getColumnValue", "getEnc");
+    //
+    private static final List<String> EXCLUDED_SETTER_METHODS = Arrays.asList("setAttributeGetterFunctions", "setAttributeSetterBiConsumers",
+            "setModelAttributes", "setModelClass", "setModelClassName", "setExpandoBridge", "setPrimaryKeyObj", "setClass", "setColumnOriginalValue",
+            "setColumnValue", "setEnc");
 
 
     /**
@@ -687,15 +695,15 @@ public final class UIHelper
      */
     public static Map<String, Method> getGetterMethodsFromObject(Object obj)
     {
-        Map<String, Method> methods = new TreeMap<String, Method>(String.CASE_INSENSITIVE_ORDER);
+        Map<String, Method> methods = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
         Method[] mth = obj.getClass().getMethods();
-        for (int i = 0; i < mth.length; i++)
-        {
-            String methodName = mth[i].getName();
-            if (skipGetterMethods(methodName))
+        for (Method method : mth)
+        {  // Using enhanced for loop for better readability
+            String methodName = method.getName();
+            if (isValidGetterMethod(methodName))
             {
                 String columnName = methodName.replaceFirst(StringPoolExt.GET, StringPool.BLANK).toUpperCase(Locale.getDefault());
-                methods.put(columnName, mth[i]);
+                methods.put(columnName, method);
             }
         }
         return methods;
@@ -722,7 +730,7 @@ public final class UIHelper
         for (int i = 0; i < mth.length; i++)
         {
             String methodName = mth[i].getName();
-            if (skipGetterMethods(methodName))
+            if (isValidGetterMethod(methodName))
             {
                 if (methodName.contains(methodNameNotContains))
                 {
@@ -1015,7 +1023,7 @@ public final class UIHelper
         for (Method m : methods)
         {
             String methodName = m.getName();
-            if (skipGetterMethods(methodName))
+            if (isValidGetterMethod(methodName))
             {
                 try
                 {
@@ -1268,14 +1276,30 @@ public final class UIHelper
      *
      * @AIGeneratedComment.
      */
+    @Deprecated
     public static boolean skipGetterMethods(String methodName)
     {
         List<String> excludedMethods = Arrays.asList("getAttributeGetterFunctions", "getAttributeSetterBiConsumers", "getModelAttributes",
                 "getModelClass", "getModelClassName", "getExpandoBridge", "getModelAttributes", "getPrimaryKeyObj", "getClass",
-                "getColumnOriginalValue", "getColumnValue");
-        List<String> excludedMethodsStartWith = Arrays.asList("getAttribute", "getColumn", "getEnc");
+                "getColumnOriginalValue", "getColumnValue", "getEnc");
+        List<String> excludedMethodsStartWith = Arrays.asList("getAttribute", "getColumn");
         return methodName.startsWith(StringPoolExt.GET) && excludedMethods.stream().noneMatch(methodName::equalsIgnoreCase)
                 && excludedMethodsStartWith.stream().noneMatch(methodName::startsWith);
+    }
+
+
+    public static boolean isValidGetterMethod(String methodName)
+    {
+        if (!methodName.startsWith(StringPoolExt.GET))
+        {
+            return false;
+        }
+        // Check if method name is in excluded list
+        if (EXCLUDED_METHODS.stream().anyMatch(methodName::equalsIgnoreCase))
+        {
+            return false;
+        }
+        return true;
     }
 
 
@@ -1289,6 +1313,7 @@ public final class UIHelper
      *
      * @AIGeneratedComment.
      */
+    @Deprecated
     public static boolean skipSetterMethods(String methodName)
     {
         List<String> excludedMethods = Arrays.asList("setAttributeGetterFunctions", "setAttributeSetterBiConsumers", "setModelAttributes",
@@ -1297,5 +1322,20 @@ public final class UIHelper
         List<String> excludedMethodsStartWith = Arrays.asList("setAttribute", "setColumn", "setEnc");
         return methodName.startsWith(StringPoolExt.SET) && excludedMethods.stream().noneMatch(methodName::equalsIgnoreCase)
                 && excludedMethodsStartWith.stream().noneMatch(methodName::startsWith);
+    }
+
+
+    public static boolean isValidSetterMethod(String methodName)
+    {
+        if (!methodName.startsWith(StringPoolExt.SET))
+        {
+            return false;
+        }
+        // Check if method name is in excluded list
+        if (EXCLUDED_SETTER_METHODS.stream().anyMatch(methodName::equalsIgnoreCase))
+        {
+            return false;
+        }
+        return true;
     }
 }
