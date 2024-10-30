@@ -1,6 +1,5 @@
 package com.alepo.se.workflow.utils;
 
-import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
@@ -15,7 +14,6 @@ import java.time.ZonedDateTime;
 import java.util.Date;
 import java.util.Locale;
 import java.util.Map;
-import java.util.TreeMap;
 
 
 /**
@@ -89,7 +87,7 @@ public class DateParserHelper
      * 
      * @AIGeneratedComment.
      */
-    public Date parseDate(String actualValue, String columnCondition) throws AlepoCustomException
+    public Date parseDate(String actualValue, String columnCondition, String columnName) throws AlepoCustomException
     {
         Date dateValue;
         // Remove any leading or trailing whitespace
@@ -123,7 +121,7 @@ public class DateParserHelper
             }
             catch (ParseException e2)
             {
-                throw new AlepoCustomException("invalidDateFormat", AdminErrorCodes.KEY_INVALID_DATE_FORMAT);
+                throw new AlepoCustomException("invalidDateFormat", AdminErrorCodes.KEY_INVALID_DATE_FORMAT, columnName);
             }
         }
         return dateValue;
@@ -250,7 +248,7 @@ public class DateParserHelper
      */
     public String getDateWithStartTime(String dateString) throws AlepoCustomException
     {
-        Date date = parseDate(dateString, StringPoolExt.GE);
+        Date date = parseDate(dateString, StringPoolExt.GE, StringPoolExt.BLANK);
         return formatDateWithTime(date, "00:00:00");
     }
 
@@ -270,7 +268,7 @@ public class DateParserHelper
      */
     public String getDateWithEndTime(String dateString) throws AlepoCustomException
     {
-        Date date = parseDate(dateString, StringPoolExt.LE);
+        Date date = parseDate(dateString, StringPoolExt.LE, StringPoolExt.BLANK);
         return formatDateWithTime(date, "23:59:59");
     }
 
