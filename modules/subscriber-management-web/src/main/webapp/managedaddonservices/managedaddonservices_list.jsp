@@ -258,7 +258,7 @@
 					actionString += '<a href="javascript:;;" id="cancel-'+oObj["ServiceOptionIndex"]+'" onclick="addParamToCancelLink(\''+oObj["ServiceName"]+'\',\''+oObj["serviceOptionName"]+'\',\''+oObj["ServiceTransactionIndex"]+'\');"><liferay-ui:message key="CANCEL" /></a>';
 					actionString=actionString+'</li>';
 				}
-				if(oObj['purchaseOption'] != 0 && oObj['autorenew'] == 1)
+				if(oObj['purchaseOption'] != 0 && oObj['autorenew'] == 1 && oObj['cancelAllowed'] == 1)
 				{
 					actionString=actionString+'<li>';
 					actionString += '<a href="javascript:;;" id="cancel-eop-'+oObj['ServiceOptionIndex']+'" onclick="addParamToCancelEopLink(\''+oObj['ServiceName']+'\',\''+oObj['serviceOptionName']+'\',\''+oObj['ServiceTransactionIndex']+'\');">Cancel at EOP</a>';
