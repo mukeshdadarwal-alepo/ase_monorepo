@@ -1,23 +1,32 @@
+var isFileEmpty = false;
+var testVar = 'asc';
 function makeAjaxSubmitUpload(formId, doFormReset, extendSuccessAction){
 	var actionHTMLUpload;
 	var bar = $('.bar');
 	var percent = $('.percent');
 	var status = $('#status');
-	
+
 	$('#' + formId).ajaxForm({
-		dataType: 'json',	
+		dataType: 'json',
 		beforeSubmit: function(){
 			$('.response').remove();
+			var fileInput = $('#fileInput');
+	        var file = fileInput[0].files[0];
+	        if (file.size == 0 ||isFileEmpty ) {
+	            showErrorAlert('#alepo-usersimport-form', 'File can not be empty', 5000);
+	            return false;
+	        }
+
 			if($('#' + formId).valid()){
 				$("#import-button").remove();
-				actionHTMLUpload = $('#' + formId).find('.actions:first').html();				
+				actionHTMLUpload = $('#' + formId).find('.actions:first').html();
 				$('#' + formId).find('.actions:first').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 				$(".uploadProgressDiv").show();
 				return true;
-			}			
+			}
 			return false;
 		},
-		beforeSend: function() {			
+		beforeSend: function() {
 	        var percentVal = '0%';
 	        bar.width(percentVal);
 	        percent.html(percentVal);
@@ -36,15 +45,15 @@ function makeAjaxSubmitUpload(formId, doFormReset, extendSuccessAction){
 		        status.html("File uploaded, processing file...");
 	        }
 	    },
-		success: function(data) {			
+		success: function(data) {
 	    	if(data.statusCode == 0)
 	    	{
 				var percentVal = '100%';
 		        bar.width(percentVal)
 		        percent.html(percentVal);
-		        status.empty();		       
-	    		$('#' + formId).find('.actions:first').html(actionHTMLUpload);  
-	    		// load status view window...	 
+		        status.empty();
+	    		$('#' + formId).find('.actions:first').html(actionHTMLUpload);
+	    		// load status view window...
 	    		viewStatusInfo(data.entity);
 			}
 			else
@@ -52,20 +61,20 @@ function makeAjaxSubmitUpload(formId, doFormReset, extendSuccessAction){
 				// if entity is not null then show import id...
 				var percentVal = '100%';
 		        bar.width(percentVal)
-		        percent.html(percentVal);   
-		    	$('#' + formId).parent('<filedset>').before('<span class="response portlet-msg-error"> '+ data.statusText +' </span>');
-				$('#' + formId).find('.actions:first').html(actionHTMLUpload);	
-				status.empty();		
-			}  		    	
+		        percent.html(percentVal);
+		        showErrorAlert('#alepo-usersimport-form', data.statusText, 5000);
+				$('#' + formId).find('.actions:first').html(actionHTMLUpload);
+				status.empty();
+			}
 		},
 		error: function(data)
 		{
-			$('#' + formId).find('.actions:first').html(actionHTMLUpload);			
+			$('#' + formId).find('.actions:first').html(actionHTMLUpload);
 			var percentVal = '0%';
 	        bar.width(percentVal)
 	        percent.html(percentVal);
 	        status.html("Upload failed.");
-	    	$('#' + formId).parent('<filedset>').before('<span class="response portlet-msg-error"> Unkown Error </span>');			
+	        showErrorAlert('#alepo-usersimport-form', data.statusText, 5000);
 		}
 	});
 	$('#' + formId).validate();
