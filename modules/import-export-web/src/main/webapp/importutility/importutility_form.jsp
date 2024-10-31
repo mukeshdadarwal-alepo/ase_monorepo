@@ -40,18 +40,8 @@
    		}
    	});
     $('#fileInput').change(function() {
-			  var fileInput = $(this);
-    		var file = fileInput[0].files[0];
-
-
             var fileName = $(this).val().split('\\').pop();
             $('#fileName').text(fileName || '<liferay-ui:message key="NO_FILE_CHOSEN" />');
-
-         // ADDED: Check file size (5MB limit)
-	        if (file.size == 0 ) {
-	        	showErrorAlert('#alepo-usersimport-form', 'File can not be empty', 5000);
-	        	isFileEmpty = true;
-	        }
         });
    });
    function showTemplate(){
@@ -103,7 +93,6 @@
 
           if (!regex.test(firstLine)) {
               var errorMessage = document.getElementById('error-message');
-              console.log('errorMessage :',errorMessage );
               errorMessage.textContent = 'Invalid file format. The header does not match the expected format.';
               errorMessage.style.color = 'red';
           } else {

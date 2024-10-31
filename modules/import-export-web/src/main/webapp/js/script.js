@@ -1,5 +1,3 @@
-var isFileEmpty = false;
-var testVar = 'asc';
 function makeAjaxSubmitUpload(formId, doFormReset, extendSuccessAction){
 	var actionHTMLUpload;
 	var bar = $('.bar');
@@ -10,13 +8,6 @@ function makeAjaxSubmitUpload(formId, doFormReset, extendSuccessAction){
 		dataType: 'json',
 		beforeSubmit: function(){
 			$('.response').remove();
-			var fileInput = $('#fileInput');
-	        var file = fileInput[0].files[0];
-	        if (file.size == 0 ||isFileEmpty ) {
-	            showErrorAlert('#alepo-usersimport-form', 'File can not be empty', 5000);
-	            return false;
-	        }
-
 			if($('#' + formId).valid()){
 				$("#import-button").remove();
 				actionHTMLUpload = $('#' + formId).find('.actions:first').html();
@@ -62,7 +53,7 @@ function makeAjaxSubmitUpload(formId, doFormReset, extendSuccessAction){
 				var percentVal = '100%';
 		        bar.width(percentVal)
 		        percent.html(percentVal);
-		        showErrorAlert('#alepo-usersimport-form', data.statusText, 5000);
+		    	$('#' + formId).parent('<filedset>').before('<span class="response portlet-msg-error"> '+ data.statusText +' </span>');
 				$('#' + formId).find('.actions:first').html(actionHTMLUpload);
 				status.empty();
 			}
@@ -74,9 +65,8 @@ function makeAjaxSubmitUpload(formId, doFormReset, extendSuccessAction){
 	        bar.width(percentVal)
 	        percent.html(percentVal);
 	        status.html("Upload failed.");
-	        showErrorAlert('#alepo-usersimport-form', data.statusText, 5000);
+	    	$('#' + formId).parent('<filedset>').before('<span class="response portlet-msg-error"> Unkown Error </span>');
 		}
 	});
 	$('#' + formId).validate();
 }
-
