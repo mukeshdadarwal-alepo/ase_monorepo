@@ -2514,6 +2514,7 @@ table.dataTable.no-footer {
 
 body, #wrapper {
     color : var(--alepo-color1000);
+    overscroll-behavior: none;
 }
 body.moon,.moon #wrapper{
     background-color: var(--alepo-dark700);
