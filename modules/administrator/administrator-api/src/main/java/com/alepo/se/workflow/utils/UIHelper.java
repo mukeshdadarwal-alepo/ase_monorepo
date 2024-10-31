@@ -917,7 +917,7 @@ public final class UIHelper
         JSONObject object = JSONFactoryUtil.createJSONObject();
         List<Object> entityList = new ArrayList<Object>((List) entity);
         JSONArray array = JSONFactoryUtil.createJSONArray();
-        String entityObjectName = null;
+        String entityObjectName = "items";
         for (Object entityObj : entityList)
         {
             if (entityObj instanceof String)
@@ -928,7 +928,15 @@ public final class UIHelper
             {
                 array.put(getEntityJSONObject(entityObj));
             }
-            entityObjectName = entityObj.getClass().getInterfaces()[0].getSimpleName();
+            Class<?>[] interfaces = entityObj.getClass().getInterfaces();
+            if (interfaces != null && interfaces.length > 0)
+            {
+                entityObjectName = interfaces[0].getSimpleName();
+            }
+            else
+            {
+                entityObjectName = entityObj.getClass().getSimpleName();
+            }
         }
         object.put(entityObjectName, array);
         return object;
