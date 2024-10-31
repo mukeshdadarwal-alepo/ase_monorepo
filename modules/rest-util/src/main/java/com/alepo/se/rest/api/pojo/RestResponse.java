@@ -43,6 +43,19 @@ public class RestResponse
     private static final Object ERROR_MESSAGE_EQUAL = ", errorMessage=";
     // The same set is member is of delegateResponse
     private Set<Long> successStatusCodes = new HashSet<Long>(Arrays.asList(0L, 200L, 1016001L, 1018001L));
+    //
+    private String version = StringPoolExt.BLANK;
+
+
+    public RestResponse()
+    {
+    }
+
+
+    public RestResponse(String version)
+    {
+        this.version = version;
+    }
 
 
     /**
@@ -186,11 +199,18 @@ public class RestResponse
         }
         if (getKeyParam() != null && getKeyParam().length() > 0)
         {
-            Iterator<String> iterator = getKeyParam().keySet().iterator();
-            while (iterator.hasNext())
+            if (version.equalsIgnoreCase("CRM-v11.x"))
             {
-                String key = (String) iterator.next();
-                repObjKeyParam.put(key, tryToParseJSON(getKeyParam().get(key)));
+                repObjKeyParam.put(arrayResponseKey, getKeyParam());
+            }
+            else
+            {
+                Iterator<String> iterator = getKeyParam().keySet().iterator();
+                while (iterator.hasNext())
+                {
+                    String key = (String) iterator.next();
+                    repObjKeyParam.put(key, tryToParseJSON(getKeyParam().get(key)));
+                }
             }
         }
         if (getKeyParamArray() != null && getKeyParamArray().length() > 0)
