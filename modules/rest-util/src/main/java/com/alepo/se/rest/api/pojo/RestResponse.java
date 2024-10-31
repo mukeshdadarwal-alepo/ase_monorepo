@@ -199,7 +199,7 @@ public class RestResponse
         }
         if (getKeyParam() != null && getKeyParam().length() > 0)
         {
-            if (version.equalsIgnoreCase("CRM-v11.x"))
+            if (version.equalsIgnoreCase("CRM-11.x"))
             {
                 repObjKeyParam.put(arrayResponseKey, getKeyParam());
             }
