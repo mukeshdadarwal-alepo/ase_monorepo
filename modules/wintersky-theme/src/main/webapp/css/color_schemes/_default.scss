@@ -2514,6 +2514,7 @@ table.dataTable.no-footer {
 
 body, #wrapper {
     color : var(--alepo-color1000);
+    overscroll-behavior: none;
 }
 body.moon,.moon #wrapper{
     background-color: var(--alepo-dark700);
@@ -3086,6 +3087,37 @@ padding-right: 10px !important;
 
 #Path_4388 {
   fill: var(--alepo-color300);
+}
+
+#total_customers_icon {
+  #Group_5116 {
+    circle,
+    path {
+      stroke: var(--alepo-color300);
+
+      .moon & {
+        stroke: var(--alepo-color700);
+      }
+    }
+  }
+
+  #Ellipse_554 {
+    stroke: var(--alepo-color300);
+
+    .moon & {
+      stroke: var(--alepo-color700);
+    }
+  }
+
+  #Path_4391,
+  #Path_4392,
+  #Path_4393 {
+    stroke: var(--alepo-color300);
+
+    .moon & {
+      stroke: var(--alepo-color700);
+    }
+  }
 }
 
 .moon .user-icon-color-0 {
