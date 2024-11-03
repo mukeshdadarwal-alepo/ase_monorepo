@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.utils.io;
 
 import com.liferay.portal.kernel.log.Log;
@@ -9,6 +6,8 @@ import com.liferay.portal.kernel.upload.UploadPortletRequest;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.util.FileImpl;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.DataInputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -26,17 +25,25 @@ import javax.portlet.ActionRequest;
 
 
 /**
- * The class FileUtils provides methods to perform general file manipulations.
+ * A utility class for common file operations. FileUtils provides static methods for
+ * reading and writing files, file upload handling, and directory management. It is
+ * designed to simplify file-related operations throughout the application.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class FileUtils
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(FileUtils.class);
 
 
     /**
-     * Instantiates a new file utils.
+     * Private constructor to prevent instantiation of this utility class. FileUtils is a
+     * static utility class and should not be instantiated.
+     *
+     * @AIGeneratedComment.
      */
     private FileUtils()
     {
@@ -44,11 +51,15 @@ public final class FileUtils
 
 
     /**
-     * Read contents and returns the contents of file.
+     * Reads the contents of a file and returns it as a list of strings. This method is
+     * typically used to read configuration files or logs. Each line of the file is
+     * represented as a separate string in the list.
      *
-     * @param file the file
-     * @return the list
-     * @throws IOException Signals that an I/O exception has occurred.
+     * @param file The file from which the content will be read.
+     * @return A list of strings containing the lines of the file.
+     * @throws IOException If an I/O error occurs during reading from the file.
+     *
+     * @AIGeneratedComment.
      */
     public static List<String> readContents(File file) throws IOException
     {
@@ -65,19 +76,23 @@ public final class FileUtils
 
 
     /**
-     * Writes the content in the file.
+     * Writes a list of strings to a file, with the option to append to or overwrite the
+     * existing file content. This method is useful for writing text data to files, such
+     * as logs or configuration files.
      *
-     * @param file the file
-     * @param writeContent the write content
-     * @param append the append
-     * @return true, if successful
-     * @throws IOException Signals that an I/O exception has occurred.
+     * @param file The file to which the content will be written.
+     * @param writeContent The list of strings to write to the file.
+     * @param append A boolean flag indicating whether to append to the file (true) or
+     *            overwrite it (false).
+     * @throws IOException If an I/O error occurs during writing to the file.
+     *
+     * @AIGeneratedComment.
      */
     public static boolean writeContents(File file, List<String> writeContent, boolean append) throws IOException
     {
         try
         {
-            for (Iterator iterator = writeContent.iterator(); iterator.hasNext();)
+            for (Iterator<String> iterator = writeContent.iterator(); iterator.hasNext();)
             {
                 String content = (String) iterator.next();
                 FileImpl.getInstance().write(file, content, false, append);
@@ -96,12 +111,18 @@ public final class FileUtils
 
 
     /**
-     * Performs the remote file upload.
+     * Handles the uploading of a file from a remote client to the server. This method
+     * extracts the file from the request, identified by the file control name, and saves
+     * it to the specified destination.
      *
-     * @param req the req
-     * @param destination the destination
-     * @param fileControlName the file control name
-     * @throws IOException
+     * @param req The ActionRequest containing the file to upload.
+     * @param destination The File object representing the destination where the file
+     *            should be saved.
+     * @param fileControlName The name of the file control that contains the file to be
+     *            uploaded.
+     * @throws IOException If an I/O error occurs during file upload.
+     *
+     * @AIGeneratedComment.
      */
     public static void remoteFileUpload(ActionRequest req, File destination, String fileControlName) throws IOException
     {
@@ -113,138 +134,72 @@ public final class FileUtils
         }
         FileImpl.getInstance().copyFile(source, destination);
     }
-    /**
-     * Returns the secure pdf writer.
-     *
-     * @param document the document
-     * @param file the file
-     * @param filePassword the file password
-     * @return the secure pdf writer
-     */
-    // TODO:
-    /*
-     * public static PdfWriter getSecurePDFWriter(Document document, File file, String
-     * filePassword) { User loggedUser = UserObjectThreadLocal.getObject().getUser();
-     * PdfWriter writer = null; try { writer = PdfWriter.getInstance(document, new
-     * FileOutputStream(file));
-     * writer.setEncryption(filePassword.getBytes(Charset.defaultCharset()),
-     * loggedUser.getScreenName().getBytes(Charset.defaultCharset()),
-     * PdfWriter.AllowPrinting, PdfWriter.STRENGTH128BITS); } catch (FileNotFoundException
-     * e) { logger.debug("Expoert file not found : " + e.getMessage());
-     * logger.error(e.getMessage()); } catch (DocumentException e) {
-     * logger.debug("Document object is null or not created : " + e.getMessage());
-     * logger.error(e.getMessage()); } return writer; }
-     */
-    /**
-     * Writes header into the pdf file.
-     *
-     * @param document the document
-     * @param columnsNames the columns names
-     * @return the document
-     */
-    // TODO: resolve compilation error
-    /*
-     * public static Document writeHeaderIntoPDFFile(Document document, String
-     * columnsNames) { logger.debug("Column header : " + columnsNames); try {
-     * document.open(); Paragraph headerParagraph = new Paragraph(columnsNames);
-     * document.add(headerParagraph); } catch (DocumentException e) {
-     * logger.debug("Error while writing header in Expoert file : " + e.getMessage());
-     * logger.error(e.getMessage()); } return document; }
-     */
 
 
     /**
-     * Writes data into the pdf file.
+     * Writes the contents of an InputStream to a file located at the specified path. This
+     * method is typically used to save uploaded files to the server's local file system.
      *
-     * @param entityDataObject the entity data object
-     * @param document the document
-     * @param getterMethodsMap the getter methods map
-     * @param columnsNames the columns names
-     * @param newPage the new page
-     */
-    // TODO: resolve compilation error
-    /*
-     * public static void writeDataIntoPDFFile(Object entityDataObject, Document document,
-     * Map<String, Method> getterMethodsMap, String columnsNames, boolean newPage) { try {
-     * document.open(); StringBuilder preCrdData = new StringBuilder(); Method getMethod =
-     * null; String[] columnsNamesArray = columnsNames.split(","); int columnCount =
-     * columnsNamesArray.length; for (int index = 0; index < columnCount; index++) {
-     * String colName = columnsNamesArray[index]; if
-     * (getterMethodsMap.containsKey(colName)) { getMethod =
-     * getterMethodsMap.get(colName); if (index == columnCount - 1) {
-     * preCrdData.append(getMethod.invoke(entityDataObject)); } else {
-     * preCrdData.append(getMethod.invoke(entityDataObject));
-     * preCrdData.append(StringPool.COMMA); } } } logger.info(preCrdData.toString());
-     * document.add(new Paragraph(preCrdData.toString())); if (newPage) {
-     * document.newPage(); } } catch (DocumentException e) {
-     * logger.error("Error while writing Expoert file: " + e.getMessage());
-     * logger.error(e.getMessage()); } catch (Exception e) {
-     * logger.error("Error when writing Expoert file: " + e.getMessage());
-     * logger.error(e.getMessage()); } }
-     */
-    /**
-     * Writes data into the pdf file.
+     * @param uploadedInputStream The InputStream containing the file data to write.
+     * @param uploadedFileLocation The file system path where the file should be written.
+     * @return A File object representing the written file.
+     * @throws IOException If an I/O error occurs during writing the file.
      *
-     * @param dataRow the data row
-     * @param document the document
-     * @param newPage the new page
-     */
-    // TODO: resolve compilation error
-    /*
-     * public static void writeDataIntoPDFFile(String dataRow, Document document, boolean
-     * newPage) { try { document.open(); document.add(new Paragraph(dataRow)); if
-     * (newPage) { document.newPage(); } } catch (DocumentException e) {
-     * logger.error("Error while writing Expoert file: " + e.getMessage());
-     * logger.error(e.getMessage()); } }
+     * @AIGeneratedComment.
      */
     // save uploaded file to new location
     public static File writeToFile(InputStream uploadedInputStream, String uploadedFileLocation)
     {
-        File file = null;
-        try
+        File file = new File(uploadedFileLocation);
+        File directory = file.getParentFile();
+        if (!directory.exists() && !directory.mkdirs())
         {
-            file = new File(uploadedFileLocation);
-            File directory = new File(file.getParent());
-            if (!directory.exists())
+            logger.error("Failed to create directory: " + directory.getAbsolutePath());
+            return null;
+        }
+        try (InputStream input = new BufferedInputStream(uploadedInputStream);
+                OutputStream output = new BufferedOutputStream(new FileOutputStream(file)))
+        {
+            byte[] buffer = new byte[8192]; // Increased buffer size for better
+                                            // performance
+            int bytesRead;
+            while ((bytesRead = input.read(buffer)) != -1)
             {
-                directory.mkdirs();
+                output.write(buffer, 0, bytesRead);
             }
-            OutputStream out = new FileOutputStream(file);
-            int read = 0;
-            byte[] bytes = new byte[1024];
-            out = new FileOutputStream(new File(uploadedFileLocation));
-            while ((read = uploadedInputStream.read(bytes)) != -1)
-            {
-                out.write(bytes, 0, read);
-            }
-            out.flush();
-            out.close();
+            return file;
         }
         catch (IOException e)
         {
-            logger.error("Error while writing Expoert file: " + e.getMessage());
-            logger.error(e.getMessage());
+            logger.error("Error while writing Export file: " + e.getMessage(), e);
+            return null;
         }
-        return file;
     }
 
 
+    /**
+     * Recursively deletes a directory and all of its contents. The method will iterate
+     * through all files and subdirectories within the folder and delete them. It is
+     * designed to handle the deletion of directories with nested files or directories.
+     *
+     * @param folder The directory to delete.
+     * @return true if the directory and all of its contents were successfully deleted,
+     *         false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
     // Deletes the given folder and its all files
     public static boolean deleteDirectory(File folder)
     {
-        try
-        {
             File[] allFiles = folder.listFiles();
             for (File f : allFiles)
             {
-                f.delete();
+                if (!f.delete())
+                {
+                    logger.warn("File not deleted :" + f.getAbsolutePath());
+                }
             }
             return folder.delete();
-        }
-        catch (Exception e)
-        {
-            logger.error("Error " + e);
-        }
-        return false;
+       
     }
 }

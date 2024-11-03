@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.utils;
 
 import java.util.HashMap;
@@ -10,22 +7,32 @@ import java.util.ResourceBundle;
 
 
 /**
- * The class ResourceBundleReader manages the resources for a locale using the resource
- * bundle reader.
+ * Manages the retrieval of localized resources for an application.
+ *
+ * This class provides functionality to read strings from a ResourceBundle, allowing the
+ * application to support multiple locales by providing localized text strings. It is
+ * designed to handle the complexities of resource bundle caching and retrieval based on
+ * the user's locale.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class ResourceBundleReader
 {
 
-    /** The resource bundle reader. */
     private static final Map<Locale, ResourceBundleReader> RESOURCE_BUNDELS_MAP = new HashMap<Locale, ResourceBundleReader>();
-    /** The bundle. */
     private final ResourceBundle bundle;
 
 
     /**
-     * Instantiates a new resource bundle reader.
+     * Constructor for ResourceBundleReader. Initializes the reader with the specified
+     * locale, setting up the resource bundle.
      *
-     * @param locale the locale
+     * @param locale The Locale object representing the desired locale for resource bundle
+     *            retrieval.
+     *
+     * @AIGeneratedComment.
      */
     private ResourceBundleReader(Locale locale)
     {
@@ -34,10 +41,15 @@ public final class ResourceBundleReader
 
 
     /**
-     * Returns the single instance of resource bundle reader.
+     * Provides a singleton instance of ResourceBundleReader for the specified locale.
+     * This method ensures that there is only one ResourceBundleReader instance per
+     * locale.
      *
-     * @param locale the locale
-     * @return single instance of ResourceBundleReader
+     * @param locale The Locale object representing the desired locale for resource bundle
+     *            retrieval.
+     * @return The singleton instance of ResourceBundleReader for the specified locale.
+     *
+     * @AIGeneratedComment.
      */
     public static ResourceBundleReader getInstance(Locale locale)
     {
@@ -50,10 +62,14 @@ public final class ResourceBundleReader
 
 
     /**
-     * Returns the string.
+     * Fetches the localized string for the given key from the resource bundle. If the key
+     * is not found, the key itself is returned.
      *
-     * @param key the key
-     * @return the string
+     * @param key The key for the localized string to retrieve.
+     * @return The localized string corresponding to the key, or the key itself if not
+     *         found in the resource bundle.
+     *
+     * @AIGeneratedComment.
      */
     public String getString(String key)
     {
@@ -62,9 +78,12 @@ public final class ResourceBundleReader
 
 
     /**
-     * Returns the bundle.
+     * Retrieves the resource bundle associated with the current locale. This bundle is
+     * used to get localized text strings for the application's user interface.
      *
-     * @return the bundle
+     * @return The ResourceBundle object for the current locale.
+     *
+     * @AIGeneratedComment.
      */
     public ResourceBundle getBundle()
     {

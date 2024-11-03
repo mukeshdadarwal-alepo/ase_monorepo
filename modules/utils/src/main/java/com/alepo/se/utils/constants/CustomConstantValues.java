@@ -4,6 +4,13 @@ import com.liferay.portal.util.PropsUtil;
 
 
 /**
+ * The CustomConstantValues class serves as a repository for constant values used
+ * throughout the application. It provides a centralized location for defining immutable
+ * data such as configuration parameters, default values, or any other fixed literals that
+ * are required across various parts of the system.
+ *
+ * @AIGeneratedComment.
+ * 
  * @author jitendra.jaware
  */
 public class CustomConstantValues
