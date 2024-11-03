@@ -69,7 +69,9 @@ function loadShowTraceLogs(path){
 	aaSorting="[[1,'asc']]">
 	
 	<fnrender columnIndex="3">
-		var checkboxHtml =  '<input type="button" class="btn btn-outline-primary btn-sm" value="View File" id="showtrace" onClick=\'return loadShowTraceLogs("'+row['filename']+'")\'>';
+		var checkboxHtml =  '<button type="button" class="btn btn-outline-primary btn-sm" id="showtrace" onClick='return loadShowTraceLogs("'+row['filename']+'")'>
+			<i class="fa-solid fa-eye btn-icon"></i><liferay-ui:message key="VIEW_FILE"/>
+		</button>';
 	    return checkboxHtml;
 	</fnrender>
 	

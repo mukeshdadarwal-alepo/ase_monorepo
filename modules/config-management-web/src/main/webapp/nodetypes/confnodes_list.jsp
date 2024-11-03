@@ -62,7 +62,7 @@ function confNodesListPushfunction(formId, data){
 	queryId="ConfNodes.list"
 	languageKeyPrefix="NODETYPES_FOLDERPATH"
 	entityClass="<%=ConfNode.class.getName() %>"
-	hidddenColumnsIndex="0"
+	hiddenColumnsIndex="0"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addVisible="false"
 	deleteVisible="false" showUpdateLink="false" 
@@ -74,7 +74,9 @@ function confNodesListPushfunction(formId, data){
 	aaSorting="[[1,'asc']]">
 	
 	<fnrender columnIndex="2">
-		var checkboxHtml =  '<input type="button" value="View Log" id="confnodelist" onClick=\'loadLogs('+row['RECID']+');Liferay.Popup.close(this);\'>';	
+		var checkboxHtml =  '<button type="button" id="confnodelist" class="btn btn-outline-primary btn-sm" onClick='loadLogs('+row['RECID']+');Liferay.Popup.close(this);'>
+			<i class="fa-solid fa-eye btn-icon"></i><liferay-ui:message key="VIEW_LOG"/>
+		</button>';	
 	    return checkboxHtml;
 	</fnrender>
 	

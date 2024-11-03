@@ -128,7 +128,7 @@ function fnShowNodeDetails(key){
 	return sOut;
 }
 function executeCommand(operationId,nodeId,asynch){
-	$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Executing Operation ...</h3>' });
+	$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i> Executing Operation ...</h3>' });
 	$.ajax({
 	  type: "POST",
 	  url: "<%=actionURL2%>",
@@ -159,7 +159,9 @@ function pushfunction(formId, data){
 	<div class="cmdResponse" style="padding:5px;height:300px;overflow: auto;border:#ddd 1px solid;width:93%;"></div>	
 	
 	<br/>
-	<input id="close-button" type="button" value="Close"  onclick="javascript:  $( '#dialog-form' ).dialog( 'close' );" />
+	<button id="close-button" type="button" class="btn btn-outline-secondary" onclick="javascript: $( '#dialog-form' ).dialog( 'close' );">
+		<i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE"/>
+	</button>
 </div>
 <alepo-datatable:datatable tableIdentifier="oTableNodeList"
 	datatableColumns="
@@ -172,7 +174,7 @@ function pushfunction(formId, data){
 	queryId="ConfNodes.list"
 	languageKeyPrefix="NODETYPES_NODELIST"
 	entityClass="<%=ConfNode.class.getName() %>"
-	hidddenColumnsIndex="0"
+	hiddenColumnsIndex="0"
 	addVisible="false"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="false" showUpdateLink="false" 

@@ -47,7 +47,7 @@ function pushFunctionCMLogs(formId, data){
 	queryId="conf.configuration.list"
 	languageKeyPrefix="NODETYPES_CONFIG_CHANGE_LOGS"
 	entityClass="<%=ConfNode.class.getName() %>"
-	hidddenColumnsIndex="0"
+	hiddenColumnsIndex="0"
 	addVisible="false"
 	addMvcPath="/nodetypes/addlog.jsp"
 	updateMvcPath="/nodetypes/addlog.jsp"

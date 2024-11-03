@@ -84,7 +84,7 @@
 			</div>
 			<div class="row">
 				<% if(record.getRecId()==0) {%>
-				<select name="<portlet:namespace/>type" class="required">					
+				<select name="<portlet:namespace/>type" class="w-100 mr-3 required">
 					<option value="java" <% if(record.getOperationType().equals("java")){ %>selected<%} %>>Java Bean Shell</option>
 					<option value="shell" <% if(record.getOperationType().equals("shell")){ %>selected<%} %>>Shell Script</option>
 				</select>
@@ -97,7 +97,9 @@
 		<div class="col-sm-12 pb-2" >
 			<div class="row">
 				<label><liferay-ui:message key="NODETYPES_UPLOAD_FILE" /> <% if(record.getRecId()==0) {%><font color="red">*</font><%} %></label>
-				<input type="file" name="<portlet:namespace/>dataFile" value="Upload" class="<% if(record.getRecId()==0) {%>required<%} %>"  size="35" value="<%=record.getFilePath()%>"/>
+				<input type="file" name="<portlet:namespace/>dataFile" value="Upload" class="<% if(record.getRecId()==0) {%>required<%} %> dataInputFile" id="addoperations" style="display:none;"  size="35" value="<%=record.getFilePath()%>"/>
+				<button type ="button" class="btn btn-primary chooseButton required" onclick="$('#addoperations').click();" name="<portlet:namespace/>dataFile"><i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" /></button>
+                <span class="file-name pt-1" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
 			<% if(record.getRecId()!=0) {%><br /> <label><liferay-ui:message key="NODETYPES_UPLOAD" /></label><font color="green"><%=record.getFilePath() %></font> <%} %>	
 			</div>
 		</div>
@@ -110,9 +112,12 @@
 		</div>
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
-		<input type="submit" value="Save" id="save-button" onclick="return checkExtension();">
-		<input type="reset" value="Reset" id="reset-button">
-		<input type="button" value="Cancel" id="cancel-button" onClick="Liferay.Popup.close(this);">
+		<button id="save-button" type="submit" onclick="return checkExtension();"><i class="fa-solid fa-floppy-disk btn-icon"></i> <alepo-core:message key="SAVE" />
+		</button>
+		<button id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><alepo-core:message key="RESET" />
+		</button>
+		<button id="cancel-button" type="button" onclick="javascript:  Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL" />
+		</button>
 		<input type="hidden" name="<portlet:namespace/>recId" value="<%=record.getRecId()%>" />	
 	</div>
 </form>

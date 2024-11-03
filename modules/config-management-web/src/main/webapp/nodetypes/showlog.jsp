@@ -87,16 +87,28 @@
 
 <div style="float:left;padding:6px;">	
 	<input type="text" name="searchterm" /> 
-	<input type="button" id="searchBut" value="Search" class='btn btn-outline-primary btn-sm'/>
-	<input type="button" id="resetBut" value="Reset" class='btn btn-outline-primary btn-sm'/>
-	<input type="button" id="refreshBut" value="Refresh" class='btn btn-outline-primary btn-sm'  onclick="return loadContents('<%=showFile%>&IsTraceLog=1&filePath=<%=filePath%>')" />
+	<button type="button" id="searchBut" class='btn btn-outline-primary btn-sm'>
+		<i class="fa-solid fa-magnifying-glass btn-icon"></i><liferay-ui:message key="SEARCH"/>
+	</button>
+	<button type="button" id="resetBut" class='btn btn-outline-primary btn-sm'>
+		<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+	</button>
+	<button type="button" id="refreshBut" class='btn btn-outline-primary btn-sm' onclick="return loadContents('<%=showFile%>&IsTraceLog=1&filePath=<%=filePath%>')">
+		<i class="fa-solid  fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="REFRESH"/>
+	</button>
 
 </div>
 <div style="float:right;padding:6px;">		
 	
-	<input type="button"  id="add-button1" class="toppage btn btn-outline-primary btn-sm" value="First Page"/ >
-	<input type="button" id="previous-button"  class="prevpage btn btn-outline-primary btn-sm"  value="Previous" />
-	<input type="button" id="next-button" class="nextpage btn btn-outline-primary btn-sm" value="Next" />
+	<button type="button" id="add-button1" class="toppage btn btn-outline-primary btn-sm">
+		<i class="fa-solid fa-angle-double-up btn-outline-icon"></i><liferay-ui:message key="FIRST"/>
+	</button>
+	<button type="button" id="previous-button" class="prevpage btn btn-outline-primary btn-sm">
+		<i class="fa-solid fa-angle-left btn-outline-icon"></i><liferay-ui:message key="PREVIOUS"/>
+	</button>
+	<button type="button" id="next-button" class="nextpage btn btn-outline-primary btn-sm">
+		<i class="fa-solid fa-angle-right btn-outline-icon"></i><liferay-ui:message key="NEXT"/>
+	</button>
 	
 </div>
 <div style="clear:both"></div>
