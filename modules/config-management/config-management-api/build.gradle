@@ -2,11 +2,13 @@ plugins {
     id 'pmd'
 	id 'checkstyle'
     id "org.sonarqube" version "3.4.0.2513"
+    id 'jacoco'
 }
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
-        property "sonar.inclusions", ["src/main/java/com/alepo/se/**/service/impl/*LocalServiceImpl.java","src/main/java/com/alepo/se/**/model/impl/*Impl.java"]
+        property "sonar.exclusions", ["src/main/java/com/alepo/se/config/*/exception/**", "src/main/java/com/alepo/se/config/*/model/**", "src/main/java/com/alepo/se/config/*/service/**"]
+        property "sonar.coverage.jacoco.xmlReportPaths", "${buildDir}/reports/jacoco/test/jacocoTestReport.xml"
     }
 }
 pmd {
@@ -42,4 +44,12 @@ dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly group: 'org.json', name: 'json', version: '20210307'
 	compileInclude group: 'org.tmatesoft.svnkit', name: 'svnkit', version: '1.9.1'
+}
+
+jacocoTestReport {
+    reports {
+        xml.enabled true
+        html.enabled true
+        csv.enabled false
+    }
 }

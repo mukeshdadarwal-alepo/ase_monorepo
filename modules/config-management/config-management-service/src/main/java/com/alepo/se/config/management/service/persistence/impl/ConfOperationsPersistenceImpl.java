@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.config.management.service.persistence.impl;
 
 import com.alepo.se.config.management.exception.NoSuchConfOperationsException;
@@ -58,6 +55,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the conf operations service.
  *
@@ -69,678 +67,681 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {ConfOperationsPersistence.class, BasePersistence.class})
-public class ConfOperationsPersistenceImpl
-	extends BasePersistenceImpl<ConfOperations>
-	implements ConfOperationsPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>ConfOperationsUtil</code> to access the conf operations persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		ConfOperationsImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public ConfOperationsPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("recId", "recid");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(ConfOperations.class);
-
-		setModelImplClass(ConfOperationsImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(ConfOperationsTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the conf operations in the entity cache if it is enabled.
-	 *
-	 * @param confOperations the conf operations
-	 */
-	@Override
-	public void cacheResult(ConfOperations confOperations) {
-		dummyEntityCache.putResult(
-			ConfOperationsImpl.class, confOperations.getPrimaryKey(),
-			confOperations);
-	}
-
-	/**
-	 * Caches the conf operationses in the entity cache if it is enabled.
-	 *
-	 * @param confOperationses the conf operationses
-	 */
-	@Override
-	public void cacheResult(List<ConfOperations> confOperationses) {
-		for (ConfOperations confOperations : confOperationses) {
-			if (dummyEntityCache.getResult(
-					ConfOperationsImpl.class, confOperations.getPrimaryKey()) ==
-						null) {
-
-				cacheResult(confOperations);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all conf operationses.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(ConfOperationsImpl.class);
-
-		dummyFinderCache.clearCache(ConfOperationsImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the conf operations.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(ConfOperations confOperations) {
-		dummyEntityCache.removeResult(ConfOperationsImpl.class, confOperations);
-	}
-
-	@Override
-	public void clearCache(List<ConfOperations> confOperationses) {
-		for (ConfOperations confOperations : confOperationses) {
-			dummyEntityCache.removeResult(
-				ConfOperationsImpl.class, confOperations);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(ConfOperationsImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(ConfOperationsImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new conf operations with the primary key. Does not add the conf operations to the database.
-	 *
-	 * @param recId the primary key for the new conf operations
-	 * @return the new conf operations
-	 */
-	@Override
-	public ConfOperations create(long recId) {
-		ConfOperations confOperations = new ConfOperationsImpl();
-
-		confOperations.setNew(true);
-		confOperations.setPrimaryKey(recId);
-
-		return confOperations;
-	}
-
-	/**
-	 * Removes the conf operations with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param recId the primary key of the conf operations
-	 * @return the conf operations that was removed
-	 * @throws NoSuchConfOperationsException if a conf operations with the primary key could not be found
-	 */
-	@Override
-	public ConfOperations remove(long recId)
-		throws NoSuchConfOperationsException {
-
-		return remove((Serializable)recId);
-	}
-
-	/**
-	 * Removes the conf operations with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the conf operations
-	 * @return the conf operations that was removed
-	 * @throws NoSuchConfOperationsException if a conf operations with the primary key could not be found
-	 */
-	@Override
-	public ConfOperations remove(Serializable primaryKey)
-		throws NoSuchConfOperationsException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			ConfOperations confOperations = (ConfOperations)session.get(
-				ConfOperationsImpl.class, primaryKey);
-
-			if (confOperations == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchConfOperationsException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(confOperations);
-		}
-		catch (NoSuchConfOperationsException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected ConfOperations removeImpl(ConfOperations confOperations) {
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(confOperations)) {
-				confOperations = (ConfOperations)session.get(
-					ConfOperationsImpl.class,
-					confOperations.getPrimaryKeyObj());
-			}
-
-			if (confOperations != null) {
-				session.delete(confOperations);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (confOperations != null) {
-			clearCache(confOperations);
-		}
-
-		return confOperations;
-	}
-
-	@Override
-	public ConfOperations updateImpl(ConfOperations confOperations) {
-		boolean isNew = confOperations.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(confOperations);
-			}
-			else {
-				confOperations = (ConfOperations)session.merge(confOperations);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			ConfOperationsImpl.class, confOperations, false, true);
-
-		if (isNew) {
-			confOperations.setNew(false);
-		}
-
-		confOperations.resetOriginalValues();
-
-		return confOperations;
-	}
-
-	/**
-	 * Returns the conf operations with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the conf operations
-	 * @return the conf operations
-	 * @throws NoSuchConfOperationsException if a conf operations with the primary key could not be found
-	 */
-	@Override
-	public ConfOperations findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchConfOperationsException {
-
-		ConfOperations confOperations = fetchByPrimaryKey(primaryKey);
-
-		if (confOperations == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchConfOperationsException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return confOperations;
-	}
-
-	/**
-	 * Returns the conf operations with the primary key or throws a <code>NoSuchConfOperationsException</code> if it could not be found.
-	 *
-	 * @param recId the primary key of the conf operations
-	 * @return the conf operations
-	 * @throws NoSuchConfOperationsException if a conf operations with the primary key could not be found
-	 */
-	@Override
-	public ConfOperations findByPrimaryKey(long recId)
-		throws NoSuchConfOperationsException {
-
-		return findByPrimaryKey((Serializable)recId);
-	}
-
-	/**
-	 * Returns the conf operations with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param recId the primary key of the conf operations
-	 * @return the conf operations, or <code>null</code> if a conf operations with the primary key could not be found
-	 */
-	@Override
-	public ConfOperations fetchByPrimaryKey(long recId) {
-		return fetchByPrimaryKey((Serializable)recId);
-	}
-
-	/**
-	 * Returns all the conf operationses.
-	 *
-	 * @return the conf operationses
-	 */
-	@Override
-	public List<ConfOperations> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the conf operationses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ConfOperationsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of conf operationses
-	 * @param end the upper bound of the range of conf operationses (not inclusive)
-	 * @return the range of conf operationses
-	 */
-	@Override
-	public List<ConfOperations> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the conf operationses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ConfOperationsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of conf operationses
-	 * @param end the upper bound of the range of conf operationses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of conf operationses
-	 */
-	@Override
-	public List<ConfOperations> findAll(
-		int start, int end,
-		OrderByComparator<ConfOperations> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the conf operationses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ConfOperationsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of conf operationses
-	 * @param end the upper bound of the range of conf operationses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of conf operationses
-	 */
-	@Override
-	public List<ConfOperations> findAll(
-		int start, int end, OrderByComparator<ConfOperations> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<ConfOperations> list = null;
-
-		if (useFinderCache) {
-			list = (List<ConfOperations>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_CONFOPERATIONS);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_CONFOPERATIONS;
-
-				sql = sql.concat(ConfOperationsModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<ConfOperations>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the conf operationses from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (ConfOperations confOperations : findAll()) {
-			remove(confOperations);
-		}
-	}
-
-	/**
-	 * Returns the number of conf operationses.
-	 *
-	 * @return the number of conf operationses
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_CONFOPERATIONS);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "recid";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_CONFOPERATIONS;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return ConfOperationsModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the conf operations persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class, new ConfOperationsModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(ConfOperationsImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = asePersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = asePersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = asePersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_CONFOPERATIONS =
-		"SELECT confOperations FROM ConfOperations confOperations";
-
-	private static final String _SQL_COUNT_CONFOPERATIONS =
-		"SELECT COUNT(confOperations) FROM ConfOperations confOperations";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "confOperations.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No ConfOperations exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		ConfOperationsPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {"recId"});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class ConfOperationsModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			ConfOperationsModelImpl confOperationsModelImpl =
-				(ConfOperationsModelImpl)baseModel;
-
-			long columnBitmask = confOperationsModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					confOperationsModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						confOperationsModelImpl.getColumnBitmask(columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					confOperationsModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return ConfOperationsImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return ConfOperationsTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			ConfOperationsModelImpl confOperationsModelImpl,
-			String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						confOperationsModelImpl.getColumnOriginalValue(
-							columnName);
-				}
-				else {
-					arguments[i] = confOperationsModelImpl.getColumnValue(
-						columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+public class ConfOperationsPersistenceImpl extends BasePersistenceImpl<ConfOperations> implements ConfOperationsPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>ConfOperationsUtil</code> to access the conf operations persistence. Modify
+     * <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = ConfOperationsImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public ConfOperationsPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("recId", "recid");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(ConfOperations.class);
+        setModelImplClass(ConfOperationsImpl.class);
+        setModelPKClass(long.class);
+        setTable(ConfOperationsTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the conf operations in the entity cache if it is enabled.
+     *
+     * @param confOperations the conf operations
+     */
+    @Override
+    public void cacheResult(ConfOperations confOperations)
+    {
+        dummyEntityCache.putResult(ConfOperationsImpl.class, confOperations.getPrimaryKey(), confOperations);
+    }
+
+
+    /**
+     * Caches the conf operationses in the entity cache if it is enabled.
+     *
+     * @param confOperationses the conf operationses
+     */
+    @Override
+    public void cacheResult(List<ConfOperations> confOperationses)
+    {
+        for (ConfOperations confOperations : confOperationses)
+        {
+            if (dummyEntityCache.getResult(ConfOperationsImpl.class, confOperations.getPrimaryKey()) == null)
+            {
+                cacheResult(confOperations);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all conf operationses.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(ConfOperationsImpl.class);
+        dummyFinderCache.clearCache(ConfOperationsImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the conf operations.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(ConfOperations confOperations)
+    {
+        dummyEntityCache.removeResult(ConfOperationsImpl.class, confOperations);
+    }
+
+
+    @Override
+    public void clearCache(List<ConfOperations> confOperationses)
+    {
+        for (ConfOperations confOperations : confOperationses)
+        {
+            dummyEntityCache.removeResult(ConfOperationsImpl.class, confOperations);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(ConfOperationsImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(ConfOperationsImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new conf operations with the primary key. Does not add the conf
+     * operations to the database.
+     *
+     * @param recId the primary key for the new conf operations
+     * @return the new conf operations
+     */
+    @Override
+    public ConfOperations create(long recId)
+    {
+        ConfOperations confOperations = new ConfOperationsImpl();
+        confOperations.setNew(true);
+        confOperations.setPrimaryKey(recId);
+        return confOperations;
+    }
+
+
+    /**
+     * Removes the conf operations with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * @param recId the primary key of the conf operations
+     * @return the conf operations that was removed
+     * @throws NoSuchConfOperationsException if a conf operations with the primary key
+     *             could not be found
+     */
+    @Override
+    public ConfOperations remove(long recId) throws NoSuchConfOperationsException
+    {
+        return remove((Serializable) recId);
+    }
+
+
+    /**
+     * Removes the conf operations with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the conf operations
+     * @return the conf operations that was removed
+     * @throws NoSuchConfOperationsException if a conf operations with the primary key
+     *             could not be found
+     */
+    @Override
+    public ConfOperations remove(Serializable primaryKey) throws NoSuchConfOperationsException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            ConfOperations confOperations = (ConfOperations) session.get(ConfOperationsImpl.class, primaryKey);
+            if (confOperations == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchConfOperationsException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(confOperations);
+        }
+        catch (NoSuchConfOperationsException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected ConfOperations removeImpl(ConfOperations confOperations)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(confOperations))
+            {
+                confOperations = (ConfOperations) session.get(ConfOperationsImpl.class, confOperations.getPrimaryKeyObj());
+            }
+            if (confOperations != null)
+            {
+                session.delete(confOperations);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (confOperations != null)
+        {
+            clearCache(confOperations);
+        }
+        return confOperations;
+    }
+
+
+    @Override
+    public ConfOperations updateImpl(ConfOperations confOperations)
+    {
+        boolean isNew = confOperations.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(confOperations);
+            }
+            else
+            {
+                confOperations = (ConfOperations) session.merge(confOperations);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(ConfOperationsImpl.class, confOperations, false, true);
+        if (isNew)
+        {
+            confOperations.setNew(false);
+        }
+        confOperations.resetOriginalValues();
+        return confOperations;
+    }
+
+
+    /**
+     * Returns the conf operations with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the conf operations
+     * @return the conf operations
+     * @throws NoSuchConfOperationsException if a conf operations with the primary key
+     *             could not be found
+     */
+    @Override
+    public ConfOperations findByPrimaryKey(Serializable primaryKey) throws NoSuchConfOperationsException
+    {
+        ConfOperations confOperations = fetchByPrimaryKey(primaryKey);
+        if (confOperations == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchConfOperationsException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return confOperations;
+    }
+
+
+    /**
+     * Returns the conf operations with the primary key or throws a
+     * <code>NoSuchConfOperationsException</code> if it could not be found.
+     *
+     * @param recId the primary key of the conf operations
+     * @return the conf operations
+     * @throws NoSuchConfOperationsException if a conf operations with the primary key
+     *             could not be found
+     */
+    @Override
+    public ConfOperations findByPrimaryKey(long recId) throws NoSuchConfOperationsException
+    {
+        return findByPrimaryKey((Serializable) recId);
+    }
+
+
+    /**
+     * Returns the conf operations with the primary key or returns <code>null</code> if it
+     * could not be found.
+     *
+     * @param recId the primary key of the conf operations
+     * @return the conf operations, or <code>null</code> if a conf operations with the
+     *         primary key could not be found
+     */
+    @Override
+    public ConfOperations fetchByPrimaryKey(long recId)
+    {
+        return fetchByPrimaryKey((Serializable) recId);
+    }
+
+
+    /**
+     * Returns all the conf operationses.
+     *
+     * @return the conf operationses
+     */
+    @Override
+    public List<ConfOperations> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the conf operationses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ConfOperationsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of conf operationses
+     * @param end the upper bound of the range of conf operationses (not inclusive)
+     * @return the range of conf operationses
+     */
+    @Override
+    public List<ConfOperations> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the conf operationses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ConfOperationsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of conf operationses
+     * @param end the upper bound of the range of conf operationses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of conf operationses
+     */
+    @Override
+    public List<ConfOperations> findAll(int start, int end, OrderByComparator<ConfOperations> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the conf operationses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ConfOperationsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of conf operationses
+     * @param end the upper bound of the range of conf operationses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of conf operationses
+     */
+    @Override
+    public List<ConfOperations> findAll(int start, int end, OrderByComparator<ConfOperations> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<ConfOperations> list = null;
+        if (useFinderCache)
+        {
+            list = (List<ConfOperations>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_CONFOPERATIONS);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_CONFOPERATIONS;
+                sql = sql.concat(ConfOperationsModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<ConfOperations>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the conf operationses from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (ConfOperations confOperations : findAll())
+        {
+            remove(confOperations);
+        }
+    }
+
+
+    /**
+     * Returns the number of conf operationses.
+     *
+     * @return the number of conf operationses
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_CONFOPERATIONS);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "recid";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_CONFOPERATIONS;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return ConfOperationsModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the conf operations persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new ConfOperationsModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(ConfOperationsImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = asePersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = asePersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = asePersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_CONFOPERATIONS = "SELECT confOperations FROM ConfOperations confOperations";
+    private static final String _SQL_COUNT_CONFOPERATIONS = "SELECT COUNT(confOperations) FROM ConfOperations confOperations";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "confOperations.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No ConfOperations exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(ConfOperationsPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"recId"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class ConfOperationsModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            ConfOperationsModelImpl confOperationsModelImpl = (ConfOperationsModelImpl) baseModel;
+            long columnBitmask = confOperationsModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(confOperationsModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= confOperationsModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(confOperationsModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return ConfOperationsImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return ConfOperationsTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(ConfOperationsModelImpl confOperationsModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = confOperationsModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = confOperationsModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }
