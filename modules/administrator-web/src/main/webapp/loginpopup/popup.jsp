@@ -7,6 +7,7 @@
 		<label class="component-title entry-title"><liferay-ui:message key="POPUP_HEADER"/></label>
  		<label>	<liferay-ui:message key="POPUP_MESSAGE"/></label>
 	<div class="alepo-card-footer mx-2 d-flex flex-row-reverse row pt-1 pb-1">
-		<input type="button" class="cancel-button" value="<liferay-ui:message key="OK" />" onclick="Liferay.Util.getWindow('loginDialog').destroy();"/>
+		<button type="button" class="cancel-button" onclick="Liferay.Util.getWindow('loginDialog').destroy();"><i class="fa-solid fa-check btn-icon"></i><liferay-ui:message key="OK" />
+		</button>
 	</div>
 </div>

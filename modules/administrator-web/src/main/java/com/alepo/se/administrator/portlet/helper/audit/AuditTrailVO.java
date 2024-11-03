@@ -1,40 +1,43 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.administrator.portlet.helper.audit;
 
 import java.io.Serializable;
 
 
 /**
- * The class AuditTrailVO lists the audit trail changes, capturing the entire audit trail
- * information on each update.
+ * Represents a Value Object for an audit trail entry in the system.
+ *
+ * This class encapsulates the data related to an audit event, such as the time the event
+ * occurred and a unique identifier for the audit log entry. It is designed to be
+ * serializable so that it can be easily transmitted or stored. The class provides getters
+ * and setters for accessing and modifying the audit trail data.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class AuditTrailVO implements Serializable
 {
 
-    /** The Constant serialVersionUID. */
     private static final long serialVersionUID = 1L;
-    /** The audit log index. */
     private String auditLogIndex;
-    /** The audit time. */
     private String auditTime;
-    /** The user id. */
     private String userId;
-    /** The action. */
     private String action;
-    /** The table name. */
     private String tableName;
-    /** The record id. */
     private String recordId;
-    /** The ip address. */
     private String ipAddress;
 
 
     /**
-     * Returns the audit log index.
+     * Retrieves the audit log index for the audit trail entry.
      *
-     * @return the audit log index
+     * This method returns the unique identifier assigned to the audit trail entry, which
+     * is used for indexing and retrieval purposes. The returned value should match the
+     * value set by setAuditLogIndex.
+     *
+     * @return The unique identifier for the audit trail entry, or null if not set.
+     *
+     * @AIGeneratedComment.
      */
     public String getAuditLogIndex()
     {
@@ -43,9 +46,15 @@ public class AuditTrailVO implements Serializable
 
 
     /**
-     * Sets the audit log index.
+     * Sets the audit log index for the audit trail entry.
      *
-     * @param auditLogIndex the new audit log index
+     * This method assigns a unique identifier to the audit trail entry, which can be used
+     * for indexing and retrieval purposes. The auditLogIndex should be a unique value
+     * that can be used to reference the specific audit event.
+     *
+     * @param auditLogIndex The unique identifier for the audit trail entry.
+     *
+     * @AIGeneratedComment.
      */
     public void setAuditLogIndex(String auditLogIndex)
     {
@@ -54,9 +63,14 @@ public class AuditTrailVO implements Serializable
 
 
     /**
-     * Returns the audit time.
+     * Retrieves the audit time for the audit trail entry.
      *
-     * @return the audit time
+     * This method returns the time that the audit event occurred. The time is typically
+     * represented in ISO 8601 format.
+     *
+     * @return The timestamp of the audit event, or null if not set.
+     *
+     * @AIGeneratedComment.
      */
     public String getAuditTime()
     {
@@ -65,9 +79,15 @@ public class AuditTrailVO implements Serializable
 
 
     /**
-     * Sets the audit time.
+     * Sets the audit time for the audit trail entry.
      *
-     * @param auditTime the new audit time
+     * This method updates the time when the audit event occurred. The auditTime parameter
+     * should be in a format that can be understood by the system, typically ISO 8601
+     * format.
+     *
+     * @param auditTime The timestamp of the audit event in ISO 8601 format.
+     *
+     * @AIGeneratedComment.
      */
     public void setAuditTime(String auditTime)
     {
@@ -76,9 +96,15 @@ public class AuditTrailVO implements Serializable
 
 
     /**
-     * Returns the user id.
+     * Retrieves the user identifier of the individual who performed an action.
      *
-     * @return the user id
+     * This method returns the unique user ID associated with the action recorded in the
+     * system. It is used for identification and tracking of user activities in audit
+     * logs.
+     *
+     * @return The unique identifier of the user.
+     *
+     * @AIGeneratedComment.
      */
     public String getUserId()
     {
@@ -87,9 +113,15 @@ public class AuditTrailVO implements Serializable
 
 
     /**
-     * Sets the user id.
+     * Sets the user identifier for the individual who performed an action.
      *
-     * @param userId the new user id
+     * This method assigns the unique user ID to the record, indicating which user carried
+     * out a particular action. It is an important aspect of user tracking and audit
+     * trails within a system.
+     *
+     * @param userId The unique identifier of the user.
+     *
+     * @AIGeneratedComment.
      */
     public void setUserId(String userId)
     {
@@ -98,9 +130,15 @@ public class AuditTrailVO implements Serializable
 
 
     /**
-     * Returns the action.
+     * Retrieves the action performed by the user.
      *
-     * @return the action
+     * This method returns the description of the user's action on a record. It is
+     * essential for audit logs to track the activities and operations performed by users
+     * within a system.
+     *
+     * @return A string representing the user's action.
+     *
+     * @AIGeneratedComment.
      */
     public String getAction()
     {
@@ -109,9 +147,15 @@ public class AuditTrailVO implements Serializable
 
 
     /**
-     * Sets the action.
+     * Records the action performed by the user.
      *
-     * @param action the new action
+     * This method is used to set the description of the action that was taken by the user
+     * on a record. It is a critical component of audit trails, helping to ensure
+     * accountability and traceability of actions within a system.
+     *
+     * @param action A string representing the action taken by the user.
+     *
+     * @AIGeneratedComment.
      */
     public void setAction(String action)
     {
@@ -120,9 +164,15 @@ public class AuditTrailVO implements Serializable
 
 
     /**
-     * Returns the table name.
+     * Retrieves the name of the database table associated with the record.
      *
-     * @return the table name
+     * This method returns the name of the table related to the record. It is used to
+     * identify which database table was involved in a transaction or action for auditing
+     * purposes.
+     *
+     * @return The name of the database table.
+     *
+     * @AIGeneratedComment.
      */
     public String getTableName()
     {
@@ -131,9 +181,15 @@ public class AuditTrailVO implements Serializable
 
 
     /**
-     * Sets the table name.
+     * Sets the name of the database table associated with the record.
      *
-     * @param tableName the new table name
+     * This method updates the record with the name of the table in which the action took
+     * place. This is particularly useful for audit logs where it is necessary to know
+     * which table was affected by an operation.
+     *
+     * @param tableName The name of the database table.
+     *
+     * @AIGeneratedComment.
      */
     public void setTableName(String tableName)
     {
@@ -142,9 +198,14 @@ public class AuditTrailVO implements Serializable
 
 
     /**
-     * Returns the record id.
+     * Obtains the unique identifier of the record.
      *
-     * @return the record id
+     * This method returns the unique ID associated with a record. It is typically used to
+     * retrieve or reference specific records in a database or system.
+     *
+     * @return The unique identifier for the record.
+     *
+     * @AIGeneratedComment.
      */
     public String getRecordId()
     {
@@ -153,9 +214,14 @@ public class AuditTrailVO implements Serializable
 
 
     /**
-     * Sets the record id.
+     * Assigns a unique identifier to the record.
      *
-     * @param recordId the new record id
+     * This method sets the unique ID for the record that is being created or modified.
+     * The record ID is crucial for tracking individual records in a database or system.
+     *
+     * @param recordId The unique identifier for the record.
+     *
+     * @AIGeneratedComment.
      */
     public void setRecordId(String recordId)
     {
@@ -164,9 +230,15 @@ public class AuditTrailVO implements Serializable
 
 
     /**
-     * Returns the ip address.
+     * Retrieves the IP address associated with the user who performed an action.
      *
-     * @return the ip address
+     * This method returns the IP address that was recorded when the user performed a
+     * certain action. It is often used in the context of audit logs and security
+     * monitoring.
+     *
+     * @return The IP address of the user.
+     *
+     * @AIGeneratedComment.
      */
     public String getIpAddress()
     {
@@ -175,9 +247,15 @@ public class AuditTrailVO implements Serializable
 
 
     /**
-     * Sets the ip address.
+     * Sets the IP address of the user who performed an action.
      *
-     * @param ipAddress the new ip address
+     * This method updates the record with the IP address from which the user accessed the
+     * system when performing an action. Typically used for audit trails and security
+     * logging.
+     *
+     * @param ipAddress The IP address of the user.
+     *
+     * @AIGeneratedComment.
      */
     public void setIpAddress(String ipAddress)
     {

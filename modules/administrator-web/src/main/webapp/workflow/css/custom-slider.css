@@ -1,22 +1,22 @@
-.jiten a, a:visited {
+.pipeline a, a:visited {
 	color: #0030cc;
 	text-decoration: none;
 }
 
-.jiten a:hover {
+.pipeline a:hover {
 	color: #ffffff;
 	border-bottom-style: solid;
 }
 
-.jiten p {
+.pipeline p {
 	margin-bottom: 20px;
 }
 
-.jiten .configuration-area{
+.pipeline .configuration-area{
 	width: 100%;	
 }
 
-.jiten #pipeline-content {
+.pipeline #pipeline-content {
 	width: 90%;
 	padding: 10px;
 	margin: 0 auto;

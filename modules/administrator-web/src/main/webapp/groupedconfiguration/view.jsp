@@ -42,7 +42,7 @@ jQuery(document).ready(function() {
         List<Object> configs = SystemConfigurationsLocalServiceUtil.dynamicQuery(query);
         if(addSeperator){
 	%>
-	<br/><hr><a class="seperator" style="top: -14px;margin-left: -110px;" href="javascript: return false;"  ><label><liferay-ui:message key="<%=configGroup%>" /></label></a><br/>
+	<br/><hr><a class="seperator" style="margin-left: -20px;" href="javascript: return false;"  ><label><liferay-ui:message key="<%=configGroup%>" /></label></a><br/>
 	<%
         }
         addSeperator = true;
@@ -99,7 +99,8 @@ jQuery(document).ready(function() {
 		%>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
-			<input type="submit" class="update-button" value="<liferay-ui:message key="UPDATE" />">
+			<button type="submit" class="update-button"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE" />
+		</button>
 	</div>
 </form>
 </div>

@@ -38,11 +38,11 @@ function onSuccessExecute(data){
 		<input type="hidden" name="<portlet:namespace/>eventDate" value="<%=df.format(new Date()) %>" /><br/>
 		<% String userIndex= request.getParameter("userIndex");
 		if(userIndex==null)
-		userIndex=String.valueOf(session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX));
+		userIndex=String.valueOf(sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX));
 		System.out.println("User Index in account history ="+userIndex);
 		%>
 		<input type="hidden" name="<portlet:namespace/>userIndex" value="<%=userIndex %>" /><br/>
-		<input type="hidden" name="<portlet:namespace/>operatorID" value="<%=session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER) %>" /><br/>
+		<input type="hidden" name="<portlet:namespace/>operatorID" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER) %>" /><br/>
 		
 		<tr align="left">
 			<td valign="top">
@@ -59,8 +59,10 @@ function onSuccessExecute(data){
 		</table>
 		<br/><hr/><br/>
 		<div class="actions">
-				<input id="save-button" type="submit"  value="Save"></input>
-				<input id="cancel-button" type="button" value="Close" 	onClick="Liferay.Popup.close(this);"></input>
+				<button type="submit" id="save-button"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
+				</button>
+				<button type="button" class="cancel-button" onclick="closePopup()"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+				</button>
 		</div>
 </form>
 </fieldset>

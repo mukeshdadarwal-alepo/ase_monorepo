@@ -12,6 +12,7 @@
 		<portlet id="audittrail" />
 		<portlet id="administration" />
 		<portlet id="standardportlet" />
+		<portlet id="systeminformation"/>
 	</category>
 	<category name="Workflow">
 		<portlet id="pipelineportlet" />
