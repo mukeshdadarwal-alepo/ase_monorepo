@@ -136,7 +136,7 @@
 	    $('.manualCheck').remove();
 	    $('[name=targetparametername]').each(function() {
 	        if ($(this).val() == "") {
-	            $(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>Field is required.</label>');
+	            $(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>This field is required.</label>');
 	            returnVal = false;
 	        }
 	    });
