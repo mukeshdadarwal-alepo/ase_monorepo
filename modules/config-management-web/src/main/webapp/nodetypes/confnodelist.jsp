@@ -106,7 +106,7 @@ jQuery(document).ready(function() {
 			 jQuery.validator.addClassRules("configFile", {
 			configFile: true,
 			required:true
-		}, "Field is required");
+		}, "This field is required.");
 		
 	}
 	
