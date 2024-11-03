@@ -42,8 +42,6 @@ public class RestUtil
         }
         return isRequiredKeyExist;
     }
-
-
     /**
      * Clears and invalidates the HTTP session associated with the given request. This
      * method performs thorough cleanup of session-related data and contexts.
