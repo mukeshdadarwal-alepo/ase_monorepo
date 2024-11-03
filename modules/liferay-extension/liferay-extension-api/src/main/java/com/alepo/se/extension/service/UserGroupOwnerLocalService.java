@@ -1,21 +1,16 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.extension.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.extension.exception.*;
 import com.alepo.se.extension.model.UserGroupOwner;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -41,233 +36,284 @@ import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
 
+
 /**
- * Provides the local service interface for UserGroupOwner. Methods of this
- * service will not have security checks based on the propagated JAAS
- * credentials because this service can only be accessed from within the same
- * VM.
+ * Provides the local service interface for UserGroupOwner. Methods of this service will
+ * not have security checks based on the propagated JAAS credentials because this service
+ * can only be accessed from within the same VM.
  *
  * @author Brian Wing Shun Chan
  * @see UserGroupOwnerLocalServiceUtil
  * @generated
  */
 @ProviderType
-@Transactional(
-	isolation = Isolation.PORTAL,
-	rollbackFor = {
-		PortalException.class, SystemException.class,
-		AlepoRollBackException.class
-	}
-)
-public interface UserGroupOwnerLocalService
-	extends BaseLocalService, PersistedModelLocalService {
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+public interface UserGroupOwnerLocalService extends BaseLocalService, PersistedModelLocalService
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this interface directly. Add custom service methods to <code>com.alepo.se.extension.service.impl.UserGroupOwnerLocalServiceImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface. Consume the user group owner local service via injection or a <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link UserGroupOwnerLocalServiceUtil} if injection and service tracking are not available.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this interface directly. Add custom service methods to
+     * <code>com.alepo.se.extension.service.impl.UserGroupOwnerLocalServiceImpl</code> and
+     * rerun ServiceBuilder to automatically copy the method declarations to this
+     * interface. Consume the user group owner local service via injection or a
+     * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link
+     * UserGroupOwnerLocalServiceUtil} if injection and service tracking are not
+     * available.
+     */
+    /**
+     * Adds the user group owner to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect UserGroupOwnerLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param userGroupOwner the user group owner
+     * @return the user group owner that was added
+     */
+    @Indexable(type = IndexableType.REINDEX)
+    public UserGroupOwner addUserGroupOwner(UserGroupOwner userGroupOwner);
 
-	/**
-	 * Adds the user group owner to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect UserGroupOwnerLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param userGroupOwner the user group owner
-	 * @return the user group owner that was added
-	 */
-	@Indexable(type = IndexableType.REINDEX)
-	public UserGroupOwner addUserGroupOwner(UserGroupOwner userGroupOwner);
 
-	/**
-	 * @throws PortalException
-	 */
-	public PersistedModel createPersistedModel(Serializable primaryKeyObj)
-		throws PortalException;
+    /**
+     * @throws PortalException
+     */
+    public PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException;
 
-	/**
-	 * Creates a new user group owner with the primary key. Does not add the user group owner to the database.
-	 *
-	 * @param userGroupIdIndex the primary key for the new user group owner
-	 * @return the new user group owner
-	 */
-	@Transactional(enabled = false)
-	public UserGroupOwner createUserGroupOwner(long userGroupIdIndex);
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public PersistedModel deletePersistedModel(PersistedModel persistedModel)
-		throws PortalException;
+    /**
+     * Creates a new user group owner with the primary key. Does not add the user group
+     * owner to the database.
+     *
+     * @param userGroupIdIndex the primary key for the new user group owner
+     * @return the new user group owner
+     */
+    @Transactional(enabled = false)
+    public UserGroupOwner createUserGroupOwner(long userGroupIdIndex);
 
-	/**
-	 * Deletes the user group owner with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect UserGroupOwnerLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param userGroupIdIndex the primary key of the user group owner
-	 * @return the user group owner that was removed
-	 * @throws PortalException if a user group owner with the primary key could not be found
-	 */
-	@Indexable(type = IndexableType.DELETE)
-	public UserGroupOwner deleteUserGroupOwner(long userGroupIdIndex)
-		throws PortalException;
 
-	/**
-	 * Deletes the user group owner from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect UserGroupOwnerLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param userGroupOwner the user group owner
-	 * @return the user group owner that was removed
-	 */
-	@Indexable(type = IndexableType.DELETE)
-	public UserGroupOwner deleteUserGroupOwner(UserGroupOwner userGroupOwner);
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException;
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> T dslQuery(DSLQuery dslQuery);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public DynamicQuery dynamicQuery();
+    /**
+     * Deletes the user group owner with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect UserGroupOwnerLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param userGroupIdIndex the primary key of the user group owner
+     * @return the user group owner that was removed
+     * @throws PortalException if a user group owner with the primary key could not be
+     *             found
+     */
+    @Indexable(type = IndexableType.DELETE)
+    public UserGroupOwner deleteUserGroupOwner(long userGroupIdIndex) throws PortalException;
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery);
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.extension.model.impl.UserGroupOwnerModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end);
+    /**
+     * Deletes the user group owner from the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect UserGroupOwnerLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param userGroupOwner the user group owner
+     * @return the user group owner that was removed
+     */
+    @Indexable(type = IndexableType.DELETE)
+    public UserGroupOwner deleteUserGroupOwner(UserGroupOwner userGroupOwner);
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.extension.model.impl.UserGroupOwnerModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator);
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public long dynamicQueryCount(DynamicQuery dynamicQuery);
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> T dslQuery(DSLQuery dslQuery);
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public long dynamicQueryCount(
-		DynamicQuery dynamicQuery, Projection projection);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public UserGroupOwner fetchUserGroupOwner(long userGroupIdIndex);
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public DynamicQuery dynamicQuery();
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public ActionableDynamicQuery getActionableDynamicQuery();
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery);
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public String getOSGiServiceIdentifier();
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException;
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.extension.model.impl.UserGroupOwnerModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end);
 
-	/**
-	 * Returns the user group owner with the primary key.
-	 *
-	 * @param userGroupIdIndex the primary key of the user group owner
-	 * @return the user group owner
-	 * @throws PortalException if a user group owner with the primary key could not be found
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public UserGroupOwner getUserGroupOwner(long userGroupIdIndex)
-		throws PortalException;
 
-	/**
-	 * Returns a range of all the user group owners.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.extension.model.impl.UserGroupOwnerModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of user group owners
-	 * @param end the upper bound of the range of user group owners (not inclusive)
-	 * @return the range of user group owners
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public List<UserGroupOwner> getUserGroupOwners(int start, int end);
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.extension.model.impl.UserGroupOwnerModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator);
 
-	/**
-	 * Returns the number of user group owners.
-	 *
-	 * @return the number of user group owners
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public int getUserGroupOwnersCount();
 
-	/**
-	 * Updates the user group owner in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect UserGroupOwnerLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param userGroupOwner the user group owner
-	 * @return the user group owner that was updated
-	 */
-	@Indexable(type = IndexableType.REINDEX)
-	public UserGroupOwner updateUserGroupOwner(UserGroupOwner userGroupOwner);
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public long dynamicQueryCount(DynamicQuery dynamicQuery);
 
+
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public long dynamicQueryCount(DynamicQuery dynamicQuery, Projection projection);
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public UserGroupOwner fetchUserGroupOwner(long userGroupIdIndex);
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public ActionableDynamicQuery getActionableDynamicQuery();
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
+
+
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public String getOSGiServiceIdentifier();
+
+
+    /**
+     * @throws PortalException
+     */
+    @Override
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
+
+
+    /**
+     * Returns the user group owner with the primary key.
+     *
+     * @param userGroupIdIndex the primary key of the user group owner
+     * @return the user group owner
+     * @throws PortalException if a user group owner with the primary key could not be
+     *             found
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public UserGroupOwner getUserGroupOwner(long userGroupIdIndex) throws PortalException;
+
+
+    /**
+     * Returns a range of all the user group owners.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.extension.model.impl.UserGroupOwnerModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of user group owners
+     * @param end the upper bound of the range of user group owners (not inclusive)
+     * @return the range of user group owners
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<UserGroupOwner> getUserGroupOwners(int start, int end);
+
+
+    /**
+     * Returns the number of user group owners.
+     *
+     * @return the number of user group owners
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public int getUserGroupOwnersCount();
+
+
+    /**
+     * Updates the user group owner in the database or adds it if it does not yet exist.
+     * Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect UserGroupOwnerLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param userGroupOwner the user group owner
+     * @return the user group owner that was updated
+     */
+    @Indexable(type = IndexableType.REINDEX)
+    public UserGroupOwner updateUserGroupOwner(UserGroupOwner userGroupOwner);
 }

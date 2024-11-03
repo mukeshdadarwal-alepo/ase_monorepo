@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Liferay Extension API
 Bundle-SymbolicName: com.alepo.se.extension.api
-Bundle-Version: 12.2.1
+Bundle-Version: 12.3.2
 Revision: HEAD
 Branch: main
 Export-Package: \
@@ -11,6 +11,7 @@ Export-Package: \
 	com.alepo.se.extension.service.persistence,\
 	com.alepo.se.taglib.util,\
 	com.alepo.se.extension.utils,\
-	com.alepo.se.extension.constants
+	com.alepo.se.extension.constants,\
+    com.alepo.se.extension.processor
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../liferay-extension-service/service.xml

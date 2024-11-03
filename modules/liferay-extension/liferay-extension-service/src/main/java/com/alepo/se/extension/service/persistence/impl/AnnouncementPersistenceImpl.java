@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.extension.service.persistence.impl;
 
 import com.alepo.se.extension.exception.NoSuchAnnouncementException;
@@ -58,6 +55,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the announcement service.
  *
@@ -69,691 +67,696 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {AnnouncementPersistence.class, BasePersistence.class})
-public class AnnouncementPersistenceImpl
-	extends BasePersistenceImpl<Announcement>
-	implements AnnouncementPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>AnnouncementUtil</code> to access the announcement persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		AnnouncementImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public AnnouncementPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("announcementId", "AnnouncementId");
-		dbColumnNames.put("createDate", "CreateDate");
-		dbColumnNames.put("modifyDate", "ModifyDate");
-		dbColumnNames.put("displayStartDate", "DisplayStartDate");
-		dbColumnNames.put("displayExpirationDate", "DisplayExpirationDate");
-		dbColumnNames.put("liferayRoleId", "LiferayRoleId");
-		dbColumnNames.put("creatorId", "CreatorId");
-		dbColumnNames.put("content", "Content");
-		dbColumnNames.put("category", "Category");
-		dbColumnNames.put("priority", "Priority");
-		dbColumnNames.put("isDeleted", "IsDeleted");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(Announcement.class);
-
-		setModelImplClass(AnnouncementImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(AnnouncementTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the announcement in the entity cache if it is enabled.
-	 *
-	 * @param announcement the announcement
-	 */
-	@Override
-	public void cacheResult(Announcement announcement) {
-		entityCache.putResult(
-			AnnouncementImpl.class, announcement.getPrimaryKey(), announcement);
-	}
-
-	/**
-	 * Caches the announcements in the entity cache if it is enabled.
-	 *
-	 * @param announcements the announcements
-	 */
-	@Override
-	public void cacheResult(List<Announcement> announcements) {
-		for (Announcement announcement : announcements) {
-			if (entityCache.getResult(
-					AnnouncementImpl.class, announcement.getPrimaryKey()) ==
-						null) {
-
-				cacheResult(announcement);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all announcements.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		entityCache.clearCache(AnnouncementImpl.class);
-
-		finderCache.clearCache(AnnouncementImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the announcement.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(Announcement announcement) {
-		entityCache.removeResult(AnnouncementImpl.class, announcement);
-	}
-
-	@Override
-	public void clearCache(List<Announcement> announcements) {
-		for (Announcement announcement : announcements) {
-			entityCache.removeResult(AnnouncementImpl.class, announcement);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		finderCache.clearCache(AnnouncementImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			entityCache.removeResult(AnnouncementImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new announcement with the primary key. Does not add the announcement to the database.
-	 *
-	 * @param announcementId the primary key for the new announcement
-	 * @return the new announcement
-	 */
-	@Override
-	public Announcement create(long announcementId) {
-		Announcement announcement = new AnnouncementImpl();
-
-		announcement.setNew(true);
-		announcement.setPrimaryKey(announcementId);
-
-		return announcement;
-	}
-
-	/**
-	 * Removes the announcement with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param announcementId the primary key of the announcement
-	 * @return the announcement that was removed
-	 * @throws NoSuchAnnouncementException if a announcement with the primary key could not be found
-	 */
-	@Override
-	public Announcement remove(long announcementId)
-		throws NoSuchAnnouncementException {
-
-		return remove((Serializable)announcementId);
-	}
-
-	/**
-	 * Removes the announcement with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the announcement
-	 * @return the announcement that was removed
-	 * @throws NoSuchAnnouncementException if a announcement with the primary key could not be found
-	 */
-	@Override
-	public Announcement remove(Serializable primaryKey)
-		throws NoSuchAnnouncementException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			Announcement announcement = (Announcement)session.get(
-				AnnouncementImpl.class, primaryKey);
-
-			if (announcement == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchAnnouncementException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(announcement);
-		}
-		catch (NoSuchAnnouncementException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected Announcement removeImpl(Announcement announcement) {
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(announcement)) {
-				announcement = (Announcement)session.get(
-					AnnouncementImpl.class, announcement.getPrimaryKeyObj());
-			}
-
-			if (announcement != null) {
-				session.delete(announcement);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (announcement != null) {
-			clearCache(announcement);
-		}
-
-		return announcement;
-	}
-
-	@Override
-	public Announcement updateImpl(Announcement announcement) {
-		boolean isNew = announcement.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(announcement);
-			}
-			else {
-				announcement = (Announcement)session.merge(announcement);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		entityCache.putResult(
-			AnnouncementImpl.class, announcement, false, true);
-
-		if (isNew) {
-			announcement.setNew(false);
-		}
-
-		announcement.resetOriginalValues();
-
-		return announcement;
-	}
-
-	/**
-	 * Returns the announcement with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the announcement
-	 * @return the announcement
-	 * @throws NoSuchAnnouncementException if a announcement with the primary key could not be found
-	 */
-	@Override
-	public Announcement findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchAnnouncementException {
-
-		Announcement announcement = fetchByPrimaryKey(primaryKey);
-
-		if (announcement == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchAnnouncementException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return announcement;
-	}
-
-	/**
-	 * Returns the announcement with the primary key or throws a <code>NoSuchAnnouncementException</code> if it could not be found.
-	 *
-	 * @param announcementId the primary key of the announcement
-	 * @return the announcement
-	 * @throws NoSuchAnnouncementException if a announcement with the primary key could not be found
-	 */
-	@Override
-	public Announcement findByPrimaryKey(long announcementId)
-		throws NoSuchAnnouncementException {
-
-		return findByPrimaryKey((Serializable)announcementId);
-	}
-
-	/**
-	 * Returns the announcement with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param announcementId the primary key of the announcement
-	 * @return the announcement, or <code>null</code> if a announcement with the primary key could not be found
-	 */
-	@Override
-	public Announcement fetchByPrimaryKey(long announcementId) {
-		return fetchByPrimaryKey((Serializable)announcementId);
-	}
-
-	/**
-	 * Returns all the announcements.
-	 *
-	 * @return the announcements
-	 */
-	@Override
-	public List<Announcement> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the announcements.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AnnouncementModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of announcements
-	 * @param end the upper bound of the range of announcements (not inclusive)
-	 * @return the range of announcements
-	 */
-	@Override
-	public List<Announcement> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the announcements.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AnnouncementModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of announcements
-	 * @param end the upper bound of the range of announcements (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of announcements
-	 */
-	@Override
-	public List<Announcement> findAll(
-		int start, int end, OrderByComparator<Announcement> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the announcements.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AnnouncementModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of announcements
-	 * @param end the upper bound of the range of announcements (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of announcements
-	 */
-	@Override
-	public List<Announcement> findAll(
-		int start, int end, OrderByComparator<Announcement> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<Announcement> list = null;
-
-		if (useFinderCache) {
-			list = (List<Announcement>)finderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_ANNOUNCEMENT);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_ANNOUNCEMENT;
-
-				sql = sql.concat(AnnouncementModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<Announcement>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					finderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the announcements from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (Announcement announcement : findAll()) {
-			remove(announcement);
-		}
-	}
-
-	/**
-	 * Returns the number of announcements.
-	 *
-	 * @return the number of announcements
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)finderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_ANNOUNCEMENT);
-
-				count = (Long)query.uniqueResult();
-
-				finderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return entityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "AnnouncementId";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_ANNOUNCEMENT;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return AnnouncementModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the announcement persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class, new AnnouncementModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		entityCache.removeCache(AnnouncementImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = liferayextensionPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = liferayextensionPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = liferayextensionPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	@Reference
-	protected EntityCache entityCache;
-
-	@Reference
-	protected FinderCache finderCache;
-
-	private static final String _SQL_SELECT_ANNOUNCEMENT =
-		"SELECT announcement FROM Announcement announcement";
-
-	private static final String _SQL_COUNT_ANNOUNCEMENT =
-		"SELECT COUNT(announcement) FROM Announcement announcement";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "announcement.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No Announcement exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		AnnouncementPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {
-			"announcementId", "createDate", "modifyDate", "displayStartDate",
-			"displayExpirationDate", "liferayRoleId", "creatorId", "content",
-			"category", "priority", "isDeleted"
-		});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return finderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class AnnouncementModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			AnnouncementModelImpl announcementModelImpl =
-				(AnnouncementModelImpl)baseModel;
-
-			long columnBitmask = announcementModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(announcementModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						announcementModelImpl.getColumnBitmask(columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(announcementModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return AnnouncementImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return AnnouncementTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			AnnouncementModelImpl announcementModelImpl, String[] columnNames,
-			boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] = announcementModelImpl.getColumnOriginalValue(
-						columnName);
-				}
-				else {
-					arguments[i] = announcementModelImpl.getColumnValue(
-						columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+public class AnnouncementPersistenceImpl extends BasePersistenceImpl<Announcement> implements AnnouncementPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>AnnouncementUtil</code> to access the announcement persistence. Modify
+     * <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = AnnouncementImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public AnnouncementPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("announcementId", "AnnouncementId");
+        dbColumnNames.put("createDate", "CreateDate");
+        dbColumnNames.put("modifyDate", "ModifyDate");
+        dbColumnNames.put("displayStartDate", "DisplayStartDate");
+        dbColumnNames.put("displayExpirationDate", "DisplayExpirationDate");
+        dbColumnNames.put("liferayRoleId", "LiferayRoleId");
+        dbColumnNames.put("creatorId", "CreatorId");
+        dbColumnNames.put("content", "Content");
+        dbColumnNames.put("category", "Category");
+        dbColumnNames.put("priority", "Priority");
+        dbColumnNames.put("isDeleted", "IsDeleted");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(Announcement.class);
+        setModelImplClass(AnnouncementImpl.class);
+        setModelPKClass(long.class);
+        setTable(AnnouncementTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the announcement in the entity cache if it is enabled.
+     *
+     * @param announcement the announcement
+     */
+    @Override
+    public void cacheResult(Announcement announcement)
+    {
+        entityCache.putResult(AnnouncementImpl.class, announcement.getPrimaryKey(), announcement);
+    }
+
+
+    /**
+     * Caches the announcements in the entity cache if it is enabled.
+     *
+     * @param announcements the announcements
+     */
+    @Override
+    public void cacheResult(List<Announcement> announcements)
+    {
+        for (Announcement announcement : announcements)
+        {
+            if (entityCache.getResult(AnnouncementImpl.class, announcement.getPrimaryKey()) == null)
+            {
+                cacheResult(announcement);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all announcements.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        entityCache.clearCache(AnnouncementImpl.class);
+        finderCache.clearCache(AnnouncementImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the announcement.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(Announcement announcement)
+    {
+        entityCache.removeResult(AnnouncementImpl.class, announcement);
+    }
+
+
+    @Override
+    public void clearCache(List<Announcement> announcements)
+    {
+        for (Announcement announcement : announcements)
+        {
+            entityCache.removeResult(AnnouncementImpl.class, announcement);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        finderCache.clearCache(AnnouncementImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            entityCache.removeResult(AnnouncementImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new announcement with the primary key. Does not add the announcement to
+     * the database.
+     *
+     * @param announcementId the primary key for the new announcement
+     * @return the new announcement
+     */
+    @Override
+    public Announcement create(long announcementId)
+    {
+        Announcement announcement = new AnnouncementImpl();
+        announcement.setNew(true);
+        announcement.setPrimaryKey(announcementId);
+        return announcement;
+    }
+
+
+    /**
+     * Removes the announcement with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param announcementId the primary key of the announcement
+     * @return the announcement that was removed
+     * @throws NoSuchAnnouncementException if a announcement with the primary key could
+     *             not be found
+     */
+    @Override
+    public Announcement remove(long announcementId) throws NoSuchAnnouncementException
+    {
+        return remove((Serializable) announcementId);
+    }
+
+
+    /**
+     * Removes the announcement with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the announcement
+     * @return the announcement that was removed
+     * @throws NoSuchAnnouncementException if a announcement with the primary key could
+     *             not be found
+     */
+    @Override
+    public Announcement remove(Serializable primaryKey) throws NoSuchAnnouncementException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            Announcement announcement = (Announcement) session.get(AnnouncementImpl.class, primaryKey);
+            if (announcement == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchAnnouncementException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(announcement);
+        }
+        catch (NoSuchAnnouncementException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected Announcement removeImpl(Announcement announcement)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(announcement))
+            {
+                announcement = (Announcement) session.get(AnnouncementImpl.class, announcement.getPrimaryKeyObj());
+            }
+            if (announcement != null)
+            {
+                session.delete(announcement);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (announcement != null)
+        {
+            clearCache(announcement);
+        }
+        return announcement;
+    }
+
+
+    @Override
+    public Announcement updateImpl(Announcement announcement)
+    {
+        boolean isNew = announcement.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(announcement);
+            }
+            else
+            {
+                announcement = (Announcement) session.merge(announcement);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        entityCache.putResult(AnnouncementImpl.class, announcement, false, true);
+        if (isNew)
+        {
+            announcement.setNew(false);
+        }
+        announcement.resetOriginalValues();
+        return announcement;
+    }
+
+
+    /**
+     * Returns the announcement with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the announcement
+     * @return the announcement
+     * @throws NoSuchAnnouncementException if a announcement with the primary key could
+     *             not be found
+     */
+    @Override
+    public Announcement findByPrimaryKey(Serializable primaryKey) throws NoSuchAnnouncementException
+    {
+        Announcement announcement = fetchByPrimaryKey(primaryKey);
+        if (announcement == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchAnnouncementException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return announcement;
+    }
+
+
+    /**
+     * Returns the announcement with the primary key or throws a
+     * <code>NoSuchAnnouncementException</code> if it could not be found.
+     *
+     * @param announcementId the primary key of the announcement
+     * @return the announcement
+     * @throws NoSuchAnnouncementException if a announcement with the primary key could
+     *             not be found
+     */
+    @Override
+    public Announcement findByPrimaryKey(long announcementId) throws NoSuchAnnouncementException
+    {
+        return findByPrimaryKey((Serializable) announcementId);
+    }
+
+
+    /**
+     * Returns the announcement with the primary key or returns <code>null</code> if it
+     * could not be found.
+     *
+     * @param announcementId the primary key of the announcement
+     * @return the announcement, or <code>null</code> if a announcement with the primary
+     *         key could not be found
+     */
+    @Override
+    public Announcement fetchByPrimaryKey(long announcementId)
+    {
+        return fetchByPrimaryKey((Serializable) announcementId);
+    }
+
+
+    /**
+     * Returns all the announcements.
+     *
+     * @return the announcements
+     */
+    @Override
+    public List<Announcement> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the announcements.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AnnouncementModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of announcements
+     * @param end the upper bound of the range of announcements (not inclusive)
+     * @return the range of announcements
+     */
+    @Override
+    public List<Announcement> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the announcements.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AnnouncementModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of announcements
+     * @param end the upper bound of the range of announcements (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of announcements
+     */
+    @Override
+    public List<Announcement> findAll(int start, int end, OrderByComparator<Announcement> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the announcements.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AnnouncementModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of announcements
+     * @param end the upper bound of the range of announcements (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of announcements
+     */
+    @Override
+    public List<Announcement> findAll(int start, int end, OrderByComparator<Announcement> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<Announcement> list = null;
+        if (useFinderCache)
+        {
+            list = (List<Announcement>) finderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_ANNOUNCEMENT);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_ANNOUNCEMENT;
+                sql = sql.concat(AnnouncementModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<Announcement>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the announcements from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (Announcement announcement : findAll())
+        {
+            remove(announcement);
+        }
+    }
+
+
+    /**
+     * Returns the number of announcements.
+     *
+     * @return the number of announcements
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) finderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_ANNOUNCEMENT);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return entityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "AnnouncementId";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_ANNOUNCEMENT;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return AnnouncementModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the announcement persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new AnnouncementModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        entityCache.removeCache(AnnouncementImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = liferayextensionPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = liferayextensionPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = liferayextensionPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    @Reference
+    protected EntityCache entityCache;
+    @Reference
+    protected FinderCache finderCache;
+    private static final String _SQL_SELECT_ANNOUNCEMENT = "SELECT announcement FROM Announcement announcement";
+    private static final String _SQL_COUNT_ANNOUNCEMENT = "SELECT COUNT(announcement) FROM Announcement announcement";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "announcement.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No Announcement exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(AnnouncementPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"announcementId", "createDate", "modifyDate",
+            "displayStartDate", "displayExpirationDate", "liferayRoleId", "creatorId", "content", "category", "priority", "isDeleted"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return finderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class AnnouncementModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            AnnouncementModelImpl announcementModelImpl = (AnnouncementModelImpl) baseModel;
+            long columnBitmask = announcementModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(announcementModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= announcementModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(announcementModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return AnnouncementImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return AnnouncementTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(AnnouncementModelImpl announcementModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = announcementModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = announcementModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

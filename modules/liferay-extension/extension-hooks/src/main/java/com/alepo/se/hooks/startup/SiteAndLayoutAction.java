@@ -1,16 +1,3 @@
-/**
- * Copyright 2000-present Liferay, Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
- * file except in compliance with the License. You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
- * KIND, either express or implied. See the License for the specific language governing
- * permissions and limitations under the License.
- */
 package com.alepo.se.hooks.startup;
 
 import com.alepo.se.utils.constants.CustomConstantValues;
@@ -57,10 +44,28 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The SiteAndLayoutAction class is responsible for managing site and layout related
+ * lifecycle events within a Liferay portal environment. It implements the LifecycleAction
+ * interface, allowing it to integrate with Liferay's event system and perform specific
+ * actions when certain lifecycle events occur.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, property = {"key=application.startup.events", "service.ranking:Integer=1000"}, service = LifecycleAction.class)
 public class SiteAndLayoutAction implements LifecycleAction
 {
 
+    /**
+     * Activates the component. This method is called when the component is being
+     * activated (e.g., during server startup or when enabled by configuration). It
+     * typically contains initialization logic and resource allocation required for the
+     * component to function correctly.
+     *
+     * @AIGeneratedComment.
+     */
     @Activate
     public void activate()
     {
@@ -71,17 +76,32 @@ public class SiteAndLayoutAction implements LifecycleAction
     }
 
 
+    /**
+     * Processes a lifecycle event in the application. This method is a hook for the
+     * application's event system and allows for custom logic to be executed during
+     * certain stages of the application's lifecycle, such as startup or shutdown.
+     *
+     * @param lifecycleEvent The lifecycle event that is being processed.
+     * @throws ActionException if there is an error processing the event.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
-        /*
-         * try { Group group = createSiteGroup(); if (group != null) {
-         * manageLayout(group); importLarFile(group); } } catch (RuntimeException e) {
-         * throw new ActionException(e.getLocalizedMessage()); }
-         */
     }
 
 
+    /**
+     * Imports a LAR file into the given group. This private method is typically a helper
+     * method called by public import methods to handle the file import process. It
+     * performs the actual import of the LAR file, applying the data and configuration
+     * contained within the file to the specified group.
+     *
+     * @param group The group into which the LAR file will be imported.
+     *
+     * @AIGeneratedComment.
+     */
     private void importLarFile(Group group)
     {
         try
@@ -130,6 +150,16 @@ public class SiteAndLayoutAction implements LifecycleAction
     }
 
 
+    /**
+     * Imports a LAR (Liferay Archive) file into the specified group. This method is used
+     * to import site templates, data, and configurations from an archive file, allowing
+     * for easy site replication or restoration.
+     *
+     * @param group The group (site) into which the LAR file will be imported.
+     * @throws PortalException if there is an error during the import process.
+     *
+     * @AIGeneratedComment.
+     */
     public void importLarFile2(Group group) throws PortalException
     {
         String privateCommunityLar = PropsUtil
@@ -165,6 +195,15 @@ public class SiteAndLayoutAction implements LifecycleAction
     }
 
 
+    /**
+     * Manages the layout for the specified group. It is responsible for updating or
+     * configuring the layout settings of a site group. This may include creating default
+     * pages, setting up a theme, or other layout-related configurations.
+     *
+     * @param group The site group whose layout is to be managed.
+     *
+     * @AIGeneratedComment.
+     */
     private void manageLayout(Group group)
     {
         try
@@ -176,11 +215,20 @@ public class SiteAndLayoutAction implements LifecycleAction
         }
         catch (SystemException e)
         {
-            e.printStackTrace();
+            _log.error("Error in managing layout: " + e.getMessage());
         }
     }
 
 
+    /**
+     * Creates a new site group. This method encapsulates the logic required to initialize
+     * and configure a new group object that represents a site within the system. This is
+     * typically used during the site creation process.
+     *
+     * @return The newly created Group object representing the site.
+     *
+     * @AIGeneratedComment.
+     */
     private Group createSiteGroup()
     {
         Group group = null;
@@ -210,6 +258,17 @@ public class SiteAndLayoutAction implements LifecycleAction
     }
 
 
+    /**
+     * Initializes the permission checker for the current thread. This method is expected
+     * to set up the necessary context for permission checking operations that will occur
+     * later in the application's workflow. It throws a RuntimeException if the permission
+     * checker cannot be set, which typically indicates a severe error in the
+     * application's security context.
+     *
+     * @throws RuntimeException if the permission checker cannot be initialized.
+     *
+     * @AIGeneratedComment.
+     */
     private void setPermissionChecker() throws RuntimeException
     {
         try

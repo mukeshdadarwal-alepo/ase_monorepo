@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.extension.service.persistence;
 
 import com.alepo.se.extension.exception.NoSuchRoleMappingException;
@@ -20,6 +17,7 @@ import com.alepo.se.extension.model.RoleMapping;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;
+
 
 /**
  * The persistence interface for the role mapping service.
@@ -33,132 +31,167 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface RoleMappingPersistence extends BasePersistence<RoleMapping> {
+public interface RoleMappingPersistence extends BasePersistence<RoleMapping>
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this interface directly. Always use {@link RoleMappingUtil} to access the role mapping persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this interface directly. Always use {@link
+     * RoleMappingUtil} to access the role mapping persistence. Modify
+     * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
+     */
+    /**
+     * Caches the role mapping in the entity cache if it is enabled.
+     *
+     * @param roleMapping the role mapping
+     */
+    public void cacheResult(RoleMapping roleMapping);
 
-	/**
-	 * Caches the role mapping in the entity cache if it is enabled.
-	 *
-	 * @param roleMapping the role mapping
-	 */
-	public void cacheResult(RoleMapping roleMapping);
 
-	/**
-	 * Caches the role mappings in the entity cache if it is enabled.
-	 *
-	 * @param roleMappings the role mappings
-	 */
-	public void cacheResult(java.util.List<RoleMapping> roleMappings);
+    /**
+     * Caches the role mappings in the entity cache if it is enabled.
+     *
+     * @param roleMappings the role mappings
+     */
+    public void cacheResult(java.util.List<RoleMapping> roleMappings);
 
-	/**
-	 * Creates a new role mapping with the primary key. Does not add the role mapping to the database.
-	 *
-	 * @param mappingIndex the primary key for the new role mapping
-	 * @return the new role mapping
-	 */
-	public RoleMapping create(long mappingIndex);
 
-	/**
-	 * Removes the role mapping with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param mappingIndex the primary key of the role mapping
-	 * @return the role mapping that was removed
-	 * @throws NoSuchRoleMappingException if a role mapping with the primary key could not be found
-	 */
-	public RoleMapping remove(long mappingIndex)
-		throws NoSuchRoleMappingException;
+    /**
+     * Creates a new role mapping with the primary key. Does not add the role mapping to
+     * the database.
+     *
+     * @param mappingIndex the primary key for the new role mapping
+     * @return the new role mapping
+     */
+    public RoleMapping create(long mappingIndex);
 
-	public RoleMapping updateImpl(RoleMapping roleMapping);
 
-	/**
-	 * Returns the role mapping with the primary key or throws a <code>NoSuchRoleMappingException</code> if it could not be found.
-	 *
-	 * @param mappingIndex the primary key of the role mapping
-	 * @return the role mapping
-	 * @throws NoSuchRoleMappingException if a role mapping with the primary key could not be found
-	 */
-	public RoleMapping findByPrimaryKey(long mappingIndex)
-		throws NoSuchRoleMappingException;
+    /**
+     * Removes the role mapping with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param mappingIndex the primary key of the role mapping
+     * @return the role mapping that was removed
+     * @throws NoSuchRoleMappingException if a role mapping with the primary key could not
+     *             be found
+     */
+    public RoleMapping remove(long mappingIndex) throws NoSuchRoleMappingException;
 
-	/**
-	 * Returns the role mapping with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param mappingIndex the primary key of the role mapping
-	 * @return the role mapping, or <code>null</code> if a role mapping with the primary key could not be found
-	 */
-	public RoleMapping fetchByPrimaryKey(long mappingIndex);
 
-	/**
-	 * Returns all the role mappings.
-	 *
-	 * @return the role mappings
-	 */
-	public java.util.List<RoleMapping> findAll();
+    public RoleMapping updateImpl(RoleMapping roleMapping);
 
-	/**
-	 * Returns a range of all the role mappings.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>RoleMappingModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of role mappings
-	 * @param end the upper bound of the range of role mappings (not inclusive)
-	 * @return the range of role mappings
-	 */
-	public java.util.List<RoleMapping> findAll(int start, int end);
 
-	/**
-	 * Returns an ordered range of all the role mappings.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>RoleMappingModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of role mappings
-	 * @param end the upper bound of the range of role mappings (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of role mappings
-	 */
-	public java.util.List<RoleMapping> findAll(
-		int start, int end,
-		com.liferay.portal.kernel.util.OrderByComparator<RoleMapping>
-			orderByComparator);
+    /**
+     * Returns the role mapping with the primary key or throws a
+     * <code>NoSuchRoleMappingException</code> if it could not be found.
+     *
+     * @param mappingIndex the primary key of the role mapping
+     * @return the role mapping
+     * @throws NoSuchRoleMappingException if a role mapping with the primary key could not
+     *             be found
+     */
+    public RoleMapping findByPrimaryKey(long mappingIndex) throws NoSuchRoleMappingException;
 
-	/**
-	 * Returns an ordered range of all the role mappings.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>RoleMappingModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of role mappings
-	 * @param end the upper bound of the range of role mappings (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of role mappings
-	 */
-	public java.util.List<RoleMapping> findAll(
-		int start, int end,
-		com.liferay.portal.kernel.util.OrderByComparator<RoleMapping>
-			orderByComparator,
-		boolean useFinderCache);
 
-	/**
-	 * Removes all the role mappings from the database.
-	 */
-	public void removeAll();
+    /**
+     * Returns the role mapping with the primary key or returns <code>null</code> if it
+     * could not be found.
+     *
+     * @param mappingIndex the primary key of the role mapping
+     * @return the role mapping, or <code>null</code> if a role mapping with the primary
+     *         key could not be found
+     */
+    public RoleMapping fetchByPrimaryKey(long mappingIndex);
 
-	/**
-	 * Returns the number of role mappings.
-	 *
-	 * @return the number of role mappings
-	 */
-	public int countAll();
 
+    /**
+     * Returns all the role mappings.
+     *
+     * @return the role mappings
+     */
+    public java.util.List<RoleMapping> findAll();
+
+
+    /**
+     * Returns a range of all the role mappings.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RoleMappingModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of role mappings
+     * @param end the upper bound of the range of role mappings (not inclusive)
+     * @return the range of role mappings
+     */
+    public java.util.List<RoleMapping> findAll(int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the role mappings.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RoleMappingModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of role mappings
+     * @param end the upper bound of the range of role mappings (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of role mappings
+     */
+    public java.util.List<RoleMapping> findAll(int start, int end, com.liferay.portal.kernel.util.OrderByComparator<RoleMapping> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the role mappings.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RoleMappingModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of role mappings
+     * @param end the upper bound of the range of role mappings (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of role mappings
+     */
+    public java.util.List<RoleMapping> findAll(int start, int end, com.liferay.portal.kernel.util.OrderByComparator<RoleMapping> orderByComparator,
+            boolean useFinderCache);
+
+
+    /**
+     * Removes all the role mappings from the database.
+     */
+    public void removeAll();
+
+
+    /**
+     * Returns the number of role mappings.
+     *
+     * @return the number of role mappings
+     */
+    public int countAll();
 }

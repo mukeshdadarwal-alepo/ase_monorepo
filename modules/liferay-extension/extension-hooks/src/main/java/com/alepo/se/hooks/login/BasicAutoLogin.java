@@ -22,10 +22,40 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
+/**
+ * The BasicAutoLogin class extends the BaseAutoLogin to provide automatic login
+ * functionality. It implements the core logic required to authenticate users
+ * automatically when they access the system. The class typically interacts with the
+ * underlying authentication framework to validate user credentials and establish a
+ * session. It serves as a base for more specialized auto-login mechanisms that may be
+ * customized for different deployment scenarios.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, service = {AutoLogin.class})
 public class BasicAutoLogin extends BaseAutoLogin
 {
 
+    /**
+     * Handles the login process for a user by authenticating credentials received via
+     * HTTP request. This method extracts user credentials from the HttpServletRequest,
+     * performs authentication, and returns an array of strings containing user
+     * information upon successful authentication. In the event of a failure, it may throw
+     * an exception indicating the nature of the login failure.
+     *
+     * @param httpServletRequest The incoming HTTP request containing the user's
+     *            credentials.
+     * @param httpServletResponse The HTTP response object where the authentication result
+     *            may be written.
+     * @return An array of strings containing user information if authentication is
+     *         successful.
+     * @throws Exception If there is an authentication failure or other issues processing
+     *             the login request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected String[] doLogin(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse) throws Exception
     {

@@ -1,49 +1,57 @@
-/**
- * Copyright 2000-present Liferay, Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *   http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.alepo.se.hooks.startup;
 
 import com.alepo.se.workflow.helper.PipelineImportHelper;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.alepo.se.workflow.handler.listener.ActivationListener;
-
+import com.liferay.portal.kernel.module.framework.ModuleServiceLifecycle;
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
-@Component(property = { "key=application.startup.events", "service.ranking:Integer=0" },
-         service = ActivationListener.class )
-public class PipelineWorkflowImportAction implements ActivationListener {
 
-	private static Log _logger = LogFactoryUtil.getLog(PipelineWorkflowImportAction.class);
-	private boolean delegateHandlerActivated = false;
+/**
+ * Represents an action that is triggered as part of a pipeline workflow import process.
+ *
+ * This class implements the LifecycleAction interface and is designed to handle specific
+ * actions during the import of a pipeline workflow. It is typically used in scenarios
+ * where workflows are being imported from external sources and need to be integrated into
+ * the system's existing lifecycle management.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
+@Component(immediate = true, property = {"key=application.startup.events"}, service = LifecycleAction.class)
+public class PipelineWorkflowImportAction implements LifecycleAction
+{
 
-	@Override
-    public void onActivation() {
-        _logger.info("DelegateHandler has been activated. Proceeding with pipeline import.");
-        delegateHandlerActivated = true;
-        importPipeline();
+    //
+    @Reference(target = ModuleServiceLifecycle.PORTAL_INITIALIZED)
+    private ModuleServiceLifecycle _portalInitialized;
+    // Liferay lifecycle service
+    @Reference(target = ModuleServiceLifecycle.PORTLETS_INITIALIZED)
+    private ModuleServiceLifecycle _portletsInitialized;
+    // Liferay lifecycle service
+    @Reference(target = ModuleServiceLifecycle.SYSTEM_CHECK)
+    private ModuleServiceLifecycle _systmeCheckInitialized;
+
+
+    /**
+     * Processes the given lifecycle event by executing the corresponding action. This
+     * method is a part of the lifecycle management system and is responsible for handling
+     * the various stages of a lifecycle event, such as initiation, execution, and
+     * completion. It ensures that the necessary actions are taken at each stage of the
+     * event.
+     *
+     * @param lifecycleEvent The lifecycle event to be processed.
+     * @throws ActionException If there is an error in processing the lifecycle event.
+     *
+     * @AIGeneratedComment.
+     */
+    @Override
+    public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
+    {
+        PipelineImportHelper helper = new PipelineImportHelper();
+        helper.importPipeline();
     }
-
-    private void importPipeline() {
-        if (delegateHandlerActivated) {
-            PipelineImportHelper helper = new PipelineImportHelper();
-            helper.importPipeline();
-        }
-    }
-
 }

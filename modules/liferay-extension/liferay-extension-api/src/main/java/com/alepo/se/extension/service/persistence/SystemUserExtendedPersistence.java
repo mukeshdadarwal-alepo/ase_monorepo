@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.extension.service.persistence;
 
 import com.alepo.se.extension.exception.NoSuchSystemUserExtendedException;
@@ -20,6 +17,7 @@ import com.alepo.se.extension.model.SystemUserExtended;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;
+
 
 /**
  * The persistence interface for the system user extended service.
@@ -33,224 +31,274 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface SystemUserExtendedPersistence
-	extends BasePersistence<SystemUserExtended> {
+public interface SystemUserExtendedPersistence extends BasePersistence<SystemUserExtended>
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this interface directly. Always use {@link SystemUserExtendedUtil} to access the system user extended persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this interface directly. Always use {@link
+     * SystemUserExtendedUtil} to access the system user extended persistence. Modify
+     * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
+     */
+    /**
+     * Returns the system user extended where deviceToken = &#63; or throws a
+     * <code>NoSuchSystemUserExtendedException</code> if it could not be found.
+     *
+     * @param deviceToken the device token
+     * @return the matching system user extended
+     * @throws NoSuchSystemUserExtendedException if a matching system user extended could
+     *             not be found
+     */
+    public SystemUserExtended findByDeviceToken(String deviceToken) throws NoSuchSystemUserExtendedException;
 
-	/**
-	 * Returns the system user extended where deviceToken = &#63; or throws a <code>NoSuchSystemUserExtendedException</code> if it could not be found.
-	 *
-	 * @param deviceToken the device token
-	 * @return the matching system user extended
-	 * @throws NoSuchSystemUserExtendedException if a matching system user extended could not be found
-	 */
-	public SystemUserExtended findByDeviceToken(String deviceToken)
-		throws NoSuchSystemUserExtendedException;
 
-	/**
-	 * Returns the system user extended where deviceToken = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
-	 *
-	 * @param deviceToken the device token
-	 * @return the matching system user extended, or <code>null</code> if a matching system user extended could not be found
-	 */
-	public SystemUserExtended fetchByDeviceToken(String deviceToken);
+    /**
+     * Returns the system user extended where deviceToken = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param deviceToken the device token
+     * @return the matching system user extended, or <code>null</code> if a matching
+     *         system user extended could not be found
+     */
+    public SystemUserExtended fetchByDeviceToken(String deviceToken);
 
-	/**
-	 * Returns the system user extended where deviceToken = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
-	 *
-	 * @param deviceToken the device token
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the matching system user extended, or <code>null</code> if a matching system user extended could not be found
-	 */
-	public SystemUserExtended fetchByDeviceToken(
-		String deviceToken, boolean useFinderCache);
 
-	/**
-	 * Removes the system user extended where deviceToken = &#63; from the database.
-	 *
-	 * @param deviceToken the device token
-	 * @return the system user extended that was removed
-	 */
-	public SystemUserExtended removeByDeviceToken(String deviceToken)
-		throws NoSuchSystemUserExtendedException;
+    /**
+     * Returns the system user extended where deviceToken = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param deviceToken the device token
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching system user extended, or <code>null</code> if a matching
+     *         system user extended could not be found
+     */
+    public SystemUserExtended fetchByDeviceToken(String deviceToken, boolean useFinderCache);
 
-	/**
-	 * Returns the number of system user extendeds where deviceToken = &#63;.
-	 *
-	 * @param deviceToken the device token
-	 * @return the number of matching system user extendeds
-	 */
-	public int countByDeviceToken(String deviceToken);
 
-	/**
-	 * Returns the system user extended where mobile = &#63; or throws a <code>NoSuchSystemUserExtendedException</code> if it could not be found.
-	 *
-	 * @param mobile the mobile
-	 * @return the matching system user extended
-	 * @throws NoSuchSystemUserExtendedException if a matching system user extended could not be found
-	 */
-	public SystemUserExtended findByMobileNumber(long mobile)
-		throws NoSuchSystemUserExtendedException;
+    /**
+     * Removes the system user extended where deviceToken = &#63; from the database.
+     *
+     * @param deviceToken the device token
+     * @return the system user extended that was removed
+     */
+    public SystemUserExtended removeByDeviceToken(String deviceToken) throws NoSuchSystemUserExtendedException;
 
-	/**
-	 * Returns the system user extended where mobile = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
-	 *
-	 * @param mobile the mobile
-	 * @return the matching system user extended, or <code>null</code> if a matching system user extended could not be found
-	 */
-	public SystemUserExtended fetchByMobileNumber(long mobile);
 
-	/**
-	 * Returns the system user extended where mobile = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
-	 *
-	 * @param mobile the mobile
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the matching system user extended, or <code>null</code> if a matching system user extended could not be found
-	 */
-	public SystemUserExtended fetchByMobileNumber(
-		long mobile, boolean useFinderCache);
+    /**
+     * Returns the number of system user extendeds where deviceToken = &#63;.
+     *
+     * @param deviceToken the device token
+     * @return the number of matching system user extendeds
+     */
+    public int countByDeviceToken(String deviceToken);
 
-	/**
-	 * Removes the system user extended where mobile = &#63; from the database.
-	 *
-	 * @param mobile the mobile
-	 * @return the system user extended that was removed
-	 */
-	public SystemUserExtended removeByMobileNumber(long mobile)
-		throws NoSuchSystemUserExtendedException;
 
-	/**
-	 * Returns the number of system user extendeds where mobile = &#63;.
-	 *
-	 * @param mobile the mobile
-	 * @return the number of matching system user extendeds
-	 */
-	public int countByMobileNumber(long mobile);
+    /**
+     * Returns the system user extended where mobile = &#63; or throws a
+     * <code>NoSuchSystemUserExtendedException</code> if it could not be found.
+     *
+     * @param mobile the mobile
+     * @return the matching system user extended
+     * @throws NoSuchSystemUserExtendedException if a matching system user extended could
+     *             not be found
+     */
+    public SystemUserExtended findByMobileNumber(Long mobile) throws NoSuchSystemUserExtendedException;
 
-	/**
-	 * Caches the system user extended in the entity cache if it is enabled.
-	 *
-	 * @param systemUserExtended the system user extended
-	 */
-	public void cacheResult(SystemUserExtended systemUserExtended);
 
-	/**
-	 * Caches the system user extendeds in the entity cache if it is enabled.
-	 *
-	 * @param systemUserExtendeds the system user extendeds
-	 */
-	public void cacheResult(
-		java.util.List<SystemUserExtended> systemUserExtendeds);
+    /**
+     * Returns the system user extended where mobile = &#63; or returns <code>null</code>
+     * if it could not be found. Uses the finder cache.
+     *
+     * @param mobile the mobile
+     * @return the matching system user extended, or <code>null</code> if a matching
+     *         system user extended could not be found
+     */
+    public SystemUserExtended fetchByMobileNumber(Long mobile);
 
-	/**
-	 * Creates a new system user extended with the primary key. Does not add the system user extended to the database.
-	 *
-	 * @param userId the primary key for the new system user extended
-	 * @return the new system user extended
-	 */
-	public SystemUserExtended create(long userId);
 
-	/**
-	 * Removes the system user extended with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param userId the primary key of the system user extended
-	 * @return the system user extended that was removed
-	 * @throws NoSuchSystemUserExtendedException if a system user extended with the primary key could not be found
-	 */
-	public SystemUserExtended remove(long userId)
-		throws NoSuchSystemUserExtendedException;
+    /**
+     * Returns the system user extended where mobile = &#63; or returns <code>null</code>
+     * if it could not be found, optionally using the finder cache.
+     *
+     * @param mobile the mobile
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching system user extended, or <code>null</code> if a matching
+     *         system user extended could not be found
+     */
+    public SystemUserExtended fetchByMobileNumber(Long mobile, boolean useFinderCache);
 
-	public SystemUserExtended updateImpl(SystemUserExtended systemUserExtended);
 
-	/**
-	 * Returns the system user extended with the primary key or throws a <code>NoSuchSystemUserExtendedException</code> if it could not be found.
-	 *
-	 * @param userId the primary key of the system user extended
-	 * @return the system user extended
-	 * @throws NoSuchSystemUserExtendedException if a system user extended with the primary key could not be found
-	 */
-	public SystemUserExtended findByPrimaryKey(long userId)
-		throws NoSuchSystemUserExtendedException;
+    /**
+     * Removes the system user extended where mobile = &#63; from the database.
+     *
+     * @param mobile the mobile
+     * @return the system user extended that was removed
+     */
+    public SystemUserExtended removeByMobileNumber(Long mobile) throws NoSuchSystemUserExtendedException;
 
-	/**
-	 * Returns the system user extended with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param userId the primary key of the system user extended
-	 * @return the system user extended, or <code>null</code> if a system user extended with the primary key could not be found
-	 */
-	public SystemUserExtended fetchByPrimaryKey(long userId);
 
-	/**
-	 * Returns all the system user extendeds.
-	 *
-	 * @return the system user extendeds
-	 */
-	public java.util.List<SystemUserExtended> findAll();
+    /**
+     * Returns the number of system user extendeds where mobile = &#63;.
+     *
+     * @param mobile the mobile
+     * @return the number of matching system user extendeds
+     */
+    public int countByMobileNumber(Long mobile);
 
-	/**
-	 * Returns a range of all the system user extendeds.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SystemUserExtendedModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of system user extendeds
-	 * @param end the upper bound of the range of system user extendeds (not inclusive)
-	 * @return the range of system user extendeds
-	 */
-	public java.util.List<SystemUserExtended> findAll(int start, int end);
 
-	/**
-	 * Returns an ordered range of all the system user extendeds.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SystemUserExtendedModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of system user extendeds
-	 * @param end the upper bound of the range of system user extendeds (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of system user extendeds
-	 */
-	public java.util.List<SystemUserExtended> findAll(
-		int start, int end,
-		com.liferay.portal.kernel.util.OrderByComparator<SystemUserExtended>
-			orderByComparator);
+    /**
+     * Caches the system user extended in the entity cache if it is enabled.
+     *
+     * @param systemUserExtended the system user extended
+     */
+    public void cacheResult(SystemUserExtended systemUserExtended);
 
-	/**
-	 * Returns an ordered range of all the system user extendeds.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SystemUserExtendedModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of system user extendeds
-	 * @param end the upper bound of the range of system user extendeds (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of system user extendeds
-	 */
-	public java.util.List<SystemUserExtended> findAll(
-		int start, int end,
-		com.liferay.portal.kernel.util.OrderByComparator<SystemUserExtended>
-			orderByComparator,
-		boolean useFinderCache);
 
-	/**
-	 * Removes all the system user extendeds from the database.
-	 */
-	public void removeAll();
+    /**
+     * Caches the system user extendeds in the entity cache if it is enabled.
+     *
+     * @param systemUserExtendeds the system user extendeds
+     */
+    public void cacheResult(java.util.List<SystemUserExtended> systemUserExtendeds);
 
-	/**
-	 * Returns the number of system user extendeds.
-	 *
-	 * @return the number of system user extendeds
-	 */
-	public int countAll();
 
+    /**
+     * Creates a new system user extended with the primary key. Does not add the system
+     * user extended to the database.
+     *
+     * @param userId the primary key for the new system user extended
+     * @return the new system user extended
+     */
+    public SystemUserExtended create(long userId);
+
+
+    /**
+     * Removes the system user extended with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param userId the primary key of the system user extended
+     * @return the system user extended that was removed
+     * @throws NoSuchSystemUserExtendedException if a system user extended with the
+     *             primary key could not be found
+     */
+    public SystemUserExtended remove(long userId) throws NoSuchSystemUserExtendedException;
+
+
+    public SystemUserExtended updateImpl(SystemUserExtended systemUserExtended);
+
+
+    /**
+     * Returns the system user extended with the primary key or throws a
+     * <code>NoSuchSystemUserExtendedException</code> if it could not be found.
+     *
+     * @param userId the primary key of the system user extended
+     * @return the system user extended
+     * @throws NoSuchSystemUserExtendedException if a system user extended with the
+     *             primary key could not be found
+     */
+    public SystemUserExtended findByPrimaryKey(long userId) throws NoSuchSystemUserExtendedException;
+
+
+    /**
+     * Returns the system user extended with the primary key or returns <code>null</code>
+     * if it could not be found.
+     *
+     * @param userId the primary key of the system user extended
+     * @return the system user extended, or <code>null</code> if a system user extended
+     *         with the primary key could not be found
+     */
+    public SystemUserExtended fetchByPrimaryKey(long userId);
+
+
+    /**
+     * Returns all the system user extendeds.
+     *
+     * @return the system user extendeds
+     */
+    public java.util.List<SystemUserExtended> findAll();
+
+
+    /**
+     * Returns a range of all the system user extendeds.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SystemUserExtendedModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of system user extendeds
+     * @param end the upper bound of the range of system user extendeds (not inclusive)
+     * @return the range of system user extendeds
+     */
+    public java.util.List<SystemUserExtended> findAll(int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the system user extendeds.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SystemUserExtendedModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of system user extendeds
+     * @param end the upper bound of the range of system user extendeds (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of system user extendeds
+     */
+    public java.util.List<SystemUserExtended> findAll(int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SystemUserExtended> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the system user extendeds.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SystemUserExtendedModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of system user extendeds
+     * @param end the upper bound of the range of system user extendeds (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of system user extendeds
+     */
+    public java.util.List<SystemUserExtended> findAll(int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SystemUserExtended> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Removes all the system user extendeds from the database.
+     */
+    public void removeAll();
+
+
+    /**
+     * Returns the number of system user extendeds.
+     *
+     * @return the number of system user extendeds
+     */
+    public int countAll();
 }

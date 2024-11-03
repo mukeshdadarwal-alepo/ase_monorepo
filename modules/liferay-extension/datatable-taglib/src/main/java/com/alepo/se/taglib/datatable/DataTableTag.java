@@ -30,11 +30,7 @@ import com.liferay.portal.kernel.util.Validator;
 import com.liferay.portal.model.impl.PortletImpl;
 
 import java.net.URLDecoder;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.Map.Entry;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -71,7 +67,6 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
     protected static String ipConstant = "[ip]";
     protected static String aipConstant = "[aip]";
     protected static String cfConstant = "[cf]";
-
 
     public DataTableTag()
     {
@@ -133,9 +128,9 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 columnDataMap.put(text, searchColumnLanguage);
             }
             // hidden column index set
-            if (Validator.isNotNull(getHidddenColumnsIndex()))
+            if (Validator.isNotNull(getHiddenColumnsIndex()))
             {
-                CollectionUtils.addAll(hiddenColumns, StringUtils.split(getHidddenColumnsIndex(), ","));
+                CollectionUtils.addAll(hiddenColumns, StringUtils.split(getHiddenColumnsIndex(), ","));
             }
             if (Validator.isNotNull(getSortedColumnIndex()))
             {
@@ -207,12 +202,12 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 || (prefString != null && !prefString.equals(StringPool.BLANK)))
         {
             out.append(String.format(
-                    "<div class=\"accordion\" id=\"alepo-search-accordion-%s\"><div class=\"card\"><div class=\"alepo-card-header card-header\" data-toggle=\"collapse\" data-target=\"#collapse-%s\" aria-expanded=\"true\"><a class=\"accordion-toggle generic-text-color\" data-toggle=\"collapse\" data-parent=\"#accordion\" href=\"#collapse-%s\">%s</a></div><div id=\"collapse-%s\" class=\"collapse \" data-parent=\"#alepo-search-accordion-%s\"><div class=\"card-body\">",
+                    "<div class=\"accordion\" id=\"alepo-search-accordion-%s\"><div class=\"card\"><div class=\"alepo-list-search alepo-card-header card-header\" data-toggle=\"collapse\" data-target=\"#collapse-%s\" aria-expanded=\"true\"><a class=\"accordion-toggle generic-text-color\" data-toggle=\"collapse\" data-parent=\"#accordion\" href=\"#collapse-%s\">%s</a></div><div id=\"collapse-%s\" class=\"collapse \" data-parent=\"#alepo-search-accordion-%s\"><div class=\"card-body\">",
                     AccordionId, AccordionId, AccordionId, getLanguageValue("SEARCH"), AccordionId, AccordionId));
             getSearchTableHTMLForm(out, prefString);
             out.append("</div></div></div></div>");
         }
-        out.append("<div class=\"card\">");
+        out.append("<div" + (isShowListCard() ? " class=\"card\"" : "") + ">");
         getSearchTableHTML(out);
         getSearchTableJavaScript(out);
         out.append("</div></div>");
@@ -269,7 +264,8 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         searchColumnArray = mergeSearchConditions(searchColumnArray, prefString);
         String searchColumns = StringUtils.join(searchColumnArray, ",");
         int searchColumnCountLocal = getSearchColumnCount();
-        int dateFieldCount = StringUtils.countMatches(searchColumns, dtConstant) + StringUtils.countMatches(searchColumns, "[ms]");
+        int dateFieldCount = StringUtils.countMatches(searchColumns, dtConstant) + StringUtils.countMatches(searchColumns, "[ms]")
+                + StringUtils.countMatches(searchColumns, "[dib]");
         int hiddenFieldCount = StringUtils.countMatches(searchColumns, "[hidden]");
         int defaultFieldsCount = searchColumnArray.length - dateFieldCount - hiddenFieldCount;
         if (autoAlignDates && dateFieldCount > 0)
@@ -286,7 +282,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 String searchColumnNameTmp[] = searchColumnArray[i].split("=", -1);
                 String searchColumnName = searchColumnNameTmp[0];
                 if (StringUtils.countMatches(searchColumnName, "[hidden]") <= 0 && !searchColumnName.startsWith(dtConstant)
-                        && !searchColumnName.startsWith("[ms]"))
+                        && !searchColumnName.startsWith("[ms]") && !searchColumnName.startsWith("[dib]"))
                 {
                     String[] tmp = searchColumnName.split("\\.");
                     String searchColumnLanguage = StringPool.BLANK;
@@ -304,8 +300,8 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                     }
                     if (searchFieldHTML.containsKey(searchColumnName))
                     {
-                        out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br>%s</div>", getLanguageValue(searchColumnLanguage),
-                                searchFieldHTML.get(searchColumnName)));
+                        out.append(String.format("<div class=\"col-md-4\"><label for='%s'>%s</label><br>%s</div>", searchColumnName,
+                                getLanguageValue(searchColumnLanguage), searchFieldHTML.get(searchColumnName)));
                     }
                     else
                     {
@@ -391,15 +387,15 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                                 hiddenTextTmp = "style=\"display:none \"";
                             }
                             out.append(String.format(
-                                    "<div class=\"col-md-4\"><label>%s</label><br/> <div class=\"form-group search-field-group input-group \"><div class=\"input-group-prepend\"> <select class=\"search-condition-select\" id=\"%s\" %s >%s</select></div> %s</div></div>",
-                                    getLanguageValue(searchColumnLanguage), searchColumnId, hiddenTextTmp, selectTextBuilder.toString(),
-                                    selectValueText.toString()));
+                                    "<div class=\"col-md-4\"><label for='%s'>%s</label><br/> <div class=\"form-group search-field-group input-group \"><div class=\"input-group-prepend\"> <select class=\"search-condition-select\" id=\"%s\" %s >%s</select></div> %s</div></div>",
+                                    searchColumnName, getLanguageValue(searchColumnLanguage), searchColumnId, hiddenTextTmp,
+                                    selectTextBuilder.toString(), selectValueText.toString()));
                         }
                         else
                         {
                             selectValueText = new StringBuilder(selectValueText.toString().replace("size=\"25\"", "size=\"39\""));
-                            out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/>%s</div>", getLanguageValue(searchColumnLanguage),
-                                    selectValueText.toString()));
+                            out.append(String.format("<div class=\"col-md-4\"><label for='%s'>%s</label><br/>%s</div>", searchColumnName,
+                                    getLanguageValue(searchColumnLanguage), selectValueText.toString()));
                         }
                     }
                 }
@@ -437,26 +433,37 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 {
                     searchColumnLanguage = tmp[0];
                 }
+                String cssClass = "";
+                if (searchColumnName.trim().startsWith("[dib]"))
+                {
+                    cssClass = "sqlDateInBetween";
+                }
+                else
+                {
+                    cssClass = "sqlDate";
+                }
                 searchColumnName = searchColumnName.replaceAll("\\[d\\]", StringPool.BLANK);
                 searchColumnName = searchColumnName.replaceAll("\\[ms\\]", StringPool.BLANK);
+                searchColumnName = searchColumnName.replaceAll("\\[dib\\]", "");
                 if (searchFieldHTML.containsKey(searchColumnName))
                 {
                     out.append(String.format("<div class=\"col-md-4\">%s</div>", searchFieldHTML.get(searchColumnName)));
                 }
                 else
                 {
-                    out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/>", getLanguageValue(searchColumnLanguage + "_FROM")));
+                    out.append(String.format("<div class=\"col-md-4\"><label for='%s'>%s</label><br/>", searchColumnName,
+                            getLanguageValue(searchColumnLanguage + "_FROM")));
                     out.append(String.format(
-                            "<div class=\"form-group search-date-group input-group\"> <select id=\"%s\" style=\"display: none;\"><option value=\"ge\">Greater Than Equals</option></select> <input type=\"text\" class=\"fromDate search sqlDate inp-bdr-rad\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\" size=\"20\"></div></div>",
+                            "<div class=\"form-group search-date-group search-field-group input-group\"> <select id=\"%s\" style=\"display: none;\"><option value=\"ge\">Greater Than Equals</option></select> <input type=\"text\" class=\"fromDate search sqlDate inp-bdr-rad\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\" size=\"20\"></div></div>",
                             searchColumnFromId, searchColumnName, searchColumnFromId));
-                    out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/>"
+                    out.append(String.format("<div class=\"col-md-4\"><label for='%s'>%s</label><br/>"
                             + "<div class=\"form-group search-date-group input-group\"> <select id=\"%s\" style=\"display: none;\">"
-                            + "<option value=\"le\">Less Than Equals</option>" + "</select><input type=\"text\" class=\"toDate search"
+                            + "<option value=\"le\">Less Than Equals</option>" + "</select><input type=\"text\" class=\"toDate search " + cssClass
                             + " sqlDate inp-bdr-rad\" readonly=\"readonly\"  name=\"%s\" searchCondition=\"%s\"" + " size=\"20\"></div></div>",
-                            getLanguageValue(searchColumnLanguage + "_TO"), searchColumnToId, searchColumnName, searchColumnToId));
+                            searchColumnName, getLanguageValue(searchColumnLanguage + "_TO"), searchColumnToId, searchColumnName, searchColumnToId));
                     if (getDefaultDate() != null && !getDefaultDate().equalsIgnoreCase(StringPool.BLANK)
-                            && getDataColumnToAddDefaultDateSerach() != null
-                            && getDataColumnToAddDefaultDateSerach().equalsIgnoreCase(searchColumnName))
+                            && getDataColumnToAddDefaultDateSearch() != null
+                            && getDataColumnToAddDefaultDateSearch().equalsIgnoreCase(searchColumnName))
                     {
                         setDefaultDateSetText(String.format(" setDefaultSearchDate('%s','%s','%s','%s'); ", searchFormId, searchColumnFromId,
                                 searchColumnToId, getDefaultDate()));
@@ -466,8 +473,6 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         }
         if (hiddenFields.size() > 0)
         {
-            out.append("<div style='display:none'> <div class=\"row\">");
-            out.append("<div class=\"col-md-4\"><div class=\"form-group\">  <div class=\"row\">");
             for (String searchColumnName : hiddenFields)
             {
                 String searchColumnNameTmp[] = searchColumnName.split("=", -1);
@@ -531,18 +536,19 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                         }
                         selectValueText.append("</select>");
                     }
-                    out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/> <select id=\"%s\">%s</select> %s</div>",
-                            getLanguageValue(searchColumnLanguage), searchColumnId, selectText.toString(), selectValueText.toString()));
+                    out.append(String.format(
+                            "<div style='display:none' class=\"col-md-4\"><label for='%s'>%s</label><br/> <select id=\"%s\">%s</select> %s</div>",
+                            searchColumnName, getLanguageValue(searchColumnLanguage), searchColumnId, selectText.toString(),
+                            selectValueText.toString()));
                 }
             }
             out.append("</div></div></div>");
         }
-        out.append("</div><br/><br/>");
+        out.append("</div><br/>");
         out.append("<div class=\"alepo-card-footer px-3 pt-3\">");
-        out.append(String.format("<input id='search-button' class='search-button' TYPE='submit' value='" + getLanguageValue("SEARCH_BUTTON")
-                + "' onclick='%s.draw(true);return false;'/> ", tableIdentifier));
+        out.append(String.format("<button type='submit' id='search-button' class='search-button' onclick='%s.draw(true);return false;'><i class=\"fa-solid fa-magnifying-glass btn-icon\"></i> " + getLanguageValue("SEARCH_BUTTON") + "</button>", tableIdentifier));
         out.append(
-                String.format("<input class='reset-button' TYPE='button'  value='" + getLanguageValue("RESET") + "' onclick='doReset(%s,\"%s\");'/>",
+                String.format("<button type='button' class='reset-button' onclick='doReset(%s,\"%s\");'><i class=\"fa-solid fa-arrows-rotate btn-outline-icon\"></i> " + getLanguageValue("RESET") + "</button>",
                         tableIdentifier, searchFormId, tableIdentifier));
         out.append("</div>");
         // if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))
@@ -634,6 +640,11 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 if (tagName.equalsIgnoreCase("actionHTML"))
                 {
                     actionHTML = (regexMatcher.group(2));
+                    if (!actionHTML.contains("float-right") && actionHTML.toLowerCase().contains("button"))
+                    {
+                        actionHTML = actionHTML.replaceAll("class='(.*?)'", "class='$1 float-right'");
+                        actionHTML = actionHTML.replaceAll("class=\"(.*?)\"", "class=\"$1 float-right\"");
+                    }
                 }
                 else if (tagName.equalsIgnoreCase("dataTableAdditionalJs"))
                 {
@@ -735,7 +746,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         out.append("'buttons': [" +
         "{" +
         "    extend: 'excel'," +
-        "    text: 'Excel'," +
+        "    text: '<i class=\"fa-solid fa-file-excel gear-icon\"></i>'," +
         "    action: function (e, dt, button, config) {" +
         "        var datatb = this;" +
         "        var oldStart = dt.settings()[0]._iDisplayStart;" +
@@ -762,14 +773,19 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         "}");
         if(showSearchColumnPreferences() == true)
         {
-        	out.append(",{extend:'colvis',text:'Columns',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"
-                    + tableId + "', '" + themeDisplay.getPortletDisplay().getId() + "'," + themeDisplay.getPlid() + "," + themeDisplay.getUserId()
-                    + " , '" + getSearchColumns().replaceAll("\\p{Cc}", "").strip() + "','"
-                    + GetterUtil.getString(preferenceSearchConditions(), StringPool.BLANK) + "')}}");
+            out.append(
+                    ",{extend:'colvis',text:'<i class=\"fa-solid fa-gear gear-icon\"></i>',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"
+                            + tableId + "', '" + themeDisplay.getPortletDisplay().getId() + "'," + themeDisplay.getPlid() + ","
+                            + themeDisplay.getUserId() + " , '" + getSearchColumns().replaceAll("\\p{Cc}", "").strip() + "','"
+                            + GetterUtil.getString(preferenceSearchConditions(), StringPool.BLANK) + "')}}");
         }
         out.append("],");
         out.append("'colReorder': true,");
-        out.append(String.format("'pagingType': '%s','dom': '%s','autoWidth':%s,'order':%s ,", sPaginationType, getsDom(), bAutoWidth, aaSorting));
+        out.append(String.format("'pagingType': '%s','dom': '%s','autoWidth':%s,", sPaginationType, getsDom(), bAutoWidth));
+        if (aaSorting != null)
+        {
+            out.append(String.format("'order':%s ,", aaSorting)); 
+        }
         out.append(String.format("'sTaglibTable': '%s' ,", sTaglibTable));
         out.append(String.format("'sTaglibSearchColumns': '%s' ,", getSearchColumns()));
         String usePostMethod = GetterUtil.getBoolean(getUsePostMethod(), false) ? "'type': 'POST'," : StringPool.BLANK;
@@ -791,7 +807,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
             Map<String, String> map = getKeyValues(getPushVariables());
             for (Entry<String, String> entry : map.entrySet())
             {
-                out.append(" data['" + entry.getKey() + "']  = " + entry.getValue() + ";");
+                out.append(" data['" + entry.getKey() + "']  = '" + entry.getValue() + "';");
             }
         }
         StringBuffer dateRestrictionBuffer = new StringBuffer();
@@ -799,12 +815,12 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         // case
         if (!isExternalSearchEnabled())
         {
-            out.append(String.format("var search = getSearchCriteria('%s');", searchFormId));
-            //
             if (!StringUtils.isEmpty(getDefaultDateSetText()))
             {
                 out.append(getDefaultDateSetText());
             }
+            out.append(String.format("var search = getSearchCriteria('%s');", searchFormId));
+            
             out.append(
                     " data['searchColumns']  = searchColumns; data['searchValues']  =  searchValues; data['searchConditions']  =  searchConditions;");
             // Adding function for date range restriction
@@ -830,7 +846,17 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
             out.append(String.format(" if(api.rows().data().length == 0){  showSearch('#%s','#%s'); } ", searchFormId, listFormId));
             out.append(String.format(" else { hideSearch('#%s','#%s'); } ", searchFormId, listFormId));
         }
+        if (!StringUtils.isEmpty(getAfterCallBackFunction()))
+        {
+            out.append(getAfterCallBackFunction() + "();");
+        }
         out.append("},");
+        if (!StringUtils.isEmpty(getInitCallBackFunction()))
+        {
+            out.append("'initComplete': function (settings, json) { ");
+            out.append(getInitCallBackFunction() + "();");
+            out.append("},");
+        }
         out.append(String.format(" 'columnDefs': [%s],", getColumnDefinations()));
         out.append(String.format(" 'columns': [%s],", getColumns()));
         if (rowGroupingJS != null && rowGroupingJS.size() > 0)
@@ -983,7 +1009,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
             String currentColumnName = getColumnNameByIndex(i);
             if (columnNameKey.equalsIgnoreCase("null") || columnNameKey.equalsIgnoreCase("details"))
             {
-                outText.append("{'className':'dt-control','orderable':false,'data':null,'defaultContent':''} ");
+                outText.append("{'className':'dt-control','orderable':false,'data':null,'defaultContent':'<i class=\"fa-solid fa-angle-down\"></i>'} ");
             }
             else if (columnNameKey.equalsIgnoreCase("checkBox"))
             {
@@ -995,7 +1021,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 {
                     fnRenderString = ", \"render\": function ( data, type, row ) { " + fnRenderFunctions.get(StringPool.BLANK + i) + " }";
                 }
-                outText.append(String.format("{ 'orderable': false, 'data': null, 'defaultContent': '' %s} ", fnRenderString));
+                outText.append(String.format("{ 'className':'chkbx-width','orderable': false, 'data': null, 'defaultContent': '' %s} ", fnRenderString));
             }
             else if (columnNameKey.startsWith("[eval]"))
             {
@@ -1009,6 +1035,15 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 outText.append(String.format("{'data' : '%s'  , 'name': '%s', 'title': '%s'  %s} ", currentColumnName, columnNameKey,
                         currentColumnName, fnRenderString));
             }
+            else if (columnNameKey.equalsIgnoreCase("noLabel"))
+            {
+                String fnRenderString = StringPool.BLANK;
+                if (fnRenderFunctions.containsKey(StringPool.BLANK + i))
+                {
+                    fnRenderString = ", \"render\": function (  data, type, row  ) { " + fnRenderFunctions.get(StringPool.BLANK + i) + " }";
+                }
+                outText.append(String.format("{'data': null, 'defaultContent': '' %s} ", fnRenderString));
+            }
             else
             {
                 String fnRenderString = StringPool.BLANK;
@@ -1019,8 +1054,8 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 else if (i == linkColumnIndex && fnRenderString.equals(StringPool.BLANK) && isShowUpdateLink())
                 {
                     fnRenderString = ", \"render\": function (  data, type, row ) { return '<a href=\"#\" onclick=\"javascript:return " + portletId
-                            + "updateRecord(\\''+row['" + deleteItemColumnName + "']+'\\');\">'+row['" + getColumnNameByIndex(linkColumnIndex)
-                            + "']+'</a>' }";
+                            + "updateRecord(\\''+row['" + deleteItemColumnName + "']+'\\');\">'+row['"
+                            + getColumnNameByIndex(linkColumnIndex) + "']+'</a>' }";
                 }
                 else if (fnRenderString.equals(StringPool.BLANK) && columnNameKey.startsWith(dtConstant))
                 {
@@ -1172,12 +1207,12 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         }
         catch (WindowStateException e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred: " + e.getMessage());
         }
         catch (SystemException e1)
         {
             logger.error(e1);
-            e1.printStackTrace();
+            logger.error("Error occurred: " + e1.getMessage());
         }
         return importUrl;
     }
@@ -1241,7 +1276,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         out.append(String.format("<form id=\"%s\" name=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getNamespace()
                 + "fm\" action=\"%s\" method=\"post\">", formId, deleteURL.toString()));
         out.append(String.format(
-                "<div class=\"alepo-list-header\"><div class=\"row\"><div class=\"col-4 generic-text-color list-header-align\">%s</div>",
+                "<div class=\"alepo-list-header\"><div class=\"row\"><div class=\"col-auto generic-text-color list-header-align\">%s</div>",
                 getLanguageValue(languageKeyPrefix + "_LIST")));
         String addButtonHTML = StringPool.BLANK;
         String deleteButtonHTML = StringPool.BLANK;
@@ -1250,24 +1285,24 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         String exportButtonHTML = StringPool.BLANK;
         if (Boolean.valueOf(addVisible))
         {
-            addButtonHTML = "<span " + getDisplay(tableIdentifier + "-" + "addbutton") + "><input id=\"add-button\" class=\"add-button float-right "
-            		+ formId + "_addbutton\" onclick=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getId()
-                    + "addRecord()\" type=\"button\" value=\"" + getLanguageValue(languageKeyPrefix + "_ADD") + "\" /></span>";
+            addButtonHTML = "<span " + getDisplay(tableIdentifier + "-" + "addbutton") + "><button type='button' id=\"add-button\" class=\"add-button float-right "
+                    + formId + "_addbutton\" onclick=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getId()
+                    + "addRecord()\"><i class=\"fa-solid fa-plus btn-icon\"></i> " + getLanguageValue(languageKeyPrefix + "_ADD") + "</button></span>";
         }
         if (!StringUtils.isEmpty(enableImportExport))
         {
-            importButtonHTML = "<input id=\"import-button\" class=\"import-button float-right \" type=\"button\" value=\""
-                    + getLanguageValue("IMPORT") + "\" onClick=\"javascript:openPopUpForImport('" + enableImportExport + "','" + getImportURL() + "',"
-                    + tableIdentifier + ",'#" + formId + "','','json');\"  />";
-            exportButtonHTML = "<input id=\"export-button\" class=\"export-button float-right \" type=\"button\" value=\""
-                    + getLanguageValue("EXPORT") + "\" onClick=\"javascript:confirmExport('delmultiple','" + getExportURL() + "'," + tableIdentifier
-                    + ",'#" + formId + "','','json');\" style=\"display: none;\"  />";
+            importButtonHTML = "<button type='button' id=\"import-button\" class=\"import-button float-right\" onClick=\"javascript:openPopUpForImport('" + enableImportExport + "','" + getImportURL() + "',"
+                    + tableIdentifier + ",'#" + formId + "','','json');\"><i class=\"fa-solid fa-file-import btn-icon\"></i> "
+                    + getLanguageValue("IMPORT") + "</button>";
+            exportButtonHTML = "<button type='button' id=\"export-button\"  style=\"display: none;\" class=\"export-button float-right\" onClick=\"javascript:confirmExport('delmultiple','" + getExportURL() + "'," + tableIdentifier
+                    + ",'#" + formId + "','','json');\"><i class=\"fa-solid fa-file-export btn-icon\"></i> "
+                    + getLanguageValue("EXPORT") + "</button>";
         }
         if (Boolean.valueOf(deleteVisible))
         {
-            deleteButtonHTML = "<input id=\"" + tableIdentifier + "_delete-button\" class=\"delete-button float-right \" type=\"button\" value=\""
-                    + getLanguageValue(languageKeyPrefix + "_DELETE") + "\" onClick=\"javascript:confirmDelRecords('delmultiple','" + deleteURL + "',"
-                    + tableIdentifier + ",'#" + formId + "','','json');\" style=\"display: none;\" />";
+            deleteButtonHTML = "<button type='button' id=\"" + tableIdentifier + "_delete-button\" class=\"delete-button float-right\" style=\"display: none;\" onClick=\"javascript:confirmDelRecords('delmultiple','" + deleteURL + "',"
+                    + tableIdentifier + ",'#" + formId + "','','json');\"><i class=\"fa-regular fa-trash-can btn-icon\"></i> "
+                    + getLanguageValue(languageKeyPrefix + "_DELETE") + "</button>";
         }
         // if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))
         // {
@@ -1277,7 +1312,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         // + getLanguageValue("SHOW_SEARCH") + "\" onClick=\"showSearch('#%s','#%s');\"
         // />", searchFormId, formId);
         // }
-        out.append(String.format("<div class=\"col actions list-button-padding\">%s %s %s %s %s %s</div></div></div><div class=\"alepo-card-body\">",
+        out.append(String.format("<div class=\"col actions list-button-padding\">%s %s %s %s %s %s</div></div></div><div class=\"alepo-list-body\">",
                 addButtonHTML, searchButtonHTML, importButtonHTML, exportButtonHTML, deleteButtonHTML, GetterUtil.getString(actionHTML)));
         // table processing
         String tableId = tableIdentifier + "-table";
@@ -1298,7 +1333,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 logger.info("evalString :" + evalString);
                 out.append("<th>" + evalString + "</th>");
             }
-            else if (entry.getKey().equalsIgnoreCase("null"))
+            else if (entry.getKey().equalsIgnoreCase("null") || entry.getKey().equalsIgnoreCase("noLabel"))
             {
                 out.append("<th></th>");
             }

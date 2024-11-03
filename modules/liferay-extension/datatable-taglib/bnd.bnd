@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Datatable Taglib
 Bundle-SymbolicName: com.alepo.se.taglib.datatable
-Bundle-Version: 12.2.8
+Bundle-Version: 12.3.2
 Revision: HEAD
 Branch: main
 Import-Package:\

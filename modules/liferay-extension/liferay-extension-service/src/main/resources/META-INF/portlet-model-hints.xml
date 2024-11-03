@@ -79,7 +79,7 @@
 		<field name="affiliateIndex" type="long" />
 		<field name="pushNotificationToken" type="String" />
 		<field name="pin" type="String" />
-		<field name="mobile" type="long" />
+		<field name="mobile" type="Long" />
 		<field name="deviceToken" type="String" />
 		<field name="keycloakId" type="String" />
 	</model>
