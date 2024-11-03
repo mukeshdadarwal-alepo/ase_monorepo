@@ -1,16 +1,23 @@
 package com.alepo.se.theme;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.license.LicenseUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.liferay.document.library.kernel.exception.NoSuchFileEntryException;
+import com.liferay.document.library.kernel.model.DLFolderConstants;
+import com.liferay.document.library.kernel.service.DLAppLocalService;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.module.framework.ModuleServiceLifecycle;
+import com.liferay.portal.kernel.repository.model.FileEntry;
 import com.liferay.portal.kernel.template.TemplateContextContributor;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
+import com.liferay.portal.kernel.util.CookieKeys;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.util.PropsUtil;
@@ -18,6 +25,7 @@ import com.liferay.portal.util.PropsUtil;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -45,7 +53,10 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
     private ModuleServiceLifecycle _systmeCheckInitialized;
     @Reference
     SystemConfigurationsLocalService systemConfigurationsLocalService;
+    private static final String DEFAULT_COLOR_SCHEME = "'crimson': {'50': '#fff0f1','100': '#ffe2e4','200': '#ffc9cf','300': '#ff9da9','400': '#ff667b','500': '#ff3152','600': '#f00e3c','700': '#e10538','800': '#aa0732','900': '#910a31','950': '#520016'}";
 
+    @Reference
+    private DLAppLocalService dlAppLocalService;
 
     @Activate
     public void activate()
@@ -67,6 +78,15 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         contextObjects.put("calendarDateFormat", calendarDateFormat());
         contextObjects.put("user_roles", getRoles(themeDisplay.getUser()));
         contextObjects.put("last_login_time", getLastLogin(themeDisplay.getUser()));
+        contextObjects.put("toastTimeProperty", getToastTimeProperty());
+        contextObjects.put("logo_light_path", getLogoUrl(themeDisplay, "logo-light"));
+        contextObjects.put("logo_dark_path", getLogoUrl(themeDisplay, "logo-dark"));
+        boolean isDarkTheme = GetterUtil.getBoolean(
+                CookieKeys.getCookie(httpServletRequest, "darkTheme"), false);
+
+        contextObjects.put("initial_logo_path",
+                isDarkTheme ? getLogoUrl(themeDisplay, "logo-dark") : getLogoUrl(themeDisplay, "logo-light"));
+        contextObjects.put("is_dark_theme", isDarkTheme);
         // If the user is logged in , then read the session varible which was set in
         // LicenseInfoTrackerOnLoginEvent, else read it directly from LicenseUtil. As
         // LicenseUtil.getMessageToSend() is heavy operation to perform which adversaly
@@ -80,6 +100,90 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         {
             contextObjects.put("license_expiration_message", LicenseUtil.getMessageToSend());
         }
+        assignColors(contextObjects);
+    }
+
+    private String getLogoUrl(ThemeDisplay themeDisplay, String defaultFileName) {
+        String fileName = defaultFileName.replace(".png", "");
+
+        // Check theme settings for custom logo file names
+        if ("logo-light".equals(fileName)) {
+            String lightLogo = themeDisplay.getThemeSetting("light-logo");
+            fileName = (lightLogo != null && !lightLogo.isEmpty()) ? lightLogo : fileName;
+        } else if ("logo-dark".equals(fileName)) {
+            String darkLogo = themeDisplay.getThemeSetting("dark-logo");
+            fileName = (darkLogo != null && !darkLogo.isEmpty()) ? darkLogo : fileName;
+        }
+
+        try {
+            // Attempt to get the file from the Document Library root
+            FileEntry fileEntry = dlAppLocalService.getFileEntry(
+                    themeDisplay.getScopeGroupId(),
+                    DLFolderConstants.DEFAULT_PARENT_FOLDER_ID,
+                    fileName
+            );
+
+            // Generate the URL for the file
+            String url = "/documents/" + themeDisplay.getScopeGroupId() + "/" +
+                    fileEntry.getFolderId() + "/" + fileEntry.getTitle();
+
+            LOGGER.debug("Logo URL generated: " + url);
+            return url;
+        } catch (NoSuchFileEntryException e) {
+            // This is an expected scenario when the file doesn't exist, so we'll log it as INFO
+            LOGGER.trace("Logo not found in Document Library. Using default path.");
+        } catch (PortalException e) {
+            LOGGER.warn("Unexpected error retrieving logo image from Document Library");
+        }
+
+        // Fallback to the default logo in the theme
+        return themeDisplay.getPathThemeImages() + "/logo/" + defaultFileName + ".png";
+    }
+
+    private void assignColors(Map<String, Object> contextObjects)
+    {
+        Map<String, String> colorMap = parseColorConfig(
+                GetterUtil.getString(systemConfigurationsLocalService.get("colorScheme"), DEFAULT_COLOR_SCHEME));
+        if (!colorMap.isEmpty())
+        {
+            contextObjects.put("alepoColor50", colorMap.get("50"));
+            contextObjects.put("alepoColor100", colorMap.get("100"));
+            contextObjects.put("alepoColor200", colorMap.get("200"));
+            contextObjects.put("alepoColor300", colorMap.get("300"));
+            contextObjects.put("alepoColor400", colorMap.get("400"));
+            contextObjects.put("alepoColor500", colorMap.get("500"));
+            contextObjects.put("alepoColor600", colorMap.get("600"));
+            contextObjects.put("alepoColor700", colorMap.get("700"));
+            contextObjects.put("alepoColor800", colorMap.get("800"));
+            contextObjects.put("alepoColor900", colorMap.get("900"));
+            contextObjects.put("alepoColor950", colorMap.get("950"));
+        }
+    }
+
+
+    private Map<String, String> parseColorConfig(String colorConfig)
+    {
+        Map<String, String> colorMap = new HashMap<>();
+        int startIndex = colorConfig.indexOf("{");
+        int endIndex = colorConfig.lastIndexOf("}");
+        if (startIndex != -1 && endIndex != -1 && startIndex < endIndex)
+        {
+            // Extract the content inside the curly braces, if curly braces are added in
+            // input
+            colorConfig = colorConfig.substring(startIndex + 1, endIndex).trim();
+        }
+        String[] colorPairs = colorConfig.split(",");
+        for (String colorPair : colorPairs)
+        {
+            String[] parts = colorPair.trim().split(":");
+            if (parts.length == 2)
+            {
+                String key = parts[0].trim().replace("'", "");
+                String value = parts[1].trim().replace("'", "");
+                colorMap.put(key, value);
+            }
+        }
+        return colorMap;
     }
 
 
@@ -174,7 +278,7 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
 
     /**
      * The data read from portal-ext.properties should be read from Theme configuration
-     * 
+     *
      * @param httpServletRequest
      * @return
      */
@@ -205,6 +309,19 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         {
             return "";
         }
+    }
+
+
+    /**
+     * Retrieves the toast time duration from properties.
+     * 
+     * @return the toast time duration as a {@link String}, or an empty string if property
+     *         not found.
+     */
+    private String getToastTimeProperty()
+    {
+        String toastTime = PropsUtil.get("toaster.message.duration");
+        return toastTime != null ? toastTime : (String) StringPoolExt.EMPTY;
     }
 
     /** The Constant logger. */

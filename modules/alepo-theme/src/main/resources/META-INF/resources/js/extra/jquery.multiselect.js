@@ -24,9 +24,9 @@ if(jQuery) (function($){
 			searchConditionAttr = $(this).attr("searchCondition");
 		}
 		$(this).removeAttr("disabled");
-        var html = '<input type="text" readonly="readonly" '+disabled+' class="multiSelect" id="'+$(select).attr('name')+'_display" value="" style="cursor: default;" />';
-        html += '<div class="multiSelectOptions" style="position: absolute; z-index: 99999; display: none;">';
-        html += '<div style="background:#ffffff;padding:2px;margin-bottom: 1px;"><input type="text" class="searchcontainer" style="height:34px;width: 100% !important;" /> </div>';
+		    var html = '<input type="text" readonly="readonly" '+disabled+' class="multiSelect" id="'+$(select).attr('name')+'_display" value="" style="cursor: default;" />';
+        html += '<div class="multiSelectOptions" style="position: absolute; z-index: 900; display: none;">';
+        html += '<div style="padding:2px;margin-bottom: 1px;"><input type="text" class="searchcontainer" style="height:34px;width: 100% !important;" /> </div>';
         if( o.selectAll ) html += '<label class="selectAll"><input type="checkbox" class="selectAll" />' + o.selectAllText + '</label>';
         var selectedValues = "";
         $(select).find('OPTION').each( function() {
@@ -49,12 +49,16 @@ if(jQuery) (function($){
         
 
         if( o.showConfirmation != false ) {
-          html += '<div class="multiSelectConfirmation" style="position: absolute; z-index: 99999; display: none;">';
+          html += '<div class="multiSelectConfirmation" style="position: absolute; z-index: 900; display: none;">';
           html += '<a href="#">' + o.showConfirmation + '</a>';
           html += '</div>';
         }	
-	
-		var tooltipOpt = $('<input id="'+$(select).attr("name")+'" class="multiselect_hidden_required '+className.replace("search","")+'" '+disabled+'  type="hidden" name="'+$(select).attr("name")+'_hidden" value="'+selectedValues+'" />');			
+    var requiredMultiple = "";
+    if (className && className.includes('required'))
+    {
+      requiredMultiple = "validate-multiselect";
+    }
+		var tooltipOpt = $('<input id="'+$(select).attr("name")+'" class="multiselect_hidden_required '+className.replace("search","")+' '+requiredMultiple+'" '+disabled+'  type="hidden" name="'+$(select).attr("name")+'_hidden" value="'+selectedValues+'" />');
 		$(select).after(tooltipOpt);
 		
 		
@@ -163,7 +167,7 @@ if(jQuery) (function($){
           $(this).parent().parent().multiSelectUpdateSelected(o);
           $(this).parent().parent().find('LABEL').removeClass('checked').find('INPUT:checked').parent().addClass('checked');
           $(this).parent().parent().prev('.multiSelect').focus();
-          if( !$(this).attr('checked') ) $(this).parent().parent().find('INPUT:checkbox.selectAll').attr('checked', false).parent().removeClass('checked');
+          if( !$(this).prop('checked') ) $(this).parent().parent().find('INPUT:checkbox.selectAll').prop('checked', false).parent().removeClass('checked');
           if( callback ) callback($(this));
         });
 
@@ -344,23 +348,6 @@ if(jQuery) (function($){
           left: multiSelectOptionsOffset.left + 'px'
         });
       }
-
-      // Disappear on hover out
-      multiSelectCurrent = $(this);
-      var timer = '';
-
-      var multiSelectHoverCallback = function() {
-        if( o.focusTimeout != false ) {
-          timer = setTimeout('jQuery(multiSelectCurrent).multiSelectOptionsHide(); $(multiSelectCurrent).unbind("hover");', o.focusTimeout);
-        }
-      };
-
-      $(this).next('.multiSelectOptions').hover( function() {
-        clearTimeout(timer);
-      }, multiSelectHoverCallback).next('.multiSelectConfirmation').hover( function() {
-        clearTimeout(timer);
-      }, multiSelectHoverCallback);
-
     },
 
     // Update the textbox with the total number of selected items

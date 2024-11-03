@@ -19,6 +19,7 @@ var globalDateFormat = "dd-MMM-yyyy";
 var globalTimeFormat = "HH:mm:ss";
 var globalServerDateTime;
 var calendarDateFormat = "dd-M-yy";
+var toastTimeProperty;
 function getSearchDateFormat(){
 	var searchDateFormat ;
 	try {
@@ -29,6 +30,102 @@ function getSearchDateFormat(){
 	}
 	return searchDateFormat; 
 }
+
+// Function to get the current theme from localStorage
+function getCurrentTheme() {
+    return localStorage.getItem('darkTheme') === 'true' ? 'moon' : 'sun';
+}
+
+// Function to set the theme in localStorage
+function setTheme(isDark) {
+    localStorage.setItem('darkTheme', isDark);
+}
+
+function applyColor(colorTheme) {
+    const isLight = colorTheme !== 'moon';
+    setTheme(!isLight); // Update localStorage
+
+    function applyStylesToDocument(doc) {
+        if (!doc.body) return; // Skip if body is not available
+
+        const docBody = doc.body;
+        const docRoot = doc.documentElement;
+
+        // Apply class to body
+        docBody.classList.toggle('sun', isLight);
+        docBody.classList.toggle('moon', !isLight);
+
+        // Apply styles to root element
+        const colorMappings = {
+            '--alepo-color50': [alepoColor50, alepoColor950],
+            '--alepo-color100': [alepoColor100, alepoColor900],
+            '--alepo-color200': [alepoColor200, alepoColor800],
+            '--alepo-color300': [alepoColor300, alepoColor700],
+            '--alepo-color400': [alepoColor400, alepoColor600],
+            '--alepo-color500': [alepoColor500, alepoColor500],
+            '--alepo-color600': [alepoColor600, alepoColor400],
+            '--alepo-color700': [alepoColor700, alepoColor300],
+            '--alepo-color800': [alepoColor800, alepoColor200],
+            '--alepo-color900': [alepoColor900, alepoColor100],
+            '--alepo-color950': [alepoColor950, alepoColor50],
+            '--alepo-color-black': [alepoColorBlack, alepoColorWhite],
+            '--alepo-color-white': [alepoColorWhite, alepoColorBlack],
+            '--alepo-color0': [alepoColorWhite, alepoColorBlack],
+            '--alepo-color1000': [alepoColorBlack, alepoColorWhite],
+            '--nav-text-color': ['initial', '#fff'],
+            '--alepo-background': [alepoColor50, 'var(--dark)']
+        };
+
+        Object.entries(colorMappings).forEach(([property, [lightValue, darkValue]]) => {
+            docRoot.style.setProperty(property, isLight ? lightValue : darkValue);
+        });
+
+        // Apply specific styles
+        doc.querySelector('.bg-whiteColor')?.style.setProperty('background-color', isLight ? 'var(--white)' : 'var(--dark)');
+        doc.querySelector('.border-gray300Color')?.style.setProperty('border-color', isLight ? 'var(--gray-300)' : 'var(--gray-800)');
+    }
+
+    // Apply to main document
+    applyStylesToDocument(document);
+
+    // Function to apply styles to an iframe
+    function applyStylesToIframe(iframe) {
+        try {
+            if (iframe.contentDocument) {
+                applyStylesToDocument(iframe.contentDocument);
+            }
+        } catch (e) {
+            console.error('Error applying styles to iframe:', e);
+        }
+    }
+
+    // Apply to existing iframes
+    document.querySelectorAll('iframe').forEach(applyStylesToIframe);
+
+    // Set up a MutationObserver to watch for new iframes
+    const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+            if (mutation.type === 'childList') {
+                mutation.addedNodes.forEach((node) => {
+                    if (node.tagName === 'IFRAME') {
+                        applyStylesToIframe(node);
+                    }
+                });
+            }
+        });
+    });
+
+    // Start observing the document with the configured parameters
+    observer.observe(document.body, { childList: true, subtree: true });
+}
+
+// Function to apply theme on page load or refresh
+function applyThemeOnLoad() {
+    const currentTheme = getCurrentTheme();
+    applyColor(currentTheme);
+}
+
+
 function getDisplayDateFormat(){
 	try {
 		displayDateFormat = new SimpleDateFormat(globalDateFormat);
@@ -100,39 +197,37 @@ function verifyAndSearch(oTable,formId){
 function popup(title, url){
 	modalPopup(title, url);
 }	
-function popupWithData(title, url,urlData){
-	var currectDate1 = new Date();
-	var currentTime1 = currectDate1.getTime();
-	var popup = new Liferay.Popup( 
-	{ 
-		stack: true,
-		draggable: true,
-		title: title, 
-		position:[300,300],
-		modal: true, 
-		width: 'auto',
-		height: 'auto',
-		resizable: false,
-		url: url,
-		urlData: urlData,
-		open: function(event, ui) {			
-			$(document).ajaxStop(
-				function(){
-					setTimeout(function(){
-						$(".ui-dialog-content").append('<script type="text/javascript" 	src="/o/alepo-theme/js/ase/onload.js?t=' + currentTime1 + '"></script>');
-					},100);				
-					$(document).unbind('ajaxStop');
-				}
-			);			
-		}
-	});
+function popupWithData(title, url, _height, _width, dialogId, urlData) {
+    if (!dialogId) {
+        dialogId = 'dialog-' + Liferay.ThemeDisplay.getPlid();
+    }
+    checkUserLoggedStatus();
+    Liferay.Util.openWindow({
+        dialog: {
+            cssClass: 'container-fluid-max-sm',
+            destroyOnHide: true,
+            centered: true,
+            //toolbars : false,
+            resizable: false,
+            modal: true,
+            url: url + (urlData ? '?' + urlData : ''), // Append urlData if provided
+            height: _height,
+            width: _width
+        },
+        dialogIframe: {
+            bodyCssClass: 'custom-css-class'
+        },
+        id: dialogId,
+        title: Liferay.Language.get("" + title),
+        uri: url
+    });
 }
 function validateAndPopup(formId,title, url, _width=450, _height=630, dialogId){
 	if($('#'+formId).valid()){
 		modalPopup(title, url, _width,_height,dialogId);
 	}
 }
-function modalPopup(_title, _url, _width=450, _height=630, dialogId) {
+function modalPopup(_title, _url, _width=450, _height=630, dialogId) {	
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
@@ -195,8 +290,11 @@ function closePopup(dialogId) {
 	}
 	
 }
+function closeForm(url) {
+	location.href=url;
+}
 
-function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack) {
+function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack, customMsgFlag ,buttonsToDisable) {
 	var actionHTML;
 	clearAlert();
 	jQuery('#' + formId).addClass('crudform error');
@@ -205,8 +303,23 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 		beforeSubmit : function() {
 			clearAlert();
 			if ($('#' + formId).valid()) {
-				//actionHTML = $('#' + formId).find('.actions').html();
+                if (buttonsToDisable && Array.isArray(buttonsToDisable)) {
+                    buttonsToDisable.forEach(function(buttonId) {
+                        var $button = $('#' + buttonId);
+                        $button.prop('disabled', true);
+                        // Find existing icon and replace with spinner
+                        var $icon = $button.find('i');
+                        if ($icon.length > 0) {
+                            $icon.data('original-class', $icon.attr('class'));
+                            $icon.attr('class', 'spin-icon fa fa-spinner fa-spin');
+                        } else {
+                            // If no icon exists, prepend spinner
+                            $button.prepend('<i class="spin-icon fa fa-spinner fa-spin"></i> ');
+                        }
+                    });
+                }else {
 				showProgressAlert($('#' + formId), "Processing request!");
+                }
 				return true;
 			}
 			return false;
@@ -218,7 +331,9 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 				 * If extendSuccessAction is true do not show show 	
 				 */
 				if (isSucceeded(data.statusCode) ) {
-					showSuccessAlert($('#' + formId), data.statusText);
+					if(!customMsgFlag){
+						showSuccessAlert($('#' + formId), data.statusText);
+					}
 					if(extendSuccessAction){
 						
 						extendSuccessActionCall(data, extendSuccessAction, onSuccessCallBack);
@@ -231,29 +346,15 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 				} else {
 					showErrorAlert($('#' + formId), data.statusText);
 				}
-				
-				//$('#' + formId).find('.actions').html(actionHTML);
 				resetProgressAlert($('#' + formId));
-				/**
-				 * onsuccess attribute of the form is deprecated , as there are less usage of it and can be 
-				 * easily replaced with onSuccessExecute. Handling this attribute is making the factionality 
-				 * redundant is not supported henceforth 
-				 */
-				/*var onsuccess = $('#' + formId).attr("onsuccess");
-				try{
-	    			if(onsuccess!=null && onsuccess!=undefined && onsuccess!=""){
-	    				parent[onsuccess](data);
-	    			}
-	    			
-	    		}catch(err){
-	    			console.log('err',err);
-	    			try{
-	    				window[onsuccess](data);
-	    			}catch(e){}
-	    		}*/
-	    		
 			}catch(err){
 				console.error('Error occurred ',err);
+			} finally {
+                 // Re-enable specified buttons
+                 restoreButtons(buttonsToDisable);
+				 if (!buttonsToDisable || !Array.isArray(buttonsToDisable)) {
+					resetProgressAlert($('#' + formId));
+				}
 			}
 		},
 		error : function(error) {
@@ -269,11 +370,34 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
     		}
     		catch(err){
     			console.error('Error occurred ',err);
+    		} finally {
+                  // Re-enable specified buttons
+                  restoreButtons(buttonsToDisable);
+				  if (!buttonsToDisable || !Array.isArray(buttonsToDisable)) {
+					resetProgressAlert($('#' + formId));
+				}
     		}
 		}
 	});
 	$('#' + formId).validate();
 }
+
+function restoreButtons(buttonsToDisable) {
+    if (buttonsToDisable && Array.isArray(buttonsToDisable)) {
+        buttonsToDisable.forEach(function(buttonId) {
+            var $button = $('#' + buttonId);
+            $button.prop('disabled', false);
+            // Restore original icon or remove spinner
+            var $icon = $button.find('i.fa-spinner');
+            if ($icon.data('original-class')) {
+                $icon.attr('class', $icon.data('original-class'));
+            } else {
+                $icon.remove();
+            }
+        });
+    }
+}
+
 function extendSuccessActionCall(data,extendSuccessAction,onSuccessCallBack){
 	try
 	{
@@ -323,7 +447,7 @@ function showProgressAlert(formId, statusText) {
 	$(formId).find('.actions').find('input').each(function() {
 	  Liferay.Util.toggleDisabled(this,true);
 	});
-	$(formId).find('.actions').append('<img class="'+$(formId).attr('id')+'_processing_img" src="/o/wintersky-theme/images/ajax/loader-small.gif" width="30" height="30">');
+	$(formId).find('.actions').append('<span class="'+$(formId).attr('id')+'_processing_img"><i class="fa fa-spinner fa-spin"></i></span>');
 }
 function resetProgressAlert(formId){
 	$(formId).find('.actions').find('input').each(function() {
@@ -338,22 +462,25 @@ function resetProgressAlert(formId){
  * @returns
  */
 function showSuccessAlert(formId, statusText, toastTime) {
-	/*console.log('showSuccessAlert',formId, statusText);
-	$(formId)
-			.before(
-					'<div class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Success:</strong>'
-							+ statusText
-							+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
-	$('.alert').fadeOut(10000);*/
 	Liferay.Util.openToast({
 		title: 'Success:',
 		message: statusText,
 		toastProps: {
-			autoClose: toastTime || 5000,
+			autoClose: toastTime || toastTimeProperty || 10000
 		},
 		type: 'success',
 	});
 	
+}
+function showSuccessAlertMessageDisappear(formId, statusText, toastTime, disableAutoClose) {
+	Liferay.Util.openToast({
+		title: 'Success:',
+		message: statusText,
+		toastProps: {
+			autoClose: disableAutoClose ? false : (toastTime || toastTimeProperty || 10000)
+		},
+		type: 'success',
+	});
 }
 /**
  * 
@@ -362,21 +489,27 @@ function showSuccessAlert(formId, statusText, toastTime) {
  * @returns
  */
 function showErrorAlert(formId, statusText, toastTime) {
-	/*$(formId)
-			.before(
-					'<div class="alert alert-dismissible alert-danger" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-exclamation-full"><use xlink:href="/o/admin-theme/images/clay/icons.svg#exclamation-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Error:</strong>'
-							+ statusText
-							+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
-	$('.alert').fadeOut(10000);*/
 	Liferay.Util.openToast({
 		title: 'Error:',
 		message: statusText,
 		toastProps: {
-			autoClose: toastTime || 5000,
+			autoClose: toastTime || toastTimeProperty || 10000
 		},
 		type: 'danger',
 	});
 }
+
+function showWarningAlert(statusText, toastTime) {
+	Liferay.Util.openToast({
+		title: 'Warning:',
+		message: statusText,
+		toastProps: {
+			autoClose: toastTime || toastTimeProperty || 10000
+		},
+		type: 'warning',
+	});
+}
+
 function clearAlert() {
 	$('.alert').remove();
 }
@@ -455,6 +588,11 @@ function setRestrictionOnDateSerach(searchFordId,fromField,toField,days){
 	  return true;
 	}
 
+}
+function validateDecimalInput(event) 
+{
+    const input = event.target;
+    input.value = input.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');
 }
 function removeLastZeroOfDate(date){
 	try
@@ -705,6 +843,8 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 				if (responseType=='json'){
 					var actionHTML;
 					var boundary = resultId;
+					var customMsg = message;
+					var msg;
 					$.ajax({
 						url:  url,
 						type: 'POST',
@@ -730,7 +870,23 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 									onSuccessCallBack(data);
 								}
 								else{
-									showSuccessAlert(boundary, data.statusText);	
+								    var blockMessage = Liferay.Language.get('BLOCK_VOICERATE');
+								    var unblockMessage= Liferay.Language.get('UNBLOCK_VOICERATE');
+								    var recordCount = getCheckedCount(elementName);
+								    if(customMsg == blockMessage)
+								    {
+                                     msg = recordCount + " record(s) of Zone Rates blocked successfully.";
+                                     showSuccessAlert(boundary,msg);
+                                    }
+                                    else if(customMsg == unblockMessage)
+                                    {
+                                     msg = recordCount + " record(s) of Zone Rates unblocked successfully.";
+                                     showSuccessAlert(boundary,msg);
+                                    }
+                                    else
+                                    {
+									showSuccessAlert(boundary, data.statusText);
+									}
 								}
 								
 							} else {
@@ -760,7 +916,7 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 						data:postData,
 						beforeSend: function(){
 							$('.response').remove();
-							$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
+							$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i> Processing...</h3>' });
 							return true;
 						},
 						success: function(result){
@@ -1075,7 +1231,7 @@ function loadCustomFileds(entityName, recordId, divIdToPopulate){
 	customFieldsURL.setParameter("recId",recordId);
 	customFieldsURL.setWindowState("exclusive");
 	customFieldsURL.setPlid(customFieldPid);
-	customFieldsURL.setPortletId("customfields_WAR_alepoutils5231");
+	customFieldsURL.setPortletId("customfields_WAR_alepoutils");
 	$.ajaxq('ajaxQueue', {
 		mode:'queue',
 		type: "get",
@@ -1107,7 +1263,7 @@ function displayPage(url, divToReplace, extendSuccessAction, actionDiv){
 		beforeSend: function()
 		{
 			actionHTML = $(actionDiv).find('.actions').html();
-			$(actionDiv).find('.actions').html('<span class="processing ml-8">&nbsp;</span>');
+			$(actionDiv).find('.actions').html('<span class="processing ml-8"><i class="fa fa-spinner fa-spin"></i></span>');
 			$('.response').remove();
 			return true;
 		},
@@ -1309,36 +1465,34 @@ function getQueryParameters() {
   
   return queryParams;
 }
+function removeFile()
+ {
+   $('#fileName').text('');
+ }
 
 // Function to Destroy and Recreate datePicker
 function datepickerDestroyandRecreate(){
 	 $('input.datepicker').datepicker('destroy').datepicker();
     $('#ui-datepicker-div').remove();
-    $('.datepicker').datepicker(event,ui);
 }
+document.addEventListener('DOMContentLoaded', function() {
+  const fileInputs = document.getElementsByClassName('dataInputFile');
+  const fileNameDisplays = $('#fileName');
 
-// Function to add minutes to DateTime
-function addMinutesToDateTime(dateTimeString, minutesToAdd) {
-    // Create a Date object directly from the input string
-    const dateTime = new Date(dateTimeString);
+  // Convert HTMLCollection to Array for easier manipulation
+  Array.from(fileInputs).forEach((fileInput, index) => {
+    fileInput.addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      const fileNameDisplay = fileNameDisplays[index];
 
-    // Add the minutes
-    dateTime.setMinutes(dateTime.getMinutes() + minutesToAdd);
-
-    // Format the date and time to "Month Day, Year HH:mm:ss"
-    const formattedDateTime = dateTime.toLocaleString('en-US', {
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
+      if (file) {
+        fileNameDisplay.textContent = file.name;
+      } else {
+        fileNameDisplay.textContent = 'No file chosen';
+      }
     });
-
-    return formattedDateTime;
-}
-
+  });
+});
 function checkUserLoggedStatus(){
 	Liferay.Service(
 			  '/user/get-current-user',

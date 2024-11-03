@@ -99,10 +99,10 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 			
 			for(var i=0; i<aoColumns.length; i++){
 				var column = aoColumns[i];
-				if(column.sName){
+				if(column.sName && column.title.trim() !== ''){
 					var visibleCheck = column.bVisible ? 'checked': '';
-					var searchableCheck = (mergedColumns.includes(column.sName) || column.sName.indexOf('group_concat') >0 ) ? 'checked': '';
-					var disableSearchCheck = (searchColumns.includes(column.sName) || column.sName.indexOf('group_concat') >0)  ? 'disabled': '';
+					var searchableCheck = (mergedColumns.toLowerCase().includes(column.sName.toLowerCase()) || column.sName.toLowerCase().indexOf('group_concat') > 0) ? 'checked' : '';
+                    var disableSearchCheck = (searchColumns.toLowerCase().includes(column.sName.toLowerCase()) || column.sName.toLowerCase().indexOf('group_concat') > 0) ? 'disabled' : '';
 					if((column.sName).indexOf("table.") == -1){
 						disableSearchCheck = 'disabled';
 						searchableCheck = '';
@@ -137,14 +137,14 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 		            click: function() {
 		                savePreferences();
 		            },
-		            class: "btn btn-outline-primary"
+		            class: "btn btn-outline-secondary"
 		        },
 		        {
 		            text: ''+Liferay.Language.get('CLEAR_PREFERENCES'),
 		            click: function() {
 		                clearPreferences();
 		            },
-		            class: "btn btn-outline-primary"
+		            class: "btn btn-outline-secondary"
 		        },
 		        {
 		            text: "Close",

@@ -1,16 +1,15 @@
 :root {
-  --alepo-btn-outline-primary-border-color: #ff3d57 !important;
-  --alepo-btn-outline-primary-color: #ff3d57 !important;
-  --alepo-btn-outline-primary-hover-background-color: #f0f5ff !important;
-  --alepo-btn-outline-primary-hover-border-color: #ff3d57 !important;
-  --alepo-btn-outline-primary-hover-color: #ff3d57 !important;
-}
-:root {
-  --alepo-btn-outline-secondary-border-color: #ff6d81 !important;
-  --alepo-btn-outline-secondary-color: #ff3d57 !important;
-  --alepo-btn-outline-secondary-hover-background-color: #f6f6f6 !important;
-  --alepo-btn-outline-secondary-hover-border-color: #fd6b7f !important;
-  --alepo-btn-outline-secondary-hover-color: #ff6d81 !important;
+  --alepo-btn-outline-primary-border-color: var(--alepo-color500);
+  --alepo-btn-outline-primary-color: var(--alepo-color500);
+  --alepo-btn-outline-primary-hover-background-color: var(--alepo-color200);
+  --alepo-btn-outline-primary-hover-border-color: var(--alepo-color600);
+  --alepo-btn-outline-primary-hover-color: var(--alepo-color600);
+
+  --alepo-btn-outline-secondary-border-color: var(--alepo-color500);
+  --alepo-btn-outline-secondary-color: var(--alepo-color500);
+  --alepo-btn-outline-secondary-hover-background-color: var(--alepo-color500);
+  --alepo-btn-outline-secondary-hover-border-color: var(--alepo-color400);
+  --alepo-btn-outline-secondary-hover-color: var(--alepo-color600);
 }
 
 .alptabletop .dt-buttons {
