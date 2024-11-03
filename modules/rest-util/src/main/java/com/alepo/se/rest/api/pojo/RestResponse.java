@@ -231,6 +231,12 @@ public class RestResponse
     private String toStringWithErrorCode()
     {
         JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
+        /**
+         * TODO: This is the correct place for errorCode to errorKey mapping which is
+         * currently done in EMSRestConverter.createResponseObject using
+         * EMSRestConverter.mapErrorKeyToErrorCode -- once this change is done there is no
+         * need of customized EMSRestConvertor
+         */
         repObjKeyParam.put("errorCode", getErrorCode());
         repObjKeyParam.put("errorMessage", getErrorMessage());
         String arrayResponseKey = "response";
